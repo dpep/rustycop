@@ -60,6 +60,7 @@ Lint/InterpolationCheck	1	3c2534af81216f3e
 Lint/OrderedMagicComments	6	224a9b7255aa9e35
 Lint/ParenthesesAsGroupedExpression	1	56bfa1317b7171fc
 Lint/RequireParentheses	5	1a0dbb437fce1f69
+Lint/SafeNavigationConsistency	3	5917017227216068
 Lint/SelfAssignment	22	e5e1aecee89fe6da
 Lint/ShadowedArgument	10	21f76b7bcc0a3278
 Lint/ShadowingOuterLocalVariable	19	1e2aaa059dc4fae2
@@ -76,6 +77,7 @@ Metrics/CyclomaticComplexity	3	0ebb5ade7d2d7173
 Metrics/MethodLength	7	592ebaa32d799e58
 Metrics/ModuleLength	2	ad15eb1fec203a69
 Metrics/PerceivedComplexity	4	520de92a39468987
+Naming/AsciiIdentifiers	4	452753abd97b5549
 Naming/FileName	29	5cb8b110c6b76a00
 Naming/MethodName	5	d6ed37fde919e983
 Naming/PredicateMethod	5	cfbea4341b4284ff

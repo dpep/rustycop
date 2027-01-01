@@ -15,6 +15,7 @@ mod ordered_magic_comments;
 mod parentheses_as_grouped_expression;
 mod require_parentheses;
 mod safe_navigation_chain;
+mod safe_navigation_consistency;
 mod self_assignment;
 mod shadowed_argument;
 mod shadowing_outer_local_variable;
@@ -44,6 +45,7 @@ pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(parentheses_as_grouped_expression::def());
     cops.push(require_parentheses::def());
     cops.push(safe_navigation_chain::def());
+    cops.push(safe_navigation_consistency::def());
     cops.push(self_assignment::def());
     cops.push(shadowed_argument::def());
     cops.push(shadowing_outer_local_variable::def());

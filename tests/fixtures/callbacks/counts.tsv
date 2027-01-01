@@ -75,6 +75,7 @@ Lint/OrderedMagicComments	4
 Lint/ParenthesesAsGroupedExpression	180
 Lint/RequireParentheses	135
 Lint/SafeNavigationChain	4
+Lint/SafeNavigationConsistency	34
 Lint/SelfAssignment	260
 Lint/ShadowedArgument	4
 Lint/ShadowingOuterLocalVariable	4
@@ -93,6 +94,7 @@ Metrics/CyclomaticComplexity	114
 Metrics/MethodLength	114
 Metrics/ModuleLength	10
 Metrics/PerceivedComplexity	114
+Naming/AsciiIdentifiers	4
 Naming/FileName	4
 Naming/MethodName	158
 Naming/PredicateMethod	114
