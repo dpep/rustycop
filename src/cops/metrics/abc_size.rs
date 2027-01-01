@@ -83,12 +83,13 @@ fn in_any_order(body: Node<'_>) -> Option<Calculator<'_>> {
 }
 
 /// Ruby's `%.4g`, for a value with two decimals. Ruby rounds a tie like 173.35 to the even
-/// digit, whatever the float nearest to it is, and leaves a zero in some.
+/// digit, whatever the float nearest to it is, and leaves a zero in some that it rounds
+/// down.
 fn four_digits(value: f64) -> String {
     let hundredths = (value * 100.0).round() as u64;
     if (10_000..100_000).contains(&hundredths) && hundredths % 10 == 5 {
         let tenths = (hundredths / 10).next_multiple_of(2);
-        let keeps_zero = (12_805..=51_105).contains(&hundredths);
+        let keeps_zero = hundredths % 100 == 5 && (12_805..=51_105).contains(&hundredths);
         return match (tenths / 10, tenths % 10) {
             (whole, 0) if !keeps_zero => whole.to_string(),
             (whole, tenth) => format!("{whole}.{tenth}"),
@@ -348,6 +349,7 @@ mod tests {
             (104.45, "104.4"),
             (127.05, "127"),
             (128.05, "128.0"),
+            (191.95, "192"),
             (511.05, "511.0"),
             (512.05, "512"),
             (999.95, "1000"),

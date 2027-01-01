@@ -90,7 +90,7 @@ Lint/UnreachableLoop	4	13bc681bfb46ec6e
 Lint/UnusedBlockArgument	2	862b25c61fcafa0f
 Lint/UnusedMethodArgument	6	c2bba0d23f0ebd57
 Lint/UselessAccessModifier	10	96a6f6e71d98e411
-Metrics/AbcSize	8	71099a334a459feb
+Metrics/AbcSize	9	21bc9eec4e1871ca
 Metrics/BlockLength	2	ee8ae1a82023755f
 Metrics/BlockNesting	6	8f40c4f24208d7a1
 Metrics/ClassLength	8	e42c431fa473d795
