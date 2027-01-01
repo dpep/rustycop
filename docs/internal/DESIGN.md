@@ -406,14 +406,23 @@ assumed of another version, and a project on one keeps that version's behavior.
 
 - **`src/versions.tsv` lists what is the same, by cop and version**, written by `script/versions.py`. What it doesn't
   name is not claimed, and RuboCop runs it. A format is claimed in the same way.
-- **The evidence compares RuboCop with RuboCop**, not our ports with each version. Both versions answer the inputs of
+- **A cop is claimed if both its answers and its code are the same.** No set of inputs shows every change, so neither
+  is enough alone. There is no way to claim a cop by hand.
+- **The answers compare RuboCop with RuboCop**, not our ports with each version. Both versions answer the inputs of
   both versions' specs and our own examples, under the defaults of the version in question, and real files with all
-  cops on. The older one answers with the parser gems of its day and with the reference's, as a project may have either.
+  cops on, as they are and with lines changed at random. The older one answers with the parser gems of its day and with
+  the reference's, as a project may have either.
   Our ports are held to the reference by the fixtures, so what holds for RuboCop's cop holds for the port, and new ports
   need no step.
+- **The code is all that the cop runs** (`script/record/code.rb`): its file, and the methods and constants that it reaches
+  in mixins, superclasses, correctors and helpers such as VariableForce, compared as syntax trees. Names decide what is
+  reached, whoever they are called on, which finds too much rather than too little. Whole files would be simpler, but a
+  method added to a mixin that no old cop calls would then cost up to half of the claims.
+- **What all cops share rests on the answers alone**, since it changes with each release. That is the remaining risk:
+  `cop/base.rb`, `cop/util.rb`, the commissioner, team, registry, corrector and offense classes, the config and runner,
+  `core_ext`, and the parser, prism, regexp_parser, rubocop-ast and unicode-display_width gems. `SHARED` in `code.rb`
+  has the full list.
 - **No other version's fixtures are kept.** Its answers would be 8 MB each, and can be had again with one command.
-- **A cop can be claimed for linting alone** (`lint`), when only its corrections differ. JSON prints them, so there
-  the stricter claim (`cop`) counts.
 - **Cops don't know versions.** A port follows the reference. Conditions for older behavior would double what each
   release asks of us, for versions that only get rarer.
 - **Defaults and obsolete settings come from the project's gem**, through the loader that reads ours. The loader's own
@@ -425,6 +434,7 @@ assumed of another version, and a project on one keeps that version's behavior.
   3.5 percent of mastodon, and about one or less of rails and discourse. Known work, should that be worth it: the
   engine hides an offense if a comment covers any of its lines, as RuboCop does since 1.90, where older ones look at
   the first line only.
+- **Nothing is interpreted.** Cops in Ruby are read and called as in the reference, so RuboCop runs them all.
 - **What RuboCop prints while it loads is passed on**, from the cache too: pending cops, obsolete settings.
 - **Options that are not in all these versions hand over**, as do autocorrect, writing todo files and `--stdin`. Until the first
   result is printed, so does any doubt.

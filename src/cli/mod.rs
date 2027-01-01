@@ -398,11 +398,9 @@ impl Run<'_> {
         io: &mut Io<'_>,
         mut profile: Profile,
     ) -> Result<u8, Stop> {
-        let prints_corrections = |(name, _): &args::Output| Format::full_name(name) == "json";
         let linter = Like {
             version,
             linter: self.linter,
-            corrections: self.options.formatters.iter().any(prints_corrections),
         };
         let mut run = Run {
             options: self.options.clone(),

@@ -1,25 +1,24 @@
 # What is the same in other RuboCops as in the reference. Written by script/versions.py.
-# `cop` is the same with its corrections, `lint` without them.
 reference	1.93.0	-
-version	1.92.3	42446 inputs, 4500 files, parser 3.3.13.0 prism 2.1.0 regexp_parser 2.13.4 rubocop-ast 1.52.0 unicode-display_width 3.3.0
-version	1.92.2	42525 inputs, 4500 files, parser 3.3.13.0 prism 1.9.0 regexp_parser 2.13.1 rubocop-ast 1.50.0 unicode-display_width 3.3.0
-version	1.92.1	42521 inputs, 4500 files, parser 3.3.12.0 prism 1.9.0 regexp_parser 2.13.1 rubocop-ast 1.50.0 unicode-display_width 3.3.0
-version	1.92.0	42535 inputs, 4500 files, parser 3.3.12.0 prism 1.9.0 regexp_parser 2.13.1 rubocop-ast 1.50.0 unicode-display_width 3.3.0
-version	1.91.0	42596 inputs, 4500 files, parser 3.3.12.0 prism 1.9.0 regexp_parser 2.12.0 rubocop-ast 1.50.0 unicode-display_width 3.2.0
-version	1.90.0	43225 inputs, 4500 files, parser 3.3.12.0 prism 1.9.0 regexp_parser 2.12.0 rubocop-ast 1.50.0 unicode-display_width 3.2.0
-version	1.89.0	43190 inputs, 4500 files, parser 3.3.12.0 prism 1.9.0 regexp_parser 2.12.0 rubocop-ast 1.50.0 unicode-display_width 3.2.0
-version	1.88.1	43206 inputs, 4500 files, parser 3.3.11.1 prism 1.9.0 regexp_parser 2.12.0 rubocop-ast 1.49.1 unicode-display_width 3.2.0
-version	1.88.0	43201 inputs, 4500 files, parser 3.3.11.1 prism 1.9.0 regexp_parser 2.12.0 rubocop-ast 1.49.1 unicode-display_width 3.2.0
+version	1.92.3	42808 inputs, 4500 files, parser 3.3.13.0 prism 2.1.0 regexp_parser 2.13.4 rubocop-ast 1.52.0 unicode-display_width 3.3.0
+version	1.92.2	42887 inputs, 4500 files, parser 3.3.13.0 prism 1.9.0 regexp_parser 2.13.1 rubocop-ast 1.50.0 unicode-display_width 3.3.0
+version	1.92.1	42883 inputs, 4500 files, parser 3.3.12.0 prism 1.9.0 regexp_parser 2.13.1 rubocop-ast 1.50.0 unicode-display_width 3.3.0
+version	1.92.0	42897 inputs, 4500 files, parser 3.3.12.0 prism 1.9.0 regexp_parser 2.13.1 rubocop-ast 1.50.0 unicode-display_width 3.3.0
+version	1.91.0	42958 inputs, 4500 files, parser 3.3.12.0 prism 1.9.0 regexp_parser 2.12.0 rubocop-ast 1.50.0 unicode-display_width 3.2.0
+version	1.90.0	43587 inputs, 4500 files, parser 3.3.12.0 prism 1.9.0 regexp_parser 2.12.0 rubocop-ast 1.50.0 unicode-display_width 3.2.0
+version	1.89.0	43542 inputs, 4500 files, parser 3.3.12.0 prism 1.9.0 regexp_parser 2.12.0 rubocop-ast 1.50.0 unicode-display_width 3.2.0
+version	1.88.1	43558 inputs, 4500 files, parser 3.3.11.1 prism 1.9.0 regexp_parser 2.12.0 rubocop-ast 1.49.1 unicode-display_width 3.2.0
+version	1.88.0	43553 inputs, 4500 files, parser 3.3.11.1 prism 1.9.0 regexp_parser 2.12.0 rubocop-ast 1.49.1 unicode-display_width 3.2.0
 cop	Bundler/DuplicatedGem	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Bundler/DuplicatedGroup	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Bundler/GemComment	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1
+cop	Bundler/GemComment	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Bundler/GemFilename	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Bundler/GemVersion	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Bundler/InsecureProtocolSource	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Bundler/OrderedGems	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1
+cop	Bundler/OrderedGems	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Gemspec/AddRuntimeDependency	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Gemspec/AttributeAssignment	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Gemspec/DependencyVersion	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Gemspec/DependencyVersion	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Gemspec/DeprecatedAttributeAssignment	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Gemspec/DevelopmentDependencies	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1
 cop	Gemspec/DuplicatedAssignment	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
@@ -28,16 +27,16 @@ cop	Gemspec/RequireMFA	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1
 cop	Gemspec/RequiredRubyVersion	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Layout/AccessModifierIndentation	1.92.3
 cop	Layout/ArgumentAlignment	1.92.3 1.92.2 1.92.1
-cop	Layout/ArrayAlignment	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Layout/AssignmentIndentation	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Layout/BeginEndAlignment	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Layout/BlockAlignment	1.92.3 1.92.2 1.92.1 1.92.0
+cop	Layout/ArrayAlignment	1.92.3 1.92.2 1.92.1 1.92.0
+cop	Layout/AssignmentIndentation	1.92.3 1.92.2 1.92.1 1.92.0
+cop	Layout/BeginEndAlignment	1.92.3 1.92.2 1.92.1 1.92.0
+cop	Layout/BlockAlignment	1.92.3
 cop	Layout/BlockEndNewline	1.92.3
 cop	Layout/CaseIndentation	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Layout/ClassStructure	1.92.3
 cop	Layout/ClosingHeredocIndentation	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Layout/ClosingParenthesisIndentation	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Layout/CommentIndentation	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
+cop	Layout/ClosingParenthesisIndentation	1.92.3 1.92.2 1.92.1 1.92.0
+cop	Layout/CommentIndentation	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Layout/ConditionPosition	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1
 cop	Layout/DefEndAlignment	1.92.3
 cop	Layout/DotPosition	1.92.3 1.92.2 1.92.1
@@ -48,22 +47,18 @@ cop	Layout/EmptyLineAfterMagicComment	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
 cop	Layout/EmptyLineAfterMultilineCondition	1.92.3 1.92.2 1.92.1
 cop	Layout/EmptyLineBetweenDefs	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1
 cop	Layout/EmptyLines	1.92.3 1.92.2 1.92.1 1.92.0
-cop	Layout/EmptyLinesAfterModuleInclusion	1.92.3
 cop	Layout/EmptyLinesAroundArguments	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Layout/EmptyLinesAroundAttributeAccessor	1.92.3 1.92.2 1.92.1 1.92.0
-cop	Layout/EmptyLinesAroundBeginBody	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Layout/EmptyLinesAroundBlockBody	1.92.3
-cop	Layout/EmptyLinesAroundExceptionHandlingKeywords	1.92.3
 cop	Layout/EndAlignment	1.92.3
 cop	Layout/EndOfLine	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Layout/ExtraSpacing	1.92.3
-cop	Layout/FirstArrayElementIndentation	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
-cop	Layout/FirstArrayElementLineBreak	1.92.3 1.92.2 1.92.1
+cop	Layout/FirstArrayElementIndentation	1.92.3 1.92.2 1.92.1 1.92.0
+cop	Layout/FirstArrayElementLineBreak	1.92.3 1.92.2
 cop	Layout/FirstHashElementIndentation	1.92.3
-cop	Layout/FirstHashElementLineBreak	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Layout/FirstMethodArgumentLineBreak	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Layout/FirstMethodParameterLineBreak	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Layout/FirstParameterIndentation	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Layout/FirstHashElementLineBreak	1.92.3 1.92.2
+cop	Layout/FirstMethodArgumentLineBreak	1.92.3 1.92.2
+cop	Layout/FirstMethodParameterLineBreak	1.92.3 1.92.2
+cop	Layout/FirstParameterIndentation	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Layout/HashAlignment	1.92.3 1.92.2
 cop	Layout/HeredocArgumentClosingParenthesis	1.92.3
 cop	Layout/HeredocIndentation	1.92.3 1.92.2 1.92.1 1.92.0
@@ -77,18 +72,18 @@ cop	Layout/LineContinuationLeadingSpace	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.
 cop	Layout/LineContinuationSpacing	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Layout/LineEndStringConcatenationIndentation	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Layout/MultilineArrayBraceLayout	1.92.3
-cop	Layout/MultilineArrayLineBreaks	1.92.3 1.92.2 1.92.1 1.92.0
+cop	Layout/MultilineArrayLineBreaks	1.92.3 1.92.2
 cop	Layout/MultilineAssignmentLayout	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Layout/MultilineBlockLayout	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Layout/MultilineHashBraceLayout	1.92.3
-cop	Layout/MultilineHashKeyLineBreaks	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Layout/MultilineMethodArgumentLineBreaks	1.92.3 1.92.2 1.92.1 1.92.0
+cop	Layout/MultilineHashKeyLineBreaks	1.92.3 1.92.2
+cop	Layout/MultilineMethodArgumentLineBreaks	1.92.3 1.92.2
 cop	Layout/MultilineMethodCallBraceLayout	1.92.3
 cop	Layout/MultilineMethodCallIndentation	1.92.3
 cop	Layout/MultilineMethodDefinitionBraceLayout	1.92.3
-cop	Layout/MultilineMethodParameterLineBreaks	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Layout/MultilineOperationIndentation	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Layout/ParameterAlignment	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Layout/MultilineMethodParameterLineBreaks	1.92.3 1.92.2
+cop	Layout/MultilineOperationIndentation	1.92.3 1.92.2 1.92.1 1.92.0
+cop	Layout/ParameterAlignment	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Layout/RedundantLineBreak	1.92.3 1.92.2 1.92.1
 cop	Layout/RescueEnsureAlignment	1.92.3 1.92.2
 cop	Layout/SingleLineBlockChain	1.92.3 1.92.2 1.92.1 1.92.0
@@ -104,9 +99,9 @@ cop	Layout/SpaceAroundMethodCallOperator	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90
 cop	Layout/SpaceAroundOperators	1.92.3 1.92.2
 cop	Layout/SpaceBeforeBlockBraces	1.92.3 1.92.2
 cop	Layout/SpaceBeforeBrackets	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Layout/SpaceBeforeComma	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Layout/SpaceBeforeComma	1.92.3
 cop	Layout/SpaceBeforeComment	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Layout/SpaceBeforeFirstArg	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Layout/SpaceBeforeFirstArg	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0
 cop	Layout/SpaceBeforeSemicolon	1.92.3
 cop	Layout/SpaceInLambdaLiteral	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Layout/SpaceInsideArrayLiteralBrackets	1.92.3
@@ -126,45 +121,45 @@ cop	Lint/AmbiguousOperator	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88
 cop	Lint/AmbiguousOperatorPrecedence	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Lint/AmbiguousRange	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/AmbiguousRegexpLiteral	1.92.3
-cop	Lint/ArgumentMismatch	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0
+cop	Lint/ArgumentMismatch	1.92.3
 cop	Lint/ArrayLiteralInRegexp	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/AssignmentInCondition	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
 cop	Lint/BigDecimalNew	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/BinaryOperatorWithIdenticalOperands	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/BooleanSymbol	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/CircularArgumentReference	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Lint/ConstantDefinitionInBlock	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Lint/ConstantDefinitionInBlock	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
 cop	Lint/ConstantOverwrittenInRescue	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Lint/ConstantReassignment	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0
-cop	Lint/ConstantResolution	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Lint/ConstantReassignment	1.92.3
+cop	Lint/ConstantResolution	1.92.3
 cop	Lint/CopDirectiveSyntax	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
 cop	Lint/DataDefineOverride	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Lint/Debugger	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Lint/Debugger	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
 cop	Lint/DeprecatedClassMethods	1.92.3
 cop	Lint/DeprecatedConstants	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/DeprecatedOpenSSLConstant	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Lint/DeprecatedReference	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
+cop	Lint/DeprecatedReference	1.92.3
 cop	Lint/DisjunctiveAssignmentInConstructor	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/DuplicateBranch	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/DuplicateCaseCondition	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/DuplicateElsifCondition	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/DuplicateHashKey	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Lint/DuplicateMagicComment	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Lint/DuplicateMagicComment	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
 cop	Lint/DuplicateMatchPattern	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/DuplicateRegexpCharacterClassElement	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/DuplicateRescueException	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/DuplicateSetElement	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/EachWithObjectArgument	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/ElseLayout	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Lint/EmptyBlock	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Lint/EmptyBlock	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
 cop	Lint/EmptyClass	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Lint/EmptyConditionalBody	1.92.3 1.92.2 1.92.1 1.92.0
+cop	Lint/EmptyConditionalBody	1.92.3
 cop	Lint/EmptyEnsure	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/EmptyExpression	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/EmptyFile	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Lint/EmptyInPattern	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Lint/EmptyInPattern	1.92.3
 cop	Lint/EmptyInterpolation	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Lint/EmptyWhen	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Lint/EmptyWhen	1.92.3
 cop	Lint/EnsureReturn	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/ErbNewArguments	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/FlipFlop	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
@@ -178,7 +173,7 @@ cop	Lint/IdentityComparison	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.8
 cop	Lint/ImplicitStringConcatenation	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/IncompatibleIoSelectWithFiberScheduler	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/IneffectiveAccessModifier	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Lint/InheritException	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Lint/InheritException	1.92.3
 cop	Lint/InterpolationCheck	1.92.3
 cop	Lint/ItWithoutArgumentsInBlock	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/LiteralAsCondition	1.92.3
@@ -186,13 +181,13 @@ cop	Lint/LiteralAssignmentInCondition	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 
 cop	Lint/LiteralInInterpolation	1.92.3
 cop	Lint/Loop	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Lint/MisplacedMagicComment	1.92.3 1.92.2 1.92.1 1.92.0
-cop	Lint/MissingCopEnableDirective	1.92.3 1.92.2 1.92.1 1.92.0 1.90.0
-cop	Lint/MissingSuper	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Lint/MissingCopEnableDirective	1.92.3 1.92.2 1.92.1 1.92.0
+cop	Lint/MissingSuper	1.92.3
 cop	Lint/MixedCaseRange	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/MixedRegexpCaptureTypes	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/MultipleComparison	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Lint/NameTypo	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
-cop	Lint/NestedMethodDefinition	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Lint/NameTypo	1.92.3
+cop	Lint/NestedMethodDefinition	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
 cop	Lint/NestedPercentLiteral	1.92.3 1.92.2
 cop	Lint/NextWithoutAccumulator	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/NoReturnInBeginEndBlocks	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
@@ -212,7 +207,7 @@ cop	Lint/RedundantCopEnableDirective	1.92.3
 cop	Lint/RedundantDirGlobSort	1.92.3
 cop	Lint/RedundantRegexpQuantifiers	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/RedundantRequireStatement	1.92.3
-cop	Lint/RedundantSafeNavigation	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0
+cop	Lint/RedundantSafeNavigation	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
 cop	Lint/RedundantSplatExpansion	1.92.3 1.92.2
 cop	Lint/RedundantTypeConversion	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/RedundantWithIndex	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
@@ -230,11 +225,11 @@ cop	Lint/SafeNavigationWithEmpty	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.
 cop	Lint/ScriptPermission	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/SelfAssignment	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/SendWithMixinArgument	1.92.3
-cop	Lint/ShadowedArgument	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Lint/ShadowedArgument	1.92.3
 cop	Lint/ShadowedException	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Lint/SharedMutableDefault	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/StructNewOverride	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Lint/SuperArgumentMismatch	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0
+cop	Lint/SuperArgumentMismatch	1.92.3
 cop	Lint/SuppressedException	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/SuppressedExceptionInNumberConversion	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/SymbolConversion	1.92.3 1.92.2 1.92.1
@@ -243,21 +238,20 @@ cop	Lint/ToJSON	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
 cop	Lint/TopLevelReturnWithArgument	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/TrailingCommaInAttributeDeclaration	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/TripleQuotes	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Lint/UnderscorePrefixedVariableName	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Lint/UnderscorePrefixedVariableName	1.92.3
 cop	Lint/UnescapedBracketInRegexp	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Lint/UnexpectedBlockArity	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/UnifiedInteger	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/UnmodifiedReduceAccumulator	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/UnreachableCode	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
-cop	Lint/UnreachableLoop	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Lint/UnreachableLoop	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
 cop	Lint/UnreachablePatternBranch	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Lint/UnusedBlockArgument	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Lint/UnusedMethodArgument	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Lint/UnusedPrivateMethod	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0
+cop	Lint/UnusedBlockArgument	1.92.3
+cop	Lint/UnusedMethodArgument	1.92.3
+cop	Lint/UnusedPrivateMethod	1.92.3
 cop	Lint/UriEscapeUnescape	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/UriRegexp	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/UselessAccessModifier	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Lint/UselessConstantScoping	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0
 cop	Lint/UselessDefined	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/UselessElseWithoutRescue	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Lint/UselessMethodDefinition	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0
@@ -267,17 +261,17 @@ cop	Lint/UselessRuby2Keywords	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
 cop	Lint/UselessSetterCall	1.92.3 1.92.2 1.92.1
 cop	Lint/Void	1.92.3
 cop	Metrics/AbcSize	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
-cop	Metrics/BlockLength	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
+cop	Metrics/BlockLength	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Metrics/BlockNesting	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
-cop	Metrics/ClassLength	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
+cop	Metrics/ClassLength	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Metrics/CollectionLiteralLength	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
-cop	Metrics/CyclomaticComplexity	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
-cop	Metrics/MethodLength	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
-cop	Metrics/ModuleLength	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
+cop	Metrics/CyclomaticComplexity	1.92.3 1.92.2 1.92.1 1.92.0
+cop	Metrics/MethodLength	1.92.3 1.92.2 1.92.1 1.92.0
+cop	Metrics/ModuleLength	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Metrics/ParameterLists	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
 cop	Metrics/PerceivedComplexity	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
-cop	Migration/DepartmentName	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Naming/AccessorMethodName	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Migration/DepartmentName	1.92.3 1.92.2
+cop	Naming/AccessorMethodName	1.92.3
 cop	Naming/AsciiIdentifiers	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Naming/BinaryOperatorParameterName	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0
 cop	Naming/BlockForwarding	1.92.3
@@ -286,15 +280,15 @@ cop	Naming/ClassAndModuleCamelCase	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.8
 cop	Naming/ConstantName	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Naming/FileName	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1
 cop	Naming/HeredocDelimiterCase	1.92.3
-cop	Naming/HeredocDelimiterNaming	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Naming/HeredocDelimiterNaming	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Naming/InclusiveLanguage	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1
 cop	Naming/MemoizedInstanceVariableName	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1
-cop	Naming/MethodName	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Naming/MethodName	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Naming/MethodParameterName	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Naming/PredicateMethod	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Naming/PredicatePrefix	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Naming/PredicateMethod	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
+cop	Naming/PredicatePrefix	1.92.3
 cop	Naming/RescuedExceptionsVariableName	1.92.3
-cop	Naming/VariableName	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Naming/VariableName	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Naming/VariableNumber	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
 cop	Security/CompoundHash	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
 cop	Security/Eval	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
@@ -304,7 +298,7 @@ cop	Security/MarshalLoad	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
 cop	Security/Open	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
 cop	Security/YAMLLoad	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
 cop	Style/AccessModifierDeclarations	1.92.3
-cop	Style/AccessorGrouping	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1
+cop	Style/AccessorGrouping	1.92.3 1.92.2 1.92.1
 cop	Style/Alias	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/AmbiguousEndlessMethodDefinition	1.92.3
 cop	Style/AndOr	1.92.3
@@ -316,7 +310,7 @@ cop	Style/Attr	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/AutoResourceCleanup	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/BarePercentLiterals	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/BeginBlock	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Style/BisectedAttrAccessor	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Style/BisectedAttrAccessor	1.92.3 1.92.2 1.92.1
 cop	Style/BitwisePredicate	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/BlockComments	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/BlockDelimiters	1.92.3 1.92.2 1.92.1
@@ -325,7 +319,7 @@ cop	Style/CaseLikeIf	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/CharacterLiteral	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/ClassAndModuleChildren	1.92.3
 cop	Style/ClassCheck	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Style/ClassEqualityComparison	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Style/ClassEqualityComparison	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
 cop	Style/ClassMethods	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/ClassMethodsDefinitions	1.92.3
 cop	Style/ClassVars	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
@@ -338,11 +332,11 @@ cop	Style/CombinableDefined	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.8
 cop	Style/CombinableLoops	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/CommandLiteral	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/CommentAnnotation	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Style/CommentedKeyword	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Style/CommentedKeyword	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
 cop	Style/ComparableBetween	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/ComparableClamp	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/ConcatArrayLiterals	1.92.3
-cop	Style/ConditionalAssignment	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Style/ConditionalAssignment	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
 cop	Style/ConstantVisibility	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
 cop	Style/Copyright	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
 cop	Style/DateTime	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
@@ -352,7 +346,7 @@ cop	Style/DirEmpty	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1
 cop	Style/DirectiveScope	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
 cop	Style/DisableCopsWithinSourceCodeDirective	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/DocumentDynamicEvalDefinition	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Style/Documentation	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Style/Documentation	1.92.3
 cop	Style/DocumentationMethod	1.92.3 1.92.2 1.92.1
 cop	Style/DoubleNegation	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/EachForSimpleLoop	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
@@ -363,7 +357,7 @@ cop	Style/EmptyHeredoc	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1
 cop	Style/EmptyLambdaParameter	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/EmptyLiteral	1.92.3
 cop	Style/EmptyStringInsideInterpolation	1.92.3
-cop	Style/Encoding	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Style/Encoding	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
 cop	Style/EndBlock	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/EndlessMethod	1.92.3
 cop	Style/EnvHome	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1
@@ -379,29 +373,28 @@ cop	Style/FileOpen	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.
 cop	Style/FileTouch	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/FloatDivision	1.92.3 1.92.2
 cop	Style/FormatString	1.92.3 1.92.2 1.92.1 1.92.0
-cop	Style/FormatStringToken	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Style/FormatStringToken	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
 cop	Style/FrozenStringLiteralComment	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/GlobalStdStream	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/GlobalVars	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/GuardClause	1.92.3
 cop	Style/HashAsLastArrayItem	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/HashConversion	1.92.3
-cop	Style/HashEachMethods	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Style/HashExcept	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Style/HashEachMethods	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
+cop	Style/HashExcept	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1
 cop	Style/HashFetchChain	1.92.3
-cop	Style/HashLikeCase	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Style/HashLookupMethod	1.92.3
+cop	Style/HashLikeCase	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/HashSlice	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1
 cop	Style/HashSyntax	1.92.3
 cop	Style/IdenticalConditionalBranches	1.92.3
 cop	Style/IfInsideElse	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/IfUnlessModifier	1.92.3 1.92.2
-cop	Style/IfUnlessModifierOfIfUnless	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Style/IfWithBooleanLiteralBranches	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Style/IfUnlessModifierOfIfUnless	1.92.3 1.92.2 1.92.1
+cop	Style/IfWithBooleanLiteralBranches	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
 cop	Style/IfWithSemicolon	1.92.3
 cop	Style/ImplicitRuntimeError	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/InPatternThen	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Style/InfiniteLoop	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Style/InfiniteLoop	1.92.3
 cop	Style/InlineComment	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1
 cop	Style/InverseMethods	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/InvertibleUnlessCondition	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
@@ -415,7 +408,7 @@ cop	Style/LambdaCall	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/LineEndConcatenation	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/MagicCommentFormat	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
 cop	Style/MapCompactWithConditionalBlock	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1
-cop	Style/MapIntoArray	1.92.3 1.92.2 1.92.1 1.92.0
+cop	Style/MapIntoArray	1.92.3
 cop	Style/MapJoin	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/MapToHash	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/MapToSet	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
@@ -426,14 +419,14 @@ cop	Style/MethodDefParentheses	1.92.3 1.92.2
 cop	Style/MinMax	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/MinMaxComparison	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1
 cop	Style/MissingElse	1.92.3 1.92.2 1.92.1 1.92.0
-cop	Style/MissingRespondToMissing	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
+cop	Style/MissingRespondToMissing	1.92.3
 cop	Style/MixinGrouping	1.92.3 1.92.2 1.92.1
 cop	Style/MixinUsage	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
 cop	Style/ModuleFunction	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
 cop	Style/ModuleMemberExistenceCheck	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/MultilineBlockChain	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Style/MultilineIfModifier	1.92.3 1.92.2 1.92.1 1.92.0
-cop	Style/MultilineIfThen	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1
+cop	Style/MultilineIfModifier	1.92.3 1.92.2 1.92.1
+cop	Style/MultilineIfThen	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
 cop	Style/MultilineInPatternThen	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/MultilineMemoization	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1
 cop	Style/MultilineWhenThen	1.92.3 1.92.2 1.92.1 1.92.0
@@ -445,14 +438,14 @@ cop	Style/NegatedWhile	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1
 cop	Style/NegativeArrayIndex	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/NestedFileDirname	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/NestedModifier	1.92.3 1.92.2 1.92.1 1.92.0
-cop	Style/NestedParenthesizedCalls	1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Style/NestedParenthesizedCalls	1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
 cop	Style/NestedTernaryOperator	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/Next	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/Not	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/NumberedParameters	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/NumberedParametersLimit	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/NumericLiteralPrefix	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
-cop	Style/NumericLiterals	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Style/NumericLiterals	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
 cop	Style/NumericPredicate	1.92.3 1.92.2
 cop	Style/ObjectThen	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/OneClassPerFile	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
@@ -460,7 +453,7 @@ cop	Style/OneLineConditional	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/OpenStructUse	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1
 cop	Style/OptionHash	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1
 cop	Style/OptionalArguments	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1
-cop	Style/OptionalBooleanParameter	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Style/OptionalBooleanParameter	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
 cop	Style/OrAssignment	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/ParallelAssignment	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1
 cop	Style/ParenthesesAroundCondition	1.92.3
@@ -478,9 +471,9 @@ cop	Style/RedundantArgument	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.8
 cop	Style/RedundantArrayFlatten	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/RedundantAssignment	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
 cop	Style/RedundantCapitalW	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Style/RedundantCondition	1.92.3 1.92.2
+cop	Style/RedundantCondition	1.92.3
 cop	Style/RedundantConditional	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Style/RedundantConstantBase	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Style/RedundantConstantBase	1.92.3
 cop	Style/RedundantCurrentDirectoryInPath	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
 cop	Style/RedundantDoubleSplatHashBraces	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
 cop	Style/RedundantFetchBlock	1.92.3 1.92.2 1.92.1 1.92.0
@@ -489,7 +482,7 @@ cop	Style/RedundantFilterChain	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 
 cop	Style/RedundantFormat	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
 cop	Style/RedundantFreeze	1.92.3 1.92.2 1.92.1
 cop	Style/RedundantHeredocDelimiterQuotes	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
-cop	Style/RedundantLineContinuation	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
+cop	Style/RedundantLineContinuation	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/RedundantMinMaxBy	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/RedundantParentheses	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/RedundantPercentQ	1.92.3
@@ -509,12 +502,9 @@ cop	Style/RescueStandardError	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1
 cop	Style/ReturnNil	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/ReturnNilInPredicateMethodDefinition	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/ReverseFind	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Style/SafeNavigation	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Style/SafeNavigation	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
 cop	Style/SafeNavigationChainLength	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/Sample	1.92.3 1.92.2 1.92.1 1.92.0
-cop	Style/SelectByKind	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Style/SelectByRange	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Style/SelectByRegexp	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/SelfAssignment	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/Semicolon	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/Send	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
@@ -526,7 +516,7 @@ cop	Style/SingleLineMethods	1.92.3
 cop	Style/SlicingWithRange	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/SpecialGlobalVars	1.92.3
 cop	Style/StabbyLambdaParentheses	1.92.3
-cop	Style/StaticClass	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Style/StaticClass	1.92.3
 cop	Style/StderrPuts	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/StringChars	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/StringConcatenation	1.92.3
@@ -539,7 +529,7 @@ cop	Style/SuperArguments	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/SuperWithArgsParentheses	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/SymbolArray	1.92.3
 cop	Style/SymbolLiteral	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Style/SymbolProc	1.92.3 1.92.2 1.92.1 1.92.0
+cop	Style/SymbolProc	1.92.3
 cop	Style/TallyMethod	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/TernaryParentheses	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/TimeNow	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0
@@ -547,10 +537,10 @@ cop	Style/TopLevelMethodDefinition	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.8
 cop	Style/TrailingBodyOnClass	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/TrailingBodyOnMethodDefinition	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/TrailingBodyOnModule	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Style/TrailingCommaInArguments	1.92.3 1.92.2
-cop	Style/TrailingCommaInArrayLiteral	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Style/TrailingCommaInArguments	1.92.3
+cop	Style/TrailingCommaInArrayLiteral	1.92.3
 cop	Style/TrailingCommaInBlockArgs	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Style/TrailingCommaInHashLiteral	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Style/TrailingCommaInHashLiteral	1.92.3
 cop	Style/TrailingMethodEndStatement	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/TrailingUnderscoreVariable	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/TrivialAccessors	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
@@ -560,7 +550,7 @@ cop	Style/UnpackFirst	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.
 cop	Style/VariableInterpolation	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/WhenThen	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/WhileUntilDo	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-cop	Style/WhileUntilModifier	1.92.3 1.92.2 1.92.1 1.92.0
+cop	Style/WhileUntilModifier	1.92.3 1.92.2
 cop	Style/WordArray	1.92.3
 cop	Style/YAMLFileRead	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/YodaCondition	1.92.3 1.92.2 1.92.1 1.92.0
@@ -575,68 +565,3 @@ format	offenses	1.92.3 1.92.2 1.92.1 1.92.0
 format	progress	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 format	quiet	1.92.3 1.92.2 1.92.1 1.92.0
 format	simple	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-lint	Bundler/OrderedGems	1.88.0
-lint	Gemspec/OrderedDependencies	1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-lint	Gemspec/RequireMFA	1.88.0
-lint	Layout/BlockAlignment	1.91.0 1.90.0 1.89.0 1.88.1
-lint	Layout/ClassStructure	1.92.2 1.92.1
-lint	Layout/CommentIndentation	1.90.0 1.89.0
-lint	Layout/ConditionPosition	1.88.0
-lint	Layout/DotPosition	1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-lint	Layout/EmptyComment	1.88.0
-lint	Layout/EmptyLineBetweenDefs	1.88.0
-lint	Layout/MultilineBlockLayout	1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-lint	Layout/MultilineMethodDefinitionBraceLayout	1.92.2 1.92.1 1.92.0
-lint	Lint/AmbiguousRegexpLiteral	1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-lint	Lint/DeprecatedClassMethods	1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-lint	Lint/HashNewWithKeywordArgumentsAsDefault	1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-lint	Lint/Loop	1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-lint	Lint/NonAtomicFileOperation	1.92.3
-lint	Lint/RedundantCopEnableDirective	1.92.2 1.92.1 1.92.0 1.91.0 1.90.0
-lint	Lint/RedundantDirGlobSort	1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-lint	Lint/RedundantStringCoercion	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-lint	Lint/SafeNavigationChain	1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
-lint	Lint/SendWithMixinArgument	1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-lint	Lint/UselessAssignment	1.92.3
-lint	Naming/BinaryOperatorParameterName	1.89.0 1.88.1 1.88.0
-lint	Naming/BlockForwarding	1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-lint	Style/AccessorGrouping	1.88.0
-lint	Style/AndOr	1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-lint	Style/Attr	1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-lint	Style/BlockDelimiters	1.92.0
-lint	Style/CaseEquality	1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-lint	Style/ConcatArrayLiterals	1.92.2 1.92.1 1.92.0
-lint	Style/DataInheritance	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
-lint	Style/EmptyLiteral	1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1
-lint	Style/EvenOdd	1.88.0
-lint	Style/ExplicitBlockArgument	1.92.2 1.92.1 1.92.0
-lint	Style/For	1.92.3
-lint	Style/FrozenStringLiteralComment	1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-lint	Style/HashConversion	1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0
-lint	Style/HashSyntax	1.92.2 1.92.1 1.92.0
-lint	Style/IfWithSemicolon	1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-lint	Style/InverseMethods	1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-lint	Style/ItBlockParameter	1.92.2 1.92.1
-lint	Style/KeywordParametersOrder	1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-lint	Style/MethodDefParentheses	1.92.1 1.92.0
-lint	Style/MixinGrouping	1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-lint	Style/MultilineIfModifier	1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-lint	Style/MultilineMethodSignature	1.92.3 1.92.2 1.92.1 1.92.0
-lint	Style/NestedModifier	1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-lint	Style/Next	1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-lint	Style/Not	1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-lint	Style/NumericLiteralPrefix	1.90.0 1.89.0 1.88.1 1.88.0
-lint	Style/OneLineConditional	1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-lint	Style/OperatorMethodCall	1.92.3
-lint	Style/ParallelAssignment	1.88.0
-lint	Style/QuotedSymbols	1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-lint	Style/RaiseArgs	1.92.3 1.92.2
-lint	Style/RedundantDoubleSplatHashBraces	1.90.0 1.89.0 1.88.1 1.88.0
-lint	Style/RedundantFreeze	1.92.0
-lint	Style/RedundantInterpolation	1.92.3
-lint	Style/RedundantStructKeywordInit	1.88.0
-lint	Style/RequireOrder	1.92.0
-lint	Style/ReturnNilInPredicateMethodDefinition	1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-lint	Style/SoleNestedConditional	1.88.1 1.88.0
-lint	Style/StructInheritance	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0
-lint	Style/YodaCondition	1.91.0 1.90.0 1.89.0 1.88.1 1.88.0

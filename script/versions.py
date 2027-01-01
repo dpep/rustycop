@@ -6,13 +6,15 @@ usage: script/versions.py VERSION... [--files LIST]   compare, report, and updat
        script/versions.py --try VERSION...            run rustycop in small projects with that RuboCop
 
 Both versions answer the inputs of both versions' cop specs, and our own examples, under the defaults of VERSION. So
-this tells what a release changed whether we have the cop or not. Cops we have are marked with `*`: those that differ
-need work when VERSION becomes the reference. The table gets the cops and formats that are the same.
+this tells what a release changed whether we have the cop or not. The code that a cop runs must be the same as well, in
+mixins and other helpers too, because no set of inputs shows every change. Cops we have are marked with `*`: those that
+differ need work when VERSION becomes the reference. The table gets the cops and formats that are the same.
 
 --try checks the rest of a run on VERSION: that its RuboCop works as our child, and that output, exit status and cache
 are right. It takes a release build with VERSION in the table.
 
---files names a file with paths of Ruby files, one per line, to ask all cops about as well.
+--files names a file with paths of Ruby files, one per line, to ask all cops about as well, as they are and with some
+lines changed at random.
 
 Needs Ruby 3.4, and github.com and rubygems.org the first time. Everything goes to target/versions, or to
 $VERSIONS_WORK. Delete a file there to have that step done again. See docs/internal/rubocop-releases.md.
@@ -45,11 +47,10 @@ FOREIGN = re.compile(r"(?:^| )(?:--(?!(?:only|except|lint|config|force-exclusion
                      r"(?:no-)?color|(?:no-)?display-cop-names|extra-details)\b)|-[SsLF]\b)")
 FORMATS = {"c": "clang", "e": "emacs", "fi": "files", "g": "github", "j": "json", "o": "offenses", "p": "progress",
            "q": "quiet", "s": "simple"}
-# Seen in corrections, and in the one format that prints them.
-CORRECTION = "other correction"
 ON_FILES = "on files: "
 UPDATED = "with the reference's gems: "
 OURS = "in our examples: "
+MUTATED = "on changed files: "
 
 
 def main():
@@ -109,7 +110,7 @@ class Version:
         """The file `name` with what the Ruby script prints in this version, made if it isn't there."""
         out = self.dir / name
         if not out.exists():
-            part = out.with_name(name + ".part")
+            part = out.with_name(f"{name}.{os.getpid()}.part")  # Versions may be compared in parallel.
             with part.open("w") as file:
                 command = ["bundle", "exec", "ruby", str(script), *map(str, args)]
                 subprocess.run(command, env=self.env, stdout=file, check=True, cwd=self.source, **options)
@@ -136,6 +137,15 @@ class Version:
 
     def defaults(self):
         return self.output("defaults.json", RECORD / "answers.rb", "--defaults")
+
+    def code(self):
+        """Read with the reference's gems, since each prism has its own trees."""
+        script = RECORD / "code.rb"
+        file = Version(self.number, "reference").output(f"code-{digest(script)}.json", script)
+        found = json.loads(file.read_text())
+        if found["prism"] != locked(Version(REFERENCE, "reference"), "prism"):
+            sys.exit(f"versions: {file} was written with prism {found['prism']}; delete it")
+        return found
 
     def traits(self):
         lines = self.output("cops.tsv", ROOT / "tests/config/cops.rb").read_text().splitlines()
@@ -193,15 +203,17 @@ def compare(version, reference, files):
     answers = [side.output(f"ours-{key}.{other.number}.jsonl", RECORD / "answers.rb", defaults, examples)
                for side, other in sides]
     compare_answers(*answers, differing, asked, OURS)
-    count = 0
-    if files:
-        count = sum(1 for _ in files.open())
+    count = sum(1 for _ in files.open()) if files else 0
+    corpus = RECORD / "corpus.rb"
+    changed = f"mutated-{digest(RECORD / 'mutate.rb')}"
+    for name, where, options in [("files", ON_FILES, []), (changed, MUTATED, ["--mutate"])] if files else []:
         answers = []
         for side, other in sides:
             with files.open() as paths:
-                name = f"files-{digest(files)}.{other.number}.jsonl"
-                answers.append(side.output(name, RECORD / "corpus.rb", defaults, stdin=paths))
-        compare_answers(*answers, differing, collections.Counter(), ON_FILES)
+                answers.append(side.output(f"{name}-{digest(files)}.{other.number}.jsonl", corpus, defaults, *options,
+                                           stdin=paths))
+        compare_answers(*answers, differing, collections.Counter(), where)
+    compare_code(version.code(), reference.code(), differing)
 
     ours, theirs = (json.loads(side.defaults().read_text()) for side in (version, reference))
     traits = [side.traits() for side in (version, reference)]
@@ -226,13 +238,25 @@ def compare(version, reference, files):
 
 def compare_answers(left, right, differing, asked, where=""):
     sides = [{(a["cop"], a["id"]): (a["spec"], a["answer"]) for a in map(json.loads, file.open())} for file in (left, right)]
+    broken = [{key[1] for key, (_, answer) in side.items() if answer == "doesn't parse"} for side in sides]
     for key in sides[0].keys() | sides[1].keys():
+        # The child parses each file, and one that only it or only rustycop can parse is RuboCop's alone.
+        if key[1] in broken[0] ^ broken[1]:
+            continue
         cop = key[0]
         asked[cop] += 1
         spec = (sides[0].get(key) or sides[1].get(key))[0]
         # A file without an answer has no offenses.
         if kind := kind_of(*(side.get(key, (None, []))[1] for side in sides)):
             differing[cop].setdefault(where + kind, spec)
+
+
+def compare_code(ours, theirs, differing):
+    """Notes a part of the code that a cop runs in only one of the two, or that is another there."""
+    for cop in ours["cops"].keys() & theirs["cops"].keys():
+        left, right = ({part: side["parts"][part] for part in side["cops"][cop]} for side in (ours, theirs))
+        if parts := sorted(part for part in left.keys() | right.keys() if left.get(part) != right.get(part)):
+            differing[cop]["other code"] = ", ".join(parts[:3]) + (f" and {len(parts) - 3} more" if parts[3:] else "")
 
 
 def kind_of(ours, theirs):
@@ -247,7 +271,7 @@ def kind_of(ours, theirs):
         return "finds more" if len(theirs) > len(ours) else "finds less"
     visible = lambda side: sorted(json.dumps({k: v for k, v in o.items() if k != "edits"}) for o in side)
     if visible(ours) == visible(theirs):
-        return CORRECTION
+        return "other correction"
     for key in ["at", "message", "severity"]:
         if sorted(json.dumps(o[key]) for o in ours) != sorted(json.dumps(o[key]) for o in theirs):
             return {"at": "other place"}.get(key, f"other {key}")
@@ -283,8 +307,9 @@ gem 'rubocop-rails'
 gem 'rubocop-md'
 gem 'rubocop-performance'
 """)
+    # Both linters list the directory above a project again and again, and the system's temporary one can be huge.
     env = {**os.environ, "BUNDLE_GEMFILE": str(gems / "Gemfile"), "BUNDLE_PATH": str(WORK / "gems"),
-           "BUNDLE_APP_CONFIG": str(gems)}
+           "BUNDLE_APP_CONFIG": str(gems), "TMPDIR": "/tmp"}
     run(["bundle", "install", "--quiet"], env=env)
     print(f"RuboCop {number}", flush=True)
     compare = [sys.executable, str(ROOT / "script/fallback/compare.py"), "--rubocop", number]
@@ -297,12 +322,6 @@ def ported(cops):
     return {cop for cop in cops if cop.lower() in files}
 
 
-def holds(found, cop, strictly):
-    """Whether the cop is the same: to the edit, or as far as a plain run shows."""
-    kinds = {kind.split(": ")[-1] for kind in found["differing"].get(cop, {})}
-    return not kinds if strictly else kinds <= {CORRECTION}
-
-
 def report(number, found, version, reference):
     old, new = sorted([version, reference], key=lambda v: numeric(v.number))
     changes = (new.source / "CHANGELOG.md").read_text()
@@ -310,9 +329,8 @@ def report(number, found, version, reference):
     named = set(re.findall(r"`([A-Z]\w+/[A-Z]\w+)`", changes))
     differing, cops = found["differing"], found["asked"].keys()
     have = ported(cops)
-    visible = sum(not holds(found, cop, strictly=False) for cop in cops)
-    print(f"RuboCop {number} against {REFERENCE}: {len(differing)} of {len(cops)} cops differ, {visible} of them in more "
-          f"than corrections ({found['inputs']} inputs, {found['files']} files)")
+    print(f"RuboCop {number} against {REFERENCE}: {len(differing)} of {len(cops)} cops differ ({found['inputs']} inputs, "
+          f"{found['files']} files)")
     print(f"formats that are the same: {', '.join(found['formats']) or 'none'}")
     for key, where in [("removed", number), ("added", REFERENCE)]:
         if found[key]:
@@ -342,14 +360,11 @@ def write_table():
         evidence[number] = f"{found['inputs']} inputs, {found['files']} files, {gems}"
         for name in found["formats"]:
             same["format", name].append(number)
-        for cop in found["asked"].keys() - LEFT_OUT:
-            if holds(found, cop, strictly=True):
-                same["cop", cop].append(number)
-            elif holds(found, cop, strictly=False):
-                same["lint", cop].append(number)
+        others = LEFT_OUT.union(found["differing"], found["removed"], found["added"])
+        for cop in found["asked"].keys() - others:
+            same["cop", cop].append(number)
     newest_first = functools.partial(sorted, key=numeric, reverse=True)
     lines = ["# What is the same in other RuboCops as in the reference. Written by script/versions.py.",
-             "# `cop` is the same with its corrections, `lint` without them.",
              f"reference\t{REFERENCE}\t-"]
     lines += [f"version\t{number}\t{evidence[number]}" for number in newest_first(evidence)]
     lines += [f"{kind}\t{name}\t{' '.join(newest_first(where))}" for (kind, name), where in sorted(same.items())]
@@ -364,7 +379,7 @@ def kept(compared):
     if ["reference", REFERENCE, "-"] in rows:
         evidence = {name: text for kind, name, text in rows if kind == "version" and name not in compared}
         for kind, name, where in rows:
-            if kind in ("cop", "lint", "format") and (numbers := [n for n in where.split() if n in evidence]):
+            if kind in ("cop", "format") and (numbers := [n for n in where.split() if n in evidence]):
                 same[kind, name] = numbers
     return evidence, same
 

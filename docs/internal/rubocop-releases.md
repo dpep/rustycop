@@ -11,12 +11,13 @@ You need Ruby 3.4 and the network. All work happens in `target/versions`, which 
 script/versions.py 1.94.0 --files paths.txt
 ```
 
-`paths.txt` lists Ruby files of real projects, one per line; some thousands are plenty. Without it only the specs'
-inputs are asked about.
+`paths.txt` lists Ruby files of real projects, one per line; some thousands are plenty. They are asked about
+as they are, and with some lines changed at random. Without the list only the specs' inputs are asked about.
 
-The report starts with the cops that answer differently, those we have ported first, each marked with `*`. Under each
-is the kind of difference and a spec or file that shows it. After that come cops that the changelog names although no
-answer differs. Read those entries for the marked ones, since a spec may not show such a change. Most are about how
+The report starts with the cops that differ, those we have ported first, each marked with `*`. Under each
+is the kind of difference and a spec or file that shows it. `other code` names what changed in the code that the cop
+runs; if that is all, no input showed a difference, and you have to read the change. After that come cops that the
+changelog names although nothing differs. Read those entries for the marked ones, since a spec may not show such a change. Most are about how
 corrections of two cops get along.
 
 This also puts the release in `src/versions.tsv`, so that projects on it use rustycop for what is the same. Check the
@@ -41,6 +42,10 @@ script/versions.py --try 1.94.0
    differences; don't keep the old behavior beside the new one.
 5. Compare the older versions with the new reference, as the table is empty until then:
    `script/versions.py 1.93.0 1.92.3 ... --files paths.txt`. What the versions were asked before is used again.
+
+## Change the comparison
+
+`script/versions_test.py` checks what counts as the same code. Run it after changing `script/record/code.rb`.
 
 ## Add a cop
 

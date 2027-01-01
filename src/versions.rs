@@ -29,10 +29,10 @@ impl Version {
         ALL.iter().find(|version| version.number == number)
     }
 
-    /// Whether the version gave the reference's answers wherever it was asked.
-    /// `corrections` counts those in, which a plain run doesn't show.
-    pub(crate) fn has_same_cop(&self, cop: &str, corrections: bool) -> bool {
-        self.same.contains(&["cop", cop]) || (!corrections && self.same.contains(&["lint", cop]))
+    /// Whether the cop has the reference's code, and gave its answers wherever
+    /// it was asked.
+    pub(crate) fn has_same_cop(&self, cop: &str) -> bool {
+        self.same.contains(&["cop", cop])
     }
 
     pub(crate) fn has_same_format(&self, name: &str) -> bool {
@@ -44,8 +44,6 @@ impl Version {
 pub(crate) struct Like<'a> {
     pub(crate) version: &'a Version,
     pub(crate) linter: &'a dyn Linter,
-    /// Whether the run shows or applies corrections.
-    pub(crate) corrections: bool,
 }
 
 impl Linter for Like<'_> {
@@ -53,8 +51,7 @@ impl Linter for Like<'_> {
     /// parses is for both to say, see `fallback`.
     fn has(&self, cop: &str) -> bool {
         static CORE: LazyLock<Registry> = LazyLock::new(Registry::core);
-        let is_same = |cop| self.version.has_same_cop(cop, self.corrections);
-        let holds = |cop| is_same(cop) || CORE.index(cop).is_none();
+        let holds = |cop| self.version.has_same_cop(cop) || CORE.index(cop).is_none();
         self.linter.has(cop) && (cop == SYNTAX || holds(cop))
     }
 
@@ -103,7 +100,7 @@ fn read(table: &'static str) -> Vec<Version> {
     }
     rows(table, "version")
         .map(|[number, _]| {
-            let named = ["cop", "lint", "format"].into_iter().flat_map(|kind| {
+            let named = ["cop", "format"].into_iter().flat_map(|kind| {
                 let rows = rows(table, kind);
                 rows.filter(|row| row[1].split(' ').any(|version| version == number))
                     .map(move |row| [kind, row[0]])
@@ -125,7 +122,6 @@ version\t1.92.0\tevidence
 version\t1.91.0\tevidence
 cop\tStyle/A\t1.92.0 1.91.0
 cop\tStyle/B\t1.92.0
-lint\tStyle/C\t1.92.0
 format\temacs\t1.92.0
 ";
 
@@ -135,18 +131,9 @@ format\temacs\t1.92.0
         let [new, old] = &versions[..] else {
             panic!("{versions:?}");
         };
-        let same = |version: &Version, cop| {
-            let claims = [true, false].map(|corrections| version.has_same_cop(cop, corrections));
-            (claims[0], claims[1])
-        };
-        assert_eq!(same(new, "Style/A"), (true, true));
-        assert_eq!(same(old, "Style/A"), (true, true));
-        assert_eq!(same(new, "Style/B"), (true, true));
-        assert_eq!(same(old, "Style/B"), (false, false));
-        assert_eq!(same(new, "Style/C"), (false, true));
-        assert_eq!(same(old, "Style/C"), (false, false));
-        assert_eq!(same(new, "Style/New"), (false, false));
-        assert_eq!(same(new, "emacs"), (false, false));
+        assert!(new.has_same_cop("Style/A") && old.has_same_cop("Style/A"));
+        assert!(new.has_same_cop("Style/B") && !old.has_same_cop("Style/B"));
+        assert!(!new.has_same_cop("Style/New") && !new.has_same_cop("emacs"));
         assert!(new.has_same_format("emacs") && !old.has_same_format("emacs"));
     }
 
@@ -161,7 +148,7 @@ format\temacs\t1.92.0
         let hint = "run script/versions.py for each version, see docs/internal/rubocop-releases.md";
         assert!(!read(TABLE).is_empty(), "{hint}");
         let core = Registry::core();
-        for [cop, versions] in rows(TABLE, "cop").chain(rows(TABLE, "lint")) {
+        for [cop, versions] in rows(TABLE, "cop") {
             assert!(core.index(cop).is_some(), "{cop}: {hint}");
             for version in versions.split(' ') {
                 assert!(Version::find(version).is_some(), "{cop} {version}: {hint}");
