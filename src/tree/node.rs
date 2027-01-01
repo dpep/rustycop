@@ -308,6 +308,35 @@ impl<'a> Node<'a> {
         self.rec().flags & (1 << n) != 0
     }
 
+    /// A bit for each optional child that is there, the first one lowest, and
+    /// other flags above them.
+    #[inline]
+    pub(crate) fn optionals(self) -> u8 {
+        self.rec().flags
+    }
+
+    /// Whether a node that always has a name has this one.
+    #[inline]
+    pub(crate) fn is_named(self, name: &str) -> bool {
+        self.ast.text_is(self.rec().data, name)
+    }
+
+    /// Its name or value, as the one slot that is no node.
+    pub(crate) fn data(self) -> Slot<'a> {
+        let rec = self.rec();
+        match rec.kind.naming() {
+            Naming::Maybe if rec.flags & NAMED == 0 => Slot::Nil,
+            Naming::Always | Naming::Maybe => match self.text() {
+                Literal::Str(name) => Slot::Name(name),
+                bytes => Slot::Value(bytes),
+            },
+            Naming::Never => match self.value() {
+                Some(value) => Slot::Value(value),
+                None => Slot::Value(Literal::Int(rec.data.into())),
+            },
+        }
+    }
+
     /// The same code, wherever it is and however it is laid out: RuboCop's
     /// `==` on nodes.
     pub fn same_code(self, other: Node<'_>) -> bool {

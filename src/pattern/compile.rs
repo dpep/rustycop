@@ -5,6 +5,7 @@
 //! rubocop-ast's compiler (MIT, Copyright (c) Bozhidar Batsov and contributors).
 
 use super::kinds::{KindSet, type_names, types_named};
+use super::layout::{Gate, Layout};
 use super::parse::{Arity, Literal, Syntax, Term, total_arity};
 use super::predicates::{self, Predicate};
 use super::roots::Roots;
@@ -76,6 +77,8 @@ pub(super) struct Sequence {
     pub(super) items: Items,
     /// Each item matches one child, and then, if so, anything may follow.
     pub(super) linear: Option<Linear>,
+    /// By shape, if the head says which types it can be. Empty if it doesn't.
+    pub(super) layouts: Vec<Layout>,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -123,6 +126,8 @@ pub(super) enum Step {
 #[derive(Debug)]
 pub(crate) struct Compiled {
     pub(super) root: Test,
+    /// What any match gets past. `None` if that can't be said.
+    pub(super) gate: Option<Gate>,
     /// The `_name`s, by number.
     pub(super) names: Vec<String>,
     scope: Vec<State>,
@@ -164,12 +169,14 @@ pub(super) fn compile(
         uses_known: false,
         captures: 0,
         in_arguments: false,
+        in_attempt: false,
         needs: Vec::new(),
         warnings: Vec::new(),
     };
     let root = compiler.test(term)?;
     Ok(Compiled {
         roots: Roots::of(&root),
+        gate: root.gate(),
         root,
         captures: compiler.captures,
         needs: compiler.needs,
@@ -199,6 +206,9 @@ struct Compiler<'c> {
     uses_known: bool,
     captures: usize,
     in_arguments: bool,
+    /// Inside something that goes on after a failed attempt. A name which that
+    /// has set shows in what follows, so attempts have to go in Ruby's order.
+    in_attempt: bool,
     needs: Vec<String>,
     warnings: Vec<Warning>,
 }
@@ -283,10 +293,10 @@ impl Compiler<'_> {
             Syntax::Sequence(terms) => self.sequence(terms, at)?,
             Syntax::Intersection(terms) => Test::All(self.tests(terms)?),
             Syntax::Union(branches) => self.union(branches, at)?,
-            Syntax::Negation(child) => Test::Not(self.boxed(child)?),
+            Syntax::Negation(child) => Test::Not(self.attempt(|c| c.boxed(child))?),
             Syntax::Parent(child) => Test::Parent(self.boxed(child)?),
             Syntax::Descend(child) => {
-                let test = self.boxed(child)?;
+                let test = self.attempt(|compiler| compiler.boxed(child))?;
                 let only_nodes = test.needs_node();
                 Test::Descend(test, only_nodes)
             }
@@ -298,6 +308,13 @@ impl Compiler<'_> {
                 unreachable!("the parser only puts these in sequences")
             }
         })
+    }
+
+    fn attempt<T>(&mut self, compile: impl FnOnce(&mut Self) -> Compiles<T>) -> Compiles<T> {
+        let outer = std::mem::replace(&mut self.in_attempt, true);
+        let compiled = compile(self);
+        self.in_attempt = outer;
+        compiled
     }
 
     fn boxed(&mut self, term: &Term) -> Compiles<Box<Test>> {
@@ -523,14 +540,22 @@ impl Compiler<'_> {
             _ => (false, &items.items[..]),
         };
         let one = |item: &Item| matches!(item.step, Step::One(_));
-        let linear = ones.iter().all(one).then(|| Linear {
+        let sets_name = head.sets_name() || items.set_name();
+        let linear = ones.iter().all(one).then_some(Linear {
             open_ended: last,
-            count_first: head.sets_name() || items.set_name(),
+            count_first: sets_name,
         });
+        let layouts = match head {
+            Test::Kinds(kinds) if !(sets_name && self.in_attempt) => {
+                Layout::of(kinds, &items.items, linear.is_some())
+            }
+            _ => Vec::new(),
+        };
         Ok(Sequence {
             head: Some(head),
             items,
             linear,
+            layouts,
         })
     }
 
@@ -540,6 +565,7 @@ impl Compiler<'_> {
             head: None,
             items: self.items(terms, Arity::exactly(0))?,
             linear: None,
+            layouts: Vec::new(),
         })
     }
 
@@ -561,7 +587,7 @@ impl Compiler<'_> {
             Syntax::Rest => Step::Rest(None),
             Syntax::Repeat(child, arity) => {
                 let first = self.captures;
-                let test = self.test(child)?;
+                let test = self.attempt(|compiler| compiler.test(child))?;
                 Step::Repeat {
                     test,
                     arity: *arity,
@@ -592,7 +618,7 @@ impl Compiler<'_> {
         capture: Option<usize>,
     ) -> Compiles<Step> {
         let before = self.scope.clone();
-        let tests = self.tests(terms)?;
+        let tests = self.attempt(|compiler| compiler.tests(terms))?;
         let is_new = |&i: &usize| before.get(i) != Some(&self.scope[i]);
         let names = (0..self.scope.len()).filter(is_new).collect();
         let rest = match rest.map(|term| (&term.syntax, &term.at)) {

@@ -427,17 +427,17 @@ impl Rule {
                 return Some(Err("source"));
             }
         }
+        if self.conditions.is_empty() {
+            return Some(Ok(found));
+        }
+        let supplied = found.supplies();
         for (i, condition) in self.conditions.iter().enumerate() {
+            let accepts = |node| condition.accepts(node, &found, &supplied);
             let holds = match condition.key {
-                "within" | "not_within" => node
-                    .ancestors()
-                    .any(|outer| condition.accepts(outer, &found)),
+                "within" | "not_within" => node.ancestors().any(accepts),
                 _ => {
                     let root = node.ancestors().last().unwrap_or(node);
-                    let search = || {
-                        root.each_node()
-                            .any(|other| condition.accepts(other, &found))
-                    };
+                    let search = || root.each_node().any(accepts);
                     let depends =
                         |pattern: &Compiled| pattern.uses_known || !pattern.needs.is_empty();
                     if condition.patterns.iter().any(depends) {
@@ -456,6 +456,17 @@ impl Rule {
 }
 
 impl<'a> Match<'a> {
+    /// The captures, as the conditions' `%1` and so on.
+    fn supplies(&self) -> Vec<(&'static str, Arg<'_, 'a>)> {
+        const NUMBERS: [&str; 9] = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
+        let captures = self.captures.iter().map(|capture| match capture {
+            Capture::One(slot) => Arg::Slot(*slot),
+            // Ruby compares an array with a child, which is never equal.
+            Capture::Many(_) => Arg::Names(&[]),
+        });
+        NUMBERS.into_iter().zip(captures).collect()
+    }
+
     fn matches(&mut self, target: &Target, regexes: &[Regex]) -> bool {
         let Some((text, at)) = target.read(self) else {
             return false;
@@ -478,17 +489,15 @@ impl<'a> Match<'a> {
 }
 
 impl Condition {
-    fn accepts<'a>(&self, node: Node<'a>, found: &Match<'a>) -> bool {
-        const NUMBERS: [&str; 9] = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
-        let captures = found.captures.iter().map(|capture| match capture {
-            Capture::One(slot) => Arg::Slot(*slot),
-            // Ruby compares an array with a child, which is never equal.
-            Capture::Many(_) => Arg::Names(&[]),
-        });
-        let supplied: Vec<_> = NUMBERS.into_iter().zip(captures).collect();
+    fn accepts<'a>(
+        &self,
+        node: Node<'a>,
+        found: &Match<'a>,
+        supplied: &[(&str, Arg<'_, 'a>)],
+    ) -> bool {
         self.patterns.iter().any(|pattern| {
-            let mut names = found.names;
-            pattern.is_match(Slot::Node(node), &supplied, &mut names)
+            let slot = Slot::Node(node);
+            pattern.admits(slot) && pattern.is_match_past_gate(slot, supplied, &mut { found.names })
         })
     }
 }

@@ -6,6 +6,7 @@
 mod captures;
 mod compile;
 mod kinds;
+mod layout;
 mod parse;
 mod predicates;
 mod roots;
@@ -356,11 +357,17 @@ impl<'a> Supplying<'_, 'a> {
     pub(crate) fn matches_slot(self, slot: Slot<'a>) -> bool {
         let compiled = self.pattern.compiled();
         compiled.check_supplied(self.supplied);
+        compiled.admits(slot) && self.matches_past_gate(compiled, slot)
+    }
+
+    /// Apart from `matches_slot`, so that a refusal doesn't pay for its variables.
+    #[inline(never)]
+    fn matches_past_gate(self, compiled: &Compiled, slot: Slot<'a>) -> bool {
         if compiled.names.is_empty() {
-            return compiled.is_match(slot, self.supplied, &mut []);
+            return compiled.is_match_past_gate(slot, self.supplied, &mut []);
         }
         let mut names = NO_NAMES;
-        compiled.is_match(slot, self.supplied, &mut names)
+        compiled.is_match_past_gate(slot, self.supplied, &mut names)
     }
 
     /// The captures of a pattern that isn't known until it is read.
@@ -368,10 +375,11 @@ impl<'a> Supplying<'_, 'a> {
     /// # Panics
     /// When something is not supplied.
     pub fn capture_list(self, slot: Slot<'a>) -> Option<Vec<Capture<'a>>> {
-        if !self.matches_slot(slot) {
+        let compiled = self.pattern.compiled();
+        compiled.check_supplied(self.supplied);
+        if !compiled.admits(slot) {
             return None;
         }
-        let compiled = self.pattern.compiled();
         compiled.capture(slot, self.supplied, &mut { NO_NAMES })
     }
 }

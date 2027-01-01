@@ -12,12 +12,18 @@
 //! measures each built-in cop alone instead, with that config. Its trees are all
 //! in memory first.
 //!
+//!     cargo run --release --example bench -- --patterns < PATHS
+//!
+//! compares common patterns with the same checks written in Rust, per callback.
+//! Few nodes match, so this is the cost of finding that out.
+//!
 //! Compare instructions: they repeat to about 0.1%, and time does not.
 
 use rustycop::dev::{Ast, RubyVersion, Scan, Source, built_in_scans, parse_only};
-use rustycop::plugin::{Cop, CopConfig, Cx, Interests, Kind, Map, Node, RuleFile};
+use rustycop::plugin::{Cop, CopConfig, Cx, Interests, Kind, Map, Node, Pattern, RuleFile};
 use std::hint::black_box;
 use std::io::BufRead;
+use std::sync::atomic::{AtomicU64, Ordering};
 
 const RUBY: RubyVersion = RubyVersion(3, 4);
 
@@ -100,8 +106,11 @@ fn main() {
         ["--cops", path] => read_cops(path),
         ["--rules", path] => read_rules(path),
         ["--built-in"] => return built_in(""),
+        ["--patterns"] => return patterns(),
         ["--built-in", path] => return built_in(&std::fs::read_to_string(path).unwrap()),
-        _ => panic!("usage: bench [--cops FILE | --rules FILE | --built-in [YAML]] < PATHS"),
+        _ => panic!(
+            "usage: bench [--cops FILE | --rules FILE | --built-in [YAML] | --patterns] < PATHS"
+        ),
     };
     let paths = std::io::stdin().lock().lines().map(Result::unwrap);
     let files: Vec<(String, Vec<u8>)> = paths
@@ -179,7 +188,6 @@ fn built_in(yaml: &str) {
     let files: Vec<(String, Vec<u8>)> = paths
         .map(|path| (path.clone(), std::fs::read(path).unwrap()))
         .collect();
-    let mut trees = Vec::new();
     let mut ast = Ast::default();
     let base = measure(|| {
         for (path, bytes) in &files {
@@ -188,13 +196,7 @@ fn built_in(yaml: &str) {
             }
         }
     });
-    for (path, bytes) in &files {
-        let mut tree = Ast::default();
-        let source = Source::new(path, bytes.clone()).ok();
-        if source.is_some_and(|source| tree.parse(source, RUBY, true).is_ok()) {
-            trees.push(tree);
-        }
-    }
+    let trees = trees(&files);
 
     let mut offenses = 0;
     let mut run = |scan: &mut Scan| {
@@ -215,6 +217,154 @@ fn built_in(yaml: &str) {
         let cost = 100.0 * (cost - empty) / base;
         let calls: u64 = scan.calls().map(|(_, calls)| calls).sum();
         println!("{name:<40} {cost:>6.2} {:>10} {offenses:>10}", calls / RUNS);
+    }
+}
+
+fn trees(files: &[(String, Vec<u8>)]) -> Vec<Ast> {
+    let tree = |(path, bytes): &(String, Vec<u8>)| {
+        let mut tree = Ast::default();
+        let source = Source::new(path, bytes.clone()).ok()?;
+        tree.parse(source, RUBY, true).ok().map(|()| tree)
+    };
+    files.iter().filter_map(tree).collect()
+}
+
+/// Counts the nodes that pass a check.
+struct Checks(Interests, Check, AtomicU64);
+
+enum Check {
+    Nothing,
+    Pattern(&'static Pattern),
+    Rust(fn(Node<'_>) -> bool),
+}
+
+impl Cop for Checks {
+    fn interests(&self) -> Interests {
+        self.0.clone()
+    }
+
+    fn on_node<'a>(&self, node: Node<'a>, _: &mut Cx<'a>) {
+        let passes = match self.1 {
+            Check::Nothing => false,
+            Check::Pattern(pattern) => pattern.matches(node),
+            Check::Rust(check) => check(node),
+        };
+        if passes {
+            self.2.fetch_add(1, Ordering::Relaxed);
+        }
+    }
+}
+
+fn is_const(node: Option<Node<'_>>, name: &str) -> bool {
+    node.is_some_and(|node| {
+        node.kind() == Kind::Const && node.name() == Some(name) && node.namespace().is_none()
+    })
+}
+
+fn is_sym(node: Option<Node<'_>>, name: &str) -> bool {
+    node.is_some_and(|node| node.kind() == Kind::Sym && node.name() == Some(name))
+}
+
+/// A pattern, and the same in Rust.
+type Pair = (Pattern, fn(Node<'_>) -> bool);
+
+static COMMON: [Pair; 7] = [
+    (Pattern::new("(send (const nil? :Time) :new)"), |node| {
+        is_const(node.receiver(), "Time") && node.arguments().next().is_none()
+    }),
+    (Pattern::new("(send nil? :new ...)"), |node| {
+        node.receiver().is_none()
+    }),
+    (
+        Pattern::new("(const (const {nil? cbase} :Net) :HTTP)"),
+        |node| {
+            let is_top = |scope: Option<Node>| scope.is_none_or(|s| s.kind() == Kind::Cbase);
+            node.name() == Some("HTTP")
+                && node.namespace().is_some_and(|outer| {
+                    outer.kind() == Kind::Const
+                        && outer.name() == Some("Net")
+                        && is_top(outer.namespace())
+                })
+        },
+    ),
+    (Pattern::new("(pair (sym :type) (sym :system))"), |node| {
+        is_sym(node.child(0), "type") && is_sym(node.child(1), "system")
+    }),
+    (Pattern::new("(send _ :[] (sym :verify) false)"), |node| {
+        let mut arguments = node.arguments();
+        is_sym(arguments.next(), "verify")
+            && arguments.next().is_some_and(|n| n.kind() == Kind::False)
+            && arguments.next().is_none()
+    }),
+    (
+        Pattern::new("(block (send _ :each) (args (arg _)) (send ...))"),
+        |node| {
+            let Some(call) = node.child(0) else {
+                return false;
+            };
+            let is_each = call.kind() == Kind::Send
+                && call.name() == Some("each")
+                && call.arguments().next().is_none();
+            is_each
+                && node.child(1).is_some_and(|args| {
+                    let mut args = args.children();
+                    args.next().is_some_and(|arg| arg.kind() == Kind::Arg) && args.next().is_none()
+                })
+                && node.child(2).is_some_and(|body| body.kind() == Kind::Send)
+        },
+    ),
+    (Pattern::new("(if !nil? nil? !nil?)"), |node| {
+        node.place(1).is_none() && node.place(2).is_some()
+    }),
+];
+
+fn patterns() {
+    let paths = std::io::stdin().lock().lines().map(Result::unwrap);
+    let files: Vec<(String, Vec<u8>)> = paths
+        .map(|path| (path.clone(), std::fs::read(path).unwrap()))
+        .collect();
+    let trees = trees(&files);
+    println!("{UNIT} per callback, on top of one that does nothing");
+    println!(
+        "{:<50} {:>9} {:>8} {:>8} {:>8}",
+        "", "callbacks", "matches", "pattern", "Rust"
+    );
+    for (pattern, rust) in &COMMON {
+        let run = |check| {
+            let found = Checks(Interests::patterns(&[pattern]), check, AtomicU64::new(0));
+            let found = std::sync::Arc::new(found);
+            let mut scan = Scan::new([("Check".to_owned(), Shared(found.clone()))]);
+            let cost = measure(|| {
+                trees.iter().for_each(|tree| {
+                    black_box(scan.run(tree));
+                })
+            });
+            let calls: u64 = scan.calls().map(|(_, calls)| calls).sum();
+            (cost, calls / RUNS, found.2.load(Ordering::Relaxed) / RUNS)
+        };
+        let (nothing, calls, _) = run(Check::Nothing);
+        let (by_pattern, _, matches) = run(Check::Pattern(pattern));
+        let (by_rust, _, same) = run(Check::Rust(*rust));
+        assert_eq!(matches, same, "{pattern:?}");
+        let each = |cost: f64| (cost - nothing) / calls as f64;
+        println!(
+            "{:<50} {calls:>9} {matches:>8} {:>8.0} {:>8.0}",
+            pattern.text(),
+            each(by_pattern),
+            each(by_rust)
+        );
+    }
+}
+
+struct Shared(std::sync::Arc<Checks>);
+
+impl Cop for Shared {
+    fn interests(&self) -> Interests {
+        self.0.interests()
+    }
+
+    fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
+        self.0.on_node(node, cx);
     }
 }
 

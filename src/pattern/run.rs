@@ -6,6 +6,7 @@
 
 use super::compile::{Argument, Callee, Compiled, Item, Items, MAX_ARGUMENTS, MAX_NAMES};
 use super::compile::{Linear, Sequence, Step, Test};
+use super::layout::{Layout, Place as Where, Then};
 use super::value::case_eq;
 use super::{Arg, Capture, Nested};
 use crate::tree::{Node, Slot, Slots};
@@ -27,8 +28,27 @@ pub(super) struct Run<'r, 'a> {
 }
 
 impl Compiled {
+    /// Whether `subject` may match. Settles most that don't, at little cost.
+    #[inline]
+    pub(super) fn admits(&self, subject: Slot<'_>) -> bool {
+        match (&self.gate, subject) {
+            (Some(gate), Slot::Node(node)) => gate.admits(node),
+            (gate, _) => gate.is_none(),
+        }
+    }
+
     /// Whether `subject` matches. Allocates nothing.
     pub(super) fn is_match<'a>(
+        &self,
+        subject: Slot<'a>,
+        supplied: Supplied<'_, 'a>,
+        names: &mut [Slot<'a>],
+    ) -> bool {
+        self.admits(subject) && self.is_match_past_gate(subject, supplied, names)
+    }
+
+    /// Whether a subject that `admits` has let through matches.
+    pub(super) fn is_match_past_gate<'a>(
         &self,
         subject: Slot<'a>,
         supplied: Supplied<'_, 'a>,
@@ -40,7 +60,14 @@ impl Compiled {
             captures: None,
             subject,
         };
-        run.test(&self.root, subject)
+        match (&self.root, subject) {
+            (Test::Sequence(sequence), Slot::Node(node)) => match &sequence.layouts[..] {
+                // Its gate is the pattern's.
+                [layout] => run.by_layout(layout, sequence, node),
+                _ => run.sequence(sequence, node),
+            },
+            _ => run.test(&self.root, subject),
+        }
     }
 
     /// The captures of a match, or `None` if there is none.
@@ -253,6 +280,59 @@ impl<'r, 'a> Run<'r, 'a> {
     }
 
     fn sequence(&mut self, sequence: &Sequence, node: Node<'a>) -> bool {
+        if sequence.layouts.is_empty() {
+            return self.walk(sequence, node);
+        }
+        match Layout::admitting(&sequence.layouts, node) {
+            Some(layout) => self.by_layout(layout, sequence, node),
+            None => false,
+        }
+    }
+
+    fn by_layout(&mut self, layout: &Layout, sequence: &Sequence, node: Node<'a>) -> bool {
+        let test = |item: usize| match &sequence.items.items[item].step {
+            Step::One(test) => test,
+            _ => unreachable!("a place has one test"),
+        };
+        let Then::Places { places, open } = &layout.then else {
+            return self.walk(sequence, node);
+        };
+        if let Some(item) = layout.name
+            && self.captures.is_some()
+        {
+            self.test(test(item), node.data());
+        }
+        let mut children = node.children();
+        for &(place, item) in places {
+            let child = match place {
+                Where::Child => children.next(),
+                Where::Optional(bit) if node.optionals() & bit == 0 => None,
+                Where::Optional(_) => children.next(),
+                Where::Data => {
+                    if !self.test(test(item), node.data()) {
+                        return false;
+                    }
+                    continue;
+                }
+            };
+            let matches = match (child, test(item)) {
+                (None, _) if matches!(place, Where::Child) => false,
+                (_, Test::Wildcard) => true,
+                (Some(child), Test::Kinds(kinds)) => kinds.contains(child.kind()),
+                (Some(child), Test::Sequence(sequence)) => self.sequence(sequence, child),
+                (child, test) => self.test(test, child.map_or(Slot::Nil, Slot::Node)),
+            };
+            if !matches {
+                return false;
+            }
+        }
+        *open || children.is_empty()
+    }
+
+    /// Goes through the children by position. Kept out of the way of matching by
+    /// layout, which needs none of its variables.
+    #[inline(never)]
+    fn walk(&mut self, sequence: &Sequence, node: Node<'a>) -> bool {
         match (&sequence.linear, &sequence.head) {
             (Some(linear), Some(head)) => self.linear(*linear, head, &sequence.items, node),
             (_, head) => {

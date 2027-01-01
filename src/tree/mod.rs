@@ -179,6 +179,21 @@ impl Tree {
     }
 }
 
+/// `a == b` for two names of one length. A call to `memcmp` costs several times
+/// as much for names as short as most are.
+#[inline]
+fn is_same(a: &[u8], b: &[u8]) -> bool {
+    fn ends<const N: usize>(a: &[u8], b: &[u8]) -> bool {
+        a.first_chunk::<N>() == b.first_chunk::<N>() && a.last_chunk::<N>() == b.last_chunk::<N>()
+    }
+    match a.len() {
+        0..4 => a.iter().eq(b),
+        4..8 => ends::<4>(a, b),
+        8..=16 => ends::<8>(a, b),
+        _ => a == b,
+    }
+}
+
 /// One file, parsed. Reuse it from file to file: its buffers keep their size.
 #[derive(Default)]
 pub struct Ast {
@@ -338,6 +353,22 @@ impl Ast {
         &self.tree.nodes[id.0 as usize]
     }
 
+    /// Whether a text is this one. Cheap when their lengths differ.
+    #[inline]
+    fn text_is(&self, index: u32, text: &str) -> bool {
+        let (held, span) = match self.tree.texts[index as usize] {
+            Text::Source(span) => (self.source.text().as_bytes(), span),
+            Text::Made(span) => (self.tree.strings.as_bytes(), span),
+            Text::Bytes(_) => return false,
+        };
+        let length = (span.end - span.start) as usize;
+        length == text.len()
+            && is_same(
+                &held[span.start as usize..span.end as usize],
+                text.as_bytes(),
+            )
+    }
+
     /// The text, or its bytes when they are not UTF-8.
     fn text(&self, index: u32) -> Result<&str, &[u8]> {
         let range = |span: Span| span.start as usize..span.end as usize;
@@ -358,6 +389,20 @@ mod tests {
         let mut ast = Ast::default();
         ast.parse(source, RubyVersion(4, 0), true)?;
         Ok(ast)
+    }
+
+    #[test]
+    fn names_are_compared_to_the_last_byte() {
+        let text = b"abcdefghijklmnopqrst";
+        for length in 0..text.len() {
+            let name = &text[..length];
+            assert!(is_same(name, name));
+            for i in 0..length {
+                let mut other = name.to_vec();
+                other[i] = b'_';
+                assert!(!is_same(name, &other), "{length} {i}");
+            }
+        }
     }
 
     /// Test threads have the smallest stack we run on.
