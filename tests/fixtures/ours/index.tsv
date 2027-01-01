@@ -44,7 +44,7 @@ Layout/SpaceAroundBlockParameters	4	c43274c19d043777
 Layout/SpaceAroundMethodCallOperator	2	dd405a849a7dda7a
 Layout/SpaceBeforeBlockBraces	7	5c62c284bde0e0f0
 Layout/SpaceBeforeComma	3	44340d21665e394d
-Layout/SpaceBeforeComment	4	32b60314cdca2e2e
+Layout/SpaceBeforeComment	5	d723581eda196a40
 Layout/SpaceBeforeFirstArg	1	7366af5b0f3c5d16
 Layout/SpaceBeforeSemicolon	6	0c4cc7e0b0cb4690
 Layout/SpaceInsideArrayLiteralBrackets	7	ff4a350317e0dd88
@@ -153,7 +153,7 @@ Style/RedundantSelfAssignment	3	7ad76f4cc5d1035c
 Style/RedundantStringEscape	2	7aa4a89209d005ba
 Style/RescueModifier	3	6783e076933b1214
 Style/SafeNavigation	9	229c46fc2aa0e7bc
-Style/Semicolon	8	785f5c040dafe574
+Style/Semicolon	9	6517a3c8c2de6a89
 Style/SignalException	5	6b6abb1b650f8215
 Style/SoleNestedConditional	5	3ff6478581a58c25
 Style/SpecialGlobalVars	4	8d6391908325175a

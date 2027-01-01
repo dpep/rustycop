@@ -9,13 +9,7 @@ pub fn token_at(cx: &Cx<'_>, tokens: &[Token], index: usize) -> (Span, usize) {
     let token = tokens[index];
     let kind = |n: usize| tokens.get(index + n).map(|token| token.kind);
     let parts = match token.kind {
-        TokenKind::SymbolBegin => match kind(1) {
-            None
-            | Some(
-                TokenKind::StringContent | TokenKind::InterpolationBegin | TokenKind::StringEnd,
-            ) => 1,
-            _ => 2,
-        },
+        TokenKind::SymbolBegin if cx.text(token) == ":" && kind(1).is_some() => 2,
         TokenKind::StringBegin => match (cx.text(token), kind(1), kind(2)) {
             ("'" | "\"", Some(TokenKind::StringEnd), _) => 2,
             (quote, Some(TokenKind::StringContent), Some(TokenKind::StringEnd))
@@ -88,6 +82,7 @@ pub fn line_tokens<'a>(cx: &Cx<'a>, line: u32) -> Vec<LineToken<'a>> {
         && let Some(before) = first.checked_sub(1).map(|before| tokens[before])
         && before.kind == TokenKind::StringContent
         && before.span.end > at.start
+        && !is_joined(cx, tokens, first - 1, line)
     {
         let rest = Span::new(at.start, before.span.end.min(at.end + 1));
         push(rest, before.kind, false, cx, &mut found);
@@ -138,6 +133,15 @@ pub fn line_tokens<'a>(cx: &Cx<'a>, line: u32) -> Vec<LineToken<'a>> {
         push(span, kind, is_sign || next > previous + 1, cx, &mut found);
     }
     found
+}
+
+/// After a backslash, a line of such text is no token of its own.
+fn is_joined(cx: &Cx<'_>, tokens: &[Token], content: usize, line: u32) -> bool {
+    let above = cx.line_text(line - 1);
+    let backslashes = above.len() - above.trim_end_matches('\\').len();
+    let opening = content.checked_sub(1).map_or("", |at| cx.text(tokens[at]));
+    let is_raw = opening == "'" || opening.starts_with("%q") || opening.ends_with('\'');
+    backslashes % 2 == 1 && !is_raw
 }
 
 /// It ends a percent array whose last word has no space after it.

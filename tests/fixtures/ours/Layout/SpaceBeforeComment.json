@@ -48,6 +48,12 @@
 ":\"a\\",
 "\"#b",
 ""],
-"offenses": []}
+"offenses": []},
+{"spec": "ours/Layout/SpaceBeforeComment.rb:25", "ruby": "3.4",
+"source": [
+"[:\"a\\",
+"\"]# b",
+""],
+"offenses": [{"at":[2,3,2,5,3],"severity":"convention","message":"Put a space before an end-of-line comment.","correctable":true,"safe":true,"edits":[[8,8," "]]}]}
 ]
 }

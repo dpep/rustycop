@@ -177,6 +177,12 @@
 "offenses": [{"at":[2,3,2,3,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[5,6,""]]}]},
 {"spec": "ours/Style/Semicolon.rb:88", "ruby": "3.4",
 "source": [";"],
+"offenses": []},
+{"spec": "ours/Style/Semicolon.rb:89", "ruby": "3.4",
+"source": [
+"\"\\",
+" b#{;a}\"",
+""],
 "offenses": []}
 ]
 }
