@@ -400,6 +400,11 @@ impl CopConfig {
         self.config.all_cops(key)
     }
 
+    /// What paths in config are relative to.
+    pub(crate) fn project(&self) -> (&str, &Env) {
+        (&self.config.base_dir, &self.config.env)
+    }
+
     pub fn target_ruby(&self) -> (u8, u8) {
         self.config.target_ruby()
     }

@@ -1,0 +1,356 @@
+# The cops of rubocop-discourse 4.6.0 that one pattern can express, as rules.
+# Patterns, messages and paths are that gem's: MIT, Copyright (c) 2019 Civilized
+# Discourse Construction Kit, Inc. See LICENSES.txt.
+
+Discourse/FabricatorShorthand:
+  - message: "Use the fabricator shorthand: `{1}`"
+    pattern: |
+      (block
+        $(send nil? :fab! (sym _name))
+        (args)
+        (send nil? :Fabricate (sym _name)))
+    fix: "{1}"
+    examples:
+      bad:
+        - code: "fab!(:user) { Fabricate(:user) }"
+          fixed: "fab!(:user)"
+  - message: "Use the fabricator shorthand: `fab!(:{_variable}, :{_fabricator})`"
+    pattern: |
+      (block
+        (send nil? :fab! (sym _variable))
+        (args)
+        (send nil? :Fabricate (sym _fabricator)))
+    fix: "fab!(:{_variable}, :{_fabricator})"
+    examples:
+      bad:
+        - code: "fab!(:admin) { Fabricate(:user) }"
+          fixed: "fab!(:admin, :user)"
+      good:
+        - "fab!(:admin) { Fabricate(:user, admin: true) }"
+
+Discourse/NoAddReferenceOrAliasesActiveRecordMigration:
+  message: |
+    AR methods add_reference, add_belongs_to, t.references, and t.belongs_to are
+    high-risk for large tables and have too many background magic operations.
+    Instead, write a disable_ddl_transactions! migration and write custom SQL to
+    add the new column and CREATE INDEX CONCURRENTLY. Use the IF NOT EXISTS clause
+    to make the migration re-runnable if it fails partway through.
+  path: ["**/db/migrate/*", "**/db/post_migrate/*"]
+  pattern:
+    - "(send nil? {:add_reference :add_belongs_to} ...)"
+    - "(send (lvar _) {:references :belongs_to} ...)"
+  examples:
+    bad:
+      - code: "add_reference :topics, :user"
+        path: db/migrate/1_a.rb
+      - "create_table(:a) { |t| t.references :user }"
+    good:
+      - code: "add_reference :topics, :user"
+        path: lib/a.rb
+
+Discourse/NoChdir:
+  message: "Chdir is not thread safe."
+  not_path: "**/spec/**/*"
+  pattern:
+    - "(send (const nil? :Dir) :chdir ...)"
+    - "(send (const nil? :FileUtils) :cd ...)"
+  examples:
+    bad:
+      - "Dir.chdir(path) { build }"
+      - "FileUtils.cd(path)"
+    good:
+      - code: "Dir.chdir(path)"
+        path: spec/lib/a_spec.rb
+
+Discourse/NoDirectMultisiteManipulation:
+  message: "Use `type: :multisite` example setting instead of modifying `Rails.configuration.multisite`."
+  path: "**/spec/**/*"
+  pattern: "(send (send (const nil? :Rails) :configuration) :multisite= _)"
+  examples:
+    bad: "Rails.configuration.multisite = true"
+
+Discourse/NoDynamicGsubReplacement:
+  message: "Use block form (`{1}(pattern) { replacement }`) instead of a dynamic replacement argument. String replacements interpret `\\&`, `\\'`, `` \\` ``, `\\+`, and `\\1` as regex backreferences, allowing untrusted input to duplicate surrounding content or amplify output."
+  define:
+    # Literals in literals, two deep.
+    static_dstr: "(dstr {str (dstr {str (dstr str*)}*)}*)"
+  pattern: |
+    (call !nil? ${:gsub :gsub! :sub :sub!} _
+      $!{str hash const block_pass int float rational complex sym true false nil #static_dstr})
+  at: 2
+  examples:
+    bad:
+      - code: 'html.gsub("TITLE", title)'
+        at: title
+      - 'html&.sub(/a/, "#{b}")'
+    good:
+      - 'html.gsub("TITLE", "title")'
+      - 'html.gsub("TITLE") { title }'
+      - "html.gsub(/a/, 'b' \\\n  'c')"
+
+Discourse/NoJsonParseResponse:
+  message: "Use `response.parsed_body` instead of `JSON.parse(response.body)` in specs."
+  path: "**/spec/**/*"
+  pattern: "(send (const {cbase nil?} :JSON) :parse (send (send nil? :response) :body))"
+  examples:
+    bad: "JSON.parse(response.body)"
+    good: "JSON.parse(body)"
+
+Discourse/NoMockingJobs:
+  message: "Use the test helpers provided by Sidekiq instead of mocking `Jobs.expects(:enqueue)`."
+  path: "**/spec/**/*"
+  pattern: "(send (const nil? :Jobs) :expects (:sym {:enqueue :enqueue_in}))"
+  examples:
+    bad: "Jobs.expects(:enqueue)"
+    good: "Jobs.expects(:run_later!)"
+
+Discourse/NoNetHttpSettingsInStartBlock:
+  message: "`{setting}` set inside the `start` block only applies to reconnections. Pass it as an option to `start` instead."
+  pattern: |
+    (send (lvar _http) ${
+        :ca_file= :ca_path= :cert= :cert_store= :ciphers= :extra_chain_cert= :ipaddr= :key=
+        :local_host= :local_port= :max_version= :min_version= :open_timeout= :ssl_timeout=
+        :ssl_version= :use_ssl= :verify_callback= :verify_depth= :verify_hostname= :verify_mode=
+      } ...)
+  within: |
+    (block
+      (send {(const _ :HTTP) (send (const _ :HTTP) :new ...)} :start ...)
+      (args (arg _http) ...)
+      _)
+  source:
+    1: "/(?<setting>.+)=/"
+  examples:
+    bad:
+      - code: "Net::HTTP.start(host) { |http| http.use_ssl = true }"
+        at: "http.use_ssl = true"
+        message: "`use_ssl` set inside the `start` block only applies to reconnections. Pass it as an option to `start` instead."
+    good:
+      - "Net::HTTP.start(host) { |http| other = 1; other.use_ssl = true }"
+      - "Net::HTTP.start(host) { |http| http.read_timeout = 1 }"
+
+Discourse/NoNokogiriHtmlFragment:
+  message: "Nokogiri::HTML.fragment is deprecated and should not be used."
+  pattern: "(send (const (const nil? :Nokogiri) :HTML) :fragment ...)"
+  examples:
+    bad: "Nokogiri::HTML.fragment(html)"
+    good: "Nokogiri::HTML5.fragment(html)"
+
+Discourse/NoResetColumnInformationInMigrations:
+  message: "ActiveRecord::ModelSchema.reset_column_information is not thread-safe and we run migrations concurrently on multisite clusters. Using this method also means ActiveRecord methods are being used in migration which is discouraged at Discourse. Instead, you should write SQL in your migrations instead."
+  path: ["**/db/migrate/*", "**/db/post_migrate/*"]
+  pattern: "(send _ :reset_column_information ...)"
+  examples:
+    bad: "Post.reset_column_information"
+
+Discourse/NoSystemSpecMetadata:
+  message: "Remove redundant `type: :system` and `system: true` metadata from `RSpec.describe`."
+  path: "**/spec/**/*"
+  define:
+    system: "{(pair (sym :type) (sym :system)) (pair (sym :system) true)}"
+  pattern: "(send {nil? (const nil? :RSpec)} :describe ... (hash !#system* $#system ...))"
+  at: 1
+  examples:
+    bad:
+      - code: 'describe "Login", js: true, type: :system do; end'
+        at: "type: :system"
+    good:
+      - 'describe "Login", type: :request do; end'
+
+Discourse/NoTimeNewWithoutArgs:
+  message: "Use `Time.zone.now` instead of `Time.new` without arguments."
+  pattern: "(send (const nil? :Time) :new)"
+  examples:
+    bad: "Time.new"
+    good: "Time.new(2020)"
+
+Discourse/NoTlsVerificationBypass:
+  message: "Do not disable TLS certificate or hostname verification."
+  not_path: "**/spec/**/*"
+  pattern:
+    - |
+      [(const (const (const {nil? cbase} :OpenSSL) :SSL) :VERIFY_NONE)
+       !^(send _ {:== :!= :equal? :eql?} _)]
+    - "(pair (sym {:verify :verify_peer :ssl_verify_peer :verify_hostname}) false)"
+    - "(send _ :verify_hostname= false)"
+    - "(send _ :[]= (sym {:verify :verify_peer :ssl_verify_peer :verify_hostname}) false)"
+  examples:
+    bad:
+      - "http.verify_mode = OpenSSL::SSL::VERIFY_NONE"
+      - "options[:verify_peer] = false"
+      - "get(url, verify: false)"
+    good:
+      - "mode == OpenSSL::SSL::VERIFY_NONE"
+
+Discourse/NoUnsandboxedPdfReader:
+  message: "Run `PDF::Reader` in a sandboxed subprocess via `Discourse::SafeExec.capture`."
+  pattern: "(send (const (const {nil? cbase} :PDF) :Reader) {:new :open} ...)"
+  examples:
+    bad: "PDF::Reader.new(path)"
+
+Discourse/NoURIEscapeEncode:
+  message: "URI.escape, URI.encode, URI.unescape, URI.decode are deprecated and should not be used."
+  pattern: "(send (const nil? :URI) {:escape :encode :unescape :decode} ...)"
+  examples:
+    bad: "URI.encode(url)"
+
+Discourse/OnlyTopLevelMultisiteSpecs:
+  message: "Use `type: :multisite` only on a top-level `describe`"
+  path: "**/spec/**/*"
+  pattern: |
+    [(block
+       (send
+         {nil? (const nil? :RSpec)}
+         {:describe :context :it}
+         _
+         (hash (pair (sym :type) (sym :multisite)) ...))
+       ...)
+     ^_                 # not the root,
+     !^[begin root?]]   # nor one of the root's statements
+  examples:
+    bad: 'describe("a") { describe("b", type: :multisite) { c } }'
+    good:
+      - 'describe("a", type: :multisite) { c }'
+      - 'require "a"; describe("b", type: :multisite) { c }'
+
+Discourse/TimeEqMatcher:
+  message: "Use eq_time when testing timestamps"
+  path: "**/spec/**/*"
+  pattern: |
+    (send
+      (send nil? :expect (send ... /_at$/))
+      {:to :not_to :to_not}
+      (send nil? :eq !nil))
+  examples:
+    bad: "expect(post.created_at).to eq(now)"
+    good: "expect(post.created_at).to eq(nil)"
+
+Discourse/UseSafeHttpClient:
+  message: "Use `FinalDestination::HTTP` for outbound HTTP requests."
+  not_path: ["**/spec/**/*", "script/**/*", "bin/**/*"]
+  pattern:
+    - "(const (const {nil? cbase} :Net) :HTTP)"
+    - |
+      [(const {nil? cbase} {:Faraday :Excon})
+       !^(const _ {:Adapter :Logging :Error :TimeoutError :ConnectionFailed :SSLError})]
+    - '(send nil? :require (str {"open-uri" "excon" "faraday"}))'
+    - |
+      {
+        (send (const {nil? cbase} :URI) :open ...)
+        (send (send (const {nil? cbase} :URI) {:parse :join} ...) :open ...)
+        (send (send nil? :URI ...) :open ...)
+      }
+  examples:
+    bad:
+      - code: "Net::HTTP.get(uri)"
+        at: "Net::HTTP"
+      - "Faraday.new(url)"
+      - "URI(url).open"
+    good:
+      - "rescue_from Faraday::Error"
+
+Discourse/UseSafeZipReader:
+  message: "Use `Compression::SafeZipReader.open` for reading ZIP archives."
+  pattern:
+    - "(send (const (const {nil? cbase} :Zip) :InputStream) {:open :new} ...)"
+    - |
+      [(send (const (const {nil? cbase} :Zip) :File) {:open :foreach :new :open_buffer} ...)
+       !(send _ _ <(hash <(pair (sym :create) true) ...>) ...>)]
+  examples:
+    bad: "Zip::File.open(path)"
+    good: "Zip::File.open(path, create: true)"
+
+Discourse/Plugins/NamespaceConstants:
+  message: "Don’t define constants outside a class or a module."
+  not_path: ["**/spec/**/*", "**/tasks/**/*.rake", "**/db/fixtures/**/*"]
+  pattern: casgn
+  not_within: "{class module}"
+  examples:
+    bad: "A = 1"
+    good: "class A; B = 1; end"
+
+Discourse/Plugins/NamespaceMethods:
+  message: "Don’t define methods outside a class or a module."
+  not_path: ["**/spec/**/*", "**/tasks/**/*.rake", "**/db/fixtures/**/*"]
+  pattern: def
+  not_within: "{class module}"
+  examples:
+    bad: "def a; end"
+    good: "module A; def a; end; end"
+
+Discourse/Plugins/NoMonkeyPatching:
+  - message: "Don’t call `class_eval` on a serializer. If you’re adding new methods, use `add_to_serializer`. Otherwise, create a mixin and use `prepend`."
+    pattern: "(send (const _ /Serializer$/) :class_eval ...)"
+    examples:
+      bad:
+        - code: "UserSerializer.class_eval { a }"
+          at: "UserSerializer.class_eval"
+  - message: "Don’t call `class_eval`. Instead, create a mixin and use `prepend`."
+    pattern: "(send _ :class_eval ...)"
+  - message: "Don’t reopen serializers. Instead, use `add_to_serializer`."
+    path: "**/plugin.rb"
+    pattern: "(class (const cbase /Serializer$/) ...)"
+  - message: "Don’t reopen existing classes. Instead, create a mixin and use `prepend`."
+    path: "**/plugin.rb"
+    pattern: "(class (const cbase _) ...)"
+    examples:
+      bad:
+        - code: "class ::User; end"
+          path: plugins/a/plugin.rb
+      good:
+        - code: "class ::User; end"
+          path: lib/a.rb
+
+Discourse/Plugins/UsePluginInstanceOn:
+  - message: "Use `on` instead of `DiscourseEvent.on` as the latter will listen to events even if the plugin is disabled."
+    path: "**/plugin.rb"
+    pattern: "(send (const nil? :DiscourseEvent) :on _)"
+    examples:
+      bad:
+        - code: "DiscourseEvent.on(:a) { b }"
+          path: plugins/a/plugin.rb
+          message: "Use `on` instead of `DiscourseEvent.on` as the latter will listen to events even if the plugin is disabled."
+  - message: "Don’t call `DiscourseEvent.on` outside `plugin.rb`."
+    pattern: "(send (const nil? :DiscourseEvent) :on _)"
+    examples:
+      bad:
+        - code: "DiscourseEvent.on(:a) { b }"
+          path: lib/a.rb
+          message: "Don’t call `DiscourseEvent.on` outside `plugin.rb`."
+
+Discourse/Plugins/UseRequireRelative:
+  message: "Use `require_relative` instead of `load`."
+  pattern: "(send nil? :load _)"
+  examples:
+    bad: "load File.expand_path('a.rb')"
+    good: "Plugin.load(a)"
+
+Discourse/Services/MutableAttributeDefault:
+  message: "Mutable `default: {1}` is shared across all instances; wrap it in a proc: `-> { {1} }`."
+  pattern: |
+    [(send nil? :attribute _ ... (hash <(pair (sym :default) ${hash array}) ...>))
+     !(send nil? :attribute _ (sym :array) ...)]
+  file_has: |
+    (class _ _
+      {
+        (begin <(send nil? :include (const (const nil? :Service) :Base)) ...>)
+        <(send nil? :include (const (const nil? :Service) :Base)) ...>
+      })
+  at: 1
+  fix:
+    replace: 1
+    with: "-> { {1} }"
+  examples:
+    bad:
+      - code: |
+          class Create
+            include Service::Base
+            attribute :tags, default: []
+          end
+        fixed: |
+          class Create
+            include Service::Base
+            attribute :tags, default: -> { [] }
+          end
+    good:
+      - "class Create; attribute :tags, default: []; end"
+      - "class Create; include Service::Base; attribute :tags, :array, default: []; end"

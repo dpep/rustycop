@@ -319,10 +319,10 @@ impl Compiler<'_> {
                 "integer" => "; did you mean `int`?".into(),
                 "lambda" | "proc" => "; try the predicate `lambda?` or `proc?`".into(),
                 _ if self.text[..at.start].ends_with('(') => did_you_mean(name, type_names()),
-                _ => format!(
-                    "{}; the symbol is `:{name}`",
-                    did_you_mean(name, type_names()).trim_end_matches('?')
-                ),
+                _ => match similar(name, type_names()).first() {
+                    Some(known) => format!("; did you mean `{known}`, or the symbol `:{name}`?"),
+                    None => format!("; did you mean the symbol `:{name}`?"),
+                },
             };
             return Err(self.error(at, format!("there is no node type `{name}`{hint}")));
         };

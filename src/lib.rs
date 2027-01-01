@@ -25,7 +25,8 @@ pub mod plugin {
     pub use crate::cop::{Cop, CopDef, CopMeta, Cx, Fixer, Interests, Offense, Plugin, Severity};
     pub use crate::cops::support;
     pub use crate::pattern::{
-        Arg, Capture, FromCapture, FromCaptures, Function, Pattern, PatternError, RustFunction,
+        Arg, Capture, FromCapture, FromCaptures, Function, Pattern, PatternError, RuleDef,
+        RuleFailure, RuleFile, RuleProblem, RustFunction, Supplying, Warning,
     };
     pub use crate::scopes::{Assignment, Reference, Scope, Variable};
     pub use crate::source::{Comment, Source, Span, Token, TokenKind};

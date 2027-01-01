@@ -14,7 +14,7 @@ the pattern has already ended here; to match any of several, use `{ }`
   (send nil :foo?) (int 1)
                    ^
 
-there is no node type `foo`; did you mean `for`; the symbol is `:foo`
+there is no node type `foo`; did you mean `for`, or the symbol `:foo`?
   (send _ foo)
           ^^^
 

@@ -18,3 +18,15 @@ script/pattern/record.py patterns.json sources.jsonl theirs
 
 Functions and parameters that cops supply are replaced on both sides by one that answers from a hash of what it
 is given, so that what is compared is the matcher.
+
+# Rules
+
+`discourse.yml` is 25 cops of rubocop-discourse 4.6.0 as YAML rules, under [its MIT licence](LICENSES.txt). To
+compare them with the gem on a project, with those cops enabled in `config.yml`:
+
+```sh
+bundle exec rubocop -c config.yml -L > files
+bundle exec rubocop -c config.yml --ignore-disable-comments --only COPS -f json > theirs.json
+cargo run --release --example rules -- discourse.yml PROJECT < files > ours
+script/pattern/compare_rules.py ours theirs.json
+```

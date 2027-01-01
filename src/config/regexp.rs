@@ -40,6 +40,16 @@ impl RubyRegex {
             .map_err(|e| format!("{}: /{source}/", e.description()))
     }
 
+    /// Its named groups with their numbers.
+    pub(crate) fn names(&self) -> Vec<(String, usize)> {
+        let mut names = Vec::new();
+        self.0.foreach_name(|name, groups| {
+            names.push((name.to_owned(), groups[0] as usize));
+            true
+        });
+        names
+    }
+
     /// Whether it matches anywhere in `text`. A match that exceeds the
     /// backtracking limit counts as no match.
     pub fn is_match(&self, text: &str) -> bool {

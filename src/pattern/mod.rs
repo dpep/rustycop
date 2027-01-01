@@ -9,10 +9,12 @@ mod kinds;
 mod parse;
 mod predicates;
 mod roots;
+mod rules;
 mod run;
 mod value;
 
 pub use captures::{Capture, FromCapture, FromCaptures};
+pub use rules::{RuleDef, RuleFailure, RuleFile, RuleProblem};
 
 use crate::config::RubyRegex;
 use crate::tree::{Node, Slot};
