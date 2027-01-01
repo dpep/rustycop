@@ -4,7 +4,10 @@
 pub mod alignment;
 pub mod allowed_methods;
 pub mod allowed_pattern;
+pub mod check_line_breakable;
+pub mod check_single_line_suitability;
 pub mod configurable_enforced_style;
+pub mod endless_method_rewriter;
 pub mod hash_shorthand_syntax;
 pub mod ignored_node;
 pub mod line_length_help;

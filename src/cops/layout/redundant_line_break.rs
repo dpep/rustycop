@@ -1,0 +1,270 @@
+use crate::cops::support::check_single_line_suitability::{SingleLineSuitability, to_single_line};
+use crate::cops::support::ignored_node::{ignore_node, is_part_of_ignored_node};
+use crate::cops::support::reparsed_equivalence::{Oversized, Reparsed, verified_by_reparse};
+use crate::cops::support::util::is_space;
+use crate::plugin::{Cop, CopDef, Cx, Fixer, Interests, Kind, Literal, Node, NodeId, Part, Slot};
+use crate::plugin::{RubyRegex, Value};
+use std::borrow::Cow;
+use std::collections::HashSet;
+use std::sync::LazyLock;
+
+const MESSAGE: &str = "Redundant line break detected.";
+
+pub(crate) fn def() -> CopDef {
+    CopDef::new("Layout/RedundantLineBreak", |config| {
+        Ok(RedundantLineBreak {
+            single_line: SingleLineSuitability::new(config)?,
+            inspects_blocks: config.get("InspectBlocks").is_some_and(Value::is_truthy),
+            breaks_block_chains: config.is_enabled("Layout/SingleLineBlockChain"),
+        })
+    })
+}
+
+struct RedundantLineBreak {
+    single_line: SingleLineSuitability,
+    inspects_blocks: bool,
+    /// Another cop puts what follows a block on its own line.
+    breaks_block_chains: bool,
+}
+
+/// The whole expressions that were looked at.
+#[derive(Default)]
+struct Seen(HashSet<NodeId>);
+
+/// The first and last lines of each group that fixes would join.
+#[derive(Default)]
+struct Joined(Vec<(u32, u32)>);
+
+impl Cop for RedundantLineBreak {
+    fn interests(&self) -> Interests {
+        use Kind::*;
+        Interests::new()
+            .every_call()
+            .kinds(&[Lvasgn, Ivasgn, Cvasgn, Gvasgn, Casgn, Masgn])
+            .kinds(&[OpAsgn, OrAsgn, AndAsgn])
+    }
+
+    fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
+        if !node.kind().is_call() {
+            let ends_oddly = || cx.source().text().ends_with("%\n\n");
+            if node.kind() != Kind::Lvasgn || !ends_oddly() {
+                self.check(node, cx);
+            }
+            return;
+        }
+        // The call around it came first, and has the same whole expression.
+        if node.parent().is_some_and(|p| p.kind() == Kind::Send) {
+            return;
+        }
+        let whole = whole_expression(node);
+        if is_multiline(whole) && cx.state::<Seen>().0.insert(whole.id()) {
+            self.check(whole, cx);
+        }
+    }
+}
+
+impl RedundantLineBreak {
+    fn check<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
+        if !is_multiline(node)
+            || !self.single_line.is_suitable(node, cx)
+            || !self.is_inspected(node, cx)
+            || is_part_of_ignored_node(cx, node)
+        {
+            return;
+        }
+        let mut lines = (node.first_line(), node.last_line());
+        let inside = lines;
+        for &(first, last) in &cx.state::<Joined>().0 {
+            if first <= inside.1 && inside.0 <= last {
+                lines = (lines.0.min(first), lines.1.max(last));
+            }
+        }
+        if self.single_line.is_too_long(lines, cx)
+            || verified_by_reparse(cx, &[node], Oversized::Verify, &OnOneLine).is_empty()
+        {
+            return;
+        }
+        cx.offense_with_fix(node, MESSAGE, |fixer, cx| {
+            OnOneLine.correct(fixer, node, cx);
+        });
+        ignore_node(cx, node);
+        let joined = &mut cx.state::<Joined>().0;
+        joined.retain(|&(first, last)| first < lines.0 || last > lines.1);
+        joined.push(lines);
+    }
+
+    fn is_inspected<'a>(&self, node: Node<'a>, cx: &Cx<'a>) -> bool {
+        if matches!(node.kind(), Kind::And | Kind::Or) {
+            let operator = node.loc(Part::Operator);
+            return operator.is_some_and(|at| cx.line_text(cx.line(at.start)).ends_with('\\'));
+        }
+        let is_index = |node: Node<'_>| node.kind() == Kind::Send && node.is_method("[]");
+        if is_index(node) && node.receiver().is_some_and(is_index) {
+            return false;
+        }
+        let blocks = || node.descendants().filter(|n| n.kind().is_any_block());
+        let is_chained = |block: Node<'_>| {
+            let call = block.parent().filter(|parent| parent.kind().is_call());
+            call.is_some_and(|call| call.loc(Part::Dot).is_some()) && block.is_single_line_block()
+        };
+        if self.breaks_block_chains && blocks().any(is_chained) {
+            return false;
+        }
+        self.inspects_blocks
+            || !node.kind().is_any_block() && !blocks().any(|block| !block.is_single_line_block())
+    }
+}
+
+/// A block leaves out its call, as in RuboCop.
+fn is_multiline(node: Node<'_>) -> bool {
+    match node.kind().is_any_block() {
+        true => !node.is_single_line_block(),
+        false => node.is_multiline(),
+    }
+}
+
+fn whole_expression(mut node: Node<'_>) -> Node<'_> {
+    while let Some(parent) = node.parent() {
+        let is_part = match parent.kind() {
+            Kind::Send | Kind::And | Kind::Or => true,
+            kind if kind.is_any_block() => {
+                parent.send_node().is_some_and(|call| call.same_code(node))
+                    && (node.is_parenthesized() || !node.has_arguments())
+            }
+            _ => false,
+        };
+        if !is_part {
+            break;
+        }
+        node = parent;
+    }
+    node
+}
+
+struct OnOneLine;
+
+impl Reparsed for OnOneLine {
+    fn correct<'a>(&self, fixer: &mut Fixer, node: Node<'a>, _: &Cx<'a>) {
+        let code = to_single_line(node.source());
+        fixer.replace(node, code.trim_matches(is_space));
+    }
+
+    /// Line numbers change, and that is fine.
+    fn preprocess<'t>(&self, code: &'t str) -> Cow<'t, str> {
+        static LINE: LazyLock<RubyRegex> =
+            LazyLock::new(|| RubyRegex::new(r"\b__LINE__\b").expect("the pattern is fixed"));
+        if !code.contains("__LINE__") {
+            return code.into();
+        }
+        let mut out = String::new();
+        let mut done = 0;
+        while let Some((start, end)) = LINE.find_from(code, done) {
+            out.push_str(&code[done..start]);
+            out.push_str("__LINE0__");
+            done = end;
+        }
+        out.push_str(&code[done..]);
+        out.into()
+    }
+
+    /// `"a" \` with `"b"` below it is `"ab"`, and with `'b'` it becomes `"a" + 'b'`.
+    fn is_same(&self, before: Option<Node<'_>>, after: Option<Node<'_>>) -> bool {
+        match (before, after) {
+            (Some(before), Some(after)) => is_same_but_for_strings(before, after),
+            (None, None) => true,
+            _ => false,
+        }
+    }
+}
+
+fn is_same_but_for_strings(a: Node<'_>, b: Node<'_>) -> bool {
+    if a.same_code(b) {
+        return true;
+    }
+    match (Joint::parts(a), Joint::parts(b)) {
+        (Some(a), Some(b)) => {
+            return a.len() == b.len() && a.iter().zip(&b).all(|(a, b)| a.is_same(b));
+        }
+        (None, None) => {}
+        _ => return false,
+    }
+    let is_same = |pair| match pair {
+        (Slot::Node(a), Slot::Node(b)) => is_same_but_for_strings(a, b),
+        (Slot::Nil, Slot::Nil) => true,
+        (Slot::Name(a), Slot::Name(b)) => a == b,
+        (Slot::Value(a), Slot::Value(b)) => a == b,
+        _ => false,
+    };
+    a.kind() == b.kind()
+        && a.slots().count() == b.slots().count()
+        && a.slots().zip(b.slots()).all(is_same)
+}
+
+/// A piece of a string that may be put together from several.
+enum Joint<'a> {
+    Text(Vec<u8>),
+    Code(Node<'a>),
+}
+
+impl<'a> Joint<'a> {
+    /// The pieces of a string, or of strings with `+` between them. Text next to text is
+    /// one piece.
+    fn parts(node: Node<'a>) -> Option<Vec<Self>> {
+        let mut parts = Vec::new();
+        Self::collect(node, &mut parts).then_some(parts)
+    }
+
+    fn collect(node: Node<'a>, parts: &mut Vec<Self>) -> bool {
+        match node.kind() {
+            Kind::Str => {
+                let text = match node.value() {
+                    Some(Literal::Str(text)) => text.as_bytes(),
+                    Some(Literal::Bytes(bytes)) => bytes,
+                    _ => return false,
+                };
+                match parts.last_mut() {
+                    Some(Joint::Text(before)) => before.extend_from_slice(text),
+                    _ => parts.push(Joint::Text(text.to_vec())),
+                }
+                true
+            }
+            Kind::Dstr => {
+                for part in node.children() {
+                    if !Self::collect(part, parts) {
+                        parts.push(Joint::Code(part));
+                    }
+                }
+                true
+            }
+            Kind::Send if Self::is_string(node) => {
+                let strings = node.receiver().into_iter().chain(node.arguments());
+                strings.for_each(|string| {
+                    Self::collect(string, parts);
+                });
+                true
+            }
+            _ => false,
+        }
+    }
+
+    fn is_string(node: Node<'_>) -> bool {
+        match node.kind() {
+            Kind::Str | Kind::Dstr => true,
+            Kind::Send => {
+                let receiver = node.receiver();
+                node.is_method("+")
+                    && receiver.is_some_and(Self::is_string)
+                    && node.arguments().all(Self::is_string)
+            }
+            _ => false,
+        }
+    }
+
+    fn is_same(&self, other: &Self) -> bool {
+        match (self, other) {
+            (Self::Text(a), Self::Text(b)) => a == b,
+            (Self::Code(a), Self::Code(b)) => is_same_but_for_strings(*a, *b),
+            _ => false,
+        }
+    }
+}

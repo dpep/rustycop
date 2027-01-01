@@ -268,14 +268,18 @@ impl Source {
         }
     }
 
-    /// The length of a span in characters.
+    /// The length of a span in characters. What is past the end of the file, where
+    /// RuboCop's ranges may go, counts as one per byte.
     pub fn chars(&self, span: Span) -> u32 {
         if self.single_byte {
             return span.len();
         }
-        let bytes = &self.text.as_bytes()[span.start as usize..span.end as usize];
+        let size = self.text.len() as u32;
+        let (start, end) = (span.start.min(size), span.end.min(size));
+        let bytes = &self.text.as_bytes()[start as usize..end as usize];
         // Every byte but the continuation bytes starts a character.
-        bytes.iter().filter(|&&b| (b as i8) >= -0x40).count() as u32
+        let inside = bytes.iter().filter(|&&b| (b as i8) >= -0x40).count() as u32;
+        inside + span.len() - (end - start)
     }
 }
 

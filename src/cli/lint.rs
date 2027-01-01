@@ -290,7 +290,13 @@ impl Native {
             !file.ignore_directives && directives.suppresses(cop, first, last)
         };
         let mask = cops.for_file(path, directives.opted_in());
+        // The first phase of a todo run has only `Layout/LineLength`.
+        let reports_syntax = || {
+            let syntax = cops.config.registry().index(SYNTAX);
+            syntax.is_none_or(|id| mask.contains(id))
+        };
         let report = match &failure {
+            Some(_) if !reports_syntax() => Report::default(),
             Some(failure) => worker
                 .failed(failure, ruby, &suppresses)
                 .unwrap_or_default(),

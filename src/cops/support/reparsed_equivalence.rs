@@ -2,6 +2,7 @@
 //! parse, and compare. RuboCop's `ReparsedEquivalence`.
 
 use crate::plugin::{Cx, Fixer, Kind, Node};
+use std::borrow::Cow;
 
 /// Files with more code in one scope than this come from generators.
 const MAX_SIZE: u32 = 64 * 1024;
@@ -17,6 +18,11 @@ pub enum Oversized {
 /// The corrections to verify, and how to compare.
 pub trait Reparsed {
     fn correct<'a>(&self, fixer: &mut Fixer, node: Node<'a>, cx: &Cx<'a>);
+
+    /// Changes both sides before they are parsed: `preprocess_reparsed_source`.
+    fn preprocess<'t>(&self, code: &'t str) -> Cow<'t, str> {
+        code.into()
+    }
 
     /// Whether the trees mean the same. `None` for no code.
     fn is_same(&self, before: Option<Node<'_>>, after: Option<Node<'_>>) -> bool {
@@ -110,12 +116,13 @@ fn is_equivalent<'a>(
         edited.drain(..span.start as usize);
         original = scope.source();
     }
-    let Some(edited) = cx.parse(edited) else {
+    let Some(edited) = cx.parse(reparsed.preprocess(&edited)) else {
         return false;
     };
     // Line numbers count from the start of what was parsed.
-    if original.contains("__LINE__") {
-        let original = cx.parse(original);
+    let preprocessed = reparsed.preprocess(original);
+    if matches!(preprocessed, Cow::Owned(_)) || original.contains("__LINE__") {
+        let original = cx.parse(preprocessed);
         return original.is_some_and(|original| reparsed.is_same(original.root(), edited.root()));
     }
     reparsed.is_same(scope.or(cx.root()), edited.root())

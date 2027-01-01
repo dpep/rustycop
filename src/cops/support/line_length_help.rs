@@ -72,6 +72,11 @@ impl LineLength {
         tabs as i64 * (self.tab_width - 1)
     }
 
+    /// `matches_allowed_pattern?`
+    pub fn matches_allowed_pattern(&self, line: &str) -> bool {
+        self.allowed.allow(line)
+    }
+
     /// `acceptable_line_length?`, for a 1-based line: it isn't too long, or has an
     /// excuse. Code a fix would write has to fit in `max`.
     pub fn is_acceptable(&self, cx: &Cx<'_>, line: u32) -> bool {
@@ -178,8 +183,17 @@ fn uris(schemes: Option<&[String]>) -> Option<RubyRegex> {
     .ok()
 }
 
-/// Ruby then parses it as RFC 3986 says, which has brackets in fewer places.
+/// Ruby then parses it as RFC 3986 says, which has brackets in fewer places, and some
+/// schemes need a path.
 fn is_valid_uri(uri: &str) -> bool {
+    let (scheme, rest) = uri.split_once(':').unwrap_or((uri, ""));
+    let needs_path = ["ftp", "ldap", "ldaps"];
+    let needs_path = needs_path
+        .iter()
+        .any(|known| scheme.eq_ignore_ascii_case(known));
+    if needs_path && !rest.starts_with('/') {
+        return false;
+    }
     let (uri, fragment) = uri.split_once('#').unwrap_or((uri, ""));
     let (before_query, _) = uri.split_once('?').unwrap_or((uri, ""));
     let has_brackets = |part: &str| part.contains(['[', ']']);
@@ -206,7 +220,7 @@ mod tests {
     /// Recorded from RuboCop 1.93.0 on Ruby 3.4.
     #[test]
     fn a_line_may_end_in_a_uri_or_a_name() {
-        let schemes = ["http", "https"].map(|scheme| Value::Str(scheme.into()));
+        let schemes = ["http", "https", "LDAP"].map(|scheme| Value::Str(scheme.into()));
         let options = [
             ("Enabled", Value::Bool(true)),
             ("Max", Value::Int(20)),
@@ -238,6 +252,7 @@ mod tests {
                 Some((27, 48)),
             ),
             (Uri, "# http:", None),
+            (Uri, "aaaaaaaaaaa = LDAP::DEFAULT_KEY", None),
             (QualifiedName, "# see Foo::Bar::Baz::Quux", Some((6, 25))),
             (QualifiedName, "Foo::bar::Baz aaaaaaaaaaaa", None),
             (
