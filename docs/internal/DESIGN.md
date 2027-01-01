@@ -267,8 +267,11 @@ Its offenses merge into ours before directives are judged and formatters run.
   finds something goes to RuboCop with the cops that are left, and a cop whose offense isn't confirmed loses its verdict,
   and all results that rested on it. So what can go wrong is an offense that is missed, by a cop that missed none on the
   whole project. `--explain` has the evidence: on how many files the two agreed, and how many offenses there were.
+- **RuboCop isn't asked about cops that it wouldn't call** (`fallback/triggers.rs`). Ruby says which callbacks each cop has
+  and its `RESTRICT_ON_SEND`. A file with none of those nodes and calls needs no Ruby for the cop, even if we can't read it.
+  Cops with forces of their own, or with their own way into an investigation, aren't judged like that.
 - Cops stay with RuboCop if they depend on more than the file, if the project changed them, and where a directive switches
-  cops on. So do all of them if RuboCop has a cop that our config doesn't know, as Ruby has to start anyway.
+  cops on.
 - Native results are not cached: linting again costs about as much as checking a cache.
 - `--no-fallback` skips those cops and lists them, in the JSON as well.
 

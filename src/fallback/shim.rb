@@ -81,6 +81,11 @@ module Rustycop
     JOB.fetch(key, [])
   end
 
+  # Some modules have a `name` of their own.
+  def self.name_of(mod)
+    Module.instance_method(:name).bind(mod).call
+  end
+
   # RuboCop's options, in place of those it parsed: rustycop has read `.rubocop` too.
   def self.options
     options = { display_suppressed: true }
@@ -187,6 +192,21 @@ module Rustycop
       [['ruby', RUBY_DESCRIPTION],
        *others.map { |gem| ['gem', gem.full_name, File.basename(gem.full_gem_path)] }.sort,
        *extensions.flat_map { |gem| files_of(gem) }, *loaded.sort.map { |file| ['code', file] }]
+    end
+
+    # What cops of others would only load once they need it, so that it is there to be looked at.
+    def load_rest(mod = RuboCop, seen = {}.compare_by_identity)
+      return if seen[mod]
+
+      seen[mod] = true
+      mod.constants(false).each do |name|
+        next if mod.autoload?(name, false) && !foreign(mod.const_source_location(name, false))
+
+        found = mod.const_get(name, false)
+        load_rest(found, seen) if Module === found && Rustycop.name_of(found)&.start_with?('RuboCop::')
+      rescue LoadError, NameError
+        next # Whatever needs it says so.
+      end
     end
 
     def real(path)
@@ -332,12 +352,12 @@ module Rustycop
     SHARED = [String, Symbol, Array, Hash, Integer, Float, NilClass, TrueClass, FalseClass, Regexp, MatchData, Range,
               Set, Comparable, Enumerable, Kernel, Object, Parser::Source::Range, Parser::Source::Buffer,
               Parser::Source::Comment, Parser::Source::Map, Parser::AST::Node, ::AST::Node].freeze
-    COMMON = (RuboCop::Cop::Base.singleton_class.included_modules + Object.singleton_class.included_modules).freeze
 
     def initialize(origins, code)
       @origins = origins
       @files = code.filter_map { |kind, file| [file, true] if %w[code fixed].include?(kind) }.to_h
-      @name = Module.instance_method(:name)
+      # Worked out here, as `Dependencies` extends all classes too.
+      @common = [RuboCop::Cop::Base, Object].flat_map { |mod| mod.singleton_class.included_modules }
     end
 
     def lines
@@ -369,7 +389,7 @@ module Rustycop
     private
 
     def name(mod)
-      @name.bind(mod).call
+      Rustycop.name_of(mod)
     end
 
     def file_of(name)
@@ -381,7 +401,9 @@ module Rustycop
     def describe(name, mod)
       # What was put in front of all cops is for `Patches#shared`.
       above = mod.ancestors - RuboCop::Cop::Base.ancestors
-      beside = mod.singleton_class.included_modules - COMMON
+      beside = mod.singleton_class.included_modules - @common
+      # Some come with another one.
+      beside = beside.reject { |mod| beside.any? { |other| other < mod } }
       [['module', name, *above.map { |ancestor| name(ancestor) || '?' }],
        ['extended', name, *beside.map { |ancestor| name(ancestor) || '?' }],
        *methods_of(mod).map { |method| ['method', *method] },
@@ -630,6 +652,7 @@ module Rustycop
       origins = Origins.new
       # Loaded first, because a cop's file may change other code.
       configs.each { |config| inspector('share').cops_for(config) }
+      origins.load_rest
       patches = Patches.new(origins)
       code = origins.code
       lines.concat(code)

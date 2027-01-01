@@ -67,12 +67,22 @@ def small_projects(work, only):
             lock(dir)
         for run, edit in runs(project):
             results.append(compare(dir, arguments(run), cache, edit=edit))
+            for cop in project.pop("run_here", []):
+                results.append(runs_here(dir, cop, cache / "ours"))
         for format in FORMATS:
             results.append(compare(dir, ["-f", format], cache))
         if path := project.get("stdin"):
             source = project["files"][path]
             results.append(compare(dir, ["-f", "json", "--stdin", path], cache, source))
     return results
+
+
+def runs_here(dir, cop, cache):
+    said = run([str(BINARY)], dir, ["--explain", cop], cache)["out"]
+    by = next((line for line in said.splitlines() if "Run by" in line), said)
+    good = "interpreted from" in by
+    print("ok  " if good else "FAIL", f"{dir.name} {cop}: {by.strip()}")
+    return good
 
 
 def runs(project):

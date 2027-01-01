@@ -1,5 +1,6 @@
 # Small projects for script/fallback/compare.py, each run with `-f json` and the arguments under `runs`, and in
-# every format. A run with `edit` changes files first. What a run does to files must match too.
+# every format. A run with `edit` changes files first. What a run does to files must match too. Cops under `run_here`
+# must have been read and found to agree with RuboCop after the first run.
 #
 # A project with a Gemfile gets its bundle from it. The others need rubocop, rubocop-md and rubocop-rails in
 # $BUNDLE_GEMFILE. Those under `recorded` are also in recorded.json, for `cargo test`.
@@ -69,6 +70,108 @@ house_cop:
     - [app/a.rb, app/clean.rb]
     - [-L]
   stdin: app/a.rb
+
+read_cops:
+  # The first run finds that these cops do the same here, and the later ones go by that.
+  files:
+    .rubocop.yml: |
+      require: [./lib/cops/mixin.rb, ./lib/cops/no_sleep.rb, ./lib/cops/long_name.rb, ./lib/cops/listed.rb]
+      AllCops: {DisabledByDefault: true, SuggestExtensions: false}
+      House/NoSleep: {Enabled: true, Names: [sleep, nap]}
+      House/LongName: {Enabled: true, Exclude: [lib/**/*]}
+      House/Listed: {Enabled: true}
+      Style/StringLiterals: {Enabled: true}
+    lib/cops/shape.rb: |
+      module RuboCop
+        module Cop
+          module House
+            module Shape
+              def self.long?(node) = node.first_argument&.source.to_s.size > 5
+            end
+          end
+        end
+      end
+    lib/cops/mixin.rb: |
+      module RuboCop
+        module Cop
+          module House
+            autoload :Shape, "#{__dir__}/shape"
+          end
+        end
+      end
+
+      module House
+        module Asked
+          def self.included(base)
+            base.def_node_matcher :asked?, "(send nil? :#{base::ASKED} ...)"
+          end
+        end
+      end
+    lib/cops/no_sleep.rb: |
+      module RuboCop
+        module Cop
+          module House
+            class NoSleep < Base
+              extend AutoCorrector
+              MSG = 'No `%<name>s`.'
+
+              def on_send(node)
+                return unless node.receiver.nil? && cop_config['Names'].include?(node.method_name.to_s)
+
+                add_offense(node, message: format(MSG, name: node.method_name)) { |c| c.replace(node, 'wait') }
+              end
+            end
+          end
+        end
+      end
+    lib/cops/long_name.rb: |
+      module RuboCop
+        module Cop
+          module House
+            class LongName < Base
+              extend Util
+              ASKED = :name
+              exclude_limit 'Max'
+              include ::House::Asked
+
+              def on_send(node)
+                add_offense(node, message: 'Long.') if Shape.long?(node) && asked?(node)
+              end
+            end
+          end
+        end
+      end
+    # Makes the shim watch what cops read, which must not be taken for the project's doing.
+    lib/cops/listed.rb: |
+      module RuboCop
+        module Cop
+          module House
+            class Listed < Base
+              def external_dependency_checksum = Digest::SHA1.hexdigest(File.read('.rubocop.yml'))
+            end
+          end
+        end
+      end
+    app/a.rb: |
+      sleep 1
+      name :abcdef
+      nap # rubocop:disable House/NoSleep
+    app/b.rb: |
+      name :abc
+      puts 'fine'
+  run_here: [House/NoSleep, House/LongName]
+  runs:
+    - []
+    - edit: {app/b.rb: "name :abc\nputs 'still fine'\n"}
+    - edit: {app/b.rb: "x = 1\n"}
+    - edit: {app/b.rb: "name :abcdef\nnap\n", app/c.rb: "puts \"a\"\n"}
+    - args: [-A]
+      edit: {app/b.rb: "nap\n"}
+    - args: [app/b.rb]
+      edit: {app/b.rb: "nap # rubocop:todo House\nnap\n"}
+    - edit: {lib/cops/shape.rb: "module RuboCop::Cop::House::Shape\n  def self.long?(_) = true\nend\n"}
+    - edit: {lib/cops/mixin.rb: "module RuboCop::Cop::House\n  Shape = Module.new { def self.long?(_) = false }\nend\nmodule House\n  module Asked\n    def asked?(_) = true\n  end\nend\n"}
+    - edit: {app/b.rb: "foo bar\n", .rubocop.yml: "require: ./lib/cops/no_sleep.rb\nAllCops: {DisabledByDefault: true}\nHouse/NoSleep: {Enabled: true, Names: [foo]}\n"}
 
 inherited:
   files:

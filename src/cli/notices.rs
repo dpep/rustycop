@@ -128,7 +128,8 @@ pub(super) fn fallback(
     if summary.inspected > 0 && summary.cops.is_empty() {
         writeln!(err, "rustycop: RuboCop read the directives in {files}.")?;
     } else if summary.inspected > 0 {
-        let cops = count(summary.cops.len(), "cop");
+        let asked = summary.asked.as_ref().map(BTreeMap::len);
+        let cops = count(asked.unwrap_or(summary.cops.len()), "cop");
         writeln!(err, "rustycop: RuboCop ran {cops} on {files}.")?;
     } else if summary.has_started {
         writeln!(
@@ -148,6 +149,14 @@ pub(super) fn fallback(
         }
         for (reason, cops) in reasons {
             writeln!(err, "  {} are RuboCop's: {reason}", count(cops, "cop"))?;
+        }
+        let mut asked: Vec<_> = summary.asked.iter().flatten().collect();
+        asked.sort_by_key(|(_, files)| std::cmp::Reverse(**files));
+        for (cop, files) in asked.iter().take(10) {
+            writeln!(err, "  {cop} needed it for {}", count(**files, "file"))?;
+        }
+        if let Some(more @ 1..) = asked.len().checked_sub(10) {
+            writeln!(err, "  and {}", count(more, "more cop"))?;
         }
         for (reason, files) in &summary.whole {
             writeln!(

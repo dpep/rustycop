@@ -6,7 +6,10 @@
 
 use super::installed::rubocops_files;
 use super::ir::Refusal;
-use super::read::{HARMLESS_MIXINS, Library, Modules, NodeClasses, constant_name, statements};
+use super::read::{
+    HARMLESS_MIXINS, Library, Modules, NodeClasses, constant_name, included, literal_name,
+    statements,
+};
 use super::{Found, RubyCop, compile, each};
 use crate::tree::{Kind, Node};
 use rustc_hash::FxHashMap;
@@ -153,7 +156,14 @@ impl Check<'_, '_> {
             self.ancestors(&paths.collect::<Vec<_>>(), &mut found);
         }
         for &module in &program.uses {
-            self.module(&self.modules[module].path, &mut found);
+            let path = &*self.modules[module].path;
+            let mut chains = program.chains.iter();
+            let is_its = |chain: &&Vec<usize>| {
+                let first = chain.first();
+                first.is_some_and(|first| self.modules[*first].path == path)
+            };
+            let chain = chains.find(is_its).map_or(&[][..], Vec::as_slice);
+            self.module(path, chain, &mut found);
         }
         found
     }
@@ -217,8 +227,38 @@ impl Check<'_, '_> {
         }
     }
 
-    /// Whether Ruby's methods are those in the source of a module.
-    fn module(&self, path: &str, found: &mut Vec<Refusal>) {
+    /// Whether a mixin's `included` has put the method in the class, and nothing
+    /// else there has one of that name.
+    fn is_from_hook(&self, method: &Written, chain: &[usize]) -> bool {
+        let paths = chain.iter().map(|module| &*self.modules[*module].path);
+        let bodies = paths.flat_map(|path| self.modules.named(path));
+        let (mut hooks, mut others) = (0, 0);
+        for body in bodies {
+            let module = &self.modules[*body];
+            let file = &self.library.files[usize::from(module.file)].path;
+            for node in statements(module.node.body()) {
+                let first = node.arguments().next().and_then(literal_name);
+                others += usize::from(
+                    node.method_name() == Some(&*method.name) || first == Some(&*method.name),
+                );
+                let (_, matchers) = included(node).unwrap_or_default();
+                hooks += matchers
+                    .iter()
+                    .filter(|matcher| {
+                        let name = matcher.arguments().next().and_then(literal_name);
+                        name == Some(&*method.name)
+                            && **file == *method.file
+                            && matcher.first_line() == method.line
+                    })
+                    .count();
+            }
+        }
+        (hooks, others) == (1, 0)
+    }
+
+    /// Whether Ruby's methods are those in the source of a module. `chain` has
+    /// the class and what it includes.
+    fn module(&self, path: &str, chain: &[usize], found: &mut Vec<Refusal>) {
         let bodies = self.modules.named(path);
         if bodies.iter().any(|body| self.is_rubocops(*body)) {
             return;
@@ -233,7 +273,17 @@ impl Check<'_, '_> {
                 let lines = module.node.first_line()..=module.node.last_line();
                 **file == *method.file && lines.contains(&method.line)
             };
-            if !bodies.iter().any(is_in) {
+            let is_limit = || {
+                let mut nodes = bodies.iter().flat_map(|body| {
+                    let body = self.modules[*body].node.body();
+                    statements(body)
+                });
+                let dirs = &self.loaded.sources;
+                dirs.iter()
+                    .any(|dir| Path::new(&method.file).starts_with(dir))
+                    && nodes.any(|node| node.is_command("exclude_limit"))
+            };
+            if !bodies.iter().any(is_in) && !is_limit() && !self.is_from_hook(method, chain) {
                 found.push(Refusal {
                     path: method.file.as_str().into(),
                     line: method.line,

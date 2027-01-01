@@ -96,6 +96,23 @@ impl From<LoadError> for Failed {
     }
 }
 
+/// How many files each cop has to be asked about.
+fn asked(items: &[Item]) -> Option<BTreeMap<String, usize>> {
+    let mut asked: HashMap<&str, usize> = HashMap::new();
+    for item in items {
+        let Work::Ask(ask) = &item.work else { continue };
+        let cops = match &ask.partly {
+            Some(partly) => &partly.left,
+            None => item.cops.as_ref()?,
+        };
+        for cop in cops {
+            *asked.entry(cop).or_default() += 1;
+        }
+    }
+    let asked = asked.into_iter();
+    Some(asked.map(|(cop, files)| (cop.into(), files)).collect())
+}
+
 /// What RuboCop did.
 #[derive(Debug, Default)]
 pub(crate) struct Summary {
@@ -107,6 +124,9 @@ pub(crate) struct Summary {
     pub(crate) has_started: bool,
     /// Cops that are RuboCop's to run, with the reason.
     pub(crate) cops: BTreeMap<String, String>,
+    /// Those that RuboCop had to be asked about, with the number of files. `None`
+    /// if some files were RuboCop's alone.
+    pub(crate) asked: Option<BTreeMap<String, usize>>,
     /// Why some files were RuboCop's alone, with their number.
     pub(crate) whole: BTreeMap<String, usize>,
     /// What it printed.
@@ -165,6 +185,8 @@ struct Ask {
 struct Partly {
     /// The cops for RuboCop to run: all that are left for some file.
     team: Arc<[String]>,
+    /// Those of them that this file needs it for.
+    left: Vec<String>,
     /// For the file's other cops.
     block: Block,
     /// What ran here, with the results.
@@ -374,6 +396,7 @@ impl<'a> Fallback<'a> {
             self.summary.cops.extend(shared.reasons());
         }
         self.summary.targets = items.len();
+        self.summary.asked = asked(&items);
         started(items.len(), &facts.corrections)?;
 
         // In the items' order. `None` for a file that turned out to be
@@ -624,6 +647,7 @@ impl<'a> Fallback<'a> {
             } else {
                 ask.partly = Some(Partly {
                     team: team.clone(),
+                    left: job.left,
                     block,
                     checked: job.may,
                     findings: job.findings.map(Arc::new),
