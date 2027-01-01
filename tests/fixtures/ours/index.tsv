@@ -78,6 +78,7 @@ Lint/RequireParentheses	5	1a0dbb437fce1f69
 Lint/SafeNavigationConsistency	3	5917017227216068
 Lint/SelfAssignment	22	e5e1aecee89fe6da
 Lint/ShadowedArgument	10	21f76b7bcc0a3278
+Lint/ShadowedException	4	b8bef462e2e15c3e
 Lint/ShadowingOuterLocalVariable	19	1e2aaa059dc4fae2
 Lint/UnderscorePrefixedVariableName	2	348e854016d1d956
 Lint/UnescapedBracketInRegexp	2	5d6ce891c0c96c14

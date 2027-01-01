@@ -1,0 +1,59 @@
+{
+"cop": "Lint/ShadowedException",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/ShadowedException.rb:1", "ruby": "3.4",
+"source": [
+"# A clause that begins with the next one's classes and names more.",
+"begin",
+"  a",
+"rescue ArgumentError, TypeError",
+"  b",
+"rescue ArgumentError",
+"  c",
+"end",
+""],
+"offenses": [{"at":[4,1,5,3,35],"severity":"warning","message":"Do not shadow rescued Exceptions.","correctable":false}]},
+{"spec": "ours/Lint/ShadowedException.rb:10", "ruby": "3.4",
+"source": [
+"begin",
+"  a",
+"rescue ArgumentError",
+"  b",
+"rescue ArgumentError, TypeError",
+"  c",
+"end",
+""],
+"offenses": []},
+{"spec": "ours/Lint/ShadowedException.rb:18", "ruby": "3.4",
+"source": [
+"# Written from the top, and the errors of the system.",
+"begin",
+"  a",
+"rescue ::StandardError",
+"  b",
+"rescue ::Errno::ENOENT, Errno::EACCES",
+"  c",
+"rescue Errno::ENOENT, SystemCallError",
+"  d",
+"end",
+""],
+"offenses": [{"at":[8,1,9,3,41],"severity":"warning","message":"Do not shadow rescued Exceptions.","correctable":false}]},
+{"spec": "ours/Lint/ShadowedException.rb:29", "ruby": "3.4",
+"source": [
+"# What isn't a constant counts as no class.",
+"begin",
+"  a",
+"rescue *ERRORS",
+"  b",
+"rescue foo, StandardError",
+"  c",
+"end",
+""],
+"offenses": []}
+]
+}
