@@ -1,6 +1,7 @@
 //! Extra space that lines code up with the lines around it: RuboCop's
 //! `PrecedingFollowingAlignment`. A cop that uses it says `tokens()` in `interests`.
 
+use super::parser_tokens::last_token_start;
 use super::util::is_space;
 use crate::plugin::{Cx, Kind, Part, Span, Token, TokenKind};
 use std::rc::Rc;
@@ -78,13 +79,26 @@ pub fn is_comment_line(cx: &Cx<'_>, line: u32) -> bool {
         .is_some_and(|comment| comment.own_line)
 }
 
-/// The first operator on each line that others can be lined up with, by line less one.
+/// Operators that others can be lined up with.
 #[derive(Default)]
-struct Operators(Vec<Option<Token>>);
+struct Operators {
+    /// The first on each line, by line less one.
+    by_line: Vec<Option<Token>>,
+    /// The line of the last token.
+    last_line: u32,
+}
 
 impl Operators {
     fn on(&self, line: u32) -> Option<Token> {
-        self.0[line as usize - 1]
+        self.by_line[line as usize - 1]
+    }
+
+    /// `tokens_within(line)`, which has all tokens when none start on the line or after it.
+    fn within(&self, line: u32) -> Option<Token> {
+        if line > self.last_line {
+            return self.by_line.iter().copied().flatten().next();
+        }
+        self.on(line)
     }
 }
 
@@ -108,7 +122,10 @@ fn operators<'a>(cx: &mut Cx<'a>) -> Rc<Operators> {
             }
         }
     }
-    let made = Rc::new(Operators(lines));
+    let made = Rc::new(Operators {
+        by_line: lines,
+        last_line: last_token_start(tokens, cx).map_or(0, |start| cx.line(start)),
+    });
     *cx.state() = Some(made.clone());
     made
 }
@@ -123,7 +140,7 @@ fn assignments<'a>(cx: &mut Cx<'a>) -> Rc<Assignments> {
     }
     let on = operators(cx);
     let assigns = |operator: &Option<Token>| operator.is_some_and(is_equal_sign);
-    let mut lines: Vec<bool> = on.0.iter().map(assigns).collect();
+    let mut lines: Vec<bool> = on.by_line.iter().map(assigns).collect();
     for node in cx.root().into_iter().flat_map(|root| root.each_node()) {
         let part = match node.kind() {
             Kind::Optarg => Part::Operator,
@@ -195,7 +212,7 @@ fn is_aligned(cx: &mut Cx<'_>, at: Span, matches: impl Fn(&str) -> bool) -> bool
 
 /// Both end in the same column.
 fn ends_with_operator(cx: &Cx<'_>, on: &Operators, at: Span, line: u32) -> bool {
-    let Some(other) = on.on(line) else {
+    let Some(other) = on.within(line) else {
         return false;
     };
     let code = cx.text(at);

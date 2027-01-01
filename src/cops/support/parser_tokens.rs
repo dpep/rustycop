@@ -25,10 +25,6 @@ pub fn token_at(cx: &Cx<'_>, tokens: &[Token], index: usize) -> (Span, usize) {
             }
             _ => 1,
         },
-        TokenKind::Number if cx.text(token).starts_with(['+', '-']) => {
-            let start = token.span.start;
-            return (Span::new(start, start + 1), index + 1);
-        }
         _ => 1,
     };
     let last = tokens[index + parts - 1];
@@ -126,11 +122,6 @@ pub fn line_tokens<'a>(cx: &Cx<'a>, line: u32) -> Vec<LineToken<'a>> {
                 let slash = Span::new(span.start, span.start + 1);
                 push(slash, TokenKind::StringEnd, false, cx, &mut found);
                 span.start += 1;
-            }
-            TokenKind::Number if cx.text(tokens[previous]).starts_with(['+', '-']) => {
-                let sign = Span::new(span.start, span.start + 1);
-                push(sign, TokenKind::Number, true, cx, &mut found);
-                span = Span::new(span.start + 1, tokens[previous].span.end);
             }
             _ => {}
         }

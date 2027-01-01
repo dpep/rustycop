@@ -33,6 +33,9 @@ impl Cop for ExtraSpacing {
     }
 
     fn on_start<'a>(&self, cx: &mut Cx<'a>) {
+        if cx.root().is_none() {
+            return;
+        }
         let mut places = wide_gaps(cx);
         let gaps = places.len();
         // The parser has no token for the space that starts a percent array.

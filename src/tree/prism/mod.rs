@@ -400,6 +400,35 @@ fn continues(opener: &[u8]) -> bool {
     !opener.ends_with(b"'") && !literal.iter().any(|literal| opener.starts_with(literal))
 }
 
+/// Takes the `+` off numbers, as `-` is. With Prism, RuboCop does so for integers only.
+pub(in crate::tree) fn split_signs(source: &[u8], only_integers: bool, tokens: &mut Vec<Token>) {
+    let has_sign = |token: &Token| {
+        let text = &source[token.span.start as usize..token.span.end as usize];
+        token.kind == TokenKind::Number
+            && text.starts_with(b"+")
+            && (!only_integers || is_integer(&text[1..]))
+    };
+    let mut from = 0;
+    while let Some(at) = tokens[from..].iter().position(has_sign) {
+        let at = from + at;
+        let Span { start, end } = tokens[at].span;
+        tokens[at].span = Span::new(start + 1, end);
+        let sign = Token {
+            span: Span::new(start, start + 1),
+            kind: TokenKind::PrefixOperator,
+        };
+        tokens.insert(at, sign);
+        from = at + 2;
+    }
+}
+
+fn is_integer(number: &[u8]) -> bool {
+    let has_base = number.len() > 1 && number[0] == b'0' && number[1].is_ascii_alphabetic();
+    !number.ends_with(b"r")
+        && !number.ends_with(b"i")
+        && (has_base || !number.iter().any(|byte| b".eE".contains(byte)))
+}
+
 /// Joins `=begin` blocks into one comment, trims the newline some tokens end
 /// with, and puts the tokens in source order.
 pub(in crate::tree) fn tidy_tokens(source: &[u8], tokens: &mut Vec<Token>) {

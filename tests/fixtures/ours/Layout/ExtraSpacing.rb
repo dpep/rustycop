@@ -577,3 +577,12 @@ result << "class:\
 #{}"
 result <<  a
 result <<  "timestamp:1\n"
+#--- {"why":"RuboCop looks for operators on the last line, where no token starts, and finds the one before"}
+a   == a
+=begin
+=end
+#---
+z   [  ::A,   -1], b
+z   [  ::B,   +1.0r]
+#---
+  # a

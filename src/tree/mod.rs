@@ -357,6 +357,8 @@ impl Ast {
         if self.version >= RubyVersion(3, 3) {
             prism::join_continued_text(bytes, tokens);
         }
+        let only_integers = self.version >= RubyVersion(3, 3);
+        prism::split_signs(bytes, only_integers, tokens);
         prism::tidy_tokens(bytes, tokens);
     }
 

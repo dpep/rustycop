@@ -924,6 +924,26 @@
 ""],
 "offenses": [
 {"at":[3,10,3,10,1],"severity":"convention","message":"Unnecessary spacing detected.","correctable":true,"safe":true,"edits":[[33,34,""]]},
-{"at":[4,10,4,10,1],"severity":"convention","message":"Unnecessary spacing detected.","correctable":true,"safe":true,"edits":[[46,47,""]]}]}
+{"at":[4,10,4,10,1],"severity":"convention","message":"Unnecessary spacing detected.","correctable":true,"safe":true,"edits":[[46,47,""]]}]},
+{"spec": "ours/Layout/ExtraSpacing.rb:580", "ruby": "3.4",
+"source": [
+"a   == a",
+"=begin",
+"=end",
+""],
+"offenses": []},
+{"spec": "ours/Layout/ExtraSpacing.rb:584", "ruby": "3.4",
+"source": [
+"z   [  ::A,   -1], b",
+"z   [  ::B,   +1.0r]",
+""],
+"offenses": [
+{"at":[1,12,1,13,2],"severity":"convention","message":"Unnecessary spacing detected.","correctable":true,"safe":true,"edits":[[11,13,""]]},
+{"at":[2,12,2,13,2],"severity":"convention","message":"Unnecessary spacing detected.","correctable":true,"safe":true,"edits":[[32,34,""]]}]},
+{"spec": "ours/Layout/ExtraSpacing.rb:587", "ruby": "3.4",
+"source": [
+"  # a",
+""],
+"offenses": []}
 ]
 }
