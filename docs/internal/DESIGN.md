@@ -33,6 +33,7 @@ that registers a plugin and calls `rustycop::cli::main()`.
 src/
   source/    bytes, offsets to line and column, CRLF, BOM, __END__, tokens, comments
   tree/      node records, lowering from Prism, Node views     (the only code that sees Prism)
+  scopes/    local variables: scopes, assignments, what uses them (RuboCop's VariableForce)
   cop/       Cop trait, Interests, Cx, Offense, Fixer, registry, Plugin
   engine/    plan, scan, per-file state, panic isolation, parallel run
   pattern/   NodePattern parser and matcher; YAML rules
@@ -111,7 +112,9 @@ Interests::new().every_call()                // allowed, and visible in review
 - Cops are immutable. Per-file state is `cx.state::<T>()` and holds `NodeId`s, not `Node`s.
 - **Facts that several cops need**, such as variable scopes, are computed once per file, on first use: a
   `OnceCell` in `Ast` that `Ast::parse` empties, holding `NodeId`s, read through a method on `Cx`. Tokens and
-  comments are always there.
+  comments are always there. `cx.scopes()` is the first such fact. It follows RuboCop's `VariableForce`, quirks
+  included, and costs about 15% of parse. `script/scopes/compare.sh` compares it with the original, and
+  `tests/scopes/` keeps recorded answers.
 - Order between cops matters only when corrections are merged. Duplicate offenses never cross cops.
 - A panic in a cop becomes a reported cop error for that file. Only the callback that panicked is lost.
 - A hook that a cop doesn't override is called once per plan, and then no more.

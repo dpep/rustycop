@@ -1,0 +1,64 @@
+scope 14 body=18 nodes=15921
+  g 17 argument block_argument
+scope 1 body=9 nodes=4103314093
+  a 3 argument method_argument used
+    ref 18 implicit
+    asgn 12 referenced used by=18
+    asgn 19
+  b 4 argument method_argument used
+    ref 18 implicit
+  c 6 argument method_argument used
+    ref 18 implicit
+  d 7 argument method_argument keyword_argument used
+    ref 18 implicit
+  e 8 argument method_argument used
+    ref 18 implicit
+  f 10
+    asgn 10
+scope 28 body=32 nodes=29823
+  c 31 argument block_argument used
+    ref 32 implicit
+scope 22 body=25 nodes=233420687
+  a 24 argument method_argument used
+    ref 32 implicit
+    ref 41 implicit
+    ref 48 implicit
+  b 26 used
+    ref 32 implicit
+    ref 41 implicit
+    ref 48 implicit
+    asgn 26 referenced used by=32
+    asgn 33 referenced used by=41,48
+  c 35 used
+    ref 38
+    ref 41 implicit
+    ref 48 implicit
+    asgn 35 referenced used by=38,41,48
+  d 39 used
+    ref 41 implicit
+    ref 48 implicit
+    asgn 39 referenced used by=41,48
+  e 46 used
+    ref 48 implicit
+    asgn 46 referenced used by=48
+scope 50 body=53 nodes=730179476
+  a 52 argument method_argument used
+    ref 58
+    ref 65
+    ref 71
+    ref 75
+    ref 78
+    ref 80
+    ref 89
+  b 54 used
+    ref 90 in=90
+    asgn 54 reassigned regexp
+    asgn 64 reassigned
+    asgn 59 referenced used regexp by=90
+  c 54
+    asgn 54 regexp
+  e 66
+    asgn 66 regexp
+  j 85
+    asgn 85 regexp
+scope 0 top body=0 nodes=1693

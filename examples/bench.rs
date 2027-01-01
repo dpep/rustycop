@@ -9,7 +9,7 @@
 //! Compare instructions: they repeat to about 0.1%, and time does not.
 
 use rustycop::dev::{Ast, RubyVersion, Scan, Source, parse_only};
-use rustycop::plugin::{Cop, Interests, Kind};
+use rustycop::plugin::{Cop, Cx, Interests, Kind};
 use std::hint::black_box;
 use std::io::BufRead;
 
@@ -20,6 +20,18 @@ struct Idle(Interests);
 impl Cop for Idle {
     fn interests(&self) -> Interests {
         self.0.clone()
+    }
+}
+
+/// Makes the engine work out the file's variables, which cops then share.
+struct AsksForScopes;
+
+impl Cop for AsksForScopes {
+    fn interests(&self) -> Interests {
+        Interests::new()
+    }
+    fn on_start<'a>(&self, cx: &mut Cx<'a>) {
+        black_box(cx.scopes().len());
     }
 }
 
@@ -97,6 +109,7 @@ fn main() {
         })
     };
     let empty = scan(&mut Scan::new(Vec::<(String, Idle)>::new()));
+    let scopes = scan(&mut Scan::new([("Scopes".to_owned(), AsksForScopes)]));
     let count = cops.len();
     let mut idle = Scan::new(cops);
     let full = scan(&mut idle);
@@ -110,6 +123,7 @@ fn main() {
         ("lower", lower - parse),
         ("tokens", tokens - lower),
         ("scan, no cops", empty - tokens),
+        ("scopes", scopes - empty),
         (&format!("scan, {count} cops"), full - tokens),
     ] {
         println!(

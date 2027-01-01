@@ -1,0 +1,5 @@
+scope 0 body=8 nodes=820959397
+scope 0 body=8 nodes=820959397
+  b 5 used
+    ref 9
+    asgn 5 in=5 referenced used by=9
