@@ -25,7 +25,9 @@ impl Cop for NumericLiteralPrefix {
     fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
         let source = node.source();
         let number = source.strip_prefix(['+', '-']).unwrap_or(source);
-        let Some(rest) = number.strip_prefix('0') else {
+        // This cuts a hexadecimal number too.
+        let integer = number.split(['e', 'E']).next().unwrap_or_default();
+        let Some(rest) = integer.strip_prefix('0') else {
             return;
         };
         let is_octal = |rest: &str| is_made_of(rest, |byte| matches!(byte, b'0'..=b'7'));
