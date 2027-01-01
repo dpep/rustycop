@@ -31,3 +31,5 @@
 #--- {"config": {"EnforcedStyle": "lf"}, "ruby": "3.4", "source": "a\n\\\n#a\r\n"}
 #--- {"config": {"EnforcedStyle": "lf"}, "ruby": "3.4", "source": "<<A\nA\n#a\r\n"}
 #--- {"config": {"EnforcedStyle": "lf"}, "ruby": "3.4", "source": "<<A\nA\n\n#a\r\n"}
+#--- {"config": {"EnforcedStyle": "lf"}, "ruby": "3.4", "source": "a\n\\\n\n#a\r\n"}
+#--- {"config": {"EnforcedStyle": "lf"}, "ruby": "3.4", "source": "a\n \\\n\\\n  #a\r\n"}

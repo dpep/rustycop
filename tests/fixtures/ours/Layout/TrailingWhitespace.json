@@ -183,6 +183,14 @@
 "b ",
 "A",
 ""],
-"offenses": []}
+"offenses": []},
+{"spec": "ours/Layout/TrailingWhitespace.rb:16", "ruby": "3.4",
+"source": [
+"<<A\\",
+"__END__",
+"b ",
+"A",
+""],
+"offenses": [{"at":[3,2,3,2,1],"severity":"convention","message":"Trailing whitespace detected.","correctable":true,"safe":true,"edits":[[14,14,"#{'"],[15,15,"'}"]]}]}
 ]
 }

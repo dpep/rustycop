@@ -576,7 +576,7 @@ examples	Layout/EmptyLinesAroundClassBody 310a4ae370da13eb	1.92.3 1.92.2 1.92.1 
 examples	Layout/EmptyLinesAroundExceptionHandlingKeywords 87f4323f2f991726	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/EmptyLinesAroundMethodBody 01526e6ab8e3af3a	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/EndAlignment d9be7cedb587648c	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-examples	Layout/EndOfLine 115df4e31a9ae7ec	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+examples	Layout/EndOfLine 9cc544f664b9b113	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/ExtraSpacing 775d65c610f6cd90	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/FirstArgumentIndentation d1ff30bd94eda72a	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/FirstArrayElementIndentation bf44bf9e14f3a983	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
@@ -614,7 +614,7 @@ examples	Layout/SpaceInsideParens a23546a6c7663607	1.92.3 1.92.2 1.92.1 1.92.0 1
 examples	Layout/SpaceInsideReferenceBrackets 02d62a0bf08f25aa	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/SpaceInsideStringInterpolation c5270c7f4d08ad39	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/TrailingEmptyLines 1d210c914c64d7e8	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-examples	Layout/TrailingWhitespace 29020e2483292a0f	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+examples	Layout/TrailingWhitespace ce334e0ae92e10fa	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Lint/AmbiguousAssignment 68bc6b22bebdf218	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Lint/AmbiguousBlockAssociation 0815f038e56570e3	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Lint/AmbiguousOperator 54bcb7e0b9d73a1a	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0

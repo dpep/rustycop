@@ -36,8 +36,16 @@ impl Ast {
                     && source.text().len() > last.span.end as usize
             }
             Some(comment) => {
-                let next = source.line_text(end + 1);
-                !next.trim().is_empty() && source.slice(*comment).starts_with('#')
+                let mut next = &source.text()[source.line_span(end + 1).start as usize..];
+                // Continued lines are no lines of their own.
+                loop {
+                    next = next.trim_start_matches([' ', '\t', '\x0b', '\x0c', '\r']);
+                    match next.strip_prefix("\\\n") {
+                        Some(rest) => next = rest,
+                        None => break,
+                    }
+                }
+                next.starts_with('#') && source.slice(*comment).starts_with('#')
             }
         };
         Some(if is_last {
@@ -62,7 +70,9 @@ fn last_on_heredoc_line(tokens: &[Token], source: &Source) -> Option<Token> {
     let end = source.line_span(source.line(tokens[begin].span.start)).end;
     let rest = tokens[begin..].iter();
     let rest = rest.take_while(|token| token.span.start <= end);
-    rest.filter(|token| token.kind != TokenKind::Comment)
-        .last()
+    let last = rest.filter(|token| token.kind != TokenKind::Comment).last();
+    // After `<<A \` there is nothing to come after the heredoc.
+    last.filter(|last| last.kind != TokenKind::HeredocBegin)
+        .or(tokens.last())
         .copied()
 }

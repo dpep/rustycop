@@ -19,7 +19,7 @@ Layout/EmptyLinesAroundClassBody	8	310a4ae370da13eb
 Layout/EmptyLinesAroundExceptionHandlingKeywords	1	87f4323f2f991726
 Layout/EmptyLinesAroundMethodBody	2	01526e6ab8e3af3a
 Layout/EndAlignment	7	d9be7cedb587648c
-Layout/EndOfLine	33	55d7548f824e8275
+Layout/EndOfLine	35	9cc544f664b9b113
 Layout/ExtraSpacing	32	775d65c610f6cd90
 Layout/FirstArgumentIndentation	11	d1ff30bd94eda72a
 Layout/FirstArrayElementIndentation	7	bf44bf9e14f3a983
@@ -57,7 +57,7 @@ Layout/SpaceInsideParens	6	a23546a6c7663607
 Layout/SpaceInsideReferenceBrackets	1	02d62a0bf08f25aa
 Layout/SpaceInsideStringInterpolation	4	c5270c7f4d08ad39
 Layout/TrailingEmptyLines	1	1d210c914c64d7e8
-Layout/TrailingWhitespace	15	f65cc09b3ef26f6d
+Layout/TrailingWhitespace	16	ce334e0ae92e10fa
 Lint/AmbiguousAssignment	1	68bc6b22bebdf218
 Lint/AmbiguousBlockAssociation	3	0815f038e56570e3
 Lint/AmbiguousOperator	4	54bcb7e0b9d73a1a
