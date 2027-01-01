@@ -293,18 +293,14 @@ fn a_cop_that_asks_for_too_much_is_handed_over() {
 fn a_cop_that_reports_settings_for_a_todo_file_needs_ruby() {
     let refusal = |body: &str| message(body, "foo").unwrap_err();
     assert_eq!(
-        refusal("exclude_limit 'Max'"),
-        "probe.rb:5: `exclude_limit` in the class body"
-    );
-    assert_eq!(
         refusal("include ConfigurableEnforcedStyle"),
         "probe.rb:5: `include ConfigurableEnforcedStyle`"
     );
-    for call in [
-        "self.max = 3",
-        "opposite_style_detected",
-        "correct_style_detected",
-    ] {
+    assert_eq!(
+        refusal("exclude_limit 'Max'\ndef on_send(node) = self.max = 1.5"),
+        "probe.rb:5: an unusual value for `Max`"
+    );
+    for call in ["opposite_style_detected", "correct_style_detected"] {
         let refusal = refusal(&format!("def on_send(node)\n{call}\nend"));
         assert!(refusal.starts_with("probe.rb:6: `"), "{refusal}");
     }
@@ -356,4 +352,38 @@ fn a_disabled_offense_is_not_fixed() {
     assert_eq!(run("foo"), Err("probe.rb:7: `fix.exotic`".into()));
     assert_eq!(run("foo # rubocop:disable Test/Probe"), Ok(None));
     assert_eq!(run("foo # rubocop:todo Test"), Ok(None));
+}
+
+#[test]
+fn a_cop_runs_for_the_rubies_it_names() {
+    let body = |calls: &str| {
+        format!(
+            "extend TargetRubyVersion\n{calls}\ndef on_int(node) = add_offense(node, message: 'x')"
+        )
+    };
+    let runs = |calls: &str| message(&body(calls), "1").unwrap().is_some();
+    assert!(runs("minimum_target_ruby_version 2.7"));
+    assert!(!runs("minimum_target_ruby_version 9.1"));
+    assert!(runs("maximum_target_ruby_version 9.1"));
+    assert!(!runs("maximum_target_ruby_version 2.5"));
+}
+
+#[test]
+fn a_cop_notes_the_limit_that_would_allow_what_it_finds() {
+    let cop = cop("exclude_limit 'MaxDepth'
+      exclude_limit 'CountAsOne', method_name: 'ones'
+      def on_send(node)
+        self.max_depth = node.arguments.size
+        self.ones = 1
+      end");
+    let def = cop.cop.unwrap().def();
+    let config = CopConfig::from_sections("Test/Probe", Map::new());
+    let report = lint(&def, &config, None, "foo(1, 2)\nfoo(1, 2, 3)\nfoo").unwrap();
+    let lines: Vec<_> = report
+        .allowed
+        .iter()
+        .flat_map(|(_, it)| it.lines())
+        .collect();
+    let expected = [["limit", "MaxDepth", "3"], ["limit", "CountAsOne", "1"]];
+    assert_eq!(lines, expected);
 }

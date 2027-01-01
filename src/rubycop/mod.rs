@@ -28,7 +28,7 @@ mod tests;
 
 pub use ir::Refusal;
 
-use crate::cop::{Cop, CopDef, Cx, Interests};
+use crate::cop::{Cop, CopDef, CopMeta, Cx, Interests};
 use crate::tree::{Kind, Node};
 use ir::{Callee, Program};
 use read::Library;
@@ -98,18 +98,22 @@ impl RubyCop {
 
     pub fn def(&self) -> CopDef {
         let cop = self.compiled.clone();
-        CopDef::new(self.name.clone(), move |config| {
+        let meta = cop.meta.clone();
+        let mut def = CopDef::new(self.name.clone(), move |config| {
             Ok(Running {
                 settings: Settings::new(&cop.program.sections, config),
                 cop: cop.clone(),
             })
-        })
+        });
+        def.meta = meta;
+        def
     }
 }
 
 struct Compiled {
     program: Program,
     interests: Interests,
+    meta: CopMeta,
     /// The method for each type of node, on the way in and out.
     enter: Vec<Option<usize>>,
     leave: Vec<Option<usize>>,
@@ -191,6 +195,7 @@ fn compile(
     let none = || vec![None; Kind::ALL.len()];
     let mut compiled = Compiled {
         interests: Interests::new(),
+        meta: parts.meta.clone(),
         enter: none(),
         leave: none(),
         on_start,

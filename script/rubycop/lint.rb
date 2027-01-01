@@ -5,17 +5,22 @@
 #
 #     ruby script/rubycop/lint.rb COP.rb... < PATHS
 #
-# `ruby -r` loads what the cops' gem would, such as Active Support.
+# `ruby -r` loads what the cops' gem would, such as Active Support, or that gem.
+# `CONFIG` names a JSON file with cop names, `AllCops` and their options.
 #
 # One line for each cop and file with offenses, or where the cop raised.
 
 require "rubocop"
 require_relative "../record/shared"
 
-before = RuboCop::Cop::Registry.global.to_a
-ARGV.each { |path| require File.expand_path(path) }
-cops = RuboCop::Cop::Registry.global.to_a - before
-config = RuboCop::Config.new({ "AllCops" => { "TargetRubyVersion" => 3.4 } }, "/project/.rubocop.yml")
+files = ARGV.map { |path| File.realpath(path) }
+files.each { |path| require path }
+cops = RuboCop::Cop::Registry.global.to_a.select do |cop|
+  files.include?(Object.const_source_location(cop.name).first)
+end
+sections = ENV["CONFIG"] ? JSON.parse(File.read(ENV["CONFIG"])) : {}
+sections["AllCops"] = { "TargetRubyVersion" => 3.4, **sections.fetch("AllCops", {}) }
+config = RuboCop::Config.new(sections, "/project/.rubocop.yml")
 registry = RuboCop::Cop::Registry.new(cops)
 
 $stdin.each_line(chomp: true) do |path|
@@ -27,7 +32,10 @@ $stdin.each_line(chomp: true) do |path|
   cops.each do |cop|
     line = { "cop" => cop.cop_name, "path" => path }
     begin
-      report = RuboCop::Cop::Commissioner.new([cop.new(config)], [], raise_error: true).investigate(source)
+      cop = cop.new(config)
+      next unless cop.relevant_file?(path)
+
+      report = RuboCop::Cop::Commissioner.new([cop], [], raise_error: true).investigate(source)
       line["offenses"] = Recording.offenses(report.offenses.sort)
       next if line["offenses"].empty?
     rescue StandardError => e

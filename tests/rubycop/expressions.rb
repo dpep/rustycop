@@ -294,3 +294,26 @@ case 'x' when *%w[a b], 'c' then 1 else 2 end
 { a: 1 }.is_a?(Hash)
 %w[a b].each_with_index.select { |text, index| index == 1 }
 nil.to_h.keys
+[1.0, 0.5, -3.25, 100.0, 0.0].map(&:to_s)
+Array(nil) + Array([1, 2]) + Array('a') + Array(:b) + Array(Set[3])
+Integer(4)
+[[1, 2], [3], [1, 2]].group_by(&:itself).to_a
+nil.respond_to?(:receiver)
+nil.respond_to?(:to_a)
+/b(c)/.match(:abcd)[1]
+%w[a b].map.with_index { |name, n| "#{name}#{n}" }
+%w[a b].map.with_index(1) { |name, n| [n, name] }
+%w[a b].map.with_index { |name| name }
+[3.0, 2.5, -1.0].map { |n| [n > 2, n <= 2.5, n < -1.0, n >= 3] }
+[2 > 1.5, 2 < 1.5]
+1.5.is_a?(Float)
+(1..2).is_a?(Range)
+nil.is_a?(NilClass)
+/(a)(b)?(c)/.match('ac').captures
+[-3.abs, 4.abs]
+/a/.is_a?(Regexp)
+['a', /b/].any?(Regexp)
+Set[1, 2].add(2).add(3).to_a
+(Set[1] << 2).include?(2)
+[Set[1].add?(1), Set[1].add?(2).to_a]
+[[1, :a].all?(Integer), [1].all?(Integer), [1].none?(Symbol), [:a].none?(Symbol), [].any?(Integer), [].all?(Integer)]

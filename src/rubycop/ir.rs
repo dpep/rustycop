@@ -266,6 +266,9 @@ pub(super) enum Expr {
     /// What a module holds, which outlives the file, so that it has to be set in
     /// this one before it is read.
     Global(usize, Place),
+    /// What `self.max = 3` does for the option of `exclude_limit`, with the value
+    /// in the first variable.
+    Limit(String, Place),
     /// By its place in `Program::sections`.
     Setting(usize),
     Yield(Vec<Expr>, Place),
@@ -315,6 +318,10 @@ pub(super) enum Item {
 pub(super) enum Static {
     /// `Parser::Source::Range.new`
     NewRange,
+    /// `Array(list)`
+    ToArray,
+    /// `Integer(text)`
+    ToInteger,
     Basename,
     Dirname,
     Extname,
@@ -336,6 +343,10 @@ pub(super) enum Class {
     Integer,
     Array,
     Hash,
+    Float,
+    Regexp,
+    Range,
+    Nil,
     /// `RuboCop::AST::Node` and those derived from it.
     Node(Kinds),
 }
@@ -348,6 +359,10 @@ impl Class {
             "Integer" => Class::Integer,
             "Array" => Class::Array,
             "Hash" => Class::Hash,
+            "Float" => Class::Float,
+            "Regexp" => Class::Regexp,
+            "Range" => Class::Range,
+            "NilClass" => Class::Nil,
             "RuboCop::AST::Node" | "AST::Node" | "Parser::AST::Node" => {
                 Class::Node(Kinds::of(Kind::ALL))
             }

@@ -110,6 +110,14 @@ impl<'r> Run<'r, '_, '_> {
                 self.change(list, x)?.extend(values);
                 Value::Array(list.clone())
             }
+            // One beyond the end adds more than that element.
+            (Method::SetAt, [index @ Value::Int(_), value]) => {
+                let Some(n) = self.index(index, size).filter(|n| *n < size) else {
+                    return Ok(None);
+                };
+                self.change(list, x)?[n] = value.clone();
+                value.clone()
+            }
             (Method::Unshift, values) => {
                 self.change(list, x)?.splice(..0, values.iter().cloned());
                 Value::Array(list.clone())
@@ -194,6 +202,16 @@ impl<'r> Run<'r, '_, '_> {
                 }
                 (Method::IsEmpty, []) => return Ok(Some(Value::Bool(list.len() == 0))),
                 (Method::ToSet, []) => return Ok(Some(Value::Set(list.clone()))),
+                (Method::Push | Method::Add | Method::AddNew, [value]) => {
+                    let is_new = !self.has(&list.to_vec(), value, x)?;
+                    if is_new {
+                        self.change(list, x)?.push(value.clone());
+                    }
+                    return Ok(Some(match method {
+                        Method::AddNew if !is_new => Value::Nil,
+                        _ => Value::Set(list.clone()),
+                    }));
+                }
                 (Method::Plus | Method::Union, [Value::Array(other) | Value::Set(other)]) => {
                     let mut values = list.to_vec();
                     values.extend(other.to_vec());
@@ -323,6 +341,15 @@ impl<'r> Run<'r, '_, '_> {
                     }
                 }
                 Value::Bool(false)
+            }
+            (Method::Any | Method::All | Method::None, [wanted]) => {
+                let until = method != Method::All;
+                for value in all() {
+                    if self.case_eq(wanted, &value, at)? == until {
+                        return Ok(Some(Value::Bool(method == Method::Any)));
+                    }
+                }
+                Value::Bool(method != Method::Any)
             }
             (Method::Any | Method::All | Method::None | Method::One, []) => {
                 let mut yes = 0;
@@ -454,6 +481,17 @@ impl<'r> Run<'r, '_, '_> {
                 self.run_given(given, &[group], at, base)?;
             }
             return Ok(Some(whole));
+        }
+        if let (Method::MapWithIndex, [] | [Value::Int(_)]) = (method, x.args) {
+            let first = match x.args {
+                [Value::Int(first)] => *first,
+                _ => 0,
+            };
+            let mut mapped = Vec::new();
+            for (value, n) in (0..).map_while(get).zip(first..) {
+                mapped.push(self.run_given(given, &[value, Value::Int(n)], at, base)?);
+            }
+            return Ok(Some(Value::list(mapped)));
         }
         if let (Method::Grep, [wanted]) = (method, x.args) {
             let mut found = Vec::new();

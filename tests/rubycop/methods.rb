@@ -128,3 +128,30 @@ def answer
   b = [1, 2].map { |n; a| a = n; a }
   [a, b]
 end
+
+def answer
+  found = {}
+  lists = [[:a, 1], [:b, 2], [:a, 3]]
+  lists.each { |key, n| (found[key] ||= []) << n }
+  counts = { a: 1 }
+  counts[:a] += 4
+  counts[:a] &&= counts[:a] * 2
+  counts[:z] &&= 1
+  list = [1, nil]
+  list[1] ||= 5
+  [found.to_a, counts.to_a, list, asked]
+end
+def asked
+  @asked = 0
+  hash = {}
+  hash[ask] ||= 2
+  [@asked, hash.to_a]
+end
+def ask = @asked += 1
+
+def answer
+  @seen = Set.new
+  first = @seen.dup.to_a if false
+  [note(1), note(2), note(1), @seen.to_a, first]
+end
+def note(n) = @seen.add?(n) ? :new : :old

@@ -26,6 +26,20 @@ impl<'r> Run<'r, '_, '_> {
                     .starts_with(|c: char| !matches!(c, ' ' | '\t'..='\r' | '\0'));
                 Value::Bool(is_first && before.chars().all(|c| matches!(c, ' ' | '\t'..='\r')))
             }
+            (Static::ToArray, [Value::Nil]) => Value::list(Vec::new()),
+            (Static::ToArray, [list @ Value::Array(_)]) => list.clone(),
+            (Static::ToArray, [Value::Set(list)]) => Value::list(list.to_vec()),
+            (
+                Static::ToArray,
+                [
+                    one @ (Value::Str(_)
+                    | Value::Sym(_)
+                    | Value::Int(_)
+                    | Value::Bool(_)
+                    | Value::Regex(_)),
+                ],
+            ) => Value::list(vec![one.clone()]),
+            (Static::ToInteger, [Value::Int(value)]) => Value::Int(*value),
             (Static::Basename, [Value::Str(path)]) => Value::string(basename(path)),
             (Static::Basename, [Value::Str(path), Value::Str(suffix)]) => {
                 let name = basename(path);

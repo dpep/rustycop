@@ -1,0 +1,9 @@
+{
+  "app/loud.rb": [["Acme/NoPuts",2,"No `puts` here (1)."],["Acme/NoPuts",8,"No `puts` here (5)."]],
+  "app/models/user.rb": [["Acme/Settings",2,"[\"3.3\", true, true, true, \"Acme/Settings\", false]"]],
+  "app/own.rb": [["Acme/NoPuts",2,"No `puts` here (1)."],["Acme/Settings",2,"[7, 8, [\"a\", \"b\", :c, 1, true, nil], true, \"platform\", true, nil, false, :none, true, false]"]],
+  "app/quiet.rb": [["Acme/Settings",2,"[99, 99, \"single_quotes\", 2, false, nil, 7, true, false]"]],
+  "lib/other.rb": [],
+  "lib/tool.rb": [["Acme/NoPuts",2,"No `puts` here (1)."],["Acme/Settings",2,"[2, 3, [], false, \"platform\", true, nil, false, :none, true, false]"]],
+  "spec/tool_spec.rb": [["Acme/Settings",2,"[99, 99, \"single_quotes\", 2, false, nil, 7, true, false]"]]
+}

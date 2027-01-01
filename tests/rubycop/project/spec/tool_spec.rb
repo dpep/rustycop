@@ -1,0 +1,2 @@
+# others
+puts 1

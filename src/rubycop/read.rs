@@ -2,6 +2,7 @@
 
 use super::facts::{Owned, is_class_method, is_inherited, owned};
 use super::ir::{Place, Refusal};
+use crate::cop::CopMeta;
 use crate::tree::{Ast, Kind, Node, RubyVersion};
 use std::sync::Arc;
 
@@ -54,6 +55,8 @@ pub(super) enum Named {
 #[derive(Default)]
 pub(super) struct Parts<'l> {
     pub(super) corrects: bool,
+    /// Which versions of Ruby the cop is for.
+    pub(super) meta: CopMeta,
     /// The class, its mixins and superclasses, in the order that Ruby asks them.
     pub(super) chain: Vec<usize>,
     /// Methods and matchers, in the same order. The first of a name counts.
@@ -77,6 +80,8 @@ pub(super) enum MemberKind<'l> {
     /// An instance variable.
     Reader(String),
     Writer(String),
+    /// Of `exclude_limit`, for this option.
+    Limit(String),
     /// Something defines it that we don't understand.
     Unknown(String),
 }
@@ -127,6 +132,23 @@ impl Library {
             line: at.line,
             what: what.into(),
         }
+    }
+
+    /// Whether an attribute is only ever set to one and the same part of the
+    /// config, so that it doesn't matter which cop does it.
+    fn is_set_by_config(&self, name: &str) -> bool {
+        let setter = format!("{name}=");
+        let roots = self.files.iter().filter_map(|file| file.ast.root());
+        let calls = roots.flat_map(|root| root.each_node());
+        let calls = calls.filter(|node| node.kind().is_call() && node.is_method(&setter));
+        let values: Vec<_> = calls.map(Node::first_argument).collect();
+        let [Some(first), rest @ ..] = &values[..] else {
+            return false;
+        };
+        is_part_of_config(*first)
+            && rest
+                .iter()
+                .all(|value| value.is_some_and(|value| value.same_code(*first)))
     }
 
     fn is_cop_file(&self, file: u16) -> bool {
@@ -288,6 +310,7 @@ pub(super) fn parts<'l>(
         is_class: true,
         refusals,
         corrects: false,
+        meta: CopMeta::default(),
         members: Vec::new(),
         mixins: Vec::new(),
     };
@@ -349,6 +372,12 @@ pub(super) fn singletons<'l>(
                         }
                         (Kind::Send, "attr_accessor") => {
                             for name in node.arguments().filter_map(literal_name) {
+                                if !library.is_set_by_config(name) {
+                                    let what = "what other cops may have set";
+                                    let kind = MemberKind::Unknown(what.into());
+                                    members.push(member(node, name, kind));
+                                    continue;
+                                }
                                 let global = format!("{}.{name}", modules[module].path);
                                 let reader = MemberKind::Reader(global.clone());
                                 members.push(member(node, name, reader));
@@ -375,6 +404,7 @@ struct Reader<'x, 'l> {
     is_class: bool,
     refusals: &'x mut Vec<Refusal>,
     corrects: bool,
+    meta: CopMeta,
     members: Vec<Member<'l>>,
     /// Those included, in the order that Ruby asks them.
     mixins: Vec<usize>,
@@ -415,6 +445,7 @@ impl<'l> Reader<'_, 'l> {
         let (mixins, members) = self.module(class);
         let mut parts = Parts {
             corrects: self.corrects,
+            meta: std::mem::take(&mut self.meta),
             chain: vec![class],
             members,
         };
@@ -561,6 +592,35 @@ impl<'l> Reader<'_, 'l> {
                     }
                 }
             }
+            ("exclude_limit", [option, rest @ ..]) => {
+                let name = match rest {
+                    [] => literal_name(*option).map(snake_case),
+                    [names] => {
+                        let pair = names.pairs().next();
+                        let value = pair.and_then(Node::pair_value);
+                        value.and_then(literal_name).map(str::to_owned)
+                    }
+                    _ => None,
+                };
+                let (Some(option), Some(name)) = (literal_name(*option), name) else {
+                    return self.refuse(node, "an unusual `exclude_limit`");
+                };
+                let kind = MemberKind::Limit(option.to_owned());
+                self.add(node, &format!("{name}="), kind, true);
+            }
+            ("minimum_target_ruby_version" | "maximum_target_ruby_version", [version])
+                if self.is_class =>
+            {
+                let Some(version) = ruby_version(version.source()) else {
+                    return self.refuse(node, format!("an unusual `{name}`"));
+                };
+                match name {
+                    // Derived classes don't inherit it.
+                    _ if self.depth > 0 => {}
+                    "minimum_target_ruby_version" => self.meta.min_ruby = Some(version),
+                    _ => self.meta.max_ruby = Some(version),
+                }
+            }
             // Forwardable's.
             ("def_delegators", [to, names @ ..]) => {
                 for name in names.iter().filter_map(|name| literal_name(*name)) {
@@ -590,6 +650,7 @@ impl<'l> Reader<'_, 'l> {
                 self.corrects |= self.is_class;
                 return;
             }
+            "RuboCop::ExcludeLimit" | "RuboCop::Cop::TargetRubyVersion" => return,
             // Nothing that a class method could change.
             "RuboCop::Cop::Util" | "RuboCop::AST::NodePattern::Macros" | "Forwardable" => return,
             // `RuboCop::NodePattern` is another name of it.
@@ -661,6 +722,26 @@ impl<'l> Reader<'_, 'l> {
     }
 }
 
+/// `3.1` is a number, and so has one digit after the point.
+fn ruby_version(text: &str) -> Option<(u8, u8)> {
+    let (major, minor) = text.split_once('.')?;
+    let has_one = minor.len() == 1;
+    has_one.then_some(())?;
+    Some((major.parse().ok()?, minor.parse().ok()?))
+}
+
+/// As `ExcludeLimit` names a method after an option.
+fn snake_case(option: &str) -> String {
+    let mut name = String::new();
+    for c in option.chars() {
+        if c.is_ascii_uppercase() && !name.is_empty() {
+            name.push('_');
+        }
+        name.push(c.to_ascii_lowercase());
+    }
+    name
+}
+
 /// Whether this `inherited` does what the one of RuboCop does, as in
 /// `RuboCop::Cop::RSpec::Base`.
 fn enlists(node: Node<'_>) -> bool {
@@ -669,6 +750,15 @@ fn enlists(node: Node<'_>) -> bool {
         call.source(),
         "super" | "RuboCop::Cop::Base.inherited(subclass)"
     ))
+}
+
+/// `config["A"]["B"]`
+fn is_part_of_config(node: Node<'_>) -> bool {
+    node.is_method("[]")
+        && node.arguments().all(|arg| arg.kind() == Kind::Str)
+        && node
+            .receiver()
+            .is_some_and(|of| of.is_command("config") || is_part_of_config(of))
 }
 
 fn own_name(path: &str) -> &str {

@@ -163,15 +163,26 @@ which see the same nodes as any cop here. It does what Ruby does or it stops, at
 - *A method* gets to something only Ruby can do: Ruby gets that file. So do files where Ruby would raise, where the exact
   answer isn't known, or where the cop exceeds its limits on steps, recursion or size, as code from others could hang.
 
-Both name the file, line and call. A call that feeds todo files (D10), such as `exclude_limit` or
-`opposite_style_detected`, is refused like anything else unknown, until there is an API to record it.
+Both name the file, line and call.
+
+*What a cop is made of* is found as Ruby finds it: the class, its mixins and superclasses, in Ruby's order, with `super`
+going up that chain and constants looked up lexically, then along it. `read` therefore takes the cops' files and a
+library: the helpers, and the files of RuboCop and its plugins that the cops build on. Base's own methods are known
+here; other mixins are read like any code. A cop is refused if something else has a say in what it is: its class exists
+in RuboCop or in another file, or a file reopens one of RuboCop's modules. What a module keeps for the whole run, such
+as `Language.config`, can be read only after the cop has set it for the same file.
+
+*Settings* come from our config loader and are turned into Ruby's objects once per resolved config. `tests/rubycop/project`
+has a todo file, a department's settings and a config in a subdirectory, and RuboCop's answers.
+
+*Todo files* (D10): `exclude_limit` records what would allow the offense. A file that reaches the calls about styles,
+such as `opposite_style_detected`, goes to Ruby until names known only at run time can be recorded.
 
 Interests come from running each hook on a call whose name is none that it compares with. If that provably returns
 without having done anything, the cop sees only the names it compares with. When in doubt it sees every call.
 
 What the interpreter knows of RuboCop is recorded from RuboCop: which nodes have which methods (`facts.txt`), what these
-answer (`probe.txt`), and what Ruby makes of plain expressions (`expressions.txt`).
-
+answer (`probe.txt`), and what Ruby makes of plain expressions and methods (`expressions.txt`, `methods.txt`).
 
 **YAML rules** use NodePattern syntax, so moving a cop is mostly pasting its pattern:
 

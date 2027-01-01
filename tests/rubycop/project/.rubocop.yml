@@ -1,0 +1,39 @@
+inherit_from: .rubocop_todo.yml
+
+require:
+  - ./cops/settings.rb
+  - ./cops/no_puts.rb
+
+inherit_mode:
+  merge:
+    - Exclude
+
+AllCops:
+  TargetRubyVersion: 3.3
+  NewCops: disable
+  SuggestExtensions: false
+  Exclude:
+    - 'cops/**/*'
+
+Acme:
+  Owner: platform
+
+Acme/Settings:
+  Names:
+    - a
+    - 'b'
+    - :c
+    - 1
+    - true
+    - null
+  Words: !ruby/regexp /^ba[rz]$/i
+  Nested:
+    Deep: {Value: 4}
+    3: three
+
+Acme/NoPuts:
+  Include:
+    - app/**/*.rb
+    - lib/**/*.rb
+  Exclude:
+    - app/quiet.rb

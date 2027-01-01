@@ -1,5 +1,6 @@
 //! The methods of Ruby's own classes, and what every object can do.
 
+use super::facts::{Kinds, nodes_with};
 use super::ir::{Call, Class, Place};
 use super::regex::{Group, Match, Regex};
 use super::run::{Flow, Run};
@@ -21,6 +22,7 @@ macro_rules! methods {
                     "member?" => "include?",
                     "has_key?" => "key?",
                     "append" => "push",
+                    "with_object" => "each_with_object",
                     "instance_of?" => return None,
                     name => name,
                 };
@@ -37,7 +39,7 @@ macro_rules! methods {
 methods! {
     // Any object.
     IsNil "nil?" Eq "==" Ne "!=" Not "!" CaseEq "===" Equal "equal?" Eql "eql?" IsA "is_a?"
-    KindOf "kind_of?" RespondsTo "respond_to?" Freeze "freeze" ToS "to_s" ToSym "to_sym" ToA "to_a" Inspect "inspect"
+    KindOf "kind_of?" RespondsTo "respond_to?" Freeze "freeze" Itself "itself" ToS "to_s" ToSym "to_sym" ToA "to_a" Inspect "inspect"
     IsBlank "blank?" IsPresent "present?" Presence "presence" Excludes "exclude?" Then "then"
     // Strings, symbols and numbers.
     Plus "+" Minus "-" Negative "-@" Times "*" Percent "%" Lt "<" Le "<=" Gt ">" Ge ">=" At "[]"
@@ -45,14 +47,14 @@ methods! {
     StartsWith "start_with?" EndsWith "end_with?" Includes "include?" Matches "match?" Match "match"
     Search "=~" Sub "sub" Gsub "gsub" Split "split" Strip "strip" Lstrip "lstrip" Rstrip "rstrip"
     Chomp "chomp" Downcase "downcase" Upcase "upcase" Capitalize "capitalize"
-    DeletePrefix "delete_prefix" DeleteSuffix "delete_suffix" ToI "to_i" Succ "succ"
+    DeletePrefix "delete_prefix" DeleteSuffix "delete_suffix" ToI "to_i" Succ "succ" Abs "abs" Captures "captures"
     Bytesize "bytesize" IsValidEncoding "valid_encoding?" Chars "chars" Scan "scan" Tr "tr"
     EachLine "each_line" IsSameLetters "casecmp?"
     // Arrays, sets and enumerators.
     Each "each" EachWithIndex "each_with_index" EachWithObject "each_with_object" Map "map"
-    FlatMap "flat_map" FilterMap "filter_map" Select "select" Filter "filter" Reject "reject"
+    MapWithIndex "map.with_index" FlatMap "flat_map" FilterMap "filter_map" Select "select" Filter "filter" Reject "reject"
     Find "find" Detect "detect" Any "any?" All "all?" None "none?" One "one?" Count "count"
-    First "first" Last "last" ToSet "to_set" Uniq "uniq" Compact "compact"
+    First "first" Last "last" ToSet "to_set" Add "add" AddNew "add?" Uniq "uniq" Compact "compact"
     Flatten "flatten" Reverse "reverse" Push "<<" Take "take" Drop "drop" Index "index"
     Intersects "intersect?" Sum "sum" TakeWhile "take_while" Union "|" Intersection "&"
     Pop "pop" Shift "shift" PushAll "push" Unshift "unshift" Concat "concat" Dup "dup"
@@ -71,7 +73,7 @@ methods! {
     ShortName "short_name" Namespace "namespace" Identifier "identifier" ParentClass "parent_class"
     Condition "condition" IfBranch "if_branch" ElseBranch "else_branch" LeftSibling "left_sibling"
     RightSibling "right_sibling" LeftSiblings "left_siblings" RightSiblings "right_siblings"
-    SendNode "send_node" BlockNode "block_node" Pairs "pairs" Keys "keys" Values "values" Key "key"
+    Branches "branches" Branch "branch" SendNode "send_node" BlockNode "block_node" Pairs "pairs" Keys "keys" Values "values" Key "key"
     EachAncestor "each_ancestor" Ancestors "ancestors" EachNode "each_node"
     EachDescendant "each_descendant" Descendants "descendants" EachChildNode "each_child_node"
     FirstLine "first_line" Join "join" LastLine "last_line" LineCount "line_count" Selector "selector"
@@ -183,7 +185,15 @@ impl<'r> Run<'r, '_, '_> {
             Value::Corrector => self.correct(method, &x)?,
             Value::Str(text) => self.str(method, text, &x)?,
             Value::Sym(name) => self.sym(method, name, &x)?,
-            Value::Int(value) => self.int(method, *value, &x)?,
+            Value::Int(value) => match args {
+                [Value::Float(other)] => compare_floats(method, *value as f64, *other),
+                _ => self.int(method, *value, &x)?,
+            },
+            Value::Float(value) => match args {
+                [Value::Float(other)] => compare_floats(method, *value, *other),
+                [Value::Int(other)] => compare_floats(method, *value, *other as f64),
+                _ => None,
+            },
             Value::Array(list) => self.array(method, list, &x)?,
             Value::Set(list) => self.set(method, list, &x)?,
             Value::Each(values) => self.each(method, values, &x)?,
@@ -200,13 +210,18 @@ impl<'r> Run<'r, '_, '_> {
                     Some(Value::Bool(self.is_match(regex, text, call.at)?))
                 }
                 (Method::Matches, [Value::Nil]) => Some(Value::Bool(false)),
-                (Method::Match, [Value::Str(text)]) if call.given.is_none() => {
+                (Method::Match, [Value::Str(text) | Value::Sym(text)]) if call.given.is_none() => {
                     Some(self.find_match(regex, text, call.at)?)
                 }
                 (Method::Source, []) => Some(Value::string(&*regex.source)),
                 _ => None,
             },
             Value::Match(found) => match (method, args) {
+                (Method::Captures, []) => {
+                    let groups = 1..found.groups.len();
+                    let groups = groups.map(|n| self.group(found, Some(n), call.at));
+                    Some(Value::list(groups.collect::<Result<_, _>>()?))
+                }
                 (Method::At, [Value::Int(group)]) => {
                     Some(self.group(found, usize::try_from(*group).ok(), call.at)?)
                 }
@@ -266,7 +281,13 @@ impl<'r> Run<'r, '_, '_> {
             (Method::IsA | Method::KindOf, [Value::Class(class)]) => {
                 Value::Bool(self.is_a(value, *class, at)?)
             }
-            (Method::Freeze, []) => value.clone(),
+            (Method::Freeze | Method::Itself, []) => value.clone(),
+            // No object has the methods of a node.
+            (Method::RespondsTo, [Value::Sym(name)])
+                if matches!(value, Value::Nil) && nodes_with(name) != Kinds::default() =>
+            {
+                Value::Bool(matches!(&**name, "to_a" | "to_h"))
+            }
             (Method::Then, []) => {
                 let Some(given) = &x.call.given else {
                     return Ok(None);
@@ -374,6 +395,10 @@ impl<'r> Run<'r, '_, '_> {
             | (Value::Str(_), Class::String)
             | (Value::Int(_), Class::Integer)
             | (Value::Array(_), Class::Array)
+            | (Value::Float(_), Class::Float)
+            | (Value::Regex(_), Class::Regexp)
+            | (Value::Ints(..), Class::Range)
+            | (Value::Nil, Class::Nil)
             | (Value::Hash(_), Class::Hash) => true,
             (Value::Node(node), Class::Node(kinds)) => kinds.contains(node.kind()),
             _ => false,
@@ -540,6 +565,10 @@ impl<'r> Run<'r, '_, '_> {
             Value::Bool(true) => Text::Ref("true"),
             Value::Bool(false) => Text::Ref("false"),
             Value::Int(value) => Text::from(value.to_string()),
+            // Others have an exponent.
+            Value::Float(value) if *value == 0.0 || (1e-4..1e16).contains(&value.abs()) => {
+                Text::from(format!("{value:?}"))
+            }
             Value::Sym(text) | Value::Str(text) => text.clone(),
             Value::Array(_) => Text::from(self.inspect(value, at)?),
             Value::Regex(regex) => Text::from(regex.to_s()),
@@ -550,7 +579,7 @@ impl<'r> Run<'r, '_, '_> {
     pub(super) fn inspect(&self, value: &Value<'r>, at: Place) -> Flow<'r, String> {
         Ok(match value {
             Value::Nil => "nil".into(),
-            Value::Bool(_) | Value::Int(_) => self.to_s(value, at)?.to_string(),
+            Value::Bool(_) | Value::Int(_) | Value::Float(_) => self.to_s(value, at)?.to_string(),
             Value::Str(text) => match quoted(text) {
                 Some(text) => text,
                 None => return self.escape(at, "`inspect` of unusual characters"),
@@ -628,6 +657,7 @@ impl<'r> Run<'r, '_, '_> {
             (Method::Zero, []) => Some(Value::Bool(value == 0)),
             (Method::Positive, []) => Some(Value::Bool(value > 0)),
             (Method::ToI, []) => Some(Value::Int(value)),
+            (Method::Abs, []) => value.checked_abs().map(Value::Int),
             (Method::Succ, []) => value.checked_add(1).map(Value::Int),
             _ => None,
         })
@@ -973,6 +1003,16 @@ impl<'r> Run<'r, '_, '_> {
         out.push_str(&text[done.min(text.len())..]);
         Ok(Some(out))
     }
+}
+
+fn compare_floats<'r>(method: Method, a: f64, b: f64) -> Option<Value<'r>> {
+    Some(Value::Bool(match method {
+        Method::Lt => a < b,
+        Method::Le => a <= b,
+        Method::Gt => a > b,
+        Method::Ge => a >= b,
+        _ => return None,
+    }))
 }
 
 /// Where `[from..to]` starts and ends in something of this size, as Ruby counts.

@@ -77,6 +77,8 @@ impl<'r> Run<'r, '_, '_> {
             Method::SendNode => Value::node(node.send_node()),
             Method::DefModifier => Value::node(node.def_modifier()),
             Method::Condition => Value::node(node.condition()),
+            Method::Branches => Value::array(node.branches().into_iter().map(Value::node)),
+            Method::Branch if kind == Kind::Ensure => slot(1),
             Method::IfBranch => Value::node(node.if_branch()),
             Method::ElseBranch => Value::node(node.else_branch()),
             Method::Keyword => match (kind, node.keyword()) {

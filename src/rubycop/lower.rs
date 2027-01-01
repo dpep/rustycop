@@ -8,7 +8,7 @@ use super::ir::{
 };
 use super::methods::Method;
 use super::read::{
-    Library, Member, MemberKind, Module, Named, Parts, constant_name, cop_name, resolve,
+    Library, Member, MemberKind, Module, Named, Parts, at_path, constant_name, cop_name,
     singletons, statements,
 };
 use super::regex::Regex;
@@ -35,7 +35,7 @@ pub(super) struct Lowerer<'x, 'l> {
     parts: &'x Parts<'l>,
     pub(super) program: Program,
     /// By the place of their definition.
-    callees: FxHashMap<usize, Callee>,
+    callees: FxHashMap<usize, Result<Callee, Refusal>>,
     /// The methods of modules, by module and name.
     functions: FxHashMap<(usize, String), Callee>,
     /// By the module that looks them up.
@@ -154,7 +154,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         let parts: &'x Parts<'l> = self.parts;
         let member = &parts.members[index];
         if let Some(callee) = self.callees.get(&index) {
-            return Ok(*callee);
+            return callee.clone();
         }
         // Names in a pattern mean what they mean where it is written.
         let before = std::mem::replace(&mut self.home, member.home);
@@ -170,13 +170,14 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         };
         // It is known before its helpers, because one may call it again.
         let callee = callee.and_then(|callee| {
-            self.callees.insert(index, callee);
+            self.callees.insert(index, Ok(callee));
             if let Callee::Matcher(matcher) = callee {
                 self.supply(matcher)?;
             }
             Ok(callee)
         });
         self.home = before;
+        self.callees.insert(index, callee.clone());
         callee
     }
 
@@ -199,6 +200,10 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             MemberKind::Writer(name) => {
                 params.targets.before.push(Target::Local(0));
                 Expr::SetIvar(self.slot_of(name), Box::new(Expr::Local(0)))
+            }
+            MemberKind::Limit(option) => {
+                params.targets.before.push(Target::Local(0));
+                Expr::Limit(option.clone(), member.at)
             }
             MemberKind::Unknown(what) => return Err(self.program.refusal(member.at, &**what)),
             MemberKind::Matcher(..) => unreachable!("only methods get here"),
@@ -270,8 +275,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         for need in needs {
             let is_call = calls(&text, &need);
             let supply = if let Some((module, method)) = need.rsplit_once('.') {
-                let nesting = &self.modules[self.home].nesting;
-                let callee = match resolve(self.modules, nesting, module) {
+                let callee = match self.find(module) {
                     Named::Here(module) => self.function(module, method),
                     _ => None,
                 };
@@ -587,12 +591,28 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         found
     }
 
+    /// A module by its name in the code being read.
+    fn find(&self, name: &str) -> Named {
+        if let Some(name) = name.strip_prefix("::") {
+            return at_path(self.modules, name);
+        }
+        let inherited = self.parts.chain.iter();
+        let inherited = inherited.skip_while(|index| **index != self.home);
+        let inherited = inherited.map(|index| &self.modules[*index].path);
+        for outer in self.modules[self.home].nesting.iter().chain(inherited) {
+            match at_path(self.modules, &format!("{outer}::{name}")) {
+                Named::Unknown => {}
+                found => return found,
+            }
+        }
+        at_path(self.modules, name)
+    }
+
     /// Where the value of a constant is written, and in which module.
     fn assignment(&self, name: &str) -> Option<(usize, Node<'l>)> {
         if name.contains("::") {
             let (module, name) = name.rsplit_once("::")?;
-            let nesting = &self.modules[self.home].nesting;
-            return match resolve(self.modules, nesting, module) {
+            return match self.find(module) {
                 Named::Here(module) => self.assignment_in(&[module], name)?,
                 _ => None,
             };
@@ -748,7 +768,8 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             }
             Kind::OrAsgn | Kind::AndAsgn | Kind::OpAsgn => self.op_assign(node, locals),
             Kind::Masgn => self.unpack(node, locals),
-            Kind::Begin => {
+            // One with a `rescue` or `ensure` has that as its only child.
+            Kind::Begin | Kind::Kwbegin => {
                 let mut all = self.all(node.children(), locals);
                 match all.len() {
                     0 => Expr::Nil,
@@ -873,6 +894,9 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             return Expr::Nil;
         };
         let name = target.name().unwrap_or_default();
+        if target.is_method("[]") {
+            return self.op_assign_element(node, target, locals);
+        }
         let old = match target.kind() {
             Kind::Lvasgn => Expr::Local(locals.assign(name)),
             Kind::Ivasgn if self.has_ivars(locals) && !is_rubocops_ivar(name) => {
@@ -893,6 +917,49 @@ impl<'x, 'l> Lowerer<'x, 'l> {
                 self.assign(target, value, locals)
             }
         }
+    }
+
+    /// `a[b] ||= c`, where `a` and `b` are worked out once.
+    fn op_assign_element(
+        &mut self,
+        node: Node<'l>,
+        target: Node<'l>,
+        locals: &mut Locals<'l>,
+    ) -> Expr {
+        let (None, Some(key), None) = (
+            target.block_node(),
+            target.first_argument(),
+            target.arguments().nth(1),
+        ) else {
+            return self.escape(node, "an unusual assignment");
+        };
+        if let (Me::Module(module), true) = (self.me, node.kind() == Kind::OrAsgn)
+            && is_memo(self.modules[module].node, target, node.rhs())
+        {
+            return self.optional(node.rhs(), locals);
+        }
+        let at = self.place(node);
+        let (list, slot) = (locals.fresh(), locals.fresh());
+        let mut parts = vec![
+            Expr::SetLocal(list, Box::new(self.optional(target.receiver(), locals))),
+            Expr::SetLocal(slot, Box::new(self.expr(key, locals))),
+        ];
+        let value = self.optional(node.rhs(), locals);
+        let old = method_call(Expr::Local(list), Method::At, vec![Expr::Local(slot)], at);
+        let set = |value| {
+            let args = vec![Expr::Local(slot), value];
+            method_call(Expr::Local(list), Method::SetAt, args, at)
+        };
+        let result = match node.kind() {
+            Kind::OrAsgn => Expr::Or(Box::new((old, set(value)))),
+            Kind::AndAsgn => Expr::And(Box::new((old, set(value)))),
+            _ => match node.operator().and_then(Method::named) {
+                Some(operator) => set(method_call(old, operator, vec![value], at)),
+                None => return self.escape(node, "an unusual assignment"),
+            },
+        };
+        parts.push(result);
+        Expr::Seq(parts)
     }
 
     fn unpack(&mut self, node: Node<'l>, locals: &mut Locals<'l>) -> Expr {
@@ -1071,6 +1138,22 @@ impl<'x, 'l> Lowerer<'x, 'l> {
                 return self.on_class(node, &class, args, keywords, given);
             }
         }
+        // `map.with_index { ... }` maps, and an enumerator here doesn't know.
+        if name == "with_index"
+            && let Some(inner) = receiver
+            && let ("map", None) = (inner.method_name().unwrap_or_default(), inner.block_node())
+            && !inner.has_arguments()
+        {
+            return Expr::Call(Box::new(Call {
+                receiver: self.optional(inner.receiver(), locals),
+                name: Name::Method(Method::MapWithIndex),
+                args,
+                keywords,
+                given,
+                safe: false,
+                at,
+            }));
+        }
         let Some(known) = named(name, args.is_empty()) else {
             // With what it is called on, when that is short enough to help.
             let source = receiver
@@ -1165,7 +1248,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
     ) -> Expr {
         let at = self.place(node);
         let name = node.method_name().unwrap_or_default();
-        let found = resolve(self.modules, &self.modules[self.home].nesting, class);
+        let found = self.find(class);
         if let Named::Here(module) = found {
             return match self.function(module, name) {
                 Some(Ok(callee)) => Expr::Own(callee, args, keywords, given.map(Box::new), at),
@@ -1235,7 +1318,11 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             Some(Err(refusal)) => return self.escape_as(refusal),
             None => {}
         }
-        if let (Me::Module(_), false) = (self.me, name == "block_given?") {
+        let is_everywhere = matches!(
+            name,
+            "block_given?" | "format" | "sprintf" | "Array" | "Integer"
+        );
+        if let (Me::Module(_), false) = (self.me, is_everywhere) {
             return self.escape(node, format!("`{name}`"));
         }
         let mut take = |key: &str| {
@@ -1269,6 +1356,8 @@ impl<'x, 'l> Lowerer<'x, 'l> {
                 Expr::Str(name.unwrap_or_default())
             }
             ("block_given?", 0) => Expr::BlockGiven,
+            ("Array", 1) => Expr::Static(Static::ToArray, args, at),
+            ("Integer", 1) => Expr::Static(Static::ToInteger, args, at),
             ("begins_its_line?", 1) => Expr::Static(Static::BeginsLine, args, at),
             ("ignore_node", 1) => Expr::IgnoreNode(Box::new(args.remove(0)), at),
             ("part_of_ignored_node?", 1) => Expr::PartOfIgnored(Box::new(args.remove(0)), at),
@@ -1393,6 +1482,32 @@ fn method_call(receiver: Expr, method: Method, args: Vec<Expr>, at: Place) -> Ex
         safe: false,
         at,
     }))
+}
+
+/// Whether `@known[key] ||= value` only saves time, as the value comes from
+/// nothing but the key, and nothing else uses the hash.
+fn is_memo(module: Node<'_>, target: Node<'_>, value: Option<Node<'_>>) -> bool {
+    let (Some(hash), Some(key), Some(value)) = (target.receiver(), target.first_argument(), value)
+    else {
+        return false;
+    };
+    let is_empty_hash = |node: Node<'_>| {
+        let value = node.rhs();
+        value.is_some_and(|value| value.kind() == Kind::Hash && value.first_child().is_none())
+    };
+    let uses = module.each_node().filter(|node| {
+        matches!(node.kind(), Kind::Ivar | Kind::Ivasgn) && node.name() == hash.name()
+    });
+    let mut others = uses.filter(|node| !node.is(hash));
+    hash.kind() == Kind::Ivar
+        && key.kind() == Kind::Lvar
+        && others.all(|node| node.kind() == Kind::Ivasgn && is_empty_hash(node))
+        && value.each_node().all(|node| match node.kind() {
+            Kind::Lvar => node.name() == key.name(),
+            Kind::Send => node.receiver().is_some(),
+            Kind::Str | Kind::Sym | Kind::Regexp | Kind::Regopt => true,
+            _ => false,
+        })
 }
 
 /// What a method's name means, if it is one that we have.

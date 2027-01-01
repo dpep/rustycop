@@ -63,6 +63,8 @@ pub(super) struct Run<'r, 'c, 'a> {
     pub(super) settings: &'r Settings,
     cx: Option<RefCell<&'c mut Cx<'a>>>,
     pub(super) state: RefCell<FileState<'r>>,
+    /// Options of `exclude_limit` and what they would have to be.
+    limits: RefCell<Vec<(&'r str, i64)>>,
     /// The offense's edits, while its block runs.
     pub(super) fixer: RefCell<Option<Fixer>>,
     /// The local variables of every open method.
@@ -100,6 +102,7 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
             cx: cx.map(RefCell::new),
             steps: Cell::new(state.steps),
             state: RefCell::new(state),
+            limits: RefCell::new(Vec::new()),
             fixer: RefCell::new(None),
             stack: RefCell::new(Vec::with_capacity(16)),
             frames: RefCell::new(Vec::with_capacity(4)),
@@ -121,6 +124,12 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
     }
 
     pub(super) fn finish(self) -> FileState<'r> {
+        if let Some(cx) = self.cx {
+            let cx = cx.into_inner();
+            for (option, value) in self.limits.into_inner() {
+                cx.exclude_limit(option.to_owned(), value);
+            }
+        }
         let mut state = self.state.into_inner();
         state.steps = self.steps.get();
         state
@@ -334,6 +343,14 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
                     return self.escape(*at, format!("`{name}`, which another file may have set"));
                 }
                 value
+            }
+            Expr::Limit(option, at) => {
+                // Anything else is rounded, in its own way.
+                let Value::Int(value) = self.local(base) else {
+                    return self.escape(*at, format!("an unusual value for `{option}`"));
+                };
+                self.limits.borrow_mut().push((option, value));
+                Value::Int(value)
             }
             Expr::Yield(args, at) => {
                 let args = self.eval_all(args, base)?;

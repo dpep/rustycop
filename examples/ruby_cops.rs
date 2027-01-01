@@ -1,35 +1,43 @@
 //! Runs cops written in Ruby over files, without Ruby.
 //!
-//!     cargo run --release --example ruby_cops -- COP.rb... < PATHS
+//!     cargo run --release --example ruby_cops -- COP.rb... [-- OTHER.rb...] < PATHS
+//!
+//! The others are files that the cops use, as `script/rubycop/loaded.rb` lists
+//! them. `CONFIG` names a JSON file with cop names, `AllCops` and their options.
 //!
 //! Prints a line of JSON for each cop and file with offenses, and for each that
 //! would be handed to Ruby. `script/rubycop/lint.rb` has RuboCop's answers in the
 //! same form, and `script/rubycop/compare.py` compares them. What keeps a cop from
 //! running here is on stderr.
 
-use rustycop::plugin::{CopConfig, Map};
+use rustycop::plugin::{CopConfig, Map, Value};
 use rustycop::testing::{LintError, Reported, lint};
 use serde_json::{Value as Json, json};
 use std::io::BufRead;
 
 fn main() {
-    let files: Vec<(String, String)> = std::env::args()
-        .skip(1)
-        .map(|path| {
-            let code = std::fs::read_to_string(&path).unwrap();
-            (path, code)
-        })
+    let paths: Vec<String> = std::env::args().skip(1).collect();
+    let count = paths.iter().position(|path| path == "--");
+    let files: Vec<(&str, String)> = paths
+        .iter()
+        .filter(|path| *path != "--")
+        .map(|path| (&**path, std::fs::read_to_string(path).unwrap()))
         .collect();
-    let files: Vec<(&str, &str)> = files.iter().map(|(a, b)| (&**a, &**b)).collect();
+    let files: Vec<(&str, &str)> = files.iter().map(|(a, b)| (*a, &**b)).collect();
+    let (files, others) = files.split_at(count.unwrap_or(files.len()));
+    let sections = match std::env::var("CONFIG") {
+        Ok(path) => map(&serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap()),
+        Err(_) => Map::new(),
+    };
     let mut cops = Vec::new();
-    for found in rustycop::rubycop::read(&files, &[]) {
+    for found in rustycop::rubycop::read(files, others) {
         match found.cop {
             Ok(cop) => {
                 eprintln!("{}: runs, {:?}", found.name, cop.interests());
                 for escape in cop.escapes() {
                     eprintln!("    may need Ruby at {escape}");
                 }
-                let config = CopConfig::from_sections(cop.name(), Map::new());
+                let config = CopConfig::from_sections(cop.name(), sections.clone());
                 cops.push((cop.def(), config));
             }
             Err(refusals) => {
@@ -64,6 +72,29 @@ fn main() {
             }
             println!("{line}");
         }
+    }
+}
+
+fn map(json: &Json) -> Map {
+    let pairs = json.as_object().unwrap().iter();
+    let mut map = Map::new();
+    for (name, json) in pairs {
+        map.insert(name, value(json));
+    }
+    map
+}
+
+fn value(json: &Json) -> Value {
+    match json {
+        Json::Null => Value::Null,
+        Json::Bool(value) => Value::Bool(*value),
+        Json::Number(number) => match number.as_i64() {
+            Some(value) => Value::Int(value),
+            None => Value::Float(number.as_f64().unwrap()),
+        },
+        Json::String(text) => Value::Str(text.clone()),
+        Json::Array(values) => Value::List(values.iter().map(value).collect()),
+        Json::Object(_) => Value::Map(map(json)),
     }
 }
 

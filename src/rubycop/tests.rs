@@ -6,7 +6,9 @@ use super::run::Run;
 use super::settings::Settings;
 use super::state::FileState;
 use super::value::Value;
+use crate::config::{ConfigStore, Env, LoadOptions};
 use crate::source::{Source, Span};
+use crate::testing::lint;
 use crate::tree::{Ast, Kind, Node, RubyVersion};
 use std::collections::BTreeMap;
 use std::fmt::Write;
@@ -198,5 +200,45 @@ fn nodes_of_other_files_answer_as_rubocops_do() {
     let paths: Vec<String> = read("PROBE").lines().map(str::to_owned).collect();
     for (method, kinds) in probe(&paths, &read("RECORDED")) {
         println!("{method}: {}", kinds.join(" "));
+    }
+}
+
+/// Settings from a todo file, the department and a config in a subdirectory,
+/// Include and Exclude, and comments that disable. `script/rubycop/project.sh`
+/// recorded what RuboCop makes of the same project.
+#[test]
+fn a_projects_settings_are_those_of_rubocop() {
+    let root = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/rubycop/project");
+    let read = |path: &str| std::fs::read_to_string(format!("{root}/{path}")).unwrap();
+    let env = Env {
+        cwd: root.into(),
+        vars: BTreeMap::new(),
+    };
+    let mut configs = ConfigStore::new(env, LoadOptions::default(), None, false).unwrap();
+    let files = ["cops/no_puts.rb", "cops/settings.rb"].map(|path| (path, read(path)));
+    let files = files.each_ref().map(|(path, code)| (*path, &**code));
+    let cops = super::read(&files, &[]);
+    let expected: BTreeMap<String, Vec<(String, u32, String)>> =
+        serde_json::from_str(include_str!("../../tests/rubycop/project.json")).unwrap();
+    for (path, expected) in expected {
+        let config = configs.for_file(&format!("{root}/{path}")).unwrap();
+        let mut found = Vec::new();
+        for cop in &cops {
+            let def = cop.cop.as_ref().unwrap().def();
+            let report = lint(
+                &def,
+                &config.cop(&cop.name),
+                Some(&format!("{root}/{path}")),
+                read(&path),
+            );
+            let report = report.unwrap();
+            assert!(report.handed_over.is_empty(), "{:?}", report.handed_over);
+            let seen = report
+                .offenses
+                .into_iter()
+                .filter(|offense| !offense.suppressed);
+            found.extend(seen.map(|o| (cop.name.clone(), o.at.start_line, o.message.to_string())));
+        }
+        assert_eq!(found, expected, "{path}");
     }
 }
