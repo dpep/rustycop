@@ -160,7 +160,7 @@ Style/IfUnlessModifier	4	da7ba13c493afd37
 Style/InfiniteLoop	4	11264f11893a9c82
 Style/Lambda	4	c478d3953e05a507
 Style/LambdaCall	2	a7a8eef37950d22d
-Style/LineEndConcatenation	6	de74c451c4640d3c
+Style/LineEndConcatenation	8	0780a7104be5bec6
 Style/MagicCommentFormat	1	07fbd49d23f685dc
 Style/MapIntoArray	8	dca7a6206fc99b3b
 Style/MethodCallWithoutArgsParentheses	6	2336a71a14df22e8

@@ -21,12 +21,14 @@ impl Cop for LineEndConcatenation {
         for index in cx.token_places(TokenKind::Operator) {
             let operator = tokens[index];
             let before = index.checked_sub(1).map(|before| tokens[before]);
-            let next = after_heredocs(index + 1, tokens);
-            let (Some(before), Some(&after)) = (before, tokens.get(next)) else {
+            let Some(before) = before.filter(|before| before.kind == TokenKind::StringEnd) else {
                 continue;
             };
-            if before.kind != TokenKind::StringEnd
-                || after.kind != TokenKind::StringBegin
+            let next = next_in_code(index, cx);
+            let Some(&after) = tokens.get(next) else {
+                continue;
+            };
+            if after.kind != TokenKind::StringBegin
                 || !matches!(cx.text(operator), "+" | "<<")
                 || !matches!(cx.text(before), "'" | "\"")
                 || !matches!(cx.text(after), "'" | "\"")
@@ -55,20 +57,32 @@ impl Cop for LineEndConcatenation {
     }
 }
 
-/// The text of the heredocs on a line comes before the code of the next one.
-fn after_heredocs(mut index: usize, tokens: &[Token]) -> usize {
-    let is_text = |token: &Token| {
-        matches!(
-            token.kind,
-            TokenKind::StringContent | TokenKind::InterpolationBegin | TokenKind::HeredocEnd
-        )
-    };
-    while tokens.get(index).is_some_and(is_text) {
-        let mut rest = tokens[index..].iter();
-        let end = rest.position(|token| token.kind == TokenKind::HeredocEnd);
-        index += end.map_or(1, |end| end + 1);
+/// The token after an operator, without the text of the heredocs that begin on its line.
+/// By their ends, as Prism can leave out the first tokens of a text.
+fn next_in_code(operator: usize, cx: &Cx<'_>) -> usize {
+    let tokens = cx.tokens();
+    let line = |token: &Token| cx.line(token.span.start);
+    let on_line = |token: &&Token| line(token) == line(&tokens[operator]);
+    let next = operator + 1;
+    if tokens.get(next).is_some_and(|next| on_line(&next)) {
+        return next;
     }
-    index
+    let before = tokens[..operator].iter().rev().take_while(on_line);
+    let mut open = before
+        .filter(|token| token.kind == TokenKind::HeredocBegin)
+        .count();
+    let mut next = next;
+    while open > 0
+        && let Some(token) = tokens.get(next)
+    {
+        match token.kind {
+            TokenKind::HeredocBegin => open += 1,
+            TokenKind::HeredocEnd => open -= 1,
+            _ => {}
+        }
+        next += 1;
+    }
+    next
 }
 
 /// What comes after a string binds no tighter than the operator before it:

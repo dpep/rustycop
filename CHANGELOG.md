@@ -11,6 +11,7 @@
   `Style/LambdaCall`, `Style/RedundantAssignment` and `Style/RedundantReturn`.
 - Runs on large projects take about a quarter less time, apart from what RuboCop does: directories are listed in
   parallel, Include and Exclude patterns match faster, and a run with nothing changed looks at fewer of them.
+- `Style/LineEndConcatenation` finds a concatenation after a heredoc that has another heredoc in it.
 
 ## 0.0.1 (2027-01-01)
 

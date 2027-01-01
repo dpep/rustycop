@@ -184,6 +184,24 @@
 "\"#{}\\",
 "\"+",
 "\"top\""],
-"offenses": []}
+"offenses": []},
+{"spec": "ours/Style/LineEndConcatenation.rb:131", "ruby": "3.4",
+"source": [
+"\"#{<<~A}\" +",
+"#{<<~B}",
+"B",
+"A",
+"\"b\"",
+""],
+"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Use `\\` instead of `+` to concatenate multiline strings.","correctable":true,"safe":false,"edits":[[10,11,"\\"]]}]},
+{"spec": "ours/Style/LineEndConcatenation.rb:132", "ruby": "3.4",
+"source": [
+"[<<~A, 'b' +",
+"a\\",
+"#{c}",
+"A",
+"'d']",
+""],
+"offenses": [{"at":[1,12,1,12,1],"severity":"convention","message":"Use `\\` instead of `+` to concatenate multiline strings.","correctable":true,"safe":false,"edits":[[11,12,"\\"]]}]}
 ]
 }
