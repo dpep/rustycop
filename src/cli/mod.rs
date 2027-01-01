@@ -14,16 +14,17 @@ mod tests;
 mod todo;
 
 use crate::config::{
-    Config, ConfigFiles, ConfigStore, CopSet, Env, FindOptions, LoadError, LoadOptions, Selection,
-    Value, find_files, listing, relative, similar,
+    Config, ConfigFiles, ConfigStore, CopSet, Env, FindOptions, Gems, LoadError, LoadOptions,
+    Selection, Value, find_files, listing, relative, similar,
 };
 use crate::cop::Plugin;
 use crate::fallback::{self, Command, Corrections, Failed, Fallback, Listener, Project, Settings};
+use crate::versions::{Like, Version};
 use args::{Options, UsageError};
 use format::{Context, Format, Formatter, Totals};
 use lint::{FileReport, Linter, Native, Request, Target};
 use report::Reporter;
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::io::{self, BufWriter, IsTerminal, Read, Write};
 use std::ops::ControlFlow;
@@ -114,6 +115,9 @@ impl From<Failed> for Stop {
             Failed::Config(error) => error.into(),
             Failed::Output(error) => error.into(),
             Failed::OtherVersion(version) => Stop::HandOver(other_version(&version)),
+            Failed::Misread(name) => Stop::HandOver(format!(
+                "the project's RuboCop reads the config of {name} in another way than rustycop"
+            )),
             Failed::RuboCop(message) | Failed::Native(message) => {
                 Stop::Message(format!("Error: {message}"))
             }
@@ -158,6 +162,8 @@ fn run(args: &[String], env: Env, io: &mut Io<'_>, linter: &dyn Linter) -> u8 {
             stdin: None,
             env: &env,
             linter,
+            version: None,
+            has_started: Cell::new(false),
         };
         match run.start(io) {
             Err(Stop::HandOver(reason)) if run.options.no_fallback => Err(Stop::Message(format!(
@@ -263,6 +269,10 @@ struct Run<'r> {
     stdin: Option<Vec<u8>>,
     env: &'r Env,
     linter: &'r dyn Linter,
+    /// The project's RuboCop, if it isn't the reference.
+    version: Option<&'static Version>,
+    /// Whether formatters have been told to start.
+    has_started: Cell<bool>,
 }
 
 impl Run<'_> {
@@ -295,7 +305,10 @@ impl Run<'_> {
         if let Some(version) = command.other_version() {
             let problem = other_version(version);
             if !options.no_fallback {
-                return Err(Stop::HandOver(problem));
+                return match Version::find(version) {
+                    Some(version) => self.lint_as(version, io, profile),
+                    None => Err(Stop::HandOver(problem)),
+                };
             }
             writeln!(io.err, "rustycop: {problem}. Results may differ.")?;
         }
@@ -376,6 +389,105 @@ impl Run<'_> {
         Ok(if passes { SUCCESS } else { OFFENSES })
     }
 
+    /// A run for a project on another RuboCop. Ours are the cops that hold for it,
+    /// the cache and the formats; the rest is its own. Where that is not enough
+    /// it gets the whole command, which is no loss as long as nothing is printed.
+    fn lint_as(
+        &mut self,
+        version: &'static Version,
+        io: &mut Io<'_>,
+        mut profile: Profile,
+    ) -> Result<u8, Stop> {
+        let prints_corrections = |(name, _): &args::Output| Format::full_name(name) == "json";
+        let linter = Like {
+            version,
+            linter: self.linter,
+            corrections: self.options.formatters.iter().any(prints_corrections),
+        };
+        let mut run = Run {
+            options: self.options.clone(),
+            style: self.style,
+            stdin: None,
+            env: self.env,
+            linter: &linter,
+            version: Some(version),
+            has_started: Cell::new(false),
+        };
+        let result = run.lint_with(version, io, &mut profile);
+        self.stdin = run.stdin.take();
+        match result {
+            Err(Stop::Message(message)) if !run.has_started.get() => {
+                let problem = message
+                    .lines()
+                    .take(2)
+                    .map(str::trim)
+                    .collect::<Vec<_>>()
+                    .join(" ");
+                let number = version.number;
+                Err(Stop::HandOver(format!(
+                    "the project has RuboCop {number}, and here it ends with \"{problem}\""
+                )))
+            }
+            result => result,
+        }
+    }
+
+    fn lint_with(
+        &mut self,
+        version: &Version,
+        io: &mut Io<'_>,
+        profile: &mut Profile,
+    ) -> Result<u8, Stop> {
+        let (env, options) = (self.env, &self.options);
+        let hand_over = |what: &str| {
+            let number = version.number;
+            let reason = format!("the project has RuboCop {number}, and {what}");
+            Err(Stop::HandOver(reason))
+        };
+        if let Some(name) = options.that_may_differ() {
+            return hand_over(&format!(
+                "rustycop knows `--{name}` of {RUBOCOP_VERSION} only"
+            ));
+        }
+        let Some(gem) = Gems::new(env).locked_release("rubocop", env) else {
+            return hand_over("rustycop can't find that release");
+        };
+        let load = LoadOptions {
+            plugins: self.linter.plugins(),
+            rubocop: Some(gem),
+            ..options.load.clone()
+        };
+        let mut store = ConfigStore::new(env.clone(), load, options.config.as_deref(), false)?;
+        let config = store.for_cwd()?;
+        if let Some(setting) = fallback::needs_all_of_rubocop(&config) {
+            return hand_over(&format!("{setting} needs it"));
+        }
+        if options.parallel && !config.is_set("UseCache") {
+            return hand_over("rejects `--parallel` without a cache");
+        }
+        let default = config.all_cops("DefaultFormatter");
+        let default = default.map_or("progress".into(), Value::to_string);
+        let formats = options.formatters.iter().map(|(name, _)| name);
+        let formats = formats.chain(options.formatters.is_empty().then_some(&default));
+        for name in formats.map(|name| Format::full_name(name)) {
+            // `lint_as` chose the cops by the options alone.
+            let is_late = name == "json" && options.formatters.is_empty();
+            if is_late || !version.has_same_format(name) {
+                return hand_over(&format!("its format \"{name}\" may differ"));
+            }
+        }
+        profile.phase("config");
+        let files = self.find_files(&mut store)?;
+        profile.phase("find files");
+        let count = files.len();
+        let passes = self.check(io, &mut store, files, None, profile, &mut Vec::new())?;
+        notices::suggest_extensions(&self.options, &config, env, io)?;
+        if self.options.profile {
+            profile.print(Some(count), io.err)?;
+        }
+        Ok(if passes { SUCCESS } else { OFFENSES })
+    }
+
     /// The paths to lint, as given.
     fn paths(&self) -> &[String] {
         match &self.options.stdin {
@@ -419,7 +531,12 @@ impl Run<'_> {
             });
         }
         if !files.is_empty() {
-            self.qualify_cops(&config, io.err)?;
+            let mut warnings = Vec::new();
+            self.qualify_cops(&config, &mut warnings)?;
+            if let (Some(version), false) = (self.version, warnings.is_empty()) {
+                return Err(Stop::HandOver(other_version(version.number)));
+            }
+            io.err.write_all(&warnings)?;
         }
         if self.options.stdin.is_some() {
             let mut source = Vec::new();
@@ -436,7 +553,9 @@ impl Run<'_> {
         };
         let sets: Result<Vec<_>, _> = files.iter().map(|file| project.cops_for(file)).collect();
         let sets = sets?;
-        warn_all(project.store, said, io.err)?;
+        if self.version.is_none() {
+            warn_all(project.store, said, io.err)?;
+        }
         let lacking = not_run(&sets, linter);
         let needs_ruby = fallback::has_ruby_code(&config, linter)
             || sets
@@ -457,7 +576,8 @@ impl Run<'_> {
         };
         let facts = todo.as_mut().map(|(_, facts)| &mut **facts);
         let mut summary = None;
-        let mut purpose = (needs_ruby || !lacking.is_empty()).then(|| notices::purpose(&lacking));
+        let needs_rubocop = needs_ruby || !lacking.is_empty() || self.version.is_some();
+        let mut purpose = needs_rubocop.then(|| notices::purpose(&lacking));
         // Kept until it is known that we can do without RuboCop: another version of
         // it may take over the whole run, which has to be before any output.
         let mut reports = Vec::new();
@@ -486,8 +606,15 @@ impl Run<'_> {
                 cache_root: options.cache_root.as_deref(),
                 request: &request,
                 states,
+                version: self.version,
+                colors: self.style.enabled,
             };
-            let fallback = Fallback::new(settings, &targets, linter);
+            let mut fallback = Fallback::new(settings, &targets, linter);
+            if self.version.is_some() {
+                let notice = fallback.meet(&mut project)?;
+                io.err.write_all(notice.as_bytes())?;
+                said.push(notice);
+            }
             let lint = |listener: Listener<'_>| {
                 summary = Some(fallback.lint(&targets, &mut project, listener)?);
                 Ok(())
@@ -577,7 +704,6 @@ impl Run<'_> {
         let (mut errors, mut warnings) = (Vec::new(), Vec::new());
         let mut unsupported = Vec::new();
         let mut handed_over: BTreeMap<Arc<str>, Vec<String>> = BTreeMap::new();
-        let mut has_started = false;
         let mut written: io::Result<()> = Ok(());
         let printer = RefCell::new((outputs, self.stream(io)));
         let print = |step: &dyn Fn(&mut Formatter<'_>) -> std::fmt::Result| {
@@ -588,7 +714,7 @@ impl Run<'_> {
         let facts = RefCell::new(facts);
         let result = lint(Listener {
             started: &mut |files, corrections| {
-                has_started = true;
+                self.has_started.set(true);
                 if let Some(facts) = &mut *facts.borrow_mut() {
                     facts.corrections = corrections.clone();
                 }
@@ -629,7 +755,7 @@ impl Run<'_> {
         if let Some(reason) = facts.into_inner().and_then(|facts| facts.missing.take()) {
             return Err(Stop::HandOver(reason));
         }
-        if has_started {
+        if self.has_started.get() {
             let totals = Totals {
                 inspected: inspected - unsupported.len(),
                 not_run: not_run.iter().cloned().collect(),
@@ -694,6 +820,9 @@ impl Run<'_> {
                 fail_level: report::fail_level(options, config),
                 style: self.style.for_output(options.color, is_watched),
                 links: options.display_style_guide,
+                version: self
+                    .version
+                    .map_or(RUBOCOP_VERSION, |version| version.number),
             };
             outputs.push(Output {
                 formatter: Formatter::new(format, context),

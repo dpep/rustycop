@@ -1,0 +1,56 @@
+# When RuboCop releases a version
+
+rustycop mirrors one RuboCop, the reference, named in `src/versions.rs`. Other versions are served by what was compared
+with it, and the record of that is `src/versions.tsv`. DESIGN.md D13 has the reasons.
+
+You need Ruby 3.4 and the network. All work happens in `target/versions`, which may be deleted at any time.
+
+## See what changed
+
+```sh
+script/versions.py 1.94.0 --files paths.txt
+```
+
+`paths.txt` lists Ruby files of real projects, one per line; some thousands are plenty. Without it only the specs'
+inputs are asked about.
+
+The report starts with the cops that answer differently, those we have ported first, each marked with `*`. Under each
+is the kind of difference and a spec or file that shows it. After that come cops that the changelog names although no
+answer differs. Read those entries for the marked ones, since a spec may not show such a change. Most are about how
+corrections of two cops get along.
+
+This also puts the release in `src/versions.tsv`, so that projects on it use rustycop for what is the same. Check the
+rest of a run there, and then commit the table:
+
+```sh
+cargo build --release
+script/versions.py --try 1.94.0
+```
+
+`--try` runs small projects in every format but JSON. If RuboCop's insides moved, it is `src/fallback/shim.rb` that fails.
+
+## Move the reference
+
+1. Set the version in `src/versions.rs`, the gems in `script/record/Gemfile`, and `ruby-prism` in `Cargo.toml` to match
+   the prism gem. `rg -l '1\.93\.0' script tests docs` finds the other places that name the version.
+2. Copy `default.yml` and `obsoletion.yml` from RuboCop's `config` to `src/config/data`. Run `tests/config/cops.rb` for
+   `cops.tsv` and `script/explain/docs.rb` for `docs.txt`, with the new RuboCop in the bundle.
+3. `script/record.sh target/versions/1.94.0/rubocop` records the specs. The other recordings in `tests` name their
+   command in their first lines.
+4. `cargo test` now fails for the cops marked with `*`, and for what changed in config, directives and formats. Port the
+   differences; don't keep the old behavior beside the new one.
+5. Compare the older versions with the new reference, as the table is empty until then:
+   `script/versions.py 1.93.0 1.92.3 ... --files paths.txt`. What the versions were asked before is used again.
+
+## Add a cop
+
+Nothing to do. The comparison covers all of RuboCop's cops, ported or not, so a port that is right for the reference is
+used on every version where the table has the cop. If you wrote examples in `tests/fixtures/ours`, step 5 above asks the
+other versions about them too, and only about them.
+
+## Add an older version
+
+`script/versions.py 1.85.0 --files paths.txt`, and `--try`. If its specs fail while they are recorded,
+`script/record/hook.rb` doesn't suit their helpers; the failure names the spec.
+
+A version whose default format differs is left out of the table, as 1.86.1 is.

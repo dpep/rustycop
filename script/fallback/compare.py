@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Compare rustycop, fallback included, with RuboCop on whole projects.
 
-usage: script/fallback/compare.py [DIR ...] [--name NAME] [--record]
+usage: script/fallback/compare.py [DIR ...] [--name NAME] [--rubocop VERSION] [--record]
 
 With directories, runs each project as it is, under its own config. Without, the small projects in
 tests/fallback/projects.yml, with each of their command lines and in all formats.
 
 Each is run with RuboCop, with an empty cache, and with a full one. Output, exit status, and for JSON each field of
 each offense must be the same, and the warm run must inspect no file in Ruby.
+
+--rubocop is for the small projects with another RuboCop than the reference, see script/versions.py. It leaves out JSON,
+which may not be ours there, and runs that write a todo file, which are not.
 
 --record writes tests/fallback/recorded.json instead, for tests/fallback.rs: what RuboCop reports for the projects
 marked `recorded`, and what it told rustycop as its child.
@@ -40,6 +43,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("dirs", nargs="*", type=pathlib.Path)
     parser.add_argument("--name", help="only this small project")
+    parser.add_argument("--rubocop", metavar="VERSION", help="the RuboCop of $BUNDLE_GEMFILE")
     parser.add_argument("--record", action="store_true", help="write tests/fallback/recorded.json")
     args = parser.parse_args()
     if "BUNDLE_GEMFILE" not in os.environ:
@@ -52,11 +56,11 @@ def main():
         if args.dirs:
             good = [compare(dir.resolve(), ["-f", "json"], work / str(i)) for i, dir in enumerate(args.dirs)]
         else:
-            good = small_projects(work, args.name)
+            good = small_projects(work, args.name, args.rubocop)
     sys.exit(0 if good and all(good) else 1)
 
 
-def small_projects(work, only):
+def small_projects(work, only, other):
     results = []
     for name, project in load_projects().items():
         if only and name != only:
@@ -64,12 +68,20 @@ def small_projects(work, only):
         dir, cache = work / name, work / f"{name}.cache"
         write(dir, project["files"])
         if "Gemfile" in project["files"]:
+            if other:
+                gemfile = re.sub(r"(gem '[\w-]+'), '[\d.]+'", r"\1", project["files"]["Gemfile"])
+                write(dir, {"Gemfile": gemfile.replace("gem 'rubocop'\n", f"gem 'rubocop', '{other}'\n")})
             lock(dir)
         for run, edit in runs(project):
-            results.append(compare(dir, arguments(run), cache, edit=edit))
-            for cop in project.pop("run_here", []):
+            args = arguments(run, "emacs" if other else "json")
+            if not other or "-f" in args:
+                results.append(compare(dir, args, cache, edit=edit))
+            # Nothing is interpreted for other versions.
+            for cop in [] if other else project.pop("run_here", []):
                 results.append(runs_here(dir, cop, cache / "ours"))
         for format in FORMATS:
+            if other and format == "json":
+                continue
             results.append(compare(dir, ["-f", format], cache))
         if path := project.get("stdin"):
             source = project["files"][path]
@@ -90,9 +102,9 @@ def runs(project):
         yield (run.get("args", []), run["edit"]) if isinstance(run, dict) else (run, {})
 
 
-def arguments(run):
+def arguments(run, format="json"):
     # The text matters when a todo file is generated.
-    return run if set(run) & {"--auto-gen-config", "--regenerate-todo"} else ["-f", "json", *run]
+    return run if set(run) & {"--auto-gen-config", "--regenerate-todo"} else ["-f", format, *run]
 
 
 def record(work):
@@ -206,8 +218,13 @@ def compare(dir, args, cache, source=None, edit=None):
             problems += [f"{name}: {p} is\n{result['files'].get(p)}\nnot\n{theirs['files'][p]}" for p in changed]
     inspected = re.search(r"RuboCop inspected (\d+) of (\d+) files", warm["err"])
     handed_over = "; running `" in warm["err"]
-    if not handed_over and (inspected is None or inspected[1] != "0"):
+    # Results of a file are not kept if a cop complained or failed there, as some do in some versions.
+    complains = re.search(r"^[A-Z]\w+/\w+: .*config|^An error occurred while", theirs["err"], re.MULTILINE)
+    if not handed_over and not complains and (inspected is None or inspected[1] != "0"):
         problems.append(f"warm: {inspected and inspected[0]}")
+    if other_ending := re.search("and here it ends with .*", cold["err"]):
+        if theirs["status"] != 2:
+            problems.append(f"cold: {other_ending[0]}")
     times = ", ".join(f"{n} {r['seconds']:.1f} ({r['cpu']:.1f} CPU)" for n, r in [("RuboCop", theirs), ("cold", cold), ("warm", warm)])
     note = " (handed over)" if handed_over else ""
     print(f"{'FAIL' if problems else 'ok  '} {label}{note}: exit {theirs['status']}, seconds: {times}", flush=True)

@@ -42,6 +42,7 @@ src/
   directive/ rubocop:disable and friends
   fallback/  the RuboCop child and its cache
   cli/       arguments, formatters, exit codes
+  versions   which cops and formats hold for other RuboCops (D13)
   cops/      built-in cops: cops/<department>/<name>.rs, plus cops/support/ for shared helpers,
              which plugins get as plugin::support. script/cops.py writes the lists of both
 ```
@@ -251,8 +252,8 @@ Its offenses merge into ours before directives are judged and formatters run.
   that config are then its alone, and it applies Include and Exclude itself. It reports the file list if a plugin has
   a say in that, and the registry, and the enabled cops. Where the two don't agree, the file is RuboCop's.
 - **`fallback/route.rs` decides who runs a cop**, with a reason that `--profile` prints.
-- **Only RuboCop 1.93.0 works as a child.** With another version in the lockfile, that RuboCop runs the whole command:
-  the project chose its behavior, and ours is 1.93.0's. The same goes for what we can't read: ERB or remote
+- **The child is RuboCop 1.93.0, or a version with evidence** (D13). Any other version in the lockfile runs the whole
+  command: the project chose its behavior, and ours is 1.93.0's. The same goes for what we can't read: ERB or remote
   config, gems we don't find.
 - **Ruby is bounded.** No progress for five minutes ends it, and it ends itself when we are gone.
 - **The cache holds a record per source file**, under a name made of its content, path, config, options, and the code that
@@ -397,6 +398,39 @@ Where RuboCop's own fix breaks a file, we leave the file alone, report the cop, 
   RuboCop's.
 - **Errors** say what happened, where, and what to do next. A misspelled cop, option or setting names the nearest real
   one, and never passes quietly. RuboCop's words stay, and our lines come after them, starting with `  --> `.
+
+### D13. Other RuboCop versions get what was seen to be the same
+
+A release changes a quarter of the cops, and nine in ten changes of a cop's code change its answers. So nothing is
+assumed of another version, and a project on one keeps that version's behavior.
+
+- **`src/versions.tsv` lists what is the same, by cop and version**, written by `script/versions.py`. What it doesn't
+  name is not claimed, and RuboCop runs it. A format is claimed in the same way.
+- **The evidence compares RuboCop with RuboCop**, not our ports with each version. Both versions answer the inputs of
+  both versions' specs and our own examples, under the defaults of the version in question, and real files with all
+  cops on. The older one answers with the parser gems of its day and with the reference's, as a project may have either.
+  Our ports are held to the reference by the fixtures, so what holds for RuboCop's cop holds for the port, and new ports
+  need no step.
+- **No other version's fixtures are kept.** Its answers would be 8 MB each, and can be had again with one command.
+- **A cop can be claimed for linting alone** (`lint`), when only its corrections differ. JSON prints them, so there
+  the stricter claim (`cop`) counts.
+- **Cops don't know versions.** A port follows the reference. Conditions for older behavior would double what each
+  release asks of us, for versions that only get rarer.
+- **Defaults and obsolete settings come from the project's gem**, through the loader that reads ours. The loader's own
+  rules are the reference's, so the child compares each config we resolved with its own, for every cop, and if any
+  setting differs RuboCop runs the whole command.
+- **The child lists the files**, and says which config each has and which of our cops that config keeps from it. A file
+  where we see it otherwise is RuboCop's alone.
+- **Files that mention `rubocop` are RuboCop's alone**, since directives have changed with most releases. They are
+  3.5 percent of mastodon, and about one or less of rails and discourse.
+- **What RuboCop prints while it loads is passed on**, from the cache too: pending cops, obsolete settings.
+- **Options that are not in all these versions hand over**, as do autocorrect, todo files and `--stdin`. Until the first
+  result is printed, so does any doubt.
+- **A linter for more versions has its place in `versions::Like`**: whatever runs a cop from that version's own source
+  answers `has` there, with evidence of its own.
+
+The gain on these versions is mostly the cache: a repeated run starts no Ruby. A first run takes about as long as
+RuboCop alone, and the cops that changed since an older minor release keep it there, however many we port.
 
 ## Build order
 

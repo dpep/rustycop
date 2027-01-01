@@ -32,9 +32,13 @@ pub(crate) struct Findings {
 
 impl Obsoletions {
     pub(crate) fn core() -> Self {
+        Self::from_text(CORE).expect("RuboCop's own file")
+    }
+
+    pub(crate) fn from_text(text: &str) -> Result<Self, String> {
         let mut all = Self { rules: Map::new() };
-        all.add(CORE).expect("RuboCop's own file");
-        all
+        all.add(text)?;
+        Ok(all)
     }
 
     /// Adds a plugin's `obsoletion.yml`.

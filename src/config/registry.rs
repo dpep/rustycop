@@ -56,6 +56,19 @@ impl Registry {
         registry
     }
 
+    /// The registry of a RuboCop with these cops. What is known of those that
+    /// are here already stays.
+    pub(crate) fn with_names<'n>(&self, names: impl Iterator<Item = &'n str>) -> Self {
+        let mut registry = Self {
+            cops: IndexMap::with_capacity(1024),
+            departments: IndexSet::new(),
+        };
+        for name in names {
+            registry.add(name, self.info(name).cloned().unwrap_or_default());
+        }
+        registry
+    }
+
     pub(crate) fn add(&mut self, name: &str, info: CopInfo) {
         if let Some(department) = department_of(name)
             && !self.departments.contains(department)

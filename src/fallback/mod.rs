@@ -23,13 +23,17 @@ pub(crate) use interpret::{Verdict, Verdicts};
 
 use crate::cli::RUBOCOP_VERSION;
 use crate::cli::lint::{FileReport, Linter, Request, SYNTAX, Target};
-use crate::config::{Config, ConfigFiles, CopSet, Env, LoadError, Registry, Value, lockfile_path};
+use crate::config::{
+    Config, ConfigFiles, CopSet, Env, LoadError, Map, Registry, Value, lockfile_path, yaml,
+};
 use crate::engine::in_parallel;
 use crate::source::Source;
+use crate::versions::Version;
 use cache::{Cache, Digest};
 use child::{ALLOWED, Child, SHIM};
 use facts::Facts;
 use interpret::{Check, Findings, Interpreter};
+use memchr::memmem;
 use record::{Part, Record};
 use route::Shared;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -62,6 +66,10 @@ pub(crate) struct Settings<'a> {
     pub(crate) request: &'a Request,
     /// For config that isn't on disk as it counts.
     pub(crate) states: Option<ConfigStates>,
+    /// The project's RuboCop, if it isn't the reference.
+    pub(crate) version: Option<&'static Version>,
+    /// For what RuboCop prints while it loads.
+    pub(crate) colors: bool,
 }
 
 /// Config files as RuboCop has to see them, by when it loads a config.
@@ -78,6 +86,8 @@ pub(crate) enum Failed {
     Output(io::Error),
     /// RuboCop has this version, so what we do ourselves may not match.
     OtherVersion(String),
+    /// RuboCop has another view of this part of the config than we have.
+    Misread(String),
     /// RuboCop could not be run, or not to the end.
     RuboCop(String),
     /// Our own linter gave up.
@@ -155,6 +165,8 @@ struct Item {
     native: Option<usize>,
     /// Among `groups`, unless only RuboCop knew of the file.
     group: Option<usize>,
+    /// Why RuboCop inspects all of the file, if that is known from the start.
+    whole: Option<String>,
     /// The cops that are RuboCop's there, if that is clear and matters.
     cops: Option<Vec<String>>,
     work: Work,
@@ -243,6 +255,8 @@ pub(crate) struct Fallback<'a> {
     /// By group. `None` where no full run has compared the two sides yet.
     verdicts: Vec<Option<Verdicts>>,
     child: Option<Child>,
+    /// From `meet`.
+    facts: Option<Facts>,
     summary: Summary,
 }
 
@@ -281,6 +295,10 @@ impl<'a> Fallback<'a> {
         for option in &settings.options {
             wire::line(&mut options, option.iter().map(String::as_str));
         }
+        if settings.version.is_some() {
+            let colors = settings.colors.to_string();
+            wire::line(&mut options, ["flag", "color", &colors]);
+        }
         let mut job = options.clone();
         if let Some(states) = &settings.states {
             for (kind, files) in [("first", &states.first), ("late", &states.late)] {
@@ -308,7 +326,7 @@ impl<'a> Fallback<'a> {
         let mut context = Digest::default();
         context
             .add(env!("CARGO_PKG_VERSION"))
-            .add(RUBOCOP_VERSION)
+            .add(version(&settings))
             .add(SHIM)
             .add(ALLOWED)
             .add(options);
@@ -321,9 +339,24 @@ impl<'a> Fallback<'a> {
             only_ours,
             verdicts: Vec::new(),
             child: None,
+            facts: None,
             summary: Summary::default(),
             settings,
         }
+    }
+
+    /// For another version: has RuboCop look at the project before anything is
+    /// printed, and gives what it printed itself.
+    pub(crate) fn meet(&mut self, project: &mut dyn Project) -> Result<String, Failed> {
+        let key = self.facts_key();
+        let facts = match self.known_facts(&key, project) {
+            Some(facts) => facts,
+            None => self.greet(&key, project)?,
+        };
+        if let Some(name) = facts.misread.first() {
+            return Err(Failed::Misread(name.clone()));
+        }
+        Ok(self.facts.insert(facts).notice.clone())
     }
 
     /// Lints with both sides at once.
@@ -374,8 +407,8 @@ impl<'a> Fallback<'a> {
     ) -> Result<(), Failed> {
         let Listener { started, each } = listener;
         let facts_key = self.facts_key();
-        let known = self.known_facts(&facts_key, project);
-        let mut facts = match known {
+        let known = self.facts.take();
+        let mut facts = match known.or_else(|| self.known_facts(&facts_key, project)) {
             Some(facts) => facts,
             None => self.greet(&facts_key, project)?,
         };
@@ -523,14 +556,24 @@ impl<'a> Fallback<'a> {
             request,
             ..
         } = &self.settings;
-        let child = Child::start(command, env, &self.job, request.stdin.as_deref());
+        let (version, stdin) = (version(&self.settings), request.stdin.as_deref());
+        let child = match self.settings.version {
+            None => Child::start(command, env, version, &self.job, stdin),
+            Some(_) => {
+                let mut job = self.job.clone();
+                for group in &self.groups {
+                    wire::line(&mut job, ["reading", &reading(&group.cops.config)]);
+                }
+                Child::start(command, env, version, &job, stdin)
+            }
+        };
         let mut child = child.map_err(|message| {
             let purpose = &self.settings.purpose;
             Failed::RuboCop(format!("{purpose}, and {message}.\n{}", how_to_install()))
         })?;
         let text = child.hello().map_err(Failed::RuboCop)?;
         let facts = Facts::read(text).ok_or_else(|| Failed::RuboCop(child.garbled()))?;
-        if facts.version != RUBOCOP_VERSION {
+        if facts.version != version {
             return Err(Failed::OtherVersion(facts.version));
         }
         if facts.views.len() != self.groups.len() {
@@ -548,7 +591,9 @@ impl<'a> Fallback<'a> {
 
     fn share(&mut self, facts: &Facts) -> Vec<Shared> {
         let keys = self.groups.iter().map(|group| verdicts_key(group, facts));
-        let known = keys.map(|key| Verdicts::read(&self.cache.get(&key)?));
+        // Cops are interpreted as the reference would call them.
+        let is_reference = self.settings.version.is_none();
+        let known = keys.map(|key| Verdicts::read(&self.cache.get(&key).filter(|_| is_reference)?));
         self.verdicts = known.collect();
         let groups = self.groups.iter().zip(&facts.views).zip(&self.verdicts);
         groups
@@ -565,6 +610,9 @@ impl<'a> Fallback<'a> {
     /// Does without RuboCop what can be done on the files that it would get now:
     /// leaves out cops that it wouldn't call, and runs those that may run here.
     fn interpret(&self, items: &mut [Item], shared: &[Shared], facts: &Facts) {
+        if self.settings.version.is_some() {
+            return;
+        }
         // For a comparison RuboCop has to run them all.
         let unchecked = self.unchecked(shared, facts);
         let is_ours = |item: &Item| {
@@ -667,6 +715,7 @@ impl<'a> Fallback<'a> {
         let is_partial = |option: &Vec<String>| matches!(&*option[1], "only" | "except");
         let is_full = paths.iter().all(|path| path == ".")
             && request.stdin.is_none()
+            && self.settings.version.is_none()
             && !options.iter().any(is_partial);
         let groups = shared.iter().zip(&facts.views).zip(&self.verdicts);
         groups
@@ -738,6 +787,7 @@ impl<'a> Fallback<'a> {
             target: target.clone(),
             native: Some(i),
             group: group_of(target),
+            whole: None,
             cops: None,
             work: Work::Nothing,
         });
@@ -757,6 +807,7 @@ impl<'a> Fallback<'a> {
                             },
                             native: None,
                             group: None,
+                            whole: None,
                             cops: None,
                             work: Work::Nothing,
                         },
@@ -766,41 +817,68 @@ impl<'a> Fallback<'a> {
             }
         };
         self.summary.whole.clear();
-        let parts: Vec<Option<Part>> = items
-            .iter()
-            .map(|item| {
-                let conflict = match item.group {
-                    None => Some("RuboCop plugins added them"),
-                    Some(group) => shared[group].conflict(&item.target.path),
-                }?;
-                *self.summary.whole.entry(conflict.into()).or_default() += 1;
-                Some(Part::Whole)
-            })
-            .collect();
         let this = &*self;
-        let jobs: Vec<(&Item, Option<Part>)> = items.iter().zip(parts).collect();
-        let mut works = Vec::with_capacity(jobs.len());
+        let mut works = Vec::with_capacity(items.len());
         in_parallel(
-            &jobs,
+            &items,
             std::thread::available_parallelism().map_or(1, usize::from),
             |_| 0,
-            |_, (item, part)| match part {
-                Some(part) => (this.look_up(item, part.clone(), facts), None),
-                None => match item.group.map(|group| &shared[group]) {
-                    Some(shared) => this.look_up_share(item, shared, facts),
-                    None => (Work::Nothing, None),
-                },
+            |_, item| {
+                let bytes = this.bytes(item);
+                let whole = match item.group {
+                    None => Some("RuboCop plugins added them".to_string()),
+                    Some(group) => this.why_whole(item, group, &shared[group], facts, &bytes),
+                };
+                let (work, cops) = match (&whole, item.group) {
+                    (None, Some(group)) => this.look_up_share(item, &shared[group], facts, &bytes),
+                    _ => (this.look_up_bytes(item, Part::Whole, facts, &bytes), None),
+                };
+                (whole, work, cops)
             },
             |_, work| {
                 works.push(work);
                 ControlFlow::Continue(())
             },
         );
-        drop(jobs);
-        for (item, (work, cops)) in items.iter_mut().zip(works) {
-            (item.work, item.cops) = (work, cops);
+        for (item, (whole, work, cops)) in items.iter_mut().zip(works) {
+            if let Some(reason) = &whole {
+                *self.summary.whole.entry(reason.clone()).or_default() += 1;
+            }
+            (item.whole, item.work, item.cops) = (whole, work, cops);
         }
         Ok(items)
+    }
+
+    /// Why RuboCop has to inspect all of the file, as far as that is known
+    /// before either side has looked at it.
+    fn why_whole(
+        &self,
+        item: &Item,
+        group: usize,
+        shared: &Shared,
+        facts: &Facts,
+        bytes: &[u8],
+    ) -> Option<String> {
+        let path = &item.target.path;
+        if let Some(reason) = shared.conflict(path) {
+            return Some(reason.into());
+        }
+        let version = self.settings.version?;
+        if memmem::find(bytes, b"rubocop").is_some() {
+            let number = version.number;
+            return Some(format!("directives may mean something else to {number}"));
+        }
+        let cops = &item.target.cops;
+        let (registry, applying) = (cops.config.registry(), cops.for_file(path, &[]));
+        let excluded = facts.views[group].enabled.iter().filter(|cop| {
+            let applies = registry.index(cop).is_none_or(|id| applying.contains(id));
+            !applies && **cop != *SYNTAX && self.linter.has(cop)
+        });
+        let mut ours: Vec<&str> = excluded.map(String::as_str).collect();
+        ours.sort_unstable();
+        let place = facts.places.get(path).and_then(|place| place.split_first());
+        let is_same = place.is_some_and(|(at, theirs)| *at == group.to_string() && ours == *theirs);
+        (!is_same).then(|| "the two disagree on the config for them".into())
     }
 
     fn bytes(&self, item: &Item) -> Vec<u8> {
@@ -817,14 +895,16 @@ impl<'a> Fallback<'a> {
         item: &Item,
         shared: &Shared,
         facts: &Facts,
+        bytes: &[u8],
     ) -> (Work, Option<Vec<String>>) {
-        let bytes = self.bytes(item);
-        if !shared.has_work(&item.target, &bytes, self.only_ours) {
+        // Which cops another version has for the file is its own to say.
+        let is_reference = self.settings.version.is_none();
+        if is_reference && !shared.has_work(&item.target, bytes, self.only_ours) {
             return (Work::Nothing, None);
         }
-        let work = self.look_up_bytes(item, Part::Share, facts, &bytes);
+        let work = self.look_up_bytes(item, Part::Share, facts, bytes);
         let matters = matches!(work, Work::Ask(_)) || self.verdicts_on(item).is_none();
-        let cops = matters.then(|| shared.known_cops(&item.target, &bytes));
+        let cops = (is_reference && matters).then(|| shared.known_cops(&item.target, bytes));
         (work, cops.flatten())
     }
 
@@ -867,9 +947,10 @@ impl<'a> Fallback<'a> {
             here.all(|cop| verdicts.is_some_and(|verdicts| verdicts.allows(cop)))
         });
         let record = record.unwrap_or_default();
-        let applicable = externals
-            .iter()
-            .filter(|(cop, _)| part == Part::Share && route::may_apply(&item.target, cop));
+        let applicable = externals.iter().filter(|(cop, _)| {
+            let applies = || route::may_apply(&item.target, cop);
+            part == Part::Share && (self.settings.version.is_some() || applies())
+        });
         match record.missing(&part, applicable) {
             None => record.into_block().map_or(Work::Nothing, Work::Known),
             Some(part) => Work::Ask(Box::new(Ask {
@@ -1013,8 +1094,12 @@ impl<'a> Fallback<'a> {
         };
         let mut report = reports.take(native)?;
         let shared = &shared[item.group.expect("our linter's files have one")];
-        if shared.conflict(&item.target.path).is_some() {
-            return Ok(Some(whole(block.unwrap_or_default(), report.warnings)));
+        if item.whole.is_some() {
+            let warnings = match self.settings.version {
+                Some(_) => Vec::new(),
+                None => report.warnings,
+            };
+            return Ok(Some(whole(block.unwrap_or_default(), warnings)));
         }
         let parsed = block.as_ref().filter(|block| block.is_parsed);
         let rubocop_rejects =
@@ -1093,6 +1178,25 @@ pub(crate) fn latest_verdicts(
     let cache = Cache::new(config, env, cache, cache_root);
     let key = latest_verdicts_key(env, &config_digest(config));
     Verdicts::read(&cache.get(&key)?)
+}
+
+/// The version to expect of the project's RuboCop.
+fn version(settings: &Settings<'_>) -> &'static str {
+    settings.version.map_or(RUBOCOP_VERSION, |v| v.number)
+}
+
+/// What we make of a config, for another version to compare with its own view.
+fn reading(config: &Config) -> String {
+    let mut all = Map::new();
+    let (major, minor) = config.target_ruby();
+    let targets = format!("{major}.{minor} {:.1}", config.target_rails());
+    all.insert("targets", Value::Str(targets));
+    let all_cops = config.section("AllCops").cloned().unwrap_or_default();
+    all.insert("AllCops", Value::Map(all_cops));
+    for cop in config.registry().names() {
+        all.insert(cop, Value::Map(config.options(cop)));
+    }
+    yaml::emit(&all)
 }
 
 fn config_digest(config: &Config) -> String {

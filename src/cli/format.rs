@@ -8,7 +8,6 @@ use crate::config::{Config, Env, POINTER};
 use crate::cop::Severity;
 use crate::engine::Location;
 use crate::fallback::Corrections;
-use crate::versions::REFERENCE;
 use std::collections::BTreeMap;
 use std::fmt::Write;
 use unicode_width::UnicodeWidthStr;
@@ -56,6 +55,12 @@ fn supported() -> String {
 }
 
 impl Format {
+    /// The long name for `name`, which may be short.
+    pub(crate) fn full_name(name: &str) -> &str {
+        let found = FORMATS.iter().find(|(short, ..)| name == *short);
+        found.map_or(name, |(_, long, _)| long)
+    }
+
     pub(crate) fn from_name(name: &str) -> Result<Self, String> {
         let found = FORMATS
             .iter()
@@ -98,6 +103,8 @@ pub(crate) struct Formatter<'a> {
     config: &'a Config,
     fail_level: Severity,
     links: bool,
+    /// RuboCop's, for the JSON.
+    version: &'a str,
     /// Kept for the formats that print at the end.
     kept: Vec<FileResult>,
     files: usize,
@@ -122,6 +129,8 @@ pub(crate) struct Context<'a> {
     pub(crate) style: Style,
     /// `--display-style-guide`
     pub(crate) links: bool,
+    /// The RuboCop version that results are like.
+    pub(crate) version: &'a str,
 }
 
 impl<'a> Formatter<'a> {
@@ -134,6 +143,7 @@ impl<'a> Formatter<'a> {
             config: context.config,
             fail_level: context.fail_level,
             links: context.links,
+            version: context.version,
             kept: Vec::new(),
             files: 0,
             offenses: 0,
@@ -404,8 +414,9 @@ impl<'a> Formatter<'a> {
     fn json_start(&mut self) -> std::fmt::Result {
         write!(
             self.out,
-            "{{\"metadata\":{{\"rubocop_version\":\"{REFERENCE}\",\
+            "{{\"metadata\":{{\"rubocop_version\":\"{}\",\
              \"rustycop_version\":\"{}\"}},\"files\":[",
+            self.version,
             env!("CARGO_PKG_VERSION")
         )
     }

@@ -19,6 +19,7 @@ use super::target::{self, Place, TargetRuby};
 use super::validate;
 use super::value::{Map, Value};
 use super::yaml;
+use std::borrow::Cow;
 use std::collections::{BTreeMap, HashMap};
 use std::sync::Arc;
 
@@ -64,6 +65,16 @@ fn cannot_load<T>(feature: &str) -> Result<T, LoadError> {
     )))
 }
 
+/// The cops that a gem's `default.yml` names.
+fn cops_in(defaults: &Map) -> impl Iterator<Item = &str> {
+    let is_department = |key: &str| {
+        let prefix = format!("{key}/");
+        defaults.keys().any(|other| other.starts_with(&prefix))
+    };
+    let names = defaults.keys().filter(|key| key.contains('/'));
+    names.filter(move |key| !is_department(key))
+}
+
 /// Text by absolute path.
 pub(crate) type ConfigFiles = Arc<BTreeMap<String, String>>;
 
@@ -76,6 +87,8 @@ pub(crate) struct LoadOptions {
     pub(crate) ignore_unrecognized_cops: bool,
     pub(crate) preview: Option<bool>,
     pub(crate) plugins: Arc<[PluginConfig]>,
+    /// The gem of a RuboCop that isn't the reference, whose defaults count then.
+    pub(crate) rubocop: Option<String>,
     /// Config files as they are to be, by absolute path. They count instead of
     /// what is on disk, which may be nothing.
     pub(crate) files: ConfigFiles,
@@ -137,9 +150,25 @@ pub(crate) struct Loader {
 
 impl Loader {
     pub(crate) fn new(env: Env, options: LoadOptions) -> Result<Self, LoadError> {
-        let Value::Map(mut hash) = yaml::parse(DEFAULT_YML).map_err(LoadError::Invalid)?.root
-        else {
+        let of_gem = |gem: &String, name: &str| {
+            let path = join(gem, name);
+            let text = std::fs::read_to_string(&path);
+            text.map_err(|error| LoadError::CannotLoad(format!("{path}: {error}")))
+        };
+        let (yml, obsoletions) = match &options.rubocop {
+            None => (DEFAULT_YML.into(), Obsoletions::core()),
+            Some(gem) => {
+                let rules = of_gem(gem, "config/obsoletion.yml")?;
+                let rules = Obsoletions::from_text(&rules).map_err(LoadError::Invalid)?;
+                (Cow::Owned(of_gem(gem, DEFAULT_FILE)?), rules)
+            }
+        };
+        let Value::Map(mut hash) = yaml::parse(&yml).map_err(LoadError::Invalid)?.root else {
             return invalid("malformed defaults");
+        };
+        let registry = match &options.rubocop {
+            None => Registry::core(),
+            Some(_) => Registry::core().with_names(cops_in(&hash)),
         };
         absolute_excludes(&mut hash, &env.cwd)?;
         let plugins = options.plugins.clone();
@@ -148,8 +177,8 @@ impl Loader {
             options,
             defaults: Arc::new(Defaults {
                 hash,
-                registry: Registry::core(),
-                obsoletions: Obsoletions::core(),
+                registry,
+                obsoletions,
                 extensions: Vec::new(),
                 opaque: false,
                 sources: Vec::new(),
@@ -489,14 +518,7 @@ impl Loader {
         }
         // Registered first, so its own names are not taken for misplaced ones.
         let names = self.read(&file)?;
-        let is_department = |key: &str| {
-            let prefix = format!("{key}/");
-            names.keys().any(|other| other.starts_with(&prefix))
-        };
-        let known = names
-            .keys()
-            .filter(|key| key.contains('/') && !is_department(key));
-        let known: Vec<&str> = known.collect();
+        let known: Vec<&str> = cops_in(&names).collect();
         let defaults = Arc::make_mut(&mut self.defaults);
         let info = |corrects| CopInfo {
             corrects,

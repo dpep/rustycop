@@ -2,7 +2,6 @@
 
 use super::command::{Command, how_to_install};
 use super::wire::Block;
-use crate::cli::RUBOCOP_VERSION;
 use crate::config::{Env, POINTER, wrong_ruby_for_rubocop};
 use std::io::{Read, Write};
 use std::os::unix::fs::DirBuilderExt;
@@ -45,11 +44,12 @@ impl Child {
     pub(super) fn start(
         command: &Command,
         env: &Env,
+        version: &str,
         job: &str,
         stdin: Option<&[u8]>,
     ) -> Result<Self, String> {
         let dir = work_dir(env).map_err(|e| format!("cannot make a temporary directory: {e}"))?;
-        let started = Self::start_in(&dir, command, env, job, stdin);
+        let started = Self::start_in(&dir, command, env, version, job, stdin);
         if started.is_err() {
             let _ = std::fs::remove_dir_all(&dir);
         }
@@ -60,13 +60,14 @@ impl Child {
         dir: &Path,
         command: &Command,
         env: &Env,
+        version: &str,
         job: &str,
         stdin: Option<&[u8]>,
     ) -> Result<Self, String> {
         let prepare = || {
             std::fs::write(dir.join("shim.rb"), SHIM)?;
             std::fs::write(dir.join("allowed.rb"), ALLOWED)?;
-            std::fs::write(dir.join("version"), RUBOCOP_VERSION)?;
+            std::fs::write(dir.join("version"), version)?;
             std::fs::write(dir.join("job"), job)?;
             if let Some(source) = stdin {
                 std::fs::write(dir.join("stdin"), source)?;

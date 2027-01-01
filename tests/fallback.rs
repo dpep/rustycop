@@ -72,6 +72,7 @@ impl Project {
             .env("PATH", format!("{}/bin:/bin:/usr/bin", self.root.display()))
             .env("TMPDIR", self.root.join("bin"))
             .env("FAKE", fake)
+            .env("GEM_HOME", self.root.join("gems"))
             .env(
                 "RUSTYCOP_RUBOCOP_TIMEOUT",
                 if fake == "hang" { "1" } else { "60" },
@@ -270,6 +271,138 @@ fn another_version_of_rubocop_runs_the_whole_command() {
     assert!(err.contains("RuboCop 1.86.1"), "{err}");
     let (_, _, err) = project.lint("", &["--no-fallback"]);
     assert!(err.contains("Results may differ"), "{err}");
+}
+
+/// A project with that RuboCop in its bundle, whose gem has the defaults in
+/// `src/config/data`.
+fn on_rubocop(name: &str, version: &str) -> Project {
+    let project = Project::new(name);
+    let lock = format!(
+        "GEM\n  remote: https://rubygems.org/\n  specs:\n    rubocop ({version})\n\n\
+         DEPENDENCIES\n  rubocop\n"
+    );
+    project.write("Gemfile", "");
+    project.write("Gemfile.lock", &lock);
+    project.write("bin/version", version);
+    let gem = format!("gems/gems/rubocop-{version}/config");
+    std::fs::create_dir_all(project.root.join(&gem)).unwrap();
+    for file in ["default.yml", "obsoletion.yml"] {
+        let data = Path::new(env!("CARGO_MANIFEST_DIR")).join("src/config/data");
+        let text = std::fs::read_to_string(data.join(file)).unwrap();
+        project.write(&format!("{gem}/{file}"), &text);
+    }
+    let [command, bundle] = ["rubocop", "bundle"].map(|name| project.root.join("bin").join(name));
+    std::fs::rename(command, bundle).unwrap();
+    // As the shim of another version says it.
+    let root = project.root.display();
+    let facts = format!(
+        "finder\ntarget\t{root}/a.rb\t0\ntarget\t{root}/b.rb\t0\nnotice\tchatter on stdout\\n\n"
+    );
+    project.write("bin/facts", &facts);
+    project
+}
+
+#[test]
+fn a_rubocop_with_evidence_gets_a_share_and_its_results_are_kept() {
+    let project = on_rubocop("claimed", "1.92.0");
+    let json = |args: &[&str]| {
+        let output = project.run("", &[args, &["-f", "json", "a.rb", "b.rb"]].concat());
+        let err = String::from_utf8(output.stderr).unwrap();
+        let out: Value = serde_json::from_slice(&output.stdout).expect(&err);
+        (out, err)
+    };
+    let (cold, err) = json(&[]);
+    assert_eq!(cold["metadata"]["rubocop_version"], "1.92.0");
+    assert_eq!(cold["files"][1]["offenses"][0]["cop_name"], "House/Rule");
+    assert!(err.starts_with("chatter on stdout\n"), "{err}");
+    assert_eq!(err.matches("chatter").count(), 1, "{err}");
+    assert_eq!(project.log(), "start\nshare a.rb\nshare b.rb\n");
+    let (warm, err) = json(&[]);
+    assert_eq!((warm, err.as_str()), (cold, "chatter on stdout\n"));
+    assert_eq!(project.log(), "");
+}
+
+#[test]
+fn another_rubocop_runs_what_may_not_be_the_same() {
+    let project = on_rubocop("unclaimed", "1.92.0");
+    project.write("a.rb", "foo(1, 2,)\n");
+    // It changed since, so a trailing comma is for RuboCop to find.
+    assert_eq!(project.lint("", &[]).1, FOUND);
+    let job = std::fs::read_to_string(project.root.join("bin/job")).unwrap();
+    let native = job
+        .lines()
+        .find(|line| line.starts_with("native\t"))
+        .unwrap();
+    assert!(
+        !native.contains("Style/TrailingCommaInArguments"),
+        "{native}"
+    );
+    assert!(native.contains("Lint/Syntax"), "{native}");
+    assert!(
+        job.lines().any(|line| line.starts_with("reading\t")),
+        "{job}"
+    );
+
+    project.log();
+    project.write("a.rb", "foo(1) # rubocop:disable Style/StringLiterals\n");
+    project.lint("", &[]);
+    assert_eq!(project.log(), "start\nwhole a.rb\n");
+
+    let facts = std::fs::read_to_string(project.root.join("bin/facts")).unwrap();
+    project.write(
+        "bin/facts",
+        &facts.replace("b.rb\t0", "b.rb\t0\tStyle/StringLiterals"),
+    );
+    project.lint("", &["--cache", "false"]);
+    assert_eq!(project.log(), "start\nwhole a.rb\nwhole b.rb\n");
+
+    // Our config agrees: the cop is for a.rb and not for b.rb.
+    project.write("a.rb", "foo(1)\n");
+    let config = std::fs::read_to_string(project.root.join(".rubocop.yml")).unwrap();
+    let excluded = "Style/StringLiterals: {Enabled: true, Exclude: [b.rb]}\n";
+    project.write(".rubocop.yml", &format!("{config}{excluded}"));
+    project.write("bin/enabled", "Lint/Syntax\tStyle/StringLiterals");
+    project.lint("", &["--cache", "false"]);
+    assert_eq!(project.log(), "start\nshare a.rb\nshare b.rb\n");
+}
+
+#[test]
+fn another_rubocop_gets_the_whole_command_when_in_doubt() {
+    let project = on_rubocop("doubt", "1.92.0");
+    let is_handed_over = |args: &[&str]| {
+        let (status, out, err) = project.lint("", args);
+        let args = [&["-f", "emacs"], args, &["a.rb", "b.rb"]]
+            .concat()
+            .join(" ");
+        assert_eq!(
+            (status, out),
+            (7, format!("args: exec rubocop {args}\n")),
+            "{err}"
+        );
+        assert!(!err.contains("chatter"), "{err}");
+        err
+    };
+    let err = is_handed_over(&["--display-suppressed"]);
+    assert!(err.contains("`--display-suppressed`"), "{err}");
+
+    let config = std::fs::read_to_string(project.root.join(".rubocop.yml")).unwrap();
+    project.write(
+        ".rubocop.yml",
+        &format!("{config}Style/NoSuchCop: {{Max: 1}}\nrequire: [1]\n"),
+    );
+    is_handed_over(&[]);
+    project.write(".rubocop.yml", &config);
+
+    let facts = std::fs::read_to_string(project.root.join("bin/facts")).unwrap();
+    project.write("bin/facts", &format!("{facts}misread\tLayout/LineLength\n"));
+    is_handed_over(&["--cache", "false"]);
+    project.write("bin/facts", &facts);
+
+    project.write(
+        "Gemfile.lock",
+        "GEM\n  remote: https://rubygems.org/\n  specs:\n    rubocop (1.60.0)\n",
+    );
+    is_handed_over(&[]);
 }
 
 #[test]

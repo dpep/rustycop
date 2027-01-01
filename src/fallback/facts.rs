@@ -41,10 +41,18 @@ pub(super) struct Facts {
     pub(super) views: Vec<View>,
     /// Cops of ours that other code changed, and where.
     pub(super) changed: BTreeMap<String, String>,
+    /// What our reading of the config got wrong, for another version: cops, or
+    /// other sections.
+    pub(super) misread: Vec<String>,
+    /// What RuboCop printed while it loaded.
+    pub(super) notice: String,
     /// What other code changed for all cops, and where.
     pub(super) patched: Vec<(String, String)>,
     /// The files to inspect, when other code has a say in that.
     pub(super) targets: Option<Vec<String>>,
+    /// For another version: the place of each target's config among `views`, and
+    /// our cops that the config keeps from the file.
+    pub(super) places: HashMap<String, Vec<String>>,
     pub(super) registry: HashSet<String>,
     pub(super) corrections: Corrections,
     /// Digest of the code behind the results.
@@ -91,7 +99,14 @@ impl Facts {
                     let safe = safe.first().map(|safe| safe == "true");
                     facts.corrections.insert(cop.clone(), safe);
                 }
-                ("target", [path]) => facts.targets.as_mut()?.push(path.clone()),
+                ("target", [path, place @ ..]) => {
+                    facts.targets.as_mut()?.push(path.clone());
+                    if !place.is_empty() {
+                        facts.places.insert(path.clone(), place.into());
+                    }
+                }
+                ("misread", [name]) => facts.misread.push(name.clone()),
+                ("notice", [text]) => facts.notice.clone_from(text),
                 ("registry", names) => facts.registry = names.iter().cloned().collect(),
                 _ => return None,
             }

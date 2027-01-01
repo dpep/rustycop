@@ -150,6 +150,26 @@ const FLAGS: &[Flag] = &[
     flag("help", Some('h'), Nothing, Yes, "Print this help"),
 ];
 
+/// Options that mean the same in every RuboCop in `versions.tsv`.
+const LASTING: &[&str] = &[
+    "only",
+    "except",
+    "lint",
+    "config",
+    "force-exclusion",
+    "fail-level",
+    "format",
+    "out",
+    "display-cop-names",
+    "extra-details",
+    "stderr",
+    "color",
+    "parallel",
+    "cache",
+    "cache-root",
+    "profile",
+];
+
 const STDIN_NEEDS_A_PATH: &str = "-s/--stdin requires exactly one path, relative to the root of the \
     project. RuboCop will use this path to determine which cops are enabled (via eg. \
     Include/Exclude), and so that certain cops like Naming/FileName can be checked.";
@@ -209,6 +229,8 @@ pub(crate) struct Options {
     /// The option that makes RuboCop run the whole command.
     pub(crate) needs_rubocop: Option<String>,
     unsupported: Option<String>,
+    /// Names of the options given.
+    given: Vec<&'static str>,
 }
 
 /// Messages are as RuboCop words them.
@@ -331,11 +353,12 @@ fn names(list: &str) -> Vec<String> {
 impl Options {
     fn set(
         &mut self,
-        flag: &Flag,
+        flag: &'static Flag,
         on: bool,
         value: Option<String>,
         spelled: &str,
     ) -> Result<(), UsageError> {
+        self.given.push(flag.name);
         match flag.support {
             Yes => {}
             RunsRuboCop => {
@@ -559,6 +582,12 @@ impl Options {
             out.push(fields);
         }
         out
+    }
+
+    /// An option given that RuboCop has changed at some time, or lacked.
+    pub(crate) fn that_may_differ(&self) -> Option<&'static str> {
+        let mut given = self.given.iter().copied();
+        given.find(|name| !LASTING.contains(name))
     }
 
     /// The last `--format` as written. RuboCop compares it with exact names.

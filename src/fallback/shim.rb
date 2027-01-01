@@ -10,13 +10,15 @@
 #
 # Nothing else it writes matters: rustycop shows it to the user as it is.
 #
-# It relies on RuboCop's internals, which is safe because it runs in one version only.
+# It relies on RuboCop's internals, which is safe because it runs only in versions that were tried:
+# the reference, and those that src/versions.tsv has evidence for, where it also compares how both
+# sides read the config.
 require 'fileutils'
 require_relative 'allowed'
 
 module Rustycop
   DIR = __dir__
-  REFERENCE = File.read(File.join(DIR, 'version'))
+  EXPECTED = File.read(File.join(DIR, 'version'))
 
   # The format's lines: fields between tabs.
   module Wire
@@ -64,7 +66,7 @@ module Rustycop
     end
   end
 
-  unless RuboCop::Version::STRING == REFERENCE
+  unless RuboCop::Version::STRING == EXPECTED
     Wire.write('hello', Wire.line('version', RuboCop::Version::STRING))
     exit!(0)
   end
@@ -74,6 +76,8 @@ module Rustycop
   # Cops of RuboCop's own, and others, that rustycop runs.
   BUILT_IN, PORTED = %w[native ported].map { |key| JOB.fetch(key, []).flatten }
   NATIVE = (BUILT_IN + PORTED).to_h { |name| [name, true] }
+  # What rustycop makes of each config, if this isn't the version that it mirrors.
+  READINGS = JOB.fetch('reading', []).flatten
   SYNTAX = 'Lint/Syntax'
   REDUNDANT = 'Lint/RedundantCopDisableDirective'
 
@@ -84,6 +88,13 @@ module Rustycop
   # Some modules have a `name` of their own.
   def self.name_of(mod)
     Module.instance_method(:name).bind(mod).call
+  end
+
+  # What has reached the terminal so far, had there been one.
+  def self.printed
+    $stdout.flush
+    $stderr.flush
+    File.read(File.join(DIR, 'output'), encoding: Encoding::UTF_8).scrub
   end
 
   # RuboCop's options, in place of those it parsed: rustycop has read `.rubocop` too.
@@ -543,7 +554,13 @@ module Rustycop
 
     def enabled(config)
       registry = mobilized_cop_classes(config)
-      registry.names - registry.disabled_names(config)
+      return registry.names - registry.disabled_names(config) if registry.respond_to?(:disabled_names)
+
+      registry.enabled(config).map(&:cop_name) # Before 1.89
+    end
+
+    def native(config)
+      NATIVE.keys.grep_v(SYNTAX).filter_map { |name| RuboCop::Cop::Registry.global.find_by_cop_name(name)&.new(config, @options) }
     end
 
     # Loads the cops' classes too, once for all workers.
@@ -553,20 +570,40 @@ module Rustycop
 
     private
 
+    # RuboCop has these two since 1.92.
+    unless private_method_defined?(:collect_problems)
+      def collect_problems
+        @errors = []
+        @warnings = []
+        [yield, [@errors, @warnings]]
+      end
+
+      def plain_messages(problems)
+        problems.map { |problem| problem.to_s.gsub(/\e\[[\d;]*m/, '') }
+      end
+    end
+
     def add(lines, offense)
       at = offense.location
+      # As `real_last_column`, which older versions lack.
+      last_column = [offense.last_column, 1].max
       lines << Wire.line(
         'offense', offense.cop_name, offense.severity.name, offense.correctable?, offense.disabled?,
-        offense.correction_safe, *position(offense.line, offense.real_column, offense.last_line,
-                                           offense.real_last_column, at.begin_pos, at.end_pos),
-        offense.message, *offense.justification
+        known(offense, :correction_safe, true), *position(offense.line, offense.real_column, offense.last_line,
+                                           last_column, at.begin_pos, at.end_pos),
+        offense.message, *known(offense, :justification, nil)
       )
-      offense.corrections.each do |edit|
+      known(offense, :corrections, []).each do |edit|
         range = Parser::Source::Range.new(at.source_buffer, edit.begin_pos, edit.end_pos)
         last_column = range.last_column.zero? ? 1 : range.last_column
         lines << Wire.line('edit', *position(range.line, range.column + 1, range.last_line, last_column,
                                              edit.begin_pos, edit.end_pos), edit.replacement)
       end
+    end
+
+    # Only formats that older versions lack print what they can't tell.
+    def known(offense, what, otherwise)
+      offense.respond_to?(what) ? offense.public_send(what) : otherwise
     end
 
     def position(*numbers)
@@ -580,7 +617,7 @@ module Rustycop
 
     # Parsing costs the most, so a file that no cop looks at is not parsed.
     def needed?(file)
-      return true if @cops.nil?
+      return true if @cops.nil? || READINGS.any?
 
       team = standby_team(@config_store.for_file(file))
       return true if team.cops.any? { |cop| cop.cop_name != SYNTAX && !cop.excluded_file?(file) }
@@ -591,8 +628,14 @@ module Rustycop
     # Only the team is smaller. Cops ask the registry about each other, so that stays whole.
     def assemble_team(config)
       cops = mobilized_cop_classes(config)
-      cops = cops.filter_by_badge(@options) { |badge| @cops.call(badge.to_s) } if @cops
+      cops = part_of(cops) if @cops
       RuboCop::Cop::Team.mobilize(cops, config, @options)
+    end
+
+    def part_of(cops)
+      return cops.filter_by_badge(@options) { |badge| @cops.call(badge.to_s) } if cops.respond_to?(:filter_by_badge)
+
+      RuboCop::Cop::Registry.new(cops.select { |cop| @cops.call(cop.cop_name) }, @options)
     end
 
     def extract_ruby_sources(source)
@@ -682,12 +725,18 @@ module Rustycop
         !extractor.is_a?(Proc) || origins.foreign(extractor.source_location)
       end
       lines << ['patched', 'RuboCop::Runner.ruby_extractors', ''] if custom
-      find_targets(lines) if patches.finder?
-      Allowed.install
+      find_targets(lines, configs) if patches.finder? || READINGS.any?
+      # Only a todo file takes the notes, and RuboCop writes its own in other versions.
+      Allowed.install if READINGS.empty?
       configs.each { |config| describe(config, origins, lines) }
-      classes = Classes.new(origins, code)
-      cops = configs.flat_map { |config| inspector('share').cops_for(config) }.uniq(&:cop_name)
-      lines.concat(classes.of(cops), classes.callbacks(cops), classes.lines)
+      if READINGS.empty?
+        classes = Classes.new(origins, code)
+        cops = configs.flat_map { |config| inspector('share').cops_for(config) }.uniq(&:cop_name)
+        lines.concat(classes.of(cops), classes.callbacks(cops), classes.lines)
+      else
+        configs.zip(READINGS) { |config, reading| compare(config, reading, lines) }
+        lines << ['notice', Rustycop.printed]
+      end
       lines << ['registry', *RuboCop::Cop::Registry.global.names]
       Wire.write('hello', lines.map { |fields| Wire.line(*fields) }.join)
     end
@@ -712,14 +761,40 @@ module Rustycop
       end
     end
 
-    def find_targets(lines)
+    # Names what rustycop reads in another way than this version.
+    def compare(config, reading, lines)
+      names = RuboCop::Cop::Registry.global.names
+      ours = { 'targets' => "#{config.target_ruby_version} #{config.target_rails_version}",
+               'AllCops' => config.for_all_cops }
+      names.each { |name| ours[name] = config.for_badge(RuboCop::Cop::Badge.parse(name)).to_h }
+      ours = YAML.unsafe_load(ours.to_yaml)
+      YAML.unsafe_load(reading).each do |name, settings|
+        lines << ['misread', name] unless settings == ours[name]
+      end
+    end
+
+    def find_targets(lines, configs)
       lines << ['finder']
       return if @options[:stdin]
 
       mode = @options[:only_recognized_file_types] ? :only_recognized_file_types : :all_file_types
       paths = Rustycop.job('path').flatten
       files = RuboCop::TargetFinder.new(@store, @options).find(paths, mode)
-      files.each { |file| lines << ['target', File.expand_path(file)] }
+      return files.each { |file| lines << ['target', File.expand_path(file)] } if READINGS.empty?
+
+      native = {}.compare_by_identity
+      configs.each { |config| native[config] = enabled_native(config) }
+      files.each do |file|
+        config = @store.for_file(file)
+        excluding = native.fetch(config, []).select { |cop| cop.excluded_file?(file) }
+        lines << ['target', File.expand_path(file), configs.index { |c| c.equal?(config) },
+                  *excluding.map(&:cop_name).sort]
+      end
+    end
+
+    def enabled_native(config)
+      enabled = inspector('share').enabled(config)
+      inspector('share').native(config).select { |cop| enabled.include?(cop.cop_name) }
     end
   end
 
@@ -736,6 +811,7 @@ module Rustycop
     def act_on_options
       @options.replace(Rustycop.options)
       super
+      report_pending_cops if READINGS.any?
       Session.new(@options, @config_store).run
       raise RuboCop::CLI::Finished
     end

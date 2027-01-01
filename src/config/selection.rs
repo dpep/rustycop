@@ -69,7 +69,7 @@ fn names_cop(names: &[String], cop: &str) -> bool {
 }
 
 /// A config's cops for one command line, ready to answer for each file.
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub(crate) struct CopSet {
     pub(crate) config: Arc<Config>,
     /// Cops a directive may switch on.
@@ -78,7 +78,7 @@ pub(crate) struct CopSet {
     /// Those and the ones that the command line left out.
     switched_on: CopMask,
     supports_ruby: CopMask,
-    patterns: Vec<PathPattern>,
+    patterns: Vec<Arc<PathPattern>>,
     /// Distinct lists, as indices into `patterns`.
     lists: Vec<PathList>,
     /// Each list a cop must pass.
@@ -86,7 +86,7 @@ pub(crate) struct CopSet {
     preview: bool,
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 struct PathList {
     include: bool,
     patterns: Vec<usize>,
@@ -149,7 +149,7 @@ impl CopSet {
                     let id = match pattern_ids.get(&value.inspect()) {
                         Some(id) => *id,
                         None => {
-                            set.patterns.push(compile(&value, &config.env)?);
+                            set.patterns.push(Arc::new(compile(&value, &config.env)?));
                             let id = set.patterns.len() - 1;
                             pattern_ids.insert(value.inspect(), id);
                             id
@@ -168,6 +168,19 @@ impl CopSet {
             }
         }
         Ok(set)
+    }
+
+    /// The same without the cops that `keep` turns down, whatever switches them on.
+    pub(crate) fn retain(&self, keep: impl Fn(&str) -> bool) -> Self {
+        let mut set = self.clone();
+        let registry = self.config.registry();
+        let is_kept = |index: &usize| keep(registry.name(*index));
+        for mask in [&mut set.available, &mut set.enabled] {
+            let mut kept = CopMask::default();
+            mask.iter().filter(is_kept).for_each(|i| kept.insert(i));
+            *mask = kept;
+        }
+        set
     }
 
     pub(crate) fn is_available(&self, name: &str) -> bool {

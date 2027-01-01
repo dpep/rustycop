@@ -10,11 +10,13 @@ hang) sleep 60 ;;
 silent) echo "no offenses here"; exit 0 ;;
 esac
 
+[ "$1 $2 $3" = "exec rubocop --require" ] && shift 2
 [ "$1" = --require ] || { echo "args: $*"; exit 7; }
 dir=${2%/*}
 read -r _
 echo "chatter on stdout"
 version=1.93.0
+[ -e "${0%/*}/version" ] && version=$(cat "${0%/*}/version")
 [ "$FAKE" = old ] && version=1.50.0
 cat "$dir/job" > "${0%/*}/job"
 {

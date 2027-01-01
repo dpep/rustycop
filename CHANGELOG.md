@@ -9,6 +9,9 @@
   whole project. RuboCop confirms what they find. `--explain` says who runs a cop and why, and `--profile` lists the
   cops that still needed RuboCop.
 - Files that a cop or the parser here can't judge go to RuboCop. `--no-fallback` lists them instead.
+- Projects on RuboCop 1.88.0 to 1.92.3 keep their version's behavior and get rustycop's cache: a repeated run doesn't
+  start Ruby. Native cops run there only where they were seen to match that version. Releases that weren't compared, and
+  options that RuboCop has changed since, still run RuboCop.
 - `--explain COP` says what a cop does, without Ruby, and then why it is on or off in this project: the file and line
   that decide, its settings, who runs it, and what to type next. Short names such as `GuardClause` work, and so does a
   broken config. `--explain COP FILE` says whether the cop applies to that file, and what keeps it off.
