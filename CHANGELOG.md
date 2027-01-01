@@ -5,6 +5,11 @@
 - Cops that rustycop lacks, including your own and those from gems, run in your project's RuboCop 1.93.0 and appear in
   the same report. Results are cached; an unchanged run doesn't start Ruby. Without RuboCop the run exits 2;
   `--no-fallback` skips those cops and lists them. Set `RUSTYCOP_RUBOCOP` to choose the command.
+- `--explain COP` says what a cop does, without Ruby, and then why it is on or off in this project: the file and line
+  that decide, its settings, who runs it, and what to type next. Short names such as `GuardClause` work.
+- `--show-docs-url` prints the address of a cop's documentation, as RuboCop's does.
+- Most config errors name the file and line, suggest the nearest cop, parameter or style, and say when a missing gem is
+  probably due to the wrong Ruby. These lines start with `  --> `, after RuboCop's own words.
 - Reads RuboCop's config, todo files, directives and command line, and prints its formats. Options that apply
   corrections or write a todo file run RuboCop.
 - Parses Ruby into RuboCop's own tree, and runs cops written on a plugin API over it in parallel.
