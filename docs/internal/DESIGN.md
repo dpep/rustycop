@@ -187,7 +187,10 @@ Acme/NoSleep:
 Conditions in the first release: `within`/`not_within`, `path`/`not_path`, `file_has`/`file_lacks`, and
 `source`. Patterns plus the first three cover 96 of the 148 cops in the census. They share captures with the
 main pattern.
-A rule compiles to an ordinary `Cop` and gets its interests from the pattern's root. Rules carry their own
+A rule compiles to an ordinary `Cop` and gets its interests from the pattern's root. Most nodes that a
+pattern is tried on don't match, so a gate (`pattern/layout.rs`) refuses them by type, name, and the types of
+the first child and first argument before the matcher starts. `bench --patterns` compares that with the same
+checks in Rust. A rule's path is asked before its pattern, once per file. Rules carry their own
 passing and failing examples, run by `rustycop --test-rules`.
 
 **Rust plugins** use the `Cop` trait and register a department, its cops and a `default.yml`. The API is marked
