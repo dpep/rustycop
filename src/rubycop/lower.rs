@@ -1803,6 +1803,8 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             }
             ("processed_source", 0) => Expr::Source,
             ("cop_config", 0) => self.section(Section::Own),
+            // With one, the whole project goes to RuboCop.
+            ("project_index", 0) => Expr::Nil,
             ("target_ruby_version", 0) => self.section(Section::TargetRuby),
             ("target_rails_version", 0) => self.section(Section::TargetRails),
             ("cop_name" | "name", 0) => {

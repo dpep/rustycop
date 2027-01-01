@@ -138,12 +138,13 @@ pub(super) fn asked_type(method: &str) -> Option<Kinds> {
     if nodes_with(method) == Kinds::default() {
         return None;
     }
-    // The only type whose name isn't a word.
-    Some(nodes_of_type(if name == "defined" {
-        "defined?"
-    } else {
-        name
-    }))
+    Some(match name {
+        // The only type whose name isn't a word.
+        "defined" => nodes_of_type("defined?"),
+        // Their class answers for both.
+        "kwsplat" => Kinds::of(&[Kind::Kwsplat, Kind::ForwardedKwrestarg]),
+        name => nodes_of_type(name),
+    })
 }
 
 /// Whether a cop inherits this method from RuboCop.

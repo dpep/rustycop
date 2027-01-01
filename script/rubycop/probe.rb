@@ -49,7 +49,8 @@ everyone = Object.instance_methods
 arrays = Array.instance_methods - everyone - [:to_a]
 methods = kinds.flat_map { |_, list| list.first.public_methods - everyone }.uniq - arrays
 methods += %i[first_argument last_argument begin end values]
-methods = methods.uniq.grep_v(SKIPPED).sort
+# The types that some classes answer for as well.
+methods = (methods.uniq.grep_v(SKIPPED) + %i[kwsplat_type? send_type?]).sort
 parts = %w[keyword begin end else selector dot operator name heredoc_body heredoc_end question colon
            double_colon in assoc assignment expression line first_line last_line column last_column]
 methods += parts.map { |part| "loc.#{part}" }
