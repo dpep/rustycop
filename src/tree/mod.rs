@@ -13,7 +13,7 @@ pub use kind::Kind;
 pub(crate) use kind::Shape;
 pub use node::{Children, Descendants, Literal, Node, Slot, Slots};
 
-use crate::source::{Comment, Source, Span, Token};
+use crate::source::{ByKind, Comment, Source, Span, Token, TokenKind};
 use std::sync::OnceLock;
 
 /// A node's place in its file. Per-file state keeps these, not `Node`s.
@@ -206,6 +206,7 @@ pub struct Ast {
     comments: OnceLock<Vec<Comment>>,
     /// Collected during the parse, or else by another one on first use.
     tokens: OnceLock<Vec<Token>>,
+    tokens_by_kind: OnceLock<ByKind>,
     /// The last file's, for its memory.
     old_tokens: Vec<Token>,
     warnings: Vec<Diagnostic>,
@@ -255,6 +256,7 @@ impl Ast {
         self.tree.clear();
         self.comment_spans.clear();
         self.comments = OnceLock::new();
+        self.tokens_by_kind = OnceLock::new();
         if let Some(mut tokens) = self.tokens.take() {
             tokens.clear();
             self.old_tokens = tokens;
@@ -364,6 +366,14 @@ impl Ast {
             prism::tidy_tokens(bytes, &mut tokens);
             tokens
         })
+    }
+
+    /// The places in `tokens` of those of one kind, worked out on first use.
+    pub(crate) fn token_places(&self, kind: TokenKind) -> impl Iterator<Item = usize> {
+        let by_kind = self
+            .tokens_by_kind
+            .get_or_init(|| ByKind::of(self.tokens()));
+        by_kind.places(kind)
     }
 
     pub fn warnings(&self) -> &[Diagnostic] {

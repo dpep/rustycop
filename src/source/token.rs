@@ -85,6 +85,10 @@ pub enum TokenKind {
     InterpolationEnd,
 }
 
+impl TokenKind {
+    pub(crate) const COUNT: usize = TokenKind::InterpolationEnd as usize + 1;
+}
+
 /// Tokens come in source order, comments included.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Token {
@@ -95,5 +99,32 @@ pub struct Token {
 impl From<Token> for Span {
     fn from(token: Token) -> Span {
         token.span
+    }
+}
+
+/// The places of a file's tokens, by kind: each leads to the next of its kind.
+#[derive(Debug)]
+pub(crate) struct ByKind {
+    first: [u32; TokenKind::COUNT],
+    next: Vec<u32>,
+}
+
+impl ByKind {
+    const END: u32 = u32::MAX;
+
+    pub(crate) fn of(tokens: &[Token]) -> Self {
+        let mut first = [Self::END; TokenKind::COUNT];
+        let mut next = vec![Self::END; tokens.len()];
+        for (place, (token, next)) in tokens.iter().zip(&mut next).enumerate().rev() {
+            *next = std::mem::replace(&mut first[token.kind as usize], place as u32);
+        }
+        Self { first, next }
+    }
+
+    #[inline]
+    pub(crate) fn places(&self, kind: TokenKind) -> impl Iterator<Item = usize> {
+        let place = |place: u32| (place != Self::END).then_some(place as usize);
+        let first = place(self.first[kind as usize]);
+        std::iter::successors(first, move |&at| place(self.next[at]))
     }
 }

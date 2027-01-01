@@ -3,7 +3,7 @@
 use super::{Allowed, Fixer, Offense, Severity};
 use crate::engine::ActiveCop;
 use crate::scopes::Scope;
-use crate::source::{Comment, Source, Span, Token};
+use crate::source::{Comment, Source, Span, Token, TokenKind};
 use crate::tree::{Ast, Diagnostic, Node, NodeId};
 use rustc_hash::FxHashSet;
 use std::any::{Any, TypeId};
@@ -186,6 +186,16 @@ impl<'a> Cx<'a> {
     /// The tokens that start inside a node or span.
     pub fn tokens_in(&self, at: impl Into<Span>) -> &'a [Token] {
         within(self.tokens(), at.into())
+    }
+
+    /// The places in `tokens` of those of one kind. Cheaper than going through all
+    /// tokens, as the cops share the work.
+    ///
+    /// # Panics
+    /// As `tokens` does.
+    pub fn token_places(&self, kind: TokenKind) -> impl Iterator<Item = usize> + use<'a> {
+        self.tokens();
+        self.ast.token_places(kind)
     }
 
     /// What the parser warns about, such as an ambiguous operator.

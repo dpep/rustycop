@@ -3,6 +3,7 @@
 
 mod token;
 
+pub(crate) use token::ByKind;
 pub use token::{Token, TokenKind};
 
 use std::sync::OnceLock;
