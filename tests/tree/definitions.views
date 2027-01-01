@@ -1,0 +1,277 @@
+0 begin first_line=1 last_line=111
+1 def method_name=empty sibling_index=0 first_line=1 last_line=1
+2 args is_value_used sibling_index=1
+3 def method_name=empty sibling_index=1 first_line=2 last_line=2
+4 args is_value_used sibling_index=1 first_line=2 last_line=2
+5 def method_name=empty sibling_index=2 first_line=3 last_line=4
+6 args is_value_used sibling_index=1
+7 def method_name=one arguments=[9] first_argument=9 last_argument=9 body=10 is_endless sibling_index=3 first_line=5 last_line=5
+8 args is_value_used sibling_index=1 first_line=5 last_line=5
+9 arg is_value_used sibling_index=0 first_line=5 last_line=5
+10 lvar is_value_used sibling_index=2 first_line=5 last_line=5
+11 def method_name=one body=13 is_endless sibling_index=4 first_line=6 last_line=6
+12 args is_value_used sibling_index=1
+13 send method_name=puts selector=70-74 arguments=[14] first_argument=14 last_argument=14 is_value_used is_command_call sibling_index=2 first_line=6 last_line=6
+14 str is_value_used is_argument is_double_quoted sibling_index=2 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=6 last_line=6
+15 defs receiver=16 method_name=one body=18 is_endless sibling_index=5 first_line=7 last_line=7
+16 self is_value_used sibling_index=0 first_line=7 last_line=7
+17 args is_value_used sibling_index=2
+18 rescue body=19 branches=[21] is_value_used resbody_branches=[20] sibling_index=3 first_line=7 last_line=7
+19 int is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=7 last_line=7
+20 resbody body=21 is_value_used sibling_index=1 first_line=7 last_line=7
+21 int is_value_used sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=7 last_line=7
+22 def method_name=many arguments=[24,25,28,30,31,32,33,35,36] first_argument=24 last_argument=36 has_splat_argument has_block_argument body=37 sibling_index=6 first_line=8 last_line=11
+23 args is_value_used sibling_index=1 first_line=8 last_line=8
+24 arg is_value_used sibling_index=0 first_line=8 last_line=8
+25 mlhs is_value_used assignments=[26,27] sibling_index=1 first_line=8 last_line=8
+26 arg is_value_used sibling_index=0 first_line=8 last_line=8
+27 restarg is_value_used sibling_index=1 first_line=8 last_line=8
+28 optarg is_value_used default_value=29 sibling_index=2 first_line=8 last_line=8
+29 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=8 last_line=8
+30 restarg is_value_used sibling_index=3 first_line=8 last_line=8
+31 arg is_value_used sibling_index=4 first_line=8 last_line=8
+32 kwarg is_value_used sibling_index=5 first_line=8 last_line=8
+33 kwoptarg is_value_used default_value=34 sibling_index=6 first_line=8 last_line=8
+34 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=8 last_line=8
+35 kwrestarg is_value_used sibling_index=7 first_line=8 last_line=8
+36 blockarg is_value_used sibling_index=8 first_line=8 last_line=8
+37 begin is_value_used sibling_index=2 first_line=9 last_line=10
+38 int sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=9 last_line=9
+39 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=10 last_line=10
+40 def method_name=bare arguments=[42,43] first_argument=42 last_argument=43 body=45 sibling_index=7 first_line=12 last_line=14
+41 args is_value_used sibling_index=1 first_line=12 last_line=12
+42 arg is_value_used sibling_index=0 first_line=12 last_line=12
+43 optarg is_value_used default_value=44 sibling_index=1 first_line=12 last_line=12
+44 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=12 last_line=12
+45 lvar is_value_used sibling_index=2 first_line=13 last_line=13
+46 def method_name=nokey arguments=[48] first_argument=48 last_argument=48 sibling_index=8 first_line=15 last_line=15
+47 args is_value_used sibling_index=1 first_line=15 last_line=15
+48 kwnilarg is_value_used sibling_index=0 first_line=15 last_line=15
+49 defs receiver=50 method_name=b sibling_index=9 first_line=16 last_line=16
+50 send method_name=a selector=223-224 is_value_used sibling_index=0 first_line=16 last_line=16
+51 args is_value_used sibling_index=2
+52 defs receiver=53 method_name=b sibling_index=10 first_line=17 last_line=17
+53 const is_value_used const_name=A sibling_index=0 first_line=17 last_line=17
+54 args is_value_used sibling_index=2
+55 defs receiver=56 method_name=b= arguments=[58] first_argument=58 last_argument=58 is_assignment_method sibling_index=11 first_line=18 last_line=18
+56 send method_name=a selector=250-251 is_value_used sibling_index=0 first_line=18 last_line=18
+57 args is_value_used sibling_index=2 first_line=18 last_line=18
+58 arg is_value_used sibling_index=0 first_line=18 last_line=18
+59 def method_name=+ arguments=[61] first_argument=61 last_argument=61 is_operator_method sibling_index=12 first_line=19 last_line=19
+60 args is_value_used sibling_index=1 first_line=19 last_line=19
+61 arg is_value_used sibling_index=0 first_line=19 last_line=19
+62 def method_name=! is_operator_method is_bang_method sibling_index=13 first_line=20 last_line=20
+63 args is_value_used sibling_index=1
+64 def method_name=!@ is_operator_method sibling_index=14 first_line=21 last_line=21
+65 args is_value_used sibling_index=1
+66 def method_name=~@ is_operator_method sibling_index=15 first_line=22 last_line=22
+67 args is_value_used sibling_index=1
+68 def method_name=~ is_operator_method sibling_index=16 first_line=23 last_line=23
+69 args is_value_used sibling_index=1
+70 def method_name=-@ is_operator_method sibling_index=17 first_line=24 last_line=24
+71 args is_value_used sibling_index=1
+72 def method_name=[]= arguments=[74,75] first_argument=74 last_argument=75 is_operator_method is_assignment_method sibling_index=18 first_line=25 last_line=25
+73 args is_value_used sibling_index=1 first_line=25 last_line=25
+74 arg is_value_used sibling_index=0 first_line=25 last_line=25
+75 arg is_value_used sibling_index=1 first_line=25 last_line=25
+76 def method_name=` arguments=[78] first_argument=78 last_argument=78 is_operator_method sibling_index=19 first_line=26 last_line=26
+77 args is_value_used sibling_index=1 first_line=26 last_line=26
+78 arg is_value_used sibling_index=0 first_line=26 last_line=26
+79 def method_name=anonymous arguments=[81,82,83] first_argument=81 last_argument=83 has_splat_argument has_block_argument body=84 sibling_index=20 first_line=27 last_line=32
+80 args is_value_used sibling_index=1 first_line=27 last_line=27
+81 restarg is_value_used sibling_index=0 first_line=27 last_line=27
+82 kwrestarg is_value_used sibling_index=1 first_line=27 last_line=27
+83 blockarg is_value_used sibling_index=2 first_line=27 last_line=27
+84 begin is_value_used sibling_index=2 first_line=28 last_line=31
+85 send method_name=other selector=398-403 arguments=[86,87,89] first_argument=86 last_argument=89 has_block_argument is_parenthesized sibling_index=0 first_line=28 last_line=28
+86 forwarded_restarg is_value_used is_argument sibling_index=2 first_line=28 last_line=28
+87 hash is_value_used is_argument sibling_index=3 is_literal is_truthy_literal is_mutable_literal first_line=28 last_line=28
+88 forwarded_kwrestarg is_value_used key=88 pair_value=88 operator=** sibling_index=0 first_line=28 last_line=28
+89 block_pass is_value_used is_argument sibling_index=4 first_line=28 last_line=28
+90 array has_square_brackets is_bracketed sibling_index=1 is_literal is_truthy_literal is_mutable_literal first_line=29 last_line=29
+91 forwarded_restarg sibling_index=0 first_line=29 last_line=29
+92 hash has_braces sibling_index=2 is_literal is_truthy_literal is_mutable_literal first_line=30 last_line=30
+93 forwarded_kwrestarg key=93 pair_value=93 operator=** sibling_index=0 first_line=30 last_line=30
+94 block method_name=lambda body=97 is_value_used send_node=95 has_braces is_single_line_block is_lambda sibling_index=3 first_line=31 last_line=31
+95 send method_name=lambda selector=431-433 is_value_used block_node=94 is_lambda_literal sibling_index=0 first_line=31 last_line=31
+96 args is_value_used sibling_index=1
+97 send method_name=other selector=436-441 arguments=[98] first_argument=98 last_argument=98 is_parenthesized is_value_used sibling_index=2 first_line=31 last_line=31
+98 forwarded_restarg is_value_used is_argument sibling_index=2 first_line=31 last_line=31
+99 def method_name=everything arguments=[101] first_argument=101 last_argument=101 body=102 is_argument_forwarding sibling_index=21 first_line=33 last_line=36
+100 args is_value_used sibling_index=1 first_line=33 last_line=33
+101 forward_arg is_value_used sibling_index=0 first_line=33 last_line=33
+102 begin is_value_used sibling_index=2 first_line=34 last_line=35
+103 send method_name=other selector=473-478 arguments=[104] first_argument=104 last_argument=104 is_parenthesized sibling_index=0 first_line=34 last_line=34
+104 forwarded_args is_value_used is_argument sibling_index=2 first_line=34 last_line=34
+105 send method_name=other selector=486-491 arguments=[106,107] first_argument=106 last_argument=107 is_parenthesized is_value_used sibling_index=1 first_line=35 last_line=35
+106 int is_value_used is_argument sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=35 last_line=35
+107 forwarded_args is_value_used is_argument sibling_index=3 first_line=35 last_line=35
+108 def method_name=destructured arguments=[110,112] first_argument=110 last_argument=112 sibling_index=22 first_line=37 last_line=38
+109 args is_value_used sibling_index=1 first_line=37 last_line=37
+110 mlhs is_value_used assignments=[111] sibling_index=0 first_line=37 last_line=37
+111 restarg is_value_used sibling_index=0 first_line=37 last_line=37
+112 mlhs is_value_used assignments=[113,115,116] sibling_index=1 first_line=37 last_line=37
+113 arg is_value_used sibling_index=0 first_line=37 last_line=37
+114 mlhs is_value_used assignments=[115,116] sibling_index=1 first_line=37 last_line=37
+115 arg is_value_used sibling_index=0 first_line=37 last_line=37
+116 arg is_value_used sibling_index=1 first_line=37 last_line=37
+117 def method_name=rescued body=119 sibling_index=23 first_line=39 last_line=51
+118 args is_value_used sibling_index=1
+119 ensure is_value_used rescue_node=120 ensure_branch=139 sibling_index=2 first_line=40 last_line=50
+120 rescue body=121 has_else branches=[123,129,134,137,138] else_branch=138 is_value_used resbody_branches=[122,124,130,135] sibling_index=0 first_line=40 last_line=48
+121 int is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=40 last_line=40
+122 resbody body=123 is_value_used sibling_index=1 first_line=41 last_line=42
+123 int is_value_used sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=42 last_line=42
+124 resbody body=129 is_value_used exceptions=[126,127] exception_variable=128 sibling_index=2 first_line=43 last_line=44
+125 array is_value_used sibling_index=0 is_literal is_truthy_literal is_mutable_literal first_line=43 last_line=43
+126 const is_value_used const_name=A sibling_index=0 first_line=43 last_line=43
+127 const is_value_used const_name=B sibling_index=1 first_line=43 last_line=43
+128 lvasgn is_value_used sibling_index=1 is_assignment first_line=43 last_line=43
+129 int is_value_used sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=44 last_line=44
+130 resbody body=134 is_value_used exceptions=[132] sibling_index=3 first_line=45 last_line=45
+131 array is_value_used sibling_index=0 is_literal is_truthy_literal is_mutable_literal first_line=45 last_line=45
+132 splat is_value_used sibling_index=0 first_line=45 last_line=45
+133 const is_value_used const_name=LIST sibling_index=0 first_line=45 last_line=45
+134 int is_value_used sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=45 last_line=45
+135 resbody body=137 is_value_used exception_variable=136 sibling_index=4 first_line=46 last_line=46
+136 ivasgn is_value_used sibling_index=1 is_assignment first_line=46 last_line=46
+137 int is_value_used sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=46 last_line=46
+138 int is_value_used sibling_index=5 is_literal is_basic_literal is_truthy_literal first_line=48 last_line=48
+139 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=50 last_line=50
+140 def method_name=ensured body=142 sibling_index=24 first_line=52 last_line=55
+141 args is_value_used sibling_index=1
+142 ensure is_value_used ensure_branch=143 sibling_index=2 first_line=53 last_line=54
+143 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=54 last_line=54
+144 def method_name=empty_handler body=146 sibling_index=25 first_line=56 last_line=59
+145 args is_value_used sibling_index=1
+146 ensure is_value_used rescue_node=147 sibling_index=2 first_line=57 last_line=58
+147 rescue branches=[nil] is_value_used resbody_branches=[148] sibling_index=0 first_line=57 last_line=57
+148 resbody is_value_used sibling_index=1 first_line=57 last_line=57
+149 def method_name=calls_super body=151 sibling_index=26 first_line=60 last_line=71
+150 args is_value_used sibling_index=1
+151 begin is_value_used sibling_index=2 first_line=61 last_line=70
+152 zsuper method_name=super selector=736-741 sibling_index=0 first_line=61 last_line=61
+153 super method_name=super selector=744-749 is_parenthesized sibling_index=1 first_line=62 last_line=62
+154 super method_name=super selector=754-759 arguments=[155] first_argument=155 last_argument=155 is_command_call sibling_index=2 first_line=63 last_line=63
+155 int is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=63 last_line=63
+156 block method_name=super body=160 send_node=157 has_braces is_single_line_block sibling_index=3 first_line=64 last_line=64
+157 super method_name=super selector=764-769 arguments=[158] first_argument=158 last_argument=158 is_parenthesized is_value_used block_node=156 sibling_index=0 first_line=64 last_line=64
+158 int is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=64 last_line=64
+159 args is_value_used sibling_index=1
+160 int is_value_used sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=64 last_line=64
+161 block method_name=super body=164 send_node=162 has_braces is_single_line_block sibling_index=4 first_line=65 last_line=65
+162 zsuper method_name=super selector=781-786 is_value_used block_node=161 sibling_index=0 first_line=65 last_line=65
+163 args is_value_used sibling_index=1
+164 int is_value_used sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=65 last_line=65
+165 super method_name=super selector=795-800 arguments=[166] first_argument=166 last_argument=166 has_block_argument is_parenthesized sibling_index=5 first_line=66 last_line=66
+166 block_pass is_value_used sibling_index=0 first_line=66 last_line=66
+167 send method_name=b selector=802-803 is_value_used sibling_index=0 first_line=66 last_line=66
+168 yield method_name=yield selector=807-812 sibling_index=6 first_line=67 last_line=67
+169 yield method_name=yield selector=815-820 arguments=[170] first_argument=170 last_argument=170 is_command_call sibling_index=7 first_line=68 last_line=68
+170 int is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=68 last_line=68
+171 yield method_name=yield selector=825-830 arguments=[172,173] first_argument=172 last_argument=173 is_parenthesized sibling_index=8 first_line=69 last_line=69
+172 int is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=69 last_line=69
+173 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=69 last_line=69
+174 yield method_name=yield selector=839-844 is_parenthesized is_value_used sibling_index=9 first_line=70 last_line=70
+175 send method_name=private selector=851-858 arguments=[176] first_argument=176 last_argument=176 is_macro is_non_bare_access_modifier def_modifier=176 is_command_call sibling_index=27 first_line=72 last_line=72
+176 def method_name=secret is_value_used is_argument sibling_index=2 first_line=72 last_line=72
+177 args is_value_used sibling_index=1
+178 class identifier=179 sibling_index=28 first_line=73 last_line=73
+179 const is_value_used const_name=A sibling_index=0 first_line=73 last_line=73
+180 class body=184 identifier=181 parent_class=183 sibling_index=29 first_line=74 last_line=74
+181 const is_value_used namespace=182 const_name=A::B sibling_index=0 first_line=74 last_line=74
+182 const is_value_used const_name=A sibling_index=0 first_line=74 last_line=74
+183 const is_value_used const_name=C sibling_index=1 first_line=74 last_line=74
+184 begin is_value_used sibling_index=2 first_line=74 last_line=74
+185 int sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=74 last_line=74
+186 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=74 last_line=74
+187 class body=193 identifier=188 parent_class=190 sibling_index=30 first_line=75 last_line=77
+188 const is_value_used namespace=189 const_name=A sibling_index=0 first_line=75 last_line=75
+189 cbase is_value_used sibling_index=0 first_line=75 last_line=75
+190 send receiver=191 method_name=new selector=932-935 arguments=[192] first_argument=192 last_argument=192 is_parenthesized is_value_used is_dot is_class_constructor sibling_index=1 first_line=75 last_line=75
+191 const is_value_used is_chained const_name=Struct sibling_index=0 first_line=75 last_line=75
+192 sym is_value_used is_argument sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=75 last_line=75
+193 def method_name=b is_value_used sibling_index=2 first_line=76 last_line=76
+194 args is_value_used sibling_index=1
+195 sclass body=197 identifier=196 sibling_index=31 first_line=78 last_line=78
+196 self is_value_used sibling_index=0 first_line=78 last_line=78
+197 self is_value_used sibling_index=1 first_line=78 last_line=78
+198 module identifier=199 sibling_index=32 first_line=79 last_line=79
+199 const is_value_used const_name=M sibling_index=0 first_line=79 last_line=79
+200 module body=203 identifier=201 sibling_index=33 first_line=80 last_line=82
+201 const is_value_used namespace=202 const_name=M::N sibling_index=0 first_line=80 last_line=80
+202 const is_value_used const_name=M sibling_index=0 first_line=80 last_line=80
+203 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=81 last_line=81
+204 alias sibling_index=34 first_line=83 last_line=83
+205 sym is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=83 last_line=83
+206 sym is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=83 last_line=83
+207 alias sibling_index=35 first_line=84 last_line=84
+208 sym is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=84 last_line=84
+209 sym is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=84 last_line=84
+210 alias sibling_index=36 first_line=85 last_line=85
+211 gvar is_value_used sibling_index=0 first_line=85 last_line=85
+212 gvar is_value_used sibling_index=1 first_line=85 last_line=85
+213 undef sibling_index=37 first_line=86 last_line=86
+214 sym is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=86 last_line=86
+215 sym is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=86 last_line=86
+216 dsym is_value_used sibling_index=2 is_literal is_truthy_literal first_line=86 last_line=86
+217 str is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=86 last_line=86
+218 begin is_value_used sibling_index=1 first_line=86 last_line=86
+219 send method_name=d selector=1075-1076 is_value_used sibling_index=0 first_line=86 last_line=86
+220 preexe sibling_index=38 first_line=87 last_line=87
+221 int is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=87 last_line=87
+222 postexe sibling_index=39 first_line=88 last_line=88
+223 begin is_value_used sibling_index=0 first_line=88 last_line=88
+224 int sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=88 last_line=88
+225 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=88 last_line=88
+226 kwbegin sibling_index=40 first_line=89 last_line=89
+227 kwbegin body=228 sibling_index=41 first_line=90 last_line=90
+228 int sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=90 last_line=90
+229 kwbegin body=229 sibling_index=42 first_line=91 last_line=91
+230 int sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=91 last_line=91
+231 int sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=91 last_line=91
+232 kwbegin body=234 rescue_node=233 sibling_index=43 first_line=92 last_line=97
+233 rescue body=234 has_else branches=[236,nil] resbody_branches=[235] sibling_index=0 first_line=93 last_line=96
+234 int is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=93 last_line=93
+235 resbody body=236 is_value_used sibling_index=1 first_line=94 last_line=95
+236 int is_value_used sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=95 last_line=95
+237 kwbegin body=240 rescue_node=239 ensure_node=238 sibling_index=44 first_line=98 last_line=103
+238 ensure rescue_node=239 ensure_branch=246 sibling_index=0 first_line=99 last_line=102
+239 rescue body=240 branches=[nil] is_value_used resbody_branches=[243] sibling_index=0 first_line=99 last_line=100
+240 begin is_value_used sibling_index=0 first_line=99 last_line=99
+241 int sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=99 last_line=99
+242 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=99 last_line=99
+243 resbody is_value_used exceptions=[245] sibling_index=1 first_line=100 last_line=100
+244 array is_value_used sibling_index=0 is_literal is_truthy_literal is_mutable_literal first_line=100 last_line=100
+245 const is_value_used const_name=A sibling_index=0 first_line=100 last_line=100
+246 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=102 last_line=102
+247 kwbegin rescue_node=248 sibling_index=45 first_line=104 last_line=106
+248 rescue branches=[252] resbody_branches=[249] sibling_index=0 first_line=105 last_line=105
+249 resbody body=252 is_value_used exceptions=[251] sibling_index=1 first_line=105 last_line=105
+250 array is_value_used sibling_index=0 is_literal is_truthy_literal is_mutable_literal first_line=105 last_line=105
+251 const is_value_used const_name=A sibling_index=0 first_line=105 last_line=105
+252 int is_value_used sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=105 last_line=105
+253 lvasgn rhs=254 sibling_index=46 is_assignment first_line=107 last_line=107
+254 kwbegin body=255 is_value_used sibling_index=1 first_line=107 last_line=107
+255 int is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=107 last_line=107
+256 rescue body=257 branches=[259] resbody_branches=[258] sibling_index=47 first_line=108 last_line=108
+257 lvar is_value_used sibling_index=0 first_line=108 last_line=108
+258 resbody body=259 is_value_used sibling_index=1 first_line=108 last_line=108
+259 send method_name=b selector=1260-1261 is_value_used sibling_index=2 first_line=108 last_line=108
+260 lvasgn rhs=261 sibling_index=48 is_assignment first_line=109 last_line=109
+261 rescue body=262 branches=[264] is_value_used resbody_branches=[263] sibling_index=1 first_line=109 last_line=109
+262 send method_name=b selector=1266-1267 is_value_used sibling_index=0 first_line=109 last_line=109
+263 resbody body=264 is_value_used sibling_index=1 first_line=109 last_line=109
+264 send method_name=c selector=1275-1276 is_value_used sibling_index=2 first_line=109 last_line=109
+265 op_asgn operator=+ rhs=267 sibling_index=49 is_assignment first_line=110 last_line=110
+266 lvasgn is_value_used sibling_index=0 is_assignment first_line=110 last_line=110
+267 rescue body=268 branches=[270] is_value_used resbody_branches=[269] sibling_index=2 first_line=110 last_line=110
+268 send method_name=b selector=1282-1283 is_value_used sibling_index=0 first_line=110 last_line=110
+269 resbody body=270 is_value_used sibling_index=1 first_line=110 last_line=110
+270 send method_name=c selector=1291-1292 is_value_used sibling_index=2 first_line=110 last_line=110
+271 rescue body=272 branches=[276] resbody_branches=[275] sibling_index=50 first_line=111 last_line=111
+272 begin is_value_used sibling_index=0 first_line=111 last_line=111
+273 lvar sibling_index=0 first_line=111 last_line=111
+274 send method_name=b selector=1297-1298 is_value_used sibling_index=1 first_line=111 last_line=111
+275 resbody body=276 is_value_used sibling_index=1 first_line=111 last_line=111
+276 send method_name=c selector=1307-1308 is_value_used sibling_index=2 first_line=111 last_line=111

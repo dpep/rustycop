@@ -18,6 +18,15 @@ mod tree;
 pub mod plugin {
     pub use crate::config::{ConfigError, CopConfig, Value};
     pub use crate::cop::{Cop, CopDef, CopMeta, Cx, Fixer, Interests, Offense, Plugin, Severity};
-    pub use crate::source::{Comment, Span};
-    pub use crate::tree::{Kind, Node, NodeId, Part, Slot};
+    pub use crate::source::{Comment, Source, Span, Token, TokenKind};
+    pub use crate::tree::{
+        Ast, Children, Descendants, Diagnostic, Kind, Literal, Node, NodeId, Part, Slot, Slots,
+    };
+}
+
+/// For this repository's examples and scripts. Not part of the API.
+#[doc(hidden)]
+pub mod dev {
+    pub use crate::source::Source;
+    pub use crate::tree::{Ast, ParseError, RubyVersion, dump};
 }

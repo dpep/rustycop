@@ -10,12 +10,14 @@ categories = ["development-tools", "command-line-utilities"]
 include = ["/src/**", "/README.md", "/LICENSE*", "/CHANGELOG.md"]
 
 [dependencies]
-# Exact, and the pair moves together with the prism gem RuboCop loads: a
-# different version parses and words errors differently.
-ruby-prism = "=2.3.0"
+# Exact, and the same as the prism gem RuboCop loads: another version parses and
+# words errors differently. After a bump, run script/tree/generate_syntax.py.
 ruby-prism-sys = "=2.3.0"
+memchr = "2.7"
+rustc-hash = "2"
 
 [dev-dependencies]
+libc = "0.2"
 serde_json = "1"
 
 # Prints a report per cop and takes `--cop`, so it brings its own `main`.

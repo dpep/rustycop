@@ -1,0 +1,391 @@
+begin 0 1389 | N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N
+send 0 4 selector:0-4 | nil :puts
+send 5 50 selector:5-9 | nil :puts N N N N
+int 10 11 | 1
+splat 13 18 operator:13-14 | N
+send 14 18 selector:14-18 | nil :rest
+hash 20 42 | N N
+pair 20 31 operator:23-24 | N N
+sym 20 23 | :key
+sym 25 31 begin:25-26 | :value
+kwsplat 33 42 operator:33-35 | N
+send 35 42 selector:35-42 | nil :options
+block_pass 44 50 operator:44-45 | N
+send 45 50 selector:45-50 | nil :block
+send 51 58 begin:55-56 end:57-58 selector:51-55 | nil :puts N
+int 56 57 | 1
+send 59 67 selector:59-63 | nil :puts N
+begin 64 67 begin:64-65 end:66-67 | N
+int 65 66 | 1
+send 68 74 begin:72-73 end:73-74 selector:68-72 | nil :puts
+send 75 84 dot:79-80 selector:80-84 | N :name
+send 75 79 selector:75-79 | nil :user
+csend 85 95 dot:89-91 selector:91-95 | N :name
+send 85 89 selector:85-89 | nil :user
+csend 96 116 begin:113-114 dot:106-108 end:115-116 selector:108-113 | N :first N
+csend 96 106 dot:100-102 selector:102-106 | N :name
+send 96 100 selector:96-100 | nil :user
+int 114 115 | 2
+send 117 127 dot:121-123 selector:123-127 | N :name
+send 117 121 selector:117-121 | nil :user
+send 128 135 begin:133-134 dot:132-133 end:134-135 | N :call
+send 128 132 selector:128-132 | nil :user
+send 136 145 dot:140-141 selector:141-145 | N :call
+send 136 140 selector:136-140 | nil :user
+send 146 160 dot:152-154 selector:154-158 | N :puts N
+const 146 152 name:146-152 | nil :Kernel
+int 159 160 | 1
+send 161 173 begin:168-169 end:172-173 selector:161-168 | nil :Integer N
+str 169 172 begin:169-170 end:171-172 | "1"
+send 174 189 dot:178-179 operator:184-185 selector:179-183 | N :name= N
+send 174 178 selector:174-178 | nil :user
+str 186 189 begin:186-187 end:188-189 | "a"
+csend 190 206 dot:194-196 operator:201-202 selector:196-200 | N :name= N
+send 190 194 selector:190-194 | nil :user
+str 203 206 begin:203-204 end:205-206 | "a"
+send 207 222 dot:211-212 operator:216-217 selector:212-216 | N :name= N
+send 207 211 selector:207-211 | nil :user
+begin 217 222 begin:217-218 end:221-222 | N
+str 218 221 begin:218-219 end:220-221 | "a"
+send 223 239 dot:227-228 operator:233-234 selector:228-232 | N :name= N
+send 223 227 selector:223-227 | nil :user
+array 235 239 | N N
+int 235 236 | 1
+int 238 239 | 2
+send 240 250 begin:247-248 dot:244-245 end:249-250 selector:245-247 | N :== N
+send 240 244 selector:240-244 | nil :user
+int 248 249 | 1
+send 251 258 selector:255-258 | N :[] N
+send 251 255 selector:251-255 | nil :list
+int 256 257 | 0
+send 259 269 selector:263-269 | N :[] N N
+send 259 263 selector:259-263 | nil :list
+int 264 265 | 0
+int 267 268 | 1
+send 270 276 selector:274-276 | N :[]
+send 270 274 selector:270-274 | nil :list
+send 277 288 selector:281-288 | N :[] N
+send 277 281 selector:277-281 | nil :list
+splat 282 287 operator:282-283 | N
+send 283 287 selector:283-287 | nil :rest
+send 289 300 operator:297-298 selector:293-296 | N :[]= N N
+send 289 293 selector:289-293 | nil :list
+int 294 295 | 0
+int 299 300 | 1
+send 301 318 operator:312-313 selector:305-311 | N :[]= N N N
+send 301 305 selector:301-305 | nil :list
+int 306 307 | 0
+int 309 310 | 1
+array 314 318 | N N
+int 314 315 | 1
+int 317 318 | 2
+send 319 329 begin:326-327 dot:323-324 end:328-329 selector:324-326 | N :[] N
+send 319 323 selector:319-323 | nil :list
+int 327 328 | 0
+send 330 344 begin:338-339 dot:334-335 end:343-344 selector:335-338 | N :[]= N N
+send 330 334 selector:330-334 | nil :list
+int 339 340 | 0
+int 342 343 | 1
+csend 345 356 begin:353-354 dot:349-351 end:355-356 selector:351-353 | N :[] N
+send 345 349 selector:345-349 | nil :list
+int 354 355 | 0
+op_asgn 357 369 operator:365-367 selector:361-364 | N :+ N
+send 357 364 selector:361-364 | N :[] N
+send 357 361 selector:357-361 | nil :list
+int 362 363 | 0
+int 368 369 | 1
+or_asgn 370 383 operator:378-381 selector:374-377 | N N
+send 370 377 selector:374-377 | N :[] N
+send 370 374 selector:370-374 | nil :list
+int 375 376 | 0
+int 382 383 | 1
+and_asgn 384 397 operator:392-395 selector:388-391 | N N
+send 384 391 selector:388-391 | N :[] N
+send 384 388 selector:384-388 | nil :list
+int 389 390 | 0
+int 396 397 | 1
+op_asgn 398 411 dot:402-403 operator:407-409 selector:403-406 | N :+ N
+send 398 406 dot:402-403 selector:403-406 | N :age
+send 398 402 selector:398-402 | nil :user
+int 410 411 | 1
+or_asgn 412 427 dot:416-418 operator:422-425 selector:418-421 | N N
+csend 412 421 dot:416-418 selector:418-421 | N :age
+send 412 416 selector:412-416 | nil :user
+int 426 427 | 1
+and_asgn 428 442 dot:432-433 operator:437-440 selector:433-436 | N N
+send 428 436 dot:432-433 selector:433-436 | N :age
+send 428 432 selector:428-432 | nil :user
+int 441 442 | 1
+send 443 450 selector:443-444 | N :-@
+send 444 450 selector:444-450 | nil :number
+send 451 458 selector:451-452 | N :+@
+send 452 458 selector:452-458 | nil :number
+send 459 466 selector:459-460 | N :~
+send 460 466 selector:460-466 | nil :number
+int 467 469 operator:467-468 | -1
+send 470 473 selector:470-471 | N :-@
+int 472 473 | 1
+send 474 481 selector:474-475 | N :-@
+send 475 481 selector:477-479 | N :** N
+int 475 476 | 2
+int 480 481 | 2
+send 482 490 dot:486-487 selector:487-490 | N :abs
+float 482 486 operator:482-483 | fbff8000000000000
+send 491 496 selector:491-492 | N :!
+send 492 496 selector:492-496 | nil :flag
+send 497 505 selector:497-500 | N :!
+send 501 505 selector:501-505 | nil :flag
+send 506 515 begin:509-510 end:514-515 selector:506-509 | N :!
+send 510 514 selector:510-514 | nil :flag
+send 516 521 selector:516-519 | N :!
+begin 519 521 begin:519-520 end:520-521 |
+send 522 531 selector:522-523 | N :!
+begin 523 531 begin:523-524 end:530-531 | N
+and 524 530 operator:526-528 | N N
+send 524 525 selector:524-525 | nil :a
+send 529 530 selector:529-530 | nil :b
+send 532 535 selector:532-533 | N :!
+send 533 535 selector:533-534 | N :!
+send 534 535 selector:534-535 | nil :a
+send 536 542 selector:538-540 | N :!= N
+send 536 537 selector:536-537 | nil :a
+send 541 542 selector:541-542 | nil :b
+send 543 549 selector:545-547 | N :!~ N
+send 543 544 selector:543-544 | nil :a
+send 548 549 selector:548-549 | nil :b
+send 550 556 selector:552-554 | N :=~ N
+send 550 551 selector:550-551 | nil :a
+send 555 556 selector:555-556 | nil :b
+match_with_lvasgn 557 579 selector:572-574 | N N
+regexp 557 571 begin:557-558 end:570-571 | N N
+str 558 570 | "(?<year>\x5cd+)"
+regopt 571 571 |
+send 575 579 selector:575-579 | nil :date
+match_with_lvasgn 580 595 selector:588-590 | N N
+regexp 580 587 begin:580-581 end:586-587 | N N
+str 581 586 | "plain"
+regopt 587 587 |
+send 591 595 selector:591-595 | nil :date
+send 596 610 selector:603-605 | N :=~ N
+regexp 596 602 begin:596-597 end:601-602 | N N
+begin 597 601 begin:597-599 end:600-601 | N
+send 599 600 selector:599-600 | nil :a
+regopt 602 602 |
+send 606 610 selector:606-610 | nil :date
+send 611 618 selector:613-616 | N :<=> N
+send 611 612 selector:611-612 | nil :a
+send 617 618 selector:617-618 | nil :b
+send 619 628 selector:621-622 | N :+ N
+send 619 620 selector:619-620 | nil :a
+send 623 628 selector:625-626 | N :* N
+send 623 624 selector:623-624 | nil :b
+send 627 628 selector:627-628 | nil :c
+send 629 635 begin:632-633 dot:630-631 end:634-635 selector:631-632 | N :+ N
+send 629 630 selector:629-630 | nil :a
+send 633 634 selector:633-634 | nil :b
+send 636 639 dot:637-638 selector:638-639 | N :!
+send 636 637 selector:636-637 | nil :a
+block 640 665 begin:650-651 end:664-665 | N N N
+send 640 649 dot:644-645 selector:645-649 | N :each
+send 640 644 selector:640-644 | nil :list
+args 652 658 begin:652-653 end:657-658 | N
+arg 653 657 name:653-657 | :item
+lvar 659 663 name:659-663 | :item
+block 666 694 begin:676-678 end:691-694 | N N N
+send 666 675 dot:670-671 selector:671-675 | N :each
+send 666 670 selector:666-670 | nil :list
+args 679 685 begin:679-680 end:684-685 | N
+arg 680 684 name:680-684 | :item
+lvar 686 690 name:686-690 | :item
+block 695 721 begin:706-707 end:720-721 | N N N
+csend 695 705 dot:699-701 selector:701-705 | N :each
+send 695 699 selector:695-699 | nil :list
+args 708 714 begin:708-709 end:713-714 | N
+arg 709 713 name:709-713 | :item
+lvar 715 719 name:715-719 | :item
+block 722 735 begin:732-733 end:734-735 | N N nil
+send 722 731 dot:726-727 selector:727-731 | N :each
+send 722 726 selector:722-726 | nil :list
+args - - |
+block 736 752 begin:746-747 end:751-752 | N N nil
+send 736 745 dot:740-741 selector:741-745 | N :each
+send 736 740 selector:736-740 | nil :list
+args 748 750 begin:748-749 end:749-750 |
+block 753 774 begin:763-764 end:773-774 | N N N
+send 753 762 dot:757-758 selector:758-762 | N :each
+send 753 757 selector:753-757 | nil :list
+args 765 770 begin:765-766 end:769-770 | N
+arg 766 767 name:766-767 | :a
+lvar 771 772 name:771-772 | :a
+block 775 823 begin:785-786 end:822-823 | N N nil
+send 775 784 dot:779-780 selector:780-784 | N :each
+send 775 779 selector:775-779 | nil :list
+args 787 821 begin:787-788 end:820-821 | N N N N N N N
+arg 788 789 name:788-789 | :a
+mlhs 791 798 begin:791-792 end:797-798 | N N
+arg 792 793 name:792-793 | :b
+restarg 795 797 name:796-797 | :c
+restarg 800 801 |
+kwoptarg 803 807 name:803-804 | :d N
+int 806 807 | 1
+kwarg 809 811 name:809-810 | :e
+kwrestarg 813 816 name:815-816 | :f
+blockarg 818 820 name:819-820 | :g
+block 824 847 begin:834-835 end:846-847 | N N nil
+send 824 833 dot:828-829 selector:829-833 | N :each
+send 824 828 selector:824-828 | nil :list
+args 836 845 begin:836-837 end:844-845 | N N N
+arg 837 838 name:837-838 | :a
+shadowarg 840 841 name:840-841 | :b
+shadowarg 843 844 name:843-844 | :c
+block 848 865 begin:858-859 end:864-865 | N N nil
+send 848 857 dot:852-853 selector:853-857 | N :each
+send 848 852 selector:848-852 | nil :list
+args 860 863 begin:860-861 end:862-863 | N
+restarg 861 862 |
+block 866 887 begin:876-877 end:886-887 | N N nil
+send 866 875 dot:870-871 selector:871-875 | N :each
+send 866 870 selector:866-870 | nil :list
+args 878 885 begin:878-879 end:884-885 | N
+kwnilarg 879 884 name:881-884 |
+numblock 888 909 begin:898-899 end:908-909 | N 2 N
+send 888 897 dot:892-893 selector:893-897 | N :each
+send 888 892 selector:888-892 | nil :list
+send 900 907 selector:903-904 | N :+ N
+lvar 900 902 name:900-902 | :_1
+lvar 905 907 name:905-907 | :_2
+itblock 910 930 begin:920-921 end:929-930 | N :it N
+send 910 919 dot:914-915 selector:915-919 | N :each
+send 910 914 selector:910-914 | nil :list
+send 922 928 selector:925-926 | N :+ N
+lvar 922 924 name:922-924 | :it
+int 927 928 | 1
+block 931 944 begin:939-940 end:943-944 | N N N
+send 931 938 selector:935-938 | N :[] N
+send 931 935 selector:931-935 | nil :list
+int 936 937 | 0
+args - - |
+int 941 942 | 1
+send 945 961 begin:953-954 dot:949-950 end:960-961 selector:950-953 | N :map N
+send 945 949 selector:945-949 | nil :list
+block_pass 954 960 operator:954-955 | N
+sym 955 960 begin:955-956 | :name
+block 962 1014 begin:988-989 end:1013-1014 | N N N
+send 962 987 begin:983-984 dot:966-967 end:986-987 selector:967-983 | N :each_with_object N
+send 962 966 selector:962-966 | nil :list
+array 984 986 begin:984-985 end:985-986 |
+args 990 999 begin:990-991 end:998-999 | N N
+arg 991 992 name:991-992 | :x
+arg 994 998 name:994-998 | :memo
+begin 1000 1012 | N N
+send 1000 1009 selector:1005-1007 | N :<< N
+lvar 1000 1004 name:1000-1004 | :memo
+lvar 1008 1009 name:1008-1009 | :x
+lvar 1011 1012 name:1011-1012 | :x
+block 1015 1043 begin:1031-1033 end:1040-1043 | N N N
+send 1015 1030 selector:1015-1019 | nil :puts N
+send 1020 1030 dot:1026-1027 selector:1027-1030 | N :map
+array 1020 1026 begin:1020-1021 end:1025-1026 | N N
+int 1021 1022 | 1
+int 1024 1025 | 2
+args 1034 1037 begin:1034-1035 end:1036-1037 | N
+arg 1035 1036 name:1035-1036 | :x
+lvar 1038 1039 name:1038-1039 | :x
+return 1044 1065 keyword:1044-1050 | N
+block 1051 1065 begin:1057-1059 end:1062-1065 | N N N
+send 1051 1056 selector:1051-1054 | nil :foo N
+int 1055 1056 | 1
+args - - |
+int 1060 1061 | 2
+block 1066 1072 begin:1069-1070 end:1071-1072 | N N nil
+send 1066 1068 selector:1066-1068 | nil :lambda
+args - - |
+block 1073 1086 begin:1081-1082 end:1085-1086 | N N N
+send 1073 1075 selector:1073-1075 | nil :lambda
+args 1076 1080 | N N
+arg 1076 1077 name:1076-1077 | :x
+arg 1079 1080 name:1079-1080 | :y
+lvar 1083 1084 name:1083-1084 | :x
+block 1087 1104 begin:1096-1097 end:1103-1104 | N N N
+send 1087 1089 selector:1087-1089 | nil :lambda
+args 1089 1095 begin:1089-1090 end:1094-1095 | N N
+arg 1090 1091 name:1090-1091 | :x
+shadowarg 1093 1094 name:1093-1094 | :y
+begin 1098 1102 | N N
+lvar 1098 1099 name:1098-1099 | :x
+lvar 1101 1102 name:1101-1102 | :y
+block 1105 1116 begin:1108-1110 end:1113-1116 | N N N
+send 1105 1107 selector:1105-1107 | nil :lambda
+args - - |
+int 1111 1112 | 1
+numblock 1117 1126 begin:1120-1121 end:1125-1126 | N 1 N
+send 1117 1119 selector:1117-1119 | nil :lambda
+lvar 1122 1124 name:1122-1124 | :_1
+itblock 1127 1136 begin:1130-1131 end:1135-1136 | N :it N
+send 1127 1129 selector:1127-1129 | nil :lambda
+lvar 1132 1134 name:1132-1134 | :it
+block 1137 1153 begin:1144-1145 end:1152-1153 | N N N
+send 1137 1143 selector:1137-1143 | nil :lambda
+args 1146 1149 begin:1146-1147 end:1148-1149 | N
+arg 1147 1148 name:1147-1148 | :x
+lvar 1150 1151 name:1150-1151 | :x
+send 1154 1167 dot:1162-1163 selector:1163-1167 | N :call
+block 1154 1162 begin:1157-1158 end:1161-1162 | N N N
+send 1154 1156 selector:1154-1156 | nil :lambda
+args - - |
+int 1159 1160 | 1
+block 1168 1182 begin:1173-1174 end:1181-1182 | N N N
+send 1168 1172 selector:1168-1172 | nil :loop
+args - - |
+break 1175 1180 keyword:1175-1180 |
+block 1183 1202 begin:1188-1189 end:1201-1202 | N N N
+send 1183 1187 selector:1183-1187 | nil :loop
+args - - |
+break 1190 1200 keyword:1190-1195 | N N
+int 1196 1197 | 1
+int 1199 1200 | 2
+block 1203 1218 begin:1208-1209 end:1217-1218 | N N N
+send 1203 1207 selector:1203-1207 | nil :loop
+args - - |
+next 1210 1216 keyword:1210-1214 | N
+int 1215 1216 | 1
+block 1219 1232 begin:1224-1225 end:1231-1232 | N N N
+send 1219 1223 selector:1219-1223 | nil :loop
+args - - |
+redo 1226 1230 keyword:1226-1230 |
+lvasgn 1233 1249 name:1233-1245 operator:1246-1247 | :super_method N
+int 1248 1249 | 1
+send 1250 1285 dot:1280-1281 selector:1281-1285 | N :quux
+block 1250 1277 begin:1272-1273 end:1276-1277 | N N N
+send 1250 1271 dot:1267-1268 selector:1268-1271 | N :qux
+send 1250 1264 begin:1261-1262 dot:1257-1258 end:1263-1264 selector:1258-1261 | N :baz N
+send 1250 1257 dot:1253-1254 selector:1254-1257 | N :bar
+send 1250 1253 selector:1250-1253 | nil :foo
+int 1262 1263 | 1
+args - - |
+int 1274 1275 | 1
+send 1286 1296 selector:1286-1289 | nil :foo N N
+send 1290 1292 selector:1290-1291 | N :!
+send 1291 1292 selector:1291-1292 | nil :a
+int 1294 1296 operator:1294-1295 | -1
+defined? 1297 1307 keyword:1297-1305 | N
+send 1306 1307 selector:1306-1307 | nil :a
+defined? 1308 1319 begin:1316-1317 end:1318-1319 keyword:1308-1316 | N
+send 1317 1318 selector:1317-1318 | nil :a
+defined? 1320 1336 begin:1328-1329 end:1335-1336 keyword:1320-1328 | N
+and 1329 1335 operator:1331-1333 | N N
+send 1329 1330 selector:1329-1330 | nil :a
+send 1334 1335 selector:1334-1335 | nil :b
+defined? 1337 1349 keyword:1337-1345 | N
+begin 1346 1349 begin:1346-1347 end:1348-1349 | N
+send 1347 1348 selector:1347-1348 | nil :a
+defined? 1350 1362 keyword:1350-1358 | N
+begin 1359 1362 begin:1359-1360 end:1361-1362 | N
+send 1360 1361 selector:1360-1361 | nil :a
+send 1363 1373 selector:1363-1373 | nil :__method__
+send 1374 1383 begin:1375-1376 end:1382-1383 selector:1374-1375 | nil :p N
+begin 1376 1382 begin:1376-1377 end:1381-1382 | N N
+int 1377 1378 | 1
+int 1380 1381 | 2
+send 1384 1389 begin:1385-1386 end:1388-1389 selector:1384-1385 | nil :p N
+begin 1386 1388 begin:1386-1387 end:1387-1388 |

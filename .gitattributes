@@ -2,3 +2,5 @@
 tests/fixtures/rubocop/** -text linguist-generated
 # Lanes add lines in parallel.
 tests/fixtures/known-differences.tsv merge=union
+# The line endings are the point.
+tests/tree/crlf.rb -text

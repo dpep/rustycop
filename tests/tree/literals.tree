@@ -1,0 +1,300 @@
+begin 0 968 | N N N N N N N N N N N N N N N N N N N N N
+array 0 73 begin:0-1 end:72-73 | N N N N N N N N N
+int 1 2 | 1
+int 4 9 | 1000
+int 11 15 | 255
+int 17 21 | 3
+int 23 27 | 15
+int 29 32 | 15
+int 34 36 operator:34-35 | -5
+int 38 40 operator:38-39 | 5
+int 42 72 | 123456789012345678901234567890
+array 74 120 begin:74-75 end:119-120 | N N N N N N N N N
+float 75 78 | f3ff8000000000000
+float 80 83 | f408f400000000000
+float 85 89 operator:85-86 | fbff8000000000000
+rational 91 93 | R
+rational 95 99 | R
+complex 101 103 | C
+complex 105 109 | C
+complex 111 114 | C
+rational 116 119 operator:116-117 | R
+array 121 179 begin:121-122 end:178-179 | N N N N N N N
+nil 122 125 |
+true 127 131 |
+false 133 138 |
+self 140 144 |
+str 146 154 | "tests/tree/literals.rb"
+int 156 164 | 3
+const 166 178 | N :UTF_8
+const - - | nil :Encoding
+array 180 235 begin:180-181 end:234-235 | N N N N N N N N N
+str 181 183 begin:181-182 end:182-183 | ""
+str 185 187 begin:185-186 end:186-187 | ""
+str 189 192 begin:189-190 end:191-192 | "a"
+str 194 197 begin:194-195 end:196-197 | "a"
+str 199 205 begin:199-200 end:204-205 | "a'b"
+str 207 213 begin:207-208 end:212-213 | "a\x0ab"
+str 215 225 begin:215-216 end:224-225 | "\xc3\xa9\x09"
+str 227 229 begin:227-228 | "a"
+str 231 234 begin:231-232 | "\x0a"
+array 236 278 begin:236-237 end:277-278 | N N N N N
+str 237 243 begin:237-238 end:242-243 | "\xff"
+str 245 249 begin:245-246 end:248-249 | "\x5cn"
+str 251 254 begin:251-252 end:253-254 | "\xc3\xa9"
+str 256 269 begin:256-257 end:268-269 | "a\xf0\x9f\x98\x80b"
+str 271 277 begin:271-272 end:276-277 | "\x00"
+array 279 344 begin:279-280 end:343-344 | N N N N N N
+dstr 280 287 begin:280-281 end:286-287 | N N
+str 281 282 | "a"
+begin 282 286 begin:282-284 end:285-286 | N
+send 284 285 selector:284-285 | nil :b
+dstr 289 295 begin:289-290 end:294-295 | N
+begin 290 294 begin:290-292 end:293-294 | N
+send 292 293 selector:292-293 | nil :b
+dstr 297 302 begin:297-298 end:301-302 | N
+begin 298 301 begin:298-300 end:300-301 |
+dstr 304 313 begin:304-305 end:312-313 | N
+begin 305 312 begin:305-307 end:311-312 | N N
+send 307 308 selector:307-308 | nil :a
+send 310 311 selector:310-311 | nil :b
+dstr 315 328 begin:315-316 end:327-328 | N N N N
+str 316 317 | "a"
+ivar 318 320 name:318-320 | :@b
+cvar 321 324 name:321-324 | :@@c
+gvar 325 327 name:325-327 | :$d
+dstr 330 343 begin:330-331 end:342-343 | N N
+str 331 332 | "a"
+begin 332 342 begin:332-334 end:341-342 | N
+dstr 334 341 begin:334-335 end:340-341 | N N
+str 335 336 | "b"
+begin 336 340 begin:336-338 end:339-340 | N
+send 338 339 selector:338-339 | nil :c
+array 345 380 begin:345-346 end:379-380 | N N N
+dstr 346 353 | N N
+str 346 349 begin:346-347 end:348-349 | "a"
+str 350 353 begin:350-351 end:352-353 | "b"
+dstr 355 366 | N N
+str 355 358 begin:355-356 end:357-358 | "a"
+dstr 359 366 begin:359-360 end:365-366 | N N
+str 360 361 | "b"
+begin 361 365 begin:361-363 end:364-365 | N
+send 363 364 selector:363-364 | nil :c
+dstr 368 379 | N N
+str 368 371 begin:368-369 end:370-371 | "a"
+str 376 379 begin:376-377 end:378-379 | "b"
+array 381 429 begin:381-382 end:428-429 | N N N N N N
+dstr 382 386 begin:382-385 end:385-386 |
+dstr 388 392 begin:388-391 end:391-392 |
+dstr 394 397 begin:394-396 end:396-397 |
+str 399 406 begin:399-402 end:405-406 | "a\x20b"
+dstr 408 418 begin:408-411 end:417-418 | N N
+str 411 413 | "a\x20"
+begin 413 417 begin:413-415 end:416-417 | N
+send 415 416 selector:415-416 | nil :b
+str 420 428 begin:420-422 end:427-428 | "a\x20(b)"
+array 430 498 begin:430-431 end:497-498 | N N N N N N N N
+dstr 431 436 begin:431-432 end:435-436 | N N
+str 432 434 | "a\x0a"
+str 434 435 | "b"
+dstr 438 443 begin:438-439 end:442-443 | N N
+str 439 441 | "a\x0a"
+str 441 442 | "b"
+dstr 445 455 begin:445-446 end:454-455 | N N N N
+str 446 448 | "a\x0a"
+begin 448 452 begin:448-450 end:451-452 | N
+send 450 451 selector:450-451 | nil :b
+str 452 453 | "\x0a"
+str 453 454 | "c"
+str 457 463 begin:457-458 end:462-463 | "ab"
+dstr 465 472 begin:465-466 end:471-472 | N N
+str 466 470 | "a\x5c\x0a"
+str 470 471 | "b"
+dstr 474 480 begin:474-475 end:479-480 | N N
+str 475 478 | "a\x5c\x0a"
+str 478 479 | "b"
+dstr 482 492 begin:482-483 end:491-492 | N N
+str 483 488 | "a\x0ab\x0a"
+str 488 491 | "c\x0a"
+str 494 497 begin:494-495 end:496-497 | "\x0a"
+array 499 570 begin:499-500 end:569-570 | N N N N N N N N N N N
+sym 500 502 begin:500-501 | :a
+sym 504 510 begin:504-506 end:509-510 | :a\x20b
+sym 512 516 begin:512-514 end:515-516 | :a
+dsym 518 526 begin:518-520 end:525-526 | N N
+str 520 521 | "a"
+begin 521 525 begin:521-523 end:524-525 | N
+send 523 524 selector:523-524 | nil :b
+dsym 528 531 begin:528-530 end:530-531 |
+sym 533 535 begin:533-534 | :+
+sym 537 541 begin:537-538 | :[]=
+sym 543 546 begin:543-544 | :a?
+dsym 548 554 begin:548-550 end:553-554 | N N
+str 550 552 | "a\x0a"
+str 552 553 | "b"
+sym 556 563 begin:556-559 end:562-563 | :a\x20b
+sym 565 569 begin:565-567 end:568-569 | :\xc3\xa9
+array 571 661 begin:571-572 end:660-661 | N N N N N N N
+array 572 579 begin:572-575 end:578-579 | N N
+str 575 576 | "a"
+str 577 578 | "b"
+array 581 585 begin:581-584 end:584-585 |
+array 587 605 begin:587-590 end:604-605 | N N N
+dstr 590 595 | N N
+str 590 591 | "a"
+begin 591 595 begin:591-593 end:594-595 | N
+send 593 594 selector:593-594 | nil :b
+str 596 597 | "c"
+dstr 598 604 | N N N
+str 598 599 | "d"
+begin 599 603 begin:599-601 end:602-603 | N
+send 601 602 selector:601-602 | nil :e
+str 603 604 | "f"
+array 607 614 begin:607-610 end:613-614 | N N
+sym 610 611 | :a
+sym 612 613 | :b
+array 616 627 begin:616-619 end:626-627 | N N
+dsym 619 624 | N N
+str 619 620 | "a"
+begin 620 624 begin:620-622 end:623-624 | N
+send 622 623 selector:622-623 | nil :b
+sym 625 626 | :c
+array 629 646 begin:629-632 end:645-646 | N N N
+str 632 636 | "a\x20b"
+str 637 641 | "c\x0ad"
+str 644 645 | "e"
+array 648 660 begin:648-651 end:659-660 | N N N
+str 651 655 | "a\x0ab"
+str 656 657 | "c"
+str 658 659 | "d"
+array 662 698 begin:662-663 end:697-698 | N N N N N
+xstr 663 667 begin:663-664 end:666-667 | N
+str 664 666 | "ls"
+xstr 669 678 begin:669-670 end:677-678 | N N
+str 670 673 | "ls\x20"
+begin 673 677 begin:673-675 end:676-677 | N
+send 675 676 selector:675-676 | nil :a
+xstr 680 686 begin:680-683 end:685-686 | N
+str 683 685 | "ls"
+xstr 688 690 begin:688-689 end:689-690 |
+xstr 692 697 begin:692-693 end:696-697 | N N
+str 693 695 | "a\x0a"
+str 695 696 | "b"
+array 699 768 begin:699-700 end:767-768 | N N N N N N N N N
+regexp 700 703 begin:700-701 end:702-703 | N N
+str 701 702 | "a"
+regopt 703 703 |
+regexp 705 711 begin:705-706 end:707-708 | N N
+str 706 707 | "a"
+regopt 708 711 | :i :m :x
+regexp 713 721 begin:713-714 end:719-720 | N N N
+str 714 715 | "a"
+begin 715 719 begin:715-717 end:718-719 | N
+send 717 718 selector:717-718 | nil :b
+regopt 720 721 | :o
+regexp 723 725 begin:723-724 end:724-725 | N
+regopt 725 725 |
+regexp 727 734 begin:727-730 end:733-734 | N N
+str 730 733 | "a/b"
+regopt 734 734 |
+regexp 736 743 begin:736-739 end:740-741 | N N
+str 739 740 | "a"
+regopt 741 743 | :i :x
+regexp 745 751 begin:745-746 end:749-750 | N N N
+str 746 748 | "a\x0a"
+str 748 749 | "b"
+regopt 750 751 | :x
+regexp 753 759 begin:753-754 end:758-759 | N N
+str 754 758 | "ab"
+regopt 759 759 |
+regexp 761 767 begin:761-762 end:766-767 | N N
+str 762 766 | "\x5cn/"
+regopt 767 767 |
+array 769 889 begin:769-770 end:888-889 | N N N N N N N N
+hash 770 772 begin:770-771 end:771-772 |
+hash 774 782 begin:774-775 end:781-782 | N
+pair 776 780 operator:777-778 | N N
+sym 776 777 | :a
+int 779 780 | 1
+hash 784 805 begin:784-785 end:804-805 | N N
+pair 786 793 operator:789-791 | N N
+sym 786 788 begin:786-787 | :a
+int 792 793 | 1
+pair 795 803 operator:799-801 | N N
+str 795 798 begin:795-796 end:797-798 | "b"
+int 802 803 | 2
+hash 807 836 begin:807-808 end:835-836 | N N N
+pair 809 815 operator:812-813 | N N
+sym 809 812 begin:809-810 end:811-812 | :a
+int 814 815 | 1
+pair 817 827 operator:824-825 | N N
+dsym 817 824 begin:817-818 end:823-824 | N N
+str 818 819 | "b"
+begin 819 823 begin:819-821 end:822-823 | N
+send 821 822 selector:821-822 | nil :c
+int 826 827 | 2
+pair 829 834 operator:831-832 | N N
+dsym 829 831 begin:829-830 end:830-831 |
+int 833 834 | 3
+hash 838 848 begin:838-839 end:847-848 | N N
+pair 840 842 operator:841-842 | N N
+sym 840 841 | :a
+send 840 841 selector:840-841 | nil :a
+pair 844 846 operator:845-846 | N N
+sym 844 845 | :b
+send 844 845 selector:844-845 | nil :b
+hash 850 856 begin:850-851 end:855-856 | N
+pair 852 854 operator:853-854 | N N
+sym 852 853 | :A
+const 852 853 name:852-853 | nil :A
+hash 858 865 begin:858-859 end:864-865 | N
+kwsplat 860 863 operator:860-862 | N
+send 862 863 selector:862-863 | nil :a
+hash 867 888 begin:867-868 end:887-888 | N N N
+pair 869 875 operator:871-873 | N N
+send 869 870 selector:869-870 | nil :a
+send 874 875 selector:874-875 | nil :b
+kwsplat 877 880 operator:877-879 | N
+send 879 880 selector:879-880 | nil :c
+pair 882 886 operator:883-884 | N N
+sym 882 883 | :d
+int 885 886 | 1
+send 890 901 begin:893-894 end:900-901 selector:890-893 | nil :foo N
+hash 894 900 | N N
+pair 894 896 operator:895-896 | N N
+sym 894 895 | :a
+send 894 895 selector:894-895 | nil :a
+pair 898 900 operator:899-900 | N N
+sym 898 899 | :b
+send 898 899 selector:898-899 | nil :b
+lvasgn 902 907 name:902-903 operator:904-905 | :a N
+int 906 907 | 1
+send 909 916 begin:912-913 end:915-916 selector:909-912 | nil :foo N
+hash 913 915 | N
+pair 913 915 operator:914-915 | N N
+sym 913 914 | :a
+lvar 913 914 name:913-914 | :a
+send 917 935 selector:917-920 | nil :foo N
+hash 921 935 | N N
+pair 921 925 operator:922-923 | N N
+sym 921 922 | :a
+int 924 925 | 1
+pair 927 935 operator:931-933 | N N
+str 927 930 begin:927-928 end:929-930 | "b"
+int 934 935 | 2
+send 936 949 begin:939-940 end:948-949 selector:936-939 | nil :foo N
+hash 940 948 begin:940-941 end:947-948 | N
+pair 942 946 operator:943-944 | N N
+sym 942 943 | :a
+int 945 946 | 1
+array 950 959 begin:950-951 end:958-959 | N N
+int 951 952 | 1
+hash 954 958 | N
+pair 954 958 operator:955-956 | N N
+sym 954 955 | :a
+int 957 958 | 2
+array 960 968 begin:960-961 end:967-968 | N N
+splat 961 963 operator:961-962 | N
+lvar 962 963 name:962-963 | :a
+splat 965 967 operator:965-966 | N
+send 966 967 selector:966-967 | nil :b

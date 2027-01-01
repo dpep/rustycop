@@ -1,0 +1,10 @@
+begin 0 34 | N N N
+lvasgn 0 5 name:0-1 operator:2-3 | :a N
+int 4 5 | 1
+lvasgn 6 14 name:6-7 operator:8-9 | :b N
+dstr 10 14 heredoc_body:15-27 heredoc_end:27-28 | N N
+str 15 21 | "one\x0a"
+str 21 27 | "two\x0a"
+dstr 29 34 begin:29-30 end:33-34 | N N
+str 30 32 | "x\x0a"
+str 32 33 | "y"

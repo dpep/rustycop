@@ -57,7 +57,13 @@ flat. Children of `i` start at `i + 1`; `next` skips a subtree.
 
 - **Why:** RuboCop's cops and every custom NodePattern are written against that shape, and 286 cop files
   look at parents. rbcop has several partial views and calls unifying them a rewrite.
-- **Cost:** 14% of parse instructions; node counts within 0.05% of RuboCop's tree on mastodon.
+- **Cost:** a third of parse instructions, and a fifth for tokens, which come from the same parse.
+- **Lowering mirrors rubocop-ast's `prism_compiler.rb`**, which builds the tree RuboCop's cops see. It is
+  written by hand, as one exhaustive `match`, so a node type that a new Prism adds fails to compile. What is
+  generated is the typed wrapper around Prism's structs (`script/tree/generate_syntax.py`).
+- **Proof:** `script/tree/compare.sh` compares type, range and values of every node with RuboCop's tree.
+  They are equal for every file of mastodon and discourse. `tests/tree/` keeps recorded trees of snippets that
+  use every construct, and what rubocop-ast's node methods say of each node.
 - **Absent children and values.** NodePattern is positional: `(send nil? :foo)` and `(if _ nil? _)` see
   missing children, and symbols or numbers that are not nodes. Presence bits in `flags` record which
   optional children exist, and `Node::slots()` iterates over `Node`, `Nil`, `Name` and `Value`. It is an
@@ -66,8 +72,10 @@ flat. Children of `i` start at `i + 1`; `next` skips a subtree.
 - **Values.** Unescaped string contents and numbers live in a side table, filled during lowering.
 - **Locations.** `node.loc(Part::Selector)` and friends return `Option<Span>`. About 410 cop files need them.
 - `Node` has no `==`. RuboCop's is structural, so we offer `is()` (same node) and `same_code()`.
-- Past a depth limit, a file goes to the fallback. Lowering is generated from Prism's `config.json`, not its visitor hooks, which
-  skip typed children.
+- Node methods are named as in rubocop-ast: `foo?` becomes `is_foo` or `has_foo`.
+- Past a depth limit, a file goes to the fallback.
+- **Known differences:** targets below 3.3 are parsed with the 3.3 grammar, the oldest Prism has. Prism
+  doesn't compile regexps, so an invalid one is no syntax error here.
 
 ### D2. One linear scan, dispatched by kind and call name
 
@@ -98,10 +106,12 @@ Interests::new().every_call()                // allowed, and visible in review
   reads another cop's options, as about 60 RuboCop files do.
 - **`kinds(&[Kind::Send])` panics** and points to `every_call()`.
 - A `Plan` holds the dispatch tables and is shared across files.
-- Cops are immutable. Per-file state is `cx.state::<T>()` and holds `NodeId`s, not `Node`s. Facts that several
-  cops need (tokens, comments, variable scopes) are computed once per file, on first use.
+- Cops are immutable. Per-file state is `cx.state::<T>()` and holds `NodeId`s, not `Node`s.
+- **Facts that several cops need**, such as variable scopes, are computed once per file, on first use: a
+  `OnceCell` in `Ast` that `Ast::parse` empties, holding `NodeId`s, read through a method on `Cx`. Tokens and
+  comments are always there.
 - Order between cops matters only when corrections are merged. Duplicate offenses never cross cops.
-- A panic in a cop becomes a reported cop error for that file.
+- A panic in a cop becomes a reported cop error for that file. Only the callback that panicked is lost.
 
 ### D3. A cop computes its fix when it reports
 

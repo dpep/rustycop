@@ -1,0 +1,213 @@
+0 begin first_line=1 last_line=50
+1 lvasgn rhs=2 sibling_index=0 is_assignment first_line=1 last_line=1
+2 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=1 last_line=1
+3 ivasgn rhs=4 sibling_index=1 is_assignment first_line=2 last_line=2
+4 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=2 last_line=2
+5 cvasgn rhs=6 sibling_index=2 is_assignment first_line=3 last_line=3
+6 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=3 last_line=3
+7 gvasgn rhs=8 sibling_index=3 is_assignment first_line=4 last_line=4
+8 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=4 last_line=4
+9 casgn const_name=A rhs=10 sibling_index=4 is_assignment first_line=5 last_line=5
+10 int is_value_used sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=5 last_line=5
+11 casgn namespace=12 const_name=A::B rhs=13 sibling_index=5 is_assignment first_line=6 last_line=6
+12 const is_value_used const_name=A sibling_index=0 first_line=6 last_line=6
+13 int is_value_used sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=6 last_line=6
+14 casgn namespace=15 const_name=A rhs=16 sibling_index=6 is_assignment first_line=7 last_line=7
+15 cbase is_value_used sibling_index=0 first_line=7 last_line=7
+16 int is_value_used sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=7 last_line=7
+17 casgn namespace=18 const_name=::B rhs=19 sibling_index=7 is_assignment first_line=8 last_line=8
+18 lvar is_value_used sibling_index=0 first_line=8 last_line=8
+19 int is_value_used sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=8 last_line=8
+20 op_asgn operator=+ rhs=22 sibling_index=8 is_assignment first_line=9 last_line=9
+21 lvasgn is_value_used sibling_index=0 is_assignment first_line=9 last_line=9
+22 int is_value_used sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=9 last_line=9
+23 or_asgn operator=|| rhs=25 sibling_index=9 is_assignment first_line=10 last_line=10
+24 lvasgn is_value_used sibling_index=0 is_assignment first_line=10 last_line=10
+25 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=10 last_line=10
+26 and_asgn operator=&& rhs=28 sibling_index=10 is_assignment first_line=11 last_line=11
+27 lvasgn is_value_used sibling_index=0 is_assignment first_line=11 last_line=11
+28 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=11 last_line=11
+29 op_asgn operator=- rhs=31 sibling_index=11 is_assignment first_line=12 last_line=12
+30 ivasgn is_value_used sibling_index=0 is_assignment first_line=12 last_line=12
+31 int is_value_used sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=12 last_line=12
+32 or_asgn operator=|| rhs=34 sibling_index=12 is_assignment first_line=13 last_line=13
+33 ivasgn is_value_used sibling_index=0 is_assignment first_line=13 last_line=13
+34 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=13 last_line=13
+35 and_asgn operator=&& rhs=37 sibling_index=13 is_assignment first_line=14 last_line=14
+36 ivasgn is_value_used sibling_index=0 is_assignment first_line=14 last_line=14
+37 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=14 last_line=14
+38 op_asgn operator=* rhs=40 sibling_index=14 is_assignment first_line=15 last_line=15
+39 cvasgn is_value_used sibling_index=0 is_assignment first_line=15 last_line=15
+40 int is_value_used sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=15 last_line=15
+41 or_asgn operator=|| rhs=43 sibling_index=15 is_assignment first_line=16 last_line=16
+42 cvasgn is_value_used sibling_index=0 is_assignment first_line=16 last_line=16
+43 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=16 last_line=16
+44 and_asgn operator=&& rhs=46 sibling_index=16 is_assignment first_line=17 last_line=17
+45 cvasgn is_value_used sibling_index=0 is_assignment first_line=17 last_line=17
+46 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=17 last_line=17
+47 op_asgn operator=** rhs=49 sibling_index=17 is_assignment first_line=18 last_line=18
+48 gvasgn is_value_used sibling_index=0 is_assignment first_line=18 last_line=18
+49 int is_value_used sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=18 last_line=18
+50 or_asgn operator=|| rhs=52 sibling_index=18 is_assignment first_line=19 last_line=19
+51 gvasgn is_value_used sibling_index=0 is_assignment first_line=19 last_line=19
+52 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=19 last_line=19
+53 and_asgn operator=&& rhs=55 sibling_index=19 is_assignment first_line=20 last_line=20
+54 gvasgn is_value_used sibling_index=0 is_assignment first_line=20 last_line=20
+55 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=20 last_line=20
+56 op_asgn operator=<< rhs=58 sibling_index=20 is_assignment first_line=21 last_line=21
+57 casgn is_value_used const_name=A sibling_index=0 is_assignment first_line=21 last_line=21
+58 int is_value_used sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=21 last_line=21
+59 or_asgn operator=|| rhs=61 sibling_index=21 is_assignment first_line=22 last_line=22
+60 casgn is_value_used const_name=A sibling_index=0 is_assignment first_line=22 last_line=22
+61 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=22 last_line=22
+62 and_asgn operator=&& rhs=64 sibling_index=22 is_assignment first_line=23 last_line=23
+63 casgn is_value_used const_name=A sibling_index=0 is_assignment first_line=23 last_line=23
+64 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=23 last_line=23
+65 or_asgn operator=|| rhs=68 sibling_index=23 is_assignment first_line=24 last_line=24
+66 casgn is_value_used namespace=67 const_name=A::B sibling_index=0 is_assignment first_line=24 last_line=24
+67 const is_value_used const_name=A sibling_index=0 first_line=24 last_line=24
+68 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=24 last_line=24
+69 and_asgn operator=&& rhs=72 sibling_index=24 is_assignment first_line=25 last_line=25
+70 casgn is_value_used namespace=71 const_name=A::B sibling_index=0 is_assignment first_line=25 last_line=25
+71 const is_value_used const_name=A sibling_index=0 first_line=25 last_line=25
+72 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=25 last_line=25
+73 op_asgn operator=+ rhs=76 sibling_index=25 is_assignment first_line=26 last_line=26
+74 casgn is_value_used namespace=75 const_name=A::B sibling_index=0 is_assignment first_line=26 last_line=26
+75 const is_value_used const_name=A sibling_index=0 first_line=26 last_line=26
+76 int is_value_used sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=26 last_line=26
+77 or_asgn operator=|| rhs=80 sibling_index=26 is_assignment first_line=27 last_line=27
+78 casgn is_value_used namespace=79 const_name=A sibling_index=0 is_assignment first_line=27 last_line=27
+79 cbase is_value_used sibling_index=0 first_line=27 last_line=27
+80 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=27 last_line=27
+81 masgn assignments=[83,84] rhs=85 sibling_index=27 is_assignment first_line=28 last_line=28
+82 mlhs is_value_used assignments=[83,84] sibling_index=0 first_line=28 last_line=28
+83 lvasgn is_value_used sibling_index=0 is_assignment first_line=28 last_line=28
+84 lvasgn is_value_used sibling_index=1 is_assignment first_line=28 last_line=28
+85 array is_value_used sibling_index=1 is_literal is_truthy_literal is_mutable_literal first_line=28 last_line=28
+86 int is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=28 last_line=28
+87 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=28 last_line=28
+88 masgn assignments=[90,91] rhs=92 sibling_index=28 is_assignment first_line=29 last_line=29
+89 mlhs is_value_used assignments=[90,91] sibling_index=0 first_line=29 last_line=29
+90 lvasgn is_value_used sibling_index=0 is_assignment first_line=29 last_line=29
+91 lvasgn is_value_used sibling_index=1 is_assignment first_line=29 last_line=29
+92 array is_value_used sibling_index=1 is_literal is_truthy_literal is_mutable_literal first_line=29 last_line=29
+93 lvar is_value_used sibling_index=0 first_line=29 last_line=29
+94 lvar is_value_used sibling_index=1 first_line=29 last_line=29
+95 masgn assignments=[97] rhs=98 sibling_index=29 is_assignment first_line=30 last_line=30
+96 mlhs is_value_used assignments=[97] sibling_index=0 first_line=30 last_line=30
+97 lvasgn is_value_used sibling_index=0 is_assignment first_line=30 last_line=30
+98 send method_name=list selector=260-264 is_value_used sibling_index=1 first_line=30 last_line=30
+99 masgn assignments=[102] rhs=103 sibling_index=30 is_assignment first_line=31 last_line=31
+100 mlhs is_value_used assignments=[102] sibling_index=0 first_line=31 last_line=31
+101 splat is_value_used sibling_index=0 first_line=31 last_line=31
+102 lvasgn is_value_used sibling_index=0 is_assignment first_line=31 last_line=31
+103 send method_name=list selector=270-274 is_value_used sibling_index=1 first_line=31 last_line=31
+104 masgn assignments=[106,107] rhs=108 sibling_index=31 is_assignment first_line=32 last_line=32
+105 mlhs is_value_used assignments=[106,107] sibling_index=0 first_line=32 last_line=32
+106 splat is_value_used sibling_index=0 first_line=32 last_line=32
+107 lvasgn is_value_used sibling_index=1 is_assignment first_line=32 last_line=32
+108 send method_name=list selector=282-286 is_value_used sibling_index=1 first_line=32 last_line=32
+109 masgn assignments=[111,113,114] rhs=115 sibling_index=32 is_assignment first_line=33 last_line=33
+110 mlhs is_value_used assignments=[111,113,114] sibling_index=0 first_line=33 last_line=33
+111 lvasgn is_value_used sibling_index=0 is_assignment first_line=33 last_line=33
+112 splat is_value_used sibling_index=1 first_line=33 last_line=33
+113 lvasgn is_value_used sibling_index=0 is_assignment first_line=33 last_line=33
+114 lvasgn is_value_used sibling_index=2 is_assignment first_line=33 last_line=33
+115 send method_name=list selector=298-302 is_value_used sibling_index=1 first_line=33 last_line=33
+116 masgn assignments=[118,120,122,123] rhs=124 sibling_index=33 is_assignment first_line=34 last_line=34
+117 mlhs is_value_used assignments=[118,120,122,123] sibling_index=0 first_line=34 last_line=34
+118 lvasgn is_value_used sibling_index=0 is_assignment first_line=34 last_line=34
+119 mlhs is_value_used assignments=[120,122] sibling_index=1 first_line=34 last_line=34
+120 lvasgn is_value_used sibling_index=0 is_assignment first_line=34 last_line=34
+121 splat is_value_used sibling_index=1 first_line=34 last_line=34
+122 lvasgn is_value_used sibling_index=0 is_assignment first_line=34 last_line=34
+123 lvasgn is_value_used sibling_index=2 is_assignment first_line=34 last_line=34
+124 send method_name=list selector=319-323 is_value_used sibling_index=1 first_line=34 last_line=34
+125 masgn assignments=[127,128] rhs=129 sibling_index=34 is_assignment first_line=35 last_line=35
+126 mlhs is_value_used assignments=[127,128] sibling_index=0 first_line=35 last_line=35
+127 lvasgn is_value_used sibling_index=0 is_assignment first_line=35 last_line=35
+128 lvasgn is_value_used sibling_index=1 is_assignment first_line=35 last_line=35
+129 send method_name=list selector=333-337 is_value_used sibling_index=1 first_line=35 last_line=35
+130 masgn assignments=[133,134,135] rhs=136 sibling_index=35 is_assignment first_line=36 last_line=36
+131 mlhs is_value_used assignments=[133,134,135] sibling_index=0 first_line=36 last_line=36
+132 mlhs is_value_used assignments=[133,134] sibling_index=0 first_line=36 last_line=36
+133 lvasgn is_value_used sibling_index=0 is_assignment first_line=36 last_line=36
+134 lvasgn is_value_used sibling_index=1 is_assignment first_line=36 last_line=36
+135 lvasgn is_value_used sibling_index=1 is_assignment first_line=36 last_line=36
+136 send method_name=list selector=350-354 is_value_used sibling_index=1 first_line=36 last_line=36
+137 masgn assignments=[140,141,142] rhs=143 sibling_index=36 is_assignment first_line=37 last_line=37
+138 mlhs is_value_used assignments=[140,141,142] sibling_index=0 first_line=37 last_line=37
+139 mlhs is_value_used assignments=[140,141] sibling_index=0 first_line=37 last_line=37
+140 lvasgn is_value_used sibling_index=0 is_assignment first_line=37 last_line=37
+141 lvasgn is_value_used sibling_index=1 is_assignment first_line=37 last_line=37
+142 lvasgn is_value_used sibling_index=1 is_assignment first_line=37 last_line=37
+143 send method_name=list selector=369-373 is_value_used sibling_index=1 first_line=37 last_line=37
+144 masgn assignments=[146,148,151,152,153,154,155,157] rhs=159 sibling_index=37 is_assignment first_line=38 last_line=38
+145 mlhs is_value_used assignments=[146,148,151,152,153,154,155,157] sibling_index=0 first_line=38 last_line=38
+146 send receiver=147 method_name=b= selector=376-377 is_value_used is_dot is_assignment_method sibling_index=0 first_line=38 last_line=38
+147 lvar is_value_used is_chained sibling_index=0 first_line=38 last_line=38
+148 send receiver=149 method_name=[]= selector=380-383 arguments=[150] first_argument=150 last_argument=150 is_value_used is_binary_operation is_operator_method is_assignment_method sibling_index=1 first_line=38 last_line=38
+149 lvar is_value_used is_chained sibling_index=0 first_line=38 last_line=38
+150 int is_value_used is_argument sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=38 last_line=38
+151 ivasgn is_value_used sibling_index=2 is_assignment first_line=38 last_line=38
+152 cvasgn is_value_used sibling_index=3 is_assignment first_line=38 last_line=38
+153 gvasgn is_value_used sibling_index=4 is_assignment first_line=38 last_line=38
+154 casgn is_value_used const_name=G sibling_index=5 is_assignment first_line=38 last_line=38
+155 casgn is_value_used namespace=156 const_name=H::I sibling_index=6 is_assignment first_line=38 last_line=38
+156 const is_value_used const_name=H sibling_index=0 first_line=38 last_line=38
+157 casgn is_value_used namespace=158 const_name=J sibling_index=7 is_assignment first_line=38 last_line=38
+158 cbase is_value_used sibling_index=0 first_line=38 last_line=38
+159 send method_name=list selector=413-417 is_value_used sibling_index=1 first_line=38 last_line=38
+160 lvasgn rhs=161 sibling_index=38 is_assignment first_line=39 last_line=39
+161 array is_value_used sibling_index=1 is_literal is_truthy_literal is_mutable_literal first_line=39 last_line=39
+162 splat is_value_used sibling_index=0 first_line=39 last_line=39
+163 lvar is_value_used sibling_index=0 first_line=39 last_line=39
+164 lvasgn rhs=165 sibling_index=39 is_assignment first_line=40 last_line=40
+165 array is_value_used sibling_index=1 is_literal is_truthy_literal is_mutable_literal first_line=40 last_line=40
+166 int is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=40 last_line=40
+167 splat is_value_used sibling_index=1 first_line=40 last_line=40
+168 lvar is_value_used sibling_index=0 first_line=40 last_line=40
+169 lvasgn rhs=170 sibling_index=40 is_assignment first_line=41 last_line=41
+170 lvasgn is_value_used rhs=171 sibling_index=1 is_assignment first_line=41 last_line=41
+171 lvar is_value_used sibling_index=1 first_line=41 last_line=41
+172 lvasgn rhs=173 sibling_index=41 is_assignment first_line=42 last_line=42
+173 array is_value_used has_square_brackets is_bracketed sibling_index=1 is_literal is_truthy_literal is_mutable_literal first_line=42 last_line=42
+174 int is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=42 last_line=42
+175 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=42 last_line=42
+176 array has_square_brackets is_bracketed sibling_index=42 is_literal is_truthy_literal is_mutable_literal first_line=43 last_line=43
+177 lvar sibling_index=0 first_line=43 last_line=43
+178 ivar sibling_index=1 first_line=43 last_line=43
+179 cvar sibling_index=2 first_line=43 last_line=43
+180 gvar sibling_index=3 first_line=43 last_line=43
+181 const const_name=A sibling_index=4 first_line=43 last_line=43
+182 const namespace=183 const_name=A sibling_index=5 first_line=43 last_line=43
+183 cbase is_value_used sibling_index=0 first_line=43 last_line=43
+184 const namespace=185 const_name=A::B sibling_index=6 first_line=43 last_line=43
+185 const is_value_used const_name=A sibling_index=0 first_line=43 last_line=43
+186 const namespace=187 const_name=::B sibling_index=7 first_line=43 last_line=43
+187 lvar is_value_used sibling_index=0 first_line=43 last_line=43
+188 nth_ref sibling_index=8 first_line=43 last_line=43
+189 back_ref sibling_index=9 first_line=43 last_line=43
+190 gvar sibling_index=10 first_line=43 last_line=43
+191 gvar sibling_index=11 first_line=43 last_line=43
+192 for body=195 has_do sibling_index=43 first_line=44 last_line=44
+193 lvasgn is_value_used sibling_index=0 is_assignment first_line=44 last_line=44
+194 lvar is_value_used sibling_index=1 first_line=44 last_line=44
+195 int sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=44 last_line=44
+196 for body=201 sibling_index=44 first_line=45 last_line=45
+197 mlhs is_value_used assignments=[198,199] sibling_index=0 first_line=45 last_line=45
+198 lvasgn is_value_used sibling_index=0 is_assignment first_line=45 last_line=45
+199 lvasgn is_value_used sibling_index=1 is_assignment first_line=45 last_line=45
+200 lvar is_value_used sibling_index=1 first_line=45 last_line=45
+201 begin sibling_index=2 first_line=45 last_line=45
+202 int sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=45 last_line=45
+203 int sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=45 last_line=45
+204 for sibling_index=45 first_line=46 last_line=47
+205 lvasgn is_value_used sibling_index=0 is_assignment first_line=46 last_line=46
+206 lvar is_value_used sibling_index=1 first_line=46 last_line=46
+207 for has_do sibling_index=46 first_line=48 last_line=48
+208 ivasgn is_value_used sibling_index=0 is_assignment first_line=48 last_line=48
+209 lvar is_value_used sibling_index=1 first_line=48 last_line=48
+210 casgn const_name=SHARED rhs=211 sibling_index=47 is_assignment first_line=50 last_line=50
+211 array is_value_used has_square_brackets is_bracketed sibling_index=2 is_literal is_truthy_literal is_mutable_literal first_line=50 last_line=50
+212 int is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=50 last_line=50

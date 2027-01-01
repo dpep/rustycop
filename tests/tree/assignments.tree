@@ -1,0 +1,213 @@
+begin 0 640 | N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N
+lvasgn 0 5 name:0-1 operator:2-3 | :a N
+int 4 5 | 1
+ivasgn 6 12 name:6-8 operator:9-10 | :@a N
+int 11 12 | 1
+cvasgn 13 20 name:13-16 operator:17-18 | :@@a N
+int 19 20 | 1
+gvasgn 21 27 name:21-23 operator:24-25 | :$a N
+int 26 27 | 1
+casgn 28 33 name:28-29 operator:30-31 | nil :A N
+int 32 33 | 1
+casgn 34 42 double_colon:35-37 name:37-38 operator:39-40 | N :B N
+const 34 35 name:34-35 | nil :A
+int 41 42 | 1
+casgn 43 50 double_colon:43-45 name:45-46 operator:47-48 | N :A N
+cbase 43 45 |
+int 49 50 | 1
+casgn 51 59 double_colon:52-54 name:54-55 operator:56-57 | N :B N
+lvar 51 52 name:51-52 | :a
+int 58 59 | 1
+op_asgn 60 66 name:60-61 operator:62-64 | N :+ N
+lvasgn 60 61 name:60-61 | :a
+int 65 66 | 1
+or_asgn 67 74 name:67-68 operator:69-72 | N N
+lvasgn 67 68 name:67-68 | :a
+int 73 74 | 1
+and_asgn 75 82 name:75-76 operator:77-80 | N N
+lvasgn 75 76 name:75-76 | :a
+int 81 82 | 1
+op_asgn 83 90 name:83-85 operator:86-88 | N :- N
+ivasgn 83 85 name:83-85 | :@a
+int 89 90 | 1
+or_asgn 91 99 name:91-93 operator:94-97 | N N
+ivasgn 91 93 name:91-93 | :@a
+int 98 99 | 1
+and_asgn 100 108 name:100-102 operator:103-106 | N N
+ivasgn 100 102 name:100-102 | :@a
+int 107 108 | 1
+op_asgn 109 117 name:109-112 operator:113-115 | N :* N
+cvasgn 109 112 name:109-112 | :@@a
+int 116 117 | 1
+or_asgn 118 127 name:118-121 operator:122-125 | N N
+cvasgn 118 121 name:118-121 | :@@a
+int 126 127 | 1
+and_asgn 128 137 name:128-131 operator:132-135 | N N
+cvasgn 128 131 name:128-131 | :@@a
+int 136 137 | 1
+op_asgn 138 146 name:138-140 operator:141-144 | N :** N
+gvasgn 138 140 name:138-140 | :$a
+int 145 146 | 1
+or_asgn 147 155 name:147-149 operator:150-153 | N N
+gvasgn 147 149 name:147-149 | :$a
+int 154 155 | 1
+and_asgn 156 164 name:156-158 operator:159-162 | N N
+gvasgn 156 158 name:156-158 | :$a
+int 163 164 | 1
+op_asgn 165 172 name:165-166 operator:167-170 | N :<< N
+casgn 165 166 name:165-166 | nil :A
+int 171 172 | 1
+or_asgn 173 180 name:173-174 operator:175-178 | N N
+casgn 173 174 name:173-174 | nil :A
+int 179 180 | 1
+and_asgn 181 188 name:181-182 operator:183-186 | N N
+casgn 181 182 name:181-182 | nil :A
+int 187 188 | 1
+or_asgn 189 199 double_colon:190-192 name:192-193 operator:194-197 | N N
+casgn 189 193 double_colon:190-192 name:192-193 | N :B
+const 189 190 name:189-190 | nil :A
+int 198 199 | 1
+and_asgn 200 210 double_colon:201-203 name:203-204 operator:205-208 | N N
+casgn 200 204 double_colon:201-203 name:203-204 | N :B
+const 200 201 name:200-201 | nil :A
+int 209 210 | 1
+op_asgn 211 220 double_colon:212-214 name:214-215 operator:216-218 | N :+ N
+casgn 211 215 double_colon:212-214 name:214-215 | N :B
+const 211 212 name:211-212 | nil :A
+int 219 220 | 1
+or_asgn 221 230 double_colon:221-223 name:223-224 operator:225-228 | N N
+casgn 221 224 double_colon:221-223 name:223-224 | N :A
+cbase 221 223 |
+int 229 230 | 1
+masgn 231 242 operator:236-237 | N N
+mlhs 231 235 | N N
+lvasgn 231 232 name:231-232 | :a
+lvasgn 234 235 name:234-235 | :b
+array 238 242 | N N
+int 238 239 | 1
+int 241 242 | 2
+masgn 243 254 operator:248-249 | N N
+mlhs 243 247 | N N
+lvasgn 243 244 name:243-244 | :a
+lvasgn 246 247 name:246-247 | :b
+array 250 254 | N N
+lvar 250 251 name:250-251 | :b
+lvar 253 254 name:253-254 | :a
+masgn 255 264 operator:258-259 | N N
+mlhs 255 256 | N
+lvasgn 255 256 name:255-256 | :a
+send 260 264 selector:260-264 | nil :list
+masgn 265 274 operator:268-269 | N N
+mlhs 265 267 | N
+splat 265 267 operator:265-266 | N
+lvasgn 266 267 name:266-267 | :a
+send 270 274 selector:270-274 | nil :list
+masgn 275 286 operator:280-281 | N N
+mlhs 275 279 | N N
+splat 275 276 operator:275-276 |
+lvasgn 278 279 name:278-279 | :a
+send 282 286 selector:282-286 | nil :list
+masgn 287 302 operator:296-297 | N N
+mlhs 287 295 | N N N
+lvasgn 287 288 name:287-288 | :a
+splat 290 292 operator:290-291 | N
+lvasgn 291 292 name:291-292 | :b
+lvasgn 294 295 name:294-295 | :c
+send 298 302 selector:298-302 | nil :list
+masgn 303 323 operator:317-318 | N N
+mlhs 303 316 | N N N
+lvasgn 303 304 name:303-304 | :a
+mlhs 306 313 begin:306-307 end:312-313 | N N
+lvasgn 307 308 name:307-308 | :b
+splat 310 312 operator:310-311 | N
+lvasgn 311 312 name:311-312 | :c
+lvasgn 315 316 name:315-316 | :d
+send 319 323 selector:319-323 | nil :list
+masgn 324 337 operator:331-332 | N N
+mlhs 324 330 begin:324-325 end:329-330 | N N
+lvasgn 325 326 name:325-326 | :a
+lvasgn 328 329 name:328-329 | :b
+send 333 337 selector:333-337 | nil :list
+masgn 338 354 operator:348-349 | N N
+mlhs 338 347 | N N
+mlhs 338 344 begin:338-339 end:343-344 | N N
+lvasgn 339 340 name:339-340 | :a
+lvasgn 342 343 name:342-343 | :b
+lvasgn 346 347 name:346-347 | :c
+send 350 354 selector:350-354 | nil :list
+masgn 355 373 operator:367-368 | N N
+mlhs 355 366 begin:355-356 end:365-366 | N N
+mlhs 356 362 begin:356-357 end:361-362 | N N
+lvasgn 357 358 name:357-358 | :a
+lvasgn 360 361 name:360-361 | :b
+lvasgn 364 365 name:364-365 | :c
+send 369 373 selector:369-373 | nil :list
+masgn 374 417 operator:411-412 | N N
+mlhs 374 410 | N N N N N N N N
+send 374 377 dot:375-376 selector:376-377 | N :b=
+lvar 374 375 name:374-375 | :a
+send 379 383 selector:380-383 | N :[]= N
+lvar 379 380 name:379-380 | :c
+int 381 382 | 0
+ivasgn 385 387 name:385-387 | :@d
+cvasgn 389 392 name:389-392 | :@@e
+gvasgn 394 396 name:394-396 | :$f
+casgn 398 399 name:398-399 | nil :G
+casgn 401 405 double_colon:402-404 name:404-405 | N :I
+const 401 402 name:401-402 | nil :H
+casgn 407 410 double_colon:407-409 name:409-410 | N :J
+cbase 407 409 |
+send 413 417 selector:413-417 | nil :list
+lvasgn 418 424 name:418-419 operator:420-421 | :a N
+array 422 424 | N
+splat 422 424 operator:422-423 | N
+lvar 423 424 name:423-424 | :b
+lvasgn 425 434 name:425-426 operator:427-428 | :a N
+array 429 434 | N N
+int 429 430 | 1
+splat 432 434 operator:432-433 | N
+lvar 433 434 name:433-434 | :b
+lvasgn 435 444 name:435-436 operator:437-438 | :a N
+lvasgn 439 444 name:439-440 operator:441-442 | :b N
+lvar 443 444 name:443-444 | :c
+lvasgn 445 455 name:445-446 operator:447-448 | :a N
+array 449 455 begin:449-450 end:454-455 | N N
+int 450 451 | 1
+int 453 454 | 2
+array 456 513 begin:456-457 end:512-513 | N N N N N N N N N N N N
+lvar 457 458 name:457-458 | :a
+ivar 460 462 name:460-462 | :@a
+cvar 464 467 name:464-467 | :@@a
+gvar 469 471 name:469-471 | :$a
+const 473 474 name:473-474 | nil :A
+const 476 479 double_colon:476-478 name:478-479 | N :A
+cbase 476 478 |
+const 481 485 double_colon:482-484 name:484-485 | N :B
+const 481 482 name:481-482 | nil :A
+const 487 491 double_colon:488-490 name:490-491 | N :B
+lvar 487 488 name:487-488 | :a
+nth_ref 493 495 | 1
+back_ref 497 499 | :$&
+gvar 501 503 name:501-503 | :$~
+gvar 505 512 name:505-512 | :$stdout
+for 514 533 begin:525-527 end:530-533 in:520-522 keyword:514-517 | N N N
+lvasgn 518 519 name:518-519 | :a
+lvar 523 524 name:523-524 | :b
+int 528 529 | 1
+for 534 557 begin:547-548 end:554-557 in:543-545 keyword:534-537 | N N N
+mlhs 538 542 | N N
+lvasgn 538 539 name:538-539 | :a
+lvasgn 541 542 name:541-542 | :b
+lvar 546 547 name:546-547 | :c
+begin 549 553 | N N
+int 549 550 | 1
+int 552 553 | 2
+for 558 572 end:569-572 in:564-566 keyword:558-561 | N N nil
+lvasgn 562 563 name:562-563 | :a
+lvar 567 568 name:567-568 | :b
+for 573 591 begin:585-587 end:588-591 in:580-582 keyword:573-576 | N N nil
+ivasgn 577 579 name:577-579 | :@a
+lvar 583 584 name:583-584 | :b
+casgn 628 640 name:628-634 operator:635-636 | nil :SHARED N
+array 637 640 begin:637-638 end:639-640 | N
+int 638 639 | 1

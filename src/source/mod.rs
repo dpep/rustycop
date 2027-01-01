@@ -1,5 +1,11 @@
-//! Bytes, positions and comments. Offsets are bytes; RuboCop counts
+//! Bytes, positions, comments and tokens. Offsets are bytes; RuboCop counts
 //! characters, so convert only when reporting.
+
+mod token;
+
+pub use token::{Token, TokenKind};
+
+use std::cell::OnceCell;
 
 /// A byte range of the source.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -18,16 +24,402 @@ impl Span {
         Span::new(self.start, other.end)
     }
 
+    /// The smallest span holding both, whichever comes first.
+    pub fn join(self, other: Span) -> Span {
+        Span::new(self.start.min(other.start), self.end.max(other.end))
+    }
+
     pub fn contains(self, other: Span) -> bool {
         self.start <= other.start && other.end <= self.end
     }
+
+    pub fn overlaps(self, other: Span) -> bool {
+        self.start < other.end && other.start < self.end
+    }
+
+    /// The empty span where this one starts.
+    pub fn at_start(self) -> Span {
+        Span::new(self.start, self.start)
+    }
+
+    /// The empty span where this one ends.
+    pub fn at_end(self) -> Span {
+        Span::new(self.end, self.end)
+    }
+
+    pub fn len(self) -> u32 {
+        self.end - self.start
+    }
+
+    pub fn is_empty(self) -> bool {
+        self.start == self.end
+    }
 }
 
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Comment {
     pub span: Span,
     /// 1-based.
     pub line: u32,
     /// Nothing but whitespace precedes it on its line.
     pub own_line: bool,
+}
+
+impl From<Comment> for Span {
+    fn from(comment: Comment) -> Span {
+        comment.span
+    }
+}
+
+/// Why a file's bytes can't be read as Ruby source.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum SourceError {
+    /// RuboCop reports it too, in these words.
+    Invalid(String),
+    /// Ruby may know this encoding, but we don't: the file needs RuboCop.
+    UnknownEncoding(String),
+    /// Offsets are 31 bits.
+    TooLarge,
+}
+
+/// One file's text, as RuboCop sees it: line endings are `\n` and a byte
+/// order mark counts as a character.
+#[derive(Debug, Default)]
+pub struct Source {
+    path: String,
+    text: String,
+    /// The bytes on disk, kept only when `text` differs.
+    original: Option<Vec<u8>>,
+    /// A column is its byte offset in the line.
+    single_byte: bool,
+    binary: bool,
+    lines: OnceCell<Vec<u32>>,
+    /// Where `__END__` starts.
+    data: Option<u32>,
+}
+
+impl Source {
+    pub fn new(path: impl Into<String>, bytes: Vec<u8>) -> Result<Self, SourceError> {
+        if bytes.len() > i32::MAX as usize {
+            return Err(SourceError::TooLarge);
+        }
+        let binary = check_encoding(&bytes)?;
+        let text = String::from_utf8(bytes).map_err(|err| {
+            if binary {
+                // Ruby reads these as bytes that no `str` can hold.
+                SourceError::UnknownEncoding("ASCII-8BIT".into())
+            } else {
+                let _ = err;
+                SourceError::Invalid("Invalid byte sequence in utf-8.".into())
+            }
+        })?;
+        let (text, original) = if memchr::memmem::find(text.as_bytes(), b"\r\n").is_some() {
+            (text.replace("\r\n", "\n"), Some(text.into_bytes()))
+        } else {
+            (text, None)
+        };
+        Ok(Self {
+            path: path.into(),
+            single_byte: binary || text.is_ascii(),
+            binary,
+            text,
+            original,
+            lines: OnceCell::new(),
+            data: None,
+        })
+    }
+
+    /// Code that is in no file.
+    pub(crate) fn of(code: String) -> Self {
+        Self {
+            path: "(string)".into(),
+            single_byte: code.is_ascii(),
+            text: code,
+            ..Self::default()
+        }
+    }
+
+    pub fn path(&self) -> &str {
+        &self.path
+    }
+
+    pub fn text(&self) -> &str {
+        &self.text
+    }
+
+    /// The file's bytes as they are on disk, `\r\n` included.
+    pub fn raw(&self) -> &[u8] {
+        self.original.as_deref().unwrap_or(self.text.as_bytes())
+    }
+
+    /// Whether the file on disk has `\r\n` line endings.
+    pub fn has_crlf(&self) -> bool {
+        self.original.is_some()
+    }
+
+    pub(crate) fn is_binary(&self) -> bool {
+        self.binary
+    }
+
+    pub(crate) fn set_data(&mut self, start: Option<u32>) {
+        self.data = start;
+    }
+
+    /// Where the `__END__` line starts, if the file has a data section.
+    pub fn data_start(&self) -> Option<u32> {
+        self.data
+    }
+
+    /// # Panics
+    /// If the span is out of bounds or splits a character.
+    pub fn slice(&self, span: impl Into<Span>) -> &str {
+        let span = span.into();
+        &self.text[span.start as usize..span.end as usize]
+    }
+
+    fn line_starts(&self) -> &[u32] {
+        self.lines.get_or_init(|| {
+            let newlines = memchr::memchr_iter(b'\n', self.text.as_bytes());
+            std::iter::once(0)
+                .chain(newlines.map(|i| i as u32 + 1))
+                .collect()
+        })
+    }
+
+    /// The 1-based line holding this offset.
+    pub fn line(&self, offset: u32) -> u32 {
+        self.line_starts().partition_point(|&start| start <= offset) as u32
+    }
+
+    /// How many lines there are, counting the empty one after a final newline.
+    pub fn line_count(&self) -> u32 {
+        self.line_starts().len() as u32
+    }
+
+    /// A 1-based line without its newline.
+    ///
+    /// # Panics
+    /// If there is no such line.
+    pub fn line_span(&self, line: u32) -> Span {
+        let starts = self.line_starts();
+        let start = starts[line as usize - 1];
+        let end = match starts.get(line as usize) {
+            Some(next) => next - 1,
+            None => self.text.len() as u32,
+        };
+        Span::new(start, end)
+    }
+
+    /// A 1-based line without its newline, or `""` past either end.
+    pub fn line_text(&self, line: u32) -> &str {
+        if line == 0 || line > self.line_count() {
+            return "";
+        }
+        self.slice(self.line_span(line))
+    }
+
+    /// The code lines: no `__END__` section, and no empty line after the
+    /// final newline.
+    pub fn lines(&self) -> std::str::Lines<'_> {
+        let end = self.data.map_or(self.text.len(), |start| start as usize);
+        self.text[..end].lines()
+    }
+
+    /// The 0-based column of an offset, in characters.
+    pub fn column(&self, offset: u32) -> u32 {
+        let starts = self.line_starts();
+        let start = starts[self.line(offset) as usize - 1];
+        self.chars(Span::new(start, offset))
+    }
+
+    /// An offset counted in characters from the start of the file.
+    pub fn char_offset(&self, offset: u32) -> u32 {
+        self.chars(Span::new(0, offset))
+    }
+
+    pub(crate) fn char_cursor(&self) -> CharCursor<'_> {
+        CharCursor {
+            source: self,
+            byte: 0,
+            char: 0,
+        }
+    }
+
+    /// The length of a span in characters.
+    pub fn chars(&self, span: Span) -> u32 {
+        if self.single_byte {
+            return span.len();
+        }
+        let bytes = &self.text.as_bytes()[span.start as usize..span.end as usize];
+        // Every byte but the continuation bytes starts a character.
+        bytes.iter().filter(|&&b| (b as i8) >= -0x40).count() as u32
+    }
+}
+
+/// Character offsets, each counted from the one before. Cheap for offsets that
+/// are close together.
+pub(crate) struct CharCursor<'s> {
+    source: &'s Source,
+    byte: u32,
+    char: u32,
+}
+
+impl CharCursor<'_> {
+    pub(crate) fn offset(&mut self, byte: u32) -> u32 {
+        let between = Span::new(self.byte.min(byte), self.byte.max(byte));
+        let chars = self.source.chars(between);
+        if byte >= self.byte {
+            self.char += chars;
+        } else {
+            self.char -= chars;
+        }
+        self.byte = byte;
+        self.char
+    }
+
+    /// The span with its ends counted in characters.
+    pub(crate) fn span(&mut self, span: Span) -> Span {
+        Span::new(self.offset(span.start), self.offset(span.end))
+    }
+}
+
+/// Whether the source is binary. Mirrors `Parser::Source::Buffer.recognize_encoding`.
+fn check_encoding(bytes: &[u8]) -> Result<bool, SourceError> {
+    let Some(name) = magic_encoding(bytes) else {
+        return Ok(false);
+    };
+    let ascii = || bytes.is_ascii();
+    match name.to_ascii_lowercase().as_str() {
+        "utf-8" | "utf8" | "utf8-mac" | "utf-8-mac" => Ok(false),
+        "ascii-8bit" | "binary" => Ok(true),
+        "us-ascii" | "ascii" if !ascii() => Err(SourceError::Invalid(
+            "Invalid byte sequence in us-ascii.".into(),
+        )),
+        "us-ascii" | "ascii" => Ok(false),
+        // Supersets of ASCII, so an ASCII file reads the same in them.
+        other
+            if ascii()
+                && [
+                    "iso-8859-",
+                    "windows-125",
+                    "euc-jp",
+                    "shift_jis",
+                    "windows-31j",
+                ]
+                .iter()
+                .any(|known| other.starts_with(known)) =>
+        {
+            Ok(false)
+        }
+        _ => Err(SourceError::UnknownEncoding(name.to_owned())),
+    }
+}
+
+fn magic_encoding(bytes: &[u8]) -> Option<&str> {
+    if bytes.starts_with(b"\xef\xbb\xbf") {
+        return None;
+    }
+    let mut lines = bytes.splitn(3, |&b| b == b'\n');
+    let mut line = lines.next()?;
+    if line.starts_with(b"#!") {
+        line = lines.next()?;
+    }
+    if !line.starts_with(b"#") || memchr::memmem::find(line, b"coding").is_none() {
+        return None;
+    }
+    let mut rest = line;
+    while let Some(at) = memchr::memmem::find(rest, b"coding") {
+        let before = &rest[..at];
+        let before = before.strip_suffix(b"en").unwrap_or(before);
+        let after = rest[at + 6..].trim_ascii_start();
+        rest = &rest[at + 6..];
+        let bounded = before
+            .last()
+            .is_some_and(|b| b.is_ascii_whitespace() || *b == b'#');
+        let (true, Some((b':' | b'=', value))) = (bounded, after.split_first()) else {
+            continue;
+        };
+        let value = value.trim_ascii_start();
+        let len = value
+            .iter()
+            .take_while(|b| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'-'))
+            .count();
+        let name = std::str::from_utf8(&value[..len]).ok()?;
+        if name.is_empty() {
+            continue;
+        }
+        if name.eq_ignore_ascii_case("utf8-mac") {
+            return Some(name);
+        }
+        // Emacs puts the line ending after the encoding.
+        let suffixes = ["-unix", "-dos", "-mac"];
+        return Some(
+            suffixes
+                .iter()
+                .find_map(|s| name.strip_suffix(s))
+                .unwrap_or(name),
+        );
+    }
+    None
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn source(text: &str) -> Source {
+        Source::new("t.rb", text.as_bytes().to_vec()).unwrap()
+    }
+
+    #[test]
+    fn columns_count_characters() {
+        let src = source("a = 1\n\u{e9}\u{1f600}b = 2\n");
+        let b = src.text().find('b').unwrap() as u32;
+        assert_eq!((src.line(b), src.column(b)), (2, 2));
+        assert_eq!(src.char_offset(b), 8);
+        assert_eq!(src.line_text(2), "\u{e9}\u{1f600}b = 2");
+    }
+
+    #[test]
+    fn a_line_ends_before_its_newline() {
+        let src = source("ab\n\ncd");
+        assert_eq!(src.line(2), 1);
+        assert_eq!(src.line(3), 2);
+        assert_eq!(src.line(6), 3);
+        assert_eq!(
+            (1..=4).map(|l| src.line_text(l)).collect::<Vec<_>>(),
+            ["ab", "", "cd", ""]
+        );
+    }
+
+    #[test]
+    fn crlf_is_normalized_and_the_original_kept() {
+        let src = source("a\r\nb\r\n");
+        assert_eq!(src.text(), "a\nb\n");
+        assert_eq!(src.raw(), b"a\r\nb\r\n");
+        assert!(src.has_crlf());
+    }
+
+    #[test]
+    fn a_byte_order_mark_is_one_character() {
+        let src = source("\u{feff}a\n");
+        assert_eq!(src.column(3), 1);
+    }
+
+    #[test]
+    fn encodings() {
+        let read = |bytes: &[u8]| Source::new("t.rb", bytes.to_vec());
+        assert!(read(b"# encoding: utf-8-unix\n").is_ok());
+        assert!(read(b"#!ruby\n# -*- coding: iso-8859-1 -*-\n").is_ok());
+        assert_eq!(
+            read(b"# coding: iso-8859-1\n'\xe9'").unwrap_err(),
+            SourceError::UnknownEncoding("iso-8859-1".into())
+        );
+        assert!(matches!(
+            read(b"'\xe9'").unwrap_err(),
+            SourceError::Invalid(_)
+        ));
+        let binary = read("# encoding: ascii-8bit\n'\u{e9}' + 1".as_bytes()).unwrap();
+        assert_eq!(binary.column(binary.text().find('+').unwrap() as u32), 5);
+    }
 }

@@ -1,0 +1,277 @@
+begin 0 1308 | N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N
+def 0 14 end:11-14 keyword:0-3 name:4-9 | :empty N nil
+args - - |
+def 15 30 end:27-30 keyword:15-18 name:19-24 | :empty N nil
+args 24 26 begin:24-25 end:25-26 |
+def 31 44 end:41-44 keyword:31-34 name:35-40 | :empty N nil
+args - - |
+def 45 59 assignment:56-57 keyword:45-48 name:49-52 | :one N N
+args 52 55 begin:52-53 end:54-55 | N
+arg 53 54 name:53-54 | :a
+lvar 58 59 name:58-59 | :a
+def 60 78 assignment:68-69 keyword:60-63 name:64-67 | :one N N
+args - - |
+send 70 78 selector:70-74 | nil :puts N
+str 75 78 begin:75-76 end:77-78 | "a"
+defs 79 104 assignment:92-93 keyword:79-82 name:88-91 operator:87-88 | N :one N N
+self 83 87 |
+args - - |
+rescue 94 104 | N N nil
+int 94 95 | 1
+resbody 96 104 keyword:96-102 | nil nil N
+int 103 104 | 2
+def 105 170 end:167-170 keyword:105-108 name:109-113 | :many N N
+args 113 158 begin:113-114 end:157-158 | N N N N N N N N N
+arg 114 115 name:114-115 | :a
+mlhs 117 124 begin:117-118 end:123-124 | N N
+arg 118 119 name:118-119 | :b
+restarg 121 123 name:122-123 | :c
+optarg 126 131 name:126-127 operator:128-129 | :d N
+int 130 131 | 1
+restarg 133 135 name:134-135 | :e
+arg 137 138 name:137-138 | :f
+kwarg 140 142 name:140-141 | :g
+kwoptarg 144 148 name:144-145 | :h N
+int 147 148 | 2
+kwrestarg 150 153 name:152-153 | :i
+blockarg 155 157 name:156-157 | :j
+begin 161 166 | N N
+int 161 162 | 1
+int 165 166 | 2
+def 171 196 end:193-196 keyword:171-174 name:175-179 | :bare N N
+args 180 188 | N N
+arg 180 181 name:180-181 | :a
+optarg 183 188 name:183-184 operator:185-186 | :b N
+int 187 188 | 1
+lvar 191 192 name:191-192 | :a
+def 197 217 end:214-217 keyword:197-200 name:201-206 | :nokey N nil
+args 206 213 begin:206-207 end:212-213 | N
+kwnilarg 207 212 name:209-212 |
+defs 218 232 end:229-232 keyword:218-221 name:226-227 operator:225-226 | N :b N nil
+send 223 224 selector:223-224 | nil :a
+args - - |
+defs 233 245 end:242-245 keyword:233-236 name:239-240 operator:238-239 | N :b N nil
+const 237 238 name:237-238 | nil :A
+args - - |
+defs 246 262 end:259-262 keyword:246-249 name:252-254 operator:251-252 | N :b= N nil
+send 250 251 selector:250-251 | nil :a
+args 254 257 begin:254-255 end:256-257 | N
+arg 255 256 name:255-256 | :c
+def 263 280 end:277-280 keyword:263-266 name:267-268 | :+ N nil
+args 268 275 begin:268-269 end:274-275 | N
+arg 269 274 name:269-274 | :other
+def 281 291 end:288-291 keyword:281-284 name:285-286 | :! N nil
+args - - |
+def 292 303 end:300-303 keyword:292-295 name:296-298 | :!@ N nil
+args - - |
+def 304 315 end:312-315 keyword:304-307 name:308-310 | :~@ N nil
+args - - |
+def 316 326 end:323-326 keyword:316-319 name:320-321 | :~ N nil
+args - - |
+def 327 338 end:335-338 keyword:327-330 name:331-333 | :-@ N nil
+args - - |
+def 339 357 end:354-357 keyword:339-342 name:343-346 | :[]= N nil
+args 346 352 begin:346-347 end:351-352 | N N
+arg 347 348 name:347-348 | :a
+arg 350 351 name:350-351 | :b
+def 358 371 end:368-371 keyword:358-361 name:362-363 | :` N nil
+args 363 366 begin:363-364 end:365-366 | N
+arg 364 365 name:364-365 | :a
+def 372 450 end:447-450 keyword:372-375 name:376-385 | :anonymous N N
+args 385 395 begin:385-386 end:394-395 | N N N
+restarg 386 387 |
+kwrestarg 389 391 |
+blockarg 393 394 | nil
+begin 398 446 | N N N N
+send 398 413 begin:403-404 end:412-413 selector:398-403 | nil :other N N N
+forwarded_restarg 404 405 |
+hash 407 409 | N
+forwarded_kwrestarg 407 409 |
+block_pass 411 412 operator:411-412 | nil
+array 416 419 begin:416-417 end:418-419 | N
+forwarded_restarg 417 418 |
+hash 422 428 begin:422-423 end:427-428 | N
+forwarded_kwrestarg 424 426 |
+block 431 446 begin:434-435 end:445-446 | N N N
+send 431 433 selector:431-433 | nil :lambda
+args - - |
+send 436 444 begin:441-442 end:443-444 selector:436-441 | nil :other N
+forwarded_restarg 442 443 |
+def 451 503 end:500-503 keyword:451-454 name:455-465 | :everything N N
+args 465 470 begin:465-466 end:469-470 | N
+forward_arg 466 469 |
+begin 473 499 | N N
+send 473 483 begin:478-479 end:482-483 selector:473-478 | nil :other N
+forwarded_args 479 482 |
+send 486 499 begin:491-492 end:498-499 selector:486-491 | nil :other N N
+int 492 493 | 1
+forwarded_args 495 498 |
+def 504 542 end:539-542 keyword:504-507 name:508-520 | :destructured N nil
+args 520 538 begin:520-521 end:537-538 | N N
+mlhs 521 524 begin:521-522 end:523-524 | N
+restarg 522 523 |
+mlhs 526 537 begin:526-527 end:536-537 | N N
+arg 527 528 name:527-528 | :a
+mlhs 530 536 begin:530-531 end:535-536 | N N
+arg 531 532 name:531-532 | :b
+arg 534 535 name:534-535 | :c
+def 543 654 end:651-654 keyword:543-546 name:547-554 | :rescued N N
+args - - |
+ensure 557 650 keyword:640-646 | N N
+rescue 557 639 else:631-635 | N N N N N N
+int 557 558 | 1
+resbody 559 569 keyword:559-565 | nil nil N
+int 568 569 | 2
+resbody 570 590 assoc:582-584 keyword:570-576 | N N N
+array 577 581 | N N
+const 577 578 name:577-578 | nil :A
+const 580 581 name:580-581 | nil :B
+lvasgn 585 586 name:585-586 | :e
+int 589 590 | 3
+resbody 591 610 keyword:591-597 | N nil N
+array 598 603 | N
+splat 598 603 operator:598-599 | N
+const 599 603 name:599-603 | nil :LIST
+int 609 610 | 4
+resbody 611 630 assoc:618-620 begin:627-628 keyword:611-617 | nil N N
+ivasgn 621 627 name:621-627 | :@error
+int 629 630 | 5
+int 638 639 | 6
+int 649 650 | 7
+def 655 681 end:678-681 keyword:655-658 name:659-666 | :ensured N N
+args - - |
+ensure 667 677 keyword:667-673 | nil N
+int 676 677 | 1
+def 682 717 end:714-717 keyword:682-685 name:686-699 | :empty_handler N N
+args - - |
+ensure 700 713 keyword:707-713 | N nil
+rescue 700 706 | nil N nil
+resbody 700 706 keyword:700-706 | nil nil nil
+def 718 850 end:847-850 keyword:718-721 name:722-733 | :calls_super N N
+args - - |
+begin 736 846 | N N N N N N N N N N
+zsuper 736 741 keyword:736-741 |
+super 744 751 begin:749-750 end:750-751 keyword:744-749 |
+super 754 761 keyword:754-759 | N
+int 760 761 | 1
+block 764 778 begin:773-774 end:777-778 | N N N
+super 764 772 begin:769-770 end:771-772 keyword:764-769 | N
+int 770 771 | 1
+args - - |
+int 775 776 | 2
+block 781 792 begin:787-788 end:791-792 | N N N
+zsuper 781 786 keyword:781-786 |
+args - - |
+int 789 790 | 1
+super 795 804 begin:800-801 end:803-804 keyword:795-800 | N
+block_pass 801 803 operator:801-802 | N
+send 802 803 selector:802-803 | nil :b
+yield 807 812 keyword:807-812 |
+yield 815 822 keyword:815-820 | N
+int 821 822 | 1
+yield 825 836 begin:830-831 end:835-836 keyword:825-830 | N N
+int 831 832 | 1
+int 834 835 | 2
+yield 839 846 begin:844-845 end:845-846 keyword:839-844 |
+send 851 874 selector:851-858 | nil :private N
+def 859 874 end:871-874 keyword:859-862 name:863-869 | :secret N nil
+args - - |
+class 875 887 end:884-887 keyword:875-880 name:881-882 | N nil nil
+const 881 882 name:881-882 | nil :A
+class 888 912 end:909-912 keyword:888-893 name:894-898 operator:899-900 | N N N
+const 894 898 double_colon:895-897 name:897-898 | N :B
+const 894 895 name:894-895 | nil :A
+const 901 902 name:901-902 | nil :C
+begin 904 908 | N N
+int 904 905 | 1
+int 907 908 | 2
+class 913 956 end:953-956 keyword:913-918 name:919-922 operator:923-924 | N N N
+const 919 922 double_colon:919-921 name:921-922 | N :A
+cbase 919 921 |
+send 925 939 begin:935-936 dot:931-932 end:938-939 selector:932-935 | N :new N
+const 925 931 name:925-931 | nil :Struct
+sym 936 938 begin:936-937 | :a
+def 942 952 end:949-952 keyword:942-945 name:946-947 | :b N nil
+args - - |
+sclass 957 980 end:977-980 keyword:957-962 operator:963-965 | N N
+self 966 970 |
+self 972 976 |
+module 981 994 end:991-994 keyword:981-987 name:988-989 | N nil
+const 988 989 name:988-989 | nil :M
+module 995 1014 end:1011-1014 keyword:995-1001 name:1002-1006 | N N
+const 1002 1006 double_colon:1003-1005 name:1005-1006 | N :N
+const 1002 1003 name:1002-1003 | nil :M
+int 1009 1010 | 1
+alias 1015 1024 keyword:1015-1020 | N N
+sym 1021 1022 | :a
+sym 1023 1024 | :b
+alias 1025 1040 keyword:1025-1030 | N N
+sym 1031 1033 begin:1031-1032 | :a
+sym 1034 1040 begin:1034-1036 end:1039-1040 | :b\x20c
+alias 1041 1056 keyword:1041-1046 | N N
+gvar 1047 1051 name:1047-1051 | :$new
+gvar 1052 1056 name:1052-1056 | :$old
+undef 1057 1078 keyword:1057-1062 | N N N
+sym 1063 1064 | :a
+sym 1066 1068 begin:1066-1067 | :b
+dsym 1070 1078 begin:1070-1072 end:1077-1078 | N N
+str 1072 1073 | "c"
+begin 1073 1077 begin:1073-1075 end:1076-1077 | N
+send 1075 1076 selector:1075-1076 | nil :d
+preexe 1079 1090 begin:1085-1086 end:1089-1090 keyword:1079-1084 | N
+int 1087 1088 | 1
+postexe 1091 1103 begin:1095-1096 end:1102-1103 keyword:1091-1094 | N
+begin 1097 1101 | N N
+int 1097 1098 | 1
+int 1100 1101 | 2
+kwbegin 1104 1114 begin:1104-1109 end:1111-1114 |
+kwbegin 1115 1126 begin:1115-1120 end:1123-1126 | N
+int 1121 1122 | 1
+kwbegin 1127 1141 begin:1127-1132 end:1138-1141 | N N
+int 1133 1134 | 1
+int 1136 1137 | 2
+kwbegin 1142 1171 begin:1142-1147 end:1168-1171 | N
+rescue 1150 1167 else:1163-1167 | N N nil
+int 1150 1151 | 1
+resbody 1152 1162 keyword:1152-1158 | nil nil N
+int 1161 1162 | 2
+kwbegin 1172 1208 begin:1172-1177 end:1205-1208 | N
+ensure 1180 1204 keyword:1194-1200 | N N
+rescue 1180 1193 | N N nil
+begin 1180 1184 | N N
+int 1180 1181 | 1
+int 1183 1184 | 2
+resbody 1185 1193 keyword:1185-1191 | N nil nil
+array 1192 1193 | N
+const 1192 1193 name:1192-1193 | nil :A
+int 1203 1204 | 3
+kwbegin 1209 1234 begin:1209-1214 end:1231-1234 | N
+rescue 1215 1230 | nil N nil
+resbody 1215 1230 keyword:1215-1221 | N nil N
+array 1222 1223 | N
+const 1222 1223 name:1222-1223 | nil :A
+int 1229 1230 | 1
+lvasgn 1235 1250 name:1235-1236 operator:1237-1238 | :a N
+kwbegin 1239 1250 begin:1239-1244 end:1247-1250 | N
+int 1245 1246 | 1
+rescue 1251 1261 | N N nil
+lvar 1251 1252 name:1251-1252 | :a
+resbody 1253 1261 keyword:1253-1259 | nil nil N
+send 1260 1261 selector:1260-1261 | nil :b
+lvasgn 1262 1276 name:1262-1263 operator:1264-1265 | :a N
+rescue 1266 1276 | N N nil
+send 1266 1267 selector:1266-1267 | nil :b
+resbody 1268 1276 keyword:1268-1274 | nil nil N
+send 1275 1276 selector:1275-1276 | nil :c
+op_asgn 1277 1292 name:1277-1278 operator:1279-1281 | N :+ N
+lvasgn 1277 1278 name:1277-1278 | :a
+rescue 1282 1292 | N N nil
+send 1282 1283 selector:1282-1283 | nil :b
+resbody 1284 1292 keyword:1284-1290 | nil nil N
+send 1291 1292 selector:1291-1292 | nil :c
+rescue 1293 1308 | N N nil
+begin 1293 1299 begin:1293-1294 end:1298-1299 | N N
+lvar 1294 1295 name:1294-1295 | :a
+send 1297 1298 selector:1297-1298 | nil :b
+resbody 1300 1308 keyword:1300-1306 | nil nil N
+send 1307 1308 selector:1307-1308 | nil :c

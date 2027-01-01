@@ -1,24 +1,38 @@
 //! The parser-gem-shaped tree cops see. Only this module may name Prism.
 
-use crate::source::Span;
+mod dump;
+mod kind;
+mod lower;
+mod node;
+mod prism;
+mod strings;
+mod views;
 
-/// Parser-gem node types. `repr(u8)` so dispatch is an array index.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-#[repr(u8)]
-pub enum Kind {
-    Send,
-    Csend,
-}
+pub use dump::dump;
+pub use kind::Kind;
+use kind::Shape;
+pub use node::{Children, Descendants, Literal, Node, Slot, Slots};
+
+use crate::source::{Comment, Source, Span, Token};
+use std::cell::OnceCell;
 
 /// A node's place in its file. Per-file state keeps these, not `Node`s.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub struct NodeId(pub(crate) u32);
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub struct NodeId(u32);
+
+impl NodeId {
+    pub(crate) fn index(self) -> u32 {
+        self.0
+    }
+}
 
 /// A named piece of a node's source, as in RuboCop's `node.loc`.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[non_exhaustive]
+#[repr(u8)]
 pub enum Part {
     Keyword,
+    /// An opening delimiter, or the `then`, `do` or `;` that opens a body.
     Begin,
     End,
     Else,
@@ -28,63 +42,341 @@ pub enum Part {
     Name,
     HeredocBody,
     HeredocEnd,
+    /// The `?` of a ternary.
+    Question,
+    /// The `:` of a ternary.
+    Colon,
+    /// The `::` of a constant.
+    DoubleColon,
+    /// The `in` of a `for`.
+    In,
+    /// The `=>` of a `rescue`.
+    Assoc,
+    /// The `=` of an endless method.
+    Assignment,
 }
 
-pub(crate) struct Ast<'s> {
-    src: &'s str,
-}
+/// A Ruby grammar Prism knows. Older targets are parsed as 3.3.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Default)]
+pub struct RubyVersion(pub u8, pub u8);
 
-/// Deliberately not `PartialEq`: RuboCop's `==` compares structure.
-/// Use [`Node::is`] or [`Node::same_code`].
-#[derive(Clone, Copy)]
-pub struct Node<'a> {
-    ast: &'a Ast<'a>,
-    id: NodeId,
-}
-
-/// One positional child, as NodePattern sees it.
-#[derive(Clone, Copy)]
-pub enum Slot<'a> {
-    Node(Node<'a>),
-    Nil,
-    Name(&'a str),
-    Value(&'a str),
-}
-
-impl<'a> Node<'a> {
-    pub fn id(self) -> NodeId {
-        self.id
-    }
-
-    /// The same node of the same file.
-    pub fn is(self, other: Node<'_>) -> bool {
-        self.id == other.id
-    }
-
-    pub fn kind(self) -> Kind {
-        unimplemented!()
-    }
-
-    pub fn span(self) -> Span {
-        unimplemented!()
-    }
-
-    pub fn loc(self, _part: Part) -> Option<Span> {
-        unimplemented!()
-    }
-
-    pub fn parent(self) -> Option<Node<'a>> {
-        unimplemented!()
-    }
-
-    /// The same structure, wherever it is written.
-    pub fn same_code(self, _other: Node<'_>) -> bool {
-        unimplemented!()
+impl RubyVersion {
+    fn grammar(self) -> &'static str {
+        match self {
+            RubyVersion(..=2, _) | RubyVersion(3, ..=3) => "3.3",
+            RubyVersion(3, 4) => "3.4",
+            RubyVersion(3, _) | RubyVersion(4, 0) => "4.0",
+            _ => "4.1",
+        }
     }
 }
 
-impl From<Node<'_>> for Span {
-    fn from(node: Node<'_>) -> Span {
-        node.span()
+/// What the parser says about a file, besides its tree.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Diagnostic {
+    /// Prism's name for it, such as `string_literal_eof`.
+    pub kind: String,
+    pub message: String,
+    pub span: Span,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum ParseError {
+    Syntax(Vec<Diagnostic>),
+    /// Nested past `MAX_DEPTH`: only RuboCop can lint this file.
+    TooDeep,
+}
+
+/// Lowering recurses, so this bounds its stack: under half of a 2 MB thread.
+/// Unoptimized frames are several times larger. Real code nests a few dozen deep.
+pub(crate) const MAX_DEPTH: u32 = if cfg!(debug_assertions) { 120 } else { 1_000 };
+
+const NONE: u32 = u32::MAX;
+
+/// 24 bytes. Children of `i` start at `i + 1`; each one's `next` is the next
+/// sibling, up to `i`'s own `next`.
+#[derive(Clone, Copy, Debug)]
+#[repr(C)]
+struct Rec {
+    start: u32,
+    end: u32,
+    parent: u32,
+    next: u32,
+    /// An index into `texts` or `numbers`, or a count, as the kind's shape says.
+    data: u32,
+    kind: Kind,
+    /// Which optional children exist, and in the top bits, `NO_SPAN` and `NAMED`.
+    flags: u8,
+    /// How many entries of `parts` are this node's.
+    parts: u8,
+}
+
+const _: () = assert!(size_of::<Rec>() == 24);
+
+/// Set on a node RuboCop gives no range.
+const NO_SPAN: u8 = 1 << 7;
+/// Set when a `NameOrNil` or `NameIfAny` has its name.
+const NAMED: u8 = 1 << 6;
+
+#[derive(Clone, Copy, Debug)]
+struct PartRec {
+    part: Part,
+    span: Span,
+}
+
+/// A name or a string's contents.
+#[derive(Clone, Copy, Debug)]
+enum Text {
+    /// Verbatim in the source.
+    Source(Span),
+    /// In `Ast::strings`.
+    Made(Span),
+    /// In `Ast::bytes`: not valid UTF-8.
+    Bytes(Span),
+}
+
+#[derive(Clone, Copy, Debug)]
+enum Number {
+    Int(i64),
+    /// A literal no machine number holds, or a rational or complex one.
+    Written,
+    Float(f64),
+}
+
+#[derive(Default)]
+struct Tree {
+    nodes: Vec<Rec>,
+    /// Where each node's parts start, in step with `nodes`.
+    part_starts: Vec<u32>,
+    parts: Vec<PartRec>,
+    texts: Vec<Text>,
+    /// How many of `texts` are names, which come first. The rest are literals.
+    name_count: u32,
+    strings: String,
+    bytes: Vec<u8>,
+    numbers: Vec<Number>,
+}
+
+impl Tree {
+    fn clear(&mut self) {
+        self.nodes.clear();
+        self.part_starts.clear();
+        self.parts.clear();
+        self.texts.clear();
+        self.strings.clear();
+        self.bytes.clear();
+        self.numbers.clear();
+        self.name_count = 0;
+    }
+
+    fn text_bytes<'t>(&'t self, source: &'t [u8], index: u32) -> &'t [u8] {
+        let range = |span: Span| span.start as usize..span.end as usize;
+        match self.texts[index as usize] {
+            Text::Source(span) => &source[range(span)],
+            Text::Made(span) => &self.strings.as_bytes()[range(span)],
+            Text::Bytes(span) => &self.bytes[range(span)],
+        }
+    }
+}
+
+/// One file, parsed. Reuse it from file to file: its buffers keep their size.
+#[derive(Default)]
+pub struct Ast {
+    source: Source,
+    version: RubyVersion,
+    tree: Tree,
+    comment_spans: Vec<Span>,
+    comments: OnceCell<Vec<Comment>>,
+    tokens: Vec<Token>,
+    warnings: Vec<Diagnostic>,
+}
+
+impl Ast {
+    /// Parses a file, replacing what was here. Tokens are collected only when
+    /// asked for.
+    ///
+    /// # Errors
+    /// When the source is invalid, or nested too deeply. The source, comments
+    /// and tokens are usable even so; the tree is empty.
+    pub fn parse(
+        &mut self,
+        source: Source,
+        version: RubyVersion,
+        tokens: bool,
+    ) -> Result<(), ParseError> {
+        self.clear();
+        self.source = source;
+        self.version = version;
+        let result = self.read(version, tokens);
+        if result.is_err() {
+            self.tree.clear();
+        }
+        result
+    }
+
+    /// Parses a piece of code that is in no file.
+    pub(crate) fn of(code: String, version: RubyVersion) -> Result<Self, ParseError> {
+        let mut ast = Self::default();
+        ast.parse(Source::of(code), version, true)?;
+        Ok(ast)
+    }
+
+    pub(crate) fn version(&self) -> RubyVersion {
+        self.version
+    }
+
+    /// The names in this file, for tables that `Node::name_index` indexes.
+    pub(crate) fn name_count(&self) -> usize {
+        self.tree.name_count as usize
+    }
+
+    fn clear(&mut self) {
+        self.tree.clear();
+        self.comment_spans.clear();
+        self.comments = OnceCell::new();
+        self.tokens.clear();
+        self.warnings.clear();
+    }
+
+    fn read(&mut self, version: RubyVersion, tokens: bool) -> Result<(), ParseError> {
+        let options = prism::Options {
+            version: version.grammar(),
+            lock_encoding: !self.source.is_binary(),
+        };
+        let bytes = self.source.text().as_bytes();
+        let parsed = prism::Parsed::new(bytes, &options, tokens.then_some(&mut self.tokens));
+        if tokens {
+            prism::tidy_tokens(bytes, &mut self.tokens);
+        }
+        self.comment_spans.extend(parsed.comments());
+        let keep = |problem: prism::Problem| Diagnostic {
+            kind: problem.kind.to_owned(),
+            message: problem.message.to_owned(),
+            span: problem.span,
+        };
+        self.warnings.extend(parsed.warnings().map(keep));
+        let data = parsed.data_start();
+        let result = if parsed.has_errors() {
+            Err(ParseError::Syntax(parsed.errors().map(keep).collect()))
+        } else {
+            lower::lower(&parsed, &self.source, &mut self.tree)
+        };
+        drop(parsed);
+        self.source.set_data(data);
+        result
+    }
+
+    /// Parses without lowering, to measure the parse alone.
+    pub(crate) fn parse_only(source: &Source, version: RubyVersion) -> u32 {
+        let options = prism::Options {
+            version: version.grammar(),
+            lock_encoding: true,
+        };
+        prism::Parsed::new(source.text().as_bytes(), &options, None).constant_count()
+    }
+
+    pub fn source(&self) -> &Source {
+        &self.source
+    }
+
+    /// The outermost node. An empty file has none.
+    pub fn root(&self) -> Option<Node<'_>> {
+        (!self.tree.nodes.is_empty()).then(|| self.node(NodeId(0)))
+    }
+
+    /// # Panics
+    /// If the id came from another file.
+    pub fn node(&self, id: NodeId) -> Node<'_> {
+        assert!(
+            (id.0 as usize) < self.tree.nodes.len(),
+            "a node of another file"
+        );
+        Node::new(self, id)
+    }
+
+    pub fn len(&self) -> usize {
+        self.tree.nodes.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.tree.nodes.is_empty()
+    }
+
+    /// In source order.
+    pub fn comments(&self) -> &[Comment] {
+        self.comments.get_or_init(|| {
+            let comment = |&span: &Span| {
+                let line = self.source.line(span.start);
+                let before = Span::new(self.source.line_span(line).start, span.start);
+                Comment {
+                    span,
+                    line,
+                    own_line: self.source.slice(before).trim().is_empty(),
+                }
+            };
+            self.comment_spans.iter().map(comment).collect()
+        })
+    }
+
+    /// In source order, comments included. Empty unless asked for at the parse.
+    pub fn tokens(&self) -> &[Token] {
+        &self.tokens
+    }
+
+    pub fn warnings(&self) -> &[Diagnostic] {
+        &self.warnings
+    }
+
+    fn rec(&self, id: NodeId) -> &Rec {
+        &self.tree.nodes[id.0 as usize]
+    }
+
+    /// The text, or its bytes when they are not UTF-8.
+    fn text(&self, index: u32) -> Result<&str, &[u8]> {
+        let range = |span: Span| span.start as usize..span.end as usize;
+        match self.tree.texts[index as usize] {
+            Text::Source(span) => Ok(&self.source.text()[range(span)]),
+            Text::Made(span) => Ok(&self.tree.strings[range(span)]),
+            Text::Bytes(span) => Err(&self.tree.bytes[range(span)]),
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn parse(code: &str) -> Result<Ast, ParseError> {
+        let source = Source::new("t.rb", code.as_bytes().to_vec()).unwrap();
+        let mut ast = Ast::default();
+        ast.parse(source, RubyVersion(4, 0), true)?;
+        Ok(ast)
+    }
+
+    /// Test threads have the smallest stack we run on.
+    #[test]
+    fn nesting_has_a_limit_that_fits_the_stack() {
+        let depth = MAX_DEPTH as usize - 2;
+        let nested = [
+            ("[", "1", "]"),
+            ("-> { ", "1", " }"),
+            ("if a then ", "1", " end"),
+            ("!(", "a", ")"),
+            ("f(", "1", ") { 1 }"),
+            ("\"#{", "1", "}\""),
+            ("", "a", ".b"),
+            ("", "a", " + 1"),
+            ("def a = ", "1", ""),
+            ("a && (", "b", ")"),
+            ("begin; ", "a", "; rescue; end"),
+            ("begin; a; ensure; ", "a", "; end"),
+        ];
+        for (open, middle, close) in nested {
+            let code = |n: usize| [&open.repeat(n), middle, &close.repeat(n)].concat();
+            let result = parse(&code(depth / 2 - 1));
+            assert!(result.is_ok(), "{open}{close}");
+            let result = parse(&code(depth * 2));
+            assert_eq!(result.err(), Some(ParseError::TooDeep), "{open}{close}");
+        }
     }
 }

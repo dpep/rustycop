@@ -141,7 +141,7 @@ impl Fixer {
 
 /// A cop's view of the file being linted.
 pub struct Cx<'a> {
-    ast: &'a Ast<'a>,
+    ast: &'a Ast,
 }
 
 impl<'a> Cx<'a> {

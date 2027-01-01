@@ -1,0 +1,300 @@
+0 begin first_line=1 last_line=37
+1 array has_square_brackets is_bracketed sibling_index=0 is_literal is_truthy_literal is_mutable_literal first_line=1 last_line=1
+2 int sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=1 last_line=1
+3 int sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=1 last_line=1
+4 int sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=1 last_line=1
+5 int sibling_index=3 is_literal is_basic_literal is_truthy_literal first_line=1 last_line=1
+6 int sibling_index=4 is_literal is_basic_literal is_truthy_literal first_line=1 last_line=1
+7 int sibling_index=5 is_literal is_basic_literal is_truthy_literal first_line=1 last_line=1
+8 int sibling_index=6 is_literal is_basic_literal is_truthy_literal first_line=1 last_line=1
+9 int sibling_index=7 is_literal is_basic_literal is_truthy_literal first_line=1 last_line=1
+10 int sibling_index=8 is_literal is_basic_literal is_truthy_literal first_line=1 last_line=1
+11 array has_square_brackets is_bracketed sibling_index=1 is_literal is_truthy_literal is_mutable_literal first_line=2 last_line=2
+12 float sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=2 last_line=2
+13 float sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=2 last_line=2
+14 float sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=2 last_line=2
+15 rational sibling_index=3 is_literal is_basic_literal is_truthy_literal first_line=2 last_line=2
+16 rational sibling_index=4 is_literal is_basic_literal is_truthy_literal first_line=2 last_line=2
+17 complex sibling_index=5 is_literal is_basic_literal is_truthy_literal first_line=2 last_line=2
+18 complex sibling_index=6 is_literal is_basic_literal is_truthy_literal first_line=2 last_line=2
+19 complex sibling_index=7 is_literal is_basic_literal is_truthy_literal first_line=2 last_line=2
+20 rational sibling_index=8 is_literal is_basic_literal is_truthy_literal first_line=2 last_line=2
+21 array has_square_brackets is_bracketed sibling_index=2 is_literal is_truthy_literal is_mutable_literal first_line=3 last_line=3
+22 nil sibling_index=0 is_literal is_basic_literal first_line=3 last_line=3
+23 true sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=3 last_line=3
+24 false sibling_index=2 is_literal is_basic_literal first_line=3 last_line=3
+25 self sibling_index=3 first_line=3 last_line=3
+26 str sibling_index=4 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=3 last_line=3
+27 int sibling_index=5 is_literal is_basic_literal is_truthy_literal first_line=3 last_line=3
+28 const namespace=29 const_name=Encoding::UTF_8 sibling_index=6 first_line=3 last_line=3
+29 const is_value_used const_name=Encoding sibling_index=0
+30 array has_square_brackets is_bracketed sibling_index=3 is_literal is_truthy_literal is_mutable_literal first_line=4 last_line=4
+31 str is_single_quoted sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=4 last_line=4
+32 str is_double_quoted sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=4 last_line=4
+33 str is_single_quoted sibling_index=2 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=4 last_line=4
+34 str is_double_quoted sibling_index=3 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=4 last_line=4
+35 str is_single_quoted sibling_index=4 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=4 last_line=4
+36 str is_double_quoted sibling_index=5 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=4 last_line=4
+37 str is_double_quoted sibling_index=6 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=4 last_line=4
+38 str is_character_literal sibling_index=7 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=4 last_line=4
+39 str is_character_literal sibling_index=8 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=4 last_line=4
+40 array has_square_brackets is_bracketed sibling_index=4 is_literal is_truthy_literal is_mutable_literal first_line=5 last_line=5
+41 str is_double_quoted sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=5 last_line=5
+42 str is_single_quoted sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=5 last_line=5
+43 str is_double_quoted sibling_index=2 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=5 last_line=5
+44 str is_double_quoted sibling_index=3 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=5 last_line=5
+45 str is_double_quoted sibling_index=4 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=5 last_line=5
+46 array has_square_brackets is_bracketed sibling_index=5 is_literal is_truthy_literal is_mutable_literal first_line=6 last_line=6
+47 dstr sibling_index=0 is_literal is_truthy_literal is_mutable_literal first_line=6 last_line=6
+48 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=6 last_line=6
+49 begin sibling_index=1 first_line=6 last_line=6
+50 send method_name=b selector=284-285 sibling_index=0 first_line=6 last_line=6
+51 dstr sibling_index=1 is_literal is_truthy_literal is_mutable_literal first_line=6 last_line=6
+52 begin sibling_index=0 first_line=6 last_line=6
+53 send method_name=b selector=292-293 sibling_index=0 first_line=6 last_line=6
+54 dstr sibling_index=2 is_literal is_truthy_literal is_mutable_literal first_line=6 last_line=6
+55 begin sibling_index=0 first_line=6 last_line=6
+56 dstr sibling_index=3 is_literal is_truthy_literal is_mutable_literal first_line=6 last_line=6
+57 begin sibling_index=0 first_line=6 last_line=6
+58 send method_name=a selector=307-308 sibling_index=0 first_line=6 last_line=6
+59 send method_name=b selector=310-311 sibling_index=1 first_line=6 last_line=6
+60 dstr sibling_index=4 is_literal is_truthy_literal is_mutable_literal first_line=6 last_line=6
+61 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=6 last_line=6
+62 ivar sibling_index=1 first_line=6 last_line=6
+63 cvar sibling_index=2 first_line=6 last_line=6
+64 gvar sibling_index=3 first_line=6 last_line=6
+65 dstr sibling_index=5 is_literal is_truthy_literal is_mutable_literal first_line=6 last_line=6
+66 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=6 last_line=6
+67 begin sibling_index=1 first_line=6 last_line=6
+68 dstr sibling_index=0 is_literal is_truthy_literal is_mutable_literal first_line=6 last_line=6
+69 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=6 last_line=6
+70 begin sibling_index=1 first_line=6 last_line=6
+71 send method_name=c selector=338-339 sibling_index=0 first_line=6 last_line=6
+72 array has_square_brackets is_bracketed sibling_index=6 is_literal is_truthy_literal is_mutable_literal first_line=7 last_line=8
+73 dstr sibling_index=0 is_literal is_truthy_literal is_mutable_literal first_line=7 last_line=7
+74 str is_double_quoted sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=7 last_line=7
+75 str is_double_quoted sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=7 last_line=7
+76 dstr sibling_index=1 is_literal is_truthy_literal is_mutable_literal first_line=7 last_line=7
+77 str is_single_quoted sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=7 last_line=7
+78 dstr sibling_index=1 is_literal is_truthy_literal is_mutable_literal first_line=7 last_line=7
+79 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=7 last_line=7
+80 begin sibling_index=1 first_line=7 last_line=7
+81 send method_name=c selector=363-364 sibling_index=0 first_line=7 last_line=7
+82 dstr sibling_index=2 is_literal is_truthy_literal is_mutable_literal first_line=7 last_line=8
+83 str is_double_quoted sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=7 last_line=7
+84 str is_double_quoted sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=8 last_line=8
+85 array has_square_brackets is_bracketed sibling_index=7 is_literal is_truthy_literal is_mutable_literal first_line=9 last_line=9
+86 dstr is_percent_literal sibling_index=0 is_literal is_truthy_literal is_mutable_literal first_line=9 last_line=9
+87 dstr is_percent_literal sibling_index=1 is_literal is_truthy_literal is_mutable_literal first_line=9 last_line=9
+88 dstr is_percent_literal sibling_index=2 is_literal is_truthy_literal is_mutable_literal first_line=9 last_line=9
+89 str is_percent_literal sibling_index=3 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=9 last_line=9
+90 dstr is_percent_literal sibling_index=4 is_literal is_truthy_literal is_mutable_literal first_line=9 last_line=9
+91 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=9 last_line=9
+92 begin sibling_index=1 first_line=9 last_line=9
+93 send method_name=b selector=415-416 sibling_index=0 first_line=9 last_line=9
+94 str is_percent_literal sibling_index=5 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=9 last_line=9
+95 array has_square_brackets is_bracketed sibling_index=8 is_literal is_truthy_literal is_mutable_literal first_line=10 last_line=19
+96 dstr sibling_index=0 is_literal is_truthy_literal is_mutable_literal first_line=10 last_line=11
+97 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=10 last_line=11
+98 str sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=11 last_line=11
+99 dstr sibling_index=1 is_literal is_truthy_literal is_mutable_literal first_line=11 last_line=12
+100 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=11 last_line=12
+101 str sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=12 last_line=12
+102 dstr sibling_index=2 is_literal is_truthy_literal is_mutable_literal first_line=12 last_line=14
+103 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=12 last_line=13
+104 begin sibling_index=1 first_line=13 last_line=13
+105 send method_name=b selector=450-451 sibling_index=0 first_line=13 last_line=13
+106 str sibling_index=2 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=13 last_line=14
+107 str sibling_index=3 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=14 last_line=14
+108 str is_double_quoted sibling_index=3 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=14 last_line=15
+109 dstr sibling_index=4 is_literal is_truthy_literal is_mutable_literal first_line=15 last_line=16
+110 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=15 last_line=16
+111 str sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=16 last_line=16
+112 dstr sibling_index=5 is_literal is_truthy_literal is_mutable_literal first_line=16 last_line=17
+113 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=16 last_line=17
+114 str sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=17 last_line=17
+115 dstr sibling_index=6 is_literal is_truthy_literal is_mutable_literal first_line=17 last_line=18
+116 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=17 last_line=18
+117 str sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=18 last_line=18
+118 str is_double_quoted sibling_index=7 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=18 last_line=19
+119 array has_square_brackets is_bracketed sibling_index=9 is_literal is_truthy_literal is_mutable_literal first_line=20 last_line=21
+120 sym sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=20 last_line=20
+121 sym sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=20 last_line=20
+122 sym sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=20 last_line=20
+123 dsym sibling_index=3 is_literal is_truthy_literal first_line=20 last_line=20
+124 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=20 last_line=20
+125 begin sibling_index=1 first_line=20 last_line=20
+126 send method_name=b selector=523-524 sibling_index=0 first_line=20 last_line=20
+127 dsym sibling_index=4 is_literal is_truthy_literal first_line=20 last_line=20
+128 sym sibling_index=5 is_literal is_basic_literal is_truthy_literal first_line=20 last_line=20
+129 sym sibling_index=6 is_literal is_basic_literal is_truthy_literal first_line=20 last_line=20
+130 sym sibling_index=7 is_literal is_basic_literal is_truthy_literal first_line=20 last_line=20
+131 dsym sibling_index=8 is_literal is_truthy_literal first_line=20 last_line=21
+132 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=20 last_line=21
+133 str sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=21 last_line=21
+134 sym sibling_index=9 is_literal is_basic_literal is_truthy_literal first_line=21 last_line=21
+135 sym sibling_index=10 is_literal is_basic_literal is_truthy_literal first_line=21 last_line=21
+136 array has_square_brackets is_bracketed sibling_index=10 is_literal is_truthy_literal is_mutable_literal first_line=22 last_line=25
+137 array is_percent_literal is_bracketed sibling_index=0 is_literal is_truthy_literal is_mutable_literal first_line=22 last_line=22
+138 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=22 last_line=22
+139 str sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=22 last_line=22
+140 array is_percent_literal is_bracketed sibling_index=1 is_literal is_truthy_literal is_mutable_literal first_line=22 last_line=22
+141 array is_percent_literal is_bracketed sibling_index=2 is_literal is_truthy_literal is_mutable_literal first_line=22 last_line=22
+142 dstr sibling_index=0 is_literal is_truthy_literal is_mutable_literal first_line=22 last_line=22
+143 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=22 last_line=22
+144 begin sibling_index=1 first_line=22 last_line=22
+145 send method_name=b selector=593-594 sibling_index=0 first_line=22 last_line=22
+146 str sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=22 last_line=22
+147 dstr sibling_index=2 is_literal is_truthy_literal is_mutable_literal first_line=22 last_line=22
+148 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=22 last_line=22
+149 begin sibling_index=1 first_line=22 last_line=22
+150 send method_name=e selector=601-602 sibling_index=0 first_line=22 last_line=22
+151 str sibling_index=2 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=22 last_line=22
+152 array is_percent_literal is_bracketed sibling_index=3 is_literal is_truthy_literal is_mutable_literal first_line=22 last_line=22
+153 sym sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=22 last_line=22
+154 sym sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=22 last_line=22
+155 array is_percent_literal is_bracketed sibling_index=4 is_literal is_truthy_literal is_mutable_literal first_line=22 last_line=22
+156 dsym sibling_index=0 is_literal is_truthy_literal first_line=22 last_line=22
+157 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=22 last_line=22
+158 begin sibling_index=1 first_line=22 last_line=22
+159 send method_name=b selector=622-623 sibling_index=0 first_line=22 last_line=22
+160 sym sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=22 last_line=22
+161 array is_percent_literal is_bracketed sibling_index=5 is_literal is_truthy_literal is_mutable_literal first_line=22 last_line=24
+162 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=22 last_line=22
+163 str sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=22 last_line=23
+164 str sibling_index=2 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=24 last_line=24
+165 array is_percent_literal is_bracketed sibling_index=6 is_literal is_truthy_literal is_mutable_literal first_line=24 last_line=25
+166 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=24 last_line=24
+167 str sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=24 last_line=24
+168 str sibling_index=2 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=25 last_line=25
+169 array has_square_brackets is_bracketed sibling_index=11 is_literal is_truthy_literal is_mutable_literal first_line=26 last_line=27
+170 xstr sibling_index=0 is_literal is_truthy_literal is_mutable_literal first_line=26 last_line=26
+171 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=26 last_line=26
+172 xstr sibling_index=1 is_literal is_truthy_literal is_mutable_literal first_line=26 last_line=26
+173 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=26 last_line=26
+174 begin sibling_index=1 first_line=26 last_line=26
+175 send method_name=a selector=675-676 sibling_index=0 first_line=26 last_line=26
+176 xstr is_percent_literal sibling_index=2 is_literal is_truthy_literal is_mutable_literal first_line=26 last_line=26
+177 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=26 last_line=26
+178 xstr sibling_index=3 is_literal is_truthy_literal is_mutable_literal first_line=26 last_line=26
+179 xstr sibling_index=4 is_literal is_truthy_literal is_mutable_literal first_line=26 last_line=27
+180 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=26 last_line=27
+181 str sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=27 last_line=27
+182 array has_square_brackets is_bracketed sibling_index=12 is_literal is_truthy_literal is_mutable_literal first_line=28 last_line=30
+183 regexp regopt=185 is_slash_literal sibling_index=0 is_literal is_truthy_literal is_mutable_literal first_line=28 last_line=28
+184 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=28 last_line=28
+185 regopt sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=28 last_line=28
+186 regexp regopt=188 is_slash_literal sibling_index=1 is_literal is_truthy_literal is_mutable_literal first_line=28 last_line=28
+187 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=28 last_line=28
+188 regopt sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=28 last_line=28
+189 regexp regopt=193 is_slash_literal sibling_index=2 is_literal is_truthy_literal is_mutable_literal first_line=28 last_line=28
+190 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=28 last_line=28
+191 begin sibling_index=1 first_line=28 last_line=28
+192 send method_name=b selector=717-718 sibling_index=0 first_line=28 last_line=28
+193 regopt sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=28 last_line=28
+194 regexp regopt=195 is_slash_literal sibling_index=3 is_literal is_truthy_literal is_mutable_literal first_line=28 last_line=28
+195 regopt sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=28 last_line=28
+196 regexp regopt=198 sibling_index=4 is_literal is_truthy_literal is_mutable_literal first_line=28 last_line=28
+197 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=28 last_line=28
+198 regopt sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=28 last_line=28
+199 regexp regopt=201 sibling_index=5 is_literal is_truthy_literal is_mutable_literal first_line=28 last_line=28
+200 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=28 last_line=28
+201 regopt sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=28 last_line=28
+202 regexp regopt=205 is_slash_literal sibling_index=6 is_literal is_truthy_literal is_mutable_literal first_line=28 last_line=29
+203 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=28 last_line=29
+204 str sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=29 last_line=29
+205 regopt sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=29 last_line=29
+206 regexp regopt=208 is_slash_literal sibling_index=7 is_literal is_truthy_literal is_mutable_literal first_line=29 last_line=30
+207 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=29 last_line=30
+208 regopt sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=30 last_line=30
+209 regexp regopt=211 is_slash_literal sibling_index=8 is_literal is_truthy_literal is_mutable_literal first_line=30 last_line=30
+210 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=30 last_line=30
+211 regopt sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=30 last_line=30
+212 array has_square_brackets is_bracketed sibling_index=13 is_literal is_truthy_literal is_mutable_literal first_line=31 last_line=31
+213 hash has_braces sibling_index=0 is_literal is_truthy_literal is_mutable_literal first_line=31 last_line=31
+214 hash has_braces pairs=[215] sibling_index=1 is_literal is_truthy_literal is_mutable_literal first_line=31 last_line=31
+215 pair key=216 pair_value=217 has_colon sibling_index=0 first_line=31 last_line=31
+216 sym sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=31 last_line=31
+217 int sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=31 last_line=31
+218 hash has_braces pairs=[219,222] sibling_index=2 is_literal is_truthy_literal is_mutable_literal first_line=31 last_line=31
+219 pair key=220 pair_value=221 has_hash_rocket sibling_index=0 first_line=31 last_line=31
+220 sym sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=31 last_line=31
+221 int sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=31 last_line=31
+222 pair key=223 pair_value=224 has_hash_rocket sibling_index=1 first_line=31 last_line=31
+223 str is_double_quoted sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=31 last_line=31
+224 int sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=31 last_line=31
+225 hash has_braces pairs=[226,229,235] sibling_index=3 is_literal is_truthy_literal is_mutable_literal first_line=31 last_line=31
+226 pair key=227 pair_value=228 has_colon sibling_index=0 first_line=31 last_line=31
+227 sym sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=31 last_line=31
+228 int sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=31 last_line=31
+229 pair key=230 pair_value=234 has_colon sibling_index=1 first_line=31 last_line=31
+230 dsym sibling_index=0 is_literal is_truthy_literal first_line=31 last_line=31
+231 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=31 last_line=31
+232 begin sibling_index=1 first_line=31 last_line=31
+233 send method_name=c selector=821-822 sibling_index=0 first_line=31 last_line=31
+234 int sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=31 last_line=31
+235 pair key=236 pair_value=237 has_colon sibling_index=2 first_line=31 last_line=31
+236 dsym sibling_index=0 is_literal is_truthy_literal first_line=31 last_line=31
+237 int sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=31 last_line=31
+238 hash has_braces pairs=[239,242] sibling_index=4 is_literal is_truthy_literal is_mutable_literal first_line=31 last_line=31
+239 pair key=240 pair_value=241 has_colon is_value_omission sibling_index=0 first_line=31 last_line=31
+240 sym sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=31 last_line=31
+241 send method_name=a selector=840-841 sibling_index=1 first_line=31 last_line=31
+242 pair key=243 pair_value=244 has_colon is_value_omission sibling_index=1 first_line=31 last_line=31
+243 sym sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=31 last_line=31
+244 send method_name=b selector=844-845 sibling_index=1 first_line=31 last_line=31
+245 hash has_braces pairs=[246] sibling_index=5 is_literal is_truthy_literal is_mutable_literal first_line=31 last_line=31
+246 pair key=247 pair_value=248 has_colon is_value_omission sibling_index=0 first_line=31 last_line=31
+247 sym sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=31 last_line=31
+248 const const_name=A sibling_index=1 first_line=31 last_line=31
+249 hash has_braces sibling_index=6 is_literal is_truthy_literal is_mutable_literal first_line=31 last_line=31
+250 kwsplat key=250 pair_value=250 operator=** sibling_index=0 first_line=31 last_line=31
+251 send method_name=a selector=862-863 is_value_used sibling_index=0 first_line=31 last_line=31
+252 hash has_braces pairs=[253,258] sibling_index=7 is_literal is_truthy_literal is_mutable_literal first_line=31 last_line=31
+253 pair key=254 pair_value=255 has_hash_rocket sibling_index=0 first_line=31 last_line=31
+254 send method_name=a selector=869-870 sibling_index=0 first_line=31 last_line=31
+255 send method_name=b selector=874-875 sibling_index=1 first_line=31 last_line=31
+256 kwsplat key=256 pair_value=256 operator=** sibling_index=1 first_line=31 last_line=31
+257 send method_name=c selector=879-880 is_value_used sibling_index=0 first_line=31 last_line=31
+258 pair key=259 pair_value=260 has_colon sibling_index=2 first_line=31 last_line=31
+259 sym sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=31 last_line=31
+260 int sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=31 last_line=31
+261 send method_name=foo selector=890-893 arguments=[262] first_argument=262 last_argument=262 is_parenthesized is_macro sibling_index=14 first_line=32 last_line=32
+262 hash is_value_used is_argument pairs=[263,266] sibling_index=2 is_literal is_truthy_literal is_mutable_literal first_line=32 last_line=32
+263 pair is_value_used key=264 pair_value=265 has_colon is_value_omission sibling_index=0 first_line=32 last_line=32
+264 sym is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=32 last_line=32
+265 send method_name=a selector=894-895 is_value_used sibling_index=1 first_line=32 last_line=32
+266 pair is_value_used key=267 pair_value=268 has_colon is_value_omission sibling_index=1 first_line=32 last_line=32
+267 sym is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=32 last_line=32
+268 send method_name=b selector=898-899 is_value_used sibling_index=1 first_line=32 last_line=32
+269 lvasgn rhs=270 sibling_index=15 is_assignment first_line=33 last_line=33
+270 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=33 last_line=33
+271 send method_name=foo selector=909-912 arguments=[272] first_argument=272 last_argument=272 is_parenthesized is_macro sibling_index=16 first_line=33 last_line=33
+272 hash is_value_used is_argument pairs=[273] sibling_index=2 is_literal is_truthy_literal is_mutable_literal first_line=33 last_line=33
+273 pair is_value_used key=274 pair_value=275 has_colon is_value_omission sibling_index=0 first_line=33 last_line=33
+274 sym is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=33 last_line=33
+275 lvar is_value_used sibling_index=1 first_line=33 last_line=33
+276 send method_name=foo selector=917-920 arguments=[277] first_argument=277 last_argument=277 is_macro is_command_call sibling_index=17 first_line=34 last_line=34
+277 hash is_value_used is_argument pairs=[278,281] sibling_index=2 is_literal is_truthy_literal is_mutable_literal first_line=34 last_line=34
+278 pair is_value_used key=279 pair_value=280 has_colon sibling_index=0 first_line=34 last_line=34
+279 sym is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=34 last_line=34
+280 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=34 last_line=34
+281 pair is_value_used key=282 pair_value=283 has_hash_rocket sibling_index=1 first_line=34 last_line=34
+282 str is_value_used is_double_quoted sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=34 last_line=34
+283 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=34 last_line=34
+284 send method_name=foo selector=936-939 arguments=[285] first_argument=285 last_argument=285 is_parenthesized is_macro sibling_index=18 first_line=35 last_line=35
+285 hash is_value_used is_argument has_braces pairs=[286] sibling_index=2 is_literal is_truthy_literal is_mutable_literal first_line=35 last_line=35
+286 pair is_value_used key=287 pair_value=288 has_colon sibling_index=0 first_line=35 last_line=35
+287 sym is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=35 last_line=35
+288 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=35 last_line=35
+289 array has_square_brackets is_bracketed sibling_index=19 is_literal is_truthy_literal is_mutable_literal first_line=36 last_line=36
+290 int sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=36 last_line=36
+291 hash pairs=[292] sibling_index=1 is_literal is_truthy_literal is_mutable_literal first_line=36 last_line=36
+292 pair key=293 pair_value=294 has_colon sibling_index=0 first_line=36 last_line=36
+293 sym sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=36 last_line=36
+294 int sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=36 last_line=36
+295 array has_square_brackets is_bracketed sibling_index=20 is_literal is_truthy_literal is_mutable_literal first_line=37 last_line=37
+296 splat sibling_index=0 first_line=37 last_line=37
+297 lvar is_value_used sibling_index=0 first_line=37 last_line=37
+298 splat sibling_index=1 first_line=37 last_line=37
+299 send method_name=b selector=966-967 is_value_used sibling_index=0 first_line=37 last_line=37

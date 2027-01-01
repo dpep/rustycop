@@ -1,0 +1,80 @@
+begin 0 439 | N N N N N N N N N N N N N N N N N N N
+lvasgn 0 7 name:0-1 operator:2-3 | :a N
+dstr 4 7 heredoc_body:8-16 heredoc_end:16-17 | N N
+str 8 12 | "one\x0a"
+str 12 16 | "two\x0a"
+dstr 18 22 heredoc_body:23-56 heredoc_end:56-57 | N N N N N N
+str 23 29 | "one\x0a"
+str 29 37 | "\x20\x20two\x20"
+begin 37 41 begin:37-39 end:40-41 | N
+send 39 40 selector:39-40 | nil :b
+str 41 48 | "\x20three\x0a"
+str 48 49 | "\x0a"
+str 49 56 | "four\x0a"
+dstr 58 62 heredoc_body:63-80 heredoc_end:80-81 | N N N
+begin 65 69 begin:65-67 end:68-69 | N
+lvar 67 68 name:67-68 | :a
+str 69 74 | "\x20one\x0a"
+str 74 80 | "two\x0a"
+dstr 82 86 heredoc_body:87-103 heredoc_end:103-104 | N N N N N
+str 87 91 | "\x20\x20"
+begin 91 95 begin:91-93 end:94-95 | N
+lvar 93 94 name:93-94 | :a
+str 95 96 | "\x0a"
+begin 98 102 begin:98-100 end:101-102 | N
+send 100 101 selector:100-101 | nil :b
+str 102 103 | "\x0a"
+dstr 105 109 heredoc_body:110-110 heredoc_end:110-111 |
+dstr 112 115 heredoc_body:116-116 heredoc_end:116-117 |
+dstr 118 122 heredoc_body:123-130 heredoc_end:130-131 | N N
+str 123 124 | "\x0a"
+str 124 130 | "one\x0a"
+dstr 132 138 heredoc_body:139-165 heredoc_end:165-166 | N N N
+str 139 150 | "one\x20#{a}\x0a"
+str 150 157 | "two\x5c\x0a"
+str 157 165 | "three\x0a"
+dstr 167 171 heredoc_body:172-201 heredoc_end:201-202 | N N
+str 172 186 | "one\x20two\x0a"
+str 186 201 | "three\x0a\x20four\x0a"
+send 203 213 dot:207-208 selector:208-213 | N :strip
+str 203 207 heredoc_body:214-220 heredoc_end:220-223 | "\x20\x20one\x0a"
+send 224 242 begin:227-228 end:241-242 selector:224-227 | nil :foo N N N
+str 228 232 heredoc_body:243-247 heredoc_end:247-248 | "a\x0a"
+dstr 234 238 heredoc_body:249-262 heredoc_end:262-263 | N N N N
+str 249 253 | "b\x20"
+begin 253 257 begin:253-255 end:256-257 | N
+send 255 256 selector:255-256 | nil :c
+str 257 258 | "\x0a"
+str 258 262 | "d\x0a"
+int 240 241 | 1
+xstr 264 270 heredoc_body:271-276 heredoc_end:276-277 | N
+str 271 276 | "ls\x0a"
+str 278 282 heredoc_body:283-289 heredoc_end:289-290 | "one\x0a"
+str 291 298 heredoc_body:299-305 heredoc_end:305-308 | "\xc3\xa9\x20one\x0a"
+block 309 333 begin:324-325 end:332-333 | N N N
+send 309 323 dot:319-320 selector:320-323 | N :map
+send 309 319 dot:313-314 selector:314-319 | N :lines
+dstr 309 313 heredoc_body:334-351 heredoc_end:351-352 | N N
+str 334 344 | "one\x09two\x0a"
+str 344 351 | "\x09three\x0a"
+args 326 329 begin:326-327 end:328-329 | N
+arg 327 328 name:327-328 | :l
+lvar 330 331 name:330-331 | :l
+block 353 384 begin:362-364 end:381-384 | N N N
+send 353 361 selector:353-356 | nil :foo N
+str 357 361 heredoc_body:369-375 heredoc_end:375-376 | "one\x0a"
+args 365 368 begin:365-366 end:367-368 | N
+arg 366 367 name:366-367 | :x
+lvar 379 380 name:379-380 | :x
+dstr 385 389 heredoc_body:390-422 heredoc_end:422-423 | N N N
+begin 392 399 begin:392-394 end:398-399 | N
+str 394 398 heredoc_body:400-410 heredoc_end:410-413 | "inner\x0a"
+str 399 400 | "\x0a"
+str 414 422 | "outer\x0a"
+dstr 424 427 heredoc_body:428-433 heredoc_end:433-434 | N N
+begin 428 432 begin:428-430 end:431-432 | N
+lvar 430 431 name:430-431 | :a
+str 432 433 | "\x0a"
+dstr 435 439 heredoc_body:440-454 heredoc_end:454-455 | N N
+str 440 447 | "a\x09b\x0a"
+str 447 454 | "\x20\x20c\x0a"
