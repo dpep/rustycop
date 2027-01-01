@@ -48,7 +48,7 @@ fn rubocop_runs_what_needs_corrections() {
     );
     assert_eq!(run.status.code(), Some(7));
 
-    let run = rustycop(&root, &["--auto-gen-config", "--no-fallback"], "");
+    let run = rustycop(&root, &["-a", "--no-fallback"], "");
     assert_eq!((run.status.code(), text(&run.stdout)), (Some(2), ""));
     std::fs::remove_dir_all(root).unwrap();
 }

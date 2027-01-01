@@ -1,7 +1,10 @@
 #!/bin/sh
-# RuboCop, for rustycop to start. Keeps what the two told each other in $RECORD.
+# RuboCop, for rustycop to start. Keeps what the two told each other in a directory of $RECORD for each start.
 bundle exec rubocop "$@"
 status=$?
 dir=${2%/*}
-cp "$dir"/hello "$dir"/results "$dir"/work* "$RECORD"
+[ -e "$dir/hello" ] || exit $status # It ran the whole command.
+start=1
+while ! mkdir "$RECORD/$start"; do start=$((start + 1)); done 2> /dev/null
+cp "$dir"/hello "$dir"/results "$dir"/work* "$RECORD/$start"
 exit $status

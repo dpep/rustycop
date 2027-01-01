@@ -264,6 +264,17 @@ impl Settings {
         }
     }
 
+    /// Makes the limits options too. RuboCop takes them as a directory lists them,
+    /// which is up to the disk. This is what macOS gives for the one core cop with
+    /// two: `MaxOptionalParameters`, then `Max`.
+    pub(crate) fn use_limits(&mut self) {
+        let mut limits = self.limits.clone();
+        limits.sort_by(|a, b| b.0.cmp(&a.0));
+        for (option, value) in limits {
+            self.set(&option, &value.to_string());
+        }
+    }
+
     fn nothing_will_do(&mut self) {
         self.options.clear();
         self.is_none = true;

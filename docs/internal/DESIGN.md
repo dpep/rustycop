@@ -139,7 +139,7 @@ which loses the offense, as it does in RuboCop.
 it: 13 of 351 cops that fired on our corpora give mixed answers. RuboCop's JSON prints the edits, and some fixes change
 what the cop reports next. So **a cop is ported together with its fix**. What comes later is *applying* fixes.
 
-Until then, `-a`, `-A` and `--auto-gen-config` hand the whole command to RuboCop and say so.
+Until then, `-a` and `-A` hand the whole command to RuboCop and say so.
 
 ### D4. Custom cops: Ruby as they are, YAML, or Rust
 
@@ -291,6 +291,13 @@ compare each file with all before it. So a file keeps the cop's notes (`cop/allo
 matter, and the sum is made at the end, in the order of the files. `tests/fixtures/todo.json` has RuboCop's own sums to
 compare with. The child sends the same facts for its cops. When either side can't supply them, RuboCop generates the
 whole file.
+
+RuboCop changes `.rubocop.yml` and the todo file as it goes, and reads them again between its two passes. Here both
+live in memory until the end, where every read of config finds them first, and the child gets the same texts. Then
+each is written beside its target and renamed, unless someone else has changed it in the meantime.
+
+Directories with their own config inherit an empty todo file: RuboCop opens the file for writing before it reads those.
+Their files may so be listed for cops that they have a limit for, and we do the same.
 
 ### D11. Autocorrect runs here
 

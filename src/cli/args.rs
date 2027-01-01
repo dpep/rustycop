@@ -2,6 +2,7 @@
 //! anywhere, unique abbreviations, `-fjson`, and `--` to end them.
 
 use super::similar_to;
+use super::todo::TodoOptions;
 use crate::config::{LoadOptions, SEVERITIES, Selection};
 use crate::cop::Severity;
 
@@ -134,14 +135,14 @@ const FLAGS: &[Flag] = &[
     flag("fix-layout", Some('x'), Nothing, RunsRuboCop, "Correct offenses of the Layout department"),
     flag("disable-uncorrectable", None, Nothing, RunsRuboCop, "With --autocorrect, disable what is left"),
     flag("diff", None, Nothing, RunsRuboCop, "Print what autocorrection would change"),
-    flag("auto-gen-config", None, Nothing, RunsRuboCop, "Generate .rubocop_todo.yml"),
-    flag("regenerate-todo", None, Nothing, RunsRuboCop, "Generate it with its last options"),
-    flag("exclude-limit", None, Value, RunsRuboCop, ""),
-    flag("no-exclude-limit", None, Nothing, RunsRuboCop, ""),
-    either("offense-counts", None, RunsRuboCop, ""),
-    either("auto-gen-only-exclude", None, RunsRuboCop, ""),
-    either("auto-gen-timestamp", None, RunsRuboCop, ""),
-    either("auto-gen-enforced-style", None, RunsRuboCop, ""),
+    flag("auto-gen-config", None, Nothing, Yes, "Generate .rubocop_todo.yml"),
+    flag("regenerate-todo", None, Nothing, Yes, "Generate it with its last options"),
+    flag("exclude-limit", None, Value, Yes, "COUNT  With --auto-gen-config, disable cops that would have more files to exclude (default: 15)"),
+    flag("no-exclude-limit", None, Nothing, Yes, "With --auto-gen-config, always list the files"),
+    either("offense-counts", None, Yes, "With --auto-gen-config, count offenses in the file (default)"),
+    either("auto-gen-only-exclude", None, Yes, "With --auto-gen-config, prefer Exclude to Max"),
+    either("auto-gen-timestamp", None, Yes, "With --auto-gen-config, put the time in the file (default)"),
+    either("auto-gen-enforced-style", None, Yes, "With --auto-gen-config, set a style that fits the code (default)"),
     flag("no-fallback", None, Nothing, Yes, "Never start RuboCop; list the cops that were not run"),
     flag("profile", None, Nothing, Yes, "Print timings to stderr"),
     flag("version", Some('v'), Nothing, Yes, "Print the version"),
@@ -201,6 +202,9 @@ pub(crate) struct Options {
     pub(crate) profile: bool,
     pub(crate) version: bool,
     pub(crate) verbose_version: bool,
+    pub(crate) auto_gen_config: bool,
+    pub(crate) regenerate_todo: bool,
+    pub(crate) todo: TodoOptions,
     pub(crate) help: bool,
     /// The option that makes RuboCop run the whole command.
     pub(crate) needs_rubocop: Option<String>,
@@ -421,6 +425,20 @@ impl Options {
             "profile" => self.profile = true,
             "version" => self.version = true,
             "verbose-version" => self.verbose_version = true,
+            "auto-gen-config" => self.auto_gen_config = true,
+            "regenerate-todo" => self.regenerate_todo = true,
+            "exclude-limit" => {
+                let count = text();
+                if count.is_empty() || !count.bytes().all(|byte| byte.is_ascii_digit()) {
+                    return syntax(format!("missing argument: {spelled} {count}"));
+                }
+                self.todo.exclude_limit = Some(count);
+            }
+            "no-exclude-limit" => self.todo.no_exclude_limit = true,
+            "offense-counts" => self.todo.offense_counts = Some(on),
+            "auto-gen-only-exclude" => self.todo.only_exclude = Some(on),
+            "auto-gen-timestamp" => self.todo.timestamp = Some(on),
+            "auto-gen-enforced-style" => self.todo.enforced_style = Some(on),
             "help" => self.help = true,
             other => unreachable!("--{other} is listed as supported"),
         }
@@ -456,6 +474,21 @@ impl Options {
         }
         if named(&self.selection.except, "Syntax") {
             return semantic("Syntax checking cannot be turned off.");
+        }
+        // `--regenerate-todo` brings it along.
+        if !self.auto_gen_config && !self.regenerate_todo {
+            let todo = &self.todo;
+            let given = [
+                (todo.exclude_limit.is_some(), "exclude-limit"),
+                (todo.offense_counts.is_some(), "offense-counts"),
+                (todo.timestamp.is_some(), "auto-gen-timestamp"),
+                (todo.only_exclude.is_some(), "auto-gen-only-exclude"),
+            ];
+            if let Some((_, flag)) = given.iter().find(|(given, _)| *given) {
+                return semantic(format!(
+                    "--{flag} can only be used together with --auto-gen-config."
+                ));
+            }
         }
         if self.load.enable_all_cops && self.load.disable_all_cops {
             return semantic("--enable-all-cops cannot be used together with --disable-all-cops.");

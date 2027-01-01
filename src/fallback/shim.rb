@@ -91,6 +91,63 @@ module Rustycop
     options
   end
 
+  # Config files as they count, in place of those on disk.
+  module ConfigFiles
+    class << self
+      attr_reader :texts
+
+      def use(kind)
+        @texts = Rustycop.job(kind).to_h
+      end
+
+      def glob(pattern)
+        found = Dir.glob(pattern)
+        paths = texts.keys
+        paths = paths.map { |path| Pathname(path).relative_path_from(Dir.pwd).to_s } unless pattern.start_with?('/')
+        more = paths.grep_v(->(path) { found.include?(path) })
+        more.select! { |path| File.fnmatch?(pattern, path, File::FNM_PATHNAME | File::FNM_EXTGLOB) }
+        more.empty? ? found : (found + more).sort
+      end
+
+      def install
+        RuboCop::FileFinder.class_eval do
+          define_method(:traverse_files_upwards) do |name, start_dir, stop_dir, &block|
+            traverse_directories_upwards(start_dir, stop_dir) do |dir|
+              file = dir + name
+              block.call(file.to_s) if ConfigFiles.texts.key?(file.to_s) || file.exist?
+            end
+          end
+          private :traverse_files_upwards
+        end
+        RuboCop::ConfigLoader.singleton_class.prepend(Loader)
+        RuboCop::ConfigLoaderResolver.prepend(Resolver)
+      end
+    end
+
+    Loader = Module.new do
+      private
+
+      def read_file(path)
+        ConfigFiles.texts.fetch(path) { super }
+      end
+    end
+
+    Resolver = Module.new do
+      private
+
+      def base_configs(path, inherit_from, file)
+        parents = Array(inherit_from).compact
+        parents = parents.flat_map { |f| RuboCop::PathUtil.glob?(f) ? ConfigFiles.glob(f) : [f] }
+        super(path, parents, file)
+      end
+    end
+  end
+
+  if JOB.key?('first')
+    ConfigFiles.use('first')
+    ConfigFiles.install
+  end
+
   # Where code comes from: RuboCop itself, Ruby, a gem, or the project.
   class Origins
     def initialize
@@ -482,6 +539,10 @@ module Rustycop
     end
 
     def hello
+      if JOB.key?('first')
+        Rustycop.job('loads_first').each { |file,| @store.for_file(file) }
+        ConfigFiles.use('late')
+      end
       configs = Rustycop.job('config').map { |file,| @store.for_file(file) }
       lines = [['version', RuboCop::Version::STRING]]
       origins = Origins.new

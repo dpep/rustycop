@@ -43,6 +43,8 @@ while :; do
     done
     [ "$part" = whole ] && printf 'source\t%s\n' "$(head -1 "$path")"
     [ "$FAKE" = cop_error ] && printf 'error\tAn error occurred while House/Rule cop was inspecting %s.\n' "$path"
+    [ "$FAKE" = unsure ] && printf 'allows\tHouse/Rule\tunknown\n'
+    [ "$FAKE" = edit ] && echo '# Edited.' >> .rubocop.yml
     printf 'end\n'
   done < "$dir/work$round" >> "$dir/results"
   echo done >> "$dir/results"

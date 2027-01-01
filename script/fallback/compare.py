@@ -64,7 +64,7 @@ def small_projects(work, only):
         if "Gemfile" in project["files"]:
             lock(dir)
         for run, edit in runs(project):
-            results.append(compare(dir, ["-f", "json", *run], cache, edit=edit))
+            results.append(compare(dir, arguments(run), cache, edit=edit))
         for format in FORMATS:
             results.append(compare(dir, ["-f", format], cache))
         if path := project.get("stdin"):
@@ -76,6 +76,11 @@ def small_projects(work, only):
 def runs(project):
     for run in project.get("runs", [[]]):
         yield (run.get("args", []), run["edit"]) if isinstance(run, dict) else (run, {})
+
+
+def arguments(run):
+    # The text matters when a todo file is generated.
+    return run if set(run) & {"--auto-gen-config", "--regenerate-todo"} else ["-f", "json", *run]
 
 
 def record(work):
@@ -93,30 +98,34 @@ def record(work):
             said.mkdir()
             write(dir, edit)
             cache = work / f"{i}.cache" / "none"
-            args = ["-f", "json", *args]
+            args = arguments(args)
             theirs = run(["bundle", "exec", "rubocop"], dir, args, cache)
+            after = {path: text for path, text in read(dir).items() if entry["files"].get(path) != text}
+            restore(dir, entry["files"])
+            write(dir, edit)
             os.environ.update(RECORD=str(said), RUSTYCOP_RUBOCOP=str(ROOT / "script/fallback/record.sh"))
             run([str(BINARY)], dir, args, cache)
-            write(dir, entry["files"])
-            if not (said / "hello").exists():
+            restore(dir, entry["files"])
+            if not (said / "1").exists():
                 continue  # RuboCop ran the whole command.
             plain = lambda text: text.replace(str(dir), "@")
-            hello = plain((said / "hello").read_text()).splitlines(keepends=True)
-            # Of no use without the files that they name.
-            hello = [line for line in hello if line.split("\t")[0] not in ("ruby", "gem", "code", "fixed", "depends")]
-            entry["registry"] = hello.pop()
-            report = json.loads(theirs["out"])
-            report.pop("metadata")
-            blocks = {}
-            for n, round in enumerate(plain((said / "results").read_text()).split("done\n")[:-1], 1):
-                work_lines = plain((said / f"work{n}").read_text()).splitlines()
-                part_of = {line.split("\t")[1]: line.split("\t")[0] for line in work_lines}
-                for block in re.findall(r"file\t.*?\nend\n", round, re.DOTALL):
-                    path = block.split("\t")[1]
-                    blocks[f"{part_of[path]} {path}"] = block
+            starts = []
+            for start in sorted(said.iterdir()):
+                hello = plain((start / "hello").read_text()).splitlines(keepends=True)
+                # Of no use without the files that they name.
+                hello = [line for line in hello if line.split("\t")[0] not in ("ruby", "gem", "code", "fixed", "depends")]
+                entry["registry"] = hello.pop()
+                blocks = {}
+                for n, round in enumerate(plain((start / "results").read_text()).split("done\n")[:-1], 1):
+                    work_lines = plain((start / f"work{n}").read_text()).splitlines()
+                    part_of = {line.split("\t")[1]: line.split("\t")[0] for line in work_lines}
+                    for block in re.findall(r"file\t.*?\nend\n", round, re.DOTALL):
+                        path = block.split("\t")[1]
+                        blocks[f"{part_of[path]} {path}"] = block
+                starts.append({"hello": "".join(hello), "blocks": dict(sorted(blocks.items()))})
             entry["runs"].append({
-                "args": args, "edit": edit, "status": theirs["status"], "report": report,
-                "hello": "".join(hello), "blocks": dict(sorted(blocks.items())),
+                "args": args, "edit": edit, "status": theirs["status"], "out": theirs["out"], "after": after,
+                "starts": starts,
             })
         recorded.append(entry)
     return recorded
@@ -136,7 +145,19 @@ def write(dir, files):
 
 
 def read(dir):
-    return {str(f.relative_to(dir)): f.read_text() for f in sorted(dir.rglob("*")) if f.is_file()}
+    return {str(f.relative_to(dir)): timeless(f.read_text()) for f in sorted(dir.rglob("*")) if f.is_file()}
+
+
+def timeless(text):
+    return re.sub(r"(?m)^# on \S+ \S+ UTC using", "# on TIME using", text)
+
+
+def restore(dir, files):
+    for path, text in read(dir).items():
+        if path not in files:
+            (dir / path).unlink()
+        elif files[path] != text:
+            write(dir, {path: files[path]})
 
 
 def lock(dir):
@@ -156,9 +177,7 @@ def compare(dir, args, cache, source=None, edit=None):
         result["files"] = None
         if original is not None:
             result["files"] = read(dir)
-            for path in result["files"].keys() - original.keys():
-                (dir / path).unlink()
-            write(dir, {path: text for path, text in original.items() if result["files"].get(path) != text})
+            restore(dir, original)
         return result
 
     theirs = once(["bundle", "exec", "rubocop"], cache / "theirs")

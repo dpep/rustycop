@@ -297,6 +297,72 @@ fn directives_are_judged_on_both_sides_work() {
 }
 
 #[test]
+fn a_todo_file_is_written_whole_or_not_at_all() {
+    let project = Project::new("todo");
+    let read = |path: &str| std::fs::read_to_string(project.root.join(path)).ok();
+    let generate = |fake: &str, more: &[&str]| {
+        let output = project.run(fake, &[&["--auto-gen-config"], more].concat());
+        let text = |bytes: Vec<u8>| String::from_utf8(bytes).unwrap();
+        let status = output.status.code().unwrap();
+        (status, text(output.stdout), text(output.stderr))
+    };
+
+    // Nothing is left of what was printed, for RuboCop prints it again.
+    for (fake, args, reason) in [
+        ("unsure", &[][..], "what would allow House/Rule in a.rb"),
+        ("", &["--exclude-limit", "010"], "octal"),
+    ] {
+        let (status, out, err) = generate(fake, args);
+        let whole = format!(
+            "args: {}\n",
+            [&["--auto-gen-config"], args].concat().join(" ")
+        );
+        assert_eq!((status, out), (7, whole), "{err}");
+        assert!(err.contains(reason), "{err}");
+        assert_eq!(read(".rubocop.yml").as_deref(), Some(CONFIG));
+    }
+
+    // Without all cops it would lack some of their offenses.
+    let (status, _, err) = generate("", &["--no-fallback"]);
+    assert_eq!(status, 2, "{err}");
+    assert!(err.contains("1 enabled cop needs RuboCop"), "{err}");
+    assert_eq!(read(".rubocop_todo.yml"), None);
+
+    std::fs::remove_dir_all(project.root.join("cache")).unwrap();
+    let (status, _, err) = generate("midway", &[]);
+    assert_eq!(status, 2, "{err}");
+    assert_eq!(read(".rubocop.yml").as_deref(), Some(CONFIG));
+
+    let (status, _, err) = generate("edit", &[]);
+    assert_eq!(status, 2, "{err}");
+    assert!(err.contains(".rubocop.yml changed while"), "{err}");
+    assert!(read(".rubocop.yml").unwrap().ends_with("# Edited.\n"));
+    assert_eq!(read(".rubocop_todo.yml"), None);
+
+    // Results with and without the todo file share a cache.
+    project.write(".rubocop.yml", CONFIG);
+    assert_eq!(project.lint("", &[]).1, FOUND);
+    assert_eq!(generate("", &[]).0, 0);
+    let todo = read(".rubocop_todo.yml").unwrap();
+    assert!(
+        todo.ends_with("House/Rule:\n  Exclude:\n    - 'b.rb'\n"),
+        "{todo}"
+    );
+    let inherits = format!("inherit_from: .rubocop_todo.yml\n\n{CONFIG}");
+    assert_eq!(read(".rubocop.yml"), Some(inherits));
+    let (status, out, err) = project.lint("", &[]);
+    assert_eq!((status, out.as_str()), (0, ""), "{err}");
+    project.log();
+    let (status, _, err) = generate("", &[]);
+    assert_eq!((status, project.log().as_str()), (0, ""), "{err}");
+    let again = read(".rubocop_todo.yml").unwrap();
+    assert!(
+        again.ends_with("House/Rule:\n  Exclude:\n    - 'b.rb'\n"),
+        "{again}"
+    );
+}
+
+#[test]
 fn code_that_changes_rubocop_takes_files_or_cops_off_our_hands() {
     let project = Project::new("patched");
     project.write("a.rb", "foo(1,)\n");
@@ -368,19 +434,25 @@ fn recorded_projects_get_rubocops_report() {
         let script = here.join("tests/fallback/replay.sh");
         std::fs::copy(script, fake.join("rubocop")).unwrap();
         write_all(&dir, &project["files"]);
+        let all = files_in(&dir);
 
         for run in project["runs"].as_array().unwrap() {
+            // Each was recorded with an empty cache.
+            let _ = std::fs::remove_dir_all(root.0.join("cache"));
             write_all(&dir, &run["edit"]);
-            let hello = [&run["hello"], &project["registry"]].map(|text| text.as_str().unwrap());
-            std::fs::write(
-                fake.join("hello"),
-                hello.concat().replace("\t@", &format!("\t{at}")),
-            )
-            .unwrap();
-            let blocks = run["blocks"].as_object().unwrap();
-            for (key, block) in blocks {
-                let block = block.as_str().unwrap().replace("\t@/", &format!("\t{at}/"));
-                std::fs::write(fake.join(key.replace("@/", "").replace('/', "%")), block).unwrap();
+            for (i, start) in run["starts"].as_array().unwrap().iter().enumerate() {
+                let fake = fake.join((i + 1).to_string());
+                let _ = std::fs::remove_dir_all(&fake);
+                std::fs::create_dir(&fake).unwrap();
+                let hello = [&start["hello"], &project["registry"]];
+                let hello = hello.map(|text| text.as_str().unwrap()).concat();
+                let hello = hello.replace("\t@", &format!("\t{at}"));
+                std::fs::write(fake.join("hello"), hello).unwrap();
+                for (key, block) in start["blocks"].as_object().unwrap() {
+                    let block = block.as_str().unwrap().replace("\t@/", &format!("\t{at}/"));
+                    let name = key.replace("@/", "").replace('/', "%");
+                    std::fs::write(fake.join(name), block).unwrap();
+                }
             }
             let args = run["args"].as_array().unwrap();
             for start in ["cold", "warm"] {
@@ -396,10 +468,18 @@ fn recorded_projects_get_rubocops_report() {
                     .unwrap();
                 let case = format!("{name} {args:?} {} {start}", run["edit"]);
                 let errors = String::from_utf8_lossy(&output.stderr);
-                let report: Value = serde_json::from_slice(&output.stdout)
-                    .unwrap_or_else(|error| panic!("{case}: {error}\n{errors}"));
-                assert_eq!(report["files"], run["report"]["files"], "{case}\n{errors}");
-                assert_eq!(report["summary"], run["report"]["summary"], "{case}");
+                let out = String::from_utf8_lossy(&output.stdout);
+                let expected = run["out"].as_str().unwrap();
+                if expected.starts_with('{') {
+                    let [ours, theirs]: [Value; 2] = [&*out, expected].map(|text| {
+                        serde_json::from_str(text)
+                            .unwrap_or_else(|error| panic!("{case}: {error}\n{errors}"))
+                    });
+                    assert_eq!(ours["files"], theirs["files"], "{case}\n{errors}");
+                    assert_eq!(ours["summary"], theirs["summary"], "{case}");
+                } else {
+                    assert_eq!(out, expected, "{case}\n{errors}");
+                }
                 assert_eq!(
                     output.status.code(),
                     run["status"].as_i64().map(|n| n as i32),
@@ -407,13 +487,48 @@ fn recorded_projects_get_rubocops_report() {
                 );
                 let has_started = std::fs::remove_file(fake.join("log")).is_ok();
                 assert!(start == "cold" || !has_started, "{case}");
+
+                for (path, text) in run["after"].as_object().unwrap() {
+                    let ours = std::fs::read_to_string(dir.join(path)).unwrap_or_default();
+                    let (ours, theirs) = (timeless(&ours), text.as_str().unwrap());
+                    assert_eq!(ours, theirs, "{case}: {path}\n{errors}");
+                    std::fs::remove_file(dir.join(path)).unwrap();
+                }
+                write_all(&dir, &project["files"]);
+                assert_eq!(files_in(&dir), all, "{case}");
+                write_all(&dir, &run["edit"]);
+            }
+            for path in run["edit"].as_object().unwrap().keys() {
+                std::fs::remove_file(dir.join(path)).unwrap();
             }
             write_all(&dir, &project["files"]);
-            for (key, _) in blocks {
-                let _ = std::fs::remove_file(fake.join(key.replace("@/", "").replace('/', "%")));
-            }
         }
     }
+}
+
+/// Without the time of day that a todo file has.
+fn timeless(text: &str) -> String {
+    let lines = text.split_inclusive('\n').map(|line| {
+        let rest = line.strip_prefix("# on ");
+        match rest.and_then(|rest| rest.split_once(" UTC using")) {
+            Some((_, rest)) => format!("# on TIME using{rest}"),
+            None => line.into(),
+        }
+    });
+    lines.collect()
+}
+
+fn files_in(dir: &Path) -> Vec<PathBuf> {
+    let entries = std::fs::read_dir(dir).unwrap();
+    let mut files: Vec<PathBuf> = entries
+        .map(|entry| entry.unwrap().path())
+        .flat_map(|path| match path.is_dir() {
+            true => files_in(&path),
+            false => vec![path],
+        })
+        .collect();
+    files.sort();
+    files
 }
 
 fn write_all(dir: &Path, files: &Value) {

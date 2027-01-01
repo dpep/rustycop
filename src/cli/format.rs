@@ -18,6 +18,8 @@ pub(crate) const RUBOCOP_VERSION: &str = "1.93.0";
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Format {
     Progress,
+    /// Progress without the offenses, for `--auto-gen-config`.
+    AutoGenConf,
     Simple,
     Clang,
     Json,
@@ -30,7 +32,7 @@ pub(crate) enum Format {
 
 /// RuboCop's names with the shortest form of each, and ours if we have it.
 const FORMATS: &[(&str, &str, Option<Format>)] = &[
-    ("a", "autogenconf", None),
+    ("a", "autogenconf", Some(Format::AutoGenConf)),
     ("c", "clang", Some(Format::Clang)),
     ("e", "emacs", Some(Format::Emacs)),
     ("fi", "files", Some(Format::Files)),
@@ -150,7 +152,7 @@ impl<'a> Formatter<'a> {
         if self.format == Format::Offenses {
             self.corrections = corrections.clone();
         }
-        if self.format == Format::Progress {
+        if matches!(self.format, Format::Progress | Format::AutoGenConf) {
             writeln!(self.out, "Inspecting {}", count(files, "file"))?;
         }
         Ok(())
@@ -165,14 +167,16 @@ impl<'a> Formatter<'a> {
         self.offenses += file.offenses.len();
         self.correctable += file.offenses.iter().filter(|o| is_correctable(o)).count();
         match self.format {
-            Format::Progress => {
+            Format::Progress | Format::AutoGenConf => {
                 let worst = file.offenses.iter().map(|offense| offense.severity).max();
                 let mark = match worst {
                     Some(severity) => self.style.code(severity),
                     None => self.style.green("."),
                 };
                 self.out.push_str(&mark);
-                self.keep(file);
+                if self.format == Format::Progress {
+                    self.keep(file);
+                }
             }
             Format::Clang => {
                 self.clang(file)?;
@@ -238,7 +242,7 @@ impl<'a> Formatter<'a> {
 
     pub(crate) fn finished(&mut self, totals: &Totals) -> std::fmt::Result {
         match self.format {
-            Format::Progress => {
+            Format::Progress | Format::AutoGenConf => {
                 writeln!(self.out)?;
                 if !self.kept.is_empty() {
                     write!(self.out, "\nOffenses:\n\n")?;

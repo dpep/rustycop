@@ -20,7 +20,7 @@ pub(crate) use facts::Corrections;
 
 use crate::cli::RUBOCOP_VERSION;
 use crate::cli::lint::{FileReport, Linter, Request, SYNTAX, Target};
-use crate::config::{Config, CopSet, Env, LoadError, Registry, Value, lockfile_path};
+use crate::config::{Config, ConfigFiles, CopSet, Env, LoadError, Registry, Value, lockfile_path};
 use crate::engine::in_parallel;
 use crate::source::Source;
 use cache::{Cache, Digest};
@@ -55,6 +55,16 @@ pub(crate) struct Settings<'a> {
     pub(crate) cache: Option<bool>,
     pub(crate) cache_root: Option<&'a str>,
     pub(crate) request: &'a Request,
+    /// For config that isn't on disk as it counts.
+    pub(crate) states: Option<ConfigStates>,
+}
+
+/// Config files as RuboCop has to see them, by when it loads a config.
+pub(crate) struct ConfigStates {
+    pub(crate) first: ConfigFiles,
+    /// For all but `loaded_first`.
+    pub(crate) late: ConfigFiles,
+    pub(crate) loaded_first: Vec<String>,
 }
 
 /// Why there is no result, or only a part of one.
@@ -205,6 +215,20 @@ impl<'a> Fallback<'a> {
             wire::line(&mut options, option.iter().map(String::as_str));
         }
         let mut job = options.clone();
+        if let Some(states) = &settings.states {
+            for (kind, files) in [("first", &states.first), ("late", &states.late)] {
+                for (path, text) in &**files {
+                    wire::line(&mut job, [kind, path, text]);
+                }
+            }
+            let first = &states.loaded_first;
+            let first = groups
+                .iter()
+                .filter(|g| first.iter().any(|path| *path == g.cops.config.path()));
+            for group in first {
+                wire::line(&mut job, ["loads_first", &group.example]);
+            }
+        }
         for group in &groups {
             wire::line(&mut job, ["config", &group.example]);
         }

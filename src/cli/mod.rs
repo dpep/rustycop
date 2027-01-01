@@ -11,10 +11,11 @@ mod show_cops;
 mod style;
 #[cfg(test)]
 mod tests;
+mod todo;
 
 use crate::config::{
-    Config, ConfigStore, CopSet, Env, FindOptions, LoadError, LoadOptions, Selection, Value,
-    find_files, listing, relative, similar,
+    Config, ConfigFiles, ConfigStore, CopSet, Env, FindOptions, LoadError, LoadOptions, Selection,
+    Value, find_files, listing, relative, similar,
 };
 use crate::cop::Plugin;
 use crate::fallback::{self, Command, Corrections, Failed, Fallback, Listener, Project, Settings};
@@ -30,6 +31,7 @@ use std::process::ExitCode;
 use std::sync::Arc;
 use std::time::Instant;
 use style::Style;
+use todo::Facts;
 
 pub(crate) use format::RUBOCOP_VERSION;
 
@@ -141,7 +143,11 @@ fn run(args: &[String], env: Env, io: &mut Io<'_>, linter: &dyn Linter) -> u8 {
     let mut style = Style::for_messages(None, &env, terminals);
     let options = configured_args(&env).and_then(|mut all| {
         all.extend_from_slice(args);
-        Ok(args::parse(&all)?)
+        let options = args::parse(&all)?;
+        match options.regenerate_todo && !options.help {
+            true => Ok(args::parse(&todo::with_last_options(&all, &env)?)?),
+            false => Ok(options),
+        }
     });
     let result = options.and_then(|options| {
         display_time = options.display_time;
@@ -150,15 +156,21 @@ fn run(args: &[String], env: Env, io: &mut Io<'_>, linter: &dyn Linter) -> u8 {
             options,
             style,
             stdin: None,
+            env: &env,
+            linter,
         };
-        match run.start(&env, io, linter) {
+        match run.start(io) {
             Err(Stop::HandOver(reason)) if run.options.no_fallback => Err(Stop::Message(format!(
                 "{}That takes RuboCop: leave out --no-fallback to run it.",
                 first_line_then(&format!("Error: {reason}"), ".", "\n")
             ))),
             Err(Stop::HandOver(reason)) => {
                 io.out.flush()?;
-                rubocop::run_instead(&reason, args, &env, run.stdin.as_deref(), io.err)
+                let env = match run.options.auto_gen_config {
+                    true => &todo::with_fresh_cache(&env),
+                    false => &env,
+                };
+                rubocop::run_instead(&reason, args, env, run.stdin.as_deref(), io.err)
             }
             result => result,
         }
@@ -231,24 +243,31 @@ impl Profile {
         self.last = now;
     }
 
-    fn print(&self, files: usize, err: &mut dyn Write) -> io::Result<()> {
+    fn print(&self, files: Option<usize>, err: &mut dyn Write) -> io::Result<()> {
         let total = self.started.elapsed().as_secs_f64() * 1e3;
         for (name, ms) in self.phases.iter().chain([&("total", total)]) {
             writeln!(err, "{name:<16} {ms:>9.1} ms")?;
         }
-        writeln!(err, "{files} files")
+        match files {
+            Some(files) => writeln!(err, "{files} files"),
+            None => Ok(()),
+        }
     }
 }
 
-struct Run {
+/// A command line to act on.
+struct Run<'r> {
     options: Options,
     style: Style,
     /// What we read from it.
     stdin: Option<Vec<u8>>,
+    env: &'r Env,
+    linter: &'r dyn Linter,
 }
 
-impl Run {
-    fn start(&mut self, env: &Env, io: &mut Io<'_>, linter: &dyn Linter) -> Result<u8, Stop> {
+impl Run<'_> {
+    fn start(&mut self, io: &mut Io<'_>) -> Result<u8, Stop> {
+        let (env, linter) = (self.env, self.linter);
         let mut profile = Profile::start();
         let mut said = Vec::new();
         let options = &self.options;
@@ -317,19 +336,27 @@ impl Run {
         }
         profile.phase("config");
 
-        let paths = match &options.stdin {
-            Some(path) => std::slice::from_ref(path),
-            None => &options.paths[..],
-        };
-        let find = FindOptions {
-            force_exclusion: options.force_exclusion,
-            only_recognized: options.only_recognized,
-            stdin: options.stdin.is_some(),
-            newest_first: options.fail_fast,
-        };
-        let files = find_files(&mut store, paths, &find)?;
+        if options.auto_gen_config {
+            let odd = [
+                (options.stdin.is_some(), "--stdin"),
+                (options.list_target_files, "--list-target-files"),
+                (options.force_default_config, "--force-default-config"),
+            ];
+            if let Some((_, flag)) = odd.iter().find(|(given, _)| *given) {
+                let reason = format!("`{flag}` with `--auto-gen-config` needs RuboCop");
+                return Err(Stop::HandOver(reason));
+            }
+            todo::generate(self, io, &mut profile, &mut said)?;
+            if self.options.profile {
+                profile.print(None, io.err)?;
+            }
+            return Ok(SUCCESS);
+        }
+
+        let files = self.find_files(&mut store)?;
         warn_all(&mut store, &mut said, io.err)?;
         profile.phase("find files");
+        let options = &self.options;
         if options.list_target_files {
             if !options.no_fallback && fallback::has_ruby_code(&config, linter) {
                 let reason = "an extension may add files to the list";
@@ -340,24 +367,76 @@ impl Run {
             }
             return Ok(SUCCESS);
         }
+        let count = files.len();
+        let passes = self.check(io, &mut store, files, None, &mut profile, &mut said)?;
+        notices::suggest_extensions(&self.options, &config, env, io)?;
+        if self.options.profile {
+            profile.print(Some(count), io.err)?;
+        }
+        Ok(if passes { SUCCESS } else { OFFENSES })
+    }
 
+    /// The paths to lint, as given.
+    fn paths(&self) -> &[String] {
+        match &self.options.stdin {
+            Some(path) => std::slice::from_ref(path),
+            None => &self.options.paths,
+        }
+    }
+
+    fn find_files(&self, store: &mut ConfigStore) -> Result<Vec<String>, LoadError> {
+        let options = &self.options;
+        let find = FindOptions {
+            force_exclusion: options.force_exclusion,
+            only_recognized: options.only_recognized,
+            stdin: options.stdin.is_some(),
+            newest_first: options.fail_fast,
+        };
+        find_files(store, self.paths(), &find)
+    }
+
+    /// Lints the files and prints what it finds. `Ok(false)` if the run fails.
+    /// `todo` is for a todo file: the config files that count from here on, and
+    /// where to note what the file takes.
+    fn check(
+        &mut self,
+        io: &mut Io<'_>,
+        store: &mut ConfigStore,
+        files: Vec<String>,
+        mut todo: Option<(&ConfigFiles, &mut Facts)>,
+        profile: &mut Profile,
+        said: &mut Vec<String>,
+    ) -> Result<bool, Stop> {
+        let (env, linter) = (self.env, self.linter);
+        let config = store.for_cwd()?;
+        let mut states = None;
+        if let Some((late, _)) = &todo {
+            let first = store.files();
+            states = Some(fallback::ConfigStates {
+                first,
+                late: (*late).clone(),
+                loaded_first: store.change_files((*late).clone()),
+            });
+        }
         if !files.is_empty() {
             self.qualify_cops(&config, io.err)?;
         }
+        if self.options.stdin.is_some() {
+            let mut source = Vec::new();
+            io.input.read_to_end(&mut source)?;
+            self.stdin = Some(source);
+        }
         let options = &self.options;
-        let paths = match &options.stdin {
-            Some(path) => std::slice::from_ref(path),
-            None => &options.paths[..],
-        };
+        let paths = self.paths();
         let mut project = Files {
-            store: &mut store,
+            store,
             selection: options.selection.clone(),
             paths,
             by_config: HashMap::new(),
         };
         let sets: Result<Vec<_>, _> = files.iter().map(|file| project.cops_for(file)).collect();
         let sets = sets?;
-        warn_all(project.store, &mut said, io.err)?;
+        warn_all(project.store, said, io.err)?;
         let lacking = not_run(&sets, linter);
         let needs_ruby = fallback::has_ruby_code(&config, linter)
             || sets
@@ -370,37 +449,37 @@ impl Run {
             .collect();
         profile.phase("choose cops");
 
-        if options.stdin.is_some() {
-            let mut source = Vec::new();
-            io.input.read_to_end(&mut source)?;
-            self.stdin = Some(source);
-        }
         let request = Request {
             stdin: self.stdin.clone(),
             ignore_directives: options.ignore_disable_comments,
             check_directives: options.selection.only.is_none(),
             except: options.selection.except.clone(),
         };
+        let facts = todo.as_mut().map(|(_, facts)| &mut **facts);
         let mut summary = None;
         let passes = if !options.no_fallback && (needs_ruby || !lacking.is_empty()) {
             let settings = Settings {
                 env,
                 config: &config,
-                command,
+                command: Command::find(env),
                 purpose: notices::purpose(&lacking),
                 options: options.for_rubocop(),
                 paths,
                 cache: options.cache,
                 cache_root: options.cache_root.as_deref(),
                 request: &request,
+                states,
             };
             let fallback = Fallback::new(settings, &targets, linter);
             let lint = |listener: Listener<'_>| {
                 summary = Some(fallback.lint(&targets, &mut project, listener)?);
                 Ok(())
             };
-            self.inspect(env, &config, io, &mut said, &BTreeSet::new(), lint)?
+            self.inspect(&config, io, said, &BTreeSet::new(), facts, lint)?
         } else {
+            if facts.is_some() && (needs_ruby || !lacking.is_empty()) {
+                return Err(Stop::HandOver(notices::purpose(&lacking)));
+            }
             let lint = |listener: Listener<'_>| {
                 (listener.started)(targets.len(), &Corrections::new())?;
                 let mut each = |index: usize, mut report: FileReport| {
@@ -412,11 +491,11 @@ impl Run {
                 let result = linter.lint(&targets, &request, &mut each);
                 result.map_err(|message| Stop::Message(format!("Error: {message}")))
             };
-            self.inspect(env, &config, io, &mut said, &lacking, lint)?
+            self.inspect(&config, io, said, &lacking, facts, lint)?
         };
         profile.phase("lint and report");
         match &summary {
-            Some(summary) => notices::fallback(summary, &said, options.profile, io.err)?,
+            Some(summary) => notices::fallback(summary, said, options.profile, io.err)?,
             None => {
                 notices::not_run(&lacking, io.err)?;
                 if needs_ruby {
@@ -424,11 +503,7 @@ impl Run {
                 }
             }
         }
-        notices::suggest_extensions(options, &config, env, io)?;
-        if options.profile {
-            profile.print(targets.len(), io.err)?;
-        }
-        Ok(if passes { SUCCESS } else { OFFENSES })
+        Ok(passes)
     }
 
     /// Replaces the names given to `--only` and `--except` with full ones.
@@ -463,14 +538,14 @@ impl Run {
     /// Prints what `lint` finds. `Ok(false)` if the run fails.
     fn inspect(
         &self,
-        env: &Env,
         config: &Config,
         io: &mut Io<'_>,
         said: &mut Vec<String>,
         not_run: &BTreeSet<String>,
+        facts: Option<&mut Facts>,
         lint: impl FnOnce(Listener<'_>) -> Result<(), Stop>,
     ) -> Result<bool, Stop> {
-        let options = &self.options;
+        let (options, env) = (&self.options, self.env);
         let outputs = self.outputs(env, config, io)?;
         let mut reporter = Reporter::new(options, config);
         let mut passes = true;
@@ -486,21 +561,33 @@ impl Run {
             let mut outputs = outputs.iter_mut();
             outputs.try_for_each(|output| output.write(*stream, step))
         };
+        let facts = RefCell::new(facts);
         let result = lint(Listener {
             started: &mut |files, corrections| {
                 has_started = true;
+                if let Some(facts) = &mut *facts.borrow_mut() {
+                    facts.corrections = corrections.clone();
+                }
                 print(&|f| f.started(files, corrections))
             },
             each: &mut |target, mut report| {
                 inspected += 1;
                 warnings.append(&mut report.warnings);
-                if let Some(reason) = report.unsupported.take() {
+                let reason = report.unsupported.take();
+                if let Some(reason) = &reason {
                     unsupported.push(format!("{}: {reason}", env.smart(&target.path)));
                 }
+                let allowed = std::mem::take(&mut report.allowed);
                 let (file, file_passes) = reporter.file(&target.path, &target.cops, report);
                 passes &= file_passes;
                 for offense in file.offenses.iter().filter(|o| o.suppressed.is_none()) {
                     *by_cop.entry(offense.cop.to_string()).or_default() += 1;
+                }
+                if let Some(facts) = &mut *facts.borrow_mut() {
+                    facts.add(&file, &allowed, reason.as_deref(), env);
+                    if facts.missing.is_some() {
+                        return ControlFlow::Break(());
+                    }
                 }
                 written = print(&|f| f.file(&file));
                 errors.extend(file.errors);
@@ -511,6 +598,9 @@ impl Run {
             },
         });
         written?;
+        if let Some(reason) = facts.into_inner().and_then(|facts| facts.missing.take()) {
+            return Err(Stop::HandOver(reason));
+        }
         if has_started {
             let totals = Totals {
                 inspected: inspected - unsupported.len(),
@@ -528,7 +618,8 @@ impl Run {
         notices::errors(&errors, self.style, io.err)?;
         notices::unsupported(&unsupported, self.style, io.err)?;
         let is_quiet = ["q", "quiet"].contains(&options.last_format().unwrap_or_default());
-        if io.err_is_terminal && env.var("CI").is_none() && !is_quiet {
+        let is_for_reading = !is_quiet && !options.auto_gen_config;
+        if io.err_is_terminal && env.var("CI").is_none() && is_for_reading {
             notices::how_to_learn_more(&by_cop, io.err)?;
         }
         Ok(passes && errors.is_empty() && unsupported.is_empty())
@@ -554,7 +645,10 @@ impl Run {
         if formatters.is_empty() {
             let name = config.all_cops("DefaultFormatter");
             let name = name.filter(|name| name.is_truthy());
-            let name = name.map_or("progress".into(), Value::to_string);
+            let name = match options.auto_gen_config {
+                true => "autogenconf".into(),
+                false => name.map_or("progress".into(), Value::to_string),
+            };
             formatters.push((name, options.output_path.clone()));
         }
         let stream_is_watched = match options.stderr {

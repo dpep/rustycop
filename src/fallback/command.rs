@@ -49,6 +49,10 @@ impl Command {
         let mut process = std::process::Command::new(&self.words[0]);
         process.args(&self.words[1..]).current_dir(&env.cwd);
         process.envs(&env.vars);
+        // What `env` lacks is still in our own environment.
+        if env.var("RUBOCOP_CACHE_ROOT").is_none() {
+            process.env_remove("RUBOCOP_CACHE_ROOT");
+        }
         process
     }
 }

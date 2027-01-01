@@ -1,8 +1,9 @@
 #!/bin/sh
-# Stands in for a RuboCop that was recorded: next to it are its `hello` and a block for each part and file.
-here=${0%/*}
+# Stands in for a RuboCop that was recorded: next to it is a directory for each start, with its `hello` and a
+# block for each part and file.
 dir=${2%/*}
-echo start >> "$here/log"
+echo start >> "${0%/*}/log"
+here=${0%/*}/$(grep -c start "${0%/*}/log")
 root=$(pwd -P)
 cp "$here/hello" "$dir/part"
 mv "$dir/part" "$dir/hello"
