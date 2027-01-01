@@ -10,7 +10,7 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 /// A set of cops, by their index in the config's registry.
-#[derive(Clone, Debug, Default, PartialEq, Eq, Hash)]
+#[derive(Clone, Debug, Default)]
 pub(crate) struct CopMask(Vec<u64>);
 
 impl CopMask {
@@ -25,6 +25,20 @@ impl CopMask {
         self.0
             .get(cop / 64)
             .is_some_and(|word| word & (1 << (cop % 64)) != 0)
+    }
+
+    /// Without the cops that `others` lacks.
+    fn keep(&mut self, others: &Self) {
+        self.0.truncate(others.0.len());
+        for (word, other) in self.0.iter_mut().zip(&others.0) {
+            *word &= other;
+        }
+    }
+
+    fn remove(&mut self, others: &Self) {
+        for (word, other) in self.0.iter_mut().zip(&others.0) {
+            *word &= !other;
+        }
     }
 
     pub(crate) fn iter(&self) -> impl Iterator<Item = usize> {
@@ -90,6 +104,8 @@ pub(crate) struct CopSet {
 struct PathList {
     include: bool,
     patterns: Vec<usize>,
+    /// The cops that must pass it.
+    cops: CopMask,
 }
 
 impl CopSet {
@@ -161,9 +177,11 @@ impl CopSet {
                     set.lists.push(PathList {
                         include,
                         patterns: ids,
+                        cops: CopMask::default(),
                     });
                     set.lists.len() - 1
                 });
+                set.lists[id].cops.insert(index);
                 set.by_cop[index].push(id);
             }
         }
@@ -251,20 +269,16 @@ impl CopSet {
         let mut memo = |id: usize, side: usize, text: &str| {
             *matched[id * 2 + side].get_or_insert_with(|| self.patterns[id].matches(text))
         };
-        let passes: Vec<bool> = self
-            .lists
-            .iter()
-            .map(|list| self.passes(list, &relative, path, &mut memo))
-            .collect();
-
+        let mut mask = self.enabled.clone();
+        mask.keep(&self.supports_ruby);
         let registry = self.config.registry();
-        let opted_in: Vec<usize> = opted_in.iter().filter_map(|n| registry.index(n)).collect();
-        let mut mask = CopMask::default();
-        for cop in self.available.iter() {
-            let on = opted_in.contains(&cop)
-                || (self.enabled.contains(cop) && self.supports_ruby.contains(cop));
-            if on && self.by_cop[cop].iter().all(|list| passes[*list]) {
-                mask.insert(cop);
+        for cop in opted_in.iter().filter_map(|name| registry.index(name)) {
+            mask.insert(cop);
+        }
+        mask.keep(&self.available);
+        for list in &self.lists {
+            if !self.passes(list, &relative, path, &mut memo) {
+                mask.remove(&list.cops);
             }
         }
         mask

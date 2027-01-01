@@ -502,6 +502,13 @@ Style/ItBlockParameter: {Enabled: true}
         }
     }
     assert!(on > 0 && off > 0);
+    let opted_in = |cop: &str, path: &str| {
+        let mask = cops.for_file(&join(&config.base_dir, path), &[cop.to_owned()]);
+        mask.contains(config.registry().index(cop).unwrap())
+    };
+    assert!(opted_in("Style/Next", "a.rb"));
+    assert!(opted_in("Style/ItBlockParameter", "a.rb"));
+    assert!(!opted_in("Style/Documentation", "lib/a.rb"));
     let runs = |cop: &str, path: &str| {
         let cop = config.registry().index(cop).unwrap();
         cops.runs_on(cop, &join(&config.base_dir, path))
