@@ -4,7 +4,6 @@ use super::ir::{Call, Expr, Name, Place, Program};
 use super::lower::named;
 use super::run::Run;
 use super::settings::Settings;
-use super::state::FileState;
 use super::value::Value;
 use crate::config::{ConfigStore, Env, LoadOptions};
 use crate::source::{Source, Span};
@@ -64,7 +63,7 @@ fn answer(ast: &Ast, calls: &[Call], node: Node<'_>) -> Option<String> {
         ..Program::default()
     };
     let settings = Settings::default();
-    let run = Run::new(&program, &settings, Some(ast), None, FileState::default());
+    let run = Run::new(&program, &settings, Some(ast), None);
     let mut value = Value::Node(node);
     for call in calls {
         value = run.invoke(value, call, &[], &[], 0).ok()?;

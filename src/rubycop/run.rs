@@ -63,7 +63,7 @@ pub(super) type Flow<'r, T = Value<'r>> = Result<T, Stop<'r>>;
 /// What a pattern calls for a `#method` or `%name`.
 type Test<'s, 'r> = Box<dyn Fn(Slot<'r>, &[Arg<'_, 'r>]) -> bool + 's>;
 
-/// One callback.
+/// One cop on one file.
 pub(super) struct Run<'r, 'c, 'a> {
     pub(super) program: &'r Program,
     /// The file, or `None` while the cop's constants are worked out.
@@ -98,7 +98,6 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
         settings: &'r Settings,
         ast: Option<&'r Ast>,
         cx: Option<&'c mut Cx<'a>>,
-        state: FileState<'r>,
     ) -> Self {
         let comments = match ast {
             Some(ast) if program.wants_comments => ast.comments(),
@@ -111,8 +110,8 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
             comments,
             settings,
             cx: cx.map(RefCell::new),
-            steps: Cell::new(state.steps),
-            state: RefCell::new(state),
+            steps: Cell::new(0),
+            state: RefCell::new(FileState::new(&program.ivars)),
             notes: RefCell::new(Vec::new()),
             fixer: RefCell::new(None),
             stack: RefCell::new(Vec::with_capacity(16)),
@@ -128,13 +127,16 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
     pub(super) fn callback(&self, method: usize, arg: Option<Value<'r>>) -> Result<(), Refusal> {
         let args = arg.into_iter().collect();
         match self.method(method, args, &[], None, self.program.methods[method].at) {
-            Ok(_) => Ok(()),
+            Ok(_) => {
+                self.stack.borrow_mut().truncate(0);
+                Ok(())
+            }
             Err(Stop::Escape(refusal)) => Err(*refusal),
             Err(_) => unreachable!("a method catches its `return`, a block the rest"),
         }
     }
 
-    pub(super) fn finish(self) -> FileState<'r> {
+    pub(super) fn finish(self) {
         if let Some(cx) = self.cx {
             let cx = cx.into_inner();
             for note in self.notes.into_inner() {
@@ -145,9 +147,6 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
                 }
             }
         }
-        let mut state = self.state.into_inner();
-        state.steps = self.steps.get();
-        state
     }
 
     #[cold]
@@ -1189,7 +1188,7 @@ pub(super) fn in_order(start: u32, end: u32) -> Option<Span> {
 pub(super) fn constant(program: &Program, expr: &Expr, slots: usize) -> Result<Const, Refusal> {
     let at = Place { file: 0, line: 1 };
     let settings = Settings::default();
-    let run = Run::new(program, &settings, None, None, FileState::default());
+    let run = Run::new(program, &settings, None, None);
     run.stack.borrow_mut().resize_with(slots, || Value::Nil);
     match run.eval(expr, 0) {
         Ok(value) => match value.to_const() {

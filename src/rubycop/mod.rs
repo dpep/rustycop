@@ -32,12 +32,12 @@ pub use ir::Refusal;
 
 use crate::config::ConfigError;
 use crate::cop::{Cop, CopDef, CopMeta, Cx, Interests};
-use crate::tree::{Kind, Node};
+use crate::tree::{Kind, Node, NodeId};
 use ir::{Callee, Program};
 use read::Library;
 use run::Run;
 use settings::Settings;
-use state::Kept;
+use std::cell::Cell;
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::Arc;
 use value::{Const, Value};
@@ -297,39 +297,30 @@ impl Compiled {
         interests.leave(&leave.collect::<Vec<_>>())
     }
 
-    /// Runs one of the cop's methods, and keeps what it changed.
-    fn call<'a>(
-        &self,
-        method: usize,
-        node: Option<Node<'a>>,
-        settings: &Settings,
-        cx: &mut Cx<'a>,
-    ) {
-        let mut kept = std::mem::take(cx.state::<Kept>());
+    /// Runs the cop on a file, as all the calls of its methods there.
+    fn run<'a>(&self, calls: &[Later], settings: &Settings, cx: &mut Cx<'a>) {
+        let latest = Cell::new(0);
+        let ast = cx.ast;
         // A panic is an edit that RuboCop would raise for.
         let result = catch_unwind(AssertUnwindSafe(|| {
-            let state = kept.restore(
-                cx,
-                [&self.program.constants, &settings.values],
-                &self.program.ivars,
-            );
-            let run = Run::new(&self.program, settings, Some(cx.ast), Some(cx), state);
-            if let Some(method) = self.initializer
-                && kept.start()
-            {
+            let run = Run::new(&self.program, settings, Some(ast), Some(cx));
+            if let Some(method) = self.initializer {
                 run.callback(method, None)?;
             }
-            run.callback(method, node.map(Value::Node))?;
-            kept.keep(run.finish());
+            for (method, node) in calls {
+                latest.set(*method);
+                run.callback(*method, node.map(|id| Value::Node(ast.node(id))))?;
+            }
+            run.finish();
             Ok::<(), Refusal>(())
         }));
         match result {
-            Ok(Ok(())) => *cx.state::<Kept>() = kept,
+            Ok(Ok(())) => {}
             Ok(Err(refusal)) => cx.hand_over(refusal.to_string()),
             Err(panic) => {
                 let message = panic.downcast_ref::<String>().map(String::as_str);
                 let message = message.or(panic.downcast_ref::<&str>().copied());
-                let at = self.program.methods[method].at;
+                let at = self.program.methods[latest.get()].at;
                 let refusal = self.program.refusal(at, message.unwrap_or("a failure"));
                 cx.hand_over(refusal.to_string());
             }
@@ -345,6 +336,11 @@ impl Compiled {
     }
 }
 
+/// A method to call, and its node.
+type Later = (usize, Option<NodeId>);
+
+/// What the engine asks of the cop is kept, and done at the end of the file. What
+/// the cop remembers from one call to the next can then borrow from the tree.
 struct Running {
     cop: Arc<Compiled>,
     settings: Settings,
@@ -362,7 +358,7 @@ impl Cop for Running {
 
     fn on_start<'a>(&self, cx: &mut Cx<'a>) {
         match self.cop.on_start.filter(|_| self.is_wanted) {
-            Some(method) => self.cop.call(method, None, &self.settings, cx),
+            Some(method) => cx.state::<Vec<Later>>().push((method, None)),
             None => cx.not_overridden(crate::cop::Hook::Start),
         }
     }
@@ -371,7 +367,7 @@ impl Cop for Running {
         if let Some(method) = self.cop.enter[node.kind() as usize]
             && !self.cop.is_restricted(node)
         {
-            self.cop.call(method, Some(node), &self.settings, cx);
+            cx.state::<Vec<Later>>().push((method, Some(node.id())));
         }
     }
 
@@ -379,14 +375,18 @@ impl Cop for Running {
         if let Some(method) = self.cop.leave[node.kind() as usize]
             && !self.cop.is_restricted(node)
         {
-            self.cop.call(method, Some(node), &self.settings, cx);
+            cx.state::<Vec<Later>>().push((method, Some(node.id())));
         }
     }
 
     fn on_end<'a>(&self, cx: &mut Cx<'a>) {
-        match self.cop.on_end.filter(|_| self.is_wanted) {
-            Some(method) => self.cop.call(method, None, &self.settings, cx),
-            None => cx.not_overridden(crate::cop::Hook::End),
+        if !self.is_wanted {
+            return cx.not_overridden(crate::cop::Hook::End);
+        }
+        let mut calls = std::mem::take(cx.state::<Vec<Later>>());
+        calls.extend(self.cop.on_end.map(|method| (method, None)));
+        if !calls.is_empty() {
+            self.cop.run(&calls, &self.settings, cx);
         }
     }
 }
