@@ -12,6 +12,7 @@
 - Runs on large projects take about a quarter less time, apart from what RuboCop does: directories are listed in
   parallel, Include and Exclude patterns match faster, and a run with nothing changed looks at fewer of them.
 - `Style/LineEndConcatenation` finds a concatenation after a heredoc that has another heredoc in it.
+- Below Ruby 3.3, `Style/RedundantParentheses` finds `(` at the end of a continued line.
 
 ## 0.0.1 (2027-01-01)
 

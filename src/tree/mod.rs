@@ -251,7 +251,7 @@ impl Ast {
         let mut ast = Self::default();
         ast.parse(Source::of(path, code), version, false)?;
         match ast.differs {
-            None | Some(lower::INDENTED_RANGE) => Ok(ast),
+            None | Some(lower::INDENTED_RANGE | lower::BARE_BACKSLASH) => Ok(ast),
             Some(_) => Err(ParseError::Syntax(Vec::new())),
         }
     }

@@ -12,3 +12,4 @@ a[0] = (c in [d])
 #--- {"why": "A `nil` child is not counted.", "source": "while (a !~ /b/[0] = 42); end\nif (a b) then end\nuntil (a + 1); b; end\n"}
 #--- {"ruby":"2.7","why":"`+ 1.a` is `(+1).a` before Ruby 3.3"}
 + (1.a)
+#--- {"ruby": "2.7", "source": "(\\\na)\nb\n(\\\nc)\n"}

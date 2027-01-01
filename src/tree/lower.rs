@@ -41,7 +41,7 @@ pub(super) fn lower(
     lower.opt(Some(parsed.root().statements().into()));
     lower.tree.part_starts.push(lower.tree.parts.len() as u32);
     if version.is_before_prism() && has_bare_backslash(lower.source) {
-        lower.since(PRISM, "a line with only a backslash");
+        lower.since(PRISM, BARE_BACKSLASH);
     }
     if lower.too_deep {
         return Err(ParseError::TooDeep);
@@ -157,6 +157,8 @@ const PRISM: RubyVersion = RubyVersion(3, 3);
 
 /// A difference only in where a node starts.
 pub(super) const INDENTED_RANGE: &str = "a beginless range at the start of a statement";
+/// A difference only in where a token is.
+pub(super) const BARE_BACKSLASH: &str = "a line with only a backslash";
 
 /// Whether the newline of the statement above is a token on a line with only a backslash.
 /// `last_token_start` knows it between code and a comment.
