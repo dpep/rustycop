@@ -260,6 +260,19 @@ From [rwr](https://github.com/dpep/rwr), which rewrites Ruby at scale (MIT, same
 
 Where RuboCop's own fix breaks a file, we leave the file alone, report the cop, and list the difference.
 
+### D12. Nobody should have to search the web for a cop
+
+- **`--explain COP`** works offline and at once, without Ruby. It prints what RuboCop's prints, and then what is true
+  here: whether the cop is on, which file decided that, its settings, and whether it corrects. The text for RuboCop's
+  own cops is built in, generated from their comments and `default.yml` at the version we follow (MIT, in NOTICE.md).
+  A custom cop's text is the comment in its Ruby source. A short name such as `GuardClause` works when one cop has it.
+- **Links**: `--show-docs-url` as in RuboCop, with the `DocumentationBaseURL` that plugins set, and the style guide.
+  Clickable where the terminal can do it.
+- **A format that teaches**, chosen with `-f`: the code, the fix, and how to learn more. The default output stays
+  RuboCop's.
+- **Errors** say what happened, where, and what to do next. A misspelled cop, option or setting names the nearest real
+  one, and never passes quietly.
+
 ## Build order
 
 1. **Skeleton**: core types, module boundaries, gate.
@@ -275,3 +288,6 @@ Where RuboCop's own fix breaks a file, we leave the file alone, report the cop, 
 7. **Port in batches** grouped by shared helper.
 8. **Autocorrect**: `-a` and `-A` (D11).
 9. **Plugin gems**: rails, rspec, performance.
+
+Ergonomics (D12) has no step of its own. `--explain`, the links and unknown names come right after the fallback; the
+teaching format comes after autocorrect, which it shares its fixes with.
