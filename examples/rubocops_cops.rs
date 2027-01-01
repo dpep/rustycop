@@ -1,7 +1,7 @@
 //! Runs an installed RuboCop's own cops, read from their source, over the
 //! recorded examples of `tests/fixtures/rubocop`.
 //!
-//!     cargo run --release --example rubocops_cops -- RUBOCOP_GEM [COP...]
+//!     cargo run --release --example rubocops_cops -- RUBOCOP_GEM RUBOCOP_AST_GEM [COP...]
 //!
 //! For each cop: `equal`, `wrong` or `refused`, and how many of its examples
 //! went to Ruby. Naming cops shows what differs, and why others go to Ruby.
@@ -26,10 +26,12 @@ use std::sync::Mutex;
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    let (gem, wanted) = args.split_first().expect("the directory of RuboCop's gem");
+    let [gem, ast, wanted @ ..] = &args[..] else {
+        panic!("usage: rubocops_cops RUBOCOP_GEM RUBOCOP_AST_GEM [COP...]");
+    };
     let mut defs: HashMap<String, CopDef> = HashMap::new();
     let mut refused = BTreeMap::new();
-    for found in read_installed(Path::new(gem), &[]).unwrap() {
+    for found in read_installed(Path::new(gem), &[Path::new(ast)]).unwrap() {
         match found.cop {
             Ok(cop) => drop(defs.insert(found.name, cop.def())),
             Err(why) => drop(refused.insert(found.name, why)),

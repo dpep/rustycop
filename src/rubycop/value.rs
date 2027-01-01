@@ -46,6 +46,7 @@ pub(super) enum Const {
     Regex(Box<Regex>),
     /// See `Value::Opaque`.
     Opaque(&'static str),
+    Class(Class),
 }
 
 #[derive(Clone)]
@@ -79,6 +80,7 @@ pub(super) enum Value<'r> {
     Regex(RegexRef<'r>),
     Match(Rc<Match<'r>>),
     Class(Class),
+    Object(Rc<Object<'r>>),
     /// `processed_source`
     Source,
     /// `processed_source.buffer`
@@ -86,6 +88,13 @@ pub(super) enum Value<'r> {
     Corrector,
     /// Something real that nothing here can be done with. It says what it is.
     Opaque(&'static str),
+}
+
+/// An object of a class whose source we have.
+pub(super) struct Object<'r> {
+    /// Its place in `Program::types`.
+    pub(super) class: usize,
+    pub(super) fields: RefCell<Vec<Value<'r>>>,
 }
 
 #[derive(Clone)]
@@ -248,6 +257,7 @@ impl<'r> Value<'r> {
             Const::Hash(pairs) => Value::Hash(Dict::Ref(pairs)),
             Const::Regex(regex) => Value::Regex(RegexRef::Ref(regex)),
             Const::Opaque(what) => Value::Opaque(what),
+            Const::Class(class) => Value::Class(*class),
         }
     }
 
@@ -276,6 +286,7 @@ impl<'r> Value<'r> {
                 Const::Hash(pairs.collect::<Option<_>>()?)
             }
             Value::Regex(regex) => Const::Regex(Box::new((**regex).clone())),
+            Value::Class(class) => Const::Class(*class),
             _ => return None,
         })
     }
@@ -333,6 +344,7 @@ impl<'r> Value<'r> {
             Value::Regex(_) => "a Regexp",
             Value::Match(_) => "a MatchData",
             Value::Class(_) => "a class",
+            Value::Object(_) => "an object",
             Value::Source => "processed_source",
             Value::Buffer => "a source buffer",
             Value::Corrector => "the corrector",

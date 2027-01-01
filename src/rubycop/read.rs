@@ -4,6 +4,8 @@ use super::facts::{Owned, is_class_method, is_inherited, owned};
 use super::ir::{Place, Refusal, Requirement};
 use crate::cop::{CopMeta, Severity};
 use crate::tree::{Ast, Kind, Node, RubyVersion};
+use rustc_hash::FxHashSet;
+use std::rc::Rc;
 use std::sync::Arc;
 
 /// Mixins of RuboCop that add methods and nothing else. Without their source,
@@ -30,6 +32,8 @@ pub(super) struct Library {
     pub(super) cops: usize,
     /// Files that don't parse, and why.
     pub(super) broken: Vec<Refusal>,
+    /// Every method's name that any of the code may define.
+    pub(super) defined: FxHashSet<String>,
     /// RuboCop's own cops are read, and not what a project adds.
     pub(super) is_rubocop: bool,
 }
@@ -51,8 +55,8 @@ pub(super) enum Named {
     Here(usize),
     /// Something of RuboCop's that we only know the name of.
     Rubocop(String),
-    /// More than one file opens it.
-    Several,
+    /// More than one file opens it, or one does so several times.
+    Several(Vec<usize>),
     Unknown,
 }
 
@@ -88,6 +92,8 @@ pub(super) enum MemberKind<'l> {
     Writer(String),
     /// Of `exclude_limit`, for this option.
     Limit(String),
+    /// The method of the same name of what this instance variable or method has.
+    Delegate(String),
     /// Another name of one that the class inherits.
     Alias(String),
     /// Something defines it that we don't understand.
@@ -111,6 +117,24 @@ impl Library {
                     line: 1,
                     what: "a syntax error".into(),
                 }),
+            }
+        }
+        for file in &library.files {
+            let all = file.ast.root().into_iter().flat_map(Node::each_node);
+            for node in all {
+                let names: Vec<&str> = match node.kind() {
+                    Kind::Def => node.method_name().into_iter().collect(),
+                    Kind::Alias => node
+                        .first_child()
+                        .and_then(Node::name)
+                        .into_iter()
+                        .collect(),
+                    Kind::Send if node.is_method("alias_method") || is_definer(node) => {
+                        node.arguments().filter_map(literal_name).collect()
+                    }
+                    _ => Vec::new(),
+                };
+                library.defined.extend(names.into_iter().map(str::to_owned));
             }
         }
         library
@@ -162,6 +186,12 @@ impl Library {
     fn is_cop_file(&self, file: u16) -> bool {
         usize::from(file) < self.cops
     }
+}
+
+fn is_definer(node: Node<'_>) -> bool {
+    let name = node.method_name().unwrap_or_default();
+    node.receiver().is_none()
+        && (name.starts_with("attr_") || name.starts_with("def_node_") || name == "def_delegators")
 }
 
 fn collect<'l>(node: Node<'l>, file: u16, nesting: &[String], into: &mut Vec<Module<'l>>) {
@@ -244,7 +274,10 @@ pub(super) fn at_path(modules: &[Module<'_>], path: &str) -> Named {
     let mut same = same.by_ref().filter(|(_, module)| module.path == path);
     match (same.next(), same.next()) {
         (Some((index, _)), None) => Named::Here(index),
-        (Some(_), Some(_)) => Named::Several,
+        (Some((first, _)), Some((second, _))) => {
+            let rest = same.map(|(index, _)| index);
+            Named::Several([first, second].into_iter().chain(rest).collect())
+        }
         (None, _) if owned(path).is_some() => Named::Rubocop(path.to_owned()),
         (None, _) => Named::Unknown,
     }
@@ -382,19 +415,7 @@ pub(super) fn parts<'l>(
     cop: usize,
     refusals: &mut Vec<Refusal>,
 ) -> Parts<'l> {
-    let mut reader = Reader {
-        library,
-        modules,
-        home: cop,
-        depth: 0,
-        is_class: true,
-        refusals,
-        corrects: false,
-        meta: CopMeta::default(),
-        requirements: Vec::new(),
-        members: Vec::new(),
-        mixins: Vec::new(),
-    };
+    let mut reader = Reader::new(library, modules, cop, refusals);
     let node = modules[cop].node;
     let path = &modules[cop].path;
     if owned(path).is_some() && !library.is_rubocop {
@@ -402,7 +423,7 @@ pub(super) fn parts<'l>(
             node,
             format!("`{path}` is RuboCop's own cop, and this only changes parts of it"),
         );
-    } else if let Named::Several = at_path(modules, path) {
+    } else if let Named::Several(_) = at_path(modules, path) {
         reader.refuse(node, "a class that is opened more than once");
     }
     let mut parts = reader.class(cop);
@@ -414,14 +435,21 @@ pub(super) fn parts<'l>(
         parts.chain.push(util);
         parts.members.extend(members);
     }
-    for index in 0..parts.members.len() {
-        let (found, rest) = parts.members.split_at_mut(index + 1);
+    resolve_aliases(&mut parts.members);
+    parts
+}
+
+/// Finds what an alias in a class is of, when that is something it inherits.
+fn resolve_aliases(members: &mut [Member<'_>]) {
+    for index in 0..members.len() {
+        let (found, rest) = members.split_at_mut(index + 1);
         let alias = &mut found[index];
         let MemberKind::Alias(old) = &alias.kind else {
             continue;
         };
         let mut above = rest.iter().filter(|member| member.home != alias.home);
         match above.find(|member| member.name == *old) {
+            None => {}
             // In it, `super` has the other name.
             Some(member) if !has_super(&member.kind) => {
                 alias.kind = member.kind.clone();
@@ -430,7 +458,6 @@ pub(super) fn parts<'l>(
             _ => alias.kind = MemberKind::Unknown(format!("an alias of `{old}`")),
         }
     }
-    parts
 }
 
 fn has_super(kind: &MemberKind<'_>) -> bool {
@@ -439,6 +466,82 @@ fn has_super(kind: &MemberKind<'_>) -> bool {
     };
     node.each_node()
         .any(|node| matches!(node.kind(), Kind::Super | Kind::Zsuper))
+}
+
+/// Reads a class that isn't a cop.
+///
+/// # Errors
+/// For the first thing in it that can't be read.
+pub(super) fn plain_class<'l>(
+    library: &'l Library,
+    modules: &[Module<'l>],
+    class: usize,
+) -> Result<Parts<'l>, Refusal> {
+    let mut refusals = Vec::new();
+    let mut reader = Reader::new(library, modules, class, &mut refusals);
+    reader.is_plain = true;
+    let mut parts = reader.class(class);
+    resolve_aliases(&mut parts.members);
+    match refusals.into_iter().next() {
+        Some(refusal) => Err(refusal),
+        None => Ok(parts),
+    }
+}
+
+/// rubocop-ast's classes of nodes.
+#[derive(Default)]
+pub(super) struct NodeClasses<'l> {
+    /// By the type of node.
+    pub(super) of: Vec<Option<usize>>,
+    pub(super) parts: Vec<Rc<Parts<'l>>>,
+}
+
+impl<'l> NodeClasses<'l> {
+    /// What can't be read in them matters only to those who use it: `asked_type`
+    /// and the like know what rubocop-ast makes in loops.
+    pub(super) fn read(library: &'l Library, modules: &[Module<'l>]) -> Self {
+        const SCOPE: &str = "RuboCop::AST";
+        let mut classes = Self::default();
+        let all = modules
+            .iter()
+            .filter(|module| module.path.starts_with(SCOPE));
+        let mut all = all.flat_map(|module| statements(module.node.body()));
+        let map = all.find(|node| node.kind() == Kind::Casgn && node.name() == Some("NODE_MAP"));
+        let Some(map) = map else { return classes };
+        let pairs: Vec<Node<'l>> = map
+            .each_node()
+            .filter(|node| node.kind() == Kind::Pair)
+            .collect();
+        let class_of = |kind: &Kind| {
+            let name = kind.name();
+            let pair = pairs
+                .iter()
+                .find(|pair| pair.key().and_then(Node::name) == Some(name));
+            let class = pair
+                .and_then(|pair| pair.pair_value())
+                .and_then(constant_name);
+            format!("{SCOPE}::{}", class.as_deref().unwrap_or("Node"))
+        };
+        let mut known: Vec<String> = Vec::new();
+        for kind in Kind::ALL {
+            let path = class_of(kind);
+            let index = known.iter().position(|known| *known == path).or_else(|| {
+                let Named::Here(class) = at_path(modules, &path) else {
+                    return None;
+                };
+                let mut refusals = Vec::new();
+                let mut reader = Reader::new(library, modules, class, &mut refusals);
+                reader.is_plain = true;
+                let mut parts = reader.class(class);
+                resolve_aliases(&mut parts.members);
+                classes.parts.push(Rc::new(parts));
+                known.push(path);
+                Some(known.len() - 1)
+            });
+            classes.of.push(index);
+        }
+        classes
+    }
 }
 
 /// The methods that a module itself has, as `Foo.bar`.
@@ -515,6 +618,8 @@ struct Reader<'x, 'l> {
     home: usize,
     depth: usize,
     is_class: bool,
+    /// The class isn't a cop's.
+    is_plain: bool,
     refusals: &'x mut Vec<Refusal>,
     corrects: bool,
     meta: CopMeta,
@@ -524,7 +629,29 @@ struct Reader<'x, 'l> {
     mixins: Vec<usize>,
 }
 
-impl<'l> Reader<'_, 'l> {
+impl<'x, 'l> Reader<'x, 'l> {
+    fn new(
+        library: &'l Library,
+        modules: &'x [Module<'l>],
+        home: usize,
+        refusals: &'x mut Vec<Refusal>,
+    ) -> Self {
+        Self {
+            library,
+            modules,
+            home,
+            depth: 0,
+            is_class: true,
+            is_plain: false,
+            refusals,
+            corrects: false,
+            meta: CopMeta::default(),
+            requirements: Vec::new(),
+            members: Vec::new(),
+            mixins: Vec::new(),
+        }
+    }
+
     fn refuse(&mut self, node: Node<'_>, what: impl Into<String>) {
         let at = self.library.place(self.modules[self.home].file, node);
         self.refusals.push(self.library.refusal(at, what));
@@ -544,7 +671,9 @@ impl<'l> Reader<'_, 'l> {
             Some(Named::Here(index)) => self.class(index),
             Some(Named::Rubocop(path)) if path == BASE => Parts::default(),
             // One that is opened again doesn't name it.
-            _ if node.parent_class().is_none() && !self.refusals.is_empty() => Parts::default(),
+            _ if node.parent_class().is_none() && (self.is_plain || !self.refusals.is_empty()) => {
+                Parts::default()
+            }
             _ => {
                 let parent = node.parent_class();
                 let name = parent.and_then(constant_name).unwrap_or_default();
@@ -612,7 +741,8 @@ impl<'l> Reader<'_, 'l> {
                 }
                 Kind::Defs => {
                     let name = node.method_name().unwrap_or_default();
-                    let is_harmless = name == "autocorrect_incompatible_with"
+                    let is_harmless = self.is_plain
+                        || name == "autocorrect_incompatible_with"
                         || !is_class_method(name)
                         || name == "inherited" && enlists(node);
                     if !is_harmless {
@@ -628,6 +758,9 @@ impl<'l> Reader<'_, 'l> {
                         _ => false,
                     };
                     let all = statements(node.body());
+                    if self.is_plain {
+                        continue;
+                    }
                     if let Some(odd) = all.iter().find(|node| !is_harmless(node)) {
                         self.refuse(*odd, format!("`{}` in `class << self`", odd.kind().name()));
                     }
@@ -657,6 +790,11 @@ impl<'l> Reader<'_, 'l> {
                     let name = constant_name(*module).unwrap_or_default();
                     let nesting = &self.modules[self.home].nesting;
                     match resolve(self.modules, nesting, &name) {
+                        // It has an `==` of its own.
+                        Named::Unknown if self.is_plain && name == "Comparable" => {
+                            let kind = MemberKind::Unknown("`==` of `Comparable`".into());
+                            self.add(node, "==", kind, true);
+                        }
                         Named::Here(index) => found.push(index),
                         Named::Rubocop(path) if HARMLESS_MIXINS.contains(&own_name(&path)) => {}
                         _ => self.refuse(node, format!("`include {}`", module.source())),
@@ -759,8 +897,11 @@ impl<'l> Reader<'_, 'l> {
             // Forwardable's.
             ("def_delegators", [to, names @ ..]) => {
                 for name in names.iter().filter_map(|name| literal_name(*name)) {
-                    let what = format!("`{name}`, which `{}` has", to.source());
-                    self.add(node, name, MemberKind::Unknown(what), *is_public);
+                    let kind = match literal_name(*to) {
+                        Some(to) => MemberKind::Delegate(to.to_owned()),
+                        None => MemberKind::Unknown(format!("`def_delegators {}`", to.source())),
+                    };
+                    self.add(node, name, kind, *is_public);
                 }
             }
             ("alias_method", [new, old]) => match (literal_name(*new), literal_name(*old)) {
@@ -872,7 +1013,12 @@ impl<'l> Reader<'_, 'l> {
             "external_dependency_checksum",
         ];
         let is_util = self.modules[self.home].path == UTIL;
-        if is_inherited(name) && !OURS.contains(&name) && !is_util && !self.is_only_util(name) {
+        if !self.is_plain
+            && is_inherited(name)
+            && !OURS.contains(&name)
+            && !is_util
+            && !self.is_only_util(name)
+        {
             return self.refuse(
                 node,
                 format!("`{name}`, which changes how RuboCop runs the cop"),

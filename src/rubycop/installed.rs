@@ -9,6 +9,7 @@ const SHARED: [&str; 5] = ["mixin", "correctors", "utils", "variable_force", "le
 
 /// Reads the cops below `lib/rubocop/cop` of RuboCop's directory and those of
 /// its plugins, with all that they share.
+/// rubocop-ast goes with the plugins: its nodes have methods that cops use.
 ///
 /// # Errors
 /// When a file can't be read.
@@ -22,6 +23,8 @@ pub fn read_installed(rubocop: &Path, plugins: &[&Path]) -> std::io::Result<Vec<
             let within = path.strip_prefix(dir.join("lib/rubocop")).unwrap_or(&path);
             let parts: Vec<_> = within.iter().filter_map(|part| part.to_str()).collect();
             let is_cop = match parts[..] {
+                // The parser gem's classes, which are ours.
+                ["ast", "vendor", ..] => continue,
                 ["cop", "internal_affairs" | "generator", ..] => continue,
                 ["cop", department, ..] if SHARED.contains(&department) => false,
                 // Some departments have others in them, and helpers.

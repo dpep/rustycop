@@ -1,9 +1,9 @@
 //! The methods of Ruby's own classes, and what every object can do.
 
 use super::facts::{Kinds, nodes_with};
-use super::ir::{Call, Class, Place};
+use super::ir::{Call, Callee, Class, Place};
 use super::regex::{Group, Match, Regex};
-use super::run::{Flow, Run};
+use super::run::{Flow, Run, Stop};
 use super::value::{Dict, List, Text, Value};
 use crate::tree::Kind;
 use std::rc::Rc;
@@ -153,6 +153,11 @@ impl<'r> Run<'r, '_, '_> {
             keywords,
             base,
         };
+        if let Value::Object(_) = receiver
+            && let Some(value) = self.dispatch(&receiver, call, args, keywords, base)?
+        {
+            return Ok(value);
+        }
         if let Value::Opaque(_) = receiver {
             return self.no_method(&receiver, call);
         }
@@ -239,6 +244,54 @@ impl<'r> Run<'r, '_, '_> {
         match result {
             Some(value) => Ok(value),
             None => self.no_method(&receiver, call),
+        }
+    }
+
+    /// Calls a method of a class whose source we have. `None` if it has none of
+    /// that name.
+    pub(super) fn dispatch(
+        &self,
+        receiver: &Value<'r>,
+        call: &'r Call,
+        args: &[Value<'r>],
+        keywords: &[(&'r str, Value<'r>)],
+        base: usize,
+    ) -> Flow<'r, Option<Value<'r>>> {
+        let Some(callee) = self.method_of(receiver, &call.text)? else {
+            return Ok(None);
+        };
+        let mut all = vec![receiver.clone()];
+        all.extend_from_slice(args);
+        let block = match &call.given {
+            Some(given) => self.given(given, call.at, base)?,
+            None => None,
+        };
+        self.run_own(callee, all, keywords, block, call.at)
+            .map(Some)
+    }
+
+    /// `a == b` by a method of `a`, if its class has one.
+    fn ask(&self, a: &Value<'r>, name: &str, b: &Value<'r>, at: Place) -> Flow<'r, Option<bool>> {
+        let Some(callee) = self.method_of(a, name)? else {
+            return Ok(None);
+        };
+        let answer = self.run_own(callee, vec![a.clone(), b.clone()], &[], None, at)?;
+        self.truthy(&answer, at).map(Some)
+    }
+
+    fn method_of(&self, value: &Value<'r>, name: &str) -> Flow<'r, Option<Callee>> {
+        let of = match value {
+            Value::Object(object) => Some(object.class),
+            Value::Node(node) => {
+                let types = &self.program.node_types;
+                types.get(node.kind() as usize).copied().flatten()
+            }
+            _ => None,
+        };
+        match of.and_then(|of| self.program.types[of].methods.get(name)) {
+            None => Ok(None),
+            Some(Ok(callee)) => Ok(Some(*callee)),
+            Some(Err(refusal)) => Err(Stop::Escape(Box::new(refusal.clone()))),
         }
     }
 
@@ -401,6 +454,10 @@ impl<'r> Run<'r, '_, '_> {
             | (Value::Nil, Class::Nil)
             | (Value::Hash(_), Class::Hash) => true,
             (Value::Node(node), Class::Node(kinds)) => kinds.contains(node.kind()),
+            (Value::Object(object), Class::Type(class)) => {
+                let types = &self.program.types;
+                types[object.class].paths.contains(&types[class].paths[0])
+            }
             _ => false,
         })
     }
@@ -411,6 +468,11 @@ impl<'r> Run<'r, '_, '_> {
             (unknown @ (Value::Opaque(_) | Value::Truth(_)), _)
             | (_, unknown @ (Value::Opaque(_) | Value::Truth(_))) => {
                 return self.escape(at, format!("comparing {}", unknown.class_name()));
+            }
+            (Value::Object(object), _) => {
+                let result = self.ask(a, "==", b, at)?;
+                let is_it = matches!(b, Value::Object(other) if Rc::ptr_eq(object, other));
+                result.unwrap_or(is_it)
             }
             (Value::Nil, Value::Nil) | (Value::Source, Value::Source) => true,
             (Value::Buffer, Value::Buffer) => true,
@@ -477,6 +539,11 @@ impl<'r> Run<'r, '_, '_> {
     /// Ruby's `eql?`, which sets use.
     pub(super) fn eql(&self, a: &Value<'r>, b: &Value<'r>, at: Place) -> Flow<'r, bool> {
         match (a, b) {
+            (Value::Object(object), _) => {
+                let result = self.ask(a, "eql?", b, at)?;
+                let is_it = matches!(b, Value::Object(other) if Rc::ptr_eq(object, other));
+                Ok(result.unwrap_or(is_it))
+            }
             (Value::Int(_), Value::Float(_)) | (Value::Float(_), Value::Int(_)) => Ok(false),
             (Value::Array(a), Value::Array(b)) => {
                 let (a, b) = (a.to_vec(), b.to_vec());

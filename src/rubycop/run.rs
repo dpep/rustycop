@@ -4,13 +4,13 @@
 //! an `Escape`, never a guess.
 
 use super::ir::{
-    AddOffense, Block, Call, Callee, Expr, Given, Item, Matcher, Method, Name, Params, Place,
-    Program, Refusal, Signature, Supply, Target, Targets,
+    AddOffense, Block, Call, Callee, Class, Expr, Given, Item, Matcher, Method, Name, Params,
+    Place, Program, Refusal, Signature, Supply, Target, Targets,
 };
 use super::nodes::has_no_loc;
 use super::settings::Settings;
 use super::state::FileState;
-use super::value::{BlockRef, Const, Dict, Fallback, List, RegexRef, Text, Value};
+use super::value::{BlockRef, Const, Dict, Fallback, List, Object, RegexRef, Text, Value};
 use crate::config::take_gave_up;
 use crate::cop::{Cx, Fixer, Offense, Severity};
 use crate::pattern::{Arg, Capture};
@@ -273,6 +273,10 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
                 self.own(*callee, args, keywords, given.as_deref(), *at, base)?
             }
             Expr::Escape(refusal) => return Err(Stop::Escape(refusal.clone())),
+            Expr::Field(of, index) => match self.eval(of, base)? {
+                Value::Object(object) => object.fields.borrow()[*index].clone(),
+                _ => unreachable!("only objects have fields"),
+            },
             _ => self.eval_rare(expr, base)?,
         })
     }
@@ -410,6 +414,22 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
                 Value::string(text)
             }
             Expr::AddOffense(offense) => self.add_offense(offense, base)?,
+            Expr::SetField(of, index, value) => {
+                let value = self.eval(value, base)?;
+                let of = self.eval(of, base)?;
+                self.set_field(&of, *index, value.clone())?;
+                value
+            }
+            Expr::New(class, args, keywords, given, at) => {
+                let args = self.eval_all(args, base)?;
+                let keywords = self.eval_keywords(keywords, base)?;
+                let block = match given.as_deref() {
+                    Some(given) => self.given(given, *at, base)?,
+                    None => None,
+                };
+                self.make(*class, args, &keywords, block, *at)?
+            }
+            Expr::Send(of, args, at) => self.send_named(of.as_deref(), args, *at, base)?,
             Expr::NoStyle => {
                 self.notes.borrow_mut().push(Note::NoStyle);
                 Value::Nil
@@ -441,6 +461,71 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
             }
             _ => unreachable!("`eval` has the rest"),
         })
+    }
+
+    fn set_field(&self, of: &Value<'r>, index: usize, value: Value<'r>) -> Flow<'r, ()> {
+        let Value::Object(object) = of else {
+            unreachable!("only objects have fields");
+        };
+        if let Value::Block(_) = value {
+            let at = Place { file: 0, line: 1 };
+            return self.escape(at, "a block in an instance variable");
+        }
+        object.fields.borrow_mut()[index] = value;
+        Ok(())
+    }
+
+    /// `Foo.new`
+    fn make(
+        &self,
+        class: usize,
+        mut args: Vec<Value<'r>>,
+        keywords: &[(&'r str, Value<'r>)],
+        given: Option<BlockRef<'r>>,
+        at: Place,
+    ) -> Flow<'r> {
+        let of = &self.program.types[class];
+        let object = Value::Object(Rc::new(Object {
+            class,
+            fields: RefCell::new(vec![Value::Nil; of.fields.len()]),
+        }));
+        match of.initializer {
+            Some(initializer) => {
+                args.insert(0, object.clone());
+                self.run_own(initializer, args, keywords, given, at)?;
+            }
+            None if args.is_empty() && keywords.is_empty() => {}
+            None => return self.escape(at, "`new` with arguments"),
+        }
+        Ok(object)
+    }
+
+    /// `public_send` of a name that isn't written there.
+    fn send_named(
+        &self,
+        of: Option<&'r Expr>,
+        args: &'r [Expr],
+        at: Place,
+        base: usize,
+    ) -> Flow<'r> {
+        let receiver = of.map(|of| self.eval(of, base)).transpose()?;
+        let mut args = self.eval_all(args, base)?;
+        let name = match args.is_empty() {
+            true => Value::Nil,
+            false => args.remove(0),
+        };
+        let (Value::Sym(name) | Value::Str(name)) = name else {
+            return self.escape(at, "`public_send` of an unusual name");
+        };
+        match (receiver, self.program.named.get(&*name)) {
+            (None, _) => match self.program.types[0].methods.get(&*name) {
+                Some(Ok(callee)) => self.run_own(*callee, args, &[], None, at),
+                Some(Err(refusal)) => Err(Stop::Escape(Box::new(refusal.clone()))),
+                None => self.escape(at, format!("`public_send(:{})`", &*name)),
+            },
+            (Some(receiver), Some(call)) => self.invoke(receiver, call, &args, &[], base),
+            _ => self.escape(at, format!("`public_send(:{})`", &*name)),
+        }
     }
 
     fn expect_node(&self, expr: &'r Expr, at: Place, base: usize) -> Flow<'r, Node<'r>> {
@@ -527,6 +612,7 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
                 return self.escape(at, "a block in an instance variable");
             }
             Target::Ivar(index) => self.state.borrow_mut().set_ivar(*index, value),
+            Target::Field(index) => self.set_field(&self.local(base), *index, value)?,
             Target::Apart(targets) => {
                 let values = self.apart(&value, at)?;
                 self.assign(targets, &values, at, base)?;
@@ -589,6 +675,20 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
                 }
                 other => self.no_method(&other, call),
             },
+            Name::Library => match &receiver {
+                Value::Class(Class::Type(class)) if &*call.text == "new" => {
+                    let block = match &call.given {
+                        Some(given) => self.given(given, call.at, base)?,
+                        None => None,
+                    };
+                    self.make(*class, args.to_vec(), keywords, block, call.at)
+                }
+                _ => match self.dispatch(&receiver, call, args, keywords, base) {
+                    Ok(Some(value)) => Ok(value),
+                    Ok(None) => self.no_method(&receiver, call),
+                    Err(stop) => Err(stop),
+                },
+            },
         };
         catch_break(result, call.given.as_ref(), base)
     }
@@ -599,6 +699,7 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
             Name::HasKind(_) => "a question about its type",
             Name::Asks(name, ..) => &**name,
             Name::Method(method) => method.name(),
+            Name::Library => &*call.text,
         };
         let of = match receiver {
             Value::Node(node) => format!("a `{}` node", node.kind().name()),
@@ -631,7 +732,12 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
     }
 
     /// A block as something to hand on. `None` for `&nil`.
-    fn given(&self, given: &'r Given, at: Place, base: usize) -> Flow<'r, Option<BlockRef<'r>>> {
+    pub(super) fn given(
+        &self,
+        given: &'r Given,
+        at: Place,
+        base: usize,
+    ) -> Flow<'r, Option<BlockRef<'r>>> {
         if let Given::Value(value) = given {
             return match self.eval(value, base)? {
                 Value::Nil => Ok(None),
@@ -742,7 +848,7 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
         catch_break(result, given, base)
     }
 
-    fn run_own(
+    pub(super) fn run_own(
         &self,
         callee: Callee,
         args: Vec<Value<'r>>,
@@ -880,6 +986,14 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
         given: Option<BlockRef<'r>>,
         at: Place,
     ) -> Flow<'r> {
+        // `def_node_matcher` has `param0 = self` for its first parameter.
+        let (me, args) = match args {
+            [me, rest @ ..] if matcher.has_self => match rest.len() > matcher.positional {
+                true => (Some(me), rest),
+                false => (Some(me), args),
+            },
+            _ => (None, args),
+        };
         let [subject, positional @ ..] = args else {
             return self.escape(at, format!("`{}` of the cop itself", matcher.name));
         };
@@ -888,7 +1002,8 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
             return self.escape(at, what);
         }
         if !matcher.search {
-            let Some(captures) = self.match_one(matcher, subject, positional, keywords, at)? else {
+            let Some(captures) = self.match_one(matcher, me, subject, positional, keywords, at)?
+            else {
                 return Ok(Value::Nil);
             };
             return match given {
@@ -911,7 +1026,8 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
         for node in root.each_node() {
             self.charge(1, at)?;
             let node = Value::Node(node);
-            let Some(mut captures) = self.match_one(matcher, &node, positional, keywords, at)?
+            let Some(mut captures) =
+                self.match_one(matcher, me, &node, positional, keywords, at)?
             else {
                 continue;
             };
@@ -939,6 +1055,7 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
     fn match_one(
         &self,
         matcher: &'r Matcher,
+        me: Option<&Value<'r>>,
         subject: &Value<'r>,
         positional: &[Value<'r>],
         keywords: &[(&'r str, Value<'r>)],
@@ -958,7 +1075,7 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
             .map(|(name, supply)| match supply {
                 Supply::Positional(index) => Ok(Some(positional[*index].clone())),
                 Supply::Constant(index) => Ok(Some(Value::of(&self.program.constants[*index]))),
-                Supply::Method(_) => Ok(None),
+                Supply::Method(_) | Supply::Own(_) => Ok(None),
                 Supply::Named(_) => match keywords.iter().find(|(known, _)| known == name) {
                     Some((_, value)) => Ok(Some(value.clone())),
                     None => self.escape(at, format!("`{}` without `{name}`", matcher.name)),
@@ -971,18 +1088,22 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
             .zip(&values)
             .map(|((_, supply), value)| -> Test<'_, 'r> {
                 match (supply, value) {
-                    (Supply::Method(callee), _) => Box::new(move |slot, args| {
-                        self.catch(
-                            || {
-                                let mut values = vec![Value::from(slot)];
-                                for arg in args {
-                                    values.push(self.value_of_arg(arg, at)?);
-                                }
-                                self.run_own(*callee, values, &[], None, at)
-                            },
-                            at,
-                        )
-                    }),
+                    (Supply::Method(callee) | Supply::Own(callee), _) => {
+                        Box::new(move |slot, args| {
+                            self.catch(
+                                || {
+                                    let me = me.filter(|_| matches!(supply, Supply::Own(_)));
+                                    let mut values: Vec<_> = me.cloned().into_iter().collect();
+                                    values.push(Value::from(slot));
+                                    for arg in args {
+                                        values.push(self.value_of_arg(arg, at)?);
+                                    }
+                                    self.run_own(*callee, values, &[], None, at)
+                                },
+                                at,
+                            )
+                        })
+                    }
                     (_, value) => {
                         let value = value.as_ref().expect("only methods have none");
                         Box::new(move |slot, _| {

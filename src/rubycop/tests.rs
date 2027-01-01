@@ -48,6 +48,7 @@ fn call(name: Name) -> Call {
     Call {
         receiver: Expr::Nil,
         name,
+        text: "".into(),
         args: Vec::new(),
         keywords: Vec::new(),
         given: None,

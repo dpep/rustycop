@@ -329,6 +329,7 @@ impl Search<'_> {
                 let all = self.kinds.iter().all(|kind| kinds.contains(*kind));
                 return (receiver == About::Subject && all).then_some(About::Unknown);
             }
+            Name::Library => return None,
             Name::Method(method) => *method,
         };
         if call.given.is_some() {

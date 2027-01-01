@@ -5,6 +5,7 @@ use super::value::Const;
 use crate::cop::Severity;
 use crate::pattern::Pattern;
 use crate::tree::Kind;
+use rustc_hash::FxHashMap;
 use std::sync::Arc;
 
 /// Something that only Ruby can do, and where the cop does it.
@@ -54,6 +55,12 @@ pub(super) struct Program {
     /// The cop's own `message` method.
     pub(super) message_method: Option<usize>,
     pub(super) message_constant: Option<usize>,
+    /// The classes that it has objects of. The first is the cop's own.
+    pub(super) types: Vec<Type>,
+    /// By the type of a node, the place of its class there.
+    pub(super) node_types: Vec<Option<usize>>,
+    /// Calls by the names that `public_send` may get.
+    pub(super) named: FxHashMap<String, Call>,
     /// What the cop may turn out to need Ruby for.
     pub(super) escapes: Vec<Refusal>,
 }
@@ -66,6 +73,19 @@ impl Program {
             what: what.into(),
         }
     }
+}
+
+/// A class whose source we have.
+#[derive(Debug, Default)]
+pub(super) struct Type {
+    /// Its own path, and those of its mixins and superclasses.
+    pub(super) paths: Vec<String>,
+    /// Those that something may call without knowing the class. They take their
+    /// object as the first argument.
+    pub(super) methods: FxHashMap<String, Result<Callee, Refusal>>,
+    /// Instance variables, for an object of ours. Those of a cop are elsewhere.
+    pub(super) fields: Vec<String>,
+    pub(super) initializer: Option<Callee>,
 }
 
 /// A `requires_gem` of a cop.
@@ -145,6 +165,8 @@ impl Targets {
 pub(super) enum Target {
     Local(usize),
     Ivar(usize),
+    /// Of the object that the method belongs to, which has the first slot.
+    Field(usize),
     Apart(Targets),
 }
 
@@ -174,6 +196,8 @@ pub(super) struct Matcher {
     /// What the pattern needs, under the name it knows it by.
     pub(super) supplies: Vec<(String, Supply)>,
     pub(super) search: bool,
+    /// Its first argument is the object that it was called on.
+    pub(super) has_self: bool,
     pub(super) at: Place,
 }
 
@@ -185,6 +209,8 @@ pub(super) enum Supply {
     Constant(usize),
     /// A method of the cop that `#name` calls.
     Method(Callee),
+    /// The same, for one that takes the object as its first argument.
+    Own(Callee),
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -225,6 +251,8 @@ pub(super) enum Given {
 pub(super) struct Call {
     pub(super) receiver: Expr,
     pub(super) name: Name,
+    /// The name as it is written.
+    pub(super) text: Box<str>,
     pub(super) args: Vec<Expr>,
     pub(super) keywords: Vec<(String, Expr)>,
     pub(super) given: Option<Given>,
@@ -241,6 +269,8 @@ pub(super) enum Name {
     /// A question that `src/pattern` knows the answer to.
     Asks(Box<str>, Box<Pattern>, Kinds),
     Method(super::methods::Method),
+    /// Of a class whose source we have.
+    Library,
 }
 
 #[derive(Debug)]
@@ -312,6 +342,19 @@ pub(super) enum Expr {
     /// `format(text, name: value)`
     Format(Box<Expr>, Vec<Expr>, Vec<(String, Expr)>, Place),
     AddOffense(Box<AddOffense>),
+    /// An instance variable of an object of ours.
+    Field(Box<Expr>, usize),
+    SetField(Box<Expr>, usize, Box<Expr>),
+    /// `Foo.new`
+    New(
+        usize,
+        Vec<Expr>,
+        Vec<(String, Expr)>,
+        Option<Box<Given>>,
+        Place,
+    ),
+    /// `public_send(name)`, on the cop itself if there is no receiver.
+    Send(Option<Box<Expr>>, Vec<Expr>, Place),
     /// `style_detected`, for an option of the cop.
     StyleDetected(Box<(Expr, Expr)>, Place),
     /// `no_acceptable_style!`
@@ -369,6 +412,8 @@ pub(super) enum Class {
     Nil,
     /// `RuboCop::AST::Node` and those derived from it.
     Node(Kinds),
+    /// One of `Program::types`.
+    Type(usize),
 }
 
 impl Class {

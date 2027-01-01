@@ -34,11 +34,12 @@ use crate::config::ConfigError;
 use crate::cop::{Cop, CopDef, CopMeta, Cx, Interests};
 use crate::tree::{Kind, Node, NodeId};
 use ir::{Callee, Program};
-use read::Library;
+use read::{Library, NodeClasses};
 use run::Run;
 use settings::Settings;
 use std::cell::Cell;
 use std::panic::{AssertUnwindSafe, catch_unwind};
+use std::rc::Rc;
 use std::sync::Arc;
 use value::{Const, Value};
 
@@ -83,11 +84,12 @@ fn found(library: &Library) -> Vec<Found> {
     let mut everywhere = library.broken.clone();
     everywhere.extend(read::changes_rubocop(library, &modules));
     everywhere.extend(read::unnamed_cops(library));
+    let nodes = NodeClasses::read(library, &modules);
     let cops = read::cops(library, &modules).into_iter();
     cops.map(|cop| Found {
         name: read::cop_name(&modules[cop].path),
         cop: match everywhere.is_empty() {
-            true => compile(library, &modules, cop),
+            true => compile(library, &modules, &nodes, cop),
             false => Err(everywhere.clone()),
         },
     })
@@ -148,9 +150,10 @@ struct Compiled {
     restrict: Option<Vec<String>>,
 }
 
-fn compile(
-    library: &Library,
-    modules: &[read::Module<'_>],
+fn compile<'l>(
+    library: &'l Library,
+    modules: &[read::Module<'l>],
+    nodes: &NodeClasses<'l>,
     cop: usize,
 ) -> Result<RubyCop, Vec<Refusal>> {
     let mut refusals = Vec::new();
@@ -158,7 +161,8 @@ fn compile(
     if !refusals.is_empty() {
         return Err(refusals);
     }
-    let mut lowerer = lower::Lowerer::new(library, modules, &parts);
+    let parts = Rc::new(parts);
+    let mut lowerer = lower::Lowerer::new(library, modules, nodes, parts.clone());
     let mut method = |name: &str| match lowerer.callee(name) {
         Some(Ok(Callee::Method(index))) => Ok(Some(index)),
         Some(Ok(Callee::Matcher(_))) | None => Ok(None),
