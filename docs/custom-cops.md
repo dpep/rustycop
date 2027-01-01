@@ -148,6 +148,8 @@ Positions are bytes. `cx.column` counts characters, as RuboCop does.
 - Two fixes of one offense that undo each other panic. A panic loses the offense, and is reported with the line of the cop.
 - RuboCop doesn't have the cop, so its offenses count also for files that RuboCop inspects alone. Where only RuboCop can
   read a file, or the cop calls `cx.hand_over`, the run fails and names the cop. That call is for cops that RuboCop has too.
+- `-a`, and whatever else runs RuboCop for the whole command, fails and names the cop if it is on for one of the files.
+  `--only` without it, or RuboCop itself, runs the rest.
 - `plugin::support` has the helpers of the built-in cops. They may change in any release, and the rest of `plugin` only
   with the version number.
 - [Porting a cop](porting-cops.md) has the traps, and what RuboCop's methods are called here.

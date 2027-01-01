@@ -141,7 +141,8 @@ which loses the offense, as it does in RuboCop.
 it: 13 of 351 cops that fired on our corpora give mixed answers. RuboCop's JSON prints the edits, and some fixes change
 what the cop reports next. So **a cop is ported together with its fix**. What comes later is *applying* fixes.
 
-Until then, `-a` and `-A` hand the whole command to RuboCop and say so.
+Until then, `-a` and `-A` hand the whole command to RuboCop and say so. If a cop is on that exists only in Rust, a
+command that would be handed over ends with exit code 2 instead, and names it.
 
 ### D4. Custom cops: Ruby as they are, or Rust
 

@@ -1,8 +1,13 @@
 //! Handing a whole command to RuboCop.
 
-use super::{ERROR, Stop, first_line_then};
-use crate::config::{Env, POINTER, wrong_ruby_for_rubocop};
-use crate::fallback::{Command, how_to_install};
+use super::{ERROR, Files, Run, Stop, first_line_then};
+use crate::config::{
+    ConfigStore, Env, Gems, LoadError, LoadOptions, POINTER, Registry, find_ruby_cop,
+    wrong_ruby_for_rubocop,
+};
+use crate::fallback::{Command, Project, how_to_install};
+use std::cell::Cell;
+use std::collections::{BTreeSet, HashMap};
 use std::io::Write;
 use std::process::Stdio;
 
@@ -19,6 +24,108 @@ fn in_rubocops_words(arg: &str) -> String {
         "--do" | "--doc" | "--docs" => format!("--show-docs-url{value}"),
         _ => arg.into(),
     }
+}
+
+/// Fails if the command inspects files with cops that exist only in Rust, which
+/// RuboCop would leave out without a word.
+pub(super) fn refuse_to_lose_cops(reason: &str, run: &Run<'_>) -> Result<(), Stop> {
+    let options = &run.options;
+    let is_question = options.list_target_files
+        || options.docs.is_some()
+        || options.show_docs_url.is_some()
+        || options.explain.is_some();
+    let core = Registry::core();
+    let plugins = run.linter.plugins();
+    let cops = plugins.iter().flat_map(|plugin| &plugin.cops);
+    let mut cops = cops.filter(|(cop, _)| core.index(cop).is_none());
+    if is_question || cops.next().is_none() {
+        return Ok(());
+    }
+    let (cops, known) = match lost_cops(run) {
+        Ok(cops) => (cops, "are on here"),
+        Err(_) => (without_gem(run), "may be on here, by config it has to read"),
+    };
+    if cops.is_empty() {
+        return Ok(());
+    }
+    let cops: Vec<String> = cops.into_iter().collect();
+    Err(Stop::Message(format!(
+        "{}RuboCop lacks cops that {known}: {}.\nTo go without them, run `{}` itself.",
+        first_line_then(&format!("Error: {reason}"), ".", "\n"),
+        cops.join(", "),
+        Command::find(run.env).shown(),
+    )))
+}
+
+/// Cops that are on for some file, and that no Ruby code in the config defines.
+fn lost_cops(run: &Run<'_>) -> Result<BTreeSet<String>, LoadError> {
+    let (env, options) = (run.env, &run.options);
+    let rubocop = Command::find(env).other_version().is_some();
+    let rubocop = rubocop.then(|| Gems::new(env).locked_release("rubocop", env));
+    let load = LoadOptions {
+        // RuboCop has the last word on those.
+        ignore_unrecognized_cops: true,
+        rubocop: rubocop.flatten(),
+        ..options.load.clone()
+    };
+    let open = |load| {
+        let config = options.config.as_deref();
+        ConfigStore::new(env.clone(), load, config, options.force_default_config)
+    };
+    let mut theirs = open(load.clone())?;
+    let mut ours = open(LoadOptions {
+        plugins: run.linter.plugins(),
+        ..load
+    })?;
+    let mut run = Run {
+        options: options.clone(),
+        style: run.style,
+        stdin: None,
+        env,
+        linter: run.linter,
+        version: None,
+        has_started: Cell::new(false),
+    };
+    // RuboCop complains of a name that is wrong.
+    let _ = run.qualify_cops(&*ours.for_cwd()?, &mut Vec::new());
+    let mut selection = run.options.selection.clone();
+    if let Some("-x" | "--fix-layout") = run.options.needs_rubocop.as_deref() {
+        selection.only = Some(vec!["Layout".into()]);
+    }
+    let files = run.find_files(&mut ours)?;
+    let mut project = Files {
+        store: &mut ours,
+        selection,
+        paths: run.paths(),
+        by_config: HashMap::new(),
+    };
+    let mut lost = BTreeSet::new();
+    for file in files {
+        let set = project.cops_for(&file)?;
+        let config = theirs.for_file(&file)?;
+        let cops = set.for_file(&file, &[]);
+        let cops = set.names(&cops);
+        let cops = cops.filter(|cop| config.registry().index(cop).is_none());
+        lost.extend(cops.map(str::to_string));
+    }
+    Ok(lost)
+}
+
+/// Cops that the gem named as their plugin doesn't define, if there is one.
+fn without_gem(run: &Run<'_>) -> BTreeSet<String> {
+    let core = Registry::core();
+    let mut gems = Gems::new(run.env);
+    let mut lost = BTreeSet::new();
+    for plugin in &*run.linter.plugins() {
+        let gem = gems.find(&plugin.name, run.env).ok().flatten();
+        let is_lost = |cop: &&String| {
+            let in_gem = gem.as_ref().and_then(|gem| find_ruby_cop(&gem.dir, cop));
+            core.index(cop).is_none() && in_gem.is_none()
+        };
+        let cops = plugin.cops.iter().map(|(cop, _)| cop);
+        lost.extend(cops.filter(is_lost).cloned());
+    }
+    lost
 }
 
 /// Runs RuboCop with the same arguments, and says why. It reads `.rubocop` and

@@ -172,6 +172,7 @@ fn run(args: &[String], env: Env, io: &mut Io<'_>, linter: &dyn Linter) -> u8 {
             ))),
             Err(Stop::HandOver(reason)) => {
                 io.out.flush()?;
+                rubocop::refuse_to_lose_cops(&reason, &run)?;
                 let env = match run.options.auto_gen_config {
                     true => &todo::with_fresh_cache(&env),
                     false => &env,

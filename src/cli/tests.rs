@@ -873,3 +873,56 @@ fn a_cop_that_rubocop_lacks_is_heard_on_files_that_are_rubocops_alone() {
         assert_eq!(status, u8::from(name != "disabled"), "{name}: {said}");
     }
 }
+
+#[test]
+fn a_command_that_rubocop_would_run_without_cops_of_ours_is_refused() {
+    let defaults = "Acme/NoBad: {Enabled: true}\nAcme/Off: {Enabled: false}\n";
+    let plugin = Plugin::new("rubocop-acme", "1.0", defaults)
+        .cop(no_bad("Acme/NoBad"))
+        .cop(no_bad("Acme/Off"))
+        .cop(no_bad("Style/Send"));
+    let linter = Native::with_plugins(vec![plugin]);
+    let ruby = "module RuboCop\n  module Cop\n    module Acme\n      class NoBad < Base\n      \
+                end\n    end\n  end\nend\n";
+    let (on, off) = ("Acme/NoBad", "Acme/NoBad: {Enabled: false}");
+    for (name, config, args, lost) in [
+        ("on", "", "-a", on),
+        ("diff", "", "--diff", on),
+        ("unread", "<%= 1 %>", "", "Acme/NoBad, Acme/Off"),
+        ("nested", off, "-a", on),
+        ("off", off, "-a a.rb", ""),
+        ("excluded", "Acme/NoBad: {Exclude: [a.rb]}", "-a a.rb", ""),
+        ("other", "", "-a --only Style/Send", ""),
+        ("layout", "", "-x", ""),
+        ("in-ruby", "require: ./no_bad.rb", "-a", ""),
+        ("listing", "require: ./other.rb", "-L", ""),
+    ] {
+        let files = [
+            (".rubocop.yml", config),
+            ("a.rb", "bad\n"),
+            ("sub/.rubocop.yml", "Acme/NoBad: {Enabled: true}\n"),
+            ("sub/b.rb", "bad\n"),
+            ("no_bad.rb", ruby),
+            ("other.rb", ""),
+            (
+                "bin/rubocop",
+                include_str!("../../tests/fallback/rubocop.sh"),
+            ),
+        ];
+        let project = Project::new(
+            &format!("lost-{name}"),
+            files.map(|(path, text)| (path, text.into())),
+        );
+        let rubocop = format!("sh {}/bin/rubocop", project.root);
+        let vars = || [("RUSTYCOP_RUBOCOP".into(), rubocop.clone())];
+        let (status, _, err) = project.run_with(vars(), args, "", &linter);
+        let has_run = std::path::Path::new(&format!("{}/bin/log", project.root)).exists();
+        let is_refused = !lost.is_empty();
+        assert_eq!(has_run, !is_refused, "{name}: {err}");
+        assert_eq!(status, if is_refused { 2 } else { 7 }, "{name}: {err}");
+        assert!(
+            !is_refused || err.contains(&format!(": {lost}.\n")),
+            "{name}: {err}"
+        );
+    }
+}
