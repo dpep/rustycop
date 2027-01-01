@@ -455,6 +455,14 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
                 self.state.borrow_mut().ignore(node);
                 Value::Opaque("the ignored nodes")
             }
+            Expr::IsIgnored(node, at) => {
+                let node = self.expect_node(node, *at, base)?;
+                Value::Bool(self.state.borrow().is_ignored(node))
+            }
+            Expr::Lambda(given) => {
+                let frame = self.frames.borrow().last().map_or(0, |frame| frame.serial);
+                Value::Block(BlockRef { given, base, frame })
+            }
             Expr::PartOfIgnored(node, at) => {
                 let node = self.expect_node(node, *at, base)?;
                 Value::Bool(self.state.borrow().is_part_of_ignored(node))
@@ -791,7 +799,8 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
             let given = frame.given;
             given.is_some_and(|given| jump(given.given, given.base) == wanted)
         };
-        if !self.frames.borrow().iter().any(is_it) {
+        let is_lambda = matches!(block.given, Given::Block(block) if block.is_lambda);
+        if !is_lambda && !self.frames.borrow().iter().any(is_it) {
             return self.escape(at, "a block that outlives its call");
         }
         self.run_ref(block, args, at)

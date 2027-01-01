@@ -65,6 +65,35 @@ impl<'r> Run<'r, '_, '_> {
             }
             (Method::Keys, []) => Value::array(keys()),
             (Method::Values, []) => Value::array(values()),
+            (Method::ValuesAt, wanted) => {
+                let found = wanted.iter().map(|key| self.at_key(dict, key, at));
+                Value::list(found.collect::<Flow<'r, _>>()?)
+            }
+            (Method::FetchValues, wanted) => {
+                let mut found = Vec::new();
+                for key in wanted {
+                    let Some((_, value)) = self.find_key(dict, key, at)? else {
+                        return self.escape(at, "`fetch_values` of a key that isn't there");
+                    };
+                    found.push(value);
+                }
+                Value::list(found)
+            }
+            (Method::HasValue, [wanted]) => {
+                for value in values() {
+                    if self.eq(&value, wanted, at)? {
+                        return Ok(Some(Value::Bool(true)));
+                    }
+                }
+                Value::Bool(false)
+            }
+            (Method::Invert, []) => {
+                let inverted = Dict::new(Vec::new());
+                for (key, value) in dict.to_vec() {
+                    self.store(&inverted, value, key, at)?;
+                }
+                Value::Hash(inverted)
+            }
             (Method::EachKey, []) => Value::Each(keys().collect()),
             (Method::EachValue, []) => Value::Each(values().collect()),
             (Method::Length | Method::Size | Method::Count, []) => Value::Int(dict.len() as i64),
@@ -116,6 +145,13 @@ impl<'r> Run<'r, '_, '_> {
                     pairs.push((key, run(&[value])?));
                 }
                 Value::Hash(Dict::new(pairs))
+            }
+            (Method::TransformKeys, []) => {
+                let hash = Dict::new(Vec::new());
+                for (key, value) in all {
+                    self.store(&hash, run(&[key])?, value, at)?;
+                }
+                Value::Hash(hash)
             }
             (Method::ToH, []) => {
                 let hash = Dict::new(Vec::new());

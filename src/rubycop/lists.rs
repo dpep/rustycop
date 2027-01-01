@@ -14,6 +14,15 @@ impl<'r> Run<'r, '_, '_> {
         let at = x.call.at;
         if x.call.given.is_some() || !x.keywords.is_empty() {
             let whole = Value::Array(list.clone());
+            if method == Method::MapInPlace {
+                let Some(Value::Array(mapped)) =
+                    self.enumerable(Method::Map, &|n| list.get(n), x, whole.clone())?
+                else {
+                    return Ok(None);
+                };
+                *self.change(list, x)? = mapped.to_vec();
+                return Ok(Some(whole));
+            }
             if method == Method::ReverseEach {
                 let values = list.to_vec();
                 let back = |n| values.len().checked_sub(n + 1).and_then(|n| values.get(n));
@@ -395,10 +404,10 @@ impl<'r> Run<'r, '_, '_> {
                 };
                 Value::Each(groups.into())
             }
-            (Method::Grep, [wanted]) => {
+            (Method::Grep | Method::GrepV, [wanted]) => {
                 let mut found = Vec::new();
                 for value in all() {
-                    if self.case_eq(wanted, &value, at)? {
+                    if self.case_eq(wanted, &value, at)? == (method == Method::Grep) {
                         found.push(value);
                     }
                 }

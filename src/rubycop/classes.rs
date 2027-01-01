@@ -1,8 +1,10 @@
 //! Methods of `File` and other classes that a cop calls by name.
 
 use super::ir::{Place, Static};
+use super::regex::Regex;
 use super::run::{Flow, Run, in_order};
-use super::value::Value;
+use super::value::{RegexRef, Value};
+use std::rc::Rc;
 
 impl<'r> Run<'r, '_, '_> {
     pub(super) fn on_class(&self, what: Static, args: &[Value<'r>], at: Place) -> Flow<'r> {
@@ -102,6 +104,23 @@ impl<'r> Run<'r, '_, '_> {
                     out.extend(['\\', letter]);
                 }
                 Value::string(out)
+            }
+            (Static::NewRegexp, [regex @ Value::Regex(_)]) => regex.clone(),
+            (Static::NewRegexp, [Value::Str(source)]) => {
+                self.charge(source.len() * 16, at)?;
+                match Regex::new(source, "") {
+                    Ok(regex) => Value::Regex(RegexRef::Own(Rc::new(regex))),
+                    Err(what) => return self.escape(at, what),
+                }
+            }
+            (Static::FullPath, [Value::Str(path)])
+                if path.starts_with('/')
+                    && !path
+                        .split('/')
+                        .skip(1)
+                        .any(|name| matches!(name, "" | "." | "..")) =>
+            {
+                Value::Str(path.clone())
             }
             (Static::ExcludesFile, [Value::Str(path)]) if path.starts_with('/') => {
                 Value::Bool(self.settings.excludes(path))

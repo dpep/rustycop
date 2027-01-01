@@ -30,6 +30,10 @@ impl<'r> FileState<'r> {
         self.ignored.push(node);
     }
 
+    pub(super) fn is_ignored(&self, node: Node<'r>) -> bool {
+        self.ignored.iter().any(|ignored| ignored.is(node))
+    }
+
     /// RuboCop's `part_of_ignored_node?`.
     pub(super) fn is_part_of_ignored(&self, node: Node<'r>) -> bool {
         let span = node.span();

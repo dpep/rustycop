@@ -225,6 +225,8 @@ pub(super) struct Block {
     /// The variables that are new in each run of it.
     pub(super) locals: Vec<usize>,
     pub(super) body: Expr,
+    /// It has no `return` or `break`, so it may run after its method has passed it on.
+    pub(super) is_lambda: bool,
 }
 
 #[derive(Debug)]
@@ -284,6 +286,10 @@ pub(super) struct AddOffense {
 
 #[derive(Debug)]
 pub(super) enum Expr {
+    /// `lambda { }`
+    Lambda(Box<Given>),
+    /// `ignored_node?`
+    IsIgnored(Box<Expr>, Place),
     Nil,
     True,
     False,
@@ -392,6 +398,10 @@ pub(super) enum Static {
     JoinPath,
     /// `Regexp.escape`
     EscapeRegexp,
+    /// `Regexp.new`
+    NewRegexp,
+    /// `File.expand_path`
+    FullPath,
     /// `config.file_to_exclude?`
     ExcludesFile,
     /// `begins_its_line?`
@@ -414,6 +424,10 @@ pub(super) enum Class {
     Node(Kinds),
     /// One of `Program::types`.
     Type(usize),
+    /// `Encoding::UTF_8`
+    Utf8,
+    /// `Module.new`, by where that is.
+    Made(Place),
 }
 
 impl Class {
@@ -428,6 +442,7 @@ impl Class {
             "Regexp" => Class::Regexp,
             "Range" => Class::Range,
             "NilClass" => Class::Nil,
+            "Encoding::UTF_8" => Class::Utf8,
             "RuboCop::AST::Node" | "AST::Node" | "Parser::AST::Node" => {
                 Class::Node(Kinds::of(Kind::ALL))
             }

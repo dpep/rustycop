@@ -40,7 +40,7 @@ methods! {
     // Any object.
     IsNil "nil?" Eq "==" Ne "!=" Not "!" CaseEq "===" Equal "equal?" Eql "eql?" IsA "is_a?"
     KindOf "kind_of?" RespondsTo "respond_to?" Freeze "freeze" Itself "itself" ToS "to_s" ToSym "to_sym" ToA "to_a" Inspect "inspect"
-    IsBlank "blank?" IsPresent "present?" Presence "presence" Excludes "exclude?" Then "then"
+    IsBlank "blank?" IsPresent "present?" Presence "presence" Excludes "exclude?" Then "then" Tap "tap"
     // Strings, symbols and numbers.
     Plus "+" Minus "-" Negative "-@" Times "*" Percent "%" Lt "<" Le "<=" Gt ">" Ge ">=" At "[]"
     Length "length" Size "size" IsEmpty "empty?" Zero "zero?" Positive "positive?"
@@ -49,7 +49,7 @@ methods! {
     Chomp "chomp" Downcase "downcase" Upcase "upcase" Capitalize "capitalize"
     DeletePrefix "delete_prefix" DeleteSuffix "delete_suffix" ToI "to_i" Succ "succ" Abs "abs" Captures "captures"
     Bytesize "bytesize" IsValidEncoding "valid_encoding?" Chars "chars" Scan "scan" Tr "tr"
-    EachLine "each_line" IsSameLetters "casecmp?"
+    EachLine "each_line" Squeeze "squeeze" Compare "casecmp" Encode "encode" IsNegative "negative?" IsSameLetters "casecmp?"
     // Arrays, sets and enumerators.
     Each "each" EachWithIndex "each_with_index" EachWithObject "each_with_object" Map "map"
     MapWithIndex "map.with_index" FlatMap "flat_map" FilterMap "filter_map" Select "select" Filter "filter" Reject "reject"
@@ -57,6 +57,7 @@ methods! {
     First "first" Last "last" ToSet "to_set" Add "add" AddNew "add?" Uniq "uniq" Compact "compact"
     Flatten "flatten" Reverse "reverse" Push "<<" Take "take" Drop "drop" Index "index"
     Intersects "intersect?" Sum "sum" TakeWhile "take_while" Union "|" Intersection "&"
+    MapInPlace "map!" GrepV "grep_v" ValuesAt "values_at"
     Pop "pop" Shift "shift" PushAll "push" Unshift "unshift" Concat "concat" Dup "dup"
     ReverseEach "reverse_each" Grep "grep" EachSlice "each_slice" EachCons "each_cons" Zip "zip"
     DropWhile "drop_while" MinBy "min_by" MaxBy "max_by" GroupBy "group_by" Tally "tally"
@@ -64,7 +65,8 @@ methods! {
     // Hashes.
     Fetch "fetch" Dig "dig" HasKey "key?" SetAt "[]=" Delete "delete" Merge "merge" ToH "to_h"
     EachKey "each_key" EachValue "each_value" EachPair "each_pair"
-    TransformValues "transform_values"
+    TransformValues "transform_values" TransformKeys "transform_keys" Invert "invert"
+    HasValue "value?" FetchValues "fetch_values"
     // Nodes.
     Parent "parent" Receiver "receiver" CalledName "method_name" Arguments "arguments"
     FirstArgument "first_argument" LastArgument "last_argument" Children "children"
@@ -326,7 +328,15 @@ impl<'r> Run<'r, '_, '_> {
             (Method::Ne, [other]) => Value::Bool(!self.eq(value, other, at)?),
             (Method::Equal, [other]) => match (value, other) {
                 (Value::Node(a), Value::Node(b)) => Value::Bool(a.is(*b)),
-                (Value::Node(_), Value::Nil) | (Value::Nil, Value::Node(_)) => Value::Bool(false),
+                (Value::Opaque(_) | Value::Truth(_), _)
+                | (_, Value::Opaque(_) | Value::Truth(_)) => {
+                    return Ok(None);
+                }
+                // These are the same object whenever they are equal.
+                (Value::Nil | Value::Bool(_) | Value::Sym(_) | Value::Int(_), _)
+                | (_, Value::Nil | Value::Bool(_) | Value::Sym(_) | Value::Int(_)) => {
+                    Value::Bool(self.eq(value, other, at)?)
+                }
                 _ => return Ok(None),
             },
             (Method::Eql, [other]) => Value::Bool(self.eql(value, other, at)?),
@@ -340,6 +350,30 @@ impl<'r> Run<'r, '_, '_> {
                 if matches!(value, Value::Nil) && nodes_with(name) != Kinds::default() =>
             {
                 Value::Bool(matches!(&**name, "to_a" | "to_h"))
+            }
+            (Method::RespondsTo, [Value::Sym(name)]) => match value {
+                Value::Node(node) => Value::Bool(nodes_with(name).contains(node.kind())),
+                Value::Range(_) if name.starts_with("loc") => Value::Bool(false),
+                Value::Range(_) if matches!(&**name, "line" | "column" | "source") => {
+                    Value::Bool(true)
+                }
+                Value::Str(_) | Value::Sym(_) | Value::Int(_) | Value::Float(_)
+                    if name.ends_with("_type?")
+                        || matches!(
+                            &**name,
+                            "type" | "loc" | "line" | "method_name" | "children"
+                        ) =>
+                {
+                    Value::Bool(false)
+                }
+                _ => return Ok(None),
+            },
+            (Method::Tap, []) => {
+                let Some(given) = &x.call.given else {
+                    return Ok(None);
+                };
+                self.run_given(given, std::slice::from_ref(value), at, x.base)?;
+                value.clone()
             }
             (Method::Then, []) => {
                 let Some(given) = &x.call.given else {
@@ -569,6 +603,10 @@ impl<'r> Run<'r, '_, '_> {
                 self.escape(at, format!("comparing {}", b.class_name()))
             }
             (Value::Regex(_), _) => Ok(false),
+            (Value::Block(block), value) => {
+                let answer = self.call_block(*block, std::slice::from_ref(value), at)?;
+                self.truthy(&answer, at)
+            }
             (Value::Class(class), value) => self.is_a(value, *class, at),
             (Value::Set(list), value) => {
                 for item in list.to_vec() {
@@ -723,6 +761,7 @@ impl<'r> Run<'r, '_, '_> {
             (Method::Negative, []) => value.checked_neg().map(Value::Int),
             (Method::Zero, []) => Some(Value::Bool(value == 0)),
             (Method::Positive, []) => Some(Value::Bool(value > 0)),
+            (Method::IsNegative, []) => Some(Value::Bool(value < 0)),
             (Method::ToI, []) => Some(Value::Int(value)),
             (Method::Abs, []) => value.checked_abs().map(Value::Int),
             (Method::Succ, []) => value.checked_add(1).map(Value::Int),
@@ -811,6 +850,44 @@ impl<'r> Run<'r, '_, '_> {
             (Method::IsValidEncoding, []) => Value::Bool(true),
             (Method::IsSameLetters, [Value::Str(other)]) if ascii && other.is_ascii() => {
                 Value::Bool(text.eq_ignore_ascii_case(other))
+            }
+            (Method::Compare, [Value::Str(other)]) if ascii && other.is_ascii() => {
+                let order = text.to_ascii_lowercase().cmp(&other.to_ascii_lowercase());
+                Value::Int(order as i64)
+            }
+            (Method::Encode, [Value::Class(Class::Utf8)]) => Value::Str(text.clone()),
+            (Method::Squeeze, [Value::Str(only)]) if only.chars().count() == 1 => {
+                let mut last = None;
+                let kept = text.chars().filter(|&c| {
+                    let is_again = last.replace(c) == Some(c) && only.starts_with(c);
+                    !is_again
+                });
+                Value::string(kept.collect::<String>())
+            }
+            (Method::Delete, [Value::Str(these)])
+                if !these.is_empty() && !these.contains(['-', '^', '\\']) =>
+            {
+                Value::string(text.replace(|c| these.contains(c), ""))
+            }
+            (Method::At, [Value::Int(from), Value::Int(count)]) if *count >= 0 => {
+                let size = text.chars().count();
+                match bounds(Some(*from), None, false, size) {
+                    Some((from, _)) => {
+                        let part: String = text.chars().skip(from).take(*count as usize).collect();
+                        Value::string(part)
+                    }
+                    None => Value::Nil,
+                }
+            }
+            (Method::Split, [] | [Value::Str(_)])
+                if !has_zero()
+                    && x.args
+                        .first()
+                        .is_none_or(|by| matches!(by, Value::Str(by) if **by == *" ")) =>
+            {
+                self.allow_size(text.len() * 32, at)?;
+                let parts = text.split(space).filter(|part| !part.is_empty());
+                Value::array(parts.map(Value::string))
             }
             (Method::Chars, []) => {
                 self.allow_size(text.len() * 32, at)?;

@@ -1113,10 +1113,21 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             }
             Kind::Send | Kind::Csend => self.call(node, None, locals),
             Kind::Block | Kind::Numblock | Kind::Itblock => match node.send_node() {
+                Some(send) if send.is_command("lambda") => self.lambda(node, locals),
                 Some(send) if send.kind().is_call() => self.call(send, Some(node), locals),
                 _ => self.escape(node, "a block of `super`"),
             },
             Kind::Zsuper | Kind::Super if locals.in_method => self.call_super(node, locals),
+            // What raises in Ruby is an escape here, so the body either does all of
+            // it or the file is handed over.
+            Kind::Rescue
+                if node
+                    .slots()
+                    .last()
+                    .is_none_or(|slot| matches!(slot, crate::tree::Slot::Nil)) =>
+            {
+                self.optional(node.place(0), locals)
+            }
             Kind::Yield if locals.in_method => match self.arguments(node, locals) {
                 Ok(args) if args.keywords.is_empty() && args.passed.is_none() => {
                     Expr::Yield(args.args, at)
@@ -1497,7 +1508,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             if let Some(class) = constant_name(receiver)
                 && self.constant(&class).is_err()
             {
-                return self.on_class(node, &class, args, keywords, given);
+                return self.on_class(node, &class, args, keywords, given, locals);
             }
         }
         // `map.with_index { ... }` maps, and an enumerator here doesn't know.
@@ -1613,6 +1624,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         mut args: Vec<Expr>,
         keywords: Vec<(String, Expr)>,
         given: Option<Given>,
+        locals: &Locals<'l>,
     ) -> Expr {
         let at = self.place(node);
         let name = node.method_name().unwrap_or_default();
@@ -1676,9 +1688,21 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             ("File", "dirname", 1) => Expr::Static(Static::Dirname, args, at),
             ("File", "extname", 1) => Expr::Static(Static::Extname, args, at),
             ("File", "join", _) => Expr::Static(Static::JoinPath, args, at),
+            ("Module" | "Object", "new", 0) if !locals.in_method => Expr::Class(Class::Made(at)),
+            ("Regexp", "new", 1) => Expr::Static(Static::NewRegexp, args, at),
+            ("File", "expand_path", 1) => Expr::Static(Static::FullPath, args, at),
             ("Regexp", "escape", 1) => Expr::Static(Static::EscapeRegexp, args, at),
             _ => self.escape(node, format!("`{class}.{name}`")),
         }
+    }
+
+    /// Whether this calls RuboCop's own method, which every version has had.
+    fn is_utils(&self, name: &str) -> bool {
+        let parts = self.parts();
+        self.member(name).is_some_and(|index| {
+            let home = parts.members[index].home;
+            self.modules[home].path == "RuboCop::Cop::Util"
+        })
     }
 
     /// A call without a receiver.
@@ -1694,6 +1718,9 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         let at = self.place(node);
         if !locals.in_method {
             return self.escape(node, format!("`{name}`"));
+        }
+        if name == "begins_its_line?" && args.len() == 1 && self.is_utils(name) {
+            return Expr::Static(Static::BeginsLine, args, at);
         }
         let callee = match self.me {
             Me::Own(_) => self.callee(name),
@@ -1759,6 +1786,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             ("Integer", 1) => Expr::Static(Static::ToInteger, args, at),
             ("begins_its_line?", 1) => Expr::Static(Static::BeginsLine, args, at),
             ("ignore_node", 1) => Expr::IgnoreNode(Box::new(args.remove(0)), at),
+            ("ignored_node?", 1) => Expr::IsIgnored(Box::new(args.remove(0)), at),
             ("part_of_ignored_node?", 1) => Expr::PartOfIgnored(Box::new(args.remove(0)), at),
             _ => self.escape(node, format!("`{name}`")),
         }
@@ -1791,6 +1819,32 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         Err(self.escape(node, format!("`{}`", node.source())))
     }
 
+    /// One with at most one parameter, as more of them take an array apart in a
+    /// block and not in a lambda.
+    fn lambda(&mut self, node: Node<'l>, locals: &mut Locals<'l>) -> Expr {
+        let jumps = |node: Node<'_>| matches!(node.kind(), Kind::Return | Kind::Break);
+        let body = node.body();
+        if !locals.in_method || body.is_some_and(|body| body.each_node().any(jumps)) {
+            return self.escape(node, "`lambda`");
+        }
+        match self.block(node, locals) {
+            Ok(mut block) => {
+                let is_plain = match &block.params {
+                    Params::Whole(_) => true,
+                    Params::Each(targets) => {
+                        targets.rest.is_none() && targets.before.len() + targets.after.len() <= 1
+                    }
+                };
+                if !is_plain {
+                    return self.escape(node, "`lambda` with several parameters");
+                }
+                block.is_lambda = true;
+                Expr::Lambda(Box::new(Given::Block(block)))
+            }
+            Err(escape) => escape,
+        }
+    }
+
     fn block(&mut self, node: Node<'l>, locals: &mut Locals<'l>) -> Result<Block, Expr> {
         locals.scopes.push(Vec::new());
         let was_in_block = std::mem::replace(&mut locals.in_block, true);
@@ -1807,6 +1861,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
                 params,
                 locals: (after..locals.slots).collect(),
                 body,
+                is_lambda: false,
             }
         });
         locals.in_block = was_in_block;
