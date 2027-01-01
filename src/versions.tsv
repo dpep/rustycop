@@ -563,7 +563,7 @@ examples	Layout/ClosingParenthesisIndentation bd409e81458a927b	1.92.3 1.92.2 1.9
 examples	Layout/CommentIndentation a9c6b86e7a16c063	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/DefEndAlignment 8afbf08e01e89d24	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/DotPosition 75758a7d51cf7535	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-examples	Layout/ElseAlignment 0f2cce7aed8f787b	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+examples	Layout/ElseAlignment 26aac495baf1a68b	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/EmptyComment 7182e8774b7fb662	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/EmptyLineAfterMagicComment c062da3dd19d7d50	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/EmptyLineBetweenDefs 8fe52c09e66e9d18	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
@@ -583,7 +583,7 @@ examples	Layout/FirstArrayElementIndentation 12ad23de22140663	1.92.3 1.92.2 1.92
 examples	Layout/FirstHashElementIndentation c3d388df387e93f1	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/HashAlignment 9c7399e3f0318900	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/IndentationStyle be74e662770d10d6	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-examples	Layout/IndentationWidth 59b43c5266641674	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+examples	Layout/IndentationWidth 59746ca63a681973	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/InitialIndentation 70a4de3ade6e8263	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/LineContinuationSpacing ae034b04337da812	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/LineLength a8c56c2cdecb0b40	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
