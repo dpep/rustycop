@@ -22,6 +22,9 @@ impl Cop for Semicolon {
     }
 
     fn on_start<'a>(&self, cx: &mut Cx<'a>) {
+        if cx.root().is_none() {
+            return;
+        }
         let mut lines: Vec<u32> = semicolons(cx).map(|at| cx.line(at.start)).collect();
         lines.dedup();
         for line in lines {
