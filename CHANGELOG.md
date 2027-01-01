@@ -5,6 +5,10 @@
 - Cops that rustycop lacks, including your own and those from gems, run in your project's RuboCop 1.93.0 and appear in
   the same report. Results are cached; an unchanged run doesn't start Ruby. Without RuboCop the run exits 2;
   `--no-fallback` skips those cops and lists them. Set `RUSTYCOP_RUBOCOP` to choose the command.
+- Custom cops and plugin cops written in Ruby run without Ruby, unchanged, once they have agreed with RuboCop on the
+  whole project. RuboCop confirms what they find. `--explain` says who runs a cop and why, and `--profile` lists the
+  cops that still needed RuboCop.
+- Files that a cop or the parser here can't judge go to RuboCop. `--no-fallback` lists them instead.
 - `--explain COP` says what a cop does, without Ruby, and then why it is on or off in this project: the file and line
   that decide, its settings, who runs it, and what to type next. Short names such as `GuardClause` work, and so does a
   broken config. `--explain COP FILE` says whether the cop applies to that file, and what keeps it off.
