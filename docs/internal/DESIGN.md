@@ -201,7 +201,9 @@ Interests come from running each hook on a call whose name is none that it compa
 without having done anything, the cop sees only the names it compares with. When in doubt it sees every call.
 
 What the interpreter knows of RuboCop is recorded from RuboCop: which nodes have which methods (`facts.txt`), what these
-answer (`probe.txt`), and what Ruby makes of plain expressions and methods (`expressions.txt`, `methods.txt`).
+answer (`probe.txt`), the tokens of files and the comments that belong to nodes (`tokens.txt`), and what Ruby makes of
+plain expressions and methods (`expressions.txt`, `methods.txt`). RuboCop reads Ruby before 3.3 with the parser gem, whose
+tokens differ here and there, so a cop that asks for tokens leaves such files to RuboCop.
 
 **YAML rules** use NodePattern syntax, so moving a cop is mostly pasting its pattern:
 

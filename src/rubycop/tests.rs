@@ -2,7 +2,7 @@
 
 use super::ir::{Call, Expr, Name, Place, Program};
 use super::lower::named;
-use super::run::Run;
+use super::run::{Run, Stop};
 use super::settings::Settings;
 use super::value::Value;
 use crate::config::{ConfigStore, Env, LoadOptions};
@@ -201,6 +201,222 @@ fn nodes_of_other_files_answer_as_rubocops_do() {
     for (method, kinds) in probe(&paths, &read("RECORDED")) {
         println!("{method}: {}", kinds.join(" "));
     }
+}
+
+struct Asker<'r> {
+    run: Run<'r, 'r, 'r>,
+    calls: &'r BTreeMap<&'static str, Call>,
+}
+
+impl<'r> Asker<'r> {
+    fn ask(&self, of: &Value<'r>, name: &str, args: &[Value<'r>]) -> Result<Value<'r>, String> {
+        let answer = self.run.invoke(of.clone(), &self.calls[name], args, &[], 0);
+        answer.map_err(|stop| match stop {
+            Stop::Escape(refusal) => refusal.what,
+            _ => unreachable!("no method jumps"),
+        })
+    }
+
+    fn list(&self, of: &Value<'r>, name: &str, args: &[Value<'r>]) -> Result<Vec<u32>, String> {
+        let Value::Array(list) = self.ask(of, name, args)? else {
+            panic!("`{name}` is a list");
+        };
+        let place = |value: &Value<'r>| match value {
+            Value::Token(place) => *place,
+            Value::Comment(comment) => self.run.char_at(comment.span.start),
+            other => panic!("{} in `{name}`", other.class_name()),
+        };
+        Ok(list.to_vec().iter().map(place).collect())
+    }
+}
+
+/// What `script/rubycop/tokens.rb` writes for a file, but with every type that a token may
+/// have, and `?` for a text that is left to Ruby. `Err` if all the tokens are.
+fn token_lines(ast: &Ast) -> Result<Vec<String>, String> {
+    let program = Program {
+        files: vec!["cop.rb".into()],
+        wants_comments: true,
+        ..Program::default()
+    };
+    let settings = Settings::default();
+    let names = [
+        "tokens",
+        "sorted_tokens",
+        "tokens_within",
+        "type",
+        "text",
+        "begin_pos",
+        "end_pos",
+        "space_before?",
+        "space_after?",
+        "first_token_of",
+        "last_token_of",
+        "ast_with_comments",
+        "[]",
+    ];
+    let calls = names.map(|name| (name, call(named(name, false).unwrap())));
+    let asker = Asker {
+        run: Run::new(&program, &settings, Some(ast), None),
+        calls: &calls.into_iter().collect(),
+    };
+    let file = Value::Source;
+    let mut lines = Vec::new();
+    for place in asker.list(&file, "tokens", &[])? {
+        let ask = |name: &str| asker.ask(&Value::Token(place), name, &[]);
+        let kind = match ask("type")? {
+            Value::Sym(name) => name.to_string(),
+            Value::OneOf(names) => names.join("|"),
+            other => panic!("{} as a type", other.class_name()),
+        };
+        let (Value::Int(start), Value::Int(end)) = (ask("begin_pos")?, ask("end_pos")?) else {
+            panic!("a place is a number");
+        };
+        let is = |name: &str| matches!(ask(name), Ok(Value::Truth(true)));
+        let before = if is("space_before?") { "<" } else { "" };
+        let after = if is("space_after?") { ">" } else { "" };
+        let text = match ask("text") {
+            Ok(Value::Str(text)) => dump(&text),
+            _ => "?".into(),
+        };
+        lines.push(format!("token {kind} {start}-{end} {before}{after} {text}"));
+    }
+    let join = |places: Vec<u32>| {
+        let places = places.iter().map(ToString::to_string);
+        places.collect::<Vec<_>>().join(" ")
+    };
+    let sorted = asker.list(&file, "sorted_tokens", &[])?;
+    lines.push(format!("sorted {}", join(sorted)));
+    let comments = asker.ask(&file, "ast_with_comments", &[])?;
+    for node in ast.root().into_iter().flat_map(Node::each_node) {
+        if !node.has_span() {
+            continue;
+        }
+        let value = Value::Node(node);
+        let name = text(ast.source(), &value).unwrap();
+        let within = asker.list(&file, "tokens_within", std::slice::from_ref(&value))?;
+        let end = |place: Option<&u32>| place.map_or(String::new(), ToString::to_string);
+        lines.push(format!(
+            "within {name} {} {}",
+            end(within.first()),
+            end(within.last())
+        ));
+        // They raise where there is none.
+        for (name, place) in [
+            ("first_token_of", within.first()),
+            ("last_token_of", within.last()),
+        ] {
+            if let (Ok(Value::Token(found)), Some(place)) =
+                (asker.ask(&file, name, std::slice::from_ref(&value)), place)
+            {
+                assert_eq!(found, *place, "`{name}`");
+            }
+        }
+        let own = asker.list(&comments, "[]", &[value])?;
+        if !own.is_empty() {
+            lines.push(format!("comments {name} {}", join(own)));
+        }
+    }
+    Ok(lines)
+}
+
+/// Ruby's `String#dump`.
+fn dump(text: &str) -> String {
+    let mut out = String::from("\"");
+    let mut chars = text.chars().peekable();
+    while let Some(c) = chars.next() {
+        match c {
+            '"' | '\\' => out.extend(['\\', c]),
+            '#' if matches!(chars.peek(), Some('{' | '$' | '@')) => out.push_str("\\#"),
+            '\n' => out.push_str("\\n"),
+            '\t' => out.push_str("\\t"),
+            '\r' => out.push_str("\\r"),
+            '\u{7}' => out.push_str("\\a"),
+            '\u{8}' => out.push_str("\\b"),
+            '\u{1b}' => out.push_str("\\e"),
+            '\u{b}' => out.push_str("\\v"),
+            '\u{c}' => out.push_str("\\f"),
+            ' '..='~' => out.push(c),
+            c if c.is_ascii() => write!(out, "\\x{:02X}", c as u32).unwrap(),
+            c if c as u32 > 0xffff => write!(out, "\\u{{{:X}}}", c as u32).unwrap(),
+            c => write!(out, "\\u{:04X}", c as u32).unwrap(),
+        }
+    }
+    out.push('"');
+    out
+}
+
+/// Whether two lines of `token_lines` say the same, as far as ours says anything.
+fn is_same_token(ours: &str, theirs: &str) -> bool {
+    let (Some(mine), Some(real)) = (ours.strip_prefix("token "), theirs.strip_prefix("token "))
+    else {
+        return ours == theirs;
+    };
+    let (kinds, mine) = mine.split_once(' ').unwrap();
+    let (kind, real) = real.split_once(' ').unwrap();
+    let mut kinds = kinds.split('|');
+    kinds.any(|known| known == kind)
+        && match mine.strip_suffix('?') {
+            Some(known) => real.starts_with(known),
+            None => mine == real,
+        }
+}
+
+/// Compares the tokens of files with what the script wrote. Returns how many files are
+/// left to Ruby, and how many texts.
+fn compare_tokens(recorded: &str, read: impl Fn(&str) -> Option<Ast>) -> (usize, usize) {
+    let mut wrong = String::new();
+    let (mut files, mut texts) = (0, 0);
+    for file in recorded.trim_start_matches("file ").split("\nfile ") {
+        let mut theirs = file.lines();
+        let path = theirs.next().unwrap();
+        let Some(ast) = read(path) else { continue };
+        let Ok(ours) = token_lines(&ast) else {
+            files += 1;
+            continue;
+        };
+        texts += ours.iter().filter(|line| line.ends_with(" ?")).count();
+        let theirs: Vec<&str> = theirs.collect();
+        let lines = ours.iter().map(|line| &**line).zip(theirs.iter().copied());
+        let first = lines
+            .enumerate()
+            .find(|(_, (ours, theirs))| !is_same_token(ours, theirs));
+        if let Some((n, (ours, theirs))) = first {
+            writeln!(wrong, "{path}, line {n}: {ours}, not {theirs}").unwrap();
+        } else if ours.len() != theirs.len() {
+            writeln!(wrong, "{path}: {} lines, not {}", ours.len(), theirs.len()).unwrap();
+        }
+    }
+    assert!(wrong.is_empty(), "other answers than RuboCop's:\n{wrong}");
+    (files, texts)
+}
+
+fn read_ast(path: &str, version: RubyVersion) -> Option<Ast> {
+    let source = Source::new(path, std::fs::read(path).unwrap()).ok()?;
+    let mut ast = Ast::default();
+    ast.parse(source, version, true).ok()?;
+    ast.root()?;
+    Some(ast)
+}
+
+#[test]
+fn tokens_are_those_of_rubocop() {
+    let recorded = include_str!("../../tests/rubycop/tokens.txt");
+    let root = env!("CARGO_MANIFEST_DIR");
+    let read = |path: &str| read_ast(&format!("{root}/{path}"), RubyVersion(3, 4));
+    // Texts with an escape or a changed indentation, and numbers.
+    assert_eq!(compare_tokens(recorded, read), (0, 40));
+}
+
+/// The same for any files, with `RECORDED` from `script/rubycop/tokens.rb`.
+#[test]
+#[ignore = "needs RuboCop's answers"]
+fn tokens_of_other_files_are_those_of_rubocop() {
+    let recorded = std::fs::read_to_string(std::env::var("RECORDED").unwrap()).unwrap();
+    let version = std::env::var("RUBY").unwrap_or("3.4".into());
+    let (major, minor) = version.split_once('.').unwrap();
+    let version = RubyVersion(major.parse().unwrap(), minor.parse().unwrap());
+    let (files, texts) = compare_tokens(&recorded, |path| read_ast(path, version));
+    println!("left to Ruby: {files} files, and the text of {texts} tokens");
 }
 
 /// Settings from a todo file, the department and a config in a subdirectory,

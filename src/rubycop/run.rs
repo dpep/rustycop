@@ -3,15 +3,17 @@
 //! What it does is what Ruby does, or it stops: every case that isn't handled is
 //! an `Escape`, never a guess.
 
+use super::comments::Associated;
 use super::ir::{
     AddOffense, Block, Call, Callee, Class, Expr, Given, Item, Matcher, Method, Name, Params,
     Place, Program, Refusal, Signature, Supply, Target, Targets,
 };
 use super::nodes::has_no_loc;
-use super::regex::Match;
 use super::offsets::Offsets;
+use super::regex::Match;
 use super::settings::Settings;
 use super::state::FileState;
+use super::tokens::Pieces;
 use super::value::{ADDED, BlockRef, Const, Dict, Fallback, List, Object, RegexRef, Text, Value};
 use crate::config::take_gave_up;
 use crate::cop::{Cx, Fixer, Offense, Severity};
@@ -73,6 +75,11 @@ pub(super) struct Run<'r, 'c, 'a> {
     pub(super) comments: &'r [Comment],
     pub(super) settings: &'r Settings,
     pub(super) offsets: OnceCell<Offsets<'r>>,
+    /// `None` for a file whose tokens we can't tell.
+    pub(super) pieces: OnceCell<Option<Pieces>>,
+    /// RuboCop's `tokens` and `sorted_tokens`.
+    pub(super) tokens: [OnceCell<List<'r>>; 2],
+    pub(super) associated: OnceCell<Associated<'r>>,
     cx: Option<RefCell<&'c mut Cx<'a>>>,
     pub(super) state: RefCell<FileState<'r>>,
     /// What would allow the offenses.
@@ -114,6 +121,9 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
             comments,
             settings,
             offsets: OnceCell::new(),
+            pieces: OnceCell::new(),
+            tokens: [OnceCell::new(), OnceCell::new()],
+            associated: OnceCell::new(),
             cx: cx.map(RefCell::new),
             steps: Cell::new(0),
             state: RefCell::new(FileState::new(&program.ivars)),

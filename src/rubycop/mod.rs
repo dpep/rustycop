@@ -25,6 +25,7 @@ mod regex;
 mod run;
 mod settings;
 mod state;
+mod tokens;
 mod value;
 
 #[cfg(test)]
@@ -297,6 +298,9 @@ impl Compiled {
             Some(method) => names::names(&self.program, method, &[kind]),
         };
         let mut interests = Interests::new();
+        if self.program.wants_tokens {
+            interests = interests.tokens();
+        }
         match (names(Kind::Send), names(Kind::Csend)) {
             (Some(sends), Some(csends)) => {
                 let others = sends.iter().filter(|name| !csends.contains(name));

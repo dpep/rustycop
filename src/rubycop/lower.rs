@@ -564,6 +564,10 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             return None;
         }
         self.ask(name);
+        if let Some(Name::Method(method)) = &known {
+            self.program.wants_comments |= method.asks_for_comments();
+            self.program.wants_tokens |= method.asks_for_tokens();
+        }
         Some(known.unwrap_or(Name::Library))
     }
 
@@ -1578,9 +1582,6 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             let source = source.filter(|source| !source.contains('\n'));
             return self.escape(node, format!("`{}.{name}`", source.unwrap_or("...")));
         };
-        if let Name::Method(method) = &known {
-            self.program.wants_comments |= method.asks_for_comments();
-        }
         Expr::Call(Box::new(Call {
             receiver: match is_mine {
                 true => Expr::Local(0),

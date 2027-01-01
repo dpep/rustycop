@@ -148,6 +148,7 @@ impl<'r> Run<'r, '_, '_> {
             Method::Begin => slot(0),
             Method::End => slot(1),
             Method::IsEmpty => Value::Bool(node.first_child().is_none()),
+            Method::IsDot => Value::Bool(node.loc_is(Part::Dot, ".")),
             Method::Ancestors => Value::array(node.ancestors().map(Value::Node)),
             Method::Descendants => {
                 self.charge(node.descendants().count(), x.call.at)?;

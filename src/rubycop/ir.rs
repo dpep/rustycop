@@ -50,6 +50,7 @@ pub(super) struct Program {
     pub(super) sections: Vec<Section>,
     /// Whether the cop looks at comments.
     pub(super) wants_comments: bool,
+    pub(super) wants_tokens: bool,
     /// Whether the cop extends `AutoCorrector`. RuboCop raises when one that
     /// doesn't makes an edit.
     pub(super) corrects: bool,

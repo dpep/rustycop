@@ -99,7 +99,18 @@ methods! {
     CommentAtLine "comment_at_line" LineWithComment "line_with_comment?"
     ContainsComment "contains_comment?" Commented "commented?"
     EachCommentInLines "each_comment_in_lines" CommentsBeforeLine "comments_before_line"
-    Text "text" IsInline "inline?" IsDocument "document?"
+    Text "text" IsInline "inline?" IsDocument "document?" AstWithComments "ast_with_comments"
+    // Tokens.
+    Tokens "tokens" SortedTokens "sorted_tokens" TokensWithin "tokens_within"
+    FirstTokenOf "first_token_of" LastTokenOf "last_token_of" Pos "pos"
+    IsSpaceAfter "space_after?" IsSpaceBefore "space_before?" IsComment "comment?"
+    IsSemicolon "semicolon?" IsLeftArrayBracket "left_array_bracket?"
+    IsLeftRefBracket "left_ref_bracket?" IsLeftBracket "left_bracket?"
+    IsRightBracket "right_bracket?" IsLeftBrace "left_brace?"
+    IsLeftCurlyBrace "left_curly_brace?" IsRightCurlyBrace "right_curly_brace?"
+    IsLeftParens "left_parens?" IsRightParens "right_parens?" IsComma "comma?" IsDot "dot?"
+    IsRegexpDots "regexp_dots?" IsRescueModifier "rescue_modifier?" IsEnd "end?"
+    IsEqualSign "equal_sign?" IsNewLine "new_line?"
     // A block.
     CallIt "call"
     // The corrector.
@@ -117,7 +128,12 @@ pub(super) struct Args<'x, 'r> {
 
 impl<'r> Args<'_, 'r> {
     pub(super) fn is_bare(&self) -> bool {
-        self.args.is_empty() && self.keywords.is_empty() && self.call.given.is_none()
+        self.args.is_empty() && self.is_plain()
+    }
+
+    /// With neither keywords nor a block.
+    fn is_plain(&self) -> bool {
+        self.keywords.is_empty() && self.call.given.is_none()
     }
 }
 
@@ -134,6 +150,18 @@ impl Method {
                 | Method::Commented
                 | Method::EachCommentInLines
                 | Method::CommentsBeforeLine
+                | Method::AstWithComments
+        )
+    }
+
+    pub(super) fn asks_for_tokens(self) -> bool {
+        matches!(
+            self,
+            Method::Tokens
+                | Method::SortedTokens
+                | Method::TokensWithin
+                | Method::FirstTokenOf
+                | Method::LastTokenOf
         )
     }
 }
@@ -173,6 +201,14 @@ impl<'r> Run<'r, '_, '_> {
             Value::Location(node) => self.location(method, *node, &x)?,
             Value::Range(span) => self.range(method, *span, &x)?,
             Value::Source if method.asks_for_comments() => self.comments_of(method, &x)?,
+            Value::Source if method.asks_for_tokens() => self.tokens_of(method, &x)?,
+            Value::Token(place) => self.token(method, *place, &x)?,
+            Value::Associated => match (method, args) {
+                (Method::At, [key @ (Value::Node(_) | Value::Nil)]) if x.is_plain() => {
+                    Some(self.comments_at(key))
+                }
+                _ => None,
+            },
             Value::Source | Value::Buffer => self.file(method, &receiver, &x)?,
             Value::Comment(comment) => self.comment(method, comment, &x)?,
             Value::Spot(span) => match method {
@@ -503,7 +539,14 @@ impl<'r> Run<'r, '_, '_> {
 
     pub(super) fn is_a(&self, value: &Value<'r>, class: Class, at: Place) -> Flow<'r, bool> {
         Ok(match (value, class) {
-            (Value::Opaque(_) | Value::Truth(_), _) => {
+            (
+                Value::Opaque(_)
+                | Value::Truth(_)
+                | Value::OneOf(_)
+                | Value::Token(_)
+                | Value::Associated,
+                _,
+            ) => {
                 return self.escape(at, format!("the class of {}", value.class_name()));
             }
             (Value::Sym(_), Class::Symbol)
@@ -533,6 +576,16 @@ impl<'r> Run<'r, '_, '_> {
             | (_, unknown @ (Value::Opaque(_) | Value::Truth(_))) => {
                 return self.escape(at, format!("comparing {}", unknown.class_name()));
             }
+            (Value::OneOf(names), Value::Sym(name)) | (Value::Sym(name), Value::OneOf(names))
+                if !names.contains(&&**name) =>
+            {
+                false
+            }
+            (Value::OneOf(names), Value::Sym(_) | Value::OneOf(_))
+            | (Value::Sym(_), Value::OneOf(names)) => {
+                return self.escape(at, format!("whether it is a `{}`", names[0]));
+            }
+            (Value::Token(a), Value::Token(b)) => a == b,
             (Value::Object(object), _) => {
                 let result = self.ask(a, "==", b, at)?;
                 let is_it = matches!(b, Value::Object(other) if Rc::ptr_eq(object, other));
@@ -629,7 +682,7 @@ impl<'r> Run<'r, '_, '_> {
             (Value::Regex(regex), Value::Str(text) | Value::Sym(text)) => {
                 self.is_match(regex, text, at)
             }
-            (Value::Regex(_), Value::Opaque(_) | Value::Truth(_)) => {
+            (Value::Regex(_), Value::Opaque(_) | Value::Truth(_) | Value::OneOf(_)) => {
                 self.escape(at, format!("comparing {}", b.class_name()))
             }
             (Value::Regex(_), _) => Ok(false),

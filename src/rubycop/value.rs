@@ -80,6 +80,12 @@ pub(super) enum Value<'r> {
     Comment(&'r Comment),
     /// A comment's `loc`.
     Spot(Span),
+    /// By its place in `processed_source.tokens`.
+    Token(u32),
+    /// A symbol, one of these.
+    OneOf(&'static [&'static str]),
+    /// `processed_source.ast_with_comments`
+    Associated,
     /// A block that was given to a method.
     Block(BlockRef<'r>),
     Regex(RegexRef<'r>),
@@ -344,6 +350,9 @@ impl<'r> Value<'r> {
             Value::Hash(_) => "a Hash",
             Value::Comment(_) => "a comment",
             Value::Spot(_) => "a comment's loc",
+            Value::Token(_) => "a token",
+            Value::OneOf(_) => "the type of a token",
+            Value::Associated => "the comments of nodes",
             Value::Block(_) => "a block",
             Value::Each(_) => "an Enumerator",
             Value::Ints(..) => "a Range",
