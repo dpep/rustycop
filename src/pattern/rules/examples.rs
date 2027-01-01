@@ -138,9 +138,8 @@ impl Cop for Watched {
     }
 
     fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
-        let mut refusals = self.refusals.lock().expect("one thread");
-        self.cop.check(node, cx, &mut |_, why| refusals.push(why));
-        drop(refusals);
+        let refused = |_, why| self.refusals.lock().expect("one thread").push(why);
+        self.cop.check(node, cx, Some(&refused));
         self.cop.on_node(node, cx);
     }
 }

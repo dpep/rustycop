@@ -77,9 +77,19 @@ impl Compiled {
         supplied: Supplied<'_, 'a>,
         names: &mut [Slot<'a>],
     ) -> Option<Vec<Capture<'a>>> {
+        let admits = self.admits(subject);
+        admits.then(|| self.capture_past_gate(subject, supplied, names))?
+    }
+
+    pub(super) fn capture_past_gate<'a>(
+        &self,
+        subject: Slot<'a>,
+        supplied: Supplied<'_, 'a>,
+        names: &mut [Slot<'a>],
+    ) -> Option<Vec<Capture<'a>>> {
         let mut before = NO_NAMES;
         before[..names.len()].copy_from_slice(names);
-        if !self.is_match(subject, supplied, names) {
+        if !self.is_match_past_gate(subject, supplied, names) {
             return None;
         }
         let mut captures = vec![Capture::One(Slot::Nil); self.captures];

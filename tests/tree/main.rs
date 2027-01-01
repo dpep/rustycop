@@ -328,3 +328,20 @@ fn a_left_sibling_is_found_without_passing_the_others() {
     assert_eq!(left.count(), elements - 1);
     assert!(started.elapsed().as_secs() < 10);
 }
+
+#[test]
+fn slots_count_as_many_as_they_give() {
+    each_snippet("tree", |name, ast, _| {
+        for node in ast.root().into_iter().flat_map(Node::each_node) {
+            for given in 0..4 {
+                let slots = || {
+                    let mut slots = node.slots();
+                    slots.by_ref().take(given).for_each(drop);
+                    slots
+                };
+                let one_by_one = slots().fold(0, |count, _| count + 1);
+                assert_eq!(slots().count(), one_by_one, "{name} {node:?} after {given}");
+            }
+        }
+    });
+}

@@ -322,6 +322,11 @@ impl<'a> Node<'a> {
         }
     }
 
+    /// Those of a `regopt`.
+    fn letters(self) -> &'a str {
+        self.ast.text(self.rec().data).unwrap_or("")
+    }
+
     fn number(self) -> Literal<'a> {
         match self.ast.tree.numbers[self.rec().data as usize] {
             Number::Int(value) => Literal::Int(value),
@@ -514,6 +519,35 @@ impl<'a> Iterator for Slots<'a> {
 
     #[inline]
     fn next(&mut self) -> Option<Slot<'a>> {
+        // Most slots are arguments, statements and elements.
+        if let [Shape::Rest] = self.shape {
+            return self.children.next().map(Slot::Node);
+        }
+        self.next_of_any()
+    }
+
+    /// Passes over what doesn't have to be made into a slot.
+    fn count(self) -> usize {
+        let mut optional = self.optional;
+        let mut others = 0;
+        for shape in self.shape {
+            others += match shape {
+                Shape::One | Shape::Rest => 0,
+                Shape::Opt => {
+                    optional += 1;
+                    usize::from(!self.node.has_optional(optional - 1))
+                }
+                Shape::NameIfAny => usize::from(self.node.rec().flags & NAMED != 0),
+                Shape::Name | Shape::NameOrNil | Shape::Value | Shape::Count => 1,
+                Shape::Letters => self.node.letters().len(),
+            };
+        }
+        others + self.letters.len() + self.children.count()
+    }
+}
+
+impl<'a> Slots<'a> {
+    fn next_of_any(&mut self) -> Option<Slot<'a>> {
         loop {
             if let Some(letter) = self.letters.get(..1) {
                 self.letters = &self.letters[1..];
@@ -540,7 +574,7 @@ impl<'a> Iterator for Slots<'a> {
                 Shape::Count => Slot::Value(Literal::Int(self.node.rec().data.into())),
                 Shape::Rest => continue,
                 Shape::Letters => {
-                    self.letters = self.node.ast.text(self.node.rec().data).unwrap_or("");
+                    self.letters = self.node.letters();
                     continue;
                 }
             });

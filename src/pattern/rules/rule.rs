@@ -7,7 +7,7 @@ use crate::cop::{Cop, Cx, Interests, Offense, Severity};
 use crate::pattern::compile::{Compiled, did_you_mean};
 use crate::pattern::run::NO_NAMES;
 use crate::pattern::{Arg, Capture, Function, Pattern, PatternError, compile};
-use crate::source::{Source, Span};
+use crate::source::Span;
 use crate::tree::{Node, NodeId, Slot};
 use std::sync::Arc;
 
@@ -38,6 +38,8 @@ pub(super) struct Rule {
     message: Template,
     severity: Option<Severity>,
     sources: Vec<(Target, Vec<Regex>)>,
+    /// How many named groups those have.
+    groups: usize,
     conditions: Vec<Condition>,
     /// Checked against the configured project, which is not known yet.
     path: Vec<String>,
@@ -206,6 +208,7 @@ impl<'m> Reader<'m> {
             message: message?,
             severity,
             sources,
+            groups: groups.len(),
             conditions,
             path,
             not_path,
@@ -400,48 +403,29 @@ fn called_but_unknown(text: &str, compiled: &Compiled) -> Option<PatternError> {
 }
 
 impl Rule {
-    /// The match at `node`, unless a condition refuses it.
-    fn check<'a>(
-        &self,
-        node: Node<'a>,
-        source: &'a Source,
-        file: &mut Facts,
-    ) -> Option<Result<Match<'a>, Refusal>> {
-        let compiled = self.pattern.compiled();
-        let mut names = NO_NAMES;
-        let captures = compiled.capture(Slot::Node(node), &[], &mut names)?;
-        let count = self.sources.iter().flat_map(|(_, regexes)| regexes);
-        let count = count
-            .flat_map(|regex| &regex.groups)
-            .map(|(number, _)| number + 1)
-            .max();
-        let mut found = Match {
-            node,
-            captures,
-            names,
-            source,
-            groups: vec![Group::default(); count.unwrap_or(0)],
-        };
+    /// A match, unless a condition refuses it.
+    fn check(&self, found: &mut Match<'_>, file: &mut Facts) -> Result<(), Refusal> {
         for (target, regexes) in &self.sources {
             if !found.matches(target, regexes) {
-                return Some(Err("source"));
+                return Err("source");
             }
         }
         if self.conditions.is_empty() {
-            return Some(Ok(found));
+            return Ok(());
         }
+        let node = found.node;
         let supplied = found.supplies();
         for (i, condition) in self.conditions.iter().enumerate() {
-            let accepts = |node| condition.accepts(node, &found, &supplied);
+            let accepts = |node| condition.accepts(node, found, &supplied);
             let holds = match condition.key {
                 "within" | "not_within" => node.ancestors().any(accepts),
                 _ => file.has(i, condition, node, accepts),
             };
             if holds != matches!(condition.key, "within" | "file_has") {
-                return Some(Err(condition.key));
+                return Err(condition.key);
             }
         }
-        Some(Ok(found))
+        Ok(())
     }
 }
 
@@ -629,33 +613,65 @@ impl RuleCop {
         &self,
         node: Node<'a>,
         cx: &mut Cx<'a>,
-        refused: &mut dyn FnMut(usize, Refusal),
+        refused: Option<Refused<'_>>,
     ) -> Option<(&Rule, Match<'a>)> {
         for (i, rule) in self.rules.iter().enumerate() {
-            let compiled = rule.pattern.compiled();
-            if !compiled.roots.has(node.kind()) || !rule.pattern.matches(node) {
-                continue;
-            }
-            let (path, source) = (cx.path(), cx.source());
-            let covered = cx
-                .state::<File>()
-                .covered
-                .get_or_insert_with(|| self.covered(path));
-            if !covered[i] {
-                refused(i, "path");
-                continue;
-            }
-            let facts = &mut cx.state::<File>().facts;
-            facts.resize_with(self.rules.len(), Facts::default);
-            match rule.check(node, source, &mut facts[i]) {
-                Some(Ok(found)) => return Some((rule, found)),
-                Some(Err(why)) => refused(i, why),
-                None => {}
+            if rule.pattern.compiled().admits(Slot::Node(node))
+                && let Some(found) = self.check_rule(i, node, cx, refused)
+            {
+                return Some((rule, found));
             }
         }
         None
     }
+
+    /// Apart from `check`, where most nodes are refused.
+    #[inline(never)]
+    fn check_rule<'a>(
+        &self,
+        number: usize,
+        node: Node<'a>,
+        cx: &mut Cx<'a>,
+        refused: Option<Refused<'_>>,
+    ) -> Option<Match<'a>> {
+        let rule = &self.rules[number];
+        let refuse = |why| {
+            if let Some(refused) = refused {
+                refused(number, why);
+            }
+        };
+        let (path, source) = (cx.path(), cx.source());
+        let file = cx.state::<File>();
+        let covered = file.covered.get_or_insert_with(|| self.covered(path));
+        let is_covered = covered[number];
+        // The path is known for the whole file, and a match is not.
+        if !is_covered && refused.is_none() {
+            return None;
+        }
+        let mut names = NO_NAMES;
+        let compiled = rule.pattern.compiled();
+        let captures = compiled.capture_past_gate(Slot::Node(node), &[], &mut names)?;
+        if !is_covered {
+            refuse("path");
+            return None;
+        }
+        file.facts.resize_with(self.rules.len(), Facts::default);
+        let mut found = Match {
+            node,
+            captures,
+            names,
+            source,
+            groups: vec![Group::default(); rule.groups],
+        };
+        if let Err(why) = rule.check(&mut found, &mut file.facts[number]) {
+            refuse(why);
+            return None;
+        }
+        Some(found)
+    }
 }
+
+type Refused<'r> = &'r dyn Fn(usize, Refusal);
 
 impl Cop for RuleCop {
     fn interests(&self) -> Interests {
@@ -664,9 +680,15 @@ impl Cop for RuleCop {
     }
 
     fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
-        let Some((rule, found)) = self.check(node, cx, &mut |_, _| {}) else {
-            return;
-        };
+        if let Some((rule, found)) = self.check(node, cx, None) {
+            self.report(rule, found, node, cx);
+        }
+    }
+}
+
+impl RuleCop {
+    #[inline(never)]
+    fn report<'a>(&self, rule: &Rule, found: Match<'a>, node: Node<'a>, cx: &mut Cx<'a>) {
         let place = |target: &Target| target.read(&found).and_then(|(_, at)| at);
         let offense = Offense {
             at: place(&rule.at).unwrap_or(node.span()),

@@ -125,14 +125,6 @@ impl Roots {
         }
     }
 
-    /// Whether a node of this type may match.
-    pub(super) fn has(&self, kind: Kind) -> bool {
-        self.kinds.contains(kind)
-            || (kind == Kind::Send && !self.sends.is_empty())
-            || (kind == Kind::Csend && !self.csends.is_empty())
-            || (BLOCKS.contains(kind) && !self.blocks_of.is_empty())
-    }
-
     /// Roughly how many nodes have to be tried. Calls are most of a tree.
     fn cost(&self) -> u32 {
         self.kinds.len() * 10 + if self.every_call() { 1_000 } else { 0 }
