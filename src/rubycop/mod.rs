@@ -17,6 +17,7 @@ mod lower;
 mod methods;
 mod names;
 mod nodes;
+mod pure;
 mod read;
 mod regex;
 mod run;
@@ -240,7 +241,10 @@ fn compile<'l>(
     if !refusals.is_empty() {
         return Err(refusals);
     }
-    let program = lowerer.program;
+    let mut program = lowerer.program;
+    for method in 0..program.methods.len() {
+        program.methods[method].depends_on = pure::depends_on(&program, method);
+    }
     let none = || vec![None; Kind::ALL.len()];
     let mut compiled = Compiled {
         interests: Interests::new(),

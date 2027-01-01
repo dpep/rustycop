@@ -106,6 +106,8 @@ pub(super) struct Method {
     pub(super) slots: usize,
     pub(super) body: Expr,
     pub(super) at: Place,
+    /// See `pure::depends_on`.
+    pub(super) depends_on: Option<Vec<usize>>,
 }
 
 /// A method's parameters.

@@ -359,6 +359,11 @@ impl<'a> Supplying<'_, 'a> {
         T::from_captures(found).map_or_else(|err| panic!("{err}, in {:?}", self.pattern), Some)
     }
 
+    /// Whether the pattern may match, without asking for what it needs.
+    pub(crate) fn may_match(self, slot: Slot<'a>) -> bool {
+        self.pattern.compiled().admits(slot)
+    }
+
     pub(crate) fn matches_slot(self, slot: Slot<'a>) -> bool {
         let compiled = self.pattern.compiled();
         compiled.check_supplied(self.supplied);

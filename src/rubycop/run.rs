@@ -60,9 +60,6 @@ struct Frame<'r> {
 
 pub(super) type Flow<'r, T = Value<'r>> = Result<T, Stop<'r>>;
 
-/// What a pattern calls for a `#method` or `%name`.
-type Test<'s, 'r> = Box<dyn Fn(Slot<'r>, &[Arg<'_, 'r>]) -> bool + 's>;
-
 /// One cop on one file.
 pub(super) struct Run<'r, 'c, 'a> {
     pub(super) program: &'r Program,
@@ -1077,6 +1074,12 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
             self.check_regexes(at)?;
             return Ok(captures.map(|all| all.into_iter().map(value_of).collect()));
         }
+        let asks = |supply: &Supply| !matches!(supply, Supply::Named(_));
+        if matcher.supplies.iter().all(|(_, supply)| asks(supply))
+            && !matcher.pattern.with(&[]).may_match(subject)
+        {
+            return Ok(None);
+        }
         // Each is compared as Ruby does it: `param === child`.
         let values: Vec<Option<Value<'r>>> = matcher
             .supplies
@@ -1091,37 +1094,17 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
                 },
             })
             .collect::<Flow<'r, _>>()?;
-        let tests: Vec<Test<'_, 'r>> = matcher
-            .supplies
-            .iter()
-            .zip(&values)
-            .map(|((_, supply), value)| -> Test<'_, 'r> {
-                match (supply, value) {
-                    (Supply::Method(callee) | Supply::Own(callee), _) => {
-                        Box::new(move |slot, args| {
-                            self.catch(
-                                || {
-                                    let me = me.filter(|_| matches!(supply, Supply::Own(_)));
-                                    let mut values: Vec<_> = me.cloned().into_iter().collect();
-                                    values.push(Value::from(slot));
-                                    for arg in args {
-                                        values.push(self.value_of_arg(arg, at)?);
-                                    }
-                                    self.run_own(*callee, values, &[], None, at)
-                                },
-                                at,
-                            )
-                        })
+        let supplies = matcher.supplies.iter().zip(&values);
+        let tests: Vec<_> = supplies
+            .map(|((_, supply), value)| {
+                move |slot: Slot<'r>, args: &[Arg<'_, 'r>]| match (supply, value) {
+                    (Supply::Method(callee), _) => self.ask_own(*callee, None, slot, args, at),
+                    (Supply::Own(callee), _) => self.ask_own(*callee, me, slot, args, at),
+                    (_, Some(value)) => {
+                        let is_it = || self.case_eq(value, &Value::from(slot), at);
+                        self.catch(|| is_it().map(Value::Bool), at)
                     }
-                    (_, value) => {
-                        let value = value.as_ref().expect("only methods have none");
-                        Box::new(move |slot, _| {
-                            self.catch(
-                                || self.case_eq(value, &Value::from(slot), at).map(Value::Bool),
-                                at,
-                            )
-                        })
-                    }
+                    (_, None) => unreachable!("only methods have no value"),
                 }
             })
             .collect();
@@ -1129,7 +1112,7 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
             .supplies
             .iter()
             .zip(&tests)
-            .map(|((name, _), test)| (&**name, Arg::Call(&**test)))
+            .map(|((name, _), test)| (&**name, Arg::Call(test)))
             .collect();
         take_gave_up();
         let captures = matcher.pattern.with(&supplied).capture_list(subject);
@@ -1138,6 +1121,45 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
             return Err(stop);
         }
         Ok(captures.map(|all| all.into_iter().map(value_of).collect()))
+    }
+
+    /// What a method of the cop, or another pattern, says to a pattern.
+    fn ask_own(
+        &self,
+        callee: Callee,
+        me: Option<&Value<'r>>,
+        slot: Slot<'r>,
+        args: &[Arg<'_, 'r>],
+        at: Place,
+    ) -> bool {
+        let known = match (callee, slot, me, args) {
+            (Callee::Method(method), Slot::Name(name), None, []) => {
+                let depends_on = self.program.methods[method].depends_on.as_deref();
+                depends_on.map(|on| (method, name, on))
+            }
+            _ => None,
+        };
+        if let Some((method, name, _)) = known
+            && let Some(answer) = self.state.borrow().answer(method, name)
+        {
+            return answer;
+        }
+        let run = || {
+            let mut values = Vec::with_capacity(args.len() + 2);
+            values.extend(me.cloned());
+            values.push(Value::from(slot));
+            for arg in args {
+                values.push(self.value_of_arg(arg, at)?);
+            }
+            self.run_own(callee, values, &[], None, at)
+        };
+        let answer = self.catch(run, at);
+        if let Some((method, name, on)) = known
+            && self.stopped.borrow().is_none()
+        {
+            self.state.borrow_mut().keep(method, name, on, answer);
+        }
+        answer
     }
 
     /// A pattern takes a regexp that gave up for one that doesn't match.
