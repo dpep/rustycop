@@ -7,7 +7,7 @@ license = "MIT"
 repository = "https://github.com/dpep/rustycop"
 keywords = ["ruby", "rubocop", "linter", "prism"]
 categories = ["development-tools", "command-line-utilities"]
-include = ["/src/**", "/README.md", "/LICENSE*", "/CHANGELOG.md"]
+include = ["/src/**", "/README.md", "/LICENSE*", "/NOTICE.md", "/CHANGELOG.md"]
 
 [dependencies]
 # Exact, and the same as the prism gem RuboCop loads: another version parses and
