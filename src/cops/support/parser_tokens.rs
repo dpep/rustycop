@@ -52,11 +52,6 @@ fn is_one_token(quote: &str, content: &str) -> bool {
     }
 }
 
-/// Where RuboCop's last token starts.
-pub fn last_token_start(tokens: &[Token], cx: &Cx<'_>) -> Option<u32> {
-    Token::last_start(tokens, cx.source())
-}
-
 /// A token that RuboCop has on a line.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct LineToken<'a> {

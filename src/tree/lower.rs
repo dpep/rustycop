@@ -723,7 +723,7 @@ impl<'t> Lower<'t> {
             Any::Defined(n) => self.defined(n),
             Any::EmbeddedStatements(n) => {
                 let before = self.slice(Span::new(0, n.opening_loc().start));
-                if before.ends_with(b"\\\n") && self.version < PRISM {
+                if before.ends_with(b"\\\n") && self.version.is_before_prism() {
                     let text = before.trim_ascii_end().strip_suffix(b"\\");
                     // Text after this gets a token that starts before it.
                     if text.is_some_and(ends_in_delimiter) {
@@ -1350,7 +1350,7 @@ impl<'t> Lower<'t> {
                 return self.index_call(node, name, node.equal_loc(), pass);
             }
         }
-        if self.version < PRISM && is_signed_number(node, self.source) {
+        if self.version.is_before_prism() && is_signed_number(node, self.source) {
             self.since(PRISM, "a number with a space after its sign");
         }
         let id = self.open(call_kind(node.flags()), name);
@@ -1860,7 +1860,7 @@ impl<'t> Lower<'t> {
         }
         if left.is_none() {
             self.since(RubyVersion(2, 7), "a beginless range");
-            if self.version < PRISM && self.starts_indented_statement(operator) {
+            if self.version.is_before_prism() && self.starts_indented_statement(operator) {
                 self.since(PRISM, INDENTED_RANGE);
             }
         }
@@ -2553,7 +2553,8 @@ impl<'t> Lower<'t> {
 
     fn open_heredoc(&mut self, kind: Kind, begin: Span, closing: Span) -> (Id, usize, Span) {
         let text = self.slice(closing).trim_ascii_end();
-        if self.version < PRISM && !matches!(self.slice(begin).get(2), Some(b'-' | b'~')) {
+        if self.version.is_before_prism() && !matches!(self.slice(begin).get(2), Some(b'-' | b'~'))
+        {
             // The parser gem ends the heredoc there.
             let body = self.slice(Span::new(begin.end, closing.start));
             let mut lines = body.split(|&byte| byte == b'\n').skip(1);

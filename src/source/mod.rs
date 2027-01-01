@@ -254,6 +254,19 @@ impl Source {
         self.end_markers(1).next().is_some()
     }
 
+    /// Whether a line has nothing but `__END__` after some space.
+    pub(crate) fn has_indented_end_marker(&self) -> bool {
+        let text = self.text.as_bytes();
+        memchr::memmem::find_iter(text, b"__END__").any(|at| {
+            let indent = text[..at].iter().rev();
+            let indent = indent.take_while(|byte| matches!(byte, b' ' | b'\t' | 11..=13));
+            let indent = indent.count();
+            indent > 0
+                && (at == indent || text[at - indent - 1] == b'\n')
+                && matches!(text[at + 7..], [] | [b'\n' | b'\r', ..])
+        })
+    }
+
     /// Finds where the data section starts, for the start of the last token.
     pub(crate) fn set_data(&mut self, last_token: Option<u32>) {
         let line = last_token.map(|start| self.line(start) + 1);

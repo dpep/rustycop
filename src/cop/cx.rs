@@ -200,6 +200,11 @@ impl<'a> Cx<'a> {
         self.ast.tokens()
     }
 
+    /// Where RuboCop's last token starts, which needn't be the last of `tokens`.
+    pub fn last_token_start(&self) -> Option<u32> {
+        self.ast.last_token_start()
+    }
+
     /// The tokens that start inside a node or span.
     pub fn tokens_in(&self, at: impl Into<Span>) -> &'a [Token] {
         within(self.tokens(), at.into())

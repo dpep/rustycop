@@ -1,5 +1,4 @@
 use crate::cops::support::configurable_enforced_style::EnforcedStyle;
-use crate::cops::support::parser_tokens::last_token_start;
 use crate::cops::support::range_help::offset_beyond;
 use crate::plugin::{Cop, CopDef, Cx, Interests, Span};
 
@@ -41,7 +40,7 @@ impl Cop for EndOfLine {
         if !self.wants_crlf && !source.has_crlf() && !raw.ends_with(b"\r") {
             return;
         }
-        let count = match last_token_start(cx.tokens(), cx) {
+        let count = match cx.last_token_start() {
             Some(start) => cx.line(start),
             None => source.code_line_count(),
         };

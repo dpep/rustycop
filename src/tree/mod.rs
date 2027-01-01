@@ -2,6 +2,7 @@
 
 mod dump;
 mod kind;
+mod last_token;
 mod lower;
 mod node;
 mod number;
@@ -62,6 +63,11 @@ pub enum Part {
 pub struct RubyVersion(pub u8, pub u8);
 
 impl RubyVersion {
+    /// Whether RuboCop reads it with the parser gem's own lexer.
+    pub fn is_before_prism(self) -> bool {
+        self < RubyVersion(3, 3)
+    }
+
     fn grammar(self) -> &'static str {
         match self {
             RubyVersion(..=2, _) | RubyVersion(3, ..=3) => "3.3",
@@ -306,7 +312,11 @@ impl Ast {
             span: problem.span,
         };
         self.warnings.extend(parsed.warnings().map(keep));
-        let result = if parsed.has_errors() {
+        let result = if self.version.is_before_prism() && self.source.has_indented_end_marker() {
+            // The parser gem ends the code there, perhaps before what would be an error.
+            self.differs = Some("an indented `__END__`");
+            Ok(())
+        } else if parsed.has_errors() {
             Err(ParseError::Syntax(parsed.errors().map(keep).collect()))
         } else {
             lower::lower(&parsed, &self.source, self.version, &mut self.tree)
@@ -314,7 +324,7 @@ impl Ast {
         };
         drop(parsed);
         if self.source.has_end_marker() {
-            let last = Token::last_start(self.tokens(), &self.source);
+            let last = self.last_token_start();
             self.source.set_data(last);
         }
         result
@@ -358,10 +368,10 @@ impl Ast {
 
     fn tidy_tokens(&self, tokens: &mut Vec<Token>) {
         let bytes = self.source.text().as_bytes();
-        if self.version >= RubyVersion(3, 3) {
+        if !self.version.is_before_prism() {
             prism::join_continued_text(bytes, tokens);
         }
-        let only_integers = self.version >= RubyVersion(3, 3);
+        let only_integers = !self.version.is_before_prism();
         prism::split_signs(bytes, only_integers, tokens);
         prism::tidy_tokens(bytes, tokens);
     }

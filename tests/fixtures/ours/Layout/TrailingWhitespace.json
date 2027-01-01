@@ -175,6 +175,14 @@
 "offenses": [
 {"at":[1,6,1,6,1],"severity":"convention","message":"Trailing whitespace detected.","correctable":true,"safe":true,"edits":[[5,6,""]]},
 {"at":[2,6,2,6,1],"severity":"convention","message":"Trailing whitespace detected.","correctable":true,"safe":true,"edits":[[13,14,""]]},
-{"at":[4,6,4,6,1],"severity":"convention","message":"Trailing whitespace detected.","correctable":true,"safe":true,"edits":[[23,24,""]]}]}
+{"at":[4,6,4,6,1],"severity":"convention","message":"Trailing whitespace detected.","correctable":true,"safe":true,"edits":[[23,24,""]]}]},
+{"spec": "ours/Layout/TrailingWhitespace.rb:15", "ruby": "3.4",
+"source": [
+"<<A;",
+"__END__",
+"b ",
+"A",
+""],
+"offenses": []}
 ]
 }

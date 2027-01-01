@@ -62,6 +62,9 @@ fn what_older_parsers_read_differently_is_left_to_rubocop() {
         ((3, 3), "+ 1.a"),
         ((3, 3), "a\n  ..b"),
         ((3, 3), "<<A\n A\nA"),
+        ((3, 3), "a\n __END__\nb"),
+        ((3, 3), "\t__END__"),
+        ((3, 3), " __END__\r\nb"),
         ((3, 3), "\"\\\n#{a}b\""),
         ((3, 3), "\"#$+\""),
     ];
@@ -73,11 +76,16 @@ fn what_older_parsers_read_differently_is_left_to_rubocop() {
         assert!(left(before, source), "{source}");
         assert!(!left(ruby, source), "{source}");
     }
+    assert!(left((3, 2), "a\n __END__\n)"));
     for same in [
         "a do\n  ..b\nend",
         "a\n\n  ..b",
         "a(-1, b - 1, -c)",
         "\u{e9} = 1",
+        "a\n__END__\nb",
+        "a __END__\n",
+        " __END__.b",
+        "# __END__",
     ] {
         assert!(!left((3, 2), same), "{same}");
     }

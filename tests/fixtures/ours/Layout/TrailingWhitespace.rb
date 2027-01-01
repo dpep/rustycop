@@ -12,3 +12,4 @@
 #--- {"why": "A heredoc's newline is the last token, and the line in the heredoc ends the code.", "source": "f(<<A, <<B)\n#{<<C}\nc\nC\nA\nb \nB\n# c \n__END__\nd \n"}
 #--- {"why": "Comments go after the newline, and a block of them doesn't.", "source": "x = <<A\na \nA\n=begin\n__END__ \n__END__\nb \n=end\n"}
 #--- {"why": "A carriage return left of `\\r\\r\\n` is not in the line, and counts for what comes after.", "source": "x = 1 \r\r\ny = 2\t\r\r\n\r\r\nz = 3 \r"}
+#--- {"why": "Of a heredoc's line, what is after it is the last token.", "source": "<<A;\n__END__\nb \nA\n"}

@@ -2,7 +2,6 @@
 //! Bozhidar Batsov).
 
 use crate::cops::support::configurable_enforced_style::EnforcedStyle;
-use crate::cops::support::parser_tokens::last_token_start;
 use crate::cops::support::util::is_space;
 use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Part, Span};
 
@@ -30,7 +29,7 @@ impl Cop for LineContinuationSpacing {
         if ends.peek().is_none() && raw.last() != Some(&b'\\') {
             return;
         }
-        let last_line = match last_token_start(cx.tokens(), cx) {
+        let last_line = match cx.last_token_start() {
             Some(start) => cx.line(start),
             None => cx.source().code_line_count(),
         };
