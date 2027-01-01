@@ -109,10 +109,12 @@ Style/ConditionalAssignment	9	8c7d433d160f76a1
 Style/DirectiveScope	10	15f825bdbf1b1a6c
 Style/EmptyBlockParameter	1	e3b09992d07d06bd
 Style/Encoding	3	ad71a74aad8fe4fd
+Style/ExplicitBlockArgument	3	bf7074bb62a7b9ce
 Style/FileNull	4	376ff72b69fea59d
 Style/FrozenStringLiteralComment	25	28eb828ebec2b622
 Style/GlobalStdStream	1	d1b397f993f1e650
 Style/GuardClause	1	134042b1cb657908
+Style/HashAsLastArrayItem	3	a13c2d8e2ca96210
 Style/HashEachMethods	6	8b616c4dc55e7ab5
 Style/HashTransformKeys	10	fd5716b331816c4c
 Style/HashTransformValues	6	788eba958205fc61
@@ -125,6 +127,8 @@ Style/MethodCallWithoutArgsParentheses	6	2336a71a14df22e8
 Style/MethodDefParentheses	3	d37887c1ff9542e0
 Style/MultilineBlockChain	1	cde9a236afc34773
 Style/NestedParenthesizedCalls	1	b47c8a4db5ab15e6
+Style/NumericLiteralPrefix	2	789e2084a0f91c1e
+Style/NumericLiterals	2	11a3d6adcd3adf26
 Style/PercentQLiterals	2	fd2b3acbd97143cc
 Style/RedundantArgument	3	7ebbdb8ad31b6a72
 Style/RedundantBegin	13	3371defffb44b016
@@ -133,6 +137,7 @@ Style/RedundantParentheses	1	f15c9d0f649056b5
 Style/RedundantPercentQ	1	85174436022980ca
 Style/RedundantSelfAssignment	3	7ad76f4cc5d1035c
 Style/RedundantStringEscape	2	7aa4a89209d005ba
+Style/RescueModifier	3	6783e076933b1214
 Style/SafeNavigation	9	229c46fc2aa0e7bc
 Style/Semicolon	6	6f60324f57f1c919
 Style/SignalException	5	6b6abb1b650f8215

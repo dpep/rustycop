@@ -1,0 +1,29 @@
+{
+"cop": "Style/HashAsLastArrayItem",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "braces",
+"SupportedStyles": ["braces","no_braces"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/HashAsLastArrayItem.rb:1", "ruby": "3.4",
+"source": [
+"[1,",
+"  2, a: 1,",
+"  b: 2]",
+""],
+"offenses": [{"at":[2,6,3,6,12],"severity":"convention","message":"Wrap hash in `{` and `}`.","correctable":true,"safe":true,"edits":[[9,9,"{\n     "],[21,21,"\n     }"]]}]},
+{"spec": "ours/Style/HashAsLastArrayItem.rb:5", "ruby": "3.4",
+"source": [
+"[{ a: 1 }, b: 2]",
+""],
+"offenses": []},
+{"spec": "ours/Style/HashAsLastArrayItem.rb:7", "ruby": "3.4",
+"source": [
+"[1, **x]",
+""],
+"offenses": []}
+]
+}

@@ -1,0 +1,25 @@
+{
+"cop": "Style/NumericLiteralPrefix",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedOctalStyle": "zero_with_o",
+"SupportedOctalStyles": ["zero_with_o","zero_only"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/NumericLiteralPrefix.rb:1", "ruby": "3.4",
+"source": [
+"x = 0XFF + 0D99 + 0O17",
+""],
+"offenses": [
+{"at":[1,5,1,8,4],"severity":"convention","message":"Use 0x for hexadecimal literals.","correctable":true,"safe":true,"edits":[[4,8,"0xFF"]]},
+{"at":[1,12,1,15,4],"severity":"convention","message":"Do not use prefixes for decimal literals.","correctable":true,"safe":true,"edits":[[11,15,"99"]]},
+{"at":[1,19,1,22,4],"severity":"convention","message":"Use 0o for octal literals.","correctable":true,"safe":true,"edits":[[18,22,"0o17"]]}]},
+{"spec": "ours/Style/NumericLiteralPrefix.rb:3", "ruby": "3.4",
+"source": [
+"-0777r",
+""],
+"offenses": []}
+]
+}

@@ -1,0 +1,36 @@
+{
+"cop": "Style/ExplicitBlockArgument",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/ExplicitBlockArgument.rb:1", "ruby": "3.4",
+"source": [
+"def m(a:, **)",
+"  super do |x|",
+"    yield x",
+"  end",
+"end",
+""],
+"offenses": [{"at":[2,3,4,5,30],"severity":"convention","message":"Consider using explicit block argument in the surrounding method's signature over `yield`.","correctable":true,"safe":true,"edits":[[12,12,", &block"],[21,21,"(a: a, **, &block)"],[21,46,""]]}]},
+{"spec": "ours/Style/ExplicitBlockArgument.rb:7", "ruby": "3.4",
+"source": [
+"def m(a, &given)",
+"  foo { |x| yield(x) }",
+"  foo[1] { |x| yield(x) }",
+"end",
+""],
+"offenses": [
+{"at":[2,3,2,22,20],"severity":"convention","message":"Consider using explicit block argument in the surrounding method's signature over `yield`.","correctable":true,"safe":true,"edits":[[22,22,"(&given)"],[22,39,""]]},
+{"at":[3,3,3,25,23],"severity":"convention","message":"Consider using explicit block argument in the surrounding method's signature over `yield`.","correctable":true,"safe":true,"edits":[[47,47,", &given"],[48,65,""]]}]},
+{"spec": "ours/Style/ExplicitBlockArgument.rb:12", "ruby": "3.4",
+"source": [
+"def m",
+"  foo { |x, y| yield(y, x) }",
+"end",
+""],
+"offenses": []}
+]
+}

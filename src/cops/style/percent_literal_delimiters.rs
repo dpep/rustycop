@@ -1,38 +1,16 @@
-use crate::plugin::{ConfigError, Cop, CopDef, Cx, Interests, Kind, Node, Part, Span, Value};
-use std::collections::HashMap;
-
-const TYPES: [&str; 10] = ["%", "%i", "%I", "%q", "%Q", "%r", "%s", "%w", "%W", "%x"];
+use crate::cops::support::preferred_delimiters::PreferredDelimiters;
+use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Part, Span};
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Style/PercentLiteralDelimiters", |config| {
-        let mut preferred = HashMap::new();
-        if let Some(Value::Map(options)) = config.get("PreferredDelimiters") {
-            let invalid = options.iter().map(|(key, _)| key);
-            let invalid: Vec<&str> = invalid
-                .filter(|key| *key != "default" && !TYPES.contains(key))
-                .collect();
-            if !invalid.is_empty() {
-                return Err(ConfigError(format!(
-                    "Invalid preferred delimiter config key: {}",
-                    invalid.join(", ")
-                )));
-            }
-            let delimiters = |key| {
-                let mut chars = options.get(key)?.as_str()?.chars();
-                Some((chars.next()?, chars.next()?))
-            };
-            for name in TYPES {
-                if let Some(pair) = delimiters(name).or_else(|| delimiters("default")) {
-                    preferred.insert(name, pair);
-                }
-            }
-        }
-        Ok(PercentLiteralDelimiters { preferred })
+        Ok(PercentLiteralDelimiters {
+            preferred: PreferredDelimiters::new(config)?,
+        })
     })
 }
 
 struct PercentLiteralDelimiters {
-    preferred: HashMap<&'static str, (char, char)>,
+    preferred: PreferredDelimiters,
 }
 
 impl Cop for PercentLiteralDelimiters {
@@ -66,7 +44,7 @@ impl Cop for PercentLiteralDelimiters {
             Kind::Xstr => name == "%x",
             _ => matches!(name, "%" | "%Q" | "%q"),
         };
-        let Some(&(open, close)) = self.preferred.get(name).filter(|_| is_checked) else {
+        let Some([open, close]) = self.preferred.get(name).filter(|_| is_checked) else {
             return;
         };
         if used == open

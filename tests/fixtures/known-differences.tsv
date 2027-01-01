@@ -18,3 +18,13 @@ Lint/ArgumentMismatch	*	finds nothing without `AllCops/UseProjectIndex`, and wit
 Lint/DeprecatedReference	*	finds nothing without `AllCops/UseProjectIndex`, and with it the whole project is RuboCop's
 Lint/NameTypo	*	finds nothing without `AllCops/UseProjectIndex`, and with it the whole project is RuboCop's
 Lint/SuperArgumentMismatch	*	finds nothing without `AllCops/UseProjectIndex`, and with it the whole project is RuboCop's
+Style/RescueModifier	style/rescue_modifier_spec.rb:169	before Ruby 2.7 this `rescue` is around the assignment; such files are RuboCop's
+Lint/PercentStringArray	lint/percent_string_array_spec.rb:171	the file is in BINARY, which we leave to RuboCop
+Lint/PercentStringArray	lint/percent_string_array_spec.rb:171/corrected	the file is in BINARY, which we leave to RuboCop
+Lint/PercentStringArray	lint/percent_string_array_spec.rb:186	the file is in BINARY, which we leave to RuboCop
+Style/WordArray	style/word_array_spec.rb:350	a word that isn't UTF-8 is RuboCop's
+Style/WordArray	style/word_array_spec.rb:611	a word that isn't UTF-8 is RuboCop's
+Style/ParallelAssignment	style/parallel_assignment_spec.rb:572	before Ruby 2.7 this `rescue` is around the assignment; such files are RuboCop's
+Style/ParallelAssignment	style/parallel_assignment_spec.rb:644	before Ruby 2.7 this `rescue` is around the assignment; such files are RuboCop's
+Style/ParallelAssignment	style/parallel_assignment_spec.rb:680	before Ruby 2.7 this `rescue` is around the assignment; such files are RuboCop's
+Style/ParallelAssignment	style/parallel_assignment_spec.rb:833	before Ruby 2.7 this `rescue` is around the assignment; such files are RuboCop's
