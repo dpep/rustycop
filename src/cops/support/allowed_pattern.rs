@@ -18,16 +18,7 @@ impl AllowedPatterns {
         {
             patterns.extend(methods);
         }
-        let compile = |value: &Value| {
-            let pattern = match value {
-                Value::Regexp(literal) => RubyRegex::from_literal(literal),
-                Value::Str(source) => RubyRegex::new(source),
-                _ => Err("not a regexp or a string".to_owned()),
-            };
-            pattern.map_err(|error| ConfigError(format!("AllowedPatterns: {error}")))
-        };
-        let patterns = patterns.into_iter().map(compile);
-        patterns.collect::<Result<_, _>>().map(Self)
+        regexps("AllowedPatterns", &patterns).map(Self)
     }
 
     pub fn is_empty(&self) -> bool {
@@ -38,4 +29,17 @@ impl AllowedPatterns {
     pub fn allow(&self, text: &str) -> bool {
         self.0.iter().any(|pattern| pattern.is_match(text))
     }
+}
+
+/// Each of an option's patterns.
+pub(super) fn regexps(option: &str, patterns: &[&Value]) -> Result<Vec<RubyRegex>, ConfigError> {
+    let compile = |value: &&Value| {
+        let pattern = match value {
+            Value::Regexp(literal) => RubyRegex::from_literal(literal),
+            Value::Str(source) => RubyRegex::new(source),
+            _ => Err("not a regexp or a string".to_owned()),
+        };
+        pattern.map_err(|error| ConfigError(format!("{option}: {error}")))
+    };
+    patterns.iter().map(compile).collect()
 }

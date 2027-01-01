@@ -10,3 +10,6 @@ Lint/UnreachableCode	lint/unreachable_code_spec.rb:61.4	`retry` outside a rescue
 Lint/UnreachableCode	lint/unreachable_code_spec.rb:75.4	`retry` outside a rescue: Prism rejects it, as Ruby does, and RuboCop uses an older parser for targets below 3.3
 Lint/UnreachableCode	lint/unreachable_code_spec.rb:92.4	`retry` outside a rescue: Prism rejects it, as Ruby does, and RuboCop uses an older parser for targets below 3.3
 Lint/UnreachableCode	lint/unreachable_code_spec.rb:110.4	`retry` outside a rescue: Prism rejects it, as Ruby does, and RuboCop uses an older parser for targets below 3.3
+Naming/VariableNumber	naming/variable_number_spec.rb:30.13	`_1 = 1`: Prism rejects it, as Ruby does since 3.0, and RuboCop uses an older parser for targets below 3.3
+Naming/VariableNumber	naming/variable_number_spec.rb:30.28	`_1 = 1`: Prism rejects it, as Ruby does since 3.0, and RuboCop uses an older parser for targets below 3.3
+Naming/VariableNumber	naming/variable_number_spec.rb:30.39	`_1 = 1`: Prism rejects it, as Ruby does since 3.0, and RuboCop uses an older parser for targets below 3.3

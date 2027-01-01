@@ -62,7 +62,8 @@ fn jaro(a: &[char], b: &[char]) -> f64 {
     (matched / a.len() as f64 + matched / b.len() as f64 + (matched - moved) / matched) / 3.0
 }
 
-fn levenshtein(a: &str, b: &str) -> usize {
+/// `DidYouMean::Levenshtein.distance`
+pub fn levenshtein(a: &str, b: &str) -> usize {
     let b: Vec<char> = b.chars().collect();
     let mut row: Vec<usize> = (0..=b.len()).collect();
     for (i, a) in a.chars().enumerate() {

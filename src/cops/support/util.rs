@@ -9,6 +9,12 @@ pub fn is_space(c: char) -> bool {
     matches!(c, ' ' | '\t'..='\r')
 }
 
+/// Whether the text has this word, which is in lower case, in any case.
+pub fn has_word(text: &str, word: &str) -> bool {
+    let mut windows = text.as_bytes().windows(word.len());
+    windows.any(|window| window.eq_ignore_ascii_case(word.as_bytes()))
+}
+
 /// Nothing but whitespace precedes it on its line: `begins_its_line?`. An
 /// empty line, or the end of the file, begins with nothing.
 pub fn begins_its_line(cx: &Cx<'_>, at: impl Into<Span>) -> bool {
