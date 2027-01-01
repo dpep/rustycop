@@ -310,7 +310,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             slots: first + 2,
             body,
             at: member.at,
-            depends_on: None,
+            is_pure: false,
         });
         Ok(index)
     }
@@ -750,7 +750,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             slots: locals.slots.max(1),
             body,
             at: member.at,
-            depends_on: None,
+            is_pure: false,
         });
         Ok(Some(self.program.methods.len() - 1))
     }

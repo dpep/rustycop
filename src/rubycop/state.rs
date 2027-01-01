@@ -1,6 +1,6 @@
 //! What a cop remembers from one callback to the next in a file.
 
-use super::value::{Dict, List, Value};
+use super::value::Value;
 use crate::tree::{Node, Part};
 use rustc_hash::FxHashMap;
 
@@ -8,7 +8,7 @@ pub(super) struct FileState<'r> {
     /// By their place in `Program::ivars`.
     pub(super) ivars: Vec<Value<'r>>,
     ignored: Vec<Node<'r>>,
-    /// Whether a method says yes to a name, for those with `Method::depends_on`.
+    /// Whether a method says yes to a name, for those with `Method::is_pure`.
     answers: FxHashMap<(usize, &'r str), bool>,
 }
 
@@ -28,30 +28,14 @@ impl<'r> FileState<'r> {
 
     pub(super) fn set_ivar(&mut self, index: usize, value: Value<'r>) {
         self.ivars[index] = value;
-        self.answers.clear();
     }
 
     pub(super) fn answer(&self, method: usize, name: &'r str) -> Option<bool> {
         self.answers.get(&(method, name)).copied()
     }
 
-    /// Keeps an answer that came from these instance variables, if nothing can
-    /// change inside of them.
-    pub(super) fn keep(&mut self, method: usize, name: &'r str, from: &[usize], answer: bool) {
-        let is_fixed = |index: &usize| {
-            matches!(
-                self.ivars[*index],
-                Value::Nil
-                    | Value::Bool(_)
-                    | Value::Sym(_)
-                    | Value::Hash(Dict::Ref(_))
-                    | Value::Array(List::Ref(_))
-                    | Value::Set(List::Ref(_))
-            )
-        };
-        if from.iter().all(is_fixed) {
-            self.answers.insert((method, name), answer);
-        }
+    pub(super) fn keep(&mut self, method: usize, name: &'r str, answer: bool) {
+        self.answers.insert((method, name), answer);
     }
 
     pub(super) fn ignore(&mut self, node: Node<'r>) {

@@ -1137,12 +1137,12 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
     ) -> bool {
         let known = match (callee, slot, me, args) {
             (Callee::Method(method), Slot::Name(name), None, []) => {
-                let depends_on = self.program.methods[method].depends_on.as_deref();
-                depends_on.map(|on| (method, name, on))
+                let is_pure = self.program.methods[method].is_pure;
+                is_pure.then_some((method, name))
             }
             _ => None,
         };
-        if let Some((method, name, _)) = known
+        if let Some((method, name)) = known
             && let Some(answer) = self.state.borrow().answer(method, name)
         {
             return answer;
@@ -1157,10 +1157,10 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
             self.run_own(callee, values, &[], None, at)
         };
         let answer = self.catch(run, at);
-        if let Some((method, name, on)) = known
+        if let Some((method, name)) = known
             && self.stopped.borrow().is_none()
         {
-            self.state.borrow_mut().keep(method, name, on, answer);
+            self.state.borrow_mut().keep(method, name, answer);
         }
         answer
     }

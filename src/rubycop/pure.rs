@@ -4,23 +4,20 @@
 use super::ir::{Callee, Expr, Name, Program};
 use super::methods::Method;
 
-/// What the method's answer depends on besides its argument: the places of what
-/// modules hold, among `Program::ivars`. `None` if it may depend on more, or do
-/// something.
-pub(super) fn depends_on(program: &Program, method: usize) -> Option<Vec<usize>> {
+/// Whether the method takes one argument, does nothing, and answers from that and
+/// the config alone. What a module holds is the config's, too: `Library` lets no
+/// other be read.
+pub(super) fn is_pure(program: &Program, method: usize) -> bool {
     let mut reader = Reader {
         program,
         open: Vec::new(),
-        globals: Vec::new(),
     };
-    (program.methods[method].params.plain() == Some(1) && reader.method(method))
-        .then_some(reader.globals)
+    program.methods[method].params.plain() == Some(1) && reader.method(method)
 }
 
 struct Reader<'p> {
     program: &'p Program,
     open: Vec<usize>,
-    globals: Vec<usize>,
 }
 
 impl Reader<'_> {
@@ -45,11 +42,8 @@ impl Reader<'_> {
             | Expr::Str(_)
             | Expr::Constant(_)
             | Expr::Setting(_)
+            | Expr::Global(..)
             | Expr::Local(_) => true,
-            Expr::Global(index, _) => {
-                self.globals.push(*index);
-                true
-            }
             Expr::SetLocal(_, value) | Expr::Return(value) => self.expr(value),
             Expr::Seq(all) => all.iter().all(|expr| self.expr(expr)),
             Expr::If(parts) => self.expr(&parts.0) && self.expr(&parts.1) && self.expr(&parts.2),

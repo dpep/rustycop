@@ -243,7 +243,7 @@ fn compile<'l>(
     }
     let mut program = lowerer.program;
     for method in 0..program.methods.len() {
-        program.methods[method].depends_on = pure::depends_on(&program, method);
+        program.methods[method].is_pure = pure::is_pure(&program, method);
     }
     let none = || vec![None; Kind::ALL.len()];
     let mut compiled = Compiled {
