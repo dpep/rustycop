@@ -83,31 +83,30 @@ impl EmptyLiteral {
 
 fn made_by(node: Node<'_>) -> Option<Empty> {
     let argument = node.first_argument();
-    let is_empty_array = argument.is_some_and(|it| {
+    let is_empty_array = |it: Node<'_>| {
         it.kind() == Kind::Array && it.first_child().is_none() && it.right_sibling().is_none()
-    });
+    };
     let Some(class) = node.receiver() else {
         return match node.method_name()? {
-            "Array" if is_empty_array => Some(Empty::Array),
-            "Hash" if is_empty_array => Some(Empty::Hash),
+            "Array" if argument.is_some_and(is_empty_array) => Some(Empty::Array),
+            "Hash" if argument.is_some_and(is_empty_array) => Some(Empty::Hash),
             _ => None,
         };
     };
+    let class_name = class.name().filter(|_| class.kind() == Kind::Const)?;
+    let (empty, allows_array) = match class_name {
+        "Array" => (Empty::Array, true),
+        "Hash" => (Empty::Hash, false),
+        "String" => (Empty::String, false),
+        _ => return None,
+    };
     let is_new = node.is_method("new");
-    if !is_new && !node.is_method("[]") {
-        return None;
-    }
-    let is_without_arguments = argument.is_none();
-    if class.is_global_const("Array") {
-        let is_empty = is_without_arguments || is_new && is_empty_array;
-        (is_empty && !(is_new && is_in_new(node, "Array"))).then_some(Empty::Array)
-    } else if class.is_global_const("Hash") {
-        let is_plain = !(is_new && is_in_new(node, "Hash"));
-        (is_without_arguments && is_plain).then_some(Empty::Hash)
-    } else {
-        let is_string = is_new && class.is_global_const("String");
-        (is_without_arguments && is_string).then_some(Empty::String)
-    }
+    let is_called_so = match empty {
+        Empty::String => is_new,
+        _ => is_new && !is_in_new(node, class_name) || node.is_method("[]"),
+    };
+    let is_empty = argument.is_none_or(|it| is_new && allows_array && is_empty_array(it));
+    (is_called_so && is_empty && class.is_global_const(class_name)).then_some(empty)
 }
 
 /// Its parent is a block given to the class's `new`, if not by this call.

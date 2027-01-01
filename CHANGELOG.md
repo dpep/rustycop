@@ -11,6 +11,14 @@
 - New native cops: `Layout/MultilineBlockLayout`, `Layout/SpaceAfterMethodName`, `Lint/DuplicateBranch`,
   `Lint/ImplicitStringConcatenation`, `Lint/UselessSetterCall`, `Style/ClassCheck`, `Style/EmptyMethod`, `Style/Lambda`,
   `Style/LambdaCall`, `Style/RedundantAssignment` and `Style/RedundantReturn`.
+- More new native cops: `Layout/BlockEndNewline`, `Layout/CaseIndentation`, `Layout/ClosingHeredocIndentation`,
+  `Lint/IneffectiveAccessModifier`, `Lint/RedundantWithObject`, `Lint/TopLevelReturnWithArgument`,
+  `Lint/UnifiedInteger`, `Naming/RescuedExceptionsVariableName`, `Style/Alias`, `Style/CaseEquality`,
+  `Style/CombinableLoops`, `Style/EachForSimpleLoop`, `Style/EachWithObject`, `Style/EmptyLambdaParameter`,
+  `Style/EmptyLiteral`, `Style/ExpandPathArguments`, `Style/For`, `Style/MultipleComparison`, `Style/NegatedIf`,
+  `Style/NegatedUnless`, `Style/NegatedWhile`, `Style/OrAssignment`, `Style/Proc`, `Style/RedundantFetchBlock`,
+  `Style/RedundantSortBy`, `Style/SingleLineMethods`, `Style/StderrPuts`, `Style/TernaryParentheses` and
+  `Style/TrailingBodyOnMethodDefinition`.
 - Runs on large projects take about a quarter less time, apart from what RuboCop does: directories are listed in
   parallel, Include and Exclude patterns match faster, and a run with nothing changed looks at fewer of them.
 - `Lint/ShadowedException` rarely needs RuboCop for a file that rescues exceptions of a gem, of the project or of Ruby's

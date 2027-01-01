@@ -40,7 +40,8 @@ fn check_file<'a>(node: Node<'a>, path: Node<'a>, from: Node<'a>, cx: &mut Cx<'a
         return;
     };
     let mut inside = path.source().chars();
-    (inside.next(), inside.next_back());
+    inside.next();
+    inside.next_back();
     let current = inside.as_str();
     let steps = depth(current);
     let parent = parent_path(current);
