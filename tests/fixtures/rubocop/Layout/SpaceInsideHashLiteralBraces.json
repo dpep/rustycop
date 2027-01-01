@@ -23,7 +23,9 @@
 {"at":[1,5,1,5,1],"severity":"convention","message":"Space inside { missing.","correctable":true,"safe":true,"edits":[[5,5," "]]},
 {"at":[1,16,1,16,1],"severity":"convention","message":"Space inside } missing.","correctable":true,"safe":true,"edits":[[15,15," "]]},
 {"at":[2,5,2,5,1],"severity":"convention","message":"Space inside { missing.","correctable":true,"safe":true,"edits":[[22,22," "]]},
-{"at":[2,12,2,12,1],"severity":"convention","message":"Space inside } missing.","correctable":true,"safe":true,"edits":[[28,28," "]]}]},
+{"at":[2,12,2,12,1],"severity":"convention","message":"Space inside } missing.","correctable":true,"safe":true,"edits":[[28,28," "]]}],
+"allows": [["style","EnforcedStyle",""]],
+"left_allows": [["style","EnforcedStyle","space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:92", "ruby": "2.7",
 "source": [
 "h = { a: 1}",
@@ -31,7 +33,11 @@
 "corrected": [
 "h = { a: 1 }",
 ""],
-"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Space inside } missing.","correctable":true,"safe":true,"edits":[[10,10," "]]}]},
+"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Space inside } missing.","correctable":true,"safe":true,"edits":[[10,10," "]]}],
+"allows": [
+["style","EnforcedStyle","space"],
+["style","EnforcedStyle",""]],
+"left_allows": [["style","EnforcedStyle","space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:103", "ruby": "2.7",
 "source": [
 "h = {a: '{'}",
@@ -41,13 +47,16 @@
 ""],
 "offenses": [
 {"at":[1,5,1,5,1],"severity":"convention","message":"Space inside { missing.","correctable":true,"safe":true,"edits":[[5,5," "]]},
-{"at":[1,12,1,12,1],"severity":"convention","message":"Space inside } missing.","correctable":true,"safe":true,"edits":[[11,11," "]]}]},
+{"at":[1,12,1,12,1],"severity":"convention","message":"Space inside } missing.","correctable":true,"safe":true,"edits":[[11,11," "]]}],
+"allows": [["style","EnforcedStyle",""]],
+"left_allows": [["style","EnforcedStyle","space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:385", "ruby": "2.7",
 "source": [
 "h = { a: 1, b: 2 }",
 "h = { a => 1 }",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:392", "ruby": "2.7",
 "source": ["x(a: b.c)"],
 "offenses": []},
@@ -56,7 +65,8 @@
 "offenses": []},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:9", "ruby": "2.7",
 "source": ["h = {}"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:13", "ruby": "2.7",
 "source": [
 "h = { }",
@@ -64,7 +74,9 @@
 "corrected": [
 "h = {}",
 ""],
-"offenses": [{"at":[1,6,1,6,1],"severity":"convention","message":"Space inside empty hash literal braces detected.","correctable":true,"safe":true,"edits":[[5,6,""]]}]},
+"offenses": [{"at":[1,6,1,6,1],"severity":"convention","message":"Space inside empty hash literal braces detected.","correctable":true,"safe":true,"edits":[[5,6,""]]}],
+"allows": [["style","EnforcedStyle",""]],
+"left_allows": [["style","EnforcedStyle","space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:28", "ruby": "2.7",
 "source": [
 "h = {",
@@ -73,10 +85,12 @@
 "corrected": [
 "h = {}",
 ""],
-"offenses": [{"at":[1,6,2,1,1],"severity":"convention","message":"Space inside empty hash literal braces detected.","correctable":true,"safe":true,"edits":[[5,6,""]]}]},
+"offenses": [{"at":[1,6,2,1,1],"severity":"convention","message":"Space inside empty hash literal braces detected.","correctable":true,"safe":true,"edits":[[5,6,""]]}],
+"left_allows": [["style","EnforcedStyle","space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:44", "ruby": "2.7", "config": {"Layout/SpaceInsideHashLiteralBraces":{"EnforcedStyleForEmptyBraces":"space"}},
 "source": ["h = { }"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:48", "ruby": "2.7", "config": {"Layout/SpaceInsideHashLiteralBraces":{"EnforcedStyleForEmptyBraces":"space"}},
 "source": [
 "h = {}",
@@ -84,7 +98,9 @@
 "corrected": [
 "h = { }",
 ""],
-"offenses": [{"at":[1,5,1,5,1],"severity":"convention","message":"Space inside empty hash literal braces missing.","correctable":true,"safe":true,"edits":[[5,5," "]]}]},
+"offenses": [{"at":[1,5,1,5,1],"severity":"convention","message":"Space inside empty hash literal braces missing.","correctable":true,"safe":true,"edits":[[5,5," "]]}],
+"allows": [["style","EnforcedStyle",""]],
+"left_allows": [["style","EnforcedStyle","space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:60", "ruby": "2.7", "config": {"Layout/SpaceInsideHashLiteralBraces":{"EnforcedStyleForEmptyBraces":"space"}},
 "source": [
 "foo({key: value} => {key: value})",
@@ -96,7 +112,9 @@
 {"at":[1,5,1,5,1],"severity":"convention","message":"Space inside { missing.","correctable":true,"safe":true,"edits":[[5,5," "]]},
 {"at":[1,32,1,32,1],"severity":"convention","message":"Space inside } missing.","correctable":true,"safe":true,"edits":[[31,31," "]]},
 {"at":[1,16,1,16,1],"severity":"convention","message":"Space inside } missing.","correctable":true,"safe":true,"edits":[[15,15," "]]},
-{"at":[1,21,1,21,1],"severity":"convention","message":"Space inside { missing.","correctable":true,"safe":true,"edits":[[21,21," "]]}]},
+{"at":[1,21,1,21,1],"severity":"convention","message":"Space inside { missing.","correctable":true,"safe":true,"edits":[[21,21," "]]}],
+"allows": [["style","EnforcedStyle",""]],
+"left_allows": [["style","EnforcedStyle","space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:116", "ruby": "2.7",
 "source": [
 "case foo",
@@ -110,14 +128,17 @@
 ""],
 "offenses": [
 {"at":[2,4,2,4,1],"severity":"convention","message":"Space inside { missing.","correctable":true,"safe":true,"edits":[[13,13," "]]},
-{"at":[2,17,2,17,1],"severity":"convention","message":"Space inside } missing.","correctable":true,"safe":true,"edits":[[25,25," "]]}]},
+{"at":[2,17,2,17,1],"severity":"convention","message":"Space inside } missing.","correctable":true,"safe":true,"edits":[[25,25," "]]}],
+"allows": [["style","EnforcedStyle",""]],
+"left_allows": [["style","EnforcedStyle","space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:132", "ruby": "2.7",
 "source": [
 "case foo",
 "in { k1: 0, k2: 1 }",
 "end",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:142", "ruby": "2.7",
 "source": [
 "foo in {k1: 0, k2: 1}",
@@ -127,12 +148,15 @@
 ""],
 "offenses": [
 {"at":[1,8,1,8,1],"severity":"convention","message":"Space inside { missing.","correctable":true,"safe":true,"edits":[[8,8," "]]},
-{"at":[1,21,1,21,1],"severity":"convention","message":"Space inside } missing.","correctable":true,"safe":true,"edits":[[20,20," "]]}]},
+{"at":[1,21,1,21,1],"severity":"convention","message":"Space inside } missing.","correctable":true,"safe":true,"edits":[[20,20," "]]}],
+"allows": [["style","EnforcedStyle",""]],
+"left_allows": [["style","EnforcedStyle","space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:154", "ruby": "2.7",
 "source": [
 "foo in { k1: 0, k2: 1 }",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:162", "ruby": "3.0",
 "source": [
 "foo => {k1: 0, k2: 1}",
@@ -142,12 +166,15 @@
 ""],
 "offenses": [
 {"at":[1,8,1,8,1],"severity":"convention","message":"Space inside { missing.","correctable":true,"safe":true,"edits":[[8,8," "]]},
-{"at":[1,21,1,21,1],"severity":"convention","message":"Space inside } missing.","correctable":true,"safe":true,"edits":[[20,20," "]]}]},
+{"at":[1,21,1,21,1],"severity":"convention","message":"Space inside } missing.","correctable":true,"safe":true,"edits":[[20,20," "]]}],
+"allows": [["style","EnforcedStyle",""]],
+"left_allows": [["style","EnforcedStyle","space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:174", "ruby": "3.0",
 "source": [
 "foo => { k1: 0, k2: 1 }",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:184", "ruby": "2.7", "config": {"Layout/SpaceInsideHashLiteralBraces":{"EnforcedStyle":"no_space"}},
 "source": [
 "h = { a: 1, b: 2 }",
@@ -157,7 +184,9 @@
 ""],
 "offenses": [
 {"at":[1,6,1,6,1],"severity":"convention","message":"Space inside { detected.","correctable":true,"safe":true,"edits":[[5,6,""]]},
-{"at":[1,17,1,17,1],"severity":"convention","message":"Space inside } detected.","correctable":true,"safe":true,"edits":[[16,17,""]]}]},
+{"at":[1,17,1,17,1],"severity":"convention","message":"Space inside } detected.","correctable":true,"safe":true,"edits":[[16,17,""]]}],
+"allows": [["style","EnforcedStyle",""]],
+"left_allows": [["style","EnforcedStyle","no_space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:196", "ruby": "2.7", "config": {"Layout/SpaceInsideHashLiteralBraces":{"EnforcedStyle":"no_space"}},
 "source": [
 "h = {a: 1 }",
@@ -165,7 +194,11 @@
 "corrected": [
 "h = {a: 1}",
 ""],
-"offenses": [{"at":[1,10,1,10,1],"severity":"convention","message":"Space inside } detected.","correctable":true,"safe":true,"edits":[[9,10,""]]}]},
+"offenses": [{"at":[1,10,1,10,1],"severity":"convention","message":"Space inside } detected.","correctable":true,"safe":true,"edits":[[9,10,""]]}],
+"allows": [
+["style","EnforcedStyle","no_space"],
+["style","EnforcedStyle",""]],
+"left_allows": [["style","EnforcedStyle","no_space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:207", "ruby": "2.7", "config": {"Layout/SpaceInsideHashLiteralBraces":{"EnforcedStyle":"no_space"}},
 "source": [
 "h = { a: '{' }",
@@ -175,13 +208,16 @@
 ""],
 "offenses": [
 {"at":[1,6,1,6,1],"severity":"convention","message":"Space inside { detected.","correctable":true,"safe":true,"edits":[[5,6,""]]},
-{"at":[1,13,1,13,1],"severity":"convention","message":"Space inside } detected.","correctable":true,"safe":true,"edits":[[12,13,""]]}]},
+{"at":[1,13,1,13,1],"severity":"convention","message":"Space inside } detected.","correctable":true,"safe":true,"edits":[[12,13,""]]}],
+"allows": [["style","EnforcedStyle",""]],
+"left_allows": [["style","EnforcedStyle","no_space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:219", "ruby": "2.7", "config": {"Layout/SpaceInsideHashLiteralBraces":{"EnforcedStyle":"no_space"}},
 "source": [
 "h = {a: 1, b: 2}",
 "h = {a => 1}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","no_space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:226", "ruby": "2.7", "config": {"Layout/SpaceInsideHashLiteralBraces":{"EnforcedStyle":"no_space"}},
 "source": [
 "h = {",
@@ -202,7 +238,8 @@
 "source": [
 "foo({key: value} => {key: value})",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","no_space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:253", "ruby": "2.7", "config": {"Layout/SpaceInsideHashLiteralBraces":{"EnforcedStyle":"no_space"}},
 "source": [
 "case foo",
@@ -216,14 +253,17 @@
 ""],
 "offenses": [
 {"at":[2,5,2,5,1],"severity":"convention","message":"Space inside { detected.","correctable":true,"safe":true,"edits":[[13,14,""]]},
-{"at":[2,18,2,18,1],"severity":"convention","message":"Space inside } detected.","correctable":true,"safe":true,"edits":[[26,27,""]]}]},
+{"at":[2,18,2,18,1],"severity":"convention","message":"Space inside } detected.","correctable":true,"safe":true,"edits":[[26,27,""]]}],
+"allows": [["style","EnforcedStyle",""]],
+"left_allows": [["style","EnforcedStyle","no_space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:269", "ruby": "2.7", "config": {"Layout/SpaceInsideHashLiteralBraces":{"EnforcedStyle":"no_space"}},
 "source": [
 "case foo",
 "in {k1: 0, k2: 1}",
 "end",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","no_space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:279", "ruby": "2.7", "config": {"Layout/SpaceInsideHashLiteralBraces":{"EnforcedStyle":"no_space"}},
 "source": [
 "foo in { k1: 0, k2: 1 }",
@@ -233,12 +273,15 @@
 ""],
 "offenses": [
 {"at":[1,9,1,9,1],"severity":"convention","message":"Space inside { detected.","correctable":true,"safe":true,"edits":[[8,9,""]]},
-{"at":[1,22,1,22,1],"severity":"convention","message":"Space inside } detected.","correctable":true,"safe":true,"edits":[[21,22,""]]}]},
+{"at":[1,22,1,22,1],"severity":"convention","message":"Space inside } detected.","correctable":true,"safe":true,"edits":[[21,22,""]]}],
+"allows": [["style","EnforcedStyle",""]],
+"left_allows": [["style","EnforcedStyle","no_space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:291", "ruby": "2.7", "config": {"Layout/SpaceInsideHashLiteralBraces":{"EnforcedStyle":"no_space"}},
 "source": [
 "foo in {k1: 0, k2: 1}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","no_space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:299", "ruby": "3.0", "config": {"Layout/SpaceInsideHashLiteralBraces":{"EnforcedStyle":"no_space"}},
 "source": [
 "foo => { k1: 0, k2: 1 }",
@@ -248,17 +291,21 @@
 ""],
 "offenses": [
 {"at":[1,9,1,9,1],"severity":"convention","message":"Space inside { detected.","correctable":true,"safe":true,"edits":[[8,9,""]]},
-{"at":[1,22,1,22,1],"severity":"convention","message":"Space inside } detected.","correctable":true,"safe":true,"edits":[[21,22,""]]}]},
+{"at":[1,22,1,22,1],"severity":"convention","message":"Space inside } detected.","correctable":true,"safe":true,"edits":[[21,22,""]]}],
+"allows": [["style","EnforcedStyle",""]],
+"left_allows": [["style","EnforcedStyle","no_space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:311", "ruby": "3.0", "config": {"Layout/SpaceInsideHashLiteralBraces":{"EnforcedStyle":"no_space"}},
 "source": [
 "foo => {k1: 0, k2: 1}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","no_space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:322", "ruby": "2.7", "config": {"Layout/SpaceInsideHashLiteralBraces":{"EnforcedStyle":"compact"}},
 "source": [
 "h = { a: 1, b: 2 }",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","compact"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:328", "ruby": "2.7", "config": {"Layout/SpaceInsideHashLiteralBraces":{"EnforcedStyle":"compact"}},
 "source": [
 "h = { a: { a: 1, b: 2 } }",
@@ -266,7 +313,12 @@
 "corrected": [
 "h = { a: { a: 1, b: 2 }}",
 ""],
-"offenses": [{"at":[1,24,1,24,1],"severity":"convention","message":"Space inside } detected.","correctable":true,"safe":true,"edits":[[23,24,""]]}]},
+"offenses": [{"at":[1,24,1,24,1],"severity":"convention","message":"Space inside } detected.","correctable":true,"safe":true,"edits":[[23,24,""]]}],
+"allows": [
+["style","EnforcedStyle","compact"],
+["style","EnforcedStyle","","compact"],
+["style","EnforcedStyle","compact"]],
+"left_allows": [["style","EnforcedStyle","compact"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:339", "ruby": "2.7", "config": {"Layout/SpaceInsideHashLiteralBraces":{"EnforcedStyle":"compact"}},
 "source": [
 "h = {a: 1 }",
@@ -274,7 +326,11 @@
 "corrected": [
 "h = { a: 1 }",
 ""],
-"offenses": [{"at":[1,5,1,5,1],"severity":"convention","message":"Space inside { missing.","correctable":true,"safe":true,"edits":[[5,5," "]]}]},
+"offenses": [{"at":[1,5,1,5,1],"severity":"convention","message":"Space inside { missing.","correctable":true,"safe":true,"edits":[[5,5," "]]}],
+"allows": [
+["style","EnforcedStyle",""],
+["style","EnforcedStyle","compact"]],
+"left_allows": [["style","EnforcedStyle","compact"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:350", "ruby": "2.7", "config": {"Layout/SpaceInsideHashLiteralBraces":{"EnforcedStyle":"compact"}},
 "source": [
 "h = {a: 1, b: 2}",
@@ -288,7 +344,9 @@
 {"at":[1,5,1,5,1],"severity":"convention","message":"Space inside { missing.","correctable":true,"safe":true,"edits":[[5,5," "]]},
 {"at":[1,16,1,16,1],"severity":"convention","message":"Space inside } missing.","correctable":true,"safe":true,"edits":[[15,15," "]]},
 {"at":[2,5,2,5,1],"severity":"convention","message":"Space inside { missing.","correctable":true,"safe":true,"edits":[[22,22," "]]},
-{"at":[2,12,2,12,1],"severity":"convention","message":"Space inside } missing.","correctable":true,"safe":true,"edits":[[28,28," "]]}]},
+{"at":[2,12,2,12,1],"severity":"convention","message":"Space inside } missing.","correctable":true,"safe":true,"edits":[[28,28," "]]}],
+"allows": [["style","EnforcedStyle",""]],
+"left_allows": [["style","EnforcedStyle","compact"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:366", "ruby": "2.7", "config": {"Layout/SpaceInsideHashLiteralBraces":{"EnforcedStyle":"compact"}},
 "source": [
 "h = {",
@@ -307,10 +365,12 @@
 "offenses": []},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:404", "ruby": "2.7",
 "source": ["Hash[{ x: 1 } => [1]]"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:411", "ruby": "2.7",
 "source": ["{ key: \"{\" }"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","space"]]},
 {"spec": "layout/space_inside_hash_literal_braces_spec.rb:418", "ruby": "2.7",
 "source": [
 "{}",
@@ -322,6 +382,10 @@
 ""],
 "offenses": [
 {"at":[2,1,2,1,1],"severity":"convention","message":"Space inside { missing.","correctable":true,"safe":true,"edits":[[4,4," "]]},
-{"at":[2,8,2,8,1],"severity":"convention","message":"Space inside } missing.","correctable":true,"safe":true,"edits":[[10,10," "]]}]}
+{"at":[2,8,2,8,1],"severity":"convention","message":"Space inside } missing.","correctable":true,"safe":true,"edits":[[10,10," "]]}],
+"allows": [
+["style","EnforcedStyle","space"],
+["style","EnforcedStyle",""]],
+"left_allows": [["style","EnforcedStyle","space"]]}
 ]
 }

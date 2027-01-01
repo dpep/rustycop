@@ -17,7 +17,9 @@
 "something",
 "  .method_name",
 ""],
-"offenses": [{"at":[1,10,1,10,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[9,13,"\n  ."]]}]},
+"offenses": [{"at":[1,10,1,10,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[9,13,"\n  ."]]}],
+"allows": [["style","EnforcedStyle","trailing"]],
+"left_allows": [["style","EnforcedStyle","leading"]]},
 {"spec": "layout/dot_position_spec.rb:20", "ruby": "2.7",
 "source": [
 "something",
@@ -31,7 +33,11 @@
 "something",
 "  .method_name",
 ""],
-"offenses": [{"at":[3,10,3,10,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[34,38,"\n  ."]]}]},
+"offenses": [{"at":[3,10,3,10,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[34,38,"\n  ."]]}],
+"allows": [
+["style","EnforcedStyle","leading"],
+["style","EnforcedStyle","trailing"]],
+"left_allows": [["style","EnforcedStyle","leading"]]},
 {"spec": "layout/dot_position_spec.rb:37", "ruby": "2.7",
 "source": [
 "foo",
@@ -44,13 +50,18 @@
 "  .bar",
 "  .baz",
 ""],
-"offenses": [{"at":[3,3,3,3,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[11,17,"  ."]]}]},
+"offenses": [{"at":[3,3,3,3,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[11,17,"  ."]]}],
+"allows": [
+["style","EnforcedStyle","trailing"],
+["style","EnforcedStyle","leading"]],
+"left_allows": [["style","EnforcedStyle","leading"]]},
 {"spec": "layout/dot_position_spec.rb:53", "ruby": "2.7",
 "source": [
 "something",
 "  .method_name",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","leading"]]},
 {"spec": "layout/dot_position_spec.rb:60", "ruby": "2.7",
 "source": ["puts something"],
 "offenses": []},
@@ -63,24 +74,29 @@
 "l",
 ".(1)",
 ""],
-"offenses": [{"at":[1,2,1,2,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[1,3,"\n."]]}]},
+"offenses": [{"at":[1,2,1,2,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[1,3,"\n."]]}],
+"allows": [["style","EnforcedStyle","trailing"]],
+"left_allows": [["style","EnforcedStyle","leading"]]},
 {"spec": "layout/dot_position_spec.rb:77", "ruby": "2.7",
 "source": ["something.method_name"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","leading"]]},
 {"spec": "layout/dot_position_spec.rb:82", "ruby": "2.7",
 "source": [
 "something.",
 "# a comment here",
 "  method_name",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","leading"]]},
 {"spec": "layout/dot_position_spec.rb:92", "ruby": "2.7",
 "source": [
 "something.",
 "",
 "  method_name",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","leading"]]},
 {"spec": "layout/dot_position_spec.rb:102", "ruby": "2.7",
 "source": [
 "something(",
@@ -94,7 +110,9 @@
 ")",
 "  .method_name",
 ""],
-"offenses": [{"at":[3,2,3,2,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[23,27,"\n  ."]]}]},
+"offenses": [{"at":[3,2,3,2,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[23,27,"\n  ."]]}],
+"allows": [["style","EnforcedStyle","trailing"]],
+"left_allows": [["style","EnforcedStyle","leading"]]},
 {"spec": "layout/dot_position_spec.rb:121", "ruby": "2.7",
 "source": [
 "something",
@@ -108,13 +126,18 @@
 "something",
 "  &.method_name",
 ""],
-"offenses": [{"at":[3,10,3,11,2],"severity":"convention","message":"Place the &. on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[35,40,"\n  &."]]}]},
+"offenses": [{"at":[3,10,3,11,2],"severity":"convention","message":"Place the &. on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[35,40,"\n  &."]]}],
+"allows": [
+["style","EnforcedStyle","leading"],
+["style","EnforcedStyle","trailing"]],
+"left_allows": [["style","EnforcedStyle","leading"]]},
 {"spec": "layout/dot_position_spec.rb:138", "ruby": "2.7",
 "source": [
 "something",
 "  &.method_name",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","leading"]]},
 {"spec": "layout/dot_position_spec.rb:147", "ruby": "2.7",
 "source": [
 "@objects = @objects.where(type: :a)",
@@ -132,7 +155,11 @@
 ""],
 "offenses": [
 {"at":[4,16,4,16,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[73,77,"\n  ."]]},
-{"at":[3,20,3,20,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[56,60,"\n  ."]]}]},
+{"at":[3,20,3,20,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[56,60,"\n  ."]]}],
+"allows": [
+["style","EnforcedStyle","leading"],
+["style","EnforcedStyle","trailing"]],
+"left_allows": [["style","EnforcedStyle","leading"]]},
 {"spec": "layout/dot_position_spec.rb:170", "ruby": "2.7",
 "source": [
 "my_method.",
@@ -150,7 +177,9 @@
 ""],
 "offenses": [
 {"at":[2,21,2,21,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[31,56,"\n    something\n  HERE\n  ."]]},
-{"at":[1,10,1,10,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[9,13,"\n  ."]]}]},
+{"at":[1,10,1,10,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[9,13,"\n  ."]]}],
+"allows": [["style","EnforcedStyle","trailing"]],
+"left_allows": [["style","EnforcedStyle","leading"]]},
 {"spec": "layout/dot_position_spec.rb:192", "ruby": "2.7",
 "source": [
 "my_method.",
@@ -168,7 +197,9 @@
 ""],
 "offenses": [
 {"at":[2,21,2,21,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[31,59,"\n    #{something}\n  HERE\n  ."]]},
-{"at":[1,10,1,10,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[9,13,"\n  ."]]}]},
+{"at":[1,10,1,10,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[9,13,"\n  ."]]}],
+"allows": [["style","EnforcedStyle","trailing"]],
+"left_allows": [["style","EnforcedStyle","leading"]]},
 {"spec": "layout/dot_position_spec.rb:214", "ruby": "2.7",
 "source": [
 "my_method.",
@@ -186,7 +217,9 @@
 ""],
 "offenses": [
 {"at":[2,23,2,23,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[33,55,"\n    ls -la\n  HERE\n  ."]]},
-{"at":[1,10,1,10,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[9,13,"\n  ."]]}]},
+{"at":[1,10,1,10,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[9,13,"\n  ."]]}],
+"allows": [["style","EnforcedStyle","trailing"]],
+"left_allows": [["style","EnforcedStyle","leading"]]},
 {"spec": "layout/dot_position_spec.rb:236", "ruby": "2.7",
 "source": [
 "my_method.",
@@ -204,7 +237,9 @@
 ""],
 "offenses": [
 {"at":[2,27,2,27,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[37,65,"\n    #{something}\n  HERE\n  ."]]},
-{"at":[1,10,1,10,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[9,13,"\n  ."]]}]},
+{"at":[1,10,1,10,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[9,13,"\n  ."]]}],
+"allows": [["style","EnforcedStyle","trailing"]],
+"left_allows": [["style","EnforcedStyle","leading"]]},
 {"spec": "layout/dot_position_spec.rb:258", "ruby": "2.7",
 "source": [
 "my_method.",
@@ -226,14 +261,17 @@
 ""],
 "offenses": [
 {"at":[2,31,2,31,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[41,92,"\n    something\n  HERE\n    another thing\n  THERE\n  ."]]},
-{"at":[1,10,1,10,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[9,13,"\n  ."]]}]},
+{"at":[1,10,1,10,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[9,13,"\n  ."]]}],
+"allows": [["style","EnforcedStyle","trailing"]],
+"left_allows": [["style","EnforcedStyle","leading"]]},
 {"spec": "layout/dot_position_spec.rb:284", "ruby": "2.7",
 "source": [
 "foo(<<~HEREDOC).squish",
 "  something",
 "HEREDOC",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","leading"]]},
 {"spec": "layout/dot_position_spec.rb:294", "ruby": "2.7",
 "source": [
 "my_method&.",
@@ -251,7 +289,9 @@
 ""],
 "offenses": [
 {"at":[2,21,2,22,2],"severity":"convention","message":"Place the &. on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[32,58,"\n    something\n  HERE\n  &."]]},
-{"at":[1,10,1,11,2],"severity":"convention","message":"Place the &. on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[9,14,"\n  &."]]}]},
+{"at":[1,10,1,11,2],"severity":"convention","message":"Place the &. on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[9,14,"\n  &."]]}],
+"allows": [["style","EnforcedStyle","trailing"]],
+"left_allows": [["style","EnforcedStyle","leading"]]},
 {"spec": "layout/dot_position_spec.rb:317", "ruby": "2.7",
 "source": [
 "<<~HEREDOC.",
@@ -265,7 +305,9 @@
 "HEREDOC",
 "  .method_name",
 ""],
-"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[10,34,"\n  something\nHEREDOC\n  ."]]}]},
+"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[10,34,"\n  something\nHEREDOC\n  ."]]}],
+"allows": [["style","EnforcedStyle","trailing"]],
+"left_allows": [["style","EnforcedStyle","leading"]]},
 {"spec": "layout/dot_position_spec.rb:336", "ruby": "2.7",
 "source": [
 "<<~`HEREDOC`.",
@@ -279,7 +321,9 @@
 "HEREDOC",
 "  .method_name",
 ""],
-"offenses": [{"at":[1,13,1,13,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[12,33,"\n  ls -la\nHEREDOC\n  ."]]}]},
+"offenses": [{"at":[1,13,1,13,1],"severity":"convention","message":"Place the . on the next line, together with the method name.","correctable":true,"safe":true,"edits":[[12,33,"\n  ls -la\nHEREDOC\n  ."]]}],
+"allows": [["style","EnforcedStyle","trailing"]],
+"left_allows": [["style","EnforcedStyle","leading"]]},
 {"spec": "layout/dot_position_spec.rb:358", "ruby": "2.7", "config": {"Layout/DotPosition":{"EnforcedStyle":"trailing"}},
 "source": [
 "something",
@@ -289,13 +333,16 @@
 "something.",
 "  method_name",
 ""],
-"offenses": [{"at":[2,3,2,3,1],"severity":"convention","message":"Place the . on the previous line, together with the method call receiver.","correctable":true,"safe":true,"edits":[[9,13,".\n  "]]}]},
+"offenses": [{"at":[2,3,2,3,1],"severity":"convention","message":"Place the . on the previous line, together with the method call receiver.","correctable":true,"safe":true,"edits":[[9,13,".\n  "]]}],
+"allows": [["style","EnforcedStyle","leading"]],
+"left_allows": [["style","EnforcedStyle","trailing"]]},
 {"spec": "layout/dot_position_spec.rb:371", "ruby": "2.7", "config": {"Layout/DotPosition":{"EnforcedStyle":"trailing"}},
 "source": [
 "something.",
 "  method_name",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","trailing"]]},
 {"spec": "layout/dot_position_spec.rb:378", "ruby": "2.7", "config": {"Layout/DotPosition":{"EnforcedStyle":"trailing"}},
 "source": ["puts something"],
 "offenses": []},
@@ -305,7 +352,8 @@
 "  bar",
 ").baz",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","trailing"]]},
 {"spec": "layout/dot_position_spec.rb:390", "ruby": "2.7", "config": {"Layout/DotPosition":{"EnforcedStyle":"trailing"}},
 "source": [
 "l",
@@ -315,10 +363,13 @@
 "l.",
 "(1)",
 ""],
-"offenses": [{"at":[2,1,2,1,1],"severity":"convention","message":"Place the . on the previous line, together with the method call receiver.","correctable":true,"safe":true,"edits":[[1,3,".\n"]]}]},
+"offenses": [{"at":[2,1,2,1,1],"severity":"convention","message":"Place the . on the previous line, together with the method call receiver.","correctable":true,"safe":true,"edits":[[1,3,".\n"]]}],
+"allows": [["style","EnforcedStyle","leading"]],
+"left_allows": [["style","EnforcedStyle","trailing"]]},
 {"spec": "layout/dot_position_spec.rb:403", "ruby": "2.7", "config": {"Layout/DotPosition":{"EnforcedStyle":"trailing"}},
 "source": ["something.method_name"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","trailing"]]},
 {"spec": "layout/dot_position_spec.rb:407", "ruby": "2.7", "config": {"Layout/DotPosition":{"EnforcedStyle":"trailing"}},
 "source": [
 "File.new(something).",
@@ -326,7 +377,8 @@
 "compact.join(\"",
 "\")",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","trailing"]]},
 {"spec": "layout/dot_position_spec.rb:416", "ruby": "2.7", "config": {"Layout/DotPosition":{"EnforcedStyle":"trailing"}},
 "source": [
 "something",
@@ -336,13 +388,16 @@
 "something&.",
 "  method_name",
 ""],
-"offenses": [{"at":[2,3,2,4,2],"severity":"convention","message":"Place the &. on the previous line, together with the method call receiver.","correctable":true,"safe":true,"edits":[[9,14,"&.\n  "]]}]},
+"offenses": [{"at":[2,3,2,4,2],"severity":"convention","message":"Place the &. on the previous line, together with the method call receiver.","correctable":true,"safe":true,"edits":[[9,14,"&.\n  "]]}],
+"allows": [["style","EnforcedStyle","leading"]],
+"left_allows": [["style","EnforcedStyle","trailing"]]},
 {"spec": "layout/dot_position_spec.rb:429", "ruby": "2.7", "config": {"Layout/DotPosition":{"EnforcedStyle":"trailing"}},
 "source": [
 "something&.",
 "  method_name",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","trailing"]]},
 {"spec": "layout/dot_position_spec.rb:439", "ruby": "2.7", "config": {"Layout/DotPosition":{"EnforcedStyle":"trailing"}},
 "source": [
 "my_method",
@@ -360,7 +415,9 @@
 ""],
 "offenses": [
 {"at":[5,3,5,3,1],"severity":"convention","message":"Place the . on the previous line, together with the method call receiver.","correctable":true,"safe":true,"edits":[[31,56,".\n    something\n  HERE\n  "]]},
-{"at":[2,3,2,3,1],"severity":"convention","message":"Place the . on the previous line, together with the method call receiver.","correctable":true,"safe":true,"edits":[[9,13,".\n  "]]}]},
+{"at":[2,3,2,3,1],"severity":"convention","message":"Place the . on the previous line, together with the method call receiver.","correctable":true,"safe":true,"edits":[[9,13,".\n  "]]}],
+"allows": [["style","EnforcedStyle","leading"]],
+"left_allows": [["style","EnforcedStyle","trailing"]]},
 {"spec": "layout/dot_position_spec.rb:461", "ruby": "2.7", "config": {"Layout/DotPosition":{"EnforcedStyle":"trailing"}},
 "source": [
 "my_method",
@@ -378,7 +435,9 @@
 ""],
 "offenses": [
 {"at":[5,3,5,3,1],"severity":"convention","message":"Place the . on the previous line, together with the method call receiver.","correctable":true,"safe":true,"edits":[[31,59,".\n    #{something}\n  HERE\n  "]]},
-{"at":[2,3,2,3,1],"severity":"convention","message":"Place the . on the previous line, together with the method call receiver.","correctable":true,"safe":true,"edits":[[9,13,".\n  "]]}]},
+{"at":[2,3,2,3,1],"severity":"convention","message":"Place the . on the previous line, together with the method call receiver.","correctable":true,"safe":true,"edits":[[9,13,".\n  "]]}],
+"allows": [["style","EnforcedStyle","leading"]],
+"left_allows": [["style","EnforcedStyle","trailing"]]},
 {"spec": "layout/dot_position_spec.rb:483", "ruby": "2.7", "config": {"Layout/DotPosition":{"EnforcedStyle":"trailing"}},
 "source": [
 "my_method",
@@ -396,7 +455,9 @@
 ""],
 "offenses": [
 {"at":[5,3,5,3,1],"severity":"convention","message":"Place the . on the previous line, together with the method call receiver.","correctable":true,"safe":true,"edits":[[33,55,".\n    ls -la\n  HERE\n  "]]},
-{"at":[2,3,2,3,1],"severity":"convention","message":"Place the . on the previous line, together with the method call receiver.","correctable":true,"safe":true,"edits":[[9,13,".\n  "]]}]},
+{"at":[2,3,2,3,1],"severity":"convention","message":"Place the . on the previous line, together with the method call receiver.","correctable":true,"safe":true,"edits":[[9,13,".\n  "]]}],
+"allows": [["style","EnforcedStyle","leading"]],
+"left_allows": [["style","EnforcedStyle","trailing"]]},
 {"spec": "layout/dot_position_spec.rb:505", "ruby": "2.7", "config": {"Layout/DotPosition":{"EnforcedStyle":"trailing"}},
 "source": [
 "my_method",
@@ -414,7 +475,9 @@
 ""],
 "offenses": [
 {"at":[5,3,5,3,1],"severity":"convention","message":"Place the . on the previous line, together with the method call receiver.","correctable":true,"safe":true,"edits":[[37,65,".\n    #{something}\n  HERE\n  "]]},
-{"at":[2,3,2,3,1],"severity":"convention","message":"Place the . on the previous line, together with the method call receiver.","correctable":true,"safe":true,"edits":[[9,13,".\n  "]]}]},
+{"at":[2,3,2,3,1],"severity":"convention","message":"Place the . on the previous line, together with the method call receiver.","correctable":true,"safe":true,"edits":[[9,13,".\n  "]]}],
+"allows": [["style","EnforcedStyle","leading"]],
+"left_allows": [["style","EnforcedStyle","trailing"]]},
 {"spec": "layout/dot_position_spec.rb:527", "ruby": "2.7", "config": {"Layout/DotPosition":{"EnforcedStyle":"trailing"}},
 "source": [
 "my_method",
@@ -436,14 +499,17 @@
 ""],
 "offenses": [
 {"at":[7,3,7,3,1],"severity":"convention","message":"Place the . on the previous line, together with the method call receiver.","correctable":true,"safe":true,"edits":[[41,92,".\n    something\n  HERE\n    another thing\n  THERE\n  "]]},
-{"at":[2,3,2,3,1],"severity":"convention","message":"Place the . on the previous line, together with the method call receiver.","correctable":true,"safe":true,"edits":[[9,13,".\n  "]]}]},
+{"at":[2,3,2,3,1],"severity":"convention","message":"Place the . on the previous line, together with the method call receiver.","correctable":true,"safe":true,"edits":[[9,13,".\n  "]]}],
+"allows": [["style","EnforcedStyle","leading"]],
+"left_allows": [["style","EnforcedStyle","trailing"]]},
 {"spec": "layout/dot_position_spec.rb:553", "ruby": "2.7", "config": {"Layout/DotPosition":{"EnforcedStyle":"trailing"}},
 "source": [
 "foo(<<~HEREDOC).squish",
 "  something",
 "HEREDOC",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","trailing"]]},
 {"spec": "layout/dot_position_spec.rb:564", "ruby": "2.7", "config": {"Layout/DotPosition":{"EnforcedStyle":"trailing"}},
 "source": [
 "<<~HEREDOC",
@@ -457,7 +523,9 @@
 "HEREDOC",
 "  method_name",
 ""],
-"offenses": [{"at":[4,3,4,3,1],"severity":"convention","message":"Place the . on the previous line, together with the method call receiver.","correctable":true,"safe":true,"edits":[[10,34,".\n  something\nHEREDOC\n  "]]}]},
+"offenses": [{"at":[4,3,4,3,1],"severity":"convention","message":"Place the . on the previous line, together with the method call receiver.","correctable":true,"safe":true,"edits":[[10,34,".\n  something\nHEREDOC\n  "]]}],
+"allows": [["style","EnforcedStyle","leading"]],
+"left_allows": [["style","EnforcedStyle","trailing"]]},
 {"spec": "layout/dot_position_spec.rb:583", "ruby": "2.7", "config": {"Layout/DotPosition":{"EnforcedStyle":"trailing"}},
 "source": [
 "<<~`HEREDOC`",
@@ -471,13 +539,16 @@
 "HEREDOC",
 "  method_name",
 ""],
-"offenses": [{"at":[4,3,4,3,1],"severity":"convention","message":"Place the . on the previous line, together with the method call receiver.","correctable":true,"safe":true,"edits":[[12,33,".\n  ls -la\nHEREDOC\n  "]]}]},
+"offenses": [{"at":[4,3,4,3,1],"severity":"convention","message":"Place the . on the previous line, together with the method call receiver.","correctable":true,"safe":true,"edits":[[12,33,".\n  ls -la\nHEREDOC\n  "]]}],
+"allows": [["style","EnforcedStyle","leading"]],
+"left_allows": [["style","EnforcedStyle","trailing"]]},
 {"spec": "layout/dot_position_spec.rb:602", "ruby": "2.7", "config": {"Layout/DotPosition":{"EnforcedStyle":"trailing"}},
 "source": [
 "<<~HEREDOC.squish",
 "  something",
 "HEREDOC",
 ""],
-"offenses": []}
+"offenses": [],
+"allows": [["style","EnforcedStyle","trailing"]]}
 ]
 }

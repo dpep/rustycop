@@ -1,6 +1,6 @@
 //! Offenses as RuboCop prints them: sorted, and counted in characters.
 
-use crate::cop::{Found, Severity};
+use crate::cop::{Allowed, Found, Severity};
 use crate::engine::ActiveCop;
 use crate::source::{CharCursor, Source, Span};
 use std::borrow::Cow;
@@ -15,6 +15,8 @@ pub struct Report {
     pub errors: Vec<CopError>,
     /// Cops that have to run in Ruby on this file. Nothing of theirs is above.
     pub handed_over: Vec<HandedOver>,
+    /// What cops noted of settings that would have allowed this file.
+    pub allowed: Vec<(Arc<str>, Allowed)>,
 }
 
 #[derive(Clone, Debug, PartialEq)]

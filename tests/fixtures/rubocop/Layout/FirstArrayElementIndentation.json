@@ -34,7 +34,9 @@
 ""],
 "offenses": [
 {"at":[2,1,2,1,1],"severity":"convention","message":"Use 2 spaces for indentation in an array, relative to the parent hash key.","correctable":true,"safe":true,"edits":[[11,11,"      "]]},
-{"at":[3,1,3,1,1],"severity":"convention","message":"Indent the right bracket the same as the parent hash key.","correctable":true,"safe":true,"edits":[[13,13,"    "]]}]},
+{"at":[3,1,3,1,1],"severity":"convention","message":"Indent the right bracket the same as the parent hash key.","correctable":true,"safe":true,"edits":[[13,13,"    "]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","consistent"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:52", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"consistent","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{"EnforcedStyle":"with_fixed_indentation"},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "x = 1,",
@@ -47,7 +49,8 @@
 "  1",
 "]",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:69", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a << [",
@@ -59,7 +62,9 @@
 "  1",
 "]",
 ""],
-"offenses": [{"at":[2,2,2,2,1],"severity":"convention","message":"Use 2 spaces for indentation in an array, relative to the start of the line where the left square bracket is.","correctable":true,"safe":true,"edits":[[8,8," "]]}]},
+"offenses": [{"at":[2,2,2,2,1],"severity":"convention","message":"Use 2 spaces for indentation in an array, relative to the start of the line where the left square bracket is.","correctable":true,"safe":true,"edits":[[8,8," "]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:84", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a << [",
@@ -76,7 +81,8 @@
 "    1",
 "]",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:108", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":4},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a << [",
@@ -88,7 +94,9 @@
 "    1",
 "]",
 ""],
-"offenses": [{"at":[2,3,2,3,1],"severity":"convention","message":"Use 4 spaces for indentation in an array, relative to the start of the line where the left square bracket is.","correctable":true,"safe":true,"edits":[[9,9,"  "]]}]},
+"offenses": [{"at":[2,3,2,3,1],"severity":"convention","message":"Use 4 spaces for indentation in an array, relative to the start of the line where the left square bracket is.","correctable":true,"safe":true,"edits":[[9,9,"  "]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:126", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "config.rack_cache = [",
@@ -97,7 +105,8 @@
 "  false",
 "]",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:136", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "config.rack_cache = [",
@@ -113,7 +122,9 @@
 "false",
 "]",
 ""],
-"offenses": [{"at":[2,1,2,9,9],"severity":"convention","message":"Use 2 spaces for indentation in an array, relative to the start of the line where the left square bracket is.","correctable":true,"safe":true,"edits":[[22,22,"  "]]}]},
+"offenses": [{"at":[2,1,2,9,9],"severity":"convention","message":"Use 2 spaces for indentation in an array, relative to the start of the line where the left square bracket is.","correctable":true,"safe":true,"edits":[[22,22,"  "]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:157", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a = [",
@@ -129,21 +140,25 @@
 " 3",
 "]",
 ""],
-"offenses": [{"at":[2,5,2,5,1],"severity":"convention","message":"Use 2 spaces for indentation in an array, relative to the start of the line where the left square bracket is.","correctable":true,"safe":true,"edits":[[8,10,""]]}]},
+"offenses": [{"at":[2,5,2,5,1],"severity":"convention","message":"Use 2 spaces for indentation in an array, relative to the start of the line where the left square bracket is.","correctable":true,"safe":true,"edits":[[8,10,""]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:176", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a = [",
 "  1",
 "]",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:184", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a = [",
 "  1, 2",
 "]",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:192", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a = [1,",
@@ -180,7 +195,11 @@
 "func(x, [1",
 "     ])",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [
+["style","EnforcedStyle","consistent","special_inside_parentheses"],
+["style","EnforcedStyle","special_inside_parentheses","align_brackets"],
+["style","EnforcedStyle","special_inside_parentheses"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:239", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func([",
@@ -194,7 +213,9 @@
 ""],
 "offenses": [
 {"at":[2,3,2,3,1],"severity":"convention","message":"Use 2 spaces for indentation in an array, relative to the first position after the preceding left parenthesis.","correctable":true,"safe":true,"edits":[[9,9,"     "]]},
-{"at":[3,1,3,1,1],"severity":"convention","message":"Indent the right bracket the same as the first position after the preceding left parenthesis.","correctable":true,"safe":true,"edits":[[11,11,"     "]]}]},
+{"at":[3,1,3,1,1],"severity":"convention","message":"Indent the right bracket the same as the first position after the preceding left parenthesis.","correctable":true,"safe":true,"edits":[[11,11,"     "]]}],
+"allows": [["style","EnforcedStyle","consistent"]],
+"left_allows": [["style","EnforcedStyle","special_inside_parentheses","align_brackets"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:273", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "var = [",
@@ -208,13 +229,16 @@
 ""],
 "offenses": [
 {"at":[2,9,2,9,1],"severity":"convention","message":"Use 2 spaces for indentation in an array, relative to the start of the line where the left square bracket is.","correctable":true,"safe":true,"edits":[[10,16,""]]},
-{"at":[3,7,3,7,1],"severity":"convention","message":"Indent the right bracket the same as the start of the line where the left bracket is.","correctable":true,"safe":true,"edits":[[18,24,""]]}]},
+{"at":[3,7,3,7,1],"severity":"convention","message":"Indent the right bracket the same as the start of the line where the left bracket is.","correctable":true,"safe":true,"edits":[[18,24,""]]}],
+"allows": [["style","EnforcedStyle","align_brackets"]],
+"left_allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:289", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "body.should have_tag(\"input\", [",
 "                       :name])",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","special_inside_parentheses"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:296", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "puts(",
@@ -223,7 +247,8 @@
 "  ]",
 ")",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses","align_brackets"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:306", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func(x: [",
@@ -233,7 +258,9 @@
 "func(x: [",
 "       :a, :b])",
 ""],
-"offenses": [{"at":[2,7,2,8,2],"severity":"convention","message":"Use 2 spaces for indentation in an array, relative to the first position after the preceding left parenthesis.","correctable":true,"safe":true,"edits":[[16,16," "]]}]},
+"offenses": [{"at":[2,7,2,8,2],"severity":"convention","message":"Use 2 spaces for indentation in an array, relative to the first position after the preceding left parenthesis.","correctable":true,"safe":true,"edits":[[16,16," "]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","special_inside_parentheses"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:320", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func(x: [",
@@ -257,7 +284,13 @@
 ""],
 "offenses": [
 {"at":[2,3,2,4,2],"severity":"convention","message":"Use 2 spaces for indentation in an array, relative to the parent hash key.","correctable":true,"safe":true,"edits":[[12,12,"     "]]},
-{"at":[4,1,4,1,1],"severity":"convention","message":"Indent the right bracket the same as the parent hash key.","correctable":true,"safe":true,"edits":[[26,26,"     "]]}]},
+{"at":[4,1,4,1,1],"severity":"convention","message":"Indent the right bracket the same as the parent hash key.","correctable":true,"safe":true,"edits":[[26,26,"     "]]}],
+"allows": [
+["style","EnforcedStyle","consistent"],
+["style","EnforcedStyle","consistent","special_inside_parentheses"]],
+"left_allows": [
+["style","EnforcedStyle","special_inside_parentheses"],
+["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:347", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func(:x, y: [",
@@ -268,7 +301,10 @@
 "       :d",
 "     ])",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [
+["style","EnforcedStyle","special_inside_parentheses"],
+["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:360", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func(x:",
@@ -281,7 +317,10 @@
 "       :b",
 "     ])",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [
+["style","EnforcedStyle","consistent","special_inside_parentheses","align_brackets"],
+["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:256", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "receiver&.func([",
@@ -295,7 +334,9 @@
 ""],
 "offenses": [
 {"at":[2,3,2,3,1],"severity":"convention","message":"Use 2 spaces for indentation in an array, relative to the first position after the preceding left parenthesis.","correctable":true,"safe":true,"edits":[[19,19,"               "]]},
-{"at":[3,1,3,1,1],"severity":"convention","message":"Indent the right bracket the same as the first position after the preceding left parenthesis.","correctable":true,"safe":true,"edits":[[21,21,"               "]]}]},
+{"at":[3,1,3,1,1],"severity":"convention","message":"Indent the right bracket the same as the first position after the preceding left parenthesis.","correctable":true,"safe":true,"edits":[[21,21,"               "]]}],
+"allows": [["style","EnforcedStyle","consistent"]],
+"left_allows": [["style","EnforcedStyle","special_inside_parentheses","align_brackets"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:378", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"consistent","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "h = [",
@@ -314,7 +355,10 @@
 "func(x, [1",
 "])",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [
+["style","EnforcedStyle","consistent","special_inside_parentheses"],
+["style","EnforcedStyle","consistent"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:398", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"consistent","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func([",
@@ -328,13 +372,16 @@
 ""],
 "offenses": [
 {"at":[2,8,2,8,1],"severity":"convention","message":"Use 2 spaces for indentation in an array, relative to the start of the line where the left square bracket is.","correctable":true,"safe":true,"edits":[[9,14,""]]},
-{"at":[3,6,3,6,1],"severity":"convention","message":"Indent the right bracket the same as the start of the line where the left bracket is.","correctable":true,"safe":true,"edits":[[16,21,""]]}]},
+{"at":[3,6,3,6,1],"severity":"convention","message":"Indent the right bracket the same as the start of the line where the left bracket is.","correctable":true,"safe":true,"edits":[[16,21,""]]}],
+"allows": [["style","EnforcedStyle","special_inside_parentheses","align_brackets"]],
+"left_allows": [["style","EnforcedStyle","consistent"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:414", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"consistent","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "body.should have_tag(\"input\", [",
 "  :name])",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:421", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"consistent","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func(x: [",
@@ -344,7 +391,9 @@
 "func(x: [",
 "  :a, :b])",
 ""],
-"offenses": [{"at":[2,7,2,8,2],"severity":"convention","message":"Use 2 spaces for indentation in an array, relative to the start of the line where the left square bracket is.","correctable":true,"safe":true,"edits":[[12,16,""]]}]},
+"offenses": [{"at":[2,7,2,8,2],"severity":"convention","message":"Use 2 spaces for indentation in an array, relative to the start of the line where the left square bracket is.","correctable":true,"safe":true,"edits":[[12,16,""]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","consistent"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:435", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"consistent","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func(x: [",
@@ -368,7 +417,13 @@
 ""],
 "offenses": [
 {"at":[2,3,2,4,2],"severity":"convention","message":"Use 2 spaces for indentation in an array, relative to the parent hash key.","correctable":true,"safe":true,"edits":[[12,12,"     "]]},
-{"at":[4,1,4,1,1],"severity":"convention","message":"Indent the right bracket the same as the parent hash key.","correctable":true,"safe":true,"edits":[[26,26,"     "]]}]},
+{"at":[4,1,4,1,1],"severity":"convention","message":"Indent the right bracket the same as the parent hash key.","correctable":true,"safe":true,"edits":[[26,26,"     "]]}],
+"allows": [
+["style","EnforcedStyle","consistent"],
+["style","EnforcedStyle","consistent","special_inside_parentheses"]],
+"left_allows": [
+["style","EnforcedStyle","consistent"],
+["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:462", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"consistent","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func(:x, y: [",
@@ -379,7 +434,10 @@
 "  :d",
 "])",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [
+["style","EnforcedStyle","consistent"],
+["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:475", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"consistent","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func(x:",
@@ -392,7 +450,10 @@
 "       :b",
 "     ])",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [
+["style","EnforcedStyle","consistent","special_inside_parentheses","align_brackets"],
+["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:492", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": ["func 1, 2"],
 "offenses": []},
@@ -404,7 +465,8 @@
 "func x, [",
 "  1, 2]",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:507", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func x, [",
@@ -414,7 +476,9 @@
 "func x, [",
 "  1, 2]",
 ""],
-"offenses": [{"at":[2,8,2,8,1],"severity":"convention","message":"Use 2 spaces for indentation in an array, relative to the start of the line where the left square bracket is.","correctable":true,"safe":true,"edits":[[12,17,""]]}]},
+"offenses": [{"at":[2,8,2,8,1],"severity":"convention","message":"Use 2 spaces for indentation in an array, relative to the start of the line where the left square bracket is.","correctable":true,"safe":true,"edits":[[12,17,""]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:520", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func x: [",
@@ -424,7 +488,9 @@
 "func x: [",
 "  :a, :b]",
 ""],
-"offenses": [{"at":[2,8,2,9,2],"severity":"convention","message":"Use 2 spaces for indentation in an array, relative to the start of the line where the left square bracket is.","correctable":true,"safe":true,"edits":[[12,17,""]]}]},
+"offenses": [{"at":[2,8,2,9,2],"severity":"convention","message":"Use 2 spaces for indentation in an array, relative to the start of the line where the left square bracket is.","correctable":true,"safe":true,"edits":[[12,17,""]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:534", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func x: [",
@@ -448,7 +514,11 @@
 ""],
 "offenses": [
 {"at":[2,3,2,4,2],"severity":"convention","message":"Use 2 spaces for indentation in an array, relative to the parent hash key.","correctable":true,"safe":true,"edits":[[12,12,"     "]]},
-{"at":[4,1,4,1,1],"severity":"convention","message":"Indent the right bracket the same as the parent hash key.","correctable":true,"safe":true,"edits":[[26,26,"     "]]}]},
+{"at":[4,1,4,1,1],"severity":"convention","message":"Indent the right bracket the same as the parent hash key.","correctable":true,"safe":true,"edits":[[26,26,"     "]]}],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]],
+"left_allows": [
+["style","EnforcedStyle","special_inside_parentheses"],
+["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:561", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func :x, y: [",
@@ -459,7 +529,8 @@
 "  :d",
 "]",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:574", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func x:",
@@ -472,21 +543,26 @@
 "        :b",
 "      ]",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [
+["style","EnforcedStyle","consistent","special_inside_parentheses","align_brackets"],
+["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:593", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"align_brackets","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a = [",
 "      1",
 "    ]",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","align_brackets"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:601", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"align_brackets","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a = [",
 "      1, 2",
 "    ]",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","align_brackets"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:609", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"align_brackets","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a = [1,",
@@ -528,7 +604,9 @@
 ""],
 "offenses": [
 {"at":[2,3,2,3,1],"severity":"convention","message":"Use 2 spaces for indentation in an array, relative to the position of the opening bracket.","correctable":true,"safe":true,"edits":[[9,9,"     "]]},
-{"at":[3,1,3,1,1],"severity":"convention","message":"Indent the right bracket the same as the left bracket.","correctable":true,"safe":true,"edits":[[11,11,"     "]]}]},
+{"at":[3,1,3,1,1],"severity":"convention","message":"Indent the right bracket the same as the left bracket.","correctable":true,"safe":true,"edits":[[11,11,"     "]]}],
+"allows": [["style","EnforcedStyle","consistent"]],
+"left_allows": [["style","EnforcedStyle","special_inside_parentheses","align_brackets"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:649", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"align_brackets","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "var = [",
@@ -542,7 +620,9 @@
 ""],
 "offenses": [
 {"at":[2,3,2,3,1],"severity":"convention","message":"Use 2 spaces for indentation in an array, relative to the position of the opening bracket.","correctable":true,"safe":true,"edits":[[10,10,"      "]]},
-{"at":[3,1,3,1,1],"severity":"convention","message":"Indent the right bracket the same as the left bracket.","correctable":true,"safe":true,"edits":[[12,12,"      "]]}]},
+{"at":[3,1,3,1,1],"severity":"convention","message":"Indent the right bracket the same as the left bracket.","correctable":true,"safe":true,"edits":[[12,12,"      "]]}],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]],
+"left_allows": [["style","EnforcedStyle","align_brackets"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:667", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"align_brackets","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":null},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "var = [",
@@ -562,14 +642,21 @@
 ""],
 "offenses": [
 {"at":[2,3,2,3,1],"severity":"convention","message":"Use 2 spaces for indentation in an array, relative to the position of the opening bracket.","correctable":true,"safe":true,"edits":[[10,10,"      "]]},
-{"at":[3,1,3,1,1],"severity":"convention","message":"Indent the right bracket the same as the left bracket.","correctable":true,"safe":true,"edits":[[12,12,"      "]]}]},
+{"at":[3,1,3,1,1],"severity":"convention","message":"Indent the right bracket the same as the left bracket.","correctable":true,"safe":true,"edits":[[12,12,"      "]]}],
+"allows": [
+["style","EnforcedStyle","consistent","special_inside_parentheses"],
+["style","EnforcedStyle","special_inside_parentheses","align_brackets"]],
+"left_allows": [
+["style","EnforcedStyle","align_brackets"],
+["style","EnforcedStyle","special_inside_parentheses","align_brackets"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:706", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"align_brackets","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":4},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a = [",
 "        1",
 "    ]",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","align_brackets"]]},
 {"spec": "layout/first_array_element_indentation_spec.rb:714", "ruby": "2.7", "bare": true, "config": {"Layout/FirstArrayElementIndentation":{"EnforcedStyle":"align_brackets","SupportedStyles":["special_inside_parentheses","consistent","align_brackets"],"IndentationWidth":4},"Layout/ArrayAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a = [",
@@ -581,6 +668,8 @@
 "        1",
 "    ]",
 ""],
-"offenses": [{"at":[2,7,2,7,1],"severity":"convention","message":"Use 4 spaces for indentation in an array, relative to the position of the opening bracket.","correctable":true,"safe":true,"edits":[[12,12,"  "]]}]}
+"offenses": [{"at":[2,7,2,7,1],"severity":"convention","message":"Use 4 spaces for indentation in an array, relative to the position of the opening bracket.","correctable":true,"safe":true,"edits":[[12,12,"  "]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","align_brackets"]]}
 ]
 }

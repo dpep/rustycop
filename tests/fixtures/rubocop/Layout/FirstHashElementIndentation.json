@@ -17,7 +17,8 @@
 "  aaa: 222",
 "}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:59", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"separator","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a << {",
@@ -31,7 +32,9 @@
 "     aaa: 222",
 "}",
 ""],
-"offenses": [{"at":[2,8,2,11,4],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[11,14,""]]}]},
+"offenses": [{"at":[2,8,2,11,4],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[11,14,""]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:76", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"separator","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a << {",
@@ -42,7 +45,8 @@
 "  )}\": 3",
 "}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:27", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"separator","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a << {",
@@ -60,7 +64,8 @@
 "  'aaa' => 222",
 "}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:109", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"separator"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a << {",
@@ -74,7 +79,9 @@
 " 'aaa' => 222",
 "}",
 ""],
-"offenses": [{"at":[2,4,2,11,8],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[10,10," "]]}]},
+"offenses": [{"at":[2,4,2,11,8],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[10,10," "]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:126", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"separator"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a << {",
@@ -85,7 +92,8 @@
 "  ) => 3",
 "}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:138", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"separator"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a << {",
@@ -103,14 +111,17 @@
 "  'a_key_longer_than_the_multiline_one' => 222",
 "}",
 ""],
-"offenses": [{"at":[2,5,4,10,25],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[7,9,""]]}]},
+"offenses": [{"at":[2,5,4,10,25],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[7,9,""]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:159", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"separator"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a << {",
 "  'a' => 1, 'aaa' => 222",
 "}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:167", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"separator"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a << {",
@@ -122,7 +133,9 @@
 "  'a' => 1, 'aaa' => 222",
 "}",
 ""],
-"offenses": [{"at":[2,5,2,12,8],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[9,11,""]]}]},
+"offenses": [{"at":[2,5,2,12,8],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[9,11,""]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:182", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"separator"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a << {",
@@ -130,7 +143,8 @@
 "  aaaaa: 222",
 "}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:191", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"separator"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a << {",
@@ -139,7 +153,8 @@
 "    222",
 "}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:201", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"separator"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a << {",
@@ -147,7 +162,8 @@
 "  **foo, 'aaa' => 222",
 "}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:27", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"separator"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a << {",
@@ -164,7 +180,8 @@
 "  a: 1",
 "}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:222", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a << {",
@@ -176,7 +193,9 @@
 "  a: 1",
 "}",
 ""],
-"offenses": [{"at":[2,2,2,5,4],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[8,8," "]]}]},
+"offenses": [{"at":[2,2,2,5,4],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[8,8," "]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:27", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a << {",
@@ -195,7 +214,8 @@
 "   :verbose => false",
 "}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:251", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "config.rack_cache = {",
@@ -211,7 +231,9 @@
 ":verbose => false",
 "}",
 ""],
-"offenses": [{"at":[2,1,2,23,23],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[22,22,"  "]]}]},
+"offenses": [{"at":[2,1,2,23,23],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[22,22,"  "]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:272", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a = {",
@@ -227,7 +249,9 @@
 " c: 3",
 "}",
 ""],
-"offenses": [{"at":[2,5,2,8,4],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[8,10,""]]}]},
+"offenses": [{"at":[2,5,2,8,4],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[8,10,""]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:291", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a = { **foo.bar do",
@@ -244,7 +268,9 @@
 "a = { **foo,",
 "  a: 1 }",
 ""],
-"offenses": [{"at":[2,11,2,14,4],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[15,23,""]]}]},
+"offenses": [{"at":[2,11,2,14,4],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[15,23,""]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:312", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a = {",
@@ -269,7 +295,13 @@
 "  }",
 "}",
 ""],
-"offenses": [{"at":[2,5,5,3,19],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[6,8,""]]}]},
+"offenses": [{"at":[2,5,5,3,19],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[6,8,""]]}],
+"allows": [
+["style","EnforcedStyle"],
+["style","EnforcedStyle","consistent","special_inside_parentheses","align_braces"]],
+"left_allows": [
+["style","EnforcedStyle","consistent","special_inside_parentheses"],
+["style","EnforcedStyle","consistent","special_inside_parentheses","align_braces"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:341", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a = {",
@@ -285,7 +317,11 @@
 "  }",
 "}",
 ""],
-"offenses": [{"at":[2,5,4,5,21],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[8,10,""],[15,17,""],[26,28,""]]}]},
+"offenses": [{"at":[2,5,4,5,21],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[8,10,""],[15,17,""],[26,28,""]]}],
+"allows": [
+["style","EnforcedStyle"],
+["style","EnforcedStyle","consistent","special_inside_parentheses"]],
+"left_allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:360", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a = {",
@@ -303,21 +339,25 @@
 "  ]",
 "}",
 ""],
-"offenses": [{"at":[2,5,5,5,27],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[8,10,""],[15,17,""],[24,26,""],[32,34,""]]}]},
+"offenses": [{"at":[2,5,5,5,27],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[8,10,""],[15,17,""],[24,26,""],[32,34,""]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:381", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a = {",
 "  a: 1",
 "}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:389", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a = {",
 "  a: 1, b: 2",
 "}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:397", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a = { \"a\" => 1,",
@@ -345,14 +385,17 @@
 " c: 3",
 "}",
 ""],
-"offenses": [{"at":[2,5,2,8,4],"severity":"convention","message":"Use 3 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[9,10,""]]}]},
+"offenses": [{"at":[2,5,2,8,4],"severity":"convention","message":"Use 3 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[9,10,""]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:434", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":3},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a = {",
 "   a: 1",
 "}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:447", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "h = {",
@@ -371,7 +414,11 @@
 "func(x, { a: 1",
 "     })",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [
+["style","EnforcedStyle","consistent","special_inside_parentheses"],
+["style","EnforcedStyle","special_inside_parentheses","align_braces"],
+["style","EnforcedStyle","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:467", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func({",
@@ -385,7 +432,9 @@
 ""],
 "offenses": [
 {"at":[2,3,2,6,4],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the first position after the preceding left parenthesis.","correctable":true,"safe":true,"edits":[[9,9,"     "]]},
-{"at":[3,1,3,1,1],"severity":"convention","message":"Indent the right brace the same as the first position after the preceding left parenthesis.","correctable":true,"safe":true,"edits":[[14,14,"     "]]}]},
+{"at":[3,1,3,1,1],"severity":"convention","message":"Indent the right brace the same as the first position after the preceding left parenthesis.","correctable":true,"safe":true,"edits":[[14,14,"     "]]}],
+"allows": [["style","EnforcedStyle","consistent"]],
+"left_allows": [["style","EnforcedStyle","special_inside_parentheses","align_braces"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:501", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "var = {",
@@ -399,13 +448,16 @@
 ""],
 "offenses": [
 {"at":[2,9,2,12,4],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[10,16,""]]},
-{"at":[3,7,3,7,1],"severity":"convention","message":"Indent the right brace the same as the start of the line where the left brace is.","correctable":true,"safe":true,"edits":[[21,27,""]]}]},
+{"at":[3,7,3,7,1],"severity":"convention","message":"Indent the right brace the same as the start of the line where the left brace is.","correctable":true,"safe":true,"edits":[[21,27,""]]}],
+"allows": [["style","EnforcedStyle","align_braces"]],
+"left_allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:517", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "body.should have_tag(\"input\", :attributes => {",
 "                       :name => /q\\[(id_eq)\\]/ })",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:524", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "scope = scope.where(",
@@ -414,7 +466,8 @@
 "  }",
 ")",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:534", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func(x: {",
@@ -424,7 +477,9 @@
 "func(x: {",
 "       a: 1, b: 2 })",
 ""],
-"offenses": [{"at":[2,7,2,10,4],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the first position after the preceding left parenthesis.","correctable":true,"safe":true,"edits":[[16,16," "]]}]},
+"offenses": [{"at":[2,7,2,10,4],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the first position after the preceding left parenthesis.","correctable":true,"safe":true,"edits":[[16,16," "]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:547", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func({",
@@ -442,7 +497,13 @@
 "       }",
 "     })",
 ""],
-"offenses": [{"at":[2,10,5,8,34],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the first position after the preceding left parenthesis.","correctable":true,"safe":true,"edits":[[7,9,""]]}]},
+"offenses": [{"at":[2,10,5,8,34],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the first position after the preceding left parenthesis.","correctable":true,"safe":true,"edits":[[7,9,""]]}],
+"allows": [
+["style","EnforcedStyle"],
+["style","EnforcedStyle","consistent","special_inside_parentheses","align_braces"]],
+"left_allows": [
+["style","EnforcedStyle","special_inside_parentheses","align_braces"],
+["style","EnforcedStyle","consistent","special_inside_parentheses","align_braces"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:569", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func(x: {",
@@ -466,7 +527,13 @@
 ""],
 "offenses": [
 {"at":[2,3,2,6,4],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the parent hash key.","correctable":true,"safe":true,"edits":[[12,12,"     "]]},
-{"at":[4,1,4,1,1],"severity":"convention","message":"Indent the right brace the same as the parent hash key.","correctable":true,"safe":true,"edits":[[30,30,"     "]]}]},
+{"at":[4,1,4,1,1],"severity":"convention","message":"Indent the right brace the same as the parent hash key.","correctable":true,"safe":true,"edits":[[30,30,"     "]]}],
+"allows": [
+["style","EnforcedStyle","consistent"],
+["style","EnforcedStyle","consistent","special_inside_parentheses"]],
+"left_allows": [
+["style","EnforcedStyle","special_inside_parentheses"],
+["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:596", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func(:x, y: {",
@@ -477,7 +544,10 @@
 "       d: 2",
 "     })",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [
+["style","EnforcedStyle","special_inside_parentheses"],
+["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:609", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func(x:",
@@ -490,7 +560,10 @@
 "       d: 2",
 "     })",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [
+["style","EnforcedStyle","consistent","special_inside_parentheses","align_braces"],
+["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:484", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "receiver&.func({",
@@ -504,7 +577,9 @@
 ""],
 "offenses": [
 {"at":[2,3,2,6,4],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the first position after the preceding left parenthesis.","correctable":true,"safe":true,"edits":[[19,19,"               "]]},
-{"at":[3,1,3,1,1],"severity":"convention","message":"Indent the right brace the same as the first position after the preceding left parenthesis.","correctable":true,"safe":true,"edits":[[24,24,"               "]]}]},
+{"at":[3,1,3,1,1],"severity":"convention","message":"Indent the right brace the same as the first position after the preceding left parenthesis.","correctable":true,"safe":true,"edits":[[24,24,"               "]]}],
+"allows": [["style","EnforcedStyle","consistent"]],
+"left_allows": [["style","EnforcedStyle","special_inside_parentheses","align_braces"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:627", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"consistent","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "h = {",
@@ -523,7 +598,10 @@
 "func(x, { a: 1",
 "})",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [
+["style","EnforcedStyle","consistent","special_inside_parentheses"],
+["style","EnforcedStyle","consistent"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:647", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"consistent","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func({",
@@ -537,13 +615,16 @@
 ""],
 "offenses": [
 {"at":[2,8,2,11,4],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[9,14,""]]},
-{"at":[3,6,3,6,1],"severity":"convention","message":"Indent the right brace the same as the start of the line where the left brace is.","correctable":true,"safe":true,"edits":[[19,24,""]]}]},
+{"at":[3,6,3,6,1],"severity":"convention","message":"Indent the right brace the same as the start of the line where the left brace is.","correctable":true,"safe":true,"edits":[[19,24,""]]}],
+"allows": [["style","EnforcedStyle","special_inside_parentheses","align_braces"]],
+"left_allows": [["style","EnforcedStyle","consistent"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:663", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"consistent","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "body.should have_tag(\"input\", :attributes => {",
 "  :name => /q\\[(id_eq)\\]/ })",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:670", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"consistent","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func(x: {",
@@ -553,7 +634,9 @@
 "func(x: {",
 "  a: 1, b: 2 })",
 ""],
-"offenses": [{"at":[2,7,2,10,4],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[12,16,""]]}]},
+"offenses": [{"at":[2,7,2,10,4],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[12,16,""]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","consistent"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:683", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"consistent","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func({",
@@ -571,7 +654,13 @@
 "  }",
 "})",
 ""],
-"offenses": [{"at":[2,8,5,3,19],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[7,12,""]]}]},
+"offenses": [{"at":[2,8,5,3,19],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[7,12,""]]}],
+"allows": [
+["style","EnforcedStyle","special_inside_parentheses","align_braces"],
+["style","EnforcedStyle","consistent","special_inside_parentheses","align_braces"]],
+"left_allows": [
+["style","EnforcedStyle","consistent"],
+["style","EnforcedStyle","consistent","special_inside_parentheses","align_braces"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:705", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"consistent","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func(x: {",
@@ -595,7 +684,13 @@
 ""],
 "offenses": [
 {"at":[2,3,2,6,4],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the parent hash key.","correctable":true,"safe":true,"edits":[[12,12,"     "]]},
-{"at":[4,1,4,1,1],"severity":"convention","message":"Indent the right brace the same as the parent hash key.","correctable":true,"safe":true,"edits":[[30,30,"     "]]}]},
+{"at":[4,1,4,1,1],"severity":"convention","message":"Indent the right brace the same as the parent hash key.","correctable":true,"safe":true,"edits":[[30,30,"     "]]}],
+"allows": [
+["style","EnforcedStyle","consistent"],
+["style","EnforcedStyle","consistent","special_inside_parentheses"]],
+"left_allows": [
+["style","EnforcedStyle","consistent"],
+["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:732", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"consistent","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func(:x, y: {",
@@ -606,7 +701,10 @@
 "  d: 2",
 "})",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [
+["style","EnforcedStyle","consistent"],
+["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:745", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"consistent","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func(x:",
@@ -619,7 +717,10 @@
 "       d: 2",
 "     })",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [
+["style","EnforcedStyle","consistent","special_inside_parentheses","align_braces"],
+["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:762", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": ["func a: 1, b: 2"],
 "offenses": []},
@@ -631,7 +732,8 @@
 "func x, {",
 "  a: 1, b: 2 }",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:777", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func x, {",
@@ -641,7 +743,9 @@
 "func x, {",
 "  a: 1, b: 2 }",
 ""],
-"offenses": [{"at":[2,8,2,11,4],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[12,17,""]]}]},
+"offenses": [{"at":[2,8,2,11,4],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[12,17,""]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:791", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func x: :foo, y: {",
@@ -651,7 +755,9 @@
 "func x: :foo, y: {",
 "  a: 1, b: 2 }",
 ""],
-"offenses": [{"at":[2,17,2,20,4],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[21,35,""]]}]},
+"offenses": [{"at":[2,17,2,20,4],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[21,35,""]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:805", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func x: {",
@@ -675,7 +781,11 @@
 ""],
 "offenses": [
 {"at":[2,3,2,6,4],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the parent hash key.","correctable":true,"safe":true,"edits":[[12,12,"     "]]},
-{"at":[4,1,4,1,1],"severity":"convention","message":"Indent the right brace the same as the parent hash key.","correctable":true,"safe":true,"edits":[[30,30,"     "]]}]},
+{"at":[4,1,4,1,1],"severity":"convention","message":"Indent the right brace the same as the parent hash key.","correctable":true,"safe":true,"edits":[[30,30,"     "]]}],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]],
+"left_allows": [
+["style","EnforcedStyle","special_inside_parentheses"],
+["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:832", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func :x, y: {",
@@ -686,7 +796,8 @@
 "  d: 2",
 "}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:845", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"special_inside_parentheses","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "{",
@@ -701,21 +812,26 @@
 "  }",
 "}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [
+["style","EnforcedStyle","consistent","special_inside_parentheses","align_braces"],
+["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:866", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"align_braces","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a = {",
 "      a: 1",
 "    }",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","align_braces"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:874", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"align_braces","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a = {",
 "      a: 1, b: 2",
 "    }",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","align_braces"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:882", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"align_braces","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "a = { \"a\" => 1,",
@@ -747,7 +863,9 @@
 "func x: {",
 "          a: 1, b: 2 }",
 ""],
-"offenses": [{"at":[2,9,2,12,4],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the position of the opening brace.","correctable":true,"safe":true,"edits":[[18,18,"  "]]}]},
+"offenses": [{"at":[2,9,2,12,4],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the position of the opening brace.","correctable":true,"safe":true,"edits":[[18,18,"  "]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","align_braces"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:988", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"align_braces","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func x: {",
@@ -771,7 +889,11 @@
 ""],
 "offenses": [
 {"at":[2,3,2,6,4],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the position of the opening brace.","correctable":true,"safe":true,"edits":[[12,12,"        "]]},
-{"at":[4,1,4,1,1],"severity":"convention","message":"Indent the right brace the same as the left brace.","correctable":true,"safe":true,"edits":[[33,33,"        "]]}]},
+{"at":[4,1,4,1,1],"severity":"convention","message":"Indent the right brace the same as the left brace.","correctable":true,"safe":true,"edits":[[33,33,"        "]]}],
+"allows": [
+["style","EnforcedStyle","consistent","special_inside_parentheses"],
+["style","EnforcedStyle","align_braces"]],
+"left_allows": [["style","EnforcedStyle","align_braces"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:898", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"align_braces","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func({",
@@ -785,7 +907,9 @@
 ""],
 "offenses": [
 {"at":[2,3,2,6,4],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the position of the opening brace.","correctable":true,"safe":true,"edits":[[9,9,"     "]]},
-{"at":[3,1,3,1,1],"severity":"convention","message":"Indent the right brace the same as the left brace.","correctable":true,"safe":true,"edits":[[14,14,"     "]]}]},
+{"at":[3,1,3,1,1],"severity":"convention","message":"Indent the right brace the same as the left brace.","correctable":true,"safe":true,"edits":[[14,14,"     "]]}],
+"allows": [["style","EnforcedStyle","consistent"]],
+"left_allows": [["style","EnforcedStyle","special_inside_parentheses","align_braces"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:914", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"align_braces","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "var = {",
@@ -805,7 +929,13 @@
 ""],
 "offenses": [
 {"at":[2,11,5,9,37],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the position of the opening brace.","correctable":true,"safe":true,"edits":[[8,10,""]]},
-{"at":[6,9,6,9,1],"severity":"convention","message":"Indent the right brace the same as the left brace.","correctable":true,"safe":true,"edits":[[62,64,""]]}]},
+{"at":[6,9,6,9,1],"severity":"convention","message":"Indent the right brace the same as the left brace.","correctable":true,"safe":true,"edits":[[62,64,""]]}],
+"allows": [
+["style","EnforcedStyle"],
+["style","EnforcedStyle","consistent","special_inside_parentheses","align_braces"]],
+"left_allows": [
+["style","EnforcedStyle","align_braces"],
+["style","EnforcedStyle","consistent","special_inside_parentheses","align_braces"]]},
 {"spec": "layout/first_hash_element_indentation_spec.rb:938", "ruby": "2.7", "bare": true, "config": {"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"key","EnforcedHashRocketStyle":"key"},"Layout/FirstHashElementIndentation":{"EnforcedStyle":"align_braces","SupportedStyles":["special_inside_parentheses","consistent","align_braces"],"IndentationWidth":null},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "var = {",
@@ -825,6 +955,12 @@
 ""],
 "offenses": [
 {"at":[2,3,2,6,4],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the position of the opening brace.","correctable":true,"safe":true,"edits":[[10,10,"      "]]},
-{"at":[3,1,3,1,1],"severity":"convention","message":"Indent the right brace the same as the left brace.","correctable":true,"safe":true,"edits":[[15,15,"      "]]}]}
+{"at":[3,1,3,1,1],"severity":"convention","message":"Indent the right brace the same as the left brace.","correctable":true,"safe":true,"edits":[[15,15,"      "]]}],
+"allows": [
+["style","EnforcedStyle","consistent","special_inside_parentheses"],
+["style","EnforcedStyle","special_inside_parentheses","align_braces"]],
+"left_allows": [
+["style","EnforcedStyle","align_braces"],
+["style","EnforcedStyle","special_inside_parentheses","align_braces"]]}
 ]
 }

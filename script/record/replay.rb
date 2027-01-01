@@ -3,6 +3,7 @@
 require "rubocop"
 require "rubocop/cop/internal_affairs"
 require_relative "shared"
+require_relative "../../src/fallback/allowed"
 
 # Runs one recorded input through RuboCop again, away from its spec: a fresh
 # cop, a plain lint run, the parser the command line would pick, and nothing but
@@ -16,6 +17,13 @@ class Replay
   RuboCop::PathUtil.instance_variable_set(:@pwd, ROOT)
 
   def self.call(...) = new(...).offenses
+
+  # Offenses, and what the cop notes for a todo file.
+  def self.with_notes(...)
+    Rustycop::Allowed.start
+    offenses = new(...).offenses
+    [offenses, Rustycop::Allowed.take.values.flatten(1)]
+  end
 
   def initialize(input, engine: :default, options: {})
     @input = input

@@ -15,7 +15,8 @@
 "def meth(a, b, c, d, e)",
 "end",
 ""],
-"offenses": [{"at":[1,9,1,23,15],"severity":"refactor","message":"Avoid parameter lists longer than 4 parameters. [5/4]","correctable":false}]},
+"offenses": [{"at":[1,9,1,23,15],"severity":"refactor","message":"Avoid parameter lists longer than 4 parameters. [5/4]","correctable":false}],
+"allows": [["limit","Max","5"]]},
 {"spec": "metrics/parameter_lists_spec.rb:16", "ruby": "2.7", "config": {"Metrics/ParameterLists":{"Max":4}},
 "source": [
 "def meth(a, b, c, d)",
@@ -50,7 +51,11 @@
 "offenses": [
 {"at":[1,1,2,3,60],"severity":"refactor","message":"Method has too many optional parameters. [7/3]","correctable":false},
 {"at":[1,8,1,56,49],"severity":"refactor","message":"Avoid parameter lists longer than 4 parameters. [7/4]","correctable":false},
-{"at":[4,1,5,3,39],"severity":"refactor","message":"Method has too many optional parameters. [4/3]","correctable":false}]},
+{"at":[4,1,5,3,39],"severity":"refactor","message":"Method has too many optional parameters. [4/3]","correctable":false}],
+"allows": [
+["limit","MaxOptionalParameters","7"],
+["limit","Max","7"],
+["limit","MaxOptionalParameters","4"]]},
 {"spec": "metrics/parameter_lists_spec.rb:86", "ruby": "2.7", "config": {"Metrics/ParameterLists":{"Max":4}},
 "source": [
 "def foo(a, b = 2, c = 3, d = 4)",
@@ -76,7 +81,8 @@
 "  end",
 "end",
 ""],
-"offenses": [{"at":[2,17,2,50,34],"severity":"refactor","message":"Avoid parameter lists longer than 4 parameters. [5/4]","correctable":false}]},
+"offenses": [{"at":[2,17,2,50,34],"severity":"refactor","message":"Avoid parameter lists longer than 4 parameters. [5/4]","correctable":false}],
+"allows": [["limit","Max","5"]]},
 {"spec": "metrics/parameter_lists_spec.rb:117", "ruby": "2.7", "config": {"Metrics/ParameterLists":{"Max":4}},
 "source": [
 "Struct.new(:one, :two, :three, :four, :five) do",
@@ -114,7 +120,8 @@
 "def meth(a, b, c, d: 1, e: 2)",
 "end",
 ""],
-"offenses": [{"at":[1,9,1,29,21],"severity":"refactor","message":"Avoid parameter lists longer than 4 parameters. [5/4]","correctable":false}]},
+"offenses": [{"at":[1,9,1,29,21],"severity":"refactor","message":"Avoid parameter lists longer than 4 parameters. [5/4]","correctable":false}],
+"allows": [["limit","Max","5"]]},
 {"spec": "metrics/parameter_lists_spec.rb:56", "ruby": "2.7", "config": {"Metrics/ParameterLists":{"Max":4,"CountKeywordArgs":false}},
 "source": [
 "def meth(a, b, c, d: 1, e: 2)",

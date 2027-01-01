@@ -1,6 +1,7 @@
 //! Replays fixtures and decides, per cop, whether we match RuboCop.
 
 use crate::fixture::{Case, CopCases, Offense};
+use rustycop::testing::Allowed;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write;
 use std::panic::{AssertUnwindSafe, catch_unwind};
@@ -23,8 +24,9 @@ impl<F: Fn(&Case) -> Outcome + Sync> Linter for F {
 pub(crate) enum Outcome {
     /// We have no such cop. The same answer for all of a cop's cases.
     NotPorted,
-    /// In any order, without the ones a directive suppresses.
-    Offenses(Vec<Offense>),
+    /// The offenses in any order, without the ones a directive suppresses, and
+    /// the settings that would have allowed them.
+    Found(Vec<Offense>, Allowed),
     /// The cop, the parser or the config failed.
     Error(String),
 }
@@ -180,7 +182,17 @@ fn run_cop(
                 continue;
             }
             Outcome::Error(error) => Some(format!("  error: {error}\n")),
-            Outcome::Offenses(actual) => difference(&case.expected, &actual),
+            Outcome::Found(actual, allowed) => {
+                let offenses = difference(&case.expected, &actual);
+                let allowed = (allowed != case.allowed).then(|| {
+                    let (rubocop, rustycop) = (case.allowed.lines(), allowed.lines());
+                    format!("  for a todo file:\n  rubocop  {rubocop:?}\n  rustycop {rustycop:?}\n")
+                });
+                match (offenses, allowed) {
+                    (Some(offenses), Some(allowed)) => Some(offenses + &allowed),
+                    (offenses, allowed) => offenses.or(allowed),
+                }
+            }
         };
         if let Some(difference) = difference {
             differing.insert(case.id.as_str());

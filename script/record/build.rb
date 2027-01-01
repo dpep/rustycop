@@ -41,13 +41,15 @@ investigations = core_entries.select { |entry| entry["observed"] }
 corrections = entries.select { |e| e["corrected"] }.to_h { |e| [[e["id"], e["corrected"]], e["to"]] }
 results = investigations.to_h { |e| [[e["id"], e["source"]], e] }
 
+Rustycop::Allowed.install
+
 lint_differs = 0
 replayable = Set.new
 examples = {}
 answer = lambda do |entry|
   fixture = Fixture.from(entry)
   input = Fixture.expand(fixture, entry["cop"])
-  offenses = quietly { Replay.call(input) }
+  offenses, notes = quietly { Replay.with_notes(input) }
   # RuboCop's command line passes absolute paths, the specs relative ones.
   relative = offenses.map { |offense| offense.merge("message" => offense["message"].gsub("#{Replay::ROOT}/", "")) }
   unless relative == entry["observed"]
@@ -62,7 +64,9 @@ answer = lambda do |entry|
     lint_differs += 1
   end
   replayable << entry["id"]
-  fixture.merge("offenses" => offenses)
+  fixture["offenses"] = offenses
+  fixture["allows"] = notes unless notes.empty?
+  fixture
 rescue StandardError => e
   omitted << [entry["cop"], Fixture.spec(entry), "RuboCop raises outside the spec: #{e.class}"]
   nil
@@ -83,6 +87,7 @@ investigations.each do |entry|
     if left
       fixture["corrected"] = corrected
       fixture["left"] = left["offenses"] unless left["offenses"].empty?
+      fixture["left_allows"] = left["allows"] if left["allows"]
     end
   end
   examples[key] = fixture
@@ -106,6 +111,7 @@ Inventory.write(inventory, core, by_cop)
 
 puts "#{investigations.size} investigations, #{examples.size} distinct examples, #{by_cop.size} of #{core.size} cops"
 puts "#{examples.count { |_, f| f["corrected"] }} with a corrected source"
+puts "#{examples.count { |_, f| f["allows"] }} with notes for a todo file"
 puts "#{lint_differs} answers differ between a spec's run and a plain lint run; the lint run is recorded"
 puts "#{omitted.size} omitted, see omitted.tsv"
 puts "no example: #{(core - by_cop.keys).join(", ")}"

@@ -1,6 +1,6 @@
 use crate::cops::support::alignment::Alignment;
 use crate::cops::support::allowed_pattern::AllowedPatterns;
-use crate::cops::support::configurable_enforced_style::style;
+use crate::cops::support::configurable_enforced_style::EnforcedStyle;
 use crate::cops::support::range_help::{column_offset_between, offset_by};
 use crate::cops::support::util::{begins_its_line, is_space, same_line};
 use crate::plugin::{Cop, CopConfig, CopDef, Cx, Interests, Kind, Node, Part, Span, Value};
@@ -12,10 +12,11 @@ pub(crate) fn def() -> CopDef {
         let modifiers = option(config, "Layout/AccessModifierIndentation", "EnforcedStyle");
         let align_end = option(config, "Layout/EndAlignment", "EnforcedStyleAlignWith");
         let align_def = option(config, "Layout/DefEndAlignment", "EnforcedStyleAlignWith");
+        let block_style = EnforcedStyle::of(config, "EnforcedStyleAlignWith", &block_styles)?;
         Ok(IndentationWidth {
             alignment: Alignment::new(config),
             allowed: AllowedPatterns::new(config)?,
-            relative_to_receiver: style(config, "EnforcedStyleAlignWith", &block_styles)?,
+            relative_to_receiver: block_style.chosen(),
             indents_internal_methods: consistency.as_deref() == Some("indented_internal_methods"),
             outdents_modifiers: modifiers.as_deref() == Some("outdent"),
             aligns_with_assignment: align_end.is_some_and(|style| style != "keyword"),

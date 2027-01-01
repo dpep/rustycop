@@ -1,5 +1,5 @@
 use crate::cops::support::alignment::Alignment;
-use crate::cops::support::configurable_enforced_style::enforced_style;
+use crate::cops::support::configurable_enforced_style::EnforcedStyle;
 use crate::cops::support::util::is_space;
 use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node};
 
@@ -15,7 +15,7 @@ pub(crate) fn def() -> CopDef {
         ];
         Ok(ArrayAlignment {
             alignment: Alignment::new(config),
-            is_fixed: enforced_style(config, &styles)?,
+            is_fixed: EnforcedStyle::new(config, &styles)?.chosen(),
         })
     })
 }

@@ -67,7 +67,7 @@ module Fixture
     JSON
   end
 
-  LONG = %w[source corrected offenses left].freeze
+  LONG = %w[source corrected offenses allows left left_allows].freeze
 
   def render_example(example)
     head = example.except(*LONG).map { |key, value| "#{json(key)}: #{json(value)}" }.join(", ")

@@ -38,5 +38,6 @@ if ! bundle exec rspec -r "$root/script/record/hook.rb" spec/rubocop/cop \
 fi
 
 cp "$RUBOCOP_SRC/LICENSE.txt" "$root/tests/fixtures/rubocop/LICENSE.txt"
-exec bundle exec ruby -I lib "$root/script/record/build.rb" "$RECORD_TO" "$root/tests/fixtures/rubocop" \
+bundle exec ruby -I lib "$root/script/record/build.rb" "$RECORD_TO" "$root/tests/fixtures/rubocop" \
   "$root/docs/internal/research/cop-inventory.tsv"
+exec bundle exec ruby -I lib "$root/script/record/todo.rb" "$root/tests/fixtures/rubocop" "$root/tests/fixtures/todo.json"

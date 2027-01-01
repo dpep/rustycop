@@ -12,7 +12,8 @@
 "examples": [
 {"spec": "layout/space_before_block_braces_spec.rb:7", "ruby": "2.7",
 "source": ["each { puts }"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","space"]]},
 {"spec": "layout/space_before_block_braces_spec.rb:11", "ruby": "2.7",
 "source": [
 "each{ puts }",
@@ -20,7 +21,9 @@
 "corrected": [
 "each { puts }",
 ""],
-"offenses": [{"at":[1,5,1,5,1],"severity":"convention","message":"Space missing to the left of {.","correctable":true,"safe":true,"edits":[[4,4," "]]}]},
+"offenses": [{"at":[1,5,1,5,1],"severity":"convention","message":"Space missing to the left of {.","correctable":true,"safe":true,"edits":[[4,4," "]]}],
+"allows": [["style","EnforcedStyle","no_space"]],
+"left_allows": [["style","EnforcedStyle","space"]]},
 {"spec": "layout/space_before_block_braces_spec.rb:23", "ruby": "2.7",
 "source": [
 "each{ puts }",
@@ -30,7 +33,11 @@
 "each { puts }",
 "each { puts }",
 ""],
-"offenses": [{"at":[1,5,1,5,1],"severity":"convention","message":"Space missing to the left of {.","correctable":true,"safe":true,"edits":[[4,4," "]]}]},
+"offenses": [{"at":[1,5,1,5,1],"severity":"convention","message":"Space missing to the left of {.","correctable":true,"safe":true,"edits":[[4,4," "]]}],
+"allows": [
+["style","EnforcedStyle","no_space"],
+["style","EnforcedStyle","space"]],
+"left_allows": [["style","EnforcedStyle","space"]]},
 {"spec": "layout/space_before_block_braces_spec.rb:38", "ruby": "2.7",
 "source": [
 "foo.map{ |a|",
@@ -42,7 +49,9 @@
 "  a.bar.to_s",
 "}",
 ""],
-"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Space missing to the left of {.","correctable":true,"safe":true,"edits":[[7,7," "]]}]},
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Space missing to the left of {.","correctable":true,"safe":true,"edits":[[7,7," "]]}],
+"allows": [["style","EnforcedStyle","no_space"]],
+"left_allows": [["style","EnforcedStyle","space"]]},
 {"spec": "layout/space_before_block_braces_spec.rb:54", "ruby": "2.7",
 "source": [
 "each{ _1 }",
@@ -52,7 +61,11 @@
 "each { _1 }",
 "each { _1 }",
 ""],
-"offenses": [{"at":[1,5,1,5,1],"severity":"convention","message":"Space missing to the left of {.","correctable":true,"safe":true,"edits":[[4,4," "]]}]},
+"offenses": [{"at":[1,5,1,5,1],"severity":"convention","message":"Space missing to the left of {.","correctable":true,"safe":true,"edits":[[4,4," "]]}],
+"allows": [
+["style","EnforcedStyle","no_space"],
+["style","EnforcedStyle","space"]],
+"left_allows": [["style","EnforcedStyle","space"]]},
 {"spec": "layout/space_before_block_braces_spec.rb:69", "ruby": "2.7",
 "source": [
 "foo.map{",
@@ -64,7 +77,9 @@
 "  _1.bar.to_s",
 "}",
 ""],
-"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Space missing to the left of {.","correctable":true,"safe":true,"edits":[[7,7," "]]}]},
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Space missing to the left of {.","correctable":true,"safe":true,"edits":[[7,7," "]]}],
+"allows": [["style","EnforcedStyle","no_space"]],
+"left_allows": [["style","EnforcedStyle","space"]]},
 {"spec": "layout/space_before_block_braces_spec.rb:86", "ruby": "3.4",
 "source": [
 "each{ it }",
@@ -74,7 +89,11 @@
 "each { it }",
 "each { it }",
 ""],
-"offenses": [{"at":[1,5,1,5,1],"severity":"convention","message":"Space missing to the left of {.","correctable":true,"safe":true,"edits":[[4,4," "]]}]},
+"offenses": [{"at":[1,5,1,5,1],"severity":"convention","message":"Space missing to the left of {.","correctable":true,"safe":true,"edits":[[4,4," "]]}],
+"allows": [
+["style","EnforcedStyle","no_space"],
+["style","EnforcedStyle","space"]],
+"left_allows": [["style","EnforcedStyle","space"]]},
 {"spec": "layout/space_before_block_braces_spec.rb:101", "ruby": "3.4",
 "source": [
 "foo.map{",
@@ -86,7 +105,9 @@
 "  it.bar.to_s",
 "}",
 ""],
-"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Space missing to the left of {.","correctable":true,"safe":true,"edits":[[7,7," "]]}]},
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Space missing to the left of {.","correctable":true,"safe":true,"edits":[[7,7," "]]}],
+"allows": [["style","EnforcedStyle","no_space"]],
+"left_allows": [["style","EnforcedStyle","space"]]},
 {"spec": "layout/space_before_block_braces_spec.rb:121", "ruby": "2.7", "config": {"Layout/SpaceBeforeBlockBraces":{"EnforcedStyle":"no_space"}},
 "source": [
 "foo(bar) \\",
@@ -95,7 +116,9 @@
 "corrected": [
 "foo(bar){ baz }",
 ""],
-"offenses": [{"at":[1,11,2,2,3],"severity":"convention","message":"Space detected to the left of {.","correctable":true,"safe":true,"edits":[[8,13,""]]}]},
+"offenses": [{"at":[1,11,2,2,3],"severity":"convention","message":"Space detected to the left of {.","correctable":true,"safe":true,"edits":[[8,13,""]]}],
+"allows": [["style","EnforcedStyle","space"]],
+"left_allows": [["style","EnforcedStyle","no_space"]]},
 {"spec": "layout/space_before_block_braces_spec.rb:133", "ruby": "2.7", "config": {"Layout/SpaceBeforeBlockBraces":{"EnforcedStyle":"no_space"}},
 "source": [
 "foo(<<~X) \\",
@@ -103,7 +126,8 @@
 "X",
 "  { baz }",
 ""],
-"offenses": [{"at":[3,2,4,2,3],"severity":"convention","message":"Space detected to the left of {.","correctable":false}]},
+"offenses": [{"at":[3,2,4,2,3],"severity":"convention","message":"Space detected to the left of {.","correctable":false}],
+"allows": [["style","EnforcedStyle","space"]]},
 {"spec": "layout/space_before_block_braces_spec.rb:145", "ruby": "2.7", "config": {"Layout/SpaceBeforeBlockBraces":{"EnforcedStyle":"no_space"}},
 "source": [
 "a\r",
@@ -120,7 +144,9 @@
 "d",
 "foo(1,     x){ baz }",
 ""],
-"offenses": [{"at":[5,16,6,2,3],"severity":"convention","message":"Space detected to the left of {.","correctable":true,"safe":true,"edits":[[21,26,""]]}]},
+"offenses": [{"at":[5,16,6,2,3],"severity":"convention","message":"Space detected to the left of {.","correctable":true,"safe":true,"edits":[[21,26,""]]}],
+"allows": [["style","EnforcedStyle","space"]],
+"left_allows": [["style","EnforcedStyle","no_space"]]},
 {"spec": "layout/space_before_block_braces_spec.rb:151", "ruby": "2.7", "config": {"Layout/SpaceBeforeBlockBraces":{"EnforcedStyle":"no_space"}},
 "source": [
 "each { puts }",
@@ -128,7 +154,9 @@
 "corrected": [
 "each{ puts }",
 ""],
-"offenses": [{"at":[1,5,1,5,1],"severity":"convention","message":"Space detected to the left of {.","correctable":true,"safe":true,"edits":[[4,5,""]]}]},
+"offenses": [{"at":[1,5,1,5,1],"severity":"convention","message":"Space detected to the left of {.","correctable":true,"safe":true,"edits":[[4,5,""]]}],
+"allows": [["style","EnforcedStyle","space"]],
+"left_allows": [["style","EnforcedStyle","no_space"]]},
 {"spec": "layout/space_before_block_braces_spec.rb:163", "ruby": "2.7", "config": {"Layout/SpaceBeforeBlockBraces":{"EnforcedStyle":"no_space"}},
 "source": [
 "each{ puts }",
@@ -138,10 +166,15 @@
 "each{ puts }",
 "each{ puts }",
 ""],
-"offenses": [{"at":[2,5,2,5,1],"severity":"convention","message":"Space detected to the left of {.","correctable":true,"safe":true,"edits":[[17,18,""]]}]},
+"offenses": [{"at":[2,5,2,5,1],"severity":"convention","message":"Space detected to the left of {.","correctable":true,"safe":true,"edits":[[17,18,""]]}],
+"allows": [
+["style","EnforcedStyle","no_space"],
+["style","EnforcedStyle","space"]],
+"left_allows": [["style","EnforcedStyle","no_space"]]},
 {"spec": "layout/space_before_block_braces_spec.rb:177", "ruby": "2.7", "config": {"Layout/SpaceBeforeBlockBraces":{"EnforcedStyle":"no_space"}},
 "source": ["each{ puts }"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","no_space"]]},
 {"spec": "layout/space_before_block_braces_spec.rb:182", "ruby": "2.7", "config": {"Layout/SpaceBeforeBlockBraces":{"EnforcedStyle":"no_space"}},
 "source": [
 "each{ _1 }",
@@ -151,15 +184,21 @@
 "each{ _1 }",
 "each{ _1 }",
 ""],
-"offenses": [{"at":[2,5,2,5,1],"severity":"convention","message":"Space detected to the left of {.","correctable":true,"safe":true,"edits":[[15,16,""]]}]},
+"offenses": [{"at":[2,5,2,5,1],"severity":"convention","message":"Space detected to the left of {.","correctable":true,"safe":true,"edits":[[15,16,""]]}],
+"allows": [
+["style","EnforcedStyle","no_space"],
+["style","EnforcedStyle","space"]],
+"left_allows": [["style","EnforcedStyle","no_space"]]},
 {"spec": "layout/space_before_block_braces_spec.rb:209", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceBeforeBlockBraces":{"Enabled":true,"EnforcedStyle":"no_space","SupportedStyles":["space","no_space"],"EnforcedStyleForEmptyBraces":"space","SupportedStylesForEmptyBraces":["space","no_space"]},"Style/BlockDelimiters":{"EnforcedStyle":"line_count_based"}},
 "source": [
 "let(:foo){{foo: 1, bar: 2}}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","no_space"]]},
 {"spec": "layout/space_before_block_braces_spec.rb:225", "ruby": "2.7", "config": {"Layout/SpaceBeforeBlockBraces":{"EnforcedStyleForEmptyBraces":"no_space"}},
 "source": ["->{}"],
-"offenses": []},
+"offenses": [],
+"allows": [["empty_braces","no_space","true"]]},
 {"spec": "layout/space_before_block_braces_spec.rb:229", "ruby": "2.7", "config": {"Layout/SpaceBeforeBlockBraces":{"EnforcedStyleForEmptyBraces":"no_space"}},
 "source": [
 "-> {}",
@@ -167,7 +206,9 @@
 "corrected": [
 "->{}",
 ""],
-"offenses": [{"at":[1,3,1,3,1],"severity":"convention","message":"Space detected to the left of {.","correctable":true,"safe":true,"edits":[[2,3,""]]}]},
+"offenses": [{"at":[1,3,1,3,1],"severity":"convention","message":"Space detected to the left of {.","correctable":true,"safe":true,"edits":[[2,3,""]]}],
+"allows": [["empty_braces","space","false"]],
+"left_allows": [["empty_braces","no_space","true"]]},
 {"spec": "layout/space_before_block_braces_spec.rb:241", "ruby": "2.7", "config": {"Layout/SpaceBeforeBlockBraces":{"EnforcedStyleForEmptyBraces":"no_space"}},
 "source": [
 "foo(bar) \\",
@@ -176,7 +217,9 @@
 "corrected": [
 "foo(bar){}",
 ""],
-"offenses": [{"at":[1,11,2,2,3],"severity":"convention","message":"Space detected to the left of {.","correctable":true,"safe":true,"edits":[[8,13,""]]}]},
+"offenses": [{"at":[1,11,2,2,3],"severity":"convention","message":"Space detected to the left of {.","correctable":true,"safe":true,"edits":[[8,13,""]]}],
+"allows": [["empty_braces","space","false"]],
+"left_allows": [["empty_braces","no_space","true"]]},
 {"spec": "layout/space_before_block_braces_spec.rb:253", "ruby": "2.7", "config": {"Layout/SpaceBeforeBlockBraces":{"EnforcedStyleForEmptyBraces":"no_space"}},
 "source": [
 "foo(<<~X) \\",
@@ -184,10 +227,12 @@
 "X",
 "  {}",
 ""],
-"offenses": [{"at":[3,2,4,2,3],"severity":"convention","message":"Space detected to the left of {.","correctable":false}]},
+"offenses": [{"at":[3,2,4,2,3],"severity":"convention","message":"Space detected to the left of {.","correctable":false}],
+"allows": [["empty_braces","space","false"]]},
 {"spec": "layout/space_before_block_braces_spec.rb:274", "ruby": "2.7", "config": {"Layout/SpaceBeforeBlockBraces":{"EnforcedStyle":"no_space"}},
 "source": ["-> {}"],
-"offenses": []},
+"offenses": [],
+"allows": [["empty_braces","space","true"]]},
 {"spec": "layout/space_before_block_braces_spec.rb:278", "ruby": "2.7", "config": {"Layout/SpaceBeforeBlockBraces":{"EnforcedStyle":"no_space"}},
 "source": [
 "->{}",
@@ -195,6 +240,8 @@
 "corrected": [
 "-> {}",
 ""],
-"offenses": [{"at":[1,3,1,3,1],"severity":"convention","message":"Space missing to the left of {.","correctable":true,"safe":true,"edits":[[2,2," "]]}]}
+"offenses": [{"at":[1,3,1,3,1],"severity":"convention","message":"Space missing to the left of {.","correctable":true,"safe":true,"edits":[[2,2," "]]}],
+"allows": [["empty_braces","no_space","false"]],
+"left_allows": [["empty_braces","space","true"]]}
 ]
 }

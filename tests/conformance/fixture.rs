@@ -1,6 +1,7 @@
 //! Recorded RuboCop examples. `tests/fixtures/README.md` describes the format.
 
 use rustycop::plugin::Value;
+use rustycop::testing::Allowed;
 use serde_json::{Map, Value as Json};
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -62,6 +63,8 @@ pub(crate) struct Case {
     /// has it, and without it that cop reports nothing.
     pub(crate) prior: Option<Vec<Prior>>,
     pub(crate) expected: Vec<Offense>,
+    /// Which settings would have allowed it, for `--auto-gen-config`.
+    pub(crate) allowed: Allowed,
 }
 
 /// The recorded cases of one cop.
@@ -135,6 +138,7 @@ pub(crate) fn parse(json: &Json) -> CopCases {
             id: format!("{}/corrected", case.id),
             source: source(source_lines),
             expected: example.get("left").map(offenses).unwrap_or_default(),
+            allowed: allowed(example.get("left_allows")),
             ..case.clone()
         });
         cases.push(case);
@@ -178,7 +182,17 @@ fn case(id: String, cop: &str, defaults: &Map<String, Json>, example: &Json) -> 
                 .collect()
         }),
         expected: offenses(&example["offenses"]),
+        allowed: allowed(example.get("allows")),
     }
+}
+
+fn allowed(notes: Option<&Json>) -> Allowed {
+    let mut allowed = Allowed::default();
+    for note in notes.into_iter().flat_map(list) {
+        let fields: Vec<String> = list(note).iter().map(string).collect();
+        allowed.read(&fields).expect("a note");
+    }
+    allowed
 }
 
 fn offenses(json: &Json) -> Vec<Offense> {

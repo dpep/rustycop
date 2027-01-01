@@ -4,7 +4,7 @@
 use crate::fixture::{Case, Correction, Edit, Offense};
 use crate::runner::Outcome;
 use rustycop::plugin::{CopConfig, CopDef, Value};
-use rustycop::testing::{self, LintError, Reported};
+use rustycop::testing::{self, Allowed, LintError, Reported};
 use std::collections::HashMap;
 use std::sync::LazyLock;
 
@@ -25,11 +25,15 @@ pub(crate) fn lint(case: &Case) -> Outcome {
             Some(error) => Outcome::Error(format!("{} ({})", error.message, error.thrown_at)),
             None => {
                 let shown = report.offenses.into_iter().filter(|o| !o.suppressed);
-                Outcome::Offenses(shown.map(offense).collect())
+                let allowed = report.allowed.into_iter().next();
+                Outcome::Found(
+                    shown.map(offense).collect(),
+                    allowed.map(|(_, allowed)| allowed).unwrap_or_default(),
+                )
             }
         },
         // RuboCop runs no cop on such a file either.
-        Err(LintError::Source(Some(_))) => Outcome::Offenses(Vec::new()),
+        Err(LintError::Source(Some(_))) => Outcome::Found(Vec::new(), Allowed::default()),
         Err(error) => Outcome::Error(error.to_string()),
     }
 }

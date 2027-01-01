@@ -14,7 +14,8 @@
 "foo \\",
 "  def test; end",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyleAlignWith","start_of_line"]]},
 {"spec": "layout/def_end_alignment_spec.rb:90", "ruby": "2.7", "config": {"Layout/DefEndAlignment":{"AutoCorrect":true}},
 "source": [
 "foo(",
@@ -22,7 +23,8 @@
 "    def baz",
 "    end))",
 ""],
-"offenses": [{"at":[4,5,4,7,3],"severity":"warning","message":"`end` at 4, 4 is not aligned with `foo(\n  bar(\n    def` at 1, 0.","correctable":true,"safe":true,"edits":[[24,28,""]]}]},
+"offenses": [{"at":[4,5,4,7,3],"severity":"warning","message":"`end` at 4, 4 is not aligned with `foo(\n  bar(\n    def` at 1, 0.","correctable":true,"safe":true,"edits":[[24,28,""]]}],
+"allows": [["style","EnforcedStyleAlignWith","def"]]},
 {"spec": "layout/def_end_alignment_spec.rb:106", "ruby": "2.7", "config": {"Layout/DefEndAlignment":{"AutoCorrect":true}},
 "source": [
 "foo(bar, def baz",
@@ -32,7 +34,9 @@
 "foo(bar, def baz",
 "         end)",
 ""],
-"offenses": [{"at":[2,1,2,3,3],"severity":"warning","message":"`end` at 2, 0 is not aligned with `def` at 1, 9.","correctable":true,"safe":true,"edits":[[17,17,"         "]]}]},
+"offenses": [{"at":[2,1,2,3,3],"severity":"warning","message":"`end` at 2, 0 is not aligned with `def` at 1, 9.","correctable":true,"safe":true,"edits":[[17,17,"         "]]}],
+"allows": [["style","EnforcedStyleAlignWith"]],
+"left_allows": [["style","EnforcedStyleAlignWith","start_of_line"]]},
 {"spec": "layout/def_end_alignment_spec.rb:7", "ruby": "2.7", "config": {"Layout/DefEndAlignment":{"AutoCorrect":true}},
 "source": [
 "def test",
@@ -42,7 +46,9 @@
 "def test",
 "end",
 ""],
-"offenses": [{"at":[2,3,2,5,3],"severity":"warning","message":"`end` at 2, 2 is not aligned with `def` at 1, 0.","correctable":true,"safe":true,"edits":[[9,11,""]]}]},
+"offenses": [{"at":[2,3,2,5,3],"severity":"warning","message":"`end` at 2, 2 is not aligned with `def` at 1, 0.","correctable":true,"safe":true,"edits":[[9,11,""]]}],
+"allows": [["style","EnforcedStyleAlignWith"]],
+"left_allows": [["style","EnforcedStyleAlignWith","start_of_line"]]},
 {"spec": "layout/def_end_alignment_spec.rb:7", "ruby": "2.7", "config": {"Layout/DefEndAlignment":{"AutoCorrect":true}},
 "source": [
 "def Test.test",
@@ -52,32 +58,39 @@
 "def Test.test",
 "end",
 ""],
-"offenses": [{"at":[2,3,2,5,3],"severity":"warning","message":"`end` at 2, 2 is not aligned with `def` at 1, 0.","correctable":true,"safe":true,"edits":[[14,16,""]]}]},
+"offenses": [{"at":[2,3,2,5,3],"severity":"warning","message":"`end` at 2, 2 is not aligned with `def` at 1, 0.","correctable":true,"safe":true,"edits":[[14,16,""]]}],
+"allows": [["style","EnforcedStyleAlignWith"]],
+"left_allows": [["style","EnforcedStyleAlignWith","start_of_line"]]},
 {"spec": "layout/def_end_alignment_spec.rb:17", "ruby": "2.7", "config": {"Layout/DefEndAlignment":{"AutoCorrect":true}},
 "source": [
 "﻿def test",
 "end"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyleAlignWith","start_of_line"]]},
 {"spec": "layout/def_end_alignment_spec.rb:18", "ruby": "2.7", "config": {"Layout/DefEndAlignment":{"AutoCorrect":true}},
 "source": [
 "def test",
 "end"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyleAlignWith","start_of_line"]]},
 {"spec": "layout/def_end_alignment_spec.rb:19", "ruby": "2.7", "config": {"Layout/DefEndAlignment":{"AutoCorrect":true}},
 "source": [
 "def Test.test",
 "end"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyleAlignWith","start_of_line"]]},
 {"spec": "layout/def_end_alignment_spec.rb:21", "ruby": "2.7", "config": {"Layout/DefEndAlignment":{"AutoCorrect":true}},
 "source": [
 "foo def test",
 "end"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyleAlignWith","start_of_line"]]},
 {"spec": "layout/def_end_alignment_spec.rb:22", "ruby": "2.7", "config": {"Layout/DefEndAlignment":{"AutoCorrect":true}},
 "source": [
 "foo bar def test",
 "end"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyleAlignWith","start_of_line"]]},
 {"spec": "layout/def_end_alignment_spec.rb:24", "ruby": "2.7", "config": {"Layout/DefEndAlignment":{"AutoCorrect":true}},
 "source": [
 "foo def test",
@@ -87,7 +100,9 @@
 "foo def test",
 "end",
 ""],
-"offenses": [{"at":[2,5,2,7,3],"severity":"warning","message":"`end` at 2, 4 is not aligned with `foo def` at 1, 0.","correctable":true,"safe":true,"edits":[[13,17,""]]}]},
+"offenses": [{"at":[2,5,2,7,3],"severity":"warning","message":"`end` at 2, 4 is not aligned with `foo def` at 1, 0.","correctable":true,"safe":true,"edits":[[13,17,""]]}],
+"allows": [["style","EnforcedStyleAlignWith","def"]],
+"left_allows": [["style","EnforcedStyleAlignWith","start_of_line"]]},
 {"spec": "layout/def_end_alignment_spec.rb:31", "ruby": "2.7", "config": {"Layout/DefEndAlignment":{"AutoCorrect":true}},
 "source": [
 "foo def a",
@@ -107,7 +122,11 @@
 "      b1",
 "end",
 ""],
-"offenses": [{"at":[7,5,7,7,3],"severity":"warning","message":"`end` at 7, 4 is not aligned with `foo def` at 5, 0.","correctable":true,"safe":true,"edits":[[39,43,""]]}]},
+"offenses": [{"at":[7,5,7,7,3],"severity":"warning","message":"`end` at 7, 4 is not aligned with `foo def` at 5, 0.","correctable":true,"safe":true,"edits":[[39,43,""]]}],
+"allows": [
+["style","EnforcedStyleAlignWith","start_of_line"],
+["style","EnforcedStyleAlignWith","def"]],
+"left_allows": [["style","EnforcedStyleAlignWith","start_of_line"]]},
 {"spec": "layout/def_end_alignment_spec.rb:57", "ruby": "2.7", "config": {"Layout/DefEndAlignment":{"AutoCorrect":true}},
 "source": [
 "using Module.new {",
@@ -119,7 +138,8 @@
 "  end",
 "}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyleAlignWith","start_of_line"]]},
 {"spec": "layout/def_end_alignment_spec.rb:72", "ruby": "2.7", "config": {"Layout/DefEndAlignment":{"AutoCorrect":true}},
 "source": [
 "include Module.new {",
@@ -127,7 +147,8 @@
 "  end",
 "}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyleAlignWith","start_of_line"]]},
 {"spec": "layout/def_end_alignment_spec.rb:123", "ruby": "2.7", "config": {"Layout/DefEndAlignment":{"EnforcedStyleAlignWith":"def","AutoCorrect":true}},
 "source": [
 "def test",
@@ -137,7 +158,9 @@
 "def test",
 "end",
 ""],
-"offenses": [{"at":[2,3,2,5,3],"severity":"warning","message":"`end` at 2, 2 is not aligned with `def` at 1, 0.","correctable":true,"safe":true,"edits":[[9,11,""]]}]},
+"offenses": [{"at":[2,3,2,5,3],"severity":"warning","message":"`end` at 2, 2 is not aligned with `def` at 1, 0.","correctable":true,"safe":true,"edits":[[9,11,""]]}],
+"allows": [["style","EnforcedStyleAlignWith"]],
+"left_allows": [["style","EnforcedStyleAlignWith","def"]]},
 {"spec": "layout/def_end_alignment_spec.rb:123", "ruby": "2.7", "config": {"Layout/DefEndAlignment":{"EnforcedStyleAlignWith":"def","AutoCorrect":true}},
 "source": [
 "def Test.test",
@@ -147,22 +170,27 @@
 "def Test.test",
 "end",
 ""],
-"offenses": [{"at":[2,3,2,5,3],"severity":"warning","message":"`end` at 2, 2 is not aligned with `def` at 1, 0.","correctable":true,"safe":true,"edits":[[14,16,""]]}]},
+"offenses": [{"at":[2,3,2,5,3],"severity":"warning","message":"`end` at 2, 2 is not aligned with `def` at 1, 0.","correctable":true,"safe":true,"edits":[[14,16,""]]}],
+"allows": [["style","EnforcedStyleAlignWith"]],
+"left_allows": [["style","EnforcedStyleAlignWith","def"]]},
 {"spec": "layout/def_end_alignment_spec.rb:133", "ruby": "2.7", "config": {"Layout/DefEndAlignment":{"EnforcedStyleAlignWith":"def","AutoCorrect":true}},
 "source": [
 "def test",
 "end"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyleAlignWith","def"]]},
 {"spec": "layout/def_end_alignment_spec.rb:134", "ruby": "2.7", "config": {"Layout/DefEndAlignment":{"EnforcedStyleAlignWith":"def","AutoCorrect":true}},
 "source": [
 "def Test.test",
 "end"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyleAlignWith","def"]]},
 {"spec": "layout/def_end_alignment_spec.rb:136", "ruby": "2.7", "config": {"Layout/DefEndAlignment":{"EnforcedStyleAlignWith":"def","AutoCorrect":true}},
 "source": [
 "foo def test",
 "    end"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyleAlignWith","def"]]},
 {"spec": "layout/def_end_alignment_spec.rb:138", "ruby": "2.7", "config": {"Layout/DefEndAlignment":{"EnforcedStyleAlignWith":"def","AutoCorrect":true}},
 "source": [
 "foo def test",
@@ -172,7 +200,9 @@
 "foo def test",
 "    end",
 ""],
-"offenses": [{"at":[2,1,2,3,3],"severity":"warning","message":"`end` at 2, 0 is not aligned with `def` at 1, 4.","correctable":true,"safe":true,"edits":[[13,13,"    "]]}]},
+"offenses": [{"at":[2,1,2,3,3],"severity":"warning","message":"`end` at 2, 0 is not aligned with `def` at 1, 4.","correctable":true,"safe":true,"edits":[[13,13,"    "]]}],
+"allows": [["style","EnforcedStyleAlignWith","start_of_line"]],
+"left_allows": [["style","EnforcedStyleAlignWith","def"]]},
 {"spec": "layout/def_end_alignment_spec.rb:145", "ruby": "2.7", "config": {"Layout/DefEndAlignment":{"EnforcedStyleAlignWith":"def","AutoCorrect":true}},
 "source": [
 "foo def a",
@@ -190,6 +220,10 @@
 "      b1",
 "    end",
 ""],
-"offenses": [{"at":[3,1,3,3,3],"severity":"warning","message":"`end` at 3, 0 is not aligned with `def` at 1, 4.","correctable":true,"safe":true,"edits":[[15,15,"    "]]}]}
+"offenses": [{"at":[3,1,3,3,3],"severity":"warning","message":"`end` at 3, 0 is not aligned with `def` at 1, 4.","correctable":true,"safe":true,"edits":[[15,15,"    "]]}],
+"allows": [
+["style","EnforcedStyleAlignWith","start_of_line"],
+["style","EnforcedStyleAlignWith","def"]],
+"left_allows": [["style","EnforcedStyleAlignWith","def"]]}
 ]
 }

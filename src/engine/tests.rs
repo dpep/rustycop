@@ -212,6 +212,7 @@ impl Cop for GivesUp {
     }
     fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
         cx.offense(node, "lost");
+        cx.exclude_limit("Max", 1);
         if cx.text(node) == "2" {
             cx.hand_over("too hard");
         }
@@ -229,6 +230,7 @@ fn a_cop_that_hands_a_file_over_reports_nothing_in_it() {
     let report = lint(cops, "1\n2\n3\n");
     assert_eq!(messages(&report), ["1", "2", "3"]);
     assert_eq!(report.errors, []);
+    assert_eq!(report.allowed, []);
     let [left] = &report.handed_over[..] else {
         panic!("{:?}", report.handed_over)
     };

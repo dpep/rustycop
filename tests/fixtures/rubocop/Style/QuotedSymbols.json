@@ -17,7 +17,8 @@
 "source": [
 ":'a'",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:17", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"single_quotes"}},
 "source": [
 ":\"#{a}\"",
@@ -42,17 +43,20 @@
 "source": [
 ":\"a\\nb\"",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:47", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"single_quotes"}},
 "source": [
 ":'\"'",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:53", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"single_quotes"}},
 "source": [
 ":\"'\"",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:59", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"single_quotes"}},
 "source": [
 ":'a",
@@ -69,18 +73,21 @@
 "source": [
 ":\"\\e\"",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:79", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"single_quotes"}},
 "source": [
 ":\"Espa\\u00f1a\"",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:85", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"single_quotes"}},
 "source": [
 "g = :\"\\x3D\"",
 "copyright = :\"\\u00A9\"",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:94", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"single_quotes"}},
 "source": [
 ":\"a\"",
@@ -88,7 +95,9 @@
 "corrected": [
 ":'a'",
 ""],
-"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[0,4,":'a'"]]}]},
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[0,4,":'a'"]]}],
+"allows": [["style","EnforcedStyle","double_quotes"]],
+"left_allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:105", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"single_quotes"}},
 "source": [
 "{ \"a\": value }",
@@ -96,7 +105,9 @@
 "corrected": [
 "{ 'a': value }",
 ""],
-"offenses": [{"at":[1,3,1,5,3],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[2,5,"'a'"]]}]},
+"offenses": [{"at":[1,3,1,5,3],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[2,5,"'a'"]]}],
+"allows": [["style","EnforcedStyle","double_quotes"]],
+"left_allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:116", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"single_quotes"}},
 "source": [
 ":\"my\\\"quote\"",
@@ -104,7 +115,9 @@
 "corrected": [
 ":'my\"quote'",
 ""],
-"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[0,12,":'my\"quote'"]]}]},
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[0,12,":'my\"quote'"]]}],
+"allows": [["style","EnforcedStyle","double_quotes"]],
+"left_allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:127", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"single_quotes"}},
 "source": [
 ":\"foo\\\\bar\"",
@@ -112,17 +125,21 @@
 "corrected": [
 ":'foo\\\\bar'",
 ""],
-"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[0,11,":'foo\\\\bar'"]]}]},
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[0,11,":'foo\\\\bar'"]]}],
+"allows": [["style","EnforcedStyle","double_quotes"]],
+"left_allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:138", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"single_quotes"}},
 "source": [
 ":'o\\'clock'",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:145", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"single_quotes"}},
 "source": [
 "{ :'a' => value }",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:151", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"single_quotes"}},
 "source": [
 "{ :\"a\" => value }",
@@ -130,7 +147,9 @@
 "corrected": [
 "{ :'a' => value }",
 ""],
-"offenses": [{"at":[1,3,1,6,4],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[2,6,":'a'"]]}]},
+"offenses": [{"at":[1,3,1,6,4],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[2,6,":'a'"]]}],
+"allows": [["style","EnforcedStyle","double_quotes"]],
+"left_allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:165", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"double_quotes"}},
 "source": [
 ":a",
@@ -140,7 +159,8 @@
 "source": [
 ":\"a\"",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","double_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:177", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"double_quotes"}},
 "source": [
 ":\"#{a}\"",
@@ -165,17 +185,20 @@
 "source": [
 ":\"a\\nb\"",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","double_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:207", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"double_quotes"}},
 "source": [
 ":'\"'",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","double_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:213", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"double_quotes"}},
 "source": [
 ":\"'\"",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","double_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:219", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"double_quotes"}},
 "source": [
 ":'a",
@@ -189,7 +212,9 @@
 "corrected": [
 ":\"a\"",
 ""],
-"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Prefer double-quoted symbols unless you need single quotes to avoid extra backslashes for escaping.","correctable":true,"safe":true,"edits":[[0,4,":\"a\""]]}]},
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Prefer double-quoted symbols unless you need single quotes to avoid extra backslashes for escaping.","correctable":true,"safe":true,"edits":[[0,4,":\"a\""]]}],
+"allows": [["style","EnforcedStyle","single_quotes"]],
+"left_allows": [["style","EnforcedStyle","double_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:244", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"double_quotes"}},
 "source": [
 ":'o\\'clock'",
@@ -197,7 +222,9 @@
 "corrected": [
 ":\"o'clock\"",
 ""],
-"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer double-quoted symbols unless you need single quotes to avoid extra backslashes for escaping.","correctable":true,"safe":true,"edits":[[0,11,":\"o'clock\""]]}]},
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer double-quoted symbols unless you need single quotes to avoid extra backslashes for escaping.","correctable":true,"safe":true,"edits":[[0,11,":\"o'clock\""]]}],
+"allows": [["style","EnforcedStyle","single_quotes"]],
+"left_allows": [["style","EnforcedStyle","double_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:255", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"double_quotes"}},
 "source": [
 ":'foo\\\\bar'",
@@ -205,7 +232,9 @@
 "corrected": [
 ":\"foo\\\\bar\"",
 ""],
-"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer double-quoted symbols unless you need single quotes to avoid extra backslashes for escaping.","correctable":true,"safe":true,"edits":[[0,11,":\"foo\\\\bar\""]]}]},
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer double-quoted symbols unless you need single quotes to avoid extra backslashes for escaping.","correctable":true,"safe":true,"edits":[[0,11,":\"foo\\\\bar\""]]}],
+"allows": [["style","EnforcedStyle","single_quotes"]],
+"left_allows": [["style","EnforcedStyle","double_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:266", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"double_quotes"}},
 "source": [
 ":'foo\\\\'",
@@ -213,7 +242,9 @@
 "corrected": [
 ":\"foo\\\\\"",
 ""],
-"offenses": [{"at":[1,1,1,8,8],"severity":"convention","message":"Prefer double-quoted symbols unless you need single quotes to avoid extra backslashes for escaping.","correctable":true,"safe":true,"edits":[[0,8,":\"foo\\\\\""]]}]},
+"offenses": [{"at":[1,1,1,8,8],"severity":"convention","message":"Prefer double-quoted symbols unless you need single quotes to avoid extra backslashes for escaping.","correctable":true,"safe":true,"edits":[[0,8,":\"foo\\\\\""]]}],
+"allows": [["style","EnforcedStyle","single_quotes"]],
+"left_allows": [["style","EnforcedStyle","double_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:277", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"double_quotes"}},
 "source": [
 "{ 'foo\\\\': bar }",
@@ -221,17 +252,21 @@
 "corrected": [
 "{ \"foo\\\\\": bar }",
 ""],
-"offenses": [{"at":[1,3,1,9,7],"severity":"convention","message":"Prefer double-quoted symbols unless you need single quotes to avoid extra backslashes for escaping.","correctable":true,"safe":true,"edits":[[2,9,"\"foo\\\\\""]]}]},
+"offenses": [{"at":[1,3,1,9,7],"severity":"convention","message":"Prefer double-quoted symbols unless you need single quotes to avoid extra backslashes for escaping.","correctable":true,"safe":true,"edits":[[2,9,"\"foo\\\\\""]]}],
+"allows": [["style","EnforcedStyle","single_quotes"]],
+"left_allows": [["style","EnforcedStyle","double_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:288", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"double_quotes"}},
 "source": [
 ":\"my\\\"quote\"",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","double_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:295", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"double_quotes"}},
 "source": [
 "{ :\"a\" => value }",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","double_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:301", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"double_quotes"}},
 "source": [
 "{ :'a' => value }",
@@ -239,7 +274,9 @@
 "corrected": [
 "{ :\"a\" => value }",
 ""],
-"offenses": [{"at":[1,3,1,6,4],"severity":"convention","message":"Prefer double-quoted symbols unless you need single quotes to avoid extra backslashes for escaping.","correctable":true,"safe":true,"edits":[[2,6,":\"a\""]]}]},
+"offenses": [{"at":[1,3,1,6,4],"severity":"convention","message":"Prefer double-quoted symbols unless you need single quotes to avoid extra backslashes for escaping.","correctable":true,"safe":true,"edits":[[2,6,":\"a\""]]}],
+"allows": [["style","EnforcedStyle","single_quotes"]],
+"left_allows": [["style","EnforcedStyle","double_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:5", "ruby": "2.7", "config": {"Style/StringLiterals":{"Enabled":false}},
 "source": [
 ":a",
@@ -249,7 +286,8 @@
 "source": [
 ":'a'",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:17", "ruby": "2.7", "config": {"Style/StringLiterals":{"Enabled":false}},
 "source": [
 ":\"#{a}\"",
@@ -274,17 +312,20 @@
 "source": [
 ":\"a\\nb\"",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:47", "ruby": "2.7", "config": {"Style/StringLiterals":{"Enabled":false}},
 "source": [
 ":'\"'",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:53", "ruby": "2.7", "config": {"Style/StringLiterals":{"Enabled":false}},
 "source": [
 ":\"'\"",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:59", "ruby": "2.7", "config": {"Style/StringLiterals":{"Enabled":false}},
 "source": [
 ":'a",
@@ -301,18 +342,21 @@
 "source": [
 ":\"\\e\"",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:79", "ruby": "2.7", "config": {"Style/StringLiterals":{"Enabled":false}},
 "source": [
 ":\"Espa\\u00f1a\"",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:85", "ruby": "2.7", "config": {"Style/StringLiterals":{"Enabled":false}},
 "source": [
 "g = :\"\\x3D\"",
 "copyright = :\"\\u00A9\"",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:94", "ruby": "2.7", "config": {"Style/StringLiterals":{"Enabled":false}},
 "source": [
 ":\"a\"",
@@ -320,7 +364,9 @@
 "corrected": [
 ":'a'",
 ""],
-"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[0,4,":'a'"]]}]},
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[0,4,":'a'"]]}],
+"allows": [["style","EnforcedStyle","double_quotes"]],
+"left_allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:105", "ruby": "2.7", "config": {"Style/StringLiterals":{"Enabled":false}},
 "source": [
 "{ \"a\": value }",
@@ -328,7 +374,9 @@
 "corrected": [
 "{ 'a': value }",
 ""],
-"offenses": [{"at":[1,3,1,5,3],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[2,5,"'a'"]]}]},
+"offenses": [{"at":[1,3,1,5,3],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[2,5,"'a'"]]}],
+"allows": [["style","EnforcedStyle","double_quotes"]],
+"left_allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:116", "ruby": "2.7", "config": {"Style/StringLiterals":{"Enabled":false}},
 "source": [
 ":\"my\\\"quote\"",
@@ -336,7 +384,9 @@
 "corrected": [
 ":'my\"quote'",
 ""],
-"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[0,12,":'my\"quote'"]]}]},
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[0,12,":'my\"quote'"]]}],
+"allows": [["style","EnforcedStyle","double_quotes"]],
+"left_allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:127", "ruby": "2.7", "config": {"Style/StringLiterals":{"Enabled":false}},
 "source": [
 ":\"foo\\\\bar\"",
@@ -344,17 +394,21 @@
 "corrected": [
 ":'foo\\\\bar'",
 ""],
-"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[0,11,":'foo\\\\bar'"]]}]},
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[0,11,":'foo\\\\bar'"]]}],
+"allows": [["style","EnforcedStyle","double_quotes"]],
+"left_allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:138", "ruby": "2.7", "config": {"Style/StringLiterals":{"Enabled":false}},
 "source": [
 ":'o\\'clock'",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:145", "ruby": "2.7", "config": {"Style/StringLiterals":{"Enabled":false}},
 "source": [
 "{ :'a' => value }",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:151", "ruby": "2.7", "config": {"Style/StringLiterals":{"Enabled":false}},
 "source": [
 "{ :\"a\" => value }",
@@ -362,7 +416,9 @@
 "corrected": [
 "{ :'a' => value }",
 ""],
-"offenses": [{"at":[1,3,1,6,4],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[2,6,":'a'"]]}]},
+"offenses": [{"at":[1,3,1,6,4],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[2,6,":'a'"]]}],
+"allows": [["style","EnforcedStyle","double_quotes"]],
+"left_allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:5", "ruby": "2.7", "config": {"Style/QuotedSymbols":{"EnforcedStyle":"single_quotes"}},
 "source": [
 ":a",
@@ -372,7 +428,8 @@
 "source": [
 ":'a'",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:17", "ruby": "2.7", "config": {"Style/QuotedSymbols":{"EnforcedStyle":"single_quotes"}},
 "source": [
 ":\"#{a}\"",
@@ -397,17 +454,20 @@
 "source": [
 ":\"a\\nb\"",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:47", "ruby": "2.7", "config": {"Style/QuotedSymbols":{"EnforcedStyle":"single_quotes"}},
 "source": [
 ":'\"'",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:53", "ruby": "2.7", "config": {"Style/QuotedSymbols":{"EnforcedStyle":"single_quotes"}},
 "source": [
 ":\"'\"",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:59", "ruby": "2.7", "config": {"Style/QuotedSymbols":{"EnforcedStyle":"single_quotes"}},
 "source": [
 ":'a",
@@ -424,18 +484,21 @@
 "source": [
 ":\"\\e\"",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:79", "ruby": "2.7", "config": {"Style/QuotedSymbols":{"EnforcedStyle":"single_quotes"}},
 "source": [
 ":\"Espa\\u00f1a\"",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:85", "ruby": "2.7", "config": {"Style/QuotedSymbols":{"EnforcedStyle":"single_quotes"}},
 "source": [
 "g = :\"\\x3D\"",
 "copyright = :\"\\u00A9\"",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:94", "ruby": "2.7", "config": {"Style/QuotedSymbols":{"EnforcedStyle":"single_quotes"}},
 "source": [
 ":\"a\"",
@@ -443,7 +506,9 @@
 "corrected": [
 ":'a'",
 ""],
-"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[0,4,":'a'"]]}]},
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[0,4,":'a'"]]}],
+"allows": [["style","EnforcedStyle","double_quotes"]],
+"left_allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:105", "ruby": "2.7", "config": {"Style/QuotedSymbols":{"EnforcedStyle":"single_quotes"}},
 "source": [
 "{ \"a\": value }",
@@ -451,7 +516,9 @@
 "corrected": [
 "{ 'a': value }",
 ""],
-"offenses": [{"at":[1,3,1,5,3],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[2,5,"'a'"]]}]},
+"offenses": [{"at":[1,3,1,5,3],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[2,5,"'a'"]]}],
+"allows": [["style","EnforcedStyle","double_quotes"]],
+"left_allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:116", "ruby": "2.7", "config": {"Style/QuotedSymbols":{"EnforcedStyle":"single_quotes"}},
 "source": [
 ":\"my\\\"quote\"",
@@ -459,7 +526,9 @@
 "corrected": [
 ":'my\"quote'",
 ""],
-"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[0,12,":'my\"quote'"]]}]},
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[0,12,":'my\"quote'"]]}],
+"allows": [["style","EnforcedStyle","double_quotes"]],
+"left_allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:127", "ruby": "2.7", "config": {"Style/QuotedSymbols":{"EnforcedStyle":"single_quotes"}},
 "source": [
 ":\"foo\\\\bar\"",
@@ -467,17 +536,21 @@
 "corrected": [
 ":'foo\\\\bar'",
 ""],
-"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[0,11,":'foo\\\\bar'"]]}]},
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[0,11,":'foo\\\\bar'"]]}],
+"allows": [["style","EnforcedStyle","double_quotes"]],
+"left_allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:138", "ruby": "2.7", "config": {"Style/QuotedSymbols":{"EnforcedStyle":"single_quotes"}},
 "source": [
 ":'o\\'clock'",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:145", "ruby": "2.7", "config": {"Style/QuotedSymbols":{"EnforcedStyle":"single_quotes"}},
 "source": [
 "{ :'a' => value }",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:151", "ruby": "2.7", "config": {"Style/QuotedSymbols":{"EnforcedStyle":"single_quotes"}},
 "source": [
 "{ :\"a\" => value }",
@@ -485,7 +558,9 @@
 "corrected": [
 "{ :'a' => value }",
 ""],
-"offenses": [{"at":[1,3,1,6,4],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[2,6,":'a'"]]}]},
+"offenses": [{"at":[1,3,1,6,4],"severity":"convention","message":"Prefer single-quoted symbols when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[2,6,":'a'"]]}],
+"allows": [["style","EnforcedStyle","double_quotes"]],
+"left_allows": [["style","EnforcedStyle","single_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:165", "ruby": "2.7", "config": {"Style/QuotedSymbols":{"EnforcedStyle":"double_quotes"}},
 "source": [
 ":a",
@@ -495,7 +570,8 @@
 "source": [
 ":\"a\"",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","double_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:177", "ruby": "2.7", "config": {"Style/QuotedSymbols":{"EnforcedStyle":"double_quotes"}},
 "source": [
 ":\"#{a}\"",
@@ -520,17 +596,20 @@
 "source": [
 ":\"a\\nb\"",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","double_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:207", "ruby": "2.7", "config": {"Style/QuotedSymbols":{"EnforcedStyle":"double_quotes"}},
 "source": [
 ":'\"'",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","double_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:213", "ruby": "2.7", "config": {"Style/QuotedSymbols":{"EnforcedStyle":"double_quotes"}},
 "source": [
 ":\"'\"",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","double_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:219", "ruby": "2.7", "config": {"Style/QuotedSymbols":{"EnforcedStyle":"double_quotes"}},
 "source": [
 ":'a",
@@ -544,7 +623,9 @@
 "corrected": [
 ":\"a\"",
 ""],
-"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Prefer double-quoted symbols unless you need single quotes to avoid extra backslashes for escaping.","correctable":true,"safe":true,"edits":[[0,4,":\"a\""]]}]},
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Prefer double-quoted symbols unless you need single quotes to avoid extra backslashes for escaping.","correctable":true,"safe":true,"edits":[[0,4,":\"a\""]]}],
+"allows": [["style","EnforcedStyle","single_quotes"]],
+"left_allows": [["style","EnforcedStyle","double_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:244", "ruby": "2.7", "config": {"Style/QuotedSymbols":{"EnforcedStyle":"double_quotes"}},
 "source": [
 ":'o\\'clock'",
@@ -552,7 +633,9 @@
 "corrected": [
 ":\"o'clock\"",
 ""],
-"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer double-quoted symbols unless you need single quotes to avoid extra backslashes for escaping.","correctable":true,"safe":true,"edits":[[0,11,":\"o'clock\""]]}]},
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer double-quoted symbols unless you need single quotes to avoid extra backslashes for escaping.","correctable":true,"safe":true,"edits":[[0,11,":\"o'clock\""]]}],
+"allows": [["style","EnforcedStyle","single_quotes"]],
+"left_allows": [["style","EnforcedStyle","double_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:255", "ruby": "2.7", "config": {"Style/QuotedSymbols":{"EnforcedStyle":"double_quotes"}},
 "source": [
 ":'foo\\\\bar'",
@@ -560,7 +643,9 @@
 "corrected": [
 ":\"foo\\\\bar\"",
 ""],
-"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer double-quoted symbols unless you need single quotes to avoid extra backslashes for escaping.","correctable":true,"safe":true,"edits":[[0,11,":\"foo\\\\bar\""]]}]},
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer double-quoted symbols unless you need single quotes to avoid extra backslashes for escaping.","correctable":true,"safe":true,"edits":[[0,11,":\"foo\\\\bar\""]]}],
+"allows": [["style","EnforcedStyle","single_quotes"]],
+"left_allows": [["style","EnforcedStyle","double_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:266", "ruby": "2.7", "config": {"Style/QuotedSymbols":{"EnforcedStyle":"double_quotes"}},
 "source": [
 ":'foo\\\\'",
@@ -568,7 +653,9 @@
 "corrected": [
 ":\"foo\\\\\"",
 ""],
-"offenses": [{"at":[1,1,1,8,8],"severity":"convention","message":"Prefer double-quoted symbols unless you need single quotes to avoid extra backslashes for escaping.","correctable":true,"safe":true,"edits":[[0,8,":\"foo\\\\\""]]}]},
+"offenses": [{"at":[1,1,1,8,8],"severity":"convention","message":"Prefer double-quoted symbols unless you need single quotes to avoid extra backslashes for escaping.","correctable":true,"safe":true,"edits":[[0,8,":\"foo\\\\\""]]}],
+"allows": [["style","EnforcedStyle","single_quotes"]],
+"left_allows": [["style","EnforcedStyle","double_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:277", "ruby": "2.7", "config": {"Style/QuotedSymbols":{"EnforcedStyle":"double_quotes"}},
 "source": [
 "{ 'foo\\\\': bar }",
@@ -576,17 +663,21 @@
 "corrected": [
 "{ \"foo\\\\\": bar }",
 ""],
-"offenses": [{"at":[1,3,1,9,7],"severity":"convention","message":"Prefer double-quoted symbols unless you need single quotes to avoid extra backslashes for escaping.","correctable":true,"safe":true,"edits":[[2,9,"\"foo\\\\\""]]}]},
+"offenses": [{"at":[1,3,1,9,7],"severity":"convention","message":"Prefer double-quoted symbols unless you need single quotes to avoid extra backslashes for escaping.","correctable":true,"safe":true,"edits":[[2,9,"\"foo\\\\\""]]}],
+"allows": [["style","EnforcedStyle","single_quotes"]],
+"left_allows": [["style","EnforcedStyle","double_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:288", "ruby": "2.7", "config": {"Style/QuotedSymbols":{"EnforcedStyle":"double_quotes"}},
 "source": [
 ":\"my\\\"quote\"",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","double_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:295", "ruby": "2.7", "config": {"Style/QuotedSymbols":{"EnforcedStyle":"double_quotes"}},
 "source": [
 "{ :\"a\" => value }",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","double_quotes"]]},
 {"spec": "style/quoted_symbols_spec.rb:301", "ruby": "2.7", "config": {"Style/QuotedSymbols":{"EnforcedStyle":"double_quotes"}},
 "source": [
 "{ :'a' => value }",
@@ -594,6 +685,8 @@
 "corrected": [
 "{ :\"a\" => value }",
 ""],
-"offenses": [{"at":[1,3,1,6,4],"severity":"convention","message":"Prefer double-quoted symbols unless you need single quotes to avoid extra backslashes for escaping.","correctable":true,"safe":true,"edits":[[2,6,":\"a\""]]}]}
+"offenses": [{"at":[1,3,1,6,4],"severity":"convention","message":"Prefer double-quoted symbols unless you need single quotes to avoid extra backslashes for escaping.","correctable":true,"safe":true,"edits":[[2,6,":\"a\""]]}],
+"allows": [["style","EnforcedStyle","single_quotes"]],
+"left_allows": [["style","EnforcedStyle","double_quotes"]]}
 ]
 }

@@ -1,4 +1,4 @@
-use crate::cops::support::configurable_enforced_style::enforced_style;
+use crate::cops::support::configurable_enforced_style::EnforcedStyle;
 use crate::cops::support::util::is_space;
 use crate::plugin::{Cop, CopDef, Cx, Interests, Span, Token, TokenKind};
 
@@ -19,7 +19,7 @@ pub(crate) fn def() -> CopDef {
             ("compact", Style::Compact),
             ("no_space", Style::NoSpace),
         ];
-        let style = enforced_style(config, &styles)?;
+        let style = EnforcedStyle::new(config, &styles)?.chosen();
         Ok(SpaceInsideParens { style })
     })
 }

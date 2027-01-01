@@ -13,7 +13,8 @@
 "source": [
 "begin ",
 "end"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyleAlignWith","begin"]]},
 {"spec": "layout/begin_end_alignment_spec.rb:8", "ruby": "2.7", "config": {"Layout/BeginEndAlignment":{"EnforcedStyleAlignWith":"begin"}},
 "source": [
 "begin",
@@ -23,17 +24,21 @@
 "begin",
 "end",
 ""],
-"offenses": [{"at":[2,3,2,5,3],"severity":"warning","message":"`end` at 2, 2 is not aligned with `begin` at 1, 0.","correctable":true,"safe":true,"edits":[[6,8,""]]}]},
+"offenses": [{"at":[2,3,2,5,3],"severity":"warning","message":"`end` at 2, 2 is not aligned with `begin` at 1, 0.","correctable":true,"safe":true,"edits":[[6,8,""]]}],
+"allows": [["style","EnforcedStyleAlignWith"]],
+"left_allows": [["style","EnforcedStyleAlignWith","begin"]]},
 {"spec": "layout/begin_end_alignment_spec.rb:14", "ruby": "2.7", "config": {"Layout/BeginEndAlignment":{"EnforcedStyleAlignWith":"begin"}},
 "source": [
 "puts 1; begin ",
 "        end"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyleAlignWith","begin"]]},
 {"spec": "layout/begin_end_alignment_spec.rb:19", "ruby": "2.7",
 "source": [
 "puts 1; begin ",
 "end"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyleAlignWith","start_of_line"]]},
 {"spec": "layout/begin_end_alignment_spec.rb:21", "ruby": "2.7",
 "source": [
 "begin",
@@ -43,7 +48,9 @@
 "begin",
 "end",
 ""],
-"offenses": [{"at":[2,3,2,5,3],"severity":"warning","message":"`end` at 2, 2 is not aligned with `begin` at 1, 0.","correctable":true,"safe":true,"edits":[[6,8,""]]}]},
+"offenses": [{"at":[2,3,2,5,3],"severity":"warning","message":"`end` at 2, 2 is not aligned with `begin` at 1, 0.","correctable":true,"safe":true,"edits":[[6,8,""]]}],
+"allows": [["style","EnforcedStyleAlignWith"]],
+"left_allows": [["style","EnforcedStyleAlignWith","start_of_line"]]},
 {"spec": "layout/begin_end_alignment_spec.rb:27", "ruby": "2.7",
 "source": [
 "var << begin",
@@ -53,11 +60,14 @@
 "var << begin",
 "end",
 ""],
-"offenses": [{"at":[2,8,2,10,3],"severity":"warning","message":"`end` at 2, 7 is not aligned with `var << begin` at 1, 0.","correctable":true,"safe":true,"edits":[[13,20,""]]}]},
+"offenses": [{"at":[2,8,2,10,3],"severity":"warning","message":"`end` at 2, 7 is not aligned with `var << begin` at 1, 0.","correctable":true,"safe":true,"edits":[[13,20,""]]}],
+"allows": [["style","EnforcedStyleAlignWith","begin"]],
+"left_allows": [["style","EnforcedStyleAlignWith","start_of_line"]]},
 {"spec": "layout/begin_end_alignment_spec.rb:33", "ruby": "2.7",
 "source": [
 "var = begin ",
 "end"],
-"offenses": []}
+"offenses": [],
+"allows": [["style","EnforcedStyleAlignWith","start_of_line"]]}
 ]
 }

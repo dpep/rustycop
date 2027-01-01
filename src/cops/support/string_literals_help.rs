@@ -1,7 +1,7 @@
 //! Single or double quotes: RuboCop's `StringLiteralsHelp`, `StringHelp` and
 //! `StringLiteralCorrector`.
 
-use super::configurable_enforced_style::enforced_style;
+use super::configurable_enforced_style::EnforcedStyle;
 use super::util::{double_quotes_required, inspect, to_string_literal};
 use crate::plugin::{ConfigError, CopConfig, Fixer, Kind, Node};
 
@@ -16,12 +16,12 @@ impl Quotes {
     ///
     /// # Errors
     /// On another style, or none.
-    pub fn enforced(config: &CopConfig) -> Result<Self, ConfigError> {
+    pub fn enforced(config: &CopConfig) -> Result<EnforcedStyle<Self>, ConfigError> {
         let styles = [
             ("single_quotes", Quotes::Single),
             ("double_quotes", Quotes::Double),
         ];
-        enforced_style(config, &styles)
+        EnforcedStyle::new(config, &styles)
     }
 
     /// Whether a literal, given its source, could have these quotes and doesn't.

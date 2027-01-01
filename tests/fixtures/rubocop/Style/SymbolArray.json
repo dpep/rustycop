@@ -17,7 +17,9 @@
 "corrected": [
 "%i(one two three)",
 ""],
-"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `%i` or `%I` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,20,"%i(one two three)"]]}]},
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `%i` or `%I` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,20,"%i(one two three)"]]}],
+"allows": [["array","brackets","3"]],
+"left_allows": [["array","percent","3"]]},
 {"spec": "style/symbol_array_spec.rb:33", "ruby": "2.7", "config": {"Style/SymbolArray":{"MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()"}}},
 "source": [
 "[:one]",
@@ -25,7 +27,9 @@
 "corrected": [
 "%i(one)",
 ""],
-"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Use `%i` or `%I` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,6,"%i(one)"]]}]},
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Use `%i` or `%I` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,6,"%i(one)"]]}],
+"allows": [["array","brackets","1"]],
+"left_allows": [["array","percent","1"]]},
 {"spec": "style/symbol_array_spec.rb:44", "ruby": "2.7", "config": {"Style/SymbolArray":{"MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()"}}},
 "source": [
 "[:\"\t\", :\"two",
@@ -34,7 +38,9 @@
 "corrected": [
 "%I(\\t two\\n three)",
 ""],
-"offenses": [{"at":[1,1,2,10,23],"severity":"convention","message":"Use `%i` or `%I` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,23,"%I(\\t two\\n three)"]]}]},
+"offenses": [{"at":[1,1,2,10,23],"severity":"convention","message":"Use `%i` or `%I` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,23,"%I(\\t two\\n three)"]]}],
+"allows": [["array","brackets","3"]],
+"left_allows": [["array","percent","3"]]},
 {"spec": "style/symbol_array_spec.rb:56", "ruby": "2.7", "config": {"Style/SymbolArray":{"MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()"}}},
 "source": [
 "[:one,",
@@ -46,7 +52,9 @@
 "two three",
 "four)",
 ""],
-"offenses": [{"at":[1,1,3,6,27],"severity":"convention","message":"Use `%i` or `%I` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,27,"%i(one\ntwo three\nfour)"]]}]},
+"offenses": [{"at":[1,1,3,6,27],"severity":"convention","message":"Use `%i` or `%I` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,27,"%i(one\ntwo three\nfour)"]]}],
+"allows": [["array","brackets","4"]],
+"left_allows": [["array","percent","4"]]},
 {"spec": "style/symbol_array_spec.rb:71", "ruby": "2.7", "config": {"Style/SymbolArray":{"MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()"}}},
 "source": [
 "[:\"\\t\", :\"\\n\", :three]",
@@ -54,19 +62,24 @@
 "corrected": [
 "%I(\\t \\n three)",
 ""],
-"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `%i` or `%I` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,22,"%I(\\t \\n three)"]]}]},
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `%i` or `%I` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,22,"%I(\\t \\n three)"]]}],
+"allows": [["array","brackets","3"]],
+"left_allows": [["array","percent","3"]]},
 {"spec": "style/symbol_array_spec.rb:82", "ruby": "2.7", "config": {"Style/SymbolArray":{"MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()"}}},
 "source": ["[:one, :two, \"three\"]"],
 "offenses": []},
 {"spec": "style/symbol_array_spec.rb:86", "ruby": "2.7", "config": {"Style/SymbolArray":{"MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()"}}},
 "source": ["%i(one two three)"],
-"offenses": []},
+"offenses": [],
+"allows": [["array","percent","3"]]},
 {"spec": "style/symbol_array_spec.rb:90", "ruby": "2.7", "config": {"Style/SymbolArray":{"MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()"}}},
 "source": ["%i[zero (one) [two] three[4] five[six] seven(8) nine(ten) ([]) [] ()]"],
-"offenses": []},
+"offenses": [],
+"allows": [["array","percent","10"]]},
 {"spec": "style/symbol_array_spec.rb:94", "ruby": "2.7", "config": {"Style/SymbolArray":{"MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()"}}},
 "source": ["%I[one_#{two} three #{four}_five six#{seven}eight [nine_#{ten}]]"],
-"offenses": []},
+"offenses": [],
+"allows": [["array","percent","5"]]},
 {"spec": "style/symbol_array_spec.rb:98", "ruby": "2.7", "config": {"Style/SymbolArray":{"MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()"}}},
 "source": ["[:one, :two, :\"space here\"]"],
 "offenses": []},
@@ -83,19 +96,27 @@
 "corrected": [
 "foo(%i(bar baz)) { qux }",
 ""],
-"offenses": [{"at":[1,5,1,16,12],"severity":"convention","message":"Use `%i` or `%I` for an array of symbols.","correctable":true,"safe":true,"edits":[[4,16,"%i(bar baz)"]]}]},
+"offenses": [{"at":[1,5,1,16,12],"severity":"convention","message":"Use `%i` or `%I` for an array of symbols.","correctable":true,"safe":true,"edits":[[4,16,"%i(bar baz)"]]}],
+"allows": [["array","brackets","2"]],
+"left_allows": [["array","percent","2"]]},
 {"spec": "style/symbol_array_spec.rb:121", "ruby": "2.7", "config": {"Style/SymbolArray":{"MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()"}}},
 "source": [
 "[:one, :two, :three]",
 "%i(a b c d)",
 ""],
-"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `%i` or `%I` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,20,"%i(one two three)"]]}]},
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `%i` or `%I` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,20,"%i(one two three)"]]}],
+"allows": [
+["array","brackets","3"],
+["array","percent","4"]]},
 {"spec": "style/symbol_array_spec.rb:131", "ruby": "2.7", "config": {"Style/SymbolArray":{"MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()"}}},
 "source": [
 "[:one, :two, :three]",
 "%i(a b)",
 ""],
-"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `%i` or `%I` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,20,"%i(one two three)"]]}]},
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `%i` or `%I` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,20,"%i(one two three)"]]}],
+"allows": [
+["array","brackets","3"],
+["array","percent","2"]]},
 {"spec": "style/symbol_array_spec.rb:141", "ruby": "2.7", "config": {"Style/SymbolArray":{"MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()"}}},
 "source": [
 "%i[one \\[ \\] two]",
@@ -103,12 +124,16 @@
 "corrected": [
 "[:one, :'[', :']', :two]",
 ""],
-"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `[:one, :'[', :']', :two]` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,17,"[:one, :'[', :']', :two]"]]}]},
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `[:one, :'[', :']', :two]` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,17,"[:one, :'[', :']', :two]"]]}],
+"allows": [
+["array","percent","4"],
+["none"]]},
 {"spec": "style/symbol_array_spec.rb:152", "ruby": "2.7", "config": {"Style/SymbolArray":{"MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()"}}},
 "source": [
 "%i(one [ ] two)",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["array","percent","4"]]},
 {"spec": "style/symbol_array_spec.rb:158", "ruby": "2.7", "config": {"Style/SymbolArray":{"MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()"}}},
 "source": [
 "%i[one two \\[three\\ four\\ five\\]]",
@@ -116,7 +141,10 @@
 "corrected": [
 "[:one, :two, :'[three four five]']",
 ""],
-"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Use `[:one, :two, :'[three four five]']` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,33,"[:one, :two, :'[three four five]']"]]}]},
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Use `[:one, :two, :'[three four five]']` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,33,"[:one, :two, :'[three four five]']"]]}],
+"allows": [
+["array","percent","3"],
+["none"]]},
 {"spec": "style/symbol_array_spec.rb:169", "ruby": "2.7", "config": {"Style/SymbolArray":{"MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()"}}},
 "source": [
 "%i[one two \\[\\[\\]]",
@@ -124,7 +152,10 @@
 "corrected": [
 "[:one, :two, :'[[]']",
 ""],
-"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `[:one, :two, :'[[]']` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,18,"[:one, :two, :'[[]']"]]}]},
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `[:one, :two, :'[[]']` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,18,"[:one, :two, :'[[]']"]]}],
+"allows": [
+["array","percent","3"],
+["none"]]},
 {"spec": "style/symbol_array_spec.rb:180", "ruby": "2.7", "config": {"Style/SymbolArray":{"MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()"}}},
 "source": [
 "%i(one \\( \\) two)",
@@ -132,12 +163,16 @@
 "corrected": [
 "[:one, :'(', :')', :two]",
 ""],
-"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `[:one, :'(', :')', :two]` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,17,"[:one, :'(', :')', :two]"]]}]},
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `[:one, :'(', :')', :two]` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,17,"[:one, :'(', :')', :two]"]]}],
+"allows": [
+["array","percent","4"],
+["none"]]},
 {"spec": "style/symbol_array_spec.rb:191", "ruby": "2.7", "config": {"Style/SymbolArray":{"MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()"}}},
 "source": [
 "%i[one ( ) two]",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["array","percent","4"]]},
 {"spec": "style/symbol_array_spec.rb:197", "ruby": "2.7", "config": {"Style/SymbolArray":{"MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()"}}},
 "source": [
 "%i(one two \\(\\(\\))",
@@ -145,7 +180,10 @@
 "corrected": [
 "[:one, :two, :'(()']",
 ""],
-"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `[:one, :two, :'(()']` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,18,"[:one, :two, :'(()']"]]}]},
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `[:one, :two, :'(()']` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,18,"[:one, :two, :'(()']"]]}],
+"allows": [
+["array","percent","3"],
+["none"]]},
 {"spec": "style/symbol_array_spec.rb:208", "ruby": "2.7", "config": {"Style/SymbolArray":{"MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()"}}},
 "source": [
 "%i(one two \\(three\\ four\\ five\\))",
@@ -153,7 +191,10 @@
 "corrected": [
 "[:one, :two, :'(three four five)']",
 ""],
-"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Use `[:one, :two, :'(three four five)']` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,33,"[:one, :two, :'(three four five)']"]]}]},
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Use `[:one, :two, :'(three four five)']` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,33,"[:one, :two, :'(three four five)']"]]}],
+"allows": [
+["array","percent","3"],
+["none"]]},
 {"spec": "style/symbol_array_spec.rb:230", "ruby": "2.7", "config": {"Style/SymbolArray":{"MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"[]"}}},
 "source": [
 "[",
@@ -169,7 +210,9 @@
 "baz",
 "]",
 ""],
-"offenses": [{"at":[1,1,5,1,20],"severity":"convention","message":"Use `%i` or `%I` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,20,"%i[\nfoo\nbar\nbaz\n]"]]}]},
+"offenses": [{"at":[1,1,5,1,20],"severity":"convention","message":"Use `%i` or `%I` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,20,"%i[\nfoo\nbar\nbaz\n]"]]}],
+"allows": [["array","brackets","3"]],
+"left_allows": [["array","percent","3"]]},
 {"spec": "style/symbol_array_spec.rb:249", "ruby": "2.7", "config": {"Style/SymbolArray":{"MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"[]"}}},
 "source": [
 "[:foo, :bar, :baz,",
@@ -181,7 +224,9 @@
 "boz buz",
 "biz]",
 ""],
-"offenses": [{"at":[1,1,3,5,36],"severity":"convention","message":"Use `%i` or `%I` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,36,"%i[foo bar baz\nboz buz\nbiz]"]]}]},
+"offenses": [{"at":[1,1,3,5,36],"severity":"convention","message":"Use `%i` or `%I` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,36,"%i[foo bar baz\nboz buz\nbiz]"]]}],
+"allows": [["array","brackets","6"]],
+"left_allows": [["array","percent","6"]]},
 {"spec": "style/symbol_array_spec.rb:264", "ruby": "2.7", "config": {"Style/SymbolArray":{"MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"[]"}}},
 "source": [
 "[:a, :'b[]', :'c[][]']",
@@ -189,10 +234,13 @@
 "corrected": [
 "%i[a b[] c[][]]",
 ""],
-"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `%i` or `%I` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,22,"%i[a b[] c[][]]"]]}]},
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `%i` or `%I` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,22,"%i[a b[] c[][]]"]]}],
+"allows": [["array","brackets","3"]],
+"left_allows": [["array","percent","3"]]},
 {"spec": "style/symbol_array_spec.rb:280", "ruby": "2.7", "config": {"Style/SymbolArray":{"EnforcedStyle":"brackets","MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()"}}},
 "source": ["[:one, :two, :three]"],
-"offenses": []},
+"offenses": [],
+"allows": [["array","brackets","3"]]},
 {"spec": "style/symbol_array_spec.rb:284", "ruby": "2.7", "config": {"Style/SymbolArray":{"EnforcedStyle":"brackets","MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()"}}},
 "source": [
 "%i(one two three)",
@@ -200,7 +248,9 @@
 "corrected": [
 "[:one, :two, :three]",
 ""],
-"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `[:one, :two, :three]` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,17,"[:one, :two, :three]"]]}]},
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `[:one, :two, :three]` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,17,"[:one, :two, :three]"]]}],
+"allows": [["array","percent","3"]],
+"left_allows": [["array","brackets","3"]]},
 {"spec": "style/symbol_array_spec.rb:295", "ruby": "2.7", "config": {"Style/SymbolArray":{"EnforcedStyle":"brackets","MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()"}}},
 "source": [
 "%i()",
@@ -208,7 +258,8 @@
 "corrected": [
 "[]",
 ""],
-"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Use `[]` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,4,"[]"]]}]},
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Use `[]` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,4,"[]"]]}],
+"allows": [["array","percent","0"]]},
 {"spec": "style/symbol_array_spec.rb:306", "ruby": "2.7", "config": {"Style/SymbolArray":{"EnforcedStyle":"brackets","MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()"}}},
 "source": [
 "%i(one @two $three four-five)",
@@ -216,7 +267,9 @@
 "corrected": [
 "[:one, :@two, :$three, :'four-five']",
 ""],
-"offenses": [{"at":[1,1,1,29,29],"severity":"convention","message":"Use `[:one, :@two, :$three, :'four-five']` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,29,"[:one, :@two, :$three, :'four-five']"]]}]},
+"offenses": [{"at":[1,1,1,29,29],"severity":"convention","message":"Use `[:one, :@two, :$three, :'four-five']` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,29,"[:one, :@two, :$three, :'four-five']"]]}],
+"allows": [["array","percent","4"]],
+"left_allows": [["array","brackets","4"]]},
 {"spec": "style/symbol_array_spec.rb:317", "ruby": "2.7", "config": {"Style/SymbolArray":{"EnforcedStyle":"brackets","MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()"}}},
 "source": [
 "%i(",
@@ -232,7 +285,9 @@
 "  :three",
 "]",
 ""],
-"offenses": [{"at":[1,1,5,1,25],"severity":"convention","message":"Use an array literal `[...]` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,25,"[\n  :one,\n  :two,\n  :three\n]"]]}]},
+"offenses": [{"at":[1,1,5,1,25],"severity":"convention","message":"Use an array literal `[...]` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,25,"[\n  :one,\n  :two,\n  :three\n]"]]}],
+"allows": [["array","percent","3"]],
+"left_allows": [["array","brackets","3"]]},
 {"spec": "style/symbol_array_spec.rb:336", "ruby": "2.7", "config": {"Style/SymbolArray":{"EnforcedStyle":"brackets","MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()"}}},
 "source": [
 "%I(#{foo} #{foo}bar foo#{bar} foo)",
@@ -240,7 +295,8 @@
 "corrected": [
 "[:\"#{foo}\", :\"#{foo}bar\", :\"foo#{bar}\", :foo]",
 ""],
-"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Use `[:\"#{foo}\", :\"#{foo}bar\", :\"foo#{bar}\", :foo]` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,34,"[:\"#{foo}\", :\"#{foo}bar\", :\"foo#{bar}\", :foo]"]]}]},
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Use `[:\"#{foo}\", :\"#{foo}bar\", :\"foo#{bar}\", :foo]` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,34,"[:\"#{foo}\", :\"#{foo}bar\", :\"foo#{bar}\", :foo]"]]}],
+"allows": [["array","percent","4"]]},
 {"spec": "style/symbol_array_spec.rb:347", "ruby": "2.7", "config": {"Style/SymbolArray":{"EnforcedStyle":"brackets","MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()"}}},
 "source": [
 "%I(#@foo bar)",
@@ -248,7 +304,8 @@
 "corrected": [
 "[:\"#{@foo}\", :bar]",
 ""],
-"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use `[:\"#{@foo}\", :bar]` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,13,"[:\"#{@foo}\", :bar]"]]}]},
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use `[:\"#{@foo}\", :bar]` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,13,"[:\"#{@foo}\", :bar]"]]}],
+"allows": [["array","percent","2"]]},
 {"spec": "style/symbol_array_spec.rb:358", "ruby": "2.7", "config": {"Style/SymbolArray":{"EnforcedStyle":"brackets","MinSize":0},"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()"}}},
 "source": [
 "%I(a_#{name.tr(\"-\", \"_\")} b)",
@@ -256,7 +313,10 @@
 "corrected": [
 "[:\"a_#{name.tr(\"-\", \"_\")}\", :b]",
 ""],
-"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Use `[:\"a_#{name.tr(\"-\", \"_\")}\", :b]` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,28,"[:\"a_#{name.tr(\"-\", \"_\")}\", :b]"]]}]},
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Use `[:\"a_#{name.tr(\"-\", \"_\")}\", :b]` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,28,"[:\"a_#{name.tr(\"-\", \"_\")}\", :b]"]]}],
+"allows": [
+["array","percent","2"],
+["none"]]},
 {"spec": "style/symbol_array_spec.rb:373", "ruby": "2.7", "config": {"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()"}}},
 "source": ["[:one]"],
 "offenses": []}

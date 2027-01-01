@@ -93,6 +93,10 @@ impl Scanner {
             .collect();
         let handed_over = std::mem::take(&mut self.scratch.handed_over);
         let is_ours = |cop: usize| !handed_over.iter().any(|(other, _)| *other == cop);
+        let allowed = self.scratch.take_allowed();
+        let allowed = allowed.filter(|(cop, _)| is_ours(*cop));
+        let allowed = allowed.map(|(cop, allowed)| (plan.cops[cop].name().clone(), allowed));
+        let allowed = allowed.collect();
         let found = self.scratch.found.drain(..);
         let found = found.filter(|found| is_ours(found.cop));
         Report {
@@ -105,6 +109,7 @@ impl Scanner {
                     reason: reason.clone(),
                 })
                 .collect(),
+            allowed,
         }
     }
 }

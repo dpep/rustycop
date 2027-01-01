@@ -273,7 +273,12 @@ cache, and inspects every file twice when `Layout/LineLength` has its default `M
 The file holds more than offenses. A cop also says which setting would have allowed what it found: the largest value
 seen for a limit such as `Max`, or the one style that all the code follows. So this is part of the cop API, and a cop
 isn't ported until it reports this as RuboCop's does. It is recorded on every run, because a cached result has to
-carry it too. The child sends the same facts for its cops. When either side can't supply them, RuboCop generates the
+carry it too.
+
+RuboCop's sum depends on the order of the files: the first style seen comes first when several fit, and the array cops
+compare each file with all before it. So a file keeps the cop's notes (`cop/allowed.rs`), cut down to what can still
+matter, and the sum is made at the end, in the order of the files. `tests/fixtures/todo.json` has RuboCop's own sums to
+compare with. The child sends the same facts for its cops. When either side can't supply them, RuboCop generates the
 whole file.
 
 ### D11. Autocorrect runs here

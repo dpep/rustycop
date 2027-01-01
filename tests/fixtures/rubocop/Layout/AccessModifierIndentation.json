@@ -26,7 +26,9 @@
 "  def test; end",
 "end",
 ""],
-"offenses": [{"at":[3,1,3,7,7],"severity":"convention","message":"Indent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[12,12,"  "]]}]},
+"offenses": [{"at":[3,1,3,7,7],"severity":"convention","message":"Indent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[12,12,"  "]]}],
+"allows": [["style","EnforcedStyle","outdent"]],
+"left_allows": [["style","EnforcedStyle","indent"]]},
 {"spec": "layout/access_modifier_indentation_spec.rb:36", "ruby": "2.7", "bare": true, "config": {"Layout/AccessModifierIndentation":{"EnforcedStyle":"indent","SupportedStyles":["indent","outdent"]},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "module Test",
@@ -44,7 +46,9 @@
 "  def test; end",
 "end",
 ""],
-"offenses": [{"at":[3,2,3,8,7],"severity":"convention","message":"Indent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[14,14," "]]}]},
+"offenses": [{"at":[3,2,3,8,7],"severity":"convention","message":"Indent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[14,14," "]]}],
+"allows": [["none"]],
+"left_allows": [["style","EnforcedStyle","indent"]]},
 {"spec": "layout/access_modifier_indentation_spec.rb:57", "ruby": "2.7", "bare": true, "config": {"Layout/AccessModifierIndentation":{"EnforcedStyle":"indent","SupportedStyles":["indent","outdent"]},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "module Test",
@@ -62,7 +66,9 @@
 "  def test; end",
 "end",
 ""],
-"offenses": [{"at":[3,2,3,16,15],"severity":"convention","message":"Indent access modifiers like `module_function`.","correctable":true,"safe":true,"edits":[[14,14," "]]}]},
+"offenses": [{"at":[3,2,3,16,15],"severity":"convention","message":"Indent access modifiers like `module_function`.","correctable":true,"safe":true,"edits":[[14,14," "]]}],
+"allows": [["none"]],
+"left_allows": [["style","EnforcedStyle","indent"]]},
 {"spec": "layout/access_modifier_indentation_spec.rb:78", "ruby": "2.7", "bare": true, "config": {"Layout/AccessModifierIndentation":{"EnforcedStyle":"indent","SupportedStyles":["indent","outdent"]},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "module Test",
@@ -84,7 +90,11 @@
 "  def test; end",
 "end",
 ""],
-"offenses": [{"at":[5,1,5,7,7],"severity":"convention","message":"Indent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[23,23,"  "]]}]},
+"offenses": [{"at":[5,1,5,7,7],"severity":"convention","message":"Indent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[23,23,"  "]]}],
+"allows": [
+["style","EnforcedStyle","indent"],
+["style","EnforcedStyle","outdent"]],
+"left_allows": [["style","EnforcedStyle","indent"]]},
 {"spec": "layout/access_modifier_indentation_spec.rb:103", "ruby": "2.7", "bare": true, "config": {"Layout/AccessModifierIndentation":{"EnforcedStyle":"indent","SupportedStyles":["indent","outdent"]},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "module Test",
@@ -106,7 +116,11 @@
 "  def test; end",
 "end",
 ""],
-"offenses": [{"at":[3,1,3,6,6],"severity":"convention","message":"Indent access modifiers like `public`.","correctable":true,"safe":true,"edits":[[13,13,"  "]]}]},
+"offenses": [{"at":[3,1,3,6,6],"severity":"convention","message":"Indent access modifiers like `public`.","correctable":true,"safe":true,"edits":[[13,13,"  "]]}],
+"allows": [
+["style","EnforcedStyle","outdent"],
+["style","EnforcedStyle","indent"]],
+"left_allows": [["style","EnforcedStyle","indent"]]},
 {"spec": "layout/access_modifier_indentation_spec.rb:128", "ruby": "2.7", "bare": true, "config": {"Layout/AccessModifierIndentation":{"EnforcedStyle":"indent","SupportedStyles":["indent","outdent"]},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "class << self",
@@ -124,7 +138,9 @@
 "  def test; end",
 "end",
 ""],
-"offenses": [{"at":[3,1,3,7,7],"severity":"convention","message":"Indent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[15,15,"  "]]}]},
+"offenses": [{"at":[3,1,3,7,7],"severity":"convention","message":"Indent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[15,15,"  "]]}],
+"allows": [["style","EnforcedStyle","outdent"]],
+"left_allows": [["style","EnforcedStyle","indent"]]},
 {"spec": "layout/access_modifier_indentation_spec.rb:149", "ruby": "2.7", "bare": true, "config": {"Layout/AccessModifierIndentation":{"EnforcedStyle":"indent","SupportedStyles":["indent","outdent"]},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "Test = Class.new do",
@@ -142,7 +158,9 @@
 "  def test; end",
 "end",
 ""],
-"offenses": [{"at":[3,1,3,7,7],"severity":"convention","message":"Indent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[21,21,"  "]]}]},
+"offenses": [{"at":[3,1,3,7,7],"severity":"convention","message":"Indent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[21,21,"  "]]}],
+"allows": [["style","EnforcedStyle","outdent"]],
+"left_allows": [["style","EnforcedStyle","indent"]]},
 {"spec": "layout/access_modifier_indentation_spec.rb:170", "ruby": "2.7", "bare": true, "config": {"Layout/AccessModifierIndentation":{"EnforcedStyle":"indent","SupportedStyles":["indent","outdent"]},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "func do",
@@ -160,7 +178,9 @@
 "  def test; end",
 "end",
 ""],
-"offenses": [{"at":[3,1,3,7,7],"severity":"convention","message":"Indent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[9,9,"  "]]}]},
+"offenses": [{"at":[3,1,3,7,7],"severity":"convention","message":"Indent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[9,9,"  "]]}],
+"allows": [["style","EnforcedStyle","outdent"]],
+"left_allows": [["style","EnforcedStyle","indent"]]},
 {"spec": "layout/access_modifier_indentation_spec.rb:191", "ruby": "2.7", "bare": true, "config": {"Layout/AccessModifierIndentation":{"EnforcedStyle":"indent","SupportedStyles":["indent","outdent"]},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "Test = Module.new do",
@@ -178,7 +198,9 @@
 "  def test; end",
 "end",
 ""],
-"offenses": [{"at":[3,1,3,7,7],"severity":"convention","message":"Indent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[22,22,"  "]]}]},
+"offenses": [{"at":[3,1,3,7,7],"severity":"convention","message":"Indent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[22,22,"  "]]}],
+"allows": [["style","EnforcedStyle","outdent"]],
+"left_allows": [["style","EnforcedStyle","indent"]]},
 {"spec": "layout/access_modifier_indentation_spec.rb:212", "ruby": "2.7", "bare": true, "config": {"Layout/AccessModifierIndentation":{"EnforcedStyle":"indent","SupportedStyles":["indent","outdent"]},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "class Test",
@@ -196,7 +218,9 @@
 "  def test; end",
 "end",
 ""],
-"offenses": [{"at":[3,1,3,9,9],"severity":"convention","message":"Indent access modifiers like `protected`.","correctable":true,"safe":true,"edits":[[12,12,"  "]]}]},
+"offenses": [{"at":[3,1,3,9,9],"severity":"convention","message":"Indent access modifiers like `protected`.","correctable":true,"safe":true,"edits":[[12,12,"  "]]}],
+"allows": [["style","EnforcedStyle","outdent"]],
+"left_allows": [["style","EnforcedStyle","indent"]]},
 {"spec": "layout/access_modifier_indentation_spec.rb:233", "ruby": "2.7", "bare": true, "config": {"Layout/AccessModifierIndentation":{"EnforcedStyle":"indent","SupportedStyles":["indent","outdent"]},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "class Test",
@@ -206,7 +230,8 @@
 "  def test; end",
 "end",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","indent"]]},
 {"spec": "layout/access_modifier_indentation_spec.rb:244", "ruby": "2.7", "bare": true, "config": {"Layout/AccessModifierIndentation":{"EnforcedStyle":"indent","SupportedStyles":["indent","outdent"]},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "class Test",
@@ -216,7 +241,8 @@
 "  def test; end",
 "end",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","indent"]]},
 {"spec": "layout/access_modifier_indentation_spec.rb:255", "ruby": "2.7", "bare": true, "config": {"Layout/AccessModifierIndentation":{"EnforcedStyle":"indent","SupportedStyles":["indent","outdent"]},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "Test = Module.new do",
@@ -226,7 +252,8 @@
 "  def test; end",
 "end",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","indent"]]},
 {"spec": "layout/access_modifier_indentation_spec.rb:266", "ruby": "2.7", "bare": true, "config": {"Layout/AccessModifierIndentation":{"EnforcedStyle":"indent","SupportedStyles":["indent","outdent"]},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "class Test",
@@ -273,7 +300,11 @@
 "  def test; end",
 "end",
 ""],
-"offenses": [{"at":[5,3,5,9,7],"severity":"convention","message":"Indent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[30,30,"  "]]}]},
+"offenses": [{"at":[5,3,5,9,7],"severity":"convention","message":"Indent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[30,30,"  "]]}],
+"allows": [
+["style","EnforcedStyle","indent"],
+["style","EnforcedStyle","outdent"]],
+"left_allows": [["style","EnforcedStyle","indent"]]},
 {"spec": "layout/access_modifier_indentation_spec.rb:318", "ruby": "2.7", "bare": true, "config": {"Layout/AccessModifierIndentation":{"EnforcedStyle":"indent","SupportedStyles":["indent","outdent"]},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "class A",
@@ -319,7 +350,9 @@
 "      def bar; end",
 "end",
 ""],
-"offenses": [{"at":[2,3,2,9,7],"severity":"convention","message":"Indent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[16,16,"    "]]}]},
+"offenses": [{"at":[2,3,2,9,7],"severity":"convention","message":"Indent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[16,16,"    "]]}],
+"allows": [["none"]],
+"left_allows": [["style","EnforcedStyle","indent"]]},
 {"spec": "layout/access_modifier_indentation_spec.rb:367", "ruby": "2.7", "bare": true, "config": {"Layout/AccessModifierIndentation":{"EnforcedStyle":"indent","SupportedStyles":["indent","outdent"]},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "x = class Foo",
@@ -327,7 +360,8 @@
 "      def bar; end",
 "end",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","indent"]]},
 {"spec": "layout/access_modifier_indentation_spec.rb:376", "ruby": "2.7", "bare": true, "config": {"Layout/AccessModifierIndentation":{"EnforcedStyle":"indent","SupportedStyles":["indent","outdent"]},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "x = Class.new do",
@@ -335,7 +369,8 @@
 "  def bar; end",
 "end",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","indent"]]},
 {"spec": "layout/access_modifier_indentation_spec.rb:388", "ruby": "2.7", "bare": true, "config": {"Layout/AccessModifierIndentation":{"EnforcedStyle":"indent","SupportedStyles":["indent","outdent"]},"Layout/IndentationWidth":{"Width":4}},
 "source": [
 "class Test",
@@ -345,7 +380,8 @@
 "    def test; end",
 "end",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","indent"]]},
 {"spec": "layout/access_modifier_indentation_spec.rb:403", "ruby": "2.7", "bare": true, "config": {"Layout/AccessModifierIndentation":{"EnforcedStyle":"indent","IndentationWidth":4,"SupportedStyles":["indent","outdent"]},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "class Test",
@@ -355,7 +391,8 @@
 "  def test; end",
 "end",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","indent"]]},
 {"spec": "layout/access_modifier_indentation_spec.rb:419", "ruby": "2.7", "bare": true, "config": {"Layout/AccessModifierIndentation":{"EnforcedStyle":"outdent","SupportedStyles":["indent","outdent"]},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "class Test",
@@ -373,7 +410,9 @@
 "  def test; end",
 "end",
 ""],
-"offenses": [{"at":[3,3,3,9,7],"severity":"convention","message":"Outdent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[12,14,""]]}]},
+"offenses": [{"at":[3,3,3,9,7],"severity":"convention","message":"Outdent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[12,14,""]]}],
+"allows": [["style","EnforcedStyle","indent"]],
+"left_allows": [["style","EnforcedStyle","outdent"]]},
 {"spec": "layout/access_modifier_indentation_spec.rb:440", "ruby": "2.7", "bare": true, "config": {"Layout/AccessModifierIndentation":{"EnforcedStyle":"outdent","SupportedStyles":["indent","outdent"]},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "class Test",
@@ -408,7 +447,9 @@
 "  def test; end",
 "end",
 ""],
-"offenses": [{"at":[3,3,3,9,7],"severity":"convention","message":"Outdent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[13,15,""]]}]},
+"offenses": [{"at":[3,3,3,9,7],"severity":"convention","message":"Outdent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[13,15,""]]}],
+"allows": [["style","EnforcedStyle","indent"]],
+"left_allows": [["style","EnforcedStyle","outdent"]]},
 {"spec": "layout/access_modifier_indentation_spec.rb:480", "ruby": "2.7", "bare": true, "config": {"Layout/AccessModifierIndentation":{"EnforcedStyle":"outdent","SupportedStyles":["indent","outdent"]},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "module Test",
@@ -443,7 +484,9 @@
 "  def test; end",
 "end",
 ""],
-"offenses": [{"at":[3,3,3,17,15],"severity":"convention","message":"Outdent access modifiers like `module_function`.","correctable":true,"safe":true,"edits":[[13,15,""]]}]},
+"offenses": [{"at":[3,3,3,17,15],"severity":"convention","message":"Outdent access modifiers like `module_function`.","correctable":true,"safe":true,"edits":[[13,15,""]]}],
+"allows": [["style","EnforcedStyle","indent"]],
+"left_allows": [["style","EnforcedStyle","outdent"]]},
 {"spec": "layout/access_modifier_indentation_spec.rb:520", "ruby": "2.7", "bare": true, "config": {"Layout/AccessModifierIndentation":{"EnforcedStyle":"outdent","SupportedStyles":["indent","outdent"]},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "module Test",
@@ -478,7 +521,9 @@
 "  def test; end",
 "end",
 ""],
-"offenses": [{"at":[3,3,3,9,7],"severity":"convention","message":"Outdent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[15,17,""]]}]},
+"offenses": [{"at":[3,3,3,9,7],"severity":"convention","message":"Outdent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[15,17,""]]}],
+"allows": [["style","EnforcedStyle","indent"]],
+"left_allows": [["style","EnforcedStyle","outdent"]]},
 {"spec": "layout/access_modifier_indentation_spec.rb:560", "ruby": "2.7", "bare": true, "config": {"Layout/AccessModifierIndentation":{"EnforcedStyle":"outdent","SupportedStyles":["indent","outdent"]},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "class << self",
@@ -513,7 +558,9 @@
 "  def test; end",
 "end",
 ""],
-"offenses": [{"at":[3,3,3,9,7],"severity":"convention","message":"Outdent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[21,23,""]]}]},
+"offenses": [{"at":[3,3,3,9,7],"severity":"convention","message":"Outdent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[21,23,""]]}],
+"allows": [["style","EnforcedStyle","indent"]],
+"left_allows": [["style","EnforcedStyle","outdent"]]},
 {"spec": "layout/access_modifier_indentation_spec.rb:601", "ruby": "2.7", "bare": true, "config": {"Layout/AccessModifierIndentation":{"EnforcedStyle":"outdent","SupportedStyles":["indent","outdent"]},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "Test = Class.new do",
@@ -548,7 +595,9 @@
 "  def test; end",
 "end",
 ""],
-"offenses": [{"at":[3,3,3,9,7],"severity":"convention","message":"Outdent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[22,24,""]]}]},
+"offenses": [{"at":[3,3,3,9,7],"severity":"convention","message":"Outdent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[22,24,""]]}],
+"allows": [["style","EnforcedStyle","indent"]],
+"left_allows": [["style","EnforcedStyle","outdent"]]},
 {"spec": "layout/access_modifier_indentation_spec.rb:642", "ruby": "2.7", "bare": true, "config": {"Layout/AccessModifierIndentation":{"EnforcedStyle":"outdent","SupportedStyles":["indent","outdent"]},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "Test = Module.new do",
@@ -575,7 +624,8 @@
 "  def test; end",
 "end",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","outdent"]]},
 {"spec": "layout/access_modifier_indentation_spec.rb:672", "ruby": "2.7", "bare": true, "config": {"Layout/AccessModifierIndentation":{"EnforcedStyle":"outdent","SupportedStyles":["indent","outdent"]},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "class Test",
@@ -585,7 +635,8 @@
 "  def test; end",
 "end",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","outdent"]]},
 {"spec": "layout/access_modifier_indentation_spec.rb:683", "ruby": "2.7", "bare": true, "config": {"Layout/AccessModifierIndentation":{"EnforcedStyle":"outdent","SupportedStyles":["indent","outdent"]},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "x = class Foo",
@@ -599,7 +650,9 @@
 "      def bar; end",
 "end",
 ""],
-"offenses": [{"at":[2,1,2,7,7],"severity":"convention","message":"Outdent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[14,14,"    "]]}]},
+"offenses": [{"at":[2,1,2,7,7],"severity":"convention","message":"Outdent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[14,14,"    "]]}],
+"allows": [["none"]],
+"left_allows": [["style","EnforcedStyle","outdent"]]},
 {"spec": "layout/access_modifier_indentation_spec.rb:700", "ruby": "2.7", "bare": true, "config": {"Layout/AccessModifierIndentation":{"EnforcedStyle":"outdent","SupportedStyles":["indent","outdent"]},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "class Test",
@@ -631,6 +684,10 @@
 "  def test; end",
 "end",
 ""],
-"offenses": [{"at":[5,5,5,11,7],"severity":"convention","message":"Outdent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[30,32,""]]}]}
+"offenses": [{"at":[5,5,5,11,7],"severity":"convention","message":"Outdent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[30,32,""]]}],
+"allows": [
+["style","EnforcedStyle","outdent"],
+["style","EnforcedStyle","indent"]],
+"left_allows": [["style","EnforcedStyle","outdent"]]}
 ]
 }

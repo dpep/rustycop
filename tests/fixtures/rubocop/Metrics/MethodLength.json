@@ -88,7 +88,8 @@
 "  end",
 "end",
 ""],
-"offenses": [{"at":[1,1,8,3,70],"severity":"refactor","message":"Method has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,1,8,3,70],"severity":"refactor","message":"Method has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/method_length_spec.rb:261", "ruby": "2.7", "config": {"Metrics/MethodLength":{"Max":5}},
 "source": [
 "def m()",
@@ -123,7 +124,8 @@
 "  __ENCODING__",
 "end",
 ""],
-"offenses": [{"at":[1,1,8,3,70],"severity":"refactor","message":"Method has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,1,8,3,70],"severity":"refactor","message":"Method has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/method_length_spec.rb:7", "ruby": "2.7", "config": {"Metrics/MethodLength":{"Max":5}},
 "source": [
 "def m",
@@ -146,7 +148,8 @@
 "  a = 6",
 "end",
 ""],
-"offenses": [{"at":[1,1,8,3,57],"severity":"refactor","message":"Method has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,1,8,3,57],"severity":"refactor","message":"Method has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/method_length_spec.rb:35", "ruby": "2.7", "config": {"Metrics/MethodLength":{"Max":5}},
 "source": [
 "define_method(:m) do",
@@ -169,7 +172,8 @@
 "  a = 6",
 "end",
 ""],
-"offenses": [{"at":[1,1,8,3,72],"severity":"refactor","message":"Method has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,1,8,3,72],"severity":"refactor","message":"Method has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/method_length_spec.rb:61", "ruby": "2.7", "config": {"Metrics/MethodLength":{"Max":5}},
 "source": [
 "define_method(:\"#{method_name}=\") do",
@@ -181,7 +185,8 @@
 "  a = 6",
 "end",
 ""],
-"offenses": [{"at":[1,1,8,3,88],"severity":"refactor","message":"Method has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,1,8,3,88],"severity":"refactor","message":"Method has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/method_length_spec.rb:75", "ruby": "2.7", "config": {"Metrics/MethodLength":{"Max":5}},
 "source": [
 "define_method(\"#{method_name}=\") do",
@@ -193,7 +198,8 @@
 "  a = 6",
 "end",
 ""],
-"offenses": [{"at":[1,1,8,3,87],"severity":"refactor","message":"Method has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,1,8,3,87],"severity":"refactor","message":"Method has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/method_length_spec.rb:89", "ruby": "2.7", "config": {"Metrics/MethodLength":{"Max":5}},
 "source": [
 "define_method do",
@@ -205,7 +211,8 @@
 "  a = 6",
 "end",
 ""],
-"offenses": [{"at":[1,1,8,3,68],"severity":"refactor","message":"Method has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,1,8,3,68],"severity":"refactor","message":"Method has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/method_length_spec.rb:106", "ruby": "2.7", "config": {"Metrics/MethodLength":{"Max":5}},
 "source": [
 "define_method(:m) do",
@@ -217,7 +224,8 @@
 "  a = _6",
 "end",
 ""],
-"offenses": [{"at":[1,1,8,3,78],"severity":"refactor","message":"Method has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,1,8,3,78],"severity":"refactor","message":"Method has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/method_length_spec.rb:124", "ruby": "3.4", "config": {"Metrics/MethodLength":{"Max":5}},
 "source": [
 "define_method(:m) do",
@@ -229,7 +237,8 @@
 "  a = it",
 "end",
 ""],
-"offenses": [{"at":[1,1,8,3,78],"severity":"refactor","message":"Method has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,1,8,3,78],"severity":"refactor","message":"Method has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/method_length_spec.rb:141", "ruby": "2.7", "config": {"Metrics/MethodLength":{"Max":5}},
 "source": [
 "def self.m",
@@ -241,7 +250,8 @@
 "  a = 6",
 "end",
 ""],
-"offenses": [{"at":[1,1,8,3,62],"severity":"refactor","message":"Method has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,1,8,3,62],"severity":"refactor","message":"Method has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/method_length_spec.rb:157", "ruby": "2.7", "config": {"Metrics/MethodLength":{"Max":5}},
 "source": [
 "class K",
@@ -257,7 +267,8 @@
 "  end",
 "end",
 ""],
-"offenses": [{"at":[3,5,10,7,85],"severity":"refactor","message":"Method has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[3,5,10,7,85],"severity":"refactor","message":"Method has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/method_length_spec.rb:303", "ruby": "2.7", "config": {"Metrics/MethodLength":{"CountComments":true,"Max":5}},
 "source": [
 "def m",
@@ -269,7 +280,8 @@
 "  a = 6",
 "end",
 ""],
-"offenses": [{"at":[1,1,8,3,59],"severity":"refactor","message":"Method has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,1,8,3,59],"severity":"refactor","message":"Method has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/method_length_spec.rb:322", "ruby": "2.7", "config": {"Metrics/MethodLength":{"Max":5,"AllowedMethods":["foo"]}},
 "source": [
 "def m",
@@ -281,7 +293,8 @@
 "  a = 6",
 "end",
 ""],
-"offenses": [{"at":[1,1,8,3,57],"severity":"refactor","message":"Method has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,1,8,3,57],"severity":"refactor","message":"Method has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/method_length_spec.rb:336", "ruby": "2.7", "config": {"Metrics/MethodLength":{"Max":5,"AllowedMethods":["foo"]}},
 "source": [
 "def foo",
@@ -389,7 +402,8 @@
 "  a = 6",
 "end",
 ""],
-"offenses": [{"at":[1,1,8,3,65],"severity":"refactor","message":"Method has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,1,8,3,65],"severity":"refactor","message":"Method has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/method_length_spec.rb:463", "ruby": "2.7", "config": {"Metrics/MethodLength":{"Max":5,"CountAsOne":["array"]}},
 "source": [
 "def m",

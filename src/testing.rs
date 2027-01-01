@@ -8,7 +8,7 @@ use crate::source::NO_FILE;
 use std::cell::RefCell;
 use std::sync::Arc;
 
-pub use crate::cop::Severity;
+pub use crate::cop::{Allowed, Settings, Severity};
 pub use crate::engine::{CopError, Correction, Edit, HandedOver, Location, Report, Reported};
 
 /// Why a cop could not be run.

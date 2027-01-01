@@ -1,3 +1,4 @@
+use crate::cops::support::configurable_enforced_style::EnforcedStyle;
 use crate::cops::support::ignored_node::{ignore_node, is_part_of_ignored_node};
 use crate::cops::support::string_literals_help::{Quotes, is_inside_interpolation};
 use crate::cops::support::util::double_quotes_required;
@@ -13,14 +14,14 @@ pub(crate) fn def() -> CopDef {
     CopDef::new("Style/StringLiterals", |config| {
         let consistent = config.get("ConsistentQuotesInMultiline");
         Ok(StringLiterals {
-            quotes: Quotes::enforced(config)?,
+            style: Quotes::enforced(config)?,
             consistent_multiline: consistent.is_some_and(Value::is_truthy),
         })
     })
 }
 
 struct StringLiterals {
-    quotes: Quotes,
+    style: EnforcedStyle<Quotes>,
     consistent_multiline: bool,
 }
 
@@ -32,12 +33,18 @@ impl Cop for StringLiterals {
     fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
         match node.kind() {
             Kind::Str => {
-                if node.loc(Part::Begin).is_some()
-                    && self.quotes.are_wrong_for(node.source())
-                    && !is_part_of_ignored_node(cx, node)
+                if node.loc(Part::Begin).is_none() || is_part_of_ignored_node(cx, node) {
+                    return;
+                }
+                if self.style.chosen().are_wrong_for(node.source())
                     && !is_inside_interpolation(node)
                 {
-                    self.report(node, self.message(), cx);
+                    cx.offense_with_fix(node, self.message(), |fixer, cx| {
+                        self.style.opposite_style_detected(cx);
+                        self.style.chosen().correct(fixer, node);
+                    });
+                } else {
+                    self.style.correct_style_detected(cx);
                 }
             }
             Kind::Dstr if self.consistent_multiline => self.check_multiline(node, cx),
@@ -49,14 +56,16 @@ impl Cop for StringLiterals {
 
 impl StringLiterals {
     fn message(&self) -> &'static str {
-        match self.quotes {
+        match self.style.chosen() {
             Quotes::Single => PREFER_SINGLE,
             Quotes::Double => PREFER_DOUBLE,
         }
     }
 
     fn report<'a>(&self, node: Node<'a>, message: &'static str, cx: &mut Cx<'a>) {
-        cx.offense_with_fix(node, message, |fixer, _| self.quotes.correct(fixer, node));
+        cx.offense_with_fix(node, message, |fixer, _| {
+            self.style.chosen().correct(fixer, node)
+        });
     }
 
     /// Strings continued with a backslash at the end of the line.
@@ -81,9 +90,9 @@ impl StringLiterals {
 
     fn is_wrong_multiline(&self, node: Node<'_>, quote: Option<&str>) -> bool {
         let mut parts = node.children();
-        match (self.quotes, quote) {
+        match (self.style.chosen(), quote) {
             (Quotes::Double, Some("'")) => {
-                parts.all(|part| self.quotes.are_wrong_for(part.source()))
+                parts.all(|part| self.style.chosen().are_wrong_for(part.source()))
             }
             (Quotes::Single, Some("\"")) => !parts
                 .any(|part| part.kind() == Kind::Dstr || double_quotes_required(part.source())),

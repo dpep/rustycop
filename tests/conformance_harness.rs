@@ -10,6 +10,7 @@ mod runner;
 
 use fixture::{Case, CopCases, Offense};
 use runner::{CopReport, Known, Linter, Outcome, Status};
+use rustycop::testing::{Allowed, Settings};
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
@@ -39,7 +40,7 @@ fn not(known: &str, linter: &dyn Linter) -> CopReport {
 }
 
 fn rubocop(case: &Case) -> Outcome {
-    Outcome::Offenses(case.expected.clone())
+    Outcome::Found(case.expected.clone(), case.allowed.clone())
 }
 
 fn exercised(cop: &CopCases) -> bool {
@@ -64,7 +65,10 @@ fn rubocops_own_answers_pass_where_a_fixture_expects_an_offense() {
 
 #[test]
 fn a_cop_that_never_fires_never_passes() {
-    for report in run(&|_: &Case| Outcome::Offenses(vec![]), recorded()) {
+    for report in run(
+        &|_: &Case| Outcome::Found(vec![], Allowed::default()),
+        recorded(),
+    ) {
         assert_ne!(report.status, Status::Passed, "{}", report.cop);
         assert!(!report.failures.is_empty(), "{}", report.cop);
     }
@@ -126,7 +130,7 @@ fn each_field_of_an_offense_is_compared() {
                 if case.id == target.id {
                     mistake(&mut offenses);
                 }
-                Outcome::Offenses(offenses)
+                Outcome::Found(offenses, case.allowed.clone())
             };
             let report = &run(&linter, std::slice::from_ref(cop))[0];
             assert_eq!(report.status, Status::Failed, "{name}: {}", cop.cop);
@@ -137,6 +141,99 @@ fn each_field_of_an_offense_is_compared() {
     }
 }
 
+/// Every cop that notes settings for todo files fails if it forgets one, or gets
+/// it wrong, in a single file.
+#[test]
+fn what_would_allow_an_offense_is_compared() {
+    type Mistake = fn(Vec<Vec<String>>) -> Vec<Vec<String>>;
+    let mistakes: [(&str, Mistake); 3] = [
+        ("nothing noted", |_| Vec::new()),
+        ("a note missing", |mut notes| {
+            notes.pop();
+            notes
+        }),
+        ("another value", |mut notes| {
+            let value = notes.last_mut().unwrap().last_mut().unwrap();
+            *value = match value.as_str() {
+                "none" => return Vec::new(),
+                "true" => "false".into(),
+                "false" => "true".into(),
+                other => format!("{other}1"),
+            };
+            notes
+        }),
+    ];
+    for (name, mistake) in mistakes {
+        let mut tried = 0;
+        for cop in recorded() {
+            let notes = |case: &Case| case.allowed.lines();
+            let Some(target) = cop.cases.iter().find(|case| !notes(case).is_empty()) else {
+                continue;
+            };
+            tried += 1;
+            let linter = |case: &Case| {
+                let mut allowed = case.allowed.clone();
+                if case.id == target.id {
+                    allowed = Allowed::default();
+                    for note in mistake(notes(case)) {
+                        allowed.read(&note).unwrap();
+                    }
+                }
+                Outcome::Found(case.expected.clone(), allowed)
+            };
+            let report = &run(&linter, std::slice::from_ref(cop))[0];
+            assert_eq!(report.status, Status::Failed, "{name}: {}", cop.cop);
+            assert!(report.failures[0].contains("for a todo file"), "{name}");
+        }
+        assert!(tried > 40, "{name} was tried on {tried} cops only");
+    }
+}
+
+/// `todo.json` has what RuboCop itself made of a few examples in a row.
+#[test]
+fn notes_on_several_files_add_up_as_in_rubocop() {
+    type Pairs<T> = Vec<(String, T)>;
+    let path = fixtures().with_file_name("todo.json");
+    let runs = std::fs::read(path).unwrap();
+    let runs: serde_json::Value = serde_json::from_slice(&runs).unwrap();
+    let mut cops = BTreeSet::new();
+    for run in runs.as_array().unwrap() {
+        let [cop, files, options, limits] = &run.as_array().unwrap()[..] else {
+            panic!("{run}")
+        };
+        let cop = cop.as_str().unwrap();
+        let cases = &one(cop)[0].cases;
+        let examples = cases.iter().filter(|case| !case.id.ends_with("/corrected"));
+        let examples: Vec<&Case> = examples.collect();
+        let mut settings = Settings::default();
+        for file in files.as_array().unwrap() {
+            settings.add(&examples[file.as_u64().unwrap() as usize].allowed);
+        }
+        let text = |value: &serde_json::Value| value.as_str().unwrap().to_string();
+        let pairs = |list: &serde_json::Value| -> Pairs<serde_json::Value> {
+            let pairs = list.as_array().unwrap().iter();
+            pairs
+                .map(|pair| (text(&pair[0]), pair[1].clone()))
+                .collect()
+        };
+        let mut ours: Pairs<serde_json::Value> = Vec::new();
+        if settings.is_none {
+            ours.push(("Enabled".into(), "false".into()));
+        }
+        ours.extend(settings.options.into_iter().map(|(k, v)| (k, v.into())));
+        assert_eq!(ours, pairs(options), "{cop} {files}");
+        let mut ours: Pairs<serde_json::Value> = settings
+            .limits
+            .into_iter()
+            .map(|(k, v)| (k, v.into()))
+            .collect();
+        ours.sort_by(|a, b| a.0.cmp(&b.0));
+        assert_eq!(ours, pairs(limits), "{cop} {files}");
+        cops.insert(cop.to_string());
+    }
+    assert!(cops.len() > 40, "{} cops", cops.len());
+}
+
 #[test]
 fn the_run_fails_when_a_cop_does_or_a_wanted_one_is_not_ported() {
     let summary = |linter: &dyn Linter, wanted: &[&str]| {
@@ -145,7 +242,7 @@ fn the_run_fails_when_a_cop_does_or_a_wanted_one_is_not_ported() {
     };
     let (text, ok) = summary(&rubocop, &["Style/Not"]);
     assert!(ok && text.contains("1 passed, 0 failed"), "{text}");
-    let (text, ok) = summary(&|_: &Case| Outcome::Offenses(vec![]), &[]);
+    let (text, ok) = summary(&|_: &Case| Outcome::Found(vec![], Allowed::default()), &[]);
     assert!(!ok && text.contains("0 passed, 1 failed"), "{text}");
     let (text, ok) = summary(&|_: &Case| Outcome::NotPorted, &["Style/Not"]);
     assert!(!ok && text.contains("not ported   Style/Not"), "{text}");
@@ -161,7 +258,7 @@ fn a_failure_shows_both_sides() {
     let linter = |case: &Case| {
         let mut offenses = case.expected.clone();
         offenses.iter_mut().for_each(|o| o.start_column += 1);
-        Outcome::Offenses(offenses)
+        Outcome::Found(offenses, case.allowed.clone())
     };
     let failure = &not("", &linter).failures[0];
     assert!(failure.contains("| not test"), "{failure}");
@@ -222,7 +319,7 @@ fn a_cop_cannot_skip_the_cases_it_finds_hard() {
 fn a_known_difference_excuses_its_own_case_only() {
     let wrong_on = |ids: &'static [&str]| {
         move |case: &Case| match ids.contains(&case.id.as_str()) {
-            true => Outcome::Offenses(vec![]),
+            true => Outcome::Found(vec![], Allowed::default()),
             false => rubocop(case),
         }
     };

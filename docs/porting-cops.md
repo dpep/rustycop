@@ -1,7 +1,7 @@
 # Porting a cop
 
 RuboCop 1.93.0 is the reference. A port is right when its offenses are RuboCop's: same positions, message,
-severity, correctable flag and correction.
+severity, correctable flag and correction. What it notes for todo files has to be the same too.
 
 ## Where things are
 
@@ -98,8 +98,46 @@ impl Cop for NestedTernaryOperator {
 }
 ```
 
-For an `EnforcedStyle`, see `Layout/SpaceInsideParens`; for tokens instead of nodes, the same. For another cop's
+For an `EnforcedStyle`, see `Style/StringLiterals` and [todo files](#todo-files); for tokens instead of nodes, `Layout/SpaceInsideParens`. For another cop's
 options, `Layout/IndentationWidth`. For a cop outside this crate, `tests/plugin/`.
+
+## Todo files
+
+`--auto-gen-config` writes `Max: 120` or `EnforcedStyle: compact` where that setting would allow all that a cop found.
+The cop says so as it goes, in RuboCop as here:
+
+| RuboCop | Here |
+|---|---|
+| `exclude_limit 'Max'`, then `self.max = n` | `cx.exclude_limit("Max", n)` |
+| `include ConfigurableEnforcedStyle`, `style` | `EnforcedStyle::new(config, &styles)?`, `.chosen()` |
+| another `style_parameter_name` | `EnforcedStyle::of(config, "EnforcedStyleAlignWith", &styles)?` |
+| `correct_style_detected`, `opposite_style_detected`, `unexpected_style_detected(s)` | methods of `EnforcedStyle` with these names |
+| `ambiguous_style_detected(a, b)`, `style_detected([a, b])` | `style.ambiguous_style_detected(&[a, b], cx)` |
+| `no_acceptable_style!`, `conflicting_styles_detected`, `unrecognized_style_detected`, `self.config_to_allow_offenses = { 'Enabled' => false }` | `cx.no_acceptable_style()` |
+| `array_style_detected(:percent, n)` | `cx.array_style_detected(true, n)` |
+
+```rust
+use rustycop::plugin::support::configurable_enforced_style::EnforcedStyle;
+use rustycop::plugin::{Cx, Node};
+
+fn check<'a>(style: &EnforcedStyle<bool>, node: Node<'a>, is_right: bool, cx: &mut Cx<'a>) {
+    if is_right {
+        // Of code without offenses too: a todo file can only set a style that all code has.
+        style.correct_style_detected(cx);
+    } else {
+        cx.offense_with_fix(node, "Wrong style.", |fixer, cx| {
+            style.opposite_style_detected(cx);
+            fixer.remove(node);
+        });
+    }
+}
+```
+
+Make each call where the Ruby does. Most are in the block of `add_offense`, which doesn't run where a directive
+disables the cop. Some Ruby passes a String, as in `unexpected_style_detected 'require_parentheses'`. RuboCop then
+notes `nil`, and so does `cx.style_detected("EnforcedStyle", &[""])`.
+
+Fixtures have RuboCop's notes, so the conformance run fails for a cop that forgets them.
 
 ## Helpers
 

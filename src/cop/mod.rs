@@ -1,8 +1,10 @@
 //! The API cops are written on.
 
+mod allowed;
 mod cx;
 mod fixer;
 
+pub use allowed::{Allowed, Settings};
 pub use cx::Cx;
 pub(crate) use cx::{Found, Hook, Problem, Scratch, Suppresses};
 pub use fixer::Fixer;

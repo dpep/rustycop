@@ -19,7 +19,9 @@
 "corrected": [
 "method(:puts).(key: value)",
 ""],
-"offenses": [{"at":[1,16,1,21,6],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[15,21,"key: "]]}]},
+"offenses": [{"at":[1,16,1,21,6],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[15,21,"key: "]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:29", "ruby": "2.7", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always","SupportedShorthandSyntax":["always","never"],"UseHashRocketsWithSymbolValues":false,"PreferHashRocketsForNonAlnumEndingSymbols":false},"Layout/SpaceAroundOperators":{"Enabled":true}},
 "source": [
 "x = { :a => 0, :b   =>  2}",
@@ -29,7 +31,9 @@
 ""],
 "offenses": [
 {"at":[1,7,1,11,5],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,12,"a: "]]},
-{"at":[1,16,1,22,7],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[15,24,"b: "]]}]},
+{"at":[1,16,1,22,7],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[15,24,"b: "]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:41", "ruby": "2.7", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always","SupportedShorthandSyntax":["always","never"],"UseHashRocketsWithSymbolValues":false,"PreferHashRocketsForNonAlnumEndingSymbols":false},"Layout/SpaceAroundOperators":{"Enabled":true}},
 "source": [
 "x = { :a => 0, b: 1 }",
@@ -37,7 +41,11 @@
 "corrected": [
 "x = { a: 0, b: 1 }",
 ""],
-"offenses": [{"at":[1,7,1,11,5],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,12,"a: "]]}]},
+"offenses": [{"at":[1,7,1,11,5],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,12,"a: "]]}],
+"allows": [
+["style","EnforcedStyle","hash_rockets"],
+["style","EnforcedStyle","ruby19"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:52", "ruby": "2.7", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always","SupportedShorthandSyntax":["always","never"],"UseHashRocketsWithSymbolValues":false,"PreferHashRocketsForNonAlnumEndingSymbols":false},"Layout/SpaceAroundOperators":{"Enabled":true}},
 "source": [
 "func(3, :a => 0)",
@@ -45,7 +53,9 @@
 "corrected": [
 "func(3, a: 0)",
 ""],
-"offenses": [{"at":[1,9,1,13,5],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[8,14,"a: "]]}]},
+"offenses": [{"at":[1,9,1,13,5],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[8,14,"a: "]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:63", "ruby": "2.7", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always","SupportedShorthandSyntax":["always","never"],"UseHashRocketsWithSymbolValues":false,"PreferHashRocketsForNonAlnumEndingSymbols":false},"Layout/SpaceAroundOperators":{"Enabled":true}},
 "source": ["x = { :a => 0, \"b\" => 1 }"],
 "offenses": []},
@@ -59,7 +69,9 @@
 "corrected": [
 "x = { \"string\": 0 }",
 ""],
-"offenses": [{"at":[1,7,1,18,12],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,19,"\"string\": "]]}]},
+"offenses": [{"at":[1,7,1,18,12],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,19,"\"string\": "]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:88", "ruby": "2.7", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always","SupportedShorthandSyntax":["always","never"],"UseHashRocketsWithSymbolValues":false,"PreferHashRocketsForNonAlnumEndingSymbols":false},"Layout/SpaceAroundOperators":{"Enabled":true}},
 "source": [
 "{ :'&&' => foo }",
@@ -67,7 +79,9 @@
 "corrected": [
 "{ '&&': foo }",
 ""],
-"offenses": [{"at":[1,3,1,10,8],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[2,11,"'&&': "]]}]},
+"offenses": [{"at":[1,3,1,10,8],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[2,11,"'&&': "]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:135", "ruby": "2.7", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always","SupportedShorthandSyntax":["always","never"],"UseHashRocketsWithSymbolValues":false,"PreferHashRocketsForNonAlnumEndingSymbols":false},"Layout/SpaceAroundOperators":{"Enabled":true}},
 "source": ["x = { :a= => 0 }"],
 "offenses": []},
@@ -81,13 +95,17 @@
 "corrected": [
 "x = { A: 0 }",
 ""],
-"offenses": [{"at":[1,7,1,11,5],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,12,"A: "]]}]},
+"offenses": [{"at":[1,7,1,11,5],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,12,"A: "]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:154", "ruby": "2.7", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always","SupportedShorthandSyntax":["always","never"],"UseHashRocketsWithSymbolValues":false,"PreferHashRocketsForNonAlnumEndingSymbols":false},"Layout/SpaceAroundOperators":{"Enabled":true}},
 "source": ["x = { a: 0, b: 1 }"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:158", "ruby": "2.7", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always","SupportedShorthandSyntax":["always","never"],"UseHashRocketsWithSymbolValues":false,"PreferHashRocketsForNonAlnumEndingSymbols":false},"Layout/SpaceAroundOperators":{"Enabled":true}},
 "source": ["func(3, a: 0)"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:162", "ruby": "2.7", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always","SupportedShorthandSyntax":["always","never"],"UseHashRocketsWithSymbolValues":false,"PreferHashRocketsForNonAlnumEndingSymbols":false},"Layout/SpaceAroundOperators":{"Enabled":true}},
 "source": [
 "{ :a=>1, :b=>2 }",
@@ -97,7 +115,9 @@
 ""],
 "offenses": [
 {"at":[1,3,1,6,4],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[2,6,"a: "]]},
-{"at":[1,10,1,13,4],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[9,13,"b: "]]}]},
+{"at":[1,10,1,13,4],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[9,13,"b: "]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:177", "ruby": "2.7", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always","SupportedShorthandSyntax":["always","never"],"UseHashRocketsWithSymbolValues":false,"PreferHashRocketsForNonAlnumEndingSymbols":false},"Layout/SpaceAroundOperators":{"Enabled":true}},
 "source": [
 "foo:bar => 1",
@@ -105,7 +125,9 @@
 "corrected": [
 "foo bar: 1",
 ""],
-"offenses": [{"at":[1,4,1,10,7],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[3,11," bar: "]]}]},
+"offenses": [{"at":[1,4,1,10,7],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[3,11," bar: "]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:224", "ruby": "2.7", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always","SupportedShorthandSyntax":["always","never"],"UseHashRocketsWithSymbolValues":false,"PreferHashRocketsForNonAlnumEndingSymbols":false},"Layout/SpaceAroundOperators":{"Enabled":true}},
 "source": [
 "method(:puts).(:key => value)",
@@ -113,7 +135,9 @@
 "corrected": [
 "method(:puts).(key: value)",
 ""],
-"offenses": [{"at":[1,16,1,22,7],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[15,23,"key: "]]}]},
+"offenses": [{"at":[1,16,1,22,7],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[15,23,"key: "]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:72", "ruby": "2.1", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always","SupportedShorthandSyntax":["always","never"],"UseHashRocketsWithSymbolValues":false,"PreferHashRocketsForNonAlnumEndingSymbols":false},"Layout/SpaceAroundOperators":{"Enabled":true}},
 "source": ["x = { :\"string\" => 0 }"],
 "offenses": []},
@@ -124,7 +148,9 @@
 "corrected": [
 "x = { a?: 0 }",
 ""],
-"offenses": [{"at":[1,7,1,12,6],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,13,"a?: "]]}]},
+"offenses": [{"at":[1,7,1,12,6],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,13,"a?: "]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:111", "ruby": "2.7", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always","SupportedShorthandSyntax":["always","never"],"UseHashRocketsWithSymbolValues":false,"PreferHashRocketsForNonAlnumEndingSymbols":false},"Layout/SpaceAroundOperators":{"Enabled":true}},
 "source": [
 "x = { :a! => 0 }",
@@ -132,7 +158,9 @@
 "corrected": [
 "x = { a!: 0 }",
 ""],
-"offenses": [{"at":[1,7,1,12,6],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,13,"a!: "]]}]},
+"offenses": [{"at":[1,7,1,12,6],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,13,"a!: "]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:126", "ruby": "2.7", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always","SupportedShorthandSyntax":["always","never"],"UseHashRocketsWithSymbolValues":false,"PreferHashRocketsForNonAlnumEndingSymbols":true},"Layout/SpaceAroundOperators":{"Enabled":true}},
 "source": ["x = { :a? => 0 }"],
 "offenses": []},
@@ -146,7 +174,9 @@
 "corrected": [
 "return {key: value}",
 ""],
-"offenses": [{"at":[1,8,1,14,7],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[7,7,"{"],[7,15,"key: "],[20,20,"}"]]}]},
+"offenses": [{"at":[1,8,1,14,7],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[7,7,"{"],[7,15,"key: "],[20,20,"}"]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:200", "ruby": "2.7", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always","SupportedShorthandSyntax":["always","never"],"UseHashRocketsWithSymbolValues":false,"PreferHashRocketsForNonAlnumEndingSymbols":false},"Layout/SpaceAroundOperators":{"Enabled":true}},
 "source": [
 "return {:key => value}",
@@ -154,7 +184,9 @@
 "corrected": [
 "return {key: value}",
 ""],
-"offenses": [{"at":[1,9,1,15,7],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[8,16,"key: "]]}]},
+"offenses": [{"at":[1,9,1,15,7],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[8,16,"key: "]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:211", "ruby": "2.7", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always","SupportedShorthandSyntax":["always","never"],"UseHashRocketsWithSymbolValues":false,"PreferHashRocketsForNonAlnumEndingSymbols":false},"Layout/SpaceAroundOperators":{"Enabled":true}},
 "source": [
 "return :a => 1, :b => 2",
@@ -164,7 +196,9 @@
 ""],
 "offenses": [
 {"at":[1,8,1,12,5],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[7,7,"{"],[7,13,"a: "],[23,23,"}"]]},
-{"at":[1,17,1,21,5],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[16,22,"b: "]]}]},
+{"at":[1,17,1,21,5],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[16,22,"b: "]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:236", "ruby": "3.1", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always","SupportedShorthandSyntax":["always","never"],"UseHashRocketsWithSymbolValues":false,"PreferHashRocketsForNonAlnumEndingSymbols":false},"Layout/SpaceAroundOperators":{"Enabled":true}},
 "source": [
 "if foo bar: bar",
@@ -176,7 +210,11 @@
 "  baz",
 "end",
 ""],
-"offenses": [{"at":[1,13,1,15,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[6,7,"("],[7,15,"bar:"],[15,15,")"]]}]},
+"offenses": [{"at":[1,13,1,15,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[6,7,"("],[7,15,"bar:"],[15,15,")"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:251", "ruby": "3.1", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always","SupportedShorthandSyntax":["always","never"],"UseHashRocketsWithSymbolValues":false,"PreferHashRocketsForNonAlnumEndingSymbols":false},"Layout/SpaceAroundOperators":{"Enabled":true}},
 "source": [
 "unless foo bar: bar",
@@ -188,7 +226,11 @@
 "  baz",
 "end",
 ""],
-"offenses": [{"at":[1,17,1,19,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[10,11,"("],[11,19,"bar:"],[19,19,")"]]}]},
+"offenses": [{"at":[1,17,1,19,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[10,11,"("],[11,19,"bar:"],[19,19,")"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:266", "ruby": "3.1", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always","SupportedShorthandSyntax":["always","never"],"UseHashRocketsWithSymbolValues":false,"PreferHashRocketsForNonAlnumEndingSymbols":false},"Layout/SpaceAroundOperators":{"Enabled":true}},
 "source": [
 "while foo bar: bar",
@@ -200,7 +242,11 @@
 "  baz",
 "end",
 ""],
-"offenses": [{"at":[1,16,1,18,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[9,10,"("],[10,18,"bar:"],[18,18,")"]]}]},
+"offenses": [{"at":[1,16,1,18,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[9,10,"("],[10,18,"bar:"],[18,18,")"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:281", "ruby": "3.1", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always","SupportedShorthandSyntax":["always","never"],"UseHashRocketsWithSymbolValues":false,"PreferHashRocketsForNonAlnumEndingSymbols":false},"Layout/SpaceAroundOperators":{"Enabled":true}},
 "source": [
 "until foo bar: bar",
@@ -212,12 +258,17 @@
 "  baz",
 "end",
 ""],
-"offenses": [{"at":[1,16,1,18,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[9,10,"("],[10,18,"bar:"],[18,18,")"]]}]},
+"offenses": [{"at":[1,16,1,18,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[9,10,"("],[10,18,"bar:"],[18,18,")"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:296", "ruby": "3.1", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always","SupportedShorthandSyntax":["always","never"],"UseHashRocketsWithSymbolValues":false,"PreferHashRocketsForNonAlnumEndingSymbols":false},"Layout/SpaceAroundOperators":{"Enabled":true}},
 "source": [
 "baz if foo bar: bar",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:319", "ruby": "2.7", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"UseHashRocketsWithSymbolValues":false},"Layout/SpaceAroundOperators":{"Enabled":false}},
 "source": [
 "{ :a=>1, :b=>2 }",
@@ -227,13 +278,17 @@
 ""],
 "offenses": [
 {"at":[1,3,1,6,4],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[2,6,"a: "]]},
-{"at":[1,10,1,13,4],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[9,13,"b: "]]}]},
+{"at":[1,10,1,13,4],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[9,13,"b: "]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:344", "ruby": "2.7", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"UseHashRocketsWithSymbolValues":true}},
 "source": ["x = { a: 1, b: 2 }"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:348", "ruby": "2.7", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"UseHashRocketsWithSymbolValues":true}},
 "source": ["func(3, a: 0)"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:352", "ruby": "2.7", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"UseHashRocketsWithSymbolValues":true}},
 "source": ["{}"],
 "offenses": []},
@@ -246,7 +301,9 @@
 ""],
 "offenses": [
 {"at":[1,7,1,8,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[6,7,":a => "],[7,9,""]]},
-{"at":[1,13,1,14,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[12,13,":b => "],[13,15,""]]}]},
+{"at":[1,13,1,14,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[12,13,":b => "],[13,15,""]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:368", "ruby": "2.7", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"UseHashRocketsWithSymbolValues":true}},
 "source": [
 "func(3, b: :c)",
@@ -254,7 +311,9 @@
 "corrected": [
 "func(3, :b => :c)",
 ""],
-"offenses": [{"at":[1,9,1,10,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[8,9,":b => "],[9,11,""]]}]},
+"offenses": [{"at":[1,9,1,10,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[8,9,":b => "],[9,11,""]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:379", "ruby": "2.7", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"UseHashRocketsWithSymbolValues":true}},
 "source": [
 "x = { :a => 1, :b => 2 }",
@@ -264,7 +323,9 @@
 ""],
 "offenses": [
 {"at":[1,7,1,11,5],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,12,"a: "]]},
-{"at":[1,16,1,20,5],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[15,21,"b: "]]}]},
+{"at":[1,16,1,20,5],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[15,21,"b: "]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:391", "ruby": "2.7", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"UseHashRocketsWithSymbolValues":true}},
 "source": [
 "x = { a: :b,",
@@ -276,13 +337,16 @@
 ""],
 "offenses": [
 {"at":[1,7,1,8,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[6,7,":a => "],[7,9,""]]},
-{"at":[2,2,2,3,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[14,15,":c => "],[15,17,""]]}]},
+{"at":[2,2,2,3,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[14,15,":c => "],[15,17,""]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:405", "ruby": "2.7", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"UseHashRocketsWithSymbolValues":true}},
 "source": [
 "rocket_required = { :a => :b }",
 "ruby19_required = { c: 3 }",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:412", "ruby": "2.7", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"UseHashRocketsWithSymbolValues":true}},
 "source": [
 "{ a: :b, c: :d }",
@@ -292,12 +356,15 @@
 ""],
 "offenses": [
 {"at":[1,3,1,4,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[2,3,":a => "],[3,5,""]]},
-{"at":[1,10,1,11,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[9,10,":c => "],[10,12,""]]}]},
+{"at":[1,10,1,11,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[9,10,":c => "],[10,12,""]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:424", "ruby": "2.7", "bare": true, "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19","SupportedStyles":["ruby19","hash_rockets"],"UseHashRocketsWithSymbolValues":true}},
 "source": [
 "{ a: 1, b: 2 }",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:452", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"hash_rockets","SupportedStyles":["ruby19","hash_rockets"]}},
 "source": [
 "x = { a: 0, b: 2}",
@@ -307,7 +374,9 @@
 ""],
 "offenses": [
 {"at":[1,7,1,8,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[6,7,":a => "],[7,9,""]]},
-{"at":[1,13,1,14,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[12,13,":b => "],[13,15,""]]}]},
+{"at":[1,13,1,14,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[12,13,":b => "],[13,15,""]]}],
+"allows": [["style","EnforcedStyle","ruby19"]],
+"left_allows": [["style","EnforcedStyle","hash_rockets"]]},
 {"spec": "style/hash_syntax_spec.rb:464", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"hash_rockets","SupportedStyles":["ruby19","hash_rockets"]}},
 "source": [
 "x = { a => 0, b: 1 }",
@@ -315,7 +384,11 @@
 "corrected": [
 "x = { a => 0, :b => 1 }",
 ""],
-"offenses": [{"at":[1,15,1,16,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[14,15,":b => "],[15,17,""]]}]},
+"offenses": [{"at":[1,15,1,16,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[14,15,":b => "],[15,17,""]]}],
+"allows": [
+["style","EnforcedStyle","hash_rockets"],
+["style","EnforcedStyle","ruby19"]],
+"left_allows": [["style","EnforcedStyle","hash_rockets"]]},
 {"spec": "style/hash_syntax_spec.rb:475", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"hash_rockets","SupportedStyles":["ruby19","hash_rockets"]}},
 "source": [
 "func(3, a: 0)",
@@ -323,13 +396,17 @@
 "corrected": [
 "func(3, :a => 0)",
 ""],
-"offenses": [{"at":[1,9,1,10,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[8,9,":a => "],[9,11,""]]}]},
+"offenses": [{"at":[1,9,1,10,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[8,9,":a => "],[9,11,""]]}],
+"allows": [["style","EnforcedStyle","ruby19"]],
+"left_allows": [["style","EnforcedStyle","hash_rockets"]]},
 {"spec": "style/hash_syntax_spec.rb:486", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"hash_rockets","SupportedStyles":["ruby19","hash_rockets"]}},
 "source": ["x = { :a => 0, :b => 1 }"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","hash_rockets"]]},
 {"spec": "style/hash_syntax_spec.rb:490", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"hash_rockets","SupportedStyles":["ruby19","hash_rockets"]}},
 "source": ["func(3, :a => 0)"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","hash_rockets"]]},
 {"spec": "style/hash_syntax_spec.rb:494", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"hash_rockets","SupportedStyles":["ruby19","hash_rockets"]}},
 "source": ["{}"],
 "offenses": []},
@@ -340,7 +417,9 @@
 "corrected": [
 "method(:puts).(:a => 0)",
 ""],
-"offenses": [{"at":[1,16,1,17,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[15,16,":a => "],[16,18,""]]}]},
+"offenses": [{"at":[1,16,1,17,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[15,16,":a => "],[16,18,""]]}],
+"allows": [["style","EnforcedStyle","ruby19"]],
+"left_allows": [["style","EnforcedStyle","hash_rockets"]]},
 {"spec": "style/hash_syntax_spec.rb:523", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"hash_rockets","SupportedStyles":["ruby19","hash_rockets"]}},
 "source": [
 "x = {",
@@ -353,10 +432,13 @@
 "  :bb =>     cc",
 "}",
 ""],
-"offenses": [{"at":[2,3,2,5,3],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[8,10,":bb => "],[10,12,""]]}]},
+"offenses": [{"at":[2,3,2,5,3],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[8,10,":bb => "],[10,12,""]]}],
+"allows": [["style","EnforcedStyle","ruby19"]],
+"left_allows": [["style","EnforcedStyle","hash_rockets"]]},
 {"spec": "style/hash_syntax_spec.rb:507", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"hash_rockets","SupportedStyles":["ruby19","hash_rockets"],"UseHashRocketsWithSymbolValues":true}},
 "source": ["{ :a => :b, :c => :d }"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","hash_rockets"]]},
 {"spec": "style/hash_syntax_spec.rb:540", "ruby": "3.1", "config": {"Style/HashSyntax":{"EnforcedStyle":"hash_rockets","SupportedStyles":["ruby19","hash_rockets"]}},
 "source": [
 "cc(",
@@ -368,10 +450,13 @@
 "  :bb => bb",
 ")",
 ""],
-"offenses": [{"at":[2,3,2,5,3],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[6,8,":bb => bb"],[8,9,""]]}]},
+"offenses": [{"at":[2,3,2,5,3],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[6,8,":bb => bb"],[8,9,""]]}],
+"allows": [["style","EnforcedStyle","ruby19"]],
+"left_allows": [["style","EnforcedStyle","hash_rockets"]]},
 {"spec": "style/hash_syntax_spec.rb:566", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys"}},
 "source": ["x = { a: 0, b: 1 }"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:570", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys"}},
 "source": [
 "x = { :a => 0, :b => 2 }",
@@ -381,7 +466,9 @@
 ""],
 "offenses": [
 {"at":[1,7,1,11,5],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,12,"a: "]]},
-{"at":[1,16,1,20,5],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[15,21,"b: "]]}]},
+{"at":[1,16,1,20,5],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[15,21,"b: "]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:582", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys"}},
 "source": [
 "x = { :a => 0, b: 1 }",
@@ -389,10 +476,15 @@
 "corrected": [
 "x = { a: 0, b: 1 }",
 ""],
-"offenses": [{"at":[1,7,1,11,5],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,12,"a: "]]}]},
+"offenses": [{"at":[1,7,1,11,5],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,12,"a: "]]}],
+"allows": [
+["style","EnforcedStyle","hash_rockets"],
+["style","EnforcedStyle","ruby19_no_mixed_keys"]],
+"left_allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:593", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys"}},
 "source": ["func(3, a: 0)"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:597", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys"}},
 "source": [
 "func(3, :a => 0)",
@@ -400,10 +492,13 @@
 "corrected": [
 "func(3, a: 0)",
 ""],
-"offenses": [{"at":[1,9,1,13,5],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[8,14,"a: "]]}]},
+"offenses": [{"at":[1,9,1,13,5],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[8,14,"a: "]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:608", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys"}},
 "source": ["x = { :a => 0, \"b\" => 1 }"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:612", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys"}},
 "source": ["{}"],
 "offenses": []},
@@ -414,7 +509,11 @@
 "corrected": [
 "x = { :a => 0, \"b\" => 1 }",
 ""],
-"offenses": [{"at":[1,7,1,8,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[6,7,":a => "],[7,9,""]]}]},
+"offenses": [{"at":[1,7,1,8,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[6,7,":a => "],[7,9,""]]}],
+"allows": [
+["style","EnforcedStyle","hash_rockets"],
+["style","EnforcedStyle","ruby19_no_mixed_keys"]],
+"left_allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:677", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys"}},
 "source": [
 "x = { :\"t o\" => 0 }",
@@ -422,7 +521,9 @@
 "corrected": [
 "x = { \"t o\": 0 }",
 ""],
-"offenses": [{"at":[1,7,1,15,9],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,16,"\"t o\": "]]}]},
+"offenses": [{"at":[1,7,1,15,9],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,16,"\"t o\": "]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:688", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys"}},
 "source": [
 "x = { :\"\\tab\" => 1 }",
@@ -430,7 +531,9 @@
 "corrected": [
 "x = { \"\\tab\": 1 }",
 ""],
-"offenses": [{"at":[1,7,1,16,10],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,17,"\"\\tab\": "]]}]},
+"offenses": [{"at":[1,7,1,16,10],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,17,"\"\\tab\": "]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:699", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys"}},
 "source": [
 "x = { :\"1\" => 1 }",
@@ -438,13 +541,17 @@
 "corrected": [
 "x = { \"1\": 1 }",
 ""],
-"offenses": [{"at":[1,7,1,13,7],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,14,"\"1\": "]]}]},
+"offenses": [{"at":[1,7,1,13,7],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,14,"\"1\": "]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:710", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys"}},
 "source": ["{\"#{foo}\": 1, \"#{@foo}\": 2, \"#@foo\": 3}"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:628", "ruby": "2.1", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys"}},
 "source": ["x = { :\"t o\" => 0, :b => 1 }"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:632", "ruby": "2.1", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys"}},
 "source": [
 "x = { :\"t o\" => 0, b: 1 }",
@@ -452,10 +559,15 @@
 "corrected": [
 "x = { :\"t o\" => 0, :b => 1 }",
 ""],
-"offenses": [{"at":[1,20,1,21,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[19,20,":b => "],[20,22,""]]}]},
+"offenses": [{"at":[1,20,1,21,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[19,20,":b => "],[20,22,""]]}],
+"allows": [
+["style","EnforcedStyle","ruby19_no_mixed_keys"],
+["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:644", "ruby": "2.1", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys"}},
 "source": ["x = { :\"\\tab\" => 1, :b => 1 }"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:648", "ruby": "2.1", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys"}},
 "source": [
 "x = { :\"\tab\" => 1, b: 1 }",
@@ -463,10 +575,15 @@
 "corrected": [
 "x = { :\"\tab\" => 1, :b => 1 }",
 ""],
-"offenses": [{"at":[1,20,1,21,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[19,20,":b => "],[20,22,""]]}]},
+"offenses": [{"at":[1,20,1,21,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[19,20,":b => "],[20,22,""]]}],
+"allows": [
+["style","EnforcedStyle","ruby19_no_mixed_keys"],
+["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:660", "ruby": "2.1", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys"}},
 "source": ["x = { :\"1\" => 1, :b => 1 }"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:664", "ruby": "2.1", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys"}},
 "source": [
 "x = { :\"1\" => 1, b: 1 }",
@@ -474,7 +591,11 @@
 "corrected": [
 "x = { :\"1\" => 1, :b => 1 }",
 ""],
-"offenses": [{"at":[1,18,1,19,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[17,18,":b => "],[18,20,""]]}]},
+"offenses": [{"at":[1,18,1,19,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[17,18,":b => "],[18,20,""]]}],
+"allows": [
+["style","EnforcedStyle","ruby19_no_mixed_keys"],
+["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:723", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys","UseHashRocketsWithSymbolValues":true}},
 "source": [
 "x = { a: 1, b: :c }",
@@ -484,7 +605,9 @@
 ""],
 "offenses": [
 {"at":[1,7,1,8,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[6,7,":a => "],[7,9,""]]},
-{"at":[1,13,1,14,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[12,13,":b => "],[13,15,""]]}]},
+{"at":[1,13,1,14,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[12,13,":b => "],[13,15,""]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:735", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys","UseHashRocketsWithSymbolValues":true}},
 "source": [
 "func(3, b: :c)",
@@ -492,7 +615,9 @@
 "corrected": [
 "func(3, :b => :c)",
 ""],
-"offenses": [{"at":[1,9,1,10,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[8,9,":b => "],[9,11,""]]}]},
+"offenses": [{"at":[1,9,1,10,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[8,9,":b => "],[9,11,""]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:746", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys","UseHashRocketsWithSymbolValues":true}},
 "source": [
 "{ a: :b, c: :d }",
@@ -502,10 +627,13 @@
 ""],
 "offenses": [
 {"at":[1,3,1,4,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[2,3,":a => "],[3,5,""]]},
-{"at":[1,10,1,11,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[9,10,":c => "],[10,12,""]]}]},
+{"at":[1,10,1,11,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[9,10,":c => "],[10,12,""]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:758", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys","UseHashRocketsWithSymbolValues":true}},
 "source": ["x = { a: 0, b: 1 }"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:762", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys","UseHashRocketsWithSymbolValues":true}},
 "source": [
 "x = { :a => 0, :b => 2 }",
@@ -515,7 +643,9 @@
 ""],
 "offenses": [
 {"at":[1,7,1,11,5],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,12,"a: "]]},
-{"at":[1,16,1,20,5],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[15,21,"b: "]]}]},
+{"at":[1,16,1,20,5],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[15,21,"b: "]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:774", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys","UseHashRocketsWithSymbolValues":true}},
 "source": [
 "x = { :a => 0, b: 1 }",
@@ -523,10 +653,15 @@
 "corrected": [
 "x = { a: 0, b: 1 }",
 ""],
-"offenses": [{"at":[1,7,1,11,5],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,12,"a: "]]}]},
+"offenses": [{"at":[1,7,1,11,5],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,12,"a: "]]}],
+"allows": [
+["style","EnforcedStyle","hash_rockets"],
+["style","EnforcedStyle","ruby19_no_mixed_keys"]],
+"left_allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:785", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys","UseHashRocketsWithSymbolValues":true}},
 "source": ["func(3, a: 0)"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:789", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys","UseHashRocketsWithSymbolValues":true}},
 "source": [
 "func(3, :a => 0)",
@@ -534,10 +669,13 @@
 "corrected": [
 "func(3, a: 0)",
 ""],
-"offenses": [{"at":[1,9,1,13,5],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[8,14,"a: "]]}]},
+"offenses": [{"at":[1,9,1,13,5],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[8,14,"a: "]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:800", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys","UseHashRocketsWithSymbolValues":true}},
 "source": ["x = { :a => 0, \"b\" => 1 }"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:804", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys","UseHashRocketsWithSymbolValues":true}},
 "source": ["{}"],
 "offenses": []},
@@ -548,7 +686,11 @@
 "corrected": [
 "x = { :a => 0, \"b\" => 1 }",
 ""],
-"offenses": [{"at":[1,7,1,8,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[6,7,":a => "],[7,9,""]]}]},
+"offenses": [{"at":[1,7,1,8,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[6,7,":a => "],[7,9,""]]}],
+"allows": [
+["style","EnforcedStyle","hash_rockets"],
+["style","EnforcedStyle","ruby19_no_mixed_keys"]],
+"left_allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:869", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys","UseHashRocketsWithSymbolValues":true}},
 "source": [
 "x = { :\"t o\" => 0 }",
@@ -556,7 +698,9 @@
 "corrected": [
 "x = { \"t o\": 0 }",
 ""],
-"offenses": [{"at":[1,7,1,15,9],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,16,"\"t o\": "]]}]},
+"offenses": [{"at":[1,7,1,15,9],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,16,"\"t o\": "]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:880", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys","UseHashRocketsWithSymbolValues":true}},
 "source": [
 "x = { :\"\\tab\" => 1 }",
@@ -564,7 +708,9 @@
 "corrected": [
 "x = { \"\\tab\": 1 }",
 ""],
-"offenses": [{"at":[1,7,1,16,10],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,17,"\"\\tab\": "]]}]},
+"offenses": [{"at":[1,7,1,16,10],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,17,"\"\\tab\": "]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:891", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys","UseHashRocketsWithSymbolValues":true}},
 "source": [
 "x = { :\"1\" => 1 }",
@@ -572,13 +718,17 @@
 "corrected": [
 "x = { \"1\": 1 }",
 ""],
-"offenses": [{"at":[1,7,1,13,7],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,14,"\"1\": "]]}]},
+"offenses": [{"at":[1,7,1,13,7],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[6,14,"\"1\": "]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:902", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys","UseHashRocketsWithSymbolValues":true}},
 "source": ["{\"#{foo}\": 1, \"#{@foo}\": 2, \"#@foo\": 3}"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:820", "ruby": "2.1", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys","UseHashRocketsWithSymbolValues":true}},
 "source": ["x = { :\"t o\" => 0, :b => 1 }"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:824", "ruby": "2.1", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys","UseHashRocketsWithSymbolValues":true}},
 "source": [
 "x = { :\"t o\" => 0, b: 1 }",
@@ -586,10 +736,15 @@
 "corrected": [
 "x = { :\"t o\" => 0, :b => 1 }",
 ""],
-"offenses": [{"at":[1,20,1,21,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[19,20,":b => "],[20,22,""]]}]},
+"offenses": [{"at":[1,20,1,21,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[19,20,":b => "],[20,22,""]]}],
+"allows": [
+["style","EnforcedStyle","ruby19_no_mixed_keys"],
+["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:836", "ruby": "2.1", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys","UseHashRocketsWithSymbolValues":true}},
 "source": ["x = { :\"\\tab\" => 1, :b => 1 }"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:840", "ruby": "2.1", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys","UseHashRocketsWithSymbolValues":true}},
 "source": [
 "x = { :\"\tab\" => 1, b: 1 }",
@@ -597,10 +752,15 @@
 "corrected": [
 "x = { :\"\tab\" => 1, :b => 1 }",
 ""],
-"offenses": [{"at":[1,20,1,21,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[19,20,":b => "],[20,22,""]]}]},
+"offenses": [{"at":[1,20,1,21,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[19,20,":b => "],[20,22,""]]}],
+"allows": [
+["style","EnforcedStyle","ruby19_no_mixed_keys"],
+["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:852", "ruby": "2.1", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys","UseHashRocketsWithSymbolValues":true}},
 "source": ["x = { :\"1\" => 1, :b => 1 }"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:856", "ruby": "2.1", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys","UseHashRocketsWithSymbolValues":true}},
 "source": [
 "x = { :\"1\" => 1, b: 1 }",
@@ -608,13 +768,19 @@
 "corrected": [
 "x = { :\"1\" => 1, :b => 1 }",
 ""],
-"offenses": [{"at":[1,18,1,19,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[17,18,":b => "],[18,20,""]]}]},
+"offenses": [{"at":[1,18,1,19,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[17,18,":b => "],[18,20,""]]}],
+"allows": [
+["style","EnforcedStyle","ruby19_no_mixed_keys"],
+["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:911", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"no_mixed_keys"}},
 "source": ["x = { a: 0, b: 1 }"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:915", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"no_mixed_keys"}},
 "source": ["x = { :a => 0 }"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:919", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"no_mixed_keys"}},
 "source": [
 "x = { :a => 0, b: 1 }",
@@ -622,16 +788,23 @@
 "corrected": [
 "x = { :a => 0, :b => 1 }",
 ""],
-"offenses": [{"at":[1,16,1,17,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[15,16,":b => "],[16,18,""]]}]},
+"offenses": [{"at":[1,16,1,17,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[15,16,":b => "],[16,18,""]]}],
+"allows": [
+["style","EnforcedStyle","no_mixed_keys"],
+["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:930", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"no_mixed_keys"}},
 "source": ["func(3, a: 0)"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:934", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"no_mixed_keys"}},
 "source": ["func(3, :a => 0)"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:938", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"no_mixed_keys"}},
 "source": ["x = { :a => 0, \"b\" => 1 }"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:942", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"no_mixed_keys"}},
 "source": ["{}"],
 "offenses": []},
@@ -642,10 +815,15 @@
 "corrected": [
 "x = { :a => 0, \"b\" => 1 }",
 ""],
-"offenses": [{"at":[1,7,1,8,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[6,7,":a => "],[7,9,""]]}]},
+"offenses": [{"at":[1,7,1,8,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[6,7,":a => "],[7,9,""]]}],
+"allows": [
+["style","EnforcedStyle"],
+["style","EnforcedStyle","no_mixed_keys"]],
+"left_allows": [["style","EnforcedStyle","no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:957", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"no_mixed_keys"}},
 "source": ["x = { :\"t o\" => 0, :b => 1 }"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:974", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"no_mixed_keys"}},
 "source": [
 "x = { :\"t o\" => 0, b: 1 }",
@@ -653,10 +831,15 @@
 "corrected": [
 "x = { :\"t o\" => 0, :b => 1 }",
 ""],
-"offenses": [{"at":[1,20,1,21,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[19,20,":b => "],[20,22,""]]}]},
+"offenses": [{"at":[1,20,1,21,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[19,20,":b => "],[20,22,""]]}],
+"allows": [
+["style","EnforcedStyle","no_mixed_keys"],
+["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:985", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"no_mixed_keys"}},
 "source": ["x = { :\"\\tab\" => 1, :b => 1 }"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:989", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"no_mixed_keys"}},
 "source": [
 "x = { :\"\tab\" => 1, b: 1 }",
@@ -664,10 +847,15 @@
 "corrected": [
 "x = { :\"\tab\" => 1, :b => 1 }",
 ""],
-"offenses": [{"at":[1,20,1,21,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[19,20,":b => "],[20,22,""]]}]},
+"offenses": [{"at":[1,20,1,21,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[19,20,":b => "],[20,22,""]]}],
+"allows": [
+["style","EnforcedStyle","no_mixed_keys"],
+["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:1000", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"no_mixed_keys"}},
 "source": ["x = { :\"1\" => 1, :b => 1 }"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:1004", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"no_mixed_keys"}},
 "source": [
 "x = { :\"1\" => 1, b: 1 }",
@@ -675,13 +863,19 @@
 "corrected": [
 "x = { :\"1\" => 1, :b => 1 }",
 ""],
-"offenses": [{"at":[1,18,1,19,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[17,18,":b => "],[18,20,""]]}]},
+"offenses": [{"at":[1,18,1,19,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[17,18,":b => "],[18,20,""]]}],
+"allows": [
+["style","EnforcedStyle","no_mixed_keys"],
+["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:1015", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"no_mixed_keys"}},
 "source": ["{ :a => 1, :b => 2 }"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:1019", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"no_mixed_keys"}},
 "source": ["{ a: 1, b: 2 }"],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:1023", "ruby": "2.7", "config": {"Style/HashSyntax":{"EnforcedStyle":"no_mixed_keys"}},
 "source": [
 "{ a: 1, :b => 2 }",
@@ -689,7 +883,11 @@
 "corrected": [
 "{ a: 1, b: 2 }",
 ""],
-"offenses": [{"at":[1,9,1,13,5],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[8,14,"b: "]]}]},
+"offenses": [{"at":[1,9,1,13,5],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[8,14,"b: "]]}],
+"allows": [
+["style","EnforcedStyle","no_mixed_keys"],
+["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:962", "ruby": "3.1", "config": {"Style/HashSyntax":{"EnforcedStyle":"no_mixed_keys"}},
 "source": [
 "{:\"t o\" => 0, b:}",
@@ -697,7 +895,11 @@
 "corrected": [
 "{:\"t o\" => 0, :b => b}",
 ""],
-"offenses": [{"at":[1,15,1,16,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[14,15,":b => b"],[15,16,""]]}]},
+"offenses": [{"at":[1,15,1,16,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[14,15,":b => b"],[15,16,""]]}],
+"allows": [
+["style","EnforcedStyle","no_mixed_keys"],
+["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:1046", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "{foo: foo, bar: bar}",
@@ -707,7 +909,11 @@
 ""],
 "offenses": [
 {"at":[1,7,1,9,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[1,9,"foo:"]]},
-{"at":[1,17,1,19,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[11,19,"bar:"]]}]},
+{"at":[1,17,1,19,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[11,19,"bar:"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1058", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "foo = 'a'",
@@ -723,7 +929,11 @@
 ""],
 "offenses": [
 {"at":[4,7,4,9,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[22,30,"foo:"]]},
-{"at":[4,17,4,19,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[32,40,"bar:"]]}]},
+{"at":[4,17,4,19,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[32,40,"bar:"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1076", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "{foo:, bar: bar, baz: qux}",
@@ -731,7 +941,11 @@
 "corrected": [
 "{foo:, bar:, baz: qux}",
 ""],
-"offenses": [{"at":[1,13,1,15,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[7,15,"bar:"]]}]},
+"offenses": [{"at":[1,13,1,15,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[7,15,"bar:"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1087", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "Hash[foo: foo]",
@@ -739,7 +953,11 @@
 "corrected": [
 "Hash[foo:]",
 ""],
-"offenses": [{"at":[1,11,1,13,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[5,13,"foo:"]]}]},
+"offenses": [{"at":[1,11,1,13,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[5,13,"foo:"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1098", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "Hash[foo: foo]",
@@ -749,7 +967,11 @@
 "Hash[foo:]",
 "do_something",
 ""],
-"offenses": [{"at":[1,11,1,13,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[5,13,"foo:"]]}]},
+"offenses": [{"at":[1,11,1,13,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[5,13,"foo:"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1111", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "if condition",
@@ -765,7 +987,11 @@
 "  do_something",
 "end",
 ""],
-"offenses": [{"at":[2,22,2,26,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[27,39,"value:"]]}]},
+"offenses": [{"at":[2,22,2,26,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[27,39,"value:"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1130", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "def do_something",
@@ -785,7 +1011,11 @@
 ""],
 "offenses": [
 {"at":[3,10,3,12,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[25,33,"foo:"]]},
-{"at":[4,10,4,12,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[39,47,"bar:"]]}]},
+{"at":[4,10,4,12,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[39,47,"bar:"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1153", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "def do_something",
@@ -807,17 +1037,23 @@
 ""],
 "offenses": [
 {"at":[3,10,3,12,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[25,33,"foo:"]]},
-{"at":[4,10,4,12,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[39,47,"bar:"]]}]},
+{"at":[4,10,4,12,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[39,47,"bar:"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1177", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "{foo:, bar:}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1183", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "{foo: bar, bar: foo}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1189", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "foo = 'a'",
@@ -825,7 +1061,8 @@
 "",
 "{foo: bar, bar: foo}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1198", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "{foo: foo}.do_something[key]",
@@ -833,7 +1070,11 @@
 "corrected": [
 "{foo:}.do_something[key]",
 ""],
-"offenses": [{"at":[1,7,1,9,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[1,9,"foo:"]]}]},
+"offenses": [{"at":[1,7,1,9,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[1,9,"foo:"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1209", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "case pattern",
@@ -846,17 +1087,20 @@
 "source": [
 "{foo!: foo!}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1229", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "{foo?: foo?}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1240", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "{'foo': 'foo'}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1246", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "{foo => foo}",
@@ -887,7 +1131,13 @@
 ""],
 "offenses": [
 {"at":[1,12,1,16,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[3,4,"("],[4,16,"value:"],[16,16,")"]]},
-{"at":[5,12,5,16,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[41,42,"("],[42,54,"value:"],[54,54,")"]]}]},
+{"at":[5,12,5,16,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[41,42,"("],[42,54,"value:"],[54,54,")"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"],
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1282", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "create(:foo, bar: bar).baz",
@@ -895,7 +1145,11 @@
 "corrected": [
 "create(:foo, bar:).baz",
 ""],
-"offenses": [{"at":[1,19,1,21,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[13,21,"bar:"]]}]},
+"offenses": [{"at":[1,19,1,21,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[13,21,"bar:"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1293", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "foo bar value: value",
@@ -905,7 +1159,11 @@
 "foo bar(value:)",
 "baz",
 ""],
-"offenses": [{"at":[1,16,1,20,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[7,8,"("],[8,20,"value:"],[20,20,")"]]}]},
+"offenses": [{"at":[1,16,1,20,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[7,8,"("],[8,20,"value:"],[20,20,")"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1307", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "foo baz: baz, qux: qux",
@@ -917,7 +1175,11 @@
 ""],
 "offenses": [
 {"at":[1,10,1,12,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[3,4,"("],[4,12,"baz:"]]},
-{"at":[1,20,1,22,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[3,4,"("],[14,22,"qux:"],[22,22,")"]]}]},
+{"at":[1,20,1,22,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[3,4,"("],[14,22,"qux:"],[22,22,")"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1322", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "hash[:key] = { foo: foo }",
@@ -927,7 +1189,11 @@
 "hash[:key] = { foo: }",
 "bar",
 ""],
-"offenses": [{"at":[1,21,1,23,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[15,23,"foo:"]]}]},
+"offenses": [{"at":[1,21,1,23,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[15,23,"foo:"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1335", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "object.attr = {foo: foo}",
@@ -937,7 +1203,11 @@
 "object.attr = {foo:}",
 "pass",
 ""],
-"offenses": [{"at":[1,21,1,23,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[15,23,"foo:"]]}]},
+"offenses": [{"at":[1,21,1,23,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[15,23,"foo:"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1348", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "foo = bar = do_stuff arg, opt1: opt1,",
@@ -951,7 +1221,11 @@
 ""],
 "offenses": [
 {"at":[1,33,1,36,4],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[20,21,"("],[26,36,"opt1:"]]},
-{"at":[2,33,2,36,4],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[20,21,"("],[64,74,"opt2:"],[74,74,")"]]}]},
+{"at":[2,33,2,36,4],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[20,21,"("],[64,74,"opt2:"],[74,74,")"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1364", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "foo(value: value) if bar",
@@ -959,7 +1233,11 @@
 "corrected": [
 "foo(value:) if bar",
 ""],
-"offenses": [{"at":[1,12,1,16,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[4,16,"value:"]]}]},
+"offenses": [{"at":[1,12,1,16,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[4,16,"value:"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1375", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "super(value: value) unless foo",
@@ -967,7 +1245,11 @@
 "corrected": [
 "super(value:) unless foo",
 ""],
-"offenses": [{"at":[1,14,1,18,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[6,18,"value:"]]}]},
+"offenses": [{"at":[1,14,1,18,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[6,18,"value:"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1386", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "super value: value, other: other",
@@ -979,7 +1261,11 @@
 ""],
 "offenses": [
 {"at":[1,14,1,18,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[5,6,"("],[6,18,"value:"]]},
-{"at":[1,28,1,32,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[5,6,"("],[20,32,"other:"],[32,32,")"]]}]},
+{"at":[1,28,1,32,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[5,6,"("],[20,32,"other:"],[32,32,")"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1400", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "super value: value, other: other",
@@ -991,29 +1277,37 @@
 ""],
 "offenses": [
 {"at":[1,14,1,18,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[5,6,"("],[6,18,"value:"]]},
-{"at":[1,28,1,32,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[5,6,"("],[20,32,"other:"],[32,32,")"]]}]},
+{"at":[1,28,1,32,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[5,6,"("],[20,32,"other:"],[32,32,")"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1466", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "foo x, value: value if bar",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1472", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "super x, value: value unless foo",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1478", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "def method",
 "  foo x, other:, value: value if bar",
 "end",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1486", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "return foo value: value if bar",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1492", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "foo(value: value) until bar",
@@ -1021,12 +1315,17 @@
 "corrected": [
 "foo(value:) until bar",
 ""],
-"offenses": [{"at":[1,12,1,16,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[4,16,"value:"]]}]},
+"offenses": [{"at":[1,12,1,16,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[4,16,"value:"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1503", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "foo value: value until bar",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1509", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "foo value: value",
@@ -1040,7 +1339,11 @@
 "  value",
 "end",
 ""],
-"offenses": [{"at":[1,12,1,16,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[3,4,"("],[4,16,"value:"],[16,16,")"]]}]},
+"offenses": [{"at":[1,12,1,16,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[3,4,"("],[4,16,"value:"],[16,16,")"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1526", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "foo value: value",
@@ -1054,7 +1357,11 @@
 "  value",
 "end",
 ""],
-"offenses": [{"at":[1,12,1,16,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[3,4,"("],[4,16,"value:"],[16,16,")"]]}]},
+"offenses": [{"at":[1,12,1,16,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[3,4,"("],[4,16,"value:"],[16,16,")"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1544", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "foo value: value",
@@ -1064,7 +1371,11 @@
 "foo(value:)",
 "foo(arg)",
 ""],
-"offenses": [{"at":[1,12,1,16,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[3,4,"("],[4,16,"value:"],[16,16,")"]]}]},
+"offenses": [{"at":[1,12,1,16,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[3,4,"("],[4,16,"value:"],[16,16,")"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1558", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "x&.foo value: value",
@@ -1074,7 +1385,11 @@
 "x&.foo(value:)",
 "foo(arg)",
 ""],
-"offenses": [{"at":[1,15,1,19,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[6,7,"("],[7,19,"value:"],[19,19,")"]]}]},
+"offenses": [{"at":[1,15,1,19,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[6,7,"("],[7,19,"value:"],[19,19,")"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1572", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "var = foo value: value",
@@ -1084,7 +1399,11 @@
 "var = foo(value:)",
 "foo(arg)",
 ""],
-"offenses": [{"at":[1,18,1,22,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[9,10,"("],[10,22,"value:"],[22,22,")"]]}]},
+"offenses": [{"at":[1,18,1,22,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[9,10,"("],[10,22,"value:"],[22,22,")"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1586", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "def do_something",
@@ -1098,7 +1417,11 @@
 "  do_something(arg)",
 "end",
 ""],
-"offenses": [{"at":[2,21,2,23,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[31,32,"("],[32,40,"foo:"],[40,40,")"]]}]},
+"offenses": [{"at":[2,21,2,23,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[31,32,"("],[32,40,"foo:"],[40,40,")"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1603", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "buz foo: foo, bar: 'bar'",
@@ -1110,7 +1433,11 @@
 "",
 "def buz(foo:, bar:); end",
 ""],
-"offenses": [{"at":[1,10,1,12,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[4,12,"foo:"]]}]},
+"offenses": [{"at":[1,10,1,12,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[4,12,"foo:"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1618", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "foo = {bar: bar, baz: :baz, quux: quux}.merge foo",
@@ -1120,7 +1447,11 @@
 ""],
 "offenses": [
 {"at":[1,13,1,15,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[7,15,"bar:"]]},
-{"at":[1,35,1,38,4],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[28,38,"quux:"]]}]},
+{"at":[1,35,1,38,4],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[28,38,"quux:"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1630", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "if condition?",
@@ -1132,7 +1463,11 @@
 "  raise LongLongLongLongError.new('A long, long, long, long, really long message', foo:)",
 "end",
 ""],
-"offenses": [{"at":[2,89,2,91,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[47,48,"("],[97,105,"foo:"],[105,105,")"]]}]},
+"offenses": [{"at":[2,89,2,91,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[47,48,"("],[97,105,"foo:"],[105,105,")"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1645", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "(create :foo, bar: bar)",
@@ -1144,7 +1479,11 @@
 "",
 "pass",
 ""],
-"offenses": [{"at":[1,20,1,22,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[14,22,"bar:"]]}]},
+"offenses": [{"at":[1,20,1,22,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[14,22,"bar:"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1660", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "if foo bar: bar",
@@ -1156,7 +1495,11 @@
 "  baz",
 "end",
 ""],
-"offenses": [{"at":[1,13,1,15,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[6,7,"("],[7,15,"bar:"],[15,15,")"]]}]},
+"offenses": [{"at":[1,13,1,15,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[6,7,"("],[7,15,"bar:"],[15,15,")"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1675", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "unless foo bar: bar",
@@ -1168,7 +1511,11 @@
 "  baz",
 "end",
 ""],
-"offenses": [{"at":[1,17,1,19,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[10,11,"("],[11,19,"bar:"],[19,19,")"]]}]},
+"offenses": [{"at":[1,17,1,19,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[10,11,"("],[11,19,"bar:"],[19,19,")"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1690", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "while foo bar: bar",
@@ -1180,7 +1527,11 @@
 "  baz",
 "end",
 ""],
-"offenses": [{"at":[1,16,1,18,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[9,10,"("],[10,18,"bar:"],[18,18,")"]]}]},
+"offenses": [{"at":[1,16,1,18,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[9,10,"("],[10,18,"bar:"],[18,18,")"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1705", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "until foo bar: bar",
@@ -1192,12 +1543,17 @@
 "  baz",
 "end",
 ""],
-"offenses": [{"at":[1,16,1,18,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[9,10,"("],[10,18,"bar:"],[18,18,")"]]}]},
+"offenses": [{"at":[1,16,1,18,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[9,10,"("],[10,18,"bar:"],[18,18,")"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1720", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "baz if foo bar: bar",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1415", "ruby": "3.2", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "yield(:foo, bar: bar).baz",
@@ -1205,7 +1561,11 @@
 "corrected": [
 "yield(:foo, bar:).baz",
 ""],
-"offenses": [{"at":[1,18,1,20,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[12,20,"bar:"]]}]},
+"offenses": [{"at":[1,18,1,20,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[12,20,"bar:"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1426", "ruby": "3.2", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "yield(value: value) unless foo",
@@ -1213,7 +1573,11 @@
 "corrected": [
 "yield(value:) unless foo",
 ""],
-"offenses": [{"at":[1,14,1,18,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[6,18,"value:"]]}]},
+"offenses": [{"at":[1,14,1,18,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[6,18,"value:"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1437", "ruby": "3.2", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "yield value: value, other: other",
@@ -1225,7 +1589,11 @@
 ""],
 "offenses": [
 {"at":[1,14,1,18,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[5,6,"("],[6,18,"value:"]]},
-{"at":[1,28,1,32,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[5,6,"("],[20,32,"other:"],[32,32,")"]]}]},
+{"at":[1,28,1,32,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[5,6,"("],[20,32,"other:"],[32,32,")"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1451", "ruby": "3.2", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "yield value: value, other: other",
@@ -1237,17 +1605,23 @@
 ""],
 "offenses": [
 {"at":[1,14,1,18,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[5,6,"("],[6,18,"value:"]]},
-{"at":[1,28,1,32,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[5,6,"("],[20,32,"other:"],[32,32,")"]]}]},
+{"at":[1,28,1,32,5],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[5,6,"("],[20,32,"other:"],[32,32,")"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1729", "ruby": "3.1", "config": {"Style/HashSyntax":{"EnforcedStyle":"hash_rockets","SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "{:foo => foo, :bar => bar}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","hash_rockets"]]},
 {"spec": "style/hash_syntax_spec.rb:1738", "ruby": "3.0", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"always"}},
 "source": [
 "{foo: foo, bar: bar}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1756", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"never"}},
 "source": [
 "{foo:, bar:}",
@@ -1257,7 +1631,9 @@
 ""],
 "offenses": [
 {"at":[1,2,1,4,3],"severity":"convention","message":"Include the hash value.","correctable":true,"safe":true,"edits":[[1,5,"foo: foo"]]},
-{"at":[1,8,1,10,3],"severity":"convention","message":"Include the hash value.","correctable":true,"safe":true,"edits":[[7,11,"bar: bar"]]}]},
+{"at":[1,8,1,10,3],"severity":"convention","message":"Include the hash value.","correctable":true,"safe":true,"edits":[[7,11,"bar: bar"]]}],
+"allows": [["style","EnforcedStyle","ruby19"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1768", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"never"}},
 "source": [
 "{foo:, bar: bar, baz: qux}",
@@ -1265,7 +1641,9 @@
 "corrected": [
 "{foo: foo, bar: bar, baz: qux}",
 ""],
-"offenses": [{"at":[1,2,1,4,3],"severity":"convention","message":"Include the hash value.","correctable":true,"safe":true,"edits":[[1,5,"foo: foo"]]}]},
+"offenses": [{"at":[1,2,1,4,3],"severity":"convention","message":"Include the hash value.","correctable":true,"safe":true,"edits":[[1,5,"foo: foo"]]}],
+"allows": [["style","EnforcedStyle","ruby19"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1779", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"never"}},
 "source": [
 "foo bar, baz:, qux: qux if condition",
@@ -1273,7 +1651,9 @@
 "corrected": [
 "foo bar, baz: baz, qux: qux if condition",
 ""],
-"offenses": [{"at":[1,10,1,12,3],"severity":"convention","message":"Include the hash value.","correctable":true,"safe":true,"edits":[[9,13,"baz: baz"]]}]},
+"offenses": [{"at":[1,10,1,12,3],"severity":"convention","message":"Include the hash value.","correctable":true,"safe":true,"edits":[[9,13,"baz: baz"]]}],
+"allows": [["style","EnforcedStyle","ruby19"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1790", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"never"}},
 "source": [
 "foo bar:;",
@@ -1283,7 +1663,9 @@
 "foo bar: bar;",
 "baz",
 ""],
-"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Include the hash value.","correctable":true,"safe":true,"edits":[[4,8,"bar: bar"]]}]},
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Include the hash value.","correctable":true,"safe":true,"edits":[[4,8,"bar: bar"]]}],
+"allows": [["style","EnforcedStyle","ruby19"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1803", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"never"}},
 "source": [
 "def do_something(if:, next:, bar:)",
@@ -1295,52 +1677,63 @@
 "  {if:, next:, bar: bar}",
 "end",
 ""],
-"offenses": [{"at":[2,16,2,18,3],"severity":"convention","message":"Include the hash value.","correctable":true,"safe":true,"edits":[[50,54,"bar: bar"]]}]},
+"offenses": [{"at":[2,16,2,18,3],"severity":"convention","message":"Include the hash value.","correctable":true,"safe":true,"edits":[[50,54,"bar: bar"]]}],
+"allows": [["style","EnforcedStyle","ruby19"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1818", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"never"}},
 "source": [
 "{foo: bar, bar: foo}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1824", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"never"}},
 "source": [
 "{foo: foo, bar: bar}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1832", "ruby": "3.0", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"never"}},
 "source": [
 "{foo: foo, bar: bar}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1850", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"]}},
 "source": [
 "{foo:, bar:}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1856", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"]}},
 "source": [
 "{foo:, bar: bar, baz: qux}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1862", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"]}},
 "source": [
 "{foo: bar, bar: foo}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1868", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"]}},
 "source": [
 "{foo: foo, bar: bar}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1876", "ruby": "3.0", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"]}},
 "source": [
 "{foo: foo, bar: bar}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1894", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"consistent"}},
 "source": [
 "{foo:, bar:}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1900", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"consistent"}},
 "source": [
 "{foo:, bar: bar}",
@@ -1348,7 +1741,9 @@
 "corrected": [
 "{foo:, bar:}",
 ""],
-"offenses": [{"at":[1,13,1,15,3],"severity":"convention","message":"Do not mix explicit and implicit hash values. Omit the hash value.","correctable":true,"safe":true,"edits":[[7,15,"bar:"]]}]},
+"offenses": [{"at":[1,13,1,15,3],"severity":"convention","message":"Do not mix explicit and implicit hash values. Omit the hash value.","correctable":true,"safe":true,"edits":[[7,15,"bar:"]]}],
+"allows": [["style","EnforcedStyle","ruby19"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1911", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"consistent"}},
 "source": [
 "foo bar:, baz: qux, quux: quux if condition",
@@ -1356,7 +1751,9 @@
 "corrected": [
 "foo bar: bar, baz: qux, quux: quux if condition",
 ""],
-"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Do not mix explicit and implicit hash values. Include the hash value.","correctable":true,"safe":true,"edits":[[4,8,"bar: bar"]]}]},
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Do not mix explicit and implicit hash values. Include the hash value.","correctable":true,"safe":true,"edits":[[4,8,"bar: bar"]]}],
+"allows": [["style","EnforcedStyle","ruby19"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1922", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"consistent"}},
 "source": [
 "{foo:, bar: baz}",
@@ -1364,24 +1761,29 @@
 "corrected": [
 "{foo: foo, bar: baz}",
 ""],
-"offenses": [{"at":[1,2,1,4,3],"severity":"convention","message":"Do not mix explicit and implicit hash values. Include the hash value.","correctable":true,"safe":true,"edits":[[1,5,"foo: foo"]]}]},
+"offenses": [{"at":[1,2,1,4,3],"severity":"convention","message":"Do not mix explicit and implicit hash values. Include the hash value.","correctable":true,"safe":true,"edits":[[1,5,"foo: foo"]]}],
+"allows": [["style","EnforcedStyle","ruby19"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1933", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"consistent"}},
 "source": [
 "def do_something(if:)",
 "  {if:, bar: baz}",
 "end",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1941", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"consistent"}},
 "source": [
 "{foo: bar, bar: foo}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1947", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"consistent"}},
 "source": [
 "{foo: baz, bar: bar}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1953", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"consistent"}},
 "source": [
 "{foo: foo, bar: bar}",
@@ -1391,7 +1793,9 @@
 ""],
 "offenses": [
 {"at":[1,7,1,9,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[1,9,"foo:"]]},
-{"at":[1,17,1,19,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[11,19,"bar:"]]}]},
+{"at":[1,17,1,19,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[11,19,"bar:"]]}],
+"allows": [["style","EnforcedStyle","ruby19"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1965", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"consistent"}},
 "source": [
 "if foo bar: bar",
@@ -1403,7 +1807,9 @@
 "  baz",
 "end",
 ""],
-"offenses": [{"at":[1,13,1,15,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[6,7,"("],[7,15,"bar:"],[15,15,")"]]}]},
+"offenses": [{"at":[1,13,1,15,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[6,7,"("],[7,15,"bar:"],[15,15,")"]]}],
+"allows": [["style","EnforcedStyle","ruby19"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1980", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"consistent"}},
 "source": [
 "unless foo bar: bar",
@@ -1415,7 +1821,9 @@
 "  baz",
 "end",
 ""],
-"offenses": [{"at":[1,17,1,19,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[10,11,"("],[11,19,"bar:"],[19,19,")"]]}]},
+"offenses": [{"at":[1,17,1,19,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[10,11,"("],[11,19,"bar:"],[19,19,")"]]}],
+"allows": [["style","EnforcedStyle","ruby19"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:1995", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"consistent"}},
 "source": [
 "while foo bar: bar",
@@ -1427,7 +1835,9 @@
 "  baz",
 "end",
 ""],
-"offenses": [{"at":[1,16,1,18,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[9,10,"("],[10,18,"bar:"],[18,18,")"]]}]},
+"offenses": [{"at":[1,16,1,18,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[9,10,"("],[10,18,"bar:"],[18,18,")"]]}],
+"allows": [["style","EnforcedStyle","ruby19"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:2010", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"consistent"}},
 "source": [
 "until foo bar: bar",
@@ -1439,22 +1849,27 @@
 "  baz",
 "end",
 ""],
-"offenses": [{"at":[1,16,1,18,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[9,10,"("],[10,18,"bar:"],[18,18,")"]]}]},
+"offenses": [{"at":[1,16,1,18,3],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[9,10,"("],[10,18,"bar:"],[18,18,")"]]}],
+"allows": [["style","EnforcedStyle","ruby19"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:2025", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"consistent"}},
 "source": [
 "baz if foo bar: bar",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:2033", "ruby": "3.0", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"consistent"}},
 "source": [
 "{foo: foo, bar: bar}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:2051", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"either_consistent"}},
 "source": [
 "{foo:, bar:}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:2057", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"either_consistent"}},
 "source": [
 "{foo:, bar: bar}",
@@ -1462,7 +1877,9 @@
 "corrected": [
 "{foo:, bar:}",
 ""],
-"offenses": [{"at":[1,13,1,15,3],"severity":"convention","message":"Do not mix explicit and implicit hash values. Omit the hash value.","correctable":true,"safe":true,"edits":[[7,15,"bar:"]]}]},
+"offenses": [{"at":[1,13,1,15,3],"severity":"convention","message":"Do not mix explicit and implicit hash values. Omit the hash value.","correctable":true,"safe":true,"edits":[[7,15,"bar:"]]}],
+"allows": [["style","EnforcedStyle","ruby19"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:2068", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"either_consistent"}},
 "source": [
 "{foo:, bar: baz}",
@@ -1470,34 +1887,41 @@
 "corrected": [
 "{foo: foo, bar: baz}",
 ""],
-"offenses": [{"at":[1,2,1,4,3],"severity":"convention","message":"Do not mix explicit and implicit hash values. Include the hash value.","correctable":true,"safe":true,"edits":[[1,5,"foo: foo"]]}]},
+"offenses": [{"at":[1,2,1,4,3],"severity":"convention","message":"Do not mix explicit and implicit hash values. Include the hash value.","correctable":true,"safe":true,"edits":[[1,5,"foo: foo"]]}],
+"allows": [["style","EnforcedStyle","ruby19"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:2079", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"either_consistent"}},
 "source": [
 "def do_something(if:)",
 "  {if:, bar: baz}",
 "end",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:2087", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"either_consistent"}},
 "source": [
 "{foo: bar, bar: foo}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:2093", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"either_consistent"}},
 "source": [
 "{foo: baz, bar: bar}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:2099", "ruby": "3.1", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"either_consistent"}},
 "source": [
 "{foo: foo, bar: bar}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:2107", "ruby": "3.0", "config": {"Style/HashSyntax":{"SupportedStyles":["ruby19","hash_rockets"],"EnforcedShorthandSyntax":"either_consistent"}},
 "source": [
 "{foo: foo, bar: bar}",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","ruby19"]]},
 {"spec": "style/hash_syntax_spec.rb:2121", "ruby": "3.1", "config": {"Style/HashSyntax":{"EnforcedStyle":"hash_rockets","EnforcedShorthandSyntax":"always"}},
 "source": [
 "f(a: a)",
@@ -1505,7 +1929,9 @@
 "corrected": [
 "f(:a => a)",
 ""],
-"offenses": [{"at":[1,3,1,4,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[2,3,":a => "],[3,5,""]]}]},
+"offenses": [{"at":[1,3,1,4,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[2,3,":a => "],[3,5,""]]}],
+"allows": [["style","EnforcedStyle","ruby19"]],
+"left_allows": [["style","EnforcedStyle","hash_rockets"]]},
 {"spec": "style/hash_syntax_spec.rb:2132", "ruby": "3.1", "config": {"Style/HashSyntax":{"EnforcedStyle":"hash_rockets","EnforcedShorthandSyntax":"always"}},
 "source": [
 "def do_something(if:, bar:)",
@@ -1517,7 +1943,9 @@
 "  f(if:, :bar => bar)",
 "end",
 ""],
-"offenses": [{"at":[2,10,2,13,4],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[37,40,":bar => bar"],[40,41,""]]}]},
+"offenses": [{"at":[2,10,2,13,4],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[37,40,":bar => bar"],[40,41,""]]}],
+"allows": [["style","EnforcedStyle","ruby19"]],
+"left_allows": [["style","EnforcedStyle","hash_rockets"]]},
 {"spec": "style/hash_syntax_spec.rb:2153", "ruby": "3.1", "config": {"Style/HashSyntax":{"EnforcedStyle":"no_mixed_keys","EnforcedShorthandSyntax":"always"}},
 "source": [
 "f(k => 1, b: b)",
@@ -1525,7 +1953,11 @@
 "corrected": [
 "f(k => 1, :b => b)",
 ""],
-"offenses": [{"at":[1,11,1,12,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[10,11,":b => "],[11,13,""]]}]},
+"offenses": [{"at":[1,11,1,12,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[10,11,":b => "],[11,13,""]]}],
+"allows": [
+["style","EnforcedStyle","no_mixed_keys"],
+["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:2164", "ruby": "3.1", "config": {"Style/HashSyntax":{"EnforcedStyle":"no_mixed_keys","EnforcedShorthandSyntax":"always"}},
 "source": [
 "f(:a => a, b: b)",
@@ -1533,7 +1965,11 @@
 "corrected": [
 "f(:a => a, :b => b)",
 ""],
-"offenses": [{"at":[1,12,1,13,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[11,12,":b => "],[12,14,""]]}]},
+"offenses": [{"at":[1,12,1,13,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[11,12,":b => "],[12,14,""]]}],
+"allows": [
+["style","EnforcedStyle","no_mixed_keys"],
+["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:2175", "ruby": "3.1", "config": {"Style/HashSyntax":{"EnforcedStyle":"no_mixed_keys","EnforcedShorthandSyntax":"always"}},
 "source": [
 "def do_something(if:, bar:)",
@@ -1545,7 +1981,11 @@
 "  f(:a => a, if:, :bar => bar)",
 "end",
 ""],
-"offenses": [{"at":[2,19,2,22,4],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[46,49,":bar => bar"],[49,50,""]]}]},
+"offenses": [{"at":[2,19,2,22,4],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[46,49,":bar => bar"],[49,50,""]]}],
+"allows": [
+["style","EnforcedStyle","no_mixed_keys"],
+["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:2190", "ruby": "3.1", "config": {"Style/HashSyntax":{"EnforcedStyle":"no_mixed_keys","EnforcedShorthandSyntax":"always"}},
 "source": [
 "f(a: a, k => 1)",
@@ -1553,7 +1993,11 @@
 "corrected": [
 "f(:a => a, k => 1)",
 ""],
-"offenses": [{"at":[1,3,1,4,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[2,3,":a => "],[3,5,""]]}]},
+"offenses": [{"at":[1,3,1,4,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[2,3,":a => "],[3,5,""]]}],
+"allows": [
+["style","EnforcedStyle"],
+["style","EnforcedStyle","no_mixed_keys"]],
+"left_allows": [["style","EnforcedStyle","no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:2201", "ruby": "3.1", "config": {"Style/HashSyntax":{"EnforcedStyle":"no_mixed_keys","EnforcedShorthandSyntax":"always"}},
 "source": [
 "f(a: a, :b => b)",
@@ -1563,12 +2007,20 @@
 ""],
 "offenses": [
 {"at":[1,9,1,13,5],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[8,14,"b: "]]},
-{"at":[1,6,1,6,1],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[2,6,"a:"]]}]},
+{"at":[1,6,1,6,1],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[2,6,"a:"]]}],
+"allows": [
+["style","EnforcedStyle","no_mixed_keys"],
+["style","EnforcedStyle"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:2201", "ruby": "3.1", "config": {"Style/HashSyntax":{"EnforcedStyle":"no_mixed_keys","EnforcedShorthandSyntax":"always"}},
 "source": [
 "f(a:, b: b)",
 ""],
-"offenses": [{"at":[1,10,1,10,1],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[6,10,"b:"]]}]},
+"offenses": [{"at":[1,10,1,10,1],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[6,10,"b:"]]}],
+"allows": [
+["style","EnforcedStyle","no_mixed_keys"],
+["none"]]},
 {"spec": "style/hash_syntax_spec.rb:2219", "ruby": "3.1", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys","EnforcedShorthandSyntax":"always"}},
 "source": [
 "f(k => 1, b: b)",
@@ -1576,7 +2028,11 @@
 "corrected": [
 "f(k => 1, :b => b)",
 ""],
-"offenses": [{"at":[1,11,1,12,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[10,11,":b => "],[11,13,""]]}]},
+"offenses": [{"at":[1,11,1,12,2],"severity":"convention","message":"Don't mix styles in the same hash.","correctable":true,"safe":true,"edits":[[10,11,":b => "],[11,13,""]]}],
+"allows": [
+["style","EnforcedStyle","ruby19_no_mixed_keys"],
+["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:2230", "ruby": "3.1", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys","EnforcedShorthandSyntax":"always"}},
 "source": [
 "f(:a => a, b: b)",
@@ -1586,12 +2042,20 @@
 ""],
 "offenses": [
 {"at":[1,3,1,7,5],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[2,8,"a: "]]},
-{"at":[1,15,1,15,1],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[11,15,"b:"]]}]},
+{"at":[1,15,1,15,1],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[11,15,"b:"]]}],
+"allows": [
+["style","EnforcedStyle","hash_rockets"],
+["style","EnforcedStyle","ruby19_no_mixed_keys"],
+["none"]],
+"left_allows": [["style","EnforcedStyle","ruby19_no_mixed_keys"]]},
 {"spec": "style/hash_syntax_spec.rb:2230", "ruby": "3.1", "config": {"Style/HashSyntax":{"EnforcedStyle":"ruby19_no_mixed_keys","EnforcedShorthandSyntax":"always"}},
 "source": [
 "f(a: a, b:)",
 ""],
-"offenses": [{"at":[1,6,1,6,1],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[2,6,"a:"]]}]},
+"offenses": [{"at":[1,6,1,6,1],"severity":"convention","message":"Omit the hash value.","correctable":true,"safe":true,"edits":[[2,6,"a:"]]}],
+"allows": [
+["style","EnforcedStyle","ruby19_no_mixed_keys"],
+["none"]]},
 {"spec": "style/hash_syntax_spec.rb:2252", "ruby": "3.1", "config": {"Style/HashSyntax":{"EnforcedShorthandSyntax":"always","UseHashRocketsWithSymbolValues":true}},
 "source": [
 "f(a: :sym, b: b)",
@@ -1601,6 +2065,8 @@
 ""],
 "offenses": [
 {"at":[1,3,1,4,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[2,3,":a => "],[3,5,""]]},
-{"at":[1,12,1,13,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[11,12,":b => "],[12,14,""]]}]}
+{"at":[1,12,1,13,2],"severity":"convention","message":"Use hash rockets syntax.","correctable":true,"safe":true,"edits":[[11,12,":b => "],[12,14,""]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]],
+"left_allows": [["style","EnforcedStyle","ruby19"]]}
 ]
 }

@@ -31,11 +31,17 @@ Examples that RuboCop skips without the `rubydex` gem (its project index) are no
 | `prior` | other cops' offenses as `[cop, first line, last line]`, for `Lint/RedundantCopDisableDirective` |
 | `source` | one string per line; the last is empty when the file ends in a newline. `{"hex": …}` if not UTF-8 |
 | `offenses` | `at` is start line, start column, last line, last column and length, as `rubocop -f json` prints them. `edits` are `[begin_pos, end_pos, replacement]` |
+| `allows` | what the cop noted of settings that would have allowed the code, in the words of `src/fallback/allowed.rb`. Absent: nothing |
 | `corrected` | the source once the spec had applied corrections until none were left |
-| `left` | offenses in `corrected`. Absent: none |
+| `left`, `left_allows` | offenses and notes in `corrected`. Absent: none |
 
 An option a cop reads that is in neither `config` nor `defaults` was absent for RuboCop too. In config values,
 `{"$symbol": "x"}` is `:x`, `{"$regexp": "/x/i"}` is a regexp, and a key `:x` is a symbol.
+
+## todo.json
+
+What RuboCop makes of several files in a row, by its own sums: a cop, the numbers of a few of its examples, and then the
+options and the limits that a todo file would set. It checks that the notes of single files add up to the same.
 
 ## callbacks/
 

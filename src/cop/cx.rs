@@ -1,6 +1,6 @@
 //! What a cop sees of the file, and how it reports.
 
-use super::{Fixer, Offense, Severity};
+use super::{Allowed, Fixer, Offense, Severity};
 use crate::engine::ActiveCop;
 use crate::scopes::Scope;
 use crate::source::{Comment, Source, Span, Token};
@@ -50,6 +50,10 @@ pub(crate) struct Scratch {
     /// The cops that have any.
     stateful: Vec<usize>,
     reported: FxHashSet<(usize, Span)>,
+    /// By cop.
+    allowed: Vec<Allowed>,
+    /// The cops that have any.
+    allowing: Vec<usize>,
     pub(crate) found: Vec<Found>,
     pub(crate) problems: Vec<Problem>,
     /// Cops that left the file to RuboCop, and why.
@@ -65,6 +69,8 @@ impl Scratch {
         }
         self.states
             .resize_with(cops.max(self.states.len()), Vec::new);
+        self.allowed
+            .resize_with(cops.max(self.allowed.len()), Allowed::default);
         self.reported.clear();
         self.found.clear();
         self.problems.clear();
@@ -75,6 +81,13 @@ impl Scratch {
 impl Scratch {
     pub(crate) fn is_handed_over(&self, cop: usize) -> bool {
         self.handed_over.iter().any(|(known, _)| *known == cop)
+    }
+
+    /// What each cop noted, by its place in the plan.
+    pub(crate) fn take_allowed(&mut self) -> impl Iterator<Item = (usize, Allowed)> {
+        let allowed = &mut self.allowed;
+        let cops = self.allowing.drain(..);
+        cops.map(|cop| (cop, std::mem::take(&mut allowed[cop])))
     }
 }
 
@@ -271,6 +284,14 @@ impl<'a> Cx<'a> {
         }
     }
 
+    fn allowed(&mut self) -> &mut Allowed {
+        let allowed = &mut self.scratch.allowed[self.cop];
+        if allowed.is_empty() {
+            self.scratch.allowing.push(self.cop);
+        }
+        allowed
+    }
+
     fn is_suppressed(&self, first_line: u32, last_line: u32) -> bool {
         (self.suppresses)(self.cops[self.cop].name(), first_line, last_line)
     }
@@ -295,5 +316,48 @@ impl<'a> Cx<'a> {
 
     pub(crate) fn not_overridden(&mut self, hook: Hook) {
         self.scratch.not_overridden = Some(hook);
+    }
+}
+
+/// What `--auto-gen-config` writes to a todo file instead of excluding files: a
+/// setting that allows what the cop found. Call these where the Ruby does, which is
+/// often inside the fix. They cost little, so they run on every lint.
+/// `support::configurable_enforced_style` has those for an `EnforcedStyle`.
+impl Cx<'_> {
+    /// `exclude_limit`: the value that a limit such as `Max` would need. In Ruby
+    /// `self.max = value`.
+    pub fn exclude_limit(&mut self, option: impl Into<Cow<'static, str>>, value: i64) {
+        self.allowed().limit(option, value);
+    }
+
+    /// `config_to_allow_offenses = { 'Enabled' => false }`, which
+    /// `no_acceptable_style!`, `conflicting_styles_detected` and
+    /// `unrecognized_style_detected` do.
+    pub fn no_acceptable_style(&mut self) {
+        self.allowed().none();
+    }
+
+    /// `style_detected`, for an option and the styles that a piece of code fits.
+    /// Where the Ruby gives a String instead of a Symbol, RuboCop notes `nil`:
+    /// say `""`.
+    #[inline]
+    pub fn style_detected(&mut self, option: &'static str, styles: &[&'static str]) {
+        if let [style] = styles
+            && self.scratch.allowed[self.cop].is_just(style)
+        {
+            return;
+        }
+        self.allowed().styles(option, styles.iter().copied());
+    }
+
+    /// `array_style_detected`, for an array in percent syntax or in brackets.
+    pub fn array_style_detected(&mut self, percent: bool, size: u32) {
+        self.allowed().array(percent, size);
+    }
+
+    /// What `Layout/SpaceBeforeBlockBraces` notes of empty braces: their style, and
+    /// whether it is the one that config asks for.
+    pub fn empty_braces_detected(&mut self, used: &'static str, enforced: bool) {
+        self.allowed().empty_braces(used, enforced);
     }
 }

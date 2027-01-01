@@ -31,7 +31,9 @@
 ")",
 "end",
 ""],
-"offenses": [{"at":[2,1,2,1,1],"severity":"convention","message":"Use 2 spaces for indentation in method args, relative to the position of the opening parenthesis.","correctable":true,"safe":true,"edits":[[9,9,"         "]]}]},
+"offenses": [{"at":[2,1,2,1,1],"severity":"convention","message":"Use 2 spaces for indentation in method args, relative to the position of the opening parenthesis.","correctable":true,"safe":true,"edits":[[9,9,"         "]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","align_parentheses"]]},
 {"spec": "layout/first_parameter_indentation_spec.rb:52", "ruby": "2.7", "bare": true, "config": {"Layout/FirstParameterIndentation":{"EnforcedStyle":"consistent","SupportedStyles":["consistent","align_parentheses"],"IndentationWidth":null},"Layout/ParameterAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "def abc foo, bar, baz",
@@ -70,7 +72,8 @@
 "  foo",
 "end",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_parameter_indentation_spec.rb:100", "ruby": "2.7", "bare": true, "config": {"Layout/FirstParameterIndentation":{"EnforcedStyle":"consistent","SupportedStyles":["consistent","align_parentheses"],"IndentationWidth":null},"Layout/ParameterAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "def abc(",
@@ -81,7 +84,8 @@
 "  foo",
 "end",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_parameter_indentation_spec.rb:114", "ruby": "2.7", "bare": true, "config": {"Layout/FirstParameterIndentation":{"EnforcedStyle":"consistent","SupportedStyles":["consistent","align_parentheses"],"IndentationWidth":null},"Layout/ParameterAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "def self.abc(",
@@ -92,7 +96,8 @@
 "  foo",
 "end",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_parameter_indentation_spec.rb:126", "ruby": "2.7", "bare": true, "config": {"Layout/FirstParameterIndentation":{"EnforcedStyle":"consistent","SupportedStyles":["consistent","align_parentheses"],"IndentationWidth":null},"Layout/ParameterAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "def self.abc(",
@@ -103,7 +108,8 @@
 "  foo",
 "end",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_parameter_indentation_spec.rb:141", "ruby": "2.7", "bare": true, "config": {"Layout/FirstParameterIndentation":{"EnforcedStyle":"consistent","SupportedStyles":["consistent","align_parentheses"],"IndentationWidth":null},"Layout/ParameterAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "def abc(",
@@ -123,7 +129,9 @@
 "  foo",
 "end",
 ""],
-"offenses": [{"at":[2,13,2,15,3],"severity":"convention","message":"Use 2 spaces for indentation in method args, relative to the start of the line where the left parenthesis is.","correctable":true,"safe":true,"edits":[[11,21,""]]}]},
+"offenses": [{"at":[2,13,2,15,3],"severity":"convention","message":"Use 2 spaces for indentation in method args, relative to the start of the line where the left parenthesis is.","correctable":true,"safe":true,"edits":[[11,21,""]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_parameter_indentation_spec.rb:166", "ruby": "2.7", "bare": true, "config": {"Layout/FirstParameterIndentation":{"EnforcedStyle":"consistent","SupportedStyles":["consistent","align_parentheses"],"IndentationWidth":null},"Layout/ParameterAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "def abc(",
@@ -143,7 +151,9 @@
 "  foo",
 "end",
 ""],
-"offenses": [{"at":[2,11,2,16,6],"severity":"convention","message":"Use 2 spaces for indentation in method args, relative to the start of the line where the left parenthesis is.","correctable":true,"safe":true,"edits":[[11,19,""]]}]},
+"offenses": [{"at":[2,11,2,16,6],"severity":"convention","message":"Use 2 spaces for indentation in method args, relative to the start of the line where the left parenthesis is.","correctable":true,"safe":true,"edits":[[11,19,""]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_parameter_indentation_spec.rb:191", "ruby": "2.7", "bare": true, "config": {"Layout/FirstParameterIndentation":{"EnforcedStyle":"consistent","SupportedStyles":["consistent","align_parentheses"],"IndentationWidth":null},"Layout/ParameterAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "def self.abc(",
@@ -163,7 +173,9 @@
 "  foo",
 "end",
 ""],
-"offenses": [{"at":[2,11,2,16,6],"severity":"convention","message":"Use 2 spaces for indentation in method args, relative to the start of the line where the left parenthesis is.","correctable":true,"safe":true,"edits":[[16,24,""]]}]},
+"offenses": [{"at":[2,11,2,16,6],"severity":"convention","message":"Use 2 spaces for indentation in method args, relative to the start of the line where the left parenthesis is.","correctable":true,"safe":true,"edits":[[16,24,""]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
 {"spec": "layout/first_parameter_indentation_spec.rb:221", "ruby": "2.7", "bare": true, "config": {"Layout/FirstParameterIndentation":{"EnforcedStyle":"align_parentheses","SupportedStyles":["consistent","align_parentheses"],"IndentationWidth":null},"Layout/ParameterAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "def abc foo, bar, baz",
@@ -202,7 +214,8 @@
 "  foo",
 "end",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","align_parentheses"]]},
 {"spec": "layout/first_parameter_indentation_spec.rb:269", "ruby": "2.7", "bare": true, "config": {"Layout/FirstParameterIndentation":{"EnforcedStyle":"align_parentheses","SupportedStyles":["consistent","align_parentheses"],"IndentationWidth":null},"Layout/ParameterAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "def abc(",
@@ -213,7 +226,8 @@
 "  foo",
 "end",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","align_parentheses"]]},
 {"spec": "layout/first_parameter_indentation_spec.rb:284", "ruby": "2.7", "bare": true, "config": {"Layout/FirstParameterIndentation":{"EnforcedStyle":"align_parentheses","SupportedStyles":["consistent","align_parentheses"],"IndentationWidth":null},"Layout/ParameterAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "def abc(",
@@ -233,7 +247,9 @@
 "  foo",
 "end",
 ""],
-"offenses": [{"at":[2,13,2,15,3],"severity":"convention","message":"Use 2 spaces for indentation in method args, relative to the position of the opening parenthesis.","correctable":true,"safe":true,"edits":[[18,21,""]]}]},
+"offenses": [{"at":[2,13,2,15,3],"severity":"convention","message":"Use 2 spaces for indentation in method args, relative to the position of the opening parenthesis.","correctable":true,"safe":true,"edits":[[18,21,""]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","align_parentheses"]]},
 {"spec": "layout/first_parameter_indentation_spec.rb:309", "ruby": "2.7", "bare": true, "config": {"Layout/FirstParameterIndentation":{"EnforcedStyle":"align_parentheses","SupportedStyles":["consistent","align_parentheses"],"IndentationWidth":null},"Layout/ParameterAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "def abc(",
@@ -253,7 +269,9 @@
 "  foo",
 "end",
 ""],
-"offenses": [{"at":[2,11,2,16,6],"severity":"convention","message":"Use 2 spaces for indentation in method args, relative to the position of the opening parenthesis.","correctable":true,"safe":true,"edits":[[18,19,""]]}]},
+"offenses": [{"at":[2,11,2,16,6],"severity":"convention","message":"Use 2 spaces for indentation in method args, relative to the position of the opening parenthesis.","correctable":true,"safe":true,"edits":[[18,19,""]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","align_parentheses"]]},
 {"spec": "layout/first_parameter_indentation_spec.rb:334", "ruby": "2.7", "bare": true, "config": {"Layout/FirstParameterIndentation":{"EnforcedStyle":"align_parentheses","SupportedStyles":["consistent","align_parentheses"],"IndentationWidth":null},"Layout/ParameterAlignment":{},"Layout/IndentationWidth":{"Width":2}},
 "source": [
 "def self.abc(",
@@ -273,6 +291,8 @@
 "  foo",
 "end",
 ""],
-"offenses": [{"at":[2,11,2,16,6],"severity":"convention","message":"Use 2 spaces for indentation in method args, relative to the position of the opening parenthesis.","correctable":true,"safe":true,"edits":[[24,24,"    "]]}]}
+"offenses": [{"at":[2,11,2,16,6],"severity":"convention","message":"Use 2 spaces for indentation in method args, relative to the position of the opening parenthesis.","correctable":true,"safe":true,"edits":[[24,24,"    "]]}],
+"allows": [["style","EnforcedStyle"]],
+"left_allows": [["style","EnforcedStyle","align_parentheses"]]}
 ]
 }

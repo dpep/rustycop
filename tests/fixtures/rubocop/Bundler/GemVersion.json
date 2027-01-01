@@ -17,7 +17,8 @@
 ""],
 "offenses": [
 {"at":[1,1,1,13,13],"severity":"convention","message":"Gem version specification is required.","correctable":false},
-{"at":[2,1,2,29,29],"severity":"convention","message":"Gem version specification is required.","correctable":false}]},
+{"at":[2,1,2,29,29],"severity":"convention","message":"Gem version specification is required.","correctable":false}],
+"allows": [["style","EnforcedStyle","forbidden"]]},
 {"spec": "bundler/gem_version_spec.rb:21", "ruby": "2.7", "config": {"Bundler/GemVersion":{"AllowedGems":["rspec"]}},
 "source": [
 "gem 'rubocop', '>=1.10.0'",
@@ -28,7 +29,8 @@
 "gem 'rubocop', ref: 'b3f37bc7f'",
 "gem 'rubocop', tag: 'v1'",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","required"]]},
 {"spec": "bundler/gem_version_spec.rb:33", "ruby": "2.7", "config": {"Bundler/GemVersion":{"AllowedGems":["rspec"]}},
 "source": [
 "gem 'rspec'",
@@ -51,13 +53,15 @@
 {"at":[4,1,4,80,80],"severity":"convention","message":"Gem version specification is forbidden.","correctable":false},
 {"at":[5,1,5,39,39],"severity":"convention","message":"Gem version specification is forbidden.","correctable":false},
 {"at":[6,1,6,31,31],"severity":"convention","message":"Gem version specification is forbidden.","correctable":false},
-{"at":[7,1,7,24,24],"severity":"convention","message":"Gem version specification is forbidden.","correctable":false}]},
+{"at":[7,1,7,24,24],"severity":"convention","message":"Gem version specification is forbidden.","correctable":false}],
+"allows": [["style","EnforcedStyle","required"]]},
 {"spec": "bundler/gem_version_spec.rb:67", "ruby": "2.7", "config": {"Bundler/GemVersion":{"EnforcedStyle":"forbidden","AllowedGems":["rspec"]}},
 "source": [
 "gem 'rubocop'",
 "gem 'rubocop', require: false",
 ""],
-"offenses": []},
+"offenses": [],
+"allows": [["style","EnforcedStyle","forbidden"]]},
 {"spec": "bundler/gem_version_spec.rb:74", "ruby": "2.7", "config": {"Bundler/GemVersion":{"EnforcedStyle":"forbidden","AllowedGems":["rspec"]}},
 "source": [
 "gem 'rspec', '~> 3.10'",

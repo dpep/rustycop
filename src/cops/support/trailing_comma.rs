@@ -1,6 +1,6 @@
 //! For `Style/TrailingCommaInArguments` and the two for literals.
 
-use super::configurable_enforced_style::style;
+use super::configurable_enforced_style::EnforcedStyle;
 use super::util::{begins_its_line, is_space};
 use crate::plugin::{Children, ConfigError, CopConfig, Cx, Kind, Node, Part, Span};
 
@@ -36,7 +36,7 @@ impl TrailingComma {
             ("diff_comma", Style::DiffComma),
             ("no_comma", Style::NoComma),
         ];
-        let style = style(config, "EnforcedStyleForMultiline", &styles)?;
+        let style = EnforcedStyle::of(config, "EnforcedStyleForMultiline", &styles)?.chosen();
         Ok(Self { style, item, of })
     }
 

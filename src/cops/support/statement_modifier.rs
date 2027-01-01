@@ -1,6 +1,6 @@
 //! `a if b` for an `if` on lines of its own: RuboCop's `StatementModifier`.
 
-use super::configurable_enforced_style::style;
+use super::configurable_enforced_style::EnforcedStyle;
 use super::line_length_help::LineLength;
 use super::util::is_space;
 use crate::plugin::{ConfigError, CopConfig, Cx, Kind, Node, Part, RubyRegex, Span};
@@ -18,7 +18,7 @@ impl StatementModifier {
     pub fn new(cop: &str, config: &CopConfig) -> Result<Self, ConfigError> {
         let styles = [("space", true), ("compact", true), ("no_space", false)];
         let parens = config.for_cop("Layout/SpaceInsideParens");
-        let spaces = style(&parens, "EnforcedStyle", &styles).unwrap_or(false);
+        let spaces = EnforcedStyle::new(&parens, &styles).is_ok_and(|style| style.chosen());
         let directive = format!(r"#\s*rubocop\s*:\s*(disable|todo)\s*([^,],)*\s*(all|{cop})");
         Ok(Self {
             line_length: LineLength::new(config)?,

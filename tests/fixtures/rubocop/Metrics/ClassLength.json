@@ -21,7 +21,8 @@
 "  a = 6",
 "end",
 ""],
-"offenses": [{"at":[1,1,8,3,62],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,1,8,3,62],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/class_length_spec.rb:20", "ruby": "2.7", "config": {"Metrics/ClassLength":{"Max":5}},
 "source": [
 "class Test",
@@ -35,7 +36,8 @@
 "  end",
 "end",
 ""],
-"offenses": [{"at":[1,1,10,3,96],"severity":"refactor","message":"Class has too many lines. [8/5]","correctable":false}]},
+"offenses": [{"at":[1,1,10,3,96],"severity":"refactor","message":"Class has too many lines. [8/5]","correctable":false}],
+"allows": [["limit","Max","8"]]},
 {"spec": "metrics/class_length_spec.rb:53", "ruby": "2.7", "config": {"Metrics/ClassLength":{"Max":5}},
 "source": [
 "class Test",
@@ -126,7 +128,8 @@
 "  a = 6",
 "end",
 ""],
-"offenses": [{"at":[1,1,22,3,216],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,1,22,3,216],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/class_length_spec.rb:192", "ruby": "2.7", "config": {"Metrics/ClassLength":{"Max":5}},
 "source": [
 "class Test",
@@ -150,7 +153,8 @@
 "  a = 6",
 "end",
 ""],
-"offenses": [{"at":[1,1,8,3,64],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,1,8,3,64],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/class_length_spec.rb:223", "ruby": "2.7", "config": {"Metrics/ClassLength":{"CountComments":true,"Max":5}},
 "source": [
 "class Test",
@@ -162,7 +166,8 @@
 "  # comment",
 "end",
 ""],
-"offenses": [{"at":[1,1,8,3,86],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,1,8,3,86],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/class_length_spec.rb:241", "ruby": "2.7", "config": {"Metrics/ClassLength":{"Max":5,"CountAsOne":["array"]}},
 "source": [
 "class Test",
@@ -192,7 +197,8 @@
 "  a = 6",
 "end",
 ""],
-"offenses": [{"at":[1,1,8,3,65],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,1,8,3,65],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/class_length_spec.rb:279", "ruby": "2.7", "config": {"Metrics/ClassLength":{"Max":5}},
 "source": [
 "class << self",
@@ -215,7 +221,8 @@
 "  a = 6",
 "end",
 ""],
-"offenses": [{"at":[1,7,8,3,64],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,7,8,3,64],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/class_length_spec.rb:309", "ruby": "2.7", "config": {"Metrics/ClassLength":{"Max":5}},
 "source": [
 "Foo = ::Class.new do",
@@ -227,7 +234,8 @@
 "  a = 6",
 "end",
 ""],
-"offenses": [{"at":[1,7,8,3,66],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,7,8,3,66],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/class_length_spec.rb:325", "ruby": "2.7", "config": {"Metrics/ClassLength":{"Max":5}},
 "source": [
 "Foo = Bar = Class.new do",
@@ -239,7 +247,8 @@
 "  f(_1)",
 "end",
 ""],
-"offenses": [{"at":[1,13,8,3,64],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,13,8,3,64],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/class_length_spec.rb:341", "ruby": "2.7", "config": {"Metrics/ClassLength":{"Max":5}},
 "source": [
 "Foo = Class.new do",
@@ -251,7 +260,8 @@
 "  f(_1)",
 "end",
 ""],
-"offenses": [{"at":[1,7,8,3,79],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,7,8,3,79],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/class_length_spec.rb:357", "ruby": "2.7", "config": {"Metrics/ClassLength":{"Max":5}},
 "source": [
 "Foo = Struct.new(:foo, :bar) do",
@@ -263,7 +273,8 @@
 "  a = 6",
 "end",
 ""],
-"offenses": [{"at":[1,7,8,3,77],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,7,8,3,77],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/class_length_spec.rb:371", "ruby": "2.7", "config": {"Metrics/ClassLength":{"Max":5}},
 "source": [
 "Foo ||= Struct.new(:foo, :bar) do",
@@ -275,7 +286,8 @@
 "  a = 6",
 "end",
 ""],
-"offenses": [{"at":[1,9,8,3,77],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,9,8,3,77],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/class_length_spec.rb:385", "ruby": "2.7", "config": {"Metrics/ClassLength":{"Max":5}},
 "source": [
 "Foo, Bar = Struct.new(:foo, :bar) do",
@@ -287,7 +299,8 @@
 "  a = 6",
 "end",
 ""],
-"offenses": [{"at":[1,12,8,3,77],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,12,8,3,77],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/class_length_spec.rb:403", "ruby": "2.7", "config": {"Metrics/ClassLength":{"Max":5}},
 "source": [
 "Foo = Class.new do",
@@ -299,7 +312,8 @@
 "  f(_1)",
 "end",
 ""],
-"offenses": [{"at":[1,7,8,3,64],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,7,8,3,64],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/class_length_spec.rb:419", "ruby": "2.7", "config": {"Metrics/ClassLength":{"Max":5}},
 "source": [
 "Foo = ::Class.new do",
@@ -311,7 +325,8 @@
 "  f(_1)",
 "end",
 ""],
-"offenses": [{"at":[1,7,8,3,66],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,7,8,3,66],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/class_length_spec.rb:435", "ruby": "2.7", "config": {"Metrics/ClassLength":{"Max":5}},
 "source": [
 "Foo = Struct.new(:foo, :bar) do",
@@ -323,7 +338,8 @@
 "  f(_1)",
 "end",
 ""],
-"offenses": [{"at":[1,7,8,3,77],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,7,8,3,77],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/class_length_spec.rb:449", "ruby": "2.7", "config": {"Metrics/ClassLength":{"Max":5}},
 "source": [
 "Foo ||= Struct.new(:foo, :bar) do",
@@ -335,7 +351,8 @@
 "  f(_1)",
 "end",
 ""],
-"offenses": [{"at":[1,9,8,3,77],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,9,8,3,77],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/class_length_spec.rb:463", "ruby": "2.7", "config": {"Metrics/ClassLength":{"Max":5}},
 "source": [
 "Foo, Bar = Struct.new(:foo, :bar) do",
@@ -347,7 +364,8 @@
 "  f(_1)",
 "end",
 ""],
-"offenses": [{"at":[1,12,8,3,77],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,12,8,3,77],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/class_length_spec.rb:482", "ruby": "3.4", "config": {"Metrics/ClassLength":{"Max":5}},
 "source": [
 "Foo = Class.new do",
@@ -359,7 +377,8 @@
 "  f(it)",
 "end",
 ""],
-"offenses": [{"at":[1,7,8,3,64],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,7,8,3,64],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/class_length_spec.rb:498", "ruby": "3.4", "config": {"Metrics/ClassLength":{"Max":5}},
 "source": [
 "Foo = ::Class.new do",
@@ -371,7 +390,8 @@
 "  f(it)",
 "end",
 ""],
-"offenses": [{"at":[1,7,8,3,66],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,7,8,3,66],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/class_length_spec.rb:514", "ruby": "3.4", "config": {"Metrics/ClassLength":{"Max":5}},
 "source": [
 "Foo = Struct.new(:foo, :bar) do",
@@ -383,7 +403,8 @@
 "  f(it)",
 "end",
 ""],
-"offenses": [{"at":[1,7,8,3,77],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,7,8,3,77],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/class_length_spec.rb:528", "ruby": "3.4", "config": {"Metrics/ClassLength":{"Max":5}},
 "source": [
 "Foo ||= Struct.new(:foo, :bar) do",
@@ -395,7 +416,8 @@
 "  f(it)",
 "end",
 ""],
-"offenses": [{"at":[1,9,8,3,77],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}]},
+"offenses": [{"at":[1,9,8,3,77],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]},
 {"spec": "metrics/class_length_spec.rb:542", "ruby": "3.4", "config": {"Metrics/ClassLength":{"Max":5}},
 "source": [
 "Foo, Bar = Struct.new(:foo, :bar) do",
@@ -407,6 +429,7 @@
 "  f(it)",
 "end",
 ""],
-"offenses": [{"at":[1,12,8,3,77],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}]}
+"offenses": [{"at":[1,12,8,3,77],"severity":"refactor","message":"Class has too many lines. [6/5]","correctable":false}],
+"allows": [["limit","Max","6"]]}
 ]
 }
