@@ -245,7 +245,8 @@ impl Source {
         self.original.is_some()
     }
 
-    pub(crate) fn is_binary(&self) -> bool {
+    /// Whether its encoding comment says that it has bytes, not letters.
+    pub fn is_binary(&self) -> bool {
         self.binary
     }
 

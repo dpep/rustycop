@@ -1,0 +1,23 @@
+{
+"cop": "Style/WordArray",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "percent",
+"Preview": {"EnforcedStyle":"brackets"},
+"SupportedStyles": ["percent","brackets"],
+"MinSize": 2,
+"WordRegex": {"$regexp":"/\\A(?:\\p{Word}|\\p{Word}-\\p{Word}|\\n|\\t)+\\z/"},
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/WordArray.rb:1", "ruby": "3.4", "config": {"Style/PercentLiteralDelimiters":{"PreferredDelimiters":{"default":"()","%w":"[]","%W":"[]"}}},
+"source": [
+"[",
+"%Q[one",
+"],\"two\"]",
+""],
+"offenses": [{"at":[1,1,3,8,17],"severity":"convention","message":"Use `%w` or `%W` for an array of words.","correctable":true,"safe":true,"edits":[[0,17,"%W[\n%Q[oneone\\n two\n]"]]}],
+"allows": [["array","brackets","2"]]}
+]
+}

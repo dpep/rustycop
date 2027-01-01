@@ -84,6 +84,9 @@ impl PercentArrays {
         literal: impl Fn(&str) -> String,
         cx: &Cx<'_>,
     ) -> Option<String> {
+        if has_bytes(node, cx) {
+            return None;
+        }
         let items: Vec<Node<'_>> = node.children().collect();
         let ([first, ..], [.., last]) = (&items[..], &items[..]) else {
             return Some("[]".into());
@@ -111,6 +114,9 @@ impl PercentArrays {
 
     /// The array in percent syntax.
     fn percent(&self, node: Node<'_>, cx: &Cx<'_>) -> Option<String> {
+        if has_bytes(node, cx) {
+            return None;
+        }
         let texts: Option<Vec<&str>> = node.children().map(text_of).collect();
         let texts = texts?;
         let escapes = texts.iter().any(|text| needs_escaping(text));
@@ -153,10 +159,10 @@ impl PercentArrays {
             }
             let source = node.source();
             let last = source.rsplit('\n').next().unwrap_or_default();
-            if let Some(space) = last
-                .strip_suffix(']')
-                .filter(|rest| rest.chars().all(is_space))
-            {
+            let code = last.trim_start_matches(is_space);
+            // It can be the end of a string above, as RuboCop has it.
+            if code.starts_with(']') {
+                let space = &last[..last.len() - code.len()];
                 contents.push('\n');
                 contents.push_str(space);
             }
@@ -166,6 +172,11 @@ impl PercentArrays {
         }
         Some(format!("%{letter}{}{contents}{}", pair[0], pair[1]))
     }
+}
+
+/// Ruby inspects letters as bytes in a file that is binary.
+fn has_bytes(node: Node<'_>, cx: &Cx<'_>) -> bool {
+    cx.source().is_binary() && !node.source().is_ascii()
 }
 
 /// `comments_in_array?`, which leaves out the last line.
