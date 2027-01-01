@@ -277,3 +277,6 @@ class B
     1
   end
 end
+#--- {"why": "RuboCop takes what follows such a block for a part of it.", "source": "a.instance_eval do\n  raise\n  it\nend\ndef b\n  exit\n  1\nend\n"}
+#--- {"source": "def a\n  exit\n  1\nend\na.instance_eval { raise; _1 }\ndef b\n  exit\n  1\nend\n"}
+#--- {"source": "a.instance_eval { raise; c }\na { raise; it }\ndef b\n  exit\n  1\nend\n"}

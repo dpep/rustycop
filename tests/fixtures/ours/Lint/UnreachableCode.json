@@ -335,6 +335,43 @@
 "offenses": [
 {"at":[4,3,4,3,1],"severity":"warning","message":"Unreachable code detected.","correctable":false},
 {"at":[23,5,23,5,1],"severity":"warning","message":"Unreachable code detected.","correctable":false},
-{"at":[28,5,28,5,1],"severity":"warning","message":"Unreachable code detected.","correctable":false}]}
+{"at":[28,5,28,5,1],"severity":"warning","message":"Unreachable code detected.","correctable":false}]},
+{"spec": "ours/Lint/UnreachableCode.rb:280", "ruby": "3.4",
+"source": [
+"a.instance_eval do",
+"  raise",
+"  it",
+"end",
+"def b",
+"  exit",
+"  1",
+"end",
+""],
+"offenses": []},
+{"spec": "ours/Lint/UnreachableCode.rb:281", "ruby": "3.4",
+"source": [
+"def a",
+"  exit",
+"  1",
+"end",
+"a.instance_eval { raise; _1 }",
+"def b",
+"  exit",
+"  1",
+"end",
+""],
+"offenses": [{"at":[3,3,3,3,1],"severity":"warning","message":"Unreachable code detected.","correctable":false}]},
+{"spec": "ours/Lint/UnreachableCode.rb:282", "ruby": "3.4",
+"source": [
+"a.instance_eval { raise; c }",
+"a { raise; it }",
+"def b",
+"  exit",
+"  1",
+"end",
+""],
+"offenses": [
+{"at":[2,12,2,13,2],"severity":"warning","message":"Unreachable code detected.","correctable":false},
+{"at":[5,3,5,3,1],"severity":"warning","message":"Unreachable code detected.","correctable":false}]}
 ]
 }

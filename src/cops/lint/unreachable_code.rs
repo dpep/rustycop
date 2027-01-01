@@ -35,9 +35,14 @@ impl Cop for UnreachableCode {
             return;
         }
         let mut redefined = Redefined::default();
+        // RuboCop counts the blocks it is in, and doesn't count down for those with `_1`
+        // or `it`.
+        let mut stays_in_eval = false;
         for node in cx.root().into_iter().flat_map(Node::each_node) {
-            if matches!(node.kind(), Kind::Begin | Kind::Kwbegin) {
-                check(node, &mut redefined, cx);
+            match node.kind() {
+                Kind::Begin | Kind::Kwbegin => check(node, stays_in_eval, &mut redefined, cx),
+                Kind::Numblock | Kind::Itblock => stays_in_eval |= is_instance_eval(node),
+                _ => {}
             }
         }
     }
@@ -67,11 +72,13 @@ fn is_suspect(node: Node<'_>) -> bool {
 #[derive(Default)]
 struct Redefined([bool; METHODS.len()]);
 
-fn check<'a>(node: Node<'a>, redefined: &mut Redefined, cx: &mut Cx<'a>) {
-    // `self` may have its own methods there.
-    let is_eval =
-        |around: Node<'_>| around.kind().is_any_block() && around.is_method("instance_eval");
-    let in_eval = node.ancestors().any(is_eval);
+/// `self` may have its own methods there.
+fn is_instance_eval(node: Node<'_>) -> bool {
+    node.kind().is_any_block() && node.is_method("instance_eval")
+}
+
+fn check<'a>(node: Node<'a>, in_eval: bool, redefined: &mut Redefined, cx: &mut Cx<'a>) {
+    let in_eval = in_eval || node.ancestors().any(is_instance_eval);
     let mut statements = node.children().peekable();
     while let Some(statement) = statements.next() {
         if statements.peek().is_some() && leaves(statement, in_eval, redefined) {

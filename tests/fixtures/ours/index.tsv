@@ -85,7 +85,7 @@ Lint/ShadowedException	4	b8bef462e2e15c3e
 Lint/ShadowingOuterLocalVariable	19	1e2aaa059dc4fae2
 Lint/UnderscorePrefixedVariableName	2	348e854016d1d956
 Lint/UnescapedBracketInRegexp	2	5d6ce891c0c96c14
-Lint/UnreachableCode	7	7cce97680e72802a
+Lint/UnreachableCode	10	3daefe498e19ced5
 Lint/UnreachableLoop	4	13bc681bfb46ec6e
 Lint/UnusedBlockArgument	2	862b25c61fcafa0f
 Lint/UnusedMethodArgument	6	c2bba0d23f0ebd57
