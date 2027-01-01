@@ -31,22 +31,28 @@ impl Cop for SpaceAroundEqualsInParameterDefault {
         ) else {
             return;
         };
+        // RuboCop takes the three first tokens for these, and a comment is one too.
+        let start = value.span().start;
+        let between = Span::new(name.end, start);
+        let mut tokens: Vec<Span> = cx.comments_in(between).iter().map(|c| c.span).collect();
+        tokens.push(equals);
+        tokens.sort_unstable_by_key(|token| token.start);
+        let equals = tokens[0];
+        let end = tokens.get(1).map_or(start, |token| token.start);
         let wants_space = self.wants_space.chosen();
         let spaces = [name, equals].map(|token| has_space_after(cx, token));
         if spaces == [wants_space; 2] {
             return self.wants_space.correct_style_detected(cx);
-        }
-        // A comment is a token too.
-        let mut end = value.span().start;
-        if let Some(comment) = cx.comments_in(Span::new(equals.end, end)).first() {
-            end = comment.span.start;
         }
         let space = Span::new(name.end, end);
         let kind = if wants_space { "missing" } else { "detected" };
         let message = format!("Surrounding space {kind} in default value assignment.");
         cx.offense_with_fix(space, message, |fixer, cx| {
             // A backslash at the end of the line.
-            let after = cx.text(Span::new(equals.end, end));
+            let after = cx
+                .text(space)
+                .split_once('=')
+                .map_or("", |(_, after)| after);
             let rest = after.split(is_space).find(|part| !part.is_empty());
             let sign = if wants_space { " = " } else { "=" };
             fixer.replace(space, format!("{sign}{}", rest.unwrap_or_default()));

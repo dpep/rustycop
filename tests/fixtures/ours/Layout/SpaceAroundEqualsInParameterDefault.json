@@ -1,0 +1,42 @@
+{
+"cop": "Layout/SpaceAroundEqualsInParameterDefault",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "space",
+"SupportedStyles": ["space","no_space"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Layout/SpaceAroundEqualsInParameterDefault.rb:1", "ruby": "3.4", "config": {"Layout/SpaceAroundEqualsInParameterDefault":{"EnforcedStyle":"no_space"}},
+"source": [
+"def f(y\\",
+"=begin",
+"=end",
+"= 0)",
+"end",
+""],
+"offenses": [],
+"allows": [["style","EnforcedStyle","no_space"]]},
+{"spec": "ours/Layout/SpaceAroundEqualsInParameterDefault.rb:7", "ruby": "3.4",
+"source": [
+"def f(y\\",
+"=begin",
+"=end",
+"= 0, z=1)",
+"end",
+""],
+"offenses": [
+{"at":[1,8,4,1,14],"severity":"convention","message":"Surrounding space missing in default value assignment.","correctable":true,"safe":true,"edits":[[7,21," = begin"]]},
+{"at":[4,7,4,7,1],"severity":"convention","message":"Surrounding space missing in default value assignment.","correctable":true,"safe":true,"edits":[[27,28," = "]]}],
+"allows": [["style","EnforcedStyle","no_space"]]},
+{"spec": "ours/Layout/SpaceAroundEqualsInParameterDefault.rb:13", "ruby": "3.4",
+"source": [
+"def f(y= # a = b",
+" 0)",
+"end",
+""],
+"offenses": [{"at":[1,8,1,9,2],"severity":"convention","message":"Surrounding space missing in default value assignment.","correctable":true,"safe":true,"edits":[[7,9," = "]]}],
+"allows": [["style","EnforcedStyle","no_space"]]}
+]
+}

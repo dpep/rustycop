@@ -46,6 +46,7 @@ Layout/RescueEnsureAlignment	2	20f39f4da4f254dc
 Layout/SpaceAfterColon	1	c3e4f063a7c65d89
 Layout/SpaceAfterComma	3	66c49485575b4146
 Layout/SpaceAroundBlockParameters	4	c43274c19d043777
+Layout/SpaceAroundEqualsInParameterDefault	3	6bafab8010705f9e
 Layout/SpaceAroundMethodCallOperator	2	dd405a849a7dda7a
 Layout/SpaceBeforeBlockBraces	7	5c62c284bde0e0f0
 Layout/SpaceBeforeComma	3	44340d21665e394d
