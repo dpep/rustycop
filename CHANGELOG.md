@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.0.1 (2027-01-01)
 
 - Cops that rustycop lacks, including your own and those from gems, run in your project's RuboCop 1.93.0 and appear in
   the same report. Results are cached; an unchanged run doesn't start Ruby. Without RuboCop the run exits 2;
