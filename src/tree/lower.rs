@@ -152,18 +152,27 @@ fn several(body: Syn<'_>) -> Option<List<'_>> {
 /// The first target version for which RuboCop uses Prism.
 const PRISM: RubyVersion = RubyVersion(3, 3);
 
+/// A difference only in where a node starts.
+pub(super) const INDENTED_RANGE: &str = "a beginless range at the start of a statement";
+
 /// `- 1`, which the parser gem takes for a literal.
-fn is_signed_number(call: prism::Call<'_>) -> bool {
-    let number = call.receiver().filter(|number| {
-        use Any::{Float, Imaginary, Integer, Rational};
-        matches!(
-            number.any(),
-            Integer(_) | Float(_) | Rational(_) | Imaginary(_)
-        )
-    });
+fn is_signed_number(call: prism::Call<'_>, source: &[u8]) -> bool {
     // Binary operators are after their receiver.
-    let sign = call.message_loc();
-    number.is_some_and(|number| sign.is_some_and(|sign| sign.end < number.span().start))
+    let (Some(sign), Some(on)) = (call.message_loc(), call.receiver()) else {
+        return false;
+    };
+    let after = &source[sign.end as usize..];
+    let number = after.trim_ascii_start();
+    sign.end <= on.span().start
+        && matches!(&source[sign.start as usize..sign.end as usize], b"-" | b"+")
+        && number.len() < after.len()
+        && number.first().is_some_and(u8::is_ascii_digit)
+}
+
+/// Perhaps a literal's text starts after it.
+fn ends_in_delimiter(code: &[u8]) -> bool {
+    let last = code.last();
+    last.is_some_and(|last| last.is_ascii_punctuation() || *last == b'\n')
 }
 
 fn starts_with_capital(name: &[u8]) -> bool {
@@ -712,11 +721,21 @@ impl<'t> Lower<'t> {
             ),
             Any::Def(n) => self.def(n),
             Any::Defined(n) => self.defined(n),
-            Any::EmbeddedStatements(n) => self.begin(
-                n.opening_loc(),
-                n.statements().map(Into::into),
-                n.closing_loc(),
-            ),
+            Any::EmbeddedStatements(n) => {
+                let before = self.slice(Span::new(0, n.opening_loc().start));
+                if before.ends_with(b"\\\n") && self.version < PRISM {
+                    let text = before.trim_ascii_end().strip_suffix(b"\\");
+                    // Text after this gets a token that starts before it.
+                    if text.is_some_and(ends_in_delimiter) {
+                        self.since(PRISM, "an interpolation after an empty continued line");
+                    }
+                }
+                self.begin(
+                    n.opening_loc(),
+                    n.statements().map(Into::into),
+                    n.closing_loc(),
+                )
+            }
             Any::EmbeddedVariable(n) => {
                 if self.slice(n.variable().span()) == b"$+" {
                     self.since(PRISM, "`#$+` in a string");
@@ -1331,7 +1350,7 @@ impl<'t> Lower<'t> {
                 return self.index_call(node, name, node.equal_loc(), pass);
             }
         }
-        if self.version < PRISM && is_signed_number(node) {
+        if self.version < PRISM && is_signed_number(node, self.source) {
             self.since(PRISM, "a number with a space after its sign");
         }
         let id = self.open(call_kind(node.flags()), name);
@@ -1842,7 +1861,7 @@ impl<'t> Lower<'t> {
         if left.is_none() {
             self.since(RubyVersion(2, 7), "a beginless range");
             if self.version < PRISM && self.starts_indented_statement(operator) {
-                self.since(PRISM, "a beginless range at the start of a statement");
+                self.since(PRISM, INDENTED_RANGE);
             }
         }
         let id = self.open(kind, 0);
@@ -2534,6 +2553,14 @@ impl<'t> Lower<'t> {
 
     fn open_heredoc(&mut self, kind: Kind, begin: Span, closing: Span) -> (Id, usize, Span) {
         let text = self.slice(closing).trim_ascii_end();
+        if self.version < PRISM && !matches!(self.slice(begin).get(2), Some(b'-' | b'~')) {
+            // The parser gem ends the heredoc there.
+            let body = self.slice(Span::new(begin.end, closing.start));
+            let mut lines = body.split(|&byte| byte == b'\n').skip(1);
+            if lines.any(|line| line.trim_ascii() == text) {
+                self.since(PRISM, "an indented line like the end of its heredoc");
+            }
+        }
         let end = Span::new(closing.start, closing.start + text.len() as u32);
         let id = self.open(kind, 0);
         self.tree.heredocs.push(super::NodeId(id));

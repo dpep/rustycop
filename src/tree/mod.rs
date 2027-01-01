@@ -238,11 +238,15 @@ impl Ast {
         result
     }
 
-    /// Parses a piece of code. The path is what `__FILE__` is in it.
+    /// Parses a piece of code. What RuboCop's parser reads differently is an error, like
+    /// what it rejects. The path is what `__FILE__` is in it.
     pub(crate) fn of(path: &str, code: String, version: RubyVersion) -> Result<Self, ParseError> {
         let mut ast = Self::default();
         ast.parse(Source::of(path, code), version, false)?;
-        Ok(ast)
+        match ast.differs {
+            None | Some(lower::INDENTED_RANGE) => Ok(ast),
+            Some(_) => Err(ParseError::Syntax(Vec::new())),
+        }
     }
 
     pub(crate) fn version(&self) -> RubyVersion {

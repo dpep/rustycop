@@ -51,6 +51,11 @@
 ""],
 "offenses": [
 {"at":[1,7,1,24,18],"severity":"convention","message":"Don't use parentheses around a method call.","correctable":true,"safe":true,"edits":[[6,7,""],[23,24,""]]},
-{"at":[2,4,2,8,5],"severity":"convention","message":"Don't use parentheses around a method call.","correctable":true,"safe":true,"edits":[[33,34,""],[37,38,""]]}]}
+{"at":[2,4,2,8,5],"severity":"convention","message":"Don't use parentheses around a method call.","correctable":true,"safe":true,"edits":[[33,34,""],[37,38,""]]}]},
+{"spec": "ours/Style/RedundantParentheses.rb:13", "ruby": "2.7",
+"source": [
+"+ (1.a)",
+""],
+"offenses": []}
 ]
 }

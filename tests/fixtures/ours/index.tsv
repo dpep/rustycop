@@ -145,7 +145,7 @@ Style/PercentQLiterals	2	fd2b3acbd97143cc
 Style/RedundantArgument	3	7ebbdb8ad31b6a72
 Style/RedundantBegin	13	3371defffb44b016
 Style/RedundantLineContinuation	6	bafef7503df6ab60
-Style/RedundantParentheses	5	a4f9528999744f72
+Style/RedundantParentheses	6	480900f5931a8fbd
 Style/RedundantPercentQ	1	85174436022980ca
 Style/RedundantRegexpCharacterClass	3	0884aaff564fd6fe
 Style/RedundantRegexpEscape	4	a0a725b36dc71ba6

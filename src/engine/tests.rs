@@ -59,7 +59,10 @@ fn what_older_parsers_read_differently_is_left_to_rubocop() {
         ((3, 2), "def a(*)\n  b(*)\nend"),
         ((3, 3), "\u{c9} = 1"),
         ((3, 3), "a(- 1)"),
+        ((3, 3), "+ 1.a"),
         ((3, 3), "a\n  ..b"),
+        ((3, 3), "<<A\n A\nA"),
+        ((3, 3), "\"\\\n#{a}b\""),
         ((3, 3), "\"#$+\""),
     ];
     for (ruby, source) in since {
