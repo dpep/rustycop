@@ -181,6 +181,27 @@ fn methods_and_blocks_do_what_ruby_does() {
     assert!(wrong.is_empty(), "{}", wrong.join("\n\n"));
 }
 
+/// Ruby's `ancestors` for these are the class and then these three.
+#[test]
+fn mixins_come_in_rubys_order() {
+    for includes in [
+        "include Plain\ninclude Deep\ninclude Middle",
+        "include Middle, Deep",
+        "include Deep",
+    ] {
+        let body = format!(
+            "module Plain\n  def who = [:plain]\nend\n\
+             module Middle\n  include Plain\n  def who = [:middle] + super\nend\n\
+             module Deep\n  include Middle\n  def who = [:deep] + super\nend\n\
+             {includes}\n\
+             def on_new_investigation\n  \
+             add_offense(processed_source.ast, message: who.inspect)\nend"
+        );
+        let order = Ok(Some("[:deep, :middle, :plain]".to_owned()));
+        assert_eq!(message(&body, "x"), order, "{includes}");
+    }
+}
+
 /// What `read` makes of cop files, by name and with all that keeps one from
 /// running.
 fn refusals(files: &[(&str, &str)], others: &[(&str, &str)]) -> Vec<String> {

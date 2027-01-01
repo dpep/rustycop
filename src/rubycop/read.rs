@@ -2,6 +2,7 @@
 
 use super::facts::{Owned, is_class_method, is_inherited, owned};
 use super::ir::{Place, Refusal, Requirement};
+use super::loaded::Lacks;
 use crate::cop::{CopMeta, Severity};
 use crate::tree::{Ast, Kind, Node, RubyVersion};
 use rustc_hash::{FxHashMap, FxHashSet};
@@ -9,7 +10,7 @@ use std::sync::Arc;
 
 /// Mixins of RuboCop that add methods and nothing else. Without their source,
 /// calling one that we don't have makes a refusal of its own.
-const HARMLESS_MIXINS: [&str; 3] = ["IgnoredNode", "RangeHelp", "Alignment"];
+pub(super) const HARMLESS_MIXINS: [&str; 3] = ["IgnoredNode", "RangeHelp", "Alignment"];
 const BASE: &str = "RuboCop::Cop::Base";
 /// What rubocop-rails has for `minimum_target_rails_version`.
 const RAILS_MIXIN: &str = "RuboCop::Cop::TargetRailsVersion";
@@ -38,6 +39,7 @@ pub(super) struct Library {
     set_by_config: FxHashSet<String>,
     /// RuboCop's own cops are read, and not what a project adds.
     pub(super) is_rubocop: bool,
+    pub(super) lacks: Lacks,
 }
 
 /// The body of a `class` or `module`, and where it is.
@@ -745,33 +747,55 @@ impl<'x, 'l> Reader<'x, 'l> {
         self.corrects = inherited.corrects;
         self.requirements.clone_from(&inherited.requirements);
         let (mixins, members) = self.module(class);
+        let mut read = FxHashMap::default();
+        let mut chain = vec![class];
+        self.include(&mixins, &inherited.chain, &mut chain, &mut read);
         let mut parts = Parts {
             corrects: self.corrects,
             meta: std::mem::take(&mut self.meta),
             requirements: std::mem::take(&mut self.requirements),
-            chain: vec![class],
+            chain,
             members,
         };
-        for mixin in mixins {
-            self.mixin(mixin, &inherited.chain, &mut parts);
+        for module in &parts.chain[1..] {
+            let members = read.remove(module).map(|(_, members)| members);
+            parts.members.extend(members.unwrap_or_default());
         }
         parts.chain.extend(inherited.chain);
         parts.members.extend(inherited.members);
         parts
     }
 
-    /// Adds a mixin and its own, unless the superclass has them.
-    fn mixin(&mut self, mixin: usize, above: &[usize], parts: &mut Parts<'l>) {
-        if above.contains(&mixin) || parts.chain.contains(&mixin) {
-            return;
-        }
-        self.home = mixin;
-        self.is_class = false;
-        let (mixins, members) = self.module(mixin);
-        parts.chain.push(mixin);
-        parts.members.extend(members);
-        for mixin in mixins {
-            self.mixin(mixin, above, parts);
+    /// Ruby's `include` of each of `mixins`, whose last one came first. What the
+    /// chain or the superclass has already stays where it is.
+    fn include(
+        &mut self,
+        mixins: &[usize],
+        above: &[usize],
+        chain: &mut Vec<usize>,
+        read: &mut FxHashMap<usize, (Vec<usize>, Vec<Member<'l>>)>,
+    ) {
+        for mixin in mixins.iter().rev().filter(|mixin| !above.contains(mixin)) {
+            if !read.contains_key(mixin) {
+                self.is_class = false;
+                let (its, members) = self.module(*mixin);
+                let mut own = vec![*mixin];
+                read.insert(*mixin, (own.clone(), members));
+                self.include(&its, above, &mut own, read);
+                if let Some(known) = read.get_mut(mixin) {
+                    known.0 = own;
+                }
+            }
+            let mut at = 1;
+            for module in &read[mixin].0 {
+                match chain.iter().position(|known| known == module) {
+                    Some(known) => at = known + 1,
+                    None => {
+                        chain.insert(at, *module);
+                        at += 1;
+                    }
+                }
+            }
         }
     }
 

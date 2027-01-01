@@ -1,0 +1,370 @@
+//! Runs RuboCop's part here where that is known to work: cops whose Ruby code
+//! we can read, once they have given the same results as RuboCop on all of the
+//! project.
+//!
+//! Even then only "nothing to report" is taken from them. Whatever one finds
+//! goes to RuboCop, which has the last word.
+
+use super::wire::{self, Block};
+use crate::cli::lint::{FileReport, Linter, Native, Offense, Request, Target};
+use crate::config::CopSet;
+use crate::engine::{ActiveCop, Edit};
+use crate::rubycop::{Loaded, read_loaded};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::ops::ControlFlow;
+use std::sync::Arc;
+use std::thread::JoinHandle;
+
+/// What a full run has shown of a cop.
+#[derive(Clone, Debug, PartialEq)]
+pub(crate) enum Verdict {
+    /// The same results as RuboCop's, on so many files and with so many offenses.
+    Same { files: usize, offenses: usize },
+    /// Other results, and where.
+    Differs(String),
+    /// Why its code can't be run here.
+    Refused(String),
+}
+
+/// By cop, for one config and the code that was loaded.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub(crate) struct Verdicts(pub(crate) BTreeMap<String, Verdict>);
+
+impl Verdicts {
+    /// Whether the cop may run here.
+    pub(super) fn allows(&self, cop: &str) -> bool {
+        matches!(self.0.get(cop), Some(Verdict::Same { files: 1.., .. }))
+    }
+
+    /// Who runs the cop, for a reader.
+    pub(crate) fn describe(&self, cop: &str) -> Option<String> {
+        let count = |n: usize, what: &str| match n {
+            1 => format!("1 {what}"),
+            n => format!("{n} {what}s"),
+        };
+        Some(match self.0.get(cop)? {
+            Verdict::Same { files: 0, .. } => {
+                "RuboCop, as the last full run had no file to compare rustycop's results on".into()
+            }
+            Verdict::Same { files, offenses } => {
+                let found = match offenses {
+                    0 => "but it found nothing there".into(),
+                    n => format!("with {}", count(*n, "offense")),
+                };
+                format!(
+                    "rustycop, interpreted from its Ruby code, and RuboCop confirms what it finds; \
+                     in the last full run the two agreed on {}, {found}",
+                    count(*files, "file")
+                )
+            }
+            Verdict::Differs(at) => {
+                format!("RuboCop, as rustycop had another result with its Ruby code at {at}")
+            }
+            Verdict::Refused(why) => {
+                format!("RuboCop, as rustycop can't interpret its Ruby code: {why}")
+            }
+        })
+    }
+
+    pub(super) fn write(&self) -> String {
+        let mut out = String::new();
+        for (cop, verdict) in &self.0 {
+            match verdict {
+                Verdict::Same { files, offenses } => {
+                    let (files, offenses) = (files.to_string(), offenses.to_string());
+                    wire::line(&mut out, ["same", cop, &files, &offenses]);
+                }
+                Verdict::Differs(at) => wire::line(&mut out, ["differs", cop, at]),
+                Verdict::Refused(why) => wire::line(&mut out, ["refused", cop, why]),
+            }
+        }
+        out
+    }
+
+    pub(super) fn read(text: &str) -> Option<Self> {
+        let verdict = |line: &str| {
+            let fields = wire::fields(line);
+            let fields: Vec<&str> = fields.iter().map(String::as_str).collect();
+            let (cop, verdict) = match fields[..] {
+                ["same", cop, files, offenses] => {
+                    let (files, offenses) = (files.parse().ok()?, offenses.parse().ok()?);
+                    (cop, Verdict::Same { files, offenses })
+                }
+                ["differs", cop, at] => (cop, Verdict::Differs(at.into())),
+                ["refused", cop, why] => (cop, Verdict::Refused(why.into())),
+                _ => return None,
+            };
+            Some((cop.to_string(), verdict))
+        };
+        text.lines().map(verdict).collect::<Option<_>>().map(Self)
+    }
+}
+
+/// Cops read from the code that the project's RuboCop has loaded.
+pub(super) struct Interpreter {
+    native: Native,
+    refused: BTreeMap<String, String>,
+}
+
+impl Interpreter {
+    /// Reads `cops`, for these configs. What goes wrong with one of them keeps
+    /// that one out.
+    pub(super) fn new(loaded: &Loaded, cops: &BTreeSet<String>, configs: &[Arc<CopSet>]) -> Self {
+        let names: Vec<&str> = cops.iter().map(String::as_str).collect();
+        let mut refused = BTreeMap::new();
+        let mut defs = Vec::new();
+        match read_loaded(loaded, &names) {
+            Err(error) => refused.extend(cops.iter().map(|cop| (cop.clone(), error.to_string()))),
+            Ok(all) => {
+                for found in all {
+                    let def = match found.cop {
+                        Ok(cop) => cop.def(),
+                        Err(reasons) => {
+                            let why = reasons.first().map(ToString::to_string);
+                            refused.insert(found.name, why.unwrap_or_default());
+                            continue;
+                        }
+                    };
+                    let rejects = configs.iter().find_map(|set| {
+                        let id = set.config.registry().index(&def.name)?;
+                        ActiveCop::new(id, &def, &set.config.cop(&def.name)).err()
+                    });
+                    match rejects {
+                        Some(error) => {
+                            refused.insert(found.name, error.to_string());
+                        }
+                        None => defs.push(def),
+                    }
+                }
+            }
+        }
+        Self {
+            native: Native::new(defs),
+            refused,
+        }
+    }
+
+    /// What the cops say of each target. `None` for a file that can't be read
+    /// or parsed here.
+    pub(super) fn inspect(&self, targets: &[Target], request: &Request) -> Vec<Option<Findings>> {
+        let request = Request {
+            check_directives: false,
+            ..request.clone()
+        };
+        let mut all = Vec::with_capacity(targets.len());
+        let each = &mut |_, report: Result<FileReport, String>| {
+            all.push(report.ok().and_then(Findings::new));
+            ControlFlow::Continue(())
+        };
+        self.native.inspect_all(targets, &request, each);
+        all
+    }
+
+    pub(super) fn has(&self, cop: &str) -> bool {
+        self.native.has(cop)
+    }
+}
+
+/// What the cops found in a file.
+#[derive(Debug)]
+pub(super) struct Findings {
+    report: FileReport,
+}
+
+/// One cop's part of `Findings`, or of a block.
+#[derive(Debug, PartialEq)]
+struct Results<'r> {
+    offenses: Vec<Comparable<'r>>,
+    allowed: Vec<Vec<Vec<String>>>,
+}
+
+/// All of an offense that matters to a user.
+type Comparable<'r> = ([u32; 6], &'r str, &'static str, [bool; 3], Vec<&'r Edit>);
+
+impl Findings {
+    fn new(report: FileReport) -> Option<Self> {
+        let is_read = report.unsupported.is_none() && !report.has_syntax_error();
+        is_read.then_some(Self { report })
+    }
+
+    /// Whether the cop got to the end of the file.
+    fn is_settled(&self, cop: &str) -> bool {
+        !self.report.handed_over.iter().any(|left| *left.cop == *cop) && !self.report.crashed(cop)
+    }
+
+    /// The cops of these that have nothing to report, as RuboCop would say so.
+    pub(super) fn quiet(&self, cops: &[String], path: &str) -> Block {
+        let quiet = cops.iter().filter(|cop| {
+            self.is_settled(cop) && !self.report.offenses.iter().any(|o| *o.cop == ***cop)
+        });
+        let here: Vec<String> = quiet.cloned().collect();
+        let allowed = self.report.allowed.iter();
+        let allowed = allowed.filter(|(cop, _)| here.iter().any(|name| **name == **cop));
+        Block {
+            path: path.into(),
+            allowed: allowed.cloned().collect(),
+            here,
+            ..Block::default()
+        }
+    }
+}
+
+fn results<'r>(
+    cop: &str,
+    offenses: &'r [Offense],
+    allowed: &'r [(Arc<str>, crate::cop::Allowed)],
+) -> Results<'r> {
+    let offenses = offenses.iter().filter(|offense| *offense.cop == *cop);
+    let mut offenses: Vec<Comparable<'r>> = offenses
+        .map(|offense| {
+            let at = offense.at;
+            let edits = offense.correction.iter().flat_map(|fix| &fix.edits);
+            let edits: Vec<&Edit> = edits.collect();
+            let is_safe = offense.correction.as_ref().is_none_or(|fix| fix.safe);
+            let position = [
+                at.begin_pos,
+                at.end_pos,
+                at.start_line,
+                at.start_column,
+                at.last_line,
+                at.last_column,
+            ];
+            let flags = [
+                offense.suppressed.is_some(),
+                offense.correctable,
+                edits.is_empty() || is_safe,
+            ];
+            let severity = offense.severity.name();
+            (position, &*offense.message, severity, flags, edits)
+        })
+        .collect();
+    offenses.sort_by(|a, b| (a.0, a.1).cmp(&(b.0, b.1)));
+    let allowed = allowed.iter().filter(|(of, _)| **of == *cop);
+    Results {
+        offenses,
+        allowed: allowed.map(|(_, notes)| notes.lines()).collect(),
+    }
+}
+
+/// How a cop did on a file where both sides ran it: the number of offenses, or
+/// the place where they differ. `None` if one side has no answer.
+fn compare(cop: &str, ours: &Findings, theirs: &Block) -> Option<Result<usize, String>> {
+    if !ours.is_settled(cop) || has_failed(theirs, cop) {
+        return None;
+    }
+    let here = results(cop, &ours.report.offenses, &ours.report.allowed);
+    let there = results(cop, &theirs.offenses, &theirs.allowed);
+    if here == there {
+        return Some(Ok(here.offenses.len()));
+    }
+    let mut pairs = (0..).map(|i| (here.offenses.get(i), there.offenses.get(i)));
+    let (a, b) = pairs.find(|(a, b)| a != b || a.is_none())?;
+    let line = a.into_iter().chain(b).map(|offense| offense.0[2]).min();
+    Some(Err(format!("{}:{}", theirs.path, line.unwrap_or(1))))
+}
+
+/// The cops of these that RuboCop has other results for.
+pub(super) fn disagreements(
+    cops: &[String],
+    ours: &Findings,
+    theirs: &Block,
+) -> Vec<(String, Verdict)> {
+    let differs = |cop: &String| {
+        let place = compare(cop, ours, theirs)?.err()?;
+        Some((cop.clone(), Verdict::Differs(place)))
+    };
+    cops.iter().filter_map(differs).collect()
+}
+
+/// A full run's comparison of both sides, for files that RuboCop does anyway.
+pub(super) struct Check {
+    /// Of each file, by its place in the run.
+    places: Vec<usize>,
+    work: JoinHandle<(Interpreter, Vec<Option<Findings>>)>,
+    theirs: HashMap<usize, Block>,
+}
+
+impl Check {
+    /// Starts on these files, while RuboCop does them too.
+    pub(super) fn start(
+        loaded: Loaded,
+        cops: BTreeSet<String>,
+        files: Vec<(usize, Target)>,
+        request: &Request,
+    ) -> Self {
+        let (places, targets): (Vec<usize>, Vec<Target>) = files.into_iter().unzip();
+        let request = request.clone();
+        let work = std::thread::spawn(move || {
+            let mut configs: Vec<Arc<CopSet>> = Vec::new();
+            for target in &targets {
+                if !configs.iter().any(|set| Arc::ptr_eq(set, &target.cops)) {
+                    configs.push(target.cops.clone());
+                }
+            }
+            let interpreter = Interpreter::new(&loaded, &cops, &configs);
+            let findings = interpreter.inspect(&targets, &request);
+            (interpreter, findings)
+        });
+        Self {
+            places,
+            work,
+            theirs: HashMap::new(),
+        }
+    }
+
+    /// Takes RuboCop's results for the file at `place`.
+    pub(super) fn hear(&mut self, place: usize, block: &Block) {
+        if self.places.binary_search(&place).is_ok() {
+            self.theirs.insert(place, block.clone());
+        }
+    }
+
+    /// The verdict on each config's `candidates`. `cops_of` has the config of a
+    /// file and the cops that apply to it. `None` if our side gave up.
+    pub(super) fn finish<'c>(
+        self,
+        candidates: &[BTreeSet<String>],
+        cops_of: impl Fn(usize) -> (usize, &'c [String]),
+    ) -> Option<Vec<Verdicts>> {
+        let (interpreter, findings) = self.work.join().ok()?;
+        let start = |cop: &String| {
+            let verdict = match interpreter.refused.get(cop) {
+                Some(why) => Verdict::Refused(why.clone()),
+                None => Verdict::Same {
+                    files: 0,
+                    offenses: 0,
+                },
+            };
+            (cop.clone(), verdict)
+        };
+        let all = candidates.iter();
+        let all = all.map(|cops| Verdicts(cops.iter().map(start).collect()));
+        let mut all: Vec<Verdicts> = all.collect();
+        for (place, ours) in self.places.iter().zip(&findings) {
+            let (Some(ours), Some(theirs)) = (ours, self.theirs.get(place)) else {
+                continue;
+            };
+            let (config, cops) = cops_of(*place);
+            for cop in cops.iter().filter(|cop| !theirs.idle.contains(cop)) {
+                let verdict = all[config].0.get_mut(cop);
+                let Some(verdict @ Verdict::Same { .. }) = verdict else {
+                    continue;
+                };
+                match (compare(cop, ours, theirs), &mut *verdict) {
+                    (Some(Ok(found)), Verdict::Same { files, offenses }) => {
+                        *files += 1;
+                        *offenses += found;
+                    }
+                    (Some(Err(place)), _) => *verdict = Verdict::Differs(place),
+                    _ => {}
+                }
+            }
+        }
+        Some(all)
+    }
+}
+
+fn has_failed(block: &Block, cop: &str) -> bool {
+    let start = format!("An error occurred while {cop} cop ");
+    block.errors.iter().any(|error| error.starts_with(&start))
+}

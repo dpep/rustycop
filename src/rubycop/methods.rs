@@ -397,6 +397,9 @@ impl<'r> Run<'r, '_, '_> {
                 true => Value::Nil,
                 false => value.clone(),
             },
+            (Method::Excludes, [_]) if self.program.lacks.excludes => {
+                return self.escape(at, "`exclude?` without ActiveSupport");
+            }
             (Method::Excludes, [_]) => {
                 let includes = self.includes(value, &x.args[0], x.call)?;
                 Value::Bool(!includes)
@@ -413,6 +416,10 @@ impl<'r> Run<'r, '_, '_> {
 
     /// What RuboCop's `String#blank?` and ActiveSupport's for other objects agree on.
     fn is_blank(&self, value: &Value<'r>, call: &'r Call) -> Flow<'r, bool> {
+        let is_rubocops = &*call.text == "blank?" && matches!(value, Value::Str(_));
+        if self.program.lacks.blank && !is_rubocops {
+            return self.escape(call.at, format!("`{}` without ActiveSupport", call.text));
+        }
         Ok(match value {
             Value::Nil | Value::Bool(false) => true,
             Value::Truth(false) => true,

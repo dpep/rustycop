@@ -53,6 +53,10 @@ pub(super) struct Block {
     pub(super) path: String,
     /// Whether RuboCop parsed the file. It doesn't if no cop wants it.
     pub(super) is_parsed: bool,
+    /// Cops with nothing to report that ran in rustycop instead.
+    pub(super) here: Vec<String>,
+    /// Cops that RuboCop has no reason to call on the file, and didn't get.
+    pub(super) idle: Vec<String>,
     pub(super) offenses: Vec<Offense>,
     /// What cops noted of settings that would have allowed the file.
     pub(super) allowed: Vec<(Arc<str>, Allowed)>,
@@ -70,6 +74,12 @@ impl Block {
             "skipped"
         };
         line(out, ["file", &self.path, state]);
+        for (kind, cops) in [("here", &self.here), ("idle", &self.idle)] {
+            if !cops.is_empty() {
+                let cops = cops.iter().map(String::as_str);
+                line(out, [kind].into_iter().chain(cops));
+            }
+        }
         for offense in &self.offenses {
             write_offense(out, offense);
         }
@@ -106,6 +116,8 @@ impl Block {
             let fields = fields(lines.next()?);
             match (fields[0].as_str(), &fields[1..]) {
                 ("end", []) => return Some(block),
+                ("here", cops) => block.here = cops.to_vec(),
+                ("idle", cops) => block.idle = cops.to_vec(),
                 ("source", [source]) => block.source = Some(source.clone()),
                 ("error", [error]) => block.errors.push(error.clone()),
                 ("warning", [warning]) => block.warnings.push(warning.clone()),

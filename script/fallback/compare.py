@@ -31,6 +31,8 @@ import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 BINARY = ROOT / "target/release/rustycop"
+UNRECORDED = ["ruby", "gem", "code", "fixed", "depends", "source", "class", "callbacks", "module", "extended", "method", "function",
+              "added"]
 FORMATS = ["progress", "simple", "clang", "json", "emacs", "quiet", "files", "offenses", "github"]
 
 
@@ -113,7 +115,7 @@ def record(work):
             for start in sorted(said.iterdir()):
                 hello = plain((start / "hello").read_text()).splitlines(keepends=True)
                 # Of no use without the files that they name.
-                hello = [line for line in hello if line.split("\t")[0] not in ("ruby", "gem", "code", "fixed", "depends")]
+                hello = [line for line in hello if line.split("\t")[0] not in UNRECORDED]
                 entry["registry"] = hello.pop()
                 blocks = {}
                 for n, round in enumerate(plain((start / "results").read_text()).split("done\n")[:-1], 1):

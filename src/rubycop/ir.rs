@@ -1,6 +1,7 @@
 //! A cop, ready to run: what `lower` makes of its source.
 
 use super::facts::{Kinds, nodes_of_class};
+use super::loaded::Lacks;
 use super::value::Const;
 use crate::cop::Severity;
 use crate::pattern::Pattern;
@@ -11,6 +12,7 @@ use std::sync::Arc;
 /// Something that only Ruby can do, and where the cop does it.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Refusal {
+    /// Empty for what isn't about any code.
     pub path: Arc<str>,
     /// From 1.
     pub line: u32,
@@ -21,7 +23,10 @@ pub struct Refusal {
 /// `lib/cops/no_sleep.rb:12: File.exist?`
 impl std::fmt::Display for Refusal {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}:{}: {}", self.path, self.line, self.what)
+        match self.path.is_empty() {
+            true => f.write_str(&self.what),
+            false => write!(f, "{}:{}: {}", self.path, self.line, self.what),
+        }
     }
 }
 
@@ -61,6 +66,12 @@ pub(super) struct Program {
     pub(super) node_types: Vec<Option<usize>>,
     /// Calls by the names that `public_send` may get.
     pub(super) named: FxHashMap<String, Call>,
+    /// The modules whose code it runs, by their place in the library.
+    pub(super) uses: Vec<usize>,
+    /// What Ruby's `ancestors` should be for the cop, and for each other class that
+    /// it makes objects of.
+    pub(super) chains: Vec<Vec<usize>>,
+    pub(super) lacks: Lacks,
     /// What the cop may turn out to need Ruby for.
     pub(super) escapes: Vec<Refusal>,
 }

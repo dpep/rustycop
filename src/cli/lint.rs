@@ -4,7 +4,8 @@ use crate::config::{CopMask, CopSet, PluginConfig, Value};
 use crate::cop::{Allowed, CopDef, Plugin, Severity};
 use crate::directive::{Directives, Found, Judge, REDUNDANT_DISABLE, redundant};
 use crate::engine::{
-    ActiveCop, CopError, Correction, Edit, Failure, Location, Plans, Report, Worker, in_parallel,
+    ActiveCop, CopError, Correction, Edit, Failure, HandedOver, Location, Plans, Report, Worker,
+    in_parallel,
 };
 use crate::source::{Source, Span};
 use crate::tree::{Ast, Kind, Part};
@@ -67,6 +68,8 @@ pub(crate) struct FileReport {
     pub(crate) offenses: Vec<Offense>,
     /// What cops noted of settings that would have allowed the file, once per cop.
     pub(crate) allowed: Vec<(Arc<str>, Allowed)>,
+    /// Cops that left the file to RuboCop. They have an unknown note in `allowed`.
+    pub(crate) handed_over: Vec<HandedOver>,
     /// The source that positions refer to. Empty without offenses.
     pub(crate) text: String,
     /// Cops that failed, in words.
@@ -95,7 +98,7 @@ impl FileReport {
     }
 
     /// Whether the cop is among `errors`.
-    fn crashed(&self, cop: &str) -> bool {
+    pub(crate) fn crashed(&self, cop: &str) -> bool {
         let start = format!("An error occurred while {cop} cop ");
         self.errors.iter().any(|error| error.starts_with(&start))
     }
@@ -319,6 +322,24 @@ impl Native {
         })
     }
 
+    /// Lints the targets as `lint` does, and goes on after one that fails.
+    pub(crate) fn inspect_all(
+        &self,
+        targets: &[Target],
+        request: &Request,
+        each: &mut dyn FnMut(usize, Result<FileReport, String>) -> ControlFlow<()>,
+    ) {
+        let plans = Plans::new();
+        let size = |target: &Target| std::fs::metadata(&target.path).map_or(0, |meta| meta.len());
+        in_parallel(
+            targets,
+            self.threads,
+            size,
+            |worker, target| self.file(worker, &plans, target, request),
+            each,
+        );
+    }
+
     fn file(
         &self,
         worker: &mut Worker,
@@ -459,22 +480,14 @@ impl Linter for Native {
         request: &Request,
         each: &mut dyn FnMut(usize, FileReport) -> ControlFlow<()>,
     ) -> Result<(), String> {
-        let plans = Plans::new();
-        let size = |target: &Target| std::fs::metadata(&target.path).map_or(0, |meta| meta.len());
         let mut result = Ok(());
-        in_parallel(
-            targets,
-            self.threads,
-            size,
-            |worker, target| self.file(worker, &plans, target, request),
-            |index, report| match report {
-                Ok(report) => each(index, report),
-                Err(message) => {
-                    result = Err(message);
-                    ControlFlow::Break(())
-                }
-            },
-        );
+        self.inspect_all(targets, request, &mut |index, report| match report {
+            Ok(report) => each(index, report),
+            Err(message) => {
+                result = Err(message);
+                ControlFlow::Break(())
+            }
+        });
         result
     }
 }
@@ -500,13 +513,14 @@ fn finish(
         correction: found.correction,
     };
     let mut allowed = report.allowed;
-    for left in report.handed_over {
+    for left in &report.handed_over {
         let mut unknown = Allowed::default();
         unknown.unknown();
-        allowed.push((left.cop, unknown));
+        allowed.push((left.cop.clone(), unknown));
     }
     FileReport {
         allowed,
+        handed_over: report.handed_over,
         offenses: report.offenses.into_iter().map(offense).collect(),
         text: text.into(),
         errors: report.errors.iter().map(|e| cop_error(path, e)).collect(),

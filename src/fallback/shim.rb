@@ -150,10 +150,13 @@ module Rustycop
 
   # Where code comes from: RuboCop itself, Ruby, a gem, or the project.
   class Origins
+    # RuboCop's own `lib`.
+    attr_reader :rubocop
+
     def initialize
       stdlib = RbConfig::CONFIG.values_at('rubylibdir', 'rubyarchdir', 'sitelibdir', 'vendorlibdir')
-      rubocop = File.expand_path('../..', $LOADED_FEATURES.grep(%r{/rubocop/version\.rb\z}).first)
-      @core = [rubocop, DIR, *stdlib.compact, *needed_by('rubocop').map(&:full_gem_path)]
+      @rubocop = File.expand_path('../..', $LOADED_FEATURES.grep(%r{/rubocop/version\.rb\z}).first)
+      @core = [@rubocop, DIR, *stdlib.compact, *needed_by('rubocop').map(&:full_gem_path)]
       @core = @core.map { |dir| "#{real(dir)}/" }.uniq
       @installed = Gem.path.map { |dir| "#{real(dir)}/" }
       @files = {}
@@ -186,6 +189,12 @@ module Rustycop
        *extensions.flat_map { |gem| files_of(gem) }, *loaded.sort.map { |file| ['code', file] }]
     end
 
+    def real(path)
+      File.realpath(path)
+    rescue SystemCallError
+      path
+    end
+
     private
 
     # A gem and the gems it needs, whatever code of theirs reaches RuboCop.
@@ -196,12 +205,6 @@ module Rustycop
       found << gem
       gem.runtime_dependencies.each { |needed| needed_by(needed.name, found) }
       found
-    end
-
-    def real(path)
-      File.realpath(path)
-    rescue SystemCallError
-      path
     end
 
     def extension?(gem)
@@ -233,16 +236,17 @@ module Rustycop
       @origins = origins
     end
 
-    # rustycop's cops that have another class here, or a changed one.
+    # RuboCop's cops that have another class here, or a changed one.
     def cops
       registry = RuboCop::Cop::Registry.global
       registry.names
       # Cops are loaded when needed, and one that isn't loaded yet can't have been changed.
       loaded = registry.instance_variable_get(:@cops_by_badge).select { |_, cop| cop.is_a?(Class) }
       loaded.filter_map do |badge, cop|
-        next unless BUILT_IN.include?(badge.to_s)
+        elsewhere = defined_in(cop)
+        next if elsewhere && !BUILT_IN.include?(badge.to_s)
 
-        file = defined_in(cop) || constant_in(cop) || method_in(cop) || class_method_in(cop)
+        file = elsewhere || constant_in(cop) || method_in(cop) || class_method_in(cop)
         [badge.to_s, file] if file
       end
     end
@@ -317,6 +321,84 @@ module Rustycop
       behind = chain.drop(chain.index(owner) + 1)
       behind.any? do |mod|
         mod.method_defined?(name, false) || mod.private_method_defined?(name, false)
+      end
+    end
+  end
+
+  # What Ruby made of the code outside RuboCop. rustycop reads the same code, and only trusts what
+  # it reads where the two agree.
+  class Classes
+    # Those that cops have objects of.
+    SHARED = [String, Symbol, Array, Hash, Integer, Float, NilClass, TrueClass, FalseClass, Regexp, MatchData, Range,
+              Set, Comparable, Enumerable, Kernel, Object, Parser::Source::Range, Parser::Source::Buffer,
+              Parser::Source::Comment, Parser::Source::Map, Parser::AST::Node, ::AST::Node].freeze
+    COMMON = (RuboCop::Cop::Base.singleton_class.included_modules + Object.singleton_class.included_modules).freeze
+
+    def initialize(origins, code)
+      @origins = origins
+      @files = code.filter_map { |kind, file| [file, true] if %w[code fixed].include?(kind) }.to_h
+      @name = Module.instance_method(:name)
+    end
+
+    def lines
+      modules = ObjectSpace.each_object(Module).filter_map { |mod| [name(mod), mod] if name(mod) }.sort_by(&:first)
+      theirs = modules.select { |name, _| @files.key?(file_of(name)) }
+      dirs = [File.dirname(@origins.rubocop), Gem.loaded_specs['rubocop-ast'].full_gem_path]
+      dirs.map { |dir| ['source', @origins.real(dir)] } +
+        theirs.flat_map { |name, mod| describe(name, mod) } + SHARED.flat_map { |mod| added(mod) }
+    end
+
+    # Each cop, with its class. One that no constant leads to has none.
+    def of(cops)
+      cops.map { |cop| ['class', cop.cop_name, *name(cop.class)] }
+    end
+
+    # What RuboCop calls on each cop for each file, besides the callbacks.
+    GOVERNING = %i[callbacks_needed begin_investigation complete_investigation ready].freeze
+
+    # What makes RuboCop's commissioner call a cop, for cops that do nothing unless it does.
+    def callbacks(cops)
+      plain = cops.select do |cop|
+        cop.class.joining_forces.nil? && GOVERNING.all? { |name| cop.method(name).owner == RuboCop::Cop::Base }
+      end
+      plain.map do |cop|
+        ['callbacks', cop.cop_name, cop.callbacks_needed.join(' '), *cop.class.send(:restrict_on_send)]
+      end
+    end
+
+    private
+
+    def name(mod)
+      @name.bind(mod).call
+    end
+
+    def file_of(name)
+      @origins.foreign(Object.const_source_location(name))
+    rescue NameError
+      nil
+    end
+
+    def describe(name, mod)
+      # What was put in front of all cops is for `Patches#shared`.
+      above = mod.ancestors - RuboCop::Cop::Base.ancestors
+      beside = mod.singleton_class.included_modules - COMMON
+      [['module', name, *above.map { |ancestor| name(ancestor) || '?' }],
+       ['extended', name, *beside.map { |ancestor| name(ancestor) || '?' }],
+       *methods_of(mod).map { |method| ['method', *method] },
+       *methods_of(mod.singleton_class).map { |method| ['function', *method] }]
+    end
+
+    def methods_of(mod)
+      (mod.instance_methods(false) + mod.private_instance_methods(false)).sort.filter_map do |name|
+        file, line = mod.instance_method(name).source_location
+        [name, @origins.real(file), line] if file
+      end
+    end
+
+    # What others have added to a class of Ruby's, or changed.
+    def added(mod)
+      methods_of(mod).filter_map do |name, file, line|
+        ['added', "#{name(mod)}##{name}", file] if @origins.foreign([file, line])
       end
     end
   end
@@ -549,7 +631,8 @@ module Rustycop
       # Loaded first, because a cop's file may change other code.
       configs.each { |config| inspector('share').cops_for(config) }
       patches = Patches.new(origins)
-      lines.concat(origins.code)
+      code = origins.code
+      lines.concat(code)
       patches.cops.each do |cop, file|
         lines << ['changed', cop, file]
         # RuboCop's version is the one that counts.
@@ -564,6 +647,9 @@ module Rustycop
       find_targets(lines) if patches.finder?
       Allowed.install
       configs.each { |config| describe(config, origins, lines) }
+      classes = Classes.new(origins, code)
+      cops = configs.flat_map { |config| inspector('share').cops_for(config) }.uniq(&:cop_name)
+      lines.concat(classes.of(cops), classes.callbacks(cops), classes.lines)
       lines << ['registry', *RuboCop::Cop::Registry.global.names]
       Wire.write('hello', lines.map { |fields| Wire.line(*fields) }.join)
     end

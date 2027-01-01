@@ -1,0 +1,254 @@
+//! The cops that a project's RuboCop has loaded, where Ruby says the same of
+//! their classes as their source does.
+//!
+//! Code can change a class from anywhere. So Ruby tells what it ended up with:
+//! each module's ancestors, and where each of its methods was written.
+
+use super::installed::rubocops_files;
+use super::ir::Refusal;
+use super::read::{HARMLESS_MIXINS, Library, Modules, NodeClasses, constant_name, statements};
+use super::{Found, RubyCop, compile, each};
+use crate::tree::{Kind, Node};
+use rustc_hash::FxHashMap;
+use std::path::Path;
+
+/// What Ruby says.
+#[derive(Debug, Default)]
+pub(crate) struct Loaded {
+    /// The directories of RuboCop and rubocop-ast, whose code nothing changed.
+    pub(crate) sources: Vec<String>,
+    /// All other files that may have something to do with cops.
+    pub(crate) files: Vec<String>,
+    /// Each cop's class. A class without a name has none here.
+    pub(crate) classes: FxHashMap<String, Option<String>>,
+    /// Classes and modules from `files`.
+    pub(crate) modules: FxHashMap<String, Module>,
+    /// Methods that Ruby's own classes got, as `String#blank?`, and from which file.
+    pub(crate) added: Vec<(String, String)>,
+}
+
+#[derive(Debug, Default)]
+pub(crate) struct Module {
+    /// Its `ancestors`, without those of `RuboCop::Cop::Base`.
+    pub(crate) above: Vec<String>,
+    /// What it was extended with.
+    pub(crate) extended: Vec<String>,
+    pub(crate) methods: Vec<Written>,
+    /// Those of the module itself, as in `Foo.bar`.
+    pub(crate) functions: Vec<Written>,
+}
+
+/// A method, and where Ruby found it.
+#[derive(Debug)]
+pub(crate) struct Written {
+    pub(crate) name: String,
+    pub(crate) file: String,
+    pub(crate) line: u32,
+}
+
+/// Methods of Ruby's own classes that cops here may call, when ActiveSupport
+/// has added them.
+#[derive(Clone, Copy, Debug, Default)]
+pub(super) struct Lacks {
+    /// `blank?` of anything but a string, `present?` and `presence`.
+    pub(super) blank: bool,
+    /// `exclude?`
+    pub(super) excludes: bool,
+}
+
+/// Reads these cops.
+///
+/// # Errors
+/// When a file can't be read, in words.
+pub(crate) fn read_loaded(loaded: &Loaded, wanted: &[&str]) -> Result<Vec<Found>, String> {
+    let mut files = Vec::new();
+    for (i, dir) in loaded.sources.iter().enumerate() {
+        let (mut cops, mut others) = (Vec::new(), Vec::new());
+        rubocops_files(Path::new(dir), i == 0, &mut cops, &mut others)
+            .map_err(|error| format!("{dir}: {error}"))?;
+        files.extend(cops.into_iter().chain(others));
+    }
+    for path in loaded.files.iter().filter(|path| path.ends_with(".rb")) {
+        let code = std::fs::read_to_string(path).map_err(|error| format!("{path}: {error}"))?;
+        files.push((path.clone(), code));
+    }
+    let files: Vec<(&str, &str)> = files.iter().map(|(a, b)| (&**a, &**b)).collect();
+    let mut library = Library::read(&files, &[]);
+    library.is_rubocop = true;
+    let has = |name: &str| loaded.added.iter().any(|(method, _)| method == name);
+    library.lacks = Lacks {
+        blank: !has("Object#blank?"),
+        excludes: !has("Enumerable#exclude?") || !has("String#exclude?"),
+    };
+    let modules = library.modules();
+    let mut everywhere = library.broken.clone();
+    everywhere.extend(changes_to_ruby(loaded));
+    let nodes = NodeClasses::read(&library, &modules);
+    Ok(each(wanted, |cop| {
+        let refuse = |what: String| {
+            Err(vec![Refusal {
+                path: "".into(),
+                line: 0,
+                what,
+            }])
+        };
+        let class = loaded.classes.get(*cop).and_then(Option::as_deref);
+        let bodies = class.map(|class| modules.named(class));
+        let cop_or_refusals = match bodies {
+            _ if !everywhere.is_empty() => Err(everywhere.clone()),
+            None => refuse("its class has no name".into()),
+            Some([]) => refuse("its class isn't in any file".into()),
+            Some([body, ..]) => compile(&library, &modules, &nodes, *body).and_then(|cop| {
+                let differences = Check {
+                    loaded,
+                    library: &library,
+                    modules: &modules,
+                }
+                .cop(&cop);
+                match differences.is_empty() {
+                    true => Ok(cop),
+                    false => Err(differences),
+                }
+            }),
+        };
+        Found {
+            name: (*cop).to_owned(),
+            cop: cop_or_refusals,
+        }
+    }))
+}
+
+/// Methods of Ruby's own classes that the project or a gem has changed, and that
+/// we'd run as Ruby has them. ActiveSupport's do the same for what cops ask.
+fn changes_to_ruby(loaded: &Loaded) -> Vec<Refusal> {
+    let changes = loaded.added.iter().filter(|(method, file)| {
+        let name = method.split_once('#').map_or(&**method, |(_, name)| name);
+        super::methods::Method::named(name).is_some() && !file.contains("/activesupport-")
+    });
+    changes
+        .map(|(method, file)| Refusal {
+            path: file.as_str().into(),
+            line: 1,
+            what: format!("`{method}` is changed"),
+        })
+        .collect()
+}
+
+struct Check<'x, 'l> {
+    loaded: &'x Loaded,
+    library: &'l Library,
+    modules: &'x Modules<'l>,
+}
+
+impl Check<'_, '_> {
+    /// Where Ruby has something else for the cop, or for what it uses.
+    fn cop(&self, cop: &RubyCop) -> Vec<Refusal> {
+        let program = &cop.compiled.program;
+        let mut found = Vec::new();
+        for chain in &program.chains {
+            let paths = chain.iter().map(|module| &*self.modules[*module].path);
+            self.ancestors(&paths.collect::<Vec<_>>(), &mut found);
+        }
+        for &module in &program.uses {
+            self.module(&self.modules[module].path, &mut found);
+        }
+        found
+    }
+
+    /// Whether the code is RuboCop's own, which Ruby has as it is.
+    fn is_rubocops(&self, module: usize) -> bool {
+        let file = &self.library.files[usize::from(self.modules[module].file)].path;
+        let mut dirs = self.loaded.sources.iter();
+        dirs.any(|dir| Path::new(&**file).starts_with(dir))
+    }
+
+    fn refuse(&self, path: &str, what: String, found: &mut Vec<Refusal>) {
+        let module = self.modules.named(path).first();
+        let at = module.map(|index| &self.modules[*index]);
+        found.extend(at.map(|module| {
+            let place = self.library.place(module.file, module.node);
+            self.library.refusal(place, what)
+        }));
+    }
+
+    /// `ours` starts with the class itself.
+    fn ancestors(&self, ours: &[&str], found: &mut Vec<Refusal>) {
+        let Some(class) = ours.first() else { return };
+        let mut bodies = self.modules.named(class).iter();
+        if bodies.any(|body| self.is_rubocops(*body)) {
+            return;
+        }
+        let Some(ruby) = self.loaded.modules.get(*class) else {
+            return self.refuse(class, format!("Ruby has no `{class}`"), found);
+        };
+        // `Base` has these for every cop.
+        let is_harmless = |path: &str| {
+            let name = path.strip_prefix("RuboCop::Cop::").unwrap_or_default();
+            HARMLESS_MIXINS.contains(&name)
+                || name == "Util"
+                // Comes with `extend TargetRailsVersion`, which is read for what it asks.
+                || name == "TargetRailsVersion::InstanceMethods"
+        };
+        let in_ruby = ruby.above.iter().filter(|path| !is_harmless(path));
+        let here = ours.iter().filter(|path| !is_harmless(path));
+        if !in_ruby.eq(here.copied()) {
+            let all = ruby.above.join(", ");
+            self.refuse(class, format!("Ruby has other ancestors: {all}"), found);
+        }
+        // `extend` may be in a mixin's hook, or in code that is elsewhere.
+        for name in &ruby.extended {
+            let bodies = ours.iter().flat_map(|path| self.modules.named(path));
+            let mut calls = bodies.flat_map(|body| statements(self.modules[*body].node.body()));
+            let is_it = |module: Node<'_>| {
+                let written = constant_name(module).unwrap_or_default();
+                let written = written.trim_start_matches(':');
+                name == written || name.ends_with(&format!("::{written}"))
+            };
+            if !calls.any(|node| node.is_command("extend") && node.arguments().any(is_it)) {
+                self.refuse(
+                    class,
+                    format!("something else extends it with `{name}`"),
+                    found,
+                );
+            }
+        }
+    }
+
+    /// Whether Ruby's methods are those in the source of a module.
+    fn module(&self, path: &str, found: &mut Vec<Refusal>) {
+        let bodies = self.modules.named(path);
+        if bodies.iter().any(|body| self.is_rubocops(*body)) {
+            return;
+        }
+        let Some(ruby) = self.loaded.modules.get(path) else {
+            return self.refuse(path, format!("Ruby has no `{path}`"), found);
+        };
+        for method in ruby.methods.iter().chain(&ruby.functions) {
+            let is_in = |body: &usize| {
+                let module = &self.modules[*body];
+                let file = &self.library.files[usize::from(module.file)].path;
+                let lines = module.node.first_line()..=module.node.last_line();
+                **file == *method.file && lines.contains(&method.line)
+            };
+            if !bodies.iter().any(is_in) {
+                found.push(Refusal {
+                    path: method.file.as_str().into(),
+                    line: method.line,
+                    what: format!("`{}` is added to `{path}`", method.name),
+                });
+            }
+        }
+        for body in bodies {
+            let module = &self.modules[*body];
+            for node in statements(module.node.body()) {
+                let name = node.method_name().unwrap_or_default();
+                let mut known = ruby.methods.iter().chain(&ruby.functions);
+                if node.kind() == Kind::Def && !known.any(|method| method.name == name) {
+                    let place = self.library.place(module.file, node);
+                    let what = format!("Ruby has no `{name}` there");
+                    found.push(self.library.refusal(place, what));
+                }
+            }
+        }
+    }
+}

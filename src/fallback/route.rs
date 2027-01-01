@@ -1,11 +1,12 @@
 //! Who runs which cop.
 
 use super::facts::{Facts, View};
+use super::interpret::Verdicts;
 use crate::cli::lint::{Linter, SYNTAX, Target};
 use crate::config::paths::basename;
 use crate::config::{CopSet, Value};
 use memchr::memmem;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 pub(super) enum Route {
     Native,
@@ -112,6 +113,38 @@ impl Shared {
             .then_some("rubocop-rails skips them as applied migrations")
     }
 
+    /// RuboCop's cops for a file, unless a directive has a say in that. Those
+    /// that our registry doesn't have may be for any file.
+    pub(super) fn known_cops(&self, target: &Target, bytes: &[u8]) -> Option<Vec<String>> {
+        if switches_cops_on(bytes) {
+            return None;
+        }
+        let name = |cop: usize| self.theirs.get(&cop).map(|(name, _)| name.clone());
+        let mask = target.cops.for_file(&target.path, &[]);
+        let strangers = self.strangers.iter().cloned();
+        Some(mask.iter().filter_map(name).chain(strangers).collect())
+    }
+
+    /// RuboCop's cops that might run here as well.
+    pub(super) fn candidates(&self, view: &View, facts: &Facts) -> BTreeSet<String> {
+        if self.conflict.is_some() {
+            return BTreeSet::new();
+        }
+        let names = self.theirs.values().map(|(name, _)| name);
+        let is_plain =
+            |cop: &&String| !view.externals.contains_key(*cop) && !facts.changed.contains_key(*cop);
+        names.filter(is_plain).cloned().collect()
+    }
+
+    /// Notes the cops that RuboCop has for nothing but what they find here.
+    pub(super) fn runs_here(&mut self, verdicts: &Verdicts) {
+        for (cop, reason) in self.theirs.values_mut() {
+            if verdicts.allows(cop) {
+                *reason = "it confirms what rustycop finds with their Ruby code".into();
+            }
+        }
+    }
+
     /// Whether RuboCop has cops to run on the file. Directives may switch on
     /// any but those left out by `--only`, which may all be `ours`, and RuboCop
     /// looks into that itself.
@@ -119,11 +152,16 @@ impl Shared {
         if !self.strangers.is_empty() {
             return true;
         }
-        let has = |word: &str| memmem::find(bytes, word.as_bytes()).is_some();
         let mask = || target.cops.for_file(&target.path, &[]);
         (!self.theirs.is_empty() && mask().iter().any(|cop| self.theirs.contains_key(&cop)))
-            || (!ours && has("rubocop") && ["enable", "push", "next"].into_iter().any(has))
+            || (!ours && switches_cops_on(bytes))
     }
+}
+
+/// Whether the file may have a directive that switches cops on.
+fn switches_cops_on(bytes: &[u8]) -> bool {
+    let has = |word: &str| memmem::find(bytes, word.as_bytes()).is_some();
+    has("rubocop") && ["enable", "push", "next"].into_iter().any(has)
 }
 
 /// Whether the cop may have something to say about the file.

@@ -139,6 +139,11 @@ impl Record {
         }
     }
 
+    /// The cops that ran in rustycop instead of RuboCop.
+    pub(super) fn here(&self) -> &[String] {
+        self.base.as_ref().map_or(&[], |base| &base.here)
+    }
+
     pub(super) fn into_block(self) -> Option<Block> {
         let mut block = self.base?;
         for external in self.externals.into_values() {

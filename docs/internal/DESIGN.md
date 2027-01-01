@@ -189,6 +189,12 @@ has a todo file, a department's settings and a config in a subdirectory, and Rub
 
 *Todo files* (D10): `exclude_limit` and `style_detected` record what would allow the offense.
 
+*Which cops are read* (`loaded.rs`) is for Ruby to say, because any code can change a class. The RuboCop child lists the
+enabled cops with their classes, the ancestors of each class and module outside RuboCop, where each of their methods was
+written, and the methods that others added to Ruby's own classes. A cop is read if its source says the same, and refused
+otherwise, with the place that differs. So a class made with `Class.new`, a method from `class_eval`, and ActiveSupport
+without `Object#blank?` are all noticed rather than guessed. D6 has how such a cop gets to run.
+
 Interests come from running each hook on a call whose name is none that it compares with. If that provably returns
 without having done anything, the cop sees only the names it compares with. When in doubt it sees every call.
 
@@ -253,6 +259,16 @@ Its offenses merge into ours before directives are judged and formatters run.
   keys on loaded cops, and so re-lints everything on each discourse run.
 - **On a full hit, Ruby never starts.** What RuboCop said of the project is cached too, with a stamp of every file and
   listing it came from.
+- **Ruby cops that we can read run here once they have proved themselves** (`fallback/interpret.rs`). On the first run
+  over the whole project RuboCop does its part as always, and we run the same cops on the same files beside it. A cop
+  with the same offenses, corrections and notes on every file that it got through may run here from then on. The verdict
+  counts for one config, the code that RuboCop loaded and our version; anything else starts over.
+- **RuboCop confirms every offense.** All that we take from such a cop is that it has nothing to report. A file where it
+  finds something goes to RuboCop with the cops that are left, and a cop whose offense isn't confirmed loses its verdict,
+  and all results that rested on it. So what can go wrong is an offense that is missed, by a cop that missed none on the
+  whole project. `--explain` has the evidence: on how many files the two agreed, and how many offenses there were.
+- Cops stay with RuboCop if they depend on more than the file, if the project changed them, and where a directive switches
+  cops on. So do all of them if RuboCop has a cop that our config doesn't know, as Ruby has to start anyway.
 - Native results are not cached: linting again costs about as much as checking a cache.
 - `--no-fallback` skips those cops and lists them, in the JSON as well.
 

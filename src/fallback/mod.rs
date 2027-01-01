@@ -9,14 +9,17 @@ mod cache;
 mod child;
 mod command;
 mod facts;
+mod interpret;
 mod record;
 mod route;
 #[cfg(test)]
 mod tests;
+mod triggers;
 mod wire;
 
 pub(crate) use command::{Command, how_to_install};
 pub(crate) use facts::Corrections;
+pub(crate) use interpret::{Verdict, Verdicts};
 
 use crate::cli::RUBOCOP_VERSION;
 use crate::cli::lint::{FileReport, Linter, Request, SYNTAX, Target};
@@ -26,12 +29,14 @@ use crate::source::Source;
 use cache::{Cache, Digest};
 use child::{ALLOWED, Child, SHIM};
 use facts::Facts;
+use interpret::{Check, Findings, Interpreter};
 use record::{Part, Record};
 use route::Shared;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::io;
 use std::ops::ControlFlow;
 use std::sync::{Arc, mpsc};
+use triggers::{Candidate, Triggers};
 use wire::Block;
 
 /// What the command line knows of the project.
@@ -130,6 +135,8 @@ struct Item {
     native: Option<usize>,
     /// Among `groups`, unless only RuboCop knew of the file.
     group: Option<usize>,
+    /// The cops that are RuboCop's there, if that is clear and matters.
+    cops: Option<Vec<String>>,
     work: Work,
 }
 
@@ -138,7 +145,7 @@ struct Item {
 enum Work {
     Nothing,
     Known(Block),
-    Ask(Ask),
+    Ask(Box<Ask>),
 }
 
 #[derive(Clone, Debug)]
@@ -149,6 +156,34 @@ struct Ask {
     content: String,
     /// What the cache has of it.
     record: Record,
+    /// What we have done of it ourselves.
+    partly: Option<Partly>,
+}
+
+/// RuboCop's share of a file after some of its cops were left out.
+#[derive(Clone, Debug)]
+struct Partly {
+    /// The cops for RuboCop to run: all that are left for some file.
+    team: Arc<[String]>,
+    /// For the file's other cops.
+    block: Block,
+    /// What ran here, with the results.
+    checked: Vec<String>,
+    findings: Option<Arc<Findings>>,
+}
+
+/// A file while its share is being made smaller.
+#[derive(Default)]
+struct Job {
+    /// Among the items.
+    place: usize,
+    /// Cops that RuboCop wouldn't call.
+    idle: Vec<String>,
+    /// Cops with something to do, except those that found nothing here.
+    left: Vec<String>,
+    /// The ones that may run here.
+    may: Vec<String>,
+    findings: Option<Findings>,
 }
 
 /// Our linter's reports, which come in on their own time.
@@ -183,6 +218,8 @@ pub(crate) struct Fallback<'a> {
     context: String,
     /// `--only` names nothing but our linter's cops.
     only_ours: bool,
+    /// By group. `None` where no full run has compared the two sides yet.
+    verdicts: Vec<Option<Verdicts>>,
     child: Option<Child>,
     summary: Summary,
 }
@@ -260,6 +297,7 @@ impl<'a> Fallback<'a> {
             job,
             context: context.text(),
             only_ours,
+            verdicts: Vec::new(),
             child: None,
             summary: Summary::default(),
             settings,
@@ -321,6 +359,7 @@ impl<'a> Fallback<'a> {
         };
         let mut shared = self.share(&facts);
         let mut items = self.plan(targets, &facts, &shared, project)?;
+        self.interpret(&mut items, &shared, &facts);
         let asks = |items: &[Item]| items.iter().any(|item| matches!(item.work, Work::Ask(_)));
         if self.child.is_none() && asks(&items) {
             let now = self.greet(&facts_key, project)?;
@@ -328,6 +367,7 @@ impl<'a> Fallback<'a> {
                 facts = now;
                 shared = self.share(&facts);
                 items = self.plan(targets, &facts, &shared, project)?;
+                self.interpret(&mut items, &shared, &facts);
             }
         }
         for shared in &shared {
@@ -341,12 +381,17 @@ impl<'a> Fallback<'a> {
         let mut waiting: Vec<Option<FileReport>> = Vec::new();
         let mut again: Vec<usize> = Vec::new();
         let mut answers = self.ask(&items)?;
+        let candidates = self.unchecked(&shared, &facts);
+        let mut check = self.check(&candidates, &items, &facts);
         for (i, item) in items.iter().enumerate() {
             let block = match &item.work {
                 Work::Nothing => None,
                 Work::Known(block) => Some(block.clone()),
                 Work::Ask(ask) => Some(self.answer(&mut answers, item, ask, &facts)?),
             };
+            if let (Some(check), Some(block)) = (&mut check, &block) {
+                check.hear(i, block);
+            }
             let report = self.settle(item, block, &shared, &facts, &mut reports)?;
             if report.is_none() {
                 again.push(i);
@@ -361,6 +406,17 @@ impl<'a> Fallback<'a> {
             }
         }
         self.round_is_over(&answers)?;
+        if let Some(check) = check {
+            let cops_of = |i: usize| match &items[i] {
+                // RuboCop has to inspect all of these.
+                _ if again.contains(&i) => (0, &[][..]),
+                item => (
+                    item.group.unwrap_or_default(),
+                    item.cops.as_deref().unwrap_or_default(),
+                ),
+            };
+            self.keep_verdicts(check.finish(&candidates, cops_of), &facts);
+        }
         if again.is_empty() {
             return Ok(());
         }
@@ -467,11 +523,179 @@ impl<'a> Fallback<'a> {
         Ok(facts)
     }
 
-    fn share(&self, facts: &Facts) -> Vec<Shared> {
-        let groups = self.groups.iter().zip(&facts.views);
+    fn share(&mut self, facts: &Facts) -> Vec<Shared> {
+        let keys = self.groups.iter().map(|group| verdicts_key(group, facts));
+        let known = keys.map(|key| Verdicts::read(&self.cache.get(&key)?));
+        self.verdicts = known.collect();
+        let groups = self.groups.iter().zip(&facts.views).zip(&self.verdicts);
         groups
-            .map(|(group, view)| Shared::new(&group.cops, view, facts, self.linter))
+            .map(|((group, view), verdicts)| {
+                let mut shared = Shared::new(&group.cops, view, facts, self.linter);
+                if let Some(verdicts) = verdicts {
+                    shared.runs_here(verdicts);
+                }
+                shared
+            })
             .collect()
+    }
+
+    /// Does without RuboCop what can be done on the files that it would get now:
+    /// leaves out cops that it wouldn't call, and runs those that may run here.
+    fn interpret(&self, items: &mut [Item], shared: &[Shared], facts: &Facts) {
+        // For a comparison RuboCop has to run them all.
+        let unchecked = self.unchecked(shared, facts);
+        let is_ours = |item: &Item| {
+            let is_share = matches!(&item.work, Work::Ask(ask) if ask.part == Part::Share);
+            let group = item.group.filter(|_| is_share && item.cops.is_some());
+            group.is_some_and(|group| unchecked[group].is_empty())
+        };
+        let places: Vec<usize> = (0..items.len()).filter(|i| is_ours(&items[*i])).collect();
+        if places.is_empty() {
+            return;
+        }
+        let file = |i: &usize| {
+            let Item { target, cops, .. } = &items[*i];
+            Candidate {
+                path: &target.path,
+                bytes: self.bytes(&items[*i]),
+                ruby: target.cops.config.target_ruby(),
+                cops: cops.as_deref().unwrap_or_default(),
+            }
+        };
+        let idle = Triggers::new(facts).idle(&places.iter().map(file).collect::<Vec<_>>());
+
+        let jobs = places.into_iter().zip(idle).map(|(place, idle)| {
+            let item = &items[place];
+            let left = item.cops.iter().flatten();
+            let left: Vec<String> = left.filter(|cop| !idle.contains(cop)).cloned().collect();
+            let verdicts = self.verdicts_on(item);
+            let may = left.iter();
+            let may = may.filter(|cop| verdicts.is_some_and(|verdicts| verdicts.allows(cop)));
+            Job {
+                place,
+                may: may.cloned().collect(),
+                left,
+                idle,
+                findings: None,
+            }
+        });
+        let mut jobs: Vec<Job> = jobs.collect();
+        let cops: BTreeSet<String> = jobs.iter().flat_map(|job| &job.may).cloned().collect();
+        if !cops.is_empty() {
+            // The configs are the ones that the verdicts are about.
+            let interpreter = Interpreter::new(&facts.loaded(), &cops, &[]);
+            let mut jobs: Vec<&mut Job> = jobs.iter_mut().filter(|j| !j.may.is_empty()).collect();
+            let targets = jobs.iter().map(|job| items[job.place].target.clone());
+            let targets: Vec<Target> = targets.collect();
+            let all = interpreter.inspect(&targets, self.settings.request);
+            for (job, findings) in jobs.iter_mut().zip(all) {
+                let Some(findings) = findings else { continue };
+                job.may.retain(|cop| interpreter.has(cop));
+                let quiet = findings.quiet(&job.may, "").here;
+                job.left.retain(|cop| !quiet.contains(cop));
+                job.findings = Some(findings);
+            }
+        }
+
+        // One team of cops for all files, as RuboCop takes a while to put one together.
+        let team: BTreeSet<String> = jobs.iter().flat_map(|job| &job.left).cloned().collect();
+        let team: Arc<[String]> = team.into_iter().collect();
+        for job in jobs {
+            let item = &mut items[job.place];
+            let is_done = job.left.is_empty();
+            let cops = item.cops.iter().flatten();
+            let without_ruby = cops.filter(|cop| is_done || !team.contains(cop)).cloned();
+            let (idle, here): (Vec<String>, Vec<String>) =
+                without_ruby.partition(|cop| job.idle.contains(cop));
+            let quiet = job.findings.as_ref();
+            let quiet = quiet.map(|findings| findings.quiet(&here, &item.target.path));
+            let block = Block {
+                path: item.target.path.clone(),
+                idle,
+                ..quiet.unwrap_or_default()
+            };
+            let Work::Ask(ask) = &mut item.work else {
+                continue;
+            };
+            if is_done {
+                let ask = ask.clone();
+                let block = self.keep(&items[job.place], &ask, block, facts);
+                items[job.place].work = Work::Known(block);
+            } else {
+                ask.partly = Some(Partly {
+                    team: team.clone(),
+                    block,
+                    checked: job.may,
+                    findings: job.findings.map(Arc::new),
+                });
+            }
+        }
+    }
+
+    /// By group, the cops that nobody has compared yet.
+    fn unchecked(&self, shared: &[Shared], facts: &Facts) -> Vec<BTreeSet<String>> {
+        let Settings {
+            paths,
+            options,
+            request,
+            ..
+        } = &self.settings;
+        let is_partial = |option: &Vec<String>| matches!(&*option[1], "only" | "except");
+        let is_full = paths.iter().all(|path| path == ".")
+            && request.stdin.is_none()
+            && !options.iter().any(is_partial);
+        let groups = shared.iter().zip(&facts.views).zip(&self.verdicts);
+        groups
+            .map(|((shared, view), verdicts)| match verdicts {
+                None if is_full && self.cache.is_on() => shared.candidates(view, facts),
+                _ => BTreeSet::new(),
+            })
+            .collect()
+    }
+
+    /// Starts a comparison of the two sides, if these cops need one.
+    fn check(
+        &self,
+        candidates: &[BTreeSet<String>],
+        items: &[Item],
+        facts: &Facts,
+    ) -> Option<Check> {
+        let cops: BTreeSet<String> = candidates.iter().flatten().cloned().collect();
+        if cops.is_empty() {
+            return None;
+        }
+        let concerns = |item: &&(usize, &Item)| {
+            let candidates = item.1.group.map(|group| &candidates[group]);
+            let mut its = item.1.cops.iter().flatten();
+            candidates.is_some_and(|candidates| its.any(|cop| candidates.contains(cop)))
+        };
+        let files = items.iter().enumerate();
+        let files: Vec<(usize, &Item)> = files.collect();
+        let files = files.iter().filter(concerns);
+        let files = files.map(|(i, item)| (*i, item.target.clone())).collect();
+        Some(Check::start(
+            facts.loaded(),
+            cops,
+            files,
+            self.settings.request,
+        ))
+    }
+
+    fn keep_verdicts(&mut self, found: Option<Vec<Verdicts>>, facts: &Facts) {
+        for (i, verdicts) in found.into_iter().flatten().enumerate() {
+            if self.verdicts[i].is_none() && !verdicts.0.is_empty() {
+                self.write_verdicts(i, &verdicts, facts);
+                self.verdicts[i] = Some(verdicts);
+            }
+        }
+    }
+
+    fn write_verdicts(&self, group: usize, verdicts: &Verdicts, facts: &Facts) {
+        let text = verdicts.write();
+        let group = &self.groups[group];
+        self.cache.put(&verdicts_key(group, facts), &text);
+        let latest = latest_verdicts_key(self.settings.env, &group.digest);
+        self.cache.put(&latest, &text);
     }
 
     /// Every file of the run, with what the cache knows of it.
@@ -490,6 +714,7 @@ impl<'a> Fallback<'a> {
             target: target.clone(),
             native: Some(i),
             group: group_of(target),
+            cops: None,
             work: Work::Nothing,
         });
         let mut items: Vec<Item> = match &facts.targets {
@@ -508,6 +733,7 @@ impl<'a> Fallback<'a> {
                             },
                             native: None,
                             group: None,
+                            cops: None,
                             work: Work::Nothing,
                         },
                     });
@@ -535,10 +761,10 @@ impl<'a> Fallback<'a> {
             std::thread::available_parallelism().map_or(1, usize::from),
             |_| 0,
             |_, (item, part)| match part {
-                Some(part) => this.look_up(item, part.clone(), facts),
+                Some(part) => (this.look_up(item, part.clone(), facts), None),
                 None => match item.group.map(|group| &shared[group]) {
                     Some(shared) => this.look_up_share(item, shared, facts),
-                    None => Work::Nothing,
+                    None => (Work::Nothing, None),
                 },
             },
             |_, work| {
@@ -547,8 +773,8 @@ impl<'a> Fallback<'a> {
             },
         );
         drop(jobs);
-        for (item, work) in items.iter_mut().zip(works) {
-            item.work = work;
+        for (item, (work, cops)) in items.iter_mut().zip(works) {
+            (item.work, item.cops) = (work, cops);
         }
         Ok(items)
     }
@@ -561,12 +787,25 @@ impl<'a> Fallback<'a> {
         }
     }
 
-    fn look_up_share(&self, item: &Item, shared: &Shared, facts: &Facts) -> Work {
+    /// The file's state, and its cops as `Item::cops` has them.
+    fn look_up_share(
+        &self,
+        item: &Item,
+        shared: &Shared,
+        facts: &Facts,
+    ) -> (Work, Option<Vec<String>>) {
         let bytes = self.bytes(item);
         if !shared.has_work(&item.target, &bytes, self.only_ours) {
-            return Work::Nothing;
+            return (Work::Nothing, None);
         }
-        self.look_up_bytes(item, Part::Share, facts, &bytes)
+        let work = self.look_up_bytes(item, Part::Share, facts, &bytes);
+        let matters = matches!(work, Work::Ask(_)) || self.verdicts_on(item).is_none();
+        let cops = matters.then(|| shared.known_cops(&item.target, &bytes));
+        (work, cops.flatten())
+    }
+
+    fn verdicts_on(&self, item: &Item) -> Option<&Verdicts> {
+        self.verdicts[item.group?].as_ref()
     }
 
     fn look_up(&self, item: &Item, part: Part, facts: &Facts) -> Work {
@@ -597,18 +836,25 @@ impl<'a> Fallback<'a> {
         }
         let key = key.text();
         let record = self.cache.get(&key).and_then(|text| Record::read(&text));
+        // What ran here counts for as long as the verdict on it does.
+        let record = record.filter(|record| {
+            let verdicts = self.verdicts_on(item);
+            let mut here = record.here().iter();
+            here.all(|cop| verdicts.is_some_and(|verdicts| verdicts.allows(cop)))
+        });
         let record = record.unwrap_or_default();
         let applicable = externals
             .iter()
             .filter(|(cop, _)| part == Part::Share && route::may_apply(&item.target, cop));
         match record.missing(&part, applicable) {
             None => record.into_block().map_or(Work::Nothing, Work::Known),
-            Some(part) => Work::Ask(Ask {
+            Some(part) => Work::Ask(Box::new(Ask {
                 part,
                 key,
                 content,
                 record,
-            }),
+                partly: None,
+            })),
         }
     }
 
@@ -623,6 +869,14 @@ impl<'a> Fallback<'a> {
                 continue;
             };
             let path = item.target.path.as_str();
+            let partly = ask.partly.as_ref();
+            let is_less = |block: &Block| !block.here.is_empty() || !block.idle.is_empty();
+            if let Some(partly) = partly.filter(|partly| is_less(&partly.block)) {
+                let cops = partly.team.iter().map(String::as_str);
+                wire::line(&mut text, ["some", path].into_iter().chain(cops));
+                self.summary.inspected += 1;
+                continue;
+            }
             match &ask.part {
                 Part::Whole => wire::line(&mut text, ["whole", path]),
                 Part::Share => wire::line(&mut text, ["share", path]),
@@ -651,7 +905,7 @@ impl<'a> Fallback<'a> {
     ) -> Result<Block, Failed> {
         let child = self.child.as_mut().expect("started for the work");
         let answers = answers.as_mut().expect("there was something to ask");
-        let block = loop {
+        let mut block = loop {
             if let Some(block) = answers.remove(&item.target.path) {
                 break block;
             }
@@ -660,13 +914,46 @@ impl<'a> Fallback<'a> {
                 None => return Err(Failed::RuboCop(child.garbled())),
             };
         };
+        if let Some(partly) = &ask.partly {
+            if let Some(findings) = &partly.findings {
+                let asked = partly.checked.iter();
+                let asked = asked.filter(|cop| partly.team.contains(cop)).cloned();
+                let asked: Vec<String> = asked.collect();
+                let found = interpret::disagreements(&asked, findings, &block);
+                self.demote(item, found, facts);
+            }
+            block.here.clone_from(&partly.block.here);
+            block.idle.clone_from(&partly.block.idle);
+            block.allowed.extend(partly.block.allowed.iter().cloned());
+        }
+        Ok(self.keep(item, ask, block, facts))
+    }
+
+    /// Takes back that cops may run here, now that RuboCop has said otherwise.
+    fn demote(&mut self, item: &Item, cops: Vec<(String, Verdict)>, facts: &Facts) {
+        let Some(group) = item.group else { return };
+        let Some(verdicts) = &self.verdicts[group] else {
+            return;
+        };
+        let wrong = cops.into_iter().filter(|(cop, _)| verdicts.allows(cop));
+        let wrong: Vec<(String, Verdict)> = wrong.collect();
+        if !wrong.is_empty() {
+            let mut verdicts = verdicts.clone();
+            verdicts.0.extend(wrong);
+            self.write_verdicts(group, &verdicts, facts);
+            self.verdicts[group] = Some(verdicts);
+        }
+    }
+
+    /// Adds a file's results to what was known of it, and keeps all for the next run.
+    fn keep(&self, item: &Item, ask: &Ask, block: Block, facts: &Facts) -> Block {
         let none = BTreeMap::new();
         let checksums = item
             .group
             .map_or(&none, |group| &facts.views[group].externals);
         let mut record = ask.record.clone();
         record.update(&ask.part, block, checksums);
-        // RuboCop may have read a later version of the file.
+        // The cops may have read a later version of the file.
         let is_same = || Digest::default().add(self.bytes(item)).text() == ask.content;
         if self.cache.is_on()
             && let Some(text) = record.write()
@@ -674,7 +961,7 @@ impl<'a> Fallback<'a> {
         {
             self.cache.put(&ask.key, &text);
         }
-        Ok(record.into_block().expect("just updated"))
+        record.into_block().expect("just updated")
     }
 
     fn round_is_over(&mut self, answers: &Option<HashMap<String, Block>>) -> Result<(), Failed> {
@@ -752,6 +1039,33 @@ fn whole(block: Block, warnings: Vec<String>) -> FileReport {
         warnings: warnings.into_iter().chain(block.warnings).collect(),
         ..FileReport::default()
     }
+}
+
+/// What `Verdicts` hold for.
+fn verdicts_key(group: &Group, facts: &Facts) -> String {
+    let mut digest = Digest::default();
+    digest.add("verdicts").add(env!("CARGO_PKG_VERSION"));
+    digest.add(RUBOCOP_VERSION).add(SHIM).add(ALLOWED);
+    digest.add(&facts.code).add(&group.digest).text()
+}
+
+/// Where the last verdicts for a config are, for when there are no `Facts`.
+fn latest_verdicts_key(env: &Env, config: &str) -> String {
+    let mut digest = Digest::default();
+    digest.add("latest verdicts").add(env!("CARGO_PKG_VERSION"));
+    digest.add(&env.cwd).add(config).text()
+}
+
+/// What the last full run has shown of the cops under this config.
+pub(crate) fn latest_verdicts(
+    config: &Config,
+    env: &Env,
+    cache: Option<bool>,
+    cache_root: Option<&str>,
+) -> Option<Verdicts> {
+    let cache = Cache::new(config, env, cache, cache_root);
+    let key = latest_verdicts_key(env, &config_digest(config));
+    Verdicts::read(&cache.get(&key)?)
 }
 
 fn config_digest(config: &Config) -> String {

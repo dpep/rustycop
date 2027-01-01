@@ -415,6 +415,177 @@ fn code_that_changes_rubocop_takes_files_or_cops_off_our_hands() {
     assert_eq!(project.log(), "start\nwhole x.md\n");
 }
 
+/// What the fake RuboCop finds, as a cop, and a cop that finds nothing.
+const INTERPRETED: &str = "\
+module RuboCop
+  module Cop
+    module House
+      class Rule < Base
+        def on_casgn(node)
+          add_offense(node.loc.name, message: 'No houses.') if node.name == :HOUSE
+        end
+      end
+      class Quiet < Base
+        def on_casgn(node)
+          add_offense(node) if node.name == :TENT
+        end
+      end
+    end
+  end
+end
+";
+
+/// A project with a cop that can be read, and what Ruby says of its class.
+fn readable(name: &str, more: &str) -> Project {
+    let project = Project::new(name);
+    let root = project.root.display();
+    std::fs::create_dir_all(project.root.join("gem/lib/rubocop")).unwrap();
+    let config = CONFIG.replace(
+        "{DisabledByDefault",
+        "{Exclude: [cops/*], DisabledByDefault",
+    );
+    let config = format!("{config}House/Quiet: {{Enabled: true}}\n");
+    project.write(".rubocop.yml", &config);
+    project.write("cops/house.rb", INTERPRETED);
+    for list in ["bin/enabled", "bin/registry"] {
+        let names = std::fs::read_to_string(project.root.join(list)).unwrap();
+        project.write(list, &format!("{names}\tHouse/Quiet"));
+    }
+    let facts = format!(
+        "source\t{root}/gem\n\
+         class\tHouse/Quiet\tRuboCop::Cop::House::Quiet\n\
+         module\tRuboCop::Cop::House::Quiet\tRuboCop::Cop::House::Quiet\n\
+         method\ton_casgn\t{root}/cops/house.rb\t10\n\
+         class\tHouse/Rule\tRuboCop::Cop::House::Rule\n\
+         module\tRuboCop::Cop::House\tRuboCop::Cop::House\n\
+         extended\tRuboCop::Cop::House\n\
+         module\tRuboCop::Cop::House::Rule\tRuboCop::Cop::House::Rule\n\
+         extended\tRuboCop::Cop::House::Rule\n\
+         method\ton_casgn\t{root}/cops/house.rb\t5\n{more}"
+    );
+    project.write("bin/facts", &facts);
+    project
+}
+
+impl Project {
+    /// As `lint`, on all of the project.
+    fn lint_all(&self, fake: &str) -> String {
+        let output = self.run(fake, &["-f", "emacs"]);
+        let text = String::from_utf8(output.stdout).unwrap();
+        text.replace(self.root.to_str().unwrap(), "@")
+    }
+
+    fn run_by(&self) -> String {
+        let output = self.run("", &["--explain", "House/Rule"]);
+        let text = String::from_utf8(output.stdout).unwrap();
+        let line = text.lines().find(|line| line.contains("Run by:"));
+        let line = line.unwrap_or_else(|| panic!("{text}"));
+        line.replace(self.root.to_str().unwrap(), "@")
+    }
+}
+
+#[test]
+fn a_cop_that_agreed_with_rubocop_runs_here_and_rubocop_confirms_what_it_finds() {
+    let project = readable("interpreted", "");
+    // Some of the files are not enough.
+    project.lint("", &[]);
+    project.write("a.rb", "foo(2)\n");
+    project.lint("", &[]);
+    assert_eq!(
+        project.log(),
+        "start\nshare a.rb\nshare b.rb\nstart\nshare a.rb\n"
+    );
+
+    assert_eq!(project.lint_all(""), FOUND);
+    let line = project.run_by();
+    assert!(line.contains("rustycop, interpreted"), "{line}");
+    assert!(line.contains("agreed on 2 files, with 1 offense"), "{line}");
+    project.log();
+
+    project.write("a.rb", "foo(3)\n");
+    assert_eq!(project.lint("", &[]).1, FOUND);
+    assert_eq!(project.log(), "", "nothing was found in a.rb");
+    project.write("a.rb", "HOUSE = 2\n");
+    let both = format!("{}{FOUND}", FOUND.replace("b.rb", "a.rb"));
+    assert_eq!(project.lint("", &[]).1, both);
+    assert_eq!(project.log(), "start\nsome a.rb House/Rule\n");
+    // A directive may switch on more cops than we know of.
+    project.write("a.rb", "foo(1) # rubocop:enable House\n");
+    project.lint("", &[]);
+    assert_eq!(project.log(), "start\nshare a.rb\n");
+}
+
+#[test]
+fn a_cop_that_disagrees_with_rubocop_is_left_to_it_from_then_on() {
+    let project = readable("disagrees", "");
+    assert_eq!(project.lint_all(""), FOUND);
+    project.write("a.rb", "foo(2)\n");
+    project.lint("", &[]);
+    project.log();
+
+    // The fake has every offense on a file's first characters.
+    project.write("b.rb", "x = 1\nHOUSE = 1\n");
+    project.lint("", &[]);
+    assert_eq!(project.log(), "start\nsome b.rb House/Rule\n");
+    let line = project.run_by();
+    assert!(
+        line.contains("another result") && line.contains("@/b.rb:2"),
+        "{line}"
+    );
+    // Nor does what it said before still count.
+    project.lint("", &[]);
+    assert_eq!(project.log(), "start\nsome a.rb House/Rule\n");
+}
+
+#[test]
+fn a_cop_is_not_read_where_ruby_has_other_code() {
+    for (name, more, reason, left) in [
+        (
+            "added",
+            "method\ton_send\t/project/patch.rb\t7\n",
+            "/project/patch.rb:7: `on_send` is added to `RuboCop::Cop::House::Rule`",
+            "some a.rb House/Rule\n",
+        ),
+        (
+            "core",
+            "added\tArray#first\t/project/core.rb\n",
+            "/project/core.rb:1: `Array#first` is changed",
+            "share a.rb\n",
+        ),
+    ] {
+        let project = readable(name, more);
+        assert_eq!(project.lint_all(""), FOUND);
+        let line = project.run_by();
+        assert!(line.ends_with(reason), "{line}");
+        project.log();
+        project.write("a.rb", "foo(3)\n");
+        project.lint("", &[]);
+        assert_eq!(project.log(), format!("start\n{left}"));
+    }
+}
+
+#[test]
+fn rubocop_is_not_asked_about_cops_that_it_would_not_call() {
+    // One that can't be read, whatever it does.
+    let project = readable(
+        "idle",
+        "method\ton_send\t/project/patch.rb\t7\n\
+         callbacks\tHouse/Rule\ton_casgn on_send\ttent\n",
+    );
+    assert_eq!(project.lint_all(""), FOUND);
+    for (code, log) in [
+        ("foo(3)\n", ""),
+        ("foo&.bar { 1 }\n", ""),
+        ("TENT = 3\n", "start\nshare a.rb\n"),
+        ("foo&.tent\n", "start\nsome a.rb House/Rule\n"),
+    ] {
+        project.log();
+        project.write("a.rb", code);
+        project.lint("", &[]);
+        assert_eq!(project.log(), log, "{code}");
+    }
+}
+
 /// Ruby must not outlive us, whatever ends us.
 #[test]
 fn nothing_is_left_behind() {

@@ -5,6 +5,7 @@ use super::cache::Digest;
 use super::wire;
 use crate::config::glob::{dir_glob, entries};
 use crate::config::paths::dirname;
+use crate::rubycop::{Loaded, Module, Written};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 /// Whether the corrections of RuboCop's cops are safe, or `None` for a cop that
@@ -18,6 +19,18 @@ pub(super) struct View {
     /// Cops whose answers depend on more than the file, with a checksum of it.
     pub(super) externals: BTreeMap<String, String>,
 }
+
+/// Lines that say what the loaded code is like, which are read on demand.
+const CLASSES: [&str; 8] = [
+    "callbacks",
+    "source",
+    "class",
+    "module",
+    "extended",
+    "method",
+    "function",
+    "added",
+];
 
 /// The `hello` file, read.
 #[derive(Debug, Default)]
@@ -45,6 +58,10 @@ impl Facts {
         let mut facts = Self::default();
         let mut code = Digest::default();
         for line in text.lines() {
+            let kind = line.split('\t').next().unwrap_or_default();
+            if CLASSES.contains(&kind) {
+                continue;
+            }
             let fields = wire::fields(line);
             match (fields[0].as_str(), &fields[1..]) {
                 ("version", [version]) => facts.version = version.clone(),
@@ -82,6 +99,64 @@ impl Facts {
         facts.code = code.text();
         facts.text = text;
         (!facts.version.is_empty()).then_some(facts)
+    }
+
+    /// Cops with all methods of theirs that RuboCop may call while it inspects a
+    /// file, and the calls that they are restricted to, if they are.
+    pub(super) fn callbacks(&self) -> impl Iterator<Item = (String, Vec<String>, Vec<String>)> {
+        let lines = self.text.lines();
+        let lines = lines.filter(|line| line.starts_with("callbacks\t"));
+        lines.filter_map(|line| {
+            let mut fields = wire::fields(line).into_iter().skip(1);
+            let (cop, callbacks) = (fields.next()?, fields.next()?);
+            let callbacks = callbacks.split_whitespace().map(str::to_owned);
+            Some((cop, callbacks.collect(), fields.collect()))
+        })
+    }
+
+    /// What Ruby says of the cops' code.
+    pub(super) fn loaded(&self) -> Loaded {
+        let mut loaded = Loaded::default();
+        let mut module = (String::new(), Module::default());
+        for line in self.text.lines() {
+            let mut fields = wire::fields(line).into_iter();
+            let kind = fields.next().unwrap_or_default();
+            let is_code = CLASSES.contains(&&*kind) || matches!(&*kind, "code" | "fixed");
+            if !is_code || kind == "callbacks" {
+                continue;
+            }
+            let Some(first) = fields.next() else { continue };
+            let mut written = |into: &mut Vec<Written>| {
+                if let (Some(file), Some(line)) = (fields.next(), fields.next()) {
+                    let line = line.parse().unwrap_or_default();
+                    let name = first.clone();
+                    into.push(Written { name, file, line });
+                }
+            };
+            match &*kind {
+                "source" => loaded.sources.push(first),
+                "code" | "fixed" => loaded.files.push(first),
+                "class" => {
+                    loaded.classes.insert(first, fields.next());
+                }
+                "added" => loaded
+                    .added
+                    .push((first, fields.next().unwrap_or_default())),
+                "module" => {
+                    let next = Module {
+                        above: fields.collect(),
+                        ..Module::default()
+                    };
+                    let (name, last) = std::mem::replace(&mut module, (first, next));
+                    loaded.modules.insert(name, last);
+                }
+                "extended" => module.1.extended = fields.collect(),
+                "method" => written(&mut module.1.methods),
+                _ => written(&mut module.1.functions),
+            }
+        }
+        loaded.modules.insert(module.0, module.1);
+        loaded
     }
 
     /// A digest of everything on disk that the answer came from. `None` if that

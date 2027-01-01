@@ -12,7 +12,7 @@ use crate::config::{
     Config, ConfigStore, Env, LoadError, LoadOptions, Map, Origins, POINTER, Place, Registry,
     Setting, Value, department_of, find_ruby_cop, regexp_to_s, similar,
 };
-use crate::fallback::Command;
+use crate::fallback::{Command, latest_verdicts};
 use std::io::Write;
 use std::sync::Arc;
 
@@ -517,7 +517,12 @@ impl<'a> Cop<'a> {
                 "RuboCop {version}, which this project has; what is said here is {RUBOCOP_VERSION}'s"
             ),
             None if linter.has(self.name) => "rustycop".into(),
-            None => "RuboCop, which rustycop starts for it".into(),
+            None => {
+                let root = options.cache_root.as_deref();
+                let verdicts = latest_verdicts(config, env, options.cache, root);
+                let known = verdicts.and_then(|verdicts| verdicts.describe(self.name));
+                known.unwrap_or_else(|| "RuboCop, which rustycop starts for it".into())
+            }
         };
         here.push(format!("Run by:      {runner}"));
         if let Some(source) = &self.source {

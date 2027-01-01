@@ -119,6 +119,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             files: library.files.iter().map(|file| file.path.clone()).collect(),
             corrects: parts.corrects,
             requirements: parts.requirements.clone(),
+            lacks: library.lacks,
             types: vec![Type::default()],
             ..Program::default()
         };
@@ -448,6 +449,13 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             self.tables();
         }
         self.class = 0;
+        self.program.chains = self.parts.iter().map(|parts| parts.chain.clone()).collect();
+        let mut uses = self.program.chains.concat();
+        uses.extend(self.functions.keys().map(|(module, _)| module));
+        uses.extend(self.types.keys());
+        uses.sort_unstable();
+        uses.dedup();
+        self.program.uses = uses;
     }
 
     /// Fills `Program::types` with what has been asked for so far.
