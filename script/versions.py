@@ -1,0 +1,377 @@
+#!/usr/bin/env python3
+"""Compare a RuboCop release with the one that rustycop mirrors, cop by cop.
+
+usage: script/versions.py VERSION... [--files LIST]   compare, report, and update src/versions.tsv
+       script/versions.py --table                     write src/versions.tsv from what was compared
+       script/versions.py --try VERSION...            run rustycop in small projects with that RuboCop
+
+Both versions answer the inputs of both versions' cop specs, and our own examples, under the defaults of VERSION. So
+this tells what a release changed whether we have the cop or not. Cops we have are marked with `*`: those that differ
+need work when VERSION becomes the reference. The table gets the cops and formats that are the same.
+
+--try checks the rest of a run on VERSION: that its RuboCop works as our child, and that output, exit status and cache
+are right. It takes a release build with VERSION in the table.
+
+--files names a file with paths of Ruby files, one per line, to ask all cops about as well.
+
+Needs Ruby 3.4, and github.com and rubygems.org the first time. Everything goes to target/versions, or to
+$VERSIONS_WORK. Delete a file there to have that step done again. See docs/internal/rubocop-releases.md.
+"""
+
+import argparse
+import collections
+import functools
+import hashlib
+import json
+import os
+import pathlib
+import re
+import subprocess
+import sys
+import urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+WORK = pathlib.Path(os.environ.get("VERSIONS_WORK", ROOT / "target/versions")).resolve()
+RECORD = ROOT / "script/record"
+TABLE = ROOT / "src/versions.tsv"
+REFERENCE = re.search(r'REFERENCE: &str = "([\d.]+)"', (ROOT / "src/versions.rs").read_text())[1]
+# Gems that decide what cops see of a file. A project may have a RuboCop with those of its day, or has updated them since,
+# so a version is asked with both.
+SHAPING = ["parser", "prism", "regexp_parser", "rubocop-ast", "unicode-display_width"]
+# What these say is not the cop's alone, and rustycop leaves it to RuboCop.
+LEFT_OUT = {"Lint/RedundantCopDisableDirective", "Lint/Syntax"}
+# Options that hand over in other versions, unlike LASTING in src/cli/args.rs.
+FOREIGN = re.compile(r"(?:^| )(?:--(?!(?:only|except|lint|config|force-exclusion|fail-level|format|out|stderr|parallel|cache|"
+                     r"(?:no-)?color|(?:no-)?display-cop-names|extra-details)\b)|-[SsLF]\b)")
+FORMATS = {"c": "clang", "e": "emacs", "fi": "files", "g": "github", "j": "json", "o": "offenses", "p": "progress",
+           "q": "quiet", "s": "simple"}
+# Seen in corrections, and in the one format that prints them.
+CORRECTION = "other correction"
+ON_FILES = "on files: "
+UPDATED = "with the reference's gems: "
+OURS = "in our examples: "
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("versions", nargs="*")
+    parser.add_argument("--files", type=pathlib.Path)
+    parser.add_argument("--table", action="store_true")
+    parser.add_argument("--try", action="store_true", dest="trial")
+    args = parser.parse_args()
+    if not args.versions and not args.table:
+        parser.error("name a version, as in 1.94.0")
+    if args.trial:
+        sys.exit(max([try_out(number) for number in args.versions]))
+    reference = Version(REFERENCE, "reference")
+    for number in args.versions:
+        version = Version(number)
+        for side in (version, reference):
+            side.checkout()
+        found = compare(version, reference, args.files and args.files.resolve())
+        (version.dir / "found.json").write_text(json.dumps(found, indent=1, sort_keys=True) + "\n")
+        report(number, found, version, reference)
+    write_table()
+
+
+class Version:
+    def __init__(self, number, gems="own"):
+        self.number = number
+        self.dir = WORK / number
+        self.source = self.dir / "rubocop"
+        self.gems = self.dir / f"bundle-{gems}"
+
+    def checkout(self):
+        if not self.source.exists():
+            self.dir.mkdir(parents=True, exist_ok=True)
+            run(["git", "clone", "-q", "--depth", "1", "-c", "advice.detachedHead=false", "--branch", f"v{self.number}",
+                 "https://github.com/rubocop/rubocop", str(self.source)])
+
+    @functools.cached_property
+    def env(self):
+        env = {**os.environ, "BUNDLE_GEMFILE": str(self.gems / "Gemfile"), "BUNDLE_PATH": str(WORK / "gems"),
+               "BUNDLE_APP_CONFIG": str(self.gems), "RUBYLIB": str(self.source / "lib"), "TZ": "UTC", "LANG": "en_US.UTF-8",
+               "RUBOCOP_SRC": str(self.source), "RUBOCOP_CACHE_ROOT": str(WORK / "cache")}
+        for name in ["PARSER_ENGINE", "RUBYOPT"]:
+            env.pop(name, None)
+        if not (self.gems / "Gemfile.lock").exists():
+            text = (RECORD / "Gemfile").read_text()
+            if self.gems.name == "bundle-own":
+                date = run(["git", "-C", str(self.source), "log", "-1", "--format=%cs"]).strip()
+                for gem in SHAPING:
+                    text = re.sub(rf'gem "{gem}", ".*"', f'gem "{gem}", "<= {newest_by(date, gem)}"', text)
+            self.gems.mkdir(exist_ok=True)
+            (self.gems / "Gemfile").write_text(text)
+            run(["bundle", "install", "--quiet"], env=env)
+        return env
+
+    def output(self, name, script, *args, **options):
+        """The file `name` with what the Ruby script prints in this version, made if it isn't there."""
+        out = self.dir / name
+        if not out.exists():
+            part = out.with_name(name + ".part")
+            with part.open("w") as file:
+                command = ["bundle", "exec", "ruby", str(script), *map(str, args)]
+                subprocess.run(command, env=self.env, stdout=file, check=True, cwd=self.source, **options)
+            part.rename(out)
+        return out
+
+    def raw(self):
+        out, part = self.dir / "raw.jsonl", self.dir / "raw.jsonl.part"
+        if not out.exists():
+            log = self.dir / "rspec.log"
+            command = ["bundle", "exec", "rspec", "-r", str(RECORD / "hook.rb"), "spec/rubocop/cop", "--exclude-pattern",
+                       "**/internal_affairs/**", "--order", "defined", "--format", "progress"]
+            with log.open("w") as file:
+                done = subprocess.run(command, env={**self.env, "RECORD_TO": str(part)}, cwd=self.source, stdout=file,
+                                      stderr=subprocess.STDOUT)
+            if done.returncode:
+                sys.exit(f"versions: the specs of RuboCop {self.number} don't pass while being recorded; see {log}")
+            part.rename(out)
+        return out
+
+    def inputs(self):
+        source = ROOT / "tests/fixtures/rubocop" if self.number == REFERENCE else self.raw()
+        return self.output("inputs.jsonl", RECORD / "inputs.rb", source)
+
+    def defaults(self):
+        return self.output("defaults.json", RECORD / "answers.rb", "--defaults")
+
+    def traits(self):
+        lines = self.output("cops.tsv", ROOT / "tests/config/cops.rb").read_text().splitlines()
+        return {line.split("\t")[0]: line for line in lines}
+
+    def runs(self):
+        """What the command line prints, by project and arguments."""
+        cases = digest(ROOT / "tests/cli/cases.yml")
+        projects = self.yaml(self.output(f"cli-{cases}.yml", ROOT / "tests/cli/record.rb"))
+        if self.number == REFERENCE and projects != self.yaml(ROOT / "tests/cli/expected.yml"):
+            sys.exit("versions: tests/cli/record.rb doesn't give tests/cli/expected.yml, so it would show nothing of others")
+        number = f'"rubocop_version":"{self.number}"'
+        return {(project, found["args"]): {**found, "out": found["out"].replace(number, "")}
+                for project, runs in projects.items() for found in runs}
+
+    def yaml(self, file):
+        load = "require 'yaml'; require 'json'; puts JSON.dump(YAML.load_file(ARGV[0], aliases: true))"
+        return json.loads(run(["ruby", "-e", load, str(file)], env=self.env))
+
+
+@functools.cache
+def releases(gem):
+    with urllib.request.urlopen(f"https://rubygems.org/api/v1/versions/{gem}.json") as response:
+        found = json.load(response)
+    return [(v["created_at"][:10], v["number"]) for v in found if not v["prerelease"] and v["platform"] == "ruby"]
+
+
+def newest_by(date, gem):
+    return max((number for day, number in releases(gem) if day <= date), key=numeric)
+
+
+def digest(file):
+    return hashlib.md5(file.read_bytes()).hexdigest()[:8]
+
+
+def numeric(number):
+    return [int(n) for n in number.split(".")]
+
+
+def compare(version, reference, files):
+    """Kinds of differences by cop, and the formats that are the same."""
+    sides = [(version, reference), (reference, version)]
+    inputs = [reference.inputs(), version.inputs()]
+    defaults = version.defaults()
+    answers = [side.output(f"answers.{other.number}.jsonl", RECORD / "answers.rb", defaults, *inputs)
+               for side, other in sides]
+    differing, asked = collections.defaultdict(dict), collections.Counter()
+    compare_answers(*answers, differing, asked)
+    updated = Version(version.number, "reference").output(
+        f"answers-updated.{REFERENCE}.jsonl", RECORD / "answers.rb", defaults, *inputs)
+    compare_answers(updated, answers[1], differing, collections.Counter(), UPDATED)
+    examples = ROOT / "tests/fixtures/ours"
+    key = digest(examples / "index.tsv")
+    examples = reference.output(f"ours-{key}.jsonl", RECORD / "inputs.rb", examples)
+    answers = [side.output(f"ours-{key}.{other.number}.jsonl", RECORD / "answers.rb", defaults, examples)
+               for side, other in sides]
+    compare_answers(*answers, differing, asked, OURS)
+    count = 0
+    if files:
+        count = sum(1 for _ in files.open())
+        answers = []
+        for side, other in sides:
+            with files.open() as paths:
+                name = f"files-{digest(files)}.{other.number}.jsonl"
+                answers.append(side.output(name, RECORD / "corpus.rb", defaults, stdin=paths))
+        compare_answers(*answers, differing, collections.Counter(), ON_FILES)
+
+    ours, theirs = (json.loads(side.defaults().read_text()) for side in (version, reference))
+    traits = [side.traits() for side in (version, reference)]
+    for cop in ours.keys() & theirs.keys():
+        if traits[0].get(cop) != traits[1].get(cop):
+            differing[cop]["other traits"] = f"{traits[0].get(cop)!r}, {traits[1].get(cop)!r}"
+        # `Preview` is for the config loader, and the loader is compared in each run.
+        if options := ((ours[cop] or {}).keys() ^ (theirs[cop] or {}).keys()) - {"Preview"}:
+            differing[cop]["other options"] = ", ".join(sorted(options))
+    return {
+        "reference": REFERENCE,
+        "inputs": sum(asked.values()),
+        "files": count,
+        "gems": {gem: locked(version, gem) for gem in SHAPING},
+        "asked": {cop: asked[cop] for cop in sorted(asked)},
+        "differing": differing,
+        "formats": same_formats(version, reference),
+        "removed": sorted(ours.keys() - theirs.keys()),
+        "added": sorted(theirs.keys() - ours.keys()),
+    }
+
+
+def compare_answers(left, right, differing, asked, where=""):
+    sides = [{(a["cop"], a["id"]): (a["spec"], a["answer"]) for a in map(json.loads, file.open())} for file in (left, right)]
+    for key in sides[0].keys() | sides[1].keys():
+        cop = key[0]
+        asked[cop] += 1
+        spec = (sides[0].get(key) or sides[1].get(key))[0]
+        # A file without an answer has no offenses.
+        if kind := kind_of(*(side.get(key, (None, []))[1] for side in sides)):
+            differing[cop].setdefault(where + kind, spec)
+
+
+def kind_of(ours, theirs):
+    """In which way `theirs` departs from `ours`, or None."""
+    if isinstance(ours, str) or isinstance(theirs, str):
+        return None if ours == theirs else "crashes"
+    plain = lambda side: sorted(({k: v for k, v in o.items() if k != "safe"} for o in side), key=json.dumps)
+    ours, theirs = plain(ours), plain(theirs)
+    if ours == theirs:
+        return None
+    if len(ours) != len(theirs):
+        return "finds more" if len(theirs) > len(ours) else "finds less"
+    visible = lambda side: sorted(json.dumps({k: v for k, v in o.items() if k != "edits"}) for o in side)
+    if visible(ours) == visible(theirs):
+        return CORRECTION
+    for key in ["at", "message", "severity"]:
+        if sorted(json.dumps(o[key]) for o in ours) != sorted(json.dumps(o[key]) for o in theirs):
+            return {"at": "other place"}.get(key, f"other {key}")
+    return "correctable or not"
+
+
+def locked(version, gem):
+    version.env  # Writes the lockfile.
+    return re.search(rf"^    {gem} \(([\d.]+)\)", (version.gems / "Gemfile.lock").read_text(), re.MULTILINE)[1]
+
+
+def same_formats(version, reference):
+    """Formats that print the same for every command line that uses them."""
+    runs, theirs = version.runs(), reference.runs()
+    verdicts = collections.defaultdict(list)
+    for (project, args), found in runs.items():
+        # RuboCop itself prints what it has to say about config and pending cops.
+        if project not in ("mixed", "bundle") or FOREIGN.search(args):
+            continue
+        for name in re.findall(r"(?:-f ?|--format[ =])(\S+)", args) or ["progress"]:
+            verdicts[FORMATS.get(name, name)].append(found == theirs[project, args])
+    return sorted(name for name, same in verdicts.items() if all(same) and name in FORMATS.values())
+
+
+def try_out(number):
+    """The exit status of compare.py with that version's release."""
+    gems = WORK / number / "bundle-project"
+    gems.mkdir(parents=True, exist_ok=True)
+    # With what tests/fallback/projects.yml needs.
+    (gems / "Gemfile").write_text(f"""source 'https://rubygems.org'
+gem 'rubocop', '{number}'
+gem 'rubocop-rails'
+gem 'rubocop-md'
+gem 'rubocop-performance'
+""")
+    env = {**os.environ, "BUNDLE_GEMFILE": str(gems / "Gemfile"), "BUNDLE_PATH": str(WORK / "gems"),
+           "BUNDLE_APP_CONFIG": str(gems)}
+    run(["bundle", "install", "--quiet"], env=env)
+    print(f"RuboCop {number}", flush=True)
+    compare = [sys.executable, str(ROOT / "script/fallback/compare.py"), "--rubocop", number]
+    return subprocess.run(compare, env=env).returncode
+
+
+def ported(cops):
+    """Those with a file in src/cops, which is named after the cop."""
+    files = {f"{file.parent.name}/{file.stem}".replace("_", "") for file in (ROOT / "src/cops").glob("*/*.rs")}
+    return {cop for cop in cops if cop.lower() in files}
+
+
+def holds(found, cop, strictly):
+    """Whether the cop is the same: to the edit, or as far as a plain run shows."""
+    kinds = {kind.split(": ")[-1] for kind in found["differing"].get(cop, {})}
+    return not kinds if strictly else kinds <= {CORRECTION}
+
+
+def report(number, found, version, reference):
+    old, new = sorted([version, reference], key=lambda v: numeric(v.number))
+    changes = (new.source / "CHANGELOG.md").read_text()
+    changes = changes.split(f"\n## {new.number} ", 1)[-1].split(f"\n## {old.number} ", 1)[0]
+    named = set(re.findall(r"`([A-Z]\w+/[A-Z]\w+)`", changes))
+    differing, cops = found["differing"], found["asked"].keys()
+    have = ported(cops)
+    visible = sum(not holds(found, cop, strictly=False) for cop in cops)
+    print(f"RuboCop {number} against {REFERENCE}: {len(differing)} of {len(cops)} cops differ, {visible} of them in more "
+          f"than corrections ({found['inputs']} inputs, {found['files']} files)")
+    print(f"formats that are the same: {', '.join(found['formats']) or 'none'}")
+    for key, where in [("removed", number), ("added", REFERENCE)]:
+        if found[key]:
+            print(f"only in {where}: {', '.join(found[key])}")
+    for cop in sorted(differing, key=lambda cop: (cop not in have, cop)):
+        print(f"{'*' if cop in have else ' '} {cop}")
+        for kind, example in sorted(differing[cop].items()):
+            if kind.startswith(UPDATED) and kind.removeprefix(UPDATED) in differing[cop]:
+                continue
+            print(f"      {kind}: {example}")
+    if silent := sorted((named & cops) - differing.keys(), key=lambda cop: (cop not in have, cop)):
+        print("\nNamed in the changelog though no answer differs. Read the entries of those marked:")
+        for cop in silent:
+            print(f"{'*' if cop in have else ' '} {cop}")
+    print()
+
+
+def write_table():
+    compared = {file.parent.name: json.loads(file.read_text()) for file in WORK.glob("*/found.json")}
+    compared = {number: found for number, found in compared.items() if found["reference"] == REFERENCE}
+    evidence, same = kept(compared.keys())
+    for number, found in compared.items():
+        # Nearly every command would be RuboCop's without its default format.
+        if "progress" not in found["formats"]:
+            continue
+        gems = " ".join(f"{gem} {version}" for gem, version in found["gems"].items())
+        evidence[number] = f"{found['inputs']} inputs, {found['files']} files, {gems}"
+        for name in found["formats"]:
+            same["format", name].append(number)
+        for cop in found["asked"].keys() - LEFT_OUT:
+            if holds(found, cop, strictly=True):
+                same["cop", cop].append(number)
+            elif holds(found, cop, strictly=False):
+                same["lint", cop].append(number)
+    newest_first = functools.partial(sorted, key=numeric, reverse=True)
+    lines = ["# What is the same in other RuboCops as in the reference. Written by script/versions.py.",
+             "# `cop` is the same with its corrections, `lint` without them.",
+             f"reference\t{REFERENCE}\t-"]
+    lines += [f"version\t{number}\t{evidence[number]}" for number in newest_first(evidence)]
+    lines += [f"{kind}\t{name}\t{' '.join(newest_first(where))}" for (kind, name), where in sorted(same.items())]
+    TABLE.write_text("\n".join(lines) + "\n")
+    print(f"wrote {TABLE.relative_to(ROOT)}: {len(evidence)} versions")
+
+
+def kept(compared):
+    """What the table has on versions that were compared with this reference elsewhere."""
+    rows = [line.split("\t") for line in TABLE.read_text().splitlines() if not line.startswith("#")]
+    evidence, same = {}, collections.defaultdict(list)
+    if ["reference", REFERENCE, "-"] in rows:
+        evidence = {name: text for kind, name, text in rows if kind == "version" and name not in compared}
+        for kind, name, where in rows:
+            if kind in ("cop", "lint", "format") and (numbers := [n for n in where.split() if n in evidence]):
+                same[kind, name] = numbers
+    return evidence, same
+
+
+def run(command, **options):
+    return subprocess.run(command, check=True, stdout=subprocess.PIPE, text=True, **options).stdout
+
+
+if __name__ == "__main__":
+    main()

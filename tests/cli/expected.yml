@@ -112,6 +112,64 @@ mixed:
   status: 1
   out: "== b.rb ==\nE:  1:  1: [Correctable] Lint/UselessAssignment: Useless\tassignment a\n\n4 files inspected, 1 offense detected, 1 offense autocorrectable\n"
   err: ''
+- args: "-f progress --only Style/Copyright b.rb"
+  status: 1
+  out: |
+    Inspecting 1 file
+    C
+
+    Offenses:
+
+    b.rb:1:1: C: Style/Copyright: Missing.
+
+    1 file inspected, 1 offense detected
+  err: ''
+- args: "-f simple --only Style/Copyright b.rb"
+  status: 1
+  out: |
+    == b.rb ==
+    C:  1:  1: Style/Copyright: Missing.
+
+    1 file inspected, 1 offense detected
+  err: ''
+- args: "-f clang --only Style/Copyright b.rb"
+  status: 1
+  out: |
+    b.rb:1:1: C: Style/Copyright: Missing.
+
+    1 file inspected, 1 offense detected
+  err: ''
+- args: "-f emacs --only Style/Copyright b.rb"
+  status: 1
+  out: "@/b.rb:1:1: C: Style/Copyright: Missing.\n"
+  err: ''
+- args: "-f quiet --only Style/Copyright b.rb"
+  status: 1
+  out: |
+    == b.rb ==
+    C:  1:  1: Style/Copyright: Missing.
+
+    1 file inspected, 1 offense detected
+  err: ''
+- args: "-f files --only Style/Copyright b.rb"
+  status: 1
+  out: "@/b.rb\n"
+  err: ''
+- args: "-f offenses --only Style/Copyright b.rb"
+  status: 1
+  out: |2+
+
+    1  Style/Copyright [Safe Correctable]
+    --
+    1  Total in 1 file
+
+  err: ''
+- args: "-f github --only Style/Copyright b.rb"
+  status: 1
+  out: |2
+
+    ::error file=b.rb,line=1,col=1::Style/Copyright: Missing.
+  err: ''
 - args: "-f simple --fail-level fatal"
   status: 0
   out: "== b.rb ==\nE:  1:  1: [Correctable] Lint/UselessAssignment: Useless\tassignment a\nC:  1:  1: Style/Copyright: Missing.\nC:  1: 10: Style/StringLiterals: Quotes.\n== lib/many.rb ==\nC:  2:  1: [Correctable] Layout/IndentationWidth: Use 2.\nC:  2: 13: [Correctable] Style/StringLiterals: Prefer 'b' over \"b\".\nR:  3:  3: Style/GuardClause: 100% if\nis bad\n\n4 files inspected, 6 offenses detected, 3 offenses autocorrectable\n"

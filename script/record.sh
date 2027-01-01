@@ -3,7 +3,7 @@
 # to our examples in tests/fixtures/ours, and the planning table beside the
 # research.
 #
-# usage: script/record.sh <rubocop checkout at v1.93.0> [--ours]
+# usage: script/record.sh <rubocop checkout at the tag that src/versions.rs names> [--ours]
 #
 # --ours records only our examples, which takes seconds.
 #
@@ -11,9 +11,10 @@
 # default target/record/gems. Running it twice gives identical files; CI can
 # re-record and fail on a diff.
 set -euo pipefail
-export RUBOCOP_SRC=${1:?usage: script/record.sh <rubocop checkout at v1.93.0> [--ours]}
-RUBOCOP_SRC=$(cd "$RUBOCOP_SRC" && pwd)
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+tag=v$(sed -n 's/.*REFERENCE: &str = "\(.*\)";/\1/p' "$root/src/versions.rs")
+export RUBOCOP_SRC=${1:?usage: script/record.sh <rubocop checkout at $tag> [--ours]}
+RUBOCOP_SRC=$(cd "$RUBOCOP_SRC" && pwd)
 work=$root/target/record
 mkdir -p "$work"
 
@@ -24,8 +25,8 @@ export RECORD_TO=$work/raw.jsonl
 export TZ=UTC LANG=en_US.UTF-8
 unset PARSER_ENGINE RUBYOPT
 
-if [[ $(git -C "$RUBOCOP_SRC" describe --tags --exact-match 2>/dev/null) != v1.93.0 ]]; then
-  echo "record: $RUBOCOP_SRC is not at v1.93.0" >&2
+if [[ $(git -C "$RUBOCOP_SRC" describe --tags --exact-match 2>/dev/null) != "$tag" ]]; then
+  echo "record: $RUBOCOP_SRC is not at $tag" >&2
   exit 2
 fi
 bundle check >/dev/null || bundle install --quiet

@@ -2,9 +2,9 @@
 
 use super::Io;
 use super::args::Options;
-use super::format::{RUBOCOP_VERSION, count};
 use super::lint::FileReport;
 use super::style::Style;
+use super::{RUBOCOP_VERSION, format::count};
 use crate::config::{Config, Env, department_of, locked_gems};
 use crate::fallback::Summary;
 use std::collections::{BTreeMap, BTreeSet};

@@ -55,6 +55,15 @@ projects:
       - -f clang --display-suppressed --color
       - -f simple --display-only-correctable
       - -f simple --display-only-fail-level-offenses --fail-level E
+      # One offense in one file: the other cases have plurals.
+      - -f progress --only Style/Copyright b.rb
+      - -f simple --only Style/Copyright b.rb
+      - -f clang --only Style/Copyright b.rb
+      - -f emacs --only Style/Copyright b.rb
+      - -f quiet --only Style/Copyright b.rb
+      - -f files --only Style/Copyright b.rb
+      - -f offenses --only Style/Copyright b.rb
+      - -f github --only Style/Copyright b.rb
       - -f simple --fail-level fatal
       - -f simple --fail-level A lib
       - --fail-level A lib/clean.rb

@@ -8,12 +8,10 @@ use crate::config::{Config, Env, POINTER};
 use crate::cop::Severity;
 use crate::engine::Location;
 use crate::fallback::Corrections;
+use crate::versions::REFERENCE;
 use std::collections::BTreeMap;
 use std::fmt::Write;
 use unicode_width::UnicodeWidthStr;
-
-/// The release whose behavior and output we match.
-pub(crate) const RUBOCOP_VERSION: &str = "1.93.0";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Format {
@@ -406,7 +404,7 @@ impl<'a> Formatter<'a> {
     fn json_start(&mut self) -> std::fmt::Result {
         write!(
             self.out,
-            "{{\"metadata\":{{\"rubocop_version\":\"{RUBOCOP_VERSION}\",\
+            "{{\"metadata\":{{\"rubocop_version\":\"{REFERENCE}\",\
              \"rustycop_version\":\"{}\"}},\"files\":[",
             env!("CARGO_PKG_VERSION")
         )

@@ -19,6 +19,7 @@ mod scopes;
 mod source;
 pub mod testing;
 mod tree;
+mod versions;
 
 /// Compiles the cop in the guide.
 #[cfg(doctest)]

@@ -33,7 +33,7 @@ use std::time::Instant;
 use style::Style;
 use todo::Facts;
 
-pub(crate) use format::RUBOCOP_VERSION;
+pub(crate) use crate::versions::REFERENCE as RUBOCOP_VERSION;
 
 // RuboCop's exit codes.
 const SUCCESS: u8 = 0;
