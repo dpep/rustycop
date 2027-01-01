@@ -1,16 +1,176 @@
 //! RuboCop's `Util`, and what Ruby's regexps mean by their letters.
 
-use crate::plugin::{Cx, Span};
+use crate::plugin::{Cx, Node, RubyRegex, Span};
+use std::sync::LazyLock;
 
 /// What `\s` matches. Rust's `is_ascii_whitespace` leaves out the vertical tab.
 pub fn is_space(c: char) -> bool {
     matches!(c, ' ' | '\t'..='\r')
 }
 
-/// Nothing but whitespace precedes it on its line: `begins_its_line?`.
+/// Nothing but whitespace precedes it on its line: `begins_its_line?`. An
+/// empty line, or the end of the file, begins with nothing.
 pub fn begins_its_line(cx: &Cx<'_>, at: impl Into<Span>) -> bool {
     let start = at.into().start;
     let line = cx.source().line_span(cx.line(start));
-    let before = cx.text(Span::new(line.start, start));
-    before.chars().all(is_space) && !cx.source().text()[start as usize..].starts_with(is_space)
+    let (before, after) = cx.text(line).split_at((start - line.start) as usize);
+    before.chars().all(is_space) && after.chars().next().is_some_and(|c| !is_space(c))
+}
+
+/// Both start on the same line.
+pub fn same_line(cx: &Cx<'_>, a: impl Into<Span>, b: impl Into<Span>) -> bool {
+    cx.line(a.into().start) == cx.line(b.into().start)
+}
+
+/// What `a` is in `a.b { }.c`. `None` if the first call has no receiver.
+pub fn first_part_of_call_chain(mut node: Node<'_>) -> Option<Node<'_>> {
+    loop {
+        node = match node.kind() {
+            kind if kind.is_call() => node.receiver()?,
+            kind if kind.is_any_block() => node.send_node()?,
+            _ => return Some(node),
+        };
+    }
+}
+
+/// Whether a string would change, or need escaping, between single quotes.
+/// Takes the source of the literal: it has a `'`, or a backslash that escapes
+/// something other than a backslash or `"`.
+pub fn double_quotes_required(source: &str) -> bool {
+    let bytes = source.as_bytes();
+    let Some(first) = memchr::memchr2(b'\'', b'\\', bytes) else {
+        return false;
+    };
+    let mut at = first;
+    while at < bytes.len() {
+        match bytes[at] {
+            b'\'' => return true,
+            b'\\' => {
+                let run = bytes[at..].iter().take_while(|&&b| b == b'\\').count();
+                at += run;
+                if run % 2 == 1 && bytes.get(at) != Some(&b'"') {
+                    return true;
+                }
+            }
+            _ => at += 1,
+        }
+    }
+    false
+}
+
+/// What Oniguruma's Unicode 16.0 has, and the 15.0 of Ruby 3.4 has not.
+#[rustfmt::skip]
+const SINCE_RUBY_3_4: [(u32, u32); 50] = [
+    (0x897, 0x897), (0x1b4e, 0x1b4f), (0x1b7f, 0x1b7f), (0x1c89, 0x1c8a),
+    (0x2427, 0x2429), (0x2ffc, 0x2fff), (0x31e4, 0x31e5), (0x31ef, 0x31ef),
+    (0xa7cb, 0xa7cd), (0xa7da, 0xa7dc), (0x105c0, 0x105f3), (0x10d40, 0x10d65),
+    (0x10d69, 0x10d85), (0x10d8e, 0x10d8f), (0x10ec2, 0x10ec4), (0x10efc, 0x10efc),
+    (0x11380, 0x11389), (0x1138b, 0x1138b), (0x1138e, 0x1138e), (0x11390, 0x113b5),
+    (0x113b7, 0x113c0), (0x113c2, 0x113c2), (0x113c5, 0x113c5), (0x113c7, 0x113ca),
+    (0x113cc, 0x113d5), (0x113d7, 0x113d8), (0x113e1, 0x113e2), (0x116d0, 0x116e3),
+    (0x11bc0, 0x11be1), (0x11bf0, 0x11bf9), (0x11f5a, 0x11f5a), (0x13460, 0x143fa),
+    (0x16100, 0x16139), (0x16d40, 0x16d79), (0x18cff, 0x18cff), (0x1cc00, 0x1ccf9),
+    (0x1cd00, 0x1ceb3), (0x1e5d0, 0x1e5fa), (0x1e5ff, 0x1e5ff), (0x1f8b2, 0x1f8bb),
+    (0x1f8c0, 0x1f8c1), (0x1fa89, 0x1fa89), (0x1fa8f, 0x1fa8f), (0x1fabe, 0x1fabe),
+    (0x1fac6, 0x1fac6), (0x1fadc, 0x1fadc), (0x1fadf, 0x1fadf), (0x1fae9, 0x1fae9),
+    (0x1fbcb, 0x1fbef), (0x2ebf0, 0x2ee5d),
+];
+
+/// Ruby's `String#inspect`. It escapes characters its Unicode version doesn't
+/// have, which for Ruby 3.4 is 15.0. Another Ruby may print more of them.
+pub fn inspect(text: &str) -> String {
+    static PRINTABLE: LazyLock<RubyRegex> =
+        LazyLock::new(|| RubyRegex::new(r"\A[[:print:]]\z").expect("the pattern is fixed"));
+    let mut out = String::with_capacity(text.len() + 2);
+    out.push('"');
+    let mut chars = text.chars().peekable();
+    while let Some(c) = chars.next() {
+        let escape = match c {
+            '"' => "\\\"",
+            '\\' => "\\\\",
+            '#' if chars.peek().is_some_and(|next| "{$@".contains(*next)) => "\\#",
+            ' '..='~' => {
+                out.push(c);
+                continue;
+            }
+            '\n' => "\\n",
+            '\t' => "\\t",
+            '\r' => "\\r",
+            '\x1b' => "\\e",
+            '\x07' => "\\a",
+            '\x08' => "\\b",
+            '\x0b' => "\\v",
+            '\x0c' => "\\f",
+            _ if !is_since_ruby_3_4(c) && PRINTABLE.is_match(c.encode_utf8(&mut [0; 4])) => {
+                out.push(c);
+                continue;
+            }
+            _ => {
+                out.push_str(&match u32::from(c) {
+                    code @ ..=0xffff => format!("\\u{code:04X}"),
+                    code => format!("\\u{{{code:X}}}"),
+                });
+                continue;
+            }
+        };
+        out.push_str(escape);
+    }
+    out.push('"');
+    out
+}
+
+fn is_since_ruby_3_4(c: char) -> bool {
+    let c = u32::from(c);
+    SINCE_RUBY_3_4
+        .iter()
+        .any(|&(first, last)| (first..=last).contains(&c))
+}
+
+/// A literal for the string: in single quotes unless it needs double ones.
+pub fn to_string_literal(text: &str) -> String {
+    let inspected = inspect(text);
+    let inside = inspected[1..inspected.len() - 1].replace("\\\"", "\"");
+    if double_quotes_required(&inside) {
+        return inspected;
+    }
+    // `\"` stays as it is: RuboCop doesn't double a backslash before a quote.
+    let text = text.replace('\\', "\\\\").replace("\\\"", "\"");
+    format!("'{text}'")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Recorded from Ruby 3.4.
+    #[test]
+    fn inspects_as_ruby_does() {
+        for (text, expected) in [
+            (
+                "\x01\x7f\x1b\x07\x08\x0b\x0c\0",
+                r#""\u0001\u007F\e\a\b\v\f\u0000""#,
+            ),
+            ("\u{e9}\u{1f600}\u{e000}", "\"\u{e9}\u{1f600}\u{e000}\""),
+            ("\u{2028}\u{378}\u{10ffff}", r#""\u2028\u0378\u{10FFFF}""#),
+            ("\u{1fae9}", r#""\u{1FAE9}""#),
+            (r##"#{a} #$a #a \ ""##, r##""\#{a} \#$a #a \\ \"""##),
+        ] {
+            assert_eq!(inspect(text), expected);
+        }
+    }
+
+    #[test]
+    fn backslashes_count_by_twos() {
+        for (source, required) in [
+            (r#""a""#, false),
+            (r#""it's""#, true),
+            (r#""\n""#, true),
+            (r#""\\n""#, false),
+            (r#""\\\n""#, true),
+            (r#""\"""#, false),
+            (r"\", true),
+        ] {
+            assert_eq!(double_quotes_required(source), required, "{source}");
+        }
+    }
 }

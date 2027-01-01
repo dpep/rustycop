@@ -1,2 +1,3 @@
 # Where we answer differently from RuboCop 1.93.0, and why that is accepted.
 # cop <tab> case, as the conformance run prints it, or `*` for a cop no fixture exercises <tab> reason
+Style/RedundantParentheses	style/redundant_parentheses_spec.rb:5.25	`(retry)` outside a rescue: Prism rejects it, as Ruby does, and RuboCop uses an older parser for targets below 3.3

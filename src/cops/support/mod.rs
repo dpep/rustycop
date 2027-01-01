@@ -1,6 +1,18 @@
 //! What several cops need, in files named after RuboCop's mixins.
 // Written by script/cops.py.
 
+pub mod alignment;
+pub mod allowed_methods;
+pub mod allowed_pattern;
 pub mod configurable_enforced_style;
+pub mod ignored_node;
+pub mod line_length_help;
+pub mod min_body_length;
+pub mod parentheses;
+pub mod range_help;
+pub mod reparsed_equivalence;
+pub mod rescue_node;
+pub mod statement_modifier;
+pub mod string_literals_help;
 pub mod trailing_comma;
 pub mod util;
