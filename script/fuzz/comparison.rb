@@ -80,6 +80,7 @@ class Comparison
   def answer(sample, theirs, ours)
     rejected = [theirs, ours].count { |said| syntax?(said) }
     skipped = if theirs["errors"] then :raised
+              elsif ours["left"] then :left
               # Below 3.3 RuboCop has another parser, which takes and rejects other code.
               elsif rejected == 2 || (rejected == 1 && sample.ruby.to_f < 3.3) then :unparsed
               end
@@ -135,7 +136,12 @@ class Comparison
     Process.wait(Process.spawn(@binary, *arguments, chdir: @dir, out:, err:, **limits))
     return if $?.signaled? || $?.exitstatus > 2 || File.size(out) >= OUTPUT
 
-    JSON.parse(File.read(out))["files"].to_h { |file| [file["path"], file.slice("offenses", "errors")] }
+    # Files that are RuboCop's are named with the reason, once for each cop or for all.
+    left = File.read(err).scan(/^  (.+?): /).flatten.to_set
+    JSON.parse(File.read(out))["files"].to_h do |file|
+      said = file.slice("offenses", "errors")
+      [file["path"], left.include?(file["path"]) ? said.merge("left" => true) : said]
+    end
   rescue JSON::ParserError
     raise Broken, "rustycop printed no report (#{$?}): #{File.read(err)[0, 1000]}"
   end

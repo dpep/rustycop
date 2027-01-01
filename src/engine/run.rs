@@ -54,7 +54,13 @@ impl Worker {
             SourceError::TooLarge => Failure::Unsupported("the file is over 2 GB".into()),
         })?;
         match self.ast.parse(source, RubyVersion(ruby.0, ruby.1), tokens) {
-            Ok(()) => Ok(&self.ast),
+            Ok(()) => match self.ast.differs() {
+                None => Ok(&self.ast),
+                Some(what) => Err(Failure::Unsupported(format!(
+                    "{what}, for Ruby {}.{}",
+                    ruby.0, ruby.1
+                ))),
+            },
             Err(ParseError::Syntax(errors)) => Err(Failure::Syntax(errors)),
             Err(ParseError::TooDeep) => {
                 Err(Failure::Unsupported("the code is nested too deeply".into()))

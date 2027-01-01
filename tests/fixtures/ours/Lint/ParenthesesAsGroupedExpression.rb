@@ -62,3 +62,5 @@ a (b(c d))
 a ((b c) + 1)
 a (b(1) { c d })
 a (b.c = (d e))
+#--- {"ruby":"2.7","why":"this is a `match_pattern` before Ruby 3.0"}
+a.do_something (a in a)

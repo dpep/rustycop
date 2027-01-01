@@ -202,6 +202,7 @@ fn is_same(a: &[u8], b: &[u8]) -> bool {
 pub struct Ast {
     source: Source,
     version: RubyVersion,
+    differs: Option<&'static str>,
     tree: Tree,
     comment_spans: Vec<Span>,
     comments: OnceLock<Vec<Comment>>,
@@ -248,6 +249,12 @@ impl Ast {
         self.version
     }
 
+    /// Code of which RuboCop has another tree, or none. Below Ruby 3.3 it uses an older
+    /// parser.
+    pub(crate) fn differs(&self) -> Option<&'static str> {
+        self.differs
+    }
+
     /// The names in this file, for tables that `Node::name_index` indexes.
     pub(crate) fn name_count(&self) -> usize {
         self.tree.name_count as usize
@@ -255,6 +262,7 @@ impl Ast {
 
     fn clear(&mut self) {
         self.tree.clear();
+        self.differs = None;
         self.comment_spans.clear();
         self.comments = OnceLock::new();
         self.tokens_by_kind = OnceLock::new();
@@ -297,7 +305,8 @@ impl Ast {
         let result = if parsed.has_errors() {
             Err(ParseError::Syntax(parsed.errors().map(keep).collect()))
         } else {
-            lower::lower(&parsed, &self.source, &mut self.tree)
+            lower::lower(&parsed, &self.source, self.version, &mut self.tree)
+                .map(|differs| self.differs = differs)
         };
         drop(parsed);
         if self.source.has_end_marker() {

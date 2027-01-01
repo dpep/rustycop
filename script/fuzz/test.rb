@@ -48,6 +48,11 @@ test("the same answer is no difference") do
   equal [1, false, nil], [answer.theirs.size, answer.differs?, answer.skipped]
 end
 
+test("a file that is left to RuboCop is not compared") do
+  answer = compare(sample) { |said| said.transform_values { { "offenses" => [], "left" => true } } }.first
+  equal [:left, false], [answer.skipped, answer.differs?]
+end
+
 {
   "message" => "no", "severity" => "error", "correctable" => false, "cop_name" => "Style/Not",
   "correction" => { "safe" => true, "edits" => [] }, "location" => {}

@@ -26,7 +26,8 @@ class Command
     run as it is.
 
     "options" counts the sets of options with offenses, of those tried. "compared" leaves out
-    what doesn't parse, and files on which RuboCop's own cop raised an error.
+    what doesn't parse, files on which RuboCop's own cop raised an error, and those that rustycop
+    leaves to RuboCop.
   TEXT
   AFTER = <<~TEXT
 
@@ -100,6 +101,7 @@ class Command
     firing = compared.select { |answer| answer.theirs.any? { |offense| offense["cop_name"] == cop } }
     counts = {
       files: answers.size, refused: answers.count(&:nil?), parse: answers.compact.count { |answer| answer.skipped != :unparsed }, compared: compared.size,
+      left: answers.compact.count { |answer| answer.skipped == :left },
       options: compared.map { |answer| answer.sample.config }.uniq.size, firing: firing.map { |answer| answer.sample.config }.uniq.size,
       offenses: firing.sum { |answer| answer.theirs.count { |offense| offense["cop_name"] == cop } }
     }
@@ -125,6 +127,8 @@ class Command
     wrong = results.select { |result| result.differing.positive? }
     wrong.each { |result| result.shown.each { |answer| show(result.cop, answer) } }
     wrong.each { |result| keep(result.cop, result.shown) } if @keep
+    left = results.select { |result| result.counts[:left].positive? }
+    left.each { |result| puts "", "#{result.cop}: rustycop leaves #{result.counts[:left]} files to RuboCop" }
     refused = results.select { |result| result.counts[:refused].positive? }
     refused.each { |result| puts "", "#{result.cop}: RuboCop refuses the options of #{result.counts[:refused]} files" }
     silent = results.select { |result| result.counts[:offenses].zero? }.map(&:cop)

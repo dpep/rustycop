@@ -105,6 +105,11 @@
 {"at":[60,2,60,2,1],"severity":"warning","message":"`(b(c d))` interpreted as grouped expression.","correctable":true,"safe":true,"edits":[[692,693,""]]},
 {"at":[61,2,61,2,1],"severity":"warning","message":"`((b c) + 1)` interpreted as grouped expression.","correctable":true,"safe":true,"edits":[[703,704,""]]},
 {"at":[62,2,62,2,1],"severity":"warning","message":"`(b(1) { c d })` interpreted as grouped expression.","correctable":true,"safe":true,"edits":[[717,718,""]]},
-{"at":[63,2,63,2,1],"severity":"warning","message":"`(b.c = (d e))` interpreted as grouped expression.","correctable":true,"safe":true,"edits":[[734,735,""]]}]}
+{"at":[63,2,63,2,1],"severity":"warning","message":"`(b.c = (d e))` interpreted as grouped expression.","correctable":true,"safe":true,"edits":[[734,735,""]]}]},
+{"spec": "ours/Lint/ParenthesesAsGroupedExpression.rb:65", "ruby": "2.7",
+"source": [
+"a.do_something (a in a)",
+""],
+"offenses": [{"at":[1,15,1,15,1],"severity":"warning","message":"`(a in a)` interpreted as grouped expression.","correctable":true,"safe":true,"edits":[[14,15,""]]}]}
 ]
 }

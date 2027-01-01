@@ -10,7 +10,8 @@
 use super::prism::{self, Any, List, Parsed, Syn};
 use super::strings::split_lines;
 use super::{
-    Kind, MAX_DEPTH, NAMED, NO_SPAN, NONE, Number, ParseError, Part, PartRec, Rec, Text, Tree,
+    Kind, MAX_DEPTH, NAMED, NO_SPAN, NONE, Number, ParseError, Part, PartRec, Rec, RubyVersion,
+    Text, Tree,
 };
 use crate::source::{Source, Span};
 
@@ -29,23 +30,29 @@ const UTF_8: usize = 5;
 
 type Id = u32;
 
+/// Returns what RuboCop's parser for this version reads differently, if anything.
 pub(super) fn lower(
     parsed: &Parsed<'_>,
     source: &Source,
+    version: RubyVersion,
     tree: &mut Tree,
-) -> Result<(), ParseError> {
-    let mut lower = Lower::new(parsed, source, tree);
+) -> Result<Option<&'static str>, ParseError> {
+    let mut lower = Lower::new(parsed, source, version, tree);
     lower.opt(Some(parsed.root().statements().into()));
     lower.tree.part_starts.push(lower.tree.parts.len() as u32);
     if lower.too_deep {
         return Err(ParseError::TooDeep);
     }
-    Ok(())
+    Ok(lower.differs)
 }
 
 struct Lower<'t> {
     path: &'t str,
     source: &'t [u8],
+    version: RubyVersion,
+    /// Why RuboCop's tree isn't this one. Below Ruby 3.3 it uses the parser gem, and here
+    /// that reads the file differently, or rejects it.
+    differs: Option<&'static str>,
     tree: &'t mut Tree,
     parent: Id,
     depth: u32,
@@ -142,12 +149,43 @@ fn several(body: Syn<'_>) -> Option<List<'_>> {
     }
 }
 
+/// The first target version for which RuboCop uses Prism.
+const PRISM: RubyVersion = RubyVersion(3, 3);
+
+/// `- 1`, which the parser gem takes for a literal.
+fn is_signed_number(call: prism::Call<'_>) -> bool {
+    let number = call.receiver().filter(|number| {
+        use Any::{Float, Imaginary, Integer, Rational};
+        matches!(
+            number.any(),
+            Integer(_) | Float(_) | Rational(_) | Imaginary(_)
+        )
+    });
+    // Binary operators are after their receiver.
+    let sign = call.message_loc();
+    number.is_some_and(|number| sign.is_some_and(|sign| sign.end < number.span().start))
+}
+
+fn starts_with_capital(name: &[u8]) -> bool {
+    let first = std::str::from_utf8(name)
+        .ok()
+        .and_then(|n| n.chars().next());
+    first.is_some_and(|first| !first.is_ascii() && first.is_uppercase())
+}
+
 impl<'t> Lower<'t> {
-    fn new(parsed: &Parsed<'_>, source: &'t Source, tree: &'t mut Tree) -> Self {
+    fn new(
+        parsed: &Parsed<'_>,
+        source: &'t Source,
+        version: RubyVersion,
+        tree: &'t mut Tree,
+    ) -> Self {
         let count = parsed.constant_count();
         let mut lower = Self {
             path: source.path(),
             source: source.text().as_bytes(),
+            version,
+            differs: None,
             tree,
             parent: NONE,
             depth: 0,
@@ -166,6 +204,9 @@ impl<'t> Lower<'t> {
         for id in 1..=count {
             let name = parsed.constant(id);
             let text = lower.text(name);
+            if !name.is_ascii() && starts_with_capital(name) {
+                lower.since(PRISM, "a constant that starts with a letter outside ASCII");
+            }
             match name {
                 b"!" => lower.not = text,
                 b"=~" => lower.matches = text,
@@ -180,6 +221,31 @@ impl<'t> Lower<'t> {
         }
         lower.tree.name_count = lower.tree.texts.len() as u32;
         lower
+    }
+
+    /// The parser gem counts the indentation as part of an operator that starts a
+    /// statement, if the code before it ends with a newline that it has a token for.
+    fn starts_indented_statement(&self, operator: Span) -> bool {
+        let before = self.slice(Span::new(0, operator.start));
+        let code = before.trim_ascii_end();
+        let (begins_line, is_indented) = match &before[code.len()..] {
+            [b'\n', space @ ..] => (!space.contains(&b'\n'), !space.is_empty()),
+            _ => return false,
+        };
+        let word = code.rsplit(|byte| !byte.is_ascii_alphabetic()).next();
+        let opens_body = code.last().is_none_or(|last| b",;{([|=&".contains(last))
+            || word.is_some_and(|word| {
+                let words: [&[u8]; 6] = [b"do", b"else", b"begin", b"then", b"rescue", b"ensure"];
+                words.contains(&word)
+            });
+        begins_line && is_indented && !opens_body
+    }
+
+    /// Leaves the file to RuboCop when its target is an older Ruby than this.
+    fn since(&mut self, version: RubyVersion, what: &'static str) {
+        if self.version < version {
+            self.differs.get_or_insert(what);
+        }
     }
 
     // --- records ---
@@ -451,6 +517,9 @@ impl<'t> Lower<'t> {
             }
             Any::Begin(n) => self.kwbegin(n),
             Any::BlockArgument(n) => {
+                if n.expression().is_none() {
+                    self.since(RubyVersion(3, 1), "an anonymous block argument");
+                }
                 self.prefixed(Kind::BlockPass, n.operator_loc(), n.expression())
             }
             Any::BlockLocalVariable(n) => self.variable(Kind::Shadowarg, self.name(n.name()), at),
@@ -515,14 +584,17 @@ impl<'t> Lower<'t> {
                 n.else_clause(),
                 n.end_keyword_loc(),
             ),
-            Any::CaseMatch(n) => self.case(
-                Kind::CaseMatch,
-                n.case_keyword_loc(),
-                n.predicate(),
-                n.conditions(),
-                n.else_clause(),
-                n.end_keyword_loc(),
-            ),
+            Any::CaseMatch(n) => {
+                self.since(RubyVersion(2, 7), "pattern matching");
+                self.case(
+                    Kind::CaseMatch,
+                    n.case_keyword_loc(),
+                    n.predicate(),
+                    n.conditions(),
+                    n.else_clause(),
+                    n.end_keyword_loc(),
+                )
+            }
             Any::Class(n) => {
                 let id = self.open(Kind::Class, 0);
                 self.part(Part::Keyword, n.class_keyword_loc());
@@ -645,13 +717,19 @@ impl<'t> Lower<'t> {
                 n.statements().map(Into::into),
                 n.closing_loc(),
             ),
-            Any::EmbeddedVariable(n) => self.node(n.variable()),
+            Any::EmbeddedVariable(n) => {
+                if self.slice(n.variable().span()) == b"$+" {
+                    self.since(PRISM, "`#$+` in a string");
+                }
+                self.node(n.variable())
+            }
             Any::Parentheses(n) => self.begin(n.opening_loc(), n.body(), n.closing_loc()),
             Any::False(_) => self.leaf(Kind::False, 0, at),
             Any::True(_) => self.leaf(Kind::True, 0, at),
             Any::Nil(_) => self.leaf(Kind::Nil, 0, at),
             Any::SelfRef(_) => self.leaf(Kind::SelfRef, 0, at),
             Any::FindPattern(n) => {
+                self.since(RubyVersion(3, 0), "a find pattern");
                 let items = std::iter::once(n.left().into())
                     .chain(n.requireds().iter())
                     .chain([n.right().into()]);
@@ -693,7 +771,10 @@ impl<'t> Lower<'t> {
             }
             Any::For(n) => self.for_loop(n),
             Any::ForwardingArguments(_) => self.leaf(Kind::ForwardedArgs, 0, at),
-            Any::ForwardingParameter(_) => self.leaf(Kind::ForwardArg, 0, at),
+            Any::ForwardingParameter(_) => {
+                self.since(RubyVersion(2, 7), "`...` as a parameter");
+                self.leaf(Kind::ForwardArg, 0, at)
+            }
             Any::ForwardingSuper(n) => {
                 let keyword = Span::new(at.start, at.start + 5);
                 self.with_block(n.block(), |lower| lower.jump(Kind::Zsuper, keyword, None))
@@ -777,9 +858,16 @@ impl<'t> Lower<'t> {
                 self.block_rest(id, call, n.parameters(), n.body(), n.closing_loc())
             }
             Any::MatchPredicate(n) => {
-                self.match_pattern(Kind::MatchPatternP, n.value(), n.keyword_loc(), n.pattern())
+                self.since(RubyVersion(2, 7), "pattern matching");
+                let kind = if self.version < RubyVersion(3, 0) {
+                    Kind::MatchPattern
+                } else {
+                    Kind::MatchPatternP
+                };
+                self.match_pattern(kind, n.value(), n.keyword_loc(), n.pattern())
             }
             Any::MatchRequired(n) => {
+                self.since(RubyVersion(3, 0), "`a => pattern`");
                 self.match_pattern(Kind::MatchPattern, n.value(), n.operator_loc(), n.pattern())
             }
             Any::MatchWrite(n) => self.match_write(n.call()),
@@ -794,6 +882,7 @@ impl<'t> Lower<'t> {
                 self.close(id, n.operator_loc().join(n.keyword_loc()))
             }
             Any::NoKeywordsParameter(n) => {
+                self.since(RubyVersion(2, 7), "`**nil`");
                 let kind = if self.in_pattern {
                     Kind::MatchNilPattern
                 } else {
@@ -830,6 +919,7 @@ impl<'t> Lower<'t> {
                 n.name_loc(),
             ),
             Any::PinnedExpression(n) => {
+                self.since(RubyVersion(3, 1), "a pinned expression");
                 let id = self.open(Kind::Pin, 0);
                 self.part(Part::Selector, n.operator_loc());
                 let outer = std::mem::replace(&mut self.in_pattern, false);
@@ -838,6 +928,9 @@ impl<'t> Lower<'t> {
                 self.close(id, n.operator_loc().join(n.rparen_loc()))
             }
             Any::PinnedVariable(n) => {
+                if !matches!(n.variable().any(), Any::LocalVariableRead(_)) {
+                    self.since(RubyVersion(3, 1), "a pinned variable that isn't local");
+                }
                 let id = self.open(Kind::Pin, 0);
                 self.part(Part::Selector, n.operator_loc());
                 let variable = self.node(n.variable());
@@ -1238,6 +1331,9 @@ impl<'t> Lower<'t> {
                 return self.index_call(node, name, node.equal_loc(), pass);
             }
         }
+        if self.version < PRISM && is_signed_number(node) {
+            self.since(PRISM, "a number with a space after its sign");
+        }
         let id = self.open(call_kind(node.flags()), name);
         self.part(Part::Dot, node.call_operator_loc());
         self.part(Part::Selector, selector);
@@ -1353,7 +1449,10 @@ impl<'t> Lower<'t> {
 
     fn open_block(&mut self, parameters: Option<Syn<'_>>, begin: Span, end: Span) -> Id {
         let (kind, data) = match parameters.map(Syn::any) {
-            Some(Any::NumberedParameters(n)) => (Kind::Numblock, u32::from(n.maximum())),
+            Some(Any::NumberedParameters(n)) => {
+                self.since(RubyVersion(2, 7), "`_1` and the like");
+                (Kind::Numblock, u32::from(n.maximum()))
+            }
             Some(Any::ItParameters(_)) => (Kind::Itblock, self.it),
             _ => (Kind::Block, 0),
         };
@@ -1416,6 +1515,9 @@ impl<'t> Lower<'t> {
         self.part(Part::Name, node.name_loc());
         self.part(Part::End, node.end_keyword_loc());
         self.part(Part::Assignment, node.equal_loc());
+        if node.equal_loc().is_some() {
+            self.since(RubyVersion(3, 0), "a method without `end`");
+        }
         if let Some(receiver) = node.receiver() {
             match receiver.any() {
                 Any::Parentheses(parens) => self.opt(parens.body()),
@@ -1501,6 +1603,7 @@ impl<'t> Lower<'t> {
         let operator = node.operator_loc();
         let value = node.expression();
         if value.is_none() && self.forwards_rest {
+            self.since(RubyVersion(3, 2), "an anonymous `*` argument");
             return self.leaf(Kind::ForwardedRestarg, 0, operator);
         }
         if self.in_destructure {
@@ -1520,6 +1623,7 @@ impl<'t> Lower<'t> {
             return self.match_rest(operator, node.value());
         }
         if node.value().is_none() && self.forwards_keywords {
+            self.since(RubyVersion(3, 2), "an anonymous `**` argument");
             return self.leaf(Kind::ForwardedKwrestarg, 0, operator);
         }
         self.prefixed(Kind::Kwsplat, operator, node.value())
@@ -1732,6 +1836,15 @@ impl<'t> Lower<'t> {
         } else {
             exclusive
         };
+        if right.is_none() {
+            self.since(RubyVersion(2, 6), "an endless range");
+        }
+        if left.is_none() {
+            self.since(RubyVersion(2, 7), "a beginless range");
+            if self.version < PRISM && self.starts_indented_statement(operator) {
+                self.since(PRISM, "a beginless range at the start of a statement");
+            }
+        }
         let id = self.open(kind, 0);
         self.part(Part::Operator, operator);
         let mut span = operator;
@@ -2056,6 +2169,9 @@ impl<'t> Lower<'t> {
     fn assoc(&mut self, node: prism::Assoc<'_>) -> Id {
         let (key, value) = (node.key(), node.value());
         if let Any::Implicit(value) = value.any() {
+            if !self.in_pattern {
+                self.since(RubyVersion(3, 1), "a hash value left out");
+            }
             return self.implicit_assoc(key, value.value());
         }
         if let Some(operator) = node.operator_loc() {

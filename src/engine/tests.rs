@@ -40,6 +40,46 @@ impl Cop for Echo {
     }
 }
 
+/// Below Ruby 3.3 RuboCop has an older parser, whose trees and tokens cops see.
+#[test]
+fn what_older_parsers_read_differently_is_left_to_rubocop() {
+    let left = |ruby, source: &str| {
+        let mut worker = Worker::default();
+        let parsed = worker.parse("t.rb", source.into(), ruby, false).err();
+        matches!(parsed, Some(Failure::Unsupported(_)))
+    };
+    let since = [
+        ((2, 6), "a = 1.."),
+        ((2, 7), "a { _1 }"),
+        ((2, 7), "b(..1)"),
+        ((3, 0), "def a = b"),
+        ((3, 0), "a => b"),
+        ((3, 1), "a(b:)"),
+        ((3, 1), "def a(&) = b(&)"),
+        ((3, 2), "def a(*)\n  b(*)\nend"),
+        ((3, 3), "\u{c9} = 1"),
+        ((3, 3), "a(- 1)"),
+        ((3, 3), "a\n  ..b"),
+        ((3, 3), "\"#$+\""),
+    ];
+    for (ruby, source) in since {
+        let before = match ruby {
+            (3, 0) => (2, 7),
+            (major, minor) => (major, minor - 1),
+        };
+        assert!(left(before, source), "{source}");
+        assert!(!left(ruby, source), "{source}");
+    }
+    for same in [
+        "a do\n  ..b\nend",
+        "a\n\n  ..b",
+        "a(-1, b - 1, -c)",
+        "\u{e9} = 1",
+    ] {
+        assert!(!left((3, 2), same), "{same}");
+    }
+}
+
 #[test]
 fn nodes_are_dispatched_by_kind_and_name() {
     let source = "foo\na.foo\na&.foo\nbar\nfoo { 1 }\na&.foo { _1 }\n";
