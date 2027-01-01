@@ -246,15 +246,18 @@ def compare_examples(version, reference, differing, asked):
     inputs = reference.output(f"ours-{key}.jsonl", RECORD / "inputs.rb", EXAMPLES)
     answers = [side.output(f"ours-{key}.{other.number}.jsonl", RECORD / "answers.rb", version.defaults(), inputs)
                for side, other in [(version, reference), (reference, version)]]
-    compare_answers(*answers, differing, asked, OURS)
+    # A file that mentions RuboCop is RuboCop's alone in another version, so no cop of ours sees it there.
+    read = map(json.loads, inputs.open())
+    never_ours = {example["id"] for example in read if "rubocop" in "\n".join(example["source"])}
+    compare_answers(*answers, differing, asked, OURS, skipped=never_ours)
 
 
-def compare_answers(left, right, differing, asked, where=""):
+def compare_answers(left, right, differing, asked, where="", skipped=frozenset()):
     sides = [{(a["cop"], a["id"]): (a["spec"], a["answer"]) for a in map(json.loads, file.open())} for file in (left, right)]
     broken = [{key[1] for key, (_, answer) in side.items() if answer == "doesn't parse"} for side in sides]
     for key in sides[0].keys() | sides[1].keys():
         # The child parses each file, and one that only it or only rustycop can parse is RuboCop's alone.
-        if key[1] in broken[0] ^ broken[1]:
+        if key[1] in skipped or key[1] in broken[0] ^ broken[1]:
             continue
         cop = key[0]
         asked[cop] += 1
