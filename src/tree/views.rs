@@ -208,8 +208,12 @@ impl<'a> Node<'a> {
     }
 
     /// RuboCop's `method?`.
+    #[inline]
     pub fn is_method(self, name: &str) -> bool {
-        self.method_name() == Some(name)
+        match self.kind() {
+            Kind::Send | Kind::Csend | Kind::Def | Kind::Defs => self.is_named(name),
+            _ => self.method_name() == Some(name),
+        }
     }
 
     /// RuboCop's `command?`: a call of this name without a receiver.
@@ -556,8 +560,7 @@ impl<'a> Node<'a> {
     }
 
     fn has_access_modifier_name(self) -> bool {
-        let named = |name| ACCESS_MODIFIERS.contains(&name);
-        self.kind() == Kind::Send && self.method_name().is_some_and(named)
+        self.kind() == Kind::Send && ACCESS_MODIFIERS.iter().any(|name| self.is_named(name))
     }
 
     /// The `def` in `private def foo`, however many calls wrap it.
@@ -657,8 +660,12 @@ impl<'a> Node<'a> {
     // --- by the method's name ---
 
     pub fn is_operator_method(self) -> bool {
-        self.method_name()
-            .is_some_and(|name| OPERATOR_METHODS.contains(&name))
+        // Most names start with a letter, and no operator does.
+        let is_operator = |name: &str| {
+            !name.as_bytes().first().is_some_and(u8::is_ascii_alphabetic)
+                && OPERATOR_METHODS.contains(&name)
+        };
+        self.method_name().is_some_and(is_operator)
     }
 
     pub fn is_comparison_method(self) -> bool {
