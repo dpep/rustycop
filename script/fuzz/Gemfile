@@ -1,0 +1,4 @@
+# The RuboCop that script/fuzz.rb compares with.
+eval_gemfile "../record/Gemfile"
+
+gem "rubocop", "1.93.0"
