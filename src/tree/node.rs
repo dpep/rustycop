@@ -1,6 +1,7 @@
 //! Walking the tree.
 
 use super::kind::Naming;
+use super::number::same_number;
 use super::{Ast, Kind, NAMED, NO_SPAN, NONE, NodeId, Number, Part, PartRec, Rec, Shape};
 use crate::source::Span;
 
@@ -422,7 +423,13 @@ impl<'a> Node<'a> {
         match self.kind().shape().iter().find(|shape| data(shape)) {
             None => true,
             Some(Shape::Count) => self.rec().data == other.rec().data,
-            Some(Shape::Value) if self.kind() != Kind::Str => self.number() == other.number(),
+            Some(Shape::Value) if self.kind() != Kind::Str => match (self.number(), other.number())
+            {
+                (Literal::BigInt(a), Literal::BigInt(b))
+                | (Literal::Rational(a), Literal::Rational(b))
+                | (Literal::Complex(a), Literal::Complex(b)) => same_number(a, b),
+                (a, b) => a == b,
+            },
             Some(Shape::NameOrNil | Shape::NameIfAny) if self.rec().flags & NAMED == 0 => true,
             Some(_) => self.text() == other.text(),
         }

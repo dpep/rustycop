@@ -53,7 +53,7 @@ Lint/AmbiguousOperator	4	54bcb7e0b9d73a1a
 Lint/AmbiguousRegexpLiteral	3	b7db1bcd7ed5d129
 Lint/BooleanSymbol	1	2fe955f8d385c11e
 Lint/Debugger	5	0fc0ae90073db1b5
-Lint/DuplicateHashKey	1	bc1972f4b6b842c5
+Lint/DuplicateHashKey	2	63bac18434ffcbcd
 Lint/DuplicateMagicComment	5	e939fad668d0090c
 Lint/DuplicateRequire	2	a6c5392cdcfec883
 Lint/InterpolationCheck	1	3c2534af81216f3e

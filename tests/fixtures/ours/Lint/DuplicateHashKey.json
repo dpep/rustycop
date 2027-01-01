@@ -59,6 +59,32 @@
 {"at":[16,85,16,85,1],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false},
 {"at":[16,71,16,71,1],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false},
 {"at":[16,77,16,77,1],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false},
-{"at":[16,101,16,104,4],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false}]}
+{"at":[16,101,16,104,4],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false}]},
+{"spec": "ours/Lint/DuplicateHashKey.rb:18", "ruby": "3.4",
+"source": [
+"é = { 1r => 1, 1.0r => 2, 1.50r => 3, 1.5r => 4, 0x1r => 5, 10r => 6, 15r => 7, -1r => 8 }",
+"é = { 0x1_0000_0000_0000_0000 => 1, 18446744073709551616 => 2, 18446744073709551617 => 3, -18446744073709551616 => 4, 0o2000000000000000000000 => 5, 0d18446744073709551616 => 6, 02000000000000000000000 => 7 }",
+"é = { 2i => 1, 2.0i => 2, 0x2i => 3, 2ri => 4, 2.0ri => 5, 2e0i => 6, -2i => 7, 3i => 8 }",
+"é = { 0r => 1, -0r => 2, 0.0r => 3, 0i => 4, -0i => 5, 0.0i => 6, -0.0i => 7 }",
+"é = { a: 1, b: 2, c: 3, d: 4, e: 5, f: 6, 1r => 7, 1.0r => 8, 0x2i => 9, 2i => 10, 0xffff_ffff_ffff_ffff_f => 11, 295147905179352825855 => 12 }",
+""],
+"offenses": [
+{"at":[1,16,1,19,4],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false},
+{"at":[1,50,1,53,4],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false},
+{"at":[1,39,1,42,4],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false},
+{"at":[2,37,2,56,20],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false},
+{"at":[2,119,2,142,24],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false},
+{"at":[2,150,2,171,22],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false},
+{"at":[2,179,2,201,23],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false},
+{"at":[3,27,3,30,4],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false},
+{"at":[3,60,3,63,4],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false},
+{"at":[3,48,3,52,5],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false},
+{"at":[4,16,4,18,3],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false},
+{"at":[4,26,4,29,4],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false},
+{"at":[4,46,4,48,3],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false},
+{"at":[4,67,4,71,5],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false},
+{"at":[5,52,5,55,4],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false},
+{"at":[5,74,5,75,2],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false},
+{"at":[5,115,5,135,21],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false}]}
 ]
 }

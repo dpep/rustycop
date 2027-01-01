@@ -4,6 +4,7 @@ mod dump;
 mod kind;
 mod lower;
 mod node;
+mod number;
 mod prism;
 mod strings;
 mod views;
