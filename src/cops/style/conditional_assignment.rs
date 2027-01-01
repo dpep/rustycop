@@ -32,6 +32,7 @@ pub(crate) fn def() -> CopDef {
             single_line_only: config.is_on("SingleLineConditionsOnly"),
             checks_ternaries: config.is_on("IncludeTernaryExpressions"),
             max_length: config.is_enabled("Layout/LineLength").then_some(max),
+            old_parser: config.target_ruby() < (3, 3),
             end_is_below_keyword: end_style == Some("keyword"),
         })
     })
@@ -44,6 +45,8 @@ struct ConditionalAssignment {
     checks_ternaries: bool,
     /// Of a line. `None` if no cop checks it.
     max_length: Option<i64>,
+    /// This one allows `a = return`.
+    old_parser: bool,
     end_is_below_keyword: bool,
 }
 
@@ -116,8 +119,13 @@ impl ConditionalAssignment {
             || condition.is_ternary() && !self.checks_ternaries
             || condition.else_branch().is_none()
             || self.has_long_branch(condition.children().skip(1))
-            || !self.is_safe(node, cx)
         {
+            return;
+        }
+        if !self.is_safe(node, cx) {
+            if self.old_parser && has_jump(condition) {
+                cx.hand_over("the value of a `return` or the like");
+            }
             return;
         }
         self.report(node, INSIDE_CONDITION, cx);
@@ -158,6 +166,20 @@ impl ConditionalAssignment {
             self.correct(fixer, node, cx);
         });
     }
+}
+
+fn has_jump(condition: Node<'_>) -> bool {
+    const JUMPS: [Kind; 5] = [
+        Kind::Return,
+        Kind::Break,
+        Kind::Next,
+        Kind::Redo,
+        Kind::Retry,
+    ];
+    let branches = condition.branches().into_iter().flatten();
+    branches
+        .filter_map(tail)
+        .any(|statement| statement.is_any(&JUMPS))
 }
 
 /// The fixes. `None` stands for an error in the Ruby, which the cop takes as a sign to
