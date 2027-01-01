@@ -61,6 +61,12 @@ fn nodes_are_dispatched_by_kind_and_name() {
         lint(cops, "A::Foo\nFoo::A\nFoo()\n::Foo = 1\n")
     };
     assert_eq!(messages(&consts), ["A::Foo", "Foo"]);
+    let setters = {
+        let interests = Interests::new().setters().sends(&["[]=", "foo"]);
+        let cops = vec![ActiveCop::plain("T/Echo", Echo(interests))];
+        lint(cops, "a.b = 1\na[0] = 1\na.b == 1\na.b += 1\na.foo\na.b\n")
+    };
+    assert_eq!(messages(&setters), ["a.b = 1", "a[0] = 1", "a.foo"]);
     let every = seen(Interests::new().every_call().calls(&["foo"]));
     assert_eq!(every.offenses.len(), 9);
 }

@@ -122,6 +122,7 @@ pub struct Interests {
     pub(crate) calls: Vec<String>,
     pub(crate) blocks_of: Vec<String>,
     pub(crate) consts: Vec<String>,
+    pub(crate) setters: bool,
     pub(crate) every_call: bool,
     pub(crate) tokens: bool,
 }
@@ -158,6 +159,13 @@ impl Interests {
     /// `foo`, `a.foo` and `a&.foo`.
     pub fn calls<S: AsRef<str>>(mut self, names: &[S]) -> Self {
         self.calls.extend(names.iter().map(|n| n.as_ref().into()));
+        self
+    }
+
+    /// The `sends` of all methods that are named like a setter: `a.foo = 1`, `a[0] = 1`
+    /// and `a.foo=(1)`, which `is_setter_method` tells apart.
+    pub fn setters(mut self) -> Self {
+        self.setters = true;
         self
     }
 

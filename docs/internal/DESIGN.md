@@ -104,6 +104,7 @@ Interests::new().kinds(&[Kind::Def])
 Interests::new().leave(&[Kind::Class])
 Interests::new().blocks_of(&["describe"])    // blocks whose call has this name
 Interests::new().consts(&["OpenStruct"])     // `OpenStruct`, `::OpenStruct` and `A::OpenStruct`
+Interests::new().setters()                   // `a.b = 1` and `a[0] = 1`
 Interests::new().every_call()                // allowed, and visible in review
 Interests::new().tokens()                    // the cop calls `cx.tokens()`
 ```

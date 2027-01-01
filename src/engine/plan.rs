@@ -138,6 +138,8 @@ pub(crate) struct Plan {
 
 const NOT_LOOKED_UP: u32 = u32::MAX;
 const NO_COP: u32 = u32::MAX - 1;
+/// The place in `by_name` for setters that no cop names.
+const SETTER: u32 = 0;
 
 impl Plan {
     pub(crate) fn new(mut cops: Vec<ActiveCop>) -> Self {
@@ -147,7 +149,7 @@ impl Plan {
             enter: [const { Vec::new() }; Kind::ALL.len()],
             leave: [const { Vec::new() }; Kind::ALL.len()],
             names: FxHashMap::default(),
-            by_name: Vec::new(),
+            by_name: vec![ByName::default()],
         };
         assert!(cops.len() < usize::from(CopIndex::MAX));
         for (index, cop) in cops.iter_mut().enumerate() {
@@ -155,6 +157,13 @@ impl Plan {
             plan.add(index as CopIndex, &interests);
             cop.wants_tokens = interests.tokens;
             plan.wants_tokens |= interests.tokens;
+        }
+        let setters = plan.by_name[SETTER as usize].sends.clone();
+        for (_, &index) in plan.names.iter().filter(|(name, _)| is_setter(name)) {
+            let sends = &mut plan.by_name[index as usize].sends;
+            sends.extend(&setters);
+            sends.sort_unstable();
+            sends.dedup();
         }
         plan.cops = cops;
         plan
@@ -178,6 +187,9 @@ impl Plan {
             for name in interests.calls.iter().filter(|_| !has_all) {
                 subscribe(&mut self.name(name).csends, cop);
             }
+        }
+        if interests.setters {
+            subscribe(&mut self.by_name[SETTER as usize].sends, cop);
         }
         for name in &interests.blocks_of {
             subscribe(&mut self.name(name).blocks, cop);
@@ -224,6 +236,12 @@ impl Plan {
     }
 }
 
+/// `foo=` or `[]=`, and no comparison.
+fn is_setter(name: &str) -> bool {
+    let assigned = name.strip_suffix('=').and_then(|name| name.chars().last());
+    assigned.is_some_and(|last| last.is_alphanumeric() || matches!(last, '_' | ']'))
+}
+
 /// A cop that asks twice is called once.
 fn subscribe(list: &mut Vec<CopIndex>, cop: CopIndex) {
     if list.last() != Some(&cop) {
@@ -245,8 +263,13 @@ impl Names {
     fn look_up<'p>(&mut self, plan: &'p Plan, named: Node<'_>) -> Option<&'p ByName> {
         let entry = self.0.get_mut(named.name_index() as usize)?;
         if *entry == NOT_LOOKED_UP {
-            let index = named.name().and_then(|name| plan.names.get(name));
-            *entry = index.copied().unwrap_or(NO_COP);
+            *entry = named
+                .name()
+                .map_or(NO_COP, |name| match plan.names.get(name) {
+                    Some(&index) => index,
+                    None if is_setter(name) => SETTER,
+                    None => NO_COP,
+                });
         }
         plan.by_name.get(*entry as usize)
     }

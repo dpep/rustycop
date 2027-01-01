@@ -160,7 +160,8 @@ A mixin is ported once, in the file of `src/cops/support/` that has its name. Th
 0.67% of reading and parsing.
 
 - A callback costs about 35 instructions before your code runs, and calls are a third of all nodes. So name the
-  methods. `every_call` is for cops whose Ruby has no `RESTRICT_ON_SEND`.
+  methods. `every_call` is for cops whose Ruby has no `RESTRICT_ON_SEND`, and even then look at what its first lines
+  rule out: `setters()` is for those that go on with `setter_method?`.
 - Start from the rare node. A cop about heredocs as arguments asks for strings and looks up, not for calls and down.
 - Parse again only once everything else says there is an offense.
 
