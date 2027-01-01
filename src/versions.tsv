@@ -1,15 +1,15 @@
 # What is the same in other RuboCops as in the reference. Written by script/versions.py.
 # `cop` is the same with its corrections, `lint` without them.
 reference	1.93.0	-
-version	1.92.3	42289 inputs, 4500 files, parser 3.3.13.0 prism 2.1.0 regexp_parser 2.13.4 rubocop-ast 1.52.0 unicode-display_width 3.3.0
-version	1.92.2	42368 inputs, 4500 files, parser 3.3.13.0 prism 1.9.0 regexp_parser 2.13.1 rubocop-ast 1.50.0 unicode-display_width 3.3.0
-version	1.92.1	42364 inputs, 4500 files, parser 3.3.12.0 prism 1.9.0 regexp_parser 2.13.1 rubocop-ast 1.50.0 unicode-display_width 3.3.0
-version	1.92.0	42378 inputs, 4500 files, parser 3.3.12.0 prism 1.9.0 regexp_parser 2.13.1 rubocop-ast 1.50.0 unicode-display_width 3.3.0
-version	1.91.0	42439 inputs, 4500 files, parser 3.3.12.0 prism 1.9.0 regexp_parser 2.12.0 rubocop-ast 1.50.0 unicode-display_width 3.2.0
-version	1.90.0	43068 inputs, 4500 files, parser 3.3.12.0 prism 1.9.0 regexp_parser 2.12.0 rubocop-ast 1.50.0 unicode-display_width 3.2.0
-version	1.89.0	43033 inputs, 4500 files, parser 3.3.12.0 prism 1.9.0 regexp_parser 2.12.0 rubocop-ast 1.50.0 unicode-display_width 3.2.0
-version	1.88.1	43049 inputs, 4500 files, parser 3.3.11.1 prism 1.9.0 regexp_parser 2.12.0 rubocop-ast 1.49.1 unicode-display_width 3.2.0
-version	1.88.0	43044 inputs, 4500 files, parser 3.3.11.1 prism 1.9.0 regexp_parser 2.12.0 rubocop-ast 1.49.1 unicode-display_width 3.2.0
+version	1.92.3	42446 inputs, 4500 files, parser 3.3.13.0 prism 2.1.0 regexp_parser 2.13.4 rubocop-ast 1.52.0 unicode-display_width 3.3.0
+version	1.92.2	42525 inputs, 4500 files, parser 3.3.13.0 prism 1.9.0 regexp_parser 2.13.1 rubocop-ast 1.50.0 unicode-display_width 3.3.0
+version	1.92.1	42521 inputs, 4500 files, parser 3.3.12.0 prism 1.9.0 regexp_parser 2.13.1 rubocop-ast 1.50.0 unicode-display_width 3.3.0
+version	1.92.0	42535 inputs, 4500 files, parser 3.3.12.0 prism 1.9.0 regexp_parser 2.13.1 rubocop-ast 1.50.0 unicode-display_width 3.3.0
+version	1.91.0	42596 inputs, 4500 files, parser 3.3.12.0 prism 1.9.0 regexp_parser 2.12.0 rubocop-ast 1.50.0 unicode-display_width 3.2.0
+version	1.90.0	43225 inputs, 4500 files, parser 3.3.12.0 prism 1.9.0 regexp_parser 2.12.0 rubocop-ast 1.50.0 unicode-display_width 3.2.0
+version	1.89.0	43190 inputs, 4500 files, parser 3.3.12.0 prism 1.9.0 regexp_parser 2.12.0 rubocop-ast 1.50.0 unicode-display_width 3.2.0
+version	1.88.1	43206 inputs, 4500 files, parser 3.3.11.1 prism 1.9.0 regexp_parser 2.12.0 rubocop-ast 1.49.1 unicode-display_width 3.2.0
+version	1.88.0	43201 inputs, 4500 files, parser 3.3.11.1 prism 1.9.0 regexp_parser 2.12.0 rubocop-ast 1.49.1 unicode-display_width 3.2.0
 cop	Bundler/DuplicatedGem	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Bundler/DuplicatedGroup	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Bundler/GemComment	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1
@@ -54,7 +54,6 @@ cop	Layout/EmptyLinesAroundAttributeAccessor	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Layout/EmptyLinesAroundBeginBody	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Layout/EmptyLinesAroundBlockBody	1.92.3
 cop	Layout/EmptyLinesAroundExceptionHandlingKeywords	1.92.3
-cop	Layout/EmptyLinesAroundMethodBody	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Layout/EndAlignment	1.92.3
 cop	Layout/EndOfLine	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Layout/ExtraSpacing	1.92.3
@@ -446,7 +445,7 @@ cop	Style/NegatedWhile	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1
 cop	Style/NegativeArrayIndex	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/NestedFileDirname	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/NestedModifier	1.92.3 1.92.2 1.92.1 1.92.0
-cop	Style/NestedParenthesizedCalls	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+cop	Style/NestedParenthesizedCalls	1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 cop	Style/NestedTernaryOperator	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/Next	1.92.3 1.92.2 1.92.1 1.92.0
 cop	Style/Not	1.92.3 1.92.2 1.92.1 1.92.0
