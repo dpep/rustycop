@@ -56,6 +56,15 @@ impl EngineOptions {
     }
 }
 
+/// RuboCop's `DEPARTMENT_SEVERITIES`, which its versions don't agree on.
+fn default_severity(cop: &str) -> Severity {
+    match cop.split_once('/') {
+        Some(("Lint" | "Security", _)) => Severity::Warning,
+        Some(("Metrics", _)) => Severity::Refactor,
+        _ => Severity::Convention,
+    }
+}
+
 impl ActiveCop {
     /// # Errors
     /// When the cop rejects its config.
@@ -91,12 +100,8 @@ impl ActiveCop {
     }
 
     pub(crate) fn severity(&self, asked: Option<Severity>) -> Severity {
-        let default = if self.name.starts_with("Lint/") {
-            Severity::Warning
-        } else {
-            Severity::Convention
-        };
-        self.options.severity.or(asked).unwrap_or(default)
+        let configured = self.options.severity.or(asked);
+        configured.unwrap_or_else(|| default_severity(&self.name))
     }
 
     pub(crate) fn corrects(&self) -> bool {
@@ -298,6 +303,25 @@ mod tests {
         assert!(!read("SafeAutoCorrect", Value::Bool(false)).safe);
         let severity = read("Severity", text("error")).severity;
         assert_eq!(severity, Some(Severity::Error));
+    }
+
+    #[test]
+    fn a_department_has_a_default_severity() {
+        let of = |cop: &str| ActiveCop::plain(cop, Nothing).severity(None);
+        assert_eq!(of("Lint/Void"), Severity::Warning);
+        assert_eq!(of("Security/Eval"), Severity::Warning);
+        assert_eq!(of("Metrics/AbcSize"), Severity::Refactor);
+        assert_eq!(of("Style/Lambda"), Severity::Convention);
+        let asked = ActiveCop::plain("Metrics/AbcSize", Nothing).severity(Some(Severity::Error));
+        assert_eq!(asked, Severity::Error);
+    }
+
+    struct Nothing;
+
+    impl Cop for Nothing {
+        fn interests(&self) -> Interests {
+            Interests::new()
+        }
     }
 
     #[test]
