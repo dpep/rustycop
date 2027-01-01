@@ -470,7 +470,9 @@ impl Run<'_> {
         for name in formats.map(|name| Format::full_name(name)) {
             // `lint_as` chose the cops by the options alone.
             let is_late = name == "json" && options.formatters.is_empty();
-            if is_late || !version.has_same_format(name) {
+            let is_same =
+                version.has_same_format(name) || name == "json" && version.has_plain_json();
+            if is_late || !is_same {
                 return hand_over(&format!("its format \"{name}\" may differ"));
             }
         }
@@ -821,6 +823,7 @@ impl Run<'_> {
                 version: self
                     .version
                     .map_or(RUBOCOP_VERSION, |version| version.number),
+                json_is_plain: self.version.is_some_and(Version::has_plain_json),
             };
             outputs.push(Output {
                 formatter: Formatter::new(format, context),

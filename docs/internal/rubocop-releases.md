@@ -28,7 +28,7 @@ cargo build --release
 script/versions.py --try 1.94.0
 ```
 
-`--try` runs small projects in every format but JSON. If RuboCop's insides moved, it is `src/fallback/shim.rb` that fails.
+`--try` runs small projects in every format. If RuboCop's insides moved, it is `src/fallback/shim.rb` that fails.
 
 ## Move the reference
 

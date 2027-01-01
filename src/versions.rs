@@ -38,6 +38,12 @@ impl Version {
     pub(crate) fn has_same_format(&self, name: &str) -> bool {
         self.same.contains(&["format", name])
     }
+
+    /// Whether its JSON is the reference's without the corrections and errors,
+    /// which came with 1.92.0.
+    pub(crate) fn has_plain_json(&self) -> bool {
+        self.has_same_format("json without corrections")
+    }
 }
 
 /// A linter with no more than what holds for a version.

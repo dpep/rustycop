@@ -406,7 +406,8 @@ A release changes a quarter of the cops, and nine in ten changes of a cop's code
 assumed of another version, and a project on one keeps that version's behavior.
 
 - **`src/versions.tsv` lists what is the same, by cop and version**, written by `script/versions.py`. What it doesn't
-  name is not claimed, and RuboCop runs it. A format is claimed in the same way.
+  name is not claimed, and RuboCop runs it. A format is claimed in the same way. The JSON of 1.88 to 1.91 is the
+  reference's without corrections and errors, and that is claimed under a name of its own.
 - **A cop is claimed if both its answers and its code are the same.** No set of inputs shows every change, so neither
   is enough alone. There is no way to claim a cop by hand.
 - **The answers compare RuboCop with RuboCop**, not our ports with each version. Both versions answer the inputs of

@@ -9,8 +9,8 @@ tests/fallback/projects.yml, with each of their command lines and in all formats
 Each is run with RuboCop, with an empty cache, and with a full one. Output, exit status, and for JSON each field of
 each offense must be the same, and the warm run must inspect no file in Ruby.
 
---rubocop is for the small projects with another RuboCop than the reference, see script/versions.py. It leaves out JSON,
-which may not be ours there, and runs that write a todo file, which are not.
+--rubocop is for the small projects with another RuboCop than the reference, see script/versions.py. It leaves out runs
+that write a todo file, which are not ours there.
 
 --record writes tests/fallback/recorded.json instead, for tests/fallback.rs: what RuboCop reports for the projects
 marked `recorded`, and what it told rustycop as its child.
@@ -73,15 +73,13 @@ def small_projects(work, only, other):
                 write(dir, {"Gemfile": gemfile.replace("gem 'rubocop'\n", f"gem 'rubocop', '{other}'\n")})
             lock(dir)
         for run, edit in runs(project):
-            args = arguments(run, "emacs" if other else "json")
+            args = arguments(run)
             if not other or "-f" in args:
                 results.append(compare(dir, args, cache, edit=edit))
             # Nothing is interpreted for other versions.
             for cop in [] if other else project.pop("run_here", []):
                 results.append(runs_here(dir, cop, cache / "ours"))
         for format in FORMATS:
-            if other and format == "json":
-                continue
             results.append(compare(dir, ["-f", format], cache))
         if path := project.get("stdin"):
             source = project["files"][path]
@@ -252,7 +250,7 @@ def offenses(text):
     found = [f"summary {json.dumps(report['summary'], sort_keys=True)}"]
     for file in report["files"]:
         found.append(f"file {file['path']}")
-        found += [f"{file['path']} {json.dumps(o, sort_keys=True)}" for o in file["offenses"]]
+        found += [f"{file['path']} {json.dumps(o, sort_keys=True)}" for o in file["offenses"] + file.get("errors", [])]
     return found
 
 

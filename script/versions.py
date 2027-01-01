@@ -47,6 +47,7 @@ FOREIGN = re.compile(r"(?:^| )(?:--(?!(?:only|except|lint|config|force-exclusion
                      r"(?:no-)?color|(?:no-)?display-cop-names|extra-details)\b)|-[SsLF]\b)")
 FORMATS = {"c": "clang", "e": "emacs", "fi": "files", "g": "github", "j": "json", "o": "offenses", "p": "progress",
            "q": "quiet", "s": "simple"}
+PLAIN_JSON = "json without corrections"
 ON_FILES = "on files: "
 UPDATED = "with the reference's gems: "
 OURS = "in our examples: "
@@ -292,8 +293,26 @@ def same_formats(version, reference):
         if project not in ("mixed", "bundle") or FOREIGN.search(args):
             continue
         for name in re.findall(r"(?:-f ?|--format[ =])(\S+)", args) or ["progress"]:
-            verdicts[FORMATS.get(name, name)].append(found == theirs[project, args])
-    return sorted(name for name, same in verdicts.items() if all(same) and name in FORMATS.values())
+            name, other = FORMATS.get(name, name), theirs[project, args]
+            verdicts[name].append(found == other)
+            if name == "json":
+                verdicts[PLAIN_JSON].append(found == {**other, "out": plain_json(other["out"])})
+    if all(verdicts["json"]):
+        del verdicts[PLAIN_JSON]
+    return sorted(name for name, same in verdicts.items() if all(same) and name in [PLAIN_JSON, *FORMATS.values()])
+
+
+def plain_json(out):
+    """The JSON without what 1.92.0 added."""
+    if not out.startswith("{"):
+        return out
+    report = json.loads(out)
+    for file in report["files"]:
+        file.pop("errors", None)
+        for offense in file["offenses"]:
+            offense.pop("correction", None)
+    report["summary"].pop("error_count", None)
+    return json.dumps(report, separators=(",", ":"), ensure_ascii=False) + out[len(out.rstrip()):]
 
 
 def try_out(number):

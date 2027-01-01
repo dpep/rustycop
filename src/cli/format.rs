@@ -105,6 +105,7 @@ pub(crate) struct Formatter<'a> {
     links: bool,
     /// RuboCop's, for the JSON.
     version: &'a str,
+    json_is_plain: bool,
     /// Kept for the formats that print at the end.
     kept: Vec<FileResult>,
     files: usize,
@@ -131,6 +132,8 @@ pub(crate) struct Context<'a> {
     pub(crate) links: bool,
     /// The RuboCop version that results are like.
     pub(crate) version: &'a str,
+    /// Whether that version's JSON has neither corrections nor errors.
+    pub(crate) json_is_plain: bool,
 }
 
 impl<'a> Formatter<'a> {
@@ -144,6 +147,7 @@ impl<'a> Formatter<'a> {
             fail_level: context.fail_level,
             links: context.links,
             version: context.version,
+            json_is_plain: context.json_is_plain,
             kept: Vec::new(),
             files: 0,
             offenses: 0,
@@ -453,7 +457,7 @@ impl<'a> Formatter<'a> {
         }
         write!(self.out, "]")?;
         let errors = unique_problems(&file.errors, &file.path, &path);
-        if !errors.is_empty() {
+        if !errors.is_empty() && !self.json_is_plain {
             self.errors += errors.len();
             let listed: Vec<String> = errors.iter().map(|error| json(error)).collect();
             write!(self.out, ",\"errors\":[{}]", listed.join(","))?;
@@ -480,7 +484,8 @@ impl<'a> Formatter<'a> {
             let reason = reason.as_ref().map_or("null".into(), |reason| json(reason));
             write!(self.out, ",\"suppressed\":true,\"justification\":{reason}")?;
         }
-        if let Some(correction) = offense.correction.as_ref().filter(|c| !c.edits.is_empty()) {
+        let correction = offense.correction.as_ref().filter(|_| !self.json_is_plain);
+        if let Some(correction) = correction.filter(|c| !c.edits.is_empty()) {
             write!(
                 self.out,
                 ",\"correction\":{{\"safe\":{},\"edits\":[",

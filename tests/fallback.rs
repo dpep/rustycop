@@ -322,6 +322,33 @@ fn a_rubocop_with_evidence_gets_a_share_and_its_results_are_kept() {
     assert_eq!(project.log(), "");
 }
 
+/// It lists them since 1.92.0.
+#[test]
+fn the_json_has_corrections_and_errors_if_the_project_s_rubocop_lists_them() {
+    for (version, lists_them) in [("1.91.0", false), ("1.92.0", true)] {
+        let project = on_rubocop(Project::new(&format!("json-{version}")), version);
+        let strings = "Style/StringLiterals: {Enabled: true}\n";
+        project.write(".rubocop.yml", &format!("{CONFIG}{strings}"));
+        project.write(
+            "bin/enabled",
+            "Lint/Syntax\tHouse/Rule\tStyle/StringLiterals",
+        );
+        project.write("a.rb", "x = \"a\"\n");
+        let run = project.run("cop_error", &["-f", "json", "a.rb", "b.rb"]);
+        let out: Value = serde_json::from_slice(&run.stdout).unwrap();
+        let file = &out["files"][0];
+        let offense = &file["offenses"][0];
+        assert_eq!(offense["cop_name"], "Style/StringLiterals", "{out}");
+        assert_eq!(offense["correctable"], true);
+        assert_eq!(offense.get("correction").is_some(), lists_them);
+        assert_eq!(file.get("errors").is_some(), lists_them);
+        assert_eq!(out["summary"].get("error_count").is_some(), lists_them);
+        let err = String::from_utf8(run.stderr).unwrap();
+        assert!(err.contains("An error occurred while House/Rule"), "{err}");
+        assert!(project.log().contains("share a.rb\n"));
+    }
+}
+
 #[test]
 fn another_rubocop_runs_what_may_not_be_the_same() {
     let project = on_rubocop(Project::new("unclaimed"), "1.92.0");
