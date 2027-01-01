@@ -1,0 +1,26 @@
+{
+"cop": "Layout/SpaceAfterColon",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Layout/SpaceAfterColon.rb:1", "ruby": "3.4",
+"source": [
+"{ é:1, \"é\":2, 'a' =>3, a: 4, é: }",
+"def é(ü:1, b: 2, c:)",
+"end",
+"foo(é:1, **b)",
+"{ a:",
+"  1 }",
+"->(é:1) { é }",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Space missing after colon.","correctable":true,"safe":true,"edits":[[4,4," "]]},
+{"at":[1,11,1,11,1],"severity":"convention","message":"Space missing after colon.","correctable":true,"safe":true,"edits":[[11,11," "]]},
+{"at":[2,8,2,8,1],"severity":"convention","message":"Space missing after colon.","correctable":true,"safe":true,"edits":[[42,42," "]]},
+{"at":[4,6,4,6,1],"severity":"convention","message":"Space missing after colon.","correctable":true,"safe":true,"edits":[[65,65," "]]},
+{"at":[7,5,7,5,1],"severity":"convention","message":"Space missing after colon.","correctable":true,"safe":true,"edits":[[89,89," "]]}]}
+]
+}

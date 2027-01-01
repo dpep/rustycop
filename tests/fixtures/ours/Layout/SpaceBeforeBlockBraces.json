@@ -1,0 +1,103 @@
+{
+"cop": "Layout/SpaceBeforeBlockBraces",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "space",
+"SupportedStyles": ["space","no_space"],
+"EnforcedStyleForEmptyBraces": "space",
+"SupportedStylesForEmptyBraces": ["space","no_space"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Layout/SpaceBeforeBlockBraces.rb:1", "ruby": "3.4", "config": {"Layout/SpaceBeforeBlockBraces":{"EnforcedStyle":"no_space"},"Style/BlockDelimiters":{"EnforcedStyle":"line_count_based"}},
+"source": [
+"a",
+"  .b {|é| é }",
+"a {",
+"  é }",
+"é(1) { }",
+""],
+"offenses": [
+{"at":[2,5,2,5,1],"severity":"convention","message":"Space detected to the left of {.","correctable":true,"safe":true,"edits":[[6,7,""]]},
+{"at":[5,5,5,5,1],"severity":"convention","message":"Space detected to the left of {.","correctable":true,"safe":true,"edits":[[30,31,""]]}],
+"allows": [["style","EnforcedStyle","space"]]},
+{"spec": "ours/Layout/SpaceBeforeBlockBraces.rb:7", "ruby": "3.4", "config": {"Layout/SpaceBeforeBlockBraces":{"EnforcedStyle":"no_space"},"Style/BlockDelimiters":{"EnforcedStyle":"semantic"}},
+"source": [
+"é {",
+"  1 }",
+"a \\",
+"  { é }",
+"a \\",
+"  \\",
+"  { é }",
+"é {}",
+"é { _1 }",
+"é { it }",
+"-> { é }",
+"a{ 1 }",
+""],
+"offenses": [
+{"at":[1,2,1,2,1],"severity":"convention","message":"Space detected to the left of {.","correctable":true,"safe":true,"edits":[[1,2,""]]},
+{"at":[3,4,4,2,3],"severity":"convention","message":"Space detected to the left of {.","correctable":true,"safe":true,"edits":[[11,16,""]]},
+{"at":[6,4,7,2,3],"severity":"convention","message":"Space detected to the left of {.","correctable":true,"safe":true,"edits":[[26,32,""]]},
+{"at":[9,2,9,2,1],"severity":"convention","message":"Space detected to the left of {.","correctable":true,"safe":true,"edits":[[44,45,""]]},
+{"at":[10,2,10,2,1],"severity":"convention","message":"Space detected to the left of {.","correctable":true,"safe":true,"edits":[[53,54,""]]},
+{"at":[11,3,11,3,1],"severity":"convention","message":"Space detected to the left of {.","correctable":true,"safe":true,"edits":[[63,64,""]]}],
+"allows": [
+["style","EnforcedStyle","space"],
+["empty_braces","space","true"],
+["style","EnforcedStyle","space"],
+["style","EnforcedStyle","no_space"]]},
+{"spec": "ours/Layout/SpaceBeforeBlockBraces.rb:20", "ruby": "3.4", "config": {"Layout/SpaceBeforeBlockBraces":{"EnforcedStyle":"space","EnforcedStyleForEmptyBraces":"no_space"}},
+"source": [
+"é {}",
+"é{ }",
+"é\t{ 1 }",
+"a \\",
+"  {}",
+"é{ 1 }",
+"->(a){ a }",
+""],
+"offenses": [
+{"at":[1,2,1,2,1],"severity":"convention","message":"Space detected to the left of {.","correctable":true,"safe":true,"edits":[[1,2,""]]},
+{"at":[2,2,2,2,1],"severity":"convention","message":"Space missing to the left of {.","correctable":true,"safe":true,"edits":[[6,6," "]]},
+{"at":[4,4,5,2,3],"severity":"convention","message":"Space detected to the left of {.","correctable":true,"safe":true,"edits":[[19,24,""]]},
+{"at":[6,2,6,2,1],"severity":"convention","message":"Space missing to the left of {.","correctable":true,"safe":true,"edits":[[28,28," "]]},
+{"at":[7,6,7,6,1],"severity":"convention","message":"Space missing to the left of {.","correctable":true,"safe":true,"edits":[[39,39," "]]}],
+"allows": [
+["empty_braces","space","false"],
+["style","EnforcedStyle","no_space"],
+["style","EnforcedStyle","space"],
+["empty_braces","space","false"],
+["style","EnforcedStyle","no_space"]]},
+{"spec": "ours/Layout/SpaceBeforeBlockBraces.rb:28", "ruby": "3.4", "config": {"Layout/SpaceBeforeBlockBraces":{"EnforcedStyle":"no_space","EnforcedStyleForEmptyBraces":"space"}},
+"source": [
+"é{}",
+"é {}",
+""],
+"offenses": [{"at":[1,2,1,2,1],"severity":"convention","message":"Space missing to the left of {.","correctable":true,"safe":true,"edits":[[1,1," "]]}],
+"allows": [
+["empty_braces","no_space","false"],
+["empty_braces","space","true"]]},
+{"spec": "ours/Layout/SpaceBeforeBlockBraces.rb:31", "ruby": "3.4",
+"source": [
+"é {}",
+"é {}",
+""],
+"offenses": [],
+"allows": [["empty_braces","space","true"]]},
+{"spec": "ours/Layout/SpaceBeforeBlockBraces.rb:34", "ruby": "3.4", "config": {"Layout/SpaceBeforeBlockBraces":{"EnforcedStyle":"no_space"}},
+"source": [
+"é do end",
+"é do 1 end",
+"é(1)do 1 end",
+""],
+"offenses": []},
+{"spec": "ours/Layout/SpaceBeforeBlockBraces.rb:38", "ruby": "3.4",
+"source": [
+"é(1)do 1 end",
+""],
+"offenses": []}
+]
+}

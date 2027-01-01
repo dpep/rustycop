@@ -9,6 +9,12 @@ pub fn is_space(c: char) -> bool {
     matches!(c, ' ' | '\t'..='\r')
 }
 
+/// The byte at an offset, which rules out most nodes more cheaply than their source.
+#[inline]
+pub fn byte_at(cx: &Cx<'_>, offset: u32) -> Option<u8> {
+    cx.source().text().as_bytes().get(offset as usize).copied()
+}
+
 /// Whether the text has this word, which is in lower case, in any case.
 pub fn has_word(text: &str, word: &str) -> bool {
     let mut windows = text.as_bytes().windows(word.len());
