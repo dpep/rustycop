@@ -1,0 +1,141 @@
+//! Offenses as RuboCop prints them: sorted, and counted in characters.
+
+use crate::cop::{Found, Severity};
+use crate::engine::ActiveCop;
+use crate::source::{CharCursor, Source, Span};
+use std::borrow::Cow;
+use std::sync::Arc;
+
+/// What linting one file found.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Report {
+    /// In RuboCop's order.
+    pub offenses: Vec<Reported>,
+    /// Cops that panicked. Their other offenses still count.
+    pub errors: Vec<CopError>,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Reported {
+    pub cop: Arc<str>,
+    pub message: Cow<'static, str>,
+    pub severity: Severity,
+    pub at: Location,
+    /// A directive covers it. RuboCop leaves it out of ordinary output.
+    pub suppressed: bool,
+    pub correctable: bool,
+    /// There can be one even when the offense doesn't count as correctable.
+    pub correction: Option<Correction>,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Correction {
+    pub safe: bool,
+    /// In RuboCop's order.
+    pub edits: Vec<Edit>,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct Edit {
+    pub at: Location,
+    pub replacement: String,
+}
+
+/// A range as `rubocop -f json` gives it, in characters. Lines and columns
+/// count from 1 and include the last one; positions count from 0 and don't.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub struct Location {
+    pub start_line: u32,
+    pub start_column: u32,
+    pub last_line: u32,
+    pub last_column: u32,
+    pub begin_pos: u32,
+    pub end_pos: u32,
+}
+
+impl Location {
+    /// Where RuboCop places an offense of the whole file.
+    pub(super) const FILE: Location = Location {
+        start_line: 1,
+        start_column: 1,
+        last_line: 1,
+        last_column: 1,
+        begin_pos: 0,
+        end_pos: 0,
+    };
+
+    pub fn length(&self) -> u32 {
+        self.end_pos - self.begin_pos
+    }
+
+    fn new(source: &Source, chars: &mut CharCursor<'_>, at: Span) -> Self {
+        Self {
+            start_line: source.line(at.start),
+            start_column: source.column(at.start) + 1,
+            last_line: source.line(at.end),
+            last_column: source.column(at.end).max(1),
+            begin_pos: chars.offset(at.start),
+            end_pos: chars.offset(at.end),
+        }
+    }
+}
+
+/// A cop that failed on a file. RuboCop has these too, on stderr.
+#[derive(Clone, Debug, PartialEq)]
+pub struct CopError {
+    pub cop: Arc<str>,
+    pub message: String,
+    /// The place in the cop's code, as `file:line:column`.
+    pub thrown_at: String,
+    /// The node it was called for, or `None` for the start or end of the file.
+    pub at: Option<Location>,
+}
+
+/// Sorts as RuboCop does: by line, column, cop, message and severity.
+pub(crate) fn sort(offenses: &mut [Reported]) {
+    fn key(o: &Reported) -> (u32, u32, &str, &str, Severity) {
+        let at = (o.at.start_line, o.at.start_column);
+        (at.0, at.1, &o.cop, &o.message, o.severity)
+    }
+    offenses.sort_by(|a, b| key(a).cmp(&key(b)));
+}
+
+pub(crate) fn reported(
+    source: &Source,
+    cops: &[ActiveCop],
+    found: impl Iterator<Item = Found>,
+) -> Vec<Reported> {
+    let mut chars = source.char_cursor();
+    let mut offenses: Vec<Reported> = found
+        .map(|found| {
+            let cop = &cops[found.cop];
+            let correctable = found.fix.is_some() && cop.corrects();
+            let fix = found.fix.filter(|_| !cop.hides_fixes());
+            let correction = fix.map(|edits| Correction {
+                safe: cop.is_safe(),
+                edits: edits
+                    .into_iter()
+                    .map(|(at, replacement)| Edit {
+                        at: Location::new(source, &mut chars, at),
+                        replacement,
+                    })
+                    .collect(),
+            });
+            Reported {
+                cop: cop.name().clone(),
+                message: found.message,
+                severity: found.severity,
+                at: location(source, &mut chars, found.at),
+                suppressed: found.suppressed,
+                correctable,
+                correction,
+            }
+        })
+        .collect();
+    sort(&mut offenses);
+    offenses
+}
+
+pub(crate) fn location(source: &Source, chars: &mut CharCursor<'_>, at: Option<Span>) -> Location {
+    at.map_or(Location::FILE, |at| Location::new(source, chars, at))
+}

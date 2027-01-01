@@ -1,0 +1,108 @@
+1 +
+1:3-1:3 fatal unexpected end-of-input; expected an expression after the operator\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+foo(
+1:4-1:4 fatal unexpected end-of-input; expected a `)` to close the arguments\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+a = 
+1:3-1:3 fatal expected an expression after `=`\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+1:4-1:4 fatal unexpected end-of-input, assuming it is closing the parent top level context\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+def a\n  1\n
+1:1-1:3 fatal expected an `end` to close the `def` statement\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+2:4-3:1 fatal unexpected end-of-input, assuming it is closing the parent top level context\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+foo(&a) { 1 }
+1:9-1:13 fatal both block argument and literal block are passed\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+def a(B); end
+1:7-1:7 fatal formal argument cannot be a constant\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+def a(@b); end
+1:7-1:8 fatal formal argument cannot be an instance variable\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+def a(@@b); end
+1:7-1:9 fatal formal argument cannot be a class variable\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+def a($b); end
+1:7-1:8 fatal formal argument cannot be a global variable\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+def a; b(&); end
+1:10-1:10 fatal unexpected `&`; no anonymous block parameter\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+def a; b(*); end
+1:10-1:10 fatal no anonymous rest parameter\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+def a; b(**); end
+1:10-1:11 fatal no anonymous keyword rest parameter\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+begin; 1; else; 2; end
+1:11-1:14 fatal else without rescue is useless\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+class a; end
+1:7-1:7 fatal class or module name must be a constant literal\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+module a; end
+1:8-1:8 fatal class or module name must be a constant literal\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+def a; class B; end; end
+1:8-1:12 fatal class definition in method body\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+def a; module B; end; end
+1:8-1:13 fatal module definition in method body\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+def a=(b) = 1
+1:5-1:6 fatal setter method cannot be defined in an endless method definition\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+=begin\nfoo\n
+2:1-3:1 fatal embedded document meets end of file (and they embark on a romantic journey)\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+@@
+1:1-1:2 fatal '@@' without identifiers is not allowed as a class variable name\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+@1
+1:1-1:2 fatal `@1' is not allowed as an instance variable name\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+1:2-1:2 fatal unexpected integer, expecting end-of-input\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+$
+1:1-1:1 fatal '$' without identifiers is not allowed as a global variable name\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+proc { |x| _1 }
+1:12-1:13 fatal ordinary parameter is defined\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+-> { _1; -> { _1 } }
+1:15-1:16 fatal numbered parameter is already used in outer block\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+def a(b, b); end
+1:10-1:10 fatal duplicated argument name\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+_1 = 1
+1:1-1:2 fatal _1 is reserved for numbered parameter\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+/a/z
+1:3-1:4 fatal unknown regexp options: z\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+def (1).a; end
+1:6-1:6 fatal cannot define a singleton method for a literal\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+'abc
+1:1-1:1 fatal unterminated string meets end of file\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+foo ]
+1:5-1:5 fatal unexpected ']', expecting end-of-input\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+def a; B = 1; end
+1:8-1:12 fatal dynamic constant assignment\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+é = (\n
+1:6-2:1 fatal expected a matching `)`\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+}
+1:1-1:1 fatal unexpected token }\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+end
+1:1-1:3 fatal unexpected token end\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+
+a b: 1, b
+1:9-1:9 fatal expected a `=>` between the hash key and value\n(Using Ruby 3.4 parser; configure using `TargetRubyVersion` parameter, under `AllCops`)
+

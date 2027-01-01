@@ -1,0 +1,326 @@
+//! Throwaway cops that use every hook.
+
+use super::*;
+use crate::cop::{Cop, Cx, Interests, Offense, Severity};
+use crate::source::{Span, TokenKind};
+use crate::tree::{Kind, Node, NodeId};
+use std::ops::ControlFlow;
+
+const RUBY: (u8, u8) = (3, 4);
+
+fn lint(cops: Vec<ActiveCop>, source: &str) -> Report {
+    lint_with(cops, source, |_, _, _| false).0
+}
+
+fn lint_with(
+    cops: Vec<ActiveCop>,
+    source: &str,
+    suppresses: impl Fn(&str, u32, u32) -> bool,
+) -> (Report, Vec<u64>) {
+    let plan = Plan::new(cops);
+    let mut worker = Worker::default();
+    worker.parse("t.rb", source.into(), RUBY).unwrap();
+    let report = worker.scan(&plan, &|_| true, &suppresses);
+    (report, worker.calls().to_vec())
+}
+
+fn messages(report: &Report) -> Vec<&str> {
+    report.offenses.iter().map(|o| &*o.message).collect()
+}
+
+/// Reports the source of each node it is called for.
+struct Echo(Interests);
+
+impl Cop for Echo {
+    fn interests(&self) -> Interests {
+        self.0.clone()
+    }
+    fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
+        cx.offense(node, cx.text(node).to_owned());
+    }
+}
+
+#[test]
+fn nodes_are_dispatched_by_kind_and_name() {
+    let source = "foo\na.foo\na&.foo\nbar\nfoo { 1 }\na&.foo { _1 }\n";
+    let seen = |interests| lint(vec![ActiveCop::plain("T/Echo", Echo(interests))], source);
+    let sends = seen(Interests::new().sends(&["foo"]));
+    assert_eq!(messages(&sends), ["foo", "a.foo", "foo"]);
+    let calls = seen(Interests::new().calls(&["foo"]));
+    assert_eq!(
+        messages(&calls),
+        ["foo", "a.foo", "a&.foo", "foo", "a&.foo"]
+    );
+    let blocks = seen(Interests::new().blocks_of(&["foo"]));
+    assert_eq!(messages(&blocks), ["foo { 1 }", "a&.foo { _1 }"]);
+    let kinds = seen(Interests::new().kinds(&[Kind::Int, Kind::Numblock]));
+    assert_eq!(messages(&kinds), ["1", "a&.foo { _1 }"]);
+    let every = seen(Interests::new().every_call().calls(&["foo"]));
+    assert_eq!(every.offenses.len(), 9);
+}
+
+/// Logs every hook in its state, and reports the log at the end.
+struct Hooks;
+
+impl Cop for Hooks {
+    fn interests(&self) -> Interests {
+        let kinds = &[Kind::Class, Kind::Def, Kind::Int];
+        Interests::new()
+            .kinds(kinds)
+            .leave(&[Kind::Class, Kind::Def])
+    }
+    fn on_start<'a>(&self, cx: &mut Cx<'a>) {
+        assert!(cx.state::<Vec<String>>().is_empty(), "state leaked");
+        cx.state::<Vec<String>>().push("start".into());
+    }
+    fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
+        let entry = format!("+{}", node.kind().name());
+        cx.state::<Vec<String>>().push(entry);
+        // A second type of state lives beside the first.
+        cx.state::<Option<NodeId>>().get_or_insert(node.id());
+    }
+    fn on_leave<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
+        let entry = format!("-{}", node.kind().name());
+        cx.state::<Vec<String>>().push(entry);
+    }
+    fn on_end<'a>(&self, cx: &mut Cx<'a>) {
+        let log = cx.state::<Vec<String>>().join(" ");
+        let first = cx.state::<Option<NodeId>>().map(|id| cx.node(id));
+        match first {
+            Some(node) => cx.offense(node, log),
+            None => cx.global_offense(log),
+        }
+    }
+}
+
+#[test]
+fn hooks_run_in_order_with_fresh_state_for_each_file() {
+    let plan = Plan::new(vec![ActiveCop::plain("T/Hooks", Hooks)]);
+    let mut worker = Worker::default();
+    let mut run = |source: &str| {
+        worker.parse("t.rb", source.into(), RUBY).unwrap();
+        worker.scan(&plan, &|_| true, &|_, _, _| false)
+    };
+    let report = run("class A\n  def b = 1\n  2\nend\n");
+    assert_eq!(
+        messages(&report),
+        ["start +class +def +int -def +int -class"]
+    );
+    let empty = run("");
+    assert_eq!(messages(&empty), ["start"]);
+    assert_eq!(empty.offenses[0].at, Location::FILE);
+}
+
+/// Quotes: 'a' becomes "a".
+struct Quotes;
+
+impl Cop for Quotes {
+    fn interests(&self) -> Interests {
+        Interests::new().kinds(&[Kind::Str])
+    }
+    fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
+        for _ in 0..2 {
+            cx.offense_with_fix(node, "quotes", |fixer, cx| {
+                *cx.state::<u32>() += 1;
+                let text = node.str_value().unwrap();
+                fixer.replace(node, format!("\"{text}\""));
+                fixer.insert_after(node, "!");
+            });
+        }
+    }
+    fn on_end<'a>(&self, cx: &mut Cx<'a>) {
+        let fixes = *cx.state::<u32>();
+        cx.global_offense(format!("{fixes} fixes"));
+    }
+}
+
+#[test]
+fn a_range_is_reported_once_and_suppressed_offenses_run_no_fix() {
+    let cops = vec![ActiveCop::plain("T/Quotes", Quotes)];
+    let (report, _) = lint_with(cops, "'\u{e9}'; 'b'\n'c'\n", |cop, first, last| {
+        assert_eq!(cop, "T/Quotes");
+        (first, last) == (2, 2)
+    });
+    assert_eq!(messages(&report), ["2 fixes", "quotes", "quotes", "quotes"]);
+    let b = &report.offenses[2];
+    let at = Location {
+        start_line: 1,
+        start_column: 6,
+        last_line: 1,
+        last_column: 8,
+        begin_pos: 5,
+        end_pos: 8,
+    };
+    assert_eq!((b.at, b.correctable, b.suppressed), (at, true, false));
+    let correction = b.correction.as_ref().unwrap();
+    let edits = correction.edits.iter().map(|e| {
+        let at = (e.at.begin_pos, e.at.end_pos);
+        (at, e.replacement.as_str())
+    });
+    assert_eq!(
+        edits.collect::<Vec<_>>(),
+        [((5, 8), "\"b\""), ((8, 8), "!")]
+    );
+    let c = &report.offenses[3];
+    assert_eq!((c.correctable, c.suppressed), (false, true));
+    assert!(c.correction.is_none());
+}
+
+struct Fails;
+
+impl Cop for Fails {
+    fn interests(&self) -> Interests {
+        Interests::new().kinds(&[Kind::Int])
+    }
+    fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
+        cx.offense(node, "before");
+        cx.offense_with_fix(node.parent().unwrap(), "lost", |fixer, _| {
+            fixer.replace(node, "x");
+            fixer.replace(node, "y");
+        });
+    }
+}
+
+#[test]
+fn a_panic_is_reported_and_costs_only_that_callback() {
+    let echo = Echo(Interests::new().kinds(&[Kind::Int]));
+    let cops = vec![
+        ActiveCop::plain("T/Fails", Fails),
+        ActiveCop::plain("T/Echo", echo),
+    ];
+    let report = lint(cops, "a = 1\nb = 1\n");
+    assert_eq!(messages(&report), ["1", "before", "1", "before"]);
+    assert_eq!(report.errors.len(), 1, "{:?}", report.errors);
+    let error = &report.errors[0];
+    assert_eq!((&*error.cop, error.at.unwrap().start_line), ("T/Fails", 1));
+    assert!(error.message.contains("is replaced with both"));
+    assert!(error.thrown_at.contains("tests.rs"), "{}", error.thrown_at);
+}
+
+/// Uses the rest of what `Cx` offers.
+struct Reader;
+
+impl Cop for Reader {
+    fn interests(&self) -> Interests {
+        Interests::new().sends(&["foo"])
+    }
+    fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
+        let commas = cx
+            .tokens_in(node)
+            .iter()
+            .filter(|token| token.kind == TokenKind::Comma);
+        assert_eq!(commas.count(), 1);
+        let [inside] = cx.comments_in(node) else {
+            panic!("one comment is inside")
+        };
+        assert_eq!((cx.text(*inside), inside.own_line), ("# two", false));
+        assert_eq!(cx.comments().len(), 2);
+        assert_eq!(cx.line_text(cx.line(node.span().end)), "  3)");
+        let parsed = cx.parse("1 + 1").unwrap();
+        assert!(parsed.root().unwrap().is_binary_operation());
+        assert!(cx.parse("1 +").is_none());
+        let at = Span::new(0, 5);
+        let offense = Offense {
+            at,
+            message: "done".into(),
+            severity: Some(Severity::Error),
+        };
+        cx.report(offense, |_, _| {});
+    }
+}
+
+#[test]
+fn a_cop_can_read_the_whole_file() {
+    let cops = vec![ActiveCop::plain("T/Reader", Reader)];
+    let report = lint(cops, "# one\nfoo(2, # two\n  3)\n");
+    assert_eq!(report.errors, []);
+    assert_eq!(messages(&report), ["done"]);
+    assert_eq!(report.offenses[0].severity, Severity::Error);
+}
+
+#[test]
+fn calls_are_counted_by_cop_and_only_where_it_applies() {
+    let cops = || {
+        vec![
+            ActiveCop::plain("T/Echo", Echo(Interests::new().kinds(&[Kind::Int]))),
+            ActiveCop::plain("T/Hooks", Hooks),
+        ]
+    };
+    let (_, calls) = lint_with(cops(), "1\n2\n", |_, _, _| false);
+    // Hooks also overrides `on_start` and `on_end`.
+    assert_eq!(calls, [2, 4]);
+
+    let mut cops = cops();
+    cops[1].id = 7;
+    let plan = Plan::new(cops);
+    let mut worker = Worker::default();
+    worker.parse("t.rb", "1".into(), RUBY).unwrap();
+    worker.scan(&plan, &|id| id != 7, &|_, _, _| false);
+    assert_eq!(worker.calls(), [1, 0]);
+}
+
+#[test]
+fn files_in_parallel_keep_their_order_and_can_stop() {
+    let plan = Plan::new(vec![ActiveCop::plain("T/Quotes", Quotes)]);
+    let files: Vec<String> = (0..40).map(|n| "'a'\n".repeat(n)).collect();
+    let run = |until: usize| {
+        let mut counts = Vec::new();
+        in_parallel(
+            &files,
+            4,
+            |file| file.len() as u64,
+            |worker, file| {
+                worker.parse("t.rb", file.clone().into(), RUBY).unwrap();
+                let report = worker.scan(&plan, &|_| true, &|_, _, _| false);
+                report.offenses.len() - 1
+            },
+            |i, count| {
+                assert_eq!(i, counts.len());
+                counts.push(count);
+                if i == until {
+                    return ControlFlow::Break(());
+                }
+                ControlFlow::Continue(())
+            },
+        );
+        counts
+    };
+    assert_eq!(run(99), (0..40).collect::<Vec<_>>());
+    assert_eq!(run(2), [0, 1, 2]);
+}
+
+/// Recorded from RuboCop 1.93.0 with `script/tree/syntax.rb`.
+#[test]
+fn syntax_errors_match_rubocop() {
+    let recorded = include_str!("syntax.txt");
+    let mut worker = Worker::default();
+    let mut cases = 0;
+    for case in recorded
+        .split("\n\n")
+        .filter(|case| !case.trim().is_empty())
+    {
+        let mut lines = case.trim().lines();
+        let source = lines.next().unwrap().replace("\\n", "\n");
+        let failure = worker
+            .parse("t.rb", source.clone().into(), RUBY)
+            .err()
+            .unwrap();
+        let report = worker.failed(&failure, RUBY, &|_, _, _| false).unwrap();
+        let ours = report.offenses.iter().map(|o| {
+            let at = o.at;
+            format!(
+                "{}:{}-{}:{} {} {}",
+                at.start_line,
+                at.start_column,
+                at.last_line,
+                at.last_column,
+                o.severity.name(),
+                o.message.replace('\n', "\\n")
+            )
+        });
+        let ours: Vec<String> = ours.collect();
+        assert_eq!(ours, lines.collect::<Vec<_>>(), "{source:?}");
+        cases += 1;
+    }
+    assert!(cases > 20);
+}

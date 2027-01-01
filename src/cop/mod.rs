@@ -1,20 +1,34 @@
 //! The API cops are written on.
 
+mod cx;
+mod fixer;
+
+pub use cx::Cx;
+pub(crate) use cx::{Found, Hook, Problem, Scratch, Suppresses};
+pub use fixer::Fixer;
+
 use crate::config::{ConfigError, CopConfig};
 use crate::source::Span;
-use crate::tree::{Ast, Kind, Node, NodeId};
+use crate::tree::{Kind, Node};
 use std::borrow::Cow;
 use std::sync::Arc;
 
+/// One rule. It is built once per config and shared by every file and thread, so
+/// it holds options, and keeps what it learns about a file in `Cx::state`.
 pub trait Cop: Send + Sync {
+    /// Asked once.
     fn interests(&self) -> Interests;
     /// Before any node, as RuboCop's `on_new_investigation`.
-    fn on_start<'a>(&self, _cx: &mut Cx<'a>) {}
+    fn on_start<'a>(&self, cx: &mut Cx<'a>) {
+        cx.not_overridden(Hook::Start);
+    }
     fn on_node<'a>(&self, _node: Node<'a>, _cx: &mut Cx<'a>) {}
     /// After a node's children, for kinds named in `Interests::leave`.
     fn on_leave<'a>(&self, _node: Node<'a>, _cx: &mut Cx<'a>) {}
     /// After every node, as RuboCop's `on_investigation_end`.
-    fn on_end<'a>(&self, _cx: &mut Cx<'a>) {}
+    fn on_end<'a>(&self, cx: &mut Cx<'a>) {
+        cx.not_overridden(Hook::End);
+    }
 }
 
 pub(crate) type NewCop = dyn Fn(&CopConfig) -> Result<Box<dyn Cop>, ConfigError> + Send + Sync;
@@ -31,6 +45,13 @@ pub struct CopDef {
 pub struct CopMeta {
     pub min_ruby: Option<(u8, u8)>,
     pub max_ruby: Option<(u8, u8)>,
+}
+
+impl CopMeta {
+    /// Whether the cop has anything to say to code for this Ruby.
+    pub fn supports(&self, ruby: (u8, u8)) -> bool {
+        self.min_ruby.is_none_or(|min| min <= ruby) && self.max_ruby.is_none_or(|max| ruby <= max)
+    }
 }
 
 /// A department of cops and its `default.yml`.
@@ -61,9 +82,7 @@ impl Interests {
     /// On `Send` or `Csend`: name the methods, or say `every_call`.
     pub fn kinds(mut self, kinds: &[Kind]) -> Self {
         assert!(
-            !kinds
-                .iter()
-                .any(|kind| matches!(kind, Kind::Send | Kind::Csend)),
+            !kinds.iter().any(|kind| kind.is_call()),
             "use sends() or calls() with method names, or every_call() if the cop needs them all"
         );
         self.kinds.extend(kinds);
@@ -111,6 +130,27 @@ pub enum Severity {
     Fatal,
 }
 
+impl Severity {
+    const ALL: [(&'static str, Severity); 6] = [
+        ("info", Severity::Info),
+        ("refactor", Severity::Refactor),
+        ("convention", Severity::Convention),
+        ("warning", Severity::Warning),
+        ("error", Severity::Error),
+        ("fatal", Severity::Fatal),
+    ];
+
+    /// RuboCop's name for it.
+    pub fn name(self) -> &'static str {
+        Self::ALL[self as usize].0
+    }
+
+    pub fn from_name(name: &str) -> Option<Self> {
+        let named = Self::ALL.iter().find(|(known, _)| *known == name);
+        named.map(|(_, severity)| *severity)
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct Offense {
     pub at: Span,
@@ -119,75 +159,10 @@ pub struct Offense {
     pub severity: Option<Severity>,
 }
 
-/// The edits that fix one offense.
-#[derive(Clone, Debug, Default)]
-pub struct Fixer {
-    edits: Vec<(Span, String)>,
-}
-
-impl Fixer {
-    pub fn replace(&mut self, at: impl Into<Span>, text: impl Into<String>) {
-        self.edits.push((at.into(), text.into()));
-    }
-
-    pub fn remove(&mut self, at: impl Into<Span>) {
-        self.replace(at, "");
-    }
-
-    pub fn is_empty(&self) -> bool {
-        self.edits.is_empty()
-    }
-}
-
-/// A cop's view of the file being linted.
-pub struct Cx<'a> {
-    ast: &'a Ast,
-}
-
-impl<'a> Cx<'a> {
-    pub fn node(&self, _id: NodeId) -> Node<'a> {
-        unimplemented!()
-    }
-
-    /// This cop's state for this file.
-    pub fn state<T: Default + 'static>(&mut self) -> &mut T {
-        unimplemented!()
-    }
-
-    pub fn offense(&mut self, at: impl Into<Span>, message: impl Into<Cow<'static, str>>) {
-        let offense = Offense {
-            at: at.into(),
-            message: message.into(),
-            severity: None,
-        };
-        self.report(offense, |_, _| {});
-    }
-
-    pub fn offense_with_fix(
-        &mut self,
-        at: impl Into<Span>,
-        message: impl Into<Cow<'static, str>>,
-        fix: impl FnOnce(&mut Fixer, &mut Self),
-    ) {
-        let offense = Offense {
-            at: at.into(),
-            message: message.into(),
-            severity: None,
-        };
-        self.report(offense, fix);
-    }
-
-    /// Runs `fix` at once, in every mode, unless this cop already reported the
-    /// range or a directive covers it: whether an offense is correctable is
-    /// part of a plain lint run's output.
-    pub fn report(&mut self, _offense: Offense, _fix: impl FnOnce(&mut Fixer, &mut Self)) {
-        unimplemented!()
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::tree::NodeId;
 
     #[test]
     #[should_panic(expected = "every_call()")]

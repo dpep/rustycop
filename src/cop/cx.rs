@@ -1,0 +1,246 @@
+//! What a cop sees of the file, and how it reports.
+
+use super::{Fixer, Offense, Severity};
+use crate::engine::ActiveCop;
+use crate::source::{Comment, Source, Span, Token};
+use crate::tree::{Ast, Diagnostic, Node, NodeId};
+use rustc_hash::FxHashSet;
+use std::any::{Any, TypeId};
+use std::borrow::Cow;
+
+/// Whether a directive covers any line of a range for a cop.
+pub(crate) type Suppresses<'a> = &'a dyn Fn(&str, u32, u32) -> bool;
+
+/// A hook that is called once per file.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Hook {
+    Start,
+    End,
+}
+
+/// An offense as reported, in bytes.
+#[derive(Clone, Debug)]
+pub(crate) struct Found {
+    /// The cop's place in the plan.
+    pub(crate) cop: usize,
+    /// `None` for an offense of the whole file.
+    pub(crate) at: Option<Span>,
+    pub(crate) message: Cow<'static, str>,
+    pub(crate) severity: Severity,
+    pub(crate) suppressed: bool,
+    pub(crate) fix: Option<Vec<(Span, String)>>,
+}
+
+/// A cop that panicked.
+#[derive(Clone, Debug)]
+pub(crate) struct Problem {
+    pub(crate) cop: usize,
+    pub(crate) message: String,
+    /// The place in the cop's code.
+    pub(crate) thrown_at: String,
+    pub(crate) node: Option<NodeId>,
+}
+
+/// A worker's buffers, reused from file to file.
+#[derive(Default)]
+pub(crate) struct Scratch {
+    /// By cop. Few cops keep more than one type.
+    states: Vec<Vec<(TypeId, Box<dyn Any>)>>,
+    /// The cops that have any.
+    stateful: Vec<usize>,
+    reported: FxHashSet<(usize, Span)>,
+    pub(crate) found: Vec<Found>,
+    pub(crate) problems: Vec<Problem>,
+    /// Set by a hook that the cop doesn't override.
+    pub(crate) not_overridden: Option<Hook>,
+}
+
+impl Scratch {
+    pub(crate) fn start(&mut self, cops: usize) {
+        for cop in self.stateful.drain(..) {
+            self.states[cop].clear();
+        }
+        self.states
+            .resize_with(cops.max(self.states.len()), Vec::new);
+        self.reported.clear();
+        self.found.clear();
+        self.problems.clear();
+    }
+}
+
+/// A cop's view of the file being linted.
+pub struct Cx<'a> {
+    pub(crate) ast: &'a Ast,
+    pub(crate) cops: &'a [ActiveCop],
+    /// The one being called.
+    pub(crate) cop: usize,
+    pub(crate) scratch: &'a mut Scratch,
+    pub(crate) suppresses: Suppresses<'a>,
+}
+
+/// The file.
+impl<'a> Cx<'a> {
+    pub fn node(&self, id: NodeId) -> Node<'a> {
+        self.ast.node(id)
+    }
+
+    /// The outermost node. A file without code has none.
+    pub fn root(&self) -> Option<Node<'a>> {
+        self.ast.root()
+    }
+
+    pub fn path(&self) -> &'a str {
+        self.ast.source().path()
+    }
+
+    pub fn source(&self) -> &'a Source {
+        self.ast.source()
+    }
+
+    /// The source of a node, token, comment or span.
+    pub fn text(&self, at: impl Into<Span>) -> &'a str {
+        self.ast.source().slice(at.into())
+    }
+
+    /// The 1-based line of an offset.
+    pub fn line(&self, offset: u32) -> u32 {
+        self.ast.source().line(offset)
+    }
+
+    /// The 0-based column of an offset, in characters.
+    pub fn column(&self, offset: u32) -> u32 {
+        self.ast.source().column(offset)
+    }
+
+    /// A 1-based line without its newline.
+    pub fn line_text(&self, line: u32) -> &'a str {
+        self.ast.source().line_text(line)
+    }
+
+    /// In source order.
+    pub fn comments(&self) -> &'a [Comment] {
+        self.ast.comments()
+    }
+
+    /// The comments that start inside a node or span.
+    pub fn comments_in(&self, at: impl Into<Span>) -> &'a [Comment] {
+        within(self.ast.comments(), at.into())
+    }
+
+    /// In source order, comments included.
+    pub fn tokens(&self) -> &'a [Token] {
+        self.ast.tokens()
+    }
+
+    /// The tokens that start inside a node or span.
+    pub fn tokens_in(&self, at: impl Into<Span>) -> &'a [Token] {
+        within(self.ast.tokens(), at.into())
+    }
+
+    /// What the parser warns about, such as an ambiguous operator.
+    pub fn warnings(&self) -> &'a [Diagnostic] {
+        self.ast.warnings()
+    }
+
+    /// Parses another piece of code for the same Ruby. `None` if it is invalid.
+    pub fn parse(&self, code: impl Into<String>) -> Option<Ast> {
+        Ast::of(code.into(), self.ast.version()).ok()
+    }
+}
+
+fn within<T: Copy + Into<Span>>(items: &[T], at: Span) -> &[T] {
+    let from = |offset| items.partition_point(|&item| item.into().start < offset);
+    &items[from(at.start)..from(at.end)]
+}
+
+/// State and offenses.
+impl<'a> Cx<'a> {
+    /// This cop's state for this file, one value of each type. Keep `NodeId`s
+    /// in it, and turn them back with `node`.
+    pub fn state<T: Default + 'static>(&mut self) -> &mut T {
+        let states = &mut self.scratch.states[self.cop];
+        let id = TypeId::of::<T>();
+        let index = match states.iter().position(|(known, _)| *known == id) {
+            Some(index) => index,
+            None => {
+                if states.is_empty() {
+                    self.scratch.stateful.push(self.cop);
+                }
+                states.push((id, Box::<T>::default()));
+                states.len() - 1
+            }
+        };
+        let state = states[index].1.downcast_mut();
+        state.expect("states are stored by their type")
+    }
+
+    pub fn offense(&mut self, at: impl Into<Span>, message: impl Into<Cow<'static, str>>) {
+        self.offense_with_fix(at, message, |_, _| {});
+    }
+
+    pub fn offense_with_fix(
+        &mut self,
+        at: impl Into<Span>,
+        message: impl Into<Cow<'static, str>>,
+        fix: impl FnOnce(&mut Fixer, &mut Self),
+    ) {
+        let offense = Offense {
+            at: at.into(),
+            message: message.into(),
+            severity: None,
+        };
+        self.report(offense, fix);
+    }
+
+    /// Runs `fix` at once, in every mode, unless this cop already reported the
+    /// range or a directive covers it: whether an offense is correctable is
+    /// part of a plain lint run's output.
+    pub fn report(&mut self, offense: Offense, fix: impl FnOnce(&mut Fixer, &mut Self)) {
+        let at = offense.at;
+        if !self.scratch.reported.insert((self.cop, at)) {
+            return;
+        }
+        let suppressed = self.is_suppressed(self.line(at.start), self.line(at.end));
+        let fix = if suppressed {
+            None
+        } else {
+            let mut fixer = Fixer::new(self.source().text().len() as u32);
+            fix(&mut fixer, self);
+            let edits = fixer.edits().into_iter();
+            (!fixer.is_empty()).then(|| edits.map(|(at, text)| (at, text.to_owned())).collect())
+        };
+        self.push(Some(at), offense.message, offense.severity, suppressed, fix);
+    }
+
+    /// An offense of the file as a whole, which RuboCop places on line 1.
+    pub fn global_offense(&mut self, message: impl Into<Cow<'static, str>>) {
+        let suppressed = self.is_suppressed(1, 1);
+        self.push(None, message.into(), None, suppressed, None);
+    }
+
+    fn is_suppressed(&self, first_line: u32, last_line: u32) -> bool {
+        (self.suppresses)(self.cops[self.cop].name(), first_line, last_line)
+    }
+
+    fn push(
+        &mut self,
+        at: Option<Span>,
+        message: Cow<'static, str>,
+        severity: Option<Severity>,
+        suppressed: bool,
+        fix: Option<Vec<(Span, String)>>,
+    ) {
+        self.scratch.found.push(Found {
+            cop: self.cop,
+            at,
+            message,
+            severity: self.cops[self.cop].severity(severity),
+            suppressed,
+            fix,
+        });
+    }
+
+    pub(crate) fn not_overridden(&mut self, hook: Hook) {
+        self.scratch.not_overridden = Some(hook);
+    }
+}

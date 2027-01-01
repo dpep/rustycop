@@ -1,1 +1,18 @@
 //! Plans, the scan, and running files in parallel.
+
+mod plan;
+mod report;
+mod run;
+mod scan;
+mod syntax;
+#[cfg(test)]
+mod tests;
+
+pub(crate) use plan::{ActiveCop, Plan};
+pub use report::{CopError, Correction, Edit, Location, Report, Reported};
+pub(crate) use run::Worker;
+pub(crate) use scan::Scanner;
+
+// For the command line.
+#[allow(unused_imports)]
+pub(crate) use {plan::Plans, report::sort, run::Failure, run::in_parallel};

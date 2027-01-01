@@ -58,6 +58,7 @@ flat. Children of `i` start at `i + 1`; `next` skips a subtree.
 - **Why:** RuboCop's cops and every custom NodePattern are written against that shape, and 286 cop files
   look at parents. rbcop has several partial views and calls unifying them a rewrite.
 - **Cost:** a third of parse instructions, and a fifth for tokens, which come from the same parse.
+  `examples/bench.rs` measures each stage.
 - **Lowering mirrors rubocop-ast's `prism_compiler.rb`**, which builds the tree RuboCop's cops see. It is
   written by hand, as one exhaustive `match`, so a node type that a new Prism adds fails to compile. What is
   generated is the typed wrapper around Prism's structs (`script/tree/generate_syntax.py`).
@@ -112,6 +113,9 @@ Interests::new().every_call()                // allowed, and visible in review
   comments are always there.
 - Order between cops matters only when corrections are merged. Duplicate offenses never cross cops.
 - A panic in a cop becomes a reported cop error for that file. Only the callback that panicked is lost.
+- A hook that a cop doesn't override is called once per plan, and then no more.
+- The engine has two halves, `Worker::parse` and `Worker::scan`, since the directives between them pick the
+  plan. `rustycop::testing::lint` runs one cop on a string through the same path.
 
 ### D3. A cop computes its fix when it reports
 
@@ -121,6 +125,9 @@ order:
 1. Drop the offense if this cop already reported the same range.
 2. Mark it suppressed if a directive covers any of its lines.
 3. Otherwise run the fix at once, in every mode.
+
+Edits combine as in the parser gem's `TreeRewriter`, with RuboCop's policies. Edits that undo one another panic,
+which loses the offense, as it does in RuboCop.
 
 `correctable` is true when the fix produced an edit and the cop's `AutoCorrect` is not disabled. No cop declares
 it: 13 of 351 cops that fired on our corpora give mixed answers. RuboCop's JSON prints the edits, and some fixes change
