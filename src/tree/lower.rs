@@ -36,6 +36,7 @@ pub(super) fn lower(
 ) -> Result<(), ParseError> {
     let mut lower = Lower::new(parsed, source, tree);
     lower.opt(Some(parsed.root().statements().into()));
+    lower.tree.part_starts.push(lower.tree.parts.len() as u32);
     if lower.too_deep {
         return Err(ParseError::TooDeep);
     }
@@ -124,7 +125,8 @@ fn is_heredoc(opening: &[u8]) -> bool {
 }
 
 fn list<'p>(arguments: Option<prism::Arguments<'p>>) -> impl DoubleEndedIterator<Item = Syn<'p>> {
-    arguments.into_iter().flat_map(|a| a.arguments().iter())
+    let nodes = arguments.map_or(&[][..], |a| a.arguments().nodes());
+    nodes.iter().copied()
 }
 
 fn is_implicit_rest(node: Syn<'_>) -> bool {
@@ -192,7 +194,6 @@ impl<'t> Lower<'t> {
             data,
             kind,
             flags: 0,
-            parts: 0,
         });
         self.tree.part_starts.push(self.tree.parts.len() as u32);
         self.parent = id;
@@ -203,7 +204,6 @@ impl<'t> Lower<'t> {
     fn part(&mut self, part: Part, span: impl Into<Option<Span>>) {
         if let Some(span) = span.into() {
             self.tree.parts.push(PartRec { part, span });
-            self.tree.nodes[self.parent as usize].parts += 1;
         }
     }
 

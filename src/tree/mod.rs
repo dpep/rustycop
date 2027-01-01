@@ -107,8 +107,6 @@ struct Rec {
     kind: Kind,
     /// Which optional children exist, and in the top bits, `NO_SPAN` and `NAMED`.
     flags: u8,
-    /// How many entries of `parts` are this node's.
-    parts: u8,
 }
 
 const _: () = assert!(size_of::<Rec>() == 24);
@@ -146,7 +144,8 @@ enum Number {
 #[derive(Default)]
 struct Tree {
     nodes: Vec<Rec>,
-    /// Where each node's parts start, in step with `nodes`.
+    /// Where each node's parts start, in step with `nodes`, and then where the last
+    /// one's end.
     part_starts: Vec<u32>,
     parts: Vec<PartRec>,
     texts: Vec<Text>,

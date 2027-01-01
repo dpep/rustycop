@@ -106,8 +106,9 @@ impl<'a> Node<'a> {
 
     #[inline]
     fn parts(self) -> &'a [PartRec] {
-        let start = self.ast.tree.part_starts[self.id.0 as usize] as usize;
-        &self.ast.tree.parts[start..start + self.rec().parts as usize]
+        let id = self.id.0 as usize;
+        let starts = &self.ast.tree.part_starts[id..id + 2];
+        &self.ast.tree.parts[starts[0] as usize..starts[1] as usize]
     }
 
     /// A piece of the node's source, or `None` if it has no such piece.

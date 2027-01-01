@@ -60,7 +60,7 @@ flat. Children of `i` start at `i + 1`; `next` skips a subtree.
 
 - **Why:** RuboCop's cops and every custom NodePattern are written against that shape, and 286 cop files
   look at parents. rbcop has several partial views and calls unifying them a rewrite.
-- **Cost:** a third of parse instructions, and a fifth for tokens, which come from the same parse.
+- **Cost:** over a quarter of parse instructions, and a fifth for tokens, which come from the same parse.
   `examples/bench.rs` measures each stage.
 - **Lowering mirrors rubocop-ast's `prism_compiler.rb`**, which builds the tree RuboCop's cops see. It is
   written by hand, as one exhaustive `match`, so a node type that a new Prism adds fails to compile. What is

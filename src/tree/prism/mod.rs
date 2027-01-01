@@ -211,6 +211,7 @@ unsafe fn slice<'p>(start: *const u8, len: usize) -> &'p [u8] {
 
 /// Any Prism node.
 #[derive(Clone, Copy)]
+#[repr(transparent)]
 pub(in crate::tree) struct Syn<'p>(&'p pm_node_t);
 
 impl Syn<'_> {
@@ -231,21 +232,25 @@ impl<'p> List<'p> {
         self.len() == 0
     }
 
-    pub(in crate::tree) fn get(self, index: usize) -> Option<Syn<'p>> {
-        // SAFETY: the index is in range, and a list holds no null nodes.
-        (index < self.len()).then(|| unsafe { syn((*self.0.nodes.add(index)).cast()) })
-    }
-
     pub(in crate::tree) fn first(self) -> Option<Syn<'p>> {
-        self.get(0)
+        self.nodes().first().copied()
     }
 
     pub(in crate::tree) fn last(self) -> Option<Syn<'p>> {
-        self.get(self.len().wrapping_sub(1))
+        self.nodes().last().copied()
+    }
+
+    pub(in crate::tree) fn nodes(self) -> &'p [Syn<'p>] {
+        if self.is_empty() {
+            return &[];
+        }
+        // SAFETY: a list holds `len` pointers, none of them null, and a `Syn` is
+        // such a pointer. The nodes live as long as the list.
+        unsafe { std::slice::from_raw_parts(self.0.nodes.cast(), self.len()) }
     }
 
     pub(in crate::tree) fn iter(self) -> impl DoubleEndedIterator<Item = Syn<'p>> {
-        (0..self.len()).filter_map(move |i| self.get(i))
+        self.nodes().iter().copied()
     }
 }
 
