@@ -1,0 +1,190 @@
+"a"
+"c"
+nil
+"bc"
+"b"
+""
+nil
+nil
+""
+"bc"
+nil
+"bc"
+"é"
+"él"
+5
+"ab"
+"ababab"
+""
+"a and b"
+"x"
+"x"
+"5%"
+"1 "
+"[1, :b, \"c\"]"
+"a"
+"1  a b [1, nil, :a, \"b\"] true"
+true
+false
+true
+true
+true
+true
+false
+true
+2
+1
+nil
+"b"
+nil
+"c"
+"axc"
+"axcx"
+"a[b]c[b]"
+"acbb"
+"-a-b-c-"
+"-a--c-"
+"-a-b-c-"
+"-abc"
+"\\abc"
+"aBcB"
+["a", "b"]
+["a", "b,,"]
+[]
+["", "a"]
+"a b"
+"a b "
+"\n a b"
+"a\n"
+"a"
+"a"
+"abc"
+"ABC"
+"Abc de"
+""
+"bc"
+"abc"
+12
+7
+0
+true
+["a\n", "b\n"]
+:abc
+"abc"
+3
+false
+true
+true
+true
+true
+false
+[]
+""
+true
+true
+3
+-2
+true
+false
+true
+2
+3
+nil
+[2, 3]
+[1, 2]
+[]
+nil
+1
+[1, 2]
+[2, 3]
+nil
+nil
+[1, 2, 3]
+[1, 3]
+[1, 2, 3]
+[1]
+[1, 2, 3]
+[1, 2]
+[1, 2]
+[1, 2, 3]
+["a", "b"]
+[]
+3
+1
+nil
+[3, 2, 1]
+"1-a-b-"
+""
+true
+1
+2
+3
+2
+6
+[1, 2]
+[3]
+true
+false
+true
+true
+true
+false
+[2, 4, 6]
+[3, 7]
+[[1, 2], [3, 4]]
+[[1, 2], [3, nil]]
+[2, 3]
+[[1, 2]]
+[[2, 1]]
+[2, 3]
+[2, 3]
+[1]
+[[2, 3], [1]]
+2
+nil
+[1, 2]
+[1, 3]
+[1, [1], 2, [2]]
+["a", "bb"]
+["B", "A"]
+["0a", "1b"]
+[["a", 0], ["b", 1]]
+["A", "B"]
+2
+[1, 2, 3]
+[1, 0, 0]
+true
+false
+true
+true
+2
+1
+3
+false
+[1, 2, 3]
+[2, 1]
+[2, 1]
+[1, nil]
+3
+[1]
+5
+3
+3
+"new"
+2
+1
+:high
+2
+nil
+nil
+nil
+nil
+2
+true
+false
+"ab"
+"\"a\\\"b\\\\\\n\""
+false
+"abc"
+true
+"a b"

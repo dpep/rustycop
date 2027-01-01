@@ -1,0 +1,284 @@
+//! Cops written in Ruby give RuboCop's answers without Ruby, or none at all.
+//!
+//! `rubycop/discourse` has rubocop-discourse 4.6.0's cops and RuboCop's answers to
+//! their specs (MIT, see its LICENSE), recorded by `script/rubycop/record.sh`.
+
+use rustycop::plugin::{CopConfig, CopDef, Map};
+use rustycop::rubycop::{Found, read};
+use rustycop::testing::{Reported, lint};
+use serde_json::{Value as Json, json};
+use std::collections::BTreeMap;
+use std::path::Path;
+
+fn discourse() -> (Vec<Found>, Vec<Json>) {
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/rubycop/discourse");
+    let mut files = Vec::new();
+    let mut dirs = vec![dir.clone()];
+    while let Some(next) = dirs.pop() {
+        for entry in std::fs::read_dir(next).unwrap() {
+            let path = entry.unwrap().path();
+            if path.is_dir() {
+                dirs.push(path);
+            } else if path.extension().is_some_and(|extension| extension == "rb") {
+                let name = path
+                    .strip_prefix(&dir)
+                    .unwrap()
+                    .to_str()
+                    .unwrap()
+                    .to_owned();
+                files.push((name, std::fs::read_to_string(&path).unwrap()));
+            }
+        }
+    }
+    files.sort();
+    let files: Vec<(&str, &str)> = files.iter().map(|(a, b)| (&**a, &**b)).collect();
+    let expected = std::fs::read_to_string(dir.join("expected.json")).unwrap();
+    (read(&files), serde_json::from_str(&expected).unwrap())
+}
+
+/// The offenses, or what was left to Ruby.
+fn run(cop: &CopDef, path: Option<&str>, source: &str) -> Result<Vec<Json>, String> {
+    let config = CopConfig::from_sections(&cop.name, Map::new());
+    let report = lint(cop, &config, path, source).unwrap();
+    match report.errors.first() {
+        Some(error) => Err(error.message.clone()),
+        None => {
+            let seen = report.offenses.iter().filter(|offense| !offense.suppressed);
+            Ok(seen.map(as_json).collect())
+        }
+    }
+}
+
+fn as_json(offense: &Reported) -> Json {
+    let at = offense.at;
+    let mut json = json!({
+        "at": [at.start_line, at.start_column, at.last_line, at.last_column, at.length()],
+        "severity": offense.severity.name(),
+        "message": offense.message,
+        "correctable": offense.correctable,
+    });
+    if let Some(correction) = &offense.correction {
+        let edits = correction.edits.iter();
+        let edits = edits.map(|edit| json!([edit.at.begin_pos, edit.at.end_pos, edit.replacement]));
+        json["safe"] = correction.safe.into();
+        json["edits"] = edits.collect::<Vec<_>>().into();
+    }
+    json
+}
+
+#[test]
+fn discourse_cops_pass_their_own_specs() {
+    let (cops, examples) = discourse();
+    let cops: BTreeMap<String, CopDef> = cops
+        .iter()
+        .filter_map(|found| Some((found.name.clone(), found.cop.as_ref().ok()?.def())))
+        .collect();
+    let mut equal = 0;
+    let mut different = Vec::new();
+    for example in &examples {
+        let Some(cop) = cops.get(example["cop"].as_str().unwrap()) else {
+            continue;
+        };
+        let lines = example["source"].as_array().unwrap().iter();
+        let lines: Vec<&str> = lines.map(|line| line.as_str().unwrap()).collect();
+        let source = lines.join("\n");
+        let actual = run(cop, example["path"].as_str(), &source);
+        match actual {
+            Ok(offenses) if Json::from(offenses.clone()) == example["offenses"] => equal += 1,
+            // Ruby will do it, so there is nothing to compare.
+            Err(_) if cop.name == "Discourse/Plugins/CallRequiresPlugin" => {}
+            actual => different.push(format!("{}: {source}\n{actual:?}", cop.name)),
+        }
+    }
+    assert!(different.is_empty(), "{}", different.join("\n\n"));
+    assert!(equal > 100, "only {equal} examples ran");
+}
+
+#[test]
+fn what_needs_ruby_says_why_and_where() {
+    let (cops, _) = discourse();
+    let refused: Vec<String> = cops
+        .iter()
+        .filter_map(|found| found.cop.as_ref().err())
+        .flatten()
+        .map(ToString::to_string)
+        .collect();
+    assert_eq!(
+        refused,
+        [
+            "no_iteration_over_rspec_definitions.rb:58: the superclass `RuboCop::Cop::RSpec::Base`",
+            "request_spec_structure.rb:63: the superclass `RuboCop::Cop::RSpec::Base`",
+            "request_spec_structure.rb:83: `external_dependency_checksum`, which changes how RuboCop \
+             runs the cop",
+        ]
+    );
+    let escapes: Vec<String> = cops
+        .iter()
+        .filter_map(|found| found.cop.as_ref().ok())
+        .flat_map(|cop| cop.escapes())
+        .map(ToString::to_string)
+        .collect();
+    assert!(
+        escapes
+            .iter()
+            .all(|escape| escape.starts_with("plugins/call_requires_plugin.rb:")),
+        "{escapes:#?}"
+    );
+}
+
+/// A cop that says what an expression is.
+fn cop(body: &str) -> Found {
+    let code = format!(
+        "module RuboCop\n  module Cop\n    module Test\n      class Probe < Base\n{body}\n      end\n    end\n  end\nend\n"
+    );
+    let mut cops = read(&[("probe.rb", &code)]);
+    assert_eq!(cops.len(), 1, "{code}");
+    cops.remove(0)
+}
+
+/// The cop's first message, or why it needs Ruby.
+fn message(body: &str, source: &str) -> Result<Option<String>, String> {
+    match cop(body).cop {
+        Err(refusals) => Err(refusals[0].to_string()),
+        Ok(cop) => run(&cop.def(), None, source).map(|offenses| {
+            let first = offenses.first()?;
+            Some(first["message"].as_str().unwrap().to_owned())
+        }),
+    }
+}
+
+#[test]
+fn expressions_are_what_ruby_says() {
+    let expressions = include_str!("rubycop/expressions.rb").lines();
+    let answers = include_str!("rubycop/expressions.txt").lines();
+    let mut wrong = Vec::new();
+    for (expression, answer) in expressions.zip(answers) {
+        let body = format!(
+            "def on_new_investigation\n  add_offense(processed_source.ast, message: ({expression}).inspect)\nend"
+        );
+        let actual = message(&body, "x");
+        if actual != Ok(Some(answer.to_owned())) {
+            wrong.push(format!("{expression} is {answer}, not {actual:?}"));
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+#[test]
+fn a_cop_that_asks_for_too_much_is_handed_over() {
+    let on_send = |body: &str| message(&format!("def on_send(node)\n{body}\nend"), "foo(1)");
+    let says = |what: &str| Err(format!("only Ruby can do this: probe.rb:{what}"));
+    assert_eq!(
+        on_send("1 while true"),
+        says("1: more work than a file is worth")
+    );
+    assert_eq!(on_send("on_send(node)"), says("6: very deep recursion"));
+    assert_eq!(
+        on_send("text = 'a' * 1000\ntext += text while text"),
+        says("7: a very large string or array")
+    );
+    assert_eq!(
+        on_send("('a' * 40 + '!').match?(/^(a|aa)+$/)"),
+        says("6: a regexp that backtracks too much")
+    );
+    // Ruby raises for these.
+    assert_eq!(
+        on_send("node.first_argument.receiver.source"),
+        says("6: `source` of nil")
+    );
+    assert_eq!(
+        on_send("node.first_argument.method_name"),
+        says("6: `method_name` of a `int` node")
+    );
+    assert_eq!(
+        on_send("add_offense(node, message: 'a') { |fix| fix.remove(node) }"),
+        says("6: a fix by a cop that doesn't extend `AutoCorrector`")
+    );
+    // In Ruby the offense is never added.
+    assert_eq!(
+        on_send("add_offense(node, message: 'a') { return }"),
+        says("6: a jump out of an offense's block")
+    );
+    assert_eq!(on_send("node.exotic if node.command?(:bar)"), Ok(None));
+    assert_eq!(
+        on_send("node.exotic if node.command?(:foo)"),
+        says("6: `node.exotic`")
+    );
+}
+
+/// These add to what RuboCop writes into a todo file, which we can't yet.
+#[test]
+fn a_cop_that_reports_settings_for_a_todo_file_needs_ruby() {
+    let refusal = |body: &str| message(body, "foo").unwrap_err();
+    assert_eq!(
+        refusal("exclude_limit 'Max'"),
+        "probe.rb:5: `exclude_limit` in the class body"
+    );
+    assert_eq!(
+        refusal("include ConfigurableEnforcedStyle"),
+        "probe.rb:5: `include ConfigurableEnforcedStyle`"
+    );
+    for call in [
+        "self.max = 3",
+        "opposite_style_detected",
+        "correct_style_detected",
+    ] {
+        let refusal = refusal(&format!("def on_send(node)\n{call}\nend"));
+        assert!(
+            refusal.starts_with("only Ruby can do this: probe.rb:6: `"),
+            "{refusal}"
+        );
+    }
+    let config = "def on_send(node)\nself.config_to_allow_offenses = {}\nend";
+    assert!(refusal(config).contains("probe.rb:6: `config_to_allow_offenses=`"));
+}
+
+#[test]
+fn a_cop_is_not_called_for_what_it_ignores() {
+    let interests = |body: &str| {
+        let cop = cop(body).cop.unwrap();
+        format!("{:?}", cop.interests())
+    };
+    let calls = |names: &str| {
+        format!(
+            "Interests {{ kinds: [], leave: [], sends: [{names}], calls: [], blocks_of: [], every_call: false }}"
+        )
+    };
+    let on_send = |body: &str| interests(&format!("def on_send(node)\n{body}\nend"));
+    let all =
+        "Interests { kinds: [], leave: [], sends: [], calls: [], blocks_of: [], every_call: true }";
+    for guard in [
+        "return unless node.method?(:a) || node.command?(:b)",
+        "return unless %i[a b].include?(node.method_name)",
+        "return if node.receiver || !%i[a b].include?(node.method_name)",
+        "return if node.method_name != :a && node.method_name != :b",
+        "case node.method_name\nwhen :a, :b then 1\nelse return\nend",
+        "name = node.method_name\nreturn if [name == :a, name == :b].none?",
+    ] {
+        let body = format!("{guard}\nadd_offense(node, message: 'x')");
+        assert_eq!(on_send(&body), calls("\"a\", \"b\""), "{guard}");
+    }
+    for guard in [
+        // It may raise, or do something, before the name is looked at.
+        "return unless node.first_argument.sym_type? && node.method?(:a)",
+        "@seen = true\nreturn unless node.method?(:a)",
+        "return if node.method?(:a)",
+        "return if node.method_name.to_s.start_with?('a')",
+        "return unless node.parent && node.method?(:a) || node.receiver",
+    ] {
+        let body = format!("{guard}\nadd_offense(node, message: 'x')");
+        assert_eq!(on_send(&body), all, "{guard}");
+    }
+}
+
+#[test]
+fn a_disabled_offense_is_not_fixed() {
+    let body = "extend AutoCorrector\ndef on_send(node)\nadd_offense(node, message: 'x') { |fix| fix.exotic }\nend";
+    let run = |source: &str| message(body, source);
+    assert_eq!(
+        run("foo"),
+        Err("only Ruby can do this: probe.rb:7: `fix.exotic`".into())
+    );
+    assert_eq!(run("foo # rubocop:disable Test/Probe"), Ok(None));
+    assert_eq!(run("foo # rubocop:todo Test"), Ok(None));
+}

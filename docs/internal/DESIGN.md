@@ -37,6 +37,7 @@ src/
   cop/       Cop trait, Interests, Cx, Offense, Fixer, registry, Plugin
   engine/    plan, scan, per-file state, panic isolation, parallel run
   pattern/   NodePattern parser and matcher; YAML rules
+  rubycop/   cops written in Ruby, run without Ruby (D4)
   config/    YAML, loading, inheritance, departments, path matching, target versions
   directive/ rubocop:disable and friends
   fallback/  the RuboCop child and its cache
@@ -153,6 +154,22 @@ never a condition. How a Ruby cop runs is our concern and not its author's:
 2. *In Ruby, on as little as possible.* Otherwise it runs in the RuboCop child, given only the files it could report on.
 
 The output can say which cops took which route, and why.
+
+**How a Ruby cop runs natively** (`src/rubycop/`). Our own parser reads its source, and an interpreter runs its methods,
+which see the same nodes as any cop here. It does what Ruby does or it stops, at one of two levels:
+
+- *The class* has something we can't judge, such as an unknown superclass or mixin: Ruby gets the cop.
+- *A method* gets to something only Ruby can do: Ruby gets that file. So do files where Ruby would raise, where the exact
+  answer isn't known, or where the cop exceeds its limits on steps, recursion or size, as code from others could hang.
+
+Both name the file, line and call. A call that feeds todo files (D10), such as `exclude_limit` or
+`opposite_style_detected`, is refused like anything else unknown, until there is an API to record it.
+
+Interests come from running each hook on a call whose name is none that it compares with. If that provably returns
+without having done anything, the cop sees only the names it compares with. When in doubt it sees every call.
+
+What the interpreter knows of RuboCop is recorded from RuboCop: which nodes have which methods (`facts.txt`), what these
+answer (`probe.txt`), and what Ruby makes of plain expressions (`expressions.txt`).
 
 
 **YAML rules** use NodePattern syntax, so moving a cop is mostly pasting its pattern:

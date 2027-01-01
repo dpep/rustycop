@@ -1,0 +1,860 @@
+//! The methods of Ruby's own classes, and what every object can do.
+
+use super::ir::{Call, Class, Place};
+use super::regex::{Group, Match, Regex};
+use super::run::{Flow, Run};
+use super::value::{List, Text, Value};
+use crate::tree::Kind;
+use std::rc::Rc;
+
+macro_rules! methods {
+    ($($method:ident $name:literal)*) => {
+        /// Every method that is known, whatever it is called on.
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub(super) enum Method { $($method,)* }
+
+        impl Method {
+            pub(super) fn named(name: &str) -> Option<Self> {
+                Some(match name { $($name => Method::$method,)* _ => return None })
+            }
+
+            pub(super) fn name(self) -> &'static str {
+                match self { $(Method::$method => $name,)* }
+            }
+        }
+    };
+}
+
+methods! {
+    // Any object.
+    IsNil "nil?" Eq "==" Ne "!=" Not "!" CaseEq "===" Equal "equal?" Eql "eql?" IsA "is_a?"
+    KindOf "kind_of?" RespondsTo "respond_to?" Freeze "freeze" ToS "to_s" ToSym "to_sym" ToA "to_a" Inspect "inspect"
+    IsBlank "blank?" IsPresent "present?" Presence "presence" Excludes "exclude?" Then "then"
+    // Strings, symbols and numbers.
+    Plus "+" Minus "-" Negative "-@" Times "*" Percent "%" Lt "<" Le "<=" Gt ">" Ge ">=" At "[]"
+    Length "length" Size "size" IsEmpty "empty?" Zero "zero?" Positive "positive?"
+    StartsWith "start_with?" EndsWith "end_with?" Includes "include?" Matches "match?" Match "match"
+    Search "=~" Sub "sub" Gsub "gsub" Split "split" Strip "strip" Lstrip "lstrip" Rstrip "rstrip"
+    Chomp "chomp" Downcase "downcase" Upcase "upcase" Capitalize "capitalize"
+    DeletePrefix "delete_prefix" DeleteSuffix "delete_suffix" ToI "to_i" Succ "succ"
+    // Arrays, sets and enumerators.
+    Each "each" EachWithIndex "each_with_index" EachWithObject "each_with_object" Map "map"
+    FlatMap "flat_map" FilterMap "filter_map" Select "select" Filter "filter" Reject "reject"
+    Find "find" Detect "detect" Any "any?" All "all?" None "none?" One "one?" Count "count"
+    First "first" Last "last" ToSet "to_set" Uniq "uniq" Compact "compact"
+    Flatten "flatten" Reverse "reverse" Push "<<" Take "take" Drop "drop" Index "index"
+    Intersects "intersect?" Sum "sum" TakeWhile "take_while" Union "|" Intersection "&"
+    Partition "partition" SortBy "sort_by" Sort "sort" Min "min" Max "max"
+    // Nodes.
+    Parent "parent" Receiver "receiver" CalledName "method_name" Arguments "arguments"
+    FirstArgument "first_argument" LastArgument "last_argument" Children "children"
+    ChildNodes "child_nodes" Body "body" Source "source" SourceRange "source_range" Loc "loc"
+    Location "location" Type "type" Value "value" Name "name" ConstName "const_name"
+    ShortName "short_name" Namespace "namespace" Identifier "identifier" ParentClass "parent_class"
+    Condition "condition" IfBranch "if_branch" ElseBranch "else_branch" LeftSibling "left_sibling"
+    RightSibling "right_sibling" LeftSiblings "left_siblings" RightSiblings "right_siblings"
+    SendNode "send_node" BlockNode "block_node" Pairs "pairs" Keys "keys" Values "values" Key "key"
+    EachAncestor "each_ancestor" Ancestors "ancestors" EachNode "each_node"
+    EachDescendant "each_descendant" Descendants "descendants" EachChildNode "each_child_node"
+    FirstLine "first_line" Join "join" LastLine "last_line" LineCount "line_count" Selector "selector"
+    Operator "operator" Lhs "lhs" Rhs "rhs" Keyword "keyword" Conditions "conditions"
+    DefModifier "def_modifier" SiblingIndex "sibling_index" StrContent "str_content"
+    IsCalled "method?" IsCommand "command?" IsType "type?" HasLoc "loc?" LocIs "loc_is?"
+    // Source ranges and locations.
+    Expression "expression" Begin "begin" End "end" Dot "dot" Else "else" Question "question"
+    Colon "colon" DoubleColon "double_colon" In "in" Assoc "assoc" Assignment "assignment"
+    HeredocBody "heredoc_body" HeredocEnd "heredoc_end" Line "line" Column "column"
+    LastColumn "last_column" BeginPos "begin_pos" EndPos "end_pos" With "with" Adjust "adjust"
+     Is "is?" SourceLine "source_line"
+    // The file.
+    Path "path" FilePath "file_path" Buffer "buffer" SourceBuffer "source_buffer" Ast "ast"
+    Lines "lines"
+    // The corrector.
+    Replace "replace" InsertBefore "insert_before" InsertAfter "insert_after" Remove "remove"
+    Wrap "wrap" RemovePreceding "remove_preceding" RemoveLeading "remove_leading"
+    RemoveTrailing "remove_trailing" Swap "swap"
+}
+
+pub(super) struct Args<'x, 'r> {
+    pub(super) call: &'r Call,
+    pub(super) args: &'x [Value<'r>],
+    pub(super) keywords: &'x [(&'r str, Value<'r>)],
+    pub(super) base: usize,
+}
+
+impl<'r> Args<'_, 'r> {
+    pub(super) fn is_bare(&self) -> bool {
+        self.args.is_empty() && self.keywords.is_empty() && self.call.given.is_none()
+    }
+}
+
+impl<'r> Run<'r, '_, '_> {
+    /// Calls a method by name. The receiver decides who knows it.
+    pub(super) fn send(
+        &self,
+        receiver: Value<'r>,
+        call: &'r Call,
+        args: &[Value<'r>],
+        keywords: &[(&'r str, Value<'r>)],
+        base: usize,
+    ) -> Flow<'r> {
+        let super::ir::Name::Method(method) = call.name else {
+            unreachable!("`invoke` has the rest");
+        };
+        let x = Args {
+            call,
+            args,
+            keywords,
+            base,
+        };
+        if let Value::Opaque(_) = receiver {
+            return self.no_method(&receiver, call);
+        }
+        if let Some(value) = self.object(method, &receiver, &x)? {
+            return Ok(value);
+        }
+        let result = match &receiver {
+            Value::Node(node) => self.node(method, *node, &x)?,
+            Value::Location(node) => self.location(method, *node, &x)?,
+            Value::Range(span) => self.range(method, *span, &x)?,
+            Value::Source | Value::Buffer => self.file(method, &receiver, &x)?,
+            Value::Corrector => self.correct(method, &x)?,
+            Value::Str(text) => self.str(method, text, &x)?,
+            Value::Sym(name) => self.sym(method, name, &x)?,
+            Value::Int(value) => self.int(method, *value, &x)?,
+            Value::Array(list) => self.array(method, list, &x)?,
+            Value::Set(list) => self.set(method, list, &x)?,
+            Value::Each(values) => self.each(method, values, &x)?,
+            Value::Ints(..) => match (method, args) {
+                (Method::Includes, [wanted @ Value::Int(_)]) if x.keywords.is_empty() => {
+                    Some(Value::Bool(self.includes(&receiver, wanted, call)?))
+                }
+                _ => None,
+            },
+            Value::Regex(regex) => match (method, args) {
+                (Method::Matches, [Value::Str(text) | Value::Sym(text)])
+                    if x.keywords.is_empty() =>
+                {
+                    Some(Value::Bool(self.is_match(regex, text, call.at)?))
+                }
+                (Method::Matches, [Value::Nil]) => Some(Value::Bool(false)),
+                (Method::Match, [Value::Str(text)]) if call.given.is_none() => {
+                    Some(self.find_match(regex, text, call.at)?)
+                }
+                (Method::Source, []) => Some(Value::string(&*regex.source)),
+                _ => None,
+            },
+            Value::Match(found) => match (method, args) {
+                (Method::At, [Value::Int(group)]) => {
+                    Some(self.group(found, usize::try_from(*group).ok(), call.at)?)
+                }
+                (Method::At, [Value::Sym(name) | Value::Str(name)]) => {
+                    let group = found.names.iter().find(|(known, _)| **known == **name);
+                    match group {
+                        Some((_, group)) => Some(self.group(found, Some(*group), call.at)?),
+                        None => None,
+                    }
+                }
+                _ => None,
+            },
+            _ => None,
+        };
+        match result {
+            Some(value) => Ok(value),
+            None => self.no_method(&receiver, call),
+        }
+    }
+
+    fn group(&self, found: &Match<'r>, group: Option<usize>, at: Place) -> Flow<'r> {
+        let Some(group) = group else {
+            return self.escape(at, "a group counted from the end");
+        };
+        let span = found.groups.get(group).copied().flatten();
+        Ok(span.map_or(Value::Nil, |(from, to)| {
+            Value::string(&found.text[from..to])
+        }))
+    }
+
+    /// What every object has. `None` when the class has to say.
+    fn object(
+        &self,
+        method: Method,
+        value: &Value<'r>,
+        x: &Args<'_, 'r>,
+    ) -> Flow<'r, Option<Value<'r>>> {
+        let at = x.call.at;
+        if !x.keywords.is_empty() {
+            return Ok(None);
+        }
+        Ok(Some(match (method, x.args) {
+            (Method::IsNil, []) if !matches!(value, Value::Truth(false)) => {
+                Value::Bool(matches!(value, Value::Nil))
+            }
+            (Method::Not, []) => Value::Bool(!self.truthy(value, at)?),
+            // `=~` and `!~` aside, `!=` is the opposite of `==`.
+            (Method::Eq, [other]) => Value::Bool(self.eq(value, other, at)?),
+            (Method::Ne, [other]) => Value::Bool(!self.eq(value, other, at)?),
+            (Method::Equal, [other]) => match (value, other) {
+                (Value::Node(a), Value::Node(b)) => Value::Bool(a.is(*b)),
+                (Value::Node(_), Value::Nil) | (Value::Nil, Value::Node(_)) => Value::Bool(false),
+                _ => return Ok(None),
+            },
+            (Method::CaseEq, [other]) => Value::Bool(self.case_eq(value, other, at)?),
+            (Method::IsA | Method::KindOf, [Value::Class(class)]) => {
+                Value::Bool(self.is_a(value, *class, at)?)
+            }
+            (Method::Freeze, []) => value.clone(),
+            (Method::Then, []) => {
+                let Some(given) = &x.call.given else {
+                    return Ok(None);
+                };
+                self.run_given(given, std::slice::from_ref(value), at, x.base)?
+            }
+            (Method::ToS, []) => match value {
+                Value::Str(_) => value.clone(),
+                _ => Value::Str(self.to_s(value, at)?),
+            },
+            (Method::IsBlank, []) => Value::Bool(self.is_blank(value, x.call)?),
+            (Method::IsPresent, []) => Value::Bool(!self.is_blank(value, x.call)?),
+            (Method::Presence, []) => match self.is_blank(value, x.call)? {
+                true => Value::Nil,
+                false => value.clone(),
+            },
+            (Method::Excludes, [_]) => {
+                let includes = self.includes(value, &x.args[0], x.call)?;
+                Value::Bool(!includes)
+            }
+            (Method::ToA, []) if matches!(value, Value::Nil) => Value::array([]),
+            (Method::Search, [_]) if matches!(value, Value::Nil) => Value::Nil,
+            (Method::Inspect, []) => match value {
+                Value::Node(_) => return Ok(None),
+                _ => Value::string(self.inspect(value, at)?),
+            },
+            _ => return Ok(None),
+        }))
+    }
+
+    /// As ActiveSupport has it.
+    fn is_blank(&self, value: &Value<'r>, call: &'r Call) -> Flow<'r, bool> {
+        Ok(match value {
+            Value::Nil | Value::Bool(false) => true,
+            Value::Truth(false) => true,
+            Value::Bool(true) | Value::Int(_) | Value::Float(_) => false,
+            Value::Str(text) => match text.is_ascii() {
+                true => text.chars().all(|c| matches!(c, ' ' | '\t'..='\r')),
+                false => text.chars().all(char::is_whitespace),
+            },
+            Value::Sym(name) => name.is_empty(),
+            Value::Array(list) | Value::Set(list) => list.len() == 0,
+            // A hash has `empty?`, and other nodes don't, save a method's `args`.
+            Value::Node(node) if !matches!(node.kind(), Kind::Hash | Kind::Args) => false,
+            other => return self.no_method(other, call),
+        })
+    }
+
+    fn includes(&self, list: &Value<'r>, wanted: &Value<'r>, call: &'r Call) -> Flow<'r, bool> {
+        match (list, wanted) {
+            (Value::Array(list), _) => {
+                self.charge(list.len() / 8, call.at)?;
+                for n in 0..list.len() {
+                    let Some(value) = list.get(n) else { break };
+                    if self.eq(&value, wanted, call.at)? {
+                        return Ok(true);
+                    }
+                }
+                Ok(false)
+            }
+            (Value::Set(list), _) => {
+                self.charge(list.len() / 8, call.at)?;
+                for n in 0..list.len() {
+                    let Some(value) = list.get(n) else { break };
+                    if self.eql(&value, wanted, call.at)? {
+                        return Ok(true);
+                    }
+                }
+                Ok(false)
+            }
+            (Value::Str(text), Value::Str(part)) => Ok(text.contains(&**part)),
+            (Value::Ints(Some(from), to, exclusive), Value::Int(value)) => {
+                let below = match to {
+                    None => true,
+                    Some(to) => value < to || (value == to && !exclusive),
+                };
+                Ok(from <= value && below)
+            }
+            (list, _) => self.no_method(list, call),
+        }
+    }
+
+    pub(super) fn is_a(&self, value: &Value<'r>, class: Class, at: Place) -> Flow<'r, bool> {
+        Ok(match (value, class) {
+            (Value::Opaque(_) | Value::Truth(_), _) => {
+                return self.escape(at, format!("the class of {}", value.class_name()));
+            }
+            (Value::Sym(_), Class::Symbol)
+            | (Value::Str(_), Class::String)
+            | (Value::Int(_), Class::Integer)
+            | (Value::Array(_), Class::Array)
+            | (Value::Node(_), Class::Node) => true,
+            _ => false,
+        })
+    }
+
+    /// Ruby's `==`.
+    pub(super) fn eq(&self, a: &Value<'r>, b: &Value<'r>, at: Place) -> Flow<'r, bool> {
+        Ok(match (a, b) {
+            (unknown @ (Value::Opaque(_) | Value::Truth(_)), _)
+            | (_, unknown @ (Value::Opaque(_) | Value::Truth(_))) => {
+                return self.escape(at, format!("comparing {}", unknown.class_name()));
+            }
+            (Value::Nil, Value::Nil) | (Value::Source, Value::Source) => true,
+            (Value::Buffer, Value::Buffer) => true,
+            (Value::Bool(a), Value::Bool(b)) => a == b,
+            (Value::Int(a), Value::Int(b)) => a == b,
+            (Value::Float(a), Value::Float(b)) => a == b,
+            (Value::Int(a), Value::Float(b)) | (Value::Float(b), Value::Int(a)) => *a as f64 == *b,
+            (Value::Sym(a), Value::Sym(b)) | (Value::Str(a), Value::Str(b)) => **a == **b,
+            (Value::Node(a), Value::Node(b)) => a.is(*b) || a.same_code(*b),
+            (Value::Range(a), Value::Range(b)) => a == b,
+            (Value::Class(a), Value::Class(b)) => a == b,
+            (Value::Array(a), Value::Array(b)) => {
+                if a.is_same(b) {
+                    return Ok(true);
+                }
+                if a.len() != b.len() {
+                    return Ok(false);
+                }
+                self.charge(a.len() + 1, at)?;
+                for (a, b) in a.to_vec().iter().zip(&b.to_vec()) {
+                    if !self.eq(a, b, at)? {
+                        return Ok(false);
+                    }
+                }
+                true
+            }
+            (
+                Value::Set(_)
+                | Value::Each(_)
+                | Value::Ints(..)
+                | Value::Location(_)
+                | Value::Regex(_)
+                | Value::Match(_),
+                _,
+            ) if std::mem::discriminant(a) == std::mem::discriminant(b) => {
+                return self.escape(at, format!("comparing {} with another", a.class_name()));
+            }
+            // An `args` node answers for its children, but isn't equal to them.
+            _ => false,
+        })
+    }
+
+    /// Ruby's `eql?`, which sets use.
+    pub(super) fn eql(&self, a: &Value<'r>, b: &Value<'r>, at: Place) -> Flow<'r, bool> {
+        match (a, b) {
+            (Value::Int(_), Value::Float(_)) | (Value::Float(_), Value::Int(_)) => Ok(false),
+            (Value::Array(_), Value::Array(_)) => self.escape(at, "a set of arrays"),
+            // Nodes define `==` and `hash`, and `eql?` by class and both of these.
+            _ => self.eq(a, b, at),
+        }
+    }
+
+    /// Ruby's `a === b`, as `case` and patterns use it.
+    pub(super) fn case_eq(&self, a: &Value<'r>, b: &Value<'r>, at: Place) -> Flow<'r, bool> {
+        match (a, b) {
+            (Value::Regex(regex), Value::Str(text) | Value::Sym(text)) => {
+                self.is_match(regex, text, at)
+            }
+            (Value::Regex(_), Value::Opaque(_) | Value::Truth(_)) => {
+                self.escape(at, format!("comparing {}", b.class_name()))
+            }
+            (Value::Regex(_), _) => Ok(false),
+            (Value::Class(class), value) => self.is_a(value, *class, at),
+            (Value::Set(list), value) => {
+                for item in list.to_vec() {
+                    if self.eql(&item, value, at)? {
+                        return Ok(true);
+                    }
+                }
+                Ok(false)
+            }
+            (Value::Ints(Some(from), to, exclusive), value) => Ok(match value {
+                Value::Int(value) => {
+                    from <= value && to.is_none_or(|to| *value < to || (*value == to && !exclusive))
+                }
+                Value::Float(_) | Value::Opaque(_) | Value::Truth(_) => {
+                    return self.escape(at, "a Range compared with a number");
+                }
+                _ => false,
+            }),
+            (Value::Ints(..), _) => self.escape(at, "a Range without a start"),
+            _ => self.eq(a, b, at),
+        }
+    }
+
+    pub(super) fn is_match(&self, regex: &Regex, text: &str, at: Place) -> Flow<'r, bool> {
+        self.charge(text.len() / 8, at)?;
+        match regex.is_match(text) {
+            Ok(answer) => Ok(answer),
+            Err(_) => self.escape(at, "a regexp that backtracks too much"),
+        }
+    }
+
+    pub(super) fn groups(
+        &self,
+        regex: &Regex,
+        text: &str,
+        from: usize,
+        at: Place,
+    ) -> Flow<'r, Option<Vec<Group>>> {
+        self.charge((text.len() - from) / 8 + 1, at)?;
+        match regex.groups(text, from) {
+            Ok(groups) => Ok(groups),
+            Err(_) => self.escape(at, "a regexp that backtracks too much"),
+        }
+    }
+
+    pub(super) fn find_match(&self, regex: &Regex, text: &Text<'r>, at: Place) -> Flow<'r> {
+        let Some(groups) = self.groups(regex, text, 0, at)? else {
+            return Ok(Value::Nil);
+        };
+        Ok(Value::Match(Rc::new(Match {
+            text: text.clone(),
+            groups,
+            names: regex.names(),
+        })))
+    }
+
+    /// What interpolation makes of a value.
+    pub(super) fn to_s(&self, value: &Value<'r>, at: Place) -> Flow<'r, Text<'r>> {
+        Ok(match value {
+            Value::Nil => Text::Ref(""),
+            Value::Bool(true) => Text::Ref("true"),
+            Value::Bool(false) => Text::Ref("false"),
+            Value::Int(value) => Text::from(value.to_string()),
+            Value::Sym(text) | Value::Str(text) => text.clone(),
+            Value::Array(_) => Text::from(self.inspect(value, at)?),
+            Value::Regex(regex) => Text::from(regex.to_s()),
+            other => return self.escape(at, format!("the text of {}", other.class_name())),
+        })
+    }
+
+    pub(super) fn inspect(&self, value: &Value<'r>, at: Place) -> Flow<'r, String> {
+        Ok(match value {
+            Value::Nil => "nil".into(),
+            Value::Bool(_) | Value::Int(_) => self.to_s(value, at)?.to_string(),
+            Value::Str(text) => match quoted(text) {
+                Some(text) => text,
+                None => return self.escape(at, "`inspect` of unusual characters"),
+            },
+            Value::Sym(name) if is_plain_symbol(name) => format!(":{}", &**name),
+            Value::Array(list) => {
+                let values = list.to_vec();
+                self.charge(values.len(), at)?;
+                let values = values.iter().map(|value| self.inspect(value, at));
+                let values: Vec<String> = values.collect::<Flow<'r, _>>()?;
+                format!("[{}]", values.join(", "))
+            }
+            other => return self.escape(at, format!("`inspect` of {}", other.class_name())),
+        })
+    }
+
+    /// Ruby's `format`, for what messages do with it.
+    pub(super) fn format(
+        &self,
+        text: &str,
+        args: &[Value<'r>],
+        keywords: &[(&'r str, Value<'r>)],
+        at: Place,
+    ) -> Flow<'r, String> {
+        let mut out = String::new();
+        let mut args = args.iter();
+        let mut rest = text;
+        let named = |name: &str| keywords.iter().find(|(known, _)| *known == name);
+        while let Some(percent) = rest.find('%') {
+            out.push_str(&rest[..percent]);
+            rest = &rest[percent + 1..];
+            let (value, wants, after) = if let Some(after) = rest.strip_prefix('%') {
+                out.push('%');
+                rest = after;
+                continue;
+            } else if let Some((name, after)) =
+                rest.strip_prefix('<').and_then(|rest| rest.split_once('>'))
+            {
+                let wants = after.chars().next();
+                let size = wants.map_or(0, char::len_utf8);
+                (named(name).map(|(_, value)| value), wants, &after[size..])
+            } else if let Some((name, after)) =
+                rest.strip_prefix('{').and_then(|rest| rest.split_once('}'))
+            {
+                (named(name).map(|(_, value)| value), Some('s'), after)
+            } else {
+                let wants = rest.chars().next();
+                let size = wants.map_or(0, char::len_utf8);
+                (args.next(), wants, &rest[size..])
+            };
+            match (value, wants) {
+                (Some(value), Some('s')) => out.push_str(&self.to_s(value, at)?),
+                (Some(Value::Int(value)), Some('d' | 'i')) => out.push_str(&value.to_string()),
+                _ => return self.escape(at, "an unusual `format`"),
+            }
+            rest = after;
+        }
+        out.push_str(rest);
+        Ok(out)
+    }
+
+    fn int(&self, method: Method, value: i64, x: &Args<'_, 'r>) -> Flow<'r, Option<Value<'r>>> {
+        if !x.keywords.is_empty() || x.call.given.is_some() {
+            return Ok(None);
+        }
+        Ok(match (method, x.args) {
+            (Method::Plus, [Value::Int(other)]) => value.checked_add(*other).map(Value::Int),
+            (Method::Minus, [Value::Int(other)]) => value.checked_sub(*other).map(Value::Int),
+            (Method::Times, [Value::Int(other)]) => value.checked_mul(*other).map(Value::Int),
+            (Method::Lt, [Value::Int(other)]) => Some(Value::Bool(value < *other)),
+            (Method::Le, [Value::Int(other)]) => Some(Value::Bool(value <= *other)),
+            (Method::Gt, [Value::Int(other)]) => Some(Value::Bool(value > *other)),
+            (Method::Ge, [Value::Int(other)]) => Some(Value::Bool(value >= *other)),
+            (Method::Negative, []) => value.checked_neg().map(Value::Int),
+            (Method::Zero, []) => Some(Value::Bool(value == 0)),
+            (Method::Positive, []) => Some(Value::Bool(value > 0)),
+            (Method::ToI, []) => Some(Value::Int(value)),
+            (Method::Succ, []) => value.checked_add(1).map(Value::Int),
+            _ => None,
+        })
+    }
+
+    fn sym(
+        &self,
+        method: Method,
+        name: &Text<'r>,
+        x: &Args<'_, 'r>,
+    ) -> Flow<'r, Option<Value<'r>>> {
+        match method {
+            Method::ToSym if x.is_bare() => Ok(Some(Value::Sym(name.clone()))),
+            Method::Length
+            | Method::Size
+            | Method::IsEmpty
+            | Method::StartsWith
+            | Method::EndsWith
+            | Method::Matches
+            | Method::Match
+            | Method::Search
+            | Method::At => self.str(method, name, x),
+            _ => Ok(None),
+        }
+    }
+
+    fn str(
+        &self,
+        method: Method,
+        text: &Text<'r>,
+        x: &Args<'_, 'r>,
+    ) -> Flow<'r, Option<Value<'r>>> {
+        let at = x.call.at;
+        if !x.keywords.is_empty() {
+            return Ok(None);
+        }
+        self.charge(text.len() / 64, at)?;
+        if let Some(given) = &x.call.given {
+            return match (method, x.args) {
+                (Method::Gsub | Method::Sub, [pattern]) => {
+                    let all = method == Method::Gsub;
+                    let replace = |found: &str, _: &[Group]| {
+                        let value = self.run_given(given, &[Value::string(found)], at, x.base)?;
+                        Ok(self.to_s(&value, at)?.to_string())
+                    };
+                    let replaced = self.replace(text, pattern, all, &replace, at)?;
+                    Ok(replaced.map(Value::string))
+                }
+                _ => Ok(None),
+            };
+        }
+        // Ruby strips these, and zero bytes too: see below.
+        let space = |c: char| matches!(c, ' ' | '\t'..='\r');
+        let has_zero = || text.contains('\0');
+        let ascii = text.is_ascii();
+        Ok(Some(match (method, x.args) {
+            (Method::ToSym, []) => Value::Sym(text.clone()),
+            (Method::Plus, [Value::Str(other)]) => {
+                self.allow_size(text.len() + other.len(), at)?;
+                Value::string(format!("{}{}", &**text, &**other))
+            }
+            (Method::Times, [Value::Int(times)]) if *times >= 0 => {
+                let times = *times as usize;
+                self.allow_size(text.len().saturating_mul(times), at)?;
+                Value::string(text.repeat(times))
+            }
+            (Method::Percent, [Value::Array(list)]) => {
+                Value::string(self.format(text, &list.to_vec(), &[], at)?)
+            }
+            (Method::Percent, [value @ (Value::Str(_) | Value::Sym(_) | Value::Int(_))]) => {
+                Value::string(self.format(text, std::slice::from_ref(value), &[], at)?)
+            }
+            (Method::Length | Method::Size, []) => Value::Int(text.chars().count() as i64),
+            (Method::IsEmpty, []) => Value::Bool(text.is_empty()),
+            (Method::StartsWith | Method::EndsWith, args) => {
+                let mut any = false;
+                for arg in args {
+                    any |= match arg {
+                        Value::Str(part) if method == Method::StartsWith => {
+                            text.starts_with(&**part)
+                        }
+                        Value::Str(part) => text.ends_with(&**part),
+                        _ => return Ok(None),
+                    };
+                }
+                Value::Bool(any)
+            }
+            (Method::Includes, [Value::Str(part)]) => Value::Bool(text.contains(&**part)),
+            (Method::Matches, [Value::Regex(regex)]) => {
+                Value::Bool(self.is_match(regex, text, at)?)
+            }
+            (Method::Match, [Value::Regex(regex)]) => self.find_match(regex, text, at)?,
+            (Method::Search, [Value::Regex(regex)]) => match self.groups(regex, text, 0, at)? {
+                Some(groups) => {
+                    let (from, _) = groups[0].expect("a match has a whole");
+                    Value::Int(text[..from].chars().count() as i64)
+                }
+                None => Value::Nil,
+            },
+            (Method::Sub | Method::Gsub, [pattern, Value::Str(with)]) => {
+                let replace = |_: &str, groups: &[Group]| self.expand(with, text, groups, at);
+                let all = method == Method::Gsub;
+                match self.replace(text, pattern, all, &replace, at)? {
+                    Some(replaced) => Value::string(replaced),
+                    None => return Ok(None),
+                }
+            }
+            (Method::Split, [Value::Str(separator), limit @ ..]) => {
+                let limit = match limit {
+                    [] => 0,
+                    [Value::Int(limit)] if *limit > 0 => *limit as usize,
+                    _ => return Ok(None),
+                };
+                if separator.is_empty() || &**separator == " " {
+                    return Ok(None);
+                }
+                let mut parts: Vec<&str> = match limit {
+                    0 => text.split(&**separator).collect(),
+                    limit => text.splitn(limit, &**separator).collect(),
+                };
+                while limit == 0 && parts.last().is_some_and(|part| part.is_empty()) {
+                    parts.pop();
+                }
+                if text.is_empty() {
+                    parts.clear();
+                }
+                self.allow_size(text.len() + parts.len() * 32, at)?;
+                Value::array(parts.into_iter().map(Value::string))
+            }
+            (Method::Strip | Method::Lstrip | Method::Rstrip, []) if !has_zero() => {
+                let text = match method {
+                    Method::Lstrip => text.trim_start_matches(space),
+                    Method::Rstrip => text.trim_end_matches(space),
+                    _ => text.trim_matches(space),
+                };
+                Value::string(text)
+            }
+            (Method::Chomp, []) => {
+                let rest = text.strip_suffix('\n');
+                let rest = rest.map(|rest| rest.strip_suffix('\r').unwrap_or(rest));
+                Value::string(rest.or(text.strip_suffix('\r')).unwrap_or(text))
+            }
+            (Method::Downcase, []) if ascii => Value::string(text.to_ascii_lowercase()),
+            (Method::Upcase, []) if ascii => Value::string(text.to_ascii_uppercase()),
+            (Method::Capitalize, []) if ascii => {
+                let mut text = text.to_ascii_lowercase();
+                if let Some(first) = text.get_mut(..1) {
+                    first.make_ascii_uppercase();
+                }
+                Value::string(text)
+            }
+            (Method::DeletePrefix, [Value::Str(part)]) => {
+                Value::string(text.strip_prefix(&**part).unwrap_or(text))
+            }
+            (Method::DeleteSuffix, [Value::Str(part)]) => {
+                Value::string(text.strip_suffix(&**part).unwrap_or(text))
+            }
+            (Method::ToI, []) => {
+                let digits = text.trim_start_matches(space);
+                let end = digits.find(|c: char| !c.is_ascii_digit());
+                match &digits[..end.unwrap_or(digits.len())] {
+                    "" if !digits.starts_with(['-', '+', '_']) => Value::Int(0),
+                    number if !digits[number.len()..].starts_with('_') => match number.parse() {
+                        Ok(number) => Value::Int(number),
+                        Err(_) => return Ok(None),
+                    },
+                    _ => return Ok(None),
+                }
+            }
+            (Method::At, [index]) => {
+                let size = text.chars().count();
+                let chars = |from: usize, to: usize| {
+                    let part: String = text.chars().skip(from).take(to - from).collect();
+                    Value::string(part)
+                };
+                match index {
+                    Value::Int(_) => match self.index(index, size) {
+                        Some(n) => chars(n, n + 1),
+                        None => Value::Nil,
+                    },
+                    Value::Ints(from, to, exclusive) => {
+                        match bounds(*from, *to, *exclusive, size) {
+                            Some((from, to)) => chars(from, to),
+                            None => Value::Nil,
+                        }
+                    }
+                    Value::Str(part) if text.contains(&**part) => index.clone(),
+                    Value::Str(_) => Value::Nil,
+                    Value::Regex(regex) => match self.groups(regex, text, 0, at)? {
+                        Some(groups) => {
+                            let (from, to) = groups[0].expect("a match has a whole");
+                            Value::string(&text[from..to])
+                        }
+                        None => Value::Nil,
+                    },
+                    _ => return Ok(None),
+                }
+            }
+            (Method::Lines, []) => {
+                let lines = text.split_inclusive('\n');
+                Value::array(lines.map(Value::string))
+            }
+            _ => return Ok(None),
+        }))
+    }
+
+    /// A place counted from either end.
+    pub(super) fn index(&self, index: &Value<'r>, size: usize) -> Option<usize> {
+        let Value::Int(index) = index else {
+            return None;
+        };
+        let size = size as i64;
+        let index = if *index < 0 { index + size } else { *index };
+        (0..size).contains(&index).then_some(index as usize)
+    }
+
+    /// `\1` and `\\` in what `sub` puts in.
+    fn expand(&self, with: &str, text: &str, groups: &[Group], at: Place) -> Flow<'r, String> {
+        let mut out = String::new();
+        let mut chars = with.chars();
+        while let Some(c) = chars.next() {
+            if c != '\\' {
+                out.push(c);
+                continue;
+            }
+            match chars.next() {
+                Some('\\') => out.push('\\'),
+                Some(digit @ '0'..='9') => {
+                    let group = groups.get(digit as usize - '0' as usize);
+                    if let Some(Some((from, to))) = group {
+                        out.push_str(&text[*from..*to]);
+                    }
+                }
+                _ => return self.escape(at, "an unusual backslash in a replacement"),
+            }
+        }
+        Ok(out)
+    }
+
+    /// `sub` and `gsub`. `None` for a pattern of another class.
+    fn replace(
+        &self,
+        text: &str,
+        pattern: &Value<'r>,
+        all: bool,
+        with: &dyn Fn(&str, &[Group]) -> Flow<'r, String>,
+        at: Place,
+    ) -> Flow<'r, Option<String>> {
+        let find = |from: usize| match pattern {
+            Value::Regex(regex) => self.groups(regex, text, from, at),
+            Value::Str(part) => {
+                let found = text[from..].find(&**part);
+                Ok(found.map(|start| vec![Some((from + start, from + start + part.len()))]))
+            }
+            _ => unreachable!("asked below"),
+        };
+        if !matches!(pattern, Value::Regex(_) | Value::Str(_)) {
+            return Ok(None);
+        }
+        let mut out = String::new();
+        let (mut done, mut from) = (0, 0);
+        while from <= text.len()
+            && let Some(groups) = find(from)?
+        {
+            let (start, end) = groups[0].expect("a match has a whole");
+            out.push_str(&text[done..start]);
+            out.push_str(&with(&text[start..end], &groups)?);
+            self.allow_size(out.len(), at)?;
+            done = end;
+            from = end;
+            if start == end {
+                // Nothing matched here, so the next search starts a character on.
+                let next = text[end..].chars().next().map_or(1, char::len_utf8);
+                from += next;
+                if let Some(passed) = text.get(end..from) {
+                    out.push_str(passed);
+                    done = from;
+                }
+            }
+            if !all {
+                break;
+            }
+        }
+        out.push_str(&text[done.min(text.len())..]);
+        Ok(Some(out))
+    }
+}
+
+/// Where `[from..to]` starts and ends in something of this size, as Ruby counts.
+/// `None` is its `nil`.
+pub(super) fn bounds(from: Option<i64>, to: Option<i64>, exclusive: bool, size: usize) -> Group {
+    let size = size as i64;
+    let from = from.unwrap_or(0);
+    let from = if from < 0 { from + size } else { from };
+    if !(0..=size).contains(&from) {
+        return None;
+    }
+    let to = match to {
+        None => size,
+        Some(to) => {
+            let to = if to < 0 { to + size } else { to };
+            if exclusive { to } else { to + 1 }
+        }
+    };
+    let to = to.clamp(from, size);
+    Some((from as usize, to as usize))
+}
+
+/// `"text"`, if it has only characters that we are sure of.
+fn quoted(text: &str) -> Option<String> {
+    let mut out = String::from("\"");
+    let mut chars = text.chars().peekable();
+    while let Some(c) = chars.next() {
+        match c {
+            '"' | '\\' => out.extend(['\\', c]),
+            '\n' => out.push_str("\\n"),
+            '\t' => out.push_str("\\t"),
+            '#' if matches!(chars.peek(), Some('{' | '$' | '@')) => out.push_str("\\#"),
+            ' '..='~' => out.push(c),
+            c if c.is_alphanumeric() => out.push(c),
+            _ => return None,
+        }
+    }
+    out.push('"');
+    Some(out)
+}
+
+/// Whether a symbol needs no quotes, for the plainest kind.
+fn is_plain_symbol(name: &str) -> bool {
+    let body = name.strip_suffix(['?', '!', '=']).unwrap_or(name);
+    body.starts_with(|c: char| c.is_ascii_alphabetic() || c == '_')
+        && body.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')
+}
+
+impl<'r> Value<'r> {
+    pub(super) fn list(values: Vec<Value<'r>>) -> Self {
+        Value::Array(List::new(values))
+    }
+}

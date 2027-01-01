@@ -1,0 +1,274 @@
+//! Ruby's objects, as far as cops use them.
+
+use super::ir::Class;
+use super::regex::{Match, Regex};
+use crate::source::Span;
+use crate::tree::{Literal, Node, Slot};
+use std::cell::RefCell;
+use std::rc::Rc;
+
+/// A string or a symbol's name.
+#[derive(Clone)]
+pub(super) enum Text<'r> {
+    Ref(&'r str),
+    Own(Rc<str>),
+}
+
+impl std::ops::Deref for Text<'_> {
+    type Target = str;
+
+    fn deref(&self) -> &str {
+        match self {
+            Text::Ref(text) => text,
+            Text::Own(text) => text,
+        }
+    }
+}
+
+impl From<String> for Text<'_> {
+    fn from(text: String) -> Self {
+        Text::Own(text.into())
+    }
+}
+
+/// What a constant holds. It outlives the files that the cop looks at.
+#[derive(Clone, Debug)]
+pub(super) enum Const {
+    Nil,
+    Bool(bool),
+    Int(i64),
+    Float(f64),
+    Sym(Box<str>),
+    Str(Box<str>),
+    Array(Box<[Const]>),
+    Set(Box<[Const]>),
+    Regex(Box<Regex>),
+}
+
+#[derive(Clone)]
+pub(super) enum Value<'r> {
+    Nil,
+    Bool(bool),
+    /// The answer to a question, when we don't know which object Ruby has for
+    /// it: `false` or `nil`, `true` or a node.
+    Truth(bool),
+    Int(i64),
+    Float(f64),
+    Sym(Text<'r>),
+    Str(Text<'r>),
+    Array(List<'r>),
+    Set(List<'r>),
+    /// An enumerator, or anything that can be gone through but not indexed.
+    Each(Rc<[Value<'r>]>),
+    /// From, to, and whether it leaves the last out.
+    Ints(Option<i64>, Option<i64>, bool),
+    Node(Node<'r>),
+    /// `node.loc`
+    Location(Node<'r>),
+    /// A `Parser::Source::Range`.
+    Range(Span),
+    Regex(RegexRef<'r>),
+    Match(Rc<Match<'r>>),
+    Class(Class),
+    /// `processed_source`
+    Source,
+    /// `processed_source.buffer`
+    Buffer,
+    Corrector,
+    /// Something real that nothing here can be done with. It says what it is.
+    Opaque(&'static str),
+}
+
+#[derive(Clone)]
+pub(super) enum RegexRef<'r> {
+    Ref(&'r Regex),
+    Own(Rc<Regex>),
+}
+
+impl std::ops::Deref for RegexRef<'_> {
+    type Target = Regex;
+
+    fn deref(&self) -> &Regex {
+        match self {
+            RegexRef::Ref(regex) => regex,
+            RegexRef::Own(regex) => regex,
+        }
+    }
+}
+
+/// The elements of an array or a set.
+#[derive(Clone)]
+pub(super) enum List<'r> {
+    /// A constant's.
+    Ref(&'r [Const]),
+    Own(Rc<Items<'r>>),
+}
+
+pub(super) struct Items<'r> {
+    pub(super) values: RefCell<Vec<Value<'r>>>,
+    /// Changing it raises in Ruby.
+    pub(super) frozen: bool,
+}
+
+impl<'r> List<'r> {
+    pub(super) fn new(values: Vec<Value<'r>>) -> Self {
+        List::Own(Rc::new(Items {
+            values: RefCell::new(values),
+            frozen: false,
+        }))
+    }
+
+    /// For lists that RuboCop freezes, such as a node's children.
+    pub(super) fn frozen(values: Vec<Value<'r>>) -> Self {
+        List::Own(Rc::new(Items {
+            values: RefCell::new(values),
+            frozen: true,
+        }))
+    }
+
+    pub(super) fn len(&self) -> usize {
+        match self {
+            List::Ref(values) => values.len(),
+            List::Own(items) => items.values.borrow().len(),
+        }
+    }
+
+    pub(super) fn get(&self, index: usize) -> Option<Value<'r>> {
+        match self {
+            List::Ref(values) => values.get(index).map(Value::of),
+            List::Own(items) => items.values.borrow().get(index).cloned(),
+        }
+    }
+
+    pub(super) fn to_vec(&self) -> Vec<Value<'r>> {
+        match self {
+            List::Ref(values) => values.iter().map(Value::of).collect(),
+            List::Own(items) => items.values.borrow().clone(),
+        }
+    }
+
+    pub(super) fn is_same(&self, other: &Self) -> bool {
+        match (self, other) {
+            (List::Ref(a), List::Ref(b)) => std::ptr::eq(*a, *b),
+            (List::Own(a), List::Own(b)) => Rc::ptr_eq(a, b),
+            _ => false,
+        }
+    }
+}
+
+impl<'r> Value<'r> {
+    pub(super) fn of(constant: &'r Const) -> Self {
+        match constant {
+            Const::Nil => Value::Nil,
+            Const::Bool(value) => Value::Bool(*value),
+            Const::Int(value) => Value::Int(*value),
+            Const::Float(value) => Value::Float(*value),
+            Const::Sym(name) => Value::Sym(Text::Ref(name)),
+            Const::Str(text) => Value::Str(Text::Ref(text)),
+            Const::Array(values) => Value::Array(List::Ref(values)),
+            Const::Set(values) => Value::Set(List::Ref(values)),
+            Const::Regex(regex) => Value::Regex(RegexRef::Ref(regex)),
+        }
+    }
+
+    /// `None` for what a constant can't hold here.
+    pub(super) fn to_const(&self) -> Option<Const> {
+        let list = |list: &List<'r>| -> Option<Box<[Const]>> {
+            list.to_vec().iter().map(Value::to_const).collect()
+        };
+        Some(match self {
+            Value::Nil => Const::Nil,
+            Value::Bool(value) => Const::Bool(*value),
+            Value::Int(value) => Const::Int(*value),
+            Value::Float(value) => Const::Float(*value),
+            Value::Sym(name) => Const::Sym((**name).into()),
+            Value::Str(text) => Const::Str((**text).into()),
+            Value::Array(values) => Const::Array(list(values)?),
+            Value::Set(values) => Const::Set(list(values)?),
+            Value::Regex(regex) => Const::Regex(Box::new((**regex).clone())),
+            _ => return None,
+        })
+    }
+
+    pub(super) fn array(values: impl IntoIterator<Item = Value<'r>>) -> Self {
+        Value::Array(List::new(values.into_iter().collect()))
+    }
+
+    pub(super) fn nodes(nodes: impl IntoIterator<Item = Node<'r>>) -> Self {
+        Value::Array(List::frozen(nodes.into_iter().map(Value::Node).collect()))
+    }
+
+    pub(super) fn node(node: Option<Node<'r>>) -> Self {
+        node.map_or(Value::Nil, Value::Node)
+    }
+
+    pub(super) fn range(range: Option<Span>) -> Self {
+        range.map_or(Value::Nil, Value::Range)
+    }
+
+    pub(super) fn sym(name: &'r str) -> Self {
+        Value::Sym(Text::Ref(name))
+    }
+
+    pub(super) fn str(text: &'r str) -> Self {
+        Value::Str(Text::Ref(text))
+    }
+
+    pub(super) fn string(text: impl Into<String>) -> Self {
+        Value::Str(Text::from(text.into()))
+    }
+
+    /// What Ruby calls it, for a message.
+    pub(super) fn class_name(&self) -> &'static str {
+        match self {
+            Value::Nil => "nil",
+            Value::Bool(true) => "true",
+            Value::Bool(false) => "false",
+            Value::Truth(_) => "a truth value",
+            Value::Int(_) => "an Integer",
+            Value::Float(_) => "a Float",
+            Value::Sym(_) => "a Symbol",
+            Value::Str(_) => "a String",
+            Value::Array(_) => "an Array",
+            Value::Set(_) => "a Set",
+            Value::Each(_) => "an Enumerator",
+            Value::Ints(..) => "a Range",
+            Value::Node(_) => "a node",
+            Value::Location(_) => "a node's loc",
+            Value::Range(_) => "a source range",
+            Value::Regex(_) => "a Regexp",
+            Value::Match(_) => "a MatchData",
+            Value::Class(_) => "a class",
+            Value::Source => "processed_source",
+            Value::Buffer => "a source buffer",
+            Value::Corrector => "the corrector",
+            Value::Opaque(what) => what,
+        }
+    }
+}
+
+/// A node's child, by position.
+impl<'r> From<Slot<'r>> for Value<'r> {
+    fn from(slot: Slot<'r>) -> Self {
+        match slot {
+            Slot::Node(node) => Value::Node(node),
+            Slot::Nil => Value::Nil,
+            Slot::Name(name) => Value::sym(name),
+            Slot::Value(value) => value.into(),
+        }
+    }
+}
+
+impl<'r> From<Literal<'r>> for Value<'r> {
+    fn from(value: Literal<'r>) -> Self {
+        match value {
+            Literal::Str(text) => Value::str(text),
+            Literal::Int(value) => Value::Int(value),
+            Literal::Float(value) => Value::Float(value),
+            Literal::Bytes(_) => Value::Opaque("a string that isn't UTF-8"),
+            Literal::BigInt(_) => Value::Opaque("a very large integer"),
+            Literal::Rational(_) => Value::Opaque("a Rational"),
+            Literal::Complex(_) => Value::Opaque("a Complex"),
+        }
+    }
+}

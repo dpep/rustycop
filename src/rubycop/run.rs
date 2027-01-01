@@ -1,0 +1,796 @@
+//! Runs a cop's code.
+//!
+//! What it does is what Ruby does, or it stops: every case that isn't handled is
+//! an `Escape`, never a guess.
+
+use super::ir::{
+    AddOffense, Block, Call, Callee, Expr, Given, Item, Matcher, Name, Params, Place, Program,
+    Refusal, Supply,
+};
+use super::nodes::has_no_loc;
+use super::state::FileState;
+use super::value::{Const, List, RegexRef, Text, Value};
+use crate::cop::{Cx, Fixer, Offense, Severity};
+use crate::pattern::{Arg, Capture};
+use crate::source::{Source, Span};
+use crate::tree::{Literal, Node, Slot};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+
+/// How much of the stack a callback may use. The engine's threads have 16 MB,
+/// and those of `cargo test` 2.
+const MAX_STACK: usize = 1 << 20;
+/// How many steps one cop may take on one file.
+pub(super) const MAX_STEPS: u64 = 20_000_000;
+/// The longest string or list that may be made.
+const MAX_SIZE: usize = 16 << 20;
+
+/// Why an expression has no value.
+pub(super) enum Stop<'r> {
+    Return(Value<'r>),
+    Next(Value<'r>),
+    Break(Value<'r>),
+    Escape(Box<Refusal>),
+}
+
+pub(super) type Flow<'r, T = Value<'r>> = Result<T, Stop<'r>>;
+
+/// What a pattern calls for a `#method` or `%name`.
+type Test<'s, 'r> = Box<dyn Fn(Slot<'r>, &[Arg<'_, 'r>]) -> bool + 's>;
+
+/// One callback.
+pub(super) struct Run<'r, 'c, 'a> {
+    pub(super) program: &'r Program,
+    /// The file, or `None` while the cop's constants are worked out.
+    pub(super) source: Option<&'r Source>,
+    pub(super) root: Option<Node<'r>>,
+    cx: Option<RefCell<&'c mut Cx<'a>>>,
+    pub(super) state: RefCell<FileState<'r>>,
+    /// The offense's edits, while its block runs.
+    pub(super) fixer: RefCell<Option<Fixer>>,
+    /// The local variables of every open method.
+    stack: RefCell<Vec<Value<'r>>>,
+    /// What stopped a method that a pattern called.
+    stopped: RefCell<Option<Stop<'r>>>,
+    steps: Cell<u64>,
+    /// Where the machine's stack was at the start.
+    bottom: usize,
+}
+
+impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
+    pub(super) fn new(
+        program: &'r Program,
+        source: Option<&'r Source>,
+        root: Option<Node<'r>>,
+        cx: Option<&'c mut Cx<'a>>,
+        state: FileState<'r>,
+    ) -> Self {
+        Self {
+            program,
+            source,
+            root,
+            cx: cx.map(RefCell::new),
+            steps: Cell::new(state.steps),
+            state: RefCell::new(state),
+            fixer: RefCell::new(None),
+            stack: RefCell::new(Vec::with_capacity(16)),
+            stopped: RefCell::new(None),
+            bottom: here(),
+        }
+    }
+
+    /// Runs a method of the cop from outside. `Err` is what only Ruby can do.
+    pub(super) fn callback(&self, method: usize, arg: Option<Value<'r>>) -> Result<(), Refusal> {
+        let args = arg.into_iter().collect();
+        match self.method(method, args, self.program.methods[method].at) {
+            Ok(_) => Ok(()),
+            Err(Stop::Escape(refusal)) => Err(*refusal),
+            Err(_) => unreachable!("a method catches its `return`, a block the rest"),
+        }
+    }
+
+    pub(super) fn finish(self) -> FileState<'r> {
+        let mut state = self.state.into_inner();
+        state.steps = self.steps.get();
+        state
+    }
+
+    #[cold]
+    pub(super) fn escape<T>(&self, at: Place, what: impl Into<String>) -> Flow<'r, T> {
+        Err(Stop::Escape(Box::new(self.program.refusal(at, what))))
+    }
+
+    /// Accounts for work, so that no cop can hang.
+    pub(super) fn charge(&self, steps: usize, at: Place) -> Flow<'r, ()> {
+        let spent = self.steps.get() + steps as u64;
+        self.steps.set(spent);
+        if spent > MAX_STEPS {
+            return self.escape(at, "more work than a file is worth");
+        }
+        Ok(())
+    }
+
+    /// Accounts for the memory of something new.
+    pub(super) fn allow_size(&self, size: usize, at: Place) -> Flow<'r, ()> {
+        if size > MAX_SIZE {
+            return self.escape(at, "a very large string or array");
+        }
+        self.charge(size / 16, at)
+    }
+
+    pub(super) fn truthy(&self, value: &Value<'r>, at: Place) -> Flow<'r, bool> {
+        match value {
+            Value::Nil | Value::Bool(false) | Value::Truth(false) => Ok(false),
+            Value::Opaque(what) => self.escape(at, format!("a question about {what}")),
+            _ => Ok(true),
+        }
+    }
+
+    fn test(&self, expr: &'r Expr, base: usize) -> Flow<'r, bool> {
+        let value = self.eval(expr, base)?;
+        self.truthy(&value, self.place(expr))
+    }
+
+    /// A line for an expression that can hold an opaque value.
+    fn place(&self, expr: &'r Expr) -> Place {
+        match expr {
+            Expr::Call(call) => call.at,
+            Expr::Own(_, _, _, _, at) => *at,
+            Expr::AddOffense(offense) => offense.place,
+            Expr::Seq(all) => all
+                .last()
+                .map_or(Place { file: 0, line: 1 }, |e| self.place(e)),
+            _ => Place { file: 0, line: 1 },
+        }
+    }
+
+    fn local(&self, slot: usize) -> Value<'r> {
+        self.stack.borrow()[slot].clone()
+    }
+
+    fn set_local(&self, slot: usize, value: Value<'r>) {
+        self.stack.borrow_mut()[slot] = value;
+    }
+
+    pub(super) fn eval(&self, expr: &'r Expr, base: usize) -> Flow<'r> {
+        self.steps.set(self.steps.get() + 1);
+        Ok(match expr {
+            Expr::Nil => Value::Nil,
+            Expr::True => Value::Bool(true),
+            Expr::False => Value::Bool(false),
+            Expr::Int(value) => Value::Int(*value),
+            Expr::Float(value) => Value::Float(*value),
+            Expr::Sym(name) => Value::sym(name),
+            Expr::Str(text) => Value::str(text),
+            Expr::Regex(regex) => Value::Regex(RegexRef::Ref(regex)),
+            Expr::Class(class) => Value::Class(*class),
+            Expr::Source => Value::Source,
+            Expr::Constant(index) => Value::of(&self.program.constants[*index]),
+            Expr::Local(slot) => self.local(base + slot),
+            Expr::SetLocal(slot, value) => {
+                let value = self.eval(value, base)?;
+                self.set_local(base + slot, value.clone());
+                value
+            }
+            Expr::Ivar(index) => self.state.borrow().ivars[*index].clone(),
+            Expr::SetIvar(index, value) => {
+                let value = self.eval(value, base)?;
+                self.state.borrow_mut().set_ivar(*index, value.clone());
+                value
+            }
+            Expr::Seq(all) => {
+                let mut last = Value::Nil;
+                for expr in all {
+                    last = self.eval(expr, base)?;
+                }
+                last
+            }
+            Expr::If(parts) => {
+                let (condition, yes, no) = &**parts;
+                let branch = if self.test(condition, base)? { yes } else { no };
+                self.eval(branch, base)?
+            }
+            Expr::And(sides) => {
+                let left = self.eval(&sides.0, base)?;
+                if self.truthy(&left, self.place(&sides.0))? {
+                    self.eval(&sides.1, base)?
+                } else {
+                    left
+                }
+            }
+            Expr::Or(sides) => {
+                let left = self.eval(&sides.0, base)?;
+                if self.truthy(&left, self.place(&sides.0))? {
+                    left
+                } else {
+                    self.eval(&sides.1, base)?
+                }
+            }
+            Expr::Return(value) => return Err(Stop::Return(self.eval(value, base)?)),
+            Expr::Next(value) => return Err(Stop::Next(self.eval(value, base)?)),
+            Expr::Break(value) => return Err(Stop::Break(self.eval(value, base)?)),
+            Expr::Call(call) => self.call(call, base)?,
+            Expr::Own(callee, args, keywords, given, at) => {
+                self.own(*callee, args, keywords, given.as_deref(), *at, base)?
+            }
+            Expr::Escape(refusal) => return Err(Stop::Escape(refusal.clone())),
+            _ => self.eval_rare(expr, base)?,
+        })
+    }
+
+    /// Apart, because `eval` recurses, and each of these needs room.
+    #[inline(never)]
+    fn eval_rare(&self, expr: &'r Expr, base: usize) -> Flow<'r> {
+        Ok(match expr {
+            Expr::Join(parts, at) => {
+                let mut text = String::new();
+                for part in parts {
+                    let value = self.eval(part, base)?;
+                    text.push_str(&self.to_s(&value, *at)?);
+                }
+                self.allow_size(text.len(), *at)?;
+                Value::string(text)
+            }
+            Expr::Array(items, at) => {
+                let mut values = Vec::with_capacity(items.len());
+                for item in items {
+                    match item {
+                        Item::One(expr) => values.push(self.eval(expr, base)?),
+                        Item::All(expr) => match self.eval(expr, base)? {
+                            Value::Array(list) | Value::Set(list) => values.extend(list.to_vec()),
+                            Value::Each(list) => values.extend(list.iter().cloned()),
+                            Value::Nil => {}
+                            Value::Node(node) => values.extend(node.slots().map(Value::from)),
+                            other => {
+                                return self.escape(*at, format!("`*` of {}", other.class_name()));
+                            }
+                        },
+                    }
+                }
+                Value::array(values)
+            }
+            Expr::Ints(ends, exclusive, at) => {
+                let end = |expr| match self.eval(expr, base)? {
+                    Value::Int(value) => Ok(Some(value)),
+                    Value::Nil => Ok(None),
+                    other => self.escape(*at, format!("a Range of {}", other.class_name())),
+                };
+                Value::Ints(end(&ends.0)?, end(&ends.1)?, *exclusive)
+            }
+            Expr::Unpack(slots, value, at) => {
+                let value = self.eval(value, base)?;
+                let values = match &value {
+                    Value::Array(list) => list.to_vec(),
+                    Value::Nil => Vec::new(),
+                    // A node has `to_a`, but not the `to_ary` that Ruby asks for.
+                    Value::Node(_) | Value::Int(_) | Value::Sym(_) | Value::Str(_) => {
+                        vec![value.clone()]
+                    }
+                    other => {
+                        return self.escape(*at, format!("taking {} apart", other.class_name()));
+                    }
+                };
+                let mut values = values.into_iter();
+                for slot in slots {
+                    self.set_local(base + slot, values.next().unwrap_or(Value::Nil));
+                }
+                value
+            }
+            Expr::While(parts) => {
+                while self.test(&parts.0, base)? {
+                    self.charge(1, Place { file: 0, line: 1 })?;
+                    match self.eval(&parts.1, base) {
+                        Ok(_) | Err(Stop::Next(_)) => {}
+                        Err(Stop::Break(value)) => return Ok(value),
+                        Err(stop) => return Err(stop),
+                    }
+                }
+                Value::Nil
+            }
+            Expr::Format(text, args, keywords, at) => {
+                let text = self.eval(text, base)?;
+                let args = self.eval_all(args, base)?;
+                let keywords = self.eval_keywords(keywords, base)?;
+                let Value::Str(text) = text else {
+                    return self.escape(*at, format!("`format` of {}", text.class_name()));
+                };
+                let text = self.format(&text, &args, &keywords, *at)?;
+                self.allow_size(text.len(), *at)?;
+                Value::string(text)
+            }
+            Expr::AddOffense(offense) => self.add_offense(offense, base)?,
+            Expr::IgnoreNode(node, at) => {
+                let node = self.expect_node(node, *at, base)?;
+                self.state.borrow_mut().ignore(node);
+                Value::Opaque("the ignored nodes")
+            }
+            Expr::PartOfIgnored(node, at) => {
+                let node = self.expect_node(node, *at, base)?;
+                Value::Bool(self.state.borrow().is_part_of_ignored(node))
+            }
+            _ => unreachable!("`eval` has the rest"),
+        })
+    }
+
+    fn expect_node(&self, expr: &'r Expr, at: Place, base: usize) -> Flow<'r, Node<'r>> {
+        match self.eval(expr, base)? {
+            Value::Node(node) if node.has_span() => Ok(node),
+            other => self.escape(at, format!("ignoring {}", other.class_name())),
+        }
+    }
+
+    fn eval_all(&self, exprs: &'r [Expr], base: usize) -> Flow<'r, Vec<Value<'r>>> {
+        exprs.iter().map(|expr| self.eval(expr, base)).collect()
+    }
+
+    fn eval_keywords(
+        &self,
+        keywords: &'r [(String, Expr)],
+        base: usize,
+    ) -> Flow<'r, Vec<(&'r str, Value<'r>)>> {
+        let one = |(name, expr): &'r (String, Expr)| Ok((&**name, self.eval(expr, base)?));
+        keywords.iter().map(one).collect()
+    }
+
+    fn call(&self, call: &'r Call, base: usize) -> Flow<'r> {
+        if self.bottom.abs_diff(here()) > MAX_STACK {
+            return self.escape(call.at, "very deep recursion");
+        }
+        self.charge(1, call.at)?;
+        let receiver = self.eval(&call.receiver, base)?;
+        if call.safe && matches!(receiver, Value::Nil) {
+            return Ok(Value::Nil);
+        }
+        let args = self.eval_all(&call.args, base)?;
+        let keywords = self.eval_keywords(&call.keywords, base)?;
+        self.invoke(receiver, call, &args, &keywords, base)
+    }
+
+    /// Calls a method with its arguments at hand, and catches the `break` of its
+    /// block.
+    pub(super) fn invoke(
+        &self,
+        receiver: Value<'r>,
+        call: &'r Call,
+        args: &[Value<'r>],
+        keywords: &[(&'r str, Value<'r>)],
+        base: usize,
+    ) -> Flow<'r> {
+        let result = match &call.name {
+            Name::Method(_) => self.send(receiver, call, args, keywords, base),
+            Name::HasKind(kinds) => match receiver {
+                Value::Node(node) if args.is_empty() => {
+                    Ok(Value::Bool(kinds.contains(node.kind())))
+                }
+                other => self.no_method(&other, call),
+            },
+            Name::Asks(_, pattern, kinds) => match receiver {
+                Value::Node(node)
+                    if args.is_empty() && kinds.contains(node.kind()) && !has_no_loc(node) =>
+                {
+                    Ok(Value::Truth(pattern.matches(node)))
+                }
+                other => self.no_method(&other, call),
+            },
+        };
+        match result {
+            Err(Stop::Break(value)) => Ok(value),
+            result => result,
+        }
+    }
+
+    #[cold]
+    pub(super) fn no_method<T>(&self, receiver: &Value<'r>, call: &Call) -> Flow<'r, T> {
+        let name = match &call.name {
+            Name::HasKind(_) => "a question about its type",
+            Name::Asks(name, ..) => &**name,
+            Name::Method(method) => method.name(),
+        };
+        let of = match receiver {
+            Value::Node(node) => format!("a `{}` node", node.kind().name()),
+            other => other.class_name().to_owned(),
+        };
+        self.escape(call.at, format!("`{name}` of {of}"))
+    }
+
+    /// Runs the block, `&:name` or `&method(:name)` of a call.
+    pub(super) fn run_given(
+        &self,
+        given: &'r Given,
+        args: &[Value<'r>],
+        at: Place,
+        base: usize,
+    ) -> Flow<'r> {
+        self.charge(1, at)?;
+        match given {
+            Given::Block(block) => self.run_block(block, args, base),
+            Given::Send(call) => match args {
+                [receiver, rest @ ..] => self.invoke(receiver.clone(), call, rest, &[], base),
+                [] => self.escape(at, "`&:name` without an argument"),
+            },
+            Given::Own(callee) => self.run_own(*callee, args.to_vec(), &[], None, at, base),
+        }
+    }
+
+    fn run_block(&self, block: &'r Block, args: &[Value<'r>], base: usize) -> Flow<'r> {
+        {
+            let mut stack = self.stack.borrow_mut();
+            for slot in &block.locals {
+                stack[base + slot] = Value::Nil;
+            }
+            let packed = || Value::array(args.iter().cloned());
+            match &block.params {
+                Params::Whole(slot) => {
+                    stack[base + slot] = match args {
+                        [] => Value::Nil,
+                        [arg] => arg.clone(),
+                        _ => packed(),
+                    };
+                }
+                Params::Each(slots) => {
+                    let apart = match args {
+                        [Value::Array(list)] if slots.len() > 1 => Some(list.to_vec()),
+                        _ => None,
+                    };
+                    let args = apart.as_deref().unwrap_or(args);
+                    for (n, slot) in slots.iter().enumerate() {
+                        stack[base + slot] = args.get(n).cloned().unwrap_or(Value::Nil);
+                    }
+                }
+            }
+        }
+        match self.eval(&block.body, base) {
+            Err(Stop::Next(value)) => Ok(value),
+            result => result,
+        }
+    }
+
+    // --- the cop's own methods ---
+
+    fn own(
+        &self,
+        callee: Callee,
+        args: &'r [Expr],
+        keywords: &'r [(String, Expr)],
+        given: Option<&'r Given>,
+        at: Place,
+        base: usize,
+    ) -> Flow<'r> {
+        let args = self.eval_all(args, base)?;
+        let keywords = self.eval_keywords(keywords, base)?;
+        match self.run_own(callee, args, &keywords, given, at, base) {
+            Err(Stop::Break(value)) => Ok(value),
+            result => result,
+        }
+    }
+
+    fn run_own(
+        &self,
+        callee: Callee,
+        args: Vec<Value<'r>>,
+        keywords: &[(&'r str, Value<'r>)],
+        given: Option<&'r Given>,
+        at: Place,
+        base: usize,
+    ) -> Flow<'r> {
+        match callee {
+            Callee::Method(_) if given.is_some() || !keywords.is_empty() => {
+                self.escape(at, "a method of the cop that takes a block or keywords")
+            }
+            Callee::Method(method) => self.method(method, args, at),
+            Callee::Matcher(matcher) => {
+                let matcher = &self.program.matchers[matcher];
+                self.matcher(matcher, &args, keywords, given, at, base)
+            }
+        }
+    }
+
+    fn method(&self, index: usize, args: Vec<Value<'r>>, at: Place) -> Flow<'r> {
+        if self.bottom.abs_diff(here()) > MAX_STACK {
+            return self.escape(at, "very deep recursion");
+        }
+        self.charge(1, at)?;
+        let method = &self.program.methods[index];
+        if args.len() != method.params {
+            let what = format!("`{}` with {} arguments", method.name, args.len());
+            return self.escape(at, what);
+        }
+        let base = {
+            let mut stack = self.stack.borrow_mut();
+            let base = stack.len();
+            stack.extend(args);
+            stack.resize_with(base + method.slots, || Value::Nil);
+            base
+        };
+        let result = self.eval(&method.body, base);
+        self.stack.borrow_mut().truncate(base);
+        match result {
+            Err(Stop::Return(value)) => Ok(value),
+            // Lowering leaves no `next` or `break` outside a block.
+            result => result,
+        }
+    }
+
+    fn matcher(
+        &self,
+        matcher: &'r Matcher,
+        args: &[Value<'r>],
+        keywords: &[(&'r str, Value<'r>)],
+        given: Option<&'r Given>,
+        at: Place,
+        base: usize,
+    ) -> Flow<'r> {
+        let [subject, positional @ ..] = args else {
+            return self.escape(at, format!("`{}` of the cop itself", matcher.name));
+        };
+        if positional.len() != matcher.positional {
+            let what = format!("`{}` with {} arguments", matcher.name, args.len());
+            return self.escape(at, what);
+        }
+        if !matcher.search {
+            let Some(captures) = self.match_one(matcher, subject, positional, keywords, at)? else {
+                return Ok(Value::Nil);
+            };
+            return match given {
+                Some(given) => self.run_given(given, &captures, at, base),
+                None => Ok(match <[Value; 1]>::try_from(captures) {
+                    Ok([one]) => one,
+                    Err(none) if none.is_empty() => Value::Bool(true),
+                    Err(several) => Value::array(several),
+                }),
+            };
+        }
+        let Value::Node(root) = subject else {
+            return self.escape(at, format!("a search in {}", subject.class_name()));
+        };
+        let asks = matcher.name.ends_with('?');
+        if asks && given.is_some() {
+            return self.escape(at, "a search for a yes or no with a block");
+        }
+        let mut found = Vec::new();
+        for node in root.each_node() {
+            self.charge(1, at)?;
+            let node = Value::Node(node);
+            let Some(mut captures) = self.match_one(matcher, &node, positional, keywords, at)?
+            else {
+                continue;
+            };
+            if asks {
+                return Ok(Value::Bool(true));
+            }
+            if captures.is_empty() {
+                captures.push(node);
+            }
+            match given {
+                Some(given) => {
+                    self.run_given(given, &captures, at, base)?;
+                }
+                None if captures.len() == 1 => found.extend(captures),
+                None => found.push(Value::array(captures)),
+            }
+        }
+        Ok(if asks || given.is_some() {
+            Value::Nil
+        } else {
+            Value::Each(found.into())
+        })
+    }
+
+    fn match_one(
+        &self,
+        matcher: &'r Matcher,
+        subject: &Value<'r>,
+        positional: &[Value<'r>],
+        keywords: &[(&'r str, Value<'r>)],
+        at: Place,
+    ) -> Flow<'r, Option<Vec<Value<'r>>>> {
+        let subject = self.slot(subject, at)?;
+        if matcher.supplies.is_empty() {
+            let captures = matcher.pattern.with(&[]).capture_list(subject);
+            return Ok(captures.map(|all| all.into_iter().map(value_of).collect()));
+        }
+        // Each is compared as Ruby does it: `param === child`.
+        let values: Vec<Option<Value<'r>>> = matcher
+            .supplies
+            .iter()
+            .map(|(name, supply)| match supply {
+                Supply::Positional(index) => Ok(Some(positional[*index].clone())),
+                Supply::Constant(index) => Ok(Some(Value::of(&self.program.constants[*index]))),
+                Supply::Method(_) => Ok(None),
+                Supply::Named(_) => match keywords.iter().find(|(known, _)| known == name) {
+                    Some((_, value)) => Ok(Some(value.clone())),
+                    None => self.escape(at, format!("`{}` without `{name}`", matcher.name)),
+                },
+            })
+            .collect::<Flow<'r, _>>()?;
+        let tests: Vec<Test<'_, 'r>> = matcher
+            .supplies
+            .iter()
+            .zip(&values)
+            .map(|((_, supply), value)| -> Test<'_, 'r> {
+                match (supply, value) {
+                    (Supply::Method(callee), _) => Box::new(move |slot, args| {
+                        self.catch(
+                            || {
+                                let mut values = vec![Value::from(slot)];
+                                for arg in args {
+                                    values.push(self.value_of_arg(arg, at)?);
+                                }
+                                self.run_own(*callee, values, &[], None, at, 0)
+                            },
+                            at,
+                        )
+                    }),
+                    (_, value) => {
+                        let value = value.as_ref().expect("only methods have none");
+                        Box::new(move |slot, _| {
+                            self.catch(
+                                || self.case_eq(value, &Value::from(slot), at).map(Value::Bool),
+                                at,
+                            )
+                        })
+                    }
+                }
+            })
+            .collect();
+        let supplied: Vec<(&str, Arg<'_, 'r>)> = matcher
+            .supplies
+            .iter()
+            .zip(&tests)
+            .map(|((name, _), test)| (&**name, Arg::Call(&**test)))
+            .collect();
+        let captures = matcher.pattern.with(&supplied).capture_list(subject);
+        if let Some(stop) = self.stopped.take() {
+            return Err(stop);
+        }
+        Ok(captures.map(|all| all.into_iter().map(value_of).collect()))
+    }
+
+    /// Runs something in the middle of a match, which can't be stopped: what it
+    /// would stop for is kept, and then nothing else runs.
+    fn catch(&self, run: impl FnOnce() -> Flow<'r>, at: Place) -> bool {
+        if self.stopped.borrow().is_some() {
+            return false;
+        }
+        match run().and_then(|value| self.truthy(&value, at)) {
+            Ok(answer) => answer,
+            Err(stop) => {
+                self.stopped.replace(Some(stop));
+                false
+            }
+        }
+    }
+
+    /// What a pattern can look at. Text that was made on the way can't be lent
+    /// for as long as the tree lives.
+    fn slot(&self, value: &Value<'r>, at: Place) -> Flow<'r, Slot<'r>> {
+        Ok(match value {
+            Value::Nil => Slot::Nil,
+            Value::Node(node) => Slot::Node(*node),
+            Value::Sym(Text::Ref(name)) => Slot::Name(name),
+            Value::Str(Text::Ref(text)) => Slot::Value(Literal::Str(text)),
+            Value::Int(value) => Slot::Value(Literal::Int(*value)),
+            Value::Float(value) => Slot::Value(Literal::Float(*value)),
+            other => {
+                return self.escape(at, format!("a pattern matched with {}", other.class_name()));
+            }
+        })
+    }
+
+    fn value_of_arg(&self, arg: &Arg<'_, 'r>, at: Place) -> Flow<'r> {
+        Ok(match arg {
+            Arg::Name(name) => Value::Sym(Text::Own(Rc::from(*name))),
+            Arg::Str(text) => Value::string(*text),
+            Arg::Slot(slot) => Value::from(*slot),
+            _ => return self.escape(at, "a pattern as an argument of a method"),
+        })
+    }
+
+    // --- offenses ---
+
+    fn add_offense(&self, offense: &'r AddOffense, base: usize) -> Flow<'r> {
+        let at = offense.place;
+        let range = match self.eval(&offense.at, base)? {
+            Value::Node(node) if node.has_span() => node.span(),
+            Value::Range(span) => span,
+            other => return self.escape(at, format!("an offense at {}", other.class_name())),
+        };
+        let message = match &offense.message {
+            Some(message) => self.eval(message, base)?,
+            None => Value::Nil,
+        };
+        let severity = match &offense.severity {
+            Some(severity) => self.eval(severity, base)?,
+            None => Value::Nil,
+        };
+        let severity = match &severity {
+            Value::Nil => None,
+            Value::Sym(name) => match Severity::from_name(name) {
+                Some(severity) => Some(severity),
+                None => return self.escape(at, format!("the severity `{}`", &**name)),
+            },
+            other => return self.escape(at, format!("{} as a severity", other.class_name())),
+        };
+        // RuboCop asks for the message only when the range is new, but what a
+        // `message` method does can't be seen otherwise.
+        let message = match message {
+            Value::Nil => match (self.program.message_method, self.program.message_constant) {
+                (Some(method), _) => self.method(method, vec![Value::Range(range)], at)?,
+                (None, Some(constant)) => Value::of(&self.program.constants[constant]),
+                (None, None) => return self.escape(at, "an offense without a message"),
+            },
+            message => message,
+        };
+        let Value::Str(message) = message else {
+            return self.escape(at, format!("{} as a message", message.class_name()));
+        };
+        let Some(cx) = &self.cx else {
+            return self.escape(at, "an offense outside of a file");
+        };
+        let Ok(mut cx) = cx.try_borrow_mut() else {
+            return self.escape(at, "an offense reported while fixing another");
+        };
+        let found = Offense {
+            at: range,
+            message: message.to_string().into(),
+            severity,
+        };
+        let mut result = Ok(());
+        match &offense.fix {
+            None => cx.report(found, |_, _| {}),
+            Some(fix) => cx.report(found, |fixer, _| {
+                let mut own = Fixer::new(self.source().text().len() as u32);
+                std::mem::swap(fixer, &mut own);
+                self.fixer.replace(Some(own));
+                result = match self.run_given(fix, &[Value::Corrector], at, base) {
+                    Ok(_) => Ok(()),
+                    Err(Stop::Escape(refusal)) => Err(Stop::Escape(refusal)),
+                    // It skips the rest of `add_offense`, the offense included.
+                    Err(_) => self.escape(at, "a jump out of an offense's block"),
+                };
+                *fixer = self.fixer.take().expect("only this takes it");
+                if result.is_ok() && !fixer.is_empty() && !self.program.corrects {
+                    result = self.escape(at, "a fix by a cop that doesn't extend `AutoCorrector`");
+                }
+            }),
+        }
+        result.map(|()| Value::Opaque("the result of `add_offense`"))
+    }
+
+    pub(super) fn source(&self) -> &'r Source {
+        self.source.expect("constants are refused before this")
+    }
+}
+
+fn value_of(capture: Capture<'_>) -> Value<'_> {
+    match capture {
+        Capture::One(slot) => slot.into(),
+        Capture::Many(all) => Value::Array(List::new(all.into_iter().map(value_of).collect())),
+    }
+}
+
+/// Roughly where the machine's stack is.
+fn here() -> usize {
+    let mark = 0u8;
+    std::hint::black_box(&raw const mark).addr()
+}
+
+/// A range that a cop worked out, as the fixer takes it.
+pub(super) fn in_order(start: u32, end: u32) -> Option<Span> {
+    (start <= end).then(|| Span::new(start, end))
+}
+
+/// Works out the value of a constant.
+pub(super) fn constant(program: &Program, expr: &Expr, slots: usize) -> Result<Const, Refusal> {
+    let at = Place { file: 0, line: 1 };
+    let run = Run::new(program, None, None, None, FileState::default());
+    run.stack.borrow_mut().resize_with(slots, || Value::Nil);
+    match run.eval(expr, 0) {
+        Ok(value) => match value.to_const() {
+            Some(value) => Ok(value),
+            None => Err(program.refusal(at, value.class_name())),
+        },
+        Err(Stop::Escape(refusal)) => Err(*refusal),
+        Err(_) => unreachable!("lowering leaves no jumps here"),
+    }
+}

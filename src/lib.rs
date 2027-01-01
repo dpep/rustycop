@@ -12,6 +12,8 @@ pub mod dev;
 mod directive;
 mod engine;
 mod pattern;
+#[doc(hidden)]
+pub mod rubycop;
 mod scopes;
 mod source;
 pub mod testing;

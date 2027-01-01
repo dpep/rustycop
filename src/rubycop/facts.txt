@@ -1,0 +1,691 @@
+node &: args
+node *: args
+node +: *
+node -: args
+node <<: *
+node []: args
+node []=: args
+node __ENCODING___type?: *
+node __FILE___type?: *
+node __LINE___type?: *
+node absolute?: casgn const
+node access_modifier?: csend defined? send super yield zsuper
+node adjacent_def_modifier?: csend defined? send super yield zsuper
+node alias_type?: *
+node all?: args
+node alternate_operator: and or
+node ancestors: *
+node and_asgn_type?: *
+node and_type?: *
+node any?: args
+node any_block_type?: *
+node any_def_type?: *
+node any_descendant?: *
+node any_match_pattern_type?: *
+node any_str_type?: *
+node any_sym_type?: *
+node append: *
+node arg_expr_type?: *
+node arg_type?: *
+node args_type?: *
+node argument?: *
+node argument_forwarding?: def defs
+node argument_list: args block itblock numblock
+node argument_type?: *
+node arguments: block break csend def defined? defs itblock next numblock return send super yield zsuper
+node arguments?: block break csend def defined? defs itblock next numblock return send super yield zsuper
+node arithmetic_operation?: csend defined? send super yield zsuper
+node array_pattern_type?: *
+node array_pattern_with_tail_type?: *
+node array_type?: *
+node assign_properties: *
+node assignment?: *
+node assignment_method?: block csend def defined? defs itblock numblock send super yield zsuper
+node assignment_node: and_asgn op_asgn or_asgn
+node assignment_or_similar?: *
+node assignments: masgn mlhs
+node assoc: args
+node at: args
+node attribute_accessor?: csend send
+node back_ref_type?: *
+node bang_method?: block csend def defined? defs itblock numblock send super yield zsuper
+node bare_access_modifier?: csend defined? send super yield zsuper
+node bare_access_modifier_declaration?: csend defined? send super yield zsuper
+node basic_conditional?: *
+node basic_literal?: *
+node begin: erange irange
+node begin_type?: *
+node binary_operation?: csend defined? send super yield zsuper
+node block_argument?: break csend def defined? defs next return send super yield zsuper
+node block_literal?: csend defined? send super yield zsuper
+node block_node: csend defined? send super yield zsuper
+node block_pass_type?: *
+node block_type?: *
+node blockarg_expr_type?: *
+node blockarg_type?: *
+node blocknilarg_type?: *
+node body: block case case_match class def defs ensure for if in_pattern itblock kwbegin module numblock resbody rescue sclass until until_post when while while_post
+node boolean_type?: *
+node braces?: block hash itblock numblock
+node bracketed?: array
+node branch: ensure
+node branch_index: in_pattern resbody when
+node branches: case case_match if rescue
+node break_type?: *
+node bsearch: args
+node bsearch_index: args
+node call_type?: *
+node camel_case_method?: block csend def defined? defs itblock numblock send super yield zsuper
+node case_match_type?: *
+node case_type?: *
+node casgn_type?: *
+node cbase_type?: *
+node chain: args
+node chained?: *
+node character_literal?: dstr str xstr
+node child_nodes: *
+node children: *
+node chunk: args
+node chunk_while: args
+node class_constructor?: *
+node class_definition?: *
+node class_name?: casgn const
+node class_type?: *
+node clear: args
+node closing_delimiter: block itblock numblock
+node collect: args
+node collect!: args
+node collect_concat: args
+node collection: for
+node colon?: forwarded_kwrestarg kwsplat pair
+node combination: args
+node command?: csend defined? send super yield zsuper
+node command_call?: csend defined? send super yield zsuper
+node compact: args
+node compact!: args
+node comparison_method?: block csend def defined? defs itblock numblock send super yield zsuper
+node complete!: *
+node complete?: *
+node complex_type?: *
+node concat: *
+node condition: case case_match if until until_post while while_post
+node conditional?: *
+node conditions: and or when
+node const_name: *
+node const_pattern_type?: *
+node const_receiver?: block csend def defined? defs itblock numblock send super yield zsuper
+node const_type?: *
+node content: regexp
+node count: args
+node csend_type?: *
+node cvar_type?: *
+node cvasgn_type?: *
+node cycle: args
+node deconstruct: *
+node def_modifier: csend defined? send super yield zsuper
+node def_modifier?: csend defined? send super yield zsuper
+node def_type?: *
+node default?: arg blockarg forward_arg kwarg kwoptarg kwrestarg optarg restarg shadowarg
+node default_value: arg blockarg forward_arg kwarg kwoptarg kwrestarg optarg restarg shadowarg
+node defined_module: *
+node defined_module_name: *
+node defined_type?: *
+node defs_type?: *
+node delete: args
+node delete_at: args
+node delete_if: args
+node delimiter: pair
+node delimiter?: regexp
+node delimiter_delta: forwarded_kwrestarg kwsplat pair
+node delimiters: block itblock numblock regexp
+node descendants: *
+node detect: args
+node difference: args
+node dig: args
+node do?: for until until_post while while_post
+node dot?: csend defined? send super yield zsuper
+node double_colon?: csend defined? send super yield zsuper
+node double_quoted?: dstr str xstr
+node drop: args
+node drop_while: args
+node dstr_type?: *
+node dsym_type?: *
+node each: args
+node each_ancestor: *
+node each_branch: if
+node each_capture: regexp
+node each_child_node: *
+node each_condition: when
+node each_cons: args
+node each_descendant: *
+node each_entry: args
+node each_in_pattern: case_match
+node each_index: args
+node each_key: hash
+node each_node: *
+node each_pair: hash
+node each_path: casgn const
+node each_slice: args
+node each_value: array hash
+node each_when: case
+node each_with_index: args
+node each_with_object: args
+node eflipflop_type?: *
+node else?: case case_match if rescue
+node else_branch: case case_match if rescue
+node elsif?: if
+node elsif_conditional?: if
+node empty?: args hash
+node empty_and_without_delimiters?: args
+node empty_else_type?: *
+node empty_source?: *
+node end: erange irange
+node endless?: def defs
+node ensure_node: kwbegin
+node ensure_type?: *
+node entries: args
+node enumerable_method?: block csend def defined? defs itblock numblock send super yield zsuper
+node enumerator_method?: block csend def defined? defs itblock numblock send super yield zsuper
+node equals_asgn?: *
+node erange_type?: *
+node exception_variable: resbody
+node exceptions: resbody
+node expression: and_asgn casgn cvasgn gvasgn ivasgn lvasgn masgn op_asgn or_asgn
+node extended?: regexp
+node false_type?: *
+node falsey_literal?: *
+node fetch: args
+node fetch_values: args
+node fill: args
+node filter: args
+node filter!: args
+node filter_map: args
+node find: args
+node find_all: args
+node find_index: args
+node find_pattern_type?: *
+node first: args
+node first_argument: block break csend def defined? defs itblock next numblock return send super yield zsuper
+node first_line: *
+node first_part_of_call_chain: *
+node fixed_encoding?: regexp
+node flat_map: args
+node flatten: args
+node flatten!: args
+node float_type?: *
+node for_type?: *
+node forward_arg_type?: *
+node forward_args_type?: *
+node forwarded_args_type?: *
+node forwarded_kwrestarg_type?: *
+node forwarded_restarg_type?: *
+node global_const?: *
+node grep: args
+node grep_v: args
+node group_by: args
+node guard_clause?: *
+node gvar_type?: *
+node gvasgn_type?: *
+node hash_pattern_type?: *
+node hash_rocket?: forwarded_kwrestarg kwsplat pair
+node hash_type?: *
+node heredoc?: dstr str xstr
+node ident_type?: *
+node identifier: class module sclass
+node if?: if
+node if_branch: if
+node if_guard_type?: *
+node if_type?: *
+node iflipflop_type?: *
+node ignore_case?: regexp
+node immutable_literal?: *
+node implicit_call?: csend defined? send super yield zsuper
+node in_macro_scope?: csend defined? send super yield zsuper
+node in_match_type?: *
+node in_pattern_branches: case_match
+node in_pattern_type?: *
+node include?: args
+node index: args
+node index_type?: *
+node indexasgn_type?: *
+node inject: args
+node insert: args
+node int_type?: *
+node interpolation?: regexp
+node intersect?: args
+node intersection: args
+node inverse_delimiter: pair
+node inverse_keyword: if until until_post while while_post
+node inverse_operator: and or
+node irange_type?: *
+node itarg_type?: *
+node itblock_type?: *
+node ivar_type?: *
+node ivasgn_type?: *
+node join: args
+node keep_if: args
+node key: forwarded_kwrestarg kwsplat pair
+node key_delta: forwarded_kwrestarg kwsplat pair
+node keys: hash
+node keyword: case case_match for if until until_post while while_post
+node keyword?: *
+node keywords?: block itblock numblock
+node kwarg_type?: *
+node kwargs_type?: *
+node kwbegin_type?: *
+node kwnilarg_type?: *
+node kwoptarg_type?: *
+node kwrestarg_type?: *
+node kwsplat_type?: *
+node lambda?: *
+node lambda_literal?: csend defined? send super yield zsuper
+node lambda_or_proc?: *
+node lambda_type?: *
+node last: args
+node last_argument: block break csend def defined? defs itblock next numblock return send super yield zsuper
+node last_line: *
+node lazy: args
+node left_sibling: *
+node left_siblings: *
+node length: args
+node lhs: and and_asgn casgn cvasgn gvasgn ivasgn lvasgn masgn op_asgn or or_asgn
+node line_count: *
+node literal?: *
+node loc: *
+node loc?: *
+node loc_is?: *
+node location: *
+node logical_operator?: and or
+node loop_keyword?: *
+node lvar_type?: *
+node lvasgn_type?: *
+node macro?: csend defined? send super yield zsuper
+node map: args
+node map!: args
+node masgn_type?: *
+node match_alt_type?: *
+node match_as_type?: *
+node match_current_line_type?: *
+node match_guard_clause?: *
+node match_nil_pattern_type?: *
+node match_pattern_p_type?: *
+node match_pattern_type?: *
+node match_rest_type?: *
+node match_var_type?: *
+node match_with_lvasgn_type?: *
+node match_with_trailing_comma_type?: *
+node max: args
+node max_by: args
+node member?: args
+node method?: block csend def defined? defs itblock numblock send super yield zsuper
+node method_name: block csend def defined? defs itblock numblock send super yield zsuper
+node min: args
+node min_by: args
+node minmax: args
+node minmax_by: args
+node mixed_delimiters?: hash
+node mlhs_type?: *
+node modifier_form?: if until until_post while while_post
+node module_definition?: *
+node module_name?: casgn const
+node module_type?: *
+node multiline?: *
+node multiline_condition?: case case_match if until until_post while while_post
+node multiline_mode?: regexp
+node mutable_literal?: *
+node name: and_asgn arg blockarg casgn cvar cvasgn forward_arg gvar gvasgn ivar ivasgn kwarg kwoptarg kwrestarg lvar lvasgn op_asgn optarg or_asgn restarg shadowarg
+node names: masgn
+node namespace: casgn const
+node negation_method?: block csend def defined? defs itblock numblock send super yield zsuper
+node nested_conditional?: if
+node new_class_or_module_block?: *
+node new_identifier: alias
+node next_type?: *
+node nil_type?: *
+node no_encoding?: regexp
+node node_parts: *
+node non_bare_access_modifier?: csend defined? send super yield zsuper
+node non_bare_access_modifier_declaration?: csend defined? send super yield zsuper
+node none?: args
+node nonempty_line_count: *
+node nonmutating_array_method?: block csend def defined? defs itblock numblock send super yield zsuper
+node nonmutating_binary_operator_method?: block csend def defined? defs itblock numblock send super yield zsuper
+node nonmutating_hash_method?: block csend def defined? defs itblock numblock send super yield zsuper
+node nonmutating_operator_method?: block csend def defined? defs itblock numblock send super yield zsuper
+node nonmutating_string_method?: block csend def defined? defs itblock numblock send super yield zsuper
+node nonmutating_unary_operator_method?: block csend def defined? defs itblock numblock send super yield zsuper
+node not_type?: *
+node nth_ref_type?: *
+node numargs_type?: *
+node numblock_type?: *
+node numeric_type?: *
+node objc_kwarg_type?: *
+node objc_restarg_type?: *
+node objc_varargs_type?: *
+node old_identifier: alias
+node one?: args
+node op_asgn_type?: *
+node opening_delimiter: block itblock numblock
+node operator: and and_asgn forwarded_kwrestarg kwsplat op_asgn or or_asgn
+node operator_keyword?: *
+node operator_method?: block csend def defined? defs itblock numblock send super yield zsuper
+node optarg_type?: *
+node options: regexp
+node or_asgn_type?: *
+node or_type?: *
+node pack: args
+node pair_type?: *
+node pairs: hash
+node pairs_on_same_line?: hash
+node parent: *
+node parent?: *
+node parent_class: class
+node parent_module_name: *
+node parenthesized?: break csend def defined? defs next return send super yield zsuper
+node parenthesized_call?: *
+node parsed_tree: regexp
+node partition: args
+node pattern: in_pattern
+node percent_literal?: array dstr str xstr
+node percent_r_literal?: regexp
+node permutation: args
+node pin_type?: *
+node pop: args
+node post_condition_loop?: *
+node postexe_type?: *
+node predicate_method?: block csend def defined? defs itblock numblock send super yield zsuper
+node preexe_type?: *
+node prefix_bang?: block csend def defined? defs itblock numblock send super yield zsuper
+node prefix_not?: block csend def defined? defs itblock numblock send super yield zsuper
+node prepend: args
+node proc?: *
+node procarg0_type?: *
+node product: args
+node pure?: *
+node push: args
+node range_type?: *
+node rassoc: args
+node rational_type?: *
+node receiver: *
+node recursive_basic_literal?: *
+node recursive_literal?: *
+node redo_type?: *
+node reduce: args
+node reference?: *
+node regexp_type?: *
+node regopt: regexp
+node regopt_type?: *
+node reject: args
+node reject!: args
+node relative?: casgn const
+node repeated_combination: args
+node repeated_permutation: args
+node replace: args
+node resbody_branches: rescue
+node resbody_type?: *
+node rescue_node: ensure kwbegin
+node rescue_type?: *
+node rest_argument?: break csend def defined? defs next return send super yield zsuper
+node restarg_expr_type?: *
+node restarg_type?: *
+node retry_type?: *
+node return_type?: *
+node reverse: args
+node reverse!: args
+node reverse_each: args
+node rhs: and and_asgn casgn cvasgn gvasgn ivasgn lvasgn masgn op_asgn or or_asgn
+node right_sibling: *
+node right_siblings: *
+node rindex: args
+node root?: *
+node rotate: args
+node rotate!: args
+node s: *
+node safe_navigation?: csend defined? send super yield zsuper
+node same_line?: forwarded_kwrestarg kwsplat pair
+node sample: args
+node sclass_type?: *
+node select: args
+node select!: args
+node selector: csend defined? send super yield zsuper
+node self_receiver?: block csend def defined? defs itblock numblock send super yield zsuper
+node self_type?: *
+node semantic_operator?: and or
+node send_node: block itblock numblock
+node send_type?: *
+node setter_method?: csend defined? send super yield zsuper
+node shadowarg_type?: *
+node shift: args
+node short_name: casgn const
+node shorthand_asgn?: *
+node shuffle: args
+node shuffle!: args
+node sibling_index: *
+node sign?: complex float int rational
+node single_interpolation?: regexp
+node single_line?: *
+node single_line_condition?: case case_match if until until_post while while_post
+node single_quoted?: dstr str xstr
+node size: args
+node slash_literal?: regexp
+node slice: args
+node slice!: args
+node slice_after: args
+node slice_before: args
+node slice_when: args
+node sort: args
+node sort!: args
+node sort_by: args
+node sort_by!: args
+node source: *
+node source_length: *
+node source_range: *
+node special_keyword?: *
+node special_modifier?: csend defined? send super yield zsuper
+node splat_argument?: break csend def defined? defs next return send super yield zsuper
+node splat_type?: *
+node square_brackets?: array
+node str_content: *
+node str_type?: *
+node struct_constructor?: *
+node sum: args
+node super_type?: *
+node sym_type?: *
+node take: args
+node take_while: args
+node tally: args
+node ternary?: if
+node then?: if in_pattern when
+node to_a: *
+node to_ary: args
+node to_ast: *
+node to_h: args
+node to_regexp: regexp
+node to_set: args
+node to_sexp: *
+node to_sexp_array: *
+node transpose: args
+node true_type?: *
+node truthy_literal?: *
+node type: *
+node type?: *
+node type_in?: *
+node unary_operation?: csend defined? send super yield zsuper
+node undef_type?: *
+node union: args
+node uniq: args
+node uniq!: args
+node unless?: if
+node unless_guard_type?: *
+node unshift: args
+node until_post_type?: *
+node until_type?: *
+node updated: *
+node value: complex dstr float forwarded_kwrestarg int kwsplat pair rational str sym xstr
+node value_delta: forwarded_kwrestarg kwsplat pair
+node value_omission?: pair
+node value_on_new_line?: pair
+node value_used?: *
+node values: array hash masgn
+node values_at: args
+node variable: for
+node variable?: *
+node void_context?: block def defs ensure for itblock numblock
+node when_branches: case
+node when_type?: *
+node while_post_type?: *
+node while_type?: *
+node xstr_type?: *
+node yield_type?: *
+node zip: args
+node zsuper_type?: *
+node |: args
+loc assignment: def defs
+loc assoc: resbody
+loc begin: alias args array array_pattern array_pattern_with_tail begin block break case case_match const_pattern csend defined? dsym ensure find_pattern for hash hash_pattern if_guard in_pattern itblock kwbegin match_with_lvasgn mlhs next numblock pin postexe preexe redo regexp resbody rescue return send super sym undef unless_guard until until_post when while while_post yield zsuper
+loc column: *
+loc dot: csend match_with_lvasgn pin send
+loc double_colon: casgn
+loc else: case case_match ensure rescue
+loc end: alias args array array_pattern array_pattern_with_tail begin block break case case_match class const_pattern csend def defined? defs dsym ensure find_pattern for hash hash_pattern if_guard in_pattern itblock kwbegin match_with_lvasgn mlhs module next numblock pin postexe preexe redo regexp rescue return sclass send super sym undef unless_guard until until_post when while while_post yield zsuper
+loc expression: *
+loc first_line: *
+loc in: for
+loc keyword: alias break case case_match class def defined? defs ensure for if_guard in_pattern module next postexe preexe redo resbody rescue return sclass super undef unless_guard until until_post when while while_post yield zsuper
+loc last_column: *
+loc last_line: *
+loc line: *
+loc name: arg blockarg casgn class cvar cvasgn def defs gvar gvasgn ivar ivasgn kwarg kwnilarg kwoptarg kwrestarg lvar lvasgn match_nil_pattern match_var module optarg restarg sclass shadowarg
+loc node: *
+loc node=: *
+loc operator: and and_asgn arg block_pass blockarg casgn class complex csend cvar cvasgn def defs eflipflop erange float gvar gvasgn iflipflop irange ivar ivasgn kwarg kwnilarg kwoptarg kwrestarg kwsplat lvar lvasgn masgn match_alt match_as match_nil_pattern match_pattern match_pattern_p match_rest match_var match_with_lvasgn module op_asgn optarg or or_asgn pair pin rational restarg sclass send shadowarg splat
+loc selector: csend match_with_lvasgn pin send
+loc to_hash: *
+loc with_expression: *
+loc with_operator: and_asgn arg blockarg casgn csend cvar cvasgn gvar gvasgn ivar ivasgn kwarg kwnilarg kwoptarg kwrestarg lvar lvasgn match_nil_pattern match_var match_with_lvasgn op_asgn optarg or_asgn pin restarg send shadowarg
+base absolute?
+base active_support_extensions_enabled?
+base add_global_offense
+base add_offense
+base add_parentheses
+base always_autocorrect?
+base annotate
+base any_descendant?
+base apply_correction
+base args_begin
+base args_end
+base attempt_correction
+base autocorrect?
+base autocorrect_enabled?
+base autocorrect_requested?
+base autocorrect_with_disable_uncorrectable?
+base begin_investigation
+base begins_its_line?
+base callback_argument
+base callbacks_needed
+base comment_line?
+base comment_lines?
+base compatible_external_encoding_for?
+base complete_investigation
+base config
+base config_to_allow_offenses
+base config_to_allow_offenses=
+base contextual_autocorrect?
+base contextual_autocorrect_held_back?
+base cop_config
+base cop_name
+base correct
+base correctable?
+base covering_disabled_range
+base current_corrector
+base current_offense_locations
+base current_offenses
+base currently_disabled_lines
+base custom_severity
+base default_severity
+base disable_offense
+base disable_offense_at_end_of_line
+base disable_offense_before_and_after
+base disable_offense_with_eol_or_surround_comment
+base disable_uncorrectable
+base disable_uncorrectable?
+base disabled_autocorrect?
+base double_quotes_required?
+base enabled_line?
+base enabled_lines?
+base eol_comment
+base eol_comment_would_be_inside_literal?
+base escape_string
+base excluded_file?
+base external_dependency_checksum
+base file_name_matches_any?
+base find_message
+base find_severity
+base first_part_of_call_chain
+base glob?
+base heredoc_range
+base hidden_dir?
+base hidden_file?
+base hidden_file_in_not_hidden_dir?
+base ignore_node
+base ignored_node?
+base ignored_nodes
+base include_or_equal?
+base indent
+base interpret_string_escapes
+base line
+base line_range
+base line_with_eol_comment_too_long?
+base match_path?
+base matches_absolute_include_pattern?
+base max_line_length
+base maybe_hidden_file?
+base message
+base multiline_ranges
+base multiline_string?
+base name
+base needs_escaping?
+base new_offense
+base offenses
+base on_investigation_end
+base on_new_investigation
+base on_node
+base on_other_file
+base parentheses?
+base parse
+base parse_regexp
+base parser_engine
+base part_of_ignored_node?
+base preview?
+base processed_source
+base project_index
+base project_index=
+base pwd
+base range_by_lines
+base range_for_original
+base range_from_node_or_range
+base range_of_first_line
+base ready
+base relative_path
+base relevant_file?
+base remote_file?
+base reset_investigation
+base reset_pwd
+base s
+base safe_autocorrect?
+base same_line?
+base skipped_unsafe_correction_with_disable_uncorrectable?
+base smart_path
+base string_continuation?
+base string_literals_frozen_by_default?
+base suppression_reason
+base surrounding_heredoc?
+base surrounding_percent_array?
+base target_gem_version
+base target_rails_version
+base target_ruby_version
+base target_satisfies_all_gem_version_requirements?
+base to_string_literal
+base to_supported_styles
+base trim_string_interpolation_escape_character
+base use_corrector
