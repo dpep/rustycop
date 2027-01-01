@@ -48,3 +48,7 @@ end
 i
 I
  b"
+<<~K
+  #{a # in k
+    b}
+K
