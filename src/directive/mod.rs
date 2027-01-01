@@ -131,6 +131,11 @@ impl Directive {
         })
     }
 
+    /// Where it is in its comment, without a reason, in bytes: `range`.
+    pub fn place(&self) -> (usize, usize) {
+        self.at
+    }
+
     /// As written in the file's `text`, without what is around it.
     pub(crate) fn written<'a>(&self, text: &'a str) -> &'a str {
         let start = self.comment.span.start as usize;

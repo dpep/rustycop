@@ -52,11 +52,13 @@ Lint/AmbiguousBlockAssociation	3	0815f038e56570e3
 Lint/AmbiguousOperator	4	54bcb7e0b9d73a1a
 Lint/AmbiguousRegexpLiteral	3	b7db1bcd7ed5d129
 Lint/BooleanSymbol	1	2fe955f8d385c11e
+Lint/CopDirectiveSyntax	5	b333d42366728285
 Lint/Debugger	5	0fc0ae90073db1b5
 Lint/DuplicateHashKey	2	527a2dd5ad28c1c0
 Lint/DuplicateMagicComment	5	e939fad668d0090c
 Lint/DuplicateRequire	2	a6c5392cdcfec883
 Lint/InterpolationCheck	1	3c2534af81216f3e
+Lint/MissingCopEnableDirective	13	d91ba435bf934158
 Lint/NextWithoutAccumulator	1	2aa607d329588246
 Lint/OrderedMagicComments	6	224a9b7255aa9e35
 Lint/ParenthesesAsGroupedExpression	1	56bfa1317b7171fc

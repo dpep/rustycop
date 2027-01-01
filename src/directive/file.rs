@@ -81,6 +81,11 @@ impl<'a> FileDirectives<'a> {
         registry.index(name).is_some()
     }
 
+    /// `disabled_names`: the cops that config or command line switch off.
+    pub fn disabled_cops(&self) -> impl Iterator<Item = &'a str> + use<'a> {
+        self.with_names.cops.disabled_names()
+    }
+
     /// Whether the config uses Ruby that may define cops we haven't heard of.
     pub fn may_lack_cops(&self) -> bool {
         self.with_names.cops.config.may_have_unknown_cops()

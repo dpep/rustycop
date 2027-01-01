@@ -25,7 +25,8 @@ impl Magic {
         Magic::Typed,
     ];
 
-    fn keyword(self) -> &'static str {
+    /// As a pattern.
+    pub fn keyword(self) -> &'static str {
         match self {
             Magic::Encoding => "(?:en)?coding",
             Magic::FrozenStringLiteral => "frozen[_-]string[_-]literal",
@@ -108,6 +109,11 @@ impl<'a> MagicComment<'a> {
     /// `any?`
     pub fn is_any(&self) -> bool {
         Magic::ALL.into_iter().any(|magic| self.is_specified(magic))
+    }
+
+    /// `valid?`: a comment without space before it, and not the whole line of one.
+    pub fn is_valid(&self) -> bool {
+        self.text.starts_with('#') && self.is_any()
     }
 
     /// `frozen_string_literal`, when it is `true` or `false` in any case.

@@ -123,6 +123,26 @@ impl RubyRegex {
         Self::with_options(source, RegexOptions::REGEX_OPTION_NONE)
     }
 
+    /// Ruby's `Regexp.escape`: a pattern for just this text.
+    pub fn escape(text: &str) -> String {
+        let mut pattern = String::with_capacity(text.len());
+        for c in text.chars() {
+            let (is_special, c) = match c {
+                '\n' => (true, 'n'),
+                '\t' => (true, 't'),
+                '\r' => (true, 'r'),
+                '\x0c' => (true, 'f'),
+                '\x0b' => (true, 'v'),
+                _ => (" #$()*+-.?[\\]^{|}".contains(c), c),
+            };
+            if is_special {
+                pattern.push('\\');
+            }
+            pattern.push(c);
+        }
+        pattern
+    }
+
     /// A literal as written, `/foo/i`.
     pub fn from_literal(literal: &str) -> Result<Self, String> {
         let (source, flags) = split_literal(literal).ok_or("not a regexp literal")?;
@@ -220,7 +240,8 @@ impl RubyRegex {
         self.captures_from(text, 0)
     }
 
-    fn captures_from(&self, text: &str, from: usize) -> Option<Vec<Option<(usize, usize)>>> {
+    /// The same for matches that start at `from` or later.
+    pub fn captures_from(&self, text: &str, from: usize) -> Option<Vec<Option<(usize, usize)>>> {
         self.try_captures_from(text, from).unwrap_or(None)
     }
 

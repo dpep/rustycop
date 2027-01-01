@@ -183,6 +183,16 @@ impl CopSet {
         set
     }
 
+    /// Undoes what the command line has left out, for these cops.
+    pub(crate) fn bring_back<'n>(&mut self, names: impl Iterator<Item = &'n str>) {
+        for index in names.filter_map(|name| self.config.registry().index(name)) {
+            self.available.insert(index);
+            if self.switched_on.contains(index) {
+                self.enabled.insert(index);
+            }
+        }
+    }
+
     pub(crate) fn is_available(&self, name: &str) -> bool {
         let index = self.config.registry().index(name);
         index.is_some_and(|index| self.available.contains(index))

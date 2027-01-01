@@ -52,7 +52,8 @@ pub fn default_config(plugin: &Plugin, cop: &str) -> Result<CopConfig, ConfigErr
         .cop(cop))
 }
 
-/// Lints `source` with one cop, as the command line does with `--only`.
+/// Lints `source` with one cop, as the command line does with `--only`. For directives,
+/// there are also the cops that the config has a section for.
 ///
 /// The config is used as it is, and decides the target Ruby. A cop that
 /// doesn't support that Ruby, or whose Include and Exclude leave `path` out,
@@ -74,12 +75,13 @@ pub fn lint(
         static WORKER: RefCell<Worker> = RefCell::default();
     }
     let rejected = |message| LintError::Config(ConfigError(message));
+    let config = config.whole();
     let selection = Selection {
         only: Some(vec![cop.name.to_string()]),
         ..Selection::default()
     };
-    let config = config.whole();
-    let cops = CopSet::new(config.clone(), &selection).map_err(|e| rejected(e.to_string()))?;
+    let mut cops = CopSet::new(config.clone(), &selection).map_err(|e| rejected(e.to_string()))?;
+    cops.bring_back(config.settings().keys());
     let path = match path {
         None => NO_FILE.into(),
         Some(path) if path.starts_with('/') => path.into(),

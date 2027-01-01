@@ -65,6 +65,7 @@ Lint/AmbiguousBlockAssociation	93
 Lint/AmbiguousOperator	4
 Lint/AmbiguousRegexpLiteral	4
 Lint/BooleanSymbol	155
+Lint/CopDirectiveSyntax	4
 Lint/Debugger	6
 Lint/DuplicateHashKey	35
 Lint/DuplicateMagicComment	4
@@ -72,6 +73,7 @@ Lint/DuplicateMethods	129
 Lint/DuplicateRequire	9
 Lint/InterpolationCheck	382
 Lint/NextWithoutAccumulator	0
+Lint/MissingCopEnableDirective	4
 Lint/OrderedMagicComments	4
 Lint/ParenthesesAsGroupedExpression	180
 Lint/RedundantWithIndex	1

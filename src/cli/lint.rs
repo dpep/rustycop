@@ -14,6 +14,7 @@ use std::ops::ControlFlow;
 use std::sync::Arc;
 
 pub(crate) const SYNTAX: &str = "Lint/Syntax";
+const SCRIPT_PERMISSION: &str = "Lint/ScriptPermission";
 
 /// A file to lint.
 #[derive(Clone, Debug)]
@@ -382,6 +383,13 @@ impl Native {
         }
         let source = worker.ast().source();
         let mut out = finish(path, source.text(), report, &directives, request);
+        if request.stdin.is_some() {
+            // The file by that name isn't what is linted.
+            out.offenses
+                .retain(|offense| *offense.cop != *SCRIPT_PERMISSION);
+            out.handed_over
+                .retain(|left| *left.cop != *SCRIPT_PERMISSION);
+        }
         let registry = cops.config.registry();
         let runs = |cop: &str| registry.index(cop).is_some_and(|id| mask.contains(id));
         if request.check_directives
