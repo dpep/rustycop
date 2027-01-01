@@ -147,7 +147,8 @@ fn run(args: &[String], env: Env, io: &mut Io<'_>, linter: &dyn Linter) -> u8 {
         };
         match run.start(&env, io, linter) {
             Err(Stop::HandOver(reason)) if run.options.no_fallback => Err(Stop::Message(format!(
-                "Error: {reason}. That takes RuboCop, which --no-fallback keeps from running."
+                "{}That takes RuboCop: leave out --no-fallback to run it.",
+                first_line_then(&format!("Error: {reason}"), ".", "\n")
             ))),
             Err(Stop::HandOver(reason)) => {
                 io.out.flush()?;
@@ -630,6 +631,15 @@ impl fallback::Project for Files<'_> {
     fn listing(&mut self) -> Vec<String> {
         // Targets were found with the same config, so it loads.
         listing(self.store, self.paths).unwrap_or_default()
+    }
+}
+
+/// `text` with something after its first line, and something at its end.
+fn first_line_then(text: &str, after: &str, end: &str) -> String {
+    let (first, rest) = text.split_once('\n').unwrap_or((text, ""));
+    match rest {
+        "" => format!("{first}{after}{end}"),
+        rest => format!("{first}{after}\n{rest}{end}"),
     }
 }
 

@@ -1,6 +1,7 @@
 //! Gem versions, `Gemfile.lock`, and where gems are installed, without Ruby.
 
 use super::glob::{dir_glob, entries};
+use super::origin::POINTER;
 use super::paths::{Env, basename, dirname, exists, expand_from, find_upwards, join};
 use indexmap::IndexMap;
 use std::cmp::Ordering;
@@ -294,9 +295,10 @@ impl Gems {
         }
         match self.locked(name) {
             Some(locked) => Err(format!(
-                "Unable to find gem {name} {}, which the lockfile names; run `bundle install`. \
-                 Looked in: {}",
+                "Unable to find gem {name} {}, which the lockfile names{POINTER}{}{POINTER}Looked \
+                 in: {}",
                 locked.version,
+                how_to_get(name, Some(&locked.version), env),
                 self.homes.join(", ")
             )),
             None => Ok(None),
@@ -358,6 +360,87 @@ impl Gems {
         let (_, version) = versions.max_by(|a, b| a.0.cmp(&b.0))?;
         self.installed(name, &version)
     }
+}
+
+/// What to do about a gem that config names and no version of which is there.
+pub(crate) fn how_to_install(name: &str, env: &Env) -> String {
+    how_to_get(name, None, env)
+}
+
+/// A gem that is missing has often been installed for another Ruby than the one
+/// that `PATH` finds first.
+fn how_to_get(name: &str, version: Option<&str>, env: &Env) -> String {
+    let gem = format!("{name}-{}", version.unwrap_or_default());
+    let current = ruby_prefixes(env).into_iter().next();
+    let is_current = |prefix: &String| Some(prefix) == current.as_ref();
+    let other = other_rubies(env).into_iter().rev().find(|prefix| {
+        let pattern = format!("{prefix}/lib/ruby/gems/*/gems/{gem}*");
+        !is_current(prefix) && !dir_glob(&pattern, "/").is_empty()
+    });
+    let ruby = match &current {
+        Some(prefix) => format!("`ruby` is {}", join(prefix, "bin/ruby")),
+        None => "there is no `ruby` in PATH".into(),
+    };
+    if let Some(other) = other {
+        return format!(
+            "This is probably the wrong Ruby: {ruby}, and the gem is installed for {other}. \
+             Switch to that one, or put {other}/bin first in PATH."
+        );
+    }
+    let install = match version {
+        Some(_) => "run `bundle install`".into(),
+        None => {
+            format!("run `gem install {name}`, or add it to the Gemfile and run `bundle install`")
+        }
+    };
+    match wanted_ruby(env) {
+        Some((wanted, file)) if !current.as_deref().is_some_and(|at| is_ruby(at, &wanted)) => {
+            format!(
+                "This is probably the wrong Ruby: {ruby}, and {file} asks for {wanted}. Switch to \
+                 it, and {install} if the gem is still missing."
+            )
+        }
+        _ => format!("{}{}.", install[..1].to_uppercase(), &install[1..]),
+    }
+}
+
+/// Where version managers keep each Ruby.
+fn other_rubies(env: &Env) -> Vec<String> {
+    let home = env.home().unwrap_or("/nonexistent");
+    let root = env
+        .var("RBENV_ROOT")
+        .map(|root| format!("{root}/versions/*"));
+    let patterns = [
+        format!("{home}/.rbenv/versions/*"),
+        format!("{home}/.asdf/installs/ruby/*"),
+        format!("{home}/.local/share/mise/installs/ruby/*"),
+        format!("{home}/.rubies/*"),
+        "/opt/rubies/*".into(),
+    ];
+    let patterns = root.into_iter().chain(patterns);
+    patterns
+        .flat_map(|pattern| dir_glob(&pattern, "/"))
+        .collect()
+}
+
+/// The version in `.ruby-version`, and where that file is.
+fn wanted_ruby(env: &Env) -> Option<(String, String)> {
+    let file = find_upwards(".ruby-version", &env.cwd, None)?;
+    let text = std::fs::read_to_string(&file).ok()?;
+    let version = text.trim().trim_start_matches("ruby-");
+    let is_version = version.starts_with(|c: char| c.is_ascii_digit());
+    is_version.then(|| (version.to_string(), env.smart(&file)))
+}
+
+/// Whether the Ruby in `prefix` has this version, going by its directories.
+fn is_ruby(prefix: &str, version: &str) -> bool {
+    let mut parts = version.split('.');
+    let series = format!(
+        "{}.{}.0",
+        parts.next().unwrap_or_default(),
+        parts.next().unwrap_or("0")
+    );
+    exists(&format!("{prefix}/lib/ruby/gems/{series}"))
 }
 
 fn from_home(name: &str, version: &str, home: &str, full_name: &str) -> InstalledGem {
@@ -534,6 +617,48 @@ mod tests {
         );
         assert!(
             matches!(&lock.gems["x"].source, GemSource::Path { remote } if remote == "vendor/x")
+        );
+    }
+
+    #[test]
+    fn a_missing_gem_tells_of_the_wrong_ruby() {
+        let root = format!("/tmp/rustycop-gems-{}", std::process::id());
+        let write = |path: &str, text: &str| {
+            let path = format!("{root}/{path}");
+            std::fs::create_dir_all(dirname(&path)).unwrap();
+            std::fs::write(path, text).unwrap();
+        };
+        write("old/bin/ruby", "");
+        write("old/lib/ruby/gems/2.6.0/gems/rake-1/x", "");
+        write("project/Gemfile.lock", "GEM\n  specs:\n    cops (1.2)\n");
+        let vars = [
+            ("HOME", format!("{root}/home")),
+            ("PATH", format!("{root}/old/bin")),
+        ];
+        let env = Env {
+            cwd: format!("{root}/project"),
+            vars: vars.map(|(name, value)| (name.to_string(), value)).into(),
+        };
+        let complaint = || Gems::new(&env).find("cops", &env).unwrap_err();
+        let plain = complaint();
+        assert!(plain.contains("  --> Run `bundle install`.\n"), "{plain}");
+        assert!(plain.contains("/old/lib/ruby/gems/2.6.0"), "{plain}");
+
+        write("project/.ruby-version", "3.4.1\n");
+        let asked = complaint();
+        let wrong = "  --> This is probably the wrong Ruby: `ruby` is ";
+        assert!(asked.contains(wrong), "{asked}");
+        assert!(asked.contains("/old/bin/ruby, and .ruby-version asks for 3.4.1."));
+
+        write(
+            "home/.rbenv/versions/3.4.1/lib/ruby/gems/3.4.0/gems/cops-1.2/x",
+            "",
+        );
+        let found = complaint();
+        std::fs::remove_dir_all(&root).unwrap();
+        assert!(
+            found.contains("versions/3.4.1/bin first in PATH.\n"),
+            "{found}"
         );
     }
 }

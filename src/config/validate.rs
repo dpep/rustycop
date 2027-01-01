@@ -43,13 +43,14 @@ pub(crate) const SEVERITIES: [&str; 6] = [
 
 pub(crate) fn validate(loader: &mut Loader, hash: &Map, path: &str) -> Result<(), LoadError> {
     let smart = loader.env.smart(path);
-    check_values(hash, None)?;
+    check_values(loader, hash, None, path)?;
     for (name, section) in sections(hash) {
         if section.get("Safe") == Some(&Value::Bool(false))
             && section.get("SafeAutoCorrect") == Some(&Value::Bool(true))
         {
             return invalid(format!(
-                "Unsafe cops cannot have a safe autocorrection (section {name} in {smart})"
+                "Unsafe cops cannot have a safe autocorrection (section {name} in {smart}){}",
+                loader.pointer(path, name, "SafeAutoCorrect")
             ));
         }
     }
@@ -60,7 +61,8 @@ pub(crate) fn validate(loader: &mut Loader, hash: &Map, path: &str) -> Result<()
         .partition(|(name, _)| defaults.hash.contains_key(name));
     for (name, section) in &known {
         if !matches!(section, Value::Map(_)) {
-            return Err(bad_section(name, section, &smart));
+            let at = loader.pointer(path, name, "");
+            return Err(bad_section(name, section, &smart, &at));
         }
     }
 
@@ -78,6 +80,7 @@ pub(crate) fn validate(loader: &mut Loader, hash: &Map, path: &str) -> Result<()
             })
         },
         loaded: &|gem| defaults.extensions.iter().any(|e| e.name == gem),
+        at: &|section, key| loader_cell.borrow().pointer(path, section, key),
     });
     if !findings.errors.is_empty() {
         return invalid(findings.errors.join("\n"));
@@ -88,16 +91,16 @@ pub(crate) fn validate(loader: &mut Loader, hash: &Map, path: &str) -> Result<()
     }
 
     let unknown = unknown.iter().map(|(name, _)| *name);
-    check_unrecognized(loader, unknown, &smart)?;
-    check_all_cops(loader, hash, &smart)?;
+    check_unrecognized(loader, unknown, path)?;
+    check_all_cops(loader, hash, path)?;
     for (name, section) in sections(hash) {
         if let Some(default) = defaults.hash.section(name) {
-            check_parameter_names(loader, name, section, default);
+            check_parameter_names(loader, name, section, default, path);
         }
     }
     for (name, section) in sections(hash) {
         if let Some(default) = defaults.hash.section(name) {
-            check_styles(name, section, default, &smart)?;
+            check_styles(loader, name, section, default, path)?;
         }
     }
     if let (Some(syntax), Some(default)) = (
@@ -109,7 +112,8 @@ pub(crate) fn validate(loader: &mut Loader, hash: &Map, path: &str) -> Result<()
     {
         return invalid(format!(
             "configuration for Lint/Syntax cop found in {smart}\n\
-             It's not possible to disable this cop."
+             It's not possible to disable this cop.{}",
+            loader.pointer(path, "Lint/Syntax", "")
         ));
     }
     let all_cops = hash.section("AllCops");
@@ -119,7 +123,10 @@ pub(crate) fn validate(loader: &mut Loader, hash: &Map, path: &str) -> Result<()
             .is_some_and(Value::is_truthy)
     };
     if set("DisabledByDefault") && set("EnabledByDefault") {
-        return invalid("Cops cannot be both enabled by default and disabled by default");
+        return invalid(format!(
+            "Cops cannot be both enabled by default and disabled by default{}",
+            loader.pointer(path, "AllCops", "DisabledByDefault")
+        ));
     }
     Ok(())
 }
@@ -129,21 +136,27 @@ fn sections(hash: &Map) -> impl Iterator<Item = (&str, &Map)> {
         .filter_map(|(name, section)| Some((name, section.as_map()?)))
 }
 
-pub(crate) fn bad_section(name: &str, section: &Value, path: &str) -> LoadError {
+/// `at` is a pointer to it.
+pub(crate) fn bad_section(name: &str, section: &Value, path: &str, at: &str) -> LoadError {
     LoadError::Invalid(if *section == Value::Null {
-        format!("empty section \"{name}\" found in {path}")
+        format!("empty section \"{name}\" found in {path}{at}")
     } else {
         format!(
-            "The configuration for \"{name}\" in {path} is not a Hash.\n\nFound: {}\n",
+            "The configuration for \"{name}\" in {path} is not a Hash.\n\nFound: {}\n{at}",
             section.inspect()
         )
     })
 }
 
-fn check_values(hash: &Map, parent: Option<&str>) -> Result<(), LoadError> {
+fn check_values(
+    loader: &Loader,
+    hash: &Map,
+    parent: Option<&str>,
+    path: &str,
+) -> Result<(), LoadError> {
     for (key, value) in hash.iter() {
         if let Value::Map(nested) = value {
-            check_values(nested, Some(key))?;
+            check_values(loader, nested, Some(key), path)?;
         }
         let Value::Str(text) = value else {
             continue;
@@ -162,7 +175,8 @@ fn check_values(hash: &Map, parent: Option<&str>) -> Result<(), LoadError> {
         };
         let parent = parent.unwrap_or_default();
         return invalid(format!(
-            "Property {key} of {parent} cop is supposed to be {expected} and {text} is not."
+            "Property {key} of {parent} cop is supposed to be {expected} and {text} is not.{}",
+            loader.pointer(path, parent, key)
         ));
     }
     Ok(())
@@ -171,8 +185,9 @@ fn check_values(hash: &Map, parent: Option<&str>) -> Result<(), LoadError> {
 fn check_unrecognized<'a>(
     loader: &mut Loader,
     names: impl Iterator<Item = &'a str>,
-    path: &str,
+    file: &str,
 ) -> Result<(), LoadError> {
+    let path = loader.env.smart(file);
     let registry = &loader.defaults.registry;
     let mut unknown = Vec::new();
     for name in names {
@@ -203,8 +218,9 @@ fn check_unrecognized<'a>(
             Some(format!("\nDid you mean `{}`?", close.join("`, `")))
         };
         unknown.push(format!(
-            "unrecognized cop or department {name} found in {path}{}",
-            suggestion.unwrap_or_default()
+            "unrecognized cop or department {name} found in {path}{}{}",
+            suggestion.unwrap_or_default(),
+            loader.pointer(file, name, "")
         ));
     }
     if unknown.is_empty() {
@@ -220,7 +236,8 @@ fn check_unrecognized<'a>(
     invalid(unknown.join("\n"))
 }
 
-fn check_all_cops(loader: &Loader, hash: &Map, path: &str) -> Result<(), LoadError> {
+fn check_all_cops(loader: &Loader, hash: &Map, file: &str) -> Result<(), LoadError> {
+    let path = loader.env.smart(file);
     let all_cops = hash.section("AllCops");
     let setting = |key| {
         all_cops
@@ -229,7 +246,8 @@ fn check_all_cops(loader: &Loader, hash: &Map, path: &str) -> Result<(), LoadErr
     };
     let one_of = |key: &str, value: &Value, choices: &str| {
         invalid(format!(
-            "invalid {value} for `{key}` found in {path}\nValid choices are: {choices}"
+            "invalid {value} for `{key}` found in {path}\nValid choices are: {choices}{}",
+            loader.pointer(file, "AllCops", key)
         ))
     };
     if let Some(value) = setting("NewCops")
@@ -257,8 +275,9 @@ fn check_all_cops(loader: &Loader, hash: &Map, path: &str) -> Result<(), LoadErr
         if !valid {
             return invalid(format!(
                 "invalid {value} for `NewCops` found in {path}\n\
-                 Valid choices for a department are: {}, or a version string like '1.50'",
-                NEW_COPS.join(", ")
+                 Valid choices for a department are: {}, or a version string like '1.50'{}",
+                NEW_COPS.join(", "),
+                loader.pointer(file, name, "NewCops")
             ));
         }
     }
@@ -275,7 +294,13 @@ fn check_all_cops(loader: &Loader, hash: &Map, path: &str) -> Result<(), LoadErr
     Ok(())
 }
 
-fn check_parameter_names(loader: &mut Loader, name: &str, section: &Map, default: &Map) {
+fn check_parameter_names(
+    loader: &mut Loader,
+    name: &str,
+    section: &Map,
+    default: &Map,
+    path: &str,
+) {
     let rails = loader
         .defaults
         .extensions
@@ -296,13 +321,29 @@ fn check_parameter_names(loader: &mut Loader, name: &str, section: &Map, default
             .collect();
         loader.warnings.push(format!(
             "Warning: {name} does not support {param} parameter.\n\n\
-             Supported parameters are:\n\n  - {}",
-            supported.join("\n  - ")
+             Supported parameters are:\n\n  - {}{}{}",
+            supported.join("\n  - "),
+            loader.pointer(path, name, param),
+            did_you_mean(param, supported.iter().copied())
         ));
     }
 }
 
-fn check_styles(name: &str, section: &Map, default: &Map, path: &str) -> Result<(), LoadError> {
+/// The rest of a pointer's line.
+fn did_you_mean<'a>(written: &str, known: impl IntoIterator<Item = &'a str>) -> String {
+    let close = similar(written, known);
+    let close = close.first();
+    close.map_or(String::new(), |close| format!(", did you mean `{close}`?"))
+}
+
+fn check_styles(
+    loader: &Loader,
+    name: &str,
+    section: &Map,
+    default: &Map,
+    file: &str,
+) -> Result<(), LoadError> {
+    let path = loader.env.smart(file);
     for (key, style) in section.iter() {
         let Some(rest) = key.strip_prefix("Enforced") else {
             continue;
@@ -322,8 +363,10 @@ fn check_styles(name: &str, section: &Map, default: &Map, path: &str) -> Result<
         }
         let choices: Vec<String> = valid.iter().map(Value::to_string).collect();
         return invalid(format!(
-            "invalid {key} '{style}' for {name} found in {path}\nValid choices are: {}",
-            choices.join(", ")
+            "invalid {key} '{style}' for {name} found in {path}\nValid choices are: {}{}{}",
+            choices.join(", "),
+            loader.pointer(file, name, key),
+            did_you_mean(&style.to_string(), choices.iter().map(String::as_str))
         ));
     }
     Ok(())

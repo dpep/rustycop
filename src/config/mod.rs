@@ -7,6 +7,7 @@ pub(crate) mod glob;
 mod loader;
 mod merge;
 mod obsoletion;
+mod origin;
 pub(crate) mod paths;
 mod regexp;
 mod registry;
@@ -24,6 +25,8 @@ pub(crate) mod yaml;
 pub(crate) use discovery::{FindOptions, find_files, listing};
 pub(crate) use gems::{locked_gems, lockfile_path};
 pub(crate) use loader::{Extension, LoadError, LoadOptions, PluginConfig};
+#[cfg(test)]
+pub(crate) use origin::without_pointers;
 pub(crate) use paths::{Env, join, relative};
 pub(crate) use registry::{CopInfo, Registry, RubyVersion, department_of};
 pub(crate) use selection::{CopMask, CopSet, Selection};

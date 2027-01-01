@@ -50,6 +50,82 @@ pub(crate) fn parse(text: &str) -> Result<Document, String> {
     })
 }
 
+/// Where a key is written, and the keys of its mapping.
+#[derive(Clone, Debug, Default)]
+pub(crate) struct Lines {
+    pub(crate) line: u64,
+    pub(crate) keys: HashMap<String, Lines>,
+}
+
+/// The lines that the keys of the first document are on. Nothing for text that
+/// `parse` rejects.
+pub(crate) fn lines(text: &str) -> Lines {
+    let mut input = text.as_bytes();
+    let mut parser = Parser::new();
+    parser.set_input_string(&mut input);
+    let mut anchors = HashMap::new();
+    while let Ok(event) = parser.parse() {
+        match event.data {
+            EventData::StreamStart { .. } | EventData::DocumentStart { .. } => {}
+            _ => return lines_of(event, &mut parser, &mut anchors).unwrap_or_default(),
+        }
+    }
+    Lines::default()
+}
+
+fn lines_of(
+    event: Event,
+    parser: &mut Parser<&mut &[u8]>,
+    anchors: &mut HashMap<String, Lines>,
+) -> Option<Lines> {
+    let mut found = Lines {
+        line: event.start_mark.line + 1,
+        keys: HashMap::new(),
+    };
+    let anchor = match event.data {
+        EventData::Alias { anchor } => return anchors.get(&anchor).cloned(),
+        EventData::Scalar { anchor, .. } => anchor,
+        EventData::SequenceStart { anchor, .. } => {
+            loop {
+                let event = parser.parse().ok()?;
+                if event.data == EventData::SequenceEnd {
+                    break;
+                }
+                // For `<<: [*a, *b]`, where the first one wins.
+                for (key, lines) in lines_of(event, parser, anchors)?.keys {
+                    found.keys.entry(key).or_insert(lines);
+                }
+            }
+            anchor
+        }
+        EventData::MappingStart { anchor, .. } => {
+            loop {
+                let event = parser.parse().ok()?;
+                let line = event.start_mark.line + 1;
+                let key = match &event.data {
+                    EventData::MappingEnd => break,
+                    EventData::Scalar { value, .. } => value.clone(),
+                    _ => String::new(),
+                };
+                lines_of(event, parser, anchors)?;
+                let event = parser.parse().ok()?;
+                let value = lines_of(event, parser, anchors)?;
+                if key == "<<" {
+                    found.keys.extend(value.keys);
+                } else {
+                    found.keys.insert(key, Lines { line, ..value });
+                }
+            }
+            anchor
+        }
+        _ => None,
+    };
+    if let Some(anchor) = anchor {
+        anchors.insert(anchor, found.clone());
+    }
+    Some(found)
+}
+
 struct Reader<'r, 'b> {
     parser: Parser<&'r mut &'b [u8]>,
     anchors: HashMap<String, Value>,

@@ -20,6 +20,8 @@ pub(crate) struct Subject<'a> {
     pub(crate) target_ruby: &'a dyn Fn() -> f64,
     /// Gems loaded as plugins or through `require`.
     pub(crate) loaded: &'a dyn Fn(&str) -> bool,
+    /// See `Loader::pointer`.
+    pub(crate) at: &'a dyn Fn(&str, &str) -> String,
 }
 
 #[derive(Debug, Default)]
@@ -98,8 +100,9 @@ impl Obsoletions {
         for (kind, old, rule) in self.cop_rules() {
             if let Some(message) = check_cop(kind, old, rule, subject) {
                 let advice = format!(
-                    "(obsolete configuration found in {}, please update it)",
-                    subject.path
+                    "(obsolete configuration found in {}, please update it){}",
+                    subject.path,
+                    (subject.at)(old, "")
                 );
                 report(rule, format!("{message}\n{advice}"));
             }
@@ -120,7 +123,8 @@ impl Obsoletions {
                         if let (Some(cop), Some(parameter)) = (cop.as_str(), parameter.as_str())
                             && let Some(message) = check_parameter(fields, cop, parameter, subject)
                         {
-                            report(rule, message);
+                            let at = (subject.at)(cop, parameter);
+                            report(rule, format!("{message}{at}"));
                         }
                     }
                 }

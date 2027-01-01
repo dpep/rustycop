@@ -3,7 +3,7 @@
 
 use super::lint::{FileReport, Linter, Native, Offense, Request, Target};
 use super::{Io, run};
-use crate::config::{Env, Map, Value, yaml};
+use crate::config::{Env, Map, Value, without_pointers, yaml};
 use crate::cop::{Cop, CopDef, CopMeta, Cx, Interests, Plugin, Severity};
 use crate::engine::{Correction, Edit, Location};
 use crate::source::{Source, Span};
@@ -190,7 +190,11 @@ fn prints_what_rubocop_prints() {
                 out.truncate(at);
                 out.push_str("Finished in N seconds\n");
             }
-            for (what, ours) in [("status", status.to_string()), ("out", out), ("err", err)] {
+            for (what, ours) in [
+                ("status", status.to_string()),
+                ("out", out),
+                ("err", without_pointers(&err)),
+            ] {
                 if text(what) != ours {
                     let args = text("args");
                     let theirs = text(what);
@@ -354,4 +358,37 @@ fn a_failing_cop_and_an_unreadable_file_fail_the_run() {
         err.contains("could not be inspected without RuboCop:\n  koi8.rb"),
         "{err}"
     );
+}
+
+fn explained(project: &Project, args: &str) -> (u8, String, String) {
+    project.run(args, "", &native("Style/StringLiterals"))
+}
+
+#[test]
+fn config_problems_come_with_their_line() {
+    for (config, expected) in [
+        (
+            "Style/StringLiterals:\n  EnforcedStyle: double_quote\n",
+            "  --> .rubocop.yml:2, did you mean `double_quotes`?\n",
+        ),
+        ("Style/For:\n  Enabled: nope\n", "  --> .rubocop.yml:2\n"),
+        ("\nStyle/Fro: {}\n", "  --> .rubocop.yml:2\n"),
+        (
+            "LineLength:\n  AllowURL: true\n",
+            "  --> .rubocop.yml:2, did you mean `AllowURI`?\n",
+        ),
+        ("AllCops:\n  NewCops: yes\n", "  --> .rubocop.yml:2\n"),
+        (
+            "Style/For: {}\nLayout/AlignHash: {}\n",
+            "  --> .rubocop.yml:2\n",
+        ),
+        (
+            "\ninherit_from: gone.yml\n",
+            "  --> .rubocop.yml:2 inherits from it\n",
+        ),
+    ] {
+        let project = Project::new("problems", [(".rubocop.yml", config.to_string())]);
+        let (_, _, err) = explained(&project, "--list-target-files");
+        assert!(err.contains(expected), "{config}{err}");
+    }
 }

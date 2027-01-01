@@ -113,12 +113,13 @@ fn report(scenario: &Map, project: &Project) -> String {
         Ok(())
     };
     if let Err(e) = run() {
-        writeln!(out, "error {}", e.to_string().replace('\n', "\\n")).unwrap();
+        let e = super::origin::without_pointers(&e.to_string());
+        writeln!(out, "error {}", e.replace('\n', "\\n")).unwrap();
     }
     for line in warnings.iter().flat_map(|w| w.lines()) {
         writeln!(out, "stderr {line}").unwrap();
     }
-    out.replace(&project.root, "@")
+    super::origin::without_pointers(&out.replace(&project.root, "@"))
 }
 
 fn sorted_names(config: &Config) -> Vec<&str> {

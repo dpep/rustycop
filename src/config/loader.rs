@@ -1,13 +1,14 @@
 //! Loading and inheriting config files. Follows `ConfigLoader`,
 //! `ConfigLoaderResolver` and the plugin `ConfigurationIntegrator`.
 
-use super::gems::{Gems, InstalledGem};
+use super::gems::{self, Gems, InstalledGem};
 use super::glob::{dir_glob, is_glob};
 use super::merge::{
     MergeOptions, apply_preview, merge, override_department_setting_for_cops,
     override_enabled_for_disabled_departments, union, with_preview_exclude,
 };
 use super::obsoletion::Obsoletions;
+use super::origin::{self, POINTER};
 use super::paths::{
     Env, basename, dirname, exists, expand_from, find_last_upwards, find_upwards, is_absolute,
     is_remote, join, relative,
@@ -18,7 +19,7 @@ use super::target::{self, Place, TargetRuby};
 use super::validate;
 use super::value::{Map, Value};
 use super::yaml;
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::sync::Arc;
 
 pub(crate) const DOTFILE: &str = ".rubocop.yml";
@@ -119,6 +120,8 @@ pub(crate) struct Loader {
     gems: Option<Gems>,
     /// `AllCops` keys set by the plugins of one list: the first one wins.
     plugin_all_cops: Vec<String>,
+    /// The files that each file inherits from, in order.
+    parents: BTreeMap<String, Vec<String>>,
     /// The target that files around the config give, when config has none.
     found_rubies: HashMap<String, TargetRuby>,
 }
@@ -145,6 +148,7 @@ impl Loader {
             project_root: None,
             gems: None,
             plugin_all_cops: Vec::new(),
+            parents: BTreeMap::new(),
             found_rubies: HashMap::new(),
         };
         for plugin in &*plugins {
@@ -204,6 +208,11 @@ impl Loader {
             .clone()
     }
 
+    /// See `origin::pointer`.
+    pub(crate) fn pointer(&self, file: &str, section: &str, key: &str) -> String {
+        origin::pointer(&self.parents, &self.env, file, section, key)
+    }
+
     /// The config file for files in `dir`.
     pub(crate) fn find_config(&mut self, dir: &str) -> String {
         let root = self.project_root();
@@ -258,7 +267,7 @@ impl Loader {
         let required = hash.remove("require").map(|v| v.to_list());
         self.load_required(&required.unwrap_or_default(), path)?;
 
-        self.add_gem_parents(&mut hash)?;
+        self.add_gem_parents(&mut hash, path)?;
         self.inherit(&mut hash, path)?;
         hash.remove("inherit_from");
         self.qualify_keys(&mut hash, path)?;
@@ -363,8 +372,11 @@ impl Loader {
             }
             return self.integrate_gem(&gem);
         }
+        let key = if as_plugin { "plugins" } else { "require" };
         if as_plugin && !file.contains('/') {
-            return cannot_load(name);
+            let at = self.pointer(config, key, "");
+            let help = gems::how_to_install(name, &self.env);
+            return cannot_load(&format!("{name}{at}{POINTER}{help}"));
         }
 
         let dir = if as_plugin {
@@ -379,7 +391,8 @@ impl Loader {
             format!("{source}.rb")
         };
         if file.starts_with(['.', '/']) && !exists(&source) {
-            return cannot_load(&join(dir, file));
+            let at = self.pointer(config, key, "");
+            return cannot_load(&format!("{}{at}", join(dir, file)));
         }
         let defaults = Arc::make_mut(&mut self.defaults);
         for cop in ruby_cops::scan(&source) {
@@ -466,7 +479,7 @@ impl Loader {
     }
 
     /// Turns `inherit_gem` into the first entries of `inherit_from`.
-    fn add_gem_parents(&mut self, hash: &mut Map) -> Result<(), LoadError> {
+    fn add_gem_parents(&mut self, hash: &mut Map, path: &str) -> Result<(), LoadError> {
         let Some(Value::Map(gems)) = hash.remove("inherit_gem") else {
             return Ok(());
         };
@@ -480,7 +493,9 @@ impl Loader {
             }
             let Some(gem) = self.find_gem(&name)? else {
                 return Err(LoadError::CannotLoad(format!(
-                    "Error: Unable to find gem {name}; is the gem installed?"
+                    "Error: Unable to find gem {name}; is the gem installed?{}{POINTER}{}",
+                    self.pointer(path, "inherit_gem", &name),
+                    gems::how_to_install(&name, &self.env)
                 )));
             };
             let paths = paths.to_list();
@@ -516,8 +531,24 @@ impl Loader {
                 vec![parent.into()]
             };
             for file in files {
-                bases.push(self.load_file(&expand_from(&file, dirname(path)), true)?);
+                let base = self.load_file(&expand_from(&file, dirname(path)), true);
+                bases.push(base.map_err(|error| match error {
+                    LoadError::NotFound(message) if !message.contains(POINTER) => {
+                        let at = self.pointer(path, "inherit_from", "");
+                        let at = if at.is_empty() {
+                            at
+                        } else {
+                            format!("{at} inherits from it")
+                        };
+                        LoadError::NotFound(format!("{message}{at}"))
+                    }
+                    error => error,
+                })?);
             }
+        }
+        if !bases.is_empty() {
+            let files = bases.iter().map(|base| base.path.clone()).collect();
+            self.parents.insert(path.into(), files);
         }
         let preview = self.inherited_preview(hash, &bases);
         for base in bases.iter().rev() {
@@ -547,8 +578,10 @@ impl Loader {
                         merge(section, old, options)
                     }
                     Some(other) => {
+                        let file = path;
                         let path = self.env.smart(path);
-                        return Err(validate::bad_section(key, other, &path));
+                        let at = self.pointer(file, key, "");
+                        return Err(validate::bad_section(key, other, &path, &at));
                     }
                 };
                 if only_base_includes {

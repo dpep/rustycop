@@ -1,6 +1,6 @@
 //! Handing a whole command to RuboCop.
 
-use super::{ERROR, Stop};
+use super::{ERROR, Stop, first_line_then};
 use crate::config::Env;
 use crate::fallback::{Command, how_to_install};
 use std::io::Write;
@@ -20,7 +20,8 @@ pub(super) fn run_instead(
 ) -> Result<u8, Stop> {
     let command = Command::find(env);
     let shown = command.shown();
-    writeln!(err, "rustycop: {reason}; running `{shown}`.")?;
+    let notice = first_line_then(reason, &format!("; running `{shown}`."), "\n");
+    write!(err, "rustycop: {notice}")?;
     let mut process = command.process(env);
     process.args(args.iter().filter(|arg| !OURS.contains(&arg.as_str())));
     if source.is_some() {
