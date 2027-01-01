@@ -36,9 +36,7 @@ impl Cop for ConstantReassignment {
                 if !has_fixed_path(node) || !is_simple(node) {
                     return;
                 }
-                let mut name = modules_around(node);
-                name.push(Name::of(node));
-                if !cx.state::<Defined>().0.insert(in_full(&name)) {
+                if !cx.state::<Defined>().0.insert(assigned(node)) {
                     let name = Name::of(node).segments.join("::");
                     let message =
                         format!("Constant `{name}` is already assigned in this namespace.");
@@ -93,6 +91,24 @@ fn modules_around(node: Node<'_>) -> Vec<Name<'_>> {
         .collect();
     names.reverse();
     names
+}
+
+/// The name in full of an assigned constant. RuboCop has an absolute one as it is
+/// written, with any space in it.
+fn assigned(node: Node<'_>) -> String {
+    let name = Name::of(node);
+    if let Some(scope) = node.namespace().filter(|_| name.is_absolute) {
+        let constant = node.name().unwrap_or_default();
+        let source = scope.source();
+        let inside = source.strip_prefix("::").unwrap_or(source);
+        return match scope.kind() {
+            Kind::Const => format!("{inside}::{constant}"),
+            _ => constant.to_owned(),
+        };
+    }
+    let mut names = modules_around(node);
+    names.push(name);
+    in_full(&names)
 }
 
 /// One name inside the other, as far as it doesn't start again with `::`.

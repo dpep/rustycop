@@ -25,3 +25,19 @@ class A::B::C
   x.remove_const :A
   A = 1
 end
+#---
+module A
+  class B
+    C = 1
+    D = 1
+  end
+end
+::A::B::C = 2
+::A::
+  B::D = 2
+::A::
+  B::D = 3
+#---
+A = 1
+::A = 2
+:: A = 3
