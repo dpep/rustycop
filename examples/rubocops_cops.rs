@@ -3,8 +3,11 @@
 //!
 //!     cargo run --release --example rubocops_cops -- RUBOCOP_GEM RUBOCOP_AST_GEM [COP...]
 //!
-//! For each cop: `equal`, `wrong` or `refused`, and how many of its examples
-//! went to Ruby. Naming cops shows what differs, and why others go to Ruby.
+//! `FIXTURES` names other examples, as `script/rubycop/answer_again.rb` makes them
+//! with another version of RuboCop. `NATIVE=1` takes the built-in cops instead.
+//!
+//! For each cop: `equal`, `wrong` or `refused`, how many examples it
+//! has, how many of them went to Ruby, and how many are wrong. Naming cops shows what differs, and why others go to Ruby.
 
 #[allow(dead_code)]
 #[path = "../tests/conformance/fixture.rs"]
@@ -36,6 +39,11 @@ fn main() {
             Ok(cop) => drop(defs.insert(found.name, cop.def())),
             Err(why) => drop(refused.insert(found.name, why)),
         }
+    }
+    if std::env::var_os("NATIVE").is_some() {
+        refused.clear();
+        let cops = testing::built_in_cops().into_iter();
+        defs = cops.map(|cop| (cop.name.to_string(), cop)).collect();
     }
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let parser = std::fs::read_to_string(root.join("tests/rubycop/parser.tsv")).unwrap();
@@ -71,7 +79,9 @@ fn main() {
             Err(error) => Outcome::Error(error.to_string()),
         }
     };
-    let mut cases = fixture::load(&root.join("tests/fixtures/rubocop")).unwrap();
+    let fixtures = std::env::var_os("FIXTURES");
+    let fixtures = fixtures.map_or(root.join("tests/fixtures/rubocop"), Into::into);
+    let mut cases = fixture::load(&fixtures).unwrap();
     cases.retain(|cop| wanted.is_empty() || wanted.contains(&cop.cop));
     let reports = runner::run(&lint, &cases, &Known::default(), &BTreeSet::new());
     let handed = handed.into_inner().unwrap();
@@ -82,7 +92,11 @@ fn main() {
             Status::Failed => "wrong",
             _ => "equal",
         };
-        println!("{result}\t{}\t{}\t{ruby}", report.cop, report.cases);
+        let wrong = report.failures.len();
+        println!(
+            "{result}\t{}\t{}\t{ruby}\t{wrong}",
+            report.cop, report.cases
+        );
         for why in refused.get(&report.cop).into_iter().flatten() {
             println!("\tfor {why}");
         }

@@ -411,16 +411,20 @@ impl<'r> Run<'r, '_, '_> {
         }))
     }
 
-    /// As ActiveSupport has it.
+    /// What RuboCop's `String#blank?` and ActiveSupport's for other objects agree on.
     fn is_blank(&self, value: &Value<'r>, call: &'r Call) -> Flow<'r, bool> {
         Ok(match value {
             Value::Nil | Value::Bool(false) => true,
             Value::Truth(false) => true,
             Value::Bool(true) | Value::Int(_) | Value::Float(_) => false,
-            Value::Str(text) => match text.is_ascii() {
-                true => text.chars().all(|c| matches!(c, ' ' | '\t'..='\r')),
-                false => text.chars().all(char::is_whitespace),
-            },
+            Value::Str(text) => {
+                let rest = text.trim_start_matches(|c| matches!(c, ' ' | '\t'..='\r'));
+                // RuboCop brings its own `blank?`, which ActiveSupport replaces.
+                if rest.starts_with(|c: char| c == '\0' || c.is_whitespace()) {
+                    return self.escape(call.at, "`blank?` of unusual spaces");
+                }
+                rest.is_empty()
+            }
             Value::Sym(name) => name.is_empty(),
             Value::Array(list) | Value::Set(list) => list.len() == 0,
             Value::Hash(dict) => dict.len() == 0,
