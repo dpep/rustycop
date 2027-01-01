@@ -119,6 +119,7 @@ pub struct Interests {
     pub(crate) sends: Vec<String>,
     pub(crate) calls: Vec<String>,
     pub(crate) blocks_of: Vec<String>,
+    pub(crate) consts: Vec<String>,
     pub(crate) every_call: bool,
 }
 
@@ -159,6 +160,12 @@ impl Interests {
     pub fn blocks_of<S: AsRef<str>>(mut self, names: &[S]) -> Self {
         self.blocks_of
             .extend(names.iter().map(|n| n.as_ref().into()));
+        self
+    }
+
+    /// Constants of these names, wherever they are looked up: `Foo`, `a::Foo`.
+    pub fn consts<S: AsRef<str>>(mut self, names: &[S]) -> Self {
+        self.consts.extend(names.iter().map(|n| n.as_ref().into()));
         self
     }
 

@@ -110,12 +110,13 @@ impl ActiveCop {
     }
 }
 
-/// The cops interested in calls of one name.
+/// The cops interested in one name.
 #[derive(Default)]
 pub(crate) struct ByName {
     sends: Vec<CopIndex>,
     csends: Vec<CopIndex>,
     blocks: Vec<CopIndex>,
+    consts: Vec<CopIndex>,
 }
 
 /// The cops of one config, arranged for the scan. Shared by all files.
@@ -168,6 +169,9 @@ impl Plan {
         for name in &interests.blocks_of {
             subscribe(&mut self.name(name).blocks, cop);
         }
+        for name in &interests.consts {
+            subscribe(&mut self.name(name).consts, cop);
+        }
     }
 
     fn name(&mut self, name: &str) -> &mut ByName {
@@ -187,27 +191,23 @@ impl Plan {
         &self.leave[kind as usize]
     }
 
-    /// The cops that asked for this node by a method's name.
+    /// The cops that asked for this node by its name, or its call's.
+    #[inline]
     pub(crate) fn by_name(&self, node: Node<'_>, names: &mut Names) -> &[CopIndex] {
-        let kind = node.kind();
-        let call = if kind.is_call() {
-            node
-        } else if kind.is_any_block() {
-            match node.send_node().filter(|call| call.kind().is_call()) {
-                Some(call) => call,
-                None => return &[],
+        type Asked = fn(&ByName) -> &[CopIndex];
+        let (named, asked): (_, Asked) = match node.kind() {
+            Kind::Send => (node, |cops| &cops.sends),
+            Kind::Const => (node, |cops| &cops.consts),
+            Kind::Csend => (node, |cops| &cops.csends),
+            Kind::Block | Kind::Numblock | Kind::Itblock => {
+                match node.send_node().filter(|call| call.kind().is_call()) {
+                    Some(call) => (call, |cops| &cops.blocks),
+                    None => return &[],
+                }
             }
-        } else {
-            return &[];
+            _ => return &[],
         };
-        let Some(cops) = names.look_up(self, call) else {
-            return &[];
-        };
-        match kind {
-            Kind::Send => &cops.sends,
-            Kind::Csend => &cops.csends,
-            _ => &cops.blocks,
-        }
+        names.look_up(self, named).map_or(&[], asked)
     }
 }
 
@@ -229,10 +229,10 @@ impl Names {
         self.0.resize(count, NOT_LOOKED_UP);
     }
 
-    fn look_up<'p>(&mut self, plan: &'p Plan, call: Node<'_>) -> Option<&'p ByName> {
-        let entry = self.0.get_mut(call.name_index() as usize)?;
+    fn look_up<'p>(&mut self, plan: &'p Plan, named: Node<'_>) -> Option<&'p ByName> {
+        let entry = self.0.get_mut(named.name_index() as usize)?;
         if *entry == NOT_LOOKED_UP {
-            let index = call.name().and_then(|name| plan.names.get(name));
+            let index = named.name().and_then(|name| plan.names.get(name));
             *entry = index.copied().unwrap_or(NO_COP);
         }
         plan.by_name.get(*entry as usize)

@@ -8,6 +8,7 @@ use crate::cop::Interests;
 use crate::tree::Kind;
 
 const CALLS: KindSet = KindSet::of(Kind::CALL);
+const CONST: KindSet = KindSet::of(&[Kind::Const]);
 const BLOCKS: KindSet = KindSet::of(Kind::ANY_BLOCK);
 
 /// Nodes that may match: at least all that do.
@@ -19,6 +20,7 @@ pub(super) struct Roots {
     csends: Vec<String>,
     /// Blocks whose call has one of these names.
     blocks_of: Vec<String>,
+    consts: Vec<String>,
 }
 
 impl Roots {
@@ -67,7 +69,10 @@ impl Roots {
         };
         let mut roots = Self::kinds(kinds);
         if let Some(names) = child(1).and_then(names) {
-            roots.kinds = kinds.without(CALLS);
+            roots.kinds = kinds.without(CALLS).without(CONST);
+            if kinds.contains(Kind::Const) {
+                roots.consts.clone_from(&names);
+            }
             if kinds.contains(Kind::Send) {
                 roots.sends.clone_from(&names);
             }
@@ -122,6 +127,7 @@ impl Roots {
             sends: union(self.sends, other.sends),
             csends: union(self.csends, other.csends),
             blocks_of: union(self.blocks_of, other.blocks_of),
+            consts: union(self.consts, other.consts),
         }
     }
 
@@ -164,6 +170,10 @@ impl Roots {
             interests = interests.calls(&csends.collect::<Vec<_>>());
         }
         let kinds = self.kinds.without(CALLS);
+        // Asking for every constant, and for some by name, would call twice.
+        if !kinds.contains(Kind::Const) {
+            interests = interests.consts(&self.consts);
+        }
         if kinds.and(BLOCKS).is_empty() {
             interests = interests.blocks_of(&self.blocks_of);
         } else {

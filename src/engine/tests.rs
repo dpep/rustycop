@@ -55,6 +55,12 @@ fn nodes_are_dispatched_by_kind_and_name() {
     assert_eq!(messages(&blocks), ["foo { 1 }", "a&.foo { _1 }"]);
     let kinds = seen(Interests::new().kinds(&[Kind::Int, Kind::Numblock]));
     assert_eq!(messages(&kinds), ["1", "a&.foo { _1 }"]);
+    let consts = {
+        let interests = Interests::new().consts(&["Foo"]);
+        let cops = vec![ActiveCop::plain("T/Echo", Echo(interests))];
+        lint(cops, "A::Foo\nFoo::A\nFoo()\n::Foo = 1\n")
+    };
+    assert_eq!(messages(&consts), ["A::Foo", "Foo"]);
     let every = seen(Interests::new().every_call().calls(&["foo"]));
     assert_eq!(every.offenses.len(), 9);
 }
