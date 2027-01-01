@@ -159,6 +159,21 @@
 "# rubocop:pop",
 "# rubocop:pop",
 ""],
+"offenses": []},
+{"spec": "ours/Style/DirectiveScope.rb:119", "ruby": "3.4",
+"source": [
+"﻿# rubocop:disable Metrics/AbcSize",
+"a",
+"# rubocop:enable Metrics/AbcSize",
+""],
+"offenses": [{"at":[1,2,1,34,33],"severity":"convention","message":"Use `disable-next` instead of a `disable`/`enable` pair around a single statement.","correctable":true,"safe":false,"edits":[[1,34,"# rubocop:disable-next Metrics/AbcSize"],[37,70,""]]}]},
+{"spec": "ours/Style/DirectiveScope.rb:120", "ruby": "3.4",
+"source": [
+"a\\",
+"# rubocop:disable Style/For",
+"a",
+"# rubocop:enable Style/For",
+""],
 "offenses": []}
 ]
 }

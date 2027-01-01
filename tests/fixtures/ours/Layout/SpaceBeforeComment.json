@@ -38,6 +38,16 @@
 "a\f# b",
 "c\u000b# d",
 ""],
+"offenses": []},
+{"spec": "ours/Layout/SpaceBeforeComment.rb:18", "ruby": "3.4",
+"source": [
+"/a\\",
+"/#b",
+"\"a\\",
+"\"#b",
+":\"a\\",
+"\"#b",
+""],
 "offenses": []}
 ]
 }

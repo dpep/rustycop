@@ -572,3 +572,8 @@ a    != 1
 ab   <= 1
 abc  >= 1
 foo   + 1
+#---
+result << "class:\
+#{}"
+result <<  a
+result <<  "timestamp:1\n"

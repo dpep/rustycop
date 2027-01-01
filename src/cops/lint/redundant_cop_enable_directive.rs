@@ -60,7 +60,7 @@ fn extra_enables<'a>(directives: &FileDirectives<'a>) -> Vec<(&'a Directive, Vec
     let off = directives.disabled_cops();
     let mut off: HashMap<String, u32> = off.map(|cop| (cop.to_owned(), 1)).collect();
     let mut extra = Vec::new();
-    for directive in directives.iter().filter(|d| d.comment.own_line) {
+    for directive in directives.iter().filter(|d| d.comment.alone) {
         match directive.mode {
             Mode::Disable => {
                 for name in directives.cops_of(directive) {

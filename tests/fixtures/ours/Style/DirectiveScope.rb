@@ -116,3 +116,9 @@ a
 # rubocop:pop
 # rubocop:pop
 # rubocop:pop
+#--- {"source":"\ufeff# rubocop:disable Metrics/AbcSize\na\n# rubocop:enable Metrics/AbcSize\n"}
+#---
+a\
+# rubocop:disable Style/For
+a
+# rubocop:enable Style/For

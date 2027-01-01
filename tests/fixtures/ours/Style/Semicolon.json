@@ -168,6 +168,12 @@
 {"at":[20,5,20,5,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[121,122,""]]},
 {"at":[1,7,1,7,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":false},
 {"at":[13,8,13,8,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":false},
-{"at":[13,11,13,11,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":false}]}
+{"at":[13,11,13,11,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":false}]},
+{"spec": "ours/Style/Semicolon.rb:85", "ruby": "3.4",
+"source": [
+"\"\\",
+"#{;a}\"",
+""],
+"offenses": [{"at":[2,3,2,3,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[5,6,""]]}]}
 ]
 }

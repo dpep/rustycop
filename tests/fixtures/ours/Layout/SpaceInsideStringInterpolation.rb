@@ -21,3 +21,13 @@ A
 <<~A
   é #{é} #{"#{é}"}
 A
+#--- {"why":"no token for what follows the first line, so `a` opens the interpolation"}
+"\
+#{a }#{a }"
+#--- {"config":{"EnforcedStyle":"space"}}
+<<~A
+e\
+#{}e\
+#{b}e\
+#{b + c}
+A

@@ -410,7 +410,7 @@ impl Analyzer<'_> {
             let line = i64::from(directive.comment.line);
             match directive.mode {
                 Mode::Disable | Mode::Enable => {
-                    let whole_line = directive.comment.own_line && directive.leads;
+                    let whole_line = directive.comment.alone && directive.leads;
                     for name in directive.names(self.registry) {
                         let name = self.qualify(&name);
                         let analysis = self.of(&name);
@@ -575,7 +575,7 @@ impl<'a> Lines<'a> {
     /// The first line of code below a comment that has its line to itself,
     /// unless a blank line comes first.
     fn code_after(&self, comment: &Comment) -> Option<u32> {
-        if !comment.own_line {
+        if !comment.alone {
             return None;
         }
         let after = self
@@ -592,7 +592,7 @@ impl<'a> Lines<'a> {
             }
             let on_this_line = following.next_if(|c| (c.span.start as usize) < end);
             match on_this_line {
-                Some(comment) if comment.own_line => {
+                Some(comment) if comment.alone => {
                     let next = self.next_line(comment.span.end as usize);
                     line += lines_in(&self.text[at..next]);
                     at = next;

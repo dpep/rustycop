@@ -178,6 +178,12 @@
 "offenses": [
 {"at":[1,31,1,31,1],"severity":"convention","message":"Use `\\` instead of `+` to concatenate multiline strings.","correctable":true,"safe":false,"edits":[[30,31,"\\"]]},
 {"at":[10,16,10,16,1],"severity":"convention","message":"Use `\\` instead of `+` to concatenate multiline strings.","correctable":true,"safe":false,"edits":[[89,90,"\\"]]},
-{"at":[18,9,18,9,1],"severity":"convention","message":"Use `\\` instead of `+` to concatenate multiline strings.","correctable":true,"safe":false,"edits":[[160,161,"\\"]]}]}
+{"at":[18,9,18,9,1],"severity":"convention","message":"Use `\\` instead of `+` to concatenate multiline strings.","correctable":true,"safe":false,"edits":[[160,161,"\\"]]}]},
+{"spec": "ours/Style/LineEndConcatenation.rb:130", "ruby": "3.4",
+"source": [
+"\"#{}\\",
+"\"+",
+"\"top\""],
+"offenses": []}
 ]
 }

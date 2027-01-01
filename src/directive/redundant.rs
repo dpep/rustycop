@@ -301,8 +301,8 @@ impl Finder<'_> {
             directive.mode,
             Mode::DisableNext | Mode::EnableNext | Mode::Next
         );
-        let keep = names.iter().any(|name| self.is_unknown(name))
-            || (is_next && !directive.comment.own_line);
+        let keep =
+            names.iter().any(|name| self.is_unknown(name)) || (is_next && !directive.comment.alone);
         Redundant {
             at: self.span(directive, directive.at),
             message: format!("Unnecessary {verb} of {}.", described.join(", ")),
@@ -386,7 +386,7 @@ impl Finder<'_> {
         }
         let edges = Edges(text.as_bytes());
         let (start, end) = (at.start as usize, at.end as usize);
-        let range = if directive.comment.own_line && directive.leads && self.follows_blank(start) {
+        let range = if directive.comment.alone && directive.leads && self.follows_blank(start) {
             start..edges.right(end, true)
         } else {
             edges.left(start, true)..edges.right(end, start == 0)

@@ -19,3 +19,8 @@ a { ; b }
 a { ; b }
 #--- {"others":{"Layout/SpaceInsideParens":{"Enabled":true,"EnforcedStyle":"no_space"}}}
 ( ; b)
+#---
+"\
+#{ ;}"
+/a\
+/ ;b

@@ -31,6 +31,7 @@ fn comments(example: &Map) -> Vec<Comment> {
             span: Span::new(number(0), number(1)),
             line: number(2),
             own_line: parts[3] == "true",
+            alone: parts[3] == "true",
         }
     });
     comments.collect()
@@ -177,6 +178,7 @@ fn a_directive_for_a_cop_that_did_not_run_is_never_redundant() {
         span: Span::new(start as u32, end as u32),
         line,
         own_line: false,
+        alone: false,
     };
     let mut at = 0;
     let mut comments = Vec::new();

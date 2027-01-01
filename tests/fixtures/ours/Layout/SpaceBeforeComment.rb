@@ -15,3 +15,10 @@ foo(# h
 A
 #--- {"source":"# a"}
 #--- {"source":"a\f# b\nc\u000b# d\n"}
+#---
+/a\
+/#b
+"a\
+"#b
+:"a\
+"#b

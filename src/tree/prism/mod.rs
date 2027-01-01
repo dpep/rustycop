@@ -298,6 +298,108 @@ fn opt_id(raw: u32) -> Option<u32> {
     (raw > 0).then_some(raw)
 }
 
+/// Makes one token of the text that `\` continues, for tokens in the order they were read.
+///
+/// rubocop-ast's `PrismLexer` looks for more text after such a token. If something else
+/// comes, it loses both: `"a\` and `#{b}"` on two lines have no token for `a` or `#{`.
+pub(in crate::tree) fn join_continued_text(source: &[u8], tokens: &mut Vec<Token>) {
+    let text = |token: &Token| &source[token.span.start as usize..token.span.end as usize];
+    let is_text = |token: &Token| token.kind == TokenKind::StringContent;
+    if !tokens.iter().any(|t| is_text(t) && is_continued(text(t))) {
+        return;
+    }
+    let raw = std::mem::take(tokens);
+    // What opened each string that is still open. As in the Ruby, nothing closes `"a": 1`.
+    let mut openers: Vec<&[u8]> = Vec::new();
+    let mut index = 0;
+    while let Some(&token) = raw.get(index) {
+        index += 1;
+        let next = raw.get(index);
+        match token.kind {
+            TokenKind::StringBegin => {
+                let parts = string_parts(text(&token), &raw[index..], source);
+                if parts == 0 {
+                    openers.push(text(&token));
+                } else {
+                    tokens.extend_from_slice(&raw[index - 1..index + parts]);
+                    index += parts;
+                    continue;
+                }
+            }
+            TokenKind::SymbolBegin => {
+                let opens = next.is_none_or(|next| {
+                    use TokenKind::{InterpolationBegin, StringContent, StringEnd};
+                    matches!(next.kind, StringContent | InterpolationBegin | StringEnd)
+                });
+                if opens {
+                    openers.push(text(&token));
+                }
+            }
+            TokenKind::HeredocBegin
+            | TokenKind::CommandBegin
+            | TokenKind::RegexpBegin
+            | TokenKind::PercentArrayBegin => openers.push(text(&token)),
+            TokenKind::StringEnd | TokenKind::HeredocEnd | TokenKind::RegexpEnd => {
+                openers.pop();
+            }
+            TokenKind::StringContent
+                if is_continued(text(&token)) && openers.last().is_some_and(|o| continues(o)) =>
+            {
+                let mut joined = token;
+                while let Some(more) = raw.get(index) {
+                    index += 1;
+                    if !is_text(more) {
+                        break;
+                    }
+                    joined.span.end += more.span.len();
+                    if !is_continued(text(more)) {
+                        tokens.push(joined);
+                        break;
+                    }
+                }
+                continue;
+            }
+            _ => {}
+        }
+        tokens.push(token);
+    }
+}
+
+/// How many more tokens belong to a string that is a single one in RuboCop.
+fn string_parts(quote: &[u8], rest: &[Token], source: &[u8]) -> usize {
+    let text = |token: &Token| &source[token.span.start as usize..token.span.end as usize];
+    match rest {
+        [end, ..] if end.kind == TokenKind::StringEnd && matches!(quote, b"'" | b"\"") => 1,
+        [content, end, ..]
+            if content.kind == TokenKind::StringContent && end.kind == TokenKind::StringEnd =>
+        {
+            let mut lines = text(content).split_inclusive(|&byte| byte == b'\n');
+            let is_single = match quote {
+                b"'" => !text(content).contains(&b'\n'),
+                b"\"" => lines.all(|line| !line.ends_with(b"\n") || is_continued(line)),
+                _ => false,
+            };
+            if is_single { 2 } else { 0 }
+        }
+        _ => 0,
+    }
+}
+
+/// Whether this is one line whose newline a `\` takes away.
+pub(in crate::tree) fn is_continued(line: &[u8]) -> bool {
+    let Some((b'\n', code)) = line.split_last() else {
+        return false;
+    };
+    let backslashes = code.iter().rev().take_while(|&&byte| byte == b'\\');
+    backslashes.count() % 2 == 1 && !code.contains(&b'\n')
+}
+
+/// Whether a `\` at the end of a line means that in text opened like this.
+fn continues(opener: &[u8]) -> bool {
+    let literal: [&[u8]; 6] = [b"%q", b"%w", b"%i", b"%s", b"%W", b"%I"];
+    !opener.ends_with(b"'") && !literal.iter().any(|literal| opener.starts_with(literal))
+}
+
 /// Joins `=begin` blocks into one comment, trims the newline some tokens end
 /// with, and puts the tokens in source order.
 pub(in crate::tree) fn tidy_tokens(source: &[u8], tokens: &mut Vec<Token>) {
@@ -347,6 +449,29 @@ mod tests {
         tidy_tokens(source.as_bytes(), &mut tokens);
         let text = |t: &Token| &source[t.span.start as usize..t.span.end as usize];
         tokens.iter().map(|t| (t.kind, text(t))).collect()
+    }
+
+    #[test]
+    fn what_follows_continued_text_has_no_token() {
+        let joined = |source: &str| {
+            let options = Options {
+                version: "3.4",
+                lock_encoding: true,
+            };
+            let mut tokens = Vec::new();
+            drop(Parsed::new(source.as_bytes(), &options, Some(&mut tokens)));
+            join_continued_text(source.as_bytes(), &mut tokens);
+            let text = |t: &Token| &source[t.span.start as usize..t.span.end as usize];
+            tokens.iter().map(text).collect::<Vec<_>>().join("|")
+        };
+        assert_eq!(joined("\"a\\\n#{b}\""), "\"|b|}|\"");
+        assert_eq!(joined("\"a\\\n\" + b"), "\"|a\\\n|\"|+|b");
+        assert_eq!(joined("/a\\\n/ if b"), "/|if|b");
+        assert_eq!(
+            joined("'a\\\n' \"#{1}\\\\\n\""),
+            "'|a\\\n|'|\"|#{|1|}|\\\\\n|\""
+        );
+        assert_eq!(joined("<<~A\n  a\\\n  b\nA\n"), "<<~A|  a\\\n  b\n|A\n|\n");
     }
 
     /// Guards the hand-written callback declaration and the token numbers.

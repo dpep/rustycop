@@ -18,7 +18,7 @@ impl Cop for DirectiveScope {
 
     fn on_start<'a>(&self, cx: &mut Cx<'a>) {
         let directives = cx.directives();
-        for directive in directives.iter().filter(|d| d.comment.own_line) {
+        for directive in directives.iter().filter(|d| d.comment.alone) {
             let scope = Scope {
                 directive,
                 directives,
@@ -61,7 +61,7 @@ impl<'a> Scope<'a> {
         let Some(pop) = self.balancing_pop() else {
             return;
         };
-        if !pop.comment.own_line || self.closing_at(pop.comment.line).is_none() {
+        if !pop.comment.alone || self.closing_at(pop.comment.line).is_none() {
             return;
         }
         let names = self.directive.signed_names();
@@ -95,7 +95,7 @@ impl<'a> Scope<'a> {
         let line = self.directive.comment.line;
         let closing = self.at_line(last + 1).filter(|closing| {
             first == line + 1
-                && closing.comment.own_line
+                && closing.comment.alone
                 && closing.mode == Mode::Disable
                 && self.has_same_cops(closing)
                 && self.interrupts_disabled_lines(closing)

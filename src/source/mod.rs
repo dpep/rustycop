@@ -67,6 +67,9 @@ pub struct Comment {
     pub line: u32,
     /// Nothing but whitespace precedes it on its line.
     pub own_line: bool,
+    /// `comment_only_line?`: no other token starts on its line. A directive applies to
+    /// more than its line only then.
+    pub alone: bool,
 }
 
 impl From<Comment> for Span {

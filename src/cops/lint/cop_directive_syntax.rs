@@ -103,7 +103,7 @@ fn check<'a>(
         directive.mode,
         Mode::DisableNext | Mode::EnableNext | Mode::Next
     );
-    if is_for_next && !comment.own_line {
+    if is_for_next && !comment.alone {
         cx.offense(*comment, NEXT_AFTER_CODE);
     } else if let Some(name) = unknown_cop(directive, &cx.directives()) {
         if cx.directives().may_lack_cops() {

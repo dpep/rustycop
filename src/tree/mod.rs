@@ -58,7 +58,7 @@ pub enum Part {
 }
 
 /// A Ruby grammar Prism knows. Older targets are parsed as 3.3.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Default)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
 pub struct RubyVersion(pub u8, pub u8);
 
 impl RubyVersion {
@@ -284,7 +284,7 @@ impl Ast {
         let mut collected = tokens.then(|| std::mem::take(&mut self.old_tokens));
         let parsed = prism::Parsed::new(bytes, &options, collected.as_mut());
         if let Some(mut collected) = collected {
-            prism::tidy_tokens(bytes, &mut collected);
+            self.tidy_tokens(&mut collected);
             self.tokens = OnceLock::from(collected);
         }
         self.comment_spans.extend(parsed.comments());
@@ -343,16 +343,57 @@ impl Ast {
         self.tree.nodes.is_empty()
     }
 
+    fn tidy_tokens(&self, tokens: &mut Vec<Token>) {
+        let bytes = self.source.text().as_bytes();
+        if self.version >= RubyVersion(3, 3) {
+            prism::join_continued_text(bytes, tokens);
+        }
+        prism::tidy_tokens(bytes, tokens);
+    }
+
+    /// Whether RuboCop has a token that starts on this line and isn't a comment.
+    fn has_token_on(&self, line: u32) -> bool {
+        let tokens = self.tokens();
+        let at = self.source.line_span(line);
+        let first = tokens.partition_point(|token| token.span.start < at.start);
+        let on_line = tokens[first..].iter();
+        let on_line = on_line.take_while(|token| token.span.start <= at.end);
+        // The quote that ends a string, all of which is one token for RuboCop.
+        let is_end_of_token = match tokens[..first] {
+            [.., begin, content] if content.kind == TokenKind::StringContent => {
+                let mut lines = self.source.slice(content).split_inclusive('\n');
+                self.source.slice(begin) == "\""
+                    && lines
+                        .all(|line| !line.ends_with('\n') || prism::is_continued(line.as_bytes()))
+            }
+            _ => false,
+        };
+        on_line.enumerate().any(|(index, token)| {
+            let is_rest = index == 0 && is_end_of_token && token.kind == TokenKind::StringEnd;
+            token.kind != TokenKind::Comment && !is_rest
+        })
+    }
+
     /// In source order.
     pub fn comments(&self) -> &[Comment] {
         self.comments.get_or_init(|| {
+            // Such a string ends with a newline, which then doesn't end the statement.
+            let has_newline_delimiter = self.source.text().contains("%\n");
             let comment = |&span: &Span| {
                 let line = self.source.line(span.start);
                 let before = Span::new(self.source.line_span(line).start, span.start);
+                let before = self.source.slice(before);
+                let may_share_newline =
+                    has_newline_delimiter || self.source.line_text(line - 1).ends_with('\\');
                 Comment {
                     span,
                     line,
-                    own_line: self.source.slice(before).trim().is_empty(),
+                    own_line: before.trim().is_empty(),
+                    alone: match may_share_newline {
+                        // The newline that ends `a \` can be the one after the comment.
+                        true => !self.has_token_on(line),
+                        false => before.trim_start_matches('\u{feff}').trim().is_empty(),
+                    },
                 }
             };
             self.comment_spans.iter().map(comment).collect()
@@ -366,7 +407,7 @@ impl Ast {
             let bytes = self.source.text().as_bytes();
             let mut tokens = Vec::new();
             drop(prism::Parsed::new(bytes, &options, Some(&mut tokens)));
-            prism::tidy_tokens(bytes, &mut tokens);
+            self.tidy_tokens(&mut tokens);
             tokens
         })
     }

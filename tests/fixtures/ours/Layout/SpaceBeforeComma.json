@@ -48,6 +48,13 @@
 ""],
 "offenses": [
 {"at":[1,9,1,9,1],"severity":"convention","message":"Space found before comma.","correctable":true,"safe":true,"edits":[[8,9,""]]},
-{"at":[1,16,1,16,1],"severity":"convention","message":"Space found before comma.","correctable":true,"safe":true,"edits":[[15,16,""]]}]}
+{"at":[1,16,1,16,1],"severity":"convention","message":"Space found before comma.","correctable":true,"safe":true,"edits":[[15,16,""]]}]},
+{"spec": "ours/Layout/SpaceBeforeComma.rb:25", "ruby": "3.4",
+"source": [
+"foo(:\"a\\",
+"\" ,\"a\\",
+"\" ,b)",
+""],
+"offenses": []}
 ]
 }

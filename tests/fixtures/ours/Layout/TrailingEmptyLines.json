@@ -1,0 +1,19 @@
+{
+"cop": "Layout/TrailingEmptyLines",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "final_newline",
+"SupportedStyles": ["final_newline","final_blank_line"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Layout/TrailingEmptyLines.rb:1", "ruby": "3.4", "config": {"Layout/TrailingEmptyLines":{"EnforcedStyle":"final_blank_line"}},
+"source": [
+"%",
+"",
+"# rubocop:disable Layout/TrailingEmptyLines",
+""],
+"offenses": [{"at":[4,1,4,1,0],"severity":"convention","message":"Trailing blank line missing.","correctable":true,"safe":true,"edits":[[46,47,"\n\n"]]}]}
+]
+}
