@@ -400,3 +400,4 @@ Set.new(%w[a b]) { |name| :"to_#{name}" }.to_a
 "İI 日本 – É".downcase == "i̇i 日本 – é"
 [(1..3).cover?(3), (1...3).cover?(3), (1..).cover?(0)]
 [%i[a b c].difference(%i[b x]), [1, 2].difference([])]
+['abc'.sub(/a(b)/, '[\&]'), 'abc'.sub(/a(b)/, '[\1]')]

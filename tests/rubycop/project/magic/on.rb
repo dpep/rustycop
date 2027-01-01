@@ -2,6 +2,7 @@
 # shareable_constant_value: literal
 # Shareable-Constant-Value: none
 # shareable_constant_value: some
+# shareable_constant_value: experimental_copy
 puts 1
 puts 'é'
 # frozen_string_literal: false

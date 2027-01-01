@@ -3,7 +3,7 @@
 //! `rubycop/discourse` has rubocop-discourse 4.6.0's cops and RuboCop's answers to
 //! their specs (MIT, see its LICENSE), recorded by `script/rubycop/record.sh`.
 
-use rustycop::plugin::{CopConfig, CopDef, Interests, Map};
+use rustycop::plugin::{CopConfig, CopDef, Interests, Map, Value};
 use rustycop::rubycop::{Found, read, read_rubocops_own};
 use rustycop::testing::{Reported, lint};
 use serde_json::{Value as Json, json};
@@ -283,6 +283,10 @@ fn a_cop_for_enumerables_methods_finds_nothing_for_others() {
     let why = "probe.rb:9: whether `RESTRICT_ON_SEND` has the method";
     assert_eq!(message(body, "self.index_by"), Err(why.into()));
     assert_eq!(message(body, "1.index_by"), Ok(None));
+    let body = "NAMES = Enumerable.instance_methods.to_set\n\
+                def on_new_investigation = add_offense(processed_source.ast, message: NAMES.include?(:index_by).inspect)";
+    let why = "probe.rb:6: `include?` of a list that only Ruby has all of";
+    assert_eq!(message(body, "x"), Err(why.into()));
 }
 
 /// As rubocop-rspec does, with a method of its own for every node.
@@ -458,6 +462,24 @@ fn a_cop_that_asks_for_too_much_is_handed_over() {
         on_send("add_offense(node, message: 'a') { return }"),
         says("6: a jump out of an offense's block")
     );
+    let mut learned = Vec::new();
+    for (expression, why) in [
+        ("'a-c'.delete('a-c')", "`delete` of a String"),
+        // Older Rubies don't know that it has a lower case.
+        ("\"\\u{A7CB}\".downcase", "`downcase` of a String"),
+        ("[nil, 1].max", "`max` of an Array"),
+        (
+            "processed_source.disabled_line_ranges",
+            "`disabled_line_ranges` of processed_source",
+        ),
+    ] {
+        let body = format!("x = {expression}\nadd_offense(node, message: x.inspect)");
+        let body = format!("def on_send(node)\n{body}\nend");
+        if message(&body, "foo # rubocop") != says(&format!("6: {why}")) {
+            learned.push(expression);
+        }
+    }
+    assert!(learned.is_empty(), "{learned:?}");
     // Whether a class includes it is for Ruby to say.
     assert_eq!(
         message(
@@ -588,4 +610,31 @@ fn lines_are_those_of_rubocop() {
     ] {
         assert_eq!(message(body, source), Ok(Some(lines.into())), "{source:?}");
     }
+}
+
+#[test]
+fn a_node_that_a_cop_makes_is_compared_by_type_and_name() {
+    let body = "def on_lvasgn(node) = add_offense(node, message: [node, *node.right_siblings]\
+                .map { |it| it == s(:lvar, :a) }.inspect)";
+    let says = "[false, true, false]";
+    assert_eq!(message(body, "a = 1; a; self.a"), Ok(Some(says.into())));
+    let body = "def on_int(node) = add_offense(node, message: node.type?.inspect)";
+    assert_eq!(message(body, "1"), Ok(Some("false".into())));
+}
+
+#[test]
+fn a_quoted_key_is_not_taken_for_a_symbol() {
+    let cop = cop(
+        "def on_int(node) = add_offense(node, message: cop_config['Inverse'].key?(:a).inspect)",
+    );
+    let def = cop.cop.unwrap().def();
+    let run = |value: Value| {
+        let inverse = Map::from_iter([(":a".to_owned(), value)]);
+        let options = Map::from_iter([("Inverse".to_owned(), Value::Map(inverse))]);
+        let sections = Map::from_iter([("Test/Probe".to_owned(), Value::Map(options))]);
+        let config = CopConfig::from_sections("Test/Probe", sections);
+        lint(&def, &config, None, "1").unwrap()
+    };
+    assert_eq!(run(Value::Symbol("b".into())).offenses[0].message, "true");
+    assert!(!run(Value::Int(1)).handed_over.is_empty());
 }

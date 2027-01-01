@@ -400,3 +400,4 @@ nil
 true
 [true, false, false]
 [[:a, :c], [1, 2]]
+["[ab]c", "[b]c"]
