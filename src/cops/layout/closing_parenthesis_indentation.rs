@@ -18,6 +18,7 @@ struct ClosingParenthesisIndentation {
 impl Cop for ClosingParenthesisIndentation {
     fn interests(&self) -> Interests {
         Interests::new()
+            .multiline()
             .every_call()
             .kinds(&[Kind::Begin, Kind::Def, Kind::Defs])
     }

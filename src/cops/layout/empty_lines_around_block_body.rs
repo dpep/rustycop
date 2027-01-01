@@ -21,7 +21,7 @@ struct EmptyLinesAroundBlockBody(EmptyLinesAroundBody);
 
 impl Cop for EmptyLinesAroundBlockBody {
     fn interests(&self) -> Interests {
-        Interests::new().kinds(Kind::ANY_BLOCK)
+        Interests::new().multiline().kinds(Kind::ANY_BLOCK)
     }
 
     fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {

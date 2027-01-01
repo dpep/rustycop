@@ -29,7 +29,7 @@ struct FirstHashElementIndentation {
 
 impl Cop for FirstHashElementIndentation {
     fn interests(&self) -> Interests {
-        Interests::new().kinds(&[Kind::Hash])
+        Interests::new().multiline().kinds(&[Kind::Hash])
     }
 
     fn on_node<'a>(&self, hash: Node<'a>, cx: &mut Cx<'a>) {

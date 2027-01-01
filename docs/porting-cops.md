@@ -177,6 +177,9 @@ look.
   methods. `every_call` is for cops whose Ruby has no `RESTRICT_ON_SEND`, and even then look at what its first lines
   rule out: `setters()` is for those that go on with `setter_method?`, and `kinds(&[Kind::Csend])` for those that
   only want `a&.b`.
+- If nothing happens for a node on one line, as in most cops about line breaks, say `multiline()` instead of returning
+  early: 95% of calls are then never handed to you. Mind `correct_style_detected`, which such a node may still have to
+  note: `Layout/DotPosition` does that once, in `on_end`.
 - Start from the rare node. A cop about heredocs as arguments asks for strings and looks up, not for calls and down.
 - Parse again only once everything else says there is an offense, and then once for a file: `verified_by_reparse` takes
   all nodes. `Layout/RedundantLineBreak` collects them and asks in `on_end`.

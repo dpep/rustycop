@@ -43,7 +43,7 @@ struct IndentationWidth {
 impl Cop for IndentationWidth {
     fn interests(&self) -> Interests {
         use Kind::*;
-        Interests::new().kinds(&[
+        Interests::new().multiline().kinds(&[
             Rescue, Resbody, For, Ensure, Kwbegin, Begin, Block, Numblock, Itblock, Class, Sclass,
             Module, Def, Defs, While, Until, Case, CaseMatch, If,
         ])

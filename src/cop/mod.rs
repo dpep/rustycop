@@ -124,6 +124,7 @@ pub struct Interests {
     pub(crate) consts: Vec<String>,
     pub(crate) setters: bool,
     pub(crate) every_call: bool,
+    pub(crate) multiline: bool,
     pub(crate) tokens: bool,
     pub(crate) directives: bool,
 }
@@ -183,7 +184,16 @@ impl Interests {
         self
     }
 
-    /// Every method call. Calls are most of a tree, so this is the slow choice.
+    /// Of all these nodes, only those with a line break in them: a cop about how code is
+    /// laid out over lines asks for this first. One call in twenty has any. It says
+    /// nothing of `leave`.
+    pub fn multiline(mut self) -> Self {
+        self.multiline = true;
+        self
+    }
+
+    /// Every method call. Calls are most of a tree, so this is the slow choice, unless
+    /// `multiline` goes with it.
     pub fn every_call(mut self) -> Self {
         self.every_call = true;
         self

@@ -6,7 +6,7 @@ use crate::cops::support::multiline_expression_indentation::{
     is_in_parentheses, is_inside_argument_list, keyword_with_special_indentation, left_hand_side,
     operation_description, part_of_assignment_rhs, refuse_width_if_aligned,
 };
-use crate::cops::support::util::{begins_its_line, same_line};
+use crate::cops::support::util::{begins_its_line, has_call_on_one_line, same_line};
 use crate::plugin::{Cop, CopDef, Cx, Fixer, Interests, Kind, Node, Part, Span};
 
 const NAME: &str = "Layout/MultilineMethodCallIndentation";
@@ -55,17 +55,11 @@ struct Target {
 
 impl Cop for MultilineMethodCallIndentation {
     fn interests(&self) -> Interests {
-        Interests::new().every_call()
+        Interests::new().multiline().every_call()
     }
 
     fn on_node<'a>(&self, call: Node<'a>, cx: &mut Cx<'a>) {
-        let Some(dot) = call.loc(Part::Dot) else {
-            return;
-        };
-        let (Some(receiver), false) = (call.receiver(), call.is_method("[]")) else {
-            return;
-        };
-        let Some(name) = name_with_dot(call, dot, cx) else {
+        let Some((receiver, name)) = parts(call, cx) else {
             return;
         };
         if !begins_its_line(cx, name) {
@@ -80,6 +74,21 @@ impl Cop for MultilineMethodCallIndentation {
             None => self.style.correct_style_detected(cx),
         }
     }
+
+    fn on_end<'a>(&self, cx: &mut Cx<'a>) {
+        if has_call_on_one_line(cx, |call| parts(call, cx).is_some()) {
+            self.style.correct_style_detected(cx);
+        }
+    }
+}
+
+/// The receiver, and the name with its dot.
+fn parts<'a>(call: Node<'a>, cx: &Cx<'a>) -> Option<(Node<'a>, Span)> {
+    let (dot, receiver) = (call.loc(Part::Dot)?, call.receiver()?);
+    let is_index = call.is_method("[]");
+    name_with_dot(call, dot, cx)
+        .filter(|_| !is_index)
+        .map(|name| (receiver, name))
 }
 
 impl MultilineMethodCallIndentation {
@@ -212,7 +221,6 @@ impl MultilineMethodCallIndentation {
 
 /// `right_hand_side`: the method's name, and the dot if it is on the same line.
 fn name_with_dot(call: Node<'_>, dot: Span, cx: &Cx<'_>) -> Option<Span> {
-    // Every call gets here, and this is faster than `same_line`.
     let is_same_line = |name: Span| !cx.text(Span::new(dot.end, name.start)).contains('\n');
     match call.loc(Part::Selector) {
         Some(name) if !call.is_double_colon() && is_same_line(name) => Some(dot.to(name)),

@@ -1,6 +1,6 @@
 use crate::cops::support::configurable_enforced_style::EnforcedStyle;
 use crate::cops::support::range_help::by_whole_lines_with_newline;
-use crate::cops::support::util::is_space;
+use crate::cops::support::util::{has_call_on_one_line, is_space};
 use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Part, Span};
 
 pub(crate) fn def() -> CopDef {
@@ -18,16 +18,11 @@ struct DotPosition {
 
 impl Cop for DotPosition {
     fn interests(&self) -> Interests {
-        Interests::new().every_call()
+        Interests::new().multiline().every_call()
     }
 
     fn on_node<'a>(&self, call: Node<'a>, cx: &mut Cx<'a>) {
-        let (Some(dot), Some(receiver)) = (call.loc(Part::Dot), call.receiver()) else {
-            return;
-        };
-        // `a.()` has no name.
-        let name = call.loc(Part::Selector).or(call.loc(Part::Begin));
-        let Some(name) = name.filter(|_| !call.is_double_colon()) else {
+        let Some((receiver, dot, name)) = parts(call) else {
             return;
         };
         if self.is_right(receiver, dot, name, cx) {
@@ -61,6 +56,19 @@ impl Cop for DotPosition {
             },
         );
     }
+
+    fn on_end<'a>(&self, cx: &mut Cx<'a>) {
+        if has_call_on_one_line(cx, |call| parts(call).is_some()) {
+            self.leading.correct_style_detected(cx);
+        }
+    }
+}
+
+/// The receiver, the dot and the name, or what stands for it: `a.()` has none.
+fn parts(call: Node<'_>) -> Option<(Node<'_>, Span, Span)> {
+    let (dot, receiver) = (call.loc(Part::Dot)?, call.receiver()?);
+    let name = call.loc(Part::Selector).or(call.loc(Part::Begin))?;
+    (!call.is_double_colon()).then_some((receiver, dot, name))
 }
 
 impl DotPosition {

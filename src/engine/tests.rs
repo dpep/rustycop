@@ -71,6 +71,25 @@ fn nodes_are_dispatched_by_kind_and_name() {
     assert_eq!(every.offenses.len(), 9);
 }
 
+#[test]
+fn multiline_leaves_out_nodes_on_one_line() {
+    let plain = || Interests::new().every_call().kinds(&[Kind::Array]);
+    let source = "a(1)\nb(\n[2],\n[\n3])\nc(4); d(\n5)\n\"#{e(\n6)}\"\n";
+    let cops = vec![
+        ActiveCop::plain("T/Echo", Echo(plain().multiline())),
+        ActiveCop::plain("T/All", Echo(plain())),
+    ];
+    let report = lint(cops, source);
+    let of = |cop: &str| {
+        let offenses = report.offenses.iter().filter(|o| &*o.cop == cop);
+        offenses.map(|o| &*o.message).collect::<Vec<_>>()
+    };
+    let (mut all, some) = (of("T/All"), of("T/Echo"));
+    assert_eq!(all.len(), 7);
+    all.retain(|code| code.contains('\n'));
+    assert_eq!(some, all);
+}
+
 /// Logs every hook in its state, and reports the log at the end.
 struct Hooks;
 

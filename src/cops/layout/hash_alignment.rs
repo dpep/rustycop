@@ -94,14 +94,14 @@ fn deltas_of(offenses: &[(Node<'_>, Deltas)], pair: Node<'_>) -> Option<Deltas> 
 
 impl Cop for HashAlignment {
     fn interests(&self) -> Interests {
-        Interests::new().kinds(&[Kind::Hash])
+        Interests::new().multiline().kinds(&[Kind::Hash])
     }
 
     fn on_node<'a>(&self, hash: Node<'a>, cx: &mut Cx<'a>) {
         let Some(first) = hash.pairs().next() else {
             return;
         };
-        if hash.is_single_line() || self.is_ignored(hash) || self.is_fixed(hash, first, cx) {
+        if self.is_ignored(hash) || self.is_fixed(hash, first, cx) {
             return;
         }
         let can_check = |styles: &[HashStyle]| styles.iter().any(|style| style.can_check(hash));

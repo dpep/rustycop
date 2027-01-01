@@ -23,7 +23,7 @@ struct MultilineHashBraceLayout {
 
 impl Cop for MultilineHashBraceLayout {
     fn interests(&self) -> Interests {
-        Interests::new().kinds(&[Kind::Hash])
+        Interests::new().multiline().kinds(&[Kind::Hash])
     }
 
     fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {

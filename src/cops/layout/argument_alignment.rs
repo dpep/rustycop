@@ -32,7 +32,7 @@ struct ArgumentAlignment {
 
 impl Cop for ArgumentAlignment {
     fn interests(&self) -> Interests {
-        Interests::new().every_call()
+        Interests::new().multiline().every_call()
     }
 
     fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {

@@ -20,6 +20,8 @@ pub(crate) struct ActiveCop {
     options: EngineOptions,
     pub(crate) wants_tokens: bool,
     pub(crate) wants_directives: bool,
+    /// It is called only for nodes that span lines.
+    pub(crate) multiline: bool,
     /// Cleared once the cop turns out not to override the hook.
     pub(crate) has_start: AtomicBool,
     pub(crate) has_end: AtomicBool,
@@ -92,6 +94,7 @@ impl ActiveCop {
             options,
             wants_tokens: false,
             wants_directives: false,
+            multiline: false,
             has_start: AtomicBool::new(true),
             has_end: AtomicBool::new(true),
         }
@@ -134,6 +137,8 @@ pub(crate) struct Plan {
     pub(crate) wants_tokens: bool,
     enter: [Vec<CopIndex>; Kind::ALL.len()],
     leave: [Vec<CopIndex>; Kind::ALL.len()],
+    /// The kinds of which some cop wants only the nodes that span lines.
+    by_lines: [bool; Kind::ALL.len()],
     names: FxHashMap<String, u32>,
     by_name: Vec<ByName>,
 }
@@ -150,6 +155,7 @@ impl Plan {
             wants_tokens: false,
             enter: [const { Vec::new() }; Kind::ALL.len()],
             leave: [const { Vec::new() }; Kind::ALL.len()],
+            by_lines: [false; Kind::ALL.len()],
             names: FxHashMap::default(),
             by_name: vec![ByName::default()],
         };
@@ -159,6 +165,7 @@ impl Plan {
             plan.add(index as CopIndex, &interests);
             cop.wants_tokens = interests.tokens;
             cop.wants_directives = interests.directives;
+            cop.multiline = interests.multiline;
             plan.wants_tokens |= interests.tokens;
         }
         let setters = plan.by_name[SETTER as usize].sends.clone();
@@ -173,6 +180,16 @@ impl Plan {
     }
 
     fn add(&mut self, cop: CopIndex, interests: &Interests) {
+        if interests.multiline {
+            // Those that are asked for by name have one of these kinds.
+            let named = Kind::CALL
+                .iter()
+                .chain(Kind::ANY_BLOCK)
+                .chain(&[Kind::Const]);
+            for &kind in interests.kinds.iter().chain(named) {
+                self.by_lines[kind as usize] = true;
+            }
+        }
         for &kind in &interests.kinds {
             subscribe(&mut self.enter[kind as usize], cop);
         }
@@ -217,6 +234,12 @@ impl Plan {
 
     pub(crate) fn leave(&self, kind: Kind) -> &[CopIndex] {
         &self.leave[kind as usize]
+    }
+
+    /// Whether it matters that a node of this kind spans lines.
+    #[inline]
+    pub(crate) fn is_by_lines(&self, kind: Kind) -> bool {
+        self.by_lines[kind as usize]
     }
 
     /// The cops that asked for this node by its name, or its call's.

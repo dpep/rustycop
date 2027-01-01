@@ -4,11 +4,20 @@ use super::plan::{ActiveCop, CopIndex, Names, Plan};
 use super::report::{CopError, HandedOver, Report, location, reported};
 use crate::cop::{Cop, Cx, Hook, Problem, Scratch, Suppresses};
 use crate::directive::WithNames;
-use crate::tree::{Ast, NodeId};
+use crate::source::{Source, Span};
+use crate::tree::{Ast, Node, NodeId};
 use std::cell::{Cell, RefCell};
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::Once;
 use std::sync::atomic::Ordering;
+
+/// Which nodes of its kinds a cop is called for in this file.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+enum Wants {
+    All,
+    Multiline,
+    Nothing,
+}
 
 /// The scan's part of a worker's buffers.
 #[derive(Default)]
@@ -16,7 +25,7 @@ pub(crate) struct Scanner {
     scratch: Scratch,
     names: Names,
     /// By the cops' places in the plan.
-    active: Vec<bool>,
+    wants: Vec<Wants>,
     /// Open nodes that some cop wants to know the end of.
     open: Vec<(NodeId, u32)>,
     pub(crate) calls: Vec<u64>,
@@ -32,9 +41,16 @@ impl Scanner {
         suppresses: Suppresses<'_>,
         directives: Option<WithNames<'_>>,
     ) -> Report {
-        self.active.clear();
-        self.active
-            .extend(plan.cops.iter().map(|cop| applies(cop.id)));
+        self.wants.clear();
+        self.wants.extend(plan.cops.iter().map(|cop| {
+            if !applies(cop.id) {
+                Wants::Nothing
+            } else if cop.multiline {
+                Wants::Multiline
+            } else {
+                Wants::All
+            }
+        }));
         self.calls.clear();
         self.calls.resize(plan.cops.len(), 0);
         self.scratch.start(plan.cops.len());
@@ -43,7 +59,7 @@ impl Scanner {
 
         let _quiet = Quiet::start();
         let mut run = Run {
-            active: &self.active,
+            wants: &mut self.wants,
             calls: &mut self.calls,
             cx: Cx {
                 ast,
@@ -55,29 +71,31 @@ impl Scanner {
             },
         };
         run.hook(Hook::Start);
+        let mut line = Line::default();
         for node in ast.root().into_iter().flat_map(|root| root.each_node()) {
-            let id = node.id();
             while let Some(&(done, end)) = self.open.last()
-                && end <= id.index()
+                && end <= node.id().index()
             {
                 self.open.pop();
-                let done = ast.node(done);
-                run.nodes(plan.leave(done.kind()), done.id(), |cop, cx| {
-                    cop.on_leave(done, cx);
-                });
+                run.leave(ast.node(done), plan);
             }
-            run.nodes(plan.enter(node.kind()), id, |cop, cx| cop.on_node(node, cx));
-            let named = plan.by_name(node, &mut self.names);
-            run.nodes(named, id, |cop, cx| cop.on_node(node, cx));
+            let (any, named) = (plan.enter(node.kind()), plan.by_name(node, &mut self.names));
+            if !any.is_empty() || !named.is_empty() {
+                let is_single_line =
+                    plan.is_by_lines(node.kind()) && !line.goes_past(node.span(), ast.source());
+                let most = match is_single_line {
+                    true => Wants::All,
+                    false => Wants::Multiline,
+                };
+                run.nodes(any, node, most, |cop, cx| cop.on_node(node, cx));
+                run.nodes(named, node, most, |cop, cx| cop.on_node(node, cx));
+            }
             if !plan.leave(node.kind()).is_empty() {
-                self.open.push((id, node.end_index()));
+                self.open.push((node.id(), node.end_index()));
             }
         }
         while let Some((done, _)) = self.open.pop() {
-            let done = ast.node(done);
-            run.nodes(plan.leave(done.kind()), done.id(), |cop, cx| {
-                cop.on_leave(done, cx);
-            });
+            run.leave(ast.node(done), plan);
         }
         run.hook(Hook::End);
 
@@ -117,21 +135,77 @@ impl Scanner {
     }
 }
 
+/// The line of the last node, which is often the next one's as well.
+#[derive(Default)]
+struct Line {
+    start: u32,
+    /// Where the next one starts.
+    end: u32,
+}
+
+impl Line {
+    /// `Node::is_multiline`, for a node with this span.
+    #[inline]
+    fn goes_past(&mut self, span: Span, source: &Source) -> bool {
+        if !(self.start..self.end).contains(&span.start) {
+            let line = source.line(span.start) as usize;
+            let starts = source.line_starts();
+            self.start = starts[line - 1];
+            self.end = starts.get(line).copied().unwrap_or(u32::MAX);
+        }
+        span.end >= self.end
+    }
+}
+
 struct Run<'a> {
-    active: &'a [bool],
+    wants: &'a mut [Wants],
     calls: &'a mut [u64],
     cx: Cx<'a>,
 }
 
 impl<'a> Run<'a> {
+    /// Calls those of the cops that want this much or less.
     #[inline]
-    fn nodes(&mut self, cops: &[CopIndex], node: NodeId, call: impl Fn(&dyn Cop, &mut Cx<'a>)) {
-        for &cop in cops {
-            let cop = usize::from(cop);
-            if self.active[cop] {
-                self.calls[cop] += 1;
-                self.call(cop, Some(node), &call);
+    fn nodes(
+        &mut self,
+        cops: &[CopIndex],
+        node: Node<'a>,
+        most: Wants,
+        call: impl Fn(&dyn Cop, &mut Cx<'a>),
+    ) {
+        let mut rest = cops.iter();
+        while !rest.as_slice().is_empty() {
+            // What a panic can leave half done is this cop's own state. The cops after
+            // it still get the node.
+            let done = catch_unwind(AssertUnwindSafe(|| {
+                for &cop in rest.by_ref() {
+                    let cop = usize::from(cop);
+                    if self.wants[cop] <= most {
+                        self.calls[cop] += 1;
+                        self.cx.cop = cop;
+                        call(&*self.cx.cops[cop].cop, &mut self.cx);
+                    }
+                }
+            }));
+            if done.is_err() {
+                self.problem(Some(node.id()));
             }
+        }
+        self.drop_handed_over();
+    }
+
+    fn leave(&mut self, node: Node<'a>, plan: &Plan) {
+        let cops = plan.leave(node.kind());
+        self.nodes(cops, node, Wants::Multiline, |cop, cx| {
+            cop.on_leave(node, cx)
+        });
+    }
+
+    /// A cop that left the file to RuboCop isn't called again.
+    #[inline]
+    fn drop_handed_over(&mut self) {
+        for (cop, _) in &self.cx.scratch.handed_over {
+            self.wants[*cop] = Wants::Nothing;
         }
     }
 
@@ -143,39 +217,32 @@ impl<'a> Run<'a> {
                 Hook::Start => &cop.has_start,
                 Hook::End => &cop.has_end,
             };
-            if !self.active[index] || !overrides.load(Ordering::Relaxed) {
+            if self.wants[index] == Wants::Nothing || !overrides.load(Ordering::Relaxed) {
                 continue;
             }
-            self.call(index, None, &|cop, cx| match hook {
-                Hook::Start => cop.on_start(cx),
-                Hook::End => cop.on_end(cx),
-            });
+            self.cx.cop = index;
+            let cx = &mut self.cx;
+            let done = catch_unwind(AssertUnwindSafe(|| match hook {
+                Hook::Start => cop.cop.on_start(cx),
+                Hook::End => cop.cop.on_end(cx),
+            }));
+            if done.is_err() {
+                self.problem(None);
+            }
             if self.cx.scratch.not_overridden.take().is_some() {
                 overrides.store(false, Ordering::Relaxed);
             } else {
                 self.calls[index] += 1;
             }
         }
-    }
-
-    #[inline]
-    fn call(&mut self, index: usize, node: Option<NodeId>, call: &impl Fn(&dyn Cop, &mut Cx<'a>)) {
-        self.cx.cop = index;
-        if !self.cx.scratch.handed_over.is_empty() && self.cx.scratch.is_handed_over(index) {
-            return;
-        }
-        let cop = &*self.cx.cops[index].cop;
-        let cx = &mut self.cx;
-        // What a panic can leave half done is this cop's own state.
-        if catch_unwind(AssertUnwindSafe(|| call(cop, cx))).is_err() {
-            self.problem(index, node);
-        }
+        self.drop_handed_over();
     }
 
     /// A cop that fails on one node fails on many, so each place in its code is
     /// reported once.
     #[cold]
-    fn problem(&mut self, cop: usize, node: Option<NodeId>) {
+    fn problem(&mut self, node: Option<NodeId>) {
+        let cop = self.cx.cop;
         let Panic { message, thrown_at } = PANIC.take().unwrap_or_default();
         let problems = &mut self.cx.scratch.problems;
         let known = |p: &Problem| p.cop == cop && p.thrown_at == thrown_at;

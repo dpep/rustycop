@@ -106,6 +106,7 @@ Interests::new().blocks_of(&["describe"])    // blocks whose call has this name
 Interests::new().consts(&["OpenStruct"])     // `OpenStruct`, `::OpenStruct` and `A::OpenStruct`
 Interests::new().setters()                   // `a.b = 1` and `a[0] = 1`
 Interests::new().every_call()                // allowed, and visible in review
+Interests::new().every_call().multiline()    // of all these, only nodes that span lines
 Interests::new().tokens()                    // the cop calls `cx.tokens()`
 ```
 
@@ -308,9 +309,23 @@ means with RuboCop.
 About 210 CPU ms per 1,000 files for 600 cops, five times read + parse + lower. That leaves about 0.24 ms per cop
 per 1,000 files.
 
-The cops that cost RuboCop most cost more than that here, and the others less: 600 cops are expected to take four times
-read + parse + lower, and between two and a half and six times. What decides it is the kind of cop. One that looks at
-every call costs 3 to 8%, one that reads tokens 2 to 3%, and one that starts from a rare name or node below 0.5%.
+The total is what counts: 600 cops may take four times read + parse + lower. The average of 0.67% per cop is no limit
+for a single one, as the kind of cop decides what it costs:
+
+| A cop that | may cost |
+|---|---|
+| starts from a rare name or node | 0.5% |
+| looks at calls, blocks or hashes that span lines (`multiline()`), or at tokens | 3% |
+| looks at every call, string or name | 5% |
+
+One above its row needs a reason. Being called costs 1% for every call, before the cop does anything. So an interest
+that leaves nodes out is worth more than faster code in a cop, and it is the first thing to look for.
+
+Offenses cost too: a config that fits the code makes `Style/StringLiterals` cheap, and the default one on a project with
+double quotes makes it one of the costliest.
+
+The 133 cops ported first take about twice read + parse + lower, and are about 70% of the time that RuboCop's cops
+take. Going by their cost and that share, all 600 end between three and a half and four times.
 `docs/internal/research/port-order.tsv` ranks the cops left to port by their share of RuboCop's time.
 
 ### D10. Todo files are generated here

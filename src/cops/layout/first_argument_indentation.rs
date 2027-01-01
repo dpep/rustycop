@@ -48,7 +48,10 @@ struct FirstArgumentIndentation {
 
 impl Cop for FirstArgumentIndentation {
     fn interests(&self) -> Interests {
-        Interests::new().every_call().kinds(&[Kind::Super])
+        Interests::new()
+            .multiline()
+            .every_call()
+            .kinds(&[Kind::Super])
     }
 
     fn on_node<'a>(&self, call: Node<'a>, cx: &mut Cx<'a>) {

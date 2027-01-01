@@ -32,7 +32,7 @@ struct BlockAlignment {
 
 impl Cop for BlockAlignment {
     fn interests(&self) -> Interests {
-        Interests::new().kinds(Kind::ANY_BLOCK).tokens()
+        Interests::new().multiline().kinds(Kind::ANY_BLOCK).tokens()
     }
 
     fn on_node<'a>(&self, block: Node<'a>, cx: &mut Cx<'a>) {

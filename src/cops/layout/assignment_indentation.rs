@@ -19,7 +19,7 @@ struct AssignmentIndentation {
 
 impl Cop for AssignmentIndentation {
     fn interests(&self) -> Interests {
-        assignments()
+        assignments().multiline()
     }
 
     fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {

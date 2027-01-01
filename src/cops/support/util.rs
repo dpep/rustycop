@@ -37,6 +37,13 @@ pub fn begins_its_line(cx: &Cx<'_>, at: impl Into<Span>) -> bool {
         && after.first().is_some_and(|&byte| !is_space(byte.into()))
 }
 
+/// Whether the file has a call like this that is all on one line. A cop that is called for
+/// `multiline` nodes alone may have to note the style of the others.
+pub fn has_call_on_one_line<'a>(cx: &Cx<'a>, is_one: impl Fn(Node<'a>) -> bool) -> bool {
+    let mut nodes = cx.root().into_iter().flat_map(Node::each_node);
+    nodes.any(|node| node.kind().is_call() && is_one(node) && node.is_single_line())
+}
+
 /// Both start on the same line.
 pub fn same_line(cx: &Cx<'_>, a: impl Into<Span>, b: impl Into<Span>) -> bool {
     let (a, b) = (a.into().start, b.into().start);

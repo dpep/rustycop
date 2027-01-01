@@ -23,7 +23,7 @@ struct MultilineMethodCallBraceLayout {
 
 impl Cop for MultilineMethodCallBraceLayout {
     fn interests(&self) -> Interests {
-        Interests::new().every_call()
+        Interests::new().multiline().every_call()
     }
 
     fn on_node<'a>(&self, call: Node<'a>, cx: &mut Cx<'a>) {
