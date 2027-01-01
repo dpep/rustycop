@@ -1,9 +1,9 @@
-//! Adapted from RuboCop's `style/symbol_proc.rb` and its `PatternMatchingHelp` (MIT,
-//! Copyright (c) Bozhidar Batsov).
+//! Adapted from RuboCop's `style/symbol_proc.rb` (MIT, Copyright (c) Bozhidar Batsov).
 
 use crate::cops::support::allowed_methods::AllowedMethods;
 use crate::cops::support::allowed_pattern::AllowedPatterns;
 use crate::cops::support::comments_help::{comments_contain_disables, contains_comments};
+use crate::cops::support::pattern_matching_help::is_in_pattern;
 use crate::cops::support::range_help::{
     Side, Space, with_surrounding_comma, with_surrounding_space,
 };
@@ -124,24 +124,6 @@ fn is_unsafe(call: Node<'_>, name: &str) -> bool {
             Kind::Array => matches!(name, "min" | "max"),
             _ => false,
         })
-}
-
-/// `in_pattern?`: a pattern can have `-> { }` but not a call with arguments.
-fn is_in_pattern(node: Node<'_>) -> bool {
-    use Kind::*;
-    let mut child = node;
-    for around in node.ancestors() {
-        match around.kind() {
-            InPattern => return around.pattern().is_some_and(|pattern| pattern.is(child)),
-            MatchPattern | MatchPatternP => {
-                return around.child(1).is_some_and(|pattern| pattern.is(child));
-            }
-            ArrayPattern | ArrayPatternWithTail | Begin | ConstPattern | FindPattern
-            | HashPattern | MatchAlt | MatchAs | Pair => child = around,
-            _ => return false,
-        }
-    }
-    false
 }
 
 fn correct<'a>(fixer: &mut Fixer, block: Node<'a>, call: Node<'a>, called: &str, cx: &Cx<'a>) {

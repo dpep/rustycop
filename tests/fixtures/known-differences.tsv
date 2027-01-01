@@ -37,3 +37,6 @@ Lint/NumberedParameterAssignment	lint/numbered_parameter_assignment_spec.rb:7.6	
 Lint/NumberedParameterAssignment	lint/numbered_parameter_assignment_spec.rb:7.7	`_7 = 1`: Prism rejects it, as Ruby does since 3.0, and RuboCop uses an older parser for targets below 3.3
 Lint/NumberedParameterAssignment	lint/numbered_parameter_assignment_spec.rb:7.8	`_8 = 1`: Prism rejects it, as Ruby does since 3.0, and RuboCop uses an older parser for targets below 3.3
 Lint/NumberedParameterAssignment	lint/numbered_parameter_assignment_spec.rb:7.9	`_9 = 1`: Prism rejects it, as Ruby does since 3.0, and RuboCop uses an older parser for targets below 3.3
+# Not about a case, since RuboCop's cop raises there: these treat an option that is set to null as one that is not set.
+#   Naming/BlockParameterName, Naming/MethodParameterName: `AllowedNames`, `ForbiddenNames`
+#   Style/StringConcatenation: `Mode`

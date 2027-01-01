@@ -1,0 +1,4 @@
+#--- {"source": "é = lambda { |a, b = 1; c| d }\nlambda { _1 }\nlambda { it }\nlambda do |a| b end\n-> {\n  a\n}\n->(a, b = 1..2, c: d | e; f) do\n  g\nend\na ->b do\n  c\nend\na b: ->(c)do\n  d\nend\na(->(b) do\n  c\nend)\na -> do\n  b\nrescue\n  c\nend\na -> do\n  b rescue c\nend\na -> do\n  _1\nend\n"}
+#--- {"source": "lambda(&a)\na.lambda { b }\nlambda() { a }\n::A.lambda { b }\ncase a\nin -> {\n  b }\n  c\nend\n->  a, b  {\n  c\n}\n->(){\n  a }\n->{\n  a }\n->(a){\n  b }\n->(a = ->(b) {\n  c }) {\n  d\n}\nlambda { |a = lambda { |b| b }| c }\na.b -> do\n  c\nend\na[-> do\n  b\nend]\n"}
+#--- {"config": {"EnforcedStyle": "literal"}, "source": "lambda do |é|\r\n  é\r\nend\r\nlambda { || a }\r\nlambda {|a,| b }\r\n-> { a }\r\n"}
+#--- {"config": {"EnforcedStyle": "lambda"}, "source": "->(é) { é }\r\n->a{b}\r\n->{}\r\n-> a do b end\r\nc ->(a) do b end\r\n-> { _1 }\r\n->(a=b ? c : d, e=f[1], g=h.+(1)) { }\r\n"}

@@ -42,6 +42,7 @@ Layout/LineContinuationSpacing	4
 Layout/LineEndStringConcatenationIndentation	8
 Layout/LineLength	4
 Layout/MultilineArrayBraceLayout	46
+Layout/MultilineBlockLayout	65
 Layout/MultilineHashBraceLayout	2
 Layout/MultilineMethodCallBraceLayout	47
 Layout/MultilineMethodCallIndentation	51
@@ -52,6 +53,7 @@ Layout/RedundantLineBreak	1196
 Layout/RescueEnsureAlignment	15
 Layout/SpaceAfterColon	38
 Layout/SpaceAfterComma	4
+Layout/SpaceAfterMethodName	114
 Layout/SpaceAfterSemicolon	4
 Layout/SpaceAroundBlockParameters	93
 Layout/SpaceAroundEqualsInParameterDefault	6
@@ -85,6 +87,7 @@ Lint/CopDirectiveSyntax	4
 Lint/Debugger	6
 Lint/DeprecatedConstants	0
 Lint/DeprecatedReference	0
+Lint/DuplicateBranch	113
 Lint/DuplicateHashKey	35
 Lint/DuplicateMagicComment	4
 Lint/DuplicateMethods	129
@@ -92,6 +95,7 @@ Lint/DuplicateRegexpCharacterClassElement	1
 Lint/DuplicateRequire	9
 Lint/EmptyInterpolation	43
 Lint/FloatOutOfRange	0
+Lint/ImplicitStringConcatenation	42
 Lint/InheritException	38
 Lint/InterpolationCheck	382
 Lint/MisplacedMagicComment	4
@@ -130,6 +134,7 @@ Lint/UnusedBlockArgument	4
 Lint/UnusedMethodArgument	4
 Lint/UselessAccessModifier	10
 Lint/UselessAssignment	4
+Lint/UselessSetterCall	114
 Lint/Void	191
 Metrics/AbcSize	114
 Metrics/BlockLength	93
@@ -158,6 +163,7 @@ Style/BisectedAttrAccessor	12
 Style/BlockDelimiters	93
 Style/CharacterLiteral	340
 Style/ClassAndModuleChildren	8
+Style/ClassCheck	0
 Style/ColonMethodCall	4
 Style/CommentAnnotation	4
 Style/CommentedKeyword	4
@@ -165,6 +171,7 @@ Style/ConditionalAssignment	101
 Style/DirectiveScope	4
 Style/Documentation	8
 Style/EmptyBlockParameter	93
+Style/EmptyMethod	114
 Style/Encoding	4
 Style/ExactRegexpMatch	0
 Style/ExplicitBlockArgument	6
@@ -181,6 +188,8 @@ Style/HashTransformValues	6
 Style/IfUnlessModifier	101
 Style/InfiniteLoop	3
 Style/InverseMethods	107
+Style/Lambda	3
+Style/LambdaCall	3
 Style/LineEndConcatenation	4
 Style/MagicCommentFormat	4
 Style/MapIntoArray	8
@@ -199,6 +208,7 @@ Style/ParallelAssignment	9
 Style/PercentLiteralDelimiters	584
 Style/PercentQLiterals	340
 Style/RedundantArgument	14
+Style/RedundantAssignment	114
 Style/RedundantBegin	8
 Style/RedundantHeredocDelimiterQuotes	4
 Style/RedundantInitialize	110
@@ -207,6 +217,7 @@ Style/RedundantParentheses	184
 Style/RedundantPercentQ	382
 Style/RedundantRegexpCharacterClass	1
 Style/RedundantRegexpEscape	1
+Style/RedundantReturn	117
 Style/RedundantSelf	13
 Style/RedundantSelfAssignment	223
 Style/RedundantStringEscape	340

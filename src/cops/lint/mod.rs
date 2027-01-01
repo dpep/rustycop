@@ -12,6 +12,7 @@ mod cop_directive_syntax;
 mod debugger;
 mod deprecated_constants;
 mod deprecated_reference;
+mod duplicate_branch;
 mod duplicate_hash_key;
 mod duplicate_magic_comment;
 mod duplicate_methods;
@@ -19,6 +20,7 @@ mod duplicate_regexp_character_class_element;
 mod duplicate_require;
 mod empty_interpolation;
 mod float_out_of_range;
+mod implicit_string_concatenation;
 mod inherit_exception;
 mod interpolation_check;
 mod misplaced_magic_comment;
@@ -57,6 +59,7 @@ mod unused_block_argument;
 mod unused_method_argument;
 mod useless_access_modifier;
 mod useless_assignment;
+mod useless_setter_call;
 mod void;
 
 use crate::plugin::CopDef;
@@ -74,6 +77,7 @@ pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(debugger::def());
     cops.push(deprecated_constants::def());
     cops.push(deprecated_reference::def());
+    cops.push(duplicate_branch::def());
     cops.push(duplicate_hash_key::def());
     cops.push(duplicate_magic_comment::def());
     cops.push(duplicate_methods::def());
@@ -81,6 +85,7 @@ pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(duplicate_require::def());
     cops.push(empty_interpolation::def());
     cops.push(float_out_of_range::def());
+    cops.push(implicit_string_concatenation::def());
     cops.push(inherit_exception::def());
     cops.push(interpolation_check::def());
     cops.push(misplaced_magic_comment::def());
@@ -119,5 +124,6 @@ pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(unused_method_argument::def());
     cops.push(useless_access_modifier::def());
     cops.push(useless_assignment::def());
+    cops.push(useless_setter_call::def());
     cops.push(void::def());
 }

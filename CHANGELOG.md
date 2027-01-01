@@ -6,6 +6,9 @@
   needs that program wherever it runs. See [docs/custom-cops.md](docs/custom-cops.md).
 - If a plugin in Rust has the name of a gem, the gem's `config/default.yml` counts, as in RuboCop. Cops that the gem lacks
   are named.
+- New native cops: `Layout/MultilineBlockLayout`, `Layout/SpaceAfterMethodName`, `Lint/DuplicateBranch`,
+  `Lint/ImplicitStringConcatenation`, `Lint/UselessSetterCall`, `Style/ClassCheck`, `Style/EmptyMethod`, `Style/Lambda`,
+  `Style/LambdaCall`, `Style/RedundantAssignment` and `Style/RedundantReturn`.
 
 ## 0.0.1 (2027-01-01)
 

@@ -1,0 +1,4 @@
+#--- {"source": "def é\n  é = 1\n  é\nend\ndef a\n  b = c # d\n  b\nend\ndef a\n  b = c\n  # d\n  b\nend\ndef a\n  b = c; b\nend\ndef a(b = 1)\n  b = 2\n  (b)\nend\ndef a\n  b += 1\n  b\nend\ndef a\n  b = <<A\nA\n  b\nend\ndef a = (b = 1; b)\ndef a\n  b, c = d\n  b\nend\n"}
+#--- {"source": "def a\n  b = 1\n  b\nrescue C\n  d = 1\n  d\nelse\n  e = 1\n  e\nensure\n  f = 1\n  f\nend\ndef self.a\n  if b\n    c = 1\n    c\n  elsif d\n    begin\n      e = 1\n      e\n    end\n  else\n    case f\n    when 1\n      g = 1\n      g\n    else\n      h = 1\n      h\n    end\n  end\nend\ndef a\n  (b = 1; b) if c\nend\ndef a\n  case b\n  in c\n    d = 1\n    d\n  end\nend\n"}
+#--- {"source": "def a\r\n  b = c do\r\n    _1\r\n  end\r\n  b\r\nend\r\n"}
+#--- {"source": "def a\n  case\n  when b\n    c = 1\n    c\n  end\nend\n"}

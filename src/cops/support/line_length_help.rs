@@ -28,6 +28,16 @@ pub enum Unbreakable {
     QualifiedName,
 }
 
+/// `max_line_length`: none if that cop is off.
+///
+/// # Errors
+/// If `Max` is not a number.
+pub fn max_line_length(config: &CopConfig) -> Result<Option<i64>, ConfigError> {
+    let is_enabled = config.is_enabled("Layout/LineLength");
+    let max = || config.for_cop("Layout/LineLength").limit_or("Max", 120);
+    is_enabled.then(max).transpose()
+}
+
 impl LineLength {
     /// # Errors
     /// On an invalid `Max` or `AllowedPatterns`.

@@ -1,0 +1,35 @@
+{
+"cop": "Layout/SpaceAfterMethodName",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Layout/SpaceAfterMethodName.rb:1", "ruby": "3.4",
+"source": [
+"def é (b); end",
+"def self.a  (b) = c",
+"def a b; end",
+"def a\t(b); end",
+"def a= (b); end",
+"def a (); end",
+"def é. a (b)",
+"end",
+"def + (b); end",
+""],
+"offenses": [
+{"at":[1,6,1,6,1],"severity":"convention","message":"Do not put a space between a method name and the opening parenthesis.","correctable":true,"safe":true,"edits":[[5,6,""]]},
+{"at":[2,12,2,12,1],"severity":"convention","message":"Do not put a space between a method name and the opening parenthesis.","correctable":true,"safe":true,"edits":[[26,27,""]]},
+{"at":[5,7,5,7,1],"severity":"convention","message":"Do not put a space between a method name and the opening parenthesis.","correctable":true,"safe":true,"edits":[[69,70,""]]},
+{"at":[6,6,6,6,1],"severity":"convention","message":"Do not put a space between a method name and the opening parenthesis.","correctable":true,"safe":true,"edits":[[84,85,""]]},
+{"at":[7,9,7,9,1],"severity":"convention","message":"Do not put a space between a method name and the opening parenthesis.","correctable":true,"safe":true,"edits":[[101,102,""]]},
+{"at":[9,6,9,6,1],"severity":"convention","message":"Do not put a space between a method name and the opening parenthesis.","correctable":true,"safe":true,"edits":[[115,116,""]]}]},
+{"spec": "ours/Layout/SpaceAfterMethodName.rb:2", "ruby": "3.4",
+"source": [
+"def a (b)\r",
+"end\r",
+""],
+"offenses": [{"at":[1,6,1,6,1],"severity":"convention","message":"Do not put a space between a method name and the opening parenthesis.","correctable":true,"safe":true,"edits":[[5,6,""]]}]}
+]
+}

@@ -36,6 +36,7 @@ Layout/LineContinuationSpacing	3	ae034b04337da812
 Layout/LineEndStringConcatenationIndentation	4	7cba18a30cd1c927
 Layout/LineLength	4	feccd826279d3e6e
 Layout/MultilineArrayBraceLayout	3	93b35b4839218775
+Layout/MultilineBlockLayout	6	a071264327c45d51
 Layout/MultilineHashBraceLayout	3	c7516b5ee9784a8c
 Layout/MultilineMethodCallBraceLayout	8	c863dbae4fee66e4
 Layout/MultilineMethodCallIndentation	9	13c902eacbd26e3e
@@ -45,6 +46,7 @@ Layout/RedundantLineBreak	2	384ffa712a3d934f
 Layout/RescueEnsureAlignment	2	20f39f4da4f254dc
 Layout/SpaceAfterColon	1	c3e4f063a7c65d89
 Layout/SpaceAfterComma	3	66c49485575b4146
+Layout/SpaceAfterMethodName	2	76bd61bffe930886
 Layout/SpaceAroundBlockParameters	4	c43274c19d043777
 Layout/SpaceAroundEqualsInParameterDefault	3	6bafab8010705f9e
 Layout/SpaceAroundMethodCallOperator	2	dd405a849a7dda7a
@@ -71,11 +73,13 @@ Lint/ConstantReassignment	4	5f6f97cdd3696031
 Lint/CopDirectiveSyntax	5	b333d42366728285
 Lint/Debugger	5	0fc0ae90073db1b5
 Lint/DeprecatedConstants	1	f3c37b4c8685ab61
+Lint/DuplicateBranch	5	e7942cb86c3f5cc7
 Lint/DuplicateHashKey	2	527a2dd5ad28c1c0
 Lint/DuplicateMagicComment	6	79e5b9ac995373c1
 Lint/DuplicateMethods	1	bfc9d104c3f58fc6
 Lint/DuplicateRegexpCharacterClassElement	2	9c4cde9a72281148
 Lint/DuplicateRequire	2	a6c5392cdcfec883
+Lint/ImplicitStringConcatenation	2	a60b59b7a58ec35b
 Lint/InheritException	1	5b5c509d7e3ff570
 Lint/InterpolationCheck	1	3c2534af81216f3e
 Lint/MisplacedMagicComment	3	9c54b0f10266eed3
@@ -104,6 +108,7 @@ Lint/UnreachableLoop	4	13bc681bfb46ec6e
 Lint/UnusedBlockArgument	3	50ac66dae944f8cf
 Lint/UnusedMethodArgument	7	0b7bb0ec7a996c0f
 Lint/UselessAccessModifier	10	96a6f6e71d98e411
+Lint/UselessSetterCall	3	4147d2f22e982c5d
 Metrics/AbcSize	9	21bc9eec4e1871ca
 Metrics/BlockLength	2	ee8ae1a82023755f
 Metrics/BlockNesting	7	b1e6d9bee261b96d
@@ -130,12 +135,14 @@ Style/BisectedAttrAccessor	2	ec83b4e587558ea9
 Style/BlockDelimiters	10	2fdc9ab1d18022cf
 Style/CharacterLiteral	1	35c6cee7af1973ee
 Style/ClassAndModuleChildren	10	91e72d9cf2819337
+Style/ClassCheck	2	233d85979b981432
 Style/ColonMethodCall	5	3625449356384b68
 Style/CommentAnnotation	2	1967a4fe84dd59f2
 Style/CommentedKeyword	3	2a43d7bc6006bd4e
 Style/ConditionalAssignment	9	8c7d433d160f76a1
 Style/DirectiveScope	15	33415ca572d0cd67
 Style/EmptyBlockParameter	1	e3b09992d07d06bd
+Style/EmptyMethod	3	a9cde3bec9a924be
 Style/Encoding	4	2a4850f3b06ff1d0
 Style/ExactRegexpMatch	2	2d2240b349d3ad7a
 Style/ExplicitBlockArgument	3	bf7074bb62a7b9ce
@@ -151,6 +158,8 @@ Style/HashTransformKeys	10	fd5716b331816c4c
 Style/HashTransformValues	6	788eba958205fc61
 Style/IfUnlessModifier	4	da7ba13c493afd37
 Style/InfiniteLoop	4	11264f11893a9c82
+Style/Lambda	4	c478d3953e05a507
+Style/LambdaCall	2	a7a8eef37950d22d
 Style/LineEndConcatenation	6	de74c451c4640d3c
 Style/MagicCommentFormat	1	07fbd49d23f685dc
 Style/MapIntoArray	8	dca7a6206fc99b3b
@@ -166,6 +175,7 @@ Style/OneClassPerFile	2	e2f4bd77b888a160
 Style/ParallelAssignment	1	6d9342ac5a84b93f
 Style/PercentQLiterals	2	fd2b3acbd97143cc
 Style/RedundantArgument	3	7ebbdb8ad31b6a72
+Style/RedundantAssignment	4	e85235be9e45cfba
 Style/RedundantBegin	13	3371defffb44b016
 Style/RedundantHeredocDelimiterQuotes	3	3473d2c4ce18ac40
 Style/RedundantInitialize	6	371c33fe07a66042
@@ -174,6 +184,7 @@ Style/RedundantParentheses	6	480900f5931a8fbd
 Style/RedundantPercentQ	1	85174436022980ca
 Style/RedundantRegexpCharacterClass	3	0884aaff564fd6fe
 Style/RedundantRegexpEscape	4	a0a725b36dc71ba6
+Style/RedundantReturn	5	99a9f65d869a6c21
 Style/RedundantSelfAssignment	3	7ad76f4cc5d1035c
 Style/RedundantStringEscape	2	7aa4a89209d005ba
 Style/RescueModifier	3	6783e076933b1214
