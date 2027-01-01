@@ -21,7 +21,7 @@ pub(super) fn route(cop: &str, linter: &dyn Linter, facts: &Facts) -> Route {
     } else if linter.has(cop) {
         Route::Native
     } else {
-        Route::RuboCop("rustycop lacks it".into())
+        Route::RuboCop("not in rustycop".into())
     }
 }
 

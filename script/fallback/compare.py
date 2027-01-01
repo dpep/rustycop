@@ -22,6 +22,7 @@ import json
 import os
 import pathlib
 import re
+import resource
 import shutil
 import subprocess
 import sys
@@ -176,7 +177,7 @@ def compare(dir, args, cache, source=None, edit=None):
     handed_over = "; running `" in warm["err"]
     if not handed_over and (inspected is None or inspected[1] != "0"):
         problems.append(f"warm: {inspected and inspected[0]}")
-    times = ", ".join(f"{n} {r['seconds']:.1f}" for n, r in [("RuboCop", theirs), ("cold", cold), ("warm", warm)])
+    times = ", ".join(f"{n} {r['seconds']:.1f} ({r['cpu']:.1f} CPU)" for n, r in [("RuboCop", theirs), ("cold", cold), ("warm", warm)])
     note = " (handed over)" if handed_over else ""
     print(f"{'FAIL' if problems else 'ok  '} {label}{note}: exit {theirs['status']}, seconds: {times}", flush=True)
     for problem in problems[:10]:
@@ -211,10 +212,15 @@ def run(command, dir, args, cache, source=None):
     env = {**os.environ, "RUBOCOP_CACHE_ROOT": str(cache), "CI": "1"}
     if (dir / "Gemfile.lock").exists() and cache.parent.name.endswith(".cache"):
         env["BUNDLE_GEMFILE"] = str(dir / "Gemfile")
-    started = time.monotonic()
+    started, cpu = time.monotonic(), cpu_seconds()
     result = subprocess.run([*command, *args], cwd=dir, env=env, input=source or "", capture_output=True, text=True)
     seconds = time.monotonic() - started
-    return {"status": result.returncode, "out": result.stdout, "err": result.stderr, "seconds": seconds}
+    return {"status": result.returncode, "out": result.stdout, "err": result.stderr, "seconds": seconds, "cpu": cpu_seconds() - cpu}
+
+
+def cpu_seconds():
+    used = resource.getrusage(resource.RUSAGE_CHILDREN)
+    return used.ru_utime + used.ru_stime
 
 
 if __name__ == "__main__":
