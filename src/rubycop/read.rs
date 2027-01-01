@@ -4,7 +4,7 @@ use super::facts::{Owned, is_class_method, is_inherited, owned};
 use super::ir::{Place, Refusal, Requirement};
 use crate::cop::{CopMeta, Severity};
 use crate::tree::{Ast, Kind, Node, RubyVersion};
-use rustc_hash::FxHashSet;
+use rustc_hash::{FxHashMap, FxHashSet};
 use std::rc::Rc;
 use std::sync::Arc;
 
@@ -34,6 +34,9 @@ pub(super) struct Library {
     pub(super) broken: Vec<Refusal>,
     /// Every method's name that any of the code may define.
     pub(super) defined: FxHashSet<String>,
+    /// Attributes that are only ever set to one and the same part of the config,
+    /// so that it doesn't matter which cop does it.
+    set_by_config: FxHashSet<String>,
     /// RuboCop's own cops are read, and not what a project adds.
     pub(super) is_rubocop: bool,
 }
@@ -47,6 +50,34 @@ pub(super) struct Module<'l> {
     pub(super) file: u16,
     /// What `Module.nesting` is inside, innermost first.
     pub(super) nesting: Vec<String>,
+}
+
+/// All of them, in the order they are written.
+pub(super) struct Modules<'l> {
+    all: Vec<Module<'l>>,
+    by_path: FxHashMap<String, Vec<usize>>,
+    /// The constants that each sets to a value, and the value if it is set once.
+    constants: Vec<FxHashMap<&'l str, Option<Node<'l>>>>,
+}
+
+impl<'l> std::ops::Deref for Modules<'l> {
+    type Target = [Module<'l>];
+
+    fn deref(&self) -> &[Module<'l>] {
+        &self.all
+    }
+}
+
+impl<'l> Modules<'l> {
+    /// What a constant is set to in this one: `None` within if it can't be read.
+    pub(super) fn constant(&self, module: usize, name: &str) -> Option<Option<Node<'l>>> {
+        self.constants[module].get(name).copied()
+    }
+
+    /// Everywhere that this one is opened.
+    pub(super) fn named(&self, path: &str) -> &[usize] {
+        self.by_path.get(path).map_or(&[], Vec::as_slice)
+    }
 }
 
 /// What a name leads to.
@@ -119,9 +150,15 @@ impl Library {
                 }),
             }
         }
+        let mut setters: FxHashMap<&str, Vec<Option<Node<'_>>>> = FxHashMap::default();
         for file in &library.files {
             let all = file.ast.root().into_iter().flat_map(Node::each_node);
             for node in all {
+                if let Some(name) = node.method_name().and_then(|name| name.strip_suffix('='))
+                    && node.kind().is_call()
+                {
+                    setters.entry(name).or_default().push(node.first_argument());
+                }
                 let names: Vec<&str> = match node.kind() {
                     Kind::Def => node.method_name().into_iter().collect(),
                     Kind::Alias => node
@@ -141,18 +178,51 @@ impl Library {
                 library.defined.extend(names.into_iter().map(str::to_owned));
             }
         }
+        let by_config = setters.into_iter().filter(|(_, values)| {
+            let [Some(first), rest @ ..] = &values[..] else {
+                return false;
+            };
+            let is_same = |value: &Option<Node<'_>>| value.is_some_and(|v| v.same_code(*first));
+            is_part_of_config(*first) && rest.iter().all(is_same)
+        });
+        library.set_by_config = by_config.map(|(name, _)| name.to_owned()).collect();
         library
     }
 
     /// Every class and module, in the order they are written.
-    pub(super) fn modules(&self) -> Vec<Module<'_>> {
+    pub(super) fn modules(&self) -> Modules<'_> {
         let mut modules = Vec::new();
         for (file, of) in self.files.iter().enumerate() {
             if let Some(root) = of.ast.root() {
                 collect(root, file as u16, &[], &mut modules);
             }
         }
-        modules
+        let mut by_path: FxHashMap<String, Vec<usize>> = FxHashMap::default();
+        for (index, module) in modules.iter().enumerate() {
+            match by_path.get_mut(&module.path) {
+                Some(known) => known.push(index),
+                None => drop(by_path.insert(module.path.clone(), vec![index])),
+            }
+        }
+        let constants = modules.iter().map(|module| {
+            let mut constants = FxHashMap::default();
+            for node in statements(module.node.body()) {
+                if node.kind() == Kind::Casgn
+                    && node.namespace().is_none()
+                    && let Some(name) = node.name()
+                {
+                    let known = constants.entry(name);
+                    let value = known.and_modify(|value| *value = None);
+                    value.or_insert(node.rhs());
+                }
+            }
+            constants
+        });
+        Modules {
+            constants: constants.collect(),
+            all: modules,
+            by_path,
+        }
     }
 
     pub(super) fn place(&self, file: u16, node: Node<'_>) -> Place {
@@ -168,23 +238,6 @@ impl Library {
             line: at.line,
             what: what.into(),
         }
-    }
-
-    /// Whether an attribute is only ever set to one and the same part of the
-    /// config, so that it doesn't matter which cop does it.
-    fn is_set_by_config(&self, name: &str) -> bool {
-        let setter = format!("{name}=");
-        let roots = self.files.iter().filter_map(|file| file.ast.root());
-        let calls = roots.flat_map(|root| root.each_node());
-        let calls = calls.filter(|node| node.kind().is_call() && node.is_method(&setter));
-        let values: Vec<_> = calls.map(Node::first_argument).collect();
-        let [Some(first), rest @ ..] = &values[..] else {
-            return false;
-        };
-        is_part_of_config(*first)
-            && rest
-                .iter()
-                .all(|value| value.is_some_and(|value| value.same_code(*first)))
     }
 
     fn is_cop_file(&self, file: u16) -> bool {
@@ -242,10 +295,10 @@ pub(super) fn cop_name(path: &str) -> String {
 
 /// What `Base` has for the cop's department. This changed with RuboCop 1.91, so
 /// its own code is asked, where we have it.
-pub(super) fn default_severity(modules: &[Module<'_>], cop: &str) -> Option<Severity> {
+pub(super) fn default_severity(modules: &Modules<'_>, cop: &str) -> Option<Severity> {
     let name = cop_name(cop);
     let (department, _) = name.rsplit_once('/').unwrap_or_default();
-    let base = modules.iter().find(|module| module.path == BASE);
+    let base = modules.named(BASE).first().map(|base| &modules[*base]);
     let Some(base) = base else {
         return match department {
             "Lint" | "Security" => Some(Severity::Warning),
@@ -273,22 +326,17 @@ pub(super) fn default_severity(modules: &[Module<'_>], cop: &str) -> Option<Seve
 }
 
 /// The module of this very path, if one file opens it.
-pub(super) fn at_path(modules: &[Module<'_>], path: &str) -> Named {
-    let mut same = modules.iter().enumerate();
-    let mut same = same.by_ref().filter(|(_, module)| module.path == path);
-    match (same.next(), same.next()) {
-        (Some((index, _)), None) => Named::Here(index),
-        (Some((first, _)), Some((second, _))) => {
-            let rest = same.map(|(index, _)| index);
-            Named::Several([first, second].into_iter().chain(rest).collect())
-        }
-        (None, _) if owned(path).is_some() => Named::Rubocop(path.to_owned()),
-        (None, _) => Named::Unknown,
+pub(super) fn at_path(modules: &Modules<'_>, path: &str) -> Named {
+    match modules.named(path) {
+        [index] => Named::Here(*index),
+        [] if owned(path).is_some() => Named::Rubocop(path.to_owned()),
+        [] => Named::Unknown,
+        several => Named::Several(several.to_vec()),
     }
 }
 
 /// What a class or module's name means inside some others.
-pub(super) fn resolve(modules: &[Module<'_>], nesting: &[String], name: &str) -> Named {
+pub(super) fn resolve(modules: &Modules<'_>, nesting: &[String], name: &str) -> Named {
     if let Some(name) = name.strip_prefix("::") {
         return at_path(modules, name);
     }
@@ -301,14 +349,14 @@ pub(super) fn resolve(modules: &[Module<'_>], nesting: &[String], name: &str) ->
     at_path(modules, name)
 }
 
-fn parent(modules: &[Module<'_>], class: &Module<'_>) -> Option<Named> {
+fn parent(modules: &Modules<'_>, class: &Module<'_>) -> Option<Named> {
     let name = constant_name(class.node.parent_class()?)?;
     // The superclass is looked up before the class is open.
     Some(resolve(modules, &class.nesting[1..], &name))
 }
 
 /// The cops that the project's files define or change, by their place.
-pub(super) fn cops(library: &Library, modules: &[Module<'_>]) -> Vec<usize> {
+pub(super) fn cops(library: &Library, modules: &Modules<'_>) -> Vec<usize> {
     let is_cop = |module: &Module<'_>| {
         let mut class = module;
         for _ in 0..20 {
@@ -338,14 +386,17 @@ pub(super) fn cops(library: &Library, modules: &[Module<'_>]) -> Vec<usize> {
         library.is_cop_file(module.file) && module.node.kind() == Kind::Class
     });
     let mut found = Vec::new();
+    let mut seen = FxHashSet::default();
     for (index, module) in all {
-        let mut same = modules.iter().filter(|other| other.path == module.path);
-        let is_new = !found
-            .iter()
-            .any(|&known: &usize| modules[known].path == module.path);
+        let same = modules.named(&module.path);
+        let mut same = same.iter().map(|other| &modules[*other]);
+        let is_new = seen.insert(&*module.path);
         let is_base = module.path == BASE;
-        if is_new && !is_base && same.any(is_cop) && !is_abstract(module) {
-            found.push(index);
+        let is_wanted = is_new && !is_base && same.any(is_cop) && !is_abstract(module);
+        match is_wanted {
+            true => found.push(index),
+            // Another file may open it again, and not be abstract.
+            false => drop(seen.remove(&*module.path)),
         }
     }
     found
@@ -390,7 +441,7 @@ pub(super) fn unnamed_cops(library: &Library) -> Vec<Refusal> {
 
 /// Where the project's files open something of RuboCop's that isn't a cop, so
 /// that what we know of RuboCop may not hold.
-pub(super) fn changes_rubocop(library: &Library, modules: &[Module<'_>]) -> Vec<Refusal> {
+pub(super) fn changes_rubocop(library: &Library, modules: &Modules<'_>) -> Vec<Refusal> {
     let ours = modules.iter().filter(|module| {
         !library.is_rubocop
             && library.is_cop_file(module.file)
@@ -415,7 +466,7 @@ pub(super) fn statements(body: Option<Node<'_>>) -> Vec<Node<'_>> {
 /// Reads a cop's class, and adds all that can't be read to `refusals`.
 pub(super) fn parts<'l>(
     library: &'l Library,
-    modules: &[Module<'l>],
+    modules: &Modules<'l>,
     cop: usize,
     refusals: &mut Vec<Refusal>,
 ) -> Parts<'l> {
@@ -478,7 +529,7 @@ fn has_super(kind: &MemberKind<'_>) -> bool {
 /// For the first thing in it that can't be read.
 pub(super) fn plain_class<'l>(
     library: &'l Library,
-    modules: &[Module<'l>],
+    modules: &Modules<'l>,
     class: usize,
 ) -> Result<Parts<'l>, Refusal> {
     let mut refusals = Vec::new();
@@ -503,7 +554,7 @@ pub(super) struct NodeClasses<'l> {
 impl<'l> NodeClasses<'l> {
     /// What can't be read in them matters only to those who use it: `asked_type`
     /// and the like know what rubocop-ast makes in loops.
-    pub(super) fn read(library: &'l Library, modules: &[Module<'l>]) -> Self {
+    pub(super) fn read(library: &'l Library, modules: &Modules<'l>) -> Self {
         const SCOPE: &str = "RuboCop::AST";
         let mut classes = Self::default();
         let all = modules
@@ -551,7 +602,7 @@ impl<'l> NodeClasses<'l> {
 /// The methods that a module itself has, as `Foo.bar`.
 pub(super) fn singletons<'l>(
     library: &'l Library,
-    modules: &[Module<'l>],
+    modules: &Modules<'l>,
     module: usize,
 ) -> Vec<Member<'l>> {
     let Module { node, file, .. } = modules[module];
@@ -592,7 +643,7 @@ pub(super) fn singletons<'l>(
                         }
                         (Kind::Send, "attr_accessor") => {
                             for name in node.arguments().filter_map(literal_name) {
-                                if !library.is_set_by_config(name) {
+                                if !library.set_by_config.contains(name) {
                                     let what = "what other cops may have set";
                                     let kind = MemberKind::Unknown(what.into());
                                     members.push(member(node, name, kind));
@@ -617,7 +668,7 @@ pub(super) fn singletons<'l>(
 
 struct Reader<'x, 'l> {
     library: &'l Library,
-    modules: &'x [Module<'l>],
+    modules: &'x Modules<'l>,
     /// The module being read.
     home: usize,
     depth: usize,
@@ -636,7 +687,7 @@ struct Reader<'x, 'l> {
 impl<'x, 'l> Reader<'x, 'l> {
     fn new(
         library: &'l Library,
-        modules: &'x [Module<'l>],
+        modules: &'x Modules<'l>,
         home: usize,
         refusals: &'x mut Vec<Refusal>,
     ) -> Self {

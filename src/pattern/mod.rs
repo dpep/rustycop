@@ -17,6 +17,11 @@ mod value;
 pub use captures::{Capture, FromCapture, FromCaptures};
 pub use rules::{RuleDef, RuleFailure, RuleFile, RuleProblem};
 
+/// Whether a pattern may ask nodes this, as in `send_type?`.
+pub(crate) fn is_predicate(name: &str) -> bool {
+    predicates::named(name).is_some()
+}
+
 use crate::config::RubyRegex;
 use crate::tree::{Node, Slot};
 use compile::{Compiled, MAX_NAMES, Resolve, Test};

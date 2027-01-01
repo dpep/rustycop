@@ -1,19 +1,19 @@
 //! From a cop's syntax tree to what `run` can run. What it can't is an
 //! `Escape` at that place, so that only the files that get there need Ruby.
 
-use super::facts::{asked_type, is_rubocops_ivar, nodes_with, owned};
+use super::facts::{asked_type, is_rubocops_ivar, nodes_with, owned_in};
 use super::ir::{
     AddOffense, Block, Call, Callee, Class, Expr, Given, Item, Matcher, Method as Compiled, Name,
     Params, Place, Program, Refusal, Section, Signature, Static, Supply, Target, Targets, Type,
 };
 use super::methods::Method;
 use super::read::{
-    Library, Member, MemberKind, Module, Named, NodeClasses, Parts, at_path, constant_name,
+    Library, Member, MemberKind, Modules, Named, NodeClasses, Parts, at_path, constant_name,
     cop_name, plain_class, singletons, statements,
 };
 use super::regex::Regex;
 use super::value::Const;
-use crate::pattern::Pattern;
+use crate::pattern::{Pattern, is_predicate};
 use crate::tree::{Kind, Literal, Node};
 use rustc_hash::FxHashMap;
 use std::rc::Rc;
@@ -33,7 +33,7 @@ enum Me {
 
 pub(super) struct Lowerer<'x, 'l> {
     library: &'l Library,
-    modules: &'x [Module<'l>],
+    modules: &'x Modules<'l>,
     nodes: &'x NodeClasses<'l>,
     /// By their place in `Program::types`.
     parts: Vec<Rc<Parts<'l>>>,
@@ -111,7 +111,7 @@ impl<'l> Locals<'l> {
 impl<'x, 'l> Lowerer<'x, 'l> {
     pub(super) fn new(
         library: &'l Library,
-        modules: &'x [Module<'l>],
+        modules: &'x Modules<'l>,
         nodes: &'x NodeClasses<'l>,
         parts: Rc<Parts<'l>>,
     ) -> Self {
@@ -883,10 +883,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         }
         let nesting = &self.modules[self.home].nesting;
         for outer in nesting {
-            let opened = self.modules.iter().enumerate();
-            let opened = opened.filter(|(_, module)| module.path == *outer);
-            let opened: Vec<usize> = opened.map(|(index, _)| index).collect();
-            if let Some(found) = self.assignment_in(&opened, name) {
+            if let Some(found) = self.assignment_in(self.modules.named(outer), name) {
                 return found;
             }
         }
@@ -900,19 +897,10 @@ impl<'x, 'l> Lowerer<'x, 'l> {
     /// is there but that we can't read.
     fn assignment_in(&self, modules: &[usize], name: &str) -> Option<Option<(usize, Node<'l>)>> {
         for &index in modules {
-            let module = &self.modules[index];
-            let written = statements(module.node.body()).into_iter().filter(|node| {
-                node.kind() == Kind::Casgn
-                    && node.name() == Some(name)
-                    && node.namespace().is_none()
-            });
-            let mut written = written.map(Node::rhs);
-            match (written.next(), written.next()) {
-                (None, _) => {}
-                (Some(value), None) => return Some(value.map(|value| (index, value))),
-                (Some(_), Some(_)) => return Some(None),
+            if let Some(value) = self.modules.constant(index, name) {
+                return Some(value.map(|value| (index, value)));
             }
-            if owned(&format!("{}::{name}", module.path)).is_some() {
+            if owned_in(&self.modules[index].path, name).is_some() {
                 return Some(None);
             }
         }
@@ -921,7 +909,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
 
     /// Looks in the cop's classes and mixins, from one of them on.
     fn in_chain(&self, from: usize, name: &str) -> Option<Option<(usize, Node<'l>)>> {
-        let is_base = || owned(&format!("RuboCop::Cop::Base::{name}")).is_some();
+        let is_base = || owned_in("RuboCop::Cop::Base", name).is_some();
         let found = self.assignment_in(&self.parts().chain[from..], name);
         found.or_else(|| is_base().then_some(None))
     }
@@ -2002,7 +1990,8 @@ pub(super) fn named(name: &str, is_bare: bool) -> Option<Name> {
         return Some(Name::Method(method));
     }
     let kinds = nodes_with(name);
-    if !is_bare || !name.ends_with('?') || kinds == super::facts::Kinds::default() {
+    let is_predicate = is_bare && name.ends_with('?') && is_predicate(name);
+    if !is_predicate || kinds == super::facts::Kinds::default() {
         return None;
     }
     let pattern = Pattern::parse(name).ok()?;

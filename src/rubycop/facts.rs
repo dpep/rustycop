@@ -32,7 +32,8 @@ struct Facts {
     class: FxHashSet<&'static str>,
     ivars: FxHashSet<&'static str>,
     node_classes: FxHashMap<&'static str, Kinds>,
-    owned: FxHashMap<&'static str, Owned>,
+    /// By what it is in, and its own name.
+    owned: FxHashMap<(&'static str, &'static str), Owned>,
 }
 
 /// What RuboCop itself has under a name.
@@ -67,7 +68,9 @@ static FACTS: LazyLock<Facts> = LazyLock::new(|| {
             _ => None,
         };
         if let Some(owned) = owned {
-            facts.owned.insert(rest, owned);
+            facts
+                .owned
+                .insert(rest.rsplit_once("::").unwrap_or(("", rest)), owned);
             continue;
         }
         // A method name may end in a colon only here.
@@ -164,7 +167,12 @@ pub(super) fn nodes_of_class(path: &str) -> Option<Kinds> {
 }
 
 pub(super) fn owned(path: &str) -> Option<Owned> {
-    FACTS.owned.get(path).copied()
+    let (outer, name) = path.rsplit_once("::").unwrap_or(("", path));
+    owned_in(outer, name)
+}
+
+pub(super) fn owned_in(outer: &str, name: &str) -> Option<Owned> {
+    FACTS.owned.get(&(outer, name)).copied()
 }
 
 #[cfg(test)]

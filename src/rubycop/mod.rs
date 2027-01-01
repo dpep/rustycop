@@ -152,7 +152,7 @@ struct Compiled {
 
 fn compile<'l>(
     library: &'l Library,
-    modules: &[read::Module<'l>],
+    modules: &read::Modules<'l>,
     nodes: &NodeClasses<'l>,
     cop: usize,
 ) -> Result<RubyCop, Vec<Refusal>> {
