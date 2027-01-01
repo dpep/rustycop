@@ -212,8 +212,10 @@ impl MultilineMethodCallIndentation {
 
 /// `right_hand_side`: the method's name, and the dot if it is on the same line.
 fn name_with_dot(call: Node<'_>, dot: Span, cx: &Cx<'_>) -> Option<Span> {
+    // Every call gets here, and this is faster than `same_line`.
+    let is_same_line = |name: Span| !cx.text(Span::new(dot.end, name.start)).contains('\n');
     match call.loc(Part::Selector) {
-        Some(name) if !call.is_double_colon() && same_line(cx, dot, name) => Some(dot.to(name)),
+        Some(name) if !call.is_double_colon() && is_same_line(name) => Some(dot.to(name)),
         Some(name) => Some(name),
         None if call.is_implicit_call() => Some(dot.to(call.loc(Part::Begin)?)),
         None => None,

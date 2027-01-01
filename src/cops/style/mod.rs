@@ -4,6 +4,7 @@ mod block_delimiters;
 mod character_literal;
 mod commented_keyword;
 mod directive_scope;
+mod conditional_assignment;
 mod file_null;
 mod frozen_string_literal_comment;
 mod guard_clause;
@@ -34,6 +35,7 @@ pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(character_literal::def());
     cops.push(commented_keyword::def());
     cops.push(directive_scope::def());
+    cops.push(conditional_assignment::def());
     cops.push(file_null::def());
     cops.push(frozen_string_literal_comment::def());
     cops.push(guard_clause::def());

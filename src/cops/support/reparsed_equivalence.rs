@@ -69,6 +69,29 @@ pub fn verified_by_reparse<'a>(
     verified
 }
 
+/// `correction_parses?`: whether the code is valid after a correction inside the node,
+/// whatever it means.
+pub fn correction_parses<'a>(
+    cx: &Cx<'a>,
+    node: Node<'a>,
+    correct: impl FnOnce(&mut Fixer),
+) -> bool {
+    let Some(edited) = cx.edited(correct) else {
+        return false;
+    };
+    // Much faster than the whole file, which is only needed to be sure of a no.
+    let parses_alone = scope(node).is_some_and(|scope| {
+        let (before, rest) = cx.source().text().split_at(scope.span().start as usize);
+        let after = &rest[scope.span().len() as usize..];
+        let inside = edited.strip_prefix(before);
+        let inside = inside.and_then(|inside| inside.strip_suffix(after));
+        let parsed = inside.and_then(|inside| cx.parse(inside));
+        let root = parsed.as_ref().and_then(|parsed| parsed.root());
+        root.is_some_and(|root| root.kind() == scope.kind())
+    });
+    parses_alone || cx.parse(edited).is_some()
+}
+
 fn verify<'a>(
     cx: &Cx<'a>,
     scope: Option<Node<'a>>,

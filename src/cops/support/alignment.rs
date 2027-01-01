@@ -5,7 +5,8 @@ use super::range_help::by_whole_lines;
 use super::util::begins_its_line;
 use crate::plugin::{CopConfig, Cx, Fixer, Node, Part, Span, Value};
 use std::borrow::Cow;
-use unicode_width::UnicodeWidthStr;
+use std::rc::Rc;
+use unicode_width::UnicodeWidthChar;
 
 /// The options for indentation, which are other cops'.
 #[derive(Clone, Copy, Debug)]
@@ -60,9 +61,9 @@ impl Alignment {
     }
 
     /// The same for code that isn't a node.
-    pub fn shift_span(self, fixer: &mut Fixer, at: Span, by: i64, cx: &Cx<'_>) {
+    pub fn shift_span(self, fixer: &mut Fixer, at: Span, by: i64, cx: &mut Cx<'_>) {
         if !self.uses_tabs {
-            let strings = cx.root().map(strings).unwrap_or_default();
+            let strings = strings_of_file(cx);
             shift_with_spaces(fixer, at, by, &strings, cx);
         }
     }
@@ -73,10 +74,10 @@ impl Alignment {
         fixer: &mut Fixer,
         lines: impl IntoIterator<Item = u32>,
         by: i64,
-        cx: &Cx<'_>,
+        cx: &mut Cx<'_>,
     ) {
         if !self.uses_tabs {
-            let strings = cx.root().map(strings).unwrap_or_default();
+            let strings = strings_of_file(cx);
             for line in lines {
                 shift_with_spaces(fixer, cx.source().line_span(line), by, &strings, cx);
             }
@@ -196,10 +197,35 @@ pub fn display_column(cx: &Cx<'_>, at: impl Into<Span>) -> i64 {
     let start = at.into().start;
     let line = cx.source().line_span(cx.line(start));
     let before = cx.text(Span::new(line.start, start));
-    if before.is_ascii() {
-        return before.len() as i64;
+    display_width(before)
+}
+
+/// As the unicode-display_width gem counts, which is character by character. Sequences
+/// of emoji are wider with it in some terminals.
+fn display_width(text: &str) -> i64 {
+    if text.bytes().all(|byte| (b' '..=b'~').contains(&byte)) {
+        return text.len() as i64;
     }
-    before.width() as i64
+    text.chars().map(char_width).sum::<i64>().max(0)
+}
+
+fn char_width(c: char) -> i64 {
+    match c {
+        '\x08' => -1,
+        '\0' | '\x05' | '\x07' | '\n'..='\x0f' => 0,
+        // Where unicode-width differs: mostly vowel signs that take up space.
+        '\u{6dd}' | '\u{115f}' | '\u{2028}' | '\u{2029}' | '\u{2d7f}' => 0,
+        '\u{fff9}'..='\u{fffb}' => 0,
+        '\u{ad}' | '\u{890}' | '\u{891}' | '\u{9be}' | '\u{9d7}' | '\u{b3e}' | '\u{b57}' => 1,
+        '\u{bbe}' | '\u{bd7}' | '\u{cc0}' | '\u{cc2}' | '\u{cc7}' | '\u{cc8}' | '\u{cca}' => 1,
+        '\u{ccb}' | '\u{cd5}' | '\u{cd6}' | '\u{d3e}' | '\u{d4e}' | '\u{d57}' | '\u{dcf}' => 1,
+        '\u{ddf}' | '\u{1715}' | '\u{1734}' | '\u{17a4}' | '\u{17d8}' | '\u{1b35}' => 1,
+        '\u{1b3b}' | '\u{1b3d}' | '\u{1b43}' | '\u{1b44}' | '\u{1baa}' | '\u{1bf2}' => 1,
+        '\u{1bf3}' | '\u{a8fa}' | '\u{a953}' | '\u{a9c0}' => 1,
+        '\u{2e3a}' | '\u{302e}' | '\u{302f}' => 2,
+        '\u{2e3b}' => 3,
+        _ => c.width().unwrap_or(1) as i64,
+    }
 }
 
 fn shift_with_spaces(fixer: &mut Fixer, at: Span, by: i64, strings: &[Span], cx: &Cx<'_>) {
@@ -250,6 +276,14 @@ fn is_inside(at: Span, strings: &[Span]) -> bool {
 fn covers_block_comment(at: Span, cx: &Cx<'_>) -> bool {
     let mut comments = cx.comments_in(at).iter();
     comments.any(|comment| cx.text(*comment).starts_with("=begin") && at.contains(comment.span))
+}
+
+/// The strings of the whole file, looked for once.
+fn strings_of_file(cx: &mut Cx<'_>) -> Rc<[Span]> {
+    let root = cx.root();
+    let found: &mut Option<Rc<[Span]>> = cx.state();
+    let strings = found.get_or_insert_with(|| root.map(strings).unwrap_or_default().into());
+    Rc::clone(strings)
 }
 
 /// What is between the delimiters of each string in a node.
