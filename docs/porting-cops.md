@@ -40,7 +40,21 @@ Take `Style/NilLambda`, with RuboCop checked out at `v1.93.0`:
    Build first: the script runs the release binary as it is. Exit status 3 means RuboCop has no offense for the cop
    there: that run proves nothing, so try another project. Real code rarely uses a style that isn't the default.
    `--config options.yml` compares one that isn't.
-5. Record how often it is called, and run the gate:
+5. Compare on code that nobody writes. This changes and combines the cop's recorded examples, under the options that they
+   were recorded with, and takes about 20 seconds:
+
+   ```sh
+   bundle exec script/fuzz.rb Style/NilLambda
+   ```
+
+   It needs a bundle (`BUNDLE_GEMFILE`) with RuboCop 1.93.0, and the release binary. Exit status 1 is a difference, 2 means
+   that nothing could be compared, and 3 that RuboCop found no offense, which proves nothing. Look at the table too:
+   few offenses, or options without any, are a weak proof.
+
+   Each difference is printed as a small example in the format of `tests/fixtures/ours`. `--keep` adds them there, with
+   RuboCop's answers: then make the conformance run pass. Three are shown for a cop, so run it again after a fix.
+   When the default seed is clean, try `--seed 2`.
+6. Record how often it is called, and run the gate:
 
    ```sh
    UPDATE=1 cargo test --test callbacks
@@ -193,6 +207,8 @@ look.
 - The conformance run says `passed` for the cop.
 - The corpus run has nothing missing and nothing extra, on at least one project where the cop fires. If it fires on
   none, say so when you report.
+- `script/fuzz.rb` exits with 0 for the cop. A difference that isn't the cop's, such as in directives or for a file that
+  starts with a byte order mark, goes in your report.
 - Any accepted difference has a line in `tests/fixtures/known-differences.tsv`, with a reason that says why it can't
   or shouldn't match. "Hard to port" is not one. An entry that stops being true fails the run.
 - No fixture was edited, and the cop uses only the plugin API.
