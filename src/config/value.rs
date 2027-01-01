@@ -156,7 +156,7 @@ impl Value {
     }
 
     /// Ruby's `inspect`.
-    pub(crate) fn inspect(&self) -> String {
+    pub fn inspect(&self) -> String {
         match self {
             Value::Null => "nil".into(),
             Value::Str(s) => inspect_str(s),
