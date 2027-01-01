@@ -4,6 +4,7 @@
 use super::paths::{Env, join};
 use super::value::{Map, Value};
 use super::*;
+use std::collections::BTreeMap;
 use std::fmt::Write;
 use std::path::Path;
 
@@ -13,6 +14,8 @@ const EXPECTED: &str = include_str!("../../tests/config/expected.txt");
 struct Project {
     root: String,
     env: Env,
+    /// Config that isn't on disk like this.
+    files: Arc<BTreeMap<String, String>>,
 }
 
 impl Project {
@@ -45,7 +48,21 @@ impl Project {
             cwd,
             vars: vars.into_iter().collect(),
         };
-        Self { root, env }
+        Self {
+            root,
+            env,
+            files: Arc::default(),
+        }
+    }
+
+    fn keep_config_in_memory(&mut self, scenario: &Map) {
+        let files = scenario.section("files").into_iter().flat_map(Map::iter);
+        let config = files.filter(|(path, _)| path.ends_with(".yml"));
+        let config = config.map(|(path, text)| (join(&self.root, path), text.to_string()));
+        self.files = Arc::new(config.collect());
+        for path in self.files.keys() {
+            std::fs::remove_file(path).unwrap();
+        }
     }
 }
 
@@ -66,6 +83,7 @@ fn strings(value: Option<&Value>) -> Vec<String> {
         .collect()
 }
 
+/// In the format of `expected.txt`, with pointers.
 fn report(scenario: &Map, project: &Project) -> String {
     let options = scenario.section("options").cloned().unwrap_or_default();
     let on = |key| options.get(key) == Some(&Value::Bool(true));
@@ -75,6 +93,7 @@ fn report(scenario: &Map, project: &Project) -> String {
         ignore_parent_exclusion: on("ignore_parent_exclusion"),
         ignore_unrecognized_cops: on("ignore_unrecognized_cops"),
         preview: options.get("preview").and_then(Value::as_bool),
+        files: project.files.clone(),
         ..LoadOptions::default()
     };
     let selection = Selection {
@@ -113,13 +132,17 @@ fn report(scenario: &Map, project: &Project) -> String {
         Ok(())
     };
     if let Err(e) = run() {
-        let e = super::origin::without_pointers(&e.to_string());
-        writeln!(out, "error {}", e.replace('\n', "\\n")).unwrap();
+        let e = e.to_string();
+        let message = super::origin::without_pointers(&e);
+        writeln!(out, "error {}", message.replace('\n', "\\n")).unwrap();
+        for line in e.lines().filter(|line| line.starts_with(&POINTER[1..])) {
+            writeln!(out, "{line}").unwrap();
+        }
     }
     for line in warnings.iter().flat_map(|w| w.lines()) {
         writeln!(out, "stderr {line}").unwrap();
     }
-    super::origin::without_pointers(&out.replace(&project.root, "@"))
+    out.replace(&project.root, "@")
 }
 
 fn sorted_names(config: &Config) -> Vec<&str> {
@@ -214,6 +237,42 @@ fn difference(ours: &str, rubocops: &str) -> Option<String> {
     Some(out)
 }
 
+/// Whatever still looked at the disk would find nothing.
+#[test]
+fn config_in_memory_counts_instead_of_the_disk() {
+    let Value::Map(scenarios) = yaml::parse(SCENARIOS).unwrap().root else {
+        panic!("not a map");
+    };
+    let all = |scenario: &Map, project: &Project| {
+        let mut out = report(scenario, project);
+        let load = LoadOptions {
+            files: project.files.clone(),
+            ..LoadOptions::default()
+        };
+        let store = ConfigStore::new(project.env.clone(), load, None, false);
+        let Ok(config) = store.and_then(|mut store| store.for_cwd()) else {
+            return out;
+        };
+        let origins = Origins::of(&config);
+        let is_set = |cop: &&str| config.section(cop) != config.default_section(cop);
+        for cop in config.registry().names().filter(is_set) {
+            let reason = origins.decision(cop, &Selection::default());
+            writeln!(out, "{cop} {reason:?}").unwrap();
+        }
+        out.replace(&project.root, "@")
+    };
+    for (name, scenario) in scenarios.iter() {
+        let scenario = scenario.as_map().unwrap();
+        let mut project = Project::new(&format!("memory-{name}"), scenario);
+        let expected = all(scenario, &project);
+        project.keep_config_in_memory(scenario);
+        let ours = all(scenario, &project);
+        if let Some(difference) = difference(&ours, &expected) {
+            panic!("- on disk, + in memory\n{name}\n{difference}");
+        }
+    }
+}
+
 #[test]
 fn scenarios_resolve_as_in_rubocop() {
     let Value::Map(scenarios) = yaml::parse(SCENARIOS).unwrap().root else {
@@ -233,7 +292,7 @@ fn scenarios_resolve_as_in_rubocop() {
     for (name, scenario) in scenarios.iter() {
         let scenario = scenario.as_map().unwrap();
         let project = Project::new(name, scenario);
-        let ours = report(scenario, &project);
+        let ours = without_pointers(&report(scenario, &project));
         let rubocops = expected.get(name).and_then(Value::as_str).unwrap();
         if let Some(difference) = difference(&ours, rubocops) {
             writeln!(failures, "{name}\n{difference}").unwrap();
@@ -312,8 +371,12 @@ fn project_resolves_as_in_rubocop() {
     scenario.insert("show", Value::List(files));
     let mut env = Env::current().unwrap();
     env.cwd = root.clone();
-    let project = Project { root, env };
-    let ours = report(&scenario, &project);
+    let project = Project {
+        root,
+        env,
+        files: Arc::default(),
+    };
+    let ours = without_pointers(&report(&scenario, &project));
     std::mem::forget(project);
     if let Some(difference) = difference(&ours, &recording) {
         panic!("- RuboCop, + ours\n{difference}");

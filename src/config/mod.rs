@@ -198,6 +198,16 @@ impl Config {
         self.hash.section(name)
     }
 
+    /// All sections.
+    pub(crate) fn settings(&self) -> &Map {
+        &self.hash
+    }
+
+    /// The raw section of RuboCop's and its plugins' defaults.
+    pub(crate) fn default_section(&self, name: &str) -> Option<&Map> {
+        self.defaults.hash.section(name)
+    }
+
     pub(crate) fn all_cops(&self, key: &str) -> Option<&Value> {
         self.hash.section("AllCops")?.get(key)
     }

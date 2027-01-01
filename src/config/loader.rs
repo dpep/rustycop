@@ -2,7 +2,7 @@
 //! `ConfigLoaderResolver` and the plugin `ConfigurationIntegrator`.
 
 use super::gems::{self, Gems, InstalledGem};
-use super::glob::{dir_glob, is_glob};
+use super::glob::{dir_glob, fnmatch, is_glob};
 use super::merge::{
     MergeOptions, apply_preview, merge, override_department_setting_for_cops,
     override_enabled_for_disabled_departments, union, with_preview_exclude,
@@ -10,8 +10,8 @@ use super::merge::{
 use super::obsoletion::Obsoletions;
 use super::origin::{self, POINTER};
 use super::paths::{
-    Env, basename, dirname, exists, expand_from, find_last_upwards, find_upwards, is_absolute,
-    is_remote, join, relative,
+    Env, ascend, basename, dirname, exists, expand_from, find_last_upwards, is_absolute, is_remote,
+    join, relative,
 };
 use super::registry::{CopInfo, Registry};
 use super::ruby_cops;
@@ -64,6 +64,9 @@ fn cannot_load<T>(feature: &str) -> Result<T, LoadError> {
     )))
 }
 
+/// Text by absolute path.
+pub(crate) type ConfigFiles = Arc<BTreeMap<String, String>>;
+
 /// Command line switches that change how config is read.
 #[derive(Clone, Debug, Default)]
 pub(crate) struct LoadOptions {
@@ -73,6 +76,9 @@ pub(crate) struct LoadOptions {
     pub(crate) ignore_unrecognized_cops: bool,
     pub(crate) preview: Option<bool>,
     pub(crate) plugins: Arc<[PluginConfig]>,
+    /// Config files as they are to be, by absolute path. They count instead of
+    /// what is on disk, which may be nothing.
+    pub(crate) files: ConfigFiles,
 }
 
 /// What a plugin compiled into this program adds to config.
@@ -216,13 +222,20 @@ impl Loader {
 
     /// See `origin::pointer`.
     pub(crate) fn pointer(&self, file: &str, section: &str, key: &str) -> String {
-        origin::pointer(&self.parents, &self.env, file, section, key)
+        origin::pointer(
+            &self.options.files,
+            &self.parents,
+            &self.env,
+            file,
+            section,
+            key,
+        )
     }
 
     /// The config file for files in `dir`.
     pub(crate) fn find_config(&mut self, dir: &str) -> String {
         let root = self.project_root();
-        if let Some(path) = find_upwards(DOTFILE, dir, root.as_deref()) {
+        if let Some(path) = self.dotfiles(dir, root.as_deref()).next() {
             return path;
         }
         let env = &self.env;
@@ -238,8 +251,43 @@ impl Loader {
         candidates.push(join(&xdg, "rubocop/config.yml"));
         candidates
             .into_iter()
-            .find(|path| exists(path))
+            .find(|path| self.has(path))
             .unwrap_or_else(|| DEFAULT_FILE.into())
+    }
+
+    /// Those at and above `dir`, nearest first.
+    fn dotfiles<'a>(
+        &'a self,
+        dir: &'a str,
+        root: Option<&'a str>,
+    ) -> impl Iterator<Item = String> + 'a {
+        let paths = ascend(dir, root).map(|dir| join(dir, DOTFILE));
+        paths.filter(|path| self.has(path))
+    }
+
+    /// Whether there is such a config file.
+    fn has(&self, path: &str) -> bool {
+        self.options.files.contains_key(path) || exists(path)
+    }
+
+    /// The config files that a glob in the working directory finds.
+    fn glob(&self, pattern: &str) -> Vec<String> {
+        let cwd = &self.env.cwd;
+        let mut found = dir_glob(pattern, cwd);
+        let count = found.len();
+        for path in self.options.files.keys() {
+            let path = match is_absolute(pattern) {
+                true => path.clone(),
+                false => relative(path, cwd),
+            };
+            if fnmatch(pattern, &path, false) && !found.contains(&path) {
+                found.push(path);
+            }
+        }
+        if found.len() > count {
+            found.sort_unstable();
+        }
+        found
     }
 
     pub(crate) fn base_dir(&self, path: &str) -> String {
@@ -288,7 +336,7 @@ impl Loader {
     }
 
     fn read(&mut self, path: &str) -> Result<Map, LoadError> {
-        let Ok(bytes) = std::fs::read(path) else {
+        let Ok(bytes) = read(&self.options.files, path) else {
             return Err(LoadError::NotFound(format!(
                 "Configuration file not found: {path}"
             )));
@@ -533,7 +581,7 @@ impl Loader {
             // Globs are relative to the working directory, and what they find
             // is then read relative to this file.
             let files = if is_glob(parent) {
-                dir_glob(parent, &self.env.cwd)
+                self.glob(parent)
             } else {
                 vec![parent.into()]
             };
@@ -734,7 +782,7 @@ impl Loader {
     /// The topmost config's `AllCops/Exclude` also applies below it.
     pub(crate) fn add_parent_excludes(&mut self, layer: &mut Layer) -> Result<(), LoadError> {
         let root = self.project_root();
-        let Some(top) = find_last_upwards(DOTFILE, &layer.path, root.as_deref()) else {
+        let Some(top) = self.dotfiles(&layer.path, root.as_deref()).last() else {
             return Ok(());
         };
         if top == layer.path {
@@ -753,6 +801,14 @@ impl Loader {
             all_cops.insert("Exclude", union(&own, &Value::List(excludes)));
         }
         Ok(())
+    }
+}
+
+/// The one way to a config file's text.
+pub(super) fn read(files: &ConfigFiles, path: &str) -> std::io::Result<Vec<u8>> {
+    match files.get(path) {
+        Some(text) => Ok(text.clone().into_bytes()),
+        None => std::fs::read(path),
     }
 }
 

@@ -1,6 +1,7 @@
 //! Which file and line decides a setting. Files are read again for it, so that
 //! a run that doesn't ask pays nothing.
 
+use super::loader::{self, ConfigFiles};
 use super::paths::Env;
 use super::selection::{Selection, is_enabled};
 use super::value::{Map, Value};
@@ -23,14 +24,15 @@ pub(crate) struct Place {
 pub(crate) const POINTER: &str = "\n  --> ";
 
 /// The text of a config file, which has been loaded before.
-fn read(path: &str) -> String {
-    let bytes = std::fs::read(path).unwrap_or_default();
+fn read(files: &ConfigFiles, path: &str) -> String {
+    let bytes = loader::read(files, path).unwrap_or_default();
     String::from_utf8_lossy(&bytes).into_owned()
 }
 
 /// Where `file` or a file that it inherits from has a section, and the key in
 /// it, as `POINTER` and the place. Empty if none has.
 pub(super) fn pointer(
+    files: &ConfigFiles,
     parents: &BTreeMap<String, Vec<String>>,
     env: &Env,
     file: &str,
@@ -38,7 +40,7 @@ pub(super) fn pointer(
     key: &str,
 ) -> String {
     let base = |name: &str| name.rsplit('/').next().map(str::to_string);
-    let sections = yaml::lines(&read(file)).keys;
+    let sections = yaml::lines(&read(files, file)).keys;
     let found = sections.get(section).or_else(|| {
         // Config may leave out the department, or have a wrong one.
         let mut names = sections.iter();
@@ -54,7 +56,7 @@ pub(super) fn pointer(
     }
     let mut parents_of = parents.get(file).into_iter().flatten().rev();
     let found = parents_of.find_map(|parent| {
-        let found = pointer(parents, env, parent, section, key);
+        let found = pointer(files, parents, env, parent, section, key);
         (!found.is_empty()).then_some(found)
     });
     found.unwrap_or_default()
@@ -125,7 +127,7 @@ impl Layer {
     }
 
     fn read(config: &Config, path: &str) -> Self {
-        Self::new(config, path, &read(path))
+        Self::new(config, path, &read(&config.load.files, path))
     }
 
     fn get(&self, section: &str, key: &str) -> Option<&Value> {
@@ -200,7 +202,7 @@ impl<'a> Origins<'a> {
                     Value::Str(text) => text.clone(),
                     other => other.inspect(),
                 };
-                let text = read(&layer.path);
+                let text = read(&self.config.load.files, &layer.path);
                 let mut lines = text.lines().skip(at.line.saturating_sub(1) as usize);
                 let below = lines.position(|line| line.contains(&written));
                 let line = at.line + below.unwrap_or(0) as u64;

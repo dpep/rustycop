@@ -2,7 +2,7 @@
 
 use super::Config;
 use super::discovery::FileRules;
-use super::loader::{DEFAULT_FILE, LoadError, LoadOptions, Loader, base_dir};
+use super::loader::{ConfigFiles, DEFAULT_FILE, LoadError, LoadOptions, Loader, base_dir};
 use super::paths::{Env, dirname};
 use super::selection::compile;
 use super::target;
@@ -52,6 +52,17 @@ impl ConfigStore {
 
     pub(crate) fn ignores_parent_exclusion(&self) -> bool {
         self.loader.options.ignore_parent_exclusion
+    }
+
+    pub(crate) fn files(&self) -> ConfigFiles {
+        self.loader.options.files.clone()
+    }
+
+    /// Other files for the configs that are still to be loaded. Gives the paths of
+    /// those that are, which stay as they are.
+    pub(crate) fn change_files(&mut self, files: ConfigFiles) -> Vec<String> {
+        self.loader.options.files = files;
+        self.configs.keys().cloned().collect()
     }
 
     /// Messages for stderr that no one has taken yet.
