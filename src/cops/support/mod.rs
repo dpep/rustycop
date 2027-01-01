@@ -24,4 +24,5 @@ pub mod rescue_node;
 pub mod statement_modifier;
 pub mod string_literals_help;
 pub mod trailing_comma;
+pub mod unused_argument;
 pub mod util;

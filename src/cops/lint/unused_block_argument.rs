@@ -1,7 +1,8 @@
-//! Adapted from RuboCop's `lint/unused_block_argument.rb`, `mixin/unused_argument.rb`
-//! and `correctors/unused_arg_corrector.rb` (MIT, Copyright (c) Bozhidar Batsov).
+//! Adapted from RuboCop's `lint/unused_block_argument.rb` (MIT, Copyright (c) Bozhidar
+//! Batsov).
 
-use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Span, Value, Variable};
+use crate::cops::support::unused_argument;
+use crate::plugin::{Cop, CopDef, Cx, Interests, Value, Variable};
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Lint/UnusedBlockArgument", |config| {
@@ -25,16 +26,11 @@ impl Cop for UnusedBlockArgument {
 
     fn on_start<'a>(&self, cx: &mut Cx<'a>) {
         for variable in cx.scopes().flat_map(|scope| scope.variables()) {
-            if variable.is_referenced() || variable.should_be_unused() || self.allows(variable) {
+            if !unused_argument::is_unused(variable) || self.allows(variable) {
                 continue;
             }
             cx.offense_with_fix(variable.name_span(), message(variable), |fixer, cx| {
-                let argument = variable.declaration();
-                if argument.kind() == Kind::Blockarg {
-                    fixer.remove(with_comma_and_space_before(argument, cx));
-                } else if !variable.is_keyword_argument() {
-                    fixer.replace(variable.name_span(), format!("_{}", variable.name()));
-                }
+                unused_argument::fix(variable, fixer, cx);
             });
         }
     }
@@ -47,14 +43,6 @@ impl UnusedBlockArgument {
             || (self.allows_unused_keywords && variable.is_keyword_argument())
             || (variable.is_block_local() && variable.assignments().len() > 0)
     }
-}
-
-/// The blanks before it, the newlines before those, and then the commas.
-fn with_comma_and_space_before(argument: Node<'_>, cx: &Cx<'_>) -> Span {
-    let at = argument.span();
-    let before = &cx.source().text()[..at.start as usize];
-    let before = before.trim_end_matches([' ', '\t']).trim_end_matches('\n');
-    Span::new(before.trim_end_matches(',').len() as u32, at.end)
 }
 
 fn message(variable: Variable<'_>) -> String {

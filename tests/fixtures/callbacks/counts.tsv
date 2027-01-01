@@ -8,7 +8,11 @@ Layout/SpaceAroundOperators	597
 Layout/SpaceInsideParens	4
 Lint/DuplicateMethods	129
 Lint/SafeNavigationChain	4
+Lint/ShadowedArgument	4
+Lint/ShadowingOuterLocalVariable	4
+Lint/UnderscorePrefixedVariableName	4
 Lint/UnusedBlockArgument	4
+Lint/UnusedMethodArgument	4
 Lint/UselessAssignment	4
 Lint/Void	191
 Style/GuardClause	215
