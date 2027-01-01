@@ -56,7 +56,8 @@ pub fn verified_by_reparse<'a>(
         if oversized == Oversized::Report && size > MAX_SIZE {
             verified.extend(group);
         } else {
-            let parses = scope.is_none_or(parses_alone);
+            let is_cut = || carriage_returns(cx) > 0;
+            let parses = scope.is_none_or(|scope| parses_alone(scope) && !is_cut());
             let is_same = |node: &Node<'a>| parses && is_same_alone(cx, *node, reparsed);
             let (same, unsure): (Vec<_>, Vec<_>) = group.into_iter().partition(is_same);
             verified.extend(same);
@@ -112,6 +113,11 @@ fn grouped<'a, T: Copy>(
         }
     }
     groups
+}
+
+/// How many the file on disk has more than `cx.source().text()`.
+fn carriage_returns(cx: &Cx<'_>) -> usize {
+    cx.source().raw().len() - cx.source().text().len()
 }
 
 /// Whether a scope taken out of its file means the same as in it. In `def a.b`, `a` may
@@ -236,6 +242,14 @@ fn is_equivalent<'a, T: Copy>(
         let span = scope.span();
         let after = text.len() - span.end as usize;
         edited.truncate(edited.len() - after);
+        // RuboCop takes the length of the file on disk off that of its own text, and so
+        // cuts off a character for each carriage return that it doesn't have there.
+        for _ in 0..carriage_returns(cx) {
+            edited.pop();
+        }
+        if edited.len() < span.start as usize {
+            return false;
+        }
         edited.drain(..span.start as usize);
         original = scope.source();
     }

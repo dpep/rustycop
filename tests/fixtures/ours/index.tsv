@@ -36,6 +36,7 @@ Layout/MultilineMethodCallBraceLayout	8	c863dbae4fee66e4
 Layout/MultilineMethodCallIndentation	9	13c902eacbd26e3e
 Layout/MultilineMethodDefinitionBraceLayout	3	2b11ce270c0c19dc
 Layout/MultilineOperationIndentation	5	819af772b7ceac7a
+Layout/RedundantLineBreak	2	384ffa712a3d934f
 Layout/RescueEnsureAlignment	2	20f39f4da4f254dc
 Layout/SpaceAfterColon	1	c3e4f063a7c65d89
 Layout/SpaceAfterComma	3	66c49485575b4146
@@ -142,7 +143,7 @@ Style/PercentQLiterals	2	fd2b3acbd97143cc
 Style/RedundantArgument	3	7ebbdb8ad31b6a72
 Style/RedundantBegin	13	3371defffb44b016
 Style/RedundantLineContinuation	6	bafef7503df6ab60
-Style/RedundantParentheses	1	f15c9d0f649056b5
+Style/RedundantParentheses	4	20aca796510236fa
 Style/RedundantPercentQ	1	85174436022980ca
 Style/RedundantRegexpCharacterClass	3	0884aaff564fd6fe
 Style/RedundantRegexpEscape	4	a0a725b36dc71ba6

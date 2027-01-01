@@ -1,0 +1,31 @@
+{
+"cop": "Layout/RedundantLineBreak",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"InspectBlocks": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Layout/RedundantLineBreak.rb:1", "ruby": "3.4",
+"source": [
+"def a\r",
+"  raise b,\r",
+"    'c'\r",
+"end\r",
+"raise b,\r",
+"  'c'\r",
+""],
+"offenses": [{"at":[5,1,6,5,14],"severity":"convention","message":"Redundant line break detected.","correctable":true,"safe":true,"edits":[[29,43,"raise b, 'c'"]]}]},
+{"spec": "ours/Layout/RedundantLineBreak.rb:2", "ruby": "3.4", "config": {"Layout/LineLength":{"Enabled":true,"Max":12}},
+"source": [
+"foo(a,\r\r",
+"    bbb)\r\r",
+"foo(a,\r\r",
+"   bbbb)\r\r",
+""],
+"offenses": [
+{"at":[1,1,2,8,16],"severity":"convention","message":"Redundant line break detected.","correctable":true,"safe":true,"edits":[[0,16,"foo(a, bbb)"]]},
+{"at":[3,1,4,8,16],"severity":"convention","message":"Redundant line break detected.","correctable":true,"safe":true,"edits":[[18,34,"foo(a, bbbb)"]]}]}
+]
+}
