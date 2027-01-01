@@ -7,10 +7,13 @@
 //! The kind `send` with names means calls of those names, and without, any call.
 //! `--rules` adds a scan by the cops of a YAML rule file.
 //!
-//!     cargo run --release --example bench -- --built-in [YAML] < PATHS
+//!     cargo run --release --example bench -- --built-in [--only COP] [YAML] < PATHS
 //!
 //! measures each built-in cop alone instead, with that config. Its trees are all
-//! in memory first.
+//! in memory first. Variable scopes are worked out once per tree, and count for
+//! no cop.
+//!
+//! `BENCH_RUNS=1000` repeats each scan, for a profiler to look at.
 //!
 //!     cargo run --release --example bench -- --patterns < PATHS
 //!
@@ -23,6 +26,7 @@ use rustycop::dev::{Ast, RubyVersion, Scan, Source, built_in_scans, parse_only};
 use rustycop::plugin::{Cop, CopConfig, Cx, Interests, Kind, Map, Node, Pattern, RuleFile};
 use std::hint::black_box;
 use std::io::BufRead;
+use std::sync::LazyLock;
 use std::sync::atomic::{AtomicU64, Ordering};
 
 const RUBY: RubyVersion = RubyVersion(3, 4);
@@ -58,6 +62,10 @@ impl Cop for Made {
     fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
         self.0.on_node(node, cx);
     }
+}
+
+fn read(path: &str) -> String {
+    std::fs::read_to_string(path).unwrap()
 }
 
 fn read_rules(path: &str) -> Vec<(String, Made)> {
@@ -105,11 +113,13 @@ fn main() {
         [] => Vec::new(),
         ["--cops", path] => read_cops(path),
         ["--rules", path] => read_rules(path),
-        ["--built-in"] => return built_in(""),
+        ["--built-in"] => return built_in("", None),
+        ["--built-in", "--only", cop] => return built_in("", Some(cop)),
         ["--patterns"] => return patterns(),
-        ["--built-in", path] => return built_in(&std::fs::read_to_string(path).unwrap()),
+        ["--built-in", "--only", cop, path] => return built_in(&read(path), Some(cop)),
+        ["--built-in", path] => return built_in(&read(path), None),
         _ => panic!(
-            "usage: bench [--cops FILE | --rules FILE | --built-in [YAML] | --patterns] < PATHS"
+            "usage: bench [--cops FILE | --rules FILE | --built-in [--only COP] [YAML] | --patterns] < PATHS"
         ),
     };
     let paths = std::io::stdin().lock().lines().map(Result::unwrap);
@@ -177,19 +187,19 @@ fn main() {
         );
     }
     let calls: u64 = idle.calls().map(|(_, calls)| calls).sum();
-    println!("{} callbacks", calls / RUNS);
+    println!("{} callbacks", calls / *RUNS);
 }
 
 /// What 600 cops may cost is five times reading, parsing and lowering.
 const BUDGET: f64 = 100.0 * 4.0 / 600.0;
 
-fn built_in(yaml: &str) {
+fn built_in(yaml: &str, only: Option<&str>) {
     let paths = std::io::stdin().lock().lines().map(Result::unwrap);
     let files: Vec<(String, Vec<u8>)> = paths
         .map(|path| (path.clone(), std::fs::read(path).unwrap()))
         .collect();
     let mut ast = Ast::default();
-    let base = measure(|| {
+    let base = cheapest(3, || {
         for (path, bytes) in &files {
             if let Ok(source) = Source::new(path, bytes.clone()) {
                 black_box(ast.parse(source, RUBY, false)).ok();
@@ -199,11 +209,14 @@ fn built_in(yaml: &str) {
     let trees = trees(&files);
 
     let mut offenses = 0;
-    let mut run = |scan: &mut Scan| {
-        let cost = measure(|| offenses = trees.iter().map(|tree| scan.run(tree)).sum());
+    let mut run = |scan: &mut Scan, runs| {
+        let cost = cheapest(runs, || {
+            offenses = trees.iter().map(|tree| scan.run(tree)).sum()
+        });
         (cost, offenses)
     };
-    let (empty, _) = run(&mut Scan::new(Vec::<(String, Idle)>::new()));
+    let mut idle = Scan::new(Vec::<(String, Idle)>::new());
+    let (empty, _) = run(&mut idle, 3);
     println!(
         "{} files. Costs are % of read + parse + lower; the budget is {BUDGET:.2}%.",
         trees.len()
@@ -212,11 +225,15 @@ fn built_in(yaml: &str) {
         "{:<40} {:>6} {:>10} {:>10}",
         "cop", "cost", "callbacks", "offenses"
     );
-    for (name, mut scan) in built_in_scans(yaml).unwrap() {
-        let (cost, offenses) = run(&mut scan);
+    let scans = built_in_scans(yaml).unwrap().into_iter();
+    for (name, mut scan) in scans.filter(|(name, _)| only.is_none_or(|only| name == only)) {
+        let (cost, offenses) = run(&mut scan, *RUNS);
         let cost = 100.0 * (cost - empty) / base;
         let calls: u64 = scan.calls().map(|(_, calls)| calls).sum();
-        println!("{name:<40} {cost:>6.2} {:>10} {offenses:>10}", calls / RUNS);
+        println!(
+            "{name:<40} {cost:>6.2} {:>10} {offenses:>10}",
+            calls / *RUNS
+        );
     }
 }
 
@@ -340,7 +357,7 @@ fn patterns() {
                 })
             });
             let calls: u64 = scan.calls().map(|(_, calls)| calls).sum();
-            (cost, calls / RUNS, found.2.load(Ordering::Relaxed) / RUNS)
+            (cost, calls / *RUNS, found.2.load(Ordering::Relaxed) / *RUNS)
         };
         let (nothing, calls, _) = run(Check::Nothing);
         let (by_pattern, _, matches) = run(Check::Pattern(pattern));
@@ -368,11 +385,19 @@ impl Cop for Shared {
     }
 }
 
-const RUNS: u64 = 3;
+/// How often each stage runs.
+static RUNS: LazyLock<u64> = LazyLock::new(|| {
+    let asked = std::env::var("BENCH_RUNS").ok();
+    asked.map_or(3, |runs| runs.parse().unwrap())
+});
 
 /// The cheapest run.
-fn measure(mut run: impl FnMut()) -> f64 {
-    let costs = (0..RUNS).map(|_| {
+fn measure(run: impl FnMut()) -> f64 {
+    cheapest(*RUNS, run)
+}
+
+fn cheapest(runs: u64, mut run: impl FnMut()) -> f64 {
+    let costs = (0..runs).map(|_| {
         let before = spent();
         run();
         spent() - before
