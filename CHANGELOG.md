@@ -13,6 +13,8 @@
   parallel, Include and Exclude patterns match faster, and a run with nothing changed looks at fewer of them.
 - `Style/LineEndConcatenation` finds a concatenation after a heredoc that has another heredoc in it.
 - Below Ruby 3.3, `Style/RedundantParentheses` finds `(` at the end of a continued line.
+- Below Ruby 3.3, `Style/RedundantStringEscape` leaves files to RuboCop where the parser gem reads the text of a nested
+  heredoc twice.
 
 ## 0.0.1 (2027-01-01)
 

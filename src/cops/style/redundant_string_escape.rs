@@ -1,12 +1,16 @@
 use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Part, Span};
 
 pub(crate) fn def() -> CopDef {
-    CopDef::new("Style/RedundantStringEscape", |_config| {
-        Ok(RedundantStringEscape)
+    CopDef::new("Style/RedundantStringEscape", |config| {
+        Ok(RedundantStringEscape {
+            old_parser: config.target_ruby() < (3, 3),
+        })
     })
 }
 
-struct RedundantStringEscape;
+struct RedundantStringEscape {
+    old_parser: bool,
+}
 
 impl Cop for RedundantStringEscape {
     fn interests(&self) -> Interests {
@@ -18,6 +22,9 @@ impl Cop for RedundantStringEscape {
         let code = cx.text(contents);
         if !code.contains('\\') || node.is_character_literal() {
             return;
+        }
+        if self.old_parser && is_after_interpolation(node, contents) {
+            return cx.hand_over("a heredoc that ends after the interpolation it is in");
         }
         let in_regexp = |parent: Node<'_>| matches!(parent.kind(), Kind::Regexp | Kind::Xstr);
         if node.parent().is_some_and(in_regexp) || has_no_escapes(node) {
@@ -41,6 +48,14 @@ impl Cop for RedundantStringEscape {
             cx.offense_with_fix(range, message, |fixer, _| fixer.remove_leading(range, 1));
         }
     }
+}
+
+/// The parser gem takes the text of a heredoc in `#{}` for text of the heredoc around it as
+/// well, if it comes after the `}`.
+fn is_after_interpolation(node: Node<'_>, contents: Span) -> bool {
+    let in_heredoc = |above: &Node<'_>| above.parent().is_some_and(|parent| parent.is_heredoc());
+    let mut interpolations = node.ancestors().filter(in_heredoc);
+    interpolations.any(|above| above.kind() == Kind::Begin && contents.start >= above.span().end)
 }
 
 /// `interpolation_not_enabled?`
