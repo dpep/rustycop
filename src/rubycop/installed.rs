@@ -24,8 +24,8 @@ pub fn read_installed(rubocop: &Path, plugins: &[&Path]) -> std::io::Result<Vec<
             let is_cop = match parts[..] {
                 ["cop", "internal_affairs" | "generator", ..] => continue,
                 ["cop", department, ..] if SHARED.contains(&department) => false,
-                ["cop", _, _] => true,
-                ["cop", _, _, ..] => false,
+                // Some departments have others in them, and helpers.
+                ["cop", _, _, ..] => true,
                 ["cop", "util.rb" | "exclude_limit.rb" | "base.rb"] => false,
                 // RuboCop itself, which runs cops and isn't used by them.
                 _ if gem == 0 => continue,

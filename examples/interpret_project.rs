@@ -90,7 +90,12 @@ fn main() {
                     done += 1;
                     continue;
                 }
-                None if !known.contains(cop) => format!("all of {cop}"),
+                None if !known.contains(cop) => {
+                    if shows {
+                        println!("{}", serde_json::json!([path, cop]));
+                    }
+                    format!("all of {cop}")
+                }
                 None => {
                     done += 1;
                     continue;
