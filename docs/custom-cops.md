@@ -39,8 +39,8 @@ A pattern matches here exactly when it does in rubocop-ast 1.54.
 
 ## Cops in Rust
 
-For a cop that has to be as fast as the built-in ones. It is compiled into a program of your own, which is `rustycop` with
-one more plugin.
+Start in Ruby. Move a cop to Rust when it has to be as fast as the built-in ones. It is compiled into a program of your
+own, which is `rustycop` with one more plugin, and it needs a [Ruby class](#the-ruby-class) for RuboCop.
 
 ```rust
 use rustycop::plugin::{Cop, CopDef, Cx, Interests, Node, Pattern, Plugin};
@@ -94,8 +94,52 @@ let report = check(&plugin(), "Acme/NoSleep", "Acme/NoSleep: {Max: 9}", "sleep 5
 assert!(report.offenses.is_empty());
 ```
 
-The program's `main` is `rustycop::cli::main_with(vec![plugin()])`, as in
-[examples/with_plugin.rs](../examples/with_plugin.rs).
+### The Ruby class
+
+RuboCop runs the same cop through a class without code, which asks your program. That goes for `rubocop` itself, for
+editors, and for `-a`, which `rustycop` leaves to RuboCop. **Plain RuboCop needs your program**: without it, or if it
+lacks the cop, RuboCop stops and says so. Build it in CI and wherever else RuboCop runs.
+
+[examples/own_cops](../examples/own_cops) has all four files. The program's `main` is
+`rustycop::cli::main_with(vec![plugin()])`. The others are:
+
+```ruby
+# cops.rb
+require "rustycop/cop" # From the rustycop gem.
+
+Rustycop::Cop.program = File.expand_path("target/release/acme-rustycop", __dir__)
+
+module RuboCop
+  module Cop
+    module Acme
+      class NoSleep < Rustycop::Cop; end
+    end
+  end
+end
+```
+
+```yaml
+# default.yml, which `plugin()` includes with `include_str!`
+Acme/NoSleep:
+  Description: Wait for what you need, and not for time to pass.
+  Enabled: true
+  Max: 1
+```
+
+```yaml
+# .rubocop.yml
+require: ./cops.rb
+inherit_from: default.yml
+
+Acme/NoSleep:
+  Max: 2
+```
+
+- The program starts once per file, for all Rust cops together. RuboCop's cache holds until the program changes.
+- `RUSTYCOP_PROGRAM` names another program than the one in the code.
+- `rustycop` runs the Rust cop and ignores the class, except in files that RuboCop has to inspect alone.
+- Cops that come as a gem keep `default.yml` in the gem's `config/`. If the plugin has the gem's name, the gem's file
+  counts for both, and a cop that the gem lacks is named.
 
 ### Patterns
 
@@ -146,10 +190,9 @@ Positions are bytes. `cx.column` counts characters, as RuboCop does.
 - A cop that needs no pattern names its calls: `Interests::new().calls(&["sleep"])` is also for `a&.sleep`, and
   `sends` is not. `kinds(&[Kind::Def])` asks for a type of node.
 - Two fixes of one offense that undo each other panic. A panic loses the offense, and is reported with the line of the cop.
-- RuboCop doesn't have the cop, so its offenses count also for files that RuboCop inspects alone. Where only RuboCop can
-  read a file, or the cop calls `cx.hand_over`, the run fails and names the cop. That call is for cops that RuboCop has too.
-- `-a`, and whatever else runs RuboCop for the whole command, fails and names the cop if it is on for one of the files.
-  `--only` without it, or RuboCop itself, runs the rest.
+- `cx.hand_over` is for cops that have a Ruby version too. In others it fails the run and names the cop.
+- Without its class, a cop runs only in `rustycop`. `-a`, and whatever else runs RuboCop for the whole command, then fails
+  and names the cop if it is on for one of the files.
 - `plugin::support` has the helpers of the built-in cops. They may change in any release, and the rest of `plugin` only
   with the version number.
 - [Porting a cop](porting-cops.md) has the traps, and what RuboCop's methods are called here.

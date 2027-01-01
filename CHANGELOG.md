@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- RuboCop can run your cops in Rust: give each a class, `class NoSleep < Rustycop::Cop; end`, and it asks your program. It
+  needs that program wherever it runs. See [docs/custom-cops.md](docs/custom-cops.md).
+- If a plugin in Rust has the name of a gem, the gem's `config/default.yml` counts, as in RuboCop. Cops that the gem lacks
+  are named.
+
 ## 0.0.1 (2027-01-01)
 
 - Cops that rustycop lacks, including your own and those from gems, run in your project's RuboCop 1.93.0 and appear in
