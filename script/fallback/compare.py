@@ -31,7 +31,7 @@ import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 BINARY = ROOT / "target/release/rustycop"
-UNRECORDED = ["ruby", "gem", "code", "fixed", "depends", "source", "class", "callbacks", "module", "extended", "method", "function",
+UNRECORDED = ["ruby", "gem", "code", "fixed", "depends", "source", "class", "module", "extended", "method", "function",
               "added"]
 FORMATS = ["progress", "simple", "clang", "json", "emacs", "quiet", "files", "offenses", "github"]
 
