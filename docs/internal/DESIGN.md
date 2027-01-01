@@ -237,6 +237,17 @@ isn't ported until it reports this as RuboCop's does. It is recorded on every ru
 carry it too. The child sends the same facts for its cops. When either side can't supply them, RuboCop generates the
 whole file.
 
+### D11. Autocorrect runs here
+
+`-a` applies safe corrections and `-A` all of them, natively, and the files end up as RuboCop would leave them. Cops
+already compute their fixes (D3), so what remains is applying them as RuboCop does: which fixes give way when two
+overlap, which cops may not correct in the same pass, `Safe`, `SafeAutoCorrect` and `AutoCorrect` settings, and
+inspecting again until nothing changes, with its protection against loops. `-x` and `--disable-uncorrectable` follow.
+
+Cops in the RuboCop child take part in the same passes, so the child has to send its edits and not only its offenses.
+A run rewrites people's code: it writes each file whole or not at all, and never writes one that no longer parses when
+the original did. Proof is whole corpora corrected by both tools, with identical files.
+
 ## Build order
 
 1. **Skeleton**: core types, module boundaries, gate.
@@ -250,4 +261,5 @@ whole file.
 6. **Todo files**: the cop API for settings that would allow an offense, then the generator. Before batch porting, so that
    no cop has to be revisited.
 7. **Port in batches** grouped by shared helper.
-8. Applying fixes (`-a`), then the plugin gems.
+8. **Autocorrect**: `-a` and `-A` (D11).
+9. **Plugin gems**: rails, rspec, performance.
