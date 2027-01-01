@@ -24,6 +24,14 @@ Lint/UnusedMethodArgument	4
 Lint/UselessAccessModifier	10
 Lint/UselessAssignment	4
 Lint/Void	191
+Metrics/AbcSize	114
+Metrics/BlockLength	93
+Metrics/BlockNesting	116
+Metrics/ClassLength	16
+Metrics/CyclomaticComplexity	114
+Metrics/MethodLength	114
+Metrics/ModuleLength	10
+Metrics/PerceivedComplexity	114
 Style/FileNull	340
 Style/GuardClause	215
 Style/HashEachMethods	18

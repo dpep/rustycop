@@ -27,6 +27,10 @@ impl AllowedMethods {
     pub fn allow(&self, name: &str) -> bool {
         self.0.contains(name)
     }
+
+    pub fn names(&self) -> impl Iterator<Item = &str> {
+        self.0.iter().map(String::as_str)
+    }
 }
 
 /// Ruby's `Array(...)` of each option, in a row.
