@@ -24,7 +24,9 @@ Lint/AmbiguousBlockAssociation	3	0815f038e56570e3
 Lint/AmbiguousOperator	4	54bcb7e0b9d73a1a
 Lint/AmbiguousRegexpLiteral	3	b7db1bcd7ed5d129
 Lint/Debugger	5	0fc0ae90073db1b5
+Lint/DuplicateMagicComment	5	e939fad668d0090c
 Lint/DuplicateRequire	2	a6c5392cdcfec883
+Lint/OrderedMagicComments	6	224a9b7255aa9e35
 Lint/ParenthesesAsGroupedExpression	1	56bfa1317b7171fc
 Lint/RequireParentheses	5	1a0dbb437fce1f69
 Lint/SelfAssignment	22	e5e1aecee89fe6da
@@ -43,7 +45,14 @@ Metrics/CyclomaticComplexity	3	0ebb5ade7d2d7173
 Metrics/MethodLength	7	592ebaa32d799e58
 Metrics/ModuleLength	2	ad15eb1fec203a69
 Metrics/PerceivedComplexity	4	520de92a39468987
+Naming/FileName	29	5cb8b110c6b76a00
+Naming/MethodName	5	d6ed37fde919e983
+Naming/PredicateMethod	5	cfbea4341b4284ff
+Naming/VariableName	3	7bafe62e90644dd4
+Naming/VariableNumber	5	bcc27c3d189b3f88
 Style/CharacterLiteral	1	35c6cee7af1973ee
+Style/CommentedKeyword	3	2a43d7bc6006bd4e
+Style/DirectiveScope	10	15f825bdbf1b1a6c
 Style/FileNull	4	376ff72b69fea59d
 Style/FrozenStringLiteralComment	25	28eb828ebec2b622
 Style/HashEachMethods	6	8b616c4dc55e7ab5

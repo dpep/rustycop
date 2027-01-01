@@ -37,8 +37,10 @@ Lint/AmbiguousBlockAssociation	93
 Lint/AmbiguousOperator	4
 Lint/AmbiguousRegexpLiteral	4
 Lint/Debugger	6
+Lint/DuplicateMagicComment	4
 Lint/DuplicateMethods	129
 Lint/DuplicateRequire	9
+Lint/OrderedMagicComments	4
 Lint/ParenthesesAsGroupedExpression	180
 Lint/RequireParentheses	135
 Lint/SafeNavigationChain	4
@@ -60,7 +62,14 @@ Metrics/CyclomaticComplexity	114
 Metrics/MethodLength	114
 Metrics/ModuleLength	10
 Metrics/PerceivedComplexity	114
+Naming/FileName	4
+Naming/MethodName	158
+Naming/PredicateMethod	114
+Naming/VariableName	940
+Naming/VariableNumber	649
 Style/CharacterLiteral	340
+Style/CommentedKeyword	4
+Style/DirectiveScope	4
 Style/FileNull	340
 Style/FrozenStringLiteralComment	4
 Style/GuardClause	215

@@ -1,0 +1,56 @@
+{
+"cop": "Lint/OrderedMagicComments",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/OrderedMagicComments.rb:1", "ruby": "3.4",
+"source": [
+"# frozen_string_literal: true",
+"# encoding: ascii",
+"a",
+""],
+"offenses": [{"at":[2,1,2,17,17],"severity":"warning","message":"The encoding magic comment should precede all other magic comments.","correctable":true,"safe":false,"edits":[[0,29,"# encoding: ascii"],[30,47,"# frozen_string_literal: true"]]}]},
+{"spec": "ours/Lint/OrderedMagicComments.rb:5", "ruby": "3.4",
+"source": [
+"# encoding: ascii",
+"# frozen_string_literal: true",
+"# encoding: ascii",
+"a",
+""],
+"offenses": []},
+{"spec": "ours/Lint/OrderedMagicComments.rb:10", "ruby": "3.4",
+"source": [
+"# typed: true",
+"# warn_indent: true",
+"",
+"# Coding: utf-8",
+"a",
+""],
+"offenses": [{"at":[4,1,4,15,15],"severity":"warning","message":"The encoding magic comment should precede all other magic comments.","correctable":true,"safe":false,"edits":[[14,33,"# Coding: utf-8"],[35,50,"# warn_indent: true"]]}]},
+{"spec": "ours/Lint/OrderedMagicComments.rb:16", "ruby": "3.4",
+"source": [
+"# why, coding",
+"# encoding: utf-8",
+"# frozen_string_literal: true",
+""],
+"offenses": []},
+{"spec": "ours/Lint/OrderedMagicComments.rb:20", "ruby": "3.4",
+"source": [
+"  # frozen_string_literal: true",
+"# encoding: utf-8",
+"a",
+""],
+"offenses": []},
+{"spec": "ours/Lint/OrderedMagicComments.rb:24", "ruby": "3.4",
+"source": [
+"# frozen_string_literal: true",
+"a",
+"# encoding: utf-8",
+""],
+"offenses": []}
+]
+}
