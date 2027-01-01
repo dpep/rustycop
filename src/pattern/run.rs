@@ -138,6 +138,14 @@ impl<'r, 'a> Run<'r, 'a> {
             Test::Sequence(sequence) => {
                 matches!(slot, Slot::Node(node) if self.sequence(sequence, node))
             }
+            _ => self.rarer_test(test, slot),
+        }
+    }
+
+    /// Apart from `test`, which is small so that it is quick to enter.
+    #[inline(never)]
+    fn rarer_test(&mut self, test: &Test, slot: Slot<'a>) -> bool {
+        match test {
             Test::Any(tests) => tests.iter().any(|test| self.test(test, slot)),
             Test::All(tests) => tests.iter().all(|test| self.test(test, slot)),
             Test::Not(test) => !self.test(test, slot),
@@ -165,13 +173,14 @@ impl<'r, 'a> Run<'r, 'a> {
             Test::Call(callee, arguments) => self.with_arguments(arguments, |args, supplied| {
                 call(callee, slot, args, supplied)
             }),
+            _ => unreachable!("one of `test`'s own"),
         }
     }
 
     /// The first term of a sequence sees the node's type as a symbol, while
     /// terms that need a node get the node itself.
     fn head(&mut self, test: &Test, node: Node<'a>) -> bool {
-        let name = Slot::Name(node.kind().name());
+        let name = || Slot::Name(node.kind().name());
         match test {
             Test::Kinds(kinds) => kinds.contains(node.kind()),
             Test::Wildcard => true,
@@ -179,12 +188,12 @@ impl<'r, 'a> Run<'r, 'a> {
             Test::All(tests) => tests.iter().all(|test| self.head(test, node)),
             Test::Not(test) => !self.head(test, node),
             Test::Capture(number, test) => {
-                self.keep(*number, || Capture::One(name));
+                self.keep(*number, || Capture::One(name()));
                 self.head(test, node)
             }
             Test::Parent(test) => self.parent(test, node),
             Test::Sequence(_) | Test::Descend(..) => self.test(test, Slot::Node(node)),
-            _ => self.test(test, name),
+            _ => self.test(test, name()),
         }
     }
 

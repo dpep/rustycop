@@ -53,7 +53,19 @@ impl RubyRegex {
     /// Whether it matches anywhere in `text`. A match that exceeds the
     /// backtracking limit counts as no match.
     pub fn is_match(&self, text: &str) -> bool {
-        self.find(text).is_some()
+        self.search(text, None)
+    }
+
+    fn search(&self, text: &str, region: Option<&mut onig::Region>) -> bool {
+        let found = self.0.search_with_param(
+            text,
+            0,
+            text.len(),
+            onig::SearchOptions::SEARCH_OPTION_NONE,
+            region,
+            onig::MatchParam::default(),
+        );
+        matches!(found, Ok(Some(_)))
     }
 
     /// The byte range of the first match.
@@ -64,17 +76,9 @@ impl RubyRegex {
     /// The byte ranges of the first match and its groups.
     pub fn captures(&self, text: &str) -> Option<Vec<Option<(usize, usize)>>> {
         let mut region = onig::Region::new();
-        self.0
-            .search_with_param(
-                text,
-                0,
-                text.len(),
-                onig::SearchOptions::SEARCH_OPTION_NONE,
-                Some(&mut region),
-                onig::MatchParam::default(),
-            )
-            .ok()
-            .flatten()?;
+        if !self.search(text, Some(&mut region)) {
+            return None;
+        }
         Some((0..region.len()).map(|group| region.pos(group)).collect())
     }
 }

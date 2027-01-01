@@ -388,3 +388,8 @@ impl Compiled {
 }
 
 const _: () = assert!(MAX_NAMES <= 16);
+
+/// So that the Rust in it is compiled.
+#[cfg(doctest)]
+#[doc = include_str!("../../docs/custom-cops.md")]
+struct CustomCops;

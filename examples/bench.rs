@@ -1,15 +1,16 @@
 //! What each stage of linting costs, one thread, sources already in memory.
 //!
-//!     cargo run --release --example bench -- [--cops FILE] < PATHS
+//!     cargo run --release --example bench -- [--cops FILE | --rules FILE] < PATHS
 //!
 //! `--cops` adds a scan by cops that do nothing. Each line of the file is a cop:
 //! its name, kinds and method names, separated by tabs, and the lists by commas.
 //! The kind `send` with names means calls of those names, and without, any call.
+//! `--rules` adds a scan by the cops of a YAML rule file.
 //!
 //! Compare instructions: they repeat to about 0.1%, and time does not.
 
 use rustycop::dev::{Ast, RubyVersion, Scan, Source, parse_only};
-use rustycop::plugin::{Cop, Cx, Interests, Kind};
+use rustycop::plugin::{Cop, CopConfig, Cx, Interests, Kind, Map, Node, RuleFile};
 use std::hint::black_box;
 use std::io::BufRead;
 
@@ -35,7 +36,32 @@ impl Cop for AsksForScopes {
     }
 }
 
-fn read_cops(path: &str) -> Vec<(String, Idle)> {
+/// A cop that is made from its definition.
+struct Made(Box<dyn Cop>);
+
+impl Cop for Made {
+    fn interests(&self) -> Interests {
+        self.0.interests()
+    }
+
+    fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
+        self.0.on_node(node, cx);
+    }
+}
+
+fn read_rules(path: &str) -> Vec<(String, Made)> {
+    let file = RuleFile::read(&std::fs::read_to_string(path).unwrap());
+    let cops = file.cops.iter().map(|cop| {
+        let config = CopConfig::from_sections(cop.name(), Map::new());
+        (
+            cop.name().to_owned(),
+            Made((cop.def().new)(&config).unwrap()),
+        )
+    });
+    cops.collect()
+}
+
+fn read_cops(path: &str) -> Vec<(String, Made)> {
     let text = std::fs::read_to_string(path).unwrap();
     let cop = |line: &str| {
         let fields: Vec<&str> = line.split('\t').collect();
@@ -56,7 +82,7 @@ fn read_cops(path: &str) -> Vec<(String, Idle)> {
                 kind => interests.kinds(&[kind]),
             };
         }
-        (name.to_owned(), Idle(interests))
+        (name.to_owned(), Made(Box::new(Idle(interests))))
     };
     text.lines().map(cop).collect()
 }
@@ -66,7 +92,8 @@ fn main() {
     let cops = match &args[..] {
         [] => Vec::new(),
         [flag, path] if flag == "--cops" => read_cops(path),
-        _ => panic!("usage: bench [--cops FILE] < PATHS"),
+        [flag, path] if flag == "--rules" => read_rules(path),
+        _ => panic!("usage: bench [--cops FILE | --rules FILE] < PATHS"),
     };
     let paths = std::io::stdin().lock().lines().map(Result::unwrap);
     let files: Vec<(String, Vec<u8>)> = paths

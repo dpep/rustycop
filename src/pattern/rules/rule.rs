@@ -581,7 +581,8 @@ impl RuleCop {
         refused: &mut dyn FnMut(usize, Refusal),
     ) -> Option<(&Rule, Match<'a>)> {
         for (i, rule) in self.rules.iter().enumerate() {
-            if !rule.pattern.matches(node) {
+            let compiled = rule.pattern.compiled();
+            if !compiled.roots.has(node.kind()) || !rule.pattern.matches(node) {
                 continue;
             }
             let (path, source) = (cx.path(), cx.source());

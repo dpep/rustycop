@@ -25,6 +25,20 @@ fn ported_cops_pass_their_examples() {
     assert_eq!(RuleFile::read(text).cops.len(), 25);
 }
 
+/// Every rule in the documentation works as it stands.
+#[test]
+fn documented_rules_pass_their_examples() {
+    let text = include_str!("../../docs/custom-cops.md");
+    let blocks = text.split("```yaml\n").skip(1);
+    let blocks: Vec<&str> = blocks
+        .map(|rest| rest.split("```").next().unwrap())
+        .collect();
+    assert!(blocks.len() >= 8);
+    for block in blocks {
+        assert_eq!(failures(block), [""; 0], "{block}");
+    }
+}
+
 #[test]
 fn a_mistake_is_placed_in_the_pattern() {
     let text = r#"
