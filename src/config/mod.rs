@@ -23,7 +23,7 @@ mod value;
 pub(crate) mod yaml;
 
 pub(crate) use discovery::{FindOptions, NotFound, find_files, listing, why_not_found};
-pub(crate) use gems::{locked_gems, lockfile_path};
+pub(crate) use gems::{locked_gems, lockfile_path, wrong_ruby_for_rubocop};
 pub(crate) use loader::{Extension, LoadError, LoadOptions, PluginConfig};
 #[cfg(test)]
 pub(crate) use origin::without_pointers;

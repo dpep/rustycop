@@ -1,7 +1,7 @@
 //! Handing a whole command to RuboCop.
 
 use super::{ERROR, Stop, first_line_then};
-use crate::config::Env;
+use crate::config::{Env, POINTER, wrong_ruby_for_rubocop};
 use crate::fallback::{Command, how_to_install};
 use std::io::Write;
 use std::process::Stdio;
@@ -22,6 +22,13 @@ pub(super) fn run_instead(
     let shown = command.shown();
     let notice = first_line_then(reason, &format!("; running `{shown}`."), "\n");
     write!(err, "rustycop: {notice}")?;
+    // Said now, as Bundler fails with a backtrace that doesn't mention it.
+    if command.words[0] == "bundle"
+        && !reason.contains("wrong Ruby")
+        && let Some(why) = wrong_ruby_for_rubocop(env)
+    {
+        writeln!(err, "{}{why}", &POINTER[1..])?;
+    }
     let mut process = command.process(env);
     process.args(args.iter().filter(|arg| !OURS.contains(&arg.as_str())));
     if source.is_some() {

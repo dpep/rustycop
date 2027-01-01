@@ -367,9 +367,29 @@ pub(crate) fn how_to_install(name: &str, env: &Env) -> String {
     how_to_get(name, None, env)
 }
 
+/// Whether RuboCop is missing because `ruby` isn't the project's, in words.
+pub(crate) fn wrong_ruby_for_rubocop(env: &Env) -> Option<String> {
+    const NAME: &str = "rubocop";
+    let mut gems = Gems::new(env);
+    if matches!(gems.find(NAME, env), Ok(Some(_))) {
+        return None;
+    }
+    let version = gems.locked(NAME).map(|gem| gem.version.clone());
+    wrong_ruby(NAME, version.as_deref(), env)
+}
+
+fn how_to_get(name: &str, version: Option<&str>, env: &Env) -> String {
+    wrong_ruby(name, version, env).unwrap_or_else(|| match version {
+        Some(_) => "Run `bundle install`.".into(),
+        None => {
+            format!("Run `gem install {name}`, or add it to the Gemfile and run `bundle install`.")
+        }
+    })
+}
+
 /// A gem that is missing has often been installed for another Ruby than the one
 /// that `PATH` finds first.
-fn how_to_get(name: &str, version: Option<&str>, env: &Env) -> String {
+fn wrong_ruby(name: &str, version: Option<&str>, env: &Env) -> Option<String> {
     let gem = format!("{name}-{}", version.unwrap_or_default());
     let current = ruby_prefixes(env).into_iter().next();
     let is_current = |prefix: &String| Some(prefix) == current.as_ref();
@@ -382,26 +402,19 @@ fn how_to_get(name: &str, version: Option<&str>, env: &Env) -> String {
         None => "there is no `ruby` in PATH".into(),
     };
     if let Some(other) = other {
-        return format!(
-            "This is probably the wrong Ruby: {ruby}, and the gem is installed for {other}. \
+        return Some(format!(
+            "This is probably the wrong Ruby: {ruby}, and {name} is installed for {other}. \
              Switch to that one, or put {other}/bin first in PATH."
-        );
+        ));
     }
-    let install = match version {
-        Some(_) => "run `bundle install`".into(),
-        None => {
-            format!("run `gem install {name}`, or add it to the Gemfile and run `bundle install`")
-        }
-    };
-    match wanted_ruby(env) {
-        Some((wanted, file)) if !current.as_deref().is_some_and(|at| is_ruby(at, &wanted)) => {
-            format!(
-                "This is probably the wrong Ruby: {ruby}, and {file} asks for {wanted}. Switch to \
-                 it, and {install} if the gem is still missing."
-            )
-        }
-        _ => format!("{}{}.", install[..1].to_uppercase(), &install[1..]),
+    let (wanted, file) = wanted_ruby(env)?;
+    if current.is_some_and(|at| is_ruby(&at, &wanted)) {
+        return None;
     }
+    Some(format!(
+        "This is probably the wrong Ruby: {ruby}, and {file} asks for {wanted}. Switch to it, and \
+         run `bundle install` if {name} is still missing."
+    ))
 }
 
 /// Where version managers keep each Ruby.
@@ -655,10 +668,19 @@ mod tests {
             "",
         );
         let found = complaint();
+        write(
+            "project/Gemfile.lock",
+            "GEM\n  specs:\n    rubocop (1.93.0)\n",
+        );
+        let rubocop = wrong_ruby_for_rubocop(&env);
+        write("old/lib/ruby/gems/2.6.0/gems/rubocop-1.93.0/x", "");
+        let installed = wrong_ruby_for_rubocop(&env);
         std::fs::remove_dir_all(&root).unwrap();
         assert!(
             found.contains("versions/3.4.1/bin first in PATH.\n"),
             "{found}"
         );
+        assert!(rubocop.unwrap().contains(".ruby-version asks for 3.4.1"));
+        assert_eq!(installed, None);
     }
 }
