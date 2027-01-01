@@ -169,7 +169,8 @@ impl Plan {
             for name in interests.sends.iter().chain(&interests.calls) {
                 subscribe(&mut self.name(name).sends, cop);
             }
-            for name in &interests.calls {
+            let has_all = interests.kinds.contains(&Kind::Csend);
+            for name in interests.calls.iter().filter(|_| !has_all) {
                 subscribe(&mut self.name(name).csends, cop);
             }
         }

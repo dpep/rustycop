@@ -131,11 +131,13 @@ impl Interests {
         Self::default()
     }
 
+    /// `Csend` is every `a&.b`, which are few.
+    ///
     /// # Panics
-    /// On `Send` or `Csend`: name the methods, or say `every_call`.
+    /// On `Send`: name the methods, or say `every_call`.
     pub fn kinds(mut self, kinds: &[Kind]) -> Self {
         assert!(
-            !kinds.iter().any(|kind| kind.is_call()),
+            !kinds.contains(&Kind::Send),
             "use sends() or calls() with method names, or every_call() if the cop needs them all"
         );
         self.kinds.extend(kinds);
