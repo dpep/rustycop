@@ -103,6 +103,11 @@ impl<'a> FileDirectives<'a> {
         Some(qualified.name)
     }
 
+    /// The full name that a cop without a department once had.
+    pub fn legacy_name(&self, name: &str) -> Option<&'a str> {
+        self.with_names.cops.config.legacy_cop_name(name)
+    }
+
     /// `Registry#enabled?`: whether config and command line switch the cop on. Its
     /// `Include` and `Exclude` have no say.
     pub fn is_enabled(&self, cop: &str) -> bool {

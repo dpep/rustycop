@@ -1,0 +1,52 @@
+{
+"cop": "Layout/SpaceInsideReferenceBrackets",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "no_space",
+"SupportedStyles": ["space","no_space"],
+"EnforcedStyleForEmptyBrackets": "no_space",
+"SupportedStylesForEmptyBrackets": ["space","no_space"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Layout/SpaceInsideReferenceBrackets.rb:1", "ruby": "3.4",
+"source": [
+"a[ 1 ]",
+"a[ 1, \"#{b[ :c ]}\" ] = 2",
+"a&.b[ 1]",
+"a[ %w[ x ] ]",
+"a[]",
+"a[ ]",
+"a[ # why",
+"]",
+"a[",
+"  1 ]",
+"a[ \\",
+"]",
+"a.[]( 1 )",
+"super[ 1 ]",
+"a[\t1]",
+"é[ 1 ] += 1",
+"(a",
+")[ 1 ]",
+""],
+"offenses": [
+{"at":[1,3,1,3,1],"severity":"convention","message":"Do not use space inside reference brackets.","correctable":true,"safe":true,"edits":[[2,3,""],[4,5,""]]},
+{"at":[1,5,1,5,1],"severity":"convention","message":"Do not use space inside reference brackets.","correctable":false},
+{"at":[2,3,2,3,1],"severity":"convention","message":"Do not use space inside reference brackets.","correctable":true,"safe":true,"edits":[[9,10,""],[25,26,""]]},
+{"at":[2,19,2,19,1],"severity":"convention","message":"Do not use space inside reference brackets.","correctable":false},
+{"at":[2,12,2,12,1],"severity":"convention","message":"Do not use space inside reference brackets.","correctable":true,"safe":true,"edits":[[18,19,""],[21,22,""]]},
+{"at":[2,15,2,15,1],"severity":"convention","message":"Do not use space inside reference brackets.","correctable":false},
+{"at":[3,6,3,6,1],"severity":"convention","message":"Do not use space inside reference brackets.","correctable":true,"safe":true,"edits":[[37,38,""]]},
+{"at":[4,3,4,3,1],"severity":"convention","message":"Do not use space inside reference brackets.","correctable":true,"safe":true,"edits":[[43,44,""],[51,52,""]]},
+{"at":[4,11,4,11,1],"severity":"convention","message":"Do not use space inside reference brackets.","correctable":false},
+{"at":[6,2,6,4,3],"severity":"convention","message":"Do not use space inside empty reference brackets.","correctable":true,"safe":true,"edits":[[60,61,""]]},
+{"at":[11,2,12,1,5],"severity":"convention","message":"Do not use space inside empty reference brackets.","correctable":true,"safe":true,"edits":[[85,88,""]]},
+{"at":[14,7,14,7,1],"severity":"convention","message":"Do not use space inside reference brackets.","correctable":true,"safe":true,"edits":[[106,107,""],[108,109,""]]},
+{"at":[14,9,14,9,1],"severity":"convention","message":"Do not use space inside reference brackets.","correctable":false},
+{"at":[15,3,15,3,1],"severity":"convention","message":"Do not use space inside reference brackets.","correctable":true,"safe":true,"edits":[[113,114,""]]},
+{"at":[16,3,16,3,1],"severity":"convention","message":"Do not use space inside reference brackets.","correctable":true,"safe":true,"edits":[[119,120,""],[121,122,""]]},
+{"at":[16,5,16,5,1],"severity":"convention","message":"Do not use space inside reference brackets.","correctable":false}]}
+]
+}

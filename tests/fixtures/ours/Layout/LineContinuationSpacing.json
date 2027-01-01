@@ -1,0 +1,44 @@
+{
+"cop": "Layout/LineContinuationSpacing",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "space",
+"SupportedStyles": ["space","no_space"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Layout/LineContinuationSpacing.rb:1", "ruby": "3.4",
+"source": [
+"é = 1\\",
+"  + 2",
+"foo  \\",
+"  1",
+"'a'\t\\",
+"  'b'",
+""],
+"offenses": [
+{"at":[1,6,1,6,1],"severity":"convention","message":"Use one space in front of backslash.","correctable":true,"safe":true,"edits":[[5,6," \\"]]},
+{"at":[3,4,3,6,3],"severity":"convention","message":"Use one space in front of backslash.","correctable":true,"safe":true,"edits":[[16,19," \\"]]}]},
+{"spec": "ours/Layout/LineContinuationSpacing.rb:8", "ruby": "3.4",
+"source": [
+"x = <<~A\\",
+"  a  \\",
+"  b",
+"A",
+"  'c'",
+"# foo\\",
+""],
+"offenses": [{"at":[1,9,1,9,1],"severity":"convention","message":"Use one space in front of backslash.","correctable":true,"safe":true,"edits":[[8,9," \\"]]}]},
+{"spec": "ours/Layout/LineContinuationSpacing.rb:15", "ruby": "3.4",
+"source": [
+"x = `a  \\",
+"  b`",
+"y = %w[a\\",
+"  b]",
+"z = /a\\",
+"b/x",
+""],
+"offenses": []}
+]
+}

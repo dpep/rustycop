@@ -1,6 +1,7 @@
 // Written by script/cops.py.
 
 mod bare_percent_literals;
+mod bisected_attr_accessor;
 mod block_delimiters;
 mod character_literal;
 mod colon_method_call;
@@ -22,6 +23,7 @@ mod if_unless_modifier;
 mod infinite_loop;
 mod line_end_concatenation;
 mod magic_comment_format;
+mod map_into_array;
 mod method_call_without_args_parentheses;
 mod method_def_parentheses;
 mod multiline_block_chain;
@@ -31,6 +33,7 @@ mod percent_literal_delimiters;
 mod percent_q_literals;
 mod redundant_argument;
 mod redundant_begin;
+mod redundant_line_continuation;
 mod redundant_parentheses;
 mod redundant_percent_q;
 mod redundant_self;
@@ -40,8 +43,10 @@ mod safe_navigation;
 mod semicolon;
 mod signal_exception;
 mod sole_nested_conditional;
+mod special_global_vars;
 mod string_literals;
 mod string_literals_in_interpolation;
+mod swap_values;
 mod symbol_literal;
 mod symbol_proc;
 mod trailing_comma_in_arguments;
@@ -54,6 +59,7 @@ use crate::plugin::CopDef;
 
 pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(bare_percent_literals::def());
+    cops.push(bisected_attr_accessor::def());
     cops.push(block_delimiters::def());
     cops.push(character_literal::def());
     cops.push(colon_method_call::def());
@@ -75,6 +81,7 @@ pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(infinite_loop::def());
     cops.push(line_end_concatenation::def());
     cops.push(magic_comment_format::def());
+    cops.push(map_into_array::def());
     cops.push(method_call_without_args_parentheses::def());
     cops.push(method_def_parentheses::def());
     cops.push(multiline_block_chain::def());
@@ -84,6 +91,7 @@ pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(percent_q_literals::def());
     cops.push(redundant_argument::def());
     cops.push(redundant_begin::def());
+    cops.push(redundant_line_continuation::def());
     cops.push(redundant_parentheses::def());
     cops.push(redundant_percent_q::def());
     cops.push(redundant_self::def());
@@ -93,8 +101,10 @@ pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(semicolon::def());
     cops.push(signal_exception::def());
     cops.push(sole_nested_conditional::def());
+    cops.push(special_global_vars::def());
     cops.push(string_literals::def());
     cops.push(string_literals_in_interpolation::def());
+    cops.push(swap_values::def());
     cops.push(symbol_literal::def());
     cops.push(symbol_proc::def());
     cops.push(trailing_comma_in_arguments::def());

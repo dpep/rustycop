@@ -1,0 +1,49 @@
+{
+"cop": "Lint/ConstantReassignment",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/ConstantReassignment.rb:1", "ruby": "3.4",
+"source": [
+"class A::B",
+"  C = 1",
+"end",
+"::A::B::C = 1",
+"A::B::C = [D = 1].freeze",
+"module ::A",
+"  B::C = 2",
+"  remove_const 'D'",
+"end",
+"D = 2",
+""],
+"offenses": [
+{"at":[4,1,4,13,13],"severity":"warning","message":"Constant `A::B::C` is already assigned in this namespace.","correctable":false},
+{"at":[5,1,5,24,24],"severity":"warning","message":"Constant `A::B::C` is already assigned in this namespace.","correctable":false},
+{"at":[7,3,7,10,8],"severity":"warning","message":"Constant `B::C` is already assigned in this namespace.","correctable":false},
+{"at":[10,1,10,5,5],"severity":"warning","message":"Constant `D` is already assigned in this namespace.","correctable":false}]},
+{"spec": "ours/Lint/ConstantReassignment.rb:12", "ruby": "3.4",
+"source": [
+"A, B = 1, 2",
+"self::A = 1",
+"x::B = 1",
+"B = 2 if x",
+"foo do",
+"  B = 2",
+"end",
+"class A::B::C",
+"  foo { A = 1 }",
+"  A = 1",
+"  self.remove_const(:A)",
+"  A = 1",
+"  x.remove_const :A",
+"  A = 1",
+"end",
+""],
+"offenses": [
+{"at":[2,1,2,11,11],"severity":"warning","message":"Constant `A` is already assigned in this namespace.","correctable":false},
+{"at":[14,3,14,7,5],"severity":"warning","message":"Constant `A` is already assigned in this namespace.","correctable":false}]}
+]
+}

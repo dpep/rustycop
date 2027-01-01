@@ -34,6 +34,7 @@ pub mod nil_methods;
 pub mod parentheses;
 pub mod parser_tokens;
 pub mod preceding_following_alignment;
+pub mod project_index_help;
 pub mod range_help;
 pub mod reparsed_equivalence;
 pub mod rescue_node;

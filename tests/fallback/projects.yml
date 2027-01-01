@@ -759,3 +759,25 @@ comments:
     - [--only, "House,Style/StringLiterals"]
     - [-a]
     - [-a, --disable-uncorrectable]
+
+project_index:
+  # Cops that are built in would miss what other files say.
+  recorded: true
+  files:
+    .rubocop.yml: |
+      AllCops: {NewCops: enable, SuggestExtensions: false, UseProjectIndex: true}
+      Style/Documentation: {Enabled: false}
+    app/a.rb: |
+      # frozen_string_literal: true
+
+      class A
+        LIMIT = 1
+
+        def call = [ 1 ]
+      end
+    app/b.rb: |
+      # frozen_string_literal: true
+
+      class A
+        LIMIT = 2
+      end

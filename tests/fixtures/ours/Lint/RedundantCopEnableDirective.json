@@ -1,0 +1,30 @@
+{
+"cop": "Lint/RedundantCopEnableDirective",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/RedundantCopEnableDirective.rb:1", "ruby": "3.4",
+"source": [
+"x = 1 # rubocop:enable Layout/LineLength, Metrics/MethodLength",
+"# rubocop:disable Metrics",
+"# rubocop:enable Metrics/MethodLength, Layout/LineLength",
+"# rubocop:enable all",
+"# rubocop:enable all -- why",
+""],
+"offenses": [
+{"at":[3,40,3,56,17],"severity":"warning","message":"Unnecessary enabling of Layout/LineLength.","correctable":true,"safe":true,"edits":[[126,145,""]]},
+{"at":[5,18,5,20,3],"severity":"warning","message":"Unnecessary enabling of all cops.","correctable":true,"safe":true,"edits":[[167,195,""]]}]},
+{"spec": "ours/Lint/RedundantCopEnableDirective.rb:7", "ruby": "3.4",
+"source": [
+"# rubocop:push",
+"# rubocop:disable Layout/LineLength",
+"# rubocop:pop",
+"# rubocop:enable Layout/LineLength,Layout/LineLength",
+"  ## rubocop : enable   Style/For , Style/Not",
+""],
+"offenses": []}
+]
+}

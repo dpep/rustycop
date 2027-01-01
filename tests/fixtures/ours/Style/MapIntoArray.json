@@ -1,0 +1,80 @@
+{
+"cop": "Style/MapIntoArray",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/MapIntoArray.rb:1", "ruby": "3.4",
+"source": [
+"def m",
+"  dest = []",
+"  xs.each { |x| dest << x }",
+"  foo",
+"  dest",
+"end",
+""],
+"offenses": [{"at":[3,3,3,27,25],"severity":"convention","message":"Use `map` instead of `each` to map elements into an array.","correctable":true,"safe":false,"edits":[[8,20,""],[20,20,"dest = "],[23,27,"map"],[34,42,""]]}]},
+{"spec": "ours/Style/MapIntoArray.rb:8", "ruby": "3.4",
+"source": [
+"def m",
+"  dest = []",
+"  dest = [] if x",
+"  xs.each { |x| dest << x }",
+"  dest",
+"end",
+""],
+"offenses": []},
+{"spec": "ours/Style/MapIntoArray.rb:15", "ruby": "3.4",
+"source": [
+"dest = []",
+"foo do",
+"  xs.each { |x| dest << x }",
+"end",
+""],
+"offenses": []},
+{"spec": "ours/Style/MapIntoArray.rb:20", "ruby": "3.4",
+"source": [
+"dest = []",
+"xs.each { |x| dest << x }",
+"other",
+""],
+"offenses": [{"at":[2,1,2,25,25],"severity":"convention","message":"Use `map` instead of `each` to map elements into an array.","correctable":true,"safe":false,"edits":[[0,10,""],[10,10,"dest = "],[13,17,"map"],[24,32,""]]}]},
+{"spec": "ours/Style/MapIntoArray.rb:24", "ruby": "3.4",
+"source": [
+"other = 1",
+"dest = [] # empty",
+"xs.each do |x|",
+"  dest.push(a: x)",
+"end",
+"other",
+""],
+"offenses": [{"at":[3,1,5,3,36],"severity":"convention","message":"Use `map` instead of `each` to map elements into an array.","correctable":true,"safe":false,"edits":[[10,20,""],[28,28,"dest = "],[31,35,"map"],[45,55,""],[55,55,"{ "],[59,59," }"],[59,60,""]]}]},
+{"spec": "ours/Style/MapIntoArray.rb:31", "ruby": "3.4",
+"source": [
+"[].tap do |dest, other|",
+"  xs.each { |x| dest << x }",
+"end",
+""],
+"offenses": []},
+{"spec": "ours/Style/MapIntoArray.rb:35", "ruby": "3.4",
+"source": [
+"[].tap do |dest|",
+"  xs.each { |x| dest << x }",
+"end",
+""],
+"offenses": [{"at":[2,3,2,27,25],"severity":"convention","message":"Use `map` instead of `each` to map elements into an array.","correctable":true,"safe":false,"edits":[[0,19,""],[19,19,"dest = "],[22,26,"map"],[33,41,""],[44,48,""]]}]},
+{"spec": "ours/Style/MapIntoArray.rb:39", "ruby": "3.4",
+"source": [
+"def initialize",
+"  if x",
+"    dest = []",
+"    xs.each { |x| dest << x }",
+"  end",
+"end",
+""],
+"offenses": [{"at":[4,5,4,29,25],"severity":"convention","message":"Use `map` instead of `each` to map elements into an array.","correctable":false}]}
+]
+}

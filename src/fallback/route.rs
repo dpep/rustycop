@@ -72,6 +72,9 @@ impl Shared {
                 && cops.is_enabled(cop) != view.enabled.contains(*cop)
         };
         let conflict = match facts.patched.first() {
+            _ if cops.config.is_set("UseProjectIndex") => {
+                Some("AllCops/UseProjectIndex is on, and only RuboCop has an index".into())
+            }
             Some((name, file)) if file.is_empty() => Some(format!("project code adds to {name}")),
             Some((name, file)) => Some(format!("{file} changes {name}")),
             None => registry

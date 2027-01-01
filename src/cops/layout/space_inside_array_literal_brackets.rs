@@ -101,7 +101,9 @@ impl Cop for SpaceInsideArrayLiteralBrackets {
         };
         let Brackets { node, at, inner } = brackets;
         let Some(first) = inner.first() else {
-            self.check_empty(at, cx);
+            if self.empty != Empty::Any {
+                SPACE.empty_offenses(self.empty == Empty::Space, at, cx);
+            }
             return;
         };
         let between = |span| cx.text(span);
@@ -122,23 +124,6 @@ impl Cop for SpaceInsideArrayLiteralBrackets {
 }
 
 impl SpaceInsideArrayLiteralBrackets {
-    fn check_empty(&self, at: Delimiters, cx: &mut Cx<'_>) {
-        let between = Span::new(at.left.end, at.right.start);
-        let message = match self.empty {
-            Empty::Space if cx.text(between) != " " => "Use one space inside empty array brackets.",
-            Empty::NoSpace if !between.is_empty() => {
-                "Do not use space inside empty array brackets."
-            }
-            _ => return,
-        };
-        cx.offense_with_fix(at.left.to(at.right), message, |fixer, _| {
-            fixer.remove(between);
-            if self.empty == Empty::Space {
-                fixer.insert_after(at.left, " ");
-            }
-        });
-    }
-
     fn check_compact<'a>(&self, brackets: Brackets<'a>, breaks: bool, cx: &mut Cx<'a>) {
         let Brackets { node, at, .. } = brackets;
         let fix = |fixer: &mut Fixer, cx: &Cx<'a>| self.make_compact(brackets, fixer, cx);

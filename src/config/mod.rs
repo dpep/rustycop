@@ -182,6 +182,11 @@ impl Config {
         patterns.into_iter().nth(position)
     }
 
+    /// `qualified_legacy_cop_name`, for a name without its department.
+    pub(crate) fn legacy_cop_name(&self, base: &str) -> Option<&str> {
+        self.defaults.obsoletions.legacy_name(base)
+    }
+
     /// What became of a cop that RuboCop or a plugin once had.
     pub(crate) fn advice_on_old_name(&self, name: &str) -> Option<String> {
         let is_loaded = |gem: &str| self.extensions().iter().any(|e| e.name == gem);

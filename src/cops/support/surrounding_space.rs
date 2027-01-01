@@ -55,6 +55,26 @@ impl SurroundingSpace {
         }
     }
 
+    /// `empty_offenses`, for delimiters with nothing but space between them.
+    pub fn empty_offenses(self, wants_space: bool, at: Delimiters, cx: &mut Cx<'_>) {
+        let between = Span::new(at.left.end, at.right.start);
+        let wanted = if wants_space { " " } else { "" };
+        if cx.text(between) == wanted {
+            return;
+        }
+        let place = self.place.replacen("inside", "inside empty", 1);
+        let message = match wants_space {
+            true => format!("Use one space {place}."),
+            false => format!("Do not use space {place}."),
+        };
+        cx.offense_with_fix(at.left.to(at.right), message, |fixer, _| {
+            fixer.remove(between);
+            if wants_space {
+                fixer.insert_after(at.left, " ");
+            }
+        });
+    }
+
     pub fn avoid_space<'a>(
         self,
         node: Node<'a>,

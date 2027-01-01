@@ -1,0 +1,56 @@
+{
+"cop": "Style/RedundantLineContinuation",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/RedundantLineContinuation.rb:1", "ruby": "3.4",
+"source": [
+"foo",
+"  .bar \\",
+"",
+"  .baz",
+""],
+"offenses": []},
+{"spec": "ours/Style/RedundantLineContinuation.rb:6", "ruby": "3.4",
+"source": [
+"foo",
+"  &.bar \\",
+"",
+"  &.baz",
+""],
+"offenses": []},
+{"spec": "ours/Style/RedundantLineContinuation.rb:11", "ruby": "3.4",
+"source": [
+"x = <<~A \\",
+"  a \\",
+"  b",
+"A",
+"  'c'",
+""],
+"offenses": []},
+{"spec": "ours/Style/RedundantLineContinuation.rb:17", "ruby": "3.4",
+"source": [
+"x = %w[a \\",
+"  b]",
+""],
+"offenses": []},
+{"spec": "ours/Style/RedundantLineContinuation.rb:20", "ruby": "3.4",
+"source": [
+"é = foo(1, \\",
+"  2)",
+"# foo(1, \\",
+""],
+"offenses": [{"at":[1,12,2,1,2],"severity":"convention","message":"Redundant line continuation.","correctable":true,"safe":true,"edits":[[11,12,""]]}]},
+{"spec": "ours/Style/RedundantLineContinuation.rb:24", "ruby": "3.4",
+"source": [
+"foo 1 \\",
+"  do |x|",
+"  x",
+"end",
+""],
+"offenses": []}
+]
+}

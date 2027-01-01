@@ -1,0 +1,32 @@
+{
+"cop": "Style/CommentAnnotation",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Keywords": ["TODO","FIXME","OPTIMIZE","HACK","REVIEW","NOTE"],
+"RequireColon": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/CommentAnnotation.rb:1", "ruby": "3.4",
+"source": [
+"=begin",
+"TODO: text",
+" é fixme: this",
+"=end",
+""],
+"offenses": []},
+{"spec": "ours/Style/CommentAnnotation.rb:6", "ruby": "3.4",
+"source": [
+"# é TODO",
+"# todo  é ü",
+"# Note that",
+"# NOTE (me): x",
+"x = 1 # hack -",
+"# FIXME:no",
+"# TODOS",
+"# TODO\tx",
+""],
+"offenses": [{"at":[5,9,5,13,5],"severity":"convention","message":"Annotation keywords like `hack` should be all upper case, followed by a colon, and a space, then a note describing the problem.","correctable":true,"safe":true,"edits":[[56,61,"HACK: "]]}]}
+]
+}

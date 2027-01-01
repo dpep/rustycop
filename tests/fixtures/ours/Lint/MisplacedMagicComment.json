@@ -1,0 +1,40 @@
+{
+"cop": "Lint/MisplacedMagicComment",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/MisplacedMagicComment.rb:1", "ruby": "3.4",
+"source": [
+"x = 1",
+"# frozen_string_literal: true",
+"# encoding: utf-8",
+"# typed: true",
+"# warn_indent: true",
+"# shareable_constant_value: literal",
+""],
+"offenses": [
+{"at":[2,1,2,29,29],"severity":"warning","message":"The `frozen_string_literal` magic comment is ignored after any code.","correctable":false},
+{"at":[3,1,3,17,17],"severity":"warning","message":"The `encoding` magic comment is ignored unless placed on the first line (or below a shebang on the first line).","correctable":true,"safe":false,"edits":[[0,0,"# encoding: utf-8\n"],[36,54,""]]}]},
+{"spec": "ours/Lint/MisplacedMagicComment.rb:8", "ruby": "3.4",
+"source": [
+"# words",
+"",
+"# frozen_string_literal: true",
+"# -*- frozen-string-literal: true; warn_indent: false -*-",
+"x = 1 # frozen_string_literal: true",
+""],
+"offenses": [{"at":[5,7,5,35,29],"severity":"warning","message":"The `frozen_string_literal` magic comment is ignored after any code.","correctable":true,"safe":false,"edits":[[0,0,"# frozen_string_literal: true\n"],[102,132,""]]}]},
+{"spec": "ours/Lint/MisplacedMagicComment.rb:14", "ruby": "3.4",
+"source": [
+"#!/usr/bin/env ruby",
+"",
+"# encoding: utf-8",
+"# typed: nope",
+""],
+"offenses": [{"at":[3,1,3,17,17],"severity":"warning","message":"The `encoding` magic comment is ignored unless placed on the first line (or below a shebang on the first line).","correctable":true,"safe":false,"edits":[[20,20,"# encoding: utf-8\n"],[21,39,""]]}]}
+]
+}

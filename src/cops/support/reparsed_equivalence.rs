@@ -1,7 +1,7 @@
 //! Letting the parser say whether some syntax is redundant: make the correction,
 //! parse, and compare. RuboCop's `ReparsedEquivalence`.
 
-use crate::plugin::{Cx, Fixer, Kind, Node, Part};
+use crate::plugin::{Cx, Fixer, Kind, Node, Part, Span};
 use std::borrow::Cow;
 
 /// Files with more code in one scope than this come from generators.
@@ -50,21 +50,8 @@ pub fn verified_by_reparse<'a>(
     oversized: Oversized,
     reparsed: &impl Reparsed,
 ) -> Vec<Node<'a>> {
-    let mut groups: Vec<(Option<Node<'a>>, Vec<Node<'a>>)> = Vec::new();
-    for &node in nodes {
-        let scope = scope(node);
-        let id = |scope: Option<Node<'_>>| scope.map(Node::id);
-        match groups
-            .iter_mut()
-            .rev()
-            .find(|(other, _)| id(*other) == id(scope))
-        {
-            Some((_, group)) => group.push(node),
-            None => groups.push((scope, vec![node])),
-        }
-    }
     let mut verified = Vec::new();
-    for (scope, group) in groups {
+    for (scope, group) in grouped(nodes, scope) {
         let size = scope.map_or(cx.source().text().len() as u32, |scope| scope.span().len());
         if oversized == Oversized::Report && size > MAX_SIZE {
             verified.extend(group);
@@ -74,11 +61,57 @@ pub fn verified_by_reparse<'a>(
             let (same, unsure): (Vec<_>, Vec<_>) = group.into_iter().partition(is_same);
             verified.extend(same);
             if !unsure.is_empty() {
-                verify(cx, scope, &unsure, reparsed, &mut verified);
+                let correct = |fixer: &mut Fixer, node| reparsed.correct(fixer, node, cx);
+                verify(cx, scope, &unsure, &correct, reparsed, &mut verified);
             }
         }
     }
     verified
+}
+
+/// The same for places in the code rather than nodes, however large the file is.
+pub fn verified_places(
+    cx: &Cx<'_>,
+    places: &[Span],
+    correct: impl Fn(&mut Fixer, Span),
+) -> Vec<Span> {
+    let scope = |place: Span| {
+        let holds = |node: &Node<'_>| node.has_span() && node.span().contains(place);
+        let down = std::iter::successors(cx.root(), |node| node.children().find(holds));
+        down.filter(|node| node.is_any(&SCOPES)).last()
+    };
+    let mut verified = Vec::new();
+    for (scope, group) in grouped(places, scope) {
+        verify(cx, scope, &group, &correct, &AsItIs, &mut verified);
+    }
+    verified
+}
+
+struct AsItIs;
+
+impl Reparsed for AsItIs {
+    fn correct<'a>(&self, _: &mut Fixer, _: Node<'a>, _: &Cx<'a>) {}
+}
+
+/// By scope, in the order they come.
+fn grouped<'a, T: Copy>(
+    items: &[T],
+    scope: impl Fn(T) -> Option<Node<'a>>,
+) -> Vec<(Option<Node<'a>>, Vec<T>)> {
+    let mut groups: Vec<(Option<Node<'a>>, Vec<T>)> = Vec::new();
+    for &item in items {
+        let scope = scope(item);
+        let id = |scope: Option<Node<'_>>| scope.map(Node::id);
+        match groups
+            .iter_mut()
+            .rev()
+            .find(|(other, _)| id(*other) == id(scope))
+        {
+            Some((_, group)) => group.push(item),
+            None => groups.push((scope, vec![item])),
+        }
+    }
+    groups
 }
 
 /// Whether a scope taken out of its file means the same as in it. In `def a.b`, `a` may
@@ -151,39 +184,47 @@ pub fn correction_parses<'a>(
     parses_alone || cx.parse(edited).is_some()
 }
 
-fn verify<'a>(
+fn verify<'a, T: Copy>(
     cx: &Cx<'a>,
     scope: Option<Node<'a>>,
-    nodes: &[Node<'a>],
+    items: &[T],
+    correct: &impl Fn(&mut Fixer, T),
     reparsed: &impl Reparsed,
-    verified: &mut Vec<Node<'a>>,
+    verified: &mut Vec<T>,
 ) {
-    if is_equivalent(cx, scope, nodes, reparsed) {
-        verified.extend(nodes);
-    } else if nodes.len() > 1 {
-        let (first, second) = nodes.split_at(nodes.len() / 2);
-        verify(cx, scope, first, reparsed, verified);
-        verify(cx, scope, second, reparsed, verified);
+    if is_equivalent(cx, scope, items, correct, reparsed) {
+        verified.extend(items);
+    } else if items.len() > 1 {
+        let (first, second) = items.split_at(items.len() / 2);
+        verify(cx, scope, first, correct, reparsed, verified);
+        verify(cx, scope, second, correct, reparsed, verified);
     }
 }
 
 /// The innermost code around a node that parses on its own: no local variable
 /// from outside is visible in it.
 fn scope(node: Node<'_>) -> Option<Node<'_>> {
-    use Kind::{Class, Def, Defs, Module, Sclass};
-    node.ancestors()
-        .find(|a| a.is_any(&[Def, Defs, Class, Module, Sclass]))
+    node.ancestors().find(|a| a.is_any(&SCOPES))
 }
 
-fn is_equivalent<'a>(
+const SCOPES: [Kind; 5] = [
+    Kind::Def,
+    Kind::Defs,
+    Kind::Class,
+    Kind::Module,
+    Kind::Sclass,
+];
+
+fn is_equivalent<'a, T: Copy>(
     cx: &Cx<'a>,
     scope: Option<Node<'a>>,
-    nodes: &[Node<'a>],
+    items: &[T],
+    correct: &impl Fn(&mut Fixer, T),
     reparsed: &impl Reparsed,
 ) -> bool {
     let edited = cx.edited(|fixer| {
-        for &node in nodes {
-            reparsed.correct(fixer, node, cx);
+        for &item in items {
+            correct(fixer, item);
         }
     });
     let Some(mut edited) = edited else {

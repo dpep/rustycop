@@ -1,0 +1,53 @@
+{
+"cop": "Style/SpecialGlobalVars",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Preview": {"Enabled":false},
+"SafeAutoCorrect": false,
+"RequireEnglish": true,
+"EnforcedStyle": "use_english_names",
+"SupportedStyles": ["use_perl_names","use_english_names","use_builtin_english_names"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/SpecialGlobalVars.rb:1", "ruby": "3.4",
+"source": [
+"Kernel.require 'English'",
+"puts $!",
+""],
+"offenses": [{"at":[2,6,2,7,2],"severity":"convention","message":"Prefer `$ERROR_INFO` from the stdlib 'English' module (don't forget to require it) over `$!`.","correctable":true,"safe":false,"edits":[[30,32,"$ERROR_INFO"]]}],
+"allows": [["style","EnforcedStyle","use_perl_names","use_builtin_english_names"]]},
+{"spec": "ours/Style/SpecialGlobalVars.rb:4", "ruby": "3.4",
+"source": [
+"puts $!",
+"Kernel.require 'English'",
+"puts $?",
+""],
+"offenses": [
+{"at":[1,6,1,7,2],"severity":"convention","message":"Prefer `$ERROR_INFO` from the stdlib 'English' module (don't forget to require it) over `$!`.","correctable":true,"safe":false,"edits":[[0,0,"require 'English'\n"],[5,7,"$ERROR_INFO"],[8,33,""]]},
+{"at":[3,6,3,7,2],"severity":"convention","message":"Prefer `$CHILD_STATUS` from the stdlib 'English' module (don't forget to require it) over `$?`.","correctable":true,"safe":false,"edits":[[38,40,"$CHILD_STATUS"]]}],
+"allows": [["style","EnforcedStyle","use_perl_names","use_builtin_english_names"]]},
+{"spec": "ours/Style/SpecialGlobalVars.rb:8", "ruby": "3.4",
+"source": [
+"puts $*",
+"puts \"#{$:} #$! #{$LOAD_PATH}\"",
+""],
+"offenses": [
+{"at":[1,6,1,7,2],"severity":"convention","message":"Prefer `$ARGV` from the stdlib 'English' module (don't forget to require it) or `ARGV` over `$*`.","correctable":true,"safe":false,"edits":[[0,0,"require 'English'\n"],[5,7,"$ARGV"]]},
+{"at":[2,9,2,10,2],"severity":"convention","message":"Prefer `$LOAD_PATH` over `$:`.","correctable":true,"safe":false,"edits":[[14,19,"#{$LOAD_PATH}"]]},
+{"at":[2,14,2,15,2],"severity":"convention","message":"Prefer `$ERROR_INFO` from the stdlib 'English' module (don't forget to require it) over `$!`.","correctable":true,"safe":false,"edits":[[21,23,"{$ERROR_INFO}"]]}],
+"allows": [
+["style","EnforcedStyle","use_perl_names","use_builtin_english_names"],
+["style","EnforcedStyle","use_perl_names"],
+["style","EnforcedStyle","use_perl_names","use_builtin_english_names"],
+["style","EnforcedStyle","use_english_names"]]},
+{"spec": "ours/Style/SpecialGlobalVars.rb:11", "ruby": "3.4",
+"source": [
+"foo.require 'English'",
+"puts (($!))",
+""],
+"offenses": [{"at":[2,8,2,9,2],"severity":"convention","message":"Prefer `$ERROR_INFO` from the stdlib 'English' module (don't forget to require it) over `$!`.","correctable":true,"safe":false,"edits":[[0,0,"require 'English'\n"],[27,33,"$ERROR_INFO"]]}],
+"allows": [["style","EnforcedStyle","use_perl_names","use_builtin_english_names"]]}
+]
+}

@@ -79,6 +79,12 @@ impl Obsoletions {
         self.cop_rules().any(|(_, old, _)| old == name)
     }
 
+    /// The first cop that was called this in some department.
+    pub(crate) fn legacy_name(&self, base: &str) -> Option<&str> {
+        let mut names = self.cop_rules().map(|(_, old, _)| old);
+        names.find(|old| old.split('/').nth(1) == Some(base))
+    }
+
     /// Old names whose settings still apply to `cop`.
     pub(crate) fn old_names<'a>(&'a self, cop: &'a str) -> impl Iterator<Item = &'a str> {
         let renamed = self

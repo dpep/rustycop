@@ -60,6 +60,7 @@ mod space_inside_array_literal_brackets;
 mod space_inside_block_braces;
 mod space_inside_hash_literal_braces;
 mod space_inside_parens;
+mod space_inside_reference_brackets;
 mod space_inside_string_interpolation;
 mod trailing_empty_lines;
 mod trailing_whitespace;
@@ -127,6 +128,7 @@ pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(space_inside_block_braces::def());
     cops.push(space_inside_hash_literal_braces::def());
     cops.push(space_inside_parens::def());
+    cops.push(space_inside_reference_brackets::def());
     cops.push(space_inside_string_interpolation::def());
     cops.push(trailing_empty_lines::def());
     cops.push(trailing_whitespace::def());

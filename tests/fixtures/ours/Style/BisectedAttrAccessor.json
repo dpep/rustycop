@@ -1,0 +1,35 @@
+{
+"cop": "Style/BisectedAttrAccessor",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/BisectedAttrAccessor.rb:1", "ruby": "3.4",
+"source": [
+"class A",
+"  attr_reader :a, :b, :a",
+"  attr_writer :a",
+"end",
+""],
+"offenses": [
+{"at":[2,23,2,24,2],"severity":"convention","message":"Combine both accessors into `attr_accessor :a`.","correctable":false},
+{"at":[3,15,3,16,2],"severity":"convention","message":"Combine both accessors into `attr_accessor :a`.","correctable":false}]},
+{"spec": "ours/Style/BisectedAttrAccessor.rb:6", "ruby": "3.4",
+"source": [
+"class A",
+"  attr_reader :a",
+"  private :foo",
+"  attr_writer :a",
+"  private",
+"  attr_writer :b",
+"  protected",
+"  attr_reader :b",
+"end",
+""],
+"offenses": [
+{"at":[2,15,2,16,2],"severity":"convention","message":"Combine both accessors into `attr_accessor :a`.","correctable":false},
+{"at":[4,15,4,16,2],"severity":"convention","message":"Combine both accessors into `attr_accessor :a`.","correctable":false}]}
+]
+}

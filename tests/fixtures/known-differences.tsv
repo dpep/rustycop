@@ -13,3 +13,8 @@ Lint/UnreachableCode	lint/unreachable_code_spec.rb:110.4	`retry` outside a rescu
 Naming/VariableNumber	naming/variable_number_spec.rb:30.13	`_1 = 1`: Prism rejects it, as Ruby does since 3.0, and RuboCop uses an older parser for targets below 3.3
 Naming/VariableNumber	naming/variable_number_spec.rb:30.28	`_1 = 1`: Prism rejects it, as Ruby does since 3.0, and RuboCop uses an older parser for targets below 3.3
 Naming/VariableNumber	naming/variable_number_spec.rb:30.39	`_1 = 1`: Prism rejects it, as Ruby does since 3.0, and RuboCop uses an older parser for targets below 3.3
+Lint/ScriptPermission	*	no fixture, since it is about the mode of a file; compared with RuboCop on whole projects
+Lint/ArgumentMismatch	*	finds nothing without `AllCops/UseProjectIndex`, and with it the whole project is RuboCop's
+Lint/DeprecatedReference	*	finds nothing without `AllCops/UseProjectIndex`, and with it the whole project is RuboCop's
+Lint/NameTypo	*	finds nothing without `AllCops/UseProjectIndex`, and with it the whole project is RuboCop's
+Lint/SuperArgumentMismatch	*	finds nothing without `AllCops/UseProjectIndex`, and with it the whole project is RuboCop's

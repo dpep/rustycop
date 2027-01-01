@@ -146,7 +146,7 @@ impl Value {
     }
 
     /// Ruby's `to_f`.
-    pub(crate) fn to_f(&self) -> f64 {
+    pub fn to_f(&self) -> f64 {
         match self {
             Value::Int(i) => *i as f64,
             Value::Float(f) => *f,

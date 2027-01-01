@@ -4,6 +4,7 @@
 mod layout;
 mod lint;
 mod metrics;
+mod migration;
 mod naming;
 mod style;
 pub mod support;
@@ -15,6 +16,7 @@ pub(crate) fn all() -> Vec<CopDef> {
     layout::add_to(&mut cops);
     lint::add_to(&mut cops);
     metrics::add_to(&mut cops);
+    migration::add_to(&mut cops);
     naming::add_to(&mut cops);
     style::add_to(&mut cops);
     cops

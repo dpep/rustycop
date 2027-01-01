@@ -1,0 +1,26 @@
+{
+"cop": "Lint/InheritException",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"EnforcedStyle": "standard_error",
+"SupportedStyles": ["standard_error","runtime_error"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/InheritException.rb:1", "ruby": "3.4",
+"source": [
+"Class.new(::Exception)",
+"Foo::Class.new(Exception)",
+"Class.new(Exception, 1)",
+"class A < M::Exception; end",
+"class << Exception; end",
+"class B < Exception; end",
+"class C < ::Exception; end",
+""],
+"offenses": [
+{"at":[1,11,1,21,11],"severity":"warning","message":"Inherit from `StandardError` instead of `Exception`.","correctable":true,"safe":false,"edits":[[10,21,"StandardError"]]},
+{"at":[7,11,7,21,11],"severity":"warning","message":"Inherit from `StandardError` instead of `Exception`.","correctable":true,"safe":false,"edits":[[160,171,"StandardError"]]}]}
+]
+}

@@ -1,0 +1,33 @@
+{
+"cop": "Style/MagicCommentFormat",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "snake_case",
+"SupportedStyles": ["snake_case","kebab_case"],
+"DirectiveCapitalization": "lowercase",
+"ValueCapitalization": null,
+"SupportedCapitalizations": ["lowercase","uppercase"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/MagicCommentFormat.rb:1", "ruby": "3.4",
+"source": [
+"#!/usr/bin/env ruby",
+"# Frozen-String-Literal: TRUE",
+"# -*- frozen-string-literal: true; WARN_INDENT: false -*-",
+"# shareable-constant-value: none",
+"# RBS-Inline: enabled",
+"",
+"# frozen-string-literal: true",
+"x = 1",
+"# frozen-string-literal: true",
+""],
+"offenses": [
+{"at":[2,3,2,23,21],"severity":"convention","message":"Prefer lower snake case for magic comments.","correctable":true,"safe":true,"edits":[[22,43,"frozen_string_literal"]]},
+{"at":[3,7,3,27,21],"severity":"convention","message":"Prefer lower snake case for magic comments.","correctable":true,"safe":true,"edits":[[56,77,"frozen_string_literal"]]},
+{"at":[3,36,3,46,11],"severity":"convention","message":"Prefer lower snake case for magic comments.","correctable":true,"safe":true,"edits":[[85,96,"warn_indent"]]},
+{"at":[4,3,4,26,24],"severity":"convention","message":"Prefer lower snake case for magic comments.","correctable":true,"safe":true,"edits":[[110,134,"shareable_constant_value"]]},
+{"at":[7,3,7,23,21],"severity":"convention","message":"Prefer lower snake case for magic comments.","correctable":true,"safe":true,"edits":[[166,187,"frozen_string_literal"]]}]}
+]
+}

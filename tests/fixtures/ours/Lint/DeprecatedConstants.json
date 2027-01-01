@@ -1,0 +1,29 @@
+{
+"cop": "Lint/DeprecatedConstants",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"DeprecatedConstants": {"NIL":{"Alternative":"nil","DeprecatedVersion":"2.4"},"TRUE":{"Alternative":"true","DeprecatedVersion":"2.4"},"FALSE":{"Alternative":"false","DeprecatedVersion":"2.4"},"Net::HTTPServerException":{"Alternative":"Net::HTTPClientException","DeprecatedVersion":"2.6"},"Random::DEFAULT":{"Alternative":"Random.new","DeprecatedVersion":"3.0"},"Struct::Group":{"Alternative":"Etc::Group","DeprecatedVersion":"3.0"},"Struct::Passwd":{"Alternative":"Etc::Passwd","DeprecatedVersion":"3.0"}},
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/DeprecatedConstants.rb:1", "ruby": "3.4",
+"source": [
+"::NIL",
+"Net::HTTPServerException",
+"::Net::HTTPServerException",
+"NIL::A",
+"Foo::NIL",
+"Random::DEFAULT",
+"Struct::Group = NIL",
+"__ENCODING__",
+""],
+"offenses": [
+{"at":[1,1,1,5,5],"severity":"warning","message":"Use `nil` instead of `::NIL`, deprecated since Ruby 2.4.","correctable":true,"safe":true,"edits":[[0,5,"nil"]]},
+{"at":[2,1,2,24,24],"severity":"warning","message":"Use `Net::HTTPClientException` instead of `Net::HTTPServerException`, deprecated since Ruby 2.6.","correctable":true,"safe":true,"edits":[[6,30,"Net::HTTPClientException"]]},
+{"at":[3,1,3,26,26],"severity":"warning","message":"Use `Net::HTTPClientException` instead of `::Net::HTTPServerException`, deprecated since Ruby 2.6.","correctable":true,"safe":true,"edits":[[31,57,"Net::HTTPClientException"]]},
+{"at":[4,1,4,3,3],"severity":"warning","message":"Use `nil` instead of `NIL`, deprecated since Ruby 2.4.","correctable":true,"safe":true,"edits":[[58,61,"nil"]]},
+{"at":[6,1,6,15,15],"severity":"warning","message":"Use `Random.new` instead of `Random::DEFAULT`, deprecated since Ruby 3.0.","correctable":true,"safe":true,"edits":[[74,89,"Random.new"]]},
+{"at":[7,17,7,19,3],"severity":"warning","message":"Use `nil` instead of `NIL`, deprecated since Ruby 2.4.","correctable":true,"safe":true,"edits":[[106,109,"nil"]]}]}
+]
+}

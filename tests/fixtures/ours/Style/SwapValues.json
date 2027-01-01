@@ -1,0 +1,32 @@
+{
+"cop": "Style/SwapValues",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/SwapValues.rb:1", "ruby": "3.4",
+"source": [
+"tmp = a; a = b; b = tmp",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"convention","message":"Replace this and assignments at lines 1 and 1 with `a, b = b, a`.","correctable":true,"safe":false,"edits":[[0,23,"a, b = b, a"]]}]},
+{"spec": "ours/Style/SwapValues.rb:3", "ruby": "3.4",
+"source": [
+"foo do",
+"  tmp = A::B",
+"  A::B = ::C",
+"  ::C = tmp",
+"end",
+""],
+"offenses": [{"at":[2,3,2,12,10],"severity":"convention","message":"Replace this and assignments at lines 3 and 4 with `A::B, ::C = ::C, A::B`.","correctable":true,"safe":false,"edits":[[9,44,"A::B, ::C = ::C, A::B"]]}]},
+{"spec": "ours/Style/SwapValues.rb:9", "ruby": "3.4",
+"source": [
+"tmp = a",
+"a = b # why",
+"b = tmp",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"convention","message":"Replace this and assignments at lines 2 and 3 with `a, b = b, a`.","correctable":false}]}
+]
+}
