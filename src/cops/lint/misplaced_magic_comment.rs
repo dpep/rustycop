@@ -13,6 +13,7 @@ const ENCODING: &str = "The `encoding` magic comment is ignored unless placed on
 const AFTER_CODE: &str = "The `frozen_string_literal` magic comment is ignored after any code.";
 const ABOVE_SHEBANG: &str = "A magic comment above a shebang renders the shebang ineffective.";
 
+const BINARY: &str = "a magic comment whose letters are no letters in the file's encoding";
 const UNCLEAR: &str = "where Ruby runs decides what the encoding is";
 
 pub(crate) fn def() -> CopDef {
@@ -38,10 +39,14 @@ impl Cop for MisplacedMagicComment {
         {
             cx.offense(*shebang, ABOVE_SHEBANG);
         }
+        let is_binary = cx.source().is_binary();
         for &comment in cx.comments() {
             let Some(magic) = written_alone(comment, cx) else {
                 continue;
             };
+            if is_binary && !cx.text(comment).is_ascii() {
+                return cx.hand_over(BINARY);
+            }
             if let Some(name) = magic.value(Magic::Encoding) {
                 if is_misplaced_encoding(comment, cx) {
                     check_encoding(comment, &name, cx);
