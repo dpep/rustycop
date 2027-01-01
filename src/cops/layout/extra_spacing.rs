@@ -320,7 +320,10 @@ impl<'a> Spacings<'a> {
     fn varies(&mut self, at: Span, cx: &mut Cx<'a>) -> bool {
         let line = cx.line(at.start);
         let on_line = self.on_line(line, cx);
-        let Some(&placed) = on_line.iter().find(|placed| placed.token.span == at) else {
+        let Some(&placed) = on_line
+            .iter()
+            .find(|placed| placed.token.span.start == at.start)
+        else {
             return false;
         };
         let group = self.group_with(line, cx);

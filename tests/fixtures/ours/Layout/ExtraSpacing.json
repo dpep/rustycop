@@ -951,6 +951,12 @@
 "\\",
 "# a",
 ""],
-"offenses": [{"at":[1,6,1,12,7],"severity":"convention","message":"Unnecessary spacing detected.","correctable":true,"safe":true,"edits":[[5,12,""]]}]}
+"offenses": [{"at":[1,6,1,12,7],"severity":"convention","message":"Unnecessary spacing detected.","correctable":true,"safe":true,"edits":[[5,12,""]]}]},
+{"spec": "ours/Layout/ExtraSpacing.rb:593", "ruby": "3.4",
+"source": [
+"%w[  \\",
+"a  b ]",
+""],
+"offenses": []}
 ]
 }
