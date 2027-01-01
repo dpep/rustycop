@@ -60,18 +60,24 @@ fn one(section: &Section, config: &CopConfig) -> Const {
 }
 
 fn hash(map: &Map) -> Const {
-    let key = |key: &str| {
+    let key = |key: &str, value: &Value| {
         // All of these may have been something else than a string.
         let is_word = key.starts_with(|c: char| c.is_ascii_alphabetic() || c == '_')
             && !matches!(
                 &*key.to_ascii_lowercase(),
                 "true" | "false" | "null" | "nil"
             );
+        // The config has symbols like this. A string in quotes that looks the same won't
+        // have a symbol for its value.
+        let symbol = key.strip_prefix(':').filter(|name| !name.is_empty());
+        if let (Some(name), Value::Symbol(_)) = (symbol, value) {
+            return Some(Const::Sym(name.into()));
+        }
         is_word.then(|| Const::Str(key.into()))
     };
     let pairs = map
         .iter()
-        .map(|(name, value)| Some((key(name)?, of(value))));
+        .map(|(name, value)| Some((key(name, value)?, of(value))));
     pairs
         .collect::<Option<_>>()
         .map_or(Const::Opaque("settings with unusual names"), Const::Hash)

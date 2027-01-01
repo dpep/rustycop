@@ -3,6 +3,7 @@ inherit_from: .rubocop_todo.yml
 require:
   - ./cops/settings.rb
   - ./cops/no_puts.rb
+  - ./cops/comments.rb
 
 inherit_mode:
   merge:
@@ -37,3 +38,10 @@ Acme/NoPuts:
     - lib/**/*.rb
   Exclude:
     - app/quiet.rb
+
+Acme/Comments:
+  Include:
+    - magic/**/*.rb
+  Inverse:
+    :any?: :none?
+    :!=: :==

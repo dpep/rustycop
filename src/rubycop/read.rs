@@ -833,6 +833,12 @@ impl<'x, 'l> Reader<'x, 'l> {
     fn module(&mut self, home: usize) -> (Vec<usize>, Vec<Member<'l>>) {
         self.home = home;
         self.body(self.modules[home].node.body());
+        // By a file of rubocop-rspec's that isn't among those read.
+        if self.modules[home].path == "RuboCop::AST::Node"
+            && let Named::Here(added) = at_path(self.modules, "RuboCop::RSpec::Node")
+        {
+            self.mixins.push(added);
+        }
         (
             std::mem::take(&mut self.mixins),
             std::mem::take(&mut self.members),
@@ -891,11 +897,67 @@ impl<'x, 'l> Reader<'x, 'l> {
                         self.refuse(*odd, format!("`{}` in `class << self`", odd.kind().name()));
                     }
                 }
+                Kind::Block if let Some(matchers) = self.matchers_of_each(node) => {
+                    for (at, name, pattern) in matchers {
+                        self.add(at, name, MemberKind::Matcher(pattern, false), is_public);
+                    }
+                }
                 // Constants are looked up when something uses them.
                 Kind::Casgn | Kind::Lvasgn | Kind::Str | Kind::Class | Kind::Module => {}
                 kind => self.refuse(node, format!("`{}` in the class body", kind.name())),
             }
         }
+    }
+
+    /// Names and patterns, each with its place, of
+    /// `HASH.each { |name, options| def_node_matcher name, options[:key] }`.
+    fn matchers_of_each(&self, node: Node<'l>) -> Option<Vec<(Node<'l>, &'l str, Node<'l>)>> {
+        let each = node
+            .send_node()
+            .filter(|call| call.is_method("each") && !call.has_arguments())?;
+        let list = each.receiver().filter(|list| list.namespace().is_none())?;
+        let list = self.modules.constant(
+            self.home,
+            list.name().filter(|_| list.kind() == Kind::Const)?,
+        )??;
+        let hash = match list.is_method("freeze") {
+            true => list.receiver()?,
+            false => list,
+        };
+        let body = node
+            .body()
+            .filter(|body| body.is_command("def_node_matcher"))?;
+        let args: Vec<_> = body.arguments().collect();
+        let params: Vec<_> = node.arguments().collect();
+        let (&[name, options], &[first, second]) = (&args[..], &params[..]) else {
+            return None;
+        };
+        let is_param = |used: Node<'l>, param: Node<'l>| {
+            used.kind() == Kind::Lvar && param.kind() == Kind::Arg && used.name() == param.name()
+        };
+        let key = options.first_argument().filter(|_| options.is_method("[]"));
+        let key = key.filter(|key| key.kind() == Kind::Sym)?.name()?;
+        if hash.kind() != Kind::Hash
+            || !is_param(name, first)
+            || !is_param(options.receiver()?, second)
+        {
+            return None;
+        }
+        let of_pair = |pair: Node<'l>| {
+            let name = pair.key().filter(|key| key.kind() == Kind::Sym)?.name()?;
+            let options = pair
+                .pair_value()
+                .filter(|value| value.kind() == Kind::Hash)?;
+            let mut found = options
+                .pairs()
+                .filter(|pair| pair.key().and_then(Node::name) == Some(key));
+            let pattern = found
+                .next()
+                .filter(|_| found.next().is_none())?
+                .pair_value()?;
+            Some((pair, name, pattern))
+        };
+        hash.children().map(of_pair).collect()
     }
 
     fn class_call(&mut self, node: Node<'l>, is_public: &mut bool) {
@@ -921,6 +983,9 @@ impl<'x, 'l> Reader<'x, 'l> {
                             let kind = MemberKind::Unknown("`==` of `Comparable`".into());
                             self.add(node, "==", kind, true);
                         }
+                        // Calling a method of it makes a refusal of its own.
+                        _ if name == "PathUtil" && self.modules[self.home].path == UTIL => {}
+                        Named::Here(index) if self.modules[index].path == "RuboCop::PathUtil" => {}
                         Named::Here(index) => found.push(index),
                         Named::Rubocop(path) if HARMLESS_MIXINS.contains(&own_name(&path)) => {}
                         _ => self.refuse(node, format!("`include {}`", module.source())),
@@ -1131,9 +1196,12 @@ impl<'x, 'l> Reader<'x, 'l> {
     }
 
     fn add(&mut self, node: Node<'l>, name: &str, kind: MemberKind<'l>, is_public: bool) {
-        // The checksum is for RuboCop's cache of results.
-        const OURS: [&str; 4] = [
+        // The checksum is for RuboCop's cache of results, `offenses` only raises in
+        // `Base`, and `heredoc_range` is for `--disable-uncorrectable`.
+        const OURS: [&str; 6] = [
             "message",
+            "offenses",
+            "heredoc_range",
             "on_new_investigation",
             "on_investigation_end",
             "external_dependency_checksum",

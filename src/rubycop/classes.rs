@@ -3,7 +3,7 @@
 use super::ir::{Place, Static};
 use super::regex::Regex;
 use super::run::{Flow, Run, in_order};
-use super::value::{RegexRef, Value};
+use super::value::{List, RegexRef, Value};
 use crate::source::TokenKind;
 use crate::tree::Ast;
 use std::rc::Rc;
@@ -43,6 +43,12 @@ impl<'r> Run<'r, '_, '_> {
                 Some(found) => Value::Match(Rc::clone(found)),
                 None => return self.escape(at, "`Regexp.last_match`"),
             },
+            (Static::EnumerableMethods, []) => {
+                let names = ENUMERABLE.iter().map(|name| Value::sym(name));
+                Value::Partly(List::new(names.collect()))
+            }
+            (Static::NewLvar, [Value::Sym(name)]) => Value::Lvar(name.clone()),
+            (Static::ReadMagic, [Value::Str(line)]) => Value::Magic(line.clone()),
             (Static::ToArray, [Value::Nil]) => Value::list(Vec::new()),
             (Static::ToArray, [list @ Value::Array(_)]) => list.clone(),
             (Static::ToArray, [Value::Set(list)]) => Value::list(list.to_vec()),
@@ -85,6 +91,11 @@ impl<'r> Run<'r, '_, '_> {
                 })
             }
             (Static::JoinPath, parts) => {
+                let list = match parts {
+                    [Value::Array(list)] => Some(list.to_vec()),
+                    _ => None,
+                };
+                let parts = list.as_deref().unwrap_or(parts);
                 let mut path = String::new();
                 for (n, part) in parts.iter().enumerate() {
                     let Value::Str(part) = part else {
@@ -161,6 +172,71 @@ impl<'r> Run<'r, '_, '_> {
         })
     }
 }
+
+/// What `Enumerable` has in Ruby 2.7 with `set`. Later ones have more, and so may a
+/// project's gems.
+const ENUMERABLE: [&str; 60] = [
+    "all?",
+    "any?",
+    "chain",
+    "chunk",
+    "chunk_while",
+    "collect",
+    "collect_concat",
+    "count",
+    "cycle",
+    "detect",
+    "drop",
+    "drop_while",
+    "each_cons",
+    "each_entry",
+    "each_slice",
+    "each_with_index",
+    "each_with_object",
+    "entries",
+    "filter",
+    "filter_map",
+    "find",
+    "find_all",
+    "find_index",
+    "first",
+    "flat_map",
+    "grep",
+    "grep_v",
+    "group_by",
+    "include?",
+    "inject",
+    "lazy",
+    "map",
+    "max",
+    "max_by",
+    "member?",
+    "min",
+    "min_by",
+    "minmax",
+    "minmax_by",
+    "none?",
+    "one?",
+    "partition",
+    "reduce",
+    "reject",
+    "reverse_each",
+    "select",
+    "slice_after",
+    "slice_before",
+    "slice_when",
+    "sort",
+    "sort_by",
+    "sum",
+    "take",
+    "take_while",
+    "tally",
+    "to_a",
+    "to_h",
+    "to_set",
+    "uniq",
+    "zip",
+];
 
 fn basename(path: &str) -> &str {
     let trimmed = path.trim_end_matches('/');

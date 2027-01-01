@@ -1,5 +1,6 @@
 //! Ruby's objects, as far as cops use them.
 
+use super::facts::Kinds;
 use super::ir::{Class, Given};
 use super::regex::{Match, Regex};
 use crate::source::{Comment, Span};
@@ -49,8 +50,12 @@ pub(super) enum Const {
     Regex(Box<Regex>),
     /// `->(_) { true }`
     Anything,
+    /// `lambda(&:send_type?)`
+    OfKind(Kinds),
     /// See `Value::Opaque`.
     Opaque(&'static str),
+    /// See `Value::Partly`.
+    Partly(Box<[Const]>),
     Class(Class),
 }
 
@@ -99,6 +104,16 @@ pub(super) enum Value<'r> {
     Corrector,
     /// `->(_) { true }`, which a pattern compares with.
     Anything,
+    /// `lambda(&:send_type?)`, likewise.
+    OfKind(Kinds),
+    /// An array or set with these, and maybe others that only Ruby knows.
+    Partly(List<'r>),
+    /// `s(:lvar, name)`, which a node is compared with.
+    Lvar(Text<'r>),
+    /// RuboCop's `MagicComment.parse` of a line.
+    Magic(Text<'r>),
+    /// An enumerator that hands over arrays, each as one value.
+    Groups(Rc<[Value<'r>]>),
     /// Something real that nothing here can be done with. It says what it is.
     Opaque(&'static str),
 }
@@ -270,7 +285,9 @@ impl<'r> Value<'r> {
             Const::Hash(pairs) => Value::Hash(Dict::Ref(pairs)),
             Const::Regex(regex) => Value::Regex(RegexRef::Ref(regex)),
             Const::Opaque(what) => Value::Opaque(what),
+            Const::Partly(values) => Value::Partly(List::Ref(values)),
             Const::Anything => Value::Anything,
+            Const::OfKind(kinds) => Value::OfKind(*kinds),
             Const::Class(class) => Value::Class(*class),
         }
     }
@@ -289,6 +306,7 @@ impl<'r> Value<'r> {
             Value::Str(text) => Const::Str((**text).into()),
             Value::Array(values) => Const::Array(list(values)?),
             Value::Set(values) => Const::Set(list(values)?),
+            Value::Partly(values) => Const::Partly(list(values)?),
             Value::Hash(dict) => {
                 if let Dict::Own(pairs) = dict
                     && !matches!(pairs.fallback, Fallback::Value(Value::Nil))
@@ -302,6 +320,7 @@ impl<'r> Value<'r> {
             Value::Regex(regex) => Const::Regex(Box::new((**regex).clone())),
             Value::Class(class) => Const::Class(*class),
             Value::Anything => Const::Anything,
+            Value::OfKind(kinds) => Const::OfKind(*kinds),
             _ => return None,
         })
     }
@@ -354,7 +373,7 @@ impl<'r> Value<'r> {
             Value::OneOf(_) => "the type of a token",
             Value::Associated => "the comments of nodes",
             Value::Block(_) => "a block",
-            Value::Each(_) => "an Enumerator",
+            Value::Each(_) | Value::Groups(_) => "an Enumerator",
             Value::Ints(..) => "a Range",
             Value::Node(_) => "a node",
             Value::Location(_) => "a node's loc",
@@ -367,7 +386,10 @@ impl<'r> Value<'r> {
             Value::Buffer => "a source buffer",
             Value::Corrector => "the corrector",
             Value::Opaque(what) => what,
-            Value::Anything => "a lambda",
+            Value::Anything | Value::OfKind(_) => "a lambda",
+            Value::Partly(_) => "a list that only Ruby has all of",
+            Value::Lvar(_) => "a node that the cop makes",
+            Value::Magic(_) => "a magic comment",
         }
     }
 }

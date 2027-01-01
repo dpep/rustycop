@@ -260,3 +260,39 @@ def nothing
   return @nothing if defined?(@nothing)
   @nothing = nil
 end
+
+def answer = [to_enum(:walk, [1, [2, [3]]]).count, to_enum(:walk, []).count]
+def walk(list, &block)
+  yield list if list.size > 1
+  list.each { |item| item.is_a?(Array) ? walk(item, &block) : yield }
+end
+
+def answer = [ask('x'), ask(:y), last.call(1)]
+def ask(value) = chosen(value).call(value)
+def chosen(value) = value.is_a?(String) ? Shout : Wrap
+def last = Wrap
+module Shout
+  def self.call(text) = "#{text.upcase}!"
+end
+module Wrap
+  def self.call(value, by = 1) = [twice(value), by]
+  def self.twice(value) = [value, value]
+end
+
+def answer
+  found = []
+  [1, 2, 3].each_cons(2).with_index(5) { |(a, b), n| found << [a, b, n] }
+  [7, 8, 9].each_slice(2).with_index { |some, n| found << [some, n] }
+  found
+end
+
+def answer = [grouped([1, 2, 3], by: method(:odd)).to_a, grouped([[1, 2], [3, 4]], by: method(:same)).to_a]
+def grouped(list, by:) = list.group_by(&by)
+def odd(n) = n != 2
+def same(list) = list.size
+
+def answer
+  found = []
+  kept = %w[a b].product([1, 2]) { |letter, n| found << "#{letter}#{n}" }
+  [found, kept]
+end

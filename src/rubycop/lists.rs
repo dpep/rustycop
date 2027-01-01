@@ -31,6 +31,28 @@ impl<'r> Run<'r, '_, '_> {
                 }
                 return Ok(Some(whole));
             }
+            if method == Method::SelectInPlace {
+                let Some(Value::Array(kept)) =
+                    self.enumerable(Method::Select, &|n| list.get(n), x, whole.clone())?
+                else {
+                    return Ok(None);
+                };
+                if kept.len() == list.len() {
+                    return Ok(Some(Value::Nil));
+                }
+                *self.change(list, x)? = kept.to_vec();
+                return Ok(Some(whole));
+            }
+            if let (Method::Product, [Value::Array(other)], Some(given)) =
+                (method, x.args, &x.call.given)
+            {
+                for a in list.to_vec() {
+                    for b in other.to_vec() {
+                        self.run_given(given, &[Value::array([a.clone(), b])], at, x.base)?;
+                    }
+                }
+                return Ok(Some(whole));
+            }
             if method == Method::ReverseEach {
                 let values = list.to_vec();
                 let back = |n| values.len().checked_sub(n + 1).and_then(|n| values.get(n));
@@ -80,7 +102,7 @@ impl<'r> Run<'r, '_, '_> {
                 self.allow_size(size.saturating_mul(times).saturating_mul(32), at)?;
                 Value::list(vec![list.to_vec(); times].concat())
             }
-            (Method::Minus, [Value::Array(other)]) => {
+            (Method::Minus | Method::Difference, [Value::Array(other)]) => {
                 let other = other.to_vec();
                 let mut values = Vec::new();
                 for value in list.to_vec() {
@@ -235,6 +257,15 @@ impl<'r> Run<'r, '_, '_> {
                     let values = self.uniq(values, x)?;
                     return Ok(Some(Value::Set(List::new(values))));
                 }
+                (Method::Minus, [Value::Array(other) | Value::Set(other)]) => {
+                    let (mut kept, other) = (Vec::new(), other.to_vec());
+                    for value in list.to_vec() {
+                        if !self.has(&other, &value, x)? {
+                            kept.push(value);
+                        }
+                    }
+                    return Ok(Some(Value::Set(List::new(kept))));
+                }
                 _ => {}
             }
         } else if !matches!(
@@ -246,6 +277,29 @@ impl<'r> Run<'r, '_, '_> {
         }
         let whole = Value::Set(list.clone());
         self.enumerable(method, &|n| list.get(n), x, whole)
+    }
+
+    /// See `Value::Partly`.
+    pub(super) fn partly(&self, method: Method, list: &List<'r>, x: &Args<'_, 'r>) -> Found<'r> {
+        if x.call.given.is_some() || !x.keywords.is_empty() {
+            return Ok(None);
+        }
+        Ok(Some(match (method, x.args) {
+            (Method::ToSet, []) => Value::Partly(list.clone()),
+            (
+                Method::Plus | Method::Union,
+                [Value::Array(other) | Value::Set(other) | Value::Partly(other)],
+            ) => {
+                let mut values = list.to_vec();
+                values.extend(other.to_vec());
+                Value::Partly(List::new(values))
+            }
+            (Method::Includes, [wanted]) => match self.has(&list.to_vec(), wanted, x)? {
+                true => Value::Bool(true),
+                false => return Ok(None),
+            },
+            _ => return Ok(None),
+        }))
     }
 
     pub(super) fn each(
@@ -411,7 +465,7 @@ impl<'r> Run<'r, '_, '_> {
                 let Some(groups) = groups(method, all().collect(), &x.args[0]) else {
                     return Ok(None);
                 };
-                Value::Each(groups.into())
+                Value::Groups(groups.into())
             }
             (Method::Grep | Method::GrepV, [wanted]) => {
                 let mut found = Vec::new();
@@ -525,7 +579,7 @@ impl<'r> Run<'r, '_, '_> {
                     None => chunks.push(vec![value]),
                 }
             }
-            return Ok(Some(Value::Each(
+            return Ok(Some(Value::Groups(
                 chunks.into_iter().map(Value::list).collect(),
             )));
         }
@@ -718,6 +772,7 @@ impl<'r> Run<'r, '_, '_> {
 fn compare<'r>(a: &Value<'r>, b: &Value<'r>) -> Option<std::cmp::Ordering> {
     match (a, b) {
         (Value::Int(a), Value::Int(b)) => Some(a.cmp(b)),
+        (Value::Nil, Value::Nil) => Some(std::cmp::Ordering::Equal),
         (Value::Str(a), Value::Str(b)) | (Value::Sym(a), Value::Sym(b)) => Some((**a).cmp(&**b)),
         (Value::Array(a), Value::Array(b)) => {
             let (a, b) = (a.to_vec(), b.to_vec());

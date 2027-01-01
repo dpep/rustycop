@@ -63,6 +63,8 @@ pub(super) struct Program {
     pub(super) message_constant: Option<usize>,
     /// The classes that it has objects of. The first is the cop's own.
     pub(super) types: Vec<Type>,
+    /// The methods of modules that are handed on.
+    pub(super) modules: Vec<FxHashMap<String, Result<Callee, Refusal>>>,
     /// By the type of a node, the place of its class there.
     pub(super) node_types: Vec<Option<usize>>,
     /// Calls by the names that `public_send` may get.
@@ -221,6 +223,8 @@ pub(super) struct Matcher {
 pub(super) enum Supply {
     /// An argument of the matcher, from 0.
     Positional(usize),
+    /// Likewise, for a pattern that asks no more than `equal?(%1)`.
+    Identical(usize),
     Named(String),
     Constant(usize),
     /// A method of the cop that `#name` calls.
@@ -263,6 +267,8 @@ pub(super) enum Given {
     Own(Callee),
     /// `&block`
     Value(Box<Expr>),
+    /// What counts how often `to_enum(:name).count` is yielded to.
+    Tally,
 }
 
 impl Given {
@@ -354,6 +360,8 @@ pub(super) enum Expr {
     /// By its place in `Program::sections`.
     Setting(usize),
     Yield(Vec<Expr>, Place),
+    /// How often a call yields to `Given::Tally`.
+    CountYields(Box<Expr>, Place),
     BlockGiven,
     Seq(Vec<Expr>),
     If(Box<(Expr, Expr, Expr)>),
@@ -442,6 +450,12 @@ pub(super) enum Static {
     LeadingLines,
     /// `Regexp.last_match`, in the block of a `scan`.
     LastMatch,
+    /// RuboCop's `MagicComment.parse`.
+    ReadMagic,
+    /// `s(:lvar, name)`
+    NewLvar,
+    /// `Enumerable.instance_methods`
+    EnumerableMethods,
 }
 
 /// The classes that a cop can ask about with `is_a?`.
@@ -464,6 +478,8 @@ pub(super) enum Class {
     Utf8,
     /// `Parser::Source::Map::Heredoc`, which a heredoc's `loc` is.
     HeredocMap,
+    /// A module as something to hand on, by its place in `Program::modules`.
+    Module(usize),
     /// `Module.new`, by where that is.
     Made(Place),
 }

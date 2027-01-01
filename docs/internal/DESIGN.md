@@ -199,6 +199,8 @@ without `Object#blank?` are all noticed rather than guessed. D6 has how such a c
 
 Interests come from running each hook on a call whose name is none that it compares with. If that provably returns
 without having done anything, the cop sees only the names it compares with. When in doubt it sees every call.
+`Enumerable.instance_methods` in `RESTRICT_ON_SEND` is such a doubt, as a project's gems may add to it: the cop sees
+every call, and an offense for a name that isn't known to be on the list goes to RuboCop.
 
 What the interpreter knows of RuboCop is recorded from RuboCop: which nodes have which methods (`facts.txt`), what these
 answer (`probe.txt`), the tokens of files and the comments that belong to nodes (`tokens.txt`), and what Ruby makes of

@@ -431,7 +431,8 @@ fn a_projects_settings_are_those_of_rubocop() {
         vars: BTreeMap::new(),
     };
     let mut configs = ConfigStore::new(env, LoadOptions::default(), None, false).unwrap();
-    let files = ["cops/no_puts.rb", "cops/settings.rb"].map(|path| (path, read(path)));
+    let files =
+        ["cops/comments.rb", "cops/no_puts.rb", "cops/settings.rb"].map(|path| (path, read(path)));
     let files = files.each_ref().map(|(path, code)| (*path, &**code));
     let cops = super::read(&files, &[]);
     let expected: BTreeMap<String, Vec<(String, u32, String)>> =

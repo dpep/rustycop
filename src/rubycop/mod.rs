@@ -173,6 +173,8 @@ struct Compiled {
     initializer: Option<usize>,
     /// `RESTRICT_ON_SEND`, when there is one.
     restrict: Option<Vec<String>>,
+    /// Only Ruby knows all of its names.
+    is_restrict_partial: bool,
 }
 
 fn compile<'l>(
@@ -242,6 +244,18 @@ fn compile<'l>(
             None
         }
     };
+    let is_restrict_partial = matches!(lowerer.own_constant("RESTRICT_ON_SEND"), Some(Ok(index))
+        if matches!(lowerer.program.constants[index], Const::Partly(_)));
+    let program = &lowerer.program;
+    let has_memory = !program.ivars.is_empty()
+        || parts
+            .members
+            .iter()
+            .any(|m| matches!(m.kind, read::MemberKind::Limit(_)));
+    if is_restrict_partial && has_memory {
+        let at = library.place(modules[cop].file, modules[cop].node);
+        refusals.push(library.refusal(at, "a `RESTRICT_ON_SEND` that only Ruby has all of"));
+    }
     if !refusals.is_empty() {
         return Err(refusals);
     }
@@ -260,6 +274,7 @@ fn compile<'l>(
         initializer,
         // An empty list restricts nothing.
         restrict: restrict.filter(|names| !names.is_empty()),
+        is_restrict_partial,
         program,
     };
     for (kind, enter, method) in hooks {
@@ -278,7 +293,7 @@ fn compile<'l>(
 }
 
 fn names_in(constant: &Const) -> Option<Vec<String>> {
-    let (Const::Array(values) | Const::Set(values)) = constant else {
+    let (Const::Array(values) | Const::Set(values) | Const::Partly(values)) = constant else {
         return None;
     };
     // A string never equals a method's name.
@@ -294,6 +309,7 @@ impl Compiled {
         let hooked = |table: &[Option<usize>], kind: Kind| table[kind as usize];
         let names = |kind: Kind| match hooked(&self.enter, kind) {
             None => Some(Vec::new()),
+            Some(_) if self.is_restrict_partial && kind.is_call() => None,
             Some(_) if self.restrict.is_some() && kind.is_call() => self.restrict.clone(),
             Some(method) => names::names(&self.program, method, &[kind]),
         };
@@ -344,7 +360,10 @@ impl Compiled {
             }
             for (method, node) in calls {
                 latest.set(*method);
-                run.callback(*method, node.map(|id| Value::Node(ast.node(id))))?;
+                let node = node.map(|id| ast.node(id));
+                run.is_unsure
+                    .set(node.is_some_and(|node| self.is_unlisted(node)));
+                run.callback(*method, node.map(Value::Node))?;
             }
             run.finish();
             Ok::<(), Refusal>(())
@@ -363,6 +382,10 @@ impl Compiled {
     }
 
     fn is_restricted(&self, node: Node<'_>) -> bool {
+        !self.is_restrict_partial && self.is_unlisted(node)
+    }
+
+    fn is_unlisted(&self, node: Node<'_>) -> bool {
         node.kind().is_call()
             && self.restrict.as_ref().is_some_and(|names| {
                 let name = node.method_name().unwrap_or_default();

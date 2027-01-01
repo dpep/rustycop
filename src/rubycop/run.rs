@@ -91,6 +91,10 @@ pub(super) struct Run<'r, 'c, 'a> {
     frames: RefCell<Vec<Frame<'r>>>,
     /// `$~`, while the block of a `scan` runs.
     pub(super) last_match: RefCell<Option<Rc<Match<'r>>>>,
+    /// Ruby may not call the cop for this node, so that it must not matter.
+    pub(super) is_unsure: Cell<bool>,
+    /// How often `Given::Tally` has run, while there is one.
+    yields: Cell<Option<i64>>,
     /// How many methods have been called.
     serial: Cell<u64>,
     /// Blocks that methods of the cop are running.
@@ -132,6 +136,8 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
             stack: RefCell::new(Vec::with_capacity(16)),
             frames: RefCell::new(Vec::with_capacity(4)),
             last_match: RefCell::new(None),
+            is_unsure: Cell::new(false),
+            yields: Cell::new(None),
             serial: Cell::new(0),
             active: RefCell::new(Vec::new()),
             stopped: RefCell::new(None),
@@ -386,6 +392,16 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
                 self.notes.borrow_mut().push(Note::Limit(option, value));
                 Value::Int(value)
             }
+            Expr::CountYields(call, at) => {
+                if self.yields.get().is_some() {
+                    return self.escape(*at, "`to_enum` inside another");
+                }
+                self.yields.set(Some(0));
+                let result = self.eval(call, base);
+                let count = self.yields.take().unwrap_or_default();
+                result?;
+                Value::Int(count)
+            }
             Expr::Yield(args, at) => {
                 let args = self.eval_all(args, base)?;
                 match self.given_to(base) {
@@ -429,7 +445,10 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
                 self.allow_size(text.len(), *at)?;
                 Value::string(text)
             }
-            Expr::AddOffense(offense) => self.add_offense(offense, base)?,
+            Expr::AddOffense(offense) => {
+                self.expect_sure(offense.place)?;
+                self.add_offense(offense, base)?
+            }
             Expr::SetField(of, index, value) => {
                 let value = self.eval(value, base)?;
                 let of = self.eval(of, base)?;
@@ -447,10 +466,12 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
             }
             Expr::Send(of, args, at) => self.send_named(of.as_deref(), args, *at, base)?,
             Expr::NoStyle => {
+                self.expect_sure(Place { file: 0, line: 1 })?;
                 self.notes.borrow_mut().push(Note::NoStyle);
                 Value::Nil
             }
             Expr::StyleDetected(sides, at) => {
+                self.expect_sure(*at)?;
                 let option = self.eval(&sides.0, base)?;
                 let Value::Str(option) = option else {
                     return self.escape(*at, "an unusual style parameter");
@@ -467,6 +488,7 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
                 Value::Nil
             }
             Expr::IgnoreNode(node, at) => {
+                self.expect_sure(*at)?;
                 let node = self.expect_node(node, *at, base)?;
                 self.state.borrow_mut().ignore(node);
                 Value::Opaque("the ignored nodes")
@@ -559,6 +581,13 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
         }
     }
 
+    fn expect_sure(&self, at: Place) -> Flow<'r, ()> {
+        match self.is_unsure.get() {
+            true => self.escape(at, "whether `RESTRICT_ON_SEND` has the method"),
+            false => Ok(()),
+        }
+    }
+
     fn eval_all(&self, exprs: &'r [Expr], base: usize) -> Flow<'r, Vec<Value<'r>>> {
         let mut values = Vec::with_capacity(exprs.len());
         for expr in exprs {
@@ -577,7 +606,7 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
     fn splat(&self, value: Value<'r>, at: Place) -> Flow<'r, Vec<Value<'r>>> {
         Ok(match value {
             Value::Array(list) | Value::Set(list) => list.to_vec(),
-            Value::Each(list) => list.to_vec(),
+            Value::Each(list) | Value::Groups(list) => list.to_vec(),
             Value::Nil => Vec::new(),
             Value::Node(node) => node.slots().map(Value::from).collect(),
             Value::Sym(_) | Value::Str(_) | Value::Int(_) => vec![value],
@@ -751,6 +780,10 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
                 [] => self.escape(at, "`&:name` without an argument"),
             },
             Given::Own(callee) => self.run_own(*callee, args.to_vec(), &[], None, at),
+            Given::Tally => {
+                self.yields.set(self.yields.get().map(|count| count + 1));
+                Ok(Value::Opaque("what `count` makes of a value"))
+            }
             Given::Value(_) => match self.given(given, at, base)? {
                 Some(block) => self.run_ref(block, args, at),
                 None => self.escape(at, "a block that isn't there"),
@@ -1107,7 +1140,9 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
             .supplies
             .iter()
             .map(|(name, supply)| match supply {
-                Supply::Positional(index) => Ok(Some(positional[*index].clone())),
+                Supply::Positional(index) | Supply::Identical(index) => {
+                    Ok(Some(positional[*index].clone()))
+                }
                 Supply::Constant(index) => Ok(Some(Value::of(&self.program.constants[*index]))),
                 Supply::Method(_) | Supply::Own(_) => Ok(None),
                 Supply::Named(_) => match keywords.iter().find(|(known, _)| known == name) {
@@ -1133,9 +1168,17 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
         let supplied: Vec<(&str, Arg<'_, 'r>)> = matcher
             .supplies
             .iter()
-            .zip(&tests)
-            .map(|((name, _), test)| (&**name, Arg::Call(test)))
-            .collect();
+            .zip(values.iter().zip(&tests))
+            .map(|((name, supply), (value, test))| {
+                let known = match (supply, value) {
+                    (Supply::Identical(_), Some(Value::Node(node))) => Arg::Slot(Slot::Node(*node)),
+                    (Supply::Identical(_), Some(Value::Nil)) => Arg::Slot(Slot::Nil),
+                    (Supply::Identical(_), _) => return self.escape(at, "`equal?` of a value"),
+                    _ => Arg::Call(test),
+                };
+                Ok((&**name, known))
+            })
+            .collect::<Flow<'r, _>>()?;
         take_gave_up();
         let captures = matcher.pattern.with(&supplied).capture_list(subject);
         self.check_regexes(at)?;

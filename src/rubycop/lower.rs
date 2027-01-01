@@ -9,7 +9,7 @@ use super::ir::{
 use super::methods::Method;
 use super::read::{
     Library, Member, MemberKind, Modules, Named, NodeClasses, Parts, at_path, constant_name,
-    cop_name, plain_class, singletons, statements,
+    cop_name, literal_name, plain_class, singletons, statements,
 };
 use super::regex::Regex;
 use super::value::Const;
@@ -57,6 +57,8 @@ pub(super) struct Lowerer<'x, 'l> {
     /// The module whose code is being read.
     home: usize,
     me: Me,
+    /// The modules that are values, by their place in `Program::modules`.
+    handed_on: Vec<usize>,
     /// Methods whose body is still to be read.
     waiting: Vec<Waiting<'l>>,
 }
@@ -147,6 +149,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             callees: FxHashMap::default(),
             functions: FxHashMap::default(),
             constants: FxHashMap::default(),
+            handed_on: Vec::new(),
             waiting: Vec::new(),
         }
     }
@@ -241,7 +244,9 @@ impl<'x, 'l> Lowerer<'x, 'l> {
                     me,
                     class: self.class,
                 });
-                Expr::Nil
+                // A constant may ask for it while it is read.
+                let what = format!("`{}`, which needs itself", member.name);
+                Expr::Escape(Box::new(self.program.refusal(member.at, what)))
             }
             MemberKind::Reader(name) if name.starts_with('@') => self.ivar(name),
             MemberKind::Reader(name) => Expr::Global(self.slot_of(name), member.at),
@@ -399,6 +404,10 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         let text = matcher.pattern.text().to_owned();
         let needs = matcher.pattern.needs().to_vec();
         let mut supplies = Vec::new();
+        let given_to = |asked: &str, me: &Self| {
+            let what = format!("an argument of `{asked}` in the pattern of `{name}`");
+            me.program.refusal(at, what)
+        };
         for need in needs {
             let is_call = calls(&text, &need);
             let supply = if let Some((module, method)) = need.rsplit_once('.') {
@@ -425,7 +434,13 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             } else if let Ok(number) = need.parse::<usize>() {
                 let positional = &mut self.program.matchers[index].positional;
                 *positional = number.max(*positional);
-                Supply::Positional(number - 1)
+                match is_for_predicate(&text, &need) {
+                    Some("equal?") => Supply::Identical(number - 1),
+                    Some(asked) => return Err(given_to(asked, self)),
+                    None => Supply::Positional(number - 1),
+                }
+            } else if let Some(asked) = is_for_predicate(&text, &need) {
+                return Err(given_to(asked, self));
             } else if need.starts_with(|c: char| c.is_ascii_uppercase()) {
                 match self.constant(&need) {
                     Ok(index) => Supply::Constant(index),
@@ -445,7 +460,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
     pub(super) fn finish(&mut self) {
         let (mut asked, mut of) = (0, 0);
         loop {
-            self.bodies();
+            self.bodies(0);
             // What may be called on any object is known only now, and reading it
             // may ask for more.
             let now = (self.asked.len() + self.symbols.len(), self.parts.len());
@@ -579,9 +594,11 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         self.class != 0 && matches!(me, Me::Own(_))
     }
 
-    /// Reads the bodies of the methods that were asked for so far.
-    fn bodies(&mut self) {
-        while let Some(next) = self.waiting.pop() {
+    /// Reads the bodies of the methods that were asked for so far, but for the first few.
+    fn bodies(&mut self, but: usize) {
+        while self.waiting.len() > but
+            && let Some(next) = self.waiting.pop()
+        {
             (self.home, self.me, self.class) = (next.home, next.me, next.class);
             let mut locals = Locals {
                 in_method: true,
@@ -952,7 +969,12 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         };
         // What can't be read here is no escape of the cop, until it is used.
         let escapes = self.program.escapes.len();
+        let waiting = self.waiting.len();
         let expr = self.expr(node, &mut locals);
+        // It may call what isn't read yet.
+        let reading = (self.home, self.me, self.class);
+        self.bodies(waiting);
+        (self.home, self.me, self.class) = reading;
         self.program.escapes.truncate(escapes);
         super::run::constant(&self.program, &expr, locals.slots).map_err(|refusal| refusal.what)
     }
@@ -1050,7 +1072,10 @@ impl<'x, 'l> Lowerer<'x, 'l> {
                 }
                 match self.constant(&name) {
                     Ok(index) => Expr::Constant(index),
-                    Err(what) => self.escape(node, what),
+                    Err(what) => match self.module_named(&name) {
+                        Some(module) if locals.in_method => Expr::Class(module),
+                        _ => self.escape(node, what),
+                    },
                 }
             }
             Kind::Lvar => match node.name().and_then(|name| locals.find(name)) {
@@ -1274,6 +1299,27 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         };
         let is_class = self.modules[module].node.kind() == Kind::Class;
         is_class.then(|| self.class_at(module))
+    }
+
+    /// A module as a value, with what can be called on it.
+    fn module_named(&mut self, name: &str) -> Option<Class> {
+        let Named::Here(module) = self.find(name) else {
+            return None;
+        };
+        let known = self.handed_on.iter().position(|known| *known == module);
+        Some(Class::Module(known.unwrap_or_else(|| {
+            self.handed_on.push(module);
+            self.program.modules.push(FxHashMap::default());
+            let members = singletons(self.library, self.modules, module);
+            for Member { name, .. } in members {
+                let callee = self.function(module, &name);
+                let methods = self.program.modules.last_mut();
+                if let (Some(callee), Some(methods)) = (callee, methods) {
+                    methods.insert(name, callee);
+                }
+            }
+            self.handed_on.len() - 1
+        })))
     }
 
     fn slot_of(&mut self, name: &str) -> usize {
@@ -1557,6 +1603,16 @@ impl<'x, 'l> Lowerer<'x, 'l> {
                 return self.on_class(node, &class, args, keywords, given, locals);
             }
         }
+        if name == "count"
+            && args.is_empty()
+            && given.is_none()
+            && let Some(inner) = receiver.filter(|inner| inner.is_command("to_enum"))
+            && let Some(called) = inner.first_argument().and_then(literal_name)
+            && self.class == 0
+            && inner.block_node().is_none()
+        {
+            return self.count_yields(inner, called, locals);
+        }
         // `map.with_index { ... }` maps, and an enumerator here doesn't know.
         if name == "with_index"
             && let Some(inner) = receiver
@@ -1595,6 +1651,33 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             safe: node.kind() == Kind::Csend,
             at,
         }))
+    }
+
+    /// `to_enum(:name, a).count`, for a method of the cop's own.
+    fn count_yields(&mut self, node: Node<'l>, called: &str, locals: &mut Locals<'l>) -> Expr {
+        let at = self.place(node);
+        let Arguments {
+            mut args,
+            keywords,
+            passed,
+        } = match self.arguments(node, locals) {
+            Ok(arguments) => arguments,
+            Err(escape) => return escape,
+        };
+        let callee = match self.me {
+            Me::Own(_) => self.callee(called),
+            Me::Module(_) => None,
+        };
+        match callee {
+            Some(Ok(callee)) if passed.is_none() => {
+                args.remove(0);
+                let given = Some(Box::new(Given::Tally));
+                let call = Expr::Own(callee, args, keywords, given, at);
+                Expr::CountYields(Box::new(call), at)
+            }
+            Some(Err(refusal)) => self.escape_as(refusal),
+            _ => self.escape(node, "`to_enum`"),
+        }
     }
 
     fn section(&mut self, section: Section) -> Expr {
@@ -1689,6 +1772,14 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         let at = self.place(node);
         let name = node.method_name().unwrap_or_default();
         let found = self.find(class);
+        let path = match &found {
+            Named::Here(module) => &*self.modules[*module].path,
+            Named::Rubocop(path) => path,
+            _ => "",
+        };
+        if let ("RuboCop::MagicComment", "parse", [_], None) = (path, name, &args[..], &given) {
+            return Expr::Static(Static::ReadMagic, args, at);
+        }
         let here = match &found {
             Named::Here(module) => std::slice::from_ref(module),
             Named::Several(modules) => modules,
@@ -1751,6 +1842,9 @@ impl<'x, 'l> Lowerer<'x, 'l> {
                 };
                 to_set(Expr::Array(args.into_iter().map(item).collect(), at))
             }
+            ("Enumerable", "instance_methods", 0) => {
+                Expr::Static(Static::EnumerableMethods, args, at)
+            }
             ("Set", "new", 0) => to_set(Expr::Array(Vec::new(), at)),
             ("Set", "new", 1) => to_set(args.remove(0)),
             ("Parser::Source::Range", "new", 3) => Expr::Static(Static::NewRange, args, at),
@@ -1787,6 +1881,12 @@ impl<'x, 'l> Lowerer<'x, 'l> {
     ) -> Expr {
         let at = self.place(node);
         if !locals.in_method {
+            if let ("lambda", Some(Given::Send(call))) = (name, &given)
+                && let Name::HasKind(kinds) = call.name
+            {
+                self.program.constants.push(Const::OfKind(kinds));
+                return Expr::Constant(self.program.constants.len() - 1);
+            }
             return self.escape(node, format!("`{name}`"));
         }
         if name == "leading_comment_lines"
@@ -1854,6 +1954,23 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             ("active_support_extensions_enabled?", 0) => {
                 let all = self.section(Section::Raw("AllCops".into()));
                 let option = vec![Expr::Str("ActiveSupportExtensionsEnabled".into())];
+                method_call(all, Method::At, option, at)
+            }
+            ("s", 2) if matches!(&args[0], Expr::Sym(kind) if kind == "lvar") => {
+                args.remove(0);
+                Expr::Static(Static::NewLvar, args, at)
+            }
+            ("method", 1) => match &args[0] {
+                Expr::Sym(called) => match self.callee(&called.clone()) {
+                    Some(Ok(callee)) => Expr::Lambda(Box::new(Given::Own(callee))),
+                    Some(Err(refusal)) => self.escape_as(refusal),
+                    None => self.escape(node, "`method`"),
+                },
+                _ => self.escape(node, "`method`"),
+            },
+            ("string_literals_frozen_by_default?", 0) => {
+                let all = self.section(Section::Raw("AllCops".into()));
+                let option = vec![Expr::Str("StringLiteralsFrozenByDefault".into())];
                 method_call(all, Method::At, option, at)
             }
             ("config_to_allow_offenses=", 1)
@@ -2154,4 +2271,36 @@ fn calls(pattern: &str, name: &str) -> bool {
     };
     let mut found = pattern.match_indices('#');
     found.any(|(at, _)| pattern[at + 1..].strip_prefix(name).is_some_and(after))
+}
+
+/// The predicate that a pattern hands `%name` or the constant `name` to, as in
+/// `equal?(%1)`. It is `equal?` only if the pattern does nothing else with it.
+fn is_for_predicate<'t>(pattern: &'t str, name: &str) -> Option<&'t str> {
+    let is_word = |c: char| c.is_alphanumeric() || matches!(c, '_' | ':');
+    let uses = pattern.match_indices(name).filter(|(at, _)| {
+        let (before, after) = (&pattern[..*at], &pattern[at + name.len()..]);
+        !before.ends_with(is_word) && !after.starts_with(is_word)
+    });
+    let mut found = Vec::new();
+    for (at, _) in uses {
+        let before = &pattern[..at];
+        let call = before
+            .rfind('(')
+            .filter(|open| !before[*open..].contains(')'));
+        found.push(call.and_then(|open| {
+            let is_call = |c: char| is_word(c) || matches!(c, '?' | '#' | '.');
+            let start = before[..open].trim_end_matches(is_call).len();
+            let asked = &before[start..open];
+            (asked.ends_with('?') && !asked.starts_with('#')).then_some(asked)
+        }));
+    }
+    let asked = found.iter().copied().flatten().next()?;
+    match asked == "equal?" && found.contains(&None) {
+        true => Some("equal? and more"),
+        false => found
+            .into_iter()
+            .flatten()
+            .find(|asked| *asked != "equal?")
+            .or(Some(asked)),
+    }
 }

@@ -222,6 +222,95 @@ fn a_mixin_gives_each_class_its_matchers() {
     );
 }
 
+#[test]
+fn a_constant_may_come_from_a_modules_method() {
+    let body = "module Names\n  ALL = { a: [:x, 1], b: [:y, 2], c: [:x, 3] }.freeze\n  module_function\n  \
+                def first = ALL.keys.first\n  \
+                def of(*kinds) = ALL.filter_map { |name, (kind, _)| name if kinds.include?(kind) }\nend\n\
+                FIRST = Names.first\nSOME = Names.of(:x).freeze\n\
+                def on_new_investigation = add_offense(processed_source.ast, message: [FIRST, SOME].inspect)";
+    assert_eq!(message(body, "x"), Ok(Some("[:a, [:a, :c]]".into())));
+    // Ruby would look for the constant while it makes it.
+    let body = "module Names\n  module_function\n  def all = LIST\nend\nLIST = Names.all\n\
+                def on_new_investigation = add_offense(processed_source.ast, message: LIST.inspect)";
+    assert!(message(body, "x").is_err());
+}
+
+#[test]
+fn a_pattern_may_ask_which_node_it_is() {
+    let body = |pattern: &str| {
+        format!(
+            "def_node_matcher :it?, '{pattern}'\n\
+             def on_send(node) = add_offense(node, message: node.each_child_node.map {{ |x| it?(node, x) ? 1 : 0 }}.inspect)"
+        )
+    };
+    let says = |pattern: &str| message(&body(pattern), "foo(1, 1)");
+    assert_eq!(says("(send _ _ equal?(%1) _)"), Ok(Some("[1, 0]".into())));
+    // Nodes with the same code are equal otherwise.
+    assert_eq!(says("(send _ _ %1 _)"), Ok(Some("[1, 1]".into())));
+    for (asked, pattern) in [
+        ("equal? and more", "(send _ _ equal?(%1) %1)"),
+        ("method?", "(send _ _ !method?(%1) _)"),
+    ] {
+        let why = format!("probe.rb:5: an argument of `{asked}` in the pattern of `it?`");
+        assert_eq!(says(pattern), Err(why));
+    }
+}
+
+#[test]
+fn matchers_may_come_from_a_hash() {
+    let body = |options: &str| {
+        format!(
+            "MATCHERS = {{ a?: {{ is: '(int 1)' }}, b?: {{ is: '(int 2)' }} }}.freeze\n\
+             MATCHERS.each {{ |name, options| def_node_matcher name, {options} }}\n\
+             def on_int(node) = add_offense(node, message: [a?(node), b?(node)].map {{ |x| x ? 1 : 0 }}.inspect)"
+        )
+    };
+    let says = |source: &str| message(&body("options[:is]"), source);
+    assert_eq!(says("1"), Ok(Some("[1, 0]".into())));
+    assert_eq!(says("2"), Ok(Some("[0, 1]".into())));
+    let other = message(&body("options[:was]"), "1");
+    assert_eq!(other, Err("probe.rb:6: `block` in the class body".into()));
+}
+
+/// The project's gems may have added to `Enumerable`.
+#[test]
+fn a_cop_for_enumerables_methods_finds_nothing_for_others() {
+    let body = "NAMES = (Enumerable.instance_methods + [:each]).to_set.freeze\nRESTRICT_ON_SEND = NAMES | %i[at]\n\
+                def on_send(node)\n  return if node.receiver&.int_type?\n  \
+                add_offense(node, message: NAMES.include?(node.method_name).inspect)\nend";
+    assert_eq!(message(body, "self.each_slice"), Ok(Some("true".into())));
+    let why = "probe.rb:9: whether `RESTRICT_ON_SEND` has the method";
+    assert_eq!(message(body, "self.index_by"), Err(why.into()));
+    assert_eq!(message(body, "1.index_by"), Ok(None));
+}
+
+/// As rubocop-rspec does, with a method of its own for every node.
+#[test]
+fn a_plugin_can_give_nodes_a_method() {
+    let ast = "module RuboCop\nmodule AST\nclass Node\nend\nmodule Builder\n\
+               NODE_MAP = { array: Node, int: Node }.freeze\nend\nend\nend";
+    let plugin = "module RuboCop\nmodule RSpec\nmodule Node\ndef all_numbers?\n\
+                  int_type? || (array_type? && children.all?(&:all_numbers?))\nend\nend\nend\nend";
+    let path = "module RuboCop\nmodule PathUtil\nmodule_function\ndef pwd = Dir.pwd\nend\nend";
+    let code = "module RuboCop\nmodule Cop\nmodule Own\nclass Probe < Base\ninclude PathUtil\n\
+                def on_array(node) = add_offense(node, message: node.all_numbers?.inspect)\n\
+                def on_sym(node) = add_offense(node, message: pwd)\nend\nend\nend\nend";
+    let others = [
+        ("ast.rb", ast),
+        ("rspec/node.rb", plugin),
+        ("path_util.rb", path),
+    ];
+    let found = read(&[("probe.rb", code)], &others).remove(0);
+    let cop = found.cop.unwrap();
+    let says = |source: &str| {
+        let offenses = run(&cop.def(), None, source).map_err(|why| why.contains("`pwd`"))?;
+        Ok(offenses.len())
+    };
+    assert_eq!(says("[1, [2, 3]]"), Ok(2));
+    assert_eq!(says("[:a]"), Err(true));
+}
+
 /// What `read` makes of cop files, by name and with all that keeps one from
 /// running.
 fn refusals(files: &[(&str, &str)], others: &[(&str, &str)]) -> Vec<String> {
@@ -369,6 +458,14 @@ fn a_cop_that_asks_for_too_much_is_handed_over() {
         on_send("add_offense(node, message: 'a') { return }"),
         says("6: a jump out of an offense's block")
     );
+    // Whether a class includes it is for Ruby to say.
+    assert_eq!(
+        message(
+            "module Named\ndef self.call = 1\nend\ndef on_send(node)\nnode.is_a?(Named)\nend",
+            "foo"
+        ),
+        says("9: whether something includes a module")
+    );
     assert_eq!(on_send("node.exotic if node.command?(:bar)"), Ok(None));
     assert_eq!(
         on_send("node.exotic if node.command?(:foo)"),
@@ -470,4 +567,12 @@ fn a_cop_notes_the_limit_that_would_allow_what_it_finds() {
         .collect();
     let expected = [["limit", "MaxDepth", "3"], ["limit", "CountAsOne", "1"]];
     assert_eq!(lines, expected);
+}
+
+#[test]
+fn raw_source_has_the_line_endings_of_the_file() {
+    let body =
+        "def on_int(node) = add_offense(node, message: processed_source.raw_source.size.to_s)";
+    assert_eq!(message(body, "1\n"), Ok(Some("2".into())));
+    assert!(message(body, "1\r\n").is_err());
 }

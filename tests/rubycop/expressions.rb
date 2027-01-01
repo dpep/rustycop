@@ -369,3 +369,34 @@ Set.new(%w[a b]) { |name| :"to_#{name}" }.to_a
 [[1, 2], [3, 4]].map { |first,| first }
 [1, 2].map { |first,| first }
 :a.respond_to?(:heredoc?)
+[a = [3, 1, 2], a.select! { |n| n > 1 }, a, a.select! { |n| n > 1 }, a]
+(1..3).size
+(1...3).size
+(3..1).size
+(3...3).to_a
+(-1..2).to_a
+"<<~'a-b'".delete("<<~")
+"<<-'a-b'".delete("<<-")
+"é-è-".delete("-é")
+[nil, nil].max
+[nil].min
+[[nil, 1], [nil, 0]].sort
+[1, 1, 2, 3, 3].chunk_while { |a, b| a == b }.map { |run| run.size }
+[1, 2, 4].chunk_while { |a, b| b == a + 1 }.each_with_index.map { |run, n| [n, run] }
+[1, 2, 3].each_slice(2).map { |some| some.size }
+[1, 2, 3].each_slice(2).map { |a, b| [b, a] }
+[1, 2, 3].each_cons(2).select { |pair| pair.include?(1) }
+[1, 2, 3].each_cons(2).to_a
+[*[1, 2, 3].each_slice(2)]
+[nil.respond_to?(:line), nil.respond_to?(:loc), nil.respond_to?(:to_a), nil.respond_to?(:receiver)]
+[File.join(["a", "b/", "/c"]), File.join([]), File.join(["a"])]
+[%w[a b].to_set - %w[b c], %w[a b].to_set - Set[:a]].map(&:to_a)
+[0.nonzero?, 3.nonzero?, -1.nonzero?]
+'a"b'.gsub('"', '\"')
+'abc'.sub(/b/, '<\0\&\q\e>')
+'abc'.sub('b', '\\')
+"ÉÀ Σσς Ж".downcase
+"éà ßŉ ж".upcase
+"İI 日本 – É".downcase == "i̇i 日本 – é"
+[(1..3).cover?(3), (1...3).cover?(3), (1..).cover?(0)]
+[%i[a b c].difference(%i[b x]), [1, 2].difference([])]

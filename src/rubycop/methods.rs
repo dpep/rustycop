@@ -5,6 +5,7 @@ use super::ir::{Call, Callee, Class, Place};
 use super::regex::{Group, Match, Regex};
 use super::run::{Flow, Run, Stop};
 use super::value::{ADDED, Dict, List, Text, Value};
+use crate::cops::support::magic_comment::{Magic, MagicComment};
 use crate::tree::Kind;
 use std::rc::Rc;
 
@@ -44,7 +45,7 @@ methods! {
     IsBlank "blank?" IsPresent "present?" Presence "presence" Excludes "exclude?" Then "then" Tap "tap"
     // Strings, symbols and numbers.
     Plus "+" Minus "-" Negative "-@" Times "*" Percent "%" Lt "<" Le "<=" Gt ">" Ge ">=" At "[]"
-    Length "length" Size "size" IsEmpty "empty?" Zero "zero?" Positive "positive?"
+    Length "length" Size "size" IsEmpty "empty?" Zero "zero?" NonZero "nonzero?" Positive "positive?"
     StartsWith "start_with?" EndsWith "end_with?" Includes "include?" Matches "match?" Match "match"
     Search "=~" Sub "sub" Gsub "gsub" Split "split" Strip "strip" Lstrip "lstrip" Rstrip "rstrip"
     Chomp "chomp" Downcase "downcase" Upcase "upcase" Capitalize "capitalize"
@@ -58,7 +59,7 @@ methods! {
     First "first" Last "last" ToSet "to_set" Add "add" AddNew "add?" Uniq "uniq" Compact "compact"
     Flatten "flatten" Reverse "reverse" Push "<<" Take "take" Drop "drop" Index "index"
     Intersects "intersect?" Sum "sum" TakeWhile "take_while" Union "|" Intersection "&"
-    MapInPlace "map!" GrepV "grep_v" ValuesAt "values_at"
+    MapInPlace "map!" Product "product" Difference "difference" Covers "cover?" WithIndex "with_index" SelectInPlace "select!" GrepV "grep_v" ValuesAt "values_at"
     Pop "pop" Shift "shift" PushAll "push" Unshift "unshift" Concat "concat" Dup "dup"
     ReverseEach "reverse_each" Grep "grep" EachSlice "each_slice" EachCons "each_cons" Zip "zip"
     DropWhile "drop_while" MinBy "min_by" MaxBy "max_by" GroupBy "group_by" Inject "inject" Reduce "reduce" Tally "tally"
@@ -99,6 +100,10 @@ methods! {
     CommentAtLine "comment_at_line" LineWithComment "line_with_comment?"
     ContainsComment "contains_comment?" Commented "commented?"
     EachCommentInLines "each_comment_in_lines" CommentsBeforeLine "comments_before_line"
+    DisabledLineRanges "disabled_line_ranges" FrozenStringLiteral "frozen_string_literal"
+    IsFrozenStringLiteral "frozen_string_literal?" HasFrozenStringLiteral "frozen_string_literal_specified?"
+    HasValidLiteral "valid_literal_value?" ShareableConstantValue "shareable_constant_value"
+    HasValidShareableValue "valid_shareable_constant_value?"
     Text "text" IsInline "inline?" IsDocument "document?" AstWithComments "ast_with_comments"
     // Tokens.
     Tokens "tokens" SortedTokens "sorted_tokens" TokensWithin "tokens_within"
@@ -185,7 +190,7 @@ impl<'r> Run<'r, '_, '_> {
             keywords,
             base,
         };
-        if let Value::Object(_) = receiver
+        if let Value::Object(_) | Value::Class(Class::Module(_)) = receiver
             && let Some(value) = self.dispatch(&receiver, call, args, keywords, base)?
         {
             return Ok(value);
@@ -241,9 +246,45 @@ impl<'r> Run<'r, '_, '_> {
             },
             Value::Array(list) => self.array(method, list, &x)?,
             Value::Set(list) => self.set(method, list, &x)?,
+            Value::Partly(list) => self.partly(method, list, &x)?,
             Value::Each(values) => self.each(method, values, &x)?,
-            Value::Ints(..) => match (method, args) {
-                (Method::Includes, [wanted @ Value::Int(_)]) if x.keywords.is_empty() => {
+            Value::Groups(values) => {
+                let whole = Value::Opaque("what an enumerator goes through");
+                if let (Method::WithIndex, Some(given), [] | [Value::Int(_)]) =
+                    (method, &call.given, args)
+                {
+                    let first = match args {
+                        [Value::Int(first)] => *first,
+                        _ => 0,
+                    };
+                    for (group, n) in values.iter().zip(first..) {
+                        self.run_given(given, &[group.clone(), Value::Int(n)], call.at, base)?;
+                    }
+                    return Ok(whole);
+                }
+                self.enumerable(method, &|n| values.get(n).cloned(), &x, whole)?
+            }
+            Value::Magic(line) => self.magic(method, line, &x)?,
+            Value::Ints(from, to, exclusive) => match (method, args) {
+                (Method::Size | Method::ToA, []) if x.is_bare() => match (from, to) {
+                    (Some(from), Some(to)) => {
+                        let end = if *exclusive {
+                            *to
+                        } else {
+                            to.saturating_add(1)
+                        };
+                        let size = end.saturating_sub(*from).max(0);
+                        if method == Method::Size {
+                            return Ok(Value::Int(size));
+                        }
+                        self.allow_size((size as usize).saturating_mul(32), call.at)?;
+                        Some(Value::array((*from..end).map(Value::Int)))
+                    }
+                    _ => None,
+                },
+                (Method::Includes | Method::Covers, [wanted @ Value::Int(_)])
+                    if x.keywords.is_empty() =>
+                {
                     Some(Value::Bool(self.includes(&receiver, wanted, call)?))
                 }
                 _ => None,
@@ -308,7 +349,10 @@ impl<'r> Run<'r, '_, '_> {
         let Some(callee) = self.method_of(receiver, &call.text)? else {
             return Ok(None);
         };
-        let mut all = vec![receiver.clone()];
+        let mut all = match receiver {
+            Value::Class(_) => Vec::new(),
+            _ => vec![receiver.clone()],
+        };
         all.extend_from_slice(args);
         let block = match &call.given {
             Some(given) => self.given(given, call.at, base)?,
@@ -328,6 +372,13 @@ impl<'r> Run<'r, '_, '_> {
     }
 
     fn method_of(&self, value: &Value<'r>, name: &str) -> Flow<'r, Option<Callee>> {
+        if let Value::Class(Class::Module(module)) = value {
+            return match self.program.modules[*module].get(name) {
+                None => Ok(None),
+                Some(Ok(callee)) => Ok(Some(*callee)),
+                Some(Err(refusal)) => Err(Stop::Escape(Box::new(refusal.clone()))),
+            };
+        }
         let of = match value {
             Value::Object(object) => Some(object.class),
             Value::Node(node) => {
@@ -341,6 +392,42 @@ impl<'r> Run<'r, '_, '_> {
             Some(Ok(callee)) => Ok(Some(*callee)),
             Some(Err(refusal)) => Err(Stop::Escape(Box::new(refusal.clone()))),
         }
+    }
+
+    /// RuboCop's `MagicComment`.
+    fn magic(&self, method: Method, line: &str, x: &Args<'_, 'r>) -> Flow<'r, Option<Value<'r>>> {
+        if !x.is_bare() {
+            return Ok(None);
+        }
+        self.charge(line.len() / 8 + 1, x.call.at)?;
+        let comment = MagicComment::parse(line);
+        let frozen = || comment.frozen_string_literal();
+        let shareable = || comment.value(Magic::ShareableConstantValue);
+        Ok(Some(match method {
+            Method::FrozenStringLiteral => {
+                match (frozen(), comment.value(Magic::FrozenStringLiteral)) {
+                    (Some(value), _) => Value::Bool(value),
+                    (None, Some(other)) => Value::string(other),
+                    (None, None) => Value::Nil,
+                }
+            }
+            Method::IsFrozenStringLiteral => Value::Bool(frozen() == Some(true)),
+            Method::HasValidLiteral => Value::Bool(frozen().is_some()),
+            Method::HasFrozenStringLiteral => {
+                Value::Bool(comment.is_specified(Magic::FrozenStringLiteral))
+            }
+            Method::ShareableConstantValue => shareable().map_or(Value::Nil, Value::string),
+            Method::HasValidShareableValue => Value::Bool(shareable().is_some_and(|value| {
+                let valid = [
+                    "none",
+                    "literal",
+                    "experimental_everything",
+                    "experimental_copy",
+                ];
+                valid.contains(&&*value)
+            })),
+            _ => return Ok(None),
+        }))
     }
 
     fn group(&self, found: &Match<'r>, group: Option<usize>, at: Place) -> Flow<'r> {
@@ -398,12 +485,15 @@ impl<'r> Run<'r, '_, '_> {
                 Value::Bool(matches!(&**name, "to_a" | "to_h"))
             }
             (Method::RespondsTo, [Value::Sym(name)]) => match value {
+                Value::Comment(_) if matches!(&**name, "line" | "loc") => {
+                    Value::Bool(&**name == "loc")
+                }
                 Value::Node(node) => Value::Bool(nodes_with(name).contains(node.kind())),
                 Value::Range(_) if name.starts_with("loc") => Value::Bool(false),
                 Value::Range(_) if matches!(&**name, "line" | "column" | "source") => {
                     Value::Bool(true)
                 }
-                Value::Str(_) | Value::Sym(_) | Value::Int(_) | Value::Float(_)
+                Value::Nil | Value::Str(_) | Value::Sym(_) | Value::Int(_) | Value::Float(_)
                     if name.ends_with("_type?")
                         || matches!(
                             &**name,
@@ -549,6 +639,8 @@ impl<'r> Run<'r, '_, '_> {
             ) => {
                 return self.escape(at, format!("the class of {}", value.class_name()));
             }
+            // Anything may include it.
+            (_, Class::Module(_)) => return self.escape(at, "whether something includes a module"),
             (Value::Sym(_), Class::Symbol)
             | (Value::Str(_), Class::String)
             | (Value::Int(_), Class::Integer)
@@ -601,6 +693,10 @@ impl<'r> Run<'r, '_, '_> {
             (Value::Node(a), Value::Node(b)) => a.is(*b) || a.same_code(*b),
             (Value::Range(a), Value::Range(b)) => a == b,
             (Value::Class(a), Value::Class(b)) => a == b,
+            (Value::Lvar(name), Value::Node(node)) | (Value::Node(node), Value::Lvar(name)) => {
+                node.kind() == Kind::Lvar && node.name() == Some(&**name)
+            }
+            (Value::Lvar(a), Value::Lvar(b)) => **a == **b,
             (Value::Array(a), Value::Array(b)) => {
                 if a.is_same(b) {
                     return Ok(true);
@@ -692,6 +788,8 @@ impl<'r> Run<'r, '_, '_> {
             }
             (Value::Class(class), value) => self.is_a(value, *class, at),
             (Value::Anything, _) => Ok(true),
+            (Value::OfKind(kinds), Value::Node(node)) => Ok(kinds.contains(node.kind())),
+            (Value::OfKind(_), _) => self.escape(at, format!("a question to {}", b.class_name())),
             (Value::Set(list), value) => {
                 for item in list.to_vec() {
                     if self.eql(&item, value, at)? {
@@ -848,6 +946,10 @@ impl<'r> Run<'r, '_, '_> {
             (Method::Ge, [Value::Int(other)]) => Some(Value::Bool(value >= *other)),
             (Method::Negative, []) => value.checked_neg().map(Value::Int),
             (Method::Zero, []) => Some(Value::Bool(value == 0)),
+            (Method::NonZero, []) => Some(match value {
+                0 => Value::Nil,
+                _ => Value::Int(value),
+            }),
             (Method::Positive, []) => Some(Value::Bool(value > 0)),
             (Method::IsNegative, []) => Some(Value::Bool(value < 0)),
             (Method::ToI, []) => Some(Value::Int(value)),
@@ -970,7 +1072,10 @@ impl<'r> Run<'r, '_, '_> {
                 Value::string(kept.collect::<String>())
             }
             (Method::Delete, [Value::Str(these)])
-                if !these.is_empty() && !these.contains(['-', '^', '\\']) =>
+                // A `-` at an end stands for itself.
+                if !these.is_empty()
+                    && !these.contains(['^', '\\'])
+                    && !these.trim_matches('-').contains('-') =>
             {
                 Value::string(text.replace(|c| these.contains(c), ""))
             }
@@ -1124,6 +1229,16 @@ impl<'r> Run<'r, '_, '_> {
             }
             (Method::Downcase, []) if ascii => Value::string(text.to_ascii_lowercase()),
             (Method::Upcase, []) if ascii => Value::string(text.to_ascii_uppercase()),
+            (Method::Downcase | Method::Upcase, []) if text.chars().all(has_known_case) => {
+                let mut out = String::new();
+                for c in text.chars() {
+                    match method {
+                        Method::Downcase => out.extend(c.to_lowercase()),
+                        _ => out.extend(c.to_uppercase()),
+                    }
+                }
+                Value::string(out)
+            }
             (Method::Capitalize, []) if ascii => {
                 let mut text = text.to_ascii_lowercase();
                 if let Some(first) = text.get_mut(..1) {
@@ -1213,7 +1328,19 @@ impl<'r> Run<'r, '_, '_> {
                         out.push_str(&text[*from..*to]);
                     }
                 }
-                _ => return self.escape(at, "an unusual backslash in a replacement"),
+                Some('&') => {
+                    if let Some(Some((from, to))) = groups.first() {
+                        out.push_str(&text[*from..*to]);
+                    }
+                }
+                Some('k' | '`' | '\'') => {
+                    return self.escape(at, "an unusual backslash in a replacement");
+                }
+                // It stands for itself.
+                other => {
+                    out.push('\\');
+                    out.extend(other);
+                }
             }
         }
         Ok(out)
@@ -1338,4 +1465,10 @@ impl<'r> Value<'r> {
     pub(super) fn list(values: Vec<Value<'r>>) -> Self {
         Value::Array(List::new(values))
     }
+}
+
+/// Whether Ruby and we change its case alike, whichever Unicode each knows.
+fn has_known_case(c: char) -> bool {
+    let is_cased = || !c.to_lowercase().eq([c]) || !c.to_uppercase().eq([c]);
+    matches!(c, ..'\u{180}' | '\u{370}'..'\u{530}') || !is_cased()
 }

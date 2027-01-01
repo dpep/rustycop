@@ -5,7 +5,7 @@ use super::facts::{Kinds, locations_with, nodes_of_type, nodes_with};
 use super::methods::{Args, Method};
 use super::offsets::Offsets;
 use super::run::{Flow, Run, in_order};
-use super::value::{List, Value};
+use super::value::{Dict, List, Value};
 use crate::source::Span;
 use crate::tree::{Kind, Node, Part};
 
@@ -47,6 +47,8 @@ impl<'r> Run<'r, '_, '_> {
         };
         Ok(Some(match method {
             Method::Type => Value::sym(kind.name()),
+            // Of no types.
+            Method::IsType => Value::Bool(false),
             Method::Parent => Value::node(node.parent()),
             Method::Children | Method::ToA => {
                 self.charge(node.children().count(), x.call.at)?;
@@ -424,8 +426,15 @@ impl<'r> Run<'r, '_, '_> {
                 Some(version) => Value::Float(version),
                 None => return Ok(None),
             },
-            (Value::Source, Method::RawSource, []) if !source.text().contains('\r') => {
+            // It has the line endings of the file on disk.
+            (Value::Source, Method::RawSource, []) if source.raw() == source.text().as_bytes() => {
                 Value::str(source.text())
+            }
+            // Without the word, there is no directive.
+            (Value::Source, Method::DisabledLineRanges, [])
+                if !source.text().contains("rubocop") =>
+            {
+                Value::Hash(Dict::new(Vec::new()))
             }
             (Value::Source, Method::Lines, []) => {
                 self.charge(source.line_count() as usize, x.call.at)?;
