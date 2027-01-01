@@ -62,6 +62,11 @@ impl<'a> Node<'a> {
         Node::new(self.ast, NodeId(id))
     }
 
+    /// Another node of the same file.
+    pub(crate) fn other(self, id: NodeId) -> Node<'a> {
+        self.ast.node(id)
+    }
+
     pub fn id(self) -> NodeId {
         self.id
     }
@@ -202,8 +207,12 @@ impl<'a> Node<'a> {
     }
 
     pub fn left_sibling(self) -> Option<Node<'a>> {
-        let siblings = self.parent()?.children();
-        siblings.take_while(|node| node.id != self.id).last()
+        // The record before this one is the parent's, or the last one below the
+        // left sibling. Climbing from there passes no other sibling.
+        let parent = self.parent()?.id;
+        let before = self.at(self.id.0 - 1);
+        let above = std::iter::successors((before.id != parent).then_some(before), |n| n.parent());
+        above.take_while(|node| node.id != parent).last()
     }
 
     pub fn right_siblings(self) -> Children<'a> {
@@ -219,10 +228,32 @@ impl<'a> Node<'a> {
         siblings.take_while(move |node| node.id != self.id)
     }
 
-    /// Its place among its parent's `slots`, as in RuboCop.
+    /// Its place among its parent's `slots`, as in RuboCop. This counts all that
+    /// are to the left: to know what is next to a node, ask for its siblings.
     pub fn sibling_index(self) -> Option<usize> {
-        let is_self = |slot: Slot<'a>| matches!(slot, Slot::Node(node) if node.id == self.id);
-        self.parent()?.slots().position(is_self)
+        let parent = self.parent()?;
+        let mut before = parent.children().position(|node| node.id == self.id)?;
+        let mut optional = 0;
+        // Names, values and missing children take a place as well.
+        for (index, shape) in parent.kind().shape().iter().enumerate() {
+            let has_node = match shape {
+                Shape::One => true,
+                Shape::Opt => {
+                    optional += 1;
+                    parent.has_optional(optional - 1)
+                }
+                // What can follow it comes right after the last of them.
+                Shape::Rest => return Some(index + before),
+                _ => false,
+            };
+            if has_node {
+                if before == 0 {
+                    return Some(index);
+                }
+                before -= 1;
+            }
+        }
+        None
     }
 
     // --- what the kind's shape says ---

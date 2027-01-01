@@ -8,7 +8,7 @@ use crate::pattern::compile::{Compiled, did_you_mean};
 use crate::pattern::run::NO_NAMES;
 use crate::pattern::{Arg, Capture, Function, Pattern, PatternError, compile};
 use crate::source::{Source, Span};
-use crate::tree::{Node, Slot};
+use crate::tree::{Node, NodeId, Slot};
 use std::sync::Arc;
 
 const KEYS: [&str; 14] = [
@@ -405,7 +405,7 @@ impl Rule {
         &self,
         node: Node<'a>,
         source: &'a Source,
-        file: &mut dyn FnMut(usize, &dyn Fn() -> bool) -> bool,
+        file: &mut Facts,
     ) -> Option<Result<Match<'a>, Refusal>> {
         let compiled = self.pattern.compiled();
         let mut names = NO_NAMES;
@@ -435,17 +435,7 @@ impl Rule {
             let accepts = |node| condition.accepts(node, &found, &supplied);
             let holds = match condition.key {
                 "within" | "not_within" => node.ancestors().any(accepts),
-                _ => {
-                    let root = node.ancestors().last().unwrap_or(node);
-                    let search = || root.each_node().any(accepts);
-                    let depends =
-                        |pattern: &Compiled| pattern.uses_known || !pattern.needs.is_empty();
-                    if condition.patterns.iter().any(depends) {
-                        search()
-                    } else {
-                        file(i, &search)
-                    }
-                }
+                _ => file.has(i, condition, node, accepts),
             };
             if holds != matches!(condition.key, "within" | "file_has") {
                 return Some(Err(condition.key));
@@ -489,6 +479,17 @@ impl<'a> Match<'a> {
 }
 
 impl Condition {
+    /// Whether it uses the names or captures of the main pattern.
+    fn depends_on_match(&self) -> bool {
+        let depends = |pattern: &Compiled| pattern.uses_known || !pattern.needs.is_empty();
+        self.patterns.iter().any(depends)
+    }
+
+    /// Whether a node may match, whatever the main pattern matched.
+    fn admits(&self, node: Node<'_>) -> bool {
+        self.patterns.iter().any(|p| p.admits(Slot::Node(node)))
+    }
+
     fn accepts<'a>(
         &self,
         node: Node<'a>,
@@ -553,8 +554,49 @@ impl RuleCop {
 struct File {
     /// By rule: whether its paths cover the file.
     covered: Option<Vec<bool>>,
-    /// By rule and condition.
-    conditions: Vec<(usize, usize, bool)>,
+    /// By rule.
+    facts: Vec<Facts>,
+}
+
+/// What `file_has` and `file_lacks` found for a rule, with each condition's
+/// number.
+#[derive(Default)]
+struct Facts {
+    /// Those that hold or not whatever the match is.
+    holds: Vec<(usize, bool)>,
+    /// For the others, the nodes worth a look, so that not every match goes
+    /// through the whole file.
+    candidates: Vec<(usize, Vec<NodeId>)>,
+}
+
+impl Facts {
+    /// Whether some node in the file of `node` is accepted.
+    fn has<'a>(
+        &mut self,
+        number: usize,
+        condition: &Condition,
+        node: Node<'a>,
+        accepts: impl Fn(Node<'a>) -> bool,
+    ) -> bool {
+        let root = || node.ancestors().last().unwrap_or(node);
+        if !condition.depends_on_match() {
+            if let Some((_, holds)) = self.holds.iter().find(|(known, _)| *known == number) {
+                return *holds;
+            }
+            let holds = root().each_node().any(accepts);
+            self.holds.push((number, holds));
+            return holds;
+        }
+        let known = self.candidates.iter().position(|(n, _)| *n == number);
+        let known = known.unwrap_or_else(|| {
+            let nodes = root().each_node().filter(|node| condition.admits(*node));
+            self.candidates
+                .push((number, nodes.map(Node::id).collect()));
+            self.candidates.len() - 1
+        });
+        let mut nodes = self.candidates[known].1.iter();
+        nodes.any(|id| accepts(node.other(*id)))
+    }
 }
 
 impl RuleCop {
@@ -603,17 +645,9 @@ impl RuleCop {
                 refused(i, "path");
                 continue;
             }
-            let mut once = |condition: usize, search: &dyn Fn() -> bool| {
-                let known = &mut cx.state::<File>().conditions;
-                let found = known.iter().find(|(r, c, _)| (*r, *c) == (i, condition));
-                if let Some((.., holds)) = found {
-                    return *holds;
-                }
-                let holds = search();
-                known.push((i, condition, holds));
-                holds
-            };
-            match rule.check(node, source, &mut once) {
+            let facts = &mut cx.state::<File>().facts;
+            facts.resize_with(self.rules.len(), Facts::default);
+            match rule.check(node, source, &mut facts[i]) {
                 Some(Ok(found)) => return Some((rule, found)),
                 Some(Err(why)) => refused(i, why),
                 None => {}

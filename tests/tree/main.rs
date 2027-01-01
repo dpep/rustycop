@@ -294,3 +294,37 @@ macro_rules! show_as_text {
 }
 
 show_as_text!(&str String usize u32);
+
+#[test]
+fn siblings_are_next_to_each_other() {
+    each_snippet("tree", |name, ast, _| {
+        for node in ast.root().into_iter().flat_map(Node::each_node) {
+            let children: Vec<Node<'_>> = node.children().collect();
+            let left = children.iter().map(|child| child.left_sibling());
+            let expected = std::iter::once(None).chain(children.iter().map(|n| Some(n.id())));
+            assert!(
+                left.map(|n| n.map(Node::id))
+                    .eq(expected.take(children.len())),
+                "{name} {node:?}"
+            );
+        }
+    });
+}
+
+/// Walking from the first child each time would take minutes here.
+#[test]
+fn a_left_sibling_is_found_without_passing_the_others() {
+    let mut ast = Ast::default();
+    let elements = 200_000;
+    let source = format!("[{}]", "[1],".repeat(elements)).into_bytes();
+    let source = Source::new("t.rb", source).unwrap();
+    ast.parse(source, RubyVersion(4, 0), false).unwrap();
+    let started = std::time::Instant::now();
+    let left = ast
+        .root()
+        .unwrap()
+        .children()
+        .filter_map(Node::left_sibling);
+    assert_eq!(left.count(), elements - 1);
+    assert!(started.elapsed().as_secs() < 10);
+}

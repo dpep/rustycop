@@ -280,3 +280,23 @@ fn configured_severity_wins() {
     options.insert("Severity", Value::Str("info".into()));
     assert_eq!(severity(options), Severity::Info);
 }
+
+/// Searching the whole file for every match would take minutes here.
+#[test]
+fn a_file_condition_on_a_capture_searches_the_file_once() {
+    let text = r#"
+Acme/Undefined:
+  message: a
+  pattern: "(send nil? $_)"
+  file_lacks: "(def %1 ...)"
+"#;
+    let file = RuleFile::read(text);
+    let cop = file.cops[0].def();
+    let calls = 60_000;
+    let code = format!("def a; end\na\n{}", "b\n".repeat(calls));
+    let started = std::time::Instant::now();
+    let config = CopConfig::from_sections(file.cops[0].name(), Map::new());
+    let report = lint(&cop, &config, Some("a.rb"), code).unwrap();
+    assert_eq!(report.offenses.len(), calls);
+    assert!(started.elapsed().as_secs() < 20);
+}
