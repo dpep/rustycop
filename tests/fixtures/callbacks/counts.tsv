@@ -1,0 +1,10 @@
+# Written by: UPDATE=1 cargo test --test callbacks
+Layout/ArrayAlignment	46
+Layout/IndentationWidth	538
+Layout/SpaceInsideParens	4
+Style/GuardClause	215
+Style/NestedTernaryOperator	101
+Style/RedundantParentheses	184
+Style/StringLiterals	383
+Style/TrailingCommaInArguments	943
+Style/WhileUntilModifier	3

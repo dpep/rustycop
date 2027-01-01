@@ -42,7 +42,8 @@ macro_rules! kinds {
                 match name { $($name => Some(Kind::$kind),)* _ => None }
             }
 
-            pub(crate) fn shape(self) -> &'static [Shape] {
+            #[inline]
+            pub(crate) const fn shape(self) -> &'static [Shape] {
                 match self { $(Kind::$kind => &[$(Shape::$shape,)*],)* }
             }
         }
@@ -184,6 +185,42 @@ kinds! {
     MatchAlt "match_alt" [One One]
     MatchAs "match_as" [One One]
     Pin "pin" [One]
+}
+
+/// Whether a kind carries a name.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum Naming {
+    Never,
+    /// As the node's flag says.
+    Maybe,
+    Always,
+}
+
+/// By kind. Names are asked for too often to search the shape each time.
+static NAMING: [Naming; Kind::ALL.len()] = {
+    let mut naming = [Naming::Never; Kind::ALL.len()];
+    let mut kind = 0;
+    while kind < naming.len() {
+        let shape = Kind::ALL[kind].shape();
+        let mut i = 0;
+        while i < shape.len() {
+            match shape[i] {
+                Shape::Name => naming[kind] = Naming::Always,
+                Shape::NameOrNil | Shape::NameIfAny => naming[kind] = Naming::Maybe,
+                _ => {}
+            }
+            i += 1;
+        }
+        kind += 1;
+    }
+    naming
+};
+
+impl Kind {
+    #[inline]
+    pub(super) fn naming(self) -> Naming {
+        NAMING[self as usize]
+    }
 }
 
 #[cfg(test)]

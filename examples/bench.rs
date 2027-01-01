@@ -6,9 +6,14 @@
 //! its name, kinds and method names, separated by tabs, and the lists by commas.
 //! The kind `send` with names means calls of those names, and without, any call.
 //!
+//!     cargo run --release --example bench -- --built-in [YAML] < PATHS
+//!
+//! measures each built-in cop alone instead, with that config. Its trees are all
+//! in memory first.
+//!
 //! Compare instructions: they repeat to about 0.1%, and time does not.
 
-use rustycop::dev::{Ast, RubyVersion, Scan, Source, parse_only};
+use rustycop::dev::{Ast, RubyVersion, Scan, Source, built_in_scans, parse_only};
 use rustycop::plugin::{Cop, Interests, Kind};
 use std::hint::black_box;
 use std::io::BufRead;
@@ -51,10 +56,13 @@ fn read_cops(path: &str) -> Vec<(String, Idle)> {
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    let cops = match &args[..] {
+    let args: Vec<&str> = args.iter().map(String::as_str).collect();
+    let cops = match args[..] {
         [] => Vec::new(),
-        [flag, path] if flag == "--cops" => read_cops(path),
-        _ => panic!("usage: bench [--cops FILE] < PATHS"),
+        ["--cops", path] => read_cops(path),
+        ["--built-in"] => return built_in(""),
+        ["--built-in", path] => return built_in(&std::fs::read_to_string(path).unwrap()),
+        _ => panic!("usage: bench [--cops FILE | --built-in [YAML]] < PATHS"),
     };
     let paths = std::io::stdin().lock().lines().map(Result::unwrap);
     let files: Vec<(String, Vec<u8>)> = paths
@@ -120,6 +128,53 @@ fn main() {
     }
     let calls: u64 = idle.calls().map(|(_, calls)| calls).sum();
     println!("{} callbacks", calls / RUNS);
+}
+
+/// What 600 cops may cost is five times reading, parsing and lowering.
+const BUDGET: f64 = 100.0 * 4.0 / 600.0;
+
+fn built_in(yaml: &str) {
+    let paths = std::io::stdin().lock().lines().map(Result::unwrap);
+    let files: Vec<(String, Vec<u8>)> = paths
+        .map(|path| (path.clone(), std::fs::read(path).unwrap()))
+        .collect();
+    let mut trees = Vec::new();
+    let mut ast = Ast::default();
+    let base = measure(|| {
+        for (path, bytes) in &files {
+            if let Ok(source) = Source::new(path, bytes.clone()) {
+                black_box(ast.parse(source, RUBY, false)).ok();
+            }
+        }
+    });
+    for (path, bytes) in &files {
+        let mut tree = Ast::default();
+        let source = Source::new(path, bytes.clone()).ok();
+        if source.is_some_and(|source| tree.parse(source, RUBY, true).is_ok()) {
+            trees.push(tree);
+        }
+    }
+
+    let mut offenses = 0;
+    let mut run = |scan: &mut Scan| {
+        let cost = measure(|| offenses = trees.iter().map(|tree| scan.run(tree)).sum());
+        (cost, offenses)
+    };
+    let (empty, _) = run(&mut Scan::new(Vec::<(String, Idle)>::new()));
+    println!(
+        "{} files. Costs are % of read + parse + lower; the budget is {BUDGET:.2}%.",
+        trees.len()
+    );
+    println!(
+        "{:<40} {:>6} {:>10} {:>10}",
+        "cop", "cost", "callbacks", "offenses"
+    );
+    for (name, mut scan) in built_in_scans(yaml).unwrap() {
+        let (cost, offenses) = run(&mut scan);
+        let cost = 100.0 * (cost - empty) / base;
+        let calls: u64 = scan.calls().map(|(_, calls)| calls).sum();
+        println!("{name:<40} {cost:>6.2} {:>10} {offenses:>10}", calls / RUNS);
+    }
 }
 
 const RUNS: u64 = 3;

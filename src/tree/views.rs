@@ -185,10 +185,11 @@ impl<'a> Node<'a> {
 
     /// What a method is called on. A block answers for its call, and `def a.b`
     /// has one too.
+    #[inline]
     pub fn receiver(self) -> Option<Node<'a>> {
         match self.kind() {
-            Kind::Send | Kind::Csend => self.place(0),
-            Kind::Defs => self.place(0),
+            Kind::Defs => self.first_child(),
+            Kind::Send | Kind::Csend => self.has_optional(0).then(|| self.first_child()).flatten(),
             kind if kind.is_any_block() => self.send_node()?.receiver(),
             _ => None,
         }
@@ -227,6 +228,7 @@ impl<'a> Node<'a> {
 
     /// The arguments of a call, `return`, `break` or `next`, or the
     /// parameters of a method or block.
+    #[inline]
     pub fn arguments(self) -> Children<'a> {
         match self.kind() {
             Kind::Send | Kind::Csend => {
@@ -271,8 +273,11 @@ impl<'a> Node<'a> {
     }
 
     /// Whether a call's arguments have parentheses around them.
+    #[inline]
     pub fn is_parenthesized(self) -> bool {
-        self.kind().is_dispatch() && self.loc_is(Part::End, ")")
+        let bytes = self.ast.source().text().as_bytes();
+        let closes = |end: Span| bytes[end.start as usize] == b')';
+        self.kind().is_dispatch() && self.loc(Part::End).is_some_and(closes)
     }
 
     /// The code inside: of a method, block, class, loop, or branch. For an
@@ -540,7 +545,8 @@ impl<'a> Node<'a> {
     }
 
     pub fn is_bare_access_modifier(self) -> bool {
-        self.has_access_modifier_name() && !self.has_arguments() && self.is_macro()
+        let is_bare = self.kind() == Kind::Send && self.first_child().is_none();
+        is_bare && self.has_access_modifier_name() && self.is_macro()
     }
 
     pub fn is_non_bare_access_modifier(self) -> bool {

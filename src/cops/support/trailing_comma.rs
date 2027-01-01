@@ -112,8 +112,8 @@ impl TrailingComma {
 /// Where the comma is that follows the last item.
 fn comma_after(mut items: Children<'_>, after: Span, cx: &Cx<'_>) -> Option<u32> {
     let text = cx.text(after);
-    let space = text.find(|c| !is_space(c))?;
-    if !text[space..].starts_with(',') {
+    let space = text.bytes().position(|byte| !is_space(byte.into()))?;
+    if text.as_bytes()[space] != b',' {
         return None;
     }
     // With a heredoc among the items, its body is what follows the newline.

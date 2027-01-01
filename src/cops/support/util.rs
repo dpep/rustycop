@@ -11,15 +11,24 @@ pub fn is_space(c: char) -> bool {
 /// Nothing but whitespace precedes it on its line: `begins_its_line?`. An
 /// empty line, or the end of the file, begins with nothing.
 pub fn begins_its_line(cx: &Cx<'_>, at: impl Into<Span>) -> bool {
-    let start = at.into().start;
-    let line = cx.source().line_span(cx.line(start));
-    let (before, after) = cx.text(line).split_at((start - line.start) as usize);
-    before.chars().all(is_space) && after.chars().next().is_some_and(|c| !is_space(c))
+    let (before, after) = cx
+        .source()
+        .text()
+        .as_bytes()
+        .split_at(at.into().start as usize);
+    let code = before
+        .iter()
+        .rev()
+        .find(|&&byte| byte == b'\n' || !is_space(byte.into()));
+    code.is_none_or(|&byte| byte == b'\n')
+        && after.first().is_some_and(|&byte| !is_space(byte.into()))
 }
 
 /// Both start on the same line.
 pub fn same_line(cx: &Cx<'_>, a: impl Into<Span>, b: impl Into<Span>) -> bool {
-    cx.line(a.into().start) == cx.line(b.into().start)
+    let (a, b) = (a.into().start, b.into().start);
+    let line = cx.source().line_span(cx.line(a));
+    line.start <= b && b <= line.end
 }
 
 /// What `a` is in `a.b { }.c`. `None` if the first call has no receiver.

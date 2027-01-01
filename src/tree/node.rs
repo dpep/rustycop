@@ -1,5 +1,6 @@
 //! Walking the tree.
 
+use super::kind::Naming;
 use super::{Ast, Kind, NAMED, NO_SPAN, NONE, NodeId, Number, Part, PartRec, Rec, Shape};
 use crate::source::Span;
 
@@ -52,6 +53,7 @@ impl<'a> Node<'a> {
         self.rec().next
     }
 
+    #[inline]
     pub(super) fn rec(self) -> &'a Rec {
         self.ast.rec(self.id)
     }
@@ -64,6 +66,7 @@ impl<'a> Node<'a> {
         self.id
     }
 
+    #[inline]
     pub fn kind(self) -> Kind {
         self.rec().kind
     }
@@ -96,12 +99,14 @@ impl<'a> Node<'a> {
 
     // --- locations ---
 
+    #[inline]
     fn parts(self) -> &'a [PartRec] {
         let start = self.ast.tree.part_starts[self.id.0 as usize] as usize;
         &self.ast.tree.parts[start..start + self.rec().parts as usize]
     }
 
     /// A piece of the node's source, or `None` if it has no such piece.
+    #[inline]
     pub fn loc(self, part: Part) -> Option<Span> {
         self.parts().iter().find(|p| p.part == part).map(|p| p.span)
     }
@@ -151,6 +156,7 @@ impl<'a> Node<'a> {
     }
 
     /// The nodes among its children. `slots` has the rest as well.
+    #[inline]
     pub fn children(self) -> Children<'a> {
         Children {
             ast: self.ast,
@@ -245,13 +251,14 @@ impl<'a> Node<'a> {
         }
     }
 
+    #[inline]
     pub(super) fn own_name(self) -> Option<&'a str> {
         let rec = self.rec();
-        let named = rec.kind.shape().iter().any(|shape| match shape {
-            Shape::Name => true,
-            Shape::NameOrNil | Shape::NameIfAny => rec.flags & NAMED != 0,
-            _ => false,
-        });
+        let named = match rec.kind.naming() {
+            Naming::Always => true,
+            Naming::Maybe => rec.flags & NAMED != 0,
+            Naming::Never => false,
+        };
         if named {
             self.ast.text(rec.data).ok()
         } else {
@@ -296,6 +303,7 @@ impl<'a> Node<'a> {
         }
     }
 
+    #[inline]
     pub(super) fn has_optional(self, n: u8) -> bool {
         self.rec().flags & (1 << n) != 0
     }
@@ -366,6 +374,7 @@ impl<'a> Children<'a> {
 impl<'a> Iterator for Children<'a> {
     type Item = Node<'a>;
 
+    #[inline]
     fn next(&mut self) -> Option<Node<'a>> {
         if self.next >= self.end {
             return None;
@@ -394,6 +403,7 @@ impl Descendants<'_> {
 impl<'a> Iterator for Descendants<'a> {
     type Item = Node<'a>;
 
+    #[inline]
     fn next(&mut self) -> Option<Node<'a>> {
         if self.next >= self.end {
             return None;
@@ -442,6 +452,7 @@ impl<'a> Slots<'a> {
 impl<'a> Iterator for Slots<'a> {
     type Item = Slot<'a>;
 
+    #[inline]
     fn next(&mut self) -> Option<Slot<'a>> {
         loop {
             if let Some(letter) = self.letters.get(..1) {

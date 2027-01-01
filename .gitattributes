@@ -2,6 +2,8 @@
 tests/fixtures/rubocop/** -text linguist-generated
 # Lanes add lines in parallel.
 tests/fixtures/known-differences.tsv merge=union
+# tests/callbacks.rs writes it.
+tests/fixtures/callbacks/counts.tsv merge=union
 # script/cops.py puts them in order.
 src/cops/mod.rs merge=union
 src/cops/*/mod.rs merge=union

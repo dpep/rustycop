@@ -21,8 +21,9 @@ impl Cop for TrailingCommaInArguments {
         let Some(last) = node.last_argument() else {
             return;
         };
-        if node.is_parenthesized() || node.is_method("[]") {
-            let after = Span::new(last.span().end, node.span().end);
+        let after = Span::new(last.span().end, node.span().end);
+        // Most calls end with their last argument, which is cheaper to see.
+        if !after.is_empty() && (node.is_parenthesized() || node.is_method("[]")) {
             self.comma.check(node, node.arguments(), last, after, cx);
         }
     }

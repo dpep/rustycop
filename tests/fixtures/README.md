@@ -36,3 +36,8 @@ Examples that RuboCop skips without the `rubydex` gem (its project index) are no
 
 An option a cop reads that is in neither `config` nor `defaults` was absent for RuboCop too. In config values,
 `{"$symbol": "x"}` is `:x`, `{"$regexp": "/x/i"}` is a regexp, and a key `:x` is a symbol.
+
+## callbacks/
+
+A few of RuboCop's own files, under the same licence, and how often each cop is called on them: see
+`tests/callbacks.rs`.

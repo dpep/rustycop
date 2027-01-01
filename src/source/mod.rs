@@ -5,7 +5,7 @@ mod token;
 
 pub use token::{Token, TokenKind};
 
-use std::cell::OnceCell;
+use std::cell::{Cell, OnceCell};
 
 /// The path of code that is in no file, as RuboCop has it.
 pub(crate) const NO_FILE: &str = "(string)";
@@ -97,6 +97,8 @@ pub struct Source {
     single_byte: bool,
     binary: bool,
     lines: OnceCell<Vec<u32>>,
+    /// The line last asked for: the next is often the same.
+    last_line: Cell<u32>,
     /// Where `__END__` starts.
     data: Option<u32>,
 }
@@ -127,8 +129,8 @@ impl Source {
             binary,
             text,
             original,
-            lines: OnceCell::new(),
             data: None,
+            ..Self::default()
         })
     }
 
@@ -180,6 +182,7 @@ impl Source {
         &self.text[span.start as usize..span.end as usize]
     }
 
+    #[inline]
     fn line_starts(&self) -> &[u32] {
         self.lines.get_or_init(|| {
             let newlines = memchr::memchr_iter(b'\n', self.text.as_bytes());
@@ -191,7 +194,18 @@ impl Source {
 
     /// The 1-based line holding this offset.
     pub fn line(&self, offset: u32) -> u32 {
-        self.line_starts().partition_point(|&start| start <= offset) as u32
+        let starts = self.line_starts();
+        let last = self.last_line.get();
+        let is_in = |line: u32| {
+            starts[line as usize - 1] <= offset
+                && starts.get(line as usize).is_none_or(|&next| offset < next)
+        };
+        if last != 0 && is_in(last) {
+            return last;
+        }
+        let line = starts.partition_point(|&start| start <= offset) as u32;
+        self.last_line.set(line);
+        line
     }
 
     /// How many lines there are, counting the empty one after a final newline.

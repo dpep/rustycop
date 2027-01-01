@@ -3,12 +3,27 @@
 pub use crate::source::Source;
 pub use crate::tree::{Ast, ParseError, RubyVersion, dump};
 
-use crate::cop::Cop;
+use crate::config::{Config, ConfigError};
+use crate::cop::{Cop, CopDef};
 use crate::engine::{ActiveCop, Plan, Scanner};
 
 /// Parses without building a tree, to measure the parse alone.
 pub fn parse_only(source: &Source, version: RubyVersion) -> u32 {
     Ast::parse_only(source, version)
+}
+
+/// A scan for each built-in cop alone, with RuboCop's defaults and this YAML.
+///
+/// # Errors
+/// When the config is invalid.
+pub fn built_in_scans(yaml: &str) -> Result<Vec<(String, Scan)>, ConfigError> {
+    let config = Config::from_yaml(yaml)?;
+    let scan = |def: CopDef| {
+        let name = def.name.to_string();
+        let cop = ActiveCop::new(0, &def, &config.cop(&name))?;
+        Ok((name, Scan::of(vec![cop])))
+    };
+    crate::cops::all().into_iter().map(scan).collect()
 }
 
 /// Runs cops over trees that are already built.
@@ -21,9 +36,13 @@ pub struct Scan {
 impl Scan {
     pub fn new<C: Cop + 'static>(cops: impl IntoIterator<Item = (String, C)>) -> Self {
         let cops = cops.into_iter();
-        let cops: Vec<_> = cops
-            .map(|(name, cop)| ActiveCop::plain(&name, cop))
-            .collect();
+        Self::of(
+            cops.map(|(name, cop)| ActiveCop::plain(&name, cop))
+                .collect(),
+        )
+    }
+
+    fn of(cops: Vec<ActiveCop>) -> Self {
         Self {
             calls: vec![0; cops.len()],
             plan: Plan::new(cops),
