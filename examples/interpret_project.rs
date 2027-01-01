@@ -27,7 +27,13 @@ fn main() {
     for found in read_installed(Path::new(rubocop), &plugins).unwrap() {
         match found.cop {
             Ok(cop) => cops.push(cop.def()),
-            Err(_) => drop(refused.insert(found.name)),
+            Err(all) => {
+                if variable("COPS").is_some() {
+                    let all: Vec<String> = all.iter().map(ToString::to_string).collect();
+                    eprintln!("refused\t{}\t{}", found.name, all.join("\t"));
+                }
+                refused.insert(found.name);
+            }
         }
     }
     eprintln!(
