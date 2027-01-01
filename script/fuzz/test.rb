@@ -121,7 +121,7 @@ Mutator::STEPS.uniq.each do |step|
 end
 
 test("the exit status tells a match, a difference and silence apart") do
-  result = ->(offenses, differing) { Command::Result.new(COP, { files: 1, refused: 0, parse: 1, compared: 1, options: 1, firing: 1, offenses: }, differing, []) }
+  result = ->(offenses, differing) { Command::Result.new(COP, { files: 1, refused: 0, parse: 1, compared: 1, left: 0, options: 1, firing: 1, offenses: }, differing, []) }
   status = lambda do |*arguments, results|
     shown = $stdout
     $stdout = StringIO.new
@@ -137,6 +137,8 @@ end
 test("an example is written as the recorder reads it") do
   example = Command.new([]).send(:example, COP, Sample.new("a\r\n", "b.rb", "2.7", { COP => { "A" => 1 }, "C/D" => { "E" => 2 } }))
   equal %(#--- {"ruby":"2.7","file":"b.rb","config":{"A":1},"others":{"C/D":{"E":2}},"source":"a\\r\\n"}\n), example
+  example = Command.new([]).send(:example, COP, Sample.new("\u00a0a\n", nil, Examples::RUBY, {}))
+  equal %(#--- {"source":"\\u00a0a\\n"}\n), example
 end
 
 exit($failed ? 1 : 0)

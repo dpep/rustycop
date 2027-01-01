@@ -35,6 +35,9 @@ class Command
     but RuboCop found no offense for a cop, so nothing is shown for it.
   TEXT
 
+  # These look like a space, but are letters to Ruby.
+  WIDE_SPACE = /[[:space:]&&[^\x00-\x7f]]/
+
   Result = Struct.new(:cop, :counts, :differing, :shown)
 
   def initialize(argv)
@@ -166,9 +169,10 @@ class Command
     others = sample.config.except(cop)
     head["others"] = others unless others.empty?
     source = sample.source
-    plain = source.end_with?("\n") && !source.match?(/[^\n[:print:]]|[ \t]$|^#---|\uFEFF/)
+    plain = source.end_with?("\n") && !source.match?(/[^\n[:print:]]|[ \t]$|^#---|\uFEFF|#{WIDE_SPACE}/o)
     head["source"] = source unless plain
-    "#---#{" #{JSON.generate(head)}" unless head.empty?}\n#{source if plain}"
+    json = JSON.generate(head).gsub(WIDE_SPACE) { |space| format("\\u%04x", space.ord) }
+    "#---#{" #{json}" unless head.empty?}\n#{source if plain}"
   end
 
   def keep(cop, answers)
