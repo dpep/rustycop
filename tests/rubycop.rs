@@ -149,6 +149,7 @@ fn message(body: &str, source: &str) -> Result<Option<String>, String> {
 fn expressions_are_what_ruby_says() {
     let expressions = include_str!("rubycop/expressions.rb").lines();
     let answers = include_str!("rubycop/expressions.txt").lines();
+    assert_eq!(expressions.clone().count(), answers.clone().count());
     let mut wrong = Vec::new();
     for (expression, answer) in expressions.zip(answers) {
         let body = format!(
@@ -166,6 +167,7 @@ fn expressions_are_what_ruby_says() {
 fn methods_and_blocks_do_what_ruby_does() {
     let groups = include_str!("rubycop/methods.rb").trim_end().split("\n\n");
     let answers = include_str!("rubycop/methods.txt").lines();
+    assert_eq!(groups.clone().count(), answers.clone().count());
     let mut wrong = Vec::new();
     for (methods, answer) in groups.zip(answers) {
         let body = format!(

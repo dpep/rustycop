@@ -155,3 +155,67 @@ def answer
   [note(1), note(2), note(1), @seen.to_a, first]
 end
 def note(n) = @seen.add?(n) ? :new : :old
+
+def answer = [group(->(one) { one.size }), group(lambda { |one| one[0] })]
+def group(by) = %w[ab b a].group_by(&by).to_a
+
+def answer = %w[a bc].any?(->(one) { one.size > 1 })
+
+def answer = [late(-> { 1 }), late(-> { next 2 })]
+def late(what) = what.call
+
+def answer = [
+  begin
+    1
+  rescue StandardError
+    2
+  end, guarded
+]
+def guarded
+  :fine
+rescue ArgumentError
+  :odd
+end
+
+class Point
+  attr_reader :x
+  attr_accessor :y
+  def initialize(x, y = 0)
+    @x = x
+    @y = y
+  end
+  def ==(other) = other.is_a?(Point) && x == other.x
+  def moved(by:) = self.class == Point ? Point.new(x + by, y) : nil
+  def each
+    yield x
+    yield y
+  end
+  private
+  def secret = 1
+end
+def answer
+  point = Point.new(1)
+  point.y = 5
+  seen = []
+  point.each { |one| seen << one }
+  [point.x, point.y, point == Point.new(1, 7), point == 1, [point].include?(Point.new(2)), seen]
+end
+
+class Shape
+  SIDES = 0
+  def sides = SIDES
+  def name = "shape with #{sides}"
+end
+class Square < Shape
+  def initialize(size)
+    @size = size
+    super()
+  end
+  def sides = 4
+  def name = "#{super} of #{@size}"
+end
+def answer = [Square.new(2).name, Shape.new.name, Square.new(1).is_a?(Shape), Shape.new.is_a?(Square)]
+
+def answer = %i[one two].map { |name| public_send(name) }
+def one = 1
+def two = 2

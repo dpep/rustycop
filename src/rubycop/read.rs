@@ -134,6 +134,10 @@ impl Library {
                     }
                     _ => Vec::new(),
                 };
+                if node.is_method("attr_accessor") || node.is_method("attr_writer") {
+                    let writers = names.iter().map(|name| format!("{name}="));
+                    library.defined.extend(writers);
+                }
                 library.defined.extend(names.into_iter().map(str::to_owned));
             }
         }

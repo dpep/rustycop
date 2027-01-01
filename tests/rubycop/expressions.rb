@@ -317,3 +317,30 @@ Set[1, 2].add(2).add(3).to_a
 (Set[1] << 2).include?(2)
 [Set[1].add?(1), Set[1].add?(2).to_a]
 [[1, :a].all?(Integer), [1].all?(Integer), [1].none?(Symbol), [:a].none?(Symbol), [].any?(Integer), [].all?(Integer)]
+"a  b".squeeze(" ")
+"aab".squeeze("b")
+"AB".casecmp("ab")
+"a".casecmp("b")
+"a-b_c".delete("_")
+"  a \n b ".split
+"  a \n b ".split(" ")
+"abcdef"[2, 3]
+"abc"[3, 1]
+"abc"[4, 1]
+"abc"[-2, 9]
+nil.equal?(nil)
+:a.equal?(:a)
+:a.equal?("a")
+-1.negative?
+[1, "a", nil].grep_v(String)
+[1, 2].tap { |list| list << 3 }
+[1, 2].map! { |one| one + 1 }
+{ a: 1, b: 2 }.invert.to_a
+{ a: 1 }.transform_keys { |key| key.to_s }.to_a
+{ a: 1, b: 2 }.values_at(:b, :c)
+{ a: 1, b: 2 }.fetch_values(:b, :a)
+{ a: 1 }.value?(1)
+:a.respond_to?(:str_type?)
+"a".respond_to?(:loc)
+Regexp.new("b+").match?("abba")
+%w[a b].include?("b")
