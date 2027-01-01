@@ -2,5 +2,6 @@
 // Written by script/cops.py.
 
 pub mod configurable_enforced_style;
+pub mod name_similarity;
 pub mod trailing_comma;
 pub mod util;
