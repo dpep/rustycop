@@ -1,0 +1,419 @@
+{
+"cop": "Style/Semicolon",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AllowAsExpressionSeparator": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/semicolon_spec.rb:6", "ruby": "2.7",
+"source": [
+"puts \"this is a test\";",
+""],
+"corrected": [
+"puts \"this is a test\"",
+""],
+"offenses": [{"at":[1,22,1,22,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[21,22,""]]}]},
+{"spec": "style/semicolon_spec.rb:17", "ruby": "2.7",
+"source": [
+"puts \"this is a test\"; puts \"So is this\"",
+""],
+"corrected": [
+"puts \"this is a test\"",
+" puts \"So is this\"",
+""],
+"offenses": [{"at":[1,22,1,22,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[21,22,"\n"]]}]},
+{"spec": "style/semicolon_spec.rb:29", "ruby": "2.7",
+"source": [
+"x = \"foo;bar\"; y = 2",
+""],
+"corrected": [
+"x = \"foo;bar\"",
+" y = 2",
+""],
+"offenses": [{"at":[1,14,1,14,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[13,14,"\n"]]}]},
+{"spec": "style/semicolon_spec.rb:41", "ruby": "2.7",
+"source": [
+"x = /a;b/; y = 2",
+""],
+"corrected": [
+"x = /a;b/",
+" y = 2",
+""],
+"offenses": [{"at":[1,10,1,10,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[9,10,"\n"]]}]},
+{"spec": "style/semicolon_spec.rb:53", "ruby": "2.7",
+"source": [
+"x = <<~TEXT; y = 2",
+"  text",
+"TEXT",
+""],
+"offenses": [{"at":[1,12,1,12,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":false}]},
+{"spec": "style/semicolon_spec.rb:64", "ruby": "2.7",
+"source": [
+"x = <<~ONE; y = <<~TWO",
+"  one",
+"ONE",
+"  two",
+"TWO",
+""],
+"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":false}]},
+{"spec": "style/semicolon_spec.rb:77", "ruby": "2.7",
+"source": [
+"x = 1; y = <<~TEXT",
+"  text",
+"TEXT",
+""],
+"corrected": [
+"x = 1",
+" y = <<~TEXT",
+"  text",
+"TEXT",
+""],
+"offenses": [{"at":[1,6,1,6,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[5,6,"\n"]]}]},
+{"spec": "style/semicolon_spec.rb:93", "ruby": "2.7",
+"source": [
+"x = <<~TEXT;",
+"  text",
+"TEXT",
+""],
+"corrected": [
+"x = <<~TEXT",
+"  text",
+"TEXT",
+""],
+"offenses": [{"at":[1,12,1,12,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[11,12,""]]}]},
+{"spec": "style/semicolon_spec.rb:108", "ruby": "2.7",
+"source": [
+"def foo(a) x(1); y(2); z(3); end",
+""],
+"corrected": [
+"def foo(a) x(1)",
+" y(2)",
+" z(3)",
+" end",
+""],
+"offenses": [
+{"at":[1,16,1,16,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[15,16,"\n"]]},
+{"at":[1,22,1,22,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[21,22,"\n"]]},
+{"at":[1,28,1,28,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[27,28,"\n"]]}]},
+{"spec": "style/semicolon_spec.rb:124", "ruby": "2.7",
+"source": [
+"foo(",
+"  bar); baz",
+""],
+"corrected": [
+"foo(",
+"  bar)",
+" baz",
+""],
+"offenses": [{"at":[2,7,2,7,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[11,12,"\n"]]}]},
+{"spec": "style/semicolon_spec.rb:138", "ruby": "2.7",
+"source": ["def foo(a) z(3); end"],
+"offenses": []},
+{"spec": "style/semicolon_spec.rb:142", "ruby": "2.7",
+"source": ["def foo(a); z(3) end"],
+"offenses": []},
+{"spec": "style/semicolon_spec.rb:146", "ruby": "2.7",
+"source": [
+"def foo1; x(3) end",
+"def initialize(*_); end",
+"def foo2() x(3); end",
+"def foo3; x(3); end",
+""],
+"offenses": []},
+{"spec": "style/semicolon_spec.rb:155", "ruby": "2.7",
+"source": [
+"# Prefer a single-line format for class ...",
+"class Foo < Exception; end",
+"",
+"class Bar; end",
+""],
+"offenses": []},
+{"spec": "style/semicolon_spec.rb:164", "ruby": "2.7",
+"source": [
+"# One exception to the rule are empty-body methods",
+"def no_op; end",
+"",
+"def foo; end",
+""],
+"offenses": []},
+{"spec": "style/semicolon_spec.rb:173", "ruby": "2.7",
+"source": ["module Foo; end"],
+"offenses": []},
+{"spec": "style/semicolon_spec.rb:177", "ruby": "2.7",
+"source": [
+"module Foo; end;",
+""],
+"corrected": [
+"module Foo; end",
+""],
+"offenses": [{"at":[1,16,1,16,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[15,16,""]]}]},
+{"spec": "style/semicolon_spec.rb:188", "ruby": "2.7",
+"source": [
+"string = \";",
+"multi-line string\"",
+""],
+"offenses": []},
+{"spec": "style/semicolon_spec.rb:195", "ruby": "2.7",
+"source": [
+"; puts 1",
+""],
+"corrected": [
+" puts 1",
+""],
+"offenses": [{"at":[1,1,1,1,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[0,1,""]]}]},
+{"spec": "style/semicolon_spec.rb:204", "ruby": "2.7",
+"source": [
+"foo {; bar }",
+""],
+"corrected": [
+"foo { bar }",
+""],
+"offenses": [{"at":[1,6,1,6,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[5,6,""]]}]},
+{"spec": "style/semicolon_spec.rb:215", "ruby": "2.7",
+"source": [
+"foo -> {; bar }",
+""],
+"corrected": [
+"foo -> { bar }",
+""],
+"offenses": [{"at":[1,9,1,9,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[8,9,""]]}]},
+{"spec": "style/semicolon_spec.rb:226", "ruby": "2.7",
+"source": [
+"foo { bar; }",
+""],
+"corrected": [
+"foo { bar }",
+""],
+"offenses": [{"at":[1,10,1,10,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[9,10,""]]}]},
+{"spec": "style/semicolon_spec.rb:237", "ruby": "2.7",
+"source": [
+"foo { bar; baz }",
+""],
+"corrected": [
+"foo { bar",
+" baz }",
+""],
+"offenses": [{"at":[1,10,1,10,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[9,10,"\n"]]}]},
+{"spec": "style/semicolon_spec.rb:249", "ruby": "2.7",
+"source": [
+"# ;",
+"foo {",
+"}",
+""],
+"offenses": []},
+{"spec": "style/semicolon_spec.rb:257", "ruby": "2.7",
+"source": [
+"\"#{foo;}\"",
+""],
+"corrected": [
+"\"#{foo}\"",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[6,7,""]]}]},
+{"spec": "style/semicolon_spec.rb:268", "ruby": "2.7",
+"source": [
+"\"#{;foo}\"",
+""],
+"corrected": [
+"\"#{foo}\"",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "style/semicolon_spec.rb:279", "ruby": "2.7",
+"source": [
+"1..42;",
+""],
+"corrected": [
+"1..42",
+""],
+"offenses": [{"at":[1,6,1,6,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[5,6,""]]}]},
+{"spec": "style/semicolon_spec.rb:290", "ruby": "2.7",
+"source": [
+"1...42;",
+""],
+"corrected": [
+"1...42",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[6,7,""]]}]},
+{"spec": "style/semicolon_spec.rb:349", "ruby": "2.7",
+"source": [
+"m key: value;",
+"do_something",
+""],
+"corrected": [
+"m key: value",
+"do_something",
+""],
+"offenses": [{"at":[1,13,1,13,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[12,13,""]]}]},
+{"spec": "style/semicolon_spec.rb:363", "ruby": "2.7",
+"source": [
+"def c a:;",
+"  d",
+"end",
+""],
+"corrected": [
+"def c a:",
+"  d",
+"end",
+""],
+"offenses": [{"at":[1,9,1,9,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[8,9,""]]}]},
+{"spec": "style/semicolon_spec.rb:378", "ruby": "2.7",
+"source": [
+"case h",
+"in a:;",
+"  d",
+"end",
+""],
+"corrected": [
+"case h",
+"in a:",
+"  d",
+"end",
+""],
+"offenses": [{"at":[2,6,2,6,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[12,13,""]]}]},
+{"spec": "style/semicolon_spec.rb:302", "ruby": "2.6",
+"source": [
+"42..;",
+""],
+"corrected": [
+"(42..)",
+""],
+"offenses": [{"at":[1,5,1,5,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[0,0,"("],[4,4,")"],[4,5,""]]}]},
+{"spec": "style/semicolon_spec.rb:313", "ruby": "2.6",
+"source": [
+"42..;",
+"42...;",
+""],
+"corrected": [
+"(42..)",
+"(42...)",
+""],
+"offenses": [
+{"at":[1,5,1,5,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[0,0,"("],[4,4,")"],[4,5,""]]},
+{"at":[2,6,2,6,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[6,6,"("],[11,11,")"],[11,12,""]]}]},
+{"spec": "style/semicolon_spec.rb:327", "ruby": "2.6",
+"source": [
+"def foo",
+"  42..;",
+"end",
+""],
+"corrected": [
+"def foo",
+"  (42..)",
+"end",
+""],
+"offenses": [{"at":[2,7,2,7,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[10,10,"("],[14,14,")"],[14,15,""]]}]},
+{"spec": "style/semicolon_spec.rb:342", "ruby": "2.6",
+"source": [
+"42..",
+""],
+"offenses": []},
+{"spec": "style/semicolon_spec.rb:396", "ruby": "3.1",
+"source": [
+"m key1:, key2:;",
+"do_something",
+""],
+"corrected": [
+"m(key1:, key2:)",
+"do_something",
+""],
+"offenses": [{"at":[1,15,1,15,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[1,2,"("],[14,14,")"],[14,15,""]]}]},
+{"spec": "style/semicolon_spec.rb:409", "ruby": "3.1",
+"source": [
+"m(key:);",
+"do_something",
+""],
+"corrected": [
+"m(key:)",
+"do_something",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[7,8,""]]}]},
+{"spec": "style/semicolon_spec.rb:422", "ruby": "3.1",
+"source": [
+"obj&.m key:;",
+"do_something",
+""],
+"corrected": [
+"obj&.m(key:)",
+"do_something",
+""],
+"offenses": [{"at":[1,12,1,12,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[6,7,"("],[11,11,")"],[11,12,""]]}]},
+{"spec": "style/semicolon_spec.rb:435", "ruby": "3.1",
+"source": [
+"m 1, key:;",
+"do_something",
+""],
+"corrected": [
+"m(1, key:)",
+"do_something",
+""],
+"offenses": [{"at":[1,10,1,10,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[1,2,"("],[9,9,")"],[9,10,""]]}]},
+{"spec": "style/semicolon_spec.rb:448", "ruby": "3.1",
+"source": [
+"obj.m 1, 2, key1:, key2:;",
+"do_something",
+""],
+"corrected": [
+"obj.m(1, 2, key1:, key2:)",
+"do_something",
+""],
+"offenses": [{"at":[1,25,1,25,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[5,6,"("],[24,24,")"],[24,25,""]]}]},
+{"spec": "style/semicolon_spec.rb:461", "ruby": "3.1",
+"source": [
+"obj&.m 1, key:;",
+"do_something",
+""],
+"corrected": [
+"obj&.m(1, key:)",
+"do_something",
+""],
+"offenses": [{"at":[1,15,1,15,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[6,7,"("],[14,14,")"],[14,15,""]]}]},
+{"spec": "style/semicolon_spec.rb:474", "ruby": "3.1",
+"source": [
+"m\"str\", key:;",
+"do_something",
+""],
+"corrected": [
+"m(\"str\", key:)",
+"do_something",
+""],
+"offenses": [{"at":[1,13,1,13,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[1,1,"("],[12,12,")"],[12,13,""]]}]},
+{"spec": "style/semicolon_spec.rb:487", "ruby": "3.1",
+"source": [
+"def foo(key)",
+"  yield key:;",
+"end",
+""],
+"corrected": [
+"def foo(key)",
+"  yield(key:)",
+"end",
+""],
+"offenses": [{"at":[2,13,2,13,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[20,21,"("],[25,25,")"],[25,26,""]]}]},
+{"spec": "style/semicolon_spec.rb:502", "ruby": "3.1",
+"source": [
+"def foo(key)",
+"  super key:;",
+"end",
+""],
+"corrected": [
+"def foo(key)",
+"  super(key:)",
+"end",
+""],
+"offenses": [{"at":[2,13,2,13,1],"severity":"convention","message":"Do not use semicolons to terminate expressions.","correctable":true,"safe":true,"edits":[[20,21,"("],[25,25,")"],[25,26,""]]}]},
+{"spec": "style/semicolon_spec.rb:519", "ruby": "2.7",
+"source": [
+"def foo",
+"  bar = baz if qux rescue quux",
+"end",
+""],
+"offenses": []},
+{"spec": "style/semicolon_spec.rb:531", "ruby": "2.7", "config": {"Style/Semicolon":{"AllowAsExpressionSeparator":true}},
+"source": ["puts \"this is a test\"; puts \"So is this\""],
+"offenses": []},
+{"spec": "style/semicolon_spec.rb:535", "ruby": "2.7", "config": {"Style/Semicolon":{"AllowAsExpressionSeparator":true}},
+"source": ["def foo(a) x(1); y(2); z(3); end"],
+"offenses": []}
+]
+}

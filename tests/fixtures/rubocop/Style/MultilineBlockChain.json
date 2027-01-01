@@ -1,0 +1,102 @@
+{
+"cop": "Style/MultilineBlockChain",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/multiline_block_chain_spec.rb:96", "ruby": "2.7",
+"source": [
+"a { b }.c { d }",
+"w do x end.y do z end",
+""],
+"offenses": []},
+{"spec": "style/multiline_block_chain_spec.rb:103", "ruby": "2.7",
+"source": [
+"a do",
+"  b",
+"end.c.d",
+""],
+"offenses": []},
+{"spec": "style/multiline_block_chain_spec.rb:111", "ruby": "2.7",
+"source": [
+"a1.a2.a3 do",
+"  b",
+"end",
+""],
+"offenses": []},
+{"spec": "style/multiline_block_chain_spec.rb:5", "ruby": "2.7",
+"source": [
+"a do",
+"  b",
+"end.c do",
+"  d",
+"end",
+""],
+"offenses": [{"at":[3,1,3,5,5],"severity":"convention","message":"Avoid multi-line chains of blocks.","correctable":false}]},
+{"spec": "style/multiline_block_chain_spec.rb:16", "ruby": "2.7",
+"source": [
+"a do",
+"  b",
+"end&.c do",
+"  d",
+"end",
+""],
+"offenses": [{"at":[3,1,3,6,6],"severity":"convention","message":"Avoid multi-line chains of blocks.","correctable":false}]},
+{"spec": "style/multiline_block_chain_spec.rb:27", "ruby": "2.7",
+"source": [
+"a do",
+"  b",
+"end.c1.c2 do",
+"  d",
+"end",
+""],
+"offenses": [{"at":[3,1,3,9,9],"severity":"convention","message":"Avoid multi-line chains of blocks.","correctable":false}]},
+{"spec": "style/multiline_block_chain_spec.rb:64", "ruby": "2.7",
+"source": [
+"a do",
+"  b",
+"end.c do",
+"  d",
+"end.e do",
+"  f",
+"end",
+""],
+"offenses": [
+{"at":[5,1,5,5,5],"severity":"convention","message":"Avoid multi-line chains of blocks.","correctable":false},
+{"at":[3,1,3,5,5],"severity":"convention","message":"Avoid multi-line chains of blocks.","correctable":false}]},
+{"spec": "style/multiline_block_chain_spec.rb:78", "ruby": "2.7",
+"source": [
+"Thread.list.find_all { |t|",
+"  t.alive?",
+"}.map { |thread| thread.object_id }",
+""],
+"offenses": [{"at":[3,1,3,5,5],"severity":"convention","message":"Avoid multi-line chains of blocks.","correctable":false}]},
+{"spec": "style/multiline_block_chain_spec.rb:87", "ruby": "2.7",
+"source": [
+"Thread.list.find_all { |t| t.alive? }.map { |t|",
+"  t.object_id",
+"}",
+""],
+"offenses": []},
+{"spec": "style/multiline_block_chain_spec.rb:39", "ruby": "2.7",
+"source": [
+"a do",
+"  _1",
+"end.c1.c2 do",
+"  _1",
+"end",
+""],
+"offenses": [{"at":[3,1,3,9,9],"severity":"convention","message":"Avoid multi-line chains of blocks.","correctable":false}]},
+{"spec": "style/multiline_block_chain_spec.rb:52", "ruby": "3.4",
+"source": [
+"a do",
+"  it",
+"end.c1.c2 do",
+"  it",
+"end",
+""],
+"offenses": [{"at":[3,1,3,9,9],"severity":"convention","message":"Avoid multi-line chains of blocks.","correctable":false}]}
+]
+}

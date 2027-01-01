@@ -1,0 +1,105 @@
+{
+"cop": "Style/StringLiteralsInInterpolation",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "single_quotes",
+"Preview": {"EnforcedStyle":"double_quotes"},
+"SupportedStyles": ["single_quotes","double_quotes"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/string_literals_in_interpolation_spec.rb:7", "ruby": "2.7",
+"source": [
+"\"#{\"A\"}\"",
+""],
+"corrected": [
+"\"#{'A'}\"",
+""],
+"offenses": [{"at":[1,4,1,6,3],"severity":"convention","message":"Prefer single-quoted strings inside interpolations.","correctable":true,"safe":true,"edits":[[3,6,"'A'"]]}]},
+{"spec": "style/string_literals_in_interpolation_spec.rb:18", "ruby": "2.7",
+"source": [
+":\"#{\"A\"}\"",
+""],
+"corrected": [
+":\"#{'A'}\"",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Prefer single-quoted strings inside interpolations.","correctable":true,"safe":true,"edits":[[4,7,"'A'"]]}]},
+{"spec": "style/string_literals_in_interpolation_spec.rb:29", "ruby": "2.7",
+"source": [
+"<<RUBY",
+"#{\"A\"}",
+"RUBY",
+""],
+"corrected": [
+"<<RUBY",
+"#{'A'}",
+"RUBY",
+""],
+"offenses": [{"at":[2,3,2,5,3],"severity":"convention","message":"Prefer single-quoted strings inside interpolations.","correctable":true,"safe":true,"edits":[[9,12,"'A'"]]}]},
+{"spec": "style/string_literals_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"/foo#{\"sar\".sub(\"s\", 'b')}/",
+""],
+"corrected": [
+"/foo#{'sar'.sub('s', 'b')}/",
+""],
+"offenses": [
+{"at":[1,7,1,11,5],"severity":"convention","message":"Prefer single-quoted strings inside interpolations.","correctable":true,"safe":true,"edits":[[6,11,"'sar'"]]},
+{"at":[1,17,1,19,3],"severity":"convention","message":"Prefer single-quoted strings inside interpolations.","correctable":true,"safe":true,"edits":[[16,19,"'s'"]]}]},
+{"spec": "style/string_literals_in_interpolation_spec.rb:56", "ruby": "2.7",
+"source": ["\"A\""],
+"offenses": []},
+{"spec": "style/string_literals_in_interpolation_spec.rb:60", "ruby": "2.7",
+"source": [
+"\"A\" \\",
+"  \"B\"",
+""],
+"offenses": []},
+{"spec": "style/string_literals_in_interpolation_spec.rb:67", "ruby": "2.7",
+"source": [
+"def m",
+"  puts \"A\"",
+"  puts \"B\"",
+"end",
+""],
+"offenses": []},
+{"spec": "style/string_literals_in_interpolation_spec.rb:76", "ruby": "2.7",
+"source": [
+"if __FILE__ == $PROGRAM_NAME",
+"end",
+""],
+"offenses": []},
+{"spec": "style/string_literals_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": ["a = ?/"],
+"offenses": []},
+{"spec": "style/string_literals_in_interpolation_spec.rb:92", "ruby": "2.7", "config": {"Style/StringLiteralsInInterpolation":{"EnforcedStyle":"double_quotes"}},
+"source": [
+"\"#{'A'}\"",
+""],
+"corrected": [
+"\"#{\"A\"}\"",
+""],
+"offenses": [{"at":[1,4,1,6,3],"severity":"convention","message":"Prefer double-quoted strings inside interpolations.","correctable":true,"safe":true,"edits":[[3,6,"\"A\""]]}]},
+{"spec": "style/string_literals_in_interpolation_spec.rb:103", "ruby": "2.7", "config": {"Style/StringLiteralsInInterpolation":{"EnforcedStyle":"double_quotes"}},
+"source": [
+":\"#{'A'}\"",
+""],
+"corrected": [
+":\"#{\"A\"}\"",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Prefer double-quoted strings inside interpolations.","correctable":true,"safe":true,"edits":[[4,7,"\"A\""]]}]},
+{"spec": "style/string_literals_in_interpolation_spec.rb:114", "ruby": "2.7", "config": {"Style/StringLiteralsInInterpolation":{"EnforcedStyle":"double_quotes"}},
+"source": [
+"<<RUBY",
+"#{'A'}",
+"RUBY",
+""],
+"corrected": [
+"<<RUBY",
+"#{\"A\"}",
+"RUBY",
+""],
+"offenses": [{"at":[2,3,2,5,3],"severity":"convention","message":"Prefer double-quoted strings inside interpolations.","correctable":true,"safe":true,"edits":[[9,12,"\"A\""]]}]}
+]
+}

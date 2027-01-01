@@ -1,0 +1,661 @@
+{
+"cop": "Style/Lambda",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Preview": {"Enabled":false},
+"EnforcedStyle": "line_count_dependent",
+"SupportedStyles": ["line_count_dependent","lambda","literal"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/lambda_spec.rb:15", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"lambda"}},
+"source": [
+"f = ->(x) { x }",
+""],
+"corrected": [
+"f = lambda { |x| x }",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Use the `lambda` method for all lambdas.","correctable":true,"safe":true,"edits":[[4,6,"lambda"],[6,9,""],[11,11," |x|"]]}]},
+{"spec": "style/lambda_spec.rb:28", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"lambda"}},
+"source": [
+"f = ->(x = ..y) { x }",
+""],
+"corrected": [
+"f = lambda { |x = (..y)| x }",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Use the `lambda` method for all lambdas.","correctable":true,"safe":true,"edits":[[4,6,"lambda"],[6,15,""],[17,17," |x = (..y)|"]]}]},
+{"spec": "style/lambda_spec.rb:39", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"lambda"}},
+"source": [
+"f = ->(x = y..) { x }",
+""],
+"corrected": [
+"f = lambda { |x = (y..)| x }",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Use the `lambda` method for all lambdas.","correctable":true,"safe":true,"edits":[[4,6,"lambda"],[6,15,""],[17,17," |x = (y..)|"]]}]},
+{"spec": "style/lambda_spec.rb:50", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"lambda"}},
+"source": [
+"f = ->(x = y...z) { x }",
+""],
+"corrected": [
+"f = lambda { |x = (y...z)| x }",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Use the `lambda` method for all lambdas.","correctable":true,"safe":true,"edits":[[4,6,"lambda"],[6,17,""],[19,19," |x = (y...z)|"]]}]},
+{"spec": "style/lambda_spec.rb:61", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"lambda"}},
+"source": [
+"f = ->(x = y + z) { x }",
+""],
+"corrected": [
+"f = lambda { |x = (y + z)| x }",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Use the `lambda` method for all lambdas.","correctable":true,"safe":true,"edits":[[4,6,"lambda"],[6,17,""],[19,19," |x = (y + z)|"]]}]},
+{"spec": "style/lambda_spec.rb:72", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"lambda"}},
+"source": [
+"f = ->(x = -y) { x }",
+""],
+"corrected": [
+"f = lambda { |x = (-y)| x }",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Use the `lambda` method for all lambdas.","correctable":true,"safe":true,"edits":[[4,6,"lambda"],[6,14,""],[16,16," |x = (-y)|"]]}]},
+{"spec": "style/lambda_spec.rb:83", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"lambda"}},
+"source": [
+"f = ->(x = !y) { x }",
+""],
+"corrected": [
+"f = lambda { |x = (!y)| x }",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Use the `lambda` method for all lambdas.","correctable":true,"safe":true,"edits":[[4,6,"lambda"],[6,14,""],[16,16," |x = (!y)|"]]}]},
+{"spec": "style/lambda_spec.rb:94", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"lambda"}},
+"source": [
+"f = ->(x = y ? z : w) { x }",
+""],
+"corrected": [
+"f = lambda { |x = (y ? z : w)| x }",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Use the `lambda` method for all lambdas.","correctable":true,"safe":true,"edits":[[4,6,"lambda"],[6,21,""],[23,23," |x = (y ? z : w)|"]]}]},
+{"spec": "style/lambda_spec.rb:105", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"lambda"}},
+"source": [
+"f = ->(x = y && z) { x }",
+""],
+"corrected": [
+"f = lambda { |x = (y && z)| x }",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Use the `lambda` method for all lambdas.","correctable":true,"safe":true,"edits":[[4,6,"lambda"],[6,18,""],[20,20," |x = (y && z)|"]]}]},
+{"spec": "style/lambda_spec.rb:116", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"lambda"}},
+"source": [
+"f = ->(x = y || z) { x }",
+""],
+"corrected": [
+"f = lambda { |x = (y || z)| x }",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Use the `lambda` method for all lambdas.","correctable":true,"safe":true,"edits":[[4,6,"lambda"],[6,18,""],[20,20," |x = (y || z)|"]]}]},
+{"spec": "style/lambda_spec.rb:127", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"lambda"}},
+"source": [
+"f = ->(x: ..y) { x }",
+""],
+"corrected": [
+"f = lambda { |x: (..y)| x }",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Use the `lambda` method for all lambdas.","correctable":true,"safe":true,"edits":[[4,6,"lambda"],[6,14,""],[16,16," |x: (..y)|"]]}]},
+{"spec": "style/lambda_spec.rb:140", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"lambda"}},
+"source": [
+"f = ->(x = y[1]) { x }",
+""],
+"corrected": [
+"f = lambda { |x = y[1]| x }",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Use the `lambda` method for all lambdas.","correctable":true,"safe":true,"edits":[[4,6,"lambda"],[6,16,""],[18,18," |x = y[1]|"]]}]},
+{"spec": "style/lambda_spec.rb:151", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"lambda"}},
+"source": [
+"f = ->(x = (..y)) { x }",
+""],
+"corrected": [
+"f = lambda { |x = (..y)| x }",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Use the `lambda` method for all lambdas.","correctable":true,"safe":true,"edits":[[4,6,"lambda"],[6,17,""],[19,19," |x = (..y)|"]]}]},
+{"spec": "style/lambda_spec.rb:162", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"lambda"}},
+"source": [
+"f = ->(x = 1) { x }",
+""],
+"corrected": [
+"f = lambda { |x = 1| x }",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Use the `lambda` method for all lambdas.","correctable":true,"safe":true,"edits":[[4,6,"lambda"],[6,13,""],[15,15," |x = 1|"]]}]},
+{"spec": "style/lambda_spec.rb:175", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"lambda"}},
+"source": [
+"f = ->(x; y) { x }",
+""],
+"corrected": [
+"f = lambda { |x; y| x }",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Use the `lambda` method for all lambdas.","correctable":true,"safe":true,"edits":[[4,6,"lambda"],[6,12,""],[14,14," |x; y|"]]}]},
+{"spec": "style/lambda_spec.rb:188", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"lambda"}},
+"source": [
+"f = -> { x }",
+""],
+"corrected": [
+"f = lambda { x }",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Use the `lambda` method for all lambdas.","correctable":true,"safe":true,"edits":[[4,6,"lambda"]]}]},
+{"spec": "style/lambda_spec.rb:201", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"lambda"}},
+"source": [
+"f = ->(x = ->(y) { y }) { x }",
+""],
+"corrected": [
+"f = lambda { |x = lambda { |y| y }| x }",
+""],
+"offenses": [
+{"at":[1,5,1,6,2],"severity":"convention","message":"Use the `lambda` method for all lambdas.","correctable":true,"safe":true,"edits":[[4,6,"lambda"],[6,23,""],[25,25," |x = ->(y) { y }|"]]},
+{"at":[1,12,1,13,2],"severity":"convention","message":"Use the `lambda` method for all lambdas.","correctable":false}]},
+{"spec": "style/lambda_spec.rb:201", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"lambda"}},
+"source": [
+"f = lambda { |x = ->(y) { y }| x }",
+""],
+"offenses": [{"at":[1,19,1,20,2],"severity":"convention","message":"Use the `lambda` method for all lambdas.","correctable":true,"safe":true,"edits":[[18,20,"lambda"],[20,23,""],[25,25," |y|"]]}]},
+{"spec": "style/lambda_spec.rb:215", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"lambda"}},
+"source": [
+"f = ->x{ p x }",
+""],
+"corrected": [
+"f = lambda{ |x| p x }",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Use the `lambda` method for all lambdas.","correctable":true,"safe":true,"edits":[[4,6,"lambda"],[6,7,""],[8,8," |x|"]]}]},
+{"spec": "style/lambda_spec.rb:230", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"lambda"}},
+"source": [
+"f = ->(x) do",
+"  x",
+"end",
+""],
+"corrected": [
+"f = lambda do |x|",
+"  x",
+"end",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Use the `lambda` method for all lambdas.","correctable":true,"safe":true,"edits":[[4,6,"lambda"],[6,9,""],[12,12," |x|"]]}]},
+{"spec": "style/lambda_spec.rb:247", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"lambda"}},
+"source": [
+"f = -> do",
+"  x",
+"end",
+""],
+"corrected": [
+"f = lambda do",
+"  x",
+"end",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Use the `lambda` method for all lambdas.","correctable":true,"safe":true,"edits":[[4,6,"lambda"]]}]},
+{"spec": "style/lambda_spec.rb:265", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"lambda"}},
+"source": [
+"case value",
+"in -> { _1.positive? }",
+"end",
+""],
+"offenses": []},
+{"spec": "style/lambda_spec.rb:273", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"lambda"}},
+"source": [
+"case value",
+"in [String, Hash | -> { _1.positive? }]",
+"end",
+""],
+"offenses": []},
+{"spec": "style/lambda_spec.rb:281", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"lambda"}},
+"source": [
+"value in -> { _1.positive? }",
+""],
+"offenses": []},
+{"spec": "style/lambda_spec.rb:287", "ruby": "3.1", "config": {"Style/Lambda":{"EnforcedStyle":"lambda"}},
+"source": [
+"case value",
+"in ^(-> { _1.positive? }) => x",
+"end",
+""],
+"corrected": [
+"case value",
+"in ^(lambda { _1.positive? }) => x",
+"end",
+""],
+"offenses": [{"at":[2,6,2,7,2],"severity":"convention","message":"Use the `lambda` method for all lambdas.","correctable":true,"safe":true,"edits":[[16,18,"lambda"]]}]},
+{"spec": "style/lambda_spec.rb:302", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"lambda"}},
+"source": [
+"case value",
+"in x if -> { _1.positive? }.call(x)",
+"end",
+""],
+"corrected": [
+"case value",
+"in x if lambda { _1.positive? }.call(x)",
+"end",
+""],
+"offenses": [{"at":[2,9,2,10,2],"severity":"convention","message":"Use the `lambda` method for all lambdas.","correctable":true,"safe":true,"edits":[[19,21,"lambda"]]}]},
+{"spec": "style/lambda_spec.rb:324", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"literal"}},
+"source": [
+"f = lambda { |x| x }",
+""],
+"corrected": [
+"f = ->(x) { x }",
+""],
+"offenses": [{"at":[1,5,1,10,6],"severity":"convention","message":"Use the `-> { ... }` lambda literal syntax for all lambdas.","correctable":true,"safe":true,"edits":[[4,10,"->"],[10,10,"(x)"],[12,16,""]]}]},
+{"spec": "style/lambda_spec.rb:337", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"literal"}},
+"source": [
+"f = lambda { x }",
+""],
+"corrected": [
+"f = -> { x }",
+""],
+"offenses": [{"at":[1,5,1,10,6],"severity":"convention","message":"Use the `-> { ... }` lambda literal syntax for all lambdas.","correctable":true,"safe":true,"edits":[[4,10,"->"]]}]},
+{"spec": "style/lambda_spec.rb:350", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"literal"}},
+"source": [
+"f = lambda { |x; y| x }",
+""],
+"corrected": [
+"f = ->(x; y) { x }",
+""],
+"offenses": [{"at":[1,5,1,10,6],"severity":"convention","message":"Use the `-> { ... }` lambda literal syntax for all lambdas.","correctable":true,"safe":true,"edits":[[4,10,"->"],[10,10,"(x; y)"],[12,19,""]]}]},
+{"spec": "style/lambda_spec.rb:363", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"literal"}},
+"source": [
+"f = lambda { |x = lambda { |y| y }| x }",
+""],
+"corrected": [
+"f = ->(x = ->(y) { y }) { x }",
+""],
+"offenses": [
+{"at":[1,5,1,10,6],"severity":"convention","message":"Use the `-> { ... }` lambda literal syntax for all lambdas.","correctable":true,"safe":true,"edits":[[4,10,"->"],[10,10,"(x = lambda { |y| y })"],[12,35,""]]},
+{"at":[1,19,1,24,6],"severity":"convention","message":"Use the `-> { ... }` lambda literal syntax for all lambdas.","correctable":false}]},
+{"spec": "style/lambda_spec.rb:363", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"literal"}},
+"source": [
+"f = ->(x = lambda { |y| y }) { x }",
+""],
+"offenses": [{"at":[1,12,1,17,6],"severity":"convention","message":"Use the `-> { ... }` lambda literal syntax for all lambdas.","correctable":true,"safe":true,"edits":[[11,17,"->"],[17,17,"(y)"],[19,23,""]]}]},
+{"spec": "style/lambda_spec.rb:381", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"literal"},"Layout/SpaceInsideParens":{"Enabled":true,"EnforcedStyle":"space"}},
+"source": [
+"f = lambda { |x, y| x }",
+""],
+"corrected": [
+"f = ->( x, y ) { x }",
+""],
+"offenses": [{"at":[1,5,1,10,6],"severity":"convention","message":"Use the `-> { ... }` lambda literal syntax for all lambdas.","correctable":true,"safe":true,"edits":[[4,10,"->"],[10,10,"( x, y )"],[12,19,""]]}]},
+{"spec": "style/lambda_spec.rb:398", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"literal"},"Layout/SpaceInsideParens":{"Enabled":false,"EnforcedStyle":"space"}},
+"source": [
+"f = lambda { |x, y| x }",
+""],
+"corrected": [
+"f = ->(x, y) { x }",
+""],
+"offenses": [{"at":[1,5,1,10,6],"severity":"convention","message":"Use the `-> { ... }` lambda literal syntax for all lambdas.","correctable":true,"safe":true,"edits":[[4,10,"->"],[10,10,"(x, y)"],[12,19,""]]}]},
+{"spec": "style/lambda_spec.rb:416", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"literal"},"Layout/SpaceInLambdaLiteral":{"Enabled":true,"EnforcedStyle":"require_space"}},
+"source": [
+"f = lambda { |x, y| x }",
+""],
+"corrected": [
+"f = -> (x, y) { x }",
+""],
+"offenses": [{"at":[1,5,1,10,6],"severity":"convention","message":"Use the `-> { ... }` lambda literal syntax for all lambdas.","correctable":true,"safe":true,"edits":[[4,10,"->"],[10,10," (x, y)"],[12,19,""]]}]},
+{"spec": "style/lambda_spec.rb:434", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"literal"},"Layout/SpaceInLambdaLiteral":{"Enabled":false,"EnforcedStyle":"require_space"}},
+"source": [
+"f = lambda { |x, y| x }",
+""],
+"corrected": [
+"f = ->(x, y) { x }",
+""],
+"offenses": [{"at":[1,5,1,10,6],"severity":"convention","message":"Use the `-> { ... }` lambda literal syntax for all lambdas.","correctable":true,"safe":true,"edits":[[4,10,"->"],[10,10,"(x, y)"],[12,19,""]]}]},
+{"spec": "style/lambda_spec.rb:449", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"literal"}},
+"source": [
+"f = lambda do |x|",
+"  x",
+"end",
+""],
+"corrected": [
+"f = ->(x) do",
+"  x",
+"end",
+""],
+"offenses": [{"at":[1,5,1,10,6],"severity":"convention","message":"Use the `-> { ... }` lambda literal syntax for all lambdas.","correctable":true,"safe":true,"edits":[[4,10,"->"],[10,10,"(x)"],[13,17,""]]}]},
+{"spec": "style/lambda_spec.rb:466", "ruby": "2.7", "config": {"Style/Lambda":{"EnforcedStyle":"literal"}},
+"source": [
+"f = lambda do",
+"  x",
+"end",
+""],
+"corrected": [
+"f = -> do",
+"  x",
+"end",
+""],
+"offenses": [{"at":[1,5,1,10,6],"severity":"convention","message":"Use the `-> { ... }` lambda literal syntax for all lambdas.","correctable":true,"safe":true,"edits":[[4,10,"->"]]}]},
+{"spec": "style/lambda_spec.rb:489", "ruby": "2.7",
+"source": [
+"f = lambda { |x| x }",
+""],
+"corrected": [
+"f = ->(x) { x }",
+""],
+"offenses": [{"at":[1,5,1,10,6],"severity":"convention","message":"Use the `-> { ... }` lambda literal syntax for single line lambdas.","correctable":true,"safe":true,"edits":[[4,10,"->"],[10,10,"(x)"],[12,16,""]]}]},
+{"spec": "style/lambda_spec.rb:502", "ruby": "2.7",
+"source": [
+"f = lambda { x }",
+""],
+"corrected": [
+"f = -> { x }",
+""],
+"offenses": [{"at":[1,5,1,10,6],"severity":"convention","message":"Use the `-> { ... }` lambda literal syntax for single line lambdas.","correctable":true,"safe":true,"edits":[[4,10,"->"]]}]},
+{"spec": "style/lambda_spec.rb:516", "ruby": "2.7",
+"source": [
+"l = lambda do |x|",
+"  x",
+"end",
+""],
+"offenses": []},
+{"spec": "style/lambda_spec.rb:526", "ruby": "2.7",
+"source": [
+"lambda = ->(x) { x }",
+"lambda.(1)",
+""],
+"offenses": []},
+{"spec": "style/lambda_spec.rb:537", "ruby": "2.7",
+"source": [
+"f = lambda { _1 }",
+""],
+"corrected": [
+"f = -> { _1 }",
+""],
+"offenses": [{"at":[1,5,1,10,6],"severity":"convention","message":"Use the `-> { ... }` lambda literal syntax for single line lambdas.","correctable":true,"safe":true,"edits":[[4,10,"->"]]}]},
+{"spec": "style/lambda_spec.rb:550", "ruby": "2.7",
+"source": [
+"-> {",
+"  _1.do_something",
+"}",
+""],
+"corrected": [
+"lambda {",
+"  _1.do_something",
+"}",
+""],
+"offenses": [{"at":[1,1,1,2,2],"severity":"convention","message":"Use the `lambda` method for multiline lambdas.","correctable":true,"safe":true,"edits":[[0,2,"lambda"]]}]},
+{"spec": "style/lambda_spec.rb:567", "ruby": "2.7",
+"source": [
+"l = lambda do",
+"  _1",
+"end",
+""],
+"offenses": []},
+{"spec": "style/lambda_spec.rb:577", "ruby": "2.7",
+"source": [
+"lambda = -> { _1 }",
+"lambda.(1)",
+""],
+"offenses": []},
+{"spec": "style/lambda_spec.rb:590", "ruby": "3.4",
+"source": [
+"f = lambda { it }",
+""],
+"corrected": [
+"f = -> { it }",
+""],
+"offenses": [{"at":[1,5,1,10,6],"severity":"convention","message":"Use the `-> { ... }` lambda literal syntax for single line lambdas.","correctable":true,"safe":true,"edits":[[4,10,"->"]]}]},
+{"spec": "style/lambda_spec.rb:603", "ruby": "3.4",
+"source": [
+"-> {",
+"  it.do_something",
+"}",
+""],
+"corrected": [
+"lambda {",
+"  it.do_something",
+"}",
+""],
+"offenses": [{"at":[1,1,1,2,2],"severity":"convention","message":"Use the `lambda` method for multiline lambdas.","correctable":true,"safe":true,"edits":[[0,2,"lambda"]]}]},
+{"spec": "style/lambda_spec.rb:620", "ruby": "3.4",
+"source": [
+"l = lambda do",
+"  it",
+"end",
+""],
+"offenses": []},
+{"spec": "style/lambda_spec.rb:630", "ruby": "3.4",
+"source": [
+"lambda = -> { it }",
+"lambda.(1)",
+""],
+"offenses": []},
+{"spec": "style/lambda_spec.rb:642", "ruby": "2.7",
+"source": [
+"f = ->(x) do",
+"  x",
+"end",
+""],
+"corrected": [
+"f = lambda do |x|",
+"  x",
+"end",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Use the `lambda` method for multiline lambdas.","correctable":true,"safe":true,"edits":[[4,6,"lambda"],[6,9,""],[12,12," |x|"]]}]},
+{"spec": "style/lambda_spec.rb:659", "ruby": "2.7",
+"source": [
+"f = -> do",
+"  x",
+"end",
+""],
+"corrected": [
+"f = lambda do",
+"  x",
+"end",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Use the `lambda` method for multiline lambdas.","correctable":true,"safe":true,"edits":[[4,6,"lambda"]]}]},
+{"spec": "style/lambda_spec.rb:683", "ruby": "2.7",
+"source": [
+"->(x)do",
+"  x",
+"end",
+""],
+"corrected": [
+"lambda do |x|",
+"  x",
+"end",
+""],
+"offenses": [{"at":[1,1,1,2,2],"severity":"convention","message":"Use the `lambda` method for multiline lambdas.","correctable":true,"safe":true,"edits":[[0,2,"lambda"],[2,5,""],[5,5," "],[7,7," |x|"]]}]},
+{"spec": "style/lambda_spec.rb:700", "ruby": "2.7",
+"source": [
+"-> (x)do",
+"  x",
+"end",
+""],
+"corrected": [
+"lambda do |x|",
+"  x",
+"end",
+""],
+"offenses": [{"at":[1,1,1,2,2],"severity":"convention","message":"Use the `lambda` method for multiline lambdas.","correctable":true,"safe":true,"edits":[[0,2,"lambda"],[3,6,""],[8,8," |x|"]]}]},
+{"spec": "style/lambda_spec.rb:717", "ruby": "2.7",
+"source": [
+"->(x) do",
+"  x",
+"end",
+""],
+"corrected": [
+"lambda do |x|",
+"  x",
+"end",
+""],
+"offenses": [{"at":[1,1,1,2,2],"severity":"convention","message":"Use the `lambda` method for multiline lambdas.","correctable":true,"safe":true,"edits":[[0,2,"lambda"],[2,5,""],[8,8," |x|"]]}]},
+{"spec": "style/lambda_spec.rb:735", "ruby": "2.7",
+"source": [
+"->()do",
+"  x",
+"end",
+""],
+"corrected": [
+"lambda do",
+"  x",
+"end",
+""],
+"offenses": [{"at":[1,1,1,2,2],"severity":"convention","message":"Use the `lambda` method for multiline lambdas.","correctable":true,"safe":true,"edits":[[0,2,"lambda"],[2,4,""],[4,4," "]]}]},
+{"spec": "style/lambda_spec.rb:752", "ruby": "2.7",
+"source": [
+"-> ()do",
+"  x",
+"end",
+""],
+"corrected": [
+"lambda do",
+"  x",
+"end",
+""],
+"offenses": [{"at":[1,1,1,2,2],"severity":"convention","message":"Use the `lambda` method for multiline lambdas.","correctable":true,"safe":true,"edits":[[0,2,"lambda"],[3,5,""]]}]},
+{"spec": "style/lambda_spec.rb:769", "ruby": "2.7",
+"source": [
+"->do",
+"  x",
+"end",
+""],
+"corrected": [
+"lambda do",
+"  x",
+"end",
+""],
+"offenses": [{"at":[1,1,1,2,2],"severity":"convention","message":"Use the `lambda` method for multiline lambdas.","correctable":true,"safe":true,"edits":[[0,2,"lambda"],[2,2," "]]}]},
+{"spec": "style/lambda_spec.rb:786", "ruby": "2.7",
+"source": [
+"-> hello do",
+"  puts hello",
+"end",
+""],
+"corrected": [
+"lambda do |hello|",
+"  puts hello",
+"end",
+""],
+"offenses": [{"at":[1,1,1,2,2],"severity":"convention","message":"Use the `lambda` method for multiline lambdas.","correctable":true,"safe":true,"edits":[[0,2,"lambda"],[2,3,""],[3,8,""],[11,11," |hello|"]]}]},
+{"spec": "style/lambda_spec.rb:803", "ruby": "2.7",
+"source": [
+"->   hello  do",
+"  puts hello",
+"end",
+""],
+"corrected": [
+"lambda do |hello|",
+"  puts hello",
+"end",
+""],
+"offenses": [{"at":[1,1,1,2,2],"severity":"convention","message":"Use the `lambda` method for multiline lambdas.","correctable":true,"safe":true,"edits":[[0,2,"lambda"],[2,5,""],[5,10,""],[10,12," "],[14,14," |hello|"]]}]},
+{"spec": "style/lambda_spec.rb:820", "ruby": "2.7",
+"source": [
+"->   hello, user  do",
+"  puts hello",
+"end",
+""],
+"corrected": [
+"lambda do |hello, user|",
+"  puts hello",
+"end",
+""],
+"offenses": [{"at":[1,1,1,2,2],"severity":"convention","message":"Use the `lambda` method for multiline lambdas.","correctable":true,"safe":true,"edits":[[0,2,"lambda"],[2,5,""],[5,16,""],[16,18," "],[20,20," |hello, user|"]]}]},
+{"spec": "style/lambda_spec.rb:839", "ruby": "2.7",
+"source": ["l = lambda.test"],
+"offenses": []},
+{"spec": "style/lambda_spec.rb:845", "ruby": "2.7",
+"source": [
+"has_many :kittens, -> do",
+"  where(cats: Cat.young.where_values_hash)",
+"end, source: cats",
+""],
+"corrected": [
+"has_many :kittens, lambda {",
+"  where(cats: Cat.young.where_values_hash)",
+"}, source: cats",
+""],
+"offenses": [{"at":[1,20,1,21,2],"severity":"convention","message":"Use the `lambda` method for multiline lambdas.","correctable":true,"safe":true,"edits":[[19,21,"lambda"],[22,24,"{"],[68,71,"}"]]}]},
+{"spec": "style/lambda_spec.rb:862", "ruby": "2.7",
+"source": [
+"do_something :foo, ->(x) do",
+"  x.bar",
+"rescue",
+"  nil",
+"end",
+""],
+"offenses": []},
+{"spec": "style/lambda_spec.rb:874", "ruby": "2.7",
+"source": [
+"do_something :foo, ->(x) do",
+"  x.bar",
+"ensure",
+"  x.baz",
+"end",
+""],
+"offenses": []},
+{"spec": "style/lambda_spec.rb:886", "ruby": "2.7",
+"source": [
+"do_something :foo, ->(x) do",
+"  x.bar rescue nil",
+"end",
+""],
+"corrected": [
+"do_something :foo, lambda { |x|",
+"  x.bar rescue nil",
+"}",
+""],
+"offenses": [{"at":[1,20,1,21,2],"severity":"convention","message":"Use the `lambda` method for multiline lambdas.","correctable":true,"safe":true,"edits":[[19,21,"lambda"],[21,24,""],[25,27,"{"],[27,27," |x|"],[47,50,"}"]]}]},
+{"spec": "style/lambda_spec.rb:903", "ruby": "2.7",
+"source": [
+"do_something(:foo, ->(x) do",
+"  x.bar",
+"rescue",
+"  nil",
+"end)",
+""],
+"corrected": [
+"do_something(:foo, lambda do |x|",
+"  x.bar",
+"rescue",
+"  nil",
+"end)",
+""],
+"offenses": [{"at":[1,20,1,21,2],"severity":"convention","message":"Use the `lambda` method for multiline lambdas.","correctable":true,"safe":true,"edits":[[19,21,"lambda"],[21,24,""],[27,27," |x|"]]}]},
+{"spec": "style/lambda_spec.rb:924", "ruby": "2.7",
+"source": [
+"has_many opt: -> do",
+"  where(cats: Cat.young.where_values_hash)",
+"end",
+""],
+"corrected": [
+"has_many opt: lambda {",
+"  where(cats: Cat.young.where_values_hash)",
+"}",
+""],
+"offenses": [{"at":[1,15,1,16,2],"severity":"convention","message":"Use the `lambda` method for multiline lambdas.","correctable":true,"safe":true,"edits":[[14,16,"lambda"],[17,19,"{"],[63,66,"}"]]}]},
+{"spec": "style/lambda_spec.rb:941", "ruby": "2.7",
+"source": [
+"has_many opt: -> {",
+"  where(cats: Cat.young.where_values_hash)",
+"}",
+""],
+"corrected": [
+"has_many opt: lambda {",
+"  where(cats: Cat.young.where_values_hash)",
+"}",
+""],
+"offenses": [{"at":[1,15,1,16,2],"severity":"convention","message":"Use the `lambda` method for multiline lambdas.","correctable":true,"safe":true,"edits":[[14,16,"lambda"]]}]},
+{"spec": "style/lambda_spec.rb:958", "ruby": "2.7",
+"source": [
+"has_many(",
+"  opt: -> do",
+"    where(cats: Cat.young.where_values_hash)",
+"  end",
+")",
+""],
+"corrected": [
+"has_many(",
+"  opt: lambda do",
+"    where(cats: Cat.young.where_values_hash)",
+"  end",
+")",
+""],
+"offenses": [{"at":[2,8,2,9,2],"severity":"convention","message":"Use the `lambda` method for multiline lambdas.","correctable":true,"safe":true,"edits":[[17,19,"lambda"]]}]},
+{"spec": "style/lambda_spec.rb:980", "ruby": "2.3",
+"source": [
+"foo&.bar do |_|",
+"  baz",
+"end",
+""],
+"offenses": []}
+]
+}

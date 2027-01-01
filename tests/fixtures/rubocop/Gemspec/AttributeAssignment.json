@@ -1,0 +1,65 @@
+{
+"cop": "Gemspec/AttributeAssignment",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Include": ["**/*.gemspec"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "gemspec/attribute_assignment_spec.rb:4", "ruby": "2.7",
+"source": [
+"Gem::Specification.new do |spec|",
+"  spec.metadata['key-0'] = 'value-0'",
+"  spec.metadata['key-1'] = 'value-1'",
+"end",
+""],
+"offenses": []},
+{"spec": "gemspec/attribute_assignment_spec.rb:13", "ruby": "2.7",
+"source": [
+"Gem::Specification.new do |spec|",
+"  spec.metadata = { 'key' => 'value' }",
+"  spec.metadata = { 'key' => 'value' }",
+"end",
+""],
+"offenses": []},
+{"spec": "gemspec/attribute_assignment_spec.rb:22", "ruby": "2.7",
+"source": [
+"Gem::Specification.new do |spec|",
+"  spec.authors[0] = 'author-0'",
+"  spec.authors[1] = 'author-1'",
+"end",
+""],
+"offenses": []},
+{"spec": "gemspec/attribute_assignment_spec.rb:31", "ruby": "2.7",
+"source": [
+"Gem::Specification.new do |spec|",
+"  spec.authors = %w[author-1 author-2]",
+"  spec.authors = %w[author-1 author-2]",
+"end",
+""],
+"offenses": []},
+{"spec": "gemspec/attribute_assignment_spec.rb:40", "ruby": "2.7",
+"source": [
+"Gem::Specification.new do |spec|",
+"  spec.metadata = { 'key-0' => 'value-0' }",
+"  spec.metadata['key-1'] = 'value-1'",
+"  spec.metadata['key-2'] = 'value-2'",
+"end",
+""],
+"offenses": [
+{"at":[3,3,3,36,34],"severity":"convention","message":"Use consistent style for Gemspec attributes assignment.","correctable":false},
+{"at":[4,3,4,36,34],"severity":"convention","message":"Use consistent style for Gemspec attributes assignment.","correctable":false}]},
+{"spec": "gemspec/attribute_assignment_spec.rb:52", "ruby": "2.7",
+"source": [
+"Gem::Specification.new do |spec|",
+"  spec.authors = %w[author-0 author-1]",
+"  spec.authors[2] = 'author-2'",
+"end",
+""],
+"offenses": [{"at":[3,3,3,30,28],"severity":"convention","message":"Use consistent style for Gemspec attributes assignment.","correctable":false}]},
+{"spec": "gemspec/attribute_assignment_spec.rb:63", "ruby": "2.7", "file": "my.gemspec",
+"source": [""],
+"offenses": []}
+]
+}

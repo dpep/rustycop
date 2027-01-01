@@ -1,0 +1,133 @@
+{
+"cop": "Style/ArrayFirstLast",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/array_first_last_spec.rb:4", "ruby": "2.7",
+"source": [
+"arr[0]",
+""],
+"corrected": [
+"arr.first",
+""],
+"offenses": [{"at":[1,4,1,6,3],"severity":"convention","message":"Use `first`.","correctable":true,"safe":false,"edits":[[3,6,".first"]]}]},
+{"spec": "style/array_first_last_spec.rb:15", "ruby": "2.7",
+"source": [
+"arr[-1]",
+""],
+"corrected": [
+"arr.last",
+""],
+"offenses": [{"at":[1,4,1,7,4],"severity":"convention","message":"Use `last`.","correctable":true,"safe":false,"edits":[[3,7,".last"]]}]},
+{"spec": "style/array_first_last_spec.rb:26", "ruby": "2.7",
+"source": [
+"arr[1]",
+""],
+"offenses": []},
+{"spec": "style/array_first_last_spec.rb:32", "ruby": "2.7",
+"source": [
+"arr[index]",
+""],
+"offenses": []},
+{"spec": "style/array_first_last_spec.rb:38", "ruby": "2.7",
+"source": [
+"arr[0] = 1",
+""],
+"offenses": []},
+{"spec": "style/array_first_last_spec.rb:44", "ruby": "2.7",
+"source": [
+"arr.first",
+""],
+"offenses": []},
+{"spec": "style/array_first_last_spec.rb:50", "ruby": "2.7",
+"source": [
+"arr.last",
+""],
+"offenses": []},
+{"spec": "style/array_first_last_spec.rb:56", "ruby": "2.7",
+"source": [
+"arr[0][-1]",
+""],
+"offenses": []},
+{"spec": "style/array_first_last_spec.rb:62", "ruby": "2.7",
+"source": [
+"arr.[](0)",
+""],
+"corrected": [
+"arr.first",
+""],
+"offenses": [{"at":[1,5,1,9,5],"severity":"convention","message":"Use `first`.","correctable":true,"safe":false,"edits":[[4,9,"first"]]}]},
+{"spec": "style/array_first_last_spec.rb:73", "ruby": "2.7",
+"source": [
+"arr&.[](0)",
+""],
+"corrected": [
+"arr&.first",
+""],
+"offenses": [{"at":[1,6,1,10,5],"severity":"convention","message":"Use `first`.","correctable":true,"safe":false,"edits":[[5,10,"first"]]}]},
+{"spec": "style/array_first_last_spec.rb:84", "ruby": "2.7",
+"source": [
+"arr.[] 0",
+""],
+"corrected": [
+"arr.first",
+""],
+"offenses": [{"at":[1,5,1,8,4],"severity":"convention","message":"Use `first`.","correctable":true,"safe":false,"edits":[[4,8,"first"]]}]},
+{"spec": "style/array_first_last_spec.rb:95", "ruby": "2.7",
+"source": [
+"arr&.[] 0",
+""],
+"corrected": [
+"arr&.first",
+""],
+"offenses": [{"at":[1,6,1,9,4],"severity":"convention","message":"Use `first`.","correctable":true,"safe":false,"edits":[[5,9,"first"]]}]},
+{"spec": "style/array_first_last_spec.rb:106", "ruby": "2.7",
+"source": [
+"arr.[](-1)",
+""],
+"corrected": [
+"arr.last",
+""],
+"offenses": [{"at":[1,5,1,10,6],"severity":"convention","message":"Use `last`.","correctable":true,"safe":false,"edits":[[4,10,"last"]]}]},
+{"spec": "style/array_first_last_spec.rb:117", "ruby": "2.7",
+"source": [
+"arr&.[](-1)",
+""],
+"corrected": [
+"arr&.last",
+""],
+"offenses": [{"at":[1,6,1,11,6],"severity":"convention","message":"Use `last`.","correctable":true,"safe":false,"edits":[[5,11,"last"]]}]},
+{"spec": "style/array_first_last_spec.rb:128", "ruby": "2.7",
+"source": [
+"arr.[] -1",
+""],
+"corrected": [
+"arr.last",
+""],
+"offenses": [{"at":[1,5,1,9,5],"severity":"convention","message":"Use `last`.","correctable":true,"safe":false,"edits":[[4,9,"last"]]}]},
+{"spec": "style/array_first_last_spec.rb:139", "ruby": "2.7",
+"source": [
+"arr&.[] -1",
+""],
+"corrected": [
+"arr&.last",
+""],
+"offenses": [{"at":[1,6,1,10,5],"severity":"convention","message":"Use `last`.","correctable":true,"safe":false,"edits":[[5,10,"last"]]}]},
+{"spec": "style/array_first_last_spec.rb:152", "ruby": "2.7",
+"source": [
+"arr[0] += 1",
+"arr[-1] -= 1",
+""],
+"offenses": []},
+{"spec": "style/array_first_last_spec.rb:159", "ruby": "2.7",
+"source": [
+"arr[0] ||= 1",
+"arr[-1] &&= 1",
+""],
+"offenses": []}
+]
+}

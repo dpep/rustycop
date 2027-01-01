@@ -1,0 +1,178 @@
+{
+"cop": "Lint/UselessDefaultValueArgument",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AllowedReceivers": [],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/useless_default_value_argument_spec.rb:222", "ruby": "2.7",
+"source": [
+"My::Array.new(size, default_value) { block_value }",
+""],
+"offenses": []},
+{"spec": "lint/useless_default_value_argument_spec.rb:5", "ruby": "2.7",
+"source": [
+"x.fetch(key, default_value) { block_value }",
+""],
+"corrected": [
+"x.fetch(key) { block_value }",
+""],
+"offenses": [{"at":[1,14,1,26,13],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[11,26,""]]}]},
+{"spec": "lint/useless_default_value_argument_spec.rb:16", "ruby": "2.7",
+"source": [
+"x.fetch(key, default_value) { |arg| arg }",
+""],
+"corrected": [
+"x.fetch(key) { |arg| arg }",
+""],
+"offenses": [{"at":[1,14,1,26,13],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[11,26,""]]}]},
+{"spec": "lint/useless_default_value_argument_spec.rb:27", "ruby": "2.7",
+"source": [
+"x&.fetch(key, default_value) { block_value }",
+""],
+"corrected": [
+"x&.fetch(key) { block_value }",
+""],
+"offenses": [{"at":[1,15,1,27,13],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[12,27,""]]}]},
+{"spec": "lint/useless_default_value_argument_spec.rb:38", "ruby": "2.7",
+"source": [
+"x&.fetch(key, default_value) { |arg| arg }",
+""],
+"corrected": [
+"x&.fetch(key) { |arg| arg }",
+""],
+"offenses": [{"at":[1,15,1,27,13],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[12,27,""]]}]},
+{"spec": "lint/useless_default_value_argument_spec.rb:49", "ruby": "2.7",
+"source": [
+"x.fetch(key, {}) { block_value }",
+""],
+"corrected": [
+"x.fetch(key) { block_value }",
+""],
+"offenses": [{"at":[1,14,1,15,2],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[11,15,""]]}]},
+{"spec": "lint/useless_default_value_argument_spec.rb:60", "ruby": "2.7",
+"source": [
+"x.fetch(key, default_value) { fetch(arg) }",
+""],
+"corrected": [
+"x.fetch(key) { fetch(arg) }",
+""],
+"offenses": [{"at":[1,14,1,26,13],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[11,26,""]]}]},
+{"spec": "lint/useless_default_value_argument_spec.rb:71", "ruby": "2.7",
+"source": [
+"x.fetch(key, default_value) { _1 }",
+""],
+"corrected": [
+"x.fetch(key) { _1 }",
+""],
+"offenses": [{"at":[1,14,1,26,13],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[11,26,""]]}]},
+{"spec": "lint/useless_default_value_argument_spec.rb:82", "ruby": "2.7",
+"source": [
+"x.fetch(key, default_value) { it }",
+""],
+"corrected": [
+"x.fetch(key) { it }",
+""],
+"offenses": [{"at":[1,14,1,26,13],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[11,26,""]]}]},
+{"spec": "lint/useless_default_value_argument_spec.rb:93", "ruby": "2.7",
+"source": [
+"x.fetch(key, default: value) { block_value }",
+""],
+"offenses": []},
+{"spec": "lint/useless_default_value_argument_spec.rb:99", "ruby": "2.7",
+"source": [
+"x.fetch(key, default_value)",
+""],
+"offenses": []},
+{"spec": "lint/useless_default_value_argument_spec.rb:105", "ruby": "2.7",
+"source": [
+"x.fetch(key) { block_value }",
+""],
+"offenses": []},
+{"spec": "lint/useless_default_value_argument_spec.rb:111", "ruby": "2.7",
+"source": [
+"x.fetch(key) { |arg1, arg2| block_value }",
+""],
+"offenses": []},
+{"spec": "lint/useless_default_value_argument_spec.rb:117", "ruby": "2.7",
+"source": [
+"x.fetch(key, default_value, third_argument) { block_value }",
+""],
+"offenses": []},
+{"spec": "lint/useless_default_value_argument_spec.rb:123", "ruby": "2.7",
+"source": [
+"x.fetch(key, **kwarg) { block_value }",
+""],
+"offenses": []},
+{"spec": "lint/useless_default_value_argument_spec.rb:129", "ruby": "2.7",
+"source": [
+"fetch(key, default_value) { |arg| arg }",
+""],
+"offenses": []},
+{"spec": "lint/useless_default_value_argument_spec.rb:137", "ruby": "2.7",
+"source": [
+"Array.new(size, default_value) { block_value }",
+""],
+"corrected": [
+"Array.new(size) { block_value }",
+""],
+"offenses": [{"at":[1,17,1,29,13],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[14,29,""]]}]},
+{"spec": "lint/useless_default_value_argument_spec.rb:148", "ruby": "2.7",
+"source": [
+"::Array.new(size, default_value) { block_value }",
+""],
+"corrected": [
+"::Array.new(size) { block_value }",
+""],
+"offenses": [{"at":[1,19,1,31,13],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[16,31,""]]}]},
+{"spec": "lint/useless_default_value_argument_spec.rb:159", "ruby": "2.7",
+"source": [
+"Array.new(size, default_value) { _1 }",
+""],
+"corrected": [
+"Array.new(size) { _1 }",
+""],
+"offenses": [{"at":[1,17,1,29,13],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[14,29,""]]}]},
+{"spec": "lint/useless_default_value_argument_spec.rb:170", "ruby": "2.7",
+"source": [
+"Array.new(size, default_value) { it }",
+""],
+"corrected": [
+"Array.new(size) { it }",
+""],
+"offenses": [{"at":[1,17,1,29,13],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[14,29,""]]}]},
+{"spec": "lint/useless_default_value_argument_spec.rb:181", "ruby": "2.7",
+"source": [
+"Array.new(size, default_value)",
+""],
+"offenses": []},
+{"spec": "lint/useless_default_value_argument_spec.rb:187", "ruby": "2.7",
+"source": [
+"Array.new(size)",
+""],
+"offenses": []},
+{"spec": "lint/useless_default_value_argument_spec.rb:193", "ruby": "2.7",
+"source": [
+"Array.new(size) { block_value }",
+""],
+"offenses": []},
+{"spec": "lint/useless_default_value_argument_spec.rb:199", "ruby": "2.7",
+"source": [
+"Array.new(size) { |arg1, arg2| block_value }",
+""],
+"offenses": []},
+{"spec": "lint/useless_default_value_argument_spec.rb:205", "ruby": "2.7",
+"source": [
+"Array.new(size, default_value, third_argument) { block_value }",
+""],
+"offenses": []},
+{"spec": "lint/useless_default_value_argument_spec.rb:215", "ruby": "2.7", "config": {"Lint/UselessDefaultValueArgument":{"AllowedReceivers":["Rails.cache"]}},
+"source": [
+"Rails.cache.fetch(name, options) { block }",
+""],
+"offenses": []}
+]
+}

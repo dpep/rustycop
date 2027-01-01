@@ -1,0 +1,63 @@
+{
+"cop": "Style/ColonMethodCall",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/colon_method_call_spec.rb:4", "ruby": "2.7",
+"source": [
+"test::method_name",
+""],
+"corrected": [
+"test.method_name",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Do not use `::` for method calls.","correctable":true,"safe":true,"edits":[[4,6,"."]]}]},
+{"spec": "style/colon_method_call_spec.rb:15", "ruby": "2.7",
+"source": [
+"test::method_name(arg)",
+""],
+"corrected": [
+"test.method_name(arg)",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Do not use `::` for method calls.","correctable":true,"safe":true,"edits":[[4,6,"."]]}]},
+{"spec": "style/colon_method_call_spec.rb:26", "ruby": "2.7",
+"source": [
+"Class::method_name",
+""],
+"corrected": [
+"Class.method_name",
+""],
+"offenses": [{"at":[1,6,1,7,2],"severity":"convention","message":"Do not use `::` for method calls.","correctable":true,"safe":true,"edits":[[5,7,"."]]}]},
+{"spec": "style/colon_method_call_spec.rb:37", "ruby": "2.7",
+"source": [
+"Class::method_name(arg, arg2)",
+""],
+"corrected": [
+"Class.method_name(arg, arg2)",
+""],
+"offenses": [{"at":[1,6,1,7,2],"severity":"convention","message":"Do not use `::` for method calls.","correctable":true,"safe":true,"edits":[[5,7,"."]]}]},
+{"spec": "style/colon_method_call_spec.rb:48", "ruby": "2.7",
+"source": ["Tip::Top::SOME_CONST"],
+"offenses": []},
+{"spec": "style/colon_method_call_spec.rb:52", "ruby": "2.7",
+"source": ["Tip::Top.some_method"],
+"offenses": []},
+{"spec": "style/colon_method_call_spec.rb:56", "ruby": "2.7",
+"source": ["Tip::Top.some_method[3]"],
+"offenses": []},
+{"spec": "style/colon_method_call_spec.rb:60", "ruby": "2.7",
+"source": ["Tip::Top(some_arg)"],
+"offenses": []},
+{"spec": "style/colon_method_call_spec.rb:64", "ruby": "2.7",
+"source": ["Java::int"],
+"offenses": []},
+{"spec": "style/colon_method_call_spec.rb:68", "ruby": "2.7",
+"source": ["Java::com"],
+"offenses": []},
+{"spec": "style/colon_method_call_spec.rb:72", "ruby": "2.7",
+"source": ["Java::com::something_method"],
+"offenses": []}
+]
+}

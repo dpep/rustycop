@@ -1,0 +1,69 @@
+{
+"cop": "Style/NumberedParametersLimit",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Max": 1,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/numbered_parameters_limit_spec.rb:10", "ruby": "2.7", "config": {"Style/NumberedParametersLimit":{"Max":2}},
+"source": [
+"foo { |a, b, c, d, e, f, g| do_something(a,b,c,d,e,f,g) }",
+""],
+"offenses": []},
+{"spec": "style/numbered_parameters_limit_spec.rb:16", "ruby": "2.7", "config": {"Style/NumberedParametersLimit":{"Max":2}},
+"source": [
+"foo { do_something(_1) }",
+""],
+"offenses": []},
+{"spec": "style/numbered_parameters_limit_spec.rb:22", "ruby": "2.7", "config": {"Style/NumberedParametersLimit":{"Max":2}},
+"source": [
+"foo { do_something(_1, _2) }",
+""],
+"offenses": []},
+{"spec": "style/numbered_parameters_limit_spec.rb:92", "ruby": "2.7", "config": {"Style/NumberedParametersLimit":{"Max":2}},
+"source": [
+"foo { do_something(_1, _2, _3, _4, _5) }",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Avoid using more than 2 numbered parameters; 5 detected.","correctable":false}]},
+{"spec": "style/numbered_parameters_limit_spec.rb:36", "ruby": "2.7", "config": {"Style/NumberedParametersLimit":{"Max":2}},
+"source": [
+"foo do",
+"  do_something(_1, _2, _3, _4, _5)",
+"end",
+""],
+"offenses": [{"at":[1,1,3,3,45],"severity":"convention","message":"Avoid using more than 2 numbered parameters; 5 detected.","correctable":false}]},
+{"spec": "style/numbered_parameters_limit_spec.rb:49", "ruby": "2.7", "config": {"Style/NumberedParametersLimit":{"Max":5}},
+"source": [
+"foo { do_something(_1, _2, _3, _4, _5) }",
+""],
+"offenses": []},
+{"spec": "style/numbered_parameters_limit_spec.rb:59", "ruby": "2.7",
+"source": [
+"foo { do_something(_1) }",
+""],
+"offenses": []},
+{"spec": "style/numbered_parameters_limit_spec.rb:65", "ruby": "2.7",
+"source": [
+"foo { do_something(_1, _1) }",
+""],
+"offenses": []},
+{"spec": "style/numbered_parameters_limit_spec.rb:71", "ruby": "2.7",
+"source": [
+"foo { do_something(_9) }",
+""],
+"offenses": []},
+{"spec": "style/numbered_parameters_limit_spec.rb:77", "ruby": "2.7",
+"source": [
+"_lvar = 42",
+"foo { do_something(_2, _lvar) }",
+""],
+"offenses": []},
+{"spec": "style/numbered_parameters_limit_spec.rb:84", "ruby": "2.7",
+"source": [
+"foo { do_something(_1, _2, _3, _4, _5) }",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Avoid using more than 1 numbered parameter; 5 detected.","correctable":false}]}
+]
+}

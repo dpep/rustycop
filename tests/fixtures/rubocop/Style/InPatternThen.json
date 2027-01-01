@@ -1,0 +1,89 @@
+{
+"cop": "Style/InPatternThen",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/in_pattern_then_spec.rb:5", "ruby": "2.7",
+"source": [
+"case a",
+"in b; c",
+"end",
+""],
+"corrected": [
+"case a",
+"in b then c",
+"end",
+""],
+"offenses": [{"at":[2,5,2,5,1],"severity":"convention","message":"Do not use `in b;`. Use `in b then` instead.","correctable":true,"safe":true,"edits":[[11,12," then"]]}]},
+{"spec": "style/in_pattern_then_spec.rb:20", "ruby": "2.7",
+"source": [
+"case a",
+"in b, c, d; e",
+"end",
+""],
+"corrected": [
+"case a",
+"in b, c, d then e",
+"end",
+""],
+"offenses": [{"at":[2,11,2,11,1],"severity":"convention","message":"Do not use `in b, c, d;`. Use `in b, c, d then` instead.","correctable":true,"safe":true,"edits":[[17,18," then"]]}]},
+{"spec": "style/in_pattern_then_spec.rb:35", "ruby": "2.7",
+"source": [
+"case a",
+"in 0 | 1 | 2; x",
+"end",
+""],
+"corrected": [
+"case a",
+"in 0 | 1 | 2 then x",
+"end",
+""],
+"offenses": [{"at":[2,13,2,13,1],"severity":"convention","message":"Do not use `in 0 | 1 | 2;`. Use `in 0 | 1 | 2 then` instead.","correctable":true,"safe":true,"edits":[[19,20," then"]]}]},
+{"spec": "style/in_pattern_then_spec.rb:50", "ruby": "2.7",
+"source": [
+"case a",
+"in 0 | 1 | 2 | 3; x",
+"end",
+""],
+"corrected": [
+"case a",
+"in 0 | 1 | 2 | 3 then x",
+"end",
+""],
+"offenses": [{"at":[2,17,2,17,1],"severity":"convention","message":"Do not use `in 0 | 1 | 2 | 3;`. Use `in 0 | 1 | 2 | 3 then` instead.","correctable":true,"safe":true,"edits":[[23,24," then"]]}]},
+{"spec": "style/in_pattern_then_spec.rb:65", "ruby": "2.7",
+"source": [
+"case a",
+"in 0, 1 | 2; x",
+"end",
+""],
+"corrected": [
+"case a",
+"in 0, 1 | 2 then x",
+"end",
+""],
+"offenses": [{"at":[2,12,2,12,1],"severity":"convention","message":"Do not use `in 0, 1 | 2;`. Use `in 0, 1 | 2 then` instead.","correctable":true,"safe":true,"edits":[[18,19," then"]]}]},
+{"spec": "style/in_pattern_then_spec.rb:80", "ruby": "2.7",
+"source": [
+"case a",
+"in b then c; d",
+"end",
+"",
+"case e",
+"in f",
+"  g; h",
+"end",
+""],
+"offenses": []},
+{"spec": "style/in_pattern_then_spec.rb:94", "ruby": "2.7",
+"source": [
+"case condition",
+"in pattern",
+"end",
+""],
+"offenses": []}
+]
+}

@@ -1,0 +1,150 @@
+{
+"cop": "Lint/RaiseException",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AllowedImplicitNamespaces": ["Gem"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/raise_exception_spec.rb:6", "ruby": "2.7",
+"source": [
+"raise ::Exception",
+""],
+"corrected": [
+"raise ::StandardError",
+""],
+"offenses": [{"at":[1,7,1,17,11],"severity":"warning","message":"Use `StandardError` over `Exception`.","correctable":true,"safe":false,"edits":[[6,17,"::StandardError"]]}]},
+{"spec": "lint/raise_exception_spec.rb:17", "ruby": "2.7",
+"source": [
+"raise ::Exception.new 'Error with exception'",
+""],
+"corrected": [
+"raise ::StandardError.new 'Error with exception'",
+""],
+"offenses": [{"at":[1,7,1,17,11],"severity":"warning","message":"Use `StandardError` over `Exception`.","correctable":true,"safe":false,"edits":[[6,17,"::StandardError"]]}]},
+{"spec": "lint/raise_exception_spec.rb:28", "ruby": "2.7",
+"source": [
+"raise ::Exception, 'Error with exception'",
+""],
+"corrected": [
+"raise ::StandardError, 'Error with exception'",
+""],
+"offenses": [{"at":[1,7,1,17,11],"severity":"warning","message":"Use `StandardError` over `Exception`.","correctable":true,"safe":false,"edits":[[6,17,"::StandardError"]]}]},
+{"spec": "lint/raise_exception_spec.rb:39", "ruby": "2.7",
+"source": [
+"raise Exception",
+""],
+"corrected": [
+"raise StandardError",
+""],
+"offenses": [{"at":[1,7,1,15,9],"severity":"warning","message":"Use `StandardError` over `Exception`.","correctable":true,"safe":false,"edits":[[6,15,"StandardError"]]}]},
+{"spec": "lint/raise_exception_spec.rb:50", "ruby": "2.7",
+"source": [
+"raise Exception, 'Error with exception'",
+""],
+"corrected": [
+"raise StandardError, 'Error with exception'",
+""],
+"offenses": [{"at":[1,7,1,15,9],"severity":"warning","message":"Use `StandardError` over `Exception`.","correctable":true,"safe":false,"edits":[[6,15,"StandardError"]]}]},
+{"spec": "lint/raise_exception_spec.rb:61", "ruby": "2.7",
+"source": [
+"raise Exception.new 'Error with exception'",
+""],
+"corrected": [
+"raise StandardError.new 'Error with exception'",
+""],
+"offenses": [{"at":[1,7,1,15,9],"severity":"warning","message":"Use `StandardError` over `Exception`.","correctable":true,"safe":false,"edits":[[6,15,"StandardError"]]}]},
+{"spec": "lint/raise_exception_spec.rb:72", "ruby": "2.7",
+"source": [
+"raise Exception.new('arg1', 'arg2')",
+""],
+"corrected": [
+"raise StandardError.new('arg1', 'arg2')",
+""],
+"offenses": [{"at":[1,7,1,15,9],"severity":"warning","message":"Use `StandardError` over `Exception`.","correctable":true,"safe":false,"edits":[[6,15,"StandardError"]]}]},
+{"spec": "lint/raise_exception_spec.rb:83", "ruby": "2.7",
+"source": [
+"fail Exception",
+""],
+"corrected": [
+"fail StandardError",
+""],
+"offenses": [{"at":[1,6,1,14,9],"severity":"warning","message":"Use `StandardError` over `Exception`.","correctable":true,"safe":false,"edits":[[5,14,"StandardError"]]}]},
+{"spec": "lint/raise_exception_spec.rb:94", "ruby": "2.7",
+"source": [
+"fail Exception, 'Error with exception'",
+""],
+"corrected": [
+"fail StandardError, 'Error with exception'",
+""],
+"offenses": [{"at":[1,6,1,14,9],"severity":"warning","message":"Use `StandardError` over `Exception`.","correctable":true,"safe":false,"edits":[[5,14,"StandardError"]]}]},
+{"spec": "lint/raise_exception_spec.rb:105", "ruby": "2.7",
+"source": [
+"fail Exception.new 'Error with exception'",
+""],
+"corrected": [
+"fail StandardError.new 'Error with exception'",
+""],
+"offenses": [{"at":[1,6,1,14,9],"severity":"warning","message":"Use `StandardError` over `Exception`.","correctable":true,"safe":false,"edits":[[5,14,"StandardError"]]}]},
+{"spec": "lint/raise_exception_spec.rb:116", "ruby": "2.7",
+"source": ["raise"],
+"offenses": []},
+{"spec": "lint/raise_exception_spec.rb:120", "ruby": "2.7",
+"source": ["fail"],
+"offenses": []},
+{"spec": "lint/raise_exception_spec.rb:124", "ruby": "2.7",
+"source": [
+"raise Foo::Exception",
+""],
+"offenses": []},
+{"spec": "lint/raise_exception_spec.rb:131", "ruby": "2.7",
+"source": [
+"module Gem",
+"  def self.foo",
+"    raise Exception",
+"  end",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/raise_exception_spec.rb:142", "ruby": "2.7",
+"source": [
+"module Gem",
+"  module Inner",
+"    def self.foo",
+"      raise Exception",
+"    end",
+"  end",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/raise_exception_spec.rb:155", "ruby": "2.7",
+"source": [
+"module Foo",
+"  module Bar",
+"    def self.foo",
+"      raise Exception",
+"    end",
+"  end",
+"end",
+""],
+"offenses": [{"at":[4,13,4,21,9],"severity":"warning","message":"Use `StandardError` over `Exception`.","correctable":true,"safe":false,"edits":[[53,62,"StandardError"]]}]},
+{"spec": "lint/raise_exception_spec.rb:168", "ruby": "2.7",
+"source": [
+"module Gem",
+"  def self.foo",
+"    raise ::Exception",
+"  end",
+"end",
+""],
+"corrected": [
+"module Gem",
+"  def self.foo",
+"    raise ::StandardError",
+"  end",
+"end",
+""],
+"offenses": [{"at":[3,11,3,21,11],"severity":"warning","message":"Use `StandardError` over `Exception`.","correctable":true,"safe":false,"edits":[[36,47,"::StandardError"]]}]}
+]
+}

@@ -1,0 +1,53 @@
+{
+"cop": "Style/WhenThen",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/when_then_spec.rb:4", "ruby": "2.7",
+"source": [
+"case a",
+"when b; c",
+"end",
+""],
+"corrected": [
+"case a",
+"when b then c",
+"end",
+""],
+"offenses": [{"at":[2,7,2,7,1],"severity":"convention","message":"Do not use `when b;`. Use `when b then` instead.","correctable":true,"safe":true,"edits":[[13,14," then"]]}]},
+{"spec": "style/when_then_spec.rb:19", "ruby": "2.7",
+"source": [
+"case a",
+"when b, c; d",
+"end",
+""],
+"corrected": [
+"case a",
+"when b, c then d",
+"end",
+""],
+"offenses": [{"at":[2,10,2,10,1],"severity":"convention","message":"Do not use `when b, c;`. Use `when b, c then` instead.","correctable":true,"safe":true,"edits":[[16,17," then"]]}]},
+{"spec": "style/when_then_spec.rb:34", "ruby": "2.7",
+"source": [
+"case a",
+"when b then c; d",
+"end",
+"",
+"case e",
+"when f",
+"  g; h",
+"end",
+""],
+"offenses": []},
+{"spec": "style/when_then_spec.rb:49", "ruby": "2.7",
+"source": [
+"case value",
+"when cond1",
+"end",
+""],
+"offenses": []}
+]
+}

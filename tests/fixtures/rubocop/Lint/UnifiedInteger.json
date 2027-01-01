@@ -1,0 +1,83 @@
+{
+"cop": "Lint/UnifiedInteger",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/unified_integer_spec.rb:8", "ruby": "2.3",
+"source": [
+"1.is_a?(Fixnum)",
+""],
+"offenses": [{"at":[1,9,1,14,6],"severity":"warning","message":"Use `Integer` instead of `Fixnum`.","correctable":false}]},
+{"spec": "lint/unified_integer_spec.rb:19", "ruby": "2.3",
+"source": [
+"1.is_a?(::Fixnum)",
+""],
+"offenses": [{"at":[1,9,1,16,8],"severity":"warning","message":"Use `Integer` instead of `Fixnum`.","correctable":false}]},
+{"spec": "lint/unified_integer_spec.rb:30", "ruby": "2.3",
+"source": ["1.is_a?(MyNamespace::Fixnum)"],
+"offenses": []},
+{"spec": "lint/unified_integer_spec.rb:40", "ruby": "2.4",
+"source": [
+"1.is_a?(Fixnum)",
+""],
+"corrected": [
+"1.is_a?(Integer)",
+""],
+"offenses": [{"at":[1,9,1,14,6],"severity":"warning","message":"Use `Integer` instead of `Fixnum`.","correctable":true,"safe":true,"edits":[[8,14,"Integer"]]}]},
+{"spec": "lint/unified_integer_spec.rb:53", "ruby": "2.4",
+"source": [
+"1.is_a?(::Fixnum)",
+""],
+"corrected": [
+"1.is_a?(::Integer)",
+""],
+"offenses": [{"at":[1,9,1,16,8],"severity":"warning","message":"Use `Integer` instead of `Fixnum`.","correctable":true,"safe":true,"edits":[[10,16,"Integer"]]}]},
+{"spec": "lint/unified_integer_spec.rb:66", "ruby": "2.4",
+"source": ["1.is_a?(MyNamespace::Fixnum)"],
+"offenses": []},
+{"spec": "lint/unified_integer_spec.rb:8", "ruby": "2.3",
+"source": [
+"1.is_a?(Bignum)",
+""],
+"offenses": [{"at":[1,9,1,14,6],"severity":"warning","message":"Use `Integer` instead of `Bignum`.","correctable":false}]},
+{"spec": "lint/unified_integer_spec.rb:19", "ruby": "2.3",
+"source": [
+"1.is_a?(::Bignum)",
+""],
+"offenses": [{"at":[1,9,1,16,8],"severity":"warning","message":"Use `Integer` instead of `Bignum`.","correctable":false}]},
+{"spec": "lint/unified_integer_spec.rb:30", "ruby": "2.3",
+"source": ["1.is_a?(MyNamespace::Bignum)"],
+"offenses": []},
+{"spec": "lint/unified_integer_spec.rb:40", "ruby": "2.4",
+"source": [
+"1.is_a?(Bignum)",
+""],
+"corrected": [
+"1.is_a?(Integer)",
+""],
+"offenses": [{"at":[1,9,1,14,6],"severity":"warning","message":"Use `Integer` instead of `Bignum`.","correctable":true,"safe":true,"edits":[[8,14,"Integer"]]}]},
+{"spec": "lint/unified_integer_spec.rb:53", "ruby": "2.4",
+"source": [
+"1.is_a?(::Bignum)",
+""],
+"corrected": [
+"1.is_a?(::Integer)",
+""],
+"offenses": [{"at":[1,9,1,16,8],"severity":"warning","message":"Use `Integer` instead of `Bignum`.","correctable":true,"safe":true,"edits":[[10,16,"Integer"]]}]},
+{"spec": "lint/unified_integer_spec.rb:66", "ruby": "2.4",
+"source": ["1.is_a?(MyNamespace::Bignum)"],
+"offenses": []},
+{"spec": "lint/unified_integer_spec.rb:79", "ruby": "2.7",
+"source": ["1.is_a?(Integer)"],
+"offenses": []},
+{"spec": "lint/unified_integer_spec.rb:85", "ruby": "2.7",
+"source": ["1.is_a?(::Integer)"],
+"offenses": []},
+{"spec": "lint/unified_integer_spec.rb:91", "ruby": "2.7",
+"source": ["1.is_a?(MyNamespace::Integer)"],
+"offenses": []}
+]
+}

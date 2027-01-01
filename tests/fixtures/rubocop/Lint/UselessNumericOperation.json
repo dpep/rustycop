@@ -1,0 +1,195 @@
+{
+"cop": "Lint/UselessNumericOperation",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/useless_numeric_operation_spec.rb:4", "ruby": "2.7",
+"source": [
+"x + 0",
+""],
+"corrected": [
+"x",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"warning","message":"Do not apply inconsequential numeric operations to variables.","correctable":true,"safe":true,"edits":[[0,5,"x"]]}]},
+{"spec": "lint/useless_numeric_operation_spec.rb:15", "ruby": "2.7",
+"source": [
+"emit(<<~TEXT, count +",
+"  hello",
+"TEXT",
+"  0)",
+""],
+"offenses": [{"at":[1,15,4,3,24],"severity":"warning","message":"Do not apply inconsequential numeric operations to variables.","correctable":false}]},
+{"spec": "lint/useless_numeric_operation_spec.rb:27", "ruby": "2.7",
+"source": [
+"count += # keep",
+"  0",
+""],
+"offenses": [{"at":[1,1,2,3,19],"severity":"warning","message":"Do not apply inconsequential numeric operations to variables.","correctable":false}]},
+{"spec": "lint/useless_numeric_operation_spec.rb:37", "ruby": "2.7",
+"source": [
+"count +",
+"  0",
+""],
+"corrected": [
+"count",
+""],
+"offenses": [{"at":[1,1,2,3,11],"severity":"warning","message":"Do not apply inconsequential numeric operations to variables.","correctable":true,"safe":true,"edits":[[0,11,"count"]]}]},
+{"spec": "lint/useless_numeric_operation_spec.rb:49", "ruby": "2.7",
+"source": [
+"x - 0",
+""],
+"corrected": [
+"x",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"warning","message":"Do not apply inconsequential numeric operations to variables.","correctable":true,"safe":true,"edits":[[0,5,"x"]]}]},
+{"spec": "lint/useless_numeric_operation_spec.rb:60", "ruby": "2.7",
+"source": [
+"x * 1",
+""],
+"corrected": [
+"x",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"warning","message":"Do not apply inconsequential numeric operations to variables.","correctable":true,"safe":true,"edits":[[0,5,"x"]]}]},
+{"spec": "lint/useless_numeric_operation_spec.rb:71", "ruby": "2.7",
+"source": [
+"x / 1",
+""],
+"corrected": [
+"x",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"warning","message":"Do not apply inconsequential numeric operations to variables.","correctable":true,"safe":true,"edits":[[0,5,"x"]]}]},
+{"spec": "lint/useless_numeric_operation_spec.rb:82", "ruby": "2.7",
+"source": [
+"x ** 1",
+""],
+"corrected": [
+"x",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"warning","message":"Do not apply inconsequential numeric operations to variables.","correctable":true,"safe":true,"edits":[[0,6,"x"]]}]},
+{"spec": "lint/useless_numeric_operation_spec.rb:93", "ruby": "2.7",
+"source": [
+"x += 0",
+""],
+"corrected": [
+"x = x",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"warning","message":"Do not apply inconsequential numeric operations to variables.","correctable":true,"safe":true,"edits":[[0,6,"x = x"]]}]},
+{"spec": "lint/useless_numeric_operation_spec.rb:104", "ruby": "2.7",
+"source": [
+"x -= 0",
+""],
+"corrected": [
+"x = x",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"warning","message":"Do not apply inconsequential numeric operations to variables.","correctable":true,"safe":true,"edits":[[0,6,"x = x"]]}]},
+{"spec": "lint/useless_numeric_operation_spec.rb:115", "ruby": "2.7",
+"source": [
+"x *= 1",
+""],
+"corrected": [
+"x = x",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"warning","message":"Do not apply inconsequential numeric operations to variables.","correctable":true,"safe":true,"edits":[[0,6,"x = x"]]}]},
+{"spec": "lint/useless_numeric_operation_spec.rb:126", "ruby": "2.7",
+"source": [
+"x /= 1",
+""],
+"corrected": [
+"x = x",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"warning","message":"Do not apply inconsequential numeric operations to variables.","correctable":true,"safe":true,"edits":[[0,6,"x = x"]]}]},
+{"spec": "lint/useless_numeric_operation_spec.rb:137", "ruby": "2.7",
+"source": [
+"x **= 1",
+""],
+"corrected": [
+"x = x",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"warning","message":"Do not apply inconsequential numeric operations to variables.","correctable":true,"safe":true,"edits":[[0,7,"x = x"]]}]},
+{"spec": "lint/useless_numeric_operation_spec.rb:148", "ruby": "2.7",
+"source": [
+"x.+(0)",
+""],
+"corrected": [
+"x",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"warning","message":"Do not apply inconsequential numeric operations to variables.","correctable":true,"safe":true,"edits":[[0,6,"x"]]}]},
+{"spec": "lint/useless_numeric_operation_spec.rb:159", "ruby": "2.7",
+"source": [
+"x&.+(0)",
+""],
+"corrected": [
+"x",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"warning","message":"Do not apply inconsequential numeric operations to variables.","correctable":true,"safe":true,"edits":[[0,7,"x"]]}]},
+{"spec": "lint/useless_numeric_operation_spec.rb:170", "ruby": "2.7",
+"source": [
+"x.+(0).bar",
+""],
+"corrected": [
+"x.bar",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"warning","message":"Do not apply inconsequential numeric operations to variables.","correctable":true,"safe":true,"edits":[[0,6,"x"]]}]},
+{"spec": "lint/useless_numeric_operation_spec.rb:181", "ruby": "2.7",
+"source": [
+"x = 1",
+"x + 0",
+""],
+"corrected": [
+"x = 1",
+"x",
+""],
+"offenses": [{"at":[2,1,2,5,5],"severity":"warning","message":"Do not apply inconsequential numeric operations to variables.","correctable":true,"safe":true,"edits":[[6,11,"x"]]}]},
+{"spec": "lint/useless_numeric_operation_spec.rb:194", "ruby": "2.7",
+"source": [
+"@x * 1",
+""],
+"corrected": [
+"@x",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"warning","message":"Do not apply inconsequential numeric operations to variables.","correctable":true,"safe":true,"edits":[[0,6,"@x"]]}]},
+{"spec": "lint/useless_numeric_operation_spec.rb:205", "ruby": "2.7",
+"source": [
+"@@x / 1",
+""],
+"corrected": [
+"@@x",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"warning","message":"Do not apply inconsequential numeric operations to variables.","correctable":true,"safe":true,"edits":[[0,7,"@@x"]]}]},
+{"spec": "lint/useless_numeric_operation_spec.rb:216", "ruby": "2.7",
+"source": [
+"$x - 0",
+""],
+"corrected": [
+"$x",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"warning","message":"Do not apply inconsequential numeric operations to variables.","correctable":true,"safe":true,"edits":[[0,6,"$x"]]}]},
+{"spec": "lint/useless_numeric_operation_spec.rb:227", "ruby": "2.7",
+"source": [
+"CONST ** 1",
+""],
+"corrected": [
+"CONST",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"warning","message":"Do not apply inconsequential numeric operations to variables.","correctable":true,"safe":true,"edits":[[0,10,"CONST"]]}]},
+{"spec": "lint/useless_numeric_operation_spec.rb:238", "ruby": "2.7",
+"source": [
+"@x += 0",
+""],
+"corrected": [
+"@x = @x",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"warning","message":"Do not apply inconsequential numeric operations to variables.","correctable":true,"safe":true,"edits":[[0,7,"@x = @x"]]}]},
+{"spec": "lint/useless_numeric_operation_spec.rb:249", "ruby": "2.7",
+"source": [
+"CONST *= 1",
+""],
+"corrected": [
+"CONST = CONST",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"warning","message":"Do not apply inconsequential numeric operations to variables.","correctable":true,"safe":true,"edits":[[0,10,"CONST = CONST"]]}]}
+]
+}

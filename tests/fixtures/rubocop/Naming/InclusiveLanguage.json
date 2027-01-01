@@ -1,0 +1,236 @@
+{
+"cop": "Naming/InclusiveLanguage",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"CheckIdentifiers": true,
+"CheckConstants": true,
+"CheckVariables": true,
+"CheckStrings": false,
+"CheckSymbols": true,
+"CheckComments": true,
+"CheckFilepaths": true,
+"FlaggedTerms": {"whitelist":{"Regex":{"$regexp":"/white[-_\\s]?list/"},"Suggestions":["allowlist","permit"]},"blacklist":{"Regex":{"$regexp":"/black[-_\\s]?list/"},"Suggestions":["denylist","block"]},"slave":{"WholeWord":true,"Suggestions":["replica","secondary","follower"]}},
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "naming/inclusive_language_spec.rb:7", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"FlaggedTerms":null}},
+"source": [
+"whitelist = 1",
+""],
+"offenses": []},
+{"spec": "naming/inclusive_language_spec.rb:17", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"FlaggedTerms":{}}},
+"source": [
+"whitelist = 1",
+""],
+"offenses": []},
+{"spec": "naming/inclusive_language_spec.rb:29", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"FlaggedTerms":{"whitelist":{}}}},
+"source": [
+"whitelist = %w(user1 user2)",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Consider replacing 'whitelist' with another term.","correctable":false}]},
+{"spec": "naming/inclusive_language_spec.rb:38", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"FlaggedTerms":{"whitelist":{}}}},
+"source": [
+"class WhiteList",
+"end",
+""],
+"offenses": [{"at":[1,7,1,15,9],"severity":"convention","message":"Consider replacing 'WhiteList' with another term.","correctable":false}]},
+{"spec": "naming/inclusive_language_spec.rb:48", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"FlaggedTerms":{"whitelist":{}}}},
+"source": [
+"class Nodewhitelist",
+"end",
+""],
+"offenses": [{"at":[1,11,1,19,9],"severity":"convention","message":"Consider replacing 'whitelist' with another term.","correctable":false}]},
+{"spec": "naming/inclusive_language_spec.rb:63", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"FlaggedTerms":{"whitelist":null,"blacklist":{}}}},
+"source": [
+"# working on replacing whitelist and blacklist",
+""],
+"offenses": [{"at":[1,38,1,46,9],"severity":"convention","message":"Consider replacing 'blacklist' with another term.","correctable":false}]},
+{"spec": "naming/inclusive_language_spec.rb:81", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"FlaggedTerms":{"master":{"Suggestions":["main","primary","leader"]},"slave":{"Suggestions":["replica","secondary","follower"]}}}},
+"source": [
+"master, slave = nodes",
+""],
+"offenses": [
+{"at":[1,1,1,6,6],"severity":"convention","message":"Consider replacing 'master' with 'main', 'primary', or 'leader'.","correctable":false},
+{"at":[1,9,1,13,5],"severity":"convention","message":"Consider replacing 'slave' with 'replica', 'secondary', or 'follower'.","correctable":false}]},
+{"spec": "naming/inclusive_language_spec.rb:97", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"FlaggedTerms":{"whitelist":{"Regex":{"$regexp":"/white[-_\\s]?list/"}}}}},
+"source": [
+"# white-list of IPs",
+""],
+"offenses": [{"at":[1,3,1,12,10],"severity":"convention","message":"Consider replacing 'white-list' with another term.","correctable":false}]},
+{"spec": "naming/inclusive_language_spec.rb:112", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"CheckStrings":true,"FlaggedTerms":{"slave":{"WholeWord":true}}}},
+"source": [
+"# infix allowed",
+"TeslaVehicle",
+"SLAVersion",
+":teslavehicle",
+"",
+"# prefix allowed",
+"DatabaseSlave",
+"",
+"# suffix allowed",
+"Slave1",
+"",
+"# not allowed",
+"Slave",
+":database_slave",
+"'database@slave'",
+""],
+"offenses": [
+{"at":[13,1,13,5,5],"severity":"convention","message":"Consider replacing 'Slave' with another term.","correctable":false},
+{"at":[14,11,14,15,5],"severity":"convention","message":"Consider replacing 'slave' with another term.","correctable":false},
+{"at":[15,11,15,15,5],"severity":"convention","message":"Consider replacing 'slave' with another term.","correctable":false}]},
+{"spec": "naming/inclusive_language_spec.rb:146", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"FlaggedTerms":{"master":{"AllowedRegex":"master's degree"}}}},
+"source": [
+"# They had a Master's Degree",
+""],
+"offenses": []},
+{"spec": "naming/inclusive_language_spec.rb:160", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"FlaggedTerms":{"foo":{},"bar":{"AllowedRegex":"barx"}}}},
+"source": [
+"barx, foo = method_call",
+""],
+"offenses": [{"at":[1,7,1,9,3],"severity":"convention","message":"Consider replacing 'foo' with another term.","correctable":false}]},
+{"spec": "naming/inclusive_language_spec.rb:179", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"FlaggedTerms":{"whitelist":{"Suggestions":"allowlist"}}}},
+"source": [
+"whitelist = %w(user1 user2)",
+""],
+"corrected": [
+"allowlist = %w(user1 user2)",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Consider replacing 'whitelist' with 'allowlist'.","correctable":true,"safe":true,"edits":[[0,9,"allowlist"]]}]},
+{"spec": "naming/inclusive_language_spec.rb:198", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"FlaggedTerms":{"whitelist":{"Suggestions":["allowlist"]}}}},
+"source": [
+"whitelist = %w(user1 user2)",
+""],
+"corrected": [
+"allowlist = %w(user1 user2)",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Consider replacing 'whitelist' with 'allowlist'.","correctable":true,"safe":true,"edits":[[0,9,"allowlist"]]}]},
+{"spec": "naming/inclusive_language_spec.rb:217", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"FlaggedTerms":{"whitelist":{"Suggestions":["allowlist","permit"]}}}},
+"source": [
+"whitelist = %w(user1 user2)",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Consider replacing 'whitelist' with 'allowlist' or 'permit'.","correctable":false}]},
+{"spec": "naming/inclusive_language_spec.rb:237", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"CheckStrings":true,"FlaggedTerms":{"master":{"Suggestions":["main","primary","leader"]}}}},
+"source": [
+"default_branch = 'master'",
+""],
+"offenses": [{"at":[1,19,1,24,6],"severity":"convention","message":"Consider replacing 'master' with 'main', 'primary', or 'leader'.","correctable":false}]},
+{"spec": "naming/inclusive_language_spec.rb:269", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"CheckIdentifiers":false,"FlaggedTerms":{"whitelist":{}}}},
+"source": [
+"whitelist = %w(user1 user2)",
+""],
+"offenses": []},
+{"spec": "naming/inclusive_language_spec.rb:285", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"FlaggedTerms":{"whitelist":{}}}},
+"source": [
+"@whitelist = %w(user1 user2)",
+""],
+"offenses": [{"at":[1,2,1,10,9],"severity":"convention","message":"Consider replacing 'whitelist' with another term.","correctable":false}]},
+{"spec": "naming/inclusive_language_spec.rb:294", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"FlaggedTerms":{"whitelist":{}}}},
+"source": [
+"@@whitelist = %w(user1 user2)",
+""],
+"offenses": [{"at":[1,3,1,11,9],"severity":"convention","message":"Consider replacing 'whitelist' with another term.","correctable":false}]},
+{"spec": "naming/inclusive_language_spec.rb:303", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"FlaggedTerms":{"whitelist":{}}}},
+"source": [
+"$whitelist = %w(user1 user2)",
+""],
+"offenses": [{"at":[1,2,1,10,9],"severity":"convention","message":"Consider replacing 'whitelist' with another term.","correctable":false}]},
+{"spec": "naming/inclusive_language_spec.rb:316", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"CheckVariables":false,"FlaggedTerms":{"whitelist":{}}}},
+"source": [
+"@whitelist = %w(user1 user2)",
+""],
+"offenses": []},
+{"spec": "naming/inclusive_language_spec.rb:332", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"FlaggedTerms":{"whitelist":{}}}},
+"source": [
+"WHITELIST = %w(user1 user2)",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Consider replacing 'WHITELIST' with another term.","correctable":false}]},
+{"spec": "naming/inclusive_language_spec.rb:345", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"CheckConstants":false,"FlaggedTerms":{"whitelist":{}}}},
+"source": [
+"WHITELIST = %w(user1 user2)",
+""],
+"offenses": []},
+{"spec": "naming/inclusive_language_spec.rb:359", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"CheckStrings":true,"FlaggedTerms":{"master":{},"slave":{}}}},
+"source": [
+"puts \"master node #{node}\"",
+"",
+""],
+"offenses": [{"at":[1,7,1,12,6],"severity":"convention","message":"Consider replacing 'master' with another term.","correctable":false}]},
+{"spec": "naming/inclusive_language_spec.rb:367", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"CheckStrings":true,"FlaggedTerms":{"master":{},"slave":{}}}},
+"source": [
+"node_types = \"master",
+"  slave",
+"  primary",
+"  secondary\"",
+""],
+"offenses": [
+{"at":[1,15,1,20,6],"severity":"convention","message":"Consider replacing 'master' with another term.","correctable":false},
+{"at":[2,3,2,7,5],"severity":"convention","message":"Consider replacing 'slave' with another term.","correctable":false}]},
+{"spec": "naming/inclusive_language_spec.rb:380", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"CheckStrings":true,"FlaggedTerms":{"master":{},"slave":{}}}},
+"source": [
+"node_text = <<~TEXT",
+"  master",
+"  primary",
+"  slave",
+"  secondary",
+"TEXT",
+""],
+"offenses": [
+{"at":[2,3,2,8,6],"severity":"convention","message":"Consider replacing 'master' with another term.","correctable":false},
+{"at":[4,3,4,7,5],"severity":"convention","message":"Consider replacing 'slave' with another term.","correctable":false}]},
+{"spec": "naming/inclusive_language_spec.rb:395", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"CheckStrings":true,"FlaggedTerms":{"master":{},"slave":{}}}},
+"source": [
+"%W(\"a\\255\\255\")",
+""],
+"offenses": []},
+{"spec": "naming/inclusive_language_spec.rb:404", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"FlaggedTerms":{"master":{},"slave":{}}}},
+"source": [
+"puts \"master node #{node}\"",
+""],
+"offenses": []},
+{"spec": "naming/inclusive_language_spec.rb:420", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"FlaggedTerms":{"master":{}}}},
+"source": [
+"config[:master] = {}",
+""],
+"offenses": [{"at":[1,9,1,14,6],"severity":"convention","message":"Consider replacing 'master' with another term.","correctable":false}]},
+{"spec": "naming/inclusive_language_spec.rb:433", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"CheckSymbols":false,"FlaggedTerms":{"master":{}}}},
+"source": [
+"config[:master] = {}",
+""],
+"offenses": []},
+{"spec": "naming/inclusive_language_spec.rb:447", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"FlaggedTerms":{"foo":{}}}},
+"source": [
+"# is it a foo?",
+"bar = baz # it's a foo!",
+""],
+"offenses": [
+{"at":[1,11,1,13,3],"severity":"convention","message":"Consider replacing 'foo' with another term.","correctable":false},
+{"at":[2,20,2,22,3],"severity":"convention","message":"Consider replacing 'foo' with another term.","correctable":false}]},
+{"spec": "naming/inclusive_language_spec.rb:458", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"FlaggedTerms":{"foo":{}}}},
+"source": [
+"=begin",
+"foo",
+"bar",
+"=end",
+""],
+"offenses": [{"at":[2,1,2,3,3],"severity":"convention","message":"Consider replacing 'foo' with another term.","correctable":false}]},
+{"spec": "naming/inclusive_language_spec.rb:473", "ruby": "2.7", "config": {"Naming/InclusiveLanguage":{"CheckComments":false,"FlaggedTerms":{"foo":{}}}},
+"source": [
+"# is it a foo?",
+""],
+"offenses": []},
+{"spec": "naming/inclusive_language_spec.rb:487", "ruby": "2.7", "file": "/some/dir/master.rb", "config": {"Naming/InclusiveLanguage":{"FlaggedTerms":{"master":{"Suggestions":"main"}}}},
+"source": [""],
+"offenses": [{"at":[1,1,1,1,0],"severity":"convention","message":"Consider replacing 'master' in file path with 'main'.","correctable":false}]},
+{"spec": "naming/inclusive_language_spec.rb:500", "ruby": "2.7", "file": "/some/config/master-slave.rb", "config": {"Naming/InclusiveLanguage":{"FlaggedTerms":{"master":{},"slave":{}}}},
+"source": [""],
+"offenses": [{"at":[1,1,1,1,0],"severity":"convention","message":"Consider replacing 'master', 'slave' in file path with other terms.","correctable":false}]},
+{"spec": "naming/inclusive_language_spec.rb:512", "ruby": "2.7", "file": "/db/master/config.yml", "config": {"Naming/InclusiveLanguage":{"FlaggedTerms":{"master":{}}}},
+"source": [""],
+"offenses": [{"at":[1,1,1,1,0],"severity":"convention","message":"Consider replacing 'master' in file path with another term.","correctable":false}]},
+{"spec": "naming/inclusive_language_spec.rb:524", "ruby": "2.7", "file": "/some/dir/master.rb", "config": {"Naming/InclusiveLanguage":{"CheckFilepaths":false,"FlaggedTerms":{"master":{}}}},
+"source": [""],
+"offenses": []}
+]
+}

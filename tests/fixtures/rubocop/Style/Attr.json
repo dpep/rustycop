@@ -1,0 +1,108 @@
+{
+"cop": "Style/Attr",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/attr_spec.rb:4", "ruby": "2.7",
+"source": [
+"class SomeClass",
+"  attr :name",
+"end",
+""],
+"offenses": [{"at":[2,3,2,6,4],"severity":"convention","message":"Do not use `attr`. Use `attr_reader` instead.","correctable":true,"safe":true,"edits":[[18,22,"attr_reader"]]}]},
+{"spec": "style/attr_spec.rb:13", "ruby": "2.7",
+"source": [
+"SomeClass.class_eval do",
+"  attr :name",
+"end",
+""],
+"offenses": [{"at":[2,3,2,6,4],"severity":"convention","message":"Do not use `attr`. Use `attr_reader` instead.","correctable":true,"safe":true,"edits":[[26,30,"attr_reader"]]}]},
+{"spec": "style/attr_spec.rb:22", "ruby": "2.7",
+"source": [
+"SomeClass.module_eval do",
+"  attr :name",
+"end",
+""],
+"offenses": [{"at":[2,3,2,6,4],"severity":"convention","message":"Do not use `attr`. Use `attr_reader` instead.","correctable":true,"safe":true,"edits":[[27,31,"attr_reader"]]}]},
+{"spec": "style/attr_spec.rb:31", "ruby": "2.7",
+"source": [
+"class SomeClass",
+"  attr :name",
+"",
+"  def foo",
+"  end",
+"end",
+""],
+"offenses": [{"at":[2,3,2,6,4],"severity":"convention","message":"Do not use `attr`. Use `attr_reader` instead.","correctable":true,"safe":true,"edits":[[18,22,"attr_reader"]]}]},
+{"spec": "style/attr_spec.rb:43", "ruby": "2.7",
+"source": ["func(attr)"],
+"offenses": []},
+{"spec": "style/attr_spec.rb:47", "ruby": "2.7",
+"source": ["x.attr arg"],
+"offenses": []},
+{"spec": "style/attr_spec.rb:51", "ruby": "2.7",
+"source": [
+"class SomeClass",
+"  def attr(*args)",
+"    p args",
+"  end",
+"",
+"  def a",
+"    attr(1)",
+"  end",
+"end",
+""],
+"offenses": []},
+{"spec": "style/attr_spec.rb:66", "ruby": "2.7",
+"source": [
+"attr :name",
+""],
+"corrected": [
+"attr_reader :name",
+""],
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Do not use `attr`. Use `attr_reader` instead.","correctable":true,"safe":true,"edits":[[0,4,"attr_reader"]]}]},
+{"spec": "style/attr_spec.rb:77", "ruby": "2.7",
+"source": [
+"attr :name, false",
+""],
+"corrected": [
+"attr_reader :name",
+""],
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Do not use `attr`. Use `attr_reader` instead.","correctable":true,"safe":true,"edits":[[0,4,"attr_reader"],[10,17,""]]}]},
+{"spec": "style/attr_spec.rb:88", "ruby": "2.7",
+"source": [
+"attr :name, true",
+""],
+"corrected": [
+"attr_accessor :name",
+""],
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Do not use `attr`. Use `attr_accessor` instead.","correctable":true,"safe":true,"edits":[[0,4,"attr_accessor"],[10,16,""]]}]},
+{"spec": "style/attr_spec.rb:99", "ruby": "2.7",
+"source": [
+"attr(:name, true)",
+""],
+"corrected": [
+"attr_accessor(:name)",
+""],
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Do not use `attr`. Use `attr_accessor` instead.","correctable":true,"safe":true,"edits":[[0,4,"attr_accessor"],[10,16,""]]}]},
+{"spec": "style/attr_spec.rb:110", "ruby": "2.7",
+"source": [
+"attr(:name, false)",
+""],
+"corrected": [
+"attr_reader(:name)",
+""],
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Do not use `attr`. Use `attr_reader` instead.","correctable":true,"safe":true,"edits":[[0,4,"attr_reader"],[10,17,""]]}]},
+{"spec": "style/attr_spec.rb:121", "ruby": "2.7",
+"source": [
+"attr :foo, :bar",
+""],
+"corrected": [
+"attr_reader :foo, :bar",
+""],
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Do not use `attr`. Use `attr_reader` instead.","correctable":true,"safe":true,"edits":[[0,4,"attr_reader"]]}]}
+]
+}

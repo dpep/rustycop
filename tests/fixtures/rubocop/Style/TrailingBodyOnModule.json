@@ -1,0 +1,111 @@
+{
+"cop": "Style/TrailingBodyOnModule",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/trailing_body_on_module_spec.rb:6", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2}},
+"source": [
+"module Foo body",
+"end",
+"module Bar extend self",
+"end",
+"module Bar; def bar; end",
+"end",
+"module Bar def bar; end",
+"end",
+""],
+"corrected": [
+"module Foo ",
+"  body",
+"end",
+"module Bar ",
+"  extend self",
+"end",
+"module Bar ",
+"  def bar; end",
+"end",
+"module Bar ",
+"  def bar; end",
+"end",
+""],
+"offenses": [
+{"at":[1,12,1,15,4],"severity":"convention","message":"Place the first line of module body on its own line.","correctable":true,"safe":true,"edits":[[11,11,"\n  "]]},
+{"at":[3,12,3,22,11],"severity":"convention","message":"Place the first line of module body on its own line.","correctable":true,"safe":true,"edits":[[31,31,"\n  "]]},
+{"at":[5,13,5,24,12],"severity":"convention","message":"Place the first line of module body on its own line.","correctable":true,"safe":true,"edits":[[57,58,""],[59,59,"\n  "]]},
+{"at":[7,12,7,23,12],"severity":"convention","message":"Place the first line of module body on its own line.","correctable":true,"safe":true,"edits":[[87,87,"\n  "]]}]},
+{"spec": "style/trailing_body_on_module_spec.rb:38", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2}},
+"source": [
+"module Foo body",
+"  def bar",
+"    qux",
+"  end",
+"end",
+""],
+"corrected": [
+"module Foo ",
+"  body",
+"  def bar",
+"    qux",
+"  end",
+"end",
+""],
+"offenses": [{"at":[1,12,1,15,4],"severity":"convention","message":"Place the first line of module body on its own line.","correctable":true,"safe":true,"edits":[[11,11,"\n  "]]}]},
+{"spec": "style/trailing_body_on_module_spec.rb:58", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2}},
+"source": [
+"module Foo; do_stuff",
+"end",
+""],
+"corrected": [
+"module Foo ",
+"  do_stuff",
+"end",
+""],
+"offenses": [{"at":[1,13,1,20,8],"severity":"convention","message":"Place the first line of module body on its own line.","correctable":true,"safe":true,"edits":[[10,11,""],[12,12,"\n  "]]}]},
+{"spec": "style/trailing_body_on_module_spec.rb:72", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2}},
+"source": [
+"module Foo",
+"  def no_op; end",
+"end",
+""],
+"offenses": []},
+{"spec": "style/trailing_body_on_module_spec.rb:80", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2}},
+"source": [
+"module BarQux; foo # comment",
+"end",
+""],
+"corrected": [
+"# comment",
+"module BarQux ",
+"  foo ",
+"end",
+""],
+"offenses": [{"at":[1,16,1,18,3],"severity":"convention","message":"Place the first line of module body on its own line.","correctable":true,"safe":true,"edits":[[0,0,"# comment\n"],[13,14,""],[15,15,"\n  "],[19,28,""]]}]},
+{"spec": "style/trailing_body_on_module_spec.rb:95", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2}},
+"source": [
+"module Bar; def bar; end",
+"end",
+""],
+"corrected": [
+"module Bar ",
+"  def bar; end",
+"end",
+""],
+"offenses": [{"at":[1,13,1,24,12],"severity":"convention","message":"Place the first line of module body on its own line.","correctable":true,"safe":true,"edits":[[10,11,""],[12,12,"\n  "]]}]},
+{"spec": "style/trailing_body_on_module_spec.rb:110", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2}},
+"source": [
+"",
+"module Foo; body ",
+"end",
+""],
+"corrected": [
+"",
+"module Foo ",
+"  body ",
+"end",
+""],
+"offenses": [{"at":[2,13,2,16,4],"severity":"convention","message":"Place the first line of module body on its own line.","correctable":true,"safe":true,"edits":[[11,12,""],[13,13,"\n  "]]}]}
+]
+}

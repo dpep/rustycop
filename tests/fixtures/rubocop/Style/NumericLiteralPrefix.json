@@ -1,0 +1,134 @@
+{
+"cop": "Style/NumericLiteralPrefix",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedOctalStyle": "zero_with_o",
+"SupportedOctalStyles": ["zero_with_o","zero_only"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/numeric_literal_prefix_spec.rb:8", "ruby": "2.7",
+"source": [
+"a = 01234",
+"b(0O1234)",
+""],
+"corrected": [
+"a = 0o1234",
+"b(0o1234)",
+""],
+"offenses": [
+{"at":[1,5,1,9,5],"severity":"convention","message":"Use 0o for octal literals.","correctable":true,"safe":true,"edits":[[4,9,"0o1234"]]},
+{"at":[2,3,2,8,6],"severity":"convention","message":"Use 0o for octal literals.","correctable":true,"safe":true,"edits":[[12,18,"0o1234"]]}]},
+{"spec": "style/numeric_literal_prefix_spec.rb:22", "ruby": "2.7",
+"source": [
+"a = -01234",
+"b(+0O1234)",
+""],
+"corrected": [
+"a = -0o1234",
+"b(+0o1234)",
+""],
+"offenses": [
+{"at":[1,5,1,10,6],"severity":"convention","message":"Use 0o for octal literals.","correctable":true,"safe":true,"edits":[[5,10,"0o1234"]]},
+{"at":[2,3,2,9,7],"severity":"convention","message":"Use 0o for octal literals.","correctable":true,"safe":true,"edits":[[14,20,"0o1234"]]}]},
+{"spec": "style/numeric_literal_prefix_spec.rb:36", "ruby": "2.7",
+"source": [
+"a = 0o101",
+"b = 0o567",
+""],
+"offenses": []},
+{"spec": "style/numeric_literal_prefix_spec.rb:47", "ruby": "2.7", "config": {"Style/NumericLiteralPrefix":{"EnforcedOctalStyle":"zero_only"}},
+"source": [
+"a = 0O1234",
+"b(0o1234)",
+""],
+"corrected": [
+"a = 01234",
+"b(01234)",
+""],
+"offenses": [
+{"at":[1,5,1,10,6],"severity":"convention","message":"Use 0 for octal literals.","correctable":true,"safe":true,"edits":[[4,10,"01234"]]},
+{"at":[2,3,2,8,6],"severity":"convention","message":"Use 0 for octal literals.","correctable":true,"safe":true,"edits":[[13,19,"01234"]]}]},
+{"spec": "style/numeric_literal_prefix_spec.rb:61", "ruby": "2.7", "config": {"Style/NumericLiteralPrefix":{"EnforcedOctalStyle":"zero_only"}},
+"source": [
+"a = -0O1234",
+""],
+"corrected": [
+"a = -01234",
+""],
+"offenses": [{"at":[1,5,1,11,7],"severity":"convention","message":"Use 0 for octal literals.","correctable":true,"safe":true,"edits":[[5,11,"01234"]]}]},
+{"spec": "style/numeric_literal_prefix_spec.rb:72", "ruby": "2.7", "config": {"Style/NumericLiteralPrefix":{"EnforcedOctalStyle":"zero_only"}},
+"source": ["b = 0567"],
+"offenses": []},
+{"spec": "style/numeric_literal_prefix_spec.rb:79", "ruby": "2.7",
+"source": [
+"a = 0X1AC",
+"b(0XABC)",
+""],
+"corrected": [
+"a = 0x1AC",
+"b(0xABC)",
+""],
+"offenses": [
+{"at":[1,5,1,9,5],"severity":"convention","message":"Use 0x for hexadecimal literals.","correctable":true,"safe":true,"edits":[[4,9,"0x1AC"]]},
+{"at":[2,3,2,7,5],"severity":"convention","message":"Use 0x for hexadecimal literals.","correctable":true,"safe":true,"edits":[[12,17,"0xABC"]]}]},
+{"spec": "style/numeric_literal_prefix_spec.rb:93", "ruby": "2.7",
+"source": [
+"a = -0X1AC",
+""],
+"corrected": [
+"a = -0x1AC",
+""],
+"offenses": [{"at":[1,5,1,10,6],"severity":"convention","message":"Use 0x for hexadecimal literals.","correctable":true,"safe":true,"edits":[[5,10,"0x1AC"]]}]},
+{"spec": "style/numeric_literal_prefix_spec.rb:104", "ruby": "2.7",
+"source": ["a = 0x101"],
+"offenses": []},
+{"spec": "style/numeric_literal_prefix_spec.rb:110", "ruby": "2.7",
+"source": [
+"a = 0B10101",
+"b(0B111)",
+""],
+"corrected": [
+"a = 0b10101",
+"b(0b111)",
+""],
+"offenses": [
+{"at":[1,5,1,11,7],"severity":"convention","message":"Use 0b for binary literals.","correctable":true,"safe":true,"edits":[[4,11,"0b10101"]]},
+{"at":[2,3,2,7,5],"severity":"convention","message":"Use 0b for binary literals.","correctable":true,"safe":true,"edits":[[14,19,"0b111"]]}]},
+{"spec": "style/numeric_literal_prefix_spec.rb:124", "ruby": "2.7",
+"source": [
+"a = -0B10101",
+""],
+"corrected": [
+"a = -0b10101",
+""],
+"offenses": [{"at":[1,5,1,12,8],"severity":"convention","message":"Use 0b for binary literals.","correctable":true,"safe":true,"edits":[[5,12,"0b10101"]]}]},
+{"spec": "style/numeric_literal_prefix_spec.rb:135", "ruby": "2.7",
+"source": ["a = 0b101"],
+"offenses": []},
+{"spec": "style/numeric_literal_prefix_spec.rb:141", "ruby": "2.7",
+"source": [
+"a = 0d1234",
+"b(0D1990)",
+""],
+"corrected": [
+"a = 1234",
+"b(1990)",
+""],
+"offenses": [
+{"at":[1,5,1,10,6],"severity":"convention","message":"Do not use prefixes for decimal literals.","correctable":true,"safe":true,"edits":[[4,10,"1234"]]},
+{"at":[2,3,2,8,6],"severity":"convention","message":"Do not use prefixes for decimal literals.","correctable":true,"safe":true,"edits":[[13,19,"1990"]]}]},
+{"spec": "style/numeric_literal_prefix_spec.rb:155", "ruby": "2.7",
+"source": [
+"a = -0d1234",
+""],
+"corrected": [
+"a = -1234",
+""],
+"offenses": [{"at":[1,5,1,11,7],"severity":"convention","message":"Do not use prefixes for decimal literals.","correctable":true,"safe":true,"edits":[[5,11,"1234"]]}]},
+{"spec": "style/numeric_literal_prefix_spec.rb:166", "ruby": "2.7",
+"source": ["a = 101"],
+"offenses": []}
+]
+}

@@ -1,0 +1,210 @@
+{
+"cop": "Lint/SendWithMixinArgument",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/send_with_mixin_argument_spec.rb:4", "ruby": "2.7",
+"source": [
+"Foo.send(:include, Bar)",
+""],
+"corrected": [
+"Foo.include Bar",
+""],
+"offenses": [{"at":[1,5,1,23,19],"severity":"warning","message":"Use `include Bar` instead of `send(:include, Bar)`.","correctable":true,"safe":true,"edits":[[4,23,"include Bar"]]}]},
+{"spec": "lint/send_with_mixin_argument_spec.rb:15", "ruby": "2.7",
+"source": [
+"class Foo",
+"  send(:include, Bar)",
+"end",
+""],
+"corrected": [
+"class Foo",
+"  include Bar",
+"end",
+""],
+"offenses": [{"at":[2,3,2,21,19],"severity":"warning","message":"Use `include Bar` instead of `send(:include, Bar)`.","correctable":true,"safe":true,"edits":[[12,31,"include Bar"]]}]},
+{"spec": "lint/send_with_mixin_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"class Foo",
+"  self.send(:include, Bar)",
+"end",
+""],
+"corrected": [
+"class Foo",
+"  self.include Bar",
+"end",
+""],
+"offenses": [{"at":[2,8,2,26,19],"severity":"warning","message":"Use `include Bar` instead of `send(:include, Bar)`.","correctable":true,"safe":true,"edits":[[17,36,"include Bar"]]}]},
+{"spec": "lint/send_with_mixin_argument_spec.rb:45", "ruby": "2.7",
+"source": [
+"Foo.send(:prepend, Bar)",
+""],
+"corrected": [
+"Foo.prepend Bar",
+""],
+"offenses": [{"at":[1,5,1,23,19],"severity":"warning","message":"Use `prepend Bar` instead of `send(:prepend, Bar)`.","correctable":true,"safe":true,"edits":[[4,23,"prepend Bar"]]}]},
+{"spec": "lint/send_with_mixin_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"Foo.send(:extend, Bar)",
+""],
+"corrected": [
+"Foo.extend Bar",
+""],
+"offenses": [{"at":[1,5,1,22,18],"severity":"warning","message":"Use `extend Bar` instead of `send(:extend, Bar)`.","correctable":true,"safe":true,"edits":[[4,22,"extend Bar"]]}]},
+{"spec": "lint/send_with_mixin_argument_spec.rb:67", "ruby": "2.7",
+"source": [
+"[Foo.send(:extend, Bar)]",
+"baz(Foo.send(:include, Bar, Qux), 1)",
+""],
+"corrected": [
+"[Foo.extend(Bar)]",
+"baz(Foo.include(Bar, Qux), 1)",
+""],
+"offenses": [
+{"at":[1,6,1,23,18],"severity":"warning","message":"Use `extend Bar` instead of `send(:extend, Bar)`.","correctable":true,"safe":true,"edits":[[5,23,"extend(Bar)"]]},
+{"at":[2,9,2,32,24],"severity":"warning","message":"Use `include Bar, Qux` instead of `send(:include, Bar, Qux)`.","correctable":true,"safe":true,"edits":[[33,57,"include(Bar, Qux)"]]}]},
+{"spec": "lint/send_with_mixin_argument_spec.rb:81", "ruby": "2.7",
+"source": [
+"x = cond ? Foo.send(:include, Bar) : nil",
+""],
+"corrected": [
+"x = cond ? Foo.include(Bar) : nil",
+""],
+"offenses": [{"at":[1,16,1,34,19],"severity":"warning","message":"Use `include Bar` instead of `send(:include, Bar)`.","correctable":true,"safe":true,"edits":[[15,34,"include(Bar)"]]}]},
+{"spec": "lint/send_with_mixin_argument_spec.rb:92", "ruby": "2.7",
+"source": [
+"Foo.send(:include, Bar).tap {}",
+""],
+"corrected": [
+"Foo.include(Bar).tap {}",
+""],
+"offenses": [{"at":[1,5,1,23,19],"severity":"warning","message":"Use `include Bar` instead of `send(:include, Bar)`.","correctable":true,"safe":true,"edits":[[4,23,"include(Bar)"]]}]},
+{"spec": "lint/send_with_mixin_argument_spec.rb:103", "ruby": "2.7",
+"source": [
+"Foo.send(:include, Bar) {}",
+""],
+"corrected": [
+"Foo.include(Bar) {}",
+""],
+"offenses": [{"at":[1,5,1,23,19],"severity":"warning","message":"Use `include Bar` instead of `send(:include, Bar)`.","correctable":true,"safe":true,"edits":[[4,23,"include(Bar)"]]}]},
+{"spec": "lint/send_with_mixin_argument_spec.rb:114", "ruby": "2.7",
+"source": [
+"Foo.send(:include, Bar) if cond",
+""],
+"corrected": [
+"Foo.include Bar if cond",
+""],
+"offenses": [{"at":[1,5,1,23,19],"severity":"warning","message":"Use `include Bar` instead of `send(:include, Bar)`.","correctable":true,"safe":true,"edits":[[4,23,"include Bar"]]}]},
+{"spec": "lint/send_with_mixin_argument_spec.rb:125", "ruby": "2.7",
+"source": [
+"bar if Foo.send(:include, Bar)",
+""],
+"corrected": [
+"bar if Foo.include(Bar)",
+""],
+"offenses": [{"at":[1,12,1,30,19],"severity":"warning","message":"Use `include Bar` instead of `send(:include, Bar)`.","correctable":true,"safe":true,"edits":[[11,30,"include(Bar)"]]}]},
+{"spec": "lint/send_with_mixin_argument_spec.rb:136", "ruby": "3.0",
+"source": [
+"private def e = Foo.send(:include, Bar)",
+""],
+"corrected": [
+"private def e = Foo.include(Bar)",
+""],
+"offenses": [{"at":[1,21,1,39,19],"severity":"warning","message":"Use `include Bar` instead of `send(:include, Bar)`.","correctable":true,"safe":true,"edits":[[20,39,"include(Bar)"]]}]},
+{"spec": "lint/send_with_mixin_argument_spec.rb:182", "ruby": "2.7",
+"source": [
+"Foo.public_send(:include, Bar)",
+""],
+"corrected": [
+"Foo.include Bar",
+""],
+"offenses": [{"at":[1,5,1,30,26],"severity":"warning","message":"Use `include Bar` instead of `public_send(:include, Bar)`.","correctable":true,"safe":true,"edits":[[4,30,"include Bar"]]}]},
+{"spec": "lint/send_with_mixin_argument_spec.rb:193", "ruby": "2.7",
+"source": [
+"Foo.public_send(:prepend, Bar)",
+""],
+"corrected": [
+"Foo.prepend Bar",
+""],
+"offenses": [{"at":[1,5,1,30,26],"severity":"warning","message":"Use `prepend Bar` instead of `public_send(:prepend, Bar)`.","correctable":true,"safe":true,"edits":[[4,30,"prepend Bar"]]}]},
+{"spec": "lint/send_with_mixin_argument_spec.rb:204", "ruby": "2.7",
+"source": [
+"Foo.__send__(:extend, Bar)",
+""],
+"corrected": [
+"Foo.extend Bar",
+""],
+"offenses": [{"at":[1,5,1,26,22],"severity":"warning","message":"Use `extend Bar` instead of `__send__(:extend, Bar)`.","correctable":true,"safe":true,"edits":[[4,26,"extend Bar"]]}]},
+{"spec": "lint/send_with_mixin_argument_spec.rb:215", "ruby": "2.7",
+"source": [
+"Foo.__send__(:include, Bar)",
+""],
+"corrected": [
+"Foo.include Bar",
+""],
+"offenses": [{"at":[1,5,1,27,23],"severity":"warning","message":"Use `include Bar` instead of `__send__(:include, Bar)`.","correctable":true,"safe":true,"edits":[[4,27,"include Bar"]]}]},
+{"spec": "lint/send_with_mixin_argument_spec.rb:226", "ruby": "2.7",
+"source": [
+"Foo.send(:do_something, Bar)",
+""],
+"offenses": []},
+{"spec": "lint/send_with_mixin_argument_spec.rb:232", "ruby": "2.7",
+"source": [
+"Foo.include Bar",
+""],
+"offenses": []},
+{"spec": "lint/send_with_mixin_argument_spec.rb:238", "ruby": "2.7",
+"source": [
+"Foo.prepend Bar",
+""],
+"offenses": []},
+{"spec": "lint/send_with_mixin_argument_spec.rb:244", "ruby": "2.7",
+"source": [
+"Foo.extend Bar",
+""],
+"offenses": []},
+{"spec": "lint/send_with_mixin_argument_spec.rb:148", "ruby": "2.7",
+"source": [
+"Foo.send('include', Bar)",
+""],
+"corrected": [
+"Foo.include Bar",
+""],
+"offenses": [{"at":[1,5,1,24,20],"severity":"warning","message":"Use `include Bar` instead of `send('include', Bar)`.","correctable":true,"safe":true,"edits":[[4,24,"include Bar"]]}]},
+{"spec": "lint/send_with_mixin_argument_spec.rb:159", "ruby": "2.7",
+"source": [
+"Foo.send('prepend', Bar)",
+""],
+"corrected": [
+"Foo.prepend Bar",
+""],
+"offenses": [{"at":[1,5,1,24,20],"severity":"warning","message":"Use `prepend Bar` instead of `send('prepend', Bar)`.","correctable":true,"safe":true,"edits":[[4,24,"prepend Bar"]]}]},
+{"spec": "lint/send_with_mixin_argument_spec.rb:170", "ruby": "2.7",
+"source": [
+"Foo.send('extend', Bar)",
+""],
+"corrected": [
+"Foo.extend Bar",
+""],
+"offenses": [{"at":[1,5,1,23,19],"severity":"warning","message":"Use `extend Bar` instead of `send('extend', Bar)`.","correctable":true,"safe":true,"edits":[[4,23,"extend Bar"]]}]},
+{"spec": "lint/send_with_mixin_argument_spec.rb:251", "ruby": "2.7",
+"source": [
+"A::Foo.send(:include, B::Bar)",
+""],
+"corrected": [
+"A::Foo.include B::Bar",
+""],
+"offenses": [{"at":[1,8,1,29,22],"severity":"warning","message":"Use `include B::Bar` instead of `send(:include, B::Bar)`.","correctable":true,"safe":true,"edits":[[7,29,"include B::Bar"]]}]},
+{"spec": "lint/send_with_mixin_argument_spec.rb:264", "ruby": "2.7",
+"source": [
+"Foo.send(:include, Bar, Baz)",
+""],
+"corrected": [
+"Foo.include Bar, Baz",
+""],
+"offenses": [{"at":[1,5,1,28,24],"severity":"warning","message":"Use `include Bar, Baz` instead of `send(:include, Bar, Baz)`.","correctable":true,"safe":true,"edits":[[4,28,"include Bar, Baz"]]}]}
+]
+}

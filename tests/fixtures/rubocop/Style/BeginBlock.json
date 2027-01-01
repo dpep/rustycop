@@ -1,0 +1,15 @@
+{
+"cop": "Style/BeginBlock",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/begin_block_spec.rb:4", "ruby": "2.7",
+"source": [
+"BEGIN { test }",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"convention","message":"Avoid the use of `BEGIN` blocks.","correctable":false}]}
+]
+}

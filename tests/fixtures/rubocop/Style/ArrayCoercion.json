@@ -1,0 +1,50 @@
+{
+"cop": "Style/ArrayCoercion",
+"rubocop": "1.93.0",
+"defaults": {
+"Safe": false,
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/array_coercion_spec.rb:4", "ruby": "2.7",
+"source": [
+"[*paths].each { |path| do_something(path) }",
+""],
+"corrected": [
+"Array(paths).each { |path| do_something(path) }",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"convention","message":"Use `Array(paths)` instead of `[*paths]`.","correctable":true,"safe":false,"edits":[[0,8,"Array(paths)"]]}]},
+{"spec": "style/array_coercion_spec.rb:15", "ruby": "2.7",
+"source": [
+"paths = [paths] unless paths.is_a?(Array)",
+""],
+"corrected": [
+"paths = Array(paths)",
+""],
+"offenses": [{"at":[1,1,1,41,41],"severity":"convention","message":"Use `Array(paths)` instead of explicit `Array` check.","correctable":true,"safe":false,"edits":[[0,41,"paths = Array(paths)"]]}]},
+{"spec": "style/array_coercion_spec.rb:26", "ruby": "2.7",
+"source": [
+"paths = [paths] unless paths.is_a?(::Array)",
+""],
+"corrected": [
+"paths = Array(paths)",
+""],
+"offenses": [{"at":[1,1,1,43,43],"severity":"convention","message":"Use `Array(paths)` instead of explicit `Array` check.","correctable":true,"safe":false,"edits":[[0,43,"paths = Array(paths)"]]}]},
+{"spec": "style/array_coercion_spec.rb:37", "ruby": "2.7",
+"source": [
+"first_path, rest = *paths",
+""],
+"offenses": []},
+{"spec": "style/array_coercion_spec.rb:43", "ruby": "2.7",
+"source": [
+"[*paths, '/root'].each { |path| do_something(path) }",
+""],
+"offenses": []},
+{"spec": "style/array_coercion_spec.rb:49", "ruby": "2.7",
+"source": [
+"other_paths = [paths] unless paths.is_a?(Array)",
+""],
+"offenses": []}
+]
+}

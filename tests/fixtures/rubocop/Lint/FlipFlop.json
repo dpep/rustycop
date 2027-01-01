@@ -1,0 +1,24 @@
+{
+"cop": "Lint/FlipFlop",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/flip_flop_spec.rb:4", "ruby": "2.7",
+"source": [
+"DATA.each_line do |line|",
+"print line if (line =~ /begin/)..(line =~ /end/)",
+"end",
+""],
+"offenses": [{"at":[2,15,2,48,34],"severity":"warning","message":"Avoid the use of flip-flop operators.","correctable":false}]},
+{"spec": "lint/flip_flop_spec.rb:13", "ruby": "2.7",
+"source": [
+"DATA.each_line do |line|",
+"print line if (line =~ /begin/)...(line =~ /end/)",
+"end",
+""],
+"offenses": [{"at":[2,15,2,49,35],"severity":"warning","message":"Avoid the use of flip-flop operators.","correctable":false}]}
+]
+}

@@ -1,0 +1,78 @@
+{
+"cop": "Lint/EmptyClass",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AllowComments": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/empty_class_spec.rb:6", "ruby": "2.7",
+"source": [
+"class Foo",
+"end",
+""],
+"offenses": [{"at":[1,1,2,3,13],"severity":"warning","message":"Empty class detected.","correctable":false}]},
+{"spec": "lint/empty_class_spec.rb:14", "ruby": "2.7",
+"source": [
+"class Foo",
+"  class << self",
+"  end",
+"end",
+""],
+"offenses": [{"at":[2,3,3,5,19],"severity":"warning","message":"Empty metaclass detected.","correctable":false}]},
+{"spec": "lint/empty_class_spec.rb:24", "ruby": "2.7",
+"source": [
+"class << obj",
+"end",
+""],
+"offenses": [{"at":[1,1,2,3,16],"severity":"warning","message":"Empty metaclass detected.","correctable":false}]},
+{"spec": "lint/empty_class_spec.rb:32", "ruby": "2.7",
+"source": [
+"class Foo",
+"  class << self",
+"    # Comment.",
+"  end",
+"end",
+""],
+"offenses": [{"at":[2,3,4,5,34],"severity":"warning","message":"Empty metaclass detected.","correctable":false}]},
+{"spec": "lint/empty_class_spec.rb:43", "ruby": "2.7",
+"source": [
+"class Foo",
+"  attr_reader :bar",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/empty_class_spec.rb:51", "ruby": "2.7",
+"source": [
+"class Child < Parent",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/empty_class_spec.rb:58", "ruby": "2.7",
+"source": [
+"class Foo",
+"  class << self",
+"    attr_reader :bar",
+"  end",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/empty_class_spec.rb:71", "ruby": "2.7", "config": {"Lint/EmptyClass":{"AllowComments":true}},
+"source": [
+"class Foo",
+"  # Comment.",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/empty_class_spec.rb:79", "ruby": "2.7", "config": {"Lint/EmptyClass":{"AllowComments":true}},
+"source": [
+"class Foo",
+"  class << self",
+"    # Comment.",
+"  end",
+"end",
+""],
+"offenses": []}
+]
+}

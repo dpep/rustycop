@@ -1,0 +1,1613 @@
+{
+"cop": "Style/OperatorMethodCall",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/operator_method_call_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo.| bar",
+""],
+"corrected": [
+"foo | bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:16", "ruby": "2.7",
+"source": [
+"foo.|bar",
+""],
+"corrected": [
+"foo | bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[5,5," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:27", "ruby": "2.7",
+"source": [
+"foo | bar",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:33", "ruby": "2.7",
+"source": [
+"foo.| 42",
+""],
+"corrected": [
+"foo | 42",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:44", "ruby": "2.7",
+"source": [
+"foo bar.| baz",
+""],
+"corrected": [
+"foo bar | baz",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[7,8," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:55", "ruby": "2.7",
+"source": [
+"foo.|(bar)",
+""],
+"corrected": [
+"foo | (bar)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[5,5," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:67", "ruby": "2.7",
+"source": [
+"do_something(foo.|(bar))",
+""],
+"corrected": [
+"do_something(foo | (bar))",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[16,17," "],[18,18," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:78", "ruby": "2.7",
+"source": [
+"foo.bar.|(baz).quux(2)",
+""],
+"corrected": [
+"(foo.bar | baz).quux(2)",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[0,0,"("],[7,8," "],[9,9," "],[9,10,""],[13,14,""],[14,14,")"]]}]},
+{"spec": "style/operator_method_call_spec.rb:89", "ruby": "2.7",
+"source": [
+"foo.|(bar, baz)",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo.^ bar",
+""],
+"corrected": [
+"foo ^ bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:16", "ruby": "2.7",
+"source": [
+"foo.^bar",
+""],
+"corrected": [
+"foo ^ bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[5,5," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:27", "ruby": "2.7",
+"source": [
+"foo ^ bar",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:33", "ruby": "2.7",
+"source": [
+"foo.^ 42",
+""],
+"corrected": [
+"foo ^ 42",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:44", "ruby": "2.7",
+"source": [
+"foo bar.^ baz",
+""],
+"corrected": [
+"foo bar ^ baz",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[7,8," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:55", "ruby": "2.7",
+"source": [
+"foo.^(bar)",
+""],
+"corrected": [
+"foo ^ (bar)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[5,5," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:67", "ruby": "2.7",
+"source": [
+"do_something(foo.^(bar))",
+""],
+"corrected": [
+"do_something(foo ^ (bar))",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[16,17," "],[18,18," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:78", "ruby": "2.7",
+"source": [
+"foo.bar.^(baz).quux(2)",
+""],
+"corrected": [
+"(foo.bar ^ baz).quux(2)",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[0,0,"("],[7,8," "],[9,9," "],[9,10,""],[13,14,""],[14,14,")"]]}]},
+{"spec": "style/operator_method_call_spec.rb:89", "ruby": "2.7",
+"source": [
+"foo.^(bar, baz)",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo.& bar",
+""],
+"corrected": [
+"foo & bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:16", "ruby": "2.7",
+"source": [
+"foo.&bar",
+""],
+"corrected": [
+"foo & bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[5,5," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:27", "ruby": "2.7",
+"source": [
+"foo & bar",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:33", "ruby": "2.7",
+"source": [
+"foo.& 42",
+""],
+"corrected": [
+"foo & 42",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:44", "ruby": "2.7",
+"source": [
+"foo bar.& baz",
+""],
+"corrected": [
+"foo bar & baz",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[7,8," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:55", "ruby": "2.7",
+"source": [
+"foo.&(bar)",
+""],
+"corrected": [
+"foo & (bar)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[5,5," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:67", "ruby": "2.7",
+"source": [
+"do_something(foo.&(bar))",
+""],
+"corrected": [
+"do_something(foo & (bar))",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[16,17," "],[18,18," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:78", "ruby": "2.7",
+"source": [
+"foo.bar.&(baz).quux(2)",
+""],
+"corrected": [
+"(foo.bar & baz).quux(2)",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[0,0,"("],[7,8," "],[9,9," "],[9,10,""],[13,14,""],[14,14,")"]]}]},
+{"spec": "style/operator_method_call_spec.rb:89", "ruby": "2.7",
+"source": [
+"foo.&(bar, baz)",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo.<=> bar",
+""],
+"corrected": [
+"foo <=> bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:16", "ruby": "2.7",
+"source": [
+"foo.<=>bar",
+""],
+"corrected": [
+"foo <=> bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[7,7," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:27", "ruby": "2.7",
+"source": [
+"foo <=> bar",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:33", "ruby": "2.7",
+"source": [
+"foo.<=> 42",
+""],
+"corrected": [
+"foo <=> 42",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:44", "ruby": "2.7",
+"source": [
+"foo bar.<=> baz",
+""],
+"corrected": [
+"foo bar <=> baz",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[7,8," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:55", "ruby": "2.7",
+"source": [
+"foo.<=>(bar)",
+""],
+"corrected": [
+"foo <=> (bar)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[7,7," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:67", "ruby": "2.7",
+"source": [
+"do_something(foo.<=>(bar))",
+""],
+"corrected": [
+"do_something(foo <=> (bar))",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[16,17," "],[20,20," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:78", "ruby": "2.7",
+"source": [
+"foo.bar.<=>(baz).quux(2)",
+""],
+"corrected": [
+"(foo.bar <=> baz).quux(2)",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[0,0,"("],[7,8," "],[11,11," "],[11,12,""],[15,16,""],[16,16,")"]]}]},
+{"spec": "style/operator_method_call_spec.rb:89", "ruby": "2.7",
+"source": [
+"foo.<=>(bar, baz)",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo.== bar",
+""],
+"corrected": [
+"foo == bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:16", "ruby": "2.7",
+"source": [
+"foo.==bar",
+""],
+"corrected": [
+"foo == bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[6,6," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:27", "ruby": "2.7",
+"source": [
+"foo == bar",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:33", "ruby": "2.7",
+"source": [
+"foo.== 42",
+""],
+"corrected": [
+"foo == 42",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:44", "ruby": "2.7",
+"source": [
+"foo bar.== baz",
+""],
+"corrected": [
+"foo bar == baz",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[7,8," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:55", "ruby": "2.7",
+"source": [
+"foo.==(bar)",
+""],
+"corrected": [
+"foo == (bar)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[6,6," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:67", "ruby": "2.7",
+"source": [
+"do_something(foo.==(bar))",
+""],
+"corrected": [
+"do_something(foo == (bar))",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[16,17," "],[19,19," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:78", "ruby": "2.7",
+"source": [
+"foo.bar.==(baz).quux(2)",
+""],
+"corrected": [
+"(foo.bar == baz).quux(2)",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[0,0,"("],[7,8," "],[10,10," "],[10,11,""],[14,15,""],[15,15,")"]]}]},
+{"spec": "style/operator_method_call_spec.rb:89", "ruby": "2.7",
+"source": [
+"foo.==(bar, baz)",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo.=== bar",
+""],
+"corrected": [
+"foo === bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:16", "ruby": "2.7",
+"source": [
+"foo.===bar",
+""],
+"corrected": [
+"foo === bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[7,7," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:27", "ruby": "2.7",
+"source": [
+"foo === bar",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:33", "ruby": "2.7",
+"source": [
+"foo.=== 42",
+""],
+"corrected": [
+"foo === 42",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:44", "ruby": "2.7",
+"source": [
+"foo bar.=== baz",
+""],
+"corrected": [
+"foo bar === baz",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[7,8," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:55", "ruby": "2.7",
+"source": [
+"foo.===(bar)",
+""],
+"corrected": [
+"foo === (bar)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[7,7," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:67", "ruby": "2.7",
+"source": [
+"do_something(foo.===(bar))",
+""],
+"corrected": [
+"do_something(foo === (bar))",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[16,17," "],[20,20," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:78", "ruby": "2.7",
+"source": [
+"foo.bar.===(baz).quux(2)",
+""],
+"corrected": [
+"(foo.bar === baz).quux(2)",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[0,0,"("],[7,8," "],[11,11," "],[11,12,""],[15,16,""],[16,16,")"]]}]},
+{"spec": "style/operator_method_call_spec.rb:89", "ruby": "2.7",
+"source": [
+"foo.===(bar, baz)",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo.=~ bar",
+""],
+"corrected": [
+"foo =~ bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:16", "ruby": "2.7",
+"source": [
+"foo.=~bar",
+""],
+"corrected": [
+"foo =~ bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[6,6," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:27", "ruby": "2.7",
+"source": [
+"foo =~ bar",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:33", "ruby": "2.7",
+"source": [
+"foo.=~ 42",
+""],
+"corrected": [
+"foo =~ 42",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:44", "ruby": "2.7",
+"source": [
+"foo bar.=~ baz",
+""],
+"corrected": [
+"foo bar =~ baz",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[7,8," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:55", "ruby": "2.7",
+"source": [
+"foo.=~(bar)",
+""],
+"corrected": [
+"foo =~ (bar)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[6,6," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:67", "ruby": "2.7",
+"source": [
+"do_something(foo.=~(bar))",
+""],
+"corrected": [
+"do_something(foo =~ (bar))",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[16,17," "],[19,19," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:78", "ruby": "2.7",
+"source": [
+"foo.bar.=~(baz).quux(2)",
+""],
+"corrected": [
+"(foo.bar =~ baz).quux(2)",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[0,0,"("],[7,8," "],[10,10," "],[10,11,""],[14,15,""],[15,15,")"]]}]},
+{"spec": "style/operator_method_call_spec.rb:89", "ruby": "2.7",
+"source": [
+"foo.=~(bar, baz)",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo.> bar",
+""],
+"corrected": [
+"foo > bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:16", "ruby": "2.7",
+"source": [
+"foo.>bar",
+""],
+"corrected": [
+"foo > bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[5,5," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:27", "ruby": "2.7",
+"source": [
+"foo > bar",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:33", "ruby": "2.7",
+"source": [
+"foo.> 42",
+""],
+"corrected": [
+"foo > 42",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:44", "ruby": "2.7",
+"source": [
+"foo bar.> baz",
+""],
+"corrected": [
+"foo bar > baz",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[7,8," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:55", "ruby": "2.7",
+"source": [
+"foo.>(bar)",
+""],
+"corrected": [
+"foo > (bar)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[5,5," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:67", "ruby": "2.7",
+"source": [
+"do_something(foo.>(bar))",
+""],
+"corrected": [
+"do_something(foo > (bar))",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[16,17," "],[18,18," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:78", "ruby": "2.7",
+"source": [
+"foo.bar.>(baz).quux(2)",
+""],
+"corrected": [
+"(foo.bar > baz).quux(2)",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[0,0,"("],[7,8," "],[9,9," "],[9,10,""],[13,14,""],[14,14,")"]]}]},
+{"spec": "style/operator_method_call_spec.rb:89", "ruby": "2.7",
+"source": [
+"foo.>(bar, baz)",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo.>= bar",
+""],
+"corrected": [
+"foo >= bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:16", "ruby": "2.7",
+"source": [
+"foo.>=bar",
+""],
+"corrected": [
+"foo >= bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[6,6," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:27", "ruby": "2.7",
+"source": [
+"foo >= bar",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:33", "ruby": "2.7",
+"source": [
+"foo.>= 42",
+""],
+"corrected": [
+"foo >= 42",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:44", "ruby": "2.7",
+"source": [
+"foo bar.>= baz",
+""],
+"corrected": [
+"foo bar >= baz",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[7,8," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:55", "ruby": "2.7",
+"source": [
+"foo.>=(bar)",
+""],
+"corrected": [
+"foo >= (bar)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[6,6," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:67", "ruby": "2.7",
+"source": [
+"do_something(foo.>=(bar))",
+""],
+"corrected": [
+"do_something(foo >= (bar))",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[16,17," "],[19,19," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:78", "ruby": "2.7",
+"source": [
+"foo.bar.>=(baz).quux(2)",
+""],
+"corrected": [
+"(foo.bar >= baz).quux(2)",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[0,0,"("],[7,8," "],[10,10," "],[10,11,""],[14,15,""],[15,15,")"]]}]},
+{"spec": "style/operator_method_call_spec.rb:89", "ruby": "2.7",
+"source": [
+"foo.>=(bar, baz)",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo.< bar",
+""],
+"corrected": [
+"foo < bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:16", "ruby": "2.7",
+"source": [
+"foo.<bar",
+""],
+"corrected": [
+"foo < bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[5,5," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:27", "ruby": "2.7",
+"source": [
+"foo < bar",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:33", "ruby": "2.7",
+"source": [
+"foo.< 42",
+""],
+"corrected": [
+"foo < 42",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:44", "ruby": "2.7",
+"source": [
+"foo bar.< baz",
+""],
+"corrected": [
+"foo bar < baz",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[7,8," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:55", "ruby": "2.7",
+"source": [
+"foo.<(bar)",
+""],
+"corrected": [
+"foo < (bar)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[5,5," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:67", "ruby": "2.7",
+"source": [
+"do_something(foo.<(bar))",
+""],
+"corrected": [
+"do_something(foo < (bar))",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[16,17," "],[18,18," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:78", "ruby": "2.7",
+"source": [
+"foo.bar.<(baz).quux(2)",
+""],
+"corrected": [
+"(foo.bar < baz).quux(2)",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[0,0,"("],[7,8," "],[9,9," "],[9,10,""],[13,14,""],[14,14,")"]]}]},
+{"spec": "style/operator_method_call_spec.rb:89", "ruby": "2.7",
+"source": [
+"foo.<(bar, baz)",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo.<= bar",
+""],
+"corrected": [
+"foo <= bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:16", "ruby": "2.7",
+"source": [
+"foo.<=bar",
+""],
+"corrected": [
+"foo <= bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[6,6," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:27", "ruby": "2.7",
+"source": [
+"foo <= bar",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:33", "ruby": "2.7",
+"source": [
+"foo.<= 42",
+""],
+"corrected": [
+"foo <= 42",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:44", "ruby": "2.7",
+"source": [
+"foo bar.<= baz",
+""],
+"corrected": [
+"foo bar <= baz",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[7,8," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:55", "ruby": "2.7",
+"source": [
+"foo.<=(bar)",
+""],
+"corrected": [
+"foo <= (bar)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[6,6," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:67", "ruby": "2.7",
+"source": [
+"do_something(foo.<=(bar))",
+""],
+"corrected": [
+"do_something(foo <= (bar))",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[16,17," "],[19,19," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:78", "ruby": "2.7",
+"source": [
+"foo.bar.<=(baz).quux(2)",
+""],
+"corrected": [
+"(foo.bar <= baz).quux(2)",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[0,0,"("],[7,8," "],[10,10," "],[10,11,""],[14,15,""],[15,15,")"]]}]},
+{"spec": "style/operator_method_call_spec.rb:89", "ruby": "2.7",
+"source": [
+"foo.<=(bar, baz)",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo.<< bar",
+""],
+"corrected": [
+"foo << bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:16", "ruby": "2.7",
+"source": [
+"foo.<<bar",
+""],
+"corrected": [
+"foo << bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[6,6," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:27", "ruby": "2.7",
+"source": [
+"foo << bar",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:33", "ruby": "2.7",
+"source": [
+"foo.<< 42",
+""],
+"corrected": [
+"foo << 42",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:44", "ruby": "2.7",
+"source": [
+"foo bar.<< baz",
+""],
+"corrected": [
+"foo bar << baz",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[7,8," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:55", "ruby": "2.7",
+"source": [
+"foo.<<(bar)",
+""],
+"corrected": [
+"foo << (bar)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[6,6," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:67", "ruby": "2.7",
+"source": [
+"do_something(foo.<<(bar))",
+""],
+"corrected": [
+"do_something(foo << (bar))",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[16,17," "],[19,19," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:78", "ruby": "2.7",
+"source": [
+"foo.bar.<<(baz).quux(2)",
+""],
+"corrected": [
+"(foo.bar << baz).quux(2)",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[0,0,"("],[7,8," "],[10,10," "],[10,11,""],[14,15,""],[15,15,")"]]}]},
+{"spec": "style/operator_method_call_spec.rb:89", "ruby": "2.7",
+"source": [
+"foo.<<(bar, baz)",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo.>> bar",
+""],
+"corrected": [
+"foo >> bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:16", "ruby": "2.7",
+"source": [
+"foo.>>bar",
+""],
+"corrected": [
+"foo >> bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[6,6," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:27", "ruby": "2.7",
+"source": [
+"foo >> bar",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:33", "ruby": "2.7",
+"source": [
+"foo.>> 42",
+""],
+"corrected": [
+"foo >> 42",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:44", "ruby": "2.7",
+"source": [
+"foo bar.>> baz",
+""],
+"corrected": [
+"foo bar >> baz",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[7,8," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:55", "ruby": "2.7",
+"source": [
+"foo.>>(bar)",
+""],
+"corrected": [
+"foo >> (bar)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[6,6," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:67", "ruby": "2.7",
+"source": [
+"do_something(foo.>>(bar))",
+""],
+"corrected": [
+"do_something(foo >> (bar))",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[16,17," "],[19,19," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:78", "ruby": "2.7",
+"source": [
+"foo.bar.>>(baz).quux(2)",
+""],
+"corrected": [
+"(foo.bar >> baz).quux(2)",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[0,0,"("],[7,8," "],[10,10," "],[10,11,""],[14,15,""],[15,15,")"]]}]},
+{"spec": "style/operator_method_call_spec.rb:89", "ruby": "2.7",
+"source": [
+"foo.>>(bar, baz)",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo.+ bar",
+""],
+"corrected": [
+"foo + bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:16", "ruby": "2.7",
+"source": [
+"foo.+bar",
+""],
+"corrected": [
+"foo + bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[5,5," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:27", "ruby": "2.7",
+"source": [
+"foo + bar",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:33", "ruby": "2.7",
+"source": [
+"foo.+ 42",
+""],
+"corrected": [
+"foo + 42",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:44", "ruby": "2.7",
+"source": [
+"foo bar.+ baz",
+""],
+"corrected": [
+"foo bar + baz",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[7,8," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:55", "ruby": "2.7",
+"source": [
+"foo.+(bar)",
+""],
+"corrected": [
+"foo + (bar)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[5,5," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:67", "ruby": "2.7",
+"source": [
+"do_something(foo.+(bar))",
+""],
+"corrected": [
+"do_something(foo + (bar))",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[16,17," "],[18,18," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:78", "ruby": "2.7",
+"source": [
+"foo.bar.+(baz).quux(2)",
+""],
+"corrected": [
+"(foo.bar + baz).quux(2)",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[0,0,"("],[7,8," "],[9,9," "],[9,10,""],[13,14,""],[14,14,")"]]}]},
+{"spec": "style/operator_method_call_spec.rb:89", "ruby": "2.7",
+"source": [
+"foo.+(bar, baz)",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo.- bar",
+""],
+"corrected": [
+"foo - bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:16", "ruby": "2.7",
+"source": [
+"foo.-bar",
+""],
+"corrected": [
+"foo - bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[5,5," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:27", "ruby": "2.7",
+"source": [
+"foo - bar",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:33", "ruby": "2.7",
+"source": [
+"foo.- 42",
+""],
+"corrected": [
+"foo - 42",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:44", "ruby": "2.7",
+"source": [
+"foo bar.- baz",
+""],
+"corrected": [
+"foo bar - baz",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[7,8," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:55", "ruby": "2.7",
+"source": [
+"foo.-(bar)",
+""],
+"corrected": [
+"foo - (bar)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[5,5," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:67", "ruby": "2.7",
+"source": [
+"do_something(foo.-(bar))",
+""],
+"corrected": [
+"do_something(foo - (bar))",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[16,17," "],[18,18," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:78", "ruby": "2.7",
+"source": [
+"foo.bar.-(baz).quux(2)",
+""],
+"corrected": [
+"(foo.bar - baz).quux(2)",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[0,0,"("],[7,8," "],[9,9," "],[9,10,""],[13,14,""],[14,14,")"]]}]},
+{"spec": "style/operator_method_call_spec.rb:89", "ruby": "2.7",
+"source": [
+"foo.-(bar, baz)",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo.* bar",
+""],
+"corrected": [
+"foo * bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:16", "ruby": "2.7",
+"source": [
+"foo.*bar",
+""],
+"corrected": [
+"foo * bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[5,5," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:27", "ruby": "2.7",
+"source": [
+"foo * bar",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:33", "ruby": "2.7",
+"source": [
+"foo.* 42",
+""],
+"corrected": [
+"foo * 42",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:44", "ruby": "2.7",
+"source": [
+"foo bar.* baz",
+""],
+"corrected": [
+"foo bar * baz",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[7,8," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:55", "ruby": "2.7",
+"source": [
+"foo.*(bar)",
+""],
+"corrected": [
+"foo * (bar)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[5,5," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:67", "ruby": "2.7",
+"source": [
+"do_something(foo.*(bar))",
+""],
+"corrected": [
+"do_something(foo * (bar))",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[16,17," "],[18,18," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:78", "ruby": "2.7",
+"source": [
+"foo.bar.*(baz).quux(2)",
+""],
+"corrected": [
+"(foo.bar * baz).quux(2)",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[0,0,"("],[7,8," "],[9,9," "],[9,10,""],[13,14,""],[14,14,")"]]}]},
+{"spec": "style/operator_method_call_spec.rb:89", "ruby": "2.7",
+"source": [
+"foo.*(bar, baz)",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo./ bar",
+""],
+"corrected": [
+"foo / bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:16", "ruby": "2.7",
+"source": [
+"foo./bar",
+""],
+"corrected": [
+"foo / bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[5,5," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:27", "ruby": "2.7",
+"source": [
+"foo / bar",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:33", "ruby": "2.7",
+"source": [
+"foo./ 42",
+""],
+"corrected": [
+"foo / 42",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:44", "ruby": "2.7",
+"source": [
+"foo bar./ baz",
+""],
+"corrected": [
+"foo bar / baz",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[7,8," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:55", "ruby": "2.7",
+"source": [
+"foo./(bar)",
+""],
+"corrected": [
+"foo / (bar)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[5,5," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:67", "ruby": "2.7",
+"source": [
+"do_something(foo./(bar))",
+""],
+"corrected": [
+"do_something(foo / (bar))",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[16,17," "],[18,18," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:78", "ruby": "2.7",
+"source": [
+"foo.bar./(baz).quux(2)",
+""],
+"corrected": [
+"(foo.bar / baz).quux(2)",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[0,0,"("],[7,8," "],[9,9," "],[9,10,""],[13,14,""],[14,14,")"]]}]},
+{"spec": "style/operator_method_call_spec.rb:89", "ruby": "2.7",
+"source": [
+"foo./(bar, baz)",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo.% bar",
+""],
+"corrected": [
+"foo % bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:16", "ruby": "2.7",
+"source": [
+"foo.%bar",
+""],
+"corrected": [
+"foo % bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[5,5," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:27", "ruby": "2.7",
+"source": [
+"foo % bar",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:33", "ruby": "2.7",
+"source": [
+"foo.% 42",
+""],
+"corrected": [
+"foo % 42",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:44", "ruby": "2.7",
+"source": [
+"foo bar.% baz",
+""],
+"corrected": [
+"foo bar % baz",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[7,8," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:55", "ruby": "2.7",
+"source": [
+"foo.%(bar)",
+""],
+"corrected": [
+"foo % (bar)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[5,5," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:67", "ruby": "2.7",
+"source": [
+"do_something(foo.%(bar))",
+""],
+"corrected": [
+"do_something(foo % (bar))",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[16,17," "],[18,18," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:78", "ruby": "2.7",
+"source": [
+"foo.bar.%(baz).quux(2)",
+""],
+"corrected": [
+"(foo.bar % baz).quux(2)",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[0,0,"("],[7,8," "],[9,9," "],[9,10,""],[13,14,""],[14,14,")"]]}]},
+{"spec": "style/operator_method_call_spec.rb:89", "ruby": "2.7",
+"source": [
+"foo.%(bar, baz)",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo.** bar",
+""],
+"corrected": [
+"foo ** bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:16", "ruby": "2.7",
+"source": [
+"foo.**bar",
+""],
+"corrected": [
+"foo ** bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[6,6," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:27", "ruby": "2.7",
+"source": [
+"foo ** bar",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:33", "ruby": "2.7",
+"source": [
+"foo.** 42",
+""],
+"corrected": [
+"foo ** 42",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:44", "ruby": "2.7",
+"source": [
+"foo bar.** baz",
+""],
+"corrected": [
+"foo bar ** baz",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[7,8," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:55", "ruby": "2.7",
+"source": [
+"foo.**(bar)",
+""],
+"corrected": [
+"foo ** (bar)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[6,6," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:67", "ruby": "2.7",
+"source": [
+"do_something(foo.**(bar))",
+""],
+"corrected": [
+"do_something(foo ** (bar))",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[16,17," "],[19,19," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:78", "ruby": "2.7",
+"source": [
+"foo.bar.**(baz).quux(2)",
+""],
+"corrected": [
+"(foo.bar ** baz).quux(2)",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[0,0,"("],[7,8," "],[10,10," "],[10,11,""],[14,15,""],[15,15,")"]]}]},
+{"spec": "style/operator_method_call_spec.rb:89", "ruby": "2.7",
+"source": [
+"foo.**(bar, baz)",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo.!= bar",
+""],
+"corrected": [
+"foo != bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:16", "ruby": "2.7",
+"source": [
+"foo.!=bar",
+""],
+"corrected": [
+"foo != bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[6,6," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:27", "ruby": "2.7",
+"source": [
+"foo != bar",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:33", "ruby": "2.7",
+"source": [
+"foo.!= 42",
+""],
+"corrected": [
+"foo != 42",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:44", "ruby": "2.7",
+"source": [
+"foo bar.!= baz",
+""],
+"corrected": [
+"foo bar != baz",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[7,8," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:55", "ruby": "2.7",
+"source": [
+"foo.!=(bar)",
+""],
+"corrected": [
+"foo != (bar)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[6,6," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:67", "ruby": "2.7",
+"source": [
+"do_something(foo.!=(bar))",
+""],
+"corrected": [
+"do_something(foo != (bar))",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[16,17," "],[19,19," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:78", "ruby": "2.7",
+"source": [
+"foo.bar.!=(baz).quux(2)",
+""],
+"corrected": [
+"(foo.bar != baz).quux(2)",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[0,0,"("],[7,8," "],[10,10," "],[10,11,""],[14,15,""],[15,15,")"]]}]},
+{"spec": "style/operator_method_call_spec.rb:89", "ruby": "2.7",
+"source": [
+"foo.!=(bar, baz)",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo.!~ bar",
+""],
+"corrected": [
+"foo !~ bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:16", "ruby": "2.7",
+"source": [
+"foo.!~bar",
+""],
+"corrected": [
+"foo !~ bar",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[6,6," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:27", "ruby": "2.7",
+"source": [
+"foo !~ bar",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:33", "ruby": "2.7",
+"source": [
+"foo.!~ 42",
+""],
+"corrected": [
+"foo !~ 42",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:44", "ruby": "2.7",
+"source": [
+"foo bar.!~ baz",
+""],
+"corrected": [
+"foo bar !~ baz",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[7,8," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:55", "ruby": "2.7",
+"source": [
+"foo.!~(bar)",
+""],
+"corrected": [
+"foo !~ (bar)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[6,6," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:67", "ruby": "2.7",
+"source": [
+"do_something(foo.!~(bar))",
+""],
+"corrected": [
+"do_something(foo !~ (bar))",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[16,17," "],[19,19," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:78", "ruby": "2.7",
+"source": [
+"foo.bar.!~(baz).quux(2)",
+""],
+"corrected": [
+"(foo.bar !~ baz).quux(2)",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[0,0,"("],[7,8," "],[10,10," "],[10,11,""],[14,15,""],[15,15,")"]]}]},
+{"spec": "style/operator_method_call_spec.rb:89", "ruby": "2.7",
+"source": [
+"foo.!~(bar, baz)",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:96", "ruby": "2.7",
+"source": [
+"foo.==({})",
+""],
+"corrected": [
+"foo == ({})",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[6,6," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:107", "ruby": "2.7",
+"source": [
+"baz && foo.+(bar)",
+""],
+"corrected": [
+"baz && foo + (bar)",
+""],
+"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[10,11," "],[12,12," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:118", "ruby": "2.7",
+"source": [
+"baz * foo.+(bar)",
+""],
+"corrected": [
+"baz * (foo + bar)",
+""],
+"offenses": [{"at":[1,10,1,10,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[6,6,"("],[9,10," "],[11,11," "],[11,12,""],[15,16,""],[16,16,")"]]}]},
+{"spec": "style/operator_method_call_spec.rb:129", "ruby": "2.7",
+"source": [
+"c.- a.- b",
+""],
+"corrected": [
+"c - (a - b)",
+""],
+"offenses": [
+{"at":[1,2,1,2,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[1,2," "]]},
+{"at":[1,6,1,6,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[4,4,"("],[5,6," "],[9,9,")"]]}]},
+{"spec": "style/operator_method_call_spec.rb:141", "ruby": "2.7",
+"source": [
+"foo.+(",
+"  bar",
+")",
+""],
+"corrected": [
+"foo + (",
+"  bar",
+")",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[5,5," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:156", "ruby": "2.7",
+"source": [
+"foo.+ @bar.to_s",
+""],
+"corrected": [
+"foo + @bar.to_s",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:178", "ruby": "2.7",
+"source": [
+"foo./ (bar)",
+""],
+"corrected": [
+"foo / (bar)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "]]}]},
+{"spec": "style/operator_method_call_spec.rb:189", "ruby": "2.7",
+"source": [
+"foo.+(@bar).to_s",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:195", "ruby": "2.7",
+"source": [
+"foo.+@ bar",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:201", "ruby": "2.7",
+"source": [
+"foo.-@ bar",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:207", "ruby": "2.7",
+"source": [
+"foo.!@ bar",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:213", "ruby": "2.7",
+"source": [
+"foo.~@ bar",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:219", "ruby": "2.7",
+"source": [
+"foo.` bar",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:225", "ruby": "2.7",
+"source": [
+"Foo.+(bar)",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:231", "ruby": "2.7",
+"source": [
+"foo.!(bar)",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:237", "ruby": "2.7",
+"source": [
+"foo.~ bar",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:243", "ruby": "2.7",
+"source": [
+"obj.!",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:249", "ruby": "2.7",
+"source": [
+"def foo(...)",
+"  bar.==(...)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:257", "ruby": "2.7",
+"source": [
+"pool.<< [1, 2] do",
+"  foo",
+"end",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:265", "ruby": "2.7",
+"source": [
+"pool.<<([1, 2]) { foo }",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:271", "ruby": "2.7",
+"source": [
+"def foo(&blk)",
+"  bar.==(&blk)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:279", "ruby": "3.1",
+"source": [
+"def foo(&)",
+"  bar.==(&)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:287", "ruby": "2.7",
+"source": [
+"def foo(*args)",
+"  bar.==(*args)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:295", "ruby": "3.2",
+"source": [
+"def foo(*)",
+"  bar.==(*)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:303", "ruby": "2.7",
+"source": [
+"def foo(**kwargs)",
+"  bar.==(**kwargs)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:311", "ruby": "3.2",
+"source": [
+"def foo(**)",
+"  bar.==(**)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/operator_method_call_spec.rb:319", "ruby": "2.7",
+"source": [
+"foo.+(",
+"  bar,",
+")",
+""],
+"corrected": [
+"foo + (",
+"  bar",
+")",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[5,5," "],[12,13,""]]}]},
+{"spec": "style/operator_method_call_spec.rb:334", "ruby": "2.7",
+"source": [
+"foo.+(<<~TEXT,",
+"  text",
+"TEXT",
+")",
+""],
+"corrected": [
+"foo + (<<~TEXT",
+"  text",
+"TEXT",
+")",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[5,5," "],[13,14,""]]}]},
+{"spec": "style/operator_method_call_spec.rb:351", "ruby": "2.7",
+"source": [
+"foo.+(bar, # comment",
+")",
+""],
+"corrected": [
+"foo + (bar # comment",
+")",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[3,4," "],[5,5," "],[9,10,""]]}]},
+{"spec": "style/operator_method_call_spec.rb:364", "ruby": "2.7",
+"source": [
+"foo.+(bar, ).baz",
+""],
+"corrected": [
+"(foo + bar).baz",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Redundant dot detected.","correctable":true,"safe":true,"edits":[[0,0,"("],[3,4," "],[5,5," "],[5,6,""],[9,10,""],[10,12,""],[12,12,")"]]}]}
+]
+}

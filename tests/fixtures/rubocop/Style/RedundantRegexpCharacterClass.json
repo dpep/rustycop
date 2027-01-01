@@ -1,0 +1,303 @@
+{
+"cop": "Style/RedundantRegexpCharacterClass",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/redundant_regexp_character_class_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo = /[a]/",
+""],
+"corrected": [
+"foo = /a/",
+""],
+"offenses": [{"at":[1,8,1,10,3],"severity":"convention","message":"Redundant single-element character class, `[a]` can be replaced with `a`.","correctable":true,"safe":true,"edits":[[7,10,"a"]]}]},
+{"spec": "style/redundant_regexp_character_class_spec.rb:18", "ruby": "2.7",
+"source": [
+"foo = /[a]b[c]d/",
+""],
+"corrected": [
+"foo = /abcd/",
+""],
+"offenses": [
+{"at":[1,8,1,10,3],"severity":"convention","message":"Redundant single-element character class, `[a]` can be replaced with `a`.","correctable":true,"safe":true,"edits":[[7,10,"a"]]},
+{"at":[1,12,1,14,3],"severity":"convention","message":"Redundant single-element character class, `[c]` can be replaced with `c`.","correctable":true,"safe":true,"edits":[[11,14,"c"]]}]},
+{"spec": "style/redundant_regexp_character_class_spec.rb:32", "ruby": "2.7",
+"source": [
+"foo = /([a])/",
+""],
+"corrected": [
+"foo = /(a)/",
+""],
+"offenses": [{"at":[1,9,1,11,3],"severity":"convention","message":"Redundant single-element character class, `[a]` can be replaced with `a`.","correctable":true,"safe":true,"edits":[[8,11,"a"]]}]},
+{"spec": "style/redundant_regexp_character_class_spec.rb:45", "ruby": "2.7",
+"source": [
+"foo = /[a]+/",
+""],
+"corrected": [
+"foo = /a+/",
+""],
+"offenses": [{"at":[1,8,1,10,3],"severity":"convention","message":"Redundant single-element character class, `[a]` can be replaced with `a`.","correctable":true,"safe":true,"edits":[[7,10,"a"]]}]},
+{"spec": "style/redundant_regexp_character_class_spec.rb:58", "ruby": "2.7",
+"source": [
+"foo = /[a]{2,10}/",
+""],
+"corrected": [
+"foo = /a{2,10}/",
+""],
+"offenses": [{"at":[1,8,1,10,3],"severity":"convention","message":"Redundant single-element character class, `[a]` can be replaced with `a`.","correctable":true,"safe":true,"edits":[[7,10,"a"]]}]},
+{"spec": "style/redundant_regexp_character_class_spec.rb:72", "ruby": "2.7",
+"source": [
+"foo = %r{[a]}",
+""],
+"corrected": [
+"foo = %r{a}",
+""],
+"offenses": [{"at":[1,10,1,12,3],"severity":"convention","message":"Redundant single-element character class, `[a]` can be replaced with `a`.","correctable":true,"safe":true,"edits":[[9,12,"a"]]}]},
+{"spec": "style/redundant_regexp_character_class_spec.rb:85", "ruby": "2.7",
+"source": [
+"foo = %r{[a]b[c]d}",
+""],
+"corrected": [
+"foo = %r{abcd}",
+""],
+"offenses": [
+{"at":[1,10,1,12,3],"severity":"convention","message":"Redundant single-element character class, `[a]` can be replaced with `a`.","correctable":true,"safe":true,"edits":[[9,12,"a"]]},
+{"at":[1,14,1,16,3],"severity":"convention","message":"Redundant single-element character class, `[c]` can be replaced with `c`.","correctable":true,"safe":true,"edits":[[13,16,"c"]]}]},
+{"spec": "style/redundant_regexp_character_class_spec.rb:99", "ruby": "2.7",
+"source": [
+"foo = %r{([a])}",
+""],
+"corrected": [
+"foo = %r{(a)}",
+""],
+"offenses": [{"at":[1,11,1,13,3],"severity":"convention","message":"Redundant single-element character class, `[a]` can be replaced with `a`.","correctable":true,"safe":true,"edits":[[10,13,"a"]]}]},
+{"spec": "style/redundant_regexp_character_class_spec.rb:112", "ruby": "2.7",
+"source": [
+"foo = %r{[a]+}",
+""],
+"corrected": [
+"foo = %r{a+}",
+""],
+"offenses": [{"at":[1,10,1,12,3],"severity":"convention","message":"Redundant single-element character class, `[a]` can be replaced with `a`.","correctable":true,"safe":true,"edits":[[9,12,"a"]]}]},
+{"spec": "style/redundant_regexp_character_class_spec.rb:125", "ruby": "2.7",
+"source": [
+"foo = %r{[a]{2,10}}",
+""],
+"corrected": [
+"foo = %r{a{2,10}}",
+""],
+"offenses": [{"at":[1,10,1,12,3],"severity":"convention","message":"Redundant single-element character class, `[a]` can be replaced with `a`.","correctable":true,"safe":true,"edits":[[9,12,"a"]]}]},
+{"spec": "style/redundant_regexp_character_class_spec.rb:139", "ruby": "2.7",
+"source": ["foo = /[a-z]/"],
+"offenses": []},
+{"spec": "style/redundant_regexp_character_class_spec.rb:145", "ruby": "2.7",
+"source": ["foo = /[[:alnum:]]/"],
+"offenses": []},
+{"spec": "style/redundant_regexp_character_class_spec.rb:151", "ruby": "2.7",
+"source": ["foo = /[[:^alnum:]]/"],
+"offenses": []},
+{"spec": "style/redundant_regexp_character_class_spec.rb:157", "ruby": "2.7",
+"source": ["foo = /[[:alnum:]&&a-d]/"],
+"offenses": []},
+{"spec": "style/redundant_regexp_character_class_spec.rb:163", "ruby": "2.7",
+"source": [
+"foo = /[a]\\g/",
+""],
+"corrected": [
+"foo = /a\\g/",
+""],
+"offenses": [{"at":[1,8,1,10,3],"severity":"convention","message":"Redundant single-element character class, `[a]` can be replaced with `a`.","correctable":true,"safe":true,"edits":[[7,10,"a"]]}]},
+{"spec": "style/redundant_regexp_character_class_spec.rb:178", "ruby": "2.7",
+"source": [
+"foo = /[\\]]/",
+""],
+"corrected": [
+"foo = /\\]/",
+""],
+"offenses": [{"at":[1,8,1,11,4],"severity":"convention","message":"Redundant single-element character class, `[\\]]` can be replaced with `\\]`.","correctable":true,"safe":true,"edits":[[7,11,"\\]"]]}]},
+{"spec": "style/redundant_regexp_character_class_spec.rb:191", "ruby": "2.7",
+"source": [
+"foo = /[\\[]/",
+""],
+"corrected": [
+"foo = /\\[/",
+""],
+"offenses": [{"at":[1,8,1,11,4],"severity":"convention","message":"Redundant single-element character class, `[\\[]` can be replaced with `\\[`.","correctable":true,"safe":true,"edits":[[7,11,"\\["]]}]},
+{"spec": "style/redundant_regexp_character_class_spec.rb:204", "ruby": "2.7",
+"source": [
+"foo = /[\\s]/",
+""],
+"corrected": [
+"foo = /\\s/",
+""],
+"offenses": [{"at":[1,8,1,11,4],"severity":"convention","message":"Redundant single-element character class, `[\\s]` can be replaced with `\\s`.","correctable":true,"safe":true,"edits":[[7,11,"\\s"]]}]},
+{"spec": "style/redundant_regexp_character_class_spec.rb:217", "ruby": "2.7",
+"source": [
+"foo = /[\\S]/",
+""],
+"corrected": [
+"foo = /\\S/",
+""],
+"offenses": [{"at":[1,8,1,11,4],"severity":"convention","message":"Redundant single-element character class, `[\\S]` can be replaced with `\\S`.","correctable":true,"safe":true,"edits":[[7,11,"\\S"]]}]},
+{"spec": "style/redundant_regexp_character_class_spec.rb:230", "ruby": "2.7",
+"source": [
+"foo = /[\\u{06F2}]/",
+""],
+"corrected": [
+"foo = /\\u{06F2}/",
+""],
+"offenses": [{"at":[1,8,1,17,10],"severity":"convention","message":"Redundant single-element character class, `[\\u{06F2}]` can be replaced with `\\u{06F2}`.","correctable":true,"safe":true,"edits":[[7,17,"\\u{06F2}"]]}]},
+{"spec": "style/redundant_regexp_character_class_spec.rb:243", "ruby": "2.7",
+"source": [
+"foo = /[\\u{0061 0062}]/",
+""],
+"offenses": []},
+{"spec": "style/redundant_regexp_character_class_spec.rb:251", "ruby": "2.7",
+"source": [
+"foo = /[\\p{Digit}]/",
+""],
+"corrected": [
+"foo = /\\p{Digit}/",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"convention","message":"Redundant single-element character class, `[\\p{Digit}]` can be replaced with `\\p{Digit}`.","correctable":true,"safe":true,"edits":[[7,18,"\\p{Digit}"]]}]},
+{"spec": "style/redundant_regexp_character_class_spec.rb:264", "ruby": "2.7",
+"source": [
+"foo = /[\\P{Digit}]/",
+""],
+"corrected": [
+"foo = /\\P{Digit}/",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"convention","message":"Redundant single-element character class, `[\\P{Digit}]` can be replaced with `\\P{Digit}`.","correctable":true,"safe":true,"edits":[[7,18,"\\P{Digit}"]]}]},
+{"spec": "style/redundant_regexp_character_class_spec.rb:277", "ruby": "2.7",
+"source": [
+"foo = /[\\#]/",
+""],
+"corrected": [
+"foo = /\\#/",
+""],
+"offenses": [{"at":[1,8,1,11,4],"severity":"convention","message":"Redundant single-element character class, `[\\#]` can be replaced with `\\#`.","correctable":true,"safe":true,"edits":[[7,11,"\\#"]]}]},
+{"spec": "style/redundant_regexp_character_class_spec.rb:290", "ruby": "2.7",
+"source": [
+"foo = /[#]{0}/",
+""],
+"corrected": [
+"foo = /\\#{0}/",
+""],
+"offenses": [{"at":[1,8,1,10,3],"severity":"convention","message":"Redundant single-element character class, `[#]` can be replaced with `\\#`.","correctable":true,"safe":true,"edits":[[7,10,"\\#"]]}]},
+{"spec": "style/redundant_regexp_character_class_spec.rb:305", "ruby": "2.7",
+"source": ["foo = /[\\b]/"],
+"offenses": []},
+{"spec": "style/redundant_regexp_character_class_spec.rb:316", "ruby": "2.7",
+"source": [
+"foo = /[\\032]/",
+""],
+"corrected": [
+"foo = /\\032/",
+""],
+"offenses": [{"at":[1,8,1,13,6],"severity":"convention","message":"Redundant single-element character class, `[\\032]` can be replaced with `\\032`.","correctable":true,"safe":true,"edits":[[7,13,"\\032"]]}]},
+{"spec": "style/redundant_regexp_character_class_spec.rb:331", "ruby": "2.7",
+"source": ["foo = /[\\1]/"],
+"offenses": []},
+{"spec": "style/redundant_regexp_character_class_spec.rb:339", "ruby": "2.7",
+"source": ["foo = /[\\8]/"],
+"offenses": []},
+{"spec": "style/redundant_regexp_character_class_spec.rb:343", "ruby": "2.7",
+"source": ["foo = /[\\9]/"],
+"offenses": []},
+{"spec": "style/redundant_regexp_character_class_spec.rb:351", "ruby": "2.7",
+"source": ["foo = /[+]/"],
+"offenses": []},
+{"spec": "style/redundant_regexp_character_class_spec.rb:357", "ruby": "2.7",
+"source": [
+"foo = /[\\+]/",
+""],
+"corrected": [
+"foo = /\\+/",
+""],
+"offenses": [{"at":[1,8,1,11,4],"severity":"convention","message":"Redundant single-element character class, `[\\+]` can be replaced with `\\+`.","correctable":true,"safe":true,"edits":[[7,11,"\\+"]]}]},
+{"spec": "style/redundant_regexp_character_class_spec.rb:370", "ruby": "2.7",
+"source": [
+"foo = /a#{/[b]/}c/",
+""],
+"corrected": [
+"foo = /a#{/b/}c/",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"convention","message":"Redundant single-element character class, `[b]` can be replaced with `b`.","correctable":true,"safe":true,"edits":[[11,14,"b"]]}]},
+{"spec": "style/redundant_regexp_character_class_spec.rb:383", "ruby": "2.7",
+"source": ["foo = /[\\])]/"],
+"offenses": []},
+{"spec": "style/redundant_regexp_character_class_spec.rb:389", "ruby": "2.7",
+"source": ["foo = /[^x]/"],
+"offenses": []},
+{"spec": "style/redundant_regexp_character_class_spec.rb:395", "ruby": "2.7",
+"source": ["foo = /[#{foo}]/"],
+"offenses": []},
+{"spec": "style/redundant_regexp_character_class_spec.rb:401", "ruby": "2.7",
+"source": ["foo = /\\[\\]/"],
+"offenses": []},
+{"spec": "style/redundant_regexp_character_class_spec.rb:407", "ruby": "2.7",
+"source": ["foo = /[\\[\\]]/"],
+"offenses": []},
+{"spec": "style/redundant_regexp_character_class_spec.rb:413", "ruby": "2.7",
+"source": ["foo = /\\[x\\]/"],
+"offenses": []},
+{"spec": "style/redundant_regexp_character_class_spec.rb:419", "ruby": "2.7",
+"source": ["foo = /[ab]/"],
+"offenses": []},
+{"spec": "style/redundant_regexp_character_class_spec.rb:425", "ruby": "2.7",
+"source": ["foo = /a#{b[0]}c/"],
+"offenses": []},
+{"spec": "style/redundant_regexp_character_class_spec.rb:431", "ruby": "2.7",
+"source": [
+"foo = /#{x}[a]/",
+""],
+"corrected": [
+"foo = /#{x}a/",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"convention","message":"Redundant single-element character class, `[a]` can be replaced with `a`.","correctable":true,"safe":true,"edits":[[11,14,"a"]]}]},
+{"spec": "style/redundant_regexp_character_class_spec.rb:444", "ruby": "2.7",
+"source": [
+"/#{Regexp.union(",
+"  %w\"( ) { } [ ] < > $ ! ^ ` ... + * ? ,\"",
+")}/o",
+""],
+"offenses": []},
+{"spec": "style/redundant_regexp_character_class_spec.rb:455", "ruby": "2.7",
+"source": [
+"foo = /[ ]/",
+""],
+"corrected": [
+"foo = / /",
+""],
+"offenses": [{"at":[1,8,1,10,3],"severity":"convention","message":"Redundant single-element character class, `[ ]` can be replaced with ` `.","correctable":true,"safe":true,"edits":[[7,10," "]]}]},
+{"spec": "style/redundant_regexp_character_class_spec.rb:468", "ruby": "2.7",
+"source": [
+"foo = /",
+"  a # This comment shouldn't affect the position of the offense",
+"  [b]",
+"/x",
+""],
+"corrected": [
+"foo = /",
+"  a # This comment shouldn't affect the position of the offense",
+"  b",
+"/x",
+""],
+"offenses": [{"at":[3,3,3,5,3],"severity":"convention","message":"Redundant single-element character class, `[b]` can be replaced with `b`.","correctable":true,"safe":true,"edits":[[74,77,"b"]]}]},
+{"spec": "style/redundant_regexp_character_class_spec.rb:488", "ruby": "2.7",
+"source": ["foo = /foo # [a]/x"],
+"offenses": []},
+{"spec": "style/redundant_regexp_character_class_spec.rb:494", "ruby": "2.7",
+"source": ["foo = /[ ]/x"],
+"offenses": []},
+{"spec": "style/redundant_regexp_character_class_spec.rb:498", "ruby": "2.7",
+"source": ["foo = /[ ]/ix"],
+"offenses": []},
+{"spec": "style/redundant_regexp_character_class_spec.rb:502", "ruby": "2.7",
+"source": ["foo = /[ ]/iux"],
+"offenses": []}
+]
+}

@@ -1,0 +1,30 @@
+{
+"cop": "Style/EmptyLambdaParameter",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/empty_lambda_parameter_spec.rb:4", "ruby": "2.7",
+"source": [
+"-> () { do_something }",
+""],
+"corrected": [
+"-> { do_something }",
+""],
+"offenses": [{"at":[1,4,1,5,2],"severity":"convention","message":"Omit parentheses for the empty lambda parameters.","correctable":true,"safe":true,"edits":[[2,5,""]]}]},
+{"spec": "style/empty_lambda_parameter_spec.rb:15", "ruby": "2.7",
+"source": [
+"lambda { || do_something }",
+""],
+"offenses": []},
+{"spec": "style/empty_lambda_parameter_spec.rb:21", "ruby": "2.7",
+"source": [
+"def foo",
+"  super { || do_something }",
+"end",
+""],
+"offenses": []}
+]
+}

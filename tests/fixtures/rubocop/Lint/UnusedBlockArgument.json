@@ -1,0 +1,285 @@
+{
+"cop": "Lint/UnusedBlockArgument",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always",
+"IgnoreEmptyBlocks": true,
+"AllowUnusedKeywordArguments": false
+},
+"examples": [
+{"spec": "lint/unused_block_argument_spec.rb:9", "ruby": "2.7",
+"source": [
+"hash.each do |key, value|",
+"  puts key",
+"end",
+""],
+"corrected": [
+"hash.each do |key, _value|",
+"  puts key",
+"end",
+""],
+"offenses": [{"at":[1,20,1,24,5],"severity":"warning","message":"Unused block argument - `value`. If it's necessary, use `_` or `_value` as an argument name to indicate that it won't be used.","correctable":true,"safe":true,"edits":[[19,24,"_value"]]}]},
+{"spec": "lint/unused_block_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"obj.method { |foo, bar| stuff(foo, bar) }",
+""],
+"offenses": []},
+{"spec": "lint/unused_block_argument_spec.rb:38", "ruby": "2.7",
+"source": [
+"hash.each do |key, value|",
+"  key, value = value, key",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/unused_block_argument_spec.rb:48", "ruby": "2.7",
+"source": [
+"hash.each do |key, value|",
+"  key, value = value, 42",
+"end",
+""],
+"corrected": [
+"hash.each do |_key, value|",
+"  key, value = value, 42",
+"end",
+""],
+"offenses": [{"at":[1,15,1,17,3],"severity":"warning","message":"Unused block argument - `key`. If it's necessary, use `_` or `_key` as an argument name to indicate that it won't be used.","correctable":true,"safe":true,"edits":[[14,17,"_key"]]}]},
+{"spec": "lint/unused_block_argument_spec.rb:69", "ruby": "2.7",
+"source": [
+"obj.method { |foo, *bars, baz| stuff(foo, baz) }",
+""],
+"corrected": [
+"obj.method { |foo, *_bars, baz| stuff(foo, baz) }",
+""],
+"offenses": [{"at":[1,21,1,24,4],"severity":"warning","message":"Unused block argument - `bars`. If it's necessary, use `_` or `_bars` as an argument name to indicate that it won't be used.","correctable":true,"safe":true,"edits":[[20,24,"_bars"]]}]},
+{"spec": "lint/unused_block_argument_spec.rb:86", "ruby": "2.7",
+"source": [
+"obj.method do |foo, bar = baz|",
+"  stuff(foo)",
+"end",
+""],
+"corrected": [
+"obj.method do |foo, _bar = baz|",
+"  stuff(foo)",
+"end",
+""],
+"offenses": [{"at":[1,21,1,23,3],"severity":"warning","message":"Unused block argument - `bar`. If it's necessary, use `_` or `_bar` as an argument name to indicate that it won't be used.","correctable":true,"safe":true,"edits":[[20,23,"_bar"]]}]},
+{"spec": "lint/unused_block_argument_spec.rb:107", "ruby": "2.7",
+"source": [
+"hash = { foo: 'FOO', bar: 'BAR' }",
+"hash.each do |key, value|",
+"  puts :something",
+"end",
+""],
+"corrected": [
+"hash = { foo: 'FOO', bar: 'BAR' }",
+"hash.each do |_key, _value|",
+"  puts :something",
+"end",
+""],
+"offenses": [
+{"at":[2,15,2,17,3],"severity":"warning","message":"Unused block argument - `key`. You can omit all the arguments if you don't care about them.","correctable":true,"safe":true,"edits":[[48,51,"_key"]]},
+{"at":[2,20,2,24,5],"severity":"warning","message":"Unused block argument - `value`. You can omit all the arguments if you don't care about them.","correctable":true,"safe":true,"edits":[[53,58,"_value"]]}]},
+{"spec": "lint/unused_block_argument_spec.rb:131", "ruby": "2.7",
+"source": [
+"hash.each do |key,",
+"              value|",
+"  puts :something",
+"end",
+""],
+"corrected": [
+"hash.each do |_key,",
+"              _value|",
+"  puts :something",
+"end",
+""],
+"offenses": [
+{"at":[1,15,1,17,3],"severity":"warning","message":"Unused block argument - `key`. You can omit all the arguments if you don't care about them.","correctable":true,"safe":true,"edits":[[14,17,"_key"]]},
+{"at":[2,15,2,19,5],"severity":"warning","message":"Unused block argument - `value`. You can omit all the arguments if you don't care about them.","correctable":true,"safe":true,"edits":[[33,38,"_value"]]}]},
+{"spec": "lint/unused_block_argument_spec.rb:159", "ruby": "2.7",
+"source": [
+"1.times do |index|",
+"  puts :something",
+"end",
+""],
+"corrected": [
+"1.times do |_index|",
+"  puts :something",
+"end",
+""],
+"offenses": [{"at":[1,13,1,17,5],"severity":"warning","message":"Unused block argument - `index`. You can omit the argument if you don't care about it.","correctable":true,"safe":true,"edits":[[12,17,"_index"]]}]},
+{"spec": "lint/unused_block_argument_spec.rb:179", "ruby": "2.7",
+"source": [
+"define_method(:foo) do |bar|",
+"  puts 'baz'",
+"end",
+""],
+"corrected": [
+"define_method(:foo) do |_bar|",
+"  puts 'baz'",
+"end",
+""],
+"offenses": [{"at":[1,25,1,27,3],"severity":"warning","message":"Unused block argument - `bar`. If it's necessary, use `_` or `_bar` as an argument name to indicate that it won't be used.","correctable":true,"safe":true,"edits":[[24,27,"_bar"]]}]},
+{"spec": "lint/unused_block_argument_spec.rb:202", "ruby": "2.7",
+"source": [
+"1.times do |index; block_local_variable|",
+"  puts index",
+"end",
+""],
+"corrected": [
+"1.times do |index; _block_local_variable|",
+"  puts index",
+"end",
+""],
+"offenses": [{"at":[1,20,1,39,20],"severity":"warning","message":"Unused block local variable - `block_local_variable`.","correctable":true,"safe":true,"edits":[[19,39,"_block_local_variable"]]}]},
+{"spec": "lint/unused_block_argument_spec.rb:219", "ruby": "2.7",
+"source": [
+"1.times do |index; x|",
+"  x = 10",
+"  puts index",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/unused_block_argument_spec.rb:232", "ruby": "2.7",
+"source": [
+"-> (foo, bar) { do_something }",
+""],
+"corrected": [
+"-> (_foo, _bar) { do_something }",
+""],
+"offenses": [
+{"at":[1,5,1,7,3],"severity":"warning","message":"Unused block argument - `foo`. If it's necessary, use `_` or `_foo` as an argument name to indicate that it won't be used. Also consider using a proc without arguments instead of a lambda if you want it to accept any arguments but don't care about them.","correctable":true,"safe":true,"edits":[[4,7,"_foo"]]},
+{"at":[1,10,1,12,3],"severity":"warning","message":"Unused block argument - `bar`. If it's necessary, use `_` or `_bar` as an argument name to indicate that it won't be used. Also consider using a proc without arguments instead of a lambda if you want it to accept any arguments but don't care about them.","correctable":true,"safe":true,"edits":[[9,12,"_bar"]]}]},
+{"spec": "lint/unused_block_argument_spec.rb:255", "ruby": "2.7",
+"source": [
+"-> (foo, bar) { puts bar }",
+""],
+"corrected": [
+"-> (_foo, bar) { puts bar }",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"warning","message":"Unused block argument - `foo`. If it's necessary, use `_` or `_foo` as an argument name to indicate that it won't be used.","correctable":true,"safe":true,"edits":[[4,7,"_foo"]]}]},
+{"spec": "lint/unused_block_argument_spec.rb:273", "ruby": "2.7",
+"source": [
+"1.times do |_index|",
+"  puts 'foo'",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/unused_block_argument_spec.rb:284", "ruby": "2.7",
+"source": [
+"define_method(:foo) do |bar: 'default'|",
+"  puts 'bar'",
+"end",
+""],
+"offenses": [{"at":[1,25,1,27,3],"severity":"warning","message":"Unused block argument - `bar`. If it's necessary, use `_` or `_bar` as an argument name to indicate that it won't be used.","correctable":false}]},
+{"spec": "lint/unused_block_argument_spec.rb:302", "ruby": "2.7", "config": {"Lint/UnusedBlockArgument":{"AllowUnusedKeywordArguments":true}},
+"source": [
+"define_method(:foo) do |bar: 'default'|",
+"  puts 'bar'",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/unused_block_argument_spec.rb:313", "ruby": "2.7",
+"source": [
+"foo(:foo) do |bar: 'default'|",
+"  puts 'bar'",
+"end",
+""],
+"offenses": [{"at":[1,15,1,17,3],"severity":"warning","message":"Unused block argument - `bar`. You can omit the argument if you don't care about it.","correctable":false}]},
+{"spec": "lint/unused_block_argument_spec.rb:330", "ruby": "2.7", "config": {"Lint/UnusedBlockArgument":{"AllowUnusedKeywordArguments":true}},
+"source": [
+"foo(:foo) do |bar: 'default'|",
+"  puts 'bar'",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/unused_block_argument_spec.rb:342", "ruby": "2.7",
+"source": [
+"def some_method(foo)",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/unused_block_argument_spec.rb:351", "ruby": "2.7",
+"source": [
+"1.times do",
+"  foo = 1",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/unused_block_argument_spec.rb:361", "ruby": "2.7",
+"source": [
+"test do |key, value|",
+"  puts something(binding)",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/unused_block_argument_spec.rb:370", "ruby": "2.7",
+"source": [
+"test do |key, value|",
+"  def other(a)",
+"    puts something(binding)",
+"  end",
+"end",
+""],
+"corrected": [
+"test do |_key, _value|",
+"  def other(a)",
+"    puts something(binding)",
+"  end",
+"end",
+""],
+"offenses": [
+{"at":[1,10,1,12,3],"severity":"warning","message":"Unused block argument - `key`. You can omit all the arguments if you don't care about them.","correctable":true,"safe":true,"edits":[[9,12,"_key"]]},
+{"at":[1,15,1,19,5],"severity":"warning","message":"Unused block argument - `value`. You can omit all the arguments if you don't care about them.","correctable":true,"safe":true,"edits":[[14,19,"_value"]]}]},
+{"spec": "lint/unused_block_argument_spec.rb:399", "ruby": "2.7",
+"source": [
+"test do |key, value|",
+"  puts something(binding(:other))",
+"end",
+""],
+"corrected": [
+"test do |_key, _value|",
+"  puts something(binding(:other))",
+"end",
+""],
+"offenses": [
+{"at":[1,10,1,12,3],"severity":"warning","message":"Unused block argument - `key`. You can omit all the arguments if you don't care about them.","correctable":true,"safe":true,"edits":[[9,12,"_key"]]},
+{"at":[1,15,1,19,5],"severity":"warning","message":"Unused block argument - `value`. You can omit all the arguments if you don't care about them.","correctable":true,"safe":true,"edits":[[14,19,"_value"]]}]},
+{"spec": "lint/unused_block_argument_spec.rb:426", "ruby": "2.7", "config": {"Lint/UnusedBlockArgument":{"IgnoreEmptyBlocks":false}},
+"source": [
+"super { |bar| }",
+""],
+"corrected": [
+"super { |_bar| }",
+""],
+"offenses": [{"at":[1,10,1,12,3],"severity":"warning","message":"Unused block argument - `bar`. You can omit the argument if you don't care about it.","correctable":true,"safe":true,"edits":[[9,12,"_bar"]]}]},
+{"spec": "lint/unused_block_argument_spec.rb:444", "ruby": "2.7",
+"source": ["super { |bar| }"],
+"offenses": []},
+{"spec": "lint/unused_block_argument_spec.rb:454", "ruby": "2.7",
+"source": ["->(arg) { }"],
+"offenses": []},
+{"spec": "lint/unused_block_argument_spec.rb:458", "ruby": "2.7",
+"source": [
+"->(arg) { 1 }",
+""],
+"corrected": [
+"->(_arg) { 1 }",
+""],
+"offenses": [{"at":[1,4,1,6,3],"severity":"warning","message":"Unused block argument - `arg`. If it's necessary, use `_` or `_arg` as an argument name to indicate that it won't be used. Also consider using a proc without arguments instead of a lambda if you want it to accept any arguments but don't care about them.","correctable":true,"safe":true,"edits":[[3,6,"_arg"]]}]},
+{"spec": "lint/unused_block_argument_spec.rb:475", "ruby": "2.7",
+"source": ["->(arg1, arg2, *others) { }"],
+"offenses": []},
+{"spec": "lint/unused_block_argument_spec.rb:479", "ruby": "2.7",
+"source": [
+"->(arg1, arg2, *others) { 1 }",
+""],
+"corrected": [
+"->(_arg1, _arg2, *_others) { 1 }",
+""],
+"offenses": [
+{"at":[1,4,1,7,4],"severity":"warning","message":"Unused block argument - `arg1`. If it's necessary, use `_` or `_arg1` as an argument name to indicate that it won't be used. Also consider using a proc without arguments instead of a lambda if you want it to accept any arguments but don't care about them.","correctable":true,"safe":true,"edits":[[3,7,"_arg1"]]},
+{"at":[1,10,1,13,4],"severity":"warning","message":"Unused block argument - `arg2`. If it's necessary, use `_` or `_arg2` as an argument name to indicate that it won't be used. Also consider using a proc without arguments instead of a lambda if you want it to accept any arguments but don't care about them.","correctable":true,"safe":true,"edits":[[9,13,"_arg2"]]},
+{"at":[1,17,1,22,6],"severity":"warning","message":"Unused block argument - `others`. If it's necessary, use `_` or `_others` as an argument name to indicate that it won't be used. Also consider using a proc without arguments instead of a lambda if you want it to accept any arguments but don't care about them.","correctable":true,"safe":true,"edits":[[16,22,"_others"]]}]}
+]
+}

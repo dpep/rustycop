@@ -1,0 +1,191 @@
+{
+"cop": "Style/NestedModifier",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/nested_modifier_spec.rb:24", "ruby": "2.7",
+"source": [
+"something if a if b",
+""],
+"corrected": [
+"something if b && a",
+""],
+"offenses": [{"at":[1,11,1,12,2],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[10,19,"if b && a"]]}]},
+{"spec": "style/nested_modifier_spec.rb:35", "ruby": "2.7",
+"source": [
+"something unless a unless b",
+""],
+"corrected": [
+"something unless b || a",
+""],
+"offenses": [{"at":[1,11,1,16,6],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[10,27,"unless b || a"]]}]},
+{"spec": "style/nested_modifier_spec.rb:46", "ruby": "2.7",
+"source": [
+"something if a unless b",
+""],
+"corrected": [
+"something unless b || !a",
+""],
+"offenses": [{"at":[1,11,1,12,2],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[10,23,"unless b || !a"]]}]},
+{"spec": "style/nested_modifier_spec.rb:57", "ruby": "2.7",
+"source": [
+"something unless b > 1 if true",
+""],
+"corrected": [
+"something if true && !(b > 1)",
+""],
+"offenses": [{"at":[1,11,1,16,6],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[10,30,"if true && !(b > 1)"]]}]},
+{"spec": "style/nested_modifier_spec.rb:68", "ruby": "2.7",
+"source": [
+"something unless a if b",
+""],
+"corrected": [
+"something if b && !a",
+""],
+"offenses": [{"at":[1,11,1,16,6],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[10,23,"if b && !a"]]}]},
+{"spec": "style/nested_modifier_spec.rb:79", "ruby": "2.7",
+"source": [
+"something if a && b unless c",
+""],
+"corrected": [
+"something unless c || !(a && b)",
+""],
+"offenses": [{"at":[1,11,1,12,2],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[10,28,"unless c || !(a && b)"]]}]},
+{"spec": "style/nested_modifier_spec.rb:90", "ruby": "2.7",
+"source": [
+"something if a || b if c || d",
+""],
+"corrected": [
+"something if (c || d) && (a || b)",
+""],
+"offenses": [{"at":[1,11,1,12,2],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[10,29,"if (c || d) && (a || b)"]]}]},
+{"spec": "style/nested_modifier_spec.rb:101", "ruby": "2.7",
+"source": [
+"a unless [1, 2].include? a if a",
+""],
+"corrected": [
+"a if a && ![1, 2].include?(a)",
+""],
+"offenses": [{"at":[1,3,1,8,6],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[2,31,"if a && ![1, 2].include?(a)"]]}]},
+{"spec": "style/nested_modifier_spec.rb:112", "ruby": "2.7",
+"source": [
+"something if a unless c || d",
+""],
+"corrected": [
+"something unless c || d || !a",
+""],
+"offenses": [{"at":[1,11,1,12,2],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[10,28,"unless c || d || !a"]]}]},
+{"spec": "style/nested_modifier_spec.rb:123", "ruby": "2.7",
+"source": [
+"something if b unless c and d",
+""],
+"corrected": [
+"something unless (c and d) || !b",
+""],
+"offenses": [{"at":[1,11,1,12,2],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[10,29,"unless (c and d) || !b"]]}]},
+{"spec": "style/nested_modifier_spec.rb:134", "ruby": "2.7",
+"source": [
+"something if b unless not c",
+""],
+"corrected": [
+"something unless (not c) || !b",
+""],
+"offenses": [{"at":[1,11,1,12,2],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[10,27,"unless (not c) || !b"]]}]},
+{"spec": "style/nested_modifier_spec.rb:145", "ruby": "2.7",
+"source": [
+"something if not b if d",
+""],
+"corrected": [
+"something if d && (not b)",
+""],
+"offenses": [{"at":[1,11,1,12,2],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[10,23,"if d && (not b)"]]}]},
+{"spec": "style/nested_modifier_spec.rb:156", "ruby": "2.7",
+"source": [
+"something unless not b if d",
+""],
+"corrected": [
+"something if d && !(not b)",
+""],
+"offenses": [{"at":[1,11,1,16,6],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[10,27,"if d && !(not b)"]]}]},
+{"spec": "style/nested_modifier_spec.rb:167", "ruby": "2.7",
+"source": [
+"def foo",
+"  something if yield 1 if c",
+"end",
+""],
+"corrected": [
+"def foo",
+"  something if c && (yield 1)",
+"end",
+""],
+"offenses": [{"at":[2,13,2,14,2],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[20,35,"if c && (yield 1)"]]}]},
+{"spec": "style/nested_modifier_spec.rb:182", "ruby": "2.7",
+"source": [
+"def foo",
+"  something if c if super 1",
+"end",
+""],
+"corrected": [
+"def foo",
+"  something if (super 1) && c",
+"end",
+""],
+"offenses": [{"at":[2,13,2,14,2],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[20,35,"if (super 1) && c"]]}]},
+{"spec": "style/nested_modifier_spec.rb:197", "ruby": "2.7",
+"source": [
+"something if c if foo 1",
+""],
+"corrected": [
+"something if foo(1) && c",
+""],
+"offenses": [{"at":[1,11,1,12,2],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[10,23,"if foo(1) && c"]]}]},
+{"spec": "style/nested_modifier_spec.rb:208", "ruby": "2.7",
+"source": [
+"something if a&.foo 1 if c",
+""],
+"corrected": [
+"something if c && (a&.foo 1)",
+""],
+"offenses": [{"at":[1,11,1,12,2],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[10,26,"if c && (a&.foo 1)"]]}]},
+{"spec": "style/nested_modifier_spec.rb:219", "ruby": "2.7",
+"source": [
+"something if b if a ? c : d",
+""],
+"corrected": [
+"something if (a ? c : d) && b",
+""],
+"offenses": [{"at":[1,11,1,12,2],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[10,27,"if (a ? c : d) && b"]]}]},
+{"spec": "style/nested_modifier_spec.rb:238", "ruby": "2.7",
+"source": [
+"something until a while b unless c if d",
+""],
+"corrected": [
+"something until a while b if d && !c",
+""],
+"offenses": [{"at":[1,27,1,32,6],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[26,39,"if d && !c"]]}],
+"left": [{"at":[1,19,1,23,5],"severity":"convention","message":"Avoid using nested modifiers.","correctable":false}]},
+{"spec": "style/nested_modifier_spec.rb:5", "ruby": "2.7",
+"source": [
+"something if a while b",
+""],
+"offenses": [{"at":[1,11,1,12,2],"severity":"convention","message":"Avoid using nested modifiers.","correctable":false}]},
+{"spec": "style/nested_modifier_spec.rb:14", "ruby": "2.7",
+"source": [
+"something while a if b",
+""],
+"offenses": [{"at":[1,11,1,15,5],"severity":"convention","message":"Avoid using nested modifiers.","correctable":false}]},
+{"spec": "style/nested_modifier_spec.rb:5", "ruby": "2.7",
+"source": [
+"something if a until b",
+""],
+"offenses": [{"at":[1,11,1,12,2],"severity":"convention","message":"Avoid using nested modifiers.","correctable":false}]},
+{"spec": "style/nested_modifier_spec.rb:14", "ruby": "2.7",
+"source": [
+"something until a if b",
+""],
+"offenses": [{"at":[1,11,1,15,5],"severity":"convention","message":"Avoid using nested modifiers.","correctable":false}]}
+]
+}

@@ -1,0 +1,120 @@
+{
+"cop": "Style/FileOpen",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/file_open_spec.rb:4", "ruby": "2.7",
+"source": [
+"File.open('file')",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"`File.open` without a block may leak a file descriptor; use the block form.","correctable":false}]},
+{"spec": "style/file_open_spec.rb:11", "ruby": "2.7",
+"source": [
+"::File.open('file')",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"`File.open` without a block may leak a file descriptor; use the block form.","correctable":false}]},
+{"spec": "style/file_open_spec.rb:18", "ruby": "2.7",
+"source": [
+"File.open('file').read",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"`File.open` without a block may leak a file descriptor; use the block form.","correctable":false}]},
+{"spec": "style/file_open_spec.rb:25", "ruby": "2.7",
+"source": [
+"File.open('file', 'w')",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"`File.open` without a block may leak a file descriptor; use the block form.","correctable":false}]},
+{"spec": "style/file_open_spec.rb:32", "ruby": "2.7",
+"source": [
+"f = File.open('file')",
+""],
+"offenses": [{"at":[1,5,1,21,17],"severity":"convention","message":"`File.open` without a block may leak a file descriptor; use the block form.","correctable":false}]},
+{"spec": "style/file_open_spec.rb:39", "ruby": "2.7",
+"source": [
+"@ivar = File.open('file')",
+""],
+"offenses": []},
+{"spec": "style/file_open_spec.rb:45", "ruby": "2.7",
+"source": [
+"@@cvar = File.open('file')",
+""],
+"offenses": []},
+{"spec": "style/file_open_spec.rb:51", "ruby": "2.7",
+"source": [
+"$gvar = File.open('file')",
+""],
+"offenses": []},
+{"spec": "style/file_open_spec.rb:57", "ruby": "2.7",
+"source": [
+"CONST = File.open('file')",
+""],
+"offenses": []},
+{"spec": "style/file_open_spec.rb:63", "ruby": "2.7",
+"source": [
+"process(File.open('file'))",
+""],
+"offenses": []},
+{"spec": "style/file_open_spec.rb:69", "ruby": "2.7",
+"source": [
+"process(io: File.open('file'))",
+""],
+"offenses": []},
+{"spec": "style/file_open_spec.rb:75", "ruby": "2.7",
+"source": [
+"def json_key_io",
+"  File.open('file')",
+"end",
+""],
+"offenses": []},
+{"spec": "style/file_open_spec.rb:83", "ruby": "2.7",
+"source": [
+"File.open('file') { |f| f.read }",
+""],
+"offenses": []},
+{"spec": "style/file_open_spec.rb:89", "ruby": "2.7",
+"source": [
+"File.open('file') do |f|",
+"  f.read",
+"end",
+""],
+"offenses": []},
+{"spec": "style/file_open_spec.rb:97", "ruby": "2.7",
+"source": [
+"File.open('file', &:read)",
+""],
+"offenses": []},
+{"spec": "style/file_open_spec.rb:103", "ruby": "2.7",
+"source": [
+"File.open('file', &block)",
+""],
+"offenses": []},
+{"spec": "style/file_open_spec.rb:109", "ruby": "2.7",
+"source": [
+"File.read('file')",
+""],
+"offenses": []},
+{"spec": "style/file_open_spec.rb:115", "ruby": "2.7",
+"source": [
+"open('file')",
+""],
+"offenses": []},
+{"spec": "style/file_open_spec.rb:121", "ruby": "2.7",
+"source": [
+"Foo.open('file')",
+""],
+"offenses": []},
+{"spec": "style/file_open_spec.rb:127", "ruby": "2.7",
+"source": [
+"Foo::File.open('file')",
+""],
+"offenses": []},
+{"spec": "style/file_open_spec.rb:133", "ruby": "2.7",
+"source": [
+"File&.open('file')",
+""],
+"offenses": []}
+]
+}

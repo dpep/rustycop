@@ -1,0 +1,468 @@
+{
+"cop": "Style/ZeroLengthPredicate",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/zero_length_predicate_spec.rb:5", "ruby": "2.7",
+"source": [
+"[1, 2, 3].length == 0",
+""],
+"corrected": [
+"[1, 2, 3].empty?",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use `empty?` instead of `length == 0`.","correctable":true,"safe":false,"edits":[[0,21,"[1, 2, 3].empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:16", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.length == 0",
+""],
+"corrected": [
+"[1, 2, 3]&.empty?",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `empty?` instead of `length == 0`.","correctable":true,"safe":false,"edits":[[0,22,"[1, 2, 3]&.empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:27", "ruby": "2.7",
+"source": [
+"[1, 2, 3].size == 0",
+""],
+"corrected": [
+"[1, 2, 3].empty?",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `empty?` instead of `size == 0`.","correctable":true,"safe":false,"edits":[[0,19,"[1, 2, 3].empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:38", "ruby": "2.7",
+"source": [
+"[1, 2, 3].length.zero?",
+""],
+"corrected": [
+"[1, 2, 3].empty?",
+""],
+"offenses": [{"at":[1,11,1,22,12],"severity":"convention","message":"Use `empty?` instead of `length.zero?`.","correctable":true,"safe":false,"edits":[[10,22,"empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:49", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.length.zero?",
+""],
+"corrected": [
+"[1, 2, 3]&.empty?",
+""],
+"offenses": [{"at":[1,12,1,23,12],"severity":"convention","message":"Use `empty?` instead of `length.zero?`.","correctable":true,"safe":false,"edits":[[11,23,"empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:60", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.length&.zero?",
+""],
+"corrected": [
+"[1, 2, 3]&.empty?",
+""],
+"offenses": [{"at":[1,12,1,24,13],"severity":"convention","message":"Use `empty?` instead of `length&.zero?`.","correctable":true,"safe":false,"edits":[[11,24,"empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:71", "ruby": "2.7",
+"source": [
+"[1, 2, 3].size.zero?",
+""],
+"corrected": [
+"[1, 2, 3].empty?",
+""],
+"offenses": [{"at":[1,11,1,20,10],"severity":"convention","message":"Use `empty?` instead of `size.zero?`.","correctable":true,"safe":false,"edits":[[10,20,"empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:82", "ruby": "2.7",
+"source": [
+"0 == [1, 2, 3].length",
+""],
+"corrected": [
+"[1, 2, 3].empty?",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use `empty?` instead of `0 == length`.","correctable":true,"safe":false,"edits":[[0,21,"[1, 2, 3].empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:93", "ruby": "2.7",
+"source": [
+"0 == [1, 2, 3].size",
+""],
+"corrected": [
+"[1, 2, 3].empty?",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `empty?` instead of `0 == size`.","correctable":true,"safe":false,"edits":[[0,19,"[1, 2, 3].empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:104", "ruby": "2.7",
+"source": [
+"[1, 2, 3].length < 1",
+""],
+"corrected": [
+"[1, 2, 3].empty?",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `empty?` instead of `length < 1`.","correctable":true,"safe":false,"edits":[[0,20,"[1, 2, 3].empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:115", "ruby": "2.7",
+"source": [
+"array&.length < 1",
+""],
+"corrected": [
+"array&.empty?",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `empty?` instead of `length < 1`.","correctable":true,"safe":false,"edits":[[0,17,"array&.empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:126", "ruby": "2.7",
+"source": [
+"[1, 2, 3].size < 1",
+""],
+"corrected": [
+"[1, 2, 3].empty?",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `empty?` instead of `size < 1`.","correctable":true,"safe":false,"edits":[[0,18,"[1, 2, 3].empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:137", "ruby": "2.7",
+"source": [
+"1 > [1, 2, 3].length",
+""],
+"corrected": [
+"[1, 2, 3].empty?",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `empty?` instead of `1 > length`.","correctable":true,"safe":false,"edits":[[0,20,"[1, 2, 3].empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:148", "ruby": "2.7",
+"source": [
+"1 > array&.length",
+""],
+"corrected": [
+"array&.empty?",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `empty?` instead of `1 > length`.","correctable":true,"safe":false,"edits":[[0,17,"array&.empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:159", "ruby": "2.7",
+"source": [
+"1 > [1, 2, 3].size",
+""],
+"corrected": [
+"[1, 2, 3].empty?",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `empty?` instead of `1 > size`.","correctable":true,"safe":false,"edits":[[0,18,"[1, 2, 3].empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:170", "ruby": "2.7",
+"source": [
+"[1, 2, 3].length > 0",
+""],
+"corrected": [
+"![1, 2, 3].empty?",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `!empty?` instead of `length > 0`.","correctable":true,"safe":false,"edits":[[0,20,"![1, 2, 3].empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:181", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.length > 0",
+""],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:187", "ruby": "2.7",
+"source": [
+"[1, 2, 3].size > 0",
+""],
+"corrected": [
+"![1, 2, 3].empty?",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `!empty?` instead of `size > 0`.","correctable":true,"safe":false,"edits":[[0,18,"![1, 2, 3].empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:198", "ruby": "2.7",
+"source": [
+"[1, 2, 3].length != 0",
+""],
+"corrected": [
+"![1, 2, 3].empty?",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use `!empty?` instead of `length != 0`.","correctable":true,"safe":false,"edits":[[0,21,"![1, 2, 3].empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:209", "ruby": "2.7",
+"source": [
+"[1, 2, 3].size != 0",
+""],
+"corrected": [
+"![1, 2, 3].empty?",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `!empty?` instead of `size != 0`.","correctable":true,"safe":false,"edits":[[0,19,"![1, 2, 3].empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:220", "ruby": "2.7",
+"source": [
+"![1, 2, 3].length.zero?",
+""],
+"corrected": [
+"![1, 2, 3].empty?",
+""],
+"offenses": [{"at":[1,12,1,23,12],"severity":"convention","message":"Use `empty?` instead of `length.zero?`.","correctable":true,"safe":false,"edits":[[11,23,"empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:231", "ruby": "2.7",
+"source": [
+"![1, 2, 3].size.zero?",
+""],
+"corrected": [
+"![1, 2, 3].empty?",
+""],
+"offenses": [{"at":[1,12,1,21,10],"severity":"convention","message":"Use `empty?` instead of `size.zero?`.","correctable":true,"safe":false,"edits":[[11,21,"empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:242", "ruby": "2.7",
+"source": [
+"0 < [1, 2, 3].length",
+""],
+"corrected": [
+"![1, 2, 3].empty?",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `!empty?` instead of `0 < length`.","correctable":true,"safe":false,"edits":[[0,20,"![1, 2, 3].empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:253", "ruby": "2.7",
+"source": [
+"0 < [1, 2, 3].size",
+""],
+"corrected": [
+"![1, 2, 3].empty?",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `!empty?` instead of `0 < size`.","correctable":true,"safe":false,"edits":[[0,18,"![1, 2, 3].empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:264", "ruby": "2.7",
+"source": [
+"0 != [1, 2, 3].length",
+""],
+"corrected": [
+"![1, 2, 3].empty?",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use `!empty?` instead of `0 != length`.","correctable":true,"safe":false,"edits":[[0,21,"![1, 2, 3].empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:275", "ruby": "2.7",
+"source": [
+"0 != [1, 2, 3].size",
+""],
+"corrected": [
+"![1, 2, 3].empty?",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `!empty?` instead of `0 != size`.","correctable":true,"safe":false,"edits":[[0,19,"![1, 2, 3].empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:288", "ruby": "2.7",
+"source": [
+"{ a: 1, b: 2 }.size == 0",
+""],
+"corrected": [
+"{ a: 1, b: 2 }.empty?",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Use `empty?` instead of `size == 0`.","correctable":true,"safe":false,"edits":[[0,24,"{ a: 1, b: 2 }.empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:299", "ruby": "2.7",
+"source": [
+"0 == { a: 1, b: 2 }.size",
+""],
+"corrected": [
+"{ a: 1, b: 2 }.empty?",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Use `empty?` instead of `0 == size`.","correctable":true,"safe":false,"edits":[[0,24,"{ a: 1, b: 2 }.empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:310", "ruby": "2.7",
+"source": [
+"{ a: 1, b: 2 }.size != 0",
+""],
+"corrected": [
+"!{ a: 1, b: 2 }.empty?",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Use `!empty?` instead of `size != 0`.","correctable":true,"safe":false,"edits":[[0,24,"!{ a: 1, b: 2 }.empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:321", "ruby": "2.7",
+"source": [
+"0 != { a: 1, b: 2 }.size",
+""],
+"corrected": [
+"!{ a: 1, b: 2 }.empty?",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Use `!empty?` instead of `0 != size`.","correctable":true,"safe":false,"edits":[[0,24,"!{ a: 1, b: 2 }.empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:334", "ruby": "2.7",
+"source": [
+"\"string\".size == 0",
+""],
+"corrected": [
+"\"string\".empty?",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `empty?` instead of `size == 0`.","correctable":true,"safe":false,"edits":[[0,18,"\"string\".empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:345", "ruby": "2.7",
+"source": [
+"0 == \"string\".size",
+""],
+"corrected": [
+"\"string\".empty?",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `empty?` instead of `0 == size`.","correctable":true,"safe":false,"edits":[[0,18,"\"string\".empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:356", "ruby": "2.7",
+"source": [
+"\"string\".size != 0",
+""],
+"corrected": [
+"!\"string\".empty?",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `!empty?` instead of `size != 0`.","correctable":true,"safe":false,"edits":[[0,18,"!\"string\".empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:367", "ruby": "2.7",
+"source": [
+"0 != \"string\".size",
+""],
+"corrected": [
+"!\"string\".empty?",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `!empty?` instead of `0 != size`.","correctable":true,"safe":false,"edits":[[0,18,"!\"string\".empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:380", "ruby": "2.7",
+"source": [
+"collection.size == 0",
+""],
+"corrected": [
+"collection.empty?",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `empty?` instead of `size == 0`.","correctable":true,"safe":false,"edits":[[0,20,"collection.empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:391", "ruby": "2.7",
+"source": [
+"0 == collection.size",
+""],
+"corrected": [
+"collection.empty?",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `empty?` instead of `0 == size`.","correctable":true,"safe":false,"edits":[[0,20,"collection.empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:402", "ruby": "2.7",
+"source": [
+"collection.size != 0",
+""],
+"corrected": [
+"!collection.empty?",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `!empty?` instead of `size != 0`.","correctable":true,"safe":false,"edits":[[0,20,"!collection.empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:413", "ruby": "2.7",
+"source": [
+"0 != collection.size",
+""],
+"corrected": [
+"!collection.empty?",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `!empty?` instead of `0 != size`.","correctable":true,"safe":false,"edits":[[0,20,"!collection.empty?"]]}]},
+{"spec": "style/zero_length_predicate_spec.rb:426", "ruby": "2.7",
+"source": ["size == 0"],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:426", "ruby": "2.7",
+"source": ["length == 0"],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:426", "ruby": "2.7",
+"source": ["0 == size"],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:426", "ruby": "2.7",
+"source": ["0 == length"],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:434", "ruby": "2.7",
+"source": ["size <= 0"],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:434", "ruby": "2.7",
+"source": ["length > 0"],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:434", "ruby": "2.7",
+"source": ["0 <= size"],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:434", "ruby": "2.7",
+"source": ["0 > length"],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:442", "ruby": "2.7",
+"source": ["size != 0"],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:442", "ruby": "2.7",
+"source": ["length != 0"],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:442", "ruby": "2.7",
+"source": ["0 != size"],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:442", "ruby": "2.7",
+"source": ["0 != length"],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:452", "ruby": "2.7",
+"source": [
+"File.stat(foo).size == 0",
+""],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:458", "ruby": "2.7",
+"source": [
+"::File.stat(foo).size == 0",
+""],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:464", "ruby": "2.7",
+"source": [
+"File.stat(foo).size.zero?",
+""],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:470", "ruby": "2.7",
+"source": [
+"::File.stat(foo).size.zero?",
+""],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:476", "ruby": "2.7",
+"source": [
+"File::Stat.new(foo).size == 0",
+""],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:482", "ruby": "2.7",
+"source": [
+"::File::Stat.new(foo).size == 0",
+""],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:488", "ruby": "2.7",
+"source": [
+"File::Stat.new(foo).size.zero?",
+""],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:494", "ruby": "2.7",
+"source": [
+"::File::Stat.new(foo).size.zero?",
+""],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:503", "ruby": "2.7",
+"source": [
+"StringIO.new('foo').size == 0",
+""],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:509", "ruby": "2.7",
+"source": [
+"::StringIO.new('foo').size == 0",
+""],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:515", "ruby": "2.7",
+"source": [
+"StringIO.new('foo').size.zero?",
+""],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:521", "ruby": "2.7",
+"source": [
+"::StringIO.new('foo').size.zero?",
+""],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:529", "ruby": "2.7",
+"source": [
+"StringIO.new.size == 0",
+""],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:535", "ruby": "2.7",
+"source": [
+"::StringIO.new.size == 0",
+""],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:541", "ruby": "2.7",
+"source": [
+"StringIO.new.size.zero?",
+""],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:547", "ruby": "2.7",
+"source": [
+"::StringIO.new.size.zero?",
+""],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:556", "ruby": "2.7",
+"source": [
+"File.new('foo').size == 0",
+""],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:562", "ruby": "2.7",
+"source": [
+"::File.new('foo').size == 0",
+""],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:568", "ruby": "2.7",
+"source": [
+"File.new('foo').size.zero?",
+""],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:574", "ruby": "2.7",
+"source": [
+"::File.new('foo').size.zero?",
+""],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:582", "ruby": "2.7",
+"source": [
+"Tempfile.new('foo').size == 0",
+""],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:588", "ruby": "2.7",
+"source": [
+"::Tempfile.new('foo').size == 0",
+""],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:594", "ruby": "2.7",
+"source": [
+"Tempfile.new('foo').size.zero?",
+""],
+"offenses": []},
+{"spec": "style/zero_length_predicate_spec.rb:600", "ruby": "2.7",
+"source": [
+"::Tempfile.new('foo').size.zero?",
+""],
+"offenses": []}
+]
+}

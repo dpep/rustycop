@@ -1,0 +1,80 @@
+{
+"cop": "Style/TimeNow",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/time_now_spec.rb:4", "ruby": "2.7",
+"source": [
+"Time.new",
+""],
+"corrected": [
+"Time.now",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"convention","message":"Prefer `Time.now` over `Time.new` to retrieve the current time.","correctable":true,"safe":true,"edits":[[5,8,"now"]]}]},
+{"spec": "style/time_now_spec.rb:15", "ruby": "2.7",
+"source": [
+"Time.new()",
+""],
+"corrected": [
+"Time.now",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer `Time.now` over `Time.new` to retrieve the current time.","correctable":true,"safe":true,"edits":[[5,10,"now"]]}]},
+{"spec": "style/time_now_spec.rb:26", "ruby": "2.7",
+"source": [
+"::Time.new",
+""],
+"corrected": [
+"::Time.now",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer `Time.now` over `Time.new` to retrieve the current time.","correctable":true,"safe":true,"edits":[[7,10,"now"]]}]},
+{"spec": "style/time_now_spec.rb:37", "ruby": "2.7",
+"source": [
+"Time&.new",
+""],
+"corrected": [
+"Time&.now",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Prefer `Time.now` over `Time.new` to retrieve the current time.","correctable":true,"safe":true,"edits":[[6,9,"now"]]}]},
+{"spec": "style/time_now_spec.rb:48", "ruby": "2.7",
+"source": [
+"Time.new.year",
+""],
+"corrected": [
+"Time.now.year",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"convention","message":"Prefer `Time.now` over `Time.new` to retrieve the current time.","correctable":true,"safe":true,"edits":[[5,8,"now"]]}]},
+{"spec": "style/time_now_spec.rb:59", "ruby": "2.7",
+"source": [
+"Time.now",
+""],
+"offenses": []},
+{"spec": "style/time_now_spec.rb:65", "ruby": "2.7",
+"source": [
+"Time.new(2026, 8, 19)",
+""],
+"offenses": []},
+{"spec": "style/time_now_spec.rb:71", "ruby": "2.7",
+"source": [
+"Time.new(in: '+09:00')",
+""],
+"offenses": []},
+{"spec": "style/time_now_spec.rb:77", "ruby": "2.7",
+"source": [
+"Foo::Time.new",
+""],
+"offenses": []},
+{"spec": "style/time_now_spec.rb:83", "ruby": "2.7",
+"source": [
+"Date.new",
+""],
+"offenses": []},
+{"spec": "style/time_now_spec.rb:89", "ruby": "2.7",
+"source": [
+"new",
+""],
+"offenses": []}
+]
+}

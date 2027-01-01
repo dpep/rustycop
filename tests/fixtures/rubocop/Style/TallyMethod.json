@@ -1,0 +1,236 @@
+{
+"cop": "Style/TallyMethod",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/tally_method_spec.rb:6", "ruby": "2.7",
+"source": [
+"array.each_with_object(Hash.new(0)) { |item, counts| counts[item] += 1 }",
+""],
+"corrected": [
+"array.tally",
+""],
+"offenses": [{"at":[1,7,1,22,16],"severity":"convention","message":"Use `tally` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[6,72,"tally"]]}]},
+{"spec": "style/tally_method_spec.rb:17", "ruby": "2.7",
+"source": [
+"array&.each_with_object(Hash.new(0)) { |item, counts| counts[item] += 1 }",
+""],
+"corrected": [
+"array&.tally",
+""],
+"offenses": [{"at":[1,8,1,23,16],"severity":"convention","message":"Use `tally` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[7,73,"tally"]]}]},
+{"spec": "style/tally_method_spec.rb:28", "ruby": "2.7",
+"source": [
+"array.each_with_object(Hash.new(0)) do |item, counts|",
+"  counts[item] += 1",
+"end",
+""],
+"corrected": [
+"array.tally",
+""],
+"offenses": [{"at":[1,7,1,22,16],"severity":"convention","message":"Use `tally` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[6,77,"tally"]]}]},
+{"spec": "style/tally_method_spec.rb:41", "ruby": "2.7",
+"source": [
+"each_with_object(Hash.new(0)) { |item, counts| counts[item] += 1 }",
+""],
+"corrected": [
+"tally",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `tally` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[0,66,"tally"]]}]},
+{"spec": "style/tally_method_spec.rb:52", "ruby": "2.7",
+"source": [
+"array.each_with_object(::Hash.new(0)) { |x, h| h[x] += 1 }",
+""],
+"corrected": [
+"array.tally",
+""],
+"offenses": [{"at":[1,7,1,22,16],"severity":"convention","message":"Use `tally` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[6,58,"tally"]]}]},
+{"spec": "style/tally_method_spec.rb:63", "ruby": "2.7",
+"source": [
+"array.each_with_object(Hash.new(0)) { _2[_1] += 1 }",
+""],
+"corrected": [
+"array.tally",
+""],
+"offenses": [{"at":[1,7,1,22,16],"severity":"convention","message":"Use `tally` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[6,51,"tally"]]}]},
+{"spec": "style/tally_method_spec.rb:74", "ruby": "2.7",
+"source": [
+"array.each_with_object(Hash.new(0)) { |item, counts| counts[item] += 2 }",
+""],
+"offenses": []},
+{"spec": "style/tally_method_spec.rb:80", "ruby": "2.7",
+"source": [
+"array.each_with_object(Hash.new(0)) { |item, counts| counts[item.to_s] += 1 }",
+""],
+"offenses": []},
+{"spec": "style/tally_method_spec.rb:86", "ruby": "2.7",
+"source": [
+"array.each_with_object({}) { |item, counts| counts[item] = true }",
+""],
+"offenses": []},
+{"spec": "style/tally_method_spec.rb:92", "ruby": "2.7",
+"source": [
+"array.each_with_object(Hash.new(0)) do |item, counts|",
+"  counts[item] += 1",
+"  puts item",
+"end",
+""],
+"offenses": []},
+{"spec": "style/tally_method_spec.rb:101", "ruby": "2.7",
+"source": [
+"array.each_with_object(Hash.new(0)) { _2[_1.to_s] += 1 }",
+""],
+"offenses": []},
+{"spec": "style/tally_method_spec.rb:110", "ruby": "2.7",
+"source": [
+"array.group_by(&:itself).transform_values(&:count)",
+""],
+"corrected": [
+"array.tally",
+""],
+"offenses": [{"at":[1,7,1,14,8],"severity":"convention","message":"Use `tally` instead of `group_by` and `transform_values`.","correctable":true,"safe":false,"edits":[[6,50,"tally"]]}]},
+{"spec": "style/tally_method_spec.rb:110", "ruby": "2.7",
+"source": [
+"array.group_by(&:itself).transform_values(&:size)",
+""],
+"corrected": [
+"array.tally",
+""],
+"offenses": [{"at":[1,7,1,14,8],"severity":"convention","message":"Use `tally` instead of `group_by` and `transform_values`.","correctable":true,"safe":false,"edits":[[6,49,"tally"]]}]},
+{"spec": "style/tally_method_spec.rb:110", "ruby": "2.7",
+"source": [
+"array.group_by(&:itself).transform_values(&:length)",
+""],
+"corrected": [
+"array.tally",
+""],
+"offenses": [{"at":[1,7,1,14,8],"severity":"convention","message":"Use `tally` instead of `group_by` and `transform_values`.","correctable":true,"safe":false,"edits":[[6,51,"tally"]]}]},
+{"spec": "style/tally_method_spec.rb:122", "ruby": "2.7",
+"source": [
+"array&.group_by(&:itself)&.transform_values(&:count)",
+""],
+"corrected": [
+"array&.tally",
+""],
+"offenses": [{"at":[1,8,1,15,8],"severity":"convention","message":"Use `tally` instead of `group_by` and `transform_values`.","correctable":true,"safe":false,"edits":[[7,52,"tally"]]}]},
+{"spec": "style/tally_method_spec.rb:133", "ruby": "2.7",
+"source": [
+"group_by(&:itself).transform_values(&:count)",
+""],
+"corrected": [
+"tally",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"convention","message":"Use `tally` instead of `group_by` and `transform_values`.","correctable":true,"safe":false,"edits":[[0,44,"tally"]]}]},
+{"spec": "style/tally_method_spec.rb:144", "ruby": "2.7",
+"source": [
+"array.group_by(&:name).transform_values(&:count)",
+""],
+"offenses": []},
+{"spec": "style/tally_method_spec.rb:150", "ruby": "2.7",
+"source": [
+"array.group_by(&:itself).transform_values(&:sum)",
+""],
+"offenses": []},
+{"spec": "style/tally_method_spec.rb:158", "ruby": "2.7",
+"source": [
+"array.group_by { |x| x }.transform_values(&:count)",
+""],
+"corrected": [
+"array.tally",
+""],
+"offenses": [{"at":[1,7,1,14,8],"severity":"convention","message":"Use `tally` instead of `group_by` and `transform_values`.","correctable":true,"safe":false,"edits":[[6,50,"tally"]]}]},
+{"spec": "style/tally_method_spec.rb:169", "ruby": "2.7",
+"source": [
+"array.group_by { _1 }.transform_values(&:count)",
+""],
+"corrected": [
+"array.tally",
+""],
+"offenses": [{"at":[1,7,1,14,8],"severity":"convention","message":"Use `tally` instead of `group_by` and `transform_values`.","correctable":true,"safe":false,"edits":[[6,47,"tally"]]}]},
+{"spec": "style/tally_method_spec.rb:193", "ruby": "2.7",
+"source": [
+"array.group_by { |x| x.name }.transform_values(&:count)",
+""],
+"offenses": []},
+{"spec": "style/tally_method_spec.rb:181", "ruby": "3.4",
+"source": [
+"array.group_by { it }.transform_values(&:count)",
+""],
+"corrected": [
+"array.tally",
+""],
+"offenses": [{"at":[1,7,1,14,8],"severity":"convention","message":"Use `tally` instead of `group_by` and `transform_values`.","correctable":true,"safe":false,"edits":[[6,47,"tally"]]}]},
+{"spec": "style/tally_method_spec.rb:202", "ruby": "2.7",
+"source": [
+"array.group_by { |x| x }.transform_values { |v| v.count }",
+""],
+"corrected": [
+"array.tally",
+""],
+"offenses": [{"at":[1,7,1,14,8],"severity":"convention","message":"Use `tally` instead of `group_by` and `transform_values`.","correctable":true,"safe":false,"edits":[[6,57,"tally"]]}]},
+{"spec": "style/tally_method_spec.rb:202", "ruby": "2.7",
+"source": [
+"array.group_by { |x| x }.transform_values { |v| v.size }",
+""],
+"corrected": [
+"array.tally",
+""],
+"offenses": [{"at":[1,7,1,14,8],"severity":"convention","message":"Use `tally` instead of `group_by` and `transform_values`.","correctable":true,"safe":false,"edits":[[6,56,"tally"]]}]},
+{"spec": "style/tally_method_spec.rb:202", "ruby": "2.7",
+"source": [
+"array.group_by { |x| x }.transform_values { |v| v.length }",
+""],
+"corrected": [
+"array.tally",
+""],
+"offenses": [{"at":[1,7,1,14,8],"severity":"convention","message":"Use `tally` instead of `group_by` and `transform_values`.","correctable":true,"safe":false,"edits":[[6,58,"tally"]]}]},
+{"spec": "style/tally_method_spec.rb:214", "ruby": "2.7",
+"source": [
+"array.group_by(&:itself).transform_values { |v| v.count }",
+""],
+"corrected": [
+"array.tally",
+""],
+"offenses": [{"at":[1,7,1,14,8],"severity":"convention","message":"Use `tally` instead of `group_by` and `transform_values`.","correctable":true,"safe":false,"edits":[[6,57,"tally"]]}]},
+{"spec": "style/tally_method_spec.rb:225", "ruby": "2.7",
+"source": [
+"array.group_by(&:itself).transform_values { _1.count }",
+""],
+"corrected": [
+"array.tally",
+""],
+"offenses": [{"at":[1,7,1,14,8],"severity":"convention","message":"Use `tally` instead of `group_by` and `transform_values`.","correctable":true,"safe":false,"edits":[[6,54,"tally"]]}]},
+{"spec": "style/tally_method_spec.rb:249", "ruby": "2.7",
+"source": [
+"array.group_by { |x| x }.transform_values { |v| v.sum }",
+""],
+"offenses": []},
+{"spec": "style/tally_method_spec.rb:255", "ruby": "2.7",
+"source": [
+"array.group_by { |x| x }.transform_values { |v| v.count * 2 }",
+""],
+"offenses": []},
+{"spec": "style/tally_method_spec.rb:237", "ruby": "3.4",
+"source": [
+"array.group_by(&:itself).transform_values { it.count }",
+""],
+"corrected": [
+"array.tally",
+""],
+"offenses": [{"at":[1,7,1,14,8],"severity":"convention","message":"Use `tally` instead of `group_by` and `transform_values`.","correctable":true,"safe":false,"edits":[[6,54,"tally"]]}]},
+{"spec": "style/tally_method_spec.rb:264", "ruby": "2.6",
+"source": [
+"array.each_with_object(Hash.new(0)) { |item, counts| counts[item] += 1 }",
+""],
+"offenses": []},
+{"spec": "style/tally_method_spec.rb:270", "ruby": "2.6",
+"source": [
+"array.group_by(&:itself).transform_values(&:count)",
+""],
+"offenses": []}
+]
+}

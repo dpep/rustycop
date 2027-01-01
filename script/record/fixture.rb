@@ -1,0 +1,85 @@
+# frozen_string_literal: true
+
+require_relative "shared"
+
+# The committed form of an example. tests/fixtures/README.md describes it.
+module Fixture
+  # Documentation: no cop's behaviour depends on it.
+  PROSE = %w[Description StyleGuide Reference References VersionAdded VersionChanged VersionRemoved].freeze
+
+  module_function
+
+  def spec(entry) = "#{entry["spec"]}:#{entry["line"]}"
+
+  # A cop's config in most examples: its defaults, switched on.
+  def defaults(cop)
+    @defaults ||= {}
+    @defaults[cop] ||= begin
+      config = RuboCop::ConfigLoader.default_configuration.for_cop(cop).to_h
+      Recording.encode(config.merge("Enabled" => true, "AutoCorrect" => "always")).except(*PROSE)
+    end
+  end
+
+  def from(entry)
+    config = entry["config"].to_h { |name, options| [name, options.is_a?(Hash) ? options.except(*PROSE) : options] }
+    cop = entry["cop"]
+    fixture = { "spec" => spec(entry), "ruby" => entry["ruby"].to_s }
+    fixture["file"] = entry["file"] if entry["file"]
+    fixture["prior"] = entry["prior"] if entry["prior"]
+
+    config["AllCops"]&.delete("TargetRubyVersion") if config.dig("AllCops", "TargetRubyVersion").to_s == fixture["ruby"]
+    config.delete("AllCops") if config["AllCops"]&.empty?
+    own = config[cop] || {}
+    if (defaults(cop).keys - own.keys).empty?
+      config[cop] = own.reject { |key, value| defaults(cop).key?(key) && defaults(cop)[key] == value }
+      config.delete(cop) if config[cop].empty?
+    else
+      fixture["bare"] = true
+    end
+    fixture["config"] = config unless config.empty?
+    fixture.merge("source" => entry["source"])
+  end
+
+  # What a runner must rebuild from a fixture.
+  def expand(fixture, cop)
+    config = fixture.fetch("config", {}).dup
+    config[cop] = defaults(cop).merge(config.fetch(cop, {})) unless fixture["bare"]
+    config["AllCops"] = { "TargetRubyVersion" => fixture["ruby"].to_f }.merge(config.fetch("AllCops", {}))
+    fixture.slice("file", "source", "prior").merge(
+      "cop" => cop, "ruby" => fixture["ruby"].to_f, "config" => config
+    )
+  end
+
+  # One source line, one offense and one option per line, so that a diff reads well.
+  def render(cop, examples)
+    defaults = defaults(cop).map { |key, value| "#{json(key)}: #{json(value)}" }
+    <<~JSON
+      {
+      "cop": #{json(cop)},
+      "rubocop": "#{RuboCop::Version::STRING}",
+      "defaults": {
+      #{defaults.join(",\n")}
+      },
+      "examples": [
+      #{examples.map { |example| render_example(example) }.join(",\n")}
+      ]
+      }
+    JSON
+  end
+
+  LONG = %w[source corrected offenses left].freeze
+
+  def render_example(example)
+    head = example.except(*LONG).map { |key, value| "#{json(key)}: #{json(value)}" }.join(", ")
+    rest = example.slice(*LONG).map { |key, value| "#{json(key)}: #{list(value)}" }
+    "{#{[head, *rest].join(",\n")}}"
+  end
+
+  def list(value)
+    return json(value) if value.is_a?(Hash) || value.size < 2
+
+    "[\n#{value.map { |item| json(item) }.join(",\n")}]"
+  end
+
+  def json(value) = JSON.generate(value)
+end

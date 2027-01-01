@@ -1,0 +1,76 @@
+{
+"cop": "Lint/RandOne",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/rand_one_spec.rb:6", "ruby": "2.7",
+"source": [
+"rand 1",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"warning","message":"`rand 1` always returns `0`. Perhaps you meant `rand(2)` or `rand`?","correctable":false}]},
+{"spec": "lint/rand_one_spec.rb:6", "ruby": "2.7",
+"source": [
+"rand(-1)",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"warning","message":"`rand(-1)` always returns `0`. Perhaps you meant `rand(2)` or `rand`?","correctable":false}]},
+{"spec": "lint/rand_one_spec.rb:6", "ruby": "2.7",
+"source": [
+"rand(1.0)",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"warning","message":"`rand(1.0)` always returns `0`. Perhaps you meant `rand(2)` or `rand`?","correctable":false}]},
+{"spec": "lint/rand_one_spec.rb:6", "ruby": "2.7",
+"source": [
+"rand(-1.0)",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"warning","message":"`rand(-1.0)` always returns `0`. Perhaps you meant `rand(2)` or `rand`?","correctable":false}]},
+{"spec": "lint/rand_one_spec.rb:17", "ruby": "2.7",
+"source": ["rand"],
+"offenses": []},
+{"spec": "lint/rand_one_spec.rb:17", "ruby": "2.7",
+"source": ["rand(2)"],
+"offenses": []},
+{"spec": "lint/rand_one_spec.rb:17", "ruby": "2.7",
+"source": ["rand(-1..1)"],
+"offenses": []},
+{"spec": "lint/rand_one_spec.rb:6", "ruby": "2.7",
+"source": [
+"Kernel.rand(1)",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"warning","message":"`Kernel.rand(1)` always returns `0`. Perhaps you meant `rand(2)` or `rand`?","correctable":false}]},
+{"spec": "lint/rand_one_spec.rb:6", "ruby": "2.7",
+"source": [
+"Kernel.rand(-1)",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"warning","message":"`Kernel.rand(-1)` always returns `0`. Perhaps you meant `rand(2)` or `rand`?","correctable":false}]},
+{"spec": "lint/rand_one_spec.rb:6", "ruby": "2.7",
+"source": [
+"Kernel.rand 1.0",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"warning","message":"`Kernel.rand 1.0` always returns `0`. Perhaps you meant `rand(2)` or `rand`?","correctable":false}]},
+{"spec": "lint/rand_one_spec.rb:6", "ruby": "2.7",
+"source": [
+"Kernel.rand(-1.0)",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"warning","message":"`Kernel.rand(-1.0)` always returns `0`. Perhaps you meant `rand(2)` or `rand`?","correctable":false}]},
+{"spec": "lint/rand_one_spec.rb:17", "ruby": "2.7",
+"source": ["Kernel.rand"],
+"offenses": []},
+{"spec": "lint/rand_one_spec.rb:17", "ruby": "2.7",
+"source": ["Kernel.rand 2"],
+"offenses": []},
+{"spec": "lint/rand_one_spec.rb:17", "ruby": "2.7",
+"source": ["Kernel.rand(-1..1)"],
+"offenses": []},
+{"spec": "lint/rand_one_spec.rb:6", "ruby": "2.7",
+"source": [
+"::Kernel.rand(1)",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"warning","message":"`::Kernel.rand(1)` always returns `0`. Perhaps you meant `rand(2)` or `rand`?","correctable":false}]},
+{"spec": "lint/rand_one_spec.rb:17", "ruby": "2.7",
+"source": ["::Kernel.rand"],
+"offenses": []}
+]
+}

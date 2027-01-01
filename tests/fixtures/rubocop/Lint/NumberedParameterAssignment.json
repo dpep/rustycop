@@ -1,0 +1,75 @@
+{
+"cop": "Lint/NumberedParameterAssignment",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/numbered_parameter_assignment_spec.rb:16", "ruby": "2.7",
+"source": [
+"_0 = :value",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"warning","message":"`_0` is similar to numbered parameter; consider another name.","correctable":false}]},
+{"spec": "lint/numbered_parameter_assignment_spec.rb:23", "ruby": "2.7",
+"source": [
+"_10 = :value",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"warning","message":"`_10` is similar to numbered parameter; consider another name.","correctable":false}]},
+{"spec": "lint/numbered_parameter_assignment_spec.rb:30", "ruby": "2.7",
+"source": [
+"non_numbered_parameter_name = :value",
+""],
+"offenses": []},
+{"spec": "lint/numbered_parameter_assignment_spec.rb:36", "ruby": "2.7",
+"source": [
+"Hash.new { _1[_2] = :value }",
+""],
+"offenses": []},
+{"spec": "lint/numbered_parameter_assignment_spec.rb:7", "ruby": "2.7",
+"source": [
+"_1 = :value",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"warning","message":"`_1` is reserved for numbered parameter; consider another name.","correctable":false}]},
+{"spec": "lint/numbered_parameter_assignment_spec.rb:7", "ruby": "2.7",
+"source": [
+"_2 = :value",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"warning","message":"`_2` is reserved for numbered parameter; consider another name.","correctable":false}]},
+{"spec": "lint/numbered_parameter_assignment_spec.rb:7", "ruby": "2.7",
+"source": [
+"_3 = :value",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"warning","message":"`_3` is reserved for numbered parameter; consider another name.","correctable":false}]},
+{"spec": "lint/numbered_parameter_assignment_spec.rb:7", "ruby": "2.7",
+"source": [
+"_4 = :value",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"warning","message":"`_4` is reserved for numbered parameter; consider another name.","correctable":false}]},
+{"spec": "lint/numbered_parameter_assignment_spec.rb:7", "ruby": "2.7",
+"source": [
+"_5 = :value",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"warning","message":"`_5` is reserved for numbered parameter; consider another name.","correctable":false}]},
+{"spec": "lint/numbered_parameter_assignment_spec.rb:7", "ruby": "2.7",
+"source": [
+"_6 = :value",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"warning","message":"`_6` is reserved for numbered parameter; consider another name.","correctable":false}]},
+{"spec": "lint/numbered_parameter_assignment_spec.rb:7", "ruby": "2.7",
+"source": [
+"_7 = :value",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"warning","message":"`_7` is reserved for numbered parameter; consider another name.","correctable":false}]},
+{"spec": "lint/numbered_parameter_assignment_spec.rb:7", "ruby": "2.7",
+"source": [
+"_8 = :value",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"warning","message":"`_8` is reserved for numbered parameter; consider another name.","correctable":false}]},
+{"spec": "lint/numbered_parameter_assignment_spec.rb:7", "ruby": "2.7",
+"source": [
+"_9 = :value",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"warning","message":"`_9` is reserved for numbered parameter; consider another name.","correctable":false}]}
+]
+}

@@ -1,0 +1,103 @@
+{
+"cop": "Lint/ConstantResolution",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Only": [],
+"Ignore": [],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/constant_resolution_spec.rb:4", "ruby": "2.7",
+"source": [
+"::MyConst",
+""],
+"offenses": []},
+{"spec": "lint/constant_resolution_spec.rb:10", "ruby": "2.7",
+"source": [
+"::MyConst::MY_CONST",
+""],
+"offenses": []},
+{"spec": "lint/constant_resolution_spec.rb:16", "ruby": "2.7",
+"source": [
+"MyConst",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"warning","message":"Fully qualify this constant to avoid possibly ambiguous resolution.","correctable":false}]},
+{"spec": "lint/constant_resolution_spec.rb:23", "ruby": "2.7",
+"source": [
+"MyConst::MY_CONST",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"warning","message":"Fully qualify this constant to avoid possibly ambiguous resolution.","correctable":false}]},
+{"spec": "lint/constant_resolution_spec.rb:31", "ruby": "2.7",
+"source": [
+"module Foo; end",
+"class Bar; end",
+""],
+"offenses": []},
+{"spec": "lint/constant_resolution_spec.rb:42", "ruby": "2.7", "config": {"Lint/ConstantResolution":{"Only":["MY_CONST"]}},
+"source": [
+"::MyConst",
+""],
+"offenses": []},
+{"spec": "lint/constant_resolution_spec.rb:48", "ruby": "2.7", "config": {"Lint/ConstantResolution":{"Only":["MY_CONST"]}},
+"source": [
+"::MyConst::MY_CONST",
+""],
+"offenses": []},
+{"spec": "lint/constant_resolution_spec.rb:54", "ruby": "2.7", "config": {"Lint/ConstantResolution":{"Only":["MY_CONST"]}},
+"source": [
+"MyConst",
+""],
+"offenses": []},
+{"spec": "lint/constant_resolution_spec.rb:60", "ruby": "2.7", "config": {"Lint/ConstantResolution":{"Only":["MY_CONST"]}},
+"source": [
+"MyConst::MY_CONST",
+""],
+"offenses": []},
+{"spec": "lint/constant_resolution_spec.rb:66", "ruby": "2.7", "config": {"Lint/ConstantResolution":{"Only":["MY_CONST"]}},
+"source": [
+"MY_CONST",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"warning","message":"Fully qualify this constant to avoid possibly ambiguous resolution.","correctable":false}]},
+{"spec": "lint/constant_resolution_spec.rb:73", "ruby": "2.7", "config": {"Lint/ConstantResolution":{"Only":["MY_CONST"]}},
+"source": [
+"MY_CONST::B",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"warning","message":"Fully qualify this constant to avoid possibly ambiguous resolution.","correctable":false}]},
+{"spec": "lint/constant_resolution_spec.rb:84", "ruby": "2.7", "config": {"Lint/ConstantResolution":{"Ignore":["MY_CONST"]}},
+"source": [
+"::MyConst",
+""],
+"offenses": []},
+{"spec": "lint/constant_resolution_spec.rb:90", "ruby": "2.7", "config": {"Lint/ConstantResolution":{"Ignore":["MY_CONST"]}},
+"source": [
+"::MyConst::MY_CONST",
+""],
+"offenses": []},
+{"spec": "lint/constant_resolution_spec.rb:96", "ruby": "2.7", "config": {"Lint/ConstantResolution":{"Ignore":["MY_CONST"]}},
+"source": [
+"MyConst",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"warning","message":"Fully qualify this constant to avoid possibly ambiguous resolution.","correctable":false}]},
+{"spec": "lint/constant_resolution_spec.rb:103", "ruby": "2.7", "config": {"Lint/ConstantResolution":{"Ignore":["MY_CONST"]}},
+"source": [
+"MyConst::MY_CONST",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"warning","message":"Fully qualify this constant to avoid possibly ambiguous resolution.","correctable":false}]},
+{"spec": "lint/constant_resolution_spec.rb:110", "ruby": "2.7", "config": {"Lint/ConstantResolution":{"Ignore":["MY_CONST"]}},
+"source": [
+"MY_CONST",
+""],
+"offenses": []},
+{"spec": "lint/constant_resolution_spec.rb:116", "ruby": "2.7", "config": {"Lint/ConstantResolution":{"Ignore":["MY_CONST"]}},
+"source": [
+"MY_CONST::B",
+""],
+"offenses": []},
+{"spec": "lint/constant_resolution_spec.rb:122", "ruby": "2.7", "config": {"Lint/ConstantResolution":{"Ignore":["MY_CONST"]}},
+"source": [
+"__ENCODING__",
+""],
+"offenses": []}
+]
+}

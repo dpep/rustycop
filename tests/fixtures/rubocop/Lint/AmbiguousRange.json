@@ -1,0 +1,362 @@
+{
+"cop": "Lint/AmbiguousRange",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"RequireParenthesesForMethodChains": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/ambiguous_range_spec.rb:6", "ruby": "2.7",
+"source": [
+"x || 1..2",
+""],
+"corrected": [
+"(x || 1)..2",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"warning","message":"Wrap complex range boundaries with parentheses to avoid ambiguity.","correctable":true,"safe":false,"edits":[[0,0,"("],[6,6,")"]]}]},
+{"spec": "lint/ambiguous_range_spec.rb:17", "ruby": "2.7",
+"source": [
+"x - 1..2",
+""],
+"corrected": [
+"(x - 1)..2",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"warning","message":"Wrap complex range boundaries with parentheses to avoid ambiguity.","correctable":true,"safe":false,"edits":[[0,0,"("],[5,5,")"]]}]},
+{"spec": "lint/ambiguous_range_spec.rb:28", "ruby": "2.7",
+"source": [
+"(x || 1..2)",
+""],
+"corrected": [
+"((x || 1)..2)",
+""],
+"offenses": [{"at":[1,2,1,7,6],"severity":"warning","message":"Wrap complex range boundaries with parentheses to avoid ambiguity.","correctable":true,"safe":false,"edits":[[1,1,"("],[7,7,")"]]}]},
+{"spec": "lint/ambiguous_range_spec.rb:39", "ruby": "2.7",
+"source": [
+"x || 1..y || 2",
+""],
+"corrected": [
+"(x || 1)..(y || 2)",
+""],
+"offenses": [
+{"at":[1,1,1,6,6],"severity":"warning","message":"Wrap complex range boundaries with parentheses to avoid ambiguity.","correctable":true,"safe":false,"edits":[[0,0,"("],[6,6,")"]]},
+{"at":[1,9,1,14,6],"severity":"warning","message":"Wrap complex range boundaries with parentheses to avoid ambiguity.","correctable":true,"safe":false,"edits":[[8,8,"("],[14,14,")"]]}]},
+{"spec": "lint/ambiguous_range_spec.rb:51", "ruby": "2.7",
+"source": [
+"(x || 1)..y || 2",
+""],
+"corrected": [
+"(x || 1)..(y || 2)",
+""],
+"offenses": [{"at":[1,11,1,16,6],"severity":"warning","message":"Wrap complex range boundaries with parentheses to avoid ambiguity.","correctable":true,"safe":false,"edits":[[10,10,"("],[16,16,")"]]}]},
+{"spec": "lint/ambiguous_range_spec.rb:62", "ruby": "2.7",
+"source": [
+"x || (1..2)",
+"(x || 1)..2",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:69", "ruby": "2.7",
+"source": [
+"x[1]..2",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:75", "ruby": "2.7",
+"source": [
+"1..2",
+"'a'..'z'",
+"\"#{foo}-#{bar}\"..'123-4567'",
+"`date`..'foobar'",
+":\"#{foo}-#{bar}\"..:baz",
+"/a/../b/",
+"42..nil",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:87", "ruby": "2.7",
+"source": [
+"@a..@b",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:93", "ruby": "2.7",
+"source": [
+"Foo::MIN..Foo::MAX",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:99", "ruby": "2.7",
+"source": [
+"self..42",
+"42..self",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:106", "ruby": "2.6",
+"source": [
+"x || 1..",
+""],
+"corrected": [
+"(x || 1)..",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"warning","message":"Wrap complex range boundaries with parentheses to avoid ambiguity.","correctable":true,"safe":false,"edits":[[0,0,"("],[6,6,")"]]}]},
+{"spec": "lint/ambiguous_range_spec.rb:117", "ruby": "2.7",
+"source": [
+"..y || 1",
+""],
+"corrected": [
+"..(y || 1)",
+""],
+"offenses": [{"at":[1,3,1,8,6],"severity":"warning","message":"Wrap complex range boundaries with parentheses to avoid ambiguity.","correctable":true,"safe":false,"edits":[[2,2,"("],[8,8,")"]]}]},
+{"spec": "lint/ambiguous_range_spec.rb:171", "ruby": "2.7", "config": {"Lint/AmbiguousRange":{"RequireParenthesesForMethodChains":true}},
+"source": [
+"foo.bar..10",
+""],
+"corrected": [
+"(foo.bar)..10",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"warning","message":"Wrap complex range boundaries with parentheses to avoid ambiguity.","correctable":true,"safe":false,"edits":[[0,0,"("],[7,7,")"]]}]},
+{"spec": "lint/ambiguous_range_spec.rb:182", "ruby": "2.7", "config": {"Lint/AmbiguousRange":{"RequireParenthesesForMethodChains":true}},
+"source": [
+"(foo.bar)..10",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:130", "ruby": "2.7", "config": {"Lint/AmbiguousRange":{"RequireParenthesesForMethodChains":true}},
+"source": [
+"a..b",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:136", "ruby": "2.7", "config": {"Lint/AmbiguousRange":{"RequireParenthesesForMethodChains":true}},
+"source": [
+"+a..10",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:142", "ruby": "2.7", "config": {"Lint/AmbiguousRange":{"RequireParenthesesForMethodChains":true}},
+"source": [
+"-a..10",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:148", "ruby": "2.7", "config": {"Lint/AmbiguousRange":{"RequireParenthesesForMethodChains":true}},
+"source": [
+"1/10r..1/3r",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:154", "ruby": "2.7", "config": {"Lint/AmbiguousRange":{"RequireParenthesesForMethodChains":true}},
+"source": [
+"1..2.to_a",
+""],
+"corrected": [
+"1..(2.to_a)",
+""],
+"offenses": [{"at":[1,4,1,9,6],"severity":"warning","message":"Wrap complex range boundaries with parentheses to avoid ambiguity.","correctable":true,"safe":false,"edits":[[3,3,"("],[9,9,")"]]}]},
+{"spec": "lint/ambiguous_range_spec.rb:194", "ruby": "2.7",
+"source": [
+"foo.bar..10",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:200", "ruby": "2.7",
+"source": [
+"(foo.bar)..10",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:130", "ruby": "2.7",
+"source": [
+"a..b",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:136", "ruby": "2.7",
+"source": [
+"+a..10",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:142", "ruby": "2.7",
+"source": [
+"-a..10",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:148", "ruby": "2.7",
+"source": [
+"1/10r..1/3r",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:154", "ruby": "2.7",
+"source": [
+"1..2.to_a",
+""],
+"corrected": [
+"1..(2.to_a)",
+""],
+"offenses": [{"at":[1,4,1,9,6],"severity":"warning","message":"Wrap complex range boundaries with parentheses to avoid ambiguity.","correctable":true,"safe":false,"edits":[[3,3,"("],[9,9,")"]]}]},
+{"spec": "lint/ambiguous_range_spec.rb:6", "ruby": "2.7",
+"source": [
+"x || 1...2",
+""],
+"corrected": [
+"(x || 1)...2",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"warning","message":"Wrap complex range boundaries with parentheses to avoid ambiguity.","correctable":true,"safe":false,"edits":[[0,0,"("],[6,6,")"]]}]},
+{"spec": "lint/ambiguous_range_spec.rb:17", "ruby": "2.7",
+"source": [
+"x - 1...2",
+""],
+"corrected": [
+"(x - 1)...2",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"warning","message":"Wrap complex range boundaries with parentheses to avoid ambiguity.","correctable":true,"safe":false,"edits":[[0,0,"("],[5,5,")"]]}]},
+{"spec": "lint/ambiguous_range_spec.rb:28", "ruby": "2.7",
+"source": [
+"(x || 1...2)",
+""],
+"corrected": [
+"((x || 1)...2)",
+""],
+"offenses": [{"at":[1,2,1,7,6],"severity":"warning","message":"Wrap complex range boundaries with parentheses to avoid ambiguity.","correctable":true,"safe":false,"edits":[[1,1,"("],[7,7,")"]]}]},
+{"spec": "lint/ambiguous_range_spec.rb:39", "ruby": "2.7",
+"source": [
+"x || 1...y || 2",
+""],
+"corrected": [
+"(x || 1)...(y || 2)",
+""],
+"offenses": [
+{"at":[1,1,1,6,6],"severity":"warning","message":"Wrap complex range boundaries with parentheses to avoid ambiguity.","correctable":true,"safe":false,"edits":[[0,0,"("],[6,6,")"]]},
+{"at":[1,10,1,15,6],"severity":"warning","message":"Wrap complex range boundaries with parentheses to avoid ambiguity.","correctable":true,"safe":false,"edits":[[9,9,"("],[15,15,")"]]}]},
+{"spec": "lint/ambiguous_range_spec.rb:51", "ruby": "2.7",
+"source": [
+"(x || 1)...y || 2",
+""],
+"corrected": [
+"(x || 1)...(y || 2)",
+""],
+"offenses": [{"at":[1,12,1,17,6],"severity":"warning","message":"Wrap complex range boundaries with parentheses to avoid ambiguity.","correctable":true,"safe":false,"edits":[[11,11,"("],[17,17,")"]]}]},
+{"spec": "lint/ambiguous_range_spec.rb:62", "ruby": "2.7",
+"source": [
+"x || (1...2)",
+"(x || 1)...2",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:69", "ruby": "2.7",
+"source": [
+"x[1]...2",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:75", "ruby": "2.7",
+"source": [
+"1...2",
+"'a'...'z'",
+"\"#{foo}-#{bar}\"...'123-4567'",
+"`date`...'foobar'",
+":\"#{foo}-#{bar}\"...:baz",
+"/a/.../b/",
+"42...nil",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:87", "ruby": "2.7",
+"source": [
+"@a...@b",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:93", "ruby": "2.7",
+"source": [
+"Foo::MIN...Foo::MAX",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:99", "ruby": "2.7",
+"source": [
+"self...42",
+"42...self",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:106", "ruby": "2.6",
+"source": [
+"x || 1...",
+""],
+"corrected": [
+"(x || 1)...",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"warning","message":"Wrap complex range boundaries with parentheses to avoid ambiguity.","correctable":true,"safe":false,"edits":[[0,0,"("],[6,6,")"]]}]},
+{"spec": "lint/ambiguous_range_spec.rb:117", "ruby": "2.7",
+"source": [
+"...y || 1",
+""],
+"corrected": [
+"...(y || 1)",
+""],
+"offenses": [{"at":[1,4,1,9,6],"severity":"warning","message":"Wrap complex range boundaries with parentheses to avoid ambiguity.","correctable":true,"safe":false,"edits":[[3,3,"("],[9,9,")"]]}]},
+{"spec": "lint/ambiguous_range_spec.rb:171", "ruby": "2.7", "config": {"Lint/AmbiguousRange":{"RequireParenthesesForMethodChains":true}},
+"source": [
+"foo.bar...10",
+""],
+"corrected": [
+"(foo.bar)...10",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"warning","message":"Wrap complex range boundaries with parentheses to avoid ambiguity.","correctable":true,"safe":false,"edits":[[0,0,"("],[7,7,")"]]}]},
+{"spec": "lint/ambiguous_range_spec.rb:182", "ruby": "2.7", "config": {"Lint/AmbiguousRange":{"RequireParenthesesForMethodChains":true}},
+"source": [
+"(foo.bar)...10",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:130", "ruby": "2.7", "config": {"Lint/AmbiguousRange":{"RequireParenthesesForMethodChains":true}},
+"source": [
+"a...b",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:136", "ruby": "2.7", "config": {"Lint/AmbiguousRange":{"RequireParenthesesForMethodChains":true}},
+"source": [
+"+a...10",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:142", "ruby": "2.7", "config": {"Lint/AmbiguousRange":{"RequireParenthesesForMethodChains":true}},
+"source": [
+"-a...10",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:148", "ruby": "2.7", "config": {"Lint/AmbiguousRange":{"RequireParenthesesForMethodChains":true}},
+"source": [
+"1/10r...1/3r",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:154", "ruby": "2.7", "config": {"Lint/AmbiguousRange":{"RequireParenthesesForMethodChains":true}},
+"source": [
+"1...2.to_a",
+""],
+"corrected": [
+"1...(2.to_a)",
+""],
+"offenses": [{"at":[1,5,1,10,6],"severity":"warning","message":"Wrap complex range boundaries with parentheses to avoid ambiguity.","correctable":true,"safe":false,"edits":[[4,4,"("],[10,10,")"]]}]},
+{"spec": "lint/ambiguous_range_spec.rb:194", "ruby": "2.7",
+"source": [
+"foo.bar...10",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:200", "ruby": "2.7",
+"source": [
+"(foo.bar)...10",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:130", "ruby": "2.7",
+"source": [
+"a...b",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:136", "ruby": "2.7",
+"source": [
+"+a...10",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:142", "ruby": "2.7",
+"source": [
+"-a...10",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:148", "ruby": "2.7",
+"source": [
+"1/10r...1/3r",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_range_spec.rb:154", "ruby": "2.7",
+"source": [
+"1...2.to_a",
+""],
+"corrected": [
+"1...(2.to_a)",
+""],
+"offenses": [{"at":[1,5,1,10,6],"severity":"warning","message":"Wrap complex range boundaries with parentheses to avoid ambiguity.","correctable":true,"safe":false,"edits":[[4,4,"("],[10,10,")"]]}]}
+]
+}

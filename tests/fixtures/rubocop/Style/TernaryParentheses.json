@@ -1,0 +1,728 @@
+{
+"cop": "Style/TernaryParentheses",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "require_no_parentheses",
+"Preview": {"EnforcedStyle":"require_parentheses_when_complex"},
+"SupportedStyles": ["require_parentheses","require_no_parentheses","require_parentheses_when_complex"],
+"AllowSafeAssignment": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/ternary_parentheses_spec.rb:39", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses"}},
+"source": [
+"foo = bar? ? a : b",
+""],
+"corrected": [
+"foo = (bar?) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,18,12],"severity":"convention","message":"Use parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,6,"("],[10,10,")"]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:50", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses"}},
+"source": [
+"foo = yield ? a : b",
+""],
+"corrected": [
+"foo = (yield) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,19,13],"severity":"convention","message":"Use parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,6,"("],[11,11,")"]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:61", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses"}},
+"source": [
+"foo = bar[:baz] ? a : b",
+""],
+"corrected": [
+"foo = (bar[:baz]) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,23,17],"severity":"convention","message":"Use parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,6,"("],[15,15,")"]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:74", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses"}},
+"source": [
+"foo = 1 + 1 == 2 ? a : b",
+""],
+"corrected": [
+"foo = (1 + 1 == 2) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,24,18],"severity":"convention","message":"Use parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,6,"("],[16,16,")"]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:85", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses"}},
+"source": [
+"foo = bar && baz ? a : b",
+""],
+"corrected": [
+"foo = (bar && baz) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,24,18],"severity":"convention","message":"Use parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,6,"("],[16,16,")"]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:96", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses"}},
+"source": [
+"foo = foo1 == foo2 ? a : b",
+""],
+"corrected": [
+"foo = (foo1 == foo2) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,26,20],"severity":"convention","message":"Use parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,6,"("],[18,18,")"]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:107", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses"}},
+"source": [
+"foo = bar.baz? ? a : b",
+""],
+"corrected": [
+"foo = (bar.baz?) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,22,16],"severity":"convention","message":"Use parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,6,"("],[14,14,")"]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:118", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses"}},
+"source": [
+"foo = bar && (baz || bar) ? a : b",
+""],
+"corrected": [
+"foo = (bar && (baz || bar)) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,33,27],"severity":"convention","message":"Use parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,6,"("],[25,25,")"]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:129", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses"}},
+"source": [
+"foo = bar or baz ? a : b",
+""],
+"corrected": [
+"foo = bar or (baz) ? a : b",
+""],
+"offenses": [{"at":[1,14,1,24,11],"severity":"convention","message":"Use parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[13,13,"("],[16,16,")"]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:140", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses"}},
+"source": [
+"not bar ? a : b",
+""],
+"corrected": [
+"not (bar) ? a : b",
+""],
+"offenses": [{"at":[1,5,1,15,11],"severity":"convention","message":"Use parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[4,4,"("],[7,7,")"]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:151", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses"}},
+"source": [
+"foo = defined?(bar) ? a : b",
+""],
+"corrected": [
+"foo = (defined?(bar)) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,27,21],"severity":"convention","message":"Use parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,6,"("],[19,19,")"]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:162", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses"}},
+"source": [
+"foo = defined?(bar.baz) ? a : b",
+""],
+"corrected": [
+"foo = (defined?(bar.baz)) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,31,25],"severity":"convention","message":"Use parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,6,"("],[23,23,")"]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:173", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses"}},
+"source": [
+"foo = defined?(Bar.baz) ? a : b",
+""],
+"corrected": [
+"foo = (defined?(Bar.baz)) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,31,25],"severity":"convention","message":"Use parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,6,"("],[23,23,")"]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:184", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses"}},
+"source": [
+"foo = defined?(Bar::BAZ) ? a : b",
+""],
+"corrected": [
+"foo = (defined?(Bar::BAZ)) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,32,26],"severity":"convention","message":"Use parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,6,"("],[24,24,")"]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:197", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses"}},
+"source": [
+"foo = bar = baz ? a : b",
+""],
+"corrected": [
+"foo = bar = (baz) ? a : b",
+""],
+"offenses": [{"at":[1,13,1,23,11],"severity":"convention","message":"Use parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[12,12,"("],[15,15,")"]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:208", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses"}},
+"source": [
+"foo = bar = baz = find_baz ? a : b",
+""],
+"corrected": [
+"foo = bar = baz = (find_baz) ? a : b",
+""],
+"offenses": [{"at":[1,19,1,34,16],"severity":"convention","message":"Use parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[18,18,"("],[26,26,")"]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:219", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses"}},
+"source": [
+"foo = bar = baz == 1 ? a : b",
+""],
+"corrected": [
+"foo = bar = (baz == 1) ? a : b",
+""],
+"offenses": [{"at":[1,13,1,28,16],"severity":"convention","message":"Use parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[12,12,"("],[20,20,")"]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:230", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses"}},
+"source": ["foo = (bar = baz = find_baz) ? a : b"],
+"offenses": []},
+{"spec": "style/ternary_parentheses_spec.rb:691", "ruby": "2.7",
+"source": ["(foo..bar).include?(baz) ? a : b"],
+"offenses": []},
+{"spec": "style/ternary_parentheses_spec.rb:240", "ruby": "2.7",
+"source": [
+"foo = (bar?) ? a : b",
+""],
+"corrected": [
+"foo = bar? ? a : b",
+""],
+"offenses": [{"at":[1,7,1,20,14],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[11,12,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:251", "ruby": "2.7",
+"source": [
+"foo = (yield) ? a : b",
+""],
+"corrected": [
+"foo = yield ? a : b",
+""],
+"offenses": [{"at":[1,7,1,21,15],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[12,13,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:262", "ruby": "2.7",
+"source": [
+"foo = (bar[:baz]) ? a : b",
+""],
+"corrected": [
+"foo = bar[:baz] ? a : b",
+""],
+"offenses": [{"at":[1,7,1,25,19],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[16,17,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:273", "ruby": "2.7",
+"source": [
+"(foo ||",
+"  bar) ? a : b",
+""],
+"corrected": [
+"foo ||",
+"  bar ? a : b",
+""],
+"offenses": [{"at":[1,1,2,14,22],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[0,1,""],[13,14,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:286", "ruby": "2.7",
+"source": [
+"(",
+"  foo || bar",
+") ? a : b",
+""],
+"offenses": []},
+{"spec": "style/ternary_parentheses_spec.rb:296", "ruby": "2.7",
+"source": [
+"foo = (1 + 1 == 2) ? a : b",
+""],
+"corrected": [
+"foo = 1 + 1 == 2 ? a : b",
+""],
+"offenses": [{"at":[1,7,1,26,20],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[17,18,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:307", "ruby": "2.7",
+"source": [
+"foo = (foo1 == foo2) ? a : b",
+""],
+"corrected": [
+"foo = foo1 == foo2 ? a : b",
+""],
+"offenses": [{"at":[1,7,1,28,22],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[19,20,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:318", "ruby": "2.7",
+"source": [
+"foo = (bar && baz) ? a : b",
+""],
+"corrected": [
+"foo = bar && baz ? a : b",
+""],
+"offenses": [{"at":[1,7,1,26,20],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[17,18,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:329", "ruby": "2.7",
+"source": [
+"foo = (bar.baz?) ? a : b",
+""],
+"corrected": [
+"foo = bar.baz? ? a : b",
+""],
+"offenses": [{"at":[1,7,1,24,18],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[15,16,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:340", "ruby": "2.7",
+"source": ["foo = bar && (baz || bar) ? a : b"],
+"offenses": []},
+{"spec": "style/ternary_parentheses_spec.rb:344", "ruby": "2.7",
+"source": [
+"foo = (foo or bar) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,26,20],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":false}]},
+{"spec": "style/ternary_parentheses_spec.rb:353", "ruby": "2.7",
+"source": [
+"foo = (not bar) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,23,17],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":false}]},
+{"spec": "style/ternary_parentheses_spec.rb:362", "ruby": "2.7",
+"source": [
+"foo = (n += 1) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,22,16],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":false}]},
+{"spec": "style/ternary_parentheses_spec.rb:371", "ruby": "2.7",
+"source": [
+"foo = (bar || n = 3) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,28,22],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":false}]},
+{"spec": "style/ternary_parentheses_spec.rb:380", "ruby": "2.7",
+"source": [
+"foo = (x ? y : z) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,25,19],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":false}]},
+{"spec": "style/ternary_parentheses_spec.rb:389", "ruby": "2.7",
+"source": [
+"foo = (yield 1) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,23,17],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":false}]},
+{"spec": "style/ternary_parentheses_spec.rb:398", "ruby": "2.7",
+"source": [
+"foo = (bar; baz) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,24,18],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":false}]},
+{"spec": "style/ternary_parentheses_spec.rb:407", "ruby": "2.7",
+"source": [
+"foo = (bar rescue baz) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,30,24],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":false}]},
+{"spec": "style/ternary_parentheses_spec.rb:416", "ruby": "2.7",
+"source": [
+"foo = (!bar baz) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,24,18],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":false}]},
+{"spec": "style/ternary_parentheses_spec.rb:425", "ruby": "2.7",
+"source": [
+"foo = (a if b) ? a : b",
+""],
+"offenses": []},
+{"spec": "style/ternary_parentheses_spec.rb:431", "ruby": "2.7",
+"source": [
+"foo = (a unless b) ? a : b",
+""],
+"offenses": []},
+{"spec": "style/ternary_parentheses_spec.rb:437", "ruby": "2.7",
+"source": [
+"foo = (defined? bar) ? a : b",
+""],
+"corrected": [
+"foo = defined?(bar) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,28,22],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[15,16,"("],[19,19,")"],[19,20,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:448", "ruby": "2.7",
+"source": [
+"foo = (defined? bar.baz) ? a : b",
+""],
+"corrected": [
+"foo = defined?(bar.baz) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,32,26],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[15,16,"("],[23,23,")"],[23,24,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:459", "ruby": "2.7",
+"source": [
+"foo = (defined? Bar.baz) ? a : b",
+""],
+"corrected": [
+"foo = defined?(Bar.baz) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,32,26],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[15,16,"("],[23,23,")"],[23,24,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:470", "ruby": "2.7",
+"source": [
+"foo = (defined? Bar::BAZ) ? a : b",
+""],
+"corrected": [
+"foo = defined?(Bar::BAZ) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,33,27],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[15,16,"("],[24,24,")"],[24,25,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:488", "ruby": "2.7",
+"source": [
+"(foo in bar) ? a : b",
+""],
+"offenses": []},
+{"spec": "style/ternary_parentheses_spec.rb:496", "ruby": "3.0",
+"source": [
+"(foo in bar) ? a : b",
+""],
+"offenses": []},
+{"spec": "style/ternary_parentheses_spec.rb:504", "ruby": "2.7",
+"source": ["foo = (bar = find_bar) ? a : b"],
+"offenses": []},
+{"spec": "style/ternary_parentheses_spec.rb:508", "ruby": "2.7",
+"source": ["foo = bar = (baz = find_baz) ? a : b"],
+"offenses": []},
+{"spec": "style/ternary_parentheses_spec.rb:512", "ruby": "2.7",
+"source": [
+"foo = bar = (baz == 1) ? a : b",
+""],
+"corrected": [
+"foo = bar = baz == 1 ? a : b",
+""],
+"offenses": [{"at":[1,13,1,30,18],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[12,13,""],[21,22,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:523", "ruby": "2.7",
+"source": ["foo = (bar = baz = find_baz) ? a : b"],
+"offenses": []},
+{"spec": "style/ternary_parentheses_spec.rb:7", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"AllowSafeAssignment":false}},
+"source": [
+"foo = (bar = find_bar) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,30,24],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":false}]},
+{"spec": "style/ternary_parentheses_spec.rb:16", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"AllowSafeAssignment":false}},
+"source": [
+"foo = bar = (baz = find_baz) ? a : b",
+""],
+"offenses": [{"at":[1,13,1,36,24],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":false}]},
+{"spec": "style/ternary_parentheses_spec.rb:25", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"AllowSafeAssignment":false}},
+"source": [
+"foo = (bar = baz = find_baz) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,36,30],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":false}]},
+{"spec": "style/ternary_parentheses_spec.rb:533", "ruby": "2.7",
+"source": [
+"foo = (defined?(bar)) ? a : b",
+""],
+"corrected": [
+"foo = defined?(bar) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,29,23],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[20,21,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:544", "ruby": "2.7",
+"source": [
+"foo = (baz?(bar)) ? a : b",
+""],
+"corrected": [
+"foo = baz?(bar) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,25,19],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[16,17,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:555", "ruby": "2.7",
+"source": [
+"foo = (bar.<(10)) ? 1000 : 2000",
+""],
+"corrected": [
+"foo = bar.<(10) ? 1000 : 2000",
+""],
+"offenses": [{"at":[1,7,1,31,25],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[16,17,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:566", "ruby": "2.7",
+"source": [
+"foo = (bar&.<(10)) ? 1000 : 2000",
+""],
+"corrected": [
+"foo = bar&.<(10) ? 1000 : 2000",
+""],
+"offenses": [{"at":[1,7,1,32,26],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[17,18,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:590", "ruby": "2.7",
+"source": [
+"foo = (baz? bar) ? a : b",
+""],
+"corrected": [
+"foo = baz?(bar) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,24,18],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[11,12,"("],[15,15,")"],[15,16,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:601", "ruby": "2.7",
+"source": [
+"foo = (bar&.foo 10) ? 1000 : 2000",
+""],
+"corrected": [
+"foo = bar&.foo(10) ? 1000 : 2000",
+""],
+"offenses": [{"at":[1,7,1,33,27],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[15,16,"("],[18,18,")"],[18,19,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:613", "ruby": "2.7",
+"source": [
+"foo = (baz.foo? bar) ? a : b",
+""],
+"corrected": [
+"foo = baz.foo?(bar) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,28,22],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[15,16,"("],[19,19,")"],[19,20,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:626", "ruby": "2.7",
+"source": [
+"foo = (\"bar\".foo? bar) ? a : b",
+""],
+"corrected": [
+"foo = \"bar\".foo?(bar) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,30,24],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[17,18,"("],[21,21,")"],[21,22,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:639", "ruby": "2.7",
+"source": [
+"foo = (Bar.foo? bar) ? a : b",
+""],
+"corrected": [
+"foo = Bar.foo?(bar) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,28,22],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[15,16,"("],[19,19,")"],[19,20,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:652", "ruby": "2.7",
+"source": [
+"foo = (baz.foo? bar, baz) ? a : b",
+""],
+"corrected": [
+"foo = baz.foo?(bar, baz) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,33,27],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[15,16,"("],[24,24,")"],[24,25,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:665", "ruby": "2.7",
+"source": [
+"foo = (bar.< 10) ? 1000 : 2000",
+""],
+"corrected": [
+"foo = bar.<(10) ? 1000 : 2000",
+""],
+"offenses": [{"at":[1,7,1,30,24],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[12,13,"("],[15,15,")"],[15,16,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:678", "ruby": "2.7",
+"source": [
+"foo = (bar&.< 10) ? 1000 : 2000",
+""],
+"corrected": [
+"foo = bar&.<(10) ? 1000 : 2000",
+""],
+"offenses": [{"at":[1,7,1,31,25],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[13,14,"("],[16,16,")"],[16,17,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:696", "ruby": "2.7",
+"source": [
+"(foo)? a : b",
+""],
+"corrected": [
+"foo ? a : b",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Omit parentheses for ternary conditions.","correctable":true,"safe":true,"edits":[[0,1,""],[4,5,""],[5,5," "]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:950", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": ["(foo..bar).include?(baz) ? a : b"],
+"offenses": []},
+{"spec": "style/ternary_parentheses_spec.rb:713", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": [
+"foo = (bar?) ? a : b",
+""],
+"corrected": [
+"foo = bar? ? a : b",
+""],
+"offenses": [{"at":[1,7,1,20,14],"severity":"convention","message":"Only use parentheses for ternary expressions with complex conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[11,12,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:724", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": [
+"foo = (yield) ? a : b",
+""],
+"corrected": [
+"foo = yield ? a : b",
+""],
+"offenses": [{"at":[1,7,1,21,15],"severity":"convention","message":"Only use parentheses for ternary expressions with complex conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[12,13,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:735", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": [
+"foo = (bar[:baz]) ? a : b",
+""],
+"corrected": [
+"foo = bar[:baz] ? a : b",
+""],
+"offenses": [{"at":[1,7,1,25,19],"severity":"convention","message":"Only use parentheses for ternary expressions with complex conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[16,17,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:746", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": [
+"foo = bar or (baz) ? a : b",
+""],
+"corrected": [
+"foo = bar or baz ? a : b",
+""],
+"offenses": [{"at":[1,14,1,26,13],"severity":"convention","message":"Only use parentheses for ternary expressions with complex conditions.","correctable":true,"safe":true,"edits":[[13,14,""],[17,18,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:757", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": [
+"foo = (bar&.baz) ? a : b",
+""],
+"corrected": [
+"foo = bar&.baz ? a : b",
+""],
+"offenses": [{"at":[1,7,1,24,18],"severity":"convention","message":"Only use parentheses for ternary expressions with complex conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[15,16,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:770", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": [
+"foo = (bar.baz?) ? a : b",
+""],
+"corrected": [
+"foo = bar.baz? ? a : b",
+""],
+"offenses": [{"at":[1,7,1,24,18],"severity":"convention","message":"Only use parentheses for ternary expressions with complex conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[15,16,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:781", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": ["foo = (baz or bar) ? a : b"],
+"offenses": []},
+{"spec": "style/ternary_parentheses_spec.rb:785", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": ["foo = (bar && (baz || bar)) ? a : b"],
+"offenses": []},
+{"spec": "style/ternary_parentheses_spec.rb:789", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": [
+"foo = (defined? bar) ? a : b",
+""],
+"corrected": [
+"foo = defined?(bar) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,28,22],"severity":"convention","message":"Only use parentheses for ternary expressions with complex conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[15,16,"("],[19,19,")"],[19,20,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:800", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": [
+"foo = (defined? bar.baz) ? a : b",
+""],
+"corrected": [
+"foo = defined?(bar.baz) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,32,26],"severity":"convention","message":"Only use parentheses for ternary expressions with complex conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[15,16,"("],[23,23,")"],[23,24,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:811", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": [
+"foo = (defined? Bar.baz) ? a : b",
+""],
+"corrected": [
+"foo = defined?(Bar.baz) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,32,26],"severity":"convention","message":"Only use parentheses for ternary expressions with complex conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[15,16,"("],[23,23,")"],[23,24,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:822", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": [
+"foo = (defined? Bar::BAZ) ? a : b",
+""],
+"corrected": [
+"foo = defined?(Bar::BAZ) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,33,27],"severity":"convention","message":"Only use parentheses for ternary expressions with complex conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[15,16,"("],[24,24,")"],[24,25,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:835", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": ["foo = (bar = find_bar) ? a : b"],
+"offenses": []},
+{"spec": "style/ternary_parentheses_spec.rb:839", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": ["foo = baz = (bar = find_bar) ? a : b"],
+"offenses": []},
+{"spec": "style/ternary_parentheses_spec.rb:843", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": ["foo = bar = (bar == 1) ? a : b"],
+"offenses": []},
+{"spec": "style/ternary_parentheses_spec.rb:847", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": ["foo = (bar = baz = find_bar) ? a : b"],
+"offenses": []},
+{"spec": "style/ternary_parentheses_spec.rb:7", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex","AllowSafeAssignment":false}},
+"source": [
+"foo = (bar = find_bar) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,30,24],"severity":"convention","message":"Only use parentheses for ternary expressions with complex conditions.","correctable":false}]},
+{"spec": "style/ternary_parentheses_spec.rb:16", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex","AllowSafeAssignment":false}},
+"source": [
+"foo = bar = (baz = find_baz) ? a : b",
+""],
+"offenses": [{"at":[1,13,1,36,24],"severity":"convention","message":"Only use parentheses for ternary expressions with complex conditions.","correctable":false}]},
+{"spec": "style/ternary_parentheses_spec.rb:25", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex","AllowSafeAssignment":false}},
+"source": [
+"foo = (bar = baz = find_baz) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,36,30],"severity":"convention","message":"Only use parentheses for ternary expressions with complex conditions.","correctable":false}]},
+{"spec": "style/ternary_parentheses_spec.rb:927", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": [
+"foo = (baz? bar) ? a : b",
+""],
+"corrected": [
+"foo = baz?(bar) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,24,18],"severity":"convention","message":"Only use parentheses for ternary expressions with complex conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[11,12,"("],[15,15,")"],[15,16,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:938", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": [
+"foo = (baz.foo? bar) ? a : b",
+""],
+"corrected": [
+"foo = baz.foo?(bar) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,28,22],"severity":"convention","message":"Only use parentheses for ternary expressions with complex conditions.","correctable":true,"safe":true,"edits":[[6,7,""],[15,16,"("],[19,19,")"],[19,20,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:869", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": [
+"(%w(a b).include? params[:t]) ? \"ab\" : \"c\"",
+""],
+"corrected": [
+"%w(a b).include?(params[:t]) ? \"ab\" : \"c\"",
+""],
+"offenses": [{"at":[1,1,1,42,42],"severity":"convention","message":"Only use parentheses for ternary expressions with complex conditions.","correctable":true,"safe":true,"edits":[[0,1,""],[17,18,"("],[28,28,")"],[28,29,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:880", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": [
+"(%w(a b).include? params[:t], 3) ? \"ab\" : \"c\"",
+""],
+"corrected": [
+"%w(a b).include?(params[:t], 3) ? \"ab\" : \"c\"",
+""],
+"offenses": [{"at":[1,1,1,45,45],"severity":"convention","message":"Only use parentheses for ternary expressions with complex conditions.","correctable":true,"safe":true,"edits":[[0,1,""],[17,18,"("],[31,31,")"],[31,32,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:891", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": [
+"(%w(a b).include?(params[:t], x)) ? \"ab\" : \"c\"",
+""],
+"corrected": [
+"%w(a b).include?(params[:t], x) ? \"ab\" : \"c\"",
+""],
+"offenses": [{"at":[1,1,1,46,46],"severity":"convention","message":"Only use parentheses for ternary expressions with complex conditions.","correctable":true,"safe":true,"edits":[[0,1,""],[32,33,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:904", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": [
+"(%w(a b).include? \"a\") ? \"ab\" : \"c\"",
+""],
+"corrected": [
+"%w(a b).include?(\"a\") ? \"ab\" : \"c\"",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Only use parentheses for ternary expressions with complex conditions.","correctable":true,"safe":true,"edits":[[0,1,""],[17,18,"("],[21,21,")"],[21,22,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:915", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": [
+"(%w(a b).include?(\"a\")) ? \"ab\" : \"c\"",
+""],
+"corrected": [
+"%w(a b).include?(\"a\") ? \"ab\" : \"c\"",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Only use parentheses for ternary expressions with complex conditions.","correctable":true,"safe":true,"edits":[[0,1,""],[22,23,""]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:959", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": [
+"foo = 1 + 1 == 2 ? a : b",
+""],
+"corrected": [
+"foo = (1 + 1 == 2) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,24,18],"severity":"convention","message":"Use parentheses for ternary expressions with complex conditions.","correctable":true,"safe":true,"edits":[[6,6,"("],[16,16,")"]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:970", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": [
+"foo = bar && baz ? a : b",
+""],
+"corrected": [
+"foo = (bar && baz) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,24,18],"severity":"convention","message":"Use parentheses for ternary expressions with complex conditions.","correctable":true,"safe":true,"edits":[[6,6,"("],[16,16,")"]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:981", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": [
+"foo = bar && baz || bar ? a : b",
+""],
+"corrected": [
+"foo = (bar && baz || bar) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,31,25],"severity":"convention","message":"Use parentheses for ternary expressions with complex conditions.","correctable":true,"safe":true,"edits":[[6,6,"("],[23,23,")"]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:992", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": [
+"foo = bar && (baz != bar) ? a : b",
+""],
+"corrected": [
+"foo = (bar && (baz != bar)) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,33,27],"severity":"convention","message":"Use parentheses for ternary expressions with complex conditions.","correctable":true,"safe":true,"edits":[[6,6,"("],[25,25,")"]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:1003", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": [
+"foo = 1 < (bar.baz?) ? a : b",
+""],
+"corrected": [
+"foo = (1 < (bar.baz?)) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,28,22],"severity":"convention","message":"Use parentheses for ternary expressions with complex conditions.","correctable":true,"safe":true,"edits":[[6,6,"("],[20,20,")"]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:1014", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": [
+"foo = 1 <= (bar ** baz) ? a : b",
+""],
+"corrected": [
+"foo = (1 <= (bar ** baz)) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,31,25],"severity":"convention","message":"Use parentheses for ternary expressions with complex conditions.","correctable":true,"safe":true,"edits":[[6,6,"("],[23,23,")"]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:1025", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": [
+"foo = 1 >= bar * baz ? a : b",
+""],
+"corrected": [
+"foo = (1 >= bar * baz) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,28,22],"severity":"convention","message":"Use parentheses for ternary expressions with complex conditions.","correctable":true,"safe":true,"edits":[[6,6,"("],[20,20,")"]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:1036", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": [
+"foo = bar + baz ? a : b",
+""],
+"corrected": [
+"foo = (bar + baz) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,23,17],"severity":"convention","message":"Use parentheses for ternary expressions with complex conditions.","correctable":true,"safe":true,"edits":[[6,6,"("],[15,15,")"]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:1047", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": [
+"foo = bar - baz ? a : b",
+""],
+"corrected": [
+"foo = (bar - baz) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,23,17],"severity":"convention","message":"Use parentheses for ternary expressions with complex conditions.","correctable":true,"safe":true,"edits":[[6,6,"("],[15,15,")"]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:1058", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": [
+"foo = bar < baz ? a : b",
+""],
+"corrected": [
+"foo = (bar < baz) ? a : b",
+""],
+"offenses": [{"at":[1,7,1,23,17],"severity":"convention","message":"Use parentheses for ternary expressions with complex conditions.","correctable":true,"safe":true,"edits":[[6,6,"("],[15,15,")"]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:1071", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": [
+"foo = bar = baz == 1 ? a : b",
+""],
+"corrected": [
+"foo = bar = (baz == 1) ? a : b",
+""],
+"offenses": [{"at":[1,13,1,28,16],"severity":"convention","message":"Use parentheses for ternary expressions with complex conditions.","correctable":true,"safe":true,"edits":[[12,12,"("],[20,20,")"]]}]},
+{"spec": "style/ternary_parentheses_spec.rb:1082", "ruby": "2.7", "config": {"Style/TernaryParentheses":{"EnforcedStyle":"require_parentheses_when_complex"}},
+"source": ["foo = (bar = baz == 1) ? a : b"],
+"offenses": []}
+]
+}

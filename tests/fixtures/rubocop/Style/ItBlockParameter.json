@@ -1,0 +1,384 @@
+{
+"cop": "Style/ItBlockParameter",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "allow_single_line",
+"SupportedStyles": ["allow_single_line","only_numbered_parameters","always","disallow"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/it_block_parameter_spec.rb:8", "ruby": "3.4",
+"source": [
+"block do",
+"  do_something(it)",
+"end",
+""],
+"offenses": [{"at":[1,1,3,3,31],"severity":"convention","message":"Avoid using `it` block parameter for multi-line blocks.","correctable":false}]},
+{"spec": "style/it_block_parameter_spec.rb:19", "ruby": "3.4",
+"source": [
+"collection.each",
+"          .foo { puts it }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:26", "ruby": "3.4",
+"source": [
+"block { do_something(_1) }",
+""],
+"corrected": [
+"block { do_something(it) }",
+""],
+"offenses": [{"at":[1,22,1,23,2],"severity":"convention","message":"Use `it` block parameter.","correctable":true,"safe":true,"edits":[[21,23,"it"]]}]},
+{"spec": "style/it_block_parameter_spec.rb:37", "ruby": "3.4",
+"source": [
+"block do",
+"  foo(_1)",
+"  bar(_1)",
+"end",
+""],
+"corrected": [
+"block do",
+"  foo(it)",
+"  bar(it)",
+"end",
+""],
+"offenses": [
+{"at":[2,7,2,8,2],"severity":"convention","message":"Use `it` block parameter.","correctable":true,"safe":true,"edits":[[15,17,"it"]]},
+{"at":[3,7,3,8,2],"severity":"convention","message":"Use `it` block parameter.","correctable":true,"safe":true,"edits":[[25,27,"it"]]}],
+"left": [{"at":[1,1,4,3,32],"severity":"convention","message":"Avoid using `it` block parameter for multi-line blocks.","correctable":false}]},
+{"spec": "style/it_block_parameter_spec.rb:55", "ruby": "3.4",
+"source": [
+"block { do_something(it) }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:61", "ruby": "3.4",
+"source": [
+"block { |arg| do_something(arg) }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:67", "ruby": "3.4",
+"source": [
+"block { do_something(_1, _2) }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:73", "ruby": "3.4",
+"source": [
+"block { do_something(_2) }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:79", "ruby": "3.4",
+"source": [
+"it = do_something",
+"block { do_something(_1) }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:90", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"only_numbered_parameters"}},
+"source": [
+"block { do_something(_1) }",
+""],
+"corrected": [
+"block { do_something(it) }",
+""],
+"offenses": [{"at":[1,22,1,23,2],"severity":"convention","message":"Use `it` block parameter.","correctable":true,"safe":true,"edits":[[21,23,"it"]]}]},
+{"spec": "style/it_block_parameter_spec.rb:101", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"only_numbered_parameters"}},
+"source": [
+"block do",
+"  foo(_1)",
+"  bar(_1)",
+"end",
+""],
+"corrected": [
+"block do",
+"  foo(it)",
+"  bar(it)",
+"end",
+""],
+"offenses": [
+{"at":[2,7,2,8,2],"severity":"convention","message":"Use `it` block parameter.","correctable":true,"safe":true,"edits":[[15,17,"it"]]},
+{"at":[3,7,3,8,2],"severity":"convention","message":"Use `it` block parameter.","correctable":true,"safe":true,"edits":[[25,27,"it"]]}]},
+{"spec": "style/it_block_parameter_spec.rb:119", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"only_numbered_parameters"}},
+"source": [
+"foo { bar(_1, _2) }.baz { qux(_1) }",
+""],
+"corrected": [
+"foo { bar(_1, _2) }.baz { qux(it) }",
+""],
+"offenses": [{"at":[1,31,1,32,2],"severity":"convention","message":"Use `it` block parameter.","correctable":true,"safe":true,"edits":[[30,32,"it"]]}]},
+{"spec": "style/it_block_parameter_spec.rb:130", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"only_numbered_parameters"}},
+"source": [
+"block { do_something(it) }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:136", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"only_numbered_parameters"}},
+"source": [
+"block { |arg| do_something(arg) }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:142", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"only_numbered_parameters"}},
+"source": [
+"block { do_something(_1, _2) }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:148", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"only_numbered_parameters"}},
+"source": [
+"block { do_something(_2) }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:158", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"block { do_something(_1) }",
+""],
+"corrected": [
+"block { do_something(it) }",
+""],
+"offenses": [{"at":[1,22,1,23,2],"severity":"convention","message":"Use `it` block parameter.","correctable":true,"safe":true,"edits":[[21,23,"it"]]}]},
+{"spec": "style/it_block_parameter_spec.rb:169", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"block do",
+"  foo(_1)",
+"  bar(_1)",
+"end",
+""],
+"corrected": [
+"block do",
+"  foo(it)",
+"  bar(it)",
+"end",
+""],
+"offenses": [
+{"at":[2,7,2,8,2],"severity":"convention","message":"Use `it` block parameter.","correctable":true,"safe":true,"edits":[[15,17,"it"]]},
+{"at":[3,7,3,8,2],"severity":"convention","message":"Use `it` block parameter.","correctable":true,"safe":true,"edits":[[25,27,"it"]]}]},
+{"spec": "style/it_block_parameter_spec.rb:187", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"it = do_something",
+"block { |arg| do_something(arg) }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:194", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"it = do_something",
+"block { do_something(_1) }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:201", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"block { |arg| it = do_something; do_something(arg, it) }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:207", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"def foo(it)",
+"  block { do_something(_1) }",
+"end",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:215", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"outer { |it| block { do_something(_1) } }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:221", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"block { do_something(_1) }",
+"it = do_something",
+""],
+"corrected": [
+"block { do_something(it) }",
+"it = do_something",
+""],
+"offenses": [{"at":[1,22,1,23,2],"severity":"convention","message":"Use `it` block parameter.","correctable":true,"safe":true,"edits":[[21,23,"it"]]}]},
+{"spec": "style/it_block_parameter_spec.rb:234", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"def foo",
+"  it = do_something",
+"end",
+"",
+"block { do_something(_1) }",
+""],
+"corrected": [
+"def foo",
+"  it = do_something",
+"end",
+"",
+"block { do_something(it) }",
+""],
+"offenses": [{"at":[5,22,5,23,2],"severity":"convention","message":"Use `it` block parameter.","correctable":true,"safe":true,"edits":[[54,56,"it"]]}]},
+{"spec": "style/it_block_parameter_spec.rb:253", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"block { |arg| other { |x, y| arg } }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:259", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"block { |arg| other { arg } }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:266", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"block { |arg| use(arg); other { |x| log(arg, x) } }",
+""],
+"corrected": [
+"block { |arg| use(arg); other {  log(arg, it) } }",
+""],
+"offenses": [{"at":[1,46,1,46,1],"severity":"convention","message":"Use `it` block parameter.","correctable":true,"safe":true,"edits":[[32,35,""],[45,46,"it"]]}]},
+{"spec": "style/it_block_parameter_spec.rb:277", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"block { |arg| arg.other { |x| x } }",
+""],
+"corrected": [
+"block {  it.other { |x| x } }",
+""],
+"offenses": [{"at":[1,15,1,17,3],"severity":"convention","message":"Use `it` block parameter.","correctable":true,"safe":true,"edits":[[8,13,""],[14,17,"it"]]}]},
+{"spec": "style/it_block_parameter_spec.rb:288", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"block { |arg| other { _1 + arg } }",
+""],
+"corrected": [
+"block { |arg| other { it + arg } }",
+""],
+"offenses": [{"at":[1,23,1,24,2],"severity":"convention","message":"Use `it` block parameter.","correctable":true,"safe":true,"edits":[[22,24,"it"]]}]},
+{"spec": "style/it_block_parameter_spec.rb:299", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"block { |arg| do_something(arg) }",
+""],
+"corrected": [
+"block {  do_something(it) }",
+""],
+"offenses": [{"at":[1,28,1,30,3],"severity":"convention","message":"Use `it` block parameter.","correctable":true,"safe":true,"edits":[[8,13,""],[27,30,"it"]]}]},
+{"spec": "style/it_block_parameter_spec.rb:310", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"block { |arg| do_something(arg:, key: {arg:}) }",
+""],
+"corrected": [
+"block {  do_something(arg: it, key: {arg: it}) }",
+""],
+"offenses": [
+{"at":[1,28,1,30,3],"severity":"convention","message":"Use `it` block parameter.","correctable":true,"safe":true,"edits":[[8,13,""],[30,31,": it"]]},
+{"at":[1,40,1,42,3],"severity":"convention","message":"Use `it` block parameter.","correctable":true,"safe":true,"edits":[[8,13,""],[42,43,": it"]]}]},
+{"spec": "style/it_block_parameter_spec.rb:322", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"block do |arg|",
+"  foo(arg)",
+"  bar(arg)",
+"end",
+""],
+"corrected": [
+"block do ",
+"  foo(it)",
+"  bar(it)",
+"end",
+""],
+"offenses": [
+{"at":[2,7,2,9,3],"severity":"convention","message":"Use `it` block parameter.","correctable":true,"safe":true,"edits":[[9,14,""],[21,24,"it"]]},
+{"at":[3,7,3,9,3],"severity":"convention","message":"Use `it` block parameter.","correctable":true,"safe":true,"edits":[[9,14,""],[32,35,"it"]]}]},
+{"spec": "style/it_block_parameter_spec.rb:340", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"block { do_something(it) }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:346", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"block { do_something(_1, _2) }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:352", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"block { do_something(_2) }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:358", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"block { |foo, bar| do_something(foo, bar) }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:364", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"block do |_|",
+"end",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:371", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"block { |arg| arg = arg.do_something; arg }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:377", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"block { |arg| arg += 1; arg }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:383", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"block { |arg| /(?<arg>foo)/ =~ arg; arg }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:389", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"block { |arg| arg => {key: arg}; arg }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:395", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"block { |arg| other = arg.do_something; other }",
+""],
+"corrected": [
+"block {  other = it.do_something; other }",
+""],
+"offenses": [{"at":[1,23,1,25,3],"severity":"convention","message":"Use `it` block parameter.","correctable":true,"safe":true,"edits":[[8,13,""],[22,25,"it"]]}]},
+{"spec": "style/it_block_parameter_spec.rb:410", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"disallow"}},
+"source": [
+"block { do_something(it) }",
+""],
+"offenses": [{"at":[1,22,1,23,2],"severity":"convention","message":"Avoid using `it` block parameter.","correctable":false}]},
+{"spec": "style/it_block_parameter_spec.rb:419", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"disallow"}},
+"source": [
+"block do",
+"  foo(it)",
+"  bar(it)",
+"end",
+""],
+"offenses": [
+{"at":[2,7,2,8,2],"severity":"convention","message":"Avoid using `it` block parameter.","correctable":false},
+{"at":[3,7,3,8,2],"severity":"convention","message":"Avoid using `it` block parameter.","correctable":false}]},
+{"spec": "style/it_block_parameter_spec.rb:432", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"disallow"}},
+"source": [
+"block { do_something(_1) }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:438", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"disallow"}},
+"source": [
+"block { |arg| do_something(arg) }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:444", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"disallow"}},
+"source": [
+"block { do_something(_1, _2) }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:450", "ruby": "3.4", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"disallow"}},
+"source": [
+"block { do_something(_2) }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:462", "ruby": "3.3", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"only_numbered_parameters"}},
+"source": [
+"block { do_something(_1) }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:472", "ruby": "3.3", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"block { do_something(_1) }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:478", "ruby": "3.3", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"always"}},
+"source": [
+"block { |arg| do_something(arg) }",
+""],
+"offenses": []},
+{"spec": "style/it_block_parameter_spec.rb:488", "ruby": "3.3", "config": {"Style/ItBlockParameter":{"EnforcedStyle":"disallow"}},
+"source": [
+"block { do_something(it) }",
+""],
+"offenses": []}
+]
+}

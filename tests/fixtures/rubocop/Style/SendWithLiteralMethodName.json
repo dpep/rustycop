@@ -1,0 +1,637 @@
+{
+"cop": "Style/SendWithLiteralMethodName",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AllowSend": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/send_with_literal_method_name_spec.rb:5", "ruby": "2.7",
+"source": [
+"obj.public_send(:foo)",
+""],
+"corrected": [
+"obj.foo",
+""],
+"offenses": [{"at":[1,5,1,21,17],"severity":"convention","message":"Use `foo` method call directly instead.","correctable":true,"safe":false,"edits":[[4,21,"foo"]]}]},
+{"spec": "style/send_with_literal_method_name_spec.rb:17", "ruby": "2.7",
+"source": [
+"obj&.public_send(:foo)",
+""],
+"corrected": [
+"obj&.foo",
+""],
+"offenses": [{"at":[1,6,1,22,17],"severity":"convention","message":"Use `foo` method call directly instead.","correctable":true,"safe":false,"edits":[[5,22,"foo"]]}]},
+{"spec": "style/send_with_literal_method_name_spec.rb:31", "ruby": "2.7",
+"source": [
+"obj.public_send(:foo, bar, 42)",
+""],
+"corrected": [
+"obj.foo(bar, 42)",
+""],
+"offenses": [{"at":[1,5,1,30,26],"severity":"convention","message":"Use `foo` method call directly instead.","correctable":true,"safe":false,"edits":[[4,15,"foo"],[16,22,""]]}]},
+{"spec": "style/send_with_literal_method_name_spec.rb:43", "ruby": "2.7",
+"source": [
+"obj&.public_send(:foo, bar, 42)",
+""],
+"corrected": [
+"obj&.foo(bar, 42)",
+""],
+"offenses": [{"at":[1,6,1,31,26],"severity":"convention","message":"Use `foo` method call directly instead.","correctable":true,"safe":false,"edits":[[5,16,"foo"],[17,23,""]]}]},
+{"spec": "style/send_with_literal_method_name_spec.rb:57", "ruby": "2.7",
+"source": [
+"obj.public_send :foo, bar, 42",
+""],
+"corrected": [
+"obj.foo bar, 42",
+""],
+"offenses": [{"at":[1,5,1,29,25],"severity":"convention","message":"Use `foo` method call directly instead.","correctable":true,"safe":false,"edits":[[4,15,"foo"],[16,22,""]]}]},
+{"spec": "style/send_with_literal_method_name_spec.rb:69", "ruby": "2.7",
+"source": [
+"obj&.public_send :foo, bar, 42",
+""],
+"corrected": [
+"obj&.foo bar, 42",
+""],
+"offenses": [{"at":[1,6,1,30,25],"severity":"convention","message":"Use `foo` method call directly instead.","correctable":true,"safe":false,"edits":[[5,16,"foo"],[17,23,""]]}]},
+{"spec": "style/send_with_literal_method_name_spec.rb:83", "ruby": "2.7",
+"source": [
+"public_send(:foo)",
+""],
+"corrected": [
+"foo",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `foo` method call directly instead.","correctable":true,"safe":false,"edits":[[0,17,"foo"]]}]},
+{"spec": "style/send_with_literal_method_name_spec.rb:96", "ruby": "2.7",
+"source": [
+"obj.public_send('foo')",
+""],
+"corrected": [
+"obj.foo",
+""],
+"offenses": [{"at":[1,5,1,22,18],"severity":"convention","message":"Use `foo` method call directly instead.","correctable":true,"safe":false,"edits":[[4,22,"foo"]]}]},
+{"spec": "style/send_with_literal_method_name_spec.rb:108", "ruby": "2.7",
+"source": [
+"obj&.public_send('foo')",
+""],
+"corrected": [
+"obj&.foo",
+""],
+"offenses": [{"at":[1,6,1,23,18],"severity":"convention","message":"Use `foo` method call directly instead.","correctable":true,"safe":false,"edits":[[5,23,"foo"]]}]},
+{"spec": "style/send_with_literal_method_name_spec.rb:122", "ruby": "2.7",
+"source": [
+"obj.public_send(\"name_with_underscore\")",
+""],
+"corrected": [
+"obj.name_with_underscore",
+""],
+"offenses": [{"at":[1,5,1,39,35],"severity":"convention","message":"Use `name_with_underscore` method call directly instead.","correctable":true,"safe":false,"edits":[[4,39,"name_with_underscore"]]}]},
+{"spec": "style/send_with_literal_method_name_spec.rb:134", "ruby": "2.7",
+"source": [
+"obj&.public_send(\"name_with_underscore\")",
+""],
+"corrected": [
+"obj&.name_with_underscore",
+""],
+"offenses": [{"at":[1,6,1,40,35],"severity":"convention","message":"Use `name_with_underscore` method call directly instead.","correctable":true,"safe":false,"edits":[[5,40,"name_with_underscore"]]}]},
+{"spec": "style/send_with_literal_method_name_spec.rb:148", "ruby": "2.7",
+"source": [
+"obj.public_send(variable)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:155", "ruby": "2.7",
+"source": [
+"obj&.public_send(variable)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:164", "ruby": "2.7",
+"source": [
+"obj.public_send(\"#{interpolated}string\")",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:171", "ruby": "2.7",
+"source": [
+"obj&.public_send(\"#{interpolated}string\")",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:180", "ruby": "2.7",
+"source": [
+"obj.public_send(\"name with space\")",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:187", "ruby": "2.7",
+"source": [
+"obj&.public_send(\"name with space\")",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:196", "ruby": "2.7",
+"source": [
+"obj.public_send(\"\\xF8\")",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:204", "ruby": "2.7",
+"source": [
+"obj.public_send(\"name-with-hyphen\")",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:211", "ruby": "2.7",
+"source": [
+"obj&.public_send(\"name-with-hyphen\")",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:220", "ruby": "2.7",
+"source": [
+"obj.public_send(\"name=\")",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:227", "ruby": "2.7",
+"source": [
+"obj&.public_send(\"name=\")",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:236", "ruby": "2.7",
+"source": [
+"obj.public_send(\"{brackets}\")",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:243", "ruby": "2.7",
+"source": [
+"obj&.public_send(\"{brackets}\")",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:252", "ruby": "2.7",
+"source": [
+"obj.public_send(\"[square_brackets]\")",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:259", "ruby": "2.7",
+"source": [
+"obj&.public_send(\"[square_brackets]\")",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:BEGIN)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:END)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:alias)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:and)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:begin)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:break)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:case)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:class)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:def)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:defined?)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:do)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:else)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:elsif)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:end)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:ensure)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:false)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:for)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:if)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:in)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:module)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:next)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:nil)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:not)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:or)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:redo)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:rescue)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:retry)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:return)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:self)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:super)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:then)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:true)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:undef)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:unless)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:until)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:when)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:while)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:268", "ruby": "2.7",
+"source": [
+"obj.public_send(:yield)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:BEGIN)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:END)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:alias)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:and)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:begin)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:break)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:case)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:class)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:def)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:defined?)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:do)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:else)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:elsif)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:end)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:ensure)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:false)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:for)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:if)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:in)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:module)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:next)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:nil)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:not)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:or)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:redo)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:rescue)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:retry)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:return)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:self)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:super)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:then)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:true)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:undef)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:unless)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:until)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:when)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:while)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:277", "ruby": "2.7",
+"source": [
+"obj&.public_send(:yield)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:288", "ruby": "2.7",
+"source": [
+"obj.public_send(42)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:295", "ruby": "2.7",
+"source": [
+"obj&.public_send(42)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:304", "ruby": "2.7",
+"source": [
+"obj.public_send",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:311", "ruby": "2.7",
+"source": [
+"obj&.public_send",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:320", "ruby": "2.7",
+"source": [
+"obj.foo",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:327", "ruby": "2.7",
+"source": [
+"obj&.foo",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:339", "ruby": "2.7",
+"source": [
+"obj.send(:foo)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:346", "ruby": "2.7",
+"source": [
+"obj&.send(:foo)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:355", "ruby": "2.7",
+"source": [
+"obj.__send__(:foo)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:362", "ruby": "2.7",
+"source": [
+"obj&.__send__(:foo)",
+""],
+"offenses": []},
+{"spec": "style/send_with_literal_method_name_spec.rb:375", "ruby": "2.7", "config": {"Style/SendWithLiteralMethodName":{"AllowSend":false}},
+"source": [
+"obj.send(:foo)",
+""],
+"corrected": [
+"obj.foo",
+""],
+"offenses": [{"at":[1,5,1,14,10],"severity":"convention","message":"Use `foo` method call directly instead.","correctable":true,"safe":false,"edits":[[4,14,"foo"]]}]},
+{"spec": "style/send_with_literal_method_name_spec.rb:387", "ruby": "2.7", "config": {"Style/SendWithLiteralMethodName":{"AllowSend":false}},
+"source": [
+"obj&.send(:foo)",
+""],
+"corrected": [
+"obj&.foo",
+""],
+"offenses": [{"at":[1,6,1,15,10],"severity":"convention","message":"Use `foo` method call directly instead.","correctable":true,"safe":false,"edits":[[5,15,"foo"]]}]},
+{"spec": "style/send_with_literal_method_name_spec.rb:401", "ruby": "2.7", "config": {"Style/SendWithLiteralMethodName":{"AllowSend":false}},
+"source": [
+"obj.__send__(:foo)",
+""],
+"corrected": [
+"obj.foo",
+""],
+"offenses": [{"at":[1,5,1,18,14],"severity":"convention","message":"Use `foo` method call directly instead.","correctable":true,"safe":false,"edits":[[4,18,"foo"]]}]},
+{"spec": "style/send_with_literal_method_name_spec.rb:413", "ruby": "2.7", "config": {"Style/SendWithLiteralMethodName":{"AllowSend":false}},
+"source": [
+"obj&.__send__(:foo)",
+""],
+"corrected": [
+"obj&.foo",
+""],
+"offenses": [{"at":[1,6,1,19,14],"severity":"convention","message":"Use `foo` method call directly instead.","correctable":true,"safe":false,"edits":[[5,19,"foo"]]}]}
+]
+}

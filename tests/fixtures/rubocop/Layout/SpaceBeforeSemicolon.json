@@ -1,0 +1,83 @@
+{
+"cop": "Layout/SpaceBeforeSemicolon",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "layout/space_before_semicolon_spec.rb:13", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideBlockBraces":{},"Layout/SpaceInsideParens":{}},
+"source": [
+"x = 1 ; y = 2",
+""],
+"corrected": [
+"x = 1; y = 2",
+""],
+"offenses": [{"at":[1,6,1,6,1],"severity":"convention","message":"Space found before semicolon.","correctable":true,"safe":true,"edits":[[5,6,""]]}]},
+{"spec": "layout/space_before_semicolon_spec.rb:24", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideBlockBraces":{},"Layout/SpaceInsideParens":{}},
+"source": ["x = 1; y = 2"],
+"offenses": []},
+{"spec": "layout/space_before_semicolon_spec.rb:28", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideBlockBraces":{},"Layout/SpaceInsideParens":{}},
+"source": [
+"x = 1  ; y = 2",
+""],
+"corrected": [
+"x = 1; y = 2",
+""],
+"offenses": [{"at":[1,6,1,7,2],"severity":"convention","message":"Space found before semicolon.","correctable":true,"safe":true,"edits":[[5,7,""]]}]},
+{"spec": "layout/space_before_semicolon_spec.rb:51", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideBlockBraces":{"Enabled":true,"EnforcedStyle":"space"},"Layout/SpaceInsideParens":{}},
+"source": ["test { ; }"],
+"offenses": []},
+{"spec": "layout/space_before_semicolon_spec.rb:55", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideBlockBraces":{"Enabled":true,"EnforcedStyle":"space"},"Layout/SpaceInsideParens":{}},
+"source": ["-> { ; }"],
+"offenses": []},
+{"spec": "layout/space_before_semicolon_spec.rb:41", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideBlockBraces":{"Enabled":true,"EnforcedStyle":"space"},"Layout/SpaceInsideParens":{}},
+"source": ["test {; }"],
+"offenses": []},
+{"spec": "layout/space_before_semicolon_spec.rb:65", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideBlockBraces":{"Enabled":true,"EnforcedStyle":"no_space"},"Layout/SpaceInsideParens":{}},
+"source": [
+"test { ; }",
+""],
+"corrected": [
+"test {; }",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"Space found before semicolon.","correctable":true,"safe":true,"edits":[[6,7,""]]}]},
+{"spec": "layout/space_before_semicolon_spec.rb:41", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideBlockBraces":{"Enabled":true,"EnforcedStyle":"no_space"},"Layout/SpaceInsideParens":{}},
+"source": ["test {; }"],
+"offenses": []},
+{"spec": "layout/space_before_semicolon_spec.rb:82", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideBlockBraces":{},"Layout/SpaceInsideParens":{"Enabled":true,"EnforcedStyle":"space"}},
+"source": ["( ; )"],
+"offenses": []},
+{"spec": "layout/space_before_semicolon_spec.rb:90", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideBlockBraces":{},"Layout/SpaceInsideParens":{"Enabled":true,"EnforcedStyle":"compact"}},
+"source": ["( ; )"],
+"offenses": []},
+{"spec": "layout/space_before_semicolon_spec.rb:98", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideBlockBraces":{},"Layout/SpaceInsideParens":{"Enabled":true,"EnforcedStyle":"no_space"}},
+"source": [
+"( ; )",
+""],
+"corrected": [
+"(; )",
+""],
+"offenses": [{"at":[1,2,1,2,1],"severity":"convention","message":"Space found before semicolon.","correctable":true,"safe":true,"edits":[[1,2,""]]}]},
+{"spec": "layout/space_before_semicolon_spec.rb:113", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideBlockBraces":{},"Layout/SpaceInsideParens":{"Enabled":false,"EnforcedStyle":"space"}},
+"source": [
+"( ; )",
+""],
+"corrected": [
+"(; )",
+""],
+"offenses": [{"at":[1,2,1,2,1],"severity":"convention","message":"Space found before semicolon.","correctable":true,"safe":true,"edits":[[1,2,""]]}]},
+{"spec": "layout/space_before_semicolon_spec.rb:127", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideBlockBraces":{},"Layout/SpaceInsideParens":{}},
+"source": [
+"<<~STR ; x = 1",
+"  text",
+"STR",
+""],
+"corrected": [
+"<<~STR; x = 1",
+"  text",
+"STR",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"Space found before semicolon.","correctable":true,"safe":true,"edits":[[6,7,""]]}]}
+]
+}

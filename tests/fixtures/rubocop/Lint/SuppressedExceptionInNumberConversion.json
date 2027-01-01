@@ -1,0 +1,243 @@
+{
+"cop": "Lint/SuppressedExceptionInNumberConversion",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/suppressed_exception_in_number_conversion_spec.rb:4", "ruby": "2.6",
+"source": [
+"Integer(arg) rescue nil",
+""],
+"corrected": [
+"Integer(arg, exception: false)",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"warning","message":"Use `Integer(arg, exception: false)` instead.","correctable":true,"safe":false,"edits":[[0,23,"Integer(arg, exception: false)"]]}]},
+{"spec": "lint/suppressed_exception_in_number_conversion_spec.rb:15", "ruby": "2.6",
+"source": [
+"Integer(arg, base) rescue nil",
+""],
+"corrected": [
+"Integer(arg, base, exception: false)",
+""],
+"offenses": [{"at":[1,1,1,29,29],"severity":"warning","message":"Use `Integer(arg, base, exception: false)` instead.","correctable":true,"safe":false,"edits":[[0,29,"Integer(arg, base, exception: false)"]]}]},
+{"spec": "lint/suppressed_exception_in_number_conversion_spec.rb:26", "ruby": "2.6",
+"source": [
+"Float(arg) rescue nil",
+""],
+"corrected": [
+"Float(arg, exception: false)",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"warning","message":"Use `Float(arg, exception: false)` instead.","correctable":true,"safe":false,"edits":[[0,21,"Float(arg, exception: false)"]]}]},
+{"spec": "lint/suppressed_exception_in_number_conversion_spec.rb:37", "ruby": "2.6",
+"source": [
+"BigDecimal(s) rescue nil",
+""],
+"corrected": [
+"BigDecimal(s, exception: false)",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"warning","message":"Use `BigDecimal(s, exception: false)` instead.","correctable":true,"safe":false,"edits":[[0,24,"BigDecimal(s, exception: false)"]]}]},
+{"spec": "lint/suppressed_exception_in_number_conversion_spec.rb:48", "ruby": "2.6",
+"source": [
+"BigDecimal(s, n) rescue nil",
+""],
+"corrected": [
+"BigDecimal(s, n, exception: false)",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"warning","message":"Use `BigDecimal(s, n, exception: false)` instead.","correctable":true,"safe":false,"edits":[[0,27,"BigDecimal(s, n, exception: false)"]]}]},
+{"spec": "lint/suppressed_exception_in_number_conversion_spec.rb:59", "ruby": "2.6",
+"source": [
+"Complex(s) rescue nil",
+""],
+"corrected": [
+"Complex(s, exception: false)",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"warning","message":"Use `Complex(s, exception: false)` instead.","correctable":true,"safe":false,"edits":[[0,21,"Complex(s, exception: false)"]]}]},
+{"spec": "lint/suppressed_exception_in_number_conversion_spec.rb:70", "ruby": "2.6",
+"source": [
+"Complex(r, i) rescue nil",
+""],
+"corrected": [
+"Complex(r, i, exception: false)",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"warning","message":"Use `Complex(r, i, exception: false)` instead.","correctable":true,"safe":false,"edits":[[0,24,"Complex(r, i, exception: false)"]]}]},
+{"spec": "lint/suppressed_exception_in_number_conversion_spec.rb:81", "ruby": "2.6",
+"source": [
+"Rational(x) rescue nil",
+""],
+"corrected": [
+"Rational(x, exception: false)",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"warning","message":"Use `Rational(x, exception: false)` instead.","correctable":true,"safe":false,"edits":[[0,22,"Rational(x, exception: false)"]]}]},
+{"spec": "lint/suppressed_exception_in_number_conversion_spec.rb:92", "ruby": "2.6",
+"source": [
+"Rational(x, y) rescue nil",
+""],
+"corrected": [
+"Rational(x, y, exception: false)",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"warning","message":"Use `Rational(x, y, exception: false)` instead.","correctable":true,"safe":false,"edits":[[0,25,"Rational(x, y, exception: false)"]]}]},
+{"spec": "lint/suppressed_exception_in_number_conversion_spec.rb:103", "ruby": "2.6",
+"source": [
+"begin",
+"  Integer(arg)",
+"rescue",
+"  nil",
+"end",
+""],
+"corrected": [
+"Integer(arg, exception: false)",
+""],
+"offenses": [{"at":[1,1,5,3,37],"severity":"warning","message":"Use `Integer(arg, exception: false)` instead.","correctable":true,"safe":false,"edits":[[0,37,"Integer(arg, exception: false)"]]}]},
+{"spec": "lint/suppressed_exception_in_number_conversion_spec.rb:118", "ruby": "2.6",
+"source": [
+"begin",
+"  Integer(arg)",
+"rescue ArgumentError",
+"  nil",
+"end",
+""],
+"corrected": [
+"Integer(arg, exception: false)",
+""],
+"offenses": [{"at":[1,1,5,3,51],"severity":"warning","message":"Use `Integer(arg, exception: false)` instead.","correctable":true,"safe":false,"edits":[[0,51,"Integer(arg, exception: false)"]]}]},
+{"spec": "lint/suppressed_exception_in_number_conversion_spec.rb:133", "ruby": "2.6",
+"source": [
+"begin",
+"  Integer(arg)",
+"rescue ArgumentError, TypeError",
+"  nil",
+"end",
+""],
+"corrected": [
+"Integer(arg, exception: false)",
+""],
+"offenses": [{"at":[1,1,5,3,62],"severity":"warning","message":"Use `Integer(arg, exception: false)` instead.","correctable":true,"safe":false,"edits":[[0,62,"Integer(arg, exception: false)"]]}]},
+{"spec": "lint/suppressed_exception_in_number_conversion_spec.rb:148", "ruby": "2.6",
+"source": [
+"begin",
+"  Integer(arg)",
+"rescue ::ArgumentError, ::TypeError",
+"  nil",
+"end",
+""],
+"corrected": [
+"Integer(arg, exception: false)",
+""],
+"offenses": [{"at":[1,1,5,3,66],"severity":"warning","message":"Use `Integer(arg, exception: false)` instead.","correctable":true,"safe":false,"edits":[[0,66,"Integer(arg, exception: false)"]]}]},
+{"spec": "lint/suppressed_exception_in_number_conversion_spec.rb:163", "ruby": "2.6",
+"source": [
+"begin",
+"  Integer(arg)",
+"rescue CustomError",
+"  nil",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/suppressed_exception_in_number_conversion_spec.rb:173", "ruby": "2.6",
+"source": [
+"begin",
+"  Integer(arg)",
+"rescue",
+"end",
+""],
+"corrected": [
+"Integer(arg, exception: false)",
+""],
+"offenses": [{"at":[1,1,4,3,31],"severity":"warning","message":"Use `Integer(arg, exception: false)` instead.","correctable":true,"safe":false,"edits":[[0,31,"Integer(arg, exception: false)"]]}]},
+{"spec": "lint/suppressed_exception_in_number_conversion_spec.rb:187", "ruby": "2.6",
+"source": [
+"Kernel::Integer(arg) rescue nil",
+""],
+"corrected": [
+"Kernel::Integer(arg, exception: false)",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"warning","message":"Use `Kernel::Integer(arg, exception: false)` instead.","correctable":true,"safe":false,"edits":[[0,31,"Kernel::Integer(arg, exception: false)"]]}]},
+{"spec": "lint/suppressed_exception_in_number_conversion_spec.rb:198", "ruby": "2.6",
+"source": [
+"::Kernel::Integer(arg) rescue nil",
+""],
+"corrected": [
+"::Kernel::Integer(arg, exception: false)",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"warning","message":"Use `::Kernel::Integer(arg, exception: false)` instead.","correctable":true,"safe":false,"edits":[[0,33,"::Kernel::Integer(arg, exception: false)"]]}]},
+{"spec": "lint/suppressed_exception_in_number_conversion_spec.rb:209", "ruby": "2.6",
+"source": [
+"::Kernel&.Integer(arg) rescue nil",
+""],
+"corrected": [
+"::Kernel&.Integer(arg, exception: false)",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"warning","message":"Use `::Kernel&.Integer(arg, exception: false)` instead.","correctable":true,"safe":false,"edits":[[0,33,"::Kernel&.Integer(arg, exception: false)"]]}]},
+{"spec": "lint/suppressed_exception_in_number_conversion_spec.rb:220", "ruby": "2.6",
+"source": [
+"::Kernel&.Float(arg) rescue nil",
+""],
+"corrected": [
+"::Kernel&.Float(arg, exception: false)",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"warning","message":"Use `::Kernel&.Float(arg, exception: false)` instead.","correctable":true,"safe":false,"edits":[[0,31,"::Kernel&.Float(arg, exception: false)"]]}]},
+{"spec": "lint/suppressed_exception_in_number_conversion_spec.rb:231", "ruby": "2.6",
+"source": [
+"Integer(42, exception: false)",
+""],
+"offenses": []},
+{"spec": "lint/suppressed_exception_in_number_conversion_spec.rb:237", "ruby": "2.6",
+"source": [
+"Integer(arg, exception: false) rescue nil",
+""],
+"offenses": []},
+{"spec": "lint/suppressed_exception_in_number_conversion_spec.rb:243", "ruby": "2.6",
+"source": [
+"BigDecimal(arg, exception: false) rescue nil",
+""],
+"offenses": []},
+{"spec": "lint/suppressed_exception_in_number_conversion_spec.rb:249", "ruby": "2.6",
+"source": [
+"Integer(arg) rescue 42",
+""],
+"offenses": []},
+{"spec": "lint/suppressed_exception_in_number_conversion_spec.rb:255", "ruby": "2.6",
+"source": [
+"begin",
+"  Integer(arg)",
+"rescue",
+"  42",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/suppressed_exception_in_number_conversion_spec.rb:265", "ruby": "2.6",
+"source": [
+"begin",
+"  Integer(arg)",
+"rescue",
+"  nil",
+"else",
+"  42",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/suppressed_exception_in_number_conversion_spec.rb:277", "ruby": "2.6",
+"source": [
+"begin",
+"  Integer(arg)",
+"  do_something",
+"rescue",
+"  42",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/suppressed_exception_in_number_conversion_spec.rb:288", "ruby": "2.6",
+"source": [
+"Float(arg, unexpected_arg) rescue nil",
+""],
+"offenses": []},
+{"spec": "lint/suppressed_exception_in_number_conversion_spec.rb:295", "ruby": "2.5",
+"source": [
+"Integer(arg) rescue nil",
+""],
+"offenses": []}
+]
+}

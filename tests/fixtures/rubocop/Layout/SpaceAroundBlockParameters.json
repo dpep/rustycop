@@ -1,0 +1,344 @@
+{
+"cop": "Layout/SpaceAroundBlockParameters",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyleInsidePipes": "no_space",
+"SupportedStylesInsidePipes": ["space","no_space"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "layout/space_around_block_parameters_spec.rb:24", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": ["{}.each { |x, y| puts x }"],
+"offenses": []},
+{"spec": "layout/space_around_block_parameters_spec.rb:28", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": ["{}.each { |x, y| }"],
+"offenses": []},
+{"spec": "layout/space_around_block_parameters_spec.rb:32", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": ["{}.each { |x,y| puts x }"],
+"offenses": []},
+{"spec": "layout/space_around_block_parameters_spec.rb:37", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"some_result = lambda do |",
+"  so_many,",
+"  parameters,",
+"  it_will,",
+"  be_too_long,",
+"  for_one_line",
+"|",
+"  do_something",
+"end",
+""],
+"offenses": []},
+{"spec": "layout/space_around_block_parameters_spec.rb:52", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": ["->(x, y) { puts x }"],
+"offenses": []},
+{"spec": "layout/space_around_block_parameters_spec.rb:56", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"{}.each { | x| puts x }",
+""],
+"corrected": [
+"{}.each { |x| puts x }",
+""],
+"offenses": [{"at":[1,12,1,12,1],"severity":"convention","message":"Space before first block parameter detected.","correctable":true,"safe":true,"edits":[[11,12,""]]}]},
+{"spec": "layout/space_around_block_parameters_spec.rb:67", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"{}.each { |x, y  | puts x }",
+""],
+"corrected": [
+"{}.each { |x, y| puts x }",
+""],
+"offenses": [{"at":[1,16,1,17,2],"severity":"convention","message":"Space after last block parameter detected.","correctable":true,"safe":true,"edits":[[15,17,""]]}]},
+{"spec": "layout/space_around_block_parameters_spec.rb:78", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"{}.each { |x, y|puts x }",
+""],
+"corrected": [
+"{}.each { |x, y| puts x }",
+""],
+"offenses": [{"at":[1,16,1,16,1],"severity":"convention","message":"Space after closing `|` missing.","correctable":true,"safe":true,"edits":[[16,16," "]]}]},
+{"spec": "layout/space_around_block_parameters_spec.rb:89", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"->( x, y) { puts x }",
+""],
+"corrected": [
+"->(x, y) { puts x }",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Space before first block parameter detected.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_around_block_parameters_spec.rb:100", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"->(x, y  ) { puts x }",
+""],
+"corrected": [
+"->(x, y) { puts x }",
+""],
+"offenses": [{"at":[1,8,1,9,2],"severity":"convention","message":"Space after last block parameter detected.","correctable":true,"safe":true,"edits":[[7,9,""]]}]},
+{"spec": "layout/space_around_block_parameters_spec.rb:111", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"{}.each do |x, y|",
+"  puts x",
+"end",
+""],
+"offenses": []},
+{"spec": "layout/space_around_block_parameters_spec.rb:119", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"{}.each { |x,   y| puts x }",
+""],
+"corrected": [
+"{}.each { |x, y| puts x }",
+""],
+"offenses": [{"at":[1,14,1,15,2],"severity":"convention","message":"Extra space before block parameter detected.","correctable":true,"safe":true,"edits":[[13,15,""]]}]},
+{"spec": "layout/space_around_block_parameters_spec.rb:130", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"{}.each { |a,  (x,  y),  z| puts x }",
+""],
+"corrected": [
+"{}.each { |a, (x, y), z| puts x }",
+""],
+"offenses": [
+{"at":[1,19,1,19,1],"severity":"convention","message":"Extra space before block parameter detected.","correctable":true,"safe":true,"edits":[[18,19,""]]},
+{"at":[1,14,1,14,1],"severity":"convention","message":"Extra space before block parameter detected.","correctable":true,"safe":true,"edits":[[13,14,""]]},
+{"at":[1,24,1,24,1],"severity":"convention","message":"Extra space before block parameter detected.","correctable":true,"safe":true,"edits":[[23,24,""]]}]},
+{"spec": "layout/space_around_block_parameters_spec.rb:167", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"{}.each { |  x=5,  (y,*z) |puts x }",
+""],
+"corrected": [
+"{}.each { |x=5, (y,*z)| puts x }",
+""],
+"offenses": [
+{"at":[1,12,1,13,2],"severity":"convention","message":"Space before first block parameter detected.","correctable":true,"safe":true,"edits":[[11,13,""]]},
+{"at":[1,26,1,26,1],"severity":"convention","message":"Space after last block parameter detected.","correctable":true,"safe":true,"edits":[[25,26,""]]},
+{"at":[1,27,1,27,1],"severity":"convention","message":"Space after closing `|` missing.","correctable":true,"safe":true,"edits":[[27,27," "]]},
+{"at":[1,12,1,12,1],"severity":"convention","message":"Extra space before block parameter detected.","correctable":true,"safe":true,"edits":[[11,12,""]]},
+{"at":[1,18,1,18,1],"severity":"convention","message":"Extra space before block parameter detected.","correctable":true,"safe":true,"edits":[[17,18,""]]}]},
+{"spec": "layout/space_around_block_parameters_spec.rb:182", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"->(  a,  b, c) { puts a }",
+""],
+"corrected": [
+"->(a, b, c) { puts a }",
+""],
+"offenses": [
+{"at":[1,4,1,5,2],"severity":"convention","message":"Space before first block parameter detected.","correctable":true,"safe":true,"edits":[[3,5,""]]},
+{"at":[1,4,1,4,1],"severity":"convention","message":"Extra space before block parameter detected.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,8,1,8,1],"severity":"convention","message":"Extra space before block parameter detected.","correctable":true,"safe":true,"edits":[[7,8,""]]}]},
+{"spec": "layout/space_around_block_parameters_spec.rb:5", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": ["{}.each {}"],
+"offenses": []},
+{"spec": "layout/space_around_block_parameters_spec.rb:9", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": ["->() { puts \"a\" }"],
+"offenses": []},
+{"spec": "layout/space_around_block_parameters_spec.rb:13", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": ["->a { puts a }"],
+"offenses": []},
+{"spec": "layout/space_around_block_parameters_spec.rb:144", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"{}.each { |x, | puts x }",
+""],
+"corrected": [
+"{}.each { |x,| puts x }",
+""],
+"offenses": [{"at":[1,14,1,14,1],"severity":"convention","message":"Space after last block parameter detected.","correctable":true,"safe":true,"edits":[[13,14,""]]}]},
+{"spec": "layout/space_around_block_parameters_spec.rb:155", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"{}.each { |x , | puts x }",
+""],
+"corrected": [
+"{}.each { |x ,| puts x }",
+""],
+"offenses": [{"at":[1,15,1,15,1],"severity":"convention","message":"Space after last block parameter detected.","correctable":true,"safe":true,"edits":[[14,15,""]]}]},
+{"spec": "layout/space_around_block_parameters_spec.rb:202", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": ["{}.each { | x, y | puts x }"],
+"offenses": []},
+{"spec": "layout/space_around_block_parameters_spec.rb:206", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": ["{}.each { | x, y | }"],
+"offenses": []},
+{"spec": "layout/space_around_block_parameters_spec.rb:210", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": ["{}.each { | x,y | puts x }"],
+"offenses": []},
+{"spec": "layout/space_around_block_parameters_spec.rb:215", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": ["->( x, y ) { puts x }"],
+"offenses": []},
+{"spec": "layout/space_around_block_parameters_spec.rb:219", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"{}.each { |x | puts x }",
+""],
+"corrected": [
+"{}.each { | x | puts x }",
+""],
+"offenses": [{"at":[1,12,1,12,1],"severity":"convention","message":"Space before first block parameter missing.","correctable":true,"safe":true,"edits":[[11,11," "]]}]},
+{"spec": "layout/space_around_block_parameters_spec.rb:230", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"{}.each { | x, y| puts x }",
+""],
+"corrected": [
+"{}.each { | x, y | puts x }",
+""],
+"offenses": [{"at":[1,16,1,16,1],"severity":"convention","message":"Space after last block parameter missing.","correctable":true,"safe":true,"edits":[[16,16," "]]}]},
+{"spec": "layout/space_around_block_parameters_spec.rb:241", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"{}.each { |  x | puts x }",
+""],
+"corrected": [
+"{}.each { | x | puts x }",
+""],
+"offenses": [{"at":[1,12,1,12,1],"severity":"convention","message":"Extra space before first block parameter detected.","correctable":true,"safe":true,"edits":[[11,12,""]]}]},
+{"spec": "layout/space_around_block_parameters_spec.rb:252", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"{}.each { | x, y   | puts x }",
+""],
+"corrected": [
+"{}.each { | x, y | puts x }",
+""],
+"offenses": [{"at":[1,18,1,19,2],"severity":"convention","message":"Extra space after last block parameter detected.","correctable":true,"safe":true,"edits":[[17,19,""]]}]},
+{"spec": "layout/space_around_block_parameters_spec.rb:263", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"{}.each { | x, y |puts x }",
+""],
+"corrected": [
+"{}.each { | x, y | puts x }",
+""],
+"offenses": [{"at":[1,18,1,18,1],"severity":"convention","message":"Space after closing `|` missing.","correctable":true,"safe":true,"edits":[[18,18," "]]}]},
+{"spec": "layout/space_around_block_parameters_spec.rb:274", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"->(x ) { puts x }",
+""],
+"corrected": [
+"->( x ) { puts x }",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Space before first block parameter missing.","correctable":true,"safe":true,"edits":[[3,3," "]]}]},
+{"spec": "layout/space_around_block_parameters_spec.rb:285", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"->( x, y) { puts x }",
+""],
+"corrected": [
+"->( x, y ) { puts x }",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Space after last block parameter missing.","correctable":true,"safe":true,"edits":[[8,8," "]]}]},
+{"spec": "layout/space_around_block_parameters_spec.rb:296", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"->(  x ) { puts x }",
+""],
+"corrected": [
+"->( x ) { puts x }",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Extra space before first block parameter detected.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_around_block_parameters_spec.rb:307", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"->( x, y   ) { puts x }",
+""],
+"corrected": [
+"->( x, y ) { puts x }",
+""],
+"offenses": [{"at":[1,10,1,11,2],"severity":"convention","message":"Extra space after last block parameter detected.","correctable":true,"safe":true,"edits":[[9,11,""]]}]},
+{"spec": "layout/space_around_block_parameters_spec.rb:318", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"{}.each do | x, y |",
+"  puts x",
+"end",
+""],
+"offenses": []},
+{"spec": "layout/space_around_block_parameters_spec.rb:326", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"{}.each { | x,   y | puts x }",
+""],
+"corrected": [
+"{}.each { | x, y | puts x }",
+""],
+"offenses": [{"at":[1,15,1,16,2],"severity":"convention","message":"Extra space before block parameter detected.","correctable":true,"safe":true,"edits":[[14,16,""]]}]},
+{"spec": "layout/space_around_block_parameters_spec.rb:337", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"{}.each { |(x,  y),  z| puts x }",
+""],
+"corrected": [
+"{}.each { | (x, y), z | puts x }",
+""],
+"offenses": [
+{"at":[1,12,1,18,7],"severity":"convention","message":"Space before first block parameter missing.","correctable":true,"safe":true,"edits":[[11,11," "]]},
+{"at":[1,22,1,22,1],"severity":"convention","message":"Space after last block parameter missing.","correctable":true,"safe":true,"edits":[[22,22," "]]},
+{"at":[1,15,1,15,1],"severity":"convention","message":"Extra space before block parameter detected.","correctable":true,"safe":true,"edits":[[14,15,""]]},
+{"at":[1,20,1,20,1],"severity":"convention","message":"Extra space before block parameter detected.","correctable":true,"safe":true,"edits":[[19,20,""]]}]},
+{"spec": "layout/space_around_block_parameters_spec.rb:372", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"{}.each { |  x=5,  (y,*z)|puts x }",
+""],
+"corrected": [
+"{}.each { | x=5, (y,*z) | puts x }",
+""],
+"offenses": [
+{"at":[1,12,1,12,1],"severity":"convention","message":"Extra space before first block parameter detected.","correctable":true,"safe":true,"edits":[[11,12,""]]},
+{"at":[1,20,1,25,6],"severity":"convention","message":"Space after last block parameter missing.","correctable":true,"safe":true,"edits":[[25,25," "]]},
+{"at":[1,26,1,26,1],"severity":"convention","message":"Space after closing `|` missing.","correctable":true,"safe":true,"edits":[[26,26," "]]},
+{"at":[1,18,1,18,1],"severity":"convention","message":"Extra space before block parameter detected.","correctable":true,"safe":true,"edits":[[17,18,""]]}]},
+{"spec": "layout/space_around_block_parameters_spec.rb:387", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"{}.each { |x, z| puts x }",
+""],
+"corrected": [
+"{}.each { | x, z | puts x }",
+""],
+"offenses": [
+{"at":[1,12,1,12,1],"severity":"convention","message":"Space before first block parameter missing.","correctable":true,"safe":true,"edits":[[11,11," "]]},
+{"at":[1,15,1,15,1],"severity":"convention","message":"Space after last block parameter missing.","correctable":true,"safe":true,"edits":[[15,15," "]]}]},
+{"spec": "layout/space_around_block_parameters_spec.rb:399", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"->(  x,  y) { puts x }",
+""],
+"corrected": [
+"->( x, y ) { puts x }",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Extra space before first block parameter detected.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,10,1,10,1],"severity":"convention","message":"Space after last block parameter missing.","correctable":true,"safe":true,"edits":[[10,10," "]]},
+{"at":[1,8,1,8,1],"severity":"convention","message":"Extra space before block parameter detected.","correctable":true,"safe":true,"edits":[[7,8,""]]}]},
+{"spec": "layout/space_around_block_parameters_spec.rb:5", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": ["{}.each {}"],
+"offenses": []},
+{"spec": "layout/space_around_block_parameters_spec.rb:9", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": ["->() { puts \"a\" }"],
+"offenses": []},
+{"spec": "layout/space_around_block_parameters_spec.rb:13", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": ["->a { puts a }"],
+"offenses": []},
+{"spec": "layout/space_around_block_parameters_spec.rb:352", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": ["{}.each { | x, | puts x }"],
+"offenses": []},
+{"spec": "layout/space_around_block_parameters_spec.rb:356", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": ["{}.each { | x , | puts x }"],
+"offenses": []},
+{"spec": "layout/space_around_block_parameters_spec.rb:360", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":false}},
+"source": [
+"{}.each { | x,| puts x }",
+""],
+"corrected": [
+"{}.each { | x, | puts x }",
+""],
+"offenses": [{"at":[1,13,1,13,1],"severity":"convention","message":"Space after last block parameter missing.","correctable":true,"safe":true,"edits":[[14,14," "]]}]},
+{"spec": "layout/space_around_block_parameters_spec.rb:422", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":true,"EnforcedStyle":"space"}},
+"source": ["->(x, y) { puts x }"],
+"offenses": []},
+{"spec": "layout/space_around_block_parameters_spec.rb:432", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":true,"EnforcedStyle":"compact"}},
+"source": ["->(x, y) { puts x }"],
+"offenses": []},
+{"spec": "layout/space_around_block_parameters_spec.rb:442", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":true,"EnforcedStyle":"no_space"}},
+"source": ["->(x, y) { puts x }"],
+"offenses": []},
+{"spec": "layout/space_around_block_parameters_spec.rb:446", "ruby": "2.7", "config": {"Layout/SpaceAroundBlockParameters":{"EnforcedStyleInsidePipes":"space"},"Layout/SpaceInsideParens":{"Enabled":true,"EnforcedStyle":"no_space"}},
+"source": [
+"{}.each { |x, y| puts x }",
+""],
+"corrected": [
+"{}.each { | x, y | puts x }",
+""],
+"offenses": [
+{"at":[1,12,1,12,1],"severity":"convention","message":"Space before first block parameter missing.","correctable":true,"safe":true,"edits":[[11,11," "]]},
+{"at":[1,15,1,15,1],"severity":"convention","message":"Space after last block parameter missing.","correctable":true,"safe":true,"edits":[[15,15," "]]}]},
+{"spec": "layout/space_around_block_parameters_spec.rb:468", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"Enabled":true,"EnforcedStyle":"no_space"}},
+"source": ["->( x, y ) { puts x }"],
+"offenses": []},
+{"spec": "layout/space_around_block_parameters_spec.rb:478", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"Enabled":true,"EnforcedStyle":"space"}},
+"source": ["->( x, y ) { puts x }"],
+"offenses": []}
+]
+}

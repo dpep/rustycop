@@ -1,0 +1,253 @@
+{
+"cop": "Style/RedundantMinMaxBy",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/redundant_min_max_by_spec.rb:5", "ruby": "2.7",
+"source": [
+"array.max_by { |x| x }",
+""],
+"corrected": [
+"array.max",
+""],
+"offenses": [{"at":[1,7,1,22,16],"severity":"convention","message":"Use `max` instead of `max_by { |x| x }`.","correctable":true,"safe":true,"edits":[[6,22,"max"]]}]},
+{"spec": "style/redundant_min_max_by_spec.rb:16", "ruby": "2.7",
+"source": [
+"array&.max_by { |x| x }",
+""],
+"corrected": [
+"array&.max",
+""],
+"offenses": [{"at":[1,8,1,23,16],"severity":"convention","message":"Use `max` instead of `max_by { |x| x }`.","correctable":true,"safe":true,"edits":[[7,23,"max"]]}]},
+{"spec": "style/redundant_min_max_by_spec.rb:27", "ruby": "2.7",
+"source": [
+"array.max_by { |y| y }",
+""],
+"corrected": [
+"array.max",
+""],
+"offenses": [{"at":[1,7,1,22,16],"severity":"convention","message":"Use `max` instead of `max_by { |y| y }`.","correctable":true,"safe":true,"edits":[[6,22,"max"]]}]},
+{"spec": "style/redundant_min_max_by_spec.rb:38", "ruby": "2.7",
+"source": [
+"array.max_by do |x|",
+"  x",
+"end",
+""],
+"corrected": [
+"array.max",
+""],
+"offenses": [{"at":[1,7,3,3,21],"severity":"convention","message":"Use `max` instead of `max_by { |x| x }`.","correctable":true,"safe":true,"edits":[[6,27,"max"]]}]},
+{"spec": "style/redundant_min_max_by_spec.rb:51", "ruby": "2.7",
+"source": [
+"array.max_by { |x| x.foo }",
+""],
+"offenses": []},
+{"spec": "style/redundant_min_max_by_spec.rb:57", "ruby": "2.7",
+"source": [
+"array.max_by { |x| -x }",
+""],
+"offenses": []},
+{"spec": "style/redundant_min_max_by_spec.rb:63", "ruby": "2.7",
+"source": [
+"array.max_by(&:foo)",
+""],
+"offenses": []},
+{"spec": "style/redundant_min_max_by_spec.rb:5", "ruby": "2.7",
+"source": [
+"array.min_by { |x| x }",
+""],
+"corrected": [
+"array.min",
+""],
+"offenses": [{"at":[1,7,1,22,16],"severity":"convention","message":"Use `min` instead of `min_by { |x| x }`.","correctable":true,"safe":true,"edits":[[6,22,"min"]]}]},
+{"spec": "style/redundant_min_max_by_spec.rb:16", "ruby": "2.7",
+"source": [
+"array&.min_by { |x| x }",
+""],
+"corrected": [
+"array&.min",
+""],
+"offenses": [{"at":[1,8,1,23,16],"severity":"convention","message":"Use `min` instead of `min_by { |x| x }`.","correctable":true,"safe":true,"edits":[[7,23,"min"]]}]},
+{"spec": "style/redundant_min_max_by_spec.rb:27", "ruby": "2.7",
+"source": [
+"array.min_by { |y| y }",
+""],
+"corrected": [
+"array.min",
+""],
+"offenses": [{"at":[1,7,1,22,16],"severity":"convention","message":"Use `min` instead of `min_by { |y| y }`.","correctable":true,"safe":true,"edits":[[6,22,"min"]]}]},
+{"spec": "style/redundant_min_max_by_spec.rb:38", "ruby": "2.7",
+"source": [
+"array.min_by do |x|",
+"  x",
+"end",
+""],
+"corrected": [
+"array.min",
+""],
+"offenses": [{"at":[1,7,3,3,21],"severity":"convention","message":"Use `min` instead of `min_by { |x| x }`.","correctable":true,"safe":true,"edits":[[6,27,"min"]]}]},
+{"spec": "style/redundant_min_max_by_spec.rb:51", "ruby": "2.7",
+"source": [
+"array.min_by { |x| x.foo }",
+""],
+"offenses": []},
+{"spec": "style/redundant_min_max_by_spec.rb:57", "ruby": "2.7",
+"source": [
+"array.min_by { |x| -x }",
+""],
+"offenses": []},
+{"spec": "style/redundant_min_max_by_spec.rb:63", "ruby": "2.7",
+"source": [
+"array.min_by(&:foo)",
+""],
+"offenses": []},
+{"spec": "style/redundant_min_max_by_spec.rb:5", "ruby": "2.7",
+"source": [
+"array.minmax_by { |x| x }",
+""],
+"corrected": [
+"array.minmax",
+""],
+"offenses": [{"at":[1,7,1,25,19],"severity":"convention","message":"Use `minmax` instead of `minmax_by { |x| x }`.","correctable":true,"safe":true,"edits":[[6,25,"minmax"]]}]},
+{"spec": "style/redundant_min_max_by_spec.rb:16", "ruby": "2.7",
+"source": [
+"array&.minmax_by { |x| x }",
+""],
+"corrected": [
+"array&.minmax",
+""],
+"offenses": [{"at":[1,8,1,26,19],"severity":"convention","message":"Use `minmax` instead of `minmax_by { |x| x }`.","correctable":true,"safe":true,"edits":[[7,26,"minmax"]]}]},
+{"spec": "style/redundant_min_max_by_spec.rb:27", "ruby": "2.7",
+"source": [
+"array.minmax_by { |y| y }",
+""],
+"corrected": [
+"array.minmax",
+""],
+"offenses": [{"at":[1,7,1,25,19],"severity":"convention","message":"Use `minmax` instead of `minmax_by { |y| y }`.","correctable":true,"safe":true,"edits":[[6,25,"minmax"]]}]},
+{"spec": "style/redundant_min_max_by_spec.rb:38", "ruby": "2.7",
+"source": [
+"array.minmax_by do |x|",
+"  x",
+"end",
+""],
+"corrected": [
+"array.minmax",
+""],
+"offenses": [{"at":[1,7,3,3,24],"severity":"convention","message":"Use `minmax` instead of `minmax_by { |x| x }`.","correctable":true,"safe":true,"edits":[[6,30,"minmax"]]}]},
+{"spec": "style/redundant_min_max_by_spec.rb:51", "ruby": "2.7",
+"source": [
+"array.minmax_by { |x| x.foo }",
+""],
+"offenses": []},
+{"spec": "style/redundant_min_max_by_spec.rb:57", "ruby": "2.7",
+"source": [
+"array.minmax_by { |x| -x }",
+""],
+"offenses": []},
+{"spec": "style/redundant_min_max_by_spec.rb:63", "ruby": "2.7",
+"source": [
+"array.minmax_by(&:foo)",
+""],
+"offenses": []},
+{"spec": "style/redundant_min_max_by_spec.rb:71", "ruby": "2.7",
+"source": [
+"array.max_by { _1 }",
+""],
+"corrected": [
+"array.max",
+""],
+"offenses": [{"at":[1,7,1,19,13],"severity":"convention","message":"Use `max` instead of `max_by { _1 }`.","correctable":true,"safe":true,"edits":[[6,19,"max"]]}]},
+{"spec": "style/redundant_min_max_by_spec.rb:82", "ruby": "2.7",
+"source": [
+"array&.max_by { _1 }",
+""],
+"corrected": [
+"array&.max",
+""],
+"offenses": [{"at":[1,8,1,20,13],"severity":"convention","message":"Use `max` instead of `max_by { _1 }`.","correctable":true,"safe":true,"edits":[[7,20,"max"]]}]},
+{"spec": "style/redundant_min_max_by_spec.rb:71", "ruby": "2.7",
+"source": [
+"array.min_by { _1 }",
+""],
+"corrected": [
+"array.min",
+""],
+"offenses": [{"at":[1,7,1,19,13],"severity":"convention","message":"Use `min` instead of `min_by { _1 }`.","correctable":true,"safe":true,"edits":[[6,19,"min"]]}]},
+{"spec": "style/redundant_min_max_by_spec.rb:82", "ruby": "2.7",
+"source": [
+"array&.min_by { _1 }",
+""],
+"corrected": [
+"array&.min",
+""],
+"offenses": [{"at":[1,8,1,20,13],"severity":"convention","message":"Use `min` instead of `min_by { _1 }`.","correctable":true,"safe":true,"edits":[[7,20,"min"]]}]},
+{"spec": "style/redundant_min_max_by_spec.rb:71", "ruby": "2.7",
+"source": [
+"array.minmax_by { _1 }",
+""],
+"corrected": [
+"array.minmax",
+""],
+"offenses": [{"at":[1,7,1,22,16],"severity":"convention","message":"Use `minmax` instead of `minmax_by { _1 }`.","correctable":true,"safe":true,"edits":[[6,22,"minmax"]]}]},
+{"spec": "style/redundant_min_max_by_spec.rb:82", "ruby": "2.7",
+"source": [
+"array&.minmax_by { _1 }",
+""],
+"corrected": [
+"array&.minmax",
+""],
+"offenses": [{"at":[1,8,1,23,16],"severity":"convention","message":"Use `minmax` instead of `minmax_by { _1 }`.","correctable":true,"safe":true,"edits":[[7,23,"minmax"]]}]},
+{"spec": "style/redundant_min_max_by_spec.rb:95", "ruby": "3.4",
+"source": [
+"array.max_by { it }",
+""],
+"corrected": [
+"array.max",
+""],
+"offenses": [{"at":[1,7,1,19,13],"severity":"convention","message":"Use `max` instead of `max_by { it }`.","correctable":true,"safe":true,"edits":[[6,19,"max"]]}]},
+{"spec": "style/redundant_min_max_by_spec.rb:106", "ruby": "3.4",
+"source": [
+"array&.max_by { it }",
+""],
+"corrected": [
+"array&.max",
+""],
+"offenses": [{"at":[1,8,1,20,13],"severity":"convention","message":"Use `max` instead of `max_by { it }`.","correctable":true,"safe":true,"edits":[[7,20,"max"]]}]},
+{"spec": "style/redundant_min_max_by_spec.rb:95", "ruby": "3.4",
+"source": [
+"array.min_by { it }",
+""],
+"corrected": [
+"array.min",
+""],
+"offenses": [{"at":[1,7,1,19,13],"severity":"convention","message":"Use `min` instead of `min_by { it }`.","correctable":true,"safe":true,"edits":[[6,19,"min"]]}]},
+{"spec": "style/redundant_min_max_by_spec.rb:106", "ruby": "3.4",
+"source": [
+"array&.min_by { it }",
+""],
+"corrected": [
+"array&.min",
+""],
+"offenses": [{"at":[1,8,1,20,13],"severity":"convention","message":"Use `min` instead of `min_by { it }`.","correctable":true,"safe":true,"edits":[[7,20,"min"]]}]},
+{"spec": "style/redundant_min_max_by_spec.rb:95", "ruby": "3.4",
+"source": [
+"array.minmax_by { it }",
+""],
+"corrected": [
+"array.minmax",
+""],
+"offenses": [{"at":[1,7,1,22,16],"severity":"convention","message":"Use `minmax` instead of `minmax_by { it }`.","correctable":true,"safe":true,"edits":[[6,22,"minmax"]]}]},
+{"spec": "style/redundant_min_max_by_spec.rb:106", "ruby": "3.4",
+"source": [
+"array&.minmax_by { it }",
+""],
+"corrected": [
+"array&.minmax",
+""],
+"offenses": [{"at":[1,8,1,23,16],"severity":"convention","message":"Use `minmax` instead of `minmax_by { it }`.","correctable":true,"safe":true,"edits":[[7,23,"minmax"]]}]}
+]
+}

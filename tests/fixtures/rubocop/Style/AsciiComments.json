@@ -1,0 +1,32 @@
+{
+"cop": "Style/AsciiComments",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AllowedChars": ["©"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/ascii_comments_spec.rb:4", "ruby": "2.7",
+"source": [
+"# 这是什么？",
+""],
+"offenses": [{"at":[1,3,1,7,5],"severity":"convention","message":"Use only ascii symbols in comments.","correctable":false}]},
+{"spec": "style/ascii_comments_spec.rb:11", "ruby": "2.7",
+"source": [
+"# foo ∂ bar",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"Use only ascii symbols in comments.","correctable":false}]},
+{"spec": "style/ascii_comments_spec.rb:18", "ruby": "2.7",
+"source": ["# AZaz1@$%~,;*_`|"],
+"offenses": []},
+{"spec": "style/ascii_comments_spec.rb:25", "ruby": "2.7", "config": {"Style/AsciiComments":{"AllowedChars":["∂"]}},
+"source": ["# foo ∂ bar"],
+"offenses": []},
+{"spec": "style/ascii_comments_spec.rb:29", "ruby": "2.7", "config": {"Style/AsciiComments":{"AllowedChars":["∂"]}},
+"source": [
+"# 这是什么？",
+""],
+"offenses": [{"at":[1,3,1,7,5],"severity":"convention","message":"Use only ascii symbols in comments.","correctable":false}]}
+]
+}

@@ -1,0 +1,213 @@
+{
+"cop": "Lint/RedundantRegexpQuantifiers",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:8", "ruby": "2.7",
+"source": ["foo = /(?:ab+)+/"],
+"offenses": []},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:8", "ruby": "2.7",
+"source": ["foo = /(?:a|b+)+/"],
+"offenses": []},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:8", "ruby": "2.7",
+"source": ["foo = /(?:a+|b)+/"],
+"offenses": []},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:8", "ruby": "2.7",
+"source": ["foo = /(?:\\d\\D+)+/"],
+"offenses": []},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:8", "ruby": "2.7",
+"source": ["foo = /(a+)+/"],
+"offenses": []},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:8", "ruby": "2.7",
+"source": ["foo = /(?:(a+))+/"],
+"offenses": []},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:8", "ruby": "2.7",
+"source": ["foo = /(?:(a)+)+/"],
+"offenses": []},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:23", "ruby": "2.7",
+"source": ["foo = /(?:a++)+/"],
+"offenses": []},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:23", "ruby": "2.7",
+"source": ["foo = /(?:a+)++/"],
+"offenses": []},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:30", "ruby": "2.7",
+"source": ["foo = /(?:a+?)+/"],
+"offenses": []},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:30", "ruby": "2.7",
+"source": ["foo = /(?:a+)+?/"],
+"offenses": []},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:37", "ruby": "2.7",
+"source": ["foo = /(?:a{3,4})+/"],
+"offenses": []},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:37", "ruby": "2.7",
+"source": ["foo = /(?:a+){3,4}/"],
+"offenses": []},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:44", "ruby": "2.7",
+"source": [
+"foo = /(?:a+)+/",
+""],
+"corrected": [
+"foo = /(?:a+)/",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"warning","message":"Replace redundant quantifiers `+` and `+` with a single `+`.","correctable":true,"safe":true,"edits":[[11,12,"+"],[13,14,""]]}]},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:57", "ruby": "2.7",
+"source": [
+"foo = /(?:a*)*/",
+""],
+"corrected": [
+"foo = /(?:a*)/",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"warning","message":"Replace redundant quantifiers `*` and `*` with a single `*`.","correctable":true,"safe":true,"edits":[[11,12,"*"],[13,14,""]]}]},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:70", "ruby": "2.7",
+"source": [
+"foo = /(?:a?)?/",
+""],
+"corrected": [
+"foo = /(?:a?)/",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"warning","message":"Replace redundant quantifiers `?` and `?` with a single `?`.","correctable":true,"safe":true,"edits":[[11,12,"?"],[13,14,""]]}]},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:83", "ruby": "2.7",
+"source": [
+"foo = /(?:a+)?/",
+""],
+"corrected": [
+"foo = /(?:a*)/",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"warning","message":"Replace redundant quantifiers `+` and `?` with a single `*`.","correctable":true,"safe":true,"edits":[[11,12,"*"],[13,14,""]]}]},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:97", "ruby": "2.7",
+"source": [
+"foo = /(?:a+)*/",
+""],
+"corrected": [
+"foo = /(?:a*)/",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"warning","message":"Replace redundant quantifiers `+` and `*` with a single `*`.","correctable":true,"safe":true,"edits":[[11,12,"*"],[13,14,""]]}]},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:97", "ruby": "2.7",
+"source": [
+"foo = /(?:a*)+/",
+""],
+"corrected": [
+"foo = /(?:a*)/",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"warning","message":"Replace redundant quantifiers `*` and `+` with a single `*`.","correctable":true,"safe":true,"edits":[[11,12,"*"],[13,14,""]]}]},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:97", "ruby": "2.7",
+"source": [
+"foo = /(?:a*)?/",
+""],
+"corrected": [
+"foo = /(?:a*)/",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"warning","message":"Replace redundant quantifiers `*` and `?` with a single `*`.","correctable":true,"safe":true,"edits":[[11,12,"*"],[13,14,""]]}]},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:97", "ruby": "2.7",
+"source": [
+"foo = /(?:a?)+/",
+""],
+"corrected": [
+"foo = /(?:a*)/",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"warning","message":"Replace redundant quantifiers `?` and `+` with a single `*`.","correctable":true,"safe":true,"edits":[[11,12,"*"],[13,14,""]]}]},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:97", "ruby": "2.7",
+"source": [
+"foo = /(?:a?)*/",
+""],
+"corrected": [
+"foo = /(?:a*)/",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"warning","message":"Replace redundant quantifiers `?` and `*` with a single `*`.","correctable":true,"safe":true,"edits":[[11,12,"*"],[13,14,""]]}]},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:111", "ruby": "2.7",
+"source": [
+"foo = /(?:a+)+(?:b+)+/",
+""],
+"corrected": [
+"foo = /(?:a+)(?:b+)/",
+""],
+"offenses": [
+{"at":[1,12,1,14,3],"severity":"warning","message":"Replace redundant quantifiers `+` and `+` with a single `+`.","correctable":true,"safe":true,"edits":[[11,12,"+"],[13,14,""]]},
+{"at":[1,19,1,21,3],"severity":"warning","message":"Replace redundant quantifiers `+` and `+` with a single `+`.","correctable":true,"safe":true,"edits":[[18,19,"+"],[20,21,""]]}]},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:125", "ruby": "2.7",
+"source": [
+"foo = /(?:a{1,}){,1}/",
+""],
+"corrected": [
+"foo = /(?:a*)/",
+""],
+"offenses": [{"at":[1,12,1,20,9],"severity":"warning","message":"Replace redundant quantifiers `{1,}` and `{,1}` with a single `*`.","correctable":true,"safe":true,"edits":[[11,15,"*"],[16,20,""]]}]},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:138", "ruby": "2.7",
+"source": [
+"foo = /(?:[abc]+)+/",
+""],
+"corrected": [
+"foo = /(?:[abc]+)/",
+""],
+"offenses": [{"at":[1,16,1,18,3],"severity":"warning","message":"Replace redundant quantifiers `+` and `+` with a single `+`.","correctable":true,"safe":true,"edits":[[15,16,"+"],[17,18,""]]}]},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:151", "ruby": "2.7",
+"source": [
+"foo = /(?: a ? ) + /x",
+""],
+"corrected": [
+"foo = /(?: a * )  /x",
+""],
+"offenses": [{"at":[1,14,1,18,5],"severity":"warning","message":"Replace redundant quantifiers `?` and `+` with a single `*`.","correctable":true,"safe":true,"edits":[[13,14,"*"],[17,18,""]]}]},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:164", "ruby": "2.7",
+"source": [
+"foo = /(?:a*#{interpolation})?/x",
+""],
+"offenses": []},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:172", "ruby": "2.7",
+"source": [
+"foo = /(?:(?:(?:(?:a)?))+)/",
+""],
+"corrected": [
+"foo = /(?:(?:(?:(?:a)*)))/",
+""],
+"offenses": [{"at":[1,22,1,25,4],"severity":"warning","message":"Replace redundant quantifiers `?` and `+` with a single `*`.","correctable":true,"safe":true,"edits":[[21,22,"*"],[24,25,""]]}]},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:185", "ruby": "2.7",
+"source": [
+"foo = /(?:(?:a?)+)+/",
+""],
+"corrected": [
+"foo = /(?:(?:a*))/",
+""],
+"offenses": [
+{"at":[1,17,1,19,3],"severity":"warning","message":"Replace redundant quantifiers `+` and `+` with a single `+`.","correctable":true,"safe":true,"edits":[[16,17,"+"],[18,19,""]]},
+{"at":[1,15,1,19,5],"severity":"warning","message":"Replace redundant quantifiers `?` and `+` with a single `*`.","correctable":true,"safe":true,"edits":[[14,15,"*"],[18,19,""]]}]},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:185", "ruby": "2.7",
+"source": [
+"foo = /(?:(?:a*)+)/",
+""],
+"offenses": [{"at":[1,15,1,17,3],"severity":"warning","message":"Replace redundant quantifiers `*` and `+` with a single `*`.","correctable":true,"safe":true,"edits":[[14,15,"*"],[16,17,""]]}]},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:197", "ruby": "2.7",
+"source": [
+"foo = /(?:(?:a+)?)+/",
+""],
+"corrected": [
+"foo = /(?:(?:a*))/",
+""],
+"offenses": [
+{"at":[1,17,1,19,3],"severity":"warning","message":"Replace redundant quantifiers `?` and `+` with a single `*`.","correctable":true,"safe":true,"edits":[[16,17,"*"],[18,19,""]]},
+{"at":[1,15,1,19,5],"severity":"warning","message":"Replace redundant quantifiers `+` and `+` with a single `+`.","correctable":true,"safe":true,"edits":[[14,15,"+"],[18,19,""]]}]},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:197", "ruby": "2.7",
+"source": [
+"foo = /(?:(?:a+)*)/",
+""],
+"offenses": [{"at":[1,15,1,17,3],"severity":"warning","message":"Replace redundant quantifiers `+` and `*` with a single `*`.","correctable":true,"safe":true,"edits":[[14,15,"*"],[16,17,""]]}]},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:209", "ruby": "2.7",
+"source": [
+"foo = /(?:(?:a+)+)?/",
+""],
+"corrected": [
+"foo = /(?:(?:a*))/",
+""],
+"offenses": [
+{"at":[1,17,1,19,3],"severity":"warning","message":"Replace redundant quantifiers `+` and `?` with a single `*`.","correctable":true,"safe":true,"edits":[[16,17,"*"],[18,19,""]]},
+{"at":[1,15,1,19,5],"severity":"warning","message":"Replace redundant quantifiers `+` and `?` with a single `*`.","correctable":true,"safe":true,"edits":[[14,15,"*"],[18,19,""]]}]},
+{"spec": "lint/redundant_regexp_quantifiers_spec.rb:209", "ruby": "2.7",
+"source": [
+"foo = /(?:(?:a*)*)/",
+""],
+"offenses": [{"at":[1,15,1,17,3],"severity":"warning","message":"Replace redundant quantifiers `*` and `*` with a single `*`.","correctable":true,"safe":true,"edits":[[14,15,"*"],[16,17,""]]}]}
+]
+}

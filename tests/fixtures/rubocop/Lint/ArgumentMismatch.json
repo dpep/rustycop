@@ -1,0 +1,15 @@
+{
+"cop": "Lint/ArgumentMismatch",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/argument_mismatch_spec.rb:4", "ruby": "2.7",
+"source": [
+"Report.generate(source)",
+""],
+"offenses": []}
+]
+}

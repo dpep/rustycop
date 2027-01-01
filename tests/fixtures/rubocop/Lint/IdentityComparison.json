@@ -1,0 +1,76 @@
+{
+"cop": "Lint/IdentityComparison",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/identity_comparison_spec.rb:4", "ruby": "2.7",
+"source": [
+"foo.object_id == bar.object_id",
+""],
+"corrected": [
+"foo.equal?(bar)",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"warning","message":"Use `equal?` instead of `==` when comparing `object_id`.","correctable":true,"safe":true,"edits":[[0,30,"foo.equal?(bar)"]]}]},
+{"spec": "lint/identity_comparison_spec.rb:15", "ruby": "2.7",
+"source": [
+"foo.object_id != bar.object_id",
+""],
+"corrected": [
+"!foo.equal?(bar)",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"warning","message":"Use `!equal?` instead of `!=` when comparing `object_id`.","correctable":true,"safe":true,"edits":[[0,30,"!foo.equal?(bar)"]]}]},
+{"spec": "lint/identity_comparison_spec.rb:26", "ruby": "2.7",
+"source": [
+"foo.object_id == bar.do_something",
+""],
+"offenses": []},
+{"spec": "lint/identity_comparison_spec.rb:32", "ruby": "2.7",
+"source": [
+"foo.object_id != bar.do_something",
+""],
+"offenses": []},
+{"spec": "lint/identity_comparison_spec.rb:38", "ruby": "2.7",
+"source": [
+"foo.do_something == bar.object_id",
+""],
+"offenses": []},
+{"spec": "lint/identity_comparison_spec.rb:44", "ruby": "2.7",
+"source": [
+"foo.do_something != bar.object_id",
+""],
+"offenses": []},
+{"spec": "lint/identity_comparison_spec.rb:50", "ruby": "2.7",
+"source": [
+"foo.equal?(bar)",
+""],
+"offenses": []},
+{"spec": "lint/identity_comparison_spec.rb:56", "ruby": "2.7",
+"source": [
+"!foo.equal?(bar)",
+""],
+"offenses": []},
+{"spec": "lint/identity_comparison_spec.rb:62", "ruby": "2.7",
+"source": [
+"object_id == bar.object_id",
+""],
+"offenses": []},
+{"spec": "lint/identity_comparison_spec.rb:68", "ruby": "2.7",
+"source": [
+"object_id != bar.object_id",
+""],
+"offenses": []},
+{"spec": "lint/identity_comparison_spec.rb:74", "ruby": "2.7",
+"source": [
+"foo.object_id == object_id",
+""],
+"offenses": []},
+{"spec": "lint/identity_comparison_spec.rb:80", "ruby": "2.7",
+"source": [
+"foo.object_id != object_id",
+""],
+"offenses": []}
+]
+}

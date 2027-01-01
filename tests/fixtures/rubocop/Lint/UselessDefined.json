@@ -1,0 +1,45 @@
+{
+"cop": "Lint/UselessDefined",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/useless_defined_spec.rb:4", "ruby": "2.7",
+"source": [
+"defined?(\"FooBar\")",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"warning","message":"Calling `defined?` with a string argument will always return a truthy value.","correctable":false}]},
+{"spec": "lint/useless_defined_spec.rb:11", "ruby": "2.7",
+"source": [
+"defined?(\"Foo#{bar}\")",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"warning","message":"Calling `defined?` with a string argument will always return a truthy value.","correctable":false}]},
+{"spec": "lint/useless_defined_spec.rb:18", "ruby": "2.7",
+"source": [
+"defined?(:FooBar)",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"warning","message":"Calling `defined?` with a symbol argument will always return a truthy value.","correctable":false}]},
+{"spec": "lint/useless_defined_spec.rb:25", "ruby": "2.7",
+"source": [
+"defined?(:\"Foo#{bar}\")",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"warning","message":"Calling `defined?` with a symbol argument will always return a truthy value.","correctable":false}]},
+{"spec": "lint/useless_defined_spec.rb:32", "ruby": "2.7",
+"source": [
+"defined?(FooBar)",
+""],
+"offenses": []},
+{"spec": "lint/useless_defined_spec.rb:38", "ruby": "2.7",
+"source": [
+"defined?(foo_bar)",
+""],
+"offenses": []},
+{"spec": "lint/useless_defined_spec.rb:44", "ruby": "2.7",
+"source": [
+"defined?(:foo.to_proc)",
+""],
+"offenses": []}
+]
+}

@@ -1,0 +1,23 @@
+{
+"cop": "Style/EndBlock",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/end_block_spec.rb:4", "ruby": "2.7",
+"source": [
+"END { test }",
+""],
+"corrected": [
+"at_exit { test }",
+""],
+"offenses": [{"at":[1,1,1,3,3],"severity":"convention","message":"Avoid the use of `END` blocks. Use `Kernel#at_exit` instead.","correctable":true,"safe":true,"edits":[[0,3,"at_exit"]]}]},
+{"spec": "style/end_block_spec.rb:15", "ruby": "2.7",
+"source": [
+"end_block { test }",
+""],
+"offenses": []}
+]
+}

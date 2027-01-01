@@ -1,0 +1,759 @@
+{
+"cop": "Lint/SafeNavigationChain",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AllowedMethods": ["present?","blank?","presence","try","try!","in?"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/safe_navigation_chain_spec.rb:39", "ruby": "2.3",
+"source": [
+"x&.foo.bar",
+""],
+"corrected": [
+"x&.foo&.bar",
+""],
+"offenses": [{"at":[1,7,1,10,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[6,10,"&.bar"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:51", "ruby": "2.3",
+"source": [
+"x&.foo(x).bar(y)",
+""],
+"corrected": [
+"x&.foo(x)&.bar(y)",
+""],
+"offenses": [{"at":[1,10,1,16,7],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[9,16,"&.bar(y)"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:62", "ruby": "2.3",
+"source": [
+"(x&.foo).bar",
+""],
+"corrected": [
+"(x&.foo)&.bar",
+""],
+"offenses": [{"at":[1,9,1,12,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[8,12,"&.bar"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:73", "ruby": "2.3",
+"source": [
+"something",
+"x&.foo.bar.baz",
+""],
+"corrected": [
+"something",
+"x&.foo&.bar&.baz",
+""],
+"offenses": [{"at":[2,7,2,10,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[16,20,"&.bar"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:73", "ruby": "2.3",
+"source": [
+"something",
+"x&.foo&.bar.baz",
+""],
+"offenses": [{"at":[2,12,2,15,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[21,25,"&.baz"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:86", "ruby": "2.3",
+"source": [
+"x&.foo",
+" &.bar",
+" .baz",
+""],
+"corrected": [
+"x&.foo",
+" &.bar",
+" &.baz",
+""],
+"offenses": [{"at":[3,2,3,5,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[15,19,"&.baz"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:102", "ruby": "2.3",
+"source": [
+"x&.foo(x).bar(y).baz(z)",
+""],
+"corrected": [
+"x&.foo(x)&.bar(y)&.baz(z)",
+""],
+"offenses": [{"at":[1,10,1,16,7],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[9,16,"&.bar(y)"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:102", "ruby": "2.3",
+"source": [
+"x&.foo(x)&.bar(y).baz(z)",
+""],
+"offenses": [{"at":[1,18,1,24,7],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[17,24,"&.baz(z)"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:114", "ruby": "2.3",
+"source": [
+"something",
+"x&.select(&:foo).bar",
+""],
+"corrected": [
+"something",
+"x&.select(&:foo)&.bar",
+""],
+"offenses": [{"at":[2,17,2,20,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[26,30,"&.bar"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:128", "ruby": "2.3",
+"source": [
+"something",
+"x&.select { |x| foo(x) }.bar",
+""],
+"corrected": [
+"something",
+"x&.select { |x| foo(x) }&.bar",
+""],
+"offenses": [{"at":[2,25,2,28,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[34,38,"&.bar"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:141", "ruby": "2.3",
+"source": [
+"x&.foo < bar",
+""],
+"corrected": [
+"x&.foo&. < bar",
+""],
+"offenses": [{"at":[1,7,1,12,6],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[6,12,"&. < bar"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:152", "ruby": "2.3",
+"source": [
+"x&.foo > bar",
+""],
+"corrected": [
+"x&.foo&. > bar",
+""],
+"offenses": [{"at":[1,7,1,12,6],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[6,12,"&. > bar"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:163", "ruby": "2.3",
+"source": [
+"x&.foo <= bar",
+""],
+"corrected": [
+"x&.foo&. <= bar",
+""],
+"offenses": [{"at":[1,7,1,13,7],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[6,13,"&. <= bar"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:174", "ruby": "2.3",
+"source": [
+"x&.foo >= bar",
+""],
+"corrected": [
+"x&.foo&. >= bar",
+""],
+"offenses": [{"at":[1,7,1,13,7],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[6,13,"&. >= bar"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:185", "ruby": "2.3",
+"source": [
+"x&.foo.bar && x&.foo.baz",
+""],
+"corrected": [
+"x&.foo&.bar && x&.foo.baz",
+""],
+"offenses": [{"at":[1,7,1,10,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[6,10,"&.bar"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:196", "ruby": "2.3",
+"source": [
+"x&.foo&.bar && x&.foo.baz",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_chain_spec.rb:202", "ruby": "2.3",
+"source": [
+"x&.foo&.bar && y&.foo.baz",
+""],
+"corrected": [
+"x&.foo&.bar && y&.foo&.baz",
+""],
+"offenses": [{"at":[1,22,1,25,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[21,25,"&.baz"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:213", "ruby": "2.3",
+"source": [
+"x&.foo.bar || x&.foo.baz",
+""],
+"corrected": [
+"x&.foo&.bar || x&.foo&.baz",
+""],
+"offenses": [
+{"at":[1,7,1,10,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[6,10,"&.bar"]]},
+{"at":[1,21,1,24,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[20,24,"&.baz"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:225", "ruby": "2.3",
+"source": [
+"x&.foo&.bar || x&.foo.baz",
+""],
+"corrected": [
+"x&.foo&.bar || x&.foo&.baz",
+""],
+"offenses": [{"at":[1,22,1,25,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[21,25,"&.baz"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:236", "ruby": "2.3",
+"source": [
+"x&.foo&.bar || y&.foo.baz",
+""],
+"corrected": [
+"x&.foo&.bar || y&.foo&.baz",
+""],
+"offenses": [{"at":[1,22,1,25,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[21,25,"&.baz"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:247", "ruby": "2.3",
+"source": [
+"do_something && x&.foo.bar",
+""],
+"corrected": [
+"do_something && x&.foo&.bar",
+""],
+"offenses": [{"at":[1,23,1,26,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[22,26,"&.bar"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:258", "ruby": "2.3",
+"source": [
+"do_something && x&.foo >= bar",
+""],
+"corrected": [
+"do_something && (x&.foo&. >= bar)",
+""],
+"offenses": [{"at":[1,23,1,29,7],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[16,16,"("],[22,29,"&. >= bar"],[29,29,")"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:269", "ruby": "2.3",
+"source": [
+"do_something || x&.foo >= bar",
+""],
+"corrected": [
+"do_something || (x&.foo&. >= bar)",
+""],
+"offenses": [{"at":[1,23,1,29,7],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[16,16,"("],[22,29,"&. >= bar"],[29,29,")"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:280", "ruby": "2.3",
+"source": [
+"do_something and x&.foo >= bar",
+""],
+"corrected": [
+"do_something and x&.foo&. >= bar",
+""],
+"offenses": [{"at":[1,24,1,30,7],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[23,30,"&. >= bar"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:291", "ruby": "2.3",
+"source": [
+"do_something or x&.foo >= bar",
+""],
+"corrected": [
+"do_something or x&.foo&. >= bar",
+""],
+"offenses": [{"at":[1,23,1,29,7],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[22,29,"&. >= bar"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:302", "ruby": "2.3",
+"source": [
+"do_something == x&.foo >= bar",
+""],
+"corrected": [
+"do_something == (x&.foo&. >= bar)",
+""],
+"offenses": [{"at":[1,23,1,29,7],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[16,16,"("],[22,29,"&. >= bar"],[29,29,")"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:313", "ruby": "2.3",
+"source": [
+"x&.foo + bar",
+""],
+"corrected": [
+"x&.foo&. + bar",
+""],
+"offenses": [{"at":[1,7,1,12,6],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[6,12,"&. + bar"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:324", "ruby": "2.3",
+"source": [
+"x&.foo[bar]",
+""],
+"corrected": [
+"x&.foo&.[](bar)",
+""],
+"offenses": [{"at":[1,7,1,11,5],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[6,11,"&.[](bar)"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:335", "ruby": "2.3",
+"source": [
+"x&.foo[bar].to_s",
+""],
+"corrected": [
+"x&.foo&.[](bar).to_s",
+""],
+"offenses": [{"at":[1,7,1,11,5],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[6,11,"&.[](bar)"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:346", "ruby": "2.3",
+"source": [
+"x&.foo[bar] = baz",
+""],
+"corrected": [
+"x&.foo&.[]=(bar, baz)",
+""],
+"offenses": [{"at":[1,7,1,17,11],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[6,17,"&.[]=(bar, baz)"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:357", "ruby": "2.3",
+"source": [
+"foo[bar]&.x.y",
+""],
+"corrected": [
+"foo[bar]&.x&.y",
+""],
+"offenses": [{"at":[1,12,1,13,2],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[11,13,"&.y"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:368", "ruby": "2.3",
+"source": [
+"x + foo&.bar.baz",
+""],
+"corrected": [
+"x + foo&.bar&.baz",
+""],
+"offenses": [{"at":[1,13,1,16,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[12,16,"&.baz"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:379", "ruby": "2.3",
+"source": [
+"x - foo&.bar.baz",
+""],
+"corrected": [
+"x - foo&.bar&.baz",
+""],
+"offenses": [{"at":[1,13,1,16,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[12,16,"&.baz"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:390", "ruby": "2.3",
+"source": [
+"x * foo&.bar.baz",
+""],
+"corrected": [
+"x * foo&.bar&.baz",
+""],
+"offenses": [{"at":[1,13,1,16,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[12,16,"&.baz"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:401", "ruby": "2.3",
+"source": [
+"x / foo&.bar.baz",
+""],
+"corrected": [
+"x / foo&.bar&.baz",
+""],
+"offenses": [{"at":[1,13,1,16,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[12,16,"&.baz"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:413", "ruby": "2.3",
+"source": [
+"foo&.bar ? foo&.bar - 1 : baz",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_chain_spec.rb:419", "ruby": "2.3",
+"source": [
+"foo&.bar ? baz : foo&.bar - 1",
+""],
+"offenses": [{"at":[1,26,1,29,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":false}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:430", "ruby": "2.3",
+"source": [
+"cond ? baz : user&.team.name",
+""],
+"corrected": [
+"cond ? baz : user&.team&.name",
+""],
+"offenses": [{"at":[1,24,1,28,5],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[23,28,"&.name"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:441", "ruby": "2.3",
+"source": [
+"[foo, a&.baz - 1]",
+""],
+"corrected": [
+"[foo, (a&.baz&. - 1)]",
+""],
+"offenses": [{"at":[1,13,1,16,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[6,6,"("],[12,16,"&. - 1"],[16,16,")"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:452", "ruby": "2.3",
+"source": [
+"{ foo: a&.baz - 1 }",
+""],
+"corrected": [
+"{ foo: (a&.baz&. - 1) }",
+""],
+"offenses": [{"at":[1,14,1,17,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[7,7,"("],[13,17,"&. - 1"],[17,17,")"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:463", "ruby": "2.3",
+"source": [
+"do_something(a&.baz - 1, foo)",
+""],
+"corrected": [
+"do_something((a&.baz&. - 1), foo)",
+""],
+"offenses": [{"at":[1,20,1,23,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[13,13,"("],[19,23,"&. - 1"],[23,23,")"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:474", "ruby": "2.3",
+"source": [
+"do_something(",
+"  a&.baz > 1,",
+")",
+""],
+"corrected": [
+"do_something(",
+"  (a&.baz&. > 1),",
+")",
+""],
+"offenses": [{"at":[2,9,2,12,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[16,16,"("],[22,26,"&. > 1"],[26,26,")"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:489", "ruby": "2.3",
+"source": [
+"do_something(a&.baz > 1,)",
+""],
+"corrected": [
+"do_something((a&.baz&. > 1),)",
+""],
+"offenses": [{"at":[1,20,1,23,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[13,13,"("],[19,23,"&. > 1"],[23,23,")"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:500", "ruby": "2.3",
+"source": [
+"foo\r",
+"bar\r",
+"do_something(a&.baz > 1,)\r",
+""],
+"offenses": [{"at":[3,20,3,23,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[21,21,"("],[27,31,"&. > 1"],[31,31,")"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:506", "ruby": "2.3",
+"source": [
+"do_something(a&.baz - 1)",
+""],
+"corrected": [
+"do_something(a&.baz&. - 1)",
+""],
+"offenses": [{"at":[1,20,1,23,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[19,23,"&. - 1"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:517", "ruby": "2.3",
+"source": [
+"do_something(",
+"  a&.baz - 1",
+")",
+""],
+"corrected": [
+"do_something(",
+"  (a&.baz&. - 1)",
+")",
+""],
+"offenses": [{"at":[2,9,2,12,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[16,16,"("],[22,26,"&. - 1"],[26,26,")"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:532", "ruby": "2.3",
+"source": [
+"do_something a&.baz - 1",
+""],
+"corrected": [
+"do_something a&.baz&. - 1",
+""],
+"offenses": [{"at":[1,20,1,23,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[19,23,"&. - 1"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:543", "ruby": "2.3",
+"source": [
+"do_something(a&.baz - 1, &block)",
+""],
+"corrected": [
+"do_something((a&.baz&. - 1), &block)",
+""],
+"offenses": [{"at":[1,20,1,23,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[13,13,"("],[19,23,"&. - 1"],[23,23,")"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:554", "ruby": "2.3",
+"source": [
+"def do_something",
+"  yield a&.baz - 1",
+"end",
+""],
+"corrected": [
+"def do_something",
+"  yield a&.baz&. - 1",
+"end",
+""],
+"offenses": [{"at":[2,15,2,18,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[31,35,"&. - 1"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:569", "ruby": "2.3",
+"source": [
+"x[a&.baz - 1]",
+""],
+"corrected": [
+"x[(a&.baz&. - 1)]",
+""],
+"offenses": [{"at":[1,9,1,12,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[2,2,"("],[8,12,"&. - 1"],[12,12,")"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:580", "ruby": "2.3",
+"source": [
+"a&.baz + 1 + 2",
+""],
+"corrected": [
+"(a&.baz&. + 1)&. + 2",
+""],
+"offenses": [{"at":[1,7,1,10,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[0,0,"("],[6,10,"&. + 1"],[10,10,")"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:580", "ruby": "2.3",
+"source": [
+"(a&.baz&. + 1) + 2",
+""],
+"offenses": [{"at":[1,15,1,18,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[14,18,"&. + 2"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:591", "ruby": "2.3",
+"source": [
+"case a&.baz - 1",
+"when 1",
+"  a&.baz - 1",
+"end",
+""],
+"corrected": [
+"case a&.baz&. - 1",
+"when 1",
+"  a&.baz&. - 1",
+"end",
+""],
+"offenses": [
+{"at":[1,12,1,15,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[11,15,"&. - 1"]]},
+{"at":[3,9,3,12,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[31,35,"&. - 1"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:609", "ruby": "2.3",
+"source": [
+"while a&.baz > 1",
+"  a&.baz - 1",
+"end",
+""],
+"corrected": [
+"while a&.baz&. > 1",
+"  a&.baz&. - 1",
+"end",
+""],
+"offenses": [
+{"at":[1,13,1,16,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[12,16,"&. > 1"]]},
+{"at":[2,9,2,12,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[25,29,"&. - 1"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:625", "ruby": "2.3",
+"source": [
+"begin",
+"  a&.baz - 1",
+"rescue",
+"  a&.baz - 1",
+"ensure",
+"  a&.baz - 1",
+"end",
+""],
+"corrected": [
+"begin",
+"  a&.baz&. - 1",
+"rescue",
+"  a&.baz&. - 1",
+"ensure",
+"  a&.baz&. - 1",
+"end",
+""],
+"offenses": [
+{"at":[2,9,2,12,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[14,18,"&. - 1"]]},
+{"at":[4,9,4,12,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[34,38,"&. - 1"]]},
+{"at":[6,9,6,12,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[54,58,"&. - 1"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:650", "ruby": "2.3",
+"source": [
+"x = foo rescue a&.baz - 1",
+""],
+"corrected": [
+"x = foo rescue (a&.baz&. - 1)",
+""],
+"offenses": [{"at":[1,22,1,25,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[15,15,"("],[21,25,"&. - 1"],[25,25,")"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:661", "ruby": "2.3",
+"source": [
+"class Foo",
+"  a&.baz - 1",
+"end",
+""],
+"corrected": [
+"class Foo",
+"  a&.baz&. - 1",
+"end",
+""],
+"offenses": [{"at":[2,9,2,12,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[18,22,"&. - 1"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:676", "ruby": "2.3",
+"source": [
+"foo and x = a&.baz - 1",
+""],
+"corrected": [
+"foo and x = (a&.baz&. - 1)",
+""],
+"offenses": [{"at":[1,19,1,22,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[12,12,"("],[18,22,"&. - 1"],[22,22,")"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:687", "ruby": "2.3",
+"source": [
+"cond ? a&.baz - 1 : foo",
+""],
+"corrected": [
+"cond ? (a&.baz&. - 1) : foo",
+""],
+"offenses": [{"at":[1,14,1,17,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[7,7,"("],[13,17,"&. - 1"],[17,17,")"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:698", "ruby": "2.3",
+"source": [
+"foo && a&.baz - 1",
+""],
+"corrected": [
+"foo && (a&.baz&. - 1)",
+""],
+"offenses": [{"at":[1,14,1,17,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[7,7,"("],[13,17,"&. - 1"],[17,17,")"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:709", "ruby": "2.3",
+"source": [
+"x = a&.baz - 1",
+""],
+"corrected": [
+"x = a&.baz&. - 1",
+""],
+"offenses": [{"at":[1,11,1,14,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[10,14,"&. - 1"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:720", "ruby": "2.3",
+"source": [
+"cond ? x ||= a&.baz - 1 : foo",
+""],
+"corrected": [
+"cond ? x ||= (a&.baz&. - 1) : foo",
+""],
+"offenses": [{"at":[1,20,1,23,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[13,13,"("],[19,23,"&. - 1"],[23,23,")"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:731", "ruby": "2.3",
+"source": [
+"do_something(x = a&.baz - 1)",
+""],
+"corrected": [
+"do_something(x = (a&.baz&. - 1))",
+""],
+"offenses": [{"at":[1,24,1,27,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[17,17,"("],[23,27,"&. - 1"],[27,27,")"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:742", "ruby": "2.3",
+"source": [
+"x[1, a&.baz - 1] = foo",
+""],
+"corrected": [
+"x[1, (a&.baz&. - 1)] = foo",
+""],
+"offenses": [{"at":[1,12,1,15,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[5,5,"("],[11,15,"&. - 1"],[15,15,")"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:753", "ruby": "2.3",
+"source": [
+"x[1] = a&.baz - 1",
+""],
+"corrected": [
+"x[1] = a&.baz&. - 1",
+""],
+"offenses": [{"at":[1,14,1,17,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[13,17,"&. - 1"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:764", "ruby": "2.3",
+"source": [
+"def do_something",
+"  a&.baz - 1",
+"end",
+""],
+"corrected": [
+"def do_something",
+"  a&.baz&. - 1",
+"end",
+""],
+"offenses": [{"at":[2,9,2,12,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[25,29,"&. - 1"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:779", "ruby": "2.3",
+"source": [
+"if a&.baz > 1",
+"  foo",
+"end",
+""],
+"corrected": [
+"if a&.baz&. > 1",
+"  foo",
+"end",
+""],
+"offenses": [{"at":[1,10,1,13,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[9,13,"&. > 1"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:5", "ruby": "2.3",
+"source": ["x.foo.bar.baz"],
+"offenses": []},
+{"spec": "lint/safe_navigation_chain_spec.rb:5", "ruby": "2.3",
+"source": ["x.foo(x).bar(y).baz(z)"],
+"offenses": []},
+{"spec": "lint/safe_navigation_chain_spec.rb:5", "ruby": "2.3",
+"source": ["x&.foo&.bar&.baz"],
+"offenses": []},
+{"spec": "lint/safe_navigation_chain_spec.rb:5", "ruby": "2.3",
+"source": ["x&.foo(x)&.bar(y)&.baz(z)"],
+"offenses": []},
+{"spec": "lint/safe_navigation_chain_spec.rb:5", "ruby": "2.3",
+"source": ["x.foo.bar&.baz"],
+"offenses": []},
+{"spec": "lint/safe_navigation_chain_spec.rb:5", "ruby": "2.3",
+"source": ["x.foo(x).bar(y)&.baz(z)"],
+"offenses": []},
+{"spec": "lint/safe_navigation_chain_spec.rb:5", "ruby": "2.3",
+"source": ["x&.foo == bar"],
+"offenses": []},
+{"spec": "lint/safe_navigation_chain_spec.rb:5", "ruby": "2.3",
+"source": ["x&.foo === bar"],
+"offenses": []},
+{"spec": "lint/safe_navigation_chain_spec.rb:5", "ruby": "2.3",
+"source": ["x&.foo || bar"],
+"offenses": []},
+{"spec": "lint/safe_navigation_chain_spec.rb:5", "ruby": "2.3",
+"source": ["x&.foo && bar"],
+"offenses": []},
+{"spec": "lint/safe_navigation_chain_spec.rb:5", "ruby": "2.3",
+"source": ["x&.foo | bar"],
+"offenses": []},
+{"spec": "lint/safe_navigation_chain_spec.rb:5", "ruby": "2.3",
+"source": ["x&.foo & bar"],
+"offenses": []},
+{"spec": "lint/safe_navigation_chain_spec.rb:5", "ruby": "2.3",
+"source": ["x&.foo.nil?"],
+"offenses": []},
+{"spec": "lint/safe_navigation_chain_spec.rb:5", "ruby": "2.3",
+"source": ["x&.foo.present?"],
+"offenses": []},
+{"spec": "lint/safe_navigation_chain_spec.rb:5", "ruby": "2.3",
+"source": ["x&.foo.blank?"],
+"offenses": []},
+{"spec": "lint/safe_navigation_chain_spec.rb:5", "ruby": "2.3",
+"source": ["a&.b.try(:c)"],
+"offenses": []},
+{"spec": "lint/safe_navigation_chain_spec.rb:5", "ruby": "2.3",
+"source": ["x&.foo = bar"],
+"offenses": []},
+{"spec": "lint/safe_navigation_chain_spec.rb:5", "ruby": "2.3",
+"source": ["x&.foo += bar"],
+"offenses": []},
+{"spec": "lint/safe_navigation_chain_spec.rb:5", "ruby": "2.3",
+"source": ["x&.foo.to_d"],
+"offenses": []},
+{"spec": "lint/safe_navigation_chain_spec.rb:5", "ruby": "2.3",
+"source": ["x&.foo.in?([:baz, :qux])"],
+"offenses": []},
+{"spec": "lint/safe_navigation_chain_spec.rb:5", "ruby": "2.3",
+"source": ["+str&.to_i"],
+"offenses": []},
+{"spec": "lint/safe_navigation_chain_spec.rb:5", "ruby": "2.3",
+"source": ["-str&.to_i"],
+"offenses": []},
+{"spec": "lint/safe_navigation_chain_spec.rb:808", "ruby": "2.3",
+"source": [
+"x&.foo.bar.baz",
+"something",
+""],
+"corrected": [
+"x&.foo&.bar&.baz",
+"something",
+""],
+"offenses": [{"at":[1,7,1,10,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[6,10,"&.bar"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:808", "ruby": "2.3",
+"source": [
+"x&.foo&.bar.baz",
+"something",
+""],
+"offenses": [{"at":[1,12,1,15,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[11,15,"&.baz"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:821", "ruby": "2.3",
+"source": [
+"def something",
+"  x&.foo.bar.baz",
+"end",
+""],
+"corrected": [
+"def something",
+"  x&.foo&.bar&.baz",
+"end",
+""],
+"offenses": [{"at":[2,9,2,12,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[22,26,"&.bar"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:821", "ruby": "2.3",
+"source": [
+"def something",
+"  x&.foo&.bar.baz",
+"end",
+""],
+"offenses": [{"at":[2,14,2,17,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[27,31,"&.baz"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:836", "ruby": "2.3",
+"source": [
+"begin",
+"  x&.foo.bar.baz",
+"end",
+""],
+"corrected": [
+"begin",
+"  x&.foo&.bar&.baz",
+"end",
+""],
+"offenses": [{"at":[2,9,2,12,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[14,18,"&.bar"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:836", "ruby": "2.3",
+"source": [
+"begin",
+"  x&.foo&.bar.baz",
+"end",
+""],
+"offenses": [{"at":[2,14,2,17,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[19,23,"&.baz"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:851", "ruby": "2.3",
+"source": [
+"x&.foo.bar.baz if something",
+""],
+"corrected": [
+"x&.foo&.bar&.baz if something",
+""],
+"offenses": [{"at":[1,7,1,10,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[6,10,"&.bar"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:851", "ruby": "2.3",
+"source": [
+"x&.foo&.bar.baz if something",
+""],
+"offenses": [{"at":[1,12,1,15,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[11,15,"&.baz"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:866", "ruby": "2.7",
+"source": [
+"something",
+"x&.select { foo(_1) }.bar",
+""],
+"corrected": [
+"something",
+"x&.select { foo(_1) }&.bar",
+""],
+"offenses": [{"at":[2,22,2,25,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[31,35,"&.bar"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:882", "ruby": "3.4",
+"source": [
+"something",
+"x&.select { foo(it) }.bar",
+""],
+"corrected": [
+"something",
+"x&.select { foo(it) }&.bar",
+""],
+"offenses": [{"at":[2,22,2,25,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[31,35,"&.bar"]]}]},
+{"spec": "lint/safe_navigation_chain_spec.rb:898", "ruby": "3.4", "config": {"Lint/SafeNavigationChain":{"AllowedMethods":["foo"]}},
+"source": ["x&.bar.foo"],
+"offenses": []},
+{"spec": "lint/safe_navigation_chain_spec.rb:902", "ruby": "3.4", "config": {"Lint/SafeNavigationChain":{"AllowedMethods":["foo"]}},
+"source": [
+"x&.bar.baz",
+""],
+"corrected": [
+"x&.bar&.baz",
+""],
+"offenses": [{"at":[1,7,1,10,4],"severity":"warning","message":"Do not chain ordinary method call after safe navigation operator.","correctable":true,"safe":false,"edits":[[6,10,"&.baz"]]}]}
+]
+}

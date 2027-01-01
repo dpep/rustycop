@@ -1,0 +1,162 @@
+{
+"cop": "Style/HashAsLastArrayItem",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "braces",
+"SupportedStyles": ["braces","no_braces"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/hash_as_last_array_item_spec.rb:7", "ruby": "2.7",
+"source": [
+"[1, 2, one: 1, two: 2]",
+""],
+"corrected": [
+"[1, 2, {one: 1, two: 2}]",
+""],
+"offenses": [{"at":[1,8,1,21,14],"severity":"convention","message":"Wrap hash in `{` and `}`.","correctable":true,"safe":true,"edits":[[7,7,"{"],[21,21,"}"]]}]},
+{"spec": "style/hash_as_last_array_item_spec.rb:18", "ruby": "2.7",
+"source": [
+"[one: 1, two: 2]",
+""],
+"corrected": [
+"[{one: 1, two: 2}]",
+""],
+"offenses": [{"at":[1,2,1,15,14],"severity":"convention","message":"Wrap hash in `{` and `}`.","correctable":true,"safe":true,"edits":[[1,1,"{"],[15,15,"}"]]}]},
+{"spec": "style/hash_as_last_array_item_spec.rb:29", "ruby": "2.7",
+"source": [
+"[",
+"  one: 1,",
+"  two: 2",
+"]",
+""],
+"corrected": [
+"[",
+"  {",
+"  one: 1,",
+"  two: 2",
+"  }",
+"]",
+""],
+"offenses": [{"at":[2,3,3,8,16],"severity":"convention","message":"Wrap hash in `{` and `}`.","correctable":true,"safe":true,"edits":[[4,4,"{\n  "],[20,20,"\n  }"]]}]},
+{"spec": "style/hash_as_last_array_item_spec.rb:50", "ruby": "2.7",
+"source": [
+"[one: 1,",
+" two: 2]",
+""],
+"corrected": [
+"[{one: 1,",
+" two: 2}]",
+""],
+"offenses": [{"at":[1,2,2,7,15],"severity":"convention","message":"Wrap hash in `{` and `}`.","correctable":true,"safe":true,"edits":[[1,1,"{"],[16,16,"}"]]}]},
+{"spec": "style/hash_as_last_array_item_spec.rb:63", "ruby": "2.7",
+"source": [
+"[1, 2, { one: 1, two: 2 }]",
+""],
+"offenses": []},
+{"spec": "style/hash_as_last_array_item_spec.rb:69", "ruby": "2.7",
+"source": [
+"foo(one: 1, two: 2)",
+""],
+"offenses": []},
+{"spec": "style/hash_as_last_array_item_spec.rb:75", "ruby": "2.7",
+"source": [
+"[{ one: 1 }, { two: 2 }]",
+""],
+"offenses": []},
+{"spec": "style/hash_as_last_array_item_spec.rb:81", "ruby": "2.7",
+"source": [
+"[1, {}]",
+""],
+"offenses": []},
+{"spec": "style/hash_as_last_array_item_spec.rb:87", "ruby": "2.7",
+"source": [
+"[1, **options]",
+""],
+"offenses": []},
+{"spec": "style/hash_as_last_array_item_spec.rb:97", "ruby": "2.7", "config": {"Style/HashAsLastArrayItem":{"EnforcedStyle":"no_braces"}},
+"source": [
+"[{ one: 1 }, { three: 3 }, 2, { three: 3 }]",
+""],
+"corrected": [
+"[{ one: 1 }, { three: 3 }, 2,  three: 3 ]",
+""],
+"offenses": [{"at":[1,31,1,42,12],"severity":"convention","message":"Omit the braces around the hash.","correctable":true,"safe":true,"edits":[[30,31,""],[41,42,""]]}]},
+{"spec": "style/hash_as_last_array_item_spec.rb:108", "ruby": "2.7", "config": {"Style/HashAsLastArrayItem":{"EnforcedStyle":"no_braces"}},
+"source": [
+"[1, 2, { one: 1, two: 2, },]",
+""],
+"corrected": [
+"[1, 2,  one: 1, two: 2, ]",
+""],
+"offenses": [{"at":[1,8,1,26,19],"severity":"convention","message":"Omit the braces around the hash.","correctable":true,"safe":true,"edits":[[7,8,""],[25,26,""],[26,27,""]]}]},
+{"spec": "style/hash_as_last_array_item_spec.rb:119", "ruby": "2.7", "config": {"Style/HashAsLastArrayItem":{"EnforcedStyle":"no_braces"}},
+"source": [
+"[{one: 1, two: 2}]",
+""],
+"corrected": [
+"[one: 1, two: 2]",
+""],
+"offenses": [{"at":[1,2,1,17,16],"severity":"convention","message":"Omit the braces around the hash.","correctable":true,"safe":true,"edits":[[1,2,""],[16,17,""]]}]},
+{"spec": "style/hash_as_last_array_item_spec.rb:130", "ruby": "2.7", "config": {"Style/HashAsLastArrayItem":{"EnforcedStyle":"no_braces"}},
+"source": [
+"[",
+"  1,",
+"  2,",
+"  {",
+"    one: 1,",
+"    two: 2,",
+"  },",
+"]",
+""],
+"corrected": [
+"[",
+"  1,",
+"  2,",
+"  ",
+"    one: 1,",
+"    two: 2,",
+"  ",
+"]",
+""],
+"offenses": [{"at":[4,3,7,3,29],"severity":"convention","message":"Omit the braces around the hash.","correctable":true,"safe":true,"edits":[[14,15,""],[42,43,""],[43,44,""]]}]},
+{"spec": "style/hash_as_last_array_item_spec.rb:155", "ruby": "2.7", "config": {"Style/HashAsLastArrayItem":{"EnforcedStyle":"no_braces"}},
+"source": [
+"[",
+"  1,",
+"  2,",
+"  {",
+"    one: 1",
+"  },",
+"  two: 2",
+"]",
+""],
+"offenses": []},
+{"spec": "style/hash_as_last_array_item_spec.rb:168", "ruby": "2.7", "config": {"Style/HashAsLastArrayItem":{"EnforcedStyle":"no_braces"}},
+"source": [
+"[1, 2, one: 1, two: 2]",
+""],
+"offenses": []},
+{"spec": "style/hash_as_last_array_item_spec.rb:174", "ruby": "2.7", "config": {"Style/HashAsLastArrayItem":{"EnforcedStyle":"no_braces"}},
+"source": [
+"foo({ one: 1, two: 2 })",
+""],
+"offenses": []},
+{"spec": "style/hash_as_last_array_item_spec.rb:180", "ruby": "2.7", "config": {"Style/HashAsLastArrayItem":{"EnforcedStyle":"no_braces"}},
+"source": [
+"[{ one: 1 }, { two: 2 }]",
+""],
+"offenses": []},
+{"spec": "style/hash_as_last_array_item_spec.rb:186", "ruby": "2.7", "config": {"Style/HashAsLastArrayItem":{"EnforcedStyle":"no_braces"}},
+"source": [
+"[1, {}]",
+""],
+"offenses": []},
+{"spec": "style/hash_as_last_array_item_spec.rb:192", "ruby": "2.7", "config": {"Style/HashAsLastArrayItem":{"EnforcedStyle":"no_braces"}},
+"source": [
+"cache_store = :redis_cache_store, { url: ENV['REDIS_URL'] }",
+""],
+"offenses": []}
+]
+}

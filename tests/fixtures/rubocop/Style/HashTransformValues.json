@@ -1,0 +1,290 @@
+{
+"cop": "Style/HashTransformValues",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/hash_transform_values_spec.rb:374", "ruby": "2.7",
+"source": [
+"My::Hash[x.to_h.map { |k, v| [k, foo(v)] }]",
+""],
+"offenses": []},
+{"spec": "style/hash_transform_values_spec.rb:48", "ruby": "2.4",
+"source": [
+"{a: 1, b: 2}.each_with_object({}) {|(k, v), h| h[k.to_sym] = foo(v)}",
+""],
+"offenses": []},
+{"spec": "style/hash_transform_values_spec.rb:54", "ruby": "2.4",
+"source": ["{a: 1}.map { |k, v| [k, *v] }.to_h"],
+"offenses": []},
+{"spec": "style/hash_transform_values_spec.rb:58", "ruby": "2.6",
+"source": ["{a: 1}.to_h { |k, v| [k, *v] }"],
+"offenses": []},
+{"spec": "style/hash_transform_values_spec.rb:62", "ruby": "2.4",
+"source": ["{a: 1, b: 2}.each_with_object({}) {|(k, v), h| h[k] = k.to_s}"],
+"offenses": []},
+{"spec": "style/hash_transform_values_spec.rb:66", "ruby": "2.4",
+"source": ["{a: 1, b: 2}.each_with_object({}) {|(k, v), h| h[k] = v}"],
+"offenses": []},
+{"spec": "style/hash_transform_values_spec.rb:70", "ruby": "2.4",
+"source": [
+"{a: 1, b: 2}.each_with_object({}) {|(k, v), h| other_h[k] = v * v}",
+""],
+"offenses": []},
+{"spec": "style/hash_transform_values_spec.rb:76", "ruby": "2.4",
+"source": [
+"{a: 1, b: 2}.each_with_object({}) { |(k, v), h| h[k] = h.count }",
+""],
+"offenses": []},
+{"spec": "style/hash_transform_values_spec.rb:82", "ruby": "2.4",
+"source": [
+"x.each_with_object({}) {|(k, v), h| h[k] = foo(v)}",
+""],
+"offenses": []},
+{"spec": "style/hash_transform_values_spec.rb:88", "ruby": "2.4",
+"source": [
+"[1, 2, 3].each_with_object({}) {|(k, v), h| h[k] = foo(v)}",
+""],
+"offenses": []},
+{"spec": "style/hash_transform_values_spec.rb:94", "ruby": "2.4",
+"source": [
+"x.to_enum(:foreach, path).select { |entry| entry.file? }.each_with_object({}) {|(k, v), h| h[k] = foo(v)}",
+""],
+"offenses": []},
+{"spec": "style/hash_transform_values_spec.rb:100", "ruby": "2.4",
+"source": [
+"x.to_h.each_with_object({}) {|(k, v), h| h[k] = foo(v)}",
+""],
+"corrected": [
+"x.to_h.transform_values {|v| foo(v)}",
+""],
+"offenses": [{"at":[1,1,1,55,55],"severity":"convention","message":"Prefer `transform_values` over `each_with_object`.","correctable":true,"safe":false,"edits":[[7,27,"transform_values"],[29,40,"|v|"],[41,54,"foo(v)"]]}]},
+{"spec": "style/hash_transform_values_spec.rb:111", "ruby": "2.7",
+"source": [
+"x.group_by { _1.type }.to_h {|k, v| [k, foo(v)]}",
+""],
+"corrected": [
+"x.group_by { _1.type }.transform_values {|v| foo(v)}",
+""],
+"offenses": [{"at":[1,1,1,48,48],"severity":"convention","message":"Prefer `transform_values` over `to_h {...}`.","correctable":true,"safe":false,"edits":[[23,27,"transform_values"],[29,35,"|v|"],[36,47,"foo(v)"]]}]},
+{"spec": "style/hash_transform_values_spec.rb:122", "ruby": "3.4",
+"source": [
+"x.group_by { it.type }.to_h {|k, v| [k, foo(v)]}",
+""],
+"corrected": [
+"x.group_by { it.type }.transform_values {|v| foo(v)}",
+""],
+"offenses": [{"at":[1,1,1,48,48],"severity":"convention","message":"Prefer `transform_values` over `to_h {...}`.","correctable":true,"safe":false,"edits":[[23,27,"transform_values"],[29,35,"|v|"],[36,47,"foo(v)"]]}]},
+{"spec": "style/hash_transform_values_spec.rb:133", "ruby": "2.4",
+"source": [
+"x.group_by { |e| e.type }.each_with_object({}) {|(k, v), h| h[k] = foo(v)}",
+""],
+"corrected": [
+"x.group_by { |e| e.type }.transform_values {|v| foo(v)}",
+""],
+"offenses": [{"at":[1,1,1,74,74],"severity":"convention","message":"Prefer `transform_values` over `each_with_object`.","correctable":true,"safe":false,"edits":[[26,46,"transform_values"],[48,59,"|v|"],[60,73,"foo(v)"]]}]},
+{"spec": "style/hash_transform_values_spec.rb:144", "ruby": "2.4",
+"source": [
+"{a: 1, b: 2}.map {|k, v| [k, foo(v)]}.to_h",
+""],
+"corrected": [
+"{a: 1, b: 2}.transform_values {|v| foo(v)}",
+""],
+"offenses": [{"at":[1,1,1,42,42],"severity":"convention","message":"Prefer `transform_values` over `map {...}.to_h`.","correctable":true,"safe":false,"edits":[[13,16,"transform_values"],[18,24,"|v|"],[25,36,"foo(v)"],[37,42,""]]}]},
+{"spec": "style/hash_transform_values_spec.rb:155", "ruby": "2.4",
+"source": [
+"{a: 1, b: 2}.map {|k, v| [k, foo(v)]}.",
+"  to_h",
+""],
+"corrected": [
+"{a: 1, b: 2}.transform_values {|v| foo(v)}",
+""],
+"offenses": [{"at":[1,1,2,6,45],"severity":"convention","message":"Prefer `transform_values` over `map {...}.to_h`.","correctable":true,"safe":false,"edits":[[13,16,"transform_values"],[18,24,"|v|"],[25,36,"foo(v)"],[37,45,""]]}]},
+{"spec": "style/hash_transform_values_spec.rb:167", "ruby": "2.4",
+"source": [
+"wrapping do",
+"  {a: 1, b: 2}.map do |k, v|",
+"    [k, v.to_s]",
+"  end.to_h",
+"end",
+""],
+"corrected": [
+"wrapping do",
+"  {a: 1, b: 2}.transform_values do |v|",
+"    v.to_s",
+"  end",
+"end",
+""],
+"offenses": [{"at":[2,3,4,10,53],"severity":"convention","message":"Prefer `transform_values` over `map {...}.to_h`.","correctable":true,"safe":false,"edits":[[27,30,"transform_values"],[34,40,"|v|"],[45,56,"v.to_s"],[62,67,""]]}]},
+{"spec": "style/hash_transform_values_spec.rb:186", "ruby": "2.4",
+"source": ["{a: 1, b: 2}.map {|k, v| [k.to_sym, foo(v)]}.to_h"],
+"offenses": []},
+{"spec": "style/hash_transform_values_spec.rb:190", "ruby": "2.4",
+"source": [
+"Hash[{a: 1, b: 2}.map {|k, v| [k, foo(v)]}]",
+""],
+"corrected": [
+"{a: 1, b: 2}.transform_values {|v| foo(v)}",
+""],
+"offenses": [{"at":[1,1,1,43,43],"severity":"convention","message":"Prefer `transform_values` over `Hash[_.map {...}]`.","correctable":true,"safe":false,"edits":[[0,5,""],[18,21,"transform_values"],[23,29,"|v|"],[30,41,"foo(v)"],[42,43,""]]}]},
+{"spec": "style/hash_transform_values_spec.rb:201", "ruby": "2.4",
+"source": ["Hash[{a: 1, b: 2}.map {|k, v| [k.to_sym, foo(v)]}]"],
+"offenses": []},
+{"spec": "style/hash_transform_values_spec.rb:205", "ruby": "2.4",
+"source": [
+"{a: 1, b: 2}.map {|k, _v| [k, k]}.to_h",
+""],
+"offenses": []},
+{"spec": "style/hash_transform_values_spec.rb:211", "ruby": "2.4",
+"source": ["{a: 1, b: 2}.map {|k, v| [k, foo(v)]}"],
+"offenses": []},
+{"spec": "style/hash_transform_values_spec.rb:215", "ruby": "2.4",
+"source": [
+"x.map {|k, v| [k, foo(v)]}.to_h",
+""],
+"offenses": []},
+{"spec": "style/hash_transform_values_spec.rb:221", "ruby": "2.4",
+"source": [
+"[1, 2, 3].map {|k, v| [k, foo(v)]}.to_h",
+""],
+"offenses": []},
+{"spec": "style/hash_transform_values_spec.rb:227", "ruby": "2.4",
+"source": [
+"Hash[x.map { |k, v| [k, foo(v)] }]",
+""],
+"offenses": []},
+{"spec": "style/hash_transform_values_spec.rb:233", "ruby": "2.4",
+"source": [
+"Hash[[1, 2, 3].map { |k, v| [k, foo(v)] }]",
+""],
+"offenses": []},
+{"spec": "style/hash_transform_values_spec.rb:239", "ruby": "2.4",
+"source": [
+"x.to_h.map {|k, v| [k, foo(v)]}.to_h",
+""],
+"corrected": [
+"x.to_h.transform_values {|v| foo(v)}",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `transform_values` over `map {...}.to_h`.","correctable":true,"safe":false,"edits":[[7,10,"transform_values"],[12,18,"|v|"],[19,30,"foo(v)"],[31,36,""]]}]},
+{"spec": "style/hash_transform_values_spec.rb:250", "ruby": "2.4",
+"source": [
+"Hash[x.merge(y).map {|k, v| [k, foo(v)]}]",
+""],
+"corrected": [
+"x.merge(y).transform_values {|v| foo(v)}",
+""],
+"offenses": [{"at":[1,1,1,41,41],"severity":"convention","message":"Prefer `transform_values` over `Hash[_.map {...}]`.","correctable":true,"safe":false,"edits":[[0,5,""],[16,19,"transform_values"],[21,27,"|v|"],[28,39,"foo(v)"],[40,41,""]]}]},
+{"spec": "style/hash_transform_values_spec.rb:261", "ruby": "2.4",
+"source": [
+"{a: 1, b: 2}.map {|k, v| [k, foo(v)]}.to_h {|k, v| [v, k]}",
+""],
+"corrected": [
+"{a: 1, b: 2}.transform_values {|v| foo(v)}.to_h {|k, v| [v, k]}",
+""],
+"offenses": [{"at":[1,1,1,42,42],"severity":"convention","message":"Prefer `transform_values` over `map {...}.to_h`.","correctable":true,"safe":false,"edits":[[13,16,"transform_values"],[18,24,"|v|"],[25,36,"foo(v)"]]}]},
+{"spec": "style/hash_transform_values_spec.rb:6", "ruby": "2.4",
+"source": [
+"{a: 1, b: 2}.each_with_object({}) {|(k, v), h| h[k] = foo(v)}",
+""],
+"corrected": [
+"{a: 1, b: 2}.transform_values {|v| foo(v)}",
+""],
+"offenses": [{"at":[1,1,1,61,61],"severity":"convention","message":"Prefer `transform_values` over `each_with_object`.","correctable":true,"safe":false,"edits":[[13,33,"transform_values"],[35,46,"|v|"],[47,60,"foo(v)"]]}]},
+{"spec": "style/hash_transform_values_spec.rb:19", "ruby": "2.4",
+"source": [
+"some_hash.to_h.each_with_object({}) do |(key, val), memo|",
+"  memo[key] = val * val",
+"end",
+""],
+"corrected": [
+"some_hash.to_h.transform_values do |val|",
+"  val * val",
+"end",
+""],
+"offenses": [{"at":[1,1,3,3,85],"severity":"convention","message":"Prefer `transform_values` over `each_with_object`.","correctable":true,"safe":false,"edits":[[15,35,"transform_values"],[39,57,"|val|"],[60,81,"val * val"]]}]},
+{"spec": "style/hash_transform_values_spec.rb:36", "ruby": "2.4",
+"source": [
+"x.to_h&.each_with_object({}) {|(k, v), h| h[k] = foo(v)}",
+""],
+"corrected": [
+"x.to_h&.transform_values {|v| foo(v)}",
+""],
+"offenses": [{"at":[1,1,1,56,56],"severity":"convention","message":"Prefer `transform_values` over `each_with_object`.","correctable":true,"safe":false,"edits":[[8,28,"transform_values"],[30,41,"|v|"],[42,55,"foo(v)"]]}]},
+{"spec": "style/hash_transform_values_spec.rb:274", "ruby": "2.6",
+"source": [
+"{a: 1, b: 2}.to_h {|k, v| [k, foo(v)]}",
+""],
+"corrected": [
+"{a: 1, b: 2}.transform_values {|v| foo(v)}",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `transform_values` over `to_h {...}`.","correctable":true,"safe":false,"edits":[[13,17,"transform_values"],[19,25,"|v|"],[26,37,"foo(v)"]]}]},
+{"spec": "style/hash_transform_values_spec.rb:285", "ruby": "2.6",
+"source": [
+"x.merge(y).to_h {|k, v| [k, foo(v)]}",
+""],
+"corrected": [
+"x.merge(y).transform_values {|v| foo(v)}",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `transform_values` over `to_h {...}`.","correctable":true,"safe":false,"edits":[[11,15,"transform_values"],[17,23,"|v|"],[24,35,"foo(v)"]]}]},
+{"spec": "style/hash_transform_values_spec.rb:296", "ruby": "2.6",
+"source": [
+"x.tally.to_h {|k, v| [k, foo(v)]}",
+""],
+"corrected": [
+"x.tally.transform_values {|v| foo(v)}",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Prefer `transform_values` over `to_h {...}`.","correctable":true,"safe":false,"edits":[[8,12,"transform_values"],[14,20,"|v|"],[21,32,"foo(v)"]]}]},
+{"spec": "style/hash_transform_values_spec.rb:307", "ruby": "2.6",
+"source": [
+"{a: 1, b: 2}.to_h { |key, val| [key, { value: val }] }",
+""],
+"corrected": [
+"{a: 1, b: 2}.transform_values { |val| { value: val } }",
+""],
+"offenses": [{"at":[1,1,1,54,54],"severity":"convention","message":"Prefer `transform_values` over `to_h {...}`.","correctable":true,"safe":false,"edits":[[13,17,"transform_values"],[20,30,"|val|"],[31,52,"{ value: val }"]]}]},
+{"spec": "style/hash_transform_values_spec.rb:318", "ruby": "2.6",
+"source": [
+"{a: 1, b: 2}.to_h { |key, val| [key, value: val] }",
+""],
+"corrected": [
+"{a: 1, b: 2}.transform_values { |val| { value: val } }",
+""],
+"offenses": [{"at":[1,1,1,50,50],"severity":"convention","message":"Prefer `transform_values` over `to_h {...}`.","correctable":true,"safe":false,"edits":[[13,17,"transform_values"],[20,30,"|val|"],[31,48,"{ value: val }"]]}]},
+{"spec": "style/hash_transform_values_spec.rb:329", "ruby": "2.6",
+"source": [
+"{a: 1, b: 2}.to_h { |k, v| [k.to_sym, foo(v)] }",
+""],
+"offenses": []},
+{"spec": "style/hash_transform_values_spec.rb:335", "ruby": "2.6",
+"source": [
+"{a: 1, b: 2}.to_h {|k, _v| [k, k]}",
+""],
+"offenses": []},
+{"spec": "style/hash_transform_values_spec.rb:341", "ruby": "2.6",
+"source": [
+"x.to_h { |k, v| [k, foo(v)] }",
+""],
+"offenses": []},
+{"spec": "style/hash_transform_values_spec.rb:347", "ruby": "2.6",
+"source": [
+"[1, 2, 3].to_h { |k, v| [k, foo(v)] }",
+""],
+"offenses": []},
+{"spec": "style/hash_transform_values_spec.rb:353", "ruby": "2.6",
+"source": [
+"x.to_enum(:foreach, path).select { |e| e.file? }.map { |e| [e, name(e)] }.each { |e, p| e.extract(p) }.to_h { |k, v| [k, foo(v)] }",
+""],
+"offenses": []},
+{"spec": "style/hash_transform_values_spec.rb:361", "ruby": "2.3",
+"source": ["{a: 1, b: 2}.each_with_object({}) {|(k, v), h| h[k] = foo(v)}"],
+"offenses": []},
+{"spec": "style/hash_transform_values_spec.rb:367", "ruby": "2.5",
+"source": [
+"{a: 1, b: 2}.to_h {|k, v| [k, foo(v)]}",
+""],
+"offenses": []}
+]
+}

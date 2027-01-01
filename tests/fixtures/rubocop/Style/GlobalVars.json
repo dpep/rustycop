@@ -1,0 +1,377 @@
+{
+"cop": "Style/GlobalVars",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AllowedVariables": [],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/global_vars_spec.rb:8", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $custom",
+""],
+"offenses": [{"at":[1,6,1,12,7],"severity":"convention","message":"Do not introduce global variables.","correctable":false}]},
+{"spec": "style/global_vars_spec.rb:15", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": ["puts $allowed"],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $:",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $LOAD_PATH",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $\"",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $LOADED_FEATURES",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $0",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $PROGRAM_NAME",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $!",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $ERROR_INFO",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $@",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $ERROR_POSITION",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $;",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $FS",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $FIELD_SEPARATOR",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $,",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $OFS",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $OUTPUT_FIELD_SEPARATOR",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $/",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $RS",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $INPUT_RECORD_SEPARATOR",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $\\",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $ORS",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $OUTPUT_RECORD_SEPARATOR",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $.",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $NR",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $INPUT_LINE_NUMBER",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $_",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $LAST_READ_LINE",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $>",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $DEFAULT_OUTPUT",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $<",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $DEFAULT_INPUT",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $$",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $PID",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $PROCESS_ID",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $?",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $CHILD_STATUS",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $~",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $LAST_MATCH_INFO",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $=",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $IGNORECASE",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $*",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $ARGV",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $&",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $MATCH",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $`",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $PREMATCH",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $'",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $POSTMATCH",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $+",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $LAST_PAREN_MATCH",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $stdin",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $stdout",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $stderr",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $DEBUG",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $FILENAME",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $VERBOSE",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $SAFE",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $-0",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $-a",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $-d",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $-F",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $-i",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $-I",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $-l",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $-p",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $-v",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $-w",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $CLASSPATH",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $JRUBY_VERSION",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $JRUBY_REVISION",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:20", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": [
+"puts $ENV_JAVA",
+""],
+"offenses": []},
+{"spec": "style/global_vars_spec.rb:27", "ruby": "2.7", "config": {"Style/GlobalVars":{"AllowedVariables":["$allowed"]}},
+"source": ["puts $1"],
+"offenses": []}
+]
+}

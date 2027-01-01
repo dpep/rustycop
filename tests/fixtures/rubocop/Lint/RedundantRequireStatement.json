@@ -1,0 +1,215 @@
+{
+"cop": "Lint/RedundantRequireStatement",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/redundant_require_statement_spec.rb:4", "ruby": "2.7",
+"source": [
+"require 'enumerator'",
+"require 'uri'",
+""],
+"corrected": [
+"require 'uri'",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"warning","message":"Remove unnecessary `require` statement.","correctable":true,"safe":true,"edits":[[0,21,""]]}]},
+{"spec": "lint/redundant_require_statement_spec.rb:16", "ruby": "2.7",
+"source": [
+"\"#{require 'enumerator'",
+"require 'uri'}\"",
+""],
+"corrected": [
+"\"#{",
+"require 'uri'}\"",
+""],
+"offenses": [{"at":[1,4,1,23,20],"severity":"warning","message":"Remove unnecessary `require` statement.","correctable":true,"safe":true,"edits":[[3,23,""]]}]},
+{"spec": "lint/redundant_require_statement_spec.rb:29", "ruby": "2.7",
+"source": [
+"require 'uri'; require 'enumerator'",
+""],
+"corrected": [
+"require 'uri'; ",
+""],
+"offenses": [{"at":[1,16,1,35,20],"severity":"warning","message":"Remove unnecessary `require` statement.","correctable":true,"safe":true,"edits":[[15,35,""]]}]},
+{"spec": "lint/redundant_require_statement_spec.rb:40", "ruby": "2.7",
+"source": [
+"x = require 'enumerator'",
+""],
+"offenses": []},
+{"spec": "lint/redundant_require_statement_spec.rb:46", "ruby": "2.7",
+"source": [
+"do_something(require 'enumerator')",
+""],
+"offenses": []},
+{"spec": "lint/redundant_require_statement_spec.rb:52", "ruby": "2.7",
+"source": [
+"require 'enumerator' and do_something",
+""],
+"offenses": []},
+{"spec": "lint/redundant_require_statement_spec.rb:58", "ruby": "2.7",
+"source": [
+"require 'enumerator' if condition",
+"require 'uri'",
+""],
+"corrected": [
+"if condition",
+"end",
+"require 'uri'",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"warning","message":"Remove unnecessary `require` statement.","correctable":true,"safe":true,"edits":[[0,21,""],[33,33,"\nend"]]}]},
+{"spec": "lint/redundant_require_statement_spec.rb:72", "ruby": "2.7",
+"source": [
+"if condition",
+"  require 'enumerator'",
+"end",
+"require 'uri'",
+""],
+"corrected": [
+"if condition",
+"end",
+"require 'uri'",
+""],
+"offenses": [{"at":[2,3,2,22,20],"severity":"warning","message":"Remove unnecessary `require` statement.","correctable":true,"safe":true,"edits":[[13,36,""]]}]},
+{"spec": "lint/redundant_require_statement_spec.rb:89", "ruby": "2.0",
+"source": [
+"require 'thread'",
+""],
+"offenses": []},
+{"spec": "lint/redundant_require_statement_spec.rb:97", "ruby": "2.1",
+"source": [
+"require 'enumerator'",
+"require 'thread'",
+"require 'uri'",
+""],
+"corrected": [
+"require 'uri'",
+""],
+"offenses": [
+{"at":[1,1,1,20,20],"severity":"warning","message":"Remove unnecessary `require` statement.","correctable":true,"safe":true,"edits":[[0,21,""]]},
+{"at":[2,1,2,16,16],"severity":"warning","message":"Remove unnecessary `require` statement.","correctable":true,"safe":true,"edits":[[21,38,""]]}]},
+{"spec": "lint/redundant_require_statement_spec.rb:113", "ruby": "2.1",
+"source": [
+"require 'rational'",
+"require 'complex'",
+""],
+"offenses": []},
+{"spec": "lint/redundant_require_statement_spec.rb:122", "ruby": "2.2",
+"source": [
+"require 'enumerator'",
+"require 'rational'",
+"require 'complex'",
+"require 'thread'",
+"require 'uri'",
+""],
+"corrected": [
+"require 'uri'",
+""],
+"offenses": [
+{"at":[1,1,1,20,20],"severity":"warning","message":"Remove unnecessary `require` statement.","correctable":true,"safe":true,"edits":[[0,21,""]]},
+{"at":[2,1,2,18,18],"severity":"warning","message":"Remove unnecessary `require` statement.","correctable":true,"safe":true,"edits":[[21,40,""]]},
+{"at":[3,1,3,17,17],"severity":"warning","message":"Remove unnecessary `require` statement.","correctable":true,"safe":true,"edits":[[40,58,""]]},
+{"at":[4,1,4,16,16],"severity":"warning","message":"Remove unnecessary `require` statement.","correctable":true,"safe":true,"edits":[[58,75,""]]}]},
+{"spec": "lint/redundant_require_statement_spec.rb:142", "ruby": "2.5",
+"source": [
+"require 'enumerator'",
+"require 'rational'",
+"require 'complex'",
+"require 'thread'",
+"require 'uri'",
+""],
+"corrected": [
+"require 'uri'",
+""],
+"offenses": [
+{"at":[1,1,1,20,20],"severity":"warning","message":"Remove unnecessary `require` statement.","correctable":true,"safe":true,"edits":[[0,21,""]]},
+{"at":[2,1,2,18,18],"severity":"warning","message":"Remove unnecessary `require` statement.","correctable":true,"safe":true,"edits":[[21,40,""]]},
+{"at":[3,1,3,17,17],"severity":"warning","message":"Remove unnecessary `require` statement.","correctable":true,"safe":true,"edits":[[40,58,""]]},
+{"at":[4,1,4,16,16],"severity":"warning","message":"Remove unnecessary `require` statement.","correctable":true,"safe":true,"edits":[[58,75,""]]}]},
+{"spec": "lint/redundant_require_statement_spec.rb:160", "ruby": "2.5",
+"source": [
+"require 'pp'",
+"",
+"# Imagine this code to be in a different file than the require.",
+"foo.pretty_inspect",
+""],
+"offenses": []},
+{"spec": "lint/redundant_require_statement_spec.rb:171", "ruby": "2.6",
+"source": [
+"require 'ruby2_keywords'",
+""],
+"offenses": []},
+{"spec": "lint/redundant_require_statement_spec.rb:179", "ruby": "2.7",
+"source": [
+"require 'enumerator'",
+"require 'rational'",
+"require 'complex'",
+"require 'thread'",
+"require 'ruby2_keywords'",
+"require 'uri'",
+""],
+"corrected": [
+"require 'uri'",
+""],
+"offenses": [
+{"at":[1,1,1,20,20],"severity":"warning","message":"Remove unnecessary `require` statement.","correctable":true,"safe":true,"edits":[[0,21,""]]},
+{"at":[2,1,2,18,18],"severity":"warning","message":"Remove unnecessary `require` statement.","correctable":true,"safe":true,"edits":[[21,40,""]]},
+{"at":[3,1,3,17,17],"severity":"warning","message":"Remove unnecessary `require` statement.","correctable":true,"safe":true,"edits":[[40,58,""]]},
+{"at":[4,1,4,16,16],"severity":"warning","message":"Remove unnecessary `require` statement.","correctable":true,"safe":true,"edits":[[58,75,""]]},
+{"at":[5,1,5,24,24],"severity":"warning","message":"Remove unnecessary `require` statement.","correctable":true,"safe":true,"edits":[[75,100,""]]}]},
+{"spec": "lint/redundant_require_statement_spec.rb:201", "ruby": "3.0",
+"source": [
+"require 'fiber'",
+""],
+"offenses": []},
+{"spec": "lint/redundant_require_statement_spec.rb:209", "ruby": "3.1",
+"source": [
+"require 'enumerator'",
+"require 'rational'",
+"require 'complex'",
+"require 'thread'",
+"require 'ruby2_keywords'",
+"require 'fiber'",
+"require 'uri'",
+""],
+"corrected": [
+"require 'uri'",
+""],
+"offenses": [
+{"at":[1,1,1,20,20],"severity":"warning","message":"Remove unnecessary `require` statement.","correctable":true,"safe":true,"edits":[[0,21,""]]},
+{"at":[2,1,2,18,18],"severity":"warning","message":"Remove unnecessary `require` statement.","correctable":true,"safe":true,"edits":[[21,40,""]]},
+{"at":[3,1,3,17,17],"severity":"warning","message":"Remove unnecessary `require` statement.","correctable":true,"safe":true,"edits":[[40,58,""]]},
+{"at":[4,1,4,16,16],"severity":"warning","message":"Remove unnecessary `require` statement.","correctable":true,"safe":true,"edits":[[58,75,""]]},
+{"at":[5,1,5,24,24],"severity":"warning","message":"Remove unnecessary `require` statement.","correctable":true,"safe":true,"edits":[[75,100,""]]},
+{"at":[6,1,6,15,15],"severity":"warning","message":"Remove unnecessary `require` statement.","correctable":true,"safe":true,"edits":[[100,116,""]]}]},
+{"spec": "lint/redundant_require_statement_spec.rb:232", "ruby": "3.1",
+"source": [
+"require 'set'",
+""],
+"offenses": []},
+{"spec": "lint/redundant_require_statement_spec.rb:240", "ruby": "3.2",
+"source": [
+"require 'set'",
+"require 'uri'",
+""],
+"corrected": [
+"require 'uri'",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"warning","message":"Remove unnecessary `require` statement.","correctable":true,"safe":true,"edits":[[0,14,""]]}]},
+{"spec": "lint/redundant_require_statement_spec.rb:254", "ruby": "3.3",
+"source": [
+"require 'pathname'",
+""],
+"offenses": []},
+{"spec": "lint/redundant_require_statement_spec.rb:262", "ruby": "4.0",
+"source": [
+"require 'pathname'",
+"require 'uri'",
+""],
+"corrected": [
+"require 'uri'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"warning","message":"Remove unnecessary `require` statement.","correctable":true,"safe":true,"edits":[[0,19,""]]}]}
+]
+}

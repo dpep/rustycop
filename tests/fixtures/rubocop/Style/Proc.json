@@ -1,0 +1,48 @@
+{
+"cop": "Style/Proc",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/proc_spec.rb:4", "ruby": "2.7",
+"source": [
+"f = Proc.new { |x| puts x }",
+""],
+"corrected": [
+"f = proc { |x| puts x }",
+""],
+"offenses": [{"at":[1,5,1,12,8],"severity":"convention","message":"Use `proc` instead of `Proc.new`.","correctable":true,"safe":true,"edits":[[4,12,"proc"]]}]},
+{"spec": "style/proc_spec.rb:15", "ruby": "2.7",
+"source": [
+"f = ::Proc.new { |x| puts x }",
+""],
+"corrected": [
+"f = proc { |x| puts x }",
+""],
+"offenses": [{"at":[1,5,1,14,10],"severity":"convention","message":"Use `proc` instead of `Proc.new`.","correctable":true,"safe":true,"edits":[[4,14,"proc"]]}]},
+{"spec": "style/proc_spec.rb:26", "ruby": "2.7",
+"source": ["p = Proc.new"],
+"offenses": []},
+{"spec": "style/proc_spec.rb:30", "ruby": "2.7",
+"source": ["p = ::Proc.new"],
+"offenses": []},
+{"spec": "style/proc_spec.rb:35", "ruby": "2.7",
+"source": [
+"f = Proc.new { puts _1 }",
+""],
+"corrected": [
+"f = proc { puts _1 }",
+""],
+"offenses": [{"at":[1,5,1,12,8],"severity":"convention","message":"Use `proc` instead of `Proc.new`.","correctable":true,"safe":true,"edits":[[4,12,"proc"]]}]},
+{"spec": "style/proc_spec.rb:48", "ruby": "3.4",
+"source": [
+"f = Proc.new { puts it }",
+""],
+"corrected": [
+"f = proc { puts it }",
+""],
+"offenses": [{"at":[1,5,1,12,8],"severity":"convention","message":"Use `proc` instead of `Proc.new`.","correctable":true,"safe":true,"edits":[[4,12,"proc"]]}]}
+]
+}

@@ -1,0 +1,150 @@
+{
+"cop": "Lint/DeprecatedConstants",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"DeprecatedConstants": {"NIL":{"Alternative":"nil","DeprecatedVersion":"2.4"},"TRUE":{"Alternative":"true","DeprecatedVersion":"2.4"},"FALSE":{"Alternative":"false","DeprecatedVersion":"2.4"},"Net::HTTPServerException":{"Alternative":"Net::HTTPClientException","DeprecatedVersion":"2.6"},"Random::DEFAULT":{"Alternative":"Random.new","DeprecatedVersion":"3.0"},"Struct::Group":{"Alternative":"Etc::Group","DeprecatedVersion":"3.0"},"Struct::Passwd":{"Alternative":"Etc::Passwd","DeprecatedVersion":"3.0"}},
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/deprecated_constants_spec.rb:23", "ruby": "2.7", "config": {"Lint/DeprecatedConstants":{"DeprecatedConstants":{"NIL":{"Alternative":"nil","DeprecatedVersion":"2.4"},"TRUE":{"Alternative":"true","DeprecatedVersion":"2.4"},"FALSE":{"Alternative":"false","DeprecatedVersion":"2.4"},"Net::HTTPServerException":{"Alternative":"Net::HTTPClientException","DeprecatedVersion":"2.6"},"Random::DEFAULT":{"Alternative":"Random.new","DeprecatedVersion":"3.0"},"Struct::Group":{"Alternative":"Etc::Group","DeprecatedVersion":"3.0"},"Struct::Passwd":{"Alternative":"Etc::Passwd","DeprecatedVersion":"3.0"},"Triple::Nested::Constant":{"Alternative":"Value","DeprecatedVersion":"2.4"},"Have::No::Alternative":{"DeprecatedVersion":"2.4"},"Have::No::DeprecatedVersion":{"Alternative":"Value"}}}},
+"source": [
+"NIL",
+""],
+"corrected": [
+"nil",
+""],
+"offenses": [{"at":[1,1,1,3,3],"severity":"warning","message":"Use `nil` instead of `NIL`, deprecated since Ruby 2.4.","correctable":true,"safe":true,"edits":[[0,3,"nil"]]}]},
+{"spec": "lint/deprecated_constants_spec.rb:34", "ruby": "2.7", "config": {"Lint/DeprecatedConstants":{"DeprecatedConstants":{"NIL":{"Alternative":"nil","DeprecatedVersion":"2.4"},"TRUE":{"Alternative":"true","DeprecatedVersion":"2.4"},"FALSE":{"Alternative":"false","DeprecatedVersion":"2.4"},"Net::HTTPServerException":{"Alternative":"Net::HTTPClientException","DeprecatedVersion":"2.6"},"Random::DEFAULT":{"Alternative":"Random.new","DeprecatedVersion":"3.0"},"Struct::Group":{"Alternative":"Etc::Group","DeprecatedVersion":"3.0"},"Struct::Passwd":{"Alternative":"Etc::Passwd","DeprecatedVersion":"3.0"},"Triple::Nested::Constant":{"Alternative":"Value","DeprecatedVersion":"2.4"},"Have::No::Alternative":{"DeprecatedVersion":"2.4"},"Have::No::DeprecatedVersion":{"Alternative":"Value"}}}},
+"source": [
+"TRUE",
+""],
+"corrected": [
+"true",
+""],
+"offenses": [{"at":[1,1,1,4,4],"severity":"warning","message":"Use `true` instead of `TRUE`, deprecated since Ruby 2.4.","correctable":true,"safe":true,"edits":[[0,4,"true"]]}]},
+{"spec": "lint/deprecated_constants_spec.rb:45", "ruby": "2.7", "config": {"Lint/DeprecatedConstants":{"DeprecatedConstants":{"NIL":{"Alternative":"nil","DeprecatedVersion":"2.4"},"TRUE":{"Alternative":"true","DeprecatedVersion":"2.4"},"FALSE":{"Alternative":"false","DeprecatedVersion":"2.4"},"Net::HTTPServerException":{"Alternative":"Net::HTTPClientException","DeprecatedVersion":"2.6"},"Random::DEFAULT":{"Alternative":"Random.new","DeprecatedVersion":"3.0"},"Struct::Group":{"Alternative":"Etc::Group","DeprecatedVersion":"3.0"},"Struct::Passwd":{"Alternative":"Etc::Passwd","DeprecatedVersion":"3.0"},"Triple::Nested::Constant":{"Alternative":"Value","DeprecatedVersion":"2.4"},"Have::No::Alternative":{"DeprecatedVersion":"2.4"},"Have::No::DeprecatedVersion":{"Alternative":"Value"}}}},
+"source": [
+"FALSE",
+""],
+"corrected": [
+"false",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"warning","message":"Use `false` instead of `FALSE`, deprecated since Ruby 2.4.","correctable":true,"safe":true,"edits":[[0,5,"false"]]}]},
+{"spec": "lint/deprecated_constants_spec.rb:143", "ruby": "2.7", "config": {"Lint/DeprecatedConstants":{"DeprecatedConstants":{"NIL":{"Alternative":"nil","DeprecatedVersion":"2.4"},"TRUE":{"Alternative":"true","DeprecatedVersion":"2.4"},"FALSE":{"Alternative":"false","DeprecatedVersion":"2.4"},"Net::HTTPServerException":{"Alternative":"Net::HTTPClientException","DeprecatedVersion":"2.6"},"Random::DEFAULT":{"Alternative":"Random.new","DeprecatedVersion":"3.0"},"Struct::Group":{"Alternative":"Etc::Group","DeprecatedVersion":"3.0"},"Struct::Passwd":{"Alternative":"Etc::Passwd","DeprecatedVersion":"3.0"},"Triple::Nested::Constant":{"Alternative":"Value","DeprecatedVersion":"2.4"},"Have::No::Alternative":{"DeprecatedVersion":"2.4"},"Have::No::DeprecatedVersion":{"Alternative":"Value"}}}},
+"source": [
+"::NIL",
+""],
+"corrected": [
+"nil",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"warning","message":"Use `nil` instead of `::NIL`, deprecated since Ruby 2.4.","correctable":true,"safe":true,"edits":[[0,5,"nil"]]}]},
+{"spec": "lint/deprecated_constants_spec.rb:154", "ruby": "2.7", "config": {"Lint/DeprecatedConstants":{"DeprecatedConstants":{"NIL":{"Alternative":"nil","DeprecatedVersion":"2.4"},"TRUE":{"Alternative":"true","DeprecatedVersion":"2.4"},"FALSE":{"Alternative":"false","DeprecatedVersion":"2.4"},"Net::HTTPServerException":{"Alternative":"Net::HTTPClientException","DeprecatedVersion":"2.6"},"Random::DEFAULT":{"Alternative":"Random.new","DeprecatedVersion":"3.0"},"Struct::Group":{"Alternative":"Etc::Group","DeprecatedVersion":"3.0"},"Struct::Passwd":{"Alternative":"Etc::Passwd","DeprecatedVersion":"3.0"},"Triple::Nested::Constant":{"Alternative":"Value","DeprecatedVersion":"2.4"},"Have::No::Alternative":{"DeprecatedVersion":"2.4"},"Have::No::DeprecatedVersion":{"Alternative":"Value"}}}},
+"source": [
+"::TRUE",
+""],
+"corrected": [
+"true",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"warning","message":"Use `true` instead of `::TRUE`, deprecated since Ruby 2.4.","correctable":true,"safe":true,"edits":[[0,6,"true"]]}]},
+{"spec": "lint/deprecated_constants_spec.rb:165", "ruby": "2.7", "config": {"Lint/DeprecatedConstants":{"DeprecatedConstants":{"NIL":{"Alternative":"nil","DeprecatedVersion":"2.4"},"TRUE":{"Alternative":"true","DeprecatedVersion":"2.4"},"FALSE":{"Alternative":"false","DeprecatedVersion":"2.4"},"Net::HTTPServerException":{"Alternative":"Net::HTTPClientException","DeprecatedVersion":"2.6"},"Random::DEFAULT":{"Alternative":"Random.new","DeprecatedVersion":"3.0"},"Struct::Group":{"Alternative":"Etc::Group","DeprecatedVersion":"3.0"},"Struct::Passwd":{"Alternative":"Etc::Passwd","DeprecatedVersion":"3.0"},"Triple::Nested::Constant":{"Alternative":"Value","DeprecatedVersion":"2.4"},"Have::No::Alternative":{"DeprecatedVersion":"2.4"},"Have::No::DeprecatedVersion":{"Alternative":"Value"}}}},
+"source": [
+"::FALSE",
+""],
+"corrected": [
+"false",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"warning","message":"Use `false` instead of `::FALSE`, deprecated since Ruby 2.4.","correctable":true,"safe":true,"edits":[[0,7,"false"]]}]},
+{"spec": "lint/deprecated_constants_spec.rb:176", "ruby": "2.7", "config": {"Lint/DeprecatedConstants":{"DeprecatedConstants":{"NIL":{"Alternative":"nil","DeprecatedVersion":"2.4"},"TRUE":{"Alternative":"true","DeprecatedVersion":"2.4"},"FALSE":{"Alternative":"false","DeprecatedVersion":"2.4"},"Net::HTTPServerException":{"Alternative":"Net::HTTPClientException","DeprecatedVersion":"2.6"},"Random::DEFAULT":{"Alternative":"Random.new","DeprecatedVersion":"3.0"},"Struct::Group":{"Alternative":"Etc::Group","DeprecatedVersion":"3.0"},"Struct::Passwd":{"Alternative":"Etc::Passwd","DeprecatedVersion":"3.0"},"Triple::Nested::Constant":{"Alternative":"Value","DeprecatedVersion":"2.4"},"Have::No::Alternative":{"DeprecatedVersion":"2.4"},"Have::No::DeprecatedVersion":{"Alternative":"Value"}}}},
+"source": [
+"::Triple::Nested::Constant",
+""],
+"corrected": [
+"Value",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"warning","message":"Use `Value` instead of `::Triple::Nested::Constant`, deprecated since Ruby 2.4.","correctable":true,"safe":true,"edits":[[0,26,"Value"]]}]},
+{"spec": "lint/deprecated_constants_spec.rb:187", "ruby": "2.7", "config": {"Lint/DeprecatedConstants":{"DeprecatedConstants":{"NIL":{"Alternative":"nil","DeprecatedVersion":"2.4"},"TRUE":{"Alternative":"true","DeprecatedVersion":"2.4"},"FALSE":{"Alternative":"false","DeprecatedVersion":"2.4"},"Net::HTTPServerException":{"Alternative":"Net::HTTPClientException","DeprecatedVersion":"2.6"},"Random::DEFAULT":{"Alternative":"Random.new","DeprecatedVersion":"3.0"},"Struct::Group":{"Alternative":"Etc::Group","DeprecatedVersion":"3.0"},"Struct::Passwd":{"Alternative":"Etc::Passwd","DeprecatedVersion":"3.0"},"Triple::Nested::Constant":{"Alternative":"Value","DeprecatedVersion":"2.4"},"Have::No::Alternative":{"DeprecatedVersion":"2.4"},"Have::No::DeprecatedVersion":{"Alternative":"Value"}}}},
+"source": [
+"Have::No::Alternative",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"warning","message":"Do not use `Have::No::Alternative`, deprecated since Ruby 2.4.","correctable":false}]},
+{"spec": "lint/deprecated_constants_spec.rb:196", "ruby": "2.7", "config": {"Lint/DeprecatedConstants":{"DeprecatedConstants":{"NIL":{"Alternative":"nil","DeprecatedVersion":"2.4"},"TRUE":{"Alternative":"true","DeprecatedVersion":"2.4"},"FALSE":{"Alternative":"false","DeprecatedVersion":"2.4"},"Net::HTTPServerException":{"Alternative":"Net::HTTPClientException","DeprecatedVersion":"2.6"},"Random::DEFAULT":{"Alternative":"Random.new","DeprecatedVersion":"3.0"},"Struct::Group":{"Alternative":"Etc::Group","DeprecatedVersion":"3.0"},"Struct::Passwd":{"Alternative":"Etc::Passwd","DeprecatedVersion":"3.0"},"Triple::Nested::Constant":{"Alternative":"Value","DeprecatedVersion":"2.4"},"Have::No::Alternative":{"DeprecatedVersion":"2.4"},"Have::No::DeprecatedVersion":{"Alternative":"Value"}}}},
+"source": [
+"Have::No::DeprecatedVersion",
+""],
+"corrected": [
+"Value",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"warning","message":"Use `Value` instead of `Have::No::DeprecatedVersion`.","correctable":true,"safe":true,"edits":[[0,27,"Value"]]}]},
+{"spec": "lint/deprecated_constants_spec.rb:207", "ruby": "2.7", "config": {"Lint/DeprecatedConstants":{"DeprecatedConstants":{"NIL":{"Alternative":"nil","DeprecatedVersion":"2.4"},"TRUE":{"Alternative":"true","DeprecatedVersion":"2.4"},"FALSE":{"Alternative":"false","DeprecatedVersion":"2.4"},"Net::HTTPServerException":{"Alternative":"Net::HTTPClientException","DeprecatedVersion":"2.6"},"Random::DEFAULT":{"Alternative":"Random.new","DeprecatedVersion":"3.0"},"Struct::Group":{"Alternative":"Etc::Group","DeprecatedVersion":"3.0"},"Struct::Passwd":{"Alternative":"Etc::Passwd","DeprecatedVersion":"3.0"},"Triple::Nested::Constant":{"Alternative":"Value","DeprecatedVersion":"2.4"},"Have::No::Alternative":{"DeprecatedVersion":"2.4"},"Have::No::DeprecatedVersion":{"Alternative":"Value"}}}},
+"source": [
+"Foo::TRUE",
+""],
+"offenses": []},
+{"spec": "lint/deprecated_constants_spec.rb:213", "ruby": "2.7", "config": {"Lint/DeprecatedConstants":{"DeprecatedConstants":{"NIL":{"Alternative":"nil","DeprecatedVersion":"2.4"},"TRUE":{"Alternative":"true","DeprecatedVersion":"2.4"},"FALSE":{"Alternative":"false","DeprecatedVersion":"2.4"},"Net::HTTPServerException":{"Alternative":"Net::HTTPClientException","DeprecatedVersion":"2.6"},"Random::DEFAULT":{"Alternative":"Random.new","DeprecatedVersion":"3.0"},"Struct::Group":{"Alternative":"Etc::Group","DeprecatedVersion":"3.0"},"Struct::Passwd":{"Alternative":"Etc::Passwd","DeprecatedVersion":"3.0"},"Triple::Nested::Constant":{"Alternative":"Value","DeprecatedVersion":"2.4"},"Have::No::Alternative":{"DeprecatedVersion":"2.4"},"Have::No::DeprecatedVersion":{"Alternative":"Value"}}}},
+"source": [
+"__ENCODING__",
+""],
+"offenses": []},
+{"spec": "lint/deprecated_constants_spec.rb:57", "ruby": "2.5", "config": {"Lint/DeprecatedConstants":{"DeprecatedConstants":{"NIL":{"Alternative":"nil","DeprecatedVersion":"2.4"},"TRUE":{"Alternative":"true","DeprecatedVersion":"2.4"},"FALSE":{"Alternative":"false","DeprecatedVersion":"2.4"},"Net::HTTPServerException":{"Alternative":"Net::HTTPClientException","DeprecatedVersion":"2.6"},"Random::DEFAULT":{"Alternative":"Random.new","DeprecatedVersion":"3.0"},"Struct::Group":{"Alternative":"Etc::Group","DeprecatedVersion":"3.0"},"Struct::Passwd":{"Alternative":"Etc::Passwd","DeprecatedVersion":"3.0"},"Triple::Nested::Constant":{"Alternative":"Value","DeprecatedVersion":"2.4"},"Have::No::Alternative":{"DeprecatedVersion":"2.4"},"Have::No::DeprecatedVersion":{"Alternative":"Value"}}}},
+"source": [
+"Net::HTTPServerException",
+""],
+"offenses": []},
+{"spec": "lint/deprecated_constants_spec.rb:65", "ruby": "2.6", "config": {"Lint/DeprecatedConstants":{"DeprecatedConstants":{"NIL":{"Alternative":"nil","DeprecatedVersion":"2.4"},"TRUE":{"Alternative":"true","DeprecatedVersion":"2.4"},"FALSE":{"Alternative":"false","DeprecatedVersion":"2.4"},"Net::HTTPServerException":{"Alternative":"Net::HTTPClientException","DeprecatedVersion":"2.6"},"Random::DEFAULT":{"Alternative":"Random.new","DeprecatedVersion":"3.0"},"Struct::Group":{"Alternative":"Etc::Group","DeprecatedVersion":"3.0"},"Struct::Passwd":{"Alternative":"Etc::Passwd","DeprecatedVersion":"3.0"},"Triple::Nested::Constant":{"Alternative":"Value","DeprecatedVersion":"2.4"},"Have::No::Alternative":{"DeprecatedVersion":"2.4"},"Have::No::DeprecatedVersion":{"Alternative":"Value"}}}},
+"source": [
+"Net::HTTPServerException",
+""],
+"corrected": [
+"Net::HTTPClientException",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"warning","message":"Use `Net::HTTPClientException` instead of `Net::HTTPServerException`, deprecated since Ruby 2.6.","correctable":true,"safe":true,"edits":[[0,24,"Net::HTTPClientException"]]}]},
+{"spec": "lint/deprecated_constants_spec.rb:78", "ruby": "2.7", "config": {"Lint/DeprecatedConstants":{"DeprecatedConstants":{"NIL":{"Alternative":"nil","DeprecatedVersion":"2.4"},"TRUE":{"Alternative":"true","DeprecatedVersion":"2.4"},"FALSE":{"Alternative":"false","DeprecatedVersion":"2.4"},"Net::HTTPServerException":{"Alternative":"Net::HTTPClientException","DeprecatedVersion":"2.6"},"Random::DEFAULT":{"Alternative":"Random.new","DeprecatedVersion":"3.0"},"Struct::Group":{"Alternative":"Etc::Group","DeprecatedVersion":"3.0"},"Struct::Passwd":{"Alternative":"Etc::Passwd","DeprecatedVersion":"3.0"},"Triple::Nested::Constant":{"Alternative":"Value","DeprecatedVersion":"2.4"},"Have::No::Alternative":{"DeprecatedVersion":"2.4"},"Have::No::DeprecatedVersion":{"Alternative":"Value"}}}},
+"source": [
+"Random::DEFAULT",
+""],
+"offenses": []},
+{"spec": "lint/deprecated_constants_spec.rb:84", "ruby": "2.7", "config": {"Lint/DeprecatedConstants":{"DeprecatedConstants":{"NIL":{"Alternative":"nil","DeprecatedVersion":"2.4"},"TRUE":{"Alternative":"true","DeprecatedVersion":"2.4"},"FALSE":{"Alternative":"false","DeprecatedVersion":"2.4"},"Net::HTTPServerException":{"Alternative":"Net::HTTPClientException","DeprecatedVersion":"2.6"},"Random::DEFAULT":{"Alternative":"Random.new","DeprecatedVersion":"3.0"},"Struct::Group":{"Alternative":"Etc::Group","DeprecatedVersion":"3.0"},"Struct::Passwd":{"Alternative":"Etc::Passwd","DeprecatedVersion":"3.0"},"Triple::Nested::Constant":{"Alternative":"Value","DeprecatedVersion":"2.4"},"Have::No::Alternative":{"DeprecatedVersion":"2.4"},"Have::No::DeprecatedVersion":{"Alternative":"Value"}}}},
+"source": [
+"Struct::Group",
+""],
+"offenses": []},
+{"spec": "lint/deprecated_constants_spec.rb:90", "ruby": "2.7", "config": {"Lint/DeprecatedConstants":{"DeprecatedConstants":{"NIL":{"Alternative":"nil","DeprecatedVersion":"2.4"},"TRUE":{"Alternative":"true","DeprecatedVersion":"2.4"},"FALSE":{"Alternative":"false","DeprecatedVersion":"2.4"},"Net::HTTPServerException":{"Alternative":"Net::HTTPClientException","DeprecatedVersion":"2.6"},"Random::DEFAULT":{"Alternative":"Random.new","DeprecatedVersion":"3.0"},"Struct::Group":{"Alternative":"Etc::Group","DeprecatedVersion":"3.0"},"Struct::Passwd":{"Alternative":"Etc::Passwd","DeprecatedVersion":"3.0"},"Triple::Nested::Constant":{"Alternative":"Value","DeprecatedVersion":"2.4"},"Have::No::Alternative":{"DeprecatedVersion":"2.4"},"Have::No::DeprecatedVersion":{"Alternative":"Value"}}}},
+"source": [
+"Struct::Passwd",
+""],
+"offenses": []},
+{"spec": "lint/deprecated_constants_spec.rb:98", "ruby": "3.0", "config": {"Lint/DeprecatedConstants":{"DeprecatedConstants":{"NIL":{"Alternative":"nil","DeprecatedVersion":"2.4"},"TRUE":{"Alternative":"true","DeprecatedVersion":"2.4"},"FALSE":{"Alternative":"false","DeprecatedVersion":"2.4"},"Net::HTTPServerException":{"Alternative":"Net::HTTPClientException","DeprecatedVersion":"2.6"},"Random::DEFAULT":{"Alternative":"Random.new","DeprecatedVersion":"3.0"},"Struct::Group":{"Alternative":"Etc::Group","DeprecatedVersion":"3.0"},"Struct::Passwd":{"Alternative":"Etc::Passwd","DeprecatedVersion":"3.0"},"Triple::Nested::Constant":{"Alternative":"Value","DeprecatedVersion":"2.4"},"Have::No::Alternative":{"DeprecatedVersion":"2.4"},"Have::No::DeprecatedVersion":{"Alternative":"Value"}}}},
+"source": [
+"Random::DEFAULT",
+""],
+"corrected": [
+"Random.new",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"warning","message":"Use `Random.new` instead of `Random::DEFAULT`, deprecated since Ruby 3.0.","correctable":true,"safe":true,"edits":[[0,15,"Random.new"]]}]},
+{"spec": "lint/deprecated_constants_spec.rb:109", "ruby": "3.0", "config": {"Lint/DeprecatedConstants":{"DeprecatedConstants":{"NIL":{"Alternative":"nil","DeprecatedVersion":"2.4"},"TRUE":{"Alternative":"true","DeprecatedVersion":"2.4"},"FALSE":{"Alternative":"false","DeprecatedVersion":"2.4"},"Net::HTTPServerException":{"Alternative":"Net::HTTPClientException","DeprecatedVersion":"2.6"},"Random::DEFAULT":{"Alternative":"Random.new","DeprecatedVersion":"3.0"},"Struct::Group":{"Alternative":"Etc::Group","DeprecatedVersion":"3.0"},"Struct::Passwd":{"Alternative":"Etc::Passwd","DeprecatedVersion":"3.0"},"Triple::Nested::Constant":{"Alternative":"Value","DeprecatedVersion":"2.4"},"Have::No::Alternative":{"DeprecatedVersion":"2.4"},"Have::No::DeprecatedVersion":{"Alternative":"Value"}}}},
+"source": [
+"::Random::DEFAULT",
+""],
+"corrected": [
+"Random.new",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"warning","message":"Use `Random.new` instead of `::Random::DEFAULT`, deprecated since Ruby 3.0.","correctable":true,"safe":true,"edits":[[0,17,"Random.new"]]}]},
+{"spec": "lint/deprecated_constants_spec.rb:120", "ruby": "3.0", "config": {"Lint/DeprecatedConstants":{"DeprecatedConstants":{"NIL":{"Alternative":"nil","DeprecatedVersion":"2.4"},"TRUE":{"Alternative":"true","DeprecatedVersion":"2.4"},"FALSE":{"Alternative":"false","DeprecatedVersion":"2.4"},"Net::HTTPServerException":{"Alternative":"Net::HTTPClientException","DeprecatedVersion":"2.6"},"Random::DEFAULT":{"Alternative":"Random.new","DeprecatedVersion":"3.0"},"Struct::Group":{"Alternative":"Etc::Group","DeprecatedVersion":"3.0"},"Struct::Passwd":{"Alternative":"Etc::Passwd","DeprecatedVersion":"3.0"},"Triple::Nested::Constant":{"Alternative":"Value","DeprecatedVersion":"2.4"},"Have::No::Alternative":{"DeprecatedVersion":"2.4"},"Have::No::DeprecatedVersion":{"Alternative":"Value"}}}},
+"source": [
+"Struct::Group",
+""],
+"corrected": [
+"Etc::Group",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"warning","message":"Use `Etc::Group` instead of `Struct::Group`, deprecated since Ruby 3.0.","correctable":true,"safe":true,"edits":[[0,13,"Etc::Group"]]}]},
+{"spec": "lint/deprecated_constants_spec.rb:131", "ruby": "3.0", "config": {"Lint/DeprecatedConstants":{"DeprecatedConstants":{"NIL":{"Alternative":"nil","DeprecatedVersion":"2.4"},"TRUE":{"Alternative":"true","DeprecatedVersion":"2.4"},"FALSE":{"Alternative":"false","DeprecatedVersion":"2.4"},"Net::HTTPServerException":{"Alternative":"Net::HTTPClientException","DeprecatedVersion":"2.6"},"Random::DEFAULT":{"Alternative":"Random.new","DeprecatedVersion":"3.0"},"Struct::Group":{"Alternative":"Etc::Group","DeprecatedVersion":"3.0"},"Struct::Passwd":{"Alternative":"Etc::Passwd","DeprecatedVersion":"3.0"},"Triple::Nested::Constant":{"Alternative":"Value","DeprecatedVersion":"2.4"},"Have::No::Alternative":{"DeprecatedVersion":"2.4"},"Have::No::DeprecatedVersion":{"Alternative":"Value"}}}},
+"source": [
+"Struct::Passwd",
+""],
+"corrected": [
+"Etc::Passwd",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"warning","message":"Use `Etc::Passwd` instead of `Struct::Passwd`, deprecated since Ruby 3.0.","correctable":true,"safe":true,"edits":[[0,14,"Etc::Passwd"]]}]}
+]
+}

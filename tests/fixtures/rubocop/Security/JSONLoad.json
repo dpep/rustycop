@@ -1,0 +1,96 @@
+{
+"cop": "Security/JSONLoad",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "security/json_load_spec.rb:4", "ruby": "2.7",
+"source": [
+"JSON.load(arg)",
+"::JSON.load(arg)",
+""],
+"corrected": [
+"JSON.parse(arg)",
+"::JSON.parse(arg)",
+""],
+"offenses": [
+{"at":[1,6,1,9,4],"severity":"warning","message":"Prefer `JSON.parse` over `JSON.load`.","correctable":true,"safe":false,"edits":[[5,9,"parse"]]},
+{"at":[2,8,2,11,4],"severity":"warning","message":"Prefer `JSON.parse` over `JSON.load`.","correctable":true,"safe":false,"edits":[[22,26,"parse"]]}]},
+{"spec": "security/json_load_spec.rb:18", "ruby": "2.7",
+"source": [
+"JSON.load(arg, nil, create_additions: false)",
+"::JSON.load(arg, nil, create_additions: true)",
+"JSON.load(arg, proc {}, create_additions: false, max_nesting: 19)",
+"::JSON.load(arg, proc {}, create_additions: false, max_nesting: 19)",
+"JSON.load(arg, -> {}, { max_nesting: 19, create_additions: false, allow_nan: true })",
+"::JSON.load(arg, -> {}, { max_nesting: 19, create_additions: false, allow_nan: true })",
+""],
+"offenses": []},
+{"spec": "security/json_load_spec.rb:29", "ruby": "2.7",
+"source": [
+"JSON.load(arg, create_additions: false)",
+"::JSON.load(arg, { create_additions: false })",
+"JSON.load(arg, create_additions: true)",
+"JSON.load(arg, { allow_nan: false, create_additions: true })",
+"JSON.restore(arg, create_additions: false)",
+""],
+"corrected": [
+"JSON.parse(arg, create_additions: false)",
+"::JSON.parse(arg, { create_additions: false })",
+"JSON.parse(arg, create_additions: true)",
+"JSON.parse(arg, { allow_nan: false, create_additions: true })",
+"JSON.parse(arg, create_additions: false)",
+""],
+"offenses": [
+{"at":[1,6,1,9,4],"severity":"warning","message":"Prefer `JSON.parse` over `JSON.load`.","correctable":true,"safe":false,"edits":[[5,9,"parse"]]},
+{"at":[2,8,2,11,4],"severity":"warning","message":"Prefer `JSON.parse` over `JSON.load`.","correctable":true,"safe":false,"edits":[[47,51,"parse"]]},
+{"at":[3,6,3,9,4],"severity":"warning","message":"Prefer `JSON.parse` over `JSON.load`.","correctable":true,"safe":false,"edits":[[91,95,"parse"]]},
+{"at":[4,6,4,9,4],"severity":"warning","message":"Prefer `JSON.parse` over `JSON.load`.","correctable":true,"safe":false,"edits":[[130,134,"parse"]]},
+{"at":[5,6,5,12,7],"severity":"warning","message":"Prefer `JSON.parse` over `JSON.restore`.","correctable":true,"safe":false,"edits":[[191,198,"parse"]]}]},
+{"spec": "security/json_load_spec.rb:52", "ruby": "2.7",
+"source": [
+"JSON.load(arg, max_nesting: 1)",
+"::JSON.load(arg, max_nesting: 1)",
+""],
+"corrected": [
+"JSON.parse(arg, max_nesting: 1)",
+"::JSON.parse(arg, max_nesting: 1)",
+""],
+"offenses": [
+{"at":[1,6,1,9,4],"severity":"warning","message":"Prefer `JSON.parse` over `JSON.load`.","correctable":true,"safe":false,"edits":[[5,9,"parse"]]},
+{"at":[2,8,2,11,4],"severity":"warning","message":"Prefer `JSON.parse` over `JSON.load`.","correctable":true,"safe":false,"edits":[[38,42,"parse"]]}]},
+{"spec": "security/json_load_spec.rb:66", "ruby": "2.7",
+"source": [
+"JSON.restore(arg)",
+"::JSON.restore(arg)",
+""],
+"corrected": [
+"JSON.parse(arg)",
+"::JSON.parse(arg)",
+""],
+"offenses": [
+{"at":[1,6,1,12,7],"severity":"warning","message":"Prefer `JSON.parse` over `JSON.restore`.","correctable":true,"safe":false,"edits":[[5,12,"parse"]]},
+{"at":[2,8,2,14,7],"severity":"warning","message":"Prefer `JSON.parse` over `JSON.restore`.","correctable":true,"safe":false,"edits":[[25,32,"parse"]]}]},
+{"spec": "security/json_load_spec.rb:80", "ruby": "2.7",
+"source": [
+"SomeModule::JSON.load(arg)",
+"SomeModule::JSON.restore(arg)",
+""],
+"offenses": []},
+{"spec": "security/json_load_spec.rb:87", "ruby": "2.7",
+"source": [
+"JSON.parse(arg)",
+"::JSON.parse(arg)",
+""],
+"offenses": []},
+{"spec": "security/json_load_spec.rb:94", "ruby": "2.7",
+"source": [
+"JSON.dump(arg)",
+"::JSON.dump(arg)",
+""],
+"offenses": []}
+]
+}

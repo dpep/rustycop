@@ -1,0 +1,42 @@
+{
+"cop": "Style/ArrayIntersectWithSingleElement",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/array_intersect_with_single_element_spec.rb:5", "ruby": "2.7",
+"source": [
+"array.include?(element)",
+""],
+"offenses": []},
+{"spec": "style/array_intersect_with_single_element_spec.rb:13", "ruby": "2.7",
+"source": [
+"array.intersect?([element])",
+""],
+"corrected": [
+"array.include?(element)",
+""],
+"offenses": [{"at":[1,7,1,27,21],"severity":"convention","message":"Use `include?(element)` instead of `intersect?([element])`.","correctable":true,"safe":false,"edits":[[6,16,"include?"],[17,26,"element"]]}]},
+{"spec": "style/array_intersect_with_single_element_spec.rb:26", "ruby": "2.7",
+"source": [
+"array.intersect?(%i[element])",
+""],
+"corrected": [
+"array.include?(:element)",
+""],
+"offenses": [{"at":[1,7,1,29,23],"severity":"convention","message":"Use `include?(element)` instead of `intersect?([element])`.","correctable":true,"safe":false,"edits":[[6,16,"include?"],[17,28,":element"]]}]},
+{"spec": "style/array_intersect_with_single_element_spec.rb:39", "ruby": "2.7",
+"source": [
+"array&.intersect?([element])",
+""],
+"offenses": []},
+{"spec": "style/array_intersect_with_single_element_spec.rb:47", "ruby": "2.7",
+"source": [
+"array.intersect?([*foo])",
+""],
+"offenses": []}
+]
+}

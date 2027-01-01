@@ -75,6 +75,7 @@ version = "0.0.0"
 dependencies = [
  "ruby-prism",
  "ruby-prism-sys",
+ "serde_json",
 ]
 
 [[package]]

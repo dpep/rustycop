@@ -1,0 +1,223 @@
+{
+"cop": "Security/IoMethods",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "security/io_methods_spec.rb:31", "ruby": "2.7",
+"source": [
+"IO.foreach(path) { |x| puts x }",
+""],
+"corrected": [
+"File.foreach(path) { |x| puts x }",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"warning","message":"`File.foreach` is safer than `IO.foreach`.","correctable":true,"safe":false,"edits":[[0,2,"File"]]}]},
+{"spec": "security/io_methods_spec.rb:5", "ruby": "2.7",
+"source": [
+"IO.read(path)",
+""],
+"corrected": [
+"File.read(path)",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"warning","message":"`File.read` is safer than `IO.read`.","correctable":true,"safe":false,"edits":[[0,2,"File"]]}]},
+{"spec": "security/io_methods_spec.rb:5", "ruby": "2.7",
+"source": [
+"IO.write(path, \"hi\")",
+""],
+"corrected": [
+"File.write(path, \"hi\")",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"warning","message":"`File.write` is safer than `IO.write`.","correctable":true,"safe":false,"edits":[[0,2,"File"]]}]},
+{"spec": "security/io_methods_spec.rb:5", "ruby": "2.7",
+"source": [
+"IO.binread(path)",
+""],
+"corrected": [
+"File.binread(path)",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"warning","message":"`File.binread` is safer than `IO.binread`.","correctable":true,"safe":false,"edits":[[0,2,"File"]]}]},
+{"spec": "security/io_methods_spec.rb:5", "ruby": "2.7",
+"source": [
+"IO.binwrite(path, \"hi\")",
+""],
+"corrected": [
+"File.binwrite(path, \"hi\")",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"warning","message":"`File.binwrite` is safer than `IO.binwrite`.","correctable":true,"safe":false,"edits":[[0,2,"File"]]}]},
+{"spec": "security/io_methods_spec.rb:5", "ruby": "2.7",
+"source": [
+"IO.readlines(path)",
+""],
+"corrected": [
+"File.readlines(path)",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"warning","message":"`File.readlines` is safer than `IO.readlines`.","correctable":true,"safe":false,"edits":[[0,2,"File"]]}]},
+{"spec": "security/io_methods_spec.rb:49", "ruby": "2.7",
+"source": [
+"IO.foreach(\"command\") { |x| puts x }",
+""],
+"corrected": [
+"File.foreach(\"command\") { |x| puts x }",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"warning","message":"`File.foreach` is safer than `IO.foreach`.","correctable":true,"safe":false,"edits":[[0,2,"File"]]}]},
+{"spec": "security/io_methods_spec.rb:5", "ruby": "2.7",
+"source": [
+"IO.read(\"command\")",
+""],
+"corrected": [
+"File.read(\"command\")",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"warning","message":"`File.read` is safer than `IO.read`.","correctable":true,"safe":false,"edits":[[0,2,"File"]]}]},
+{"spec": "security/io_methods_spec.rb:5", "ruby": "2.7",
+"source": [
+"IO.write(\"command\", \"hi\")",
+""],
+"corrected": [
+"File.write(\"command\", \"hi\")",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"warning","message":"`File.write` is safer than `IO.write`.","correctable":true,"safe":false,"edits":[[0,2,"File"]]}]},
+{"spec": "security/io_methods_spec.rb:5", "ruby": "2.7",
+"source": [
+"IO.binwrite(\"command\", \"hi\")",
+""],
+"corrected": [
+"File.binwrite(\"command\", \"hi\")",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"warning","message":"`File.binwrite` is safer than `IO.binwrite`.","correctable":true,"safe":false,"edits":[[0,2,"File"]]}]},
+{"spec": "security/io_methods_spec.rb:5", "ruby": "2.7",
+"source": [
+"IO.readlines(\"command\")",
+""],
+"corrected": [
+"File.readlines(\"command\")",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"warning","message":"`File.readlines` is safer than `IO.readlines`.","correctable":true,"safe":false,"edits":[[0,2,"File"]]}]},
+{"spec": "security/io_methods_spec.rb:5", "ruby": "2.7",
+"source": [
+"IO.read(:some_path)",
+""],
+"corrected": [
+"File.read(:some_path)",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"warning","message":"`File.read` is safer than `IO.read`.","correctable":true,"safe":false,"edits":[[0,2,"File"]]}]},
+{"spec": "security/io_methods_spec.rb:5", "ruby": "2.7",
+"source": [
+"IO.read(123)",
+""],
+"corrected": [
+"File.read(123)",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"warning","message":"`File.read` is safer than `IO.read`.","correctable":true,"safe":false,"edits":[[0,2,"File"]]}]},
+{"spec": "security/io_methods_spec.rb:5", "ruby": "2.7",
+"source": [
+"IO.write(123, \"hi\")",
+""],
+"corrected": [
+"File.write(123, \"hi\")",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"warning","message":"`File.write` is safer than `IO.write`.","correctable":true,"safe":false,"edits":[[0,2,"File"]]}]},
+{"spec": "security/io_methods_spec.rb:18", "ruby": "2.7",
+"source": [
+"File.read(path)",
+""],
+"offenses": []},
+{"spec": "security/io_methods_spec.rb:18", "ruby": "2.7",
+"source": [
+"File.binread(path)",
+""],
+"offenses": []},
+{"spec": "security/io_methods_spec.rb:18", "ruby": "2.7",
+"source": [
+"File.binwrite(path, \"hi\")",
+""],
+"offenses": []},
+{"spec": "security/io_methods_spec.rb:18", "ruby": "2.7",
+"source": [
+"File.readlines(path)",
+""],
+"offenses": []},
+{"spec": "security/io_methods_spec.rb:18", "ruby": "2.7",
+"source": [
+"File.foreach(path) { |x| puts x }",
+""],
+"offenses": []},
+{"spec": "security/io_methods_spec.rb:18", "ruby": "2.7",
+"source": [
+"read(\"command\")",
+""],
+"offenses": []},
+{"spec": "security/io_methods_spec.rb:18", "ruby": "2.7",
+"source": [
+"write(\"command\", \"hi\")",
+""],
+"offenses": []},
+{"spec": "security/io_methods_spec.rb:18", "ruby": "2.7",
+"source": [
+"binwrite(\"command\", \"hi\")",
+""],
+"offenses": []},
+{"spec": "security/io_methods_spec.rb:18", "ruby": "2.7",
+"source": [
+"readlines(\"command\")",
+""],
+"offenses": []},
+{"spec": "security/io_methods_spec.rb:18", "ruby": "2.7",
+"source": [
+"foreach(\"command\") { |x| puts x }",
+""],
+"offenses": []},
+{"spec": "security/io_methods_spec.rb:18", "ruby": "2.7",
+"source": [
+"IO.read(\"| command\")",
+""],
+"offenses": []},
+{"spec": "security/io_methods_spec.rb:18", "ruby": "2.7",
+"source": [
+"IO.write(\"| command\", \"hi\")",
+""],
+"offenses": []},
+{"spec": "security/io_methods_spec.rb:18", "ruby": "2.7",
+"source": [
+"IO.binwrite(\"| command\", \"hi\")",
+""],
+"offenses": []},
+{"spec": "security/io_methods_spec.rb:18", "ruby": "2.7",
+"source": [
+"IO.readlines(\"| command\")",
+""],
+"offenses": []},
+{"spec": "security/io_methods_spec.rb:18", "ruby": "2.7",
+"source": [
+"IO.foreach(\"| command\") { |x| puts x }",
+""],
+"offenses": []},
+{"spec": "security/io_methods_spec.rb:18", "ruby": "2.7",
+"source": [
+"IO.read(\" | command\")",
+""],
+"offenses": []},
+{"spec": "security/io_methods_spec.rb:18", "ruby": "2.7",
+"source": [
+"IO.write(\" | command\", \"hi\")",
+""],
+"offenses": []},
+{"spec": "security/io_methods_spec.rb:18", "ruby": "2.7",
+"source": [
+"IO.binwrite(\" | command\", \"hi\")",
+""],
+"offenses": []},
+{"spec": "security/io_methods_spec.rb:18", "ruby": "2.7",
+"source": [
+"IO.readlines(\" | command\")",
+""],
+"offenses": []},
+{"spec": "security/io_methods_spec.rb:18", "ruby": "2.7",
+"source": [
+"IO.foreach(\" | command\") { |x| puts x }",
+""],
+"offenses": []}
+]
+}

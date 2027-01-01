@@ -1,0 +1,112 @@
+{
+"cop": "Lint/ConstantOverwrittenInRescue",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/constant_overwritten_in_rescue_spec.rb:4", "ruby": "2.7",
+"source": [
+"begin",
+"  something",
+"rescue => StandardError",
+"end",
+""],
+"corrected": [
+"begin",
+"  something",
+"rescue StandardError",
+"end",
+""],
+"offenses": [{"at":[3,8,3,9,2],"severity":"warning","message":"`StandardError` is overwritten by `rescue =>`.","correctable":true,"safe":true,"edits":[[24,27,""]]}]},
+{"spec": "lint/constant_overwritten_in_rescue_spec.rb:21", "ruby": "2.7",
+"source": [
+"begin",
+"  something",
+"rescue => ::StandardError",
+"end",
+""],
+"corrected": [
+"begin",
+"  something",
+"rescue ::StandardError",
+"end",
+""],
+"offenses": [{"at":[3,8,3,9,2],"severity":"warning","message":"`::StandardError` is overwritten by `rescue =>`.","correctable":true,"safe":true,"edits":[[24,27,""]]}]},
+{"spec": "lint/constant_overwritten_in_rescue_spec.rb:38", "ruby": "2.7",
+"source": [
+"begin",
+"  something",
+"rescue => foo.class::RESCUABLE_EXCEPTIONS",
+"end",
+""],
+"corrected": [
+"begin",
+"  something",
+"rescue foo.class::RESCUABLE_EXCEPTIONS",
+"end",
+""],
+"offenses": [{"at":[3,8,3,9,2],"severity":"warning","message":"`foo.class::RESCUABLE_EXCEPTIONS` is overwritten by `rescue =>`.","correctable":true,"safe":true,"edits":[[24,27,""]]}]},
+{"spec": "lint/constant_overwritten_in_rescue_spec.rb:55", "ruby": "2.7",
+"source": [
+"var = Object",
+"begin",
+"  something",
+"rescue => var::StandardError",
+"end",
+""],
+"corrected": [
+"var = Object",
+"begin",
+"  something",
+"rescue var::StandardError",
+"end",
+""],
+"offenses": [{"at":[4,8,4,9,2],"severity":"warning","message":"`var::StandardError` is overwritten by `rescue =>`.","correctable":true,"safe":true,"edits":[[37,40,""]]}]},
+{"spec": "lint/constant_overwritten_in_rescue_spec.rb:74", "ruby": "2.7",
+"source": [
+"begin",
+"  something",
+"rescue => MyNamespace::MyException",
+"end",
+""],
+"corrected": [
+"begin",
+"  something",
+"rescue MyNamespace::MyException",
+"end",
+""],
+"offenses": [{"at":[3,8,3,9,2],"severity":"warning","message":"`MyNamespace::MyException` is overwritten by `rescue =>`.","correctable":true,"safe":true,"edits":[[24,27,""]]}]},
+{"spec": "lint/constant_overwritten_in_rescue_spec.rb:91", "ruby": "2.7",
+"source": [
+"begin",
+"  something",
+"rescue => ::MyNamespace::MyException",
+"end",
+""],
+"corrected": [
+"begin",
+"  something",
+"rescue ::MyNamespace::MyException",
+"end",
+""],
+"offenses": [{"at":[3,8,3,9,2],"severity":"warning","message":"`::MyNamespace::MyException` is overwritten by `rescue =>`.","correctable":true,"safe":true,"edits":[[24,27,""]]}]},
+{"spec": "lint/constant_overwritten_in_rescue_spec.rb:108", "ruby": "2.7",
+"source": [
+"begin",
+"  something",
+"rescue StandardError",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/constant_overwritten_in_rescue_spec.rb:117", "ruby": "2.7",
+"source": [
+"begin",
+"  something",
+"rescue StandardError => e",
+"end",
+""],
+"offenses": []}
+]
+}

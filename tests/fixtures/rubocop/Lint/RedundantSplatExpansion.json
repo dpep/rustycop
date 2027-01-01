@@ -1,0 +1,510 @@
+{
+"cop": "Lint/RedundantSplatExpansion",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AllowPercentLiteralArrayArgument": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/redundant_splat_expansion_spec.rb:4", "ruby": "2.7",
+"source": ["*, rhs = *node"],
+"offenses": []},
+{"spec": "lint/redundant_splat_expansion_spec.rb:8", "ruby": "2.7",
+"source": ["lhs, *args = *node"],
+"offenses": []},
+{"spec": "lint/redundant_splat_expansion_spec.rb:12", "ruby": "2.7",
+"source": ["a = *b"],
+"offenses": []},
+{"spec": "lint/redundant_splat_expansion_spec.rb:16", "ruby": "2.7",
+"source": ["a = *1..10"],
+"offenses": []},
+{"spec": "lint/redundant_splat_expansion_spec.rb:20", "ruby": "2.7",
+"source": ["a = [10, 11, *1..9]"],
+"offenses": []},
+{"spec": "lint/redundant_splat_expansion_spec.rb:24", "ruby": "2.7",
+"source": [
+"foo = [1, 2, 3]",
+"array.push(*foo)",
+""],
+"offenses": []},
+{"spec": "lint/redundant_splat_expansion_spec.rb:259", "ruby": "2.7",
+"source": [
+"begin",
+"  foo",
+"rescue *[First, Second]",
+"  bar",
+"end",
+""],
+"corrected": [
+"begin",
+"  foo",
+"rescue First, Second",
+"  bar",
+"end",
+""],
+"offenses": [{"at":[3,8,3,23,16],"severity":"warning","message":"Replace splat expansion with comma separated values.","correctable":true,"safe":true,"edits":[[19,35,"First, Second"]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:278", "ruby": "2.7",
+"source": [
+"ERRORS = [FirstError, SecondError]",
+"begin",
+"  foo",
+"rescue *ERRORS",
+"  bar",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/redundant_splat_expansion_spec.rb:289", "ruby": "2.7",
+"source": [
+"begin",
+"  foo",
+"rescue *Array.new(3) { 42 }",
+"  bad_example",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/redundant_splat_expansion_spec.rb:388", "ruby": "2.7",
+"source": ["[1, 2, *[3, 4, 5].map(&:to_s), 6, 7]"],
+"offenses": []},
+{"spec": "lint/redundant_splat_expansion_spec.rb:46", "ruby": "2.7",
+"source": [
+"array.push(*[1, 2, 3])",
+""],
+"corrected": [
+"array.push(1, 2, 3)",
+""],
+"offenses": [{"at":[1,12,1,21,10],"severity":"warning","message":"Pass array contents as separate arguments.","correctable":true,"safe":true,"edits":[[11,21,"1, 2, 3"]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:32", "ruby": "2.7",
+"source": [
+"a = *[1, 2, 3]",
+""],
+"corrected": [
+"a = [1, 2, 3]",
+""],
+"offenses": [{"at":[1,5,1,14,10],"severity":"warning","message":"Replace splat expansion with comma separated values.","correctable":true,"safe":true,"edits":[[4,5,""]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:64", "ruby": "2.7",
+"source": [
+"array.push(*'a')",
+""],
+"corrected": [
+"array.push('a')",
+""],
+"offenses": [{"at":[1,12,1,15,4],"severity":"warning","message":"Replace splat expansion with comma separated values.","correctable":true,"safe":true,"edits":[[11,15,"'a'"]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:32", "ruby": "2.7",
+"source": [
+"a = *'a'",
+""],
+"corrected": [
+"a = ['a']",
+""],
+"offenses": [{"at":[1,5,1,8,4],"severity":"warning","message":"Replace splat expansion with comma separated values.","correctable":true,"safe":true,"edits":[[4,8,"['a']"]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:64", "ruby": "2.7",
+"source": [
+"array.push(*\"#{a}\")",
+""],
+"corrected": [
+"array.push(\"#{a}\")",
+""],
+"offenses": [{"at":[1,12,1,18,7],"severity":"warning","message":"Replace splat expansion with comma separated values.","correctable":true,"safe":true,"edits":[[11,18,"\"#{a}\""]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:32", "ruby": "2.7",
+"source": [
+"a = *\"#{a}\"",
+""],
+"corrected": [
+"a = [\"#{a}\"]",
+""],
+"offenses": [{"at":[1,5,1,11,7],"severity":"warning","message":"Replace splat expansion with comma separated values.","correctable":true,"safe":true,"edits":[[4,11,"[\"#{a}\"]"]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:64", "ruby": "2.7",
+"source": [
+"array.push(*1)",
+""],
+"corrected": [
+"array.push(1)",
+""],
+"offenses": [{"at":[1,12,1,13,2],"severity":"warning","message":"Replace splat expansion with comma separated values.","correctable":true,"safe":true,"edits":[[11,13,"1"]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:32", "ruby": "2.7",
+"source": [
+"a = *1",
+""],
+"corrected": [
+"a = [1]",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"warning","message":"Replace splat expansion with comma separated values.","correctable":true,"safe":true,"edits":[[4,6,"[1]"]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:64", "ruby": "2.7",
+"source": [
+"array.push(*1.1)",
+""],
+"corrected": [
+"array.push(1.1)",
+""],
+"offenses": [{"at":[1,12,1,15,4],"severity":"warning","message":"Replace splat expansion with comma separated values.","correctable":true,"safe":true,"edits":[[11,15,"1.1"]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:32", "ruby": "2.7",
+"source": [
+"a = *1.1",
+""],
+"corrected": [
+"a = [1.1]",
+""],
+"offenses": [{"at":[1,5,1,8,4],"severity":"warning","message":"Replace splat expansion with comma separated values.","correctable":true,"safe":true,"edits":[[4,8,"[1.1]"]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:86", "ruby": "2.7",
+"source": [
+"a = *Array.new(3) { 42 }",
+""],
+"corrected": [
+"a = Array.new(3) { 42 }",
+""],
+"offenses": [{"at":[1,5,1,24,20],"severity":"warning","message":"Replace splat expansion with comma separated values.","correctable":true,"safe":true,"edits":[[4,24,"Array.new(3) { 42 }"]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:97", "ruby": "2.7",
+"source": [
+"@a = *Array.new(3) { 42 }",
+""],
+"corrected": [
+"@a = Array.new(3) { 42 }",
+""],
+"offenses": [{"at":[1,6,1,25,20],"severity":"warning","message":"Replace splat expansion with comma separated values.","correctable":true,"safe":true,"edits":[[5,25,"Array.new(3) { 42 }"]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:108", "ruby": "2.7",
+"source": [
+"@@a = *Array.new(3) { 42 }",
+""],
+"corrected": [
+"@@a = Array.new(3) { 42 }",
+""],
+"offenses": [{"at":[1,7,1,26,20],"severity":"warning","message":"Replace splat expansion with comma separated values.","correctable":true,"safe":true,"edits":[[6,26,"Array.new(3) { 42 }"]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:119", "ruby": "2.7",
+"source": [
+"$a = *Array.new(3) { 42 }",
+""],
+"corrected": [
+"$a = Array.new(3) { 42 }",
+""],
+"offenses": [{"at":[1,6,1,25,20],"severity":"warning","message":"Replace splat expansion with comma separated values.","correctable":true,"safe":true,"edits":[[5,25,"Array.new(3) { 42 }"]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:130", "ruby": "2.7",
+"source": [
+"A = *Array.new(3) { 42 }",
+""],
+"corrected": [
+"A = Array.new(3) { 42 }",
+""],
+"offenses": [{"at":[1,5,1,24,20],"severity":"warning","message":"Replace splat expansion with comma separated values.","correctable":true,"safe":true,"edits":[[4,24,"Array.new(3) { 42 }"]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:141", "ruby": "2.7",
+"source": [
+"a = *::Array.new(3) { 42 }",
+""],
+"corrected": [
+"a = ::Array.new(3) { 42 }",
+""],
+"offenses": [{"at":[1,5,1,26,22],"severity":"warning","message":"Replace splat expansion with comma separated values.","correctable":true,"safe":true,"edits":[[4,26,"::Array.new(3) { 42 }"]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:154", "ruby": "2.7",
+"source": [
+"case foo",
+"when *[first, second]",
+"  bar",
+"end",
+""],
+"corrected": [
+"case foo",
+"when first, second",
+"  bar",
+"end",
+""],
+"offenses": [{"at":[2,6,2,21,16],"severity":"warning","message":"Replace splat expansion with comma separated values.","correctable":true,"safe":true,"edits":[[14,30,"first, second"]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:171", "ruby": "2.7",
+"source": [
+"case foo",
+"when *%w(first second)",
+"  bar",
+"end",
+""],
+"corrected": [
+"case foo",
+"when 'first', 'second'",
+"  bar",
+"end",
+""],
+"offenses": [{"at":[2,6,2,22,17],"severity":"warning","message":"Replace splat expansion with comma separated values.","correctable":true,"safe":true,"edits":[[14,31,"'first', 'second'"]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:188", "ruby": "2.7",
+"source": [
+"case foo",
+"when *%W(#{first} second)",
+"  bar",
+"end",
+""],
+"corrected": [
+"case foo",
+"when \"#{first}\", \"second\"",
+"  bar",
+"end",
+""],
+"offenses": [{"at":[2,6,2,25,20],"severity":"warning","message":"Replace splat expansion with comma separated values.","correctable":true,"safe":true,"edits":[[14,34,"\"#{first}\", \"second\""]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:205", "ruby": "2.7",
+"source": [
+"case foo",
+"when *%i(first second)",
+"  baz",
+"end",
+""],
+"corrected": [
+"case foo",
+"when :first, :second",
+"  baz",
+"end",
+""],
+"offenses": [{"at":[2,6,2,22,17],"severity":"warning","message":"Replace splat expansion with comma separated values.","correctable":true,"safe":true,"edits":[[14,31,":first, :second"]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:222", "ruby": "2.7",
+"source": [
+"case foo",
+"when *%I(#{first} second)",
+"  baz",
+"end",
+""],
+"corrected": [
+"case foo",
+"when :\"#{first}\", :\"second\"",
+"  baz",
+"end",
+""],
+"offenses": [{"at":[2,6,2,25,20],"severity":"warning","message":"Replace splat expansion with comma separated values.","correctable":true,"safe":true,"edits":[[14,34,":\"#{first}\", :\"second\""]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:239", "ruby": "2.7",
+"source": [
+"baz = [1, 2, 3]",
+"case foo",
+"when *baz",
+"  bar",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/redundant_splat_expansion_spec.rb:249", "ruby": "2.7",
+"source": [
+"case foo",
+"when *Array.new(3) { 42 }",
+"  bar",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/redundant_splat_expansion_spec.rb:300", "ruby": "2.7",
+"source": [
+"case foo",
+"when *[]",
+"  bar",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/redundant_splat_expansion_spec.rb:309", "ruby": "2.7",
+"source": [
+"case foo",
+"when *%w()",
+"  bar",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/redundant_splat_expansion_spec.rb:318", "ruby": "2.7",
+"source": [
+"begin",
+"  foo",
+"rescue *[]",
+"  bar",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/redundant_splat_expansion_spec.rb:328", "ruby": "2.7",
+"source": [
+"do_something(*[])",
+""],
+"offenses": []},
+{"spec": "lint/redundant_splat_expansion_spec.rb:334", "ruby": "2.7",
+"source": [
+"[*[]]",
+""],
+"offenses": []},
+{"spec": "lint/redundant_splat_expansion_spec.rb:343", "ruby": "2.7",
+"source": [
+"[1, 2, *[3, 4, 5], 6, 7]",
+""],
+"corrected": [
+"[1, 2, 3, 4, 5, 6, 7]",
+""],
+"offenses": [{"at":[1,8,1,17,10],"severity":"warning","message":"Pass array contents as separate arguments.","correctable":true,"safe":true,"edits":[[7,17,"3, 4, 5"]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:354", "ruby": "2.7",
+"source": [
+"['a', 'b', *%w(c d e), 'f', 'g']",
+""],
+"corrected": [
+"['a', 'b', 'c', 'd', 'e', 'f', 'g']",
+""],
+"offenses": [{"at":[1,12,1,21,10],"severity":"warning","message":"Pass array contents as separate arguments.","correctable":true,"safe":true,"edits":[[11,21,"'c', 'd', 'e'"]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:365", "ruby": "2.7",
+"source": [
+"[\"a\", \"b\", *%W(#{one} two)]",
+""],
+"corrected": [
+"[\"a\", \"b\", \"#{one}\", \"two\"]",
+""],
+"offenses": [{"at":[1,12,1,26,15],"severity":"warning","message":"Pass array contents as separate arguments.","correctable":true,"safe":true,"edits":[[11,26,"\"#{one}\", \"two\""]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:376", "ruby": "2.7",
+"source": [
+"[\"a\", \"b\", *\"c\"]",
+""],
+"corrected": [
+"[\"a\", \"b\", \"c\"]",
+""],
+"offenses": [{"at":[1,12,1,15,4],"severity":"warning","message":"Replace splat expansion with comma separated values.","correctable":true,"safe":true,"edits":[[11,15,"\"c\""]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:394", "ruby": "2.7",
+"source": [
+"[*Array.new(foo)]",
+""],
+"corrected": [
+"Array.new(foo)",
+""],
+"offenses": [{"at":[1,2,1,16,15],"severity":"warning","message":"Replace splat expansion with comma separated values.","correctable":true,"safe":true,"edits":[[0,17,"Array.new(foo)"]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:407", "ruby": "2.7",
+"source": ["[1, 2, *Array.new(foo), 6]"],
+"offenses": []},
+{"spec": "lint/redundant_splat_expansion_spec.rb:414", "ruby": "2.7",
+"source": [
+"[*::Array.new(foo)]",
+""],
+"corrected": [
+"::Array.new(foo)",
+""],
+"offenses": [{"at":[1,2,1,18,17],"severity":"warning","message":"Replace splat expansion with comma separated values.","correctable":true,"safe":true,"edits":[[0,19,"::Array.new(foo)"]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:429", "ruby": "2.7",
+"source": [
+"send(method, *Array.new(foo))",
+""],
+"offenses": []},
+{"spec": "lint/redundant_splat_expansion_spec.rb:435", "ruby": "2.7",
+"source": [
+"a = foo(*Array.new(3) { 42 })",
+""],
+"offenses": []},
+{"spec": "lint/redundant_splat_expansion_spec.rb:441", "ruby": "2.7",
+"source": [
+"@a = foo(bar, *::Array.new(3, 42))",
+""],
+"offenses": []},
+{"spec": "lint/redundant_splat_expansion_spec.rb:450", "ruby": "2.7",
+"source": [
+"[:a, :b, *%i(c d), :e]",
+""],
+"corrected": [
+"[:a, :b, :c, :d, :e]",
+""],
+"offenses": [{"at":[1,10,1,17,8],"severity":"warning","message":"Pass array contents as separate arguments.","correctable":true,"safe":true,"edits":[[9,17,":c, :d"]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:461", "ruby": "2.7",
+"source": [
+"[:a, :b, *%I(#{one} two), :e]",
+""],
+"corrected": [
+"[:a, :b, :\"#{one}\", :\"two\", :e]",
+""],
+"offenses": [{"at":[1,10,1,24,15],"severity":"warning","message":"Pass array contents as separate arguments.","correctable":true,"safe":true,"edits":[[9,24,":\"#{one}\", :\"two\""]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:477", "ruby": "2.7",
+"source": [
+"do_something(*%w[foo bar baz])",
+""],
+"offenses": []},
+{"spec": "lint/redundant_splat_expansion_spec.rb:483", "ruby": "2.7",
+"source": [
+"maybe_nil&.do_something(*%w[foo bar baz])",
+""],
+"offenses": []},
+{"spec": "lint/redundant_splat_expansion_spec.rb:489", "ruby": "2.7",
+"source": [
+"do_something(*%i[foo bar baz])",
+""],
+"offenses": []},
+{"spec": "lint/redundant_splat_expansion_spec.rb:502", "ruby": "2.7", "config": {"Lint/RedundantSplatExpansion":{"AllowPercentLiteralArrayArgument":false}},
+"source": [
+"do_something(*%w[foo bar baz])",
+""],
+"corrected": [
+"do_something('foo', 'bar', 'baz')",
+""],
+"offenses": [{"at":[1,14,1,29,16],"severity":"warning","message":"Pass array contents as separate arguments.","correctable":true,"safe":true,"edits":[[13,29,"'foo', 'bar', 'baz'"]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:513", "ruby": "2.7", "config": {"Lint/RedundantSplatExpansion":{"AllowPercentLiteralArrayArgument":false}},
+"source": [
+"maybe_nil&.do_something(*%w[foo bar baz])",
+""],
+"corrected": [
+"maybe_nil&.do_something('foo', 'bar', 'baz')",
+""],
+"offenses": [{"at":[1,25,1,40,16],"severity":"warning","message":"Pass array contents as separate arguments.","correctable":true,"safe":true,"edits":[[24,40,"'foo', 'bar', 'baz'"]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:527", "ruby": "2.7", "config": {"Lint/RedundantSplatExpansion":{"AllowPercentLiteralArrayArgument":false}},
+"source": [
+"do_something(*%i[foo bar baz])",
+""],
+"offenses": [{"at":[1,14,1,29,16],"severity":"warning","message":"Pass array contents as separate arguments.","correctable":true,"safe":true,"edits":[[13,29,":foo, :bar, :baz"]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:46", "ruby": "2.7", "config": {"Lint/RedundantSplatExpansion":{"AllowPercentLiteralArrayArgument":false}},
+"source": [
+"array.push(*%w(one two three))",
+""],
+"corrected": [
+"array.push('one', 'two', 'three')",
+""],
+"offenses": [{"at":[1,12,1,29,18],"severity":"warning","message":"Pass array contents as separate arguments.","correctable":true,"safe":true,"edits":[[11,29,"'one', 'two', 'three'"]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:32", "ruby": "2.7", "config": {"Lint/RedundantSplatExpansion":{"AllowPercentLiteralArrayArgument":false}},
+"source": [
+"a = *%w(one two three)",
+""],
+"corrected": [
+"a = %w(one two three)",
+""],
+"offenses": [{"at":[1,5,1,22,18],"severity":"warning","message":"Replace splat expansion with comma separated values.","correctable":true,"safe":true,"edits":[[4,5,""]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:46", "ruby": "2.7", "config": {"Lint/RedundantSplatExpansion":{"AllowPercentLiteralArrayArgument":false}},
+"source": [
+"array.push(*%W(one #{two} three))",
+""],
+"corrected": [
+"array.push(\"one\", \"#{two}\", \"three\")",
+""],
+"offenses": [{"at":[1,12,1,32,21],"severity":"warning","message":"Pass array contents as separate arguments.","correctable":true,"safe":true,"edits":[[11,32,"\"one\", \"#{two}\", \"three\""]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:32", "ruby": "2.7", "config": {"Lint/RedundantSplatExpansion":{"AllowPercentLiteralArrayArgument":false}},
+"source": [
+"a = *%W(one #{two} three)",
+""],
+"corrected": [
+"a = %W(one #{two} three)",
+""],
+"offenses": [{"at":[1,5,1,25,21],"severity":"warning","message":"Replace splat expansion with comma separated values.","correctable":true,"safe":true,"edits":[[4,5,""]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:46", "ruby": "2.7", "config": {"Lint/RedundantSplatExpansion":{"AllowPercentLiteralArrayArgument":false}},
+"source": [
+"array.push(*%i(first second))",
+""],
+"corrected": [
+"array.push(:first, :second)",
+""],
+"offenses": [{"at":[1,12,1,28,17],"severity":"warning","message":"Pass array contents as separate arguments.","correctable":true,"safe":true,"edits":[[11,28,":first, :second"]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:32", "ruby": "2.7", "config": {"Lint/RedundantSplatExpansion":{"AllowPercentLiteralArrayArgument":false}},
+"source": [
+"a = *%i(first second)",
+""],
+"corrected": [
+"a = %i(first second)",
+""],
+"offenses": [{"at":[1,5,1,21,17],"severity":"warning","message":"Replace splat expansion with comma separated values.","correctable":true,"safe":true,"edits":[[4,5,""]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:46", "ruby": "2.7", "config": {"Lint/RedundantSplatExpansion":{"AllowPercentLiteralArrayArgument":false}},
+"source": [
+"array.push(*%I(first second #{third}))",
+""],
+"corrected": [
+"array.push(:\"first\", :\"second\", :\"#{third}\")",
+""],
+"offenses": [{"at":[1,12,1,37,26],"severity":"warning","message":"Pass array contents as separate arguments.","correctable":true,"safe":true,"edits":[[11,37,":\"first\", :\"second\", :\"#{third}\""]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:32", "ruby": "2.7", "config": {"Lint/RedundantSplatExpansion":{"AllowPercentLiteralArrayArgument":false}},
+"source": [
+"a = *%I(first second #{third})",
+""],
+"corrected": [
+"a = %I(first second #{third})",
+""],
+"offenses": [{"at":[1,5,1,30,26],"severity":"warning","message":"Replace splat expansion with comma separated values.","correctable":true,"safe":true,"edits":[[4,5,""]]}]},
+{"spec": "lint/redundant_splat_expansion_spec.rb:546", "ruby": "2.7", "config": {"Lint/RedundantSplatExpansion":{"AllowPercentLiteralArrayArgument":false}},
+"source": [
+"array.push(*%I(#{first} second))",
+""],
+"corrected": [
+"array.push(:\"#{first}\", :\"second\")",
+""],
+"offenses": [{"at":[1,12,1,31,20],"severity":"warning","message":"Pass array contents as separate arguments.","correctable":true,"safe":true,"edits":[[11,31,":\"#{first}\", :\"second\""]]}]}
+]
+}

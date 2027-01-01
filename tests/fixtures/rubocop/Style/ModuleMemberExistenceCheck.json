@@ -1,0 +1,466 @@
+{
+"cop": "Style/ModuleMemberExistenceCheck",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/module_member_existence_check_spec.rb:140", "ruby": "2.7",
+"source": [
+"x.constants.include?(:String)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:5", "ruby": "2.7",
+"source": [
+"x.class_variables.include?(method)",
+""],
+"corrected": [
+"x.class_variable_defined?(method)",
+""],
+"offenses": [{"at":[1,3,1,34,32],"severity":"convention","message":"Use `class_variable_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[2,34,"class_variable_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:16", "ruby": "2.7",
+"source": [
+"x.class_variables.include? method",
+""],
+"corrected": [
+"x.class_variable_defined?(method)",
+""],
+"offenses": [{"at":[1,3,1,33,31],"severity":"convention","message":"Use `class_variable_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[2,33,"class_variable_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.class_variables.member?(method)",
+""],
+"corrected": [
+"x.class_variable_defined?(method)",
+""],
+"offenses": [{"at":[1,3,1,33,31],"severity":"convention","message":"Use `class_variable_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[2,33,"class_variable_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:38", "ruby": "2.7",
+"source": [
+"x&.class_variables&.include?(method)",
+""],
+"corrected": [
+"x&.class_variable_defined?(method)",
+""],
+"offenses": [{"at":[1,4,1,36,33],"severity":"convention","message":"Use `class_variable_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[3,36,"class_variable_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:49", "ruby": "2.7",
+"source": [
+"class_variables.include?(method)",
+""],
+"corrected": [
+"class_variable_defined?(method)",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"convention","message":"Use `class_variable_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[0,32,"class_variable_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:94", "ruby": "2.7",
+"source": [
+"x.class_variables(inherit).include?(method)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:101", "ruby": "2.7",
+"source": [
+"x.class_variables(true, false).include?(method)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:107", "ruby": "2.7",
+"source": [
+"x.class_variables.include?(foo, bar)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:113", "ruby": "2.7",
+"source": [
+"x.class_variables.include?(*foo)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:119", "ruby": "2.7",
+"source": [
+"x.class_variables.include?(**foo)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:125", "ruby": "2.7",
+"source": [
+"x.class_variables.include?(&foo)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:131", "ruby": "2.7",
+"source": [
+"x.class_variables(*foo).include?(method)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:5", "ruby": "2.7",
+"source": [
+"x.instance_methods.include?(method)",
+""],
+"corrected": [
+"x.method_defined?(method)",
+""],
+"offenses": [{"at":[1,3,1,35,33],"severity":"convention","message":"Use `method_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[2,35,"method_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:16", "ruby": "2.7",
+"source": [
+"x.instance_methods.include? method",
+""],
+"corrected": [
+"x.method_defined?(method)",
+""],
+"offenses": [{"at":[1,3,1,34,32],"severity":"convention","message":"Use `method_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[2,34,"method_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.instance_methods.member?(method)",
+""],
+"corrected": [
+"x.method_defined?(method)",
+""],
+"offenses": [{"at":[1,3,1,34,32],"severity":"convention","message":"Use `method_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[2,34,"method_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:38", "ruby": "2.7",
+"source": [
+"x&.instance_methods&.include?(method)",
+""],
+"corrected": [
+"x&.method_defined?(method)",
+""],
+"offenses": [{"at":[1,4,1,37,34],"severity":"convention","message":"Use `method_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[3,37,"method_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:49", "ruby": "2.7",
+"source": [
+"instance_methods.include?(method)",
+""],
+"corrected": [
+"method_defined?(method)",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Use `method_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[0,33,"method_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:61", "ruby": "2.7",
+"source": [
+"x.instance_methods(false).include?(method)",
+""],
+"corrected": [
+"x.method_defined?(method, false)",
+""],
+"offenses": [{"at":[1,3,1,42,40],"severity":"convention","message":"Use `method_defined?(method, false)` instead.","correctable":true,"safe":true,"edits":[[2,42,"method_defined?(method, false)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:72", "ruby": "2.7",
+"source": [
+"x.instance_methods(true).include?(method)",
+""],
+"corrected": [
+"x.method_defined?(method)",
+""],
+"offenses": [{"at":[1,3,1,41,39],"severity":"convention","message":"Use `method_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[2,41,"method_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:83", "ruby": "2.7",
+"source": [
+"x.instance_methods(inherit).include?(method)",
+""],
+"corrected": [
+"x.method_defined?(method, inherit)",
+""],
+"offenses": [{"at":[1,3,1,44,42],"severity":"convention","message":"Use `method_defined?(method, inherit)` instead.","correctable":true,"safe":true,"edits":[[2,44,"method_defined?(method, inherit)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:101", "ruby": "2.7",
+"source": [
+"x.instance_methods(true, false).include?(method)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:107", "ruby": "2.7",
+"source": [
+"x.instance_methods.include?(foo, bar)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:113", "ruby": "2.7",
+"source": [
+"x.instance_methods.include?(*foo)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:119", "ruby": "2.7",
+"source": [
+"x.instance_methods.include?(**foo)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:125", "ruby": "2.7",
+"source": [
+"x.instance_methods.include?(&foo)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:131", "ruby": "2.7",
+"source": [
+"x.instance_methods(*foo).include?(method)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:5", "ruby": "2.7",
+"source": [
+"x.private_instance_methods.include?(method)",
+""],
+"corrected": [
+"x.private_method_defined?(method)",
+""],
+"offenses": [{"at":[1,3,1,43,41],"severity":"convention","message":"Use `private_method_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[2,43,"private_method_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:16", "ruby": "2.7",
+"source": [
+"x.private_instance_methods.include? method",
+""],
+"corrected": [
+"x.private_method_defined?(method)",
+""],
+"offenses": [{"at":[1,3,1,42,40],"severity":"convention","message":"Use `private_method_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[2,42,"private_method_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.private_instance_methods.member?(method)",
+""],
+"corrected": [
+"x.private_method_defined?(method)",
+""],
+"offenses": [{"at":[1,3,1,42,40],"severity":"convention","message":"Use `private_method_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[2,42,"private_method_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:38", "ruby": "2.7",
+"source": [
+"x&.private_instance_methods&.include?(method)",
+""],
+"corrected": [
+"x&.private_method_defined?(method)",
+""],
+"offenses": [{"at":[1,4,1,45,42],"severity":"convention","message":"Use `private_method_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[3,45,"private_method_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:49", "ruby": "2.7",
+"source": [
+"private_instance_methods.include?(method)",
+""],
+"corrected": [
+"private_method_defined?(method)",
+""],
+"offenses": [{"at":[1,1,1,41,41],"severity":"convention","message":"Use `private_method_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[0,41,"private_method_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:61", "ruby": "2.7",
+"source": [
+"x.private_instance_methods(false).include?(method)",
+""],
+"corrected": [
+"x.private_method_defined?(method, false)",
+""],
+"offenses": [{"at":[1,3,1,50,48],"severity":"convention","message":"Use `private_method_defined?(method, false)` instead.","correctable":true,"safe":true,"edits":[[2,50,"private_method_defined?(method, false)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:72", "ruby": "2.7",
+"source": [
+"x.private_instance_methods(true).include?(method)",
+""],
+"corrected": [
+"x.private_method_defined?(method)",
+""],
+"offenses": [{"at":[1,3,1,49,47],"severity":"convention","message":"Use `private_method_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[2,49,"private_method_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:83", "ruby": "2.7",
+"source": [
+"x.private_instance_methods(inherit).include?(method)",
+""],
+"corrected": [
+"x.private_method_defined?(method, inherit)",
+""],
+"offenses": [{"at":[1,3,1,52,50],"severity":"convention","message":"Use `private_method_defined?(method, inherit)` instead.","correctable":true,"safe":true,"edits":[[2,52,"private_method_defined?(method, inherit)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:101", "ruby": "2.7",
+"source": [
+"x.private_instance_methods(true, false).include?(method)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:107", "ruby": "2.7",
+"source": [
+"x.private_instance_methods.include?(foo, bar)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:113", "ruby": "2.7",
+"source": [
+"x.private_instance_methods.include?(*foo)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:119", "ruby": "2.7",
+"source": [
+"x.private_instance_methods.include?(**foo)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:125", "ruby": "2.7",
+"source": [
+"x.private_instance_methods.include?(&foo)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:131", "ruby": "2.7",
+"source": [
+"x.private_instance_methods(*foo).include?(method)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:5", "ruby": "2.7",
+"source": [
+"x.protected_instance_methods.include?(method)",
+""],
+"corrected": [
+"x.protected_method_defined?(method)",
+""],
+"offenses": [{"at":[1,3,1,45,43],"severity":"convention","message":"Use `protected_method_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[2,45,"protected_method_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:16", "ruby": "2.7",
+"source": [
+"x.protected_instance_methods.include? method",
+""],
+"corrected": [
+"x.protected_method_defined?(method)",
+""],
+"offenses": [{"at":[1,3,1,44,42],"severity":"convention","message":"Use `protected_method_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[2,44,"protected_method_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.protected_instance_methods.member?(method)",
+""],
+"corrected": [
+"x.protected_method_defined?(method)",
+""],
+"offenses": [{"at":[1,3,1,44,42],"severity":"convention","message":"Use `protected_method_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[2,44,"protected_method_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:38", "ruby": "2.7",
+"source": [
+"x&.protected_instance_methods&.include?(method)",
+""],
+"corrected": [
+"x&.protected_method_defined?(method)",
+""],
+"offenses": [{"at":[1,4,1,47,44],"severity":"convention","message":"Use `protected_method_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[3,47,"protected_method_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:49", "ruby": "2.7",
+"source": [
+"protected_instance_methods.include?(method)",
+""],
+"corrected": [
+"protected_method_defined?(method)",
+""],
+"offenses": [{"at":[1,1,1,43,43],"severity":"convention","message":"Use `protected_method_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[0,43,"protected_method_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:61", "ruby": "2.7",
+"source": [
+"x.protected_instance_methods(false).include?(method)",
+""],
+"corrected": [
+"x.protected_method_defined?(method, false)",
+""],
+"offenses": [{"at":[1,3,1,52,50],"severity":"convention","message":"Use `protected_method_defined?(method, false)` instead.","correctable":true,"safe":true,"edits":[[2,52,"protected_method_defined?(method, false)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:72", "ruby": "2.7",
+"source": [
+"x.protected_instance_methods(true).include?(method)",
+""],
+"corrected": [
+"x.protected_method_defined?(method)",
+""],
+"offenses": [{"at":[1,3,1,51,49],"severity":"convention","message":"Use `protected_method_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[2,51,"protected_method_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:83", "ruby": "2.7",
+"source": [
+"x.protected_instance_methods(inherit).include?(method)",
+""],
+"corrected": [
+"x.protected_method_defined?(method, inherit)",
+""],
+"offenses": [{"at":[1,3,1,54,52],"severity":"convention","message":"Use `protected_method_defined?(method, inherit)` instead.","correctable":true,"safe":true,"edits":[[2,54,"protected_method_defined?(method, inherit)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:101", "ruby": "2.7",
+"source": [
+"x.protected_instance_methods(true, false).include?(method)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:107", "ruby": "2.7",
+"source": [
+"x.protected_instance_methods.include?(foo, bar)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:113", "ruby": "2.7",
+"source": [
+"x.protected_instance_methods.include?(*foo)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:119", "ruby": "2.7",
+"source": [
+"x.protected_instance_methods.include?(**foo)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:125", "ruby": "2.7",
+"source": [
+"x.protected_instance_methods.include?(&foo)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:131", "ruby": "2.7",
+"source": [
+"x.protected_instance_methods(*foo).include?(method)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:5", "ruby": "2.7",
+"source": [
+"x.public_instance_methods.include?(method)",
+""],
+"corrected": [
+"x.public_method_defined?(method)",
+""],
+"offenses": [{"at":[1,3,1,42,40],"severity":"convention","message":"Use `public_method_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[2,42,"public_method_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:16", "ruby": "2.7",
+"source": [
+"x.public_instance_methods.include? method",
+""],
+"corrected": [
+"x.public_method_defined?(method)",
+""],
+"offenses": [{"at":[1,3,1,41,39],"severity":"convention","message":"Use `public_method_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[2,41,"public_method_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.public_instance_methods.member?(method)",
+""],
+"corrected": [
+"x.public_method_defined?(method)",
+""],
+"offenses": [{"at":[1,3,1,41,39],"severity":"convention","message":"Use `public_method_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[2,41,"public_method_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:38", "ruby": "2.7",
+"source": [
+"x&.public_instance_methods&.include?(method)",
+""],
+"corrected": [
+"x&.public_method_defined?(method)",
+""],
+"offenses": [{"at":[1,4,1,44,41],"severity":"convention","message":"Use `public_method_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[3,44,"public_method_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:49", "ruby": "2.7",
+"source": [
+"public_instance_methods.include?(method)",
+""],
+"corrected": [
+"public_method_defined?(method)",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Use `public_method_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[0,40,"public_method_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:61", "ruby": "2.7",
+"source": [
+"x.public_instance_methods(false).include?(method)",
+""],
+"corrected": [
+"x.public_method_defined?(method, false)",
+""],
+"offenses": [{"at":[1,3,1,49,47],"severity":"convention","message":"Use `public_method_defined?(method, false)` instead.","correctable":true,"safe":true,"edits":[[2,49,"public_method_defined?(method, false)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:72", "ruby": "2.7",
+"source": [
+"x.public_instance_methods(true).include?(method)",
+""],
+"corrected": [
+"x.public_method_defined?(method)",
+""],
+"offenses": [{"at":[1,3,1,48,46],"severity":"convention","message":"Use `public_method_defined?(method)` instead.","correctable":true,"safe":true,"edits":[[2,48,"public_method_defined?(method)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:83", "ruby": "2.7",
+"source": [
+"x.public_instance_methods(inherit).include?(method)",
+""],
+"corrected": [
+"x.public_method_defined?(method, inherit)",
+""],
+"offenses": [{"at":[1,3,1,51,49],"severity":"convention","message":"Use `public_method_defined?(method, inherit)` instead.","correctable":true,"safe":true,"edits":[[2,51,"public_method_defined?(method, inherit)"]]}]},
+{"spec": "style/module_member_existence_check_spec.rb:101", "ruby": "2.7",
+"source": [
+"x.public_instance_methods(true, false).include?(method)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:107", "ruby": "2.7",
+"source": [
+"x.public_instance_methods.include?(foo, bar)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:113", "ruby": "2.7",
+"source": [
+"x.public_instance_methods.include?(*foo)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:119", "ruby": "2.7",
+"source": [
+"x.public_instance_methods.include?(**foo)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:125", "ruby": "2.7",
+"source": [
+"x.public_instance_methods.include?(&foo)",
+""],
+"offenses": []},
+{"spec": "style/module_member_existence_check_spec.rb:131", "ruby": "2.7",
+"source": [
+"x.public_instance_methods(*foo).include?(method)",
+""],
+"offenses": []}
+]
+}

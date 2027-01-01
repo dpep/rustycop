@@ -1,0 +1,274 @@
+{
+"cop": "Style/FloatDivision",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"EnforcedStyle": "single_coerce",
+"SupportedStyles": ["left_coerce","right_coerce","single_coerce","fdiv"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/float_division_spec.rb:7", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"left_coerce"}},
+"source": [
+"a / b.to_f",
+""],
+"corrected": [
+"a.to_f / b",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer using `.to_f` on the left side.","correctable":true,"safe":false,"edits":[[1,1,".to_f"],[5,10,""]]}]},
+{"spec": "style/float_division_spec.rb:18", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"left_coerce"}},
+"source": [
+"a / $1.to_f",
+""],
+"offenses": []},
+{"spec": "style/float_division_spec.rb:24", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"left_coerce"}},
+"source": [
+"a / Regexp.last_match(1).to_f",
+""],
+"offenses": []},
+{"spec": "style/float_division_spec.rb:30", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"left_coerce"}},
+"source": [
+"a.to_f / b.to_f",
+""],
+"corrected": [
+"a.to_f / b",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Prefer using `.to_f` on the left side.","correctable":true,"safe":false,"edits":[[10,15,""]]}]},
+{"spec": "style/float_division_spec.rb:41", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"left_coerce"}},
+"source": [
+"$1.to_f / $2.to_f",
+""],
+"offenses": []},
+{"spec": "style/float_division_spec.rb:47", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"left_coerce"}},
+"source": [
+"Regexp.last_match(1).to_f / Regexp.last_match(1).to_f",
+""],
+"offenses": []},
+{"spec": "style/float_division_spec.rb:53", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"left_coerce"}},
+"source": [
+"::Regexp.last_match(1).to_f / ::Regexp.last_match(1).to_f",
+""],
+"offenses": []},
+{"spec": "style/float_division_spec.rb:59", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"left_coerce"}},
+"source": [
+"(a * b) / (c - d / 2).to_f",
+""],
+"corrected": [
+"(a * b).to_f / (c - d / 2)",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Prefer using `.to_f` on the left side.","correctable":true,"safe":false,"edits":[[7,7,".to_f"],[21,26,""]]}]},
+{"spec": "style/float_division_spec.rb:70", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"left_coerce"}},
+"source": [
+"a / b.to_f # comment",
+""],
+"corrected": [
+"a.to_f / b # comment",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer using `.to_f` on the left side.","correctable":true,"safe":false,"edits":[[1,1,".to_f"],[5,10,""]]}]},
+{"spec": "style/float_division_spec.rb:81", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"left_coerce"}},
+"source": ["a / to_f"],
+"offenses": []},
+{"spec": "style/float_division_spec.rb:85", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"left_coerce"}},
+"source": ["a.to_f / b"],
+"offenses": []},
+{"spec": "style/float_division_spec.rb:93", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"right_coerce"}},
+"source": [
+"a.to_f / b",
+""],
+"corrected": [
+"a / b.to_f",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer using `.to_f` on the right side.","correctable":true,"safe":false,"edits":[[1,6,""],[10,10,".to_f"]]}]},
+{"spec": "style/float_division_spec.rb:104", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"right_coerce"}},
+"source": [
+"$1.to_f / b",
+""],
+"offenses": []},
+{"spec": "style/float_division_spec.rb:110", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"right_coerce"}},
+"source": [
+"Regexp.last_match(1).to_f / b",
+""],
+"offenses": []},
+{"spec": "style/float_division_spec.rb:116", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"right_coerce"}},
+"source": [
+"a.to_f / b.to_f",
+""],
+"corrected": [
+"a / b.to_f",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Prefer using `.to_f` on the right side.","correctable":true,"safe":false,"edits":[[1,6,""]]}]},
+{"spec": "style/float_division_spec.rb:127", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"right_coerce"}},
+"source": [
+"(a - b).to_f / (c * 3 * d / 2)",
+""],
+"corrected": [
+"(a - b) / (c * 3 * d / 2).to_f",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Prefer using `.to_f` on the right side.","correctable":true,"safe":false,"edits":[[7,12,""],[30,30,".to_f"]]}]},
+{"spec": "style/float_division_spec.rb:138", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"right_coerce"}},
+"source": [
+"a",
+"  .to_f / b",
+""],
+"corrected": [
+"a / b.to_f",
+""],
+"offenses": [{"at":[1,1,2,11,13],"severity":"convention","message":"Prefer using `.to_f` on the right side.","correctable":true,"safe":false,"edits":[[1,9,""],[13,13,".to_f"]]}]},
+{"spec": "style/float_division_spec.rb:150", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"right_coerce"}},
+"source": [
+"a # comment",
+"  .to_f / b",
+""],
+"offenses": []},
+{"spec": "style/float_division_spec.rb:157", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"right_coerce"}},
+"source": [
+"a.",
+"  # comment",
+"  to_f / b",
+""],
+"offenses": []},
+{"spec": "style/float_division_spec.rb:165", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"right_coerce"}},
+"source": [
+"a.to_f / b # comment",
+""],
+"corrected": [
+"a / b.to_f # comment",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer using `.to_f` on the right side.","correctable":true,"safe":false,"edits":[[1,6,""],[10,10,".to_f"]]}]},
+{"spec": "style/float_division_spec.rb:176", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"right_coerce"}},
+"source": ["to_f / b"],
+"offenses": []},
+{"spec": "style/float_division_spec.rb:180", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"right_coerce"}},
+"source": ["a / b.to_f"],
+"offenses": []},
+{"spec": "style/float_division_spec.rb:188", "ruby": "2.7",
+"source": [
+"a.to_f / b.to_f",
+""],
+"corrected": [
+"a.to_f / b",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Prefer using `.to_f` on one side only.","correctable":true,"safe":false,"edits":[[10,15,""]]}]},
+{"spec": "style/float_division_spec.rb:199", "ruby": "2.7",
+"source": [
+"(a - b).to_f / (3 * d / 2).to_f",
+""],
+"corrected": [
+"(a - b).to_f / (3 * d / 2)",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Prefer using `.to_f` on one side only.","correctable":true,"safe":false,"edits":[[26,31,""]]}]},
+{"spec": "style/float_division_spec.rb:210", "ruby": "2.7",
+"source": [
+"a.to_f / b.to_f # comment",
+""],
+"corrected": [
+"a.to_f / b # comment",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Prefer using `.to_f` on one side only.","correctable":true,"safe":false,"edits":[[10,15,""]]}]},
+{"spec": "style/float_division_spec.rb:221", "ruby": "2.7",
+"source": ["a.to_f / b"],
+"offenses": []},
+{"spec": "style/float_division_spec.rb:225", "ruby": "2.7",
+"source": ["a / b.to_f"],
+"offenses": []},
+{"spec": "style/float_division_spec.rb:229", "ruby": "2.7",
+"source": ["a / to_f"],
+"offenses": []},
+{"spec": "style/float_division_spec.rb:233", "ruby": "2.7",
+"source": ["to_f / b"],
+"offenses": []},
+{"spec": "style/float_division_spec.rb:237", "ruby": "2.7",
+"source": ["to_f / to_f"],
+"offenses": []},
+{"spec": "style/float_division_spec.rb:245", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"fdiv"}},
+"source": [
+"a / b.to_f",
+""],
+"corrected": [
+"a.fdiv(b)",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer using `fdiv` for float divisions.","correctable":true,"safe":false,"edits":[[1,4,".fdiv("],[5,10,""],[10,10,")"]]}]},
+{"spec": "style/float_division_spec.rb:256", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"fdiv"}},
+"source": [
+"a.to_f / b.to_f",
+""],
+"corrected": [
+"a.fdiv(b)",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Prefer using `fdiv` for float divisions.","correctable":true,"safe":false,"edits":[[1,6,""],[6,9,".fdiv("],[10,15,""],[15,15,")"]]}]},
+{"spec": "style/float_division_spec.rb:267", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"fdiv"}},
+"source": [
+"a.to_f / b",
+""],
+"corrected": [
+"a.fdiv(b)",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer using `fdiv` for float divisions.","correctable":true,"safe":false,"edits":[[1,6,""],[6,9,".fdiv("],[10,10,")"]]}]},
+{"spec": "style/float_division_spec.rb:278", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"fdiv"}},
+"source": [
+"a.to_f / b.to_f # comment",
+""],
+"corrected": [
+"a.fdiv(b) # comment",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Prefer using `fdiv` for float divisions.","correctable":true,"safe":false,"edits":[[1,6,""],[6,9,".fdiv("],[10,15,""],[15,15,")"]]}]},
+{"spec": "style/float_division_spec.rb:289", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"fdiv"}},
+"source": [
+"a.to_f / # comment",
+"  b.to_f",
+""],
+"offenses": []},
+{"spec": "style/float_division_spec.rb:296", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"fdiv"}},
+"source": [
+"a / # comment",
+"  b.to_f",
+""],
+"offenses": []},
+{"spec": "style/float_division_spec.rb:303", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"fdiv"}},
+"source": [
+"(a - b).to_f / (c * 3 * d / 2)",
+""],
+"corrected": [
+"(a - b).fdiv(c * 3 * d / 2)",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Prefer using `fdiv` for float divisions.","correctable":true,"safe":false,"edits":[[7,12,""],[12,15,".fdiv"]]}]},
+{"spec": "style/float_division_spec.rb:314", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"fdiv"}},
+"source": [
+"a.to_f / (b.to_f / 2)",
+""],
+"corrected": [
+"a.fdiv(b.fdiv(2))",
+""],
+"offenses": [
+{"at":[1,1,1,21,21],"severity":"convention","message":"Prefer using `fdiv` for float divisions.","correctable":true,"safe":false,"edits":[[1,6,""],[6,9,".fdiv"]]},
+{"at":[1,11,1,20,10],"severity":"convention","message":"Prefer using `fdiv` for float divisions.","correctable":true,"safe":false,"edits":[[11,16,""],[16,19,".fdiv("],[20,20,")"]]}]},
+{"spec": "style/float_division_spec.rb:326", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"fdiv"}},
+"source": [
+"(a.to_f / b) / c.to_f",
+""],
+"corrected": [
+"(a.fdiv(b)).fdiv(c)",
+""],
+"offenses": [
+{"at":[1,1,1,21,21],"severity":"convention","message":"Prefer using `fdiv` for float divisions.","correctable":true,"safe":false,"edits":[[12,15,".fdiv("],[16,21,""],[21,21,")"]]},
+{"at":[1,2,1,11,10],"severity":"convention","message":"Prefer using `fdiv` for float divisions.","correctable":true,"safe":false,"edits":[[2,7,""],[7,10,".fdiv("],[11,11,")"]]}]},
+{"spec": "style/float_division_spec.rb:338", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"fdiv"}},
+"source": [
+"a.to_f / foo(1)",
+""],
+"corrected": [
+"a.fdiv(foo(1))",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Prefer using `fdiv` for float divisions.","correctable":true,"safe":false,"edits":[[1,6,""],[6,9,".fdiv("],[15,15,")"]]}]},
+{"spec": "style/float_division_spec.rb:349", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"fdiv"}},
+"source": ["a.fdiv(b)"],
+"offenses": []},
+{"spec": "style/float_division_spec.rb:353", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"fdiv"}},
+"source": ["to_f / b"],
+"offenses": []},
+{"spec": "style/float_division_spec.rb:357", "ruby": "2.7", "config": {"Style/FloatDivision":{"EnforcedStyle":"fdiv"}},
+"source": ["a / to_f"],
+"offenses": []}
+]
+}

@@ -1,0 +1,61 @@
+{
+"cop": "Security/MarshalLoad",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "security/marshal_load_spec.rb:4", "ruby": "2.7",
+"source": [
+"Marshal.load('{}')",
+"::Marshal.load('{}')",
+""],
+"offenses": [
+{"at":[1,9,1,12,4],"severity":"warning","message":"Avoid using `Marshal.load`.","correctable":false},
+{"at":[2,11,2,14,4],"severity":"warning","message":"Avoid using `Marshal.load`.","correctable":false}]},
+{"spec": "security/marshal_load_spec.rb:13", "ruby": "2.7",
+"source": [
+"Marshal.restore('{}')",
+"::Marshal.restore('{}')",
+""],
+"offenses": [
+{"at":[1,9,1,15,7],"severity":"warning","message":"Avoid using `Marshal.restore`.","correctable":false},
+{"at":[2,11,2,17,7],"severity":"warning","message":"Avoid using `Marshal.restore`.","correctable":false}]},
+{"spec": "security/marshal_load_spec.rb:22", "ruby": "2.7",
+"source": [
+"Marshal.dump({})",
+"::Marshal.dump({})",
+""],
+"offenses": []},
+{"spec": "security/marshal_load_spec.rb:29", "ruby": "2.7",
+"source": [
+"SomeNamespace::Marshal.load('')",
+"SomeNamespace::Marshal.restore('')",
+"SomeNamespace::Marshal.dump('')",
+"::SomeNamespace::Marshal.load('')",
+"::SomeNamespace::Marshal.restore('')",
+"::SomeNamespace::Marshal.dump('')",
+""],
+"offenses": []},
+{"spec": "security/marshal_load_spec.rb:40", "ruby": "2.7",
+"source": [
+"Marshal.load(Marshal.dump({}))",
+"Marshal.restore(Marshal.dump({}))",
+""],
+"offenses": []},
+{"spec": "security/marshal_load_spec.rb:47", "ruby": "2.7",
+"source": [
+"Marshal.load(data, proc)",
+"Marshal.restore(data, proc)",
+""],
+"offenses": [
+{"at":[1,9,1,12,4],"severity":"warning","message":"Avoid using `Marshal.load`.","correctable":false},
+{"at":[2,9,2,15,7],"severity":"warning","message":"Avoid using `Marshal.restore`.","correctable":false}]},
+{"spec": "security/marshal_load_spec.rb:56", "ruby": "2.7",
+"source": [
+"Marshal.load(Marshal.dump({}), proc)",
+""],
+"offenses": []}
+]
+}

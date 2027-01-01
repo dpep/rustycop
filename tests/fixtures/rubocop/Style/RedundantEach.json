@@ -1,0 +1,323 @@
+{
+"cop": "Style/RedundantEach",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/redundant_each_spec.rb:4", "ruby": "2.7",
+"source": [
+"array.each.each { |v| do_something(v) }",
+""],
+"corrected": [
+"array.each { |v| do_something(v) }",
+""],
+"offenses": [{"at":[1,7,1,11,5],"severity":"convention","message":"Remove redundant `each`.","correctable":true,"safe":false,"edits":[[6,11,""]]}]},
+{"spec": "style/redundant_each_spec.rb:15", "ruby": "2.7",
+"source": [
+"lines(<<~TEXT).each",
+"  hello",
+"TEXT",
+"  .each { |line| puts line }",
+""],
+"offenses": [{"at":[1,16,4,3,21],"severity":"convention","message":"Remove redundant `each`.","correctable":false}]},
+{"spec": "style/redundant_each_spec.rb:27", "ruby": "2.7",
+"source": [
+"array.each # keep",
+"     .each_with_index { |value, index| foo(value, index) }",
+""],
+"offenses": [{"at":[1,7,2,6,18],"severity":"convention","message":"Remove redundant `each`.","correctable":false}]},
+{"spec": "style/redundant_each_spec.rb:37", "ruby": "2.7",
+"source": [
+"array.each()",
+"     .each { |value| foo(value) }",
+""],
+"corrected": [
+"array.each { |value| foo(value) }",
+""],
+"offenses": [{"at":[1,7,2,6,13],"severity":"convention","message":"Remove redundant `each`.","correctable":true,"safe":false,"edits":[[6,19,""]]}]},
+{"spec": "style/redundant_each_spec.rb:49", "ruby": "2.7",
+"source": [
+"array.each&.each { |v| do_something(v) }",
+""],
+"corrected": [
+"array.each { |v| do_something(v) }",
+""],
+"offenses": [{"at":[1,7,1,12,6],"severity":"convention","message":"Remove redundant `each`.","correctable":true,"safe":false,"edits":[[6,12,""]]}]},
+{"spec": "style/redundant_each_spec.rb:60", "ruby": "2.7",
+"source": [
+"array&.each.each { |v| do_something(v) }",
+""],
+"corrected": [
+"array&.each { |v| do_something(v) }",
+""],
+"offenses": [{"at":[1,8,1,12,5],"severity":"convention","message":"Remove redundant `each`.","correctable":true,"safe":false,"edits":[[7,12,""]]}]},
+{"spec": "style/redundant_each_spec.rb:71", "ruby": "2.7",
+"source": [
+"array&.each&.each { |v| do_something(v) }",
+""],
+"corrected": [
+"array&.each { |v| do_something(v) }",
+""],
+"offenses": [{"at":[1,8,1,13,6],"severity":"convention","message":"Remove redundant `each`.","correctable":true,"safe":false,"edits":[[7,13,""]]}]},
+{"spec": "style/redundant_each_spec.rb:82", "ruby": "2.7",
+"source": [
+"array.each.each(&:foo)",
+""],
+"corrected": [
+"array.each(&:foo)",
+""],
+"offenses": [{"at":[1,7,1,11,5],"severity":"convention","message":"Remove redundant `each`.","correctable":true,"safe":false,"edits":[[6,11,""]]}]},
+{"spec": "style/redundant_each_spec.rb:93", "ruby": "2.7",
+"source": [
+"array.each.each_with_index { |v| do_something(v) }",
+""],
+"corrected": [
+"array.each.with_index { |v| do_something(v) }",
+""],
+"offenses": [{"at":[1,7,1,11,5],"severity":"convention","message":"Remove redundant `each`.","correctable":true,"safe":false,"edits":[[6,11,""],[11,26,"each.with_index"]]}]},
+{"spec": "style/redundant_each_spec.rb:104", "ruby": "2.7",
+"source": [
+"array.each.each_with_object([]) { |v, o| do_something(v, o) }",
+""],
+"corrected": [
+"array.each.with_object([]) { |v, o| do_something(v, o) }",
+""],
+"offenses": [{"at":[1,7,1,11,5],"severity":"convention","message":"Remove redundant `each`.","correctable":true,"safe":false,"edits":[[6,11,""],[11,27,"each.with_object"]]}]},
+{"spec": "style/redundant_each_spec.rb:115", "ruby": "2.7",
+"source": [
+"context.each_child_node.each_with_index.any? do |node, index|",
+"end",
+""],
+"corrected": [
+"context.each_child_node.with_index.any? do |node, index|",
+"end",
+""],
+"offenses": [{"at":[1,25,1,39,15],"severity":"convention","message":"Use `with_index` to remove redundant `each`.","correctable":true,"safe":false,"edits":[[24,39,"with_index"]]}]},
+{"spec": "style/redundant_each_spec.rb:128", "ruby": "2.7",
+"source": [
+"context.each_child_node.each_with_object([]) do |node, object|",
+"end",
+""],
+"corrected": [
+"context.each_child_node.with_object([]) do |node, object|",
+"end",
+""],
+"offenses": [{"at":[1,25,1,40,16],"severity":"convention","message":"Use `with_object` to remove redundant `each`.","correctable":true,"safe":false,"edits":[[24,40,"with_object"]]}]},
+{"spec": "style/redundant_each_spec.rb:141", "ruby": "2.7",
+"source": [
+"context.reverse_each.each { |i| do_something(i) }",
+""],
+"corrected": [
+"context.reverse_each { |i| do_something(i) }",
+""],
+"offenses": [{"at":[1,21,1,25,5],"severity":"convention","message":"Remove redundant `each`.","correctable":true,"safe":false,"edits":[[20,25,""]]}]},
+{"spec": "style/redundant_each_spec.rb:152", "ruby": "2.7",
+"source": [
+"context.reverse_each.each",
+""],
+"corrected": [
+"context.reverse_each",
+""],
+"offenses": [{"at":[1,21,1,25,5],"severity":"convention","message":"Remove redundant `each`.","correctable":true,"safe":false,"edits":[[20,25,""]]}]},
+{"spec": "style/redundant_each_spec.rb:163", "ruby": "2.7",
+"source": [
+"foo(bar.reverse_each.each)",
+""],
+"corrected": [
+"foo(bar.reverse_each)",
+""],
+"offenses": [{"at":[1,21,1,25,5],"severity":"convention","message":"Remove redundant `each`.","correctable":true,"safe":false,"edits":[[20,25,""]]}]},
+{"spec": "style/redundant_each_spec.rb:174", "ruby": "2.7",
+"source": [
+"foo.reverse_each.each + bar",
+""],
+"corrected": [
+"foo.reverse_each + bar",
+""],
+"offenses": [{"at":[1,17,1,21,5],"severity":"convention","message":"Remove redundant `each`.","correctable":true,"safe":false,"edits":[[16,21,""]]}]},
+{"spec": "style/redundant_each_spec.rb:185", "ruby": "2.7",
+"source": [
+"context.reverse_each&.each { |i| do_something(i) }",
+""],
+"corrected": [
+"context.reverse_each { |i| do_something(i) }",
+""],
+"offenses": [{"at":[1,21,1,26,6],"severity":"convention","message":"Remove redundant `each`.","correctable":true,"safe":false,"edits":[[20,26,""]]}]},
+{"spec": "style/redundant_each_spec.rb:196", "ruby": "2.7",
+"source": [
+"context.reverse_each",
+"  .each { |i| do_something(i) }",
+""],
+"corrected": [
+"context.reverse_each { |i| do_something(i) }",
+""],
+"offenses": [{"at":[2,3,2,7,5],"severity":"convention","message":"Remove redundant `each`.","correctable":true,"safe":false,"edits":[[20,28,""]]}]},
+{"spec": "style/redundant_each_spec.rb:208", "ruby": "2.7",
+"source": [
+"context.reverse_each",
+"  &.each { |i| do_something(i) }",
+""],
+"corrected": [
+"context.reverse_each { |i| do_something(i) }",
+""],
+"offenses": [{"at":[2,3,2,8,6],"severity":"convention","message":"Remove redundant `each`.","correctable":true,"safe":false,"edits":[[20,29,""]]}]},
+{"spec": "style/redundant_each_spec.rb:220", "ruby": "2.7",
+"source": [
+"context.reverse_each.",
+"  each { |i| do_something(i) }",
+""],
+"corrected": [
+"context.reverse_each { |i| do_something(i) }",
+""],
+"offenses": [{"at":[1,21,2,6,8],"severity":"convention","message":"Remove redundant `each`.","correctable":true,"safe":false,"edits":[[20,28,""]]}]},
+{"spec": "style/redundant_each_spec.rb:232", "ruby": "2.7",
+"source": [
+"context.reverse_each # comment",
+"  .each { |i| do_something(i) }",
+""],
+"offenses": [{"at":[2,3,2,7,5],"severity":"convention","message":"Remove redundant `each`.","correctable":false}]},
+{"spec": "style/redundant_each_spec.rb:242", "ruby": "2.7",
+"source": [
+"context&.reverse_each.each { |i| do_something(i) }",
+""],
+"corrected": [
+"context&.reverse_each { |i| do_something(i) }",
+""],
+"offenses": [{"at":[1,22,1,26,5],"severity":"convention","message":"Remove redundant `each`.","correctable":true,"safe":false,"edits":[[21,26,""]]}]},
+{"spec": "style/redundant_each_spec.rb:253", "ruby": "2.7",
+"source": [
+"context.each.reverse_each { |i| do_something(i) }",
+""],
+"corrected": [
+"context.reverse_each { |i| do_something(i) }",
+""],
+"offenses": [{"at":[1,9,1,13,5],"severity":"convention","message":"Remove redundant `each`.","correctable":true,"safe":false,"edits":[[8,13,""]]}]},
+{"spec": "style/redundant_each_spec.rb:264", "ruby": "2.7",
+"source": [
+"context.reverse_each.each_with_index.any? do |node, index|",
+"end",
+""],
+"corrected": [
+"context.reverse_each.with_index.any? do |node, index|",
+"end",
+""],
+"offenses": [{"at":[1,22,1,36,15],"severity":"convention","message":"Use `with_index` to remove redundant `each`.","correctable":true,"safe":false,"edits":[[21,36,"with_index"]]}]},
+{"spec": "style/redundant_each_spec.rb:277", "ruby": "2.7",
+"source": [
+"scope_stack.reverse_each.each_with_object([]) do |scope, variables|",
+"end",
+""],
+"corrected": [
+"scope_stack.reverse_each.with_object([]) do |scope, variables|",
+"end",
+""],
+"offenses": [{"at":[1,26,1,41,16],"severity":"convention","message":"Use `with_object` to remove redundant `each`.","correctable":true,"safe":false,"edits":[[25,41,"with_object"]]}]},
+{"spec": "style/redundant_each_spec.rb:290", "ruby": "2.7",
+"source": [
+"array.each { |v| do_something(v) }",
+""],
+"offenses": []},
+{"spec": "style/redundant_each_spec.rb:296", "ruby": "2.7",
+"source": [
+"array.each { do_something(_1) }",
+""],
+"offenses": []},
+{"spec": "style/redundant_each_spec.rb:302", "ruby": "2.7",
+"source": [
+"array.each_with_index { do_something(_1, _2) }.each { |v| v }",
+""],
+"offenses": []},
+{"spec": "style/redundant_each_spec.rb:308", "ruby": "2.7",
+"source": [
+"array.each",
+""],
+"offenses": []},
+{"spec": "style/redundant_each_spec.rb:314", "ruby": "2.7",
+"source": [
+"array.each.with_index { |v, i| do_something(v, i) }",
+""],
+"offenses": []},
+{"spec": "style/redundant_each_spec.rb:320", "ruby": "2.7",
+"source": [
+"array.each_with_index { |v, i| do_something(v, i) }",
+""],
+"offenses": []},
+{"spec": "style/redundant_each_spec.rb:326", "ruby": "2.7",
+"source": [
+"string.each_char.map(&:to_i).reverse.each_with_index.map { |v, i| do_something(v, i) }",
+""],
+"offenses": []},
+{"spec": "style/redundant_each_spec.rb:332", "ruby": "2.7",
+"source": [
+"array.each.with_object { |v, o| do_something(v, o) }",
+""],
+"offenses": []},
+{"spec": "style/redundant_each_spec.rb:338", "ruby": "2.7",
+"source": [
+"array.each_with_object { |v, o| do_something(v, o) }",
+""],
+"offenses": []},
+{"spec": "style/redundant_each_spec.rb:344", "ruby": "2.7",
+"source": [
+"array.each_with_index.reverse_each do |value, index|",
+"end",
+""],
+"offenses": []},
+{"spec": "style/redundant_each_spec.rb:351", "ruby": "2.7",
+"source": [
+"node.each_ancestor(:def, :defs, :block).each do |ancestor|",
+"end",
+""],
+"offenses": []},
+{"spec": "style/redundant_each_spec.rb:358", "ruby": "2.7",
+"source": [
+"array.reverse_each { |i| foo(i) }.each { |i| bar(i) }",
+""],
+"offenses": []},
+{"spec": "style/redundant_each_spec.rb:364", "ruby": "2.7",
+"source": [
+"array.each { |i| foo(i) }.reverse_each { |i| bar(i) }",
+""],
+"offenses": []},
+{"spec": "style/redundant_each_spec.rb:370", "ruby": "2.7",
+"source": [
+"array.each { |i| foo(i) }.each_with_index { |i| bar(i) }",
+""],
+"offenses": []},
+{"spec": "style/redundant_each_spec.rb:376", "ruby": "2.7",
+"source": [
+"array.each { |i| foo(i) }.each_with_object([]) { |i| bar(i) }",
+""],
+"offenses": []},
+{"spec": "style/redundant_each_spec.rb:382", "ruby": "2.7",
+"source": [
+"array.each_foo { |i| foo(i) }.each_with_object([]) { |i| bar(i) }",
+""],
+"offenses": []},
+{"spec": "style/redundant_each_spec.rb:388", "ruby": "2.7",
+"source": [
+"[foo.each].each",
+""],
+"offenses": []},
+{"spec": "style/redundant_each_spec.rb:394", "ruby": "2.7",
+"source": [
+"array.each(&:foo).each do |i|",
+"end",
+""],
+"offenses": []},
+{"spec": "style/redundant_each_spec.rb:401", "ruby": "2.7",
+"source": [
+"array.each(foo, &:bar).each do |i|",
+"end",
+""],
+"offenses": []},
+{"spec": "style/redundant_each_spec.rb:408", "ruby": "2.7",
+"source": [
+"array.reverse_each(&:foo).each { |i| bar(i) }",
+""],
+"offenses": []}
+]
+}

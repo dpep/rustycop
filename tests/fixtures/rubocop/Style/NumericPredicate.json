@@ -1,0 +1,363 @@
+{
+"cop": "Style/NumericPredicate",
+"rubocop": "1.93.0",
+"defaults": {
+"Safe": false,
+"Enabled": true,
+"Preview": {"Enabled":false},
+"EnforcedStyle": "predicate",
+"SupportedStyles": ["predicate","comparison"],
+"AllowedMethods": [],
+"AllowedPatterns": [],
+"Exclude": ["/project/spec/**/*"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/numeric_predicate_spec.rb:8", "ruby": "2.7", "config": {"Style/NumericPredicate":{"AutoCorrect":true}},
+"source": [
+"number == 0",
+"0 == number",
+""],
+"corrected": [
+"number.zero?",
+"number.zero?",
+""],
+"offenses": [
+{"at":[1,1,1,11,11],"severity":"convention","message":"Use `number.zero?` instead of `number == 0`.","correctable":true,"safe":false,"edits":[[0,11,"number.zero?"]]},
+{"at":[2,1,2,11,11],"severity":"convention","message":"Use `number.zero?` instead of `0 == number`.","correctable":true,"safe":false,"edits":[[12,23,"number.zero?"]]}]},
+{"spec": "style/numeric_predicate_spec.rb:22", "ruby": "2.7", "config": {"Style/NumericPredicate":{"AutoCorrect":true}},
+"source": [
+"-foo == 0",
+"~foo == 0",
+""],
+"corrected": [
+"(-foo).zero?",
+"(~foo).zero?",
+""],
+"offenses": [
+{"at":[1,1,1,9,9],"severity":"convention","message":"Use `(-foo).zero?` instead of `-foo == 0`.","correctable":true,"safe":false,"edits":[[0,9,"(-foo).zero?"]]},
+{"at":[2,1,2,9,9],"severity":"convention","message":"Use `(~foo).zero?` instead of `~foo == 0`.","correctable":true,"safe":false,"edits":[[10,19,"(~foo).zero?"]]}]},
+{"spec": "style/numeric_predicate_spec.rb:36", "ruby": "2.7", "config": {"Style/NumericPredicate":{"AutoCorrect":true}},
+"source": [
+"foo - 1 == 0",
+"0 == foo - 1",
+""],
+"corrected": [
+"(foo - 1).zero?",
+"(foo - 1).zero?",
+""],
+"offenses": [
+{"at":[1,1,1,12,12],"severity":"convention","message":"Use `(foo - 1).zero?` instead of `foo - 1 == 0`.","correctable":true,"safe":false,"edits":[[0,12,"(foo - 1).zero?"]]},
+{"at":[2,1,2,12,12],"severity":"convention","message":"Use `(foo - 1).zero?` instead of `0 == foo - 1`.","correctable":true,"safe":false,"edits":[[13,25,"(foo - 1).zero?"]]}]},
+{"spec": "style/numeric_predicate_spec.rb:83", "ruby": "2.7", "config": {"Style/NumericPredicate":{"AutoCorrect":true}},
+"source": ["$CHILD_STATUS == 0"],
+"offenses": []},
+{"spec": "style/numeric_predicate_spec.rb:83", "ruby": "2.7", "config": {"Style/NumericPredicate":{"AutoCorrect":true}},
+"source": ["0 == $CHILD_STATUS"],
+"offenses": []},
+{"spec": "style/numeric_predicate_spec.rb:53", "ruby": "2.7", "config": {"Style/NumericPredicate":{"AutoCorrect":true},"Style/BitwisePredicate":{"Enabled":false}},
+"source": [
+"stat.mode & 0o077 == 0",
+""],
+"corrected": [
+"(stat.mode & 0o077).zero?",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `(stat.mode & 0o077).zero?` instead of `stat.mode & 0o077 == 0`.","correctable":true,"safe":false,"edits":[[0,22,"(stat.mode & 0o077).zero?"]]}]},
+{"spec": "style/numeric_predicate_spec.rb:69", "ruby": "2.7", "config": {"Style/NumericPredicate":{"AutoCorrect":true},"Style/BitwisePredicate":{"Enabled":true}},
+"source": ["stat.mode & 0o077 == 0"],
+"offenses": []},
+{"spec": "style/numeric_predicate_spec.rb:74", "ruby": "2.4", "config": {"Style/NumericPredicate":{"AutoCorrect":true},"Style/BitwisePredicate":{"Enabled":true}},
+"source": [
+"stat.mode & 0o077 == 0",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `(stat.mode & 0o077).zero?` instead of `stat.mode & 0o077 == 0`.","correctable":true,"safe":false,"edits":[[0,22,"(stat.mode & 0o077).zero?"]]}]},
+{"spec": "style/numeric_predicate_spec.rb:89", "ruby": "2.7", "config": {"Style/NumericPredicate":{"AutoCorrect":true}},
+"source": [
+"def m(foo)",
+"  foo == 0",
+"end",
+""],
+"corrected": [
+"def m(foo)",
+"  foo.zero?",
+"end",
+""],
+"offenses": [{"at":[2,3,2,10,8],"severity":"convention","message":"Use `foo.zero?` instead of `foo == 0`.","correctable":true,"safe":false,"edits":[[13,21,"foo.zero?"]]}]},
+{"spec": "style/numeric_predicate_spec.rb:104", "ruby": "2.7", "config": {"Style/NumericPredicate":{"AutoCorrect":true}},
+"source": [
+"def m(foo)",
+"  foo - 1 == 0",
+"end",
+""],
+"corrected": [
+"def m(foo)",
+"  (foo - 1).zero?",
+"end",
+""],
+"offenses": [{"at":[2,3,2,14,12],"severity":"convention","message":"Use `(foo - 1).zero?` instead of `foo - 1 == 0`.","correctable":true,"safe":false,"edits":[[13,25,"(foo - 1).zero?"]]}]},
+{"spec": "style/numeric_predicate_spec.rb:122", "ruby": "2.7", "config": {"Style/NumericPredicate":{"AutoCorrect":true}},
+"source": ["number != 0"],
+"offenses": []},
+{"spec": "style/numeric_predicate_spec.rb:122", "ruby": "2.7", "config": {"Style/NumericPredicate":{"AutoCorrect":true}},
+"source": ["0 != number"],
+"offenses": []},
+{"spec": "style/numeric_predicate_spec.rb:127", "ruby": "2.7", "config": {"Style/NumericPredicate":{"AutoCorrect":true}},
+"source": ["foo - 1 != 0"],
+"offenses": []},
+{"spec": "style/numeric_predicate_spec.rb:127", "ruby": "2.7", "config": {"Style/NumericPredicate":{"AutoCorrect":true}},
+"source": ["0 != foo - 1"],
+"offenses": []},
+{"spec": "style/numeric_predicate_spec.rb:132", "ruby": "2.7", "config": {"Style/NumericPredicate":{"AutoCorrect":true}},
+"source": ["$CHILD_STATUS != 0"],
+"offenses": []},
+{"spec": "style/numeric_predicate_spec.rb:132", "ruby": "2.7", "config": {"Style/NumericPredicate":{"AutoCorrect":true}},
+"source": ["0 != $CHILD_STATUS"],
+"offenses": []},
+{"spec": "style/numeric_predicate_spec.rb:140", "ruby": "2.3", "config": {"Style/NumericPredicate":{"AutoCorrect":true}},
+"source": [
+"number > 0",
+""],
+"corrected": [
+"number.positive?",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Use `number.positive?` instead of `number > 0`.","correctable":true,"safe":false,"edits":[[0,10,"number.positive?"]]}]},
+{"spec": "style/numeric_predicate_spec.rb:151", "ruby": "2.3", "config": {"Style/NumericPredicate":{"AutoCorrect":true}},
+"source": [
+"0 < number",
+""],
+"corrected": [
+"number.positive?",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Use `number.positive?` instead of `0 < number`.","correctable":true,"safe":false,"edits":[[0,10,"number.positive?"]]}]},
+{"spec": "style/numeric_predicate_spec.rb:163", "ruby": "2.3", "config": {"Style/NumericPredicate":{"AutoCorrect":true}},
+"source": [
+"foo - 1 > 0",
+""],
+"corrected": [
+"(foo - 1).positive?",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Use `(foo - 1).positive?` instead of `foo - 1 > 0`.","correctable":true,"safe":false,"edits":[[0,11,"(foo - 1).positive?"]]}]},
+{"spec": "style/numeric_predicate_spec.rb:174", "ruby": "2.3", "config": {"Style/NumericPredicate":{"AutoCorrect":true}},
+"source": [
+"0 < foo - 1",
+""],
+"corrected": [
+"(foo - 1).positive?",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Use `(foo - 1).positive?` instead of `0 < foo - 1`.","correctable":true,"safe":false,"edits":[[0,11,"(foo - 1).positive?"]]}]},
+{"spec": "style/numeric_predicate_spec.rb:188", "ruby": "2.2", "config": {"Style/NumericPredicate":{"AutoCorrect":true}},
+"source": ["number > 0"],
+"offenses": []},
+{"spec": "style/numeric_predicate_spec.rb:196", "ruby": "2.3", "config": {"Style/NumericPredicate":{"AutoCorrect":true}},
+"source": [
+"number < 0",
+""],
+"corrected": [
+"number.negative?",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Use `number.negative?` instead of `number < 0`.","correctable":true,"safe":false,"edits":[[0,10,"number.negative?"]]}]},
+{"spec": "style/numeric_predicate_spec.rb:207", "ruby": "2.3", "config": {"Style/NumericPredicate":{"AutoCorrect":true}},
+"source": [
+"foo.count { |x| x < 0 } < 0",
+""],
+"corrected": [
+"foo.count { |x| x.negative? }.negative?",
+""],
+"offenses": [
+{"at":[1,1,1,27,27],"severity":"convention","message":"Use `foo.count { |x| x < 0 }.negative?` instead of `foo.count { |x| x < 0 } < 0`.","correctable":true,"safe":false,"edits":[[0,27,"foo.count { |x| x < 0 }.negative?"]]},
+{"at":[1,17,1,21,5],"severity":"convention","message":"Use `x.negative?` instead of `x < 0`.","correctable":false}]},
+{"spec": "style/numeric_predicate_spec.rb:207", "ruby": "2.3", "config": {"Style/NumericPredicate":{"AutoCorrect":true}},
+"source": [
+"foo.count { |x| x < 0 }.negative?",
+""],
+"offenses": [{"at":[1,17,1,21,5],"severity":"convention","message":"Use `x.negative?` instead of `x < 0`.","correctable":true,"safe":false,"edits":[[16,21,"x.negative?"]]}]},
+{"spec": "style/numeric_predicate_spec.rb:219", "ruby": "2.3", "config": {"Style/NumericPredicate":{"AutoCorrect":true}},
+"source": [
+"0 > number",
+""],
+"corrected": [
+"number.negative?",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Use `number.negative?` instead of `0 > number`.","correctable":true,"safe":false,"edits":[[0,10,"number.negative?"]]}]},
+{"spec": "style/numeric_predicate_spec.rb:231", "ruby": "2.3", "config": {"Style/NumericPredicate":{"AutoCorrect":true}},
+"source": [
+"foo - 1 < 0",
+""],
+"corrected": [
+"(foo - 1).negative?",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Use `(foo - 1).negative?` instead of `foo - 1 < 0`.","correctable":true,"safe":false,"edits":[[0,11,"(foo - 1).negative?"]]}]},
+{"spec": "style/numeric_predicate_spec.rb:242", "ruby": "2.3", "config": {"Style/NumericPredicate":{"AutoCorrect":true}},
+"source": [
+"0 > foo - 1",
+""],
+"corrected": [
+"(foo - 1).negative?",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Use `(foo - 1).negative?` instead of `0 > foo - 1`.","correctable":true,"safe":false,"edits":[[0,11,"(foo - 1).negative?"]]}]},
+{"spec": "style/numeric_predicate_spec.rb:256", "ruby": "2.2", "config": {"Style/NumericPredicate":{"AutoCorrect":true}},
+"source": ["number < 0"],
+"offenses": []},
+{"spec": "style/numeric_predicate_spec.rb:266", "ruby": "2.7", "config": {"Style/NumericPredicate":{"EnforcedStyle":"comparison","AutoCorrect":true}},
+"source": [
+"number.zero?",
+""],
+"corrected": [
+"number == 0",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Use `number == 0` instead of `number.zero?`.","correctable":true,"safe":false,"edits":[[0,12,"number == 0"]]}]},
+{"spec": "style/numeric_predicate_spec.rb:277", "ruby": "2.7", "config": {"Style/NumericPredicate":{"EnforcedStyle":"comparison","AutoCorrect":true}},
+"source": [
+"!number.zero?",
+""],
+"corrected": [
+"!(number == 0)",
+""],
+"offenses": [{"at":[1,2,1,13,12],"severity":"convention","message":"Use `(number == 0)` instead of `number.zero?`.","correctable":true,"safe":false,"edits":[[1,13,"(number == 0)"]]}]},
+{"spec": "style/numeric_predicate_spec.rb:288", "ruby": "2.7", "config": {"Style/NumericPredicate":{"EnforcedStyle":"comparison","AutoCorrect":true}},
+"source": [
+"foo.count { |x| x.positive? }.positive?",
+""],
+"corrected": [
+"foo.count { |x| x > 0 } > 0",
+""],
+"offenses": [
+{"at":[1,1,1,39,39],"severity":"convention","message":"Use `foo.count { |x| x.positive? } > 0` instead of `foo.count { |x| x.positive? }.positive?`.","correctable":true,"safe":false,"edits":[[0,39,"foo.count { |x| x.positive? } > 0"]]},
+{"at":[1,17,1,27,11],"severity":"convention","message":"Use `x > 0` instead of `x.positive?`.","correctable":false}]},
+{"spec": "style/numeric_predicate_spec.rb:288", "ruby": "2.7", "config": {"Style/NumericPredicate":{"EnforcedStyle":"comparison","AutoCorrect":true}},
+"source": [
+"foo.count { |x| x.positive? } > 0",
+""],
+"offenses": [{"at":[1,17,1,27,11],"severity":"convention","message":"Use `x > 0` instead of `x.positive?`.","correctable":true,"safe":false,"edits":[[16,27,"x > 0"]]}]},
+{"spec": "style/numeric_predicate_spec.rb:300", "ruby": "2.7", "config": {"Style/NumericPredicate":{"EnforcedStyle":"comparison","AutoCorrect":true}},
+"source": [
+"foo == number.zero?",
+""],
+"corrected": [
+"foo == (number == 0)",
+""],
+"offenses": [{"at":[1,8,1,19,12],"severity":"convention","message":"Use `(number == 0)` instead of `number.zero?`.","correctable":true,"safe":false,"edits":[[7,19,"(number == 0)"]]}]},
+{"spec": "style/numeric_predicate_spec.rb:311", "ruby": "2.7", "config": {"Style/NumericPredicate":{"EnforcedStyle":"comparison","AutoCorrect":true}},
+"source": [
+"number.positive?.to_s",
+""],
+"corrected": [
+"(number > 0).to_s",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `(number > 0)` instead of `number.positive?`.","correctable":true,"safe":false,"edits":[[0,16,"(number > 0)"]]}]},
+{"spec": "style/numeric_predicate_spec.rb:322", "ruby": "2.7", "config": {"Style/NumericPredicate":{"EnforcedStyle":"comparison","AutoCorrect":true}},
+"source": [
+"foo[number.zero?]",
+""],
+"corrected": [
+"foo[number == 0]",
+""],
+"offenses": [{"at":[1,5,1,16,12],"severity":"convention","message":"Use `number == 0` instead of `number.zero?`.","correctable":true,"safe":false,"edits":[[4,16,"number == 0"]]}]},
+{"spec": "style/numeric_predicate_spec.rb:333", "ruby": "2.7", "config": {"Style/NumericPredicate":{"EnforcedStyle":"comparison","AutoCorrect":true}},
+"source": [
+"do_something(number.zero?)",
+""],
+"corrected": [
+"do_something(number == 0)",
+""],
+"offenses": [{"at":[1,14,1,25,12],"severity":"convention","message":"Use `number == 0` instead of `number.zero?`.","correctable":true,"safe":false,"edits":[[13,25,"number == 0"]]}]},
+{"spec": "style/numeric_predicate_spec.rb:344", "ruby": "2.7", "config": {"Style/NumericPredicate":{"EnforcedStyle":"comparison","AutoCorrect":true}},
+"source": ["number.nonzero?"],
+"offenses": []},
+{"spec": "style/numeric_predicate_spec.rb:348", "ruby": "2.7", "config": {"Style/NumericPredicate":{"EnforcedStyle":"comparison","AutoCorrect":true}},
+"source": [
+"number.positive?",
+""],
+"corrected": [
+"number > 0",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `number > 0` instead of `number.positive?`.","correctable":true,"safe":false,"edits":[[0,16,"number > 0"]]}]},
+{"spec": "style/numeric_predicate_spec.rb:359", "ruby": "2.7", "config": {"Style/NumericPredicate":{"EnforcedStyle":"comparison","AutoCorrect":true}},
+"source": [
+"number.negative?",
+""],
+"corrected": [
+"number < 0",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `number < 0` instead of `number.negative?`.","correctable":true,"safe":false,"edits":[[0,16,"number < 0"]]}]},
+{"spec": "style/numeric_predicate_spec.rb:391", "ruby": "2.7", "config": {"Style/NumericPredicate":{"AllowedMethods":["=="]}},
+"source": [
+"if number == 0",
+"  puts 'hello'",
+"end",
+""],
+"offenses": []},
+{"spec": "style/numeric_predicate_spec.rb:409", "ruby": "2.7", "config": {"Style/NumericPredicate":{"EnforcedStyle":"comparison","AllowedPatterns":["zero"]}},
+"source": [
+"if number.zero?",
+"  puts 'hello'",
+"end",
+""],
+"offenses": []},
+{"spec": "style/numeric_predicate_spec.rb:422", "ruby": "2.7", "config": {"Style/NumericPredicate":{"AllowedMethods":["where"],"AllowedPatterns":["order"],"AutoCorrect":true}},
+"source": ["where(Sequel[:number] > 0)"],
+"offenses": []},
+{"spec": "style/numeric_predicate_spec.rb:426", "ruby": "2.7", "config": {"Style/NumericPredicate":{"AllowedMethods":["where"],"AllowedPatterns":["order"],"AutoCorrect":true}},
+"source": ["where(Sequel[:number] < 0)"],
+"offenses": []},
+{"spec": "style/numeric_predicate_spec.rb:432", "ruby": "2.7", "config": {"Style/NumericPredicate":{"AllowedMethods":["where"],"AllowedPatterns":["order"],"AutoCorrect":true}},
+"source": ["order(Sequel[:number] > 0)"],
+"offenses": []},
+{"spec": "style/numeric_predicate_spec.rb:436", "ruby": "2.7", "config": {"Style/NumericPredicate":{"AllowedMethods":["where"],"AllowedPatterns":["order"],"AutoCorrect":true}},
+"source": ["order(Sequel[:number] < 0)"],
+"offenses": []},
+{"spec": "style/numeric_predicate_spec.rb:442", "ruby": "2.7", "config": {"Style/NumericPredicate":{"AllowedMethods":["where"],"AllowedPatterns":["order"],"AutoCorrect":true}},
+"source": ["where { _1 > 0 }"],
+"offenses": []},
+{"spec": "style/numeric_predicate_spec.rb:448", "ruby": "3.4", "config": {"Style/NumericPredicate":{"AllowedMethods":["where"],"AllowedPatterns":["order"],"AutoCorrect":true}},
+"source": ["where { it > 0 }"],
+"offenses": []},
+{"spec": "style/numeric_predicate_spec.rb:457", "ruby": "2.3", "config": {"Style/NumericPredicate":{"AllowedMethods":["where"],"AllowedPatterns":["order"],"AutoCorrect":true}},
+"source": [
+"exclude(number > 0)",
+""],
+"corrected": [
+"exclude(number.positive?)",
+""],
+"offenses": [{"at":[1,9,1,18,10],"severity":"convention","message":"Use `number.positive?` instead of `number > 0`.","correctable":true,"safe":false,"edits":[[8,18,"number.positive?"]]}]},
+{"spec": "style/numeric_predicate_spec.rb:470", "ruby": "2.2", "config": {"Style/NumericPredicate":{"AllowedMethods":["where"],"AllowedPatterns":["order"],"AutoCorrect":true}},
+"source": ["exclude { number > 0 }"],
+"offenses": []},
+{"spec": "style/numeric_predicate_spec.rb:478", "ruby": "2.3", "config": {"Style/NumericPredicate":{"AllowedMethods":["where"],"AllowedPatterns":["order"],"AutoCorrect":true}},
+"source": [
+"exclude(number < 0)",
+""],
+"corrected": [
+"exclude(number.negative?)",
+""],
+"offenses": [{"at":[1,9,1,18,10],"severity":"convention","message":"Use `number.negative?` instead of `number < 0`.","correctable":true,"safe":false,"edits":[[8,18,"number.negative?"]]}]},
+{"spec": "style/numeric_predicate_spec.rb:502", "ruby": "2.7", "config": {"Style/NumericPredicate":{"AllowedMethods":["where"],"AllowedPatterns":["order"],"AutoCorrect":true}},
+"source": ["where { table[number] > 0 }"],
+"offenses": []},
+{"spec": "style/numeric_predicate_spec.rb:506", "ruby": "2.7", "config": {"Style/NumericPredicate":{"AllowedMethods":["where"],"AllowedPatterns":["order"],"AutoCorrect":true}},
+"source": ["where { table[number] < 0 }"],
+"offenses": []},
+{"spec": "style/numeric_predicate_spec.rb:512", "ruby": "2.7", "config": {"Style/NumericPredicate":{"AllowedMethods":["where"],"AllowedPatterns":["order"],"AutoCorrect":true}},
+"source": ["order { table[number] > 0 }"],
+"offenses": []},
+{"spec": "style/numeric_predicate_spec.rb:516", "ruby": "2.7", "config": {"Style/NumericPredicate":{"AllowedMethods":["where"],"AllowedPatterns":["order"],"AutoCorrect":true}},
+"source": ["order { table[number] < 0 }"],
+"offenses": []},
+{"spec": "style/numeric_predicate_spec.rb:523", "ruby": "2.7", "config": {"Style/NumericPredicate":{"AllowedMethods":["where"],"AllowedPatterns":["order"],"AutoCorrect":true}},
+"source": [
+"exclude { number > 0 }",
+""],
+"corrected": [
+"exclude { number.positive? }",
+""],
+"offenses": [{"at":[1,11,1,20,10],"severity":"convention","message":"Use `number.positive?` instead of `number > 0`.","correctable":true,"safe":false,"edits":[[10,20,"number.positive?"]]}]},
+{"spec": "style/numeric_predicate_spec.rb:534", "ruby": "2.7", "config": {"Style/NumericPredicate":{"AllowedMethods":["where"],"AllowedPatterns":["order"],"AutoCorrect":true}},
+"source": [
+"exclude { number < 0 }",
+""],
+"corrected": [
+"exclude { number.negative? }",
+""],
+"offenses": [{"at":[1,11,1,20,10],"severity":"convention","message":"Use `number.negative?` instead of `number < 0`.","correctable":true,"safe":false,"edits":[[10,20,"number.negative?"]]}]}
+]
+}

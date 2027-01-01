@@ -1,0 +1,396 @@
+{
+"cop": "Style/RedundantRegexpArgument",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/redundant_regexp_argument_spec.rb:5", "ruby": "2.7",
+"source": [
+"'foo'.byteindex(/f/)",
+""],
+"corrected": [
+"'foo'.byteindex('f')",
+""],
+"offenses": [{"at":[1,17,1,19,3],"severity":"convention","message":"Use string `'f'` as argument instead of regexp `/f/`.","correctable":true,"safe":true,"edits":[[16,19,"'f'"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:16", "ruby": "2.7",
+"source": [
+"'foo'&.byteindex(/f/)",
+""],
+"corrected": [
+"'foo'&.byteindex('f')",
+""],
+"offenses": [{"at":[1,18,1,20,3],"severity":"convention","message":"Use string `'f'` as argument instead of regexp `/f/`.","correctable":true,"safe":true,"edits":[[17,20,"'f'"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:5", "ruby": "2.7",
+"source": [
+"'foo'.byterindex(/f/)",
+""],
+"corrected": [
+"'foo'.byterindex('f')",
+""],
+"offenses": [{"at":[1,18,1,20,3],"severity":"convention","message":"Use string `'f'` as argument instead of regexp `/f/`.","correctable":true,"safe":true,"edits":[[17,20,"'f'"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:16", "ruby": "2.7",
+"source": [
+"'foo'&.byterindex(/f/)",
+""],
+"corrected": [
+"'foo'&.byterindex('f')",
+""],
+"offenses": [{"at":[1,19,1,21,3],"severity":"convention","message":"Use string `'f'` as argument instead of regexp `/f/`.","correctable":true,"safe":true,"edits":[[18,21,"'f'"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:5", "ruby": "2.7",
+"source": [
+"'foo'.gsub(/f/)",
+""],
+"corrected": [
+"'foo'.gsub('f')",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"convention","message":"Use string `'f'` as argument instead of regexp `/f/`.","correctable":true,"safe":true,"edits":[[11,14,"'f'"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:16", "ruby": "2.7",
+"source": [
+"'foo'&.gsub(/f/)",
+""],
+"corrected": [
+"'foo'&.gsub('f')",
+""],
+"offenses": [{"at":[1,13,1,15,3],"severity":"convention","message":"Use string `'f'` as argument instead of regexp `/f/`.","correctable":true,"safe":true,"edits":[[12,15,"'f'"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:5", "ruby": "2.7",
+"source": [
+"'foo'.gsub!(/f/)",
+""],
+"corrected": [
+"'foo'.gsub!('f')",
+""],
+"offenses": [{"at":[1,13,1,15,3],"severity":"convention","message":"Use string `'f'` as argument instead of regexp `/f/`.","correctable":true,"safe":true,"edits":[[12,15,"'f'"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:16", "ruby": "2.7",
+"source": [
+"'foo'&.gsub!(/f/)",
+""],
+"corrected": [
+"'foo'&.gsub!('f')",
+""],
+"offenses": [{"at":[1,14,1,16,3],"severity":"convention","message":"Use string `'f'` as argument instead of regexp `/f/`.","correctable":true,"safe":true,"edits":[[13,16,"'f'"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:5", "ruby": "2.7",
+"source": [
+"'foo'.partition(/f/)",
+""],
+"corrected": [
+"'foo'.partition('f')",
+""],
+"offenses": [{"at":[1,17,1,19,3],"severity":"convention","message":"Use string `'f'` as argument instead of regexp `/f/`.","correctable":true,"safe":true,"edits":[[16,19,"'f'"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:16", "ruby": "2.7",
+"source": [
+"'foo'&.partition(/f/)",
+""],
+"corrected": [
+"'foo'&.partition('f')",
+""],
+"offenses": [{"at":[1,18,1,20,3],"severity":"convention","message":"Use string `'f'` as argument instead of regexp `/f/`.","correctable":true,"safe":true,"edits":[[17,20,"'f'"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:5", "ruby": "2.7",
+"source": [
+"'foo'.rpartition(/f/)",
+""],
+"corrected": [
+"'foo'.rpartition('f')",
+""],
+"offenses": [{"at":[1,18,1,20,3],"severity":"convention","message":"Use string `'f'` as argument instead of regexp `/f/`.","correctable":true,"safe":true,"edits":[[17,20,"'f'"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:16", "ruby": "2.7",
+"source": [
+"'foo'&.rpartition(/f/)",
+""],
+"corrected": [
+"'foo'&.rpartition('f')",
+""],
+"offenses": [{"at":[1,19,1,21,3],"severity":"convention","message":"Use string `'f'` as argument instead of regexp `/f/`.","correctable":true,"safe":true,"edits":[[18,21,"'f'"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:5", "ruby": "2.7",
+"source": [
+"'foo'.scan(/f/)",
+""],
+"corrected": [
+"'foo'.scan('f')",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"convention","message":"Use string `'f'` as argument instead of regexp `/f/`.","correctable":true,"safe":true,"edits":[[11,14,"'f'"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:16", "ruby": "2.7",
+"source": [
+"'foo'&.scan(/f/)",
+""],
+"corrected": [
+"'foo'&.scan('f')",
+""],
+"offenses": [{"at":[1,13,1,15,3],"severity":"convention","message":"Use string `'f'` as argument instead of regexp `/f/`.","correctable":true,"safe":true,"edits":[[12,15,"'f'"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:5", "ruby": "2.7",
+"source": [
+"'foo'.split(/f/)",
+""],
+"corrected": [
+"'foo'.split('f')",
+""],
+"offenses": [{"at":[1,13,1,15,3],"severity":"convention","message":"Use string `'f'` as argument instead of regexp `/f/`.","correctable":true,"safe":true,"edits":[[12,15,"'f'"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:16", "ruby": "2.7",
+"source": [
+"'foo'&.split(/f/)",
+""],
+"corrected": [
+"'foo'&.split('f')",
+""],
+"offenses": [{"at":[1,14,1,16,3],"severity":"convention","message":"Use string `'f'` as argument instead of regexp `/f/`.","correctable":true,"safe":true,"edits":[[13,16,"'f'"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:5", "ruby": "2.7",
+"source": [
+"'foo'.start_with?(/f/)",
+""],
+"corrected": [
+"'foo'.start_with?('f')",
+""],
+"offenses": [{"at":[1,19,1,21,3],"severity":"convention","message":"Use string `'f'` as argument instead of regexp `/f/`.","correctable":true,"safe":true,"edits":[[18,21,"'f'"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:16", "ruby": "2.7",
+"source": [
+"'foo'&.start_with?(/f/)",
+""],
+"corrected": [
+"'foo'&.start_with?('f')",
+""],
+"offenses": [{"at":[1,20,1,22,3],"severity":"convention","message":"Use string `'f'` as argument instead of regexp `/f/`.","correctable":true,"safe":true,"edits":[[19,22,"'f'"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:5", "ruby": "2.7",
+"source": [
+"'foo'.sub(/f/)",
+""],
+"corrected": [
+"'foo'.sub('f')",
+""],
+"offenses": [{"at":[1,11,1,13,3],"severity":"convention","message":"Use string `'f'` as argument instead of regexp `/f/`.","correctable":true,"safe":true,"edits":[[10,13,"'f'"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:16", "ruby": "2.7",
+"source": [
+"'foo'&.sub(/f/)",
+""],
+"corrected": [
+"'foo'&.sub('f')",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"convention","message":"Use string `'f'` as argument instead of regexp `/f/`.","correctable":true,"safe":true,"edits":[[11,14,"'f'"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:5", "ruby": "2.7",
+"source": [
+"'foo'.sub!(/f/)",
+""],
+"corrected": [
+"'foo'.sub!('f')",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"convention","message":"Use string `'f'` as argument instead of regexp `/f/`.","correctable":true,"safe":true,"edits":[[11,14,"'f'"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:16", "ruby": "2.7",
+"source": [
+"'foo'&.sub!(/f/)",
+""],
+"corrected": [
+"'foo'&.sub!('f')",
+""],
+"offenses": [{"at":[1,13,1,15,3],"severity":"convention","message":"Use string `'f'` as argument instead of regexp `/f/`.","correctable":true,"safe":true,"edits":[[12,15,"'f'"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:28", "ruby": "2.7",
+"source": [
+"str.gsub(/\"''/, '')",
+""],
+"corrected": [
+"str.gsub('\"\\'\\'', '')",
+""],
+"offenses": [{"at":[1,10,1,14,5],"severity":"convention","message":"Use string `'\"\\'\\''` as argument instead of regexp `/\"''/`.","correctable":true,"safe":true,"edits":[[9,14,"'\"\\'\\''"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:39", "ruby": "2.7",
+"source": [
+"str.gsub(/\"/)",
+""],
+"corrected": [
+"str.gsub('\"')",
+""],
+"offenses": [{"at":[1,10,1,12,3],"severity":"convention","message":"Use string `'\"'` as argument instead of regexp `/\"/`.","correctable":true,"safe":true,"edits":[[9,12,"'\"'"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:50", "ruby": "2.7",
+"source": [
+"str.gsub(/'/)",
+""],
+"corrected": [
+"str.gsub('\\'')",
+""],
+"offenses": [{"at":[1,10,1,12,3],"severity":"convention","message":"Use string `'\\''` as argument instead of regexp `/'/`.","correctable":true,"safe":true,"edits":[[9,12,"'\\''"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:61", "ruby": "2.7",
+"source": [
+"str.gsub(/\\'/)",
+""],
+"corrected": [
+"str.gsub('\\'')",
+""],
+"offenses": [{"at":[1,10,1,13,4],"severity":"convention","message":"Use string `'\\''` as argument instead of regexp `/\\'/`.","correctable":true,"safe":true,"edits":[[9,13,"'\\''"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:118", "ruby": "2.7",
+"source": [
+"str.gsub(/\\\"/)",
+""],
+"corrected": [
+"str.gsub('\"')",
+""],
+"offenses": [{"at":[1,10,1,13,4],"severity":"convention","message":"Use string `'\"'` as argument instead of regexp `/\\\"/`.","correctable":true,"safe":true,"edits":[[9,13,"'\"'"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:129", "ruby": "2.7",
+"source": [
+"str.gsub(/\\\\\"/)",
+""],
+"corrected": [
+"str.gsub('\\\"')",
+""],
+"offenses": [{"at":[1,10,1,14,5],"severity":"convention","message":"Use string `'\\\"'` as argument instead of regexp `/\\\\\"/`.","correctable":true,"safe":true,"edits":[[9,14,"'\\\"'"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:140", "ruby": "2.7",
+"source": [
+"'a,b,c'.split(/\\./)",
+""],
+"corrected": [
+"'a,b,c'.split('.')",
+""],
+"offenses": [{"at":[1,15,1,18,4],"severity":"convention","message":"Use string `'.'` as argument instead of regexp `/\\./`.","correctable":true,"safe":true,"edits":[[14,18,"'.'"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:151", "ruby": "2.7",
+"source": [
+"\"foo\\nbar\\nbaz\\n\".split(/\\n/)",
+""],
+"corrected": [
+"\"foo\\nbar\\nbaz\\n\".split(\"\\n\")",
+""],
+"offenses": [{"at":[1,25,1,28,4],"severity":"convention","message":"Use string `\"\\n\"` as argument instead of regexp `/\\n/`.","correctable":true,"safe":true,"edits":[[24,28,"\"\\n\""]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:162", "ruby": "2.7",
+"source": [
+"'foo'.gsub(/\\\\\\#\\{/, 'x')",
+""],
+"corrected": [
+"'foo'.gsub(\"\\\\\\#{\", 'x')",
+""],
+"offenses": [{"at":[1,12,1,19,8],"severity":"convention","message":"Use string `\"\\\\\\#{\"` as argument instead of regexp `/\\\\\\#\\{/`.","correctable":true,"safe":true,"edits":[[11,19,"\"\\\\\\#{\""]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:173", "ruby": "2.7",
+"source": [
+"\"foo\\n\\nbar\\n\\nbaz\\n\\n\".split(/\\n\\n/)",
+""],
+"corrected": [
+"\"foo\\n\\nbar\\n\\nbaz\\n\\n\".split(\"\\n\\n\")",
+""],
+"offenses": [{"at":[1,31,1,36,6],"severity":"convention","message":"Use string `\"\\n\\n\"` as argument instead of regexp `/\\n\\n/`.","correctable":true,"safe":true,"edits":[[30,36,"\"\\n\\n\""]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:184", "ruby": "2.7",
+"source": [
+"\"foo\\nbar\\nbaz\\n\".split(/\\u3000/)",
+""],
+"corrected": [
+"\"foo\\nbar\\nbaz\\n\".split(\"\\u3000\")",
+""],
+"offenses": [{"at":[1,25,1,32,8],"severity":"convention","message":"Use string `\"\\u3000\"` as argument instead of regexp `/\\u3000/`.","correctable":true,"safe":true,"edits":[[24,32,"\"\\u3000\""]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:195", "ruby": "2.7",
+"source": [
+"\"foo\\\\\\.bar\".split(/\\\\\\./)",
+""],
+"corrected": [
+"\"foo\\\\\\.bar\".split(\"\\\\.\")",
+""],
+"offenses": [{"at":[1,20,1,25,6],"severity":"convention","message":"Use string `\"\\\\.\"` as argument instead of regexp `/\\\\\\./`.","correctable":true,"safe":true,"edits":[[19,25,"\"\\\\.\""]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:206", "ruby": "2.7",
+"source": [
+"\"foo\\nbar\\nbaz\\n\".split(/foo\\n\\.\\n/)",
+""],
+"corrected": [
+"\"foo\\nbar\\nbaz\\n\".split(\"foo\\n.\\n\")",
+""],
+"offenses": [{"at":[1,25,1,35,11],"severity":"convention","message":"Use string `\"foo\\n.\\n\"` as argument instead of regexp `/foo\\n\\.\\n/`.","correctable":true,"safe":true,"edits":[[24,35,"\"foo\\n.\\n\""]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:217", "ruby": "2.7",
+"source": [
+"'foo         bar'.split(/  /)",
+""],
+"corrected": [
+"'foo         bar'.split('  ')",
+""],
+"offenses": [{"at":[1,25,1,28,4],"severity":"convention","message":"Use string `'  '` as argument instead of regexp `/  /`.","correctable":true,"safe":true,"edits":[[24,28,"'  '"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:228", "ruby": "2.7",
+"source": ["'a,b,c'.insert(2, 'a')"],
+"offenses": []},
+{"spec": "style/redundant_regexp_argument_spec.rb:232", "ruby": "2.7",
+"source": ["hash[/regexp/]"],
+"offenses": []},
+{"spec": "style/redundant_regexp_argument_spec.rb:236", "ruby": "2.7",
+"source": ["hash[/regexp/] = value"],
+"offenses": []},
+{"spec": "style/redundant_regexp_argument_spec.rb:240", "ruby": "2.7",
+"source": ["'a,b,c'.split(',')"],
+"offenses": []},
+{"spec": "style/redundant_regexp_argument_spec.rb:244", "ruby": "2.7",
+"source": ["'a,b,c'.split(/,+/)"],
+"offenses": []},
+{"spec": "style/redundant_regexp_argument_spec.rb:248", "ruby": "2.7",
+"source": ["'fooSplitbar'.split(/split/i)"],
+"offenses": []},
+{"spec": "style/redundant_regexp_argument_spec.rb:252", "ruby": "2.7",
+"source": ["'fooSplitbar'.split(/split/x)"],
+"offenses": []},
+{"spec": "style/redundant_regexp_argument_spec.rb:256", "ruby": "2.7",
+"source": [
+"'foo         bar'.split(/ /)",
+""],
+"offenses": []},
+{"spec": "style/redundant_regexp_argument_spec.rb:73", "ruby": "2.7",
+"source": [
+"str.gsub!(/\\\\'/, \"'\")",
+""],
+"corrected": [
+"str.gsub!('\\\\\\'', \"'\")",
+""],
+"offenses": [{"at":[1,11,1,15,5],"severity":"convention","message":"Use string `'\\\\\\''` as argument instead of regexp `/\\\\'/`.","correctable":true,"safe":true,"edits":[[10,15,"'\\\\\\''"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:84", "ruby": "2.7",
+"source": [
+"str.gsub!(/\\\\\\'/, \"'\")",
+""],
+"corrected": [
+"str.gsub!('\\\\\\'', \"'\")",
+""],
+"offenses": [{"at":[1,11,1,16,6],"severity":"convention","message":"Use string `'\\\\\\''` as argument instead of regexp `/\\\\\\'/`.","correctable":true,"safe":true,"edits":[[10,16,"'\\\\\\''"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:95", "ruby": "2.7",
+"source": [
+"str.gsub!(/\\\\\\\\'/, \"'\")",
+""],
+"corrected": [
+"str.gsub!('\\\\\\\\\\'', \"'\")",
+""],
+"offenses": [{"at":[1,11,1,17,7],"severity":"convention","message":"Use string `'\\\\\\\\\\''` as argument instead of regexp `/\\\\\\\\'/`.","correctable":true,"safe":true,"edits":[[10,17,"'\\\\\\\\\\''"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:106", "ruby": "2.7",
+"source": [
+"str.gsub!(/\\\\\\\\\\'/, \"'\")",
+""],
+"corrected": [
+"str.gsub!('\\\\\\\\\\'', \"'\")",
+""],
+"offenses": [{"at":[1,11,1,18,8],"severity":"convention","message":"Use string `'\\\\\\\\\\''` as argument instead of regexp `/\\\\\\\\\\'/`.","correctable":true,"safe":true,"edits":[[10,18,"'\\\\\\\\\\''"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:265", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"single_quotes"}},
+"source": [
+"'foo'.split(/f/)",
+""],
+"corrected": [
+"'foo'.split('f')",
+""],
+"offenses": [{"at":[1,13,1,15,3],"severity":"convention","message":"Use string `'f'` as argument instead of regexp `/f/`.","correctable":true,"safe":true,"edits":[[12,15,"'f'"]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:276", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"single_quotes"}},
+"source": [
+"'foo'.split(/\\n/)",
+""],
+"corrected": [
+"'foo'.split(\"\\n\")",
+""],
+"offenses": [{"at":[1,13,1,16,4],"severity":"convention","message":"Use string `\"\\n\"` as argument instead of regexp `/\\n/`.","correctable":true,"safe":true,"edits":[[12,16,"\"\\n\""]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:291", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"double_quotes"}},
+"source": [
+"'foo'.split(/f/)",
+""],
+"corrected": [
+"'foo'.split(\"f\")",
+""],
+"offenses": [{"at":[1,13,1,15,3],"severity":"convention","message":"Use string `\"f\"` as argument instead of regexp `/f/`.","correctable":true,"safe":true,"edits":[[12,15,"\"f\""]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:302", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"double_quotes"}},
+"source": [
+"'foo'.split(/\\#\\{/)",
+""],
+"corrected": [
+"'foo'.split(\"\\#{\")",
+""],
+"offenses": [{"at":[1,13,1,18,6],"severity":"convention","message":"Use string `\"\\#{\"` as argument instead of regexp `/\\#\\{/`.","correctable":true,"safe":true,"edits":[[12,18,"\"\\#{\""]]}]},
+{"spec": "style/redundant_regexp_argument_spec.rb:313", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"double_quotes"}},
+"source": [
+"'foo'.split(/\\#\\$/)",
+""],
+"corrected": [
+"'foo'.split(\"\\#$\")",
+""],
+"offenses": [{"at":[1,13,1,18,6],"severity":"convention","message":"Use string `\"\\#$\"` as argument instead of regexp `/\\#\\$/`.","correctable":true,"safe":true,"edits":[[12,18,"\"\\#$\""]]}]}
+]
+}

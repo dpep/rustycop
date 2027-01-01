@@ -1,0 +1,295 @@
+{
+"cop": "Lint/CopDirectiveSyntax",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/cop_directive_syntax_spec.rb:4", "ruby": "2.7",
+"source": [
+"# rubocop:disable Layout/LineLength",
+""],
+"offenses": []},
+{"spec": "lint/cop_directive_syntax_spec.rb:10", "ruby": "2.7",
+"source": [
+"# rubocop:disable Layout",
+""],
+"offenses": []},
+{"spec": "lint/cop_directive_syntax_spec.rb:16", "ruby": "2.7",
+"source": [
+"# rubocop:disable Layout/LineLength, Style/Encoding",
+""],
+"offenses": []},
+{"spec": "lint/cop_directive_syntax_spec.rb:22", "ruby": "2.7",
+"source": [
+"# rubocop:disable all",
+""],
+"offenses": []},
+{"spec": "lint/cop_directive_syntax_spec.rb:28", "ruby": "2.7",
+"source": [
+"# rubocop:enable Layout/LineLength",
+""],
+"offenses": []},
+{"spec": "lint/cop_directive_syntax_spec.rb:34", "ruby": "2.7",
+"source": [
+"# rubocop:todo Layout/LineLength",
+""],
+"offenses": []},
+{"spec": "lint/cop_directive_syntax_spec.rb:40", "ruby": "2.7",
+"source": [
+"# rubocop:disable Layout/LineLength Style/Encoding",
+""],
+"offenses": [{"at":[1,1,1,50,50],"severity":"warning","message":"Malformed directive comment detected. Cop names must be separated by commas. Comment in the directive must start with `--`.","correctable":false}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:47", "ruby": "2.7",
+"source": [
+"# rubocop:disable Layout/LineLength # rubocop:disable Style/Encoding",
+""],
+"corrected": [
+"# rubocop:disable Layout/LineLength, Style/Encoding",
+""],
+"offenses": [{"at":[1,1,1,68,68],"severity":"warning","message":"Malformed directive comment detected. Only the first directive on a line takes effect. List the cop names in a single directive instead.","correctable":true,"safe":true,"edits":[[0,68,"# rubocop:disable Layout/LineLength, Style/Encoding"]]}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:58", "ruby": "2.7",
+"source": [
+"# rubocop:disable",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"warning","message":"Malformed directive comment detected. The cop name is missing.","correctable":false}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:65", "ruby": "2.7",
+"source": [
+"# rubocop:disabled Layout/LineLength",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"warning","message":"Malformed directive comment detected. The mode name must be one of `enable`, `disable`, `disable-next`, `enable-next`, `todo`, `todo-next`, `next`, `push`, or `pop`.","correctable":false}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:72", "ruby": "2.7",
+"source": [
+"# rubocop:",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"warning","message":"Malformed directive comment detected. The mode name is missing.","correctable":false}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:79", "ruby": "2.7",
+"source": [
+"# \"rubocop:disable Layout/LineLength\"",
+""],
+"offenses": []},
+{"spec": "lint/cop_directive_syntax_spec.rb:85", "ruby": "2.7",
+"source": [
+"# # rubocop:disable Layout/LineLength",
+""],
+"offenses": []},
+{"spec": "lint/cop_directive_syntax_spec.rb:91", "ruby": "2.7",
+"source": [
+"# rubocop:disable Layout/LineLength -- This is a good comment.",
+""],
+"offenses": []},
+{"spec": "lint/cop_directive_syntax_spec.rb:97", "ruby": "2.7",
+"source": [
+"# rubocop:disable Layout/LineLength -- see # rubocop:disable Style/Encoding in old branch",
+""],
+"offenses": []},
+{"spec": "lint/cop_directive_syntax_spec.rb:103", "ruby": "2.7",
+"source": [
+"a = 1 # rubocop:disable Layout/LineLength -- This is a good comment.",
+""],
+"offenses": []},
+{"spec": "lint/cop_directive_syntax_spec.rb:109", "ruby": "2.7",
+"source": [
+"a = 1 # rubocop:disable Layout/LineLength -- see # rubocop:disable Style/Encoding in old branch",
+""],
+"offenses": []},
+{"spec": "lint/cop_directive_syntax_spec.rb:115", "ruby": "2.7",
+"source": [
+"# rubocop:disable Layout/LineLength == This is a bad comment.",
+""],
+"offenses": [{"at":[1,1,1,61,61],"severity":"warning","message":"Malformed directive comment detected. Cop names must be separated by commas. Comment in the directive must start with `--`.","correctable":false}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:123", "ruby": "2.7",
+"source": [
+"# rubocop:disable-next Layout/LineLength",
+"foo",
+""],
+"offenses": []},
+{"spec": "lint/cop_directive_syntax_spec.rb:130", "ruby": "2.7",
+"source": [
+"# rubocop:todo-next Layout/LineLength -- reason",
+"foo",
+""],
+"offenses": []},
+{"spec": "lint/cop_directive_syntax_spec.rb:137", "ruby": "2.7",
+"source": [
+"foo # rubocop:disable-next Layout/LineLength",
+"bar",
+""],
+"offenses": [{"at":[1,5,1,44,40],"severity":"warning","message":"A `-next` directive must be on its own line, above the statement it applies to.","correctable":false}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:145", "ruby": "2.7",
+"source": [
+"# rubocop:disable-next Layout/LineLenght",
+"foo",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"warning","message":"Unknown cop name `Layout/LineLenght` (did you mean `Layout/LineLength`?).","correctable":false}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:155", "ruby": "2.7",
+"source": [
+"# rubocop:next +Layout/LineLength -Style/For -- tradeoff",
+"foo",
+""],
+"offenses": []},
+{"spec": "lint/cop_directive_syntax_spec.rb:162", "ruby": "2.7",
+"source": [
+"# rubocop:next Layout/LineLength",
+"foo",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"warning","message":"Malformed directive comment detected. `push` and `next` arguments must be `+`- or `-`-prefixed cop names, and `pop` takes no arguments.","correctable":false}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:170", "ruby": "2.7",
+"source": [
+"# rubocop:next",
+"foo",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"warning","message":"Malformed directive comment detected. The cop name is missing.","correctable":false}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:178", "ruby": "2.7",
+"source": [
+"foo # rubocop:next -Layout/LineLength",
+"bar",
+""],
+"offenses": [{"at":[1,5,1,37,33],"severity":"warning","message":"A `-next` directive must be on its own line, above the statement it applies to.","correctable":false}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:186", "ruby": "2.7",
+"source": [
+"# rubocop:next -Layout/LineLenght",
+"foo",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"warning","message":"Unknown cop name `Layout/LineLenght` (did you mean `Layout/LineLength`?).","correctable":false}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:196", "ruby": "2.7",
+"source": [
+"# rubocop:disable Layout/LineLength",
+"# rubocop:enable-next Layout/LineLength",
+"foo",
+"# rubocop:enable Layout/LineLength",
+""],
+"offenses": []},
+{"spec": "lint/cop_directive_syntax_spec.rb:205", "ruby": "2.7",
+"source": [
+"foo # rubocop:enable-next Layout/LineLength",
+"bar",
+""],
+"offenses": [{"at":[1,5,1,43,39],"severity":"warning","message":"A `-next` directive must be on its own line, above the statement it applies to.","correctable":false}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:213", "ruby": "2.7",
+"source": [
+"# rubocop:enable-next",
+"foo",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"warning","message":"Malformed directive comment detected. The cop name is missing.","correctable":false}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:221", "ruby": "2.7",
+"source": [
+"# rubocop:enable-next Layout/LineLenght",
+"foo",
+""],
+"offenses": [{"at":[1,1,1,39,39],"severity":"warning","message":"Unknown cop name `Layout/LineLenght` (did you mean `Layout/LineLength`?).","correctable":false}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:231", "ruby": "2.7",
+"source": [
+"# rubocop:push Layout/LineLength",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"warning","message":"Malformed directive comment detected. `push` and `next` arguments must be `+`- or `-`-prefixed cop names, and `pop` takes no arguments.","correctable":false}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:238", "ruby": "2.7",
+"source": [
+"# rubocop:push -Layout/LineLenght",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"warning","message":"Unknown cop name `Layout/LineLenght` (did you mean `Layout/LineLength`?).","correctable":false}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:245", "ruby": "2.7",
+"source": [
+"# rubocop:pop +Layout/LineLength",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"warning","message":"Malformed directive comment detected. `push` and `next` arguments must be `+`- or `-`-prefixed cop names, and `pop` takes no arguments.","correctable":false}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:252", "ruby": "2.7",
+"source": [
+"# rubocop:push",
+"# rubocop:pop",
+""],
+"offenses": []},
+{"spec": "lint/cop_directive_syntax_spec.rb:261", "ruby": "2.7",
+"source": [
+"# rucocop:disable Layout/LineLength",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"warning","message":"Malformed directive comment detected. The directive keyword must be `rubocop`, not `rucocop`.","correctable":false}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:268", "ruby": "2.7",
+"source": [
+"# RuboCop:disable Layout/LineLength",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"warning","message":"Malformed directive comment detected. The directive keyword must be `rubocop`, not `RuboCop`.","correctable":false}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:275", "ruby": "2.7",
+"source": [
+"a = 1 # robocop:disable Layout/LineLength",
+""],
+"offenses": [{"at":[1,7,1,41,35],"severity":"warning","message":"Malformed directive comment detected. The directive keyword must be `rubocop`, not `robocop`.","correctable":false}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:282", "ruby": "2.7",
+"source": [
+"# pylint: disable=foo",
+""],
+"offenses": []},
+{"spec": "lint/cop_directive_syntax_spec.rb:288", "ruby": "2.7",
+"source": [
+"# TODO: disable the cop here eventually",
+""],
+"offenses": []},
+{"spec": "lint/cop_directive_syntax_spec.rb:296", "ruby": "2.7",
+"source": [
+"# rubocop:disable Layout/LineLenght",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"warning","message":"Unknown cop name `Layout/LineLenght` (did you mean `Layout/LineLength`?).","correctable":false}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:303", "ruby": "2.7",
+"source": [
+"# rubocop:disable Layout/LineLength, Style/Encodingg",
+""],
+"offenses": [{"at":[1,1,1,52,52],"severity":"warning","message":"Unknown cop name `Style/Encodingg` (did you mean `Style/Encoding`?).","correctable":false}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:310", "ruby": "2.7",
+"source": [
+"# rubocop:enable Layout/LineLenght",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"warning","message":"Unknown cop name `Layout/LineLenght` (did you mean `Layout/LineLength`?).","correctable":false}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:317", "ruby": "2.7",
+"source": [
+"# rubocop:disable LineLength",
+""],
+"offenses": []},
+{"spec": "lint/cop_directive_syntax_spec.rb:330", "ruby": "2.7",
+"source": [
+"x = 1 # rubocop:disable Style/For # rubocop:disable Metrics/AbcSize",
+""],
+"corrected": [
+"x = 1 # rubocop:disable Style/For, Metrics/AbcSize",
+""],
+"offenses": [{"at":[1,7,1,67,61],"severity":"warning","message":"Malformed directive comment detected. Only the first directive on a line takes effect. List the cop names in a single directive instead.","correctable":true,"safe":true,"edits":[[6,67,"# rubocop:disable Style/For, Metrics/AbcSize"]]}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:341", "ruby": "2.7",
+"source": [
+"# rubocop:disable-next Style/For # rubocop:disable-next Metrics/AbcSize",
+"x = 1",
+""],
+"corrected": [
+"# rubocop:disable-next Style/For, Metrics/AbcSize",
+"x = 1",
+""],
+"offenses": [{"at":[1,1,1,71,71],"severity":"warning","message":"Malformed directive comment detected. Only the first directive on a line takes effect. List the cop names in a single directive instead.","correctable":true,"safe":true,"edits":[[0,71,"# rubocop:disable-next Style/For, Metrics/AbcSize"]]}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:354", "ruby": "2.7",
+"source": [
+"x = 1 # rubocop:todo Style/For # rubocop:disable Metrics/AbcSize",
+""],
+"corrected": [
+"x = 1 # rubocop:todo Style/For, Metrics/AbcSize",
+""],
+"offenses": [{"at":[1,7,1,64,58],"severity":"warning","message":"Malformed directive comment detected. Only the first directive on a line takes effect. List the cop names in a single directive instead.","correctable":true,"safe":true,"edits":[[6,64,"# rubocop:todo Style/For, Metrics/AbcSize"]]}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:365", "ruby": "2.7",
+"source": [
+"x = 1 # rubocop:disable Style/For # rubocop:enable Metrics/AbcSize",
+""],
+"offenses": [{"at":[1,7,1,66,60],"severity":"warning","message":"Malformed directive comment detected. Only the first directive on a line takes effect. List the cop names in a single directive instead.","correctable":false}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:374", "ruby": "2.7",
+"source": [
+"x = 1 # rubocop:disable Style/For -- keep it # rubocop:disable Metrics/AbcSize",
+""],
+"offenses": [{"at":[1,7,1,78,72],"severity":"warning","message":"Malformed directive comment detected. Only the first directive on a line takes effect. List the cop names in a single directive instead.","correctable":false}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:383", "ruby": "2.7",
+"source": [
+"x = 1 # rubocop:disable Style/For # rubocop:disable all",
+""],
+"offenses": [{"at":[1,7,1,55,49],"severity":"warning","message":"Malformed directive comment detected. Only the first directive on a line takes effect. List the cop names in a single directive instead.","correctable":false}]},
+{"spec": "lint/cop_directive_syntax_spec.rb:392", "ruby": "2.7",
+"source": [
+"x = 1 # rubocop:disable Style/For, Metrics/AbcSize",
+""],
+"offenses": []}
+]
+}

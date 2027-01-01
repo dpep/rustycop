@@ -1,0 +1,78 @@
+{
+"cop": "Style/OpenStructUse",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/open_struct_use_spec.rb:8", "ruby": "2.7",
+"source": [
+"a = OpenStruct.new(a: 42)",
+""],
+"offenses": [{"at":[1,5,1,14,10],"severity":"convention","message":"Avoid using `OpenStruct`; use `Struct`, `Hash`, a class or test doubles instead.","correctable":false}]},
+{"spec": "style/open_struct_use_spec.rb:17", "ruby": "2.7",
+"source": [
+"class SubClass < OpenStruct",
+"end",
+""],
+"offenses": [{"at":[1,18,1,27,10],"severity":"convention","message":"Avoid using `OpenStruct`; use `Struct`, `Hash`, a class or test doubles instead.","correctable":false}]},
+{"spec": "style/open_struct_use_spec.rb:27", "ruby": "2.7",
+"source": [
+"SubClass = Class.new(OpenStruct)",
+""],
+"offenses": [{"at":[1,22,1,31,10],"severity":"convention","message":"Avoid using `OpenStruct`; use `Struct`, `Hash`, a class or test doubles instead.","correctable":false}]},
+{"spec": "style/open_struct_use_spec.rb:8", "ruby": "2.7",
+"source": [
+"a = ::OpenStruct.new(a: 42)",
+""],
+"offenses": [{"at":[1,5,1,16,12],"severity":"convention","message":"Avoid using `OpenStruct`; use `Struct`, `Hash`, a class or test doubles instead.","correctable":false}]},
+{"spec": "style/open_struct_use_spec.rb:17", "ruby": "2.7",
+"source": [
+"class SubClass < ::OpenStruct",
+"end",
+""],
+"offenses": [{"at":[1,18,1,29,12],"severity":"convention","message":"Avoid using `OpenStruct`; use `Struct`, `Hash`, a class or test doubles instead.","correctable":false}]},
+{"spec": "style/open_struct_use_spec.rb:27", "ruby": "2.7",
+"source": [
+"SubClass = Class.new(::OpenStruct)",
+""],
+"offenses": [{"at":[1,22,1,33,12],"severity":"convention","message":"Avoid using `OpenStruct`; use `Struct`, `Hash`, a class or test doubles instead.","correctable":false}]},
+{"spec": "style/open_struct_use_spec.rb:40", "ruby": "2.7",
+"source": ["class A < SomeNamespace::OpenStruct; end"],
+"offenses": []},
+{"spec": "style/open_struct_use_spec.rb:45", "ruby": "2.7",
+"source": [
+"module SomeNamespace",
+"  class OpenStruct",
+"  end",
+"end",
+""],
+"offenses": []},
+{"spec": "style/open_struct_use_spec.rb:56", "ruby": "2.7",
+"source": [
+"module SomeNamespace",
+"  module OpenStruct",
+"  end",
+"end",
+""],
+"offenses": []},
+{"spec": "style/open_struct_use_spec.rb:68", "ruby": "2.7",
+"source": [
+"a = SomeNamespace::OpenStruct.new",
+""],
+"offenses": []},
+{"spec": "style/open_struct_use_spec.rb:77", "ruby": "2.7",
+"source": ["class A < B; end"],
+"offenses": []},
+{"spec": "style/open_struct_use_spec.rb:77", "ruby": "2.7",
+"source": ["a = 42"],
+"offenses": []},
+{"spec": "style/open_struct_use_spec.rb:84", "ruby": "2.7",
+"source": [
+"OpenStruct",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Avoid using `OpenStruct`; use `Struct`, `Hash`, a class or test doubles instead.","correctable":false}]}
+]
+}

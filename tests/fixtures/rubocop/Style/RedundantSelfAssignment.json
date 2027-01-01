@@ -1,0 +1,140 @@
+{
+"cop": "Style/RedundantSelfAssignment",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/redundant_self_assignment_spec.rb:96", "ruby": "2.7",
+"source": [
+"foo = bar.concat(ary)",
+""],
+"offenses": []},
+{"spec": "style/redundant_self_assignment_spec.rb:102", "ruby": "2.7",
+"source": [
+"foo = concat(ary)",
+""],
+"offenses": []},
+{"spec": "style/redundant_self_assignment_spec.rb:108", "ruby": "2.7",
+"source": [
+"self.foo = foo.concat(ary)",
+""],
+"offenses": []},
+{"spec": "style/redundant_self_assignment_spec.rb:114", "ruby": "2.7",
+"source": [
+"self.foo = foo&.concat(ary)",
+""],
+"offenses": []},
+{"spec": "style/redundant_self_assignment_spec.rb:120", "ruby": "2.7",
+"source": [
+"other.foo = other.foo.concat(ary)",
+""],
+"corrected": [
+"other.foo.concat(ary)",
+""],
+"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Redundant self assignment detected. Method `concat` modifies its receiver in place.","correctable":true,"safe":false,"edits":[[0,12,""]]}]},
+{"spec": "style/redundant_self_assignment_spec.rb:131", "ruby": "2.7",
+"source": [
+"box(<<~A).items = box(<<~B).items.clear",
+"  key",
+"A",
+"  key",
+"B",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"convention","message":"Redundant self assignment detected. Method `clear` modifies its receiver in place.","correctable":false}]},
+{"spec": "style/redundant_self_assignment_spec.rb:144", "ruby": "2.7",
+"source": [
+"other.items = # keep",
+"  other.items.clear",
+""],
+"offenses": [{"at":[1,13,1,13,1],"severity":"convention","message":"Redundant self assignment detected. Method `clear` modifies its receiver in place.","correctable":false}]},
+{"spec": "style/redundant_self_assignment_spec.rb:154", "ruby": "2.7",
+"source": [
+"other.foo = other.foo&.concat(ary)",
+""],
+"corrected": [
+"other.foo&.concat(ary)",
+""],
+"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Redundant self assignment detected. Method `concat` modifies its receiver in place.","correctable":true,"safe":false,"edits":[[0,12,""]]}]},
+{"spec": "style/redundant_self_assignment_spec.rb:165", "ruby": "2.7",
+"source": [
+"other&.foo = other&.foo&.concat(ary)",
+""],
+"corrected": [
+"other&.foo&.concat(ary)",
+""],
+"offenses": [{"at":[1,12,1,12,1],"severity":"convention","message":"Redundant self assignment detected. Method `concat` modifies its receiver in place.","correctable":true,"safe":false,"edits":[[0,13,""]]}]},
+{"spec": "style/redundant_self_assignment_spec.rb:176", "ruby": "2.7",
+"source": [
+"self.foo = bar.concat(ary)",
+""],
+"offenses": []},
+{"spec": "style/redundant_self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo = foo.concat(ary)",
+""],
+"corrected": [
+"foo.concat(ary)",
+""],
+"offenses": [{"at":[1,5,1,5,1],"severity":"convention","message":"Redundant self assignment detected. Method `concat` modifies its receiver in place.","correctable":true,"safe":false,"edits":[[0,6,""]]}]},
+{"spec": "style/redundant_self_assignment_spec.rb:16", "ruby": "2.7",
+"source": [
+"@foo = @foo.concat(ary)",
+""],
+"corrected": [
+"@foo.concat(ary)",
+""],
+"offenses": [{"at":[1,6,1,6,1],"severity":"convention","message":"Redundant self assignment detected. Method `concat` modifies its receiver in place.","correctable":true,"safe":false,"edits":[[0,7,""]]}]},
+{"spec": "style/redundant_self_assignment_spec.rb:27", "ruby": "2.7",
+"source": [
+"emit(<<~TEXT, @items =",
+"  hello",
+"TEXT",
+"  @items.clear)",
+""],
+"offenses": [{"at":[1,22,1,22,1],"severity":"convention","message":"Redundant self assignment detected. Method `clear` modifies its receiver in place.","correctable":false}]},
+{"spec": "style/redundant_self_assignment_spec.rb:39", "ruby": "2.7",
+"source": [
+"@items =",
+"  @items.clear",
+""],
+"corrected": [
+"@items.clear",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Redundant self assignment detected. Method `clear` modifies its receiver in place.","correctable":true,"safe":false,"edits":[[0,11,""]]}]},
+{"spec": "style/redundant_self_assignment_spec.rb:51", "ruby": "2.7",
+"source": [
+"@@foo = @@foo.concat(ary)",
+""],
+"corrected": [
+"@@foo.concat(ary)",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"Redundant self assignment detected. Method `concat` modifies its receiver in place.","correctable":true,"safe":false,"edits":[[0,8,""]]}]},
+{"spec": "style/redundant_self_assignment_spec.rb:62", "ruby": "2.7",
+"source": [
+"$foo = $foo.concat(ary)",
+""],
+"corrected": [
+"$foo.concat(ary)",
+""],
+"offenses": [{"at":[1,6,1,6,1],"severity":"convention","message":"Redundant self assignment detected. Method `concat` modifies its receiver in place.","correctable":true,"safe":false,"edits":[[0,7,""]]}]},
+{"spec": "style/redundant_self_assignment_spec.rb:73", "ruby": "2.7",
+"source": [
+"foo = foo&.concat(ary)",
+""],
+"corrected": [
+"foo&.concat(ary)",
+""],
+"offenses": [{"at":[1,5,1,5,1],"severity":"convention","message":"Redundant self assignment detected. Method `concat` modifies its receiver in place.","correctable":true,"safe":false,"edits":[[0,6,""]]}]},
+{"spec": "style/redundant_self_assignment_spec.rb:84", "ruby": "2.7",
+"source": [
+"foo = foo.delete_if { true }",
+""],
+"corrected": [
+"foo.delete_if { true }",
+""],
+"offenses": [{"at":[1,5,1,5,1],"severity":"convention","message":"Redundant self assignment detected. Method `delete_if` modifies its receiver in place.","correctable":true,"safe":false,"edits":[[0,6,""]]}]}
+]
+}

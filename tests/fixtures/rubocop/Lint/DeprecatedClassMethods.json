@@ -1,0 +1,175 @@
+{
+"cop": "Lint/DeprecatedClassMethods",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/deprecated_class_methods_spec.rb:5", "ruby": "2.7",
+"source": [
+"File.exists?(o)",
+""],
+"corrected": [
+"File.exist?(o)",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"warning","message":"`File.exists?` is deprecated in favor of `File.exist?`.","correctable":true,"safe":true,"edits":[[0,12,"File.exist?"]]}]},
+{"spec": "lint/deprecated_class_methods_spec.rb:16", "ruby": "2.7",
+"source": [
+"::File.exists?(o)",
+""],
+"corrected": [
+"::File.exist?(o)",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"warning","message":"`::File.exists?` is deprecated in favor of `::File.exist?`.","correctable":true,"safe":true,"edits":[[0,14,"::File.exist?"]]}]},
+{"spec": "lint/deprecated_class_methods_spec.rb:27", "ruby": "2.7",
+"source": ["File.exist?(o)"],
+"offenses": []},
+{"spec": "lint/deprecated_class_methods_spec.rb:33", "ruby": "2.7",
+"source": [
+"Dir.exists?(o)",
+""],
+"corrected": [
+"Dir.exist?(o)",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"warning","message":"`Dir.exists?` is deprecated in favor of `Dir.exist?`.","correctable":true,"safe":true,"edits":[[0,11,"Dir.exist?"]]}]},
+{"spec": "lint/deprecated_class_methods_spec.rb:44", "ruby": "2.7",
+"source": [
+"::Dir.exists?(o)",
+""],
+"corrected": [
+"::Dir.exist?(o)",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"warning","message":"`::Dir.exists?` is deprecated in favor of `::Dir.exist?`.","correctable":true,"safe":true,"edits":[[0,13,"::Dir.exist?"]]}]},
+{"spec": "lint/deprecated_class_methods_spec.rb:55", "ruby": "2.7",
+"source": ["Dir.exist?(o)"],
+"offenses": []},
+{"spec": "lint/deprecated_class_methods_spec.rb:59", "ruby": "2.7",
+"source": ["Foo.exists?(o)"],
+"offenses": []},
+{"spec": "lint/deprecated_class_methods_spec.rb:65", "ruby": "2.7",
+"source": [
+"iterator?",
+""],
+"corrected": [
+"block_given?",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"warning","message":"`iterator?` is deprecated in favor of `block_given?`.","correctable":true,"safe":true,"edits":[[0,9,"block_given?"]]}]},
+{"spec": "lint/deprecated_class_methods_spec.rb:76", "ruby": "2.7",
+"source": ["block_given?"],
+"offenses": []},
+{"spec": "lint/deprecated_class_methods_spec.rb:80", "ruby": "2.7",
+"source": ["Foo.iterator?"],
+"offenses": []},
+{"spec": "lint/deprecated_class_methods_spec.rb:86", "ruby": "2.7",
+"source": [
+"attr :name, true",
+""],
+"corrected": [
+"attr_accessor :name",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"warning","message":"`attr :name, true` is deprecated in favor of `attr_accessor :name`.","correctable":true,"safe":true,"edits":[[0,4,"attr_accessor"],[10,16,""]]}]},
+{"spec": "lint/deprecated_class_methods_spec.rb:97", "ruby": "2.7",
+"source": [
+"attr 'name', true",
+""],
+"corrected": [
+"attr_accessor 'name'",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"warning","message":"`attr 'name', true` is deprecated in favor of `attr_accessor 'name'`.","correctable":true,"safe":true,"edits":[[0,4,"attr_accessor"],[11,17,""]]}]},
+{"spec": "lint/deprecated_class_methods_spec.rb:108", "ruby": "2.7",
+"source": [
+"foo bar, attr(:name, true)",
+""],
+"corrected": [
+"foo bar, attr_accessor(:name)",
+""],
+"offenses": [{"at":[1,10,1,26,17],"severity":"warning","message":"`attr(:name, true)` is deprecated in favor of `attr_accessor :name`.","correctable":true,"safe":true,"edits":[[9,13,"attr_accessor"],[19,25,""]]}]},
+{"spec": "lint/deprecated_class_methods_spec.rb:119", "ruby": "2.7",
+"source": ["attr :name"],
+"offenses": []},
+{"spec": "lint/deprecated_class_methods_spec.rb:123", "ruby": "2.7",
+"source": ["attr :name, attribute"],
+"offenses": []},
+{"spec": "lint/deprecated_class_methods_spec.rb:127", "ruby": "2.7",
+"source": ["attr_accessor :name"],
+"offenses": []},
+{"spec": "lint/deprecated_class_methods_spec.rb:133", "ruby": "2.7",
+"source": [
+"attr :name, false",
+""],
+"corrected": [
+"attr_reader :name",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"warning","message":"`attr :name, false` is deprecated in favor of `attr_reader :name`.","correctable":true,"safe":true,"edits":[[0,4,"attr_reader"],[10,17,""]]}]},
+{"spec": "lint/deprecated_class_methods_spec.rb:144", "ruby": "2.7",
+"source": [
+"attr 'name', false",
+""],
+"corrected": [
+"attr_reader 'name'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"warning","message":"`attr 'name', false` is deprecated in favor of `attr_reader 'name'`.","correctable":true,"safe":true,"edits":[[0,4,"attr_reader"],[11,18,""]]}]},
+{"spec": "lint/deprecated_class_methods_spec.rb:155", "ruby": "2.7",
+"source": ["attr_reader :name"],
+"offenses": []},
+{"spec": "lint/deprecated_class_methods_spec.rb:161", "ruby": "2.7",
+"source": [
+"ENV.freeze",
+""],
+"corrected": [
+"ENV",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"warning","message":"`ENV.freeze` is deprecated in favor of `ENV`.","correctable":true,"safe":true,"edits":[[0,10,"ENV"]]}]},
+{"spec": "lint/deprecated_class_methods_spec.rb:172", "ruby": "2.7",
+"source": ["ENV.values"],
+"offenses": []},
+{"spec": "lint/deprecated_class_methods_spec.rb:178", "ruby": "2.7",
+"source": [
+"ENV.clone",
+""],
+"corrected": [
+"ENV.to_h",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"warning","message":"`ENV.clone` is deprecated in favor of `ENV.to_h`.","correctable":true,"safe":true,"edits":[[0,9,"ENV.to_h"]]}]},
+{"spec": "lint/deprecated_class_methods_spec.rb:195", "ruby": "2.7",
+"source": [
+"ENV.dup",
+""],
+"corrected": [
+"ENV.to_h",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"warning","message":"`ENV.dup` is deprecated in favor of `ENV.to_h`.","correctable":true,"safe":true,"edits":[[0,7,"ENV.to_h"]]}]},
+{"spec": "lint/deprecated_class_methods_spec.rb:212", "ruby": "2.7",
+"source": [
+"Socket.gethostbyaddr([221,186,184,68].pack(\"CCCC\"))",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"warning","message":"`Socket.gethostbyaddr` is deprecated in favor of `Addrinfo#getnameinfo`.","correctable":false}]},
+{"spec": "lint/deprecated_class_methods_spec.rb:221", "ruby": "2.7",
+"source": [
+"::Socket.gethostbyaddr([221,186,184,68].pack(\"CCCC\"))",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"warning","message":"`::Socket.gethostbyaddr` is deprecated in favor of `Addrinfo#getnameinfo`.","correctable":false}]},
+{"spec": "lint/deprecated_class_methods_spec.rb:230", "ruby": "2.7",
+"source": [
+"Socket.gethostbyaddr([221,186,184,68].pack(\"CCCC\"), Socket::AF_INET)",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"warning","message":"`Socket.gethostbyaddr` is deprecated in favor of `Addrinfo#getnameinfo`.","correctable":false}]},
+{"spec": "lint/deprecated_class_methods_spec.rb:239", "ruby": "2.7",
+"source": ["Foo.gethostbyaddr"],
+"offenses": []},
+{"spec": "lint/deprecated_class_methods_spec.rb:245", "ruby": "2.7",
+"source": [
+"Socket.gethostbyname(\"hal\")",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"warning","message":"`Socket.gethostbyname` is deprecated in favor of `Addrinfo.getaddrinfo`.","correctable":false}]},
+{"spec": "lint/deprecated_class_methods_spec.rb:254", "ruby": "2.7",
+"source": [
+"::Socket.gethostbyname(\"hal\")",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"warning","message":"`::Socket.gethostbyname` is deprecated in favor of `Addrinfo.getaddrinfo`.","correctable":false}]},
+{"spec": "lint/deprecated_class_methods_spec.rb:263", "ruby": "2.7",
+"source": ["Foo.gethostbyname"],
+"offenses": []}
+]
+}

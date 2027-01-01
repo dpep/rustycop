@@ -1,0 +1,75 @@
+{
+"cop": "Style/EmptyBlockParameter",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/empty_block_parameter_spec.rb:4", "ruby": "2.7",
+"source": [
+"a do ||",
+"end",
+""],
+"corrected": [
+"a do",
+"end",
+""],
+"offenses": [{"at":[1,6,1,7,2],"severity":"convention","message":"Omit pipes for the empty block parameters.","correctable":true,"safe":true,"edits":[[4,7,""]]}]},
+{"spec": "style/empty_block_parameter_spec.rb:17", "ruby": "2.7",
+"source": [
+"a { || do_something }",
+""],
+"corrected": [
+"a { do_something }",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Omit pipes for the empty block parameters.","correctable":true,"safe":true,"edits":[[3,6,""]]}]},
+{"spec": "style/empty_block_parameter_spec.rb:28", "ruby": "2.7",
+"source": [
+"def foo",
+"  super { || do_something }",
+"end",
+""],
+"corrected": [
+"def foo",
+"  super { do_something }",
+"end",
+""],
+"offenses": [{"at":[2,11,2,12,2],"severity":"convention","message":"Omit pipes for the empty block parameters.","correctable":true,"safe":true,"edits":[[17,20,""]]}]},
+{"spec": "style/empty_block_parameter_spec.rb:43", "ruby": "2.7",
+"source": [
+"lambda { || do_something }",
+""],
+"corrected": [
+"lambda { do_something }",
+""],
+"offenses": [{"at":[1,10,1,11,2],"severity":"convention","message":"Omit pipes for the empty block parameters.","correctable":true,"safe":true,"edits":[[8,11,""]]}]},
+{"spec": "style/empty_block_parameter_spec.rb:54", "ruby": "2.7",
+"source": [
+"a do",
+"end",
+""],
+"offenses": []},
+{"spec": "style/empty_block_parameter_spec.rb:61", "ruby": "2.7",
+"source": [
+"a { }",
+""],
+"offenses": []},
+{"spec": "style/empty_block_parameter_spec.rb:67", "ruby": "2.7",
+"source": [
+"a do |x|",
+"end",
+""],
+"offenses": []},
+{"spec": "style/empty_block_parameter_spec.rb:74", "ruby": "2.7",
+"source": [
+"a { |x| }",
+""],
+"offenses": []},
+{"spec": "style/empty_block_parameter_spec.rb:80", "ruby": "2.7",
+"source": [
+"-> () { do_something }",
+""],
+"offenses": []}
+]
+}

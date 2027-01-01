@@ -1,0 +1,88 @@
+{
+"cop": "Style/OptionHash",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SuspiciousParamNames": ["options","opts","args","params","parameters"],
+"Allowlist": [],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/option_hash_spec.rb:7", "ruby": "2.7", "config": {"Style/OptionHash":{"SuspiciousParamNames":["options"]}},
+"source": [
+"def some_method(options = {})",
+"  puts some_arg",
+"end",
+""],
+"offenses": [{"at":[1,17,1,28,12],"severity":"convention","message":"Prefer keyword arguments to options hashes.","correctable":false}]},
+{"spec": "style/option_hash_spec.rb:17", "ruby": "2.7", "config": {"Style/OptionHash":{"SuspiciousParamNames":["options"]}},
+"source": [
+"def steep(flavor, duration, config={})",
+"  mug = config.fetch(:mug)",
+"  prep(flavor, duration, mug)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/option_hash_spec.rb:29", "ruby": "2.7", "config": {"Style/OptionHash":{"SuspiciousParamNames":["options","config"]}},
+"source": [
+"def steep(flavor, duration, config={})",
+"  mug = config.fetch(:mug)",
+"  prep(flavor, duration, mug)",
+"end",
+""],
+"offenses": [{"at":[1,29,1,37,9],"severity":"convention","message":"Prefer keyword arguments to options hashes.","correctable":false}]},
+{"spec": "style/option_hash_spec.rb:42", "ruby": "2.7", "config": {"Style/OptionHash":{"SuspiciousParamNames":["options"]}},
+"source": [
+"def meditate",
+"  puts true",
+"  puts true",
+"end",
+""],
+"offenses": []},
+{"spec": "style/option_hash_spec.rb:53", "ruby": "2.7", "config": {"Style/OptionHash":{"SuspiciousParamNames":["options"]}},
+"source": [
+"def cook(instructions, ingredients = { hot: [], cold: [] })",
+"  prep(ingredients)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/option_hash_spec.rb:63", "ruby": "2.7", "config": {"Style/OptionHash":{"SuspiciousParamNames":["options"]}},
+"source": [
+"def allowed(foo, options = {})",
+"  super",
+"end",
+""],
+"offenses": []},
+{"spec": "style/option_hash_spec.rb:71", "ruby": "2.7", "config": {"Style/OptionHash":{"SuspiciousParamNames":["options"]}},
+"source": [
+"def allowed(foo, options = {})",
+"  bar",
+"",
+"  super",
+"end",
+""],
+"offenses": []},
+{"spec": "style/option_hash_spec.rb:81", "ruby": "2.7", "config": {"Style/OptionHash":{"SuspiciousParamNames":["options"]}},
+"source": [
+"def allowed(foo, options = {})",
+"  5.times do",
+"    super",
+"  end",
+"end",
+""],
+"offenses": []},
+{"spec": "style/option_hash_spec.rb:91", "ruby": "2.7", "config": {"Style/OptionHash":{"SuspiciousParamNames":["options"]}},
+"source": [
+"def allowed(foo, options = {})",
+"  super(options)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/option_hash_spec.rb:103", "ruby": "2.7", "config": {"Style/OptionHash":{"Allowlist":["to_json"]}},
+"source": [
+"def to_json(options = {})",
+"end",
+""],
+"offenses": []}
+]
+}

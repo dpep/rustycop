@@ -1,0 +1,227 @@
+{
+"cop": "Style/DigChain",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/dig_chain_spec.rb:4", "ruby": "2.7",
+"source": [
+"dig",
+""],
+"offenses": []},
+{"spec": "style/dig_chain_spec.rb:10", "ruby": "2.7",
+"source": [
+"X::dig(:foo, :bar)",
+""],
+"offenses": []},
+{"spec": "style/dig_chain_spec.rb:16", "ruby": "2.7",
+"source": [
+"x.dig(:foo).bar",
+"x.bar.dig(:foo)",
+""],
+"offenses": []},
+{"spec": "style/dig_chain_spec.rb:23", "ruby": "2.7",
+"source": [
+"x.dig(:foo).first.dig(:bar)",
+""],
+"offenses": []},
+{"spec": "style/dig_chain_spec.rb:29", "ruby": "2.7",
+"source": [
+"x.dig",
+""],
+"offenses": []},
+{"spec": "style/dig_chain_spec.rb:35", "ruby": "2.7",
+"source": [
+"x.dig(:foo, :bar).dig",
+"x.dig.dig(:foo, :bar)",
+""],
+"offenses": []},
+{"spec": "style/dig_chain_spec.rb:42", "ruby": "2.7",
+"source": [
+"x.dig({ foo: 1, bar: 2 }).dig({ baz: 3, quux: 4 })",
+""],
+"offenses": []},
+{"spec": "style/dig_chain_spec.rb:48", "ruby": "2.7",
+"source": [
+"x.dig(foo: 1, bar: 2).dig(baz: 3, quux: 4)",
+""],
+"offenses": []},
+{"spec": "style/dig_chain_spec.rb:55", "ruby": "2.7",
+"source": [
+"x.dig(:foo).dig(:bar).dig(:baz)",
+""],
+"corrected": [
+"x.dig(:foo, :bar, :baz)",
+""],
+"offenses": [{"at":[1,3,1,31,29],"severity":"convention","message":"Use `dig(:foo, :bar, :baz)` instead of chaining.","correctable":true,"safe":false,"edits":[[2,31,"dig(:foo, :bar, :baz)"]]}]},
+{"spec": "style/dig_chain_spec.rb:66", "ruby": "2.7",
+"source": [
+"x.y.z.dig(:foo).dig(:bar).dig(:baz)",
+""],
+"corrected": [
+"x.y.z.dig(:foo, :bar, :baz)",
+""],
+"offenses": [{"at":[1,7,1,35,29],"severity":"convention","message":"Use `dig(:foo, :bar, :baz)` instead of chaining.","correctable":true,"safe":false,"edits":[[6,35,"dig(:foo, :bar, :baz)"]]}]},
+{"spec": "style/dig_chain_spec.rb:77", "ruby": "2.7",
+"source": [
+"x.dig(:foo, :bar).dig(:baz, :quux)",
+""],
+"corrected": [
+"x.dig(:foo, :bar, :baz, :quux)",
+""],
+"offenses": [{"at":[1,3,1,34,32],"severity":"convention","message":"Use `dig(:foo, :bar, :baz, :quux)` instead of chaining.","correctable":true,"safe":false,"edits":[[2,34,"dig(:foo, :bar, :baz, :quux)"]]}]},
+{"spec": "style/dig_chain_spec.rb:88", "ruby": "2.7",
+"source": [
+"x.dig(:foo, :bar)&.dig(:baz, :quux)",
+""],
+"corrected": [
+"x.dig(:foo, :bar, :baz, :quux)",
+""],
+"offenses": [{"at":[1,3,1,35,33],"severity":"convention","message":"Use `dig(:foo, :bar, :baz, :quux)` instead of chaining.","correctable":true,"safe":false,"edits":[[2,35,"dig(:foo, :bar, :baz, :quux)"]]}]},
+{"spec": "style/dig_chain_spec.rb:99", "ruby": "2.7",
+"source": [
+"x&.dig(:foo, :bar)&.dig(:baz, :quux)",
+""],
+"corrected": [
+"x&.dig(:foo, :bar, :baz, :quux)",
+""],
+"offenses": [{"at":[1,4,1,36,33],"severity":"convention","message":"Use `dig(:foo, :bar, :baz, :quux)` instead of chaining.","correctable":true,"safe":false,"edits":[[3,36,"dig(:foo, :bar, :baz, :quux)"]]}]},
+{"spec": "style/dig_chain_spec.rb:110", "ruby": "2.7",
+"source": [
+"dig(:foo, :bar).dig(:baz, :quux)",
+""],
+"corrected": [
+"dig(:foo, :bar, :baz, :quux)",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"convention","message":"Use `dig(:foo, :bar, :baz, :quux)` instead of chaining.","correctable":true,"safe":false,"edits":[[0,32,"dig(:foo, :bar, :baz, :quux)"]]}]},
+{"spec": "style/dig_chain_spec.rb:121", "ruby": "2.7",
+"source": [
+"x.dig(:foo, :bar)::dig(:baz, :quux)",
+""],
+"corrected": [
+"x.dig(:foo, :bar, :baz, :quux)",
+""],
+"offenses": [{"at":[1,3,1,35,33],"severity":"convention","message":"Use `dig(:foo, :bar, :baz, :quux)` instead of chaining.","correctable":true,"safe":false,"edits":[[2,35,"dig(:foo, :bar, :baz, :quux)"]]}]},
+{"spec": "style/dig_chain_spec.rb:132", "ruby": "2.7",
+"source": [
+"x.dig(:foo).dig(*names).dig(:bar)",
+""],
+"corrected": [
+"x.dig(:foo, *names, :bar)",
+""],
+"offenses": [{"at":[1,3,1,33,31],"severity":"convention","message":"Use `dig(:foo, *names, :bar)` instead of chaining.","correctable":true,"safe":false,"edits":[[2,33,"dig(:foo, *names, :bar)"]]}]},
+{"spec": "style/dig_chain_spec.rb:143", "ruby": "2.7",
+"source": [
+"x.dig(:foo)",
+" .dig(:bar)",
+" .dig(:baz)",
+""],
+"corrected": [
+"x.dig(:foo, :bar, :baz)",
+""],
+"offenses": [{"at":[1,3,3,11,33],"severity":"convention","message":"Use `dig(:foo, :bar, :baz)` instead of chaining.","correctable":true,"safe":false,"edits":[[2,35,"dig(:foo, :bar, :baz)"]]}]},
+{"spec": "style/dig_chain_spec.rb:156", "ruby": "2.7",
+"source": [
+"x.dig(<<~KEY)",
+"  name",
+"KEY",
+"  .dig(:id)",
+""],
+"offenses": [{"at":[1,3,4,11,34],"severity":"convention","message":"Use `dig(<<~KEY, :id)` instead of chaining.","correctable":false}]},
+{"spec": "style/dig_chain_spec.rb:168", "ruby": "2.7",
+"source": [
+"x.dig(<<~KEY).dig(:id)",
+"  name",
+"KEY",
+""],
+"corrected": [
+"x.dig(<<~KEY, :id)",
+"  name",
+"KEY",
+""],
+"offenses": [{"at":[1,3,1,22,20],"severity":"convention","message":"Use `dig(<<~KEY, :id)` instead of chaining.","correctable":true,"safe":false,"edits":[[2,22,"dig(<<~KEY, :id)"]]}]},
+{"spec": "style/dig_chain_spec.rb:183", "ruby": "2.7",
+"source": [
+"x.dig(:foo) # comment 1",
+" .dig(:bar) # comment 2",
+" .dig(:baz) # comment 3",
+""],
+"corrected": [
+"# comment 1",
+"# comment 2",
+"x.dig(:foo, :bar, :baz) # comment 3",
+""],
+"offenses": [{"at":[1,3,3,11,57],"severity":"convention","message":"Use `dig(:foo, :bar, :baz)` instead of chaining.","correctable":true,"safe":false,"edits":[[0,0,"# comment 1\n# comment 2\n"],[2,59,"dig(:foo, :bar, :baz)"]]}]},
+{"spec": "style/dig_chain_spec.rb:198", "ruby": "2.7",
+"source": [
+"x.dig(:foo) # comment",
+" .dig :bar",
+""],
+"corrected": [
+"# comment",
+"x.dig(:foo, :bar)",
+""],
+"offenses": [{"at":[1,3,2,10,30],"severity":"convention","message":"Use `dig(:foo, :bar)` instead of chaining.","correctable":true,"safe":false,"edits":[[0,0,"# comment\n"],[2,32,"dig(:foo, :bar)"]]}]},
+{"spec": "style/dig_chain_spec.rb:211", "ruby": "2.7",
+"source": [
+"def m",
+"  foo.dig(:a).dig(:b) # c",
+"end",
+""],
+"corrected": [
+"def m",
+"  foo.dig(:a, :b) # c",
+"end",
+""],
+"offenses": [{"at":[2,7,2,21,15],"severity":"convention","message":"Use `dig(:a, :b)` instead of chaining.","correctable":true,"safe":false,"edits":[[12,27,"dig(:a, :b)"]]}]},
+{"spec": "style/dig_chain_spec.rb:227", "ruby": "2.7",
+"source": [
+"def foo(...)",
+"  x.dig(:foo).dig(...)",
+"end",
+""],
+"corrected": [
+"def foo(...)",
+"  x.dig(:foo, ...)",
+"end",
+""],
+"offenses": [{"at":[2,5,2,22,18],"severity":"convention","message":"Use `dig(:foo, ...)` instead of chaining.","correctable":true,"safe":false,"edits":[[17,35,"dig(:foo, ...)"]]}]},
+{"spec": "style/dig_chain_spec.rb:242", "ruby": "2.7",
+"source": [
+"def foo(...)",
+"  x.dig(...).dig(:foo)",
+"  x.dig(...).dig(...)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/dig_chain_spec.rb:252", "ruby": "3.1",
+"source": [
+"def foo(&)",
+"  x.dig(&).dig(:foo)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/dig_chain_spec.rb:262", "ruby": "3.2",
+"source": [
+"def foo(*)",
+"  x.dig(*).dig(*)",
+"end",
+""],
+"corrected": [
+"def foo(*)",
+"  x.dig(*, *)",
+"end",
+""],
+"offenses": [{"at":[2,5,2,17,13],"severity":"convention","message":"Use `dig(*, *)` instead of chaining.","correctable":true,"safe":false,"edits":[[15,28,"dig(*, *)"]]}]},
+{"spec": "style/dig_chain_spec.rb:277", "ruby": "3.2",
+"source": [
+"def foo(**)",
+"  x.dig(**).dig(:foo)",
+"end",
+""],
+"offenses": []}
+]
+}

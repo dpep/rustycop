@@ -1,0 +1,69 @@
+{
+"cop": "Style/ClassMethods",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/class_methods_spec.rb:4", "ruby": "2.7",
+"source": [
+"class Test",
+"  def Test.some_method",
+"    do_something",
+"  end",
+"end",
+""],
+"corrected": [
+"class Test",
+"  def self.some_method",
+"    do_something",
+"  end",
+"end",
+""],
+"offenses": [{"at":[2,7,2,10,4],"severity":"convention","message":"Use `self.some_method` instead of `Test.some_method`.","correctable":true,"safe":true,"edits":[[17,21,"self"]]}]},
+{"spec": "style/class_methods_spec.rb:23", "ruby": "2.7",
+"source": [
+"module Test",
+"  def Test.some_method",
+"    do_something",
+"  end",
+"end",
+""],
+"corrected": [
+"module Test",
+"  def self.some_method",
+"    do_something",
+"  end",
+"end",
+""],
+"offenses": [{"at":[2,7,2,10,4],"severity":"convention","message":"Use `self.some_method` instead of `Test.some_method`.","correctable":true,"safe":true,"edits":[[18,22,"self"]]}]},
+{"spec": "style/class_methods_spec.rb:42", "ruby": "2.7",
+"source": [
+"module Test",
+"  def self.some_method",
+"    do_something",
+"  end",
+"end",
+""],
+"offenses": []},
+{"spec": "style/class_methods_spec.rb:52", "ruby": "2.7",
+"source": [
+"class Test",
+"  X = Something.new",
+"",
+"  def X.some_method",
+"    do_something",
+"  end",
+"end",
+""],
+"offenses": []},
+{"spec": "style/class_methods_spec.rb:64", "ruby": "2.7",
+"source": [
+"def Test.some_method",
+"  do_something",
+"end",
+""],
+"offenses": []}
+]
+}

@@ -1,0 +1,133 @@
+{
+"cop": "Style/RedundantConditional",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/redundant_conditional_spec.rb:4", "ruby": "2.7",
+"source": [
+"x == y ? true : false",
+""],
+"corrected": [
+"x == y",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"This conditional expression can just be replaced by `x == y`.","correctable":true,"safe":true,"edits":[[0,21,"x == y"]]}]},
+{"spec": "style/redundant_conditional_spec.rb:15", "ruby": "2.7",
+"source": [
+"x == y ? false : true",
+""],
+"corrected": [
+"!(x == y)",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"This conditional expression can just be replaced by `!(x == y)`.","correctable":true,"safe":true,"edits":[[0,21,"!(x == y)"]]}]},
+{"spec": "style/redundant_conditional_spec.rb:26", "ruby": "2.7",
+"source": ["x == y ? 1 : 10"],
+"offenses": []},
+{"spec": "style/redundant_conditional_spec.rb:30", "ruby": "2.7",
+"source": [
+"if x == y",
+"  true",
+"else",
+"  false",
+"end",
+""],
+"corrected": [
+"x == y",
+""],
+"offenses": [{"at":[1,1,5,3,33],"severity":"convention","message":"This conditional expression can just be replaced by `x == y`.","correctable":true,"safe":true,"edits":[[0,33,"x == y"]]}]},
+{"spec": "style/redundant_conditional_spec.rb:45", "ruby": "2.7",
+"source": [
+"if x == y",
+"  false",
+"else",
+"  true",
+"end",
+""],
+"corrected": [
+"!(x == y)",
+""],
+"offenses": [{"at":[1,1,5,3,33],"severity":"convention","message":"This conditional expression can just be replaced by `!(x == y)`.","correctable":true,"safe":true,"edits":[[0,33,"!(x == y)"]]}]},
+{"spec": "style/redundant_conditional_spec.rb:60", "ruby": "2.7",
+"source": [
+"unless x == y",
+"  true",
+"else",
+"  false",
+"end",
+""],
+"corrected": [
+"!(x == y)",
+""],
+"offenses": [{"at":[1,1,5,3,37],"severity":"convention","message":"This conditional expression can just be replaced by `!(x == y)`.","correctable":true,"safe":true,"edits":[[0,37,"!(x == y)"]]}]},
+{"spec": "style/redundant_conditional_spec.rb:75", "ruby": "2.7",
+"source": [
+"unless x == y",
+"  false",
+"else",
+"  true",
+"end",
+""],
+"corrected": [
+"x == y",
+""],
+"offenses": [{"at":[1,1,5,3,37],"severity":"convention","message":"This conditional expression can just be replaced by `x == y`.","correctable":true,"safe":true,"edits":[[0,37,"x == y"]]}]},
+{"spec": "style/redundant_conditional_spec.rb:90", "ruby": "2.7",
+"source": [
+"if cond",
+"  false",
+"elsif x == y",
+"  true",
+"else",
+"  false",
+"end",
+""],
+"corrected": [
+"if cond",
+"  false",
+"else",
+"  x == y",
+"end",
+""],
+"offenses": [{"at":[3,1,6,7,32],"severity":"convention","message":"This conditional expression can just be replaced by `\nelse\n  x == y`.","correctable":true,"safe":true,"edits":[[16,48,"else\n  x == y"]]}]},
+{"spec": "style/redundant_conditional_spec.rb:111", "ruby": "2.7",
+"source": [
+"if cond",
+"  false",
+"elsif x == y",
+"  false",
+"else",
+"  true",
+"end",
+""],
+"corrected": [
+"if cond",
+"  false",
+"else",
+"  !(x == y)",
+"end",
+""],
+"offenses": [{"at":[3,1,6,6,32],"severity":"convention","message":"This conditional expression can just be replaced by `\nelse\n  !(x == y)`.","correctable":true,"safe":true,"edits":[[16,48,"else\n  !(x == y)"]]}]},
+{"spec": "style/redundant_conditional_spec.rb:132", "ruby": "2.7",
+"source": [
+"if x == y",
+"  1",
+"else",
+"  2",
+"end",
+""],
+"offenses": []},
+{"spec": "style/redundant_conditional_spec.rb:142", "ruby": "2.7",
+"source": [
+"if cond",
+"  1",
+"elsif x == y",
+"  2",
+"else",
+"  3",
+"end",
+""],
+"offenses": []}
+]
+}

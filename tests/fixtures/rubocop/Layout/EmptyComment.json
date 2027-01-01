@@ -1,0 +1,171 @@
+{
+"cop": "Layout/EmptyComment",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always",
+"AllowBorderComment": true,
+"AllowMarginComment": true
+},
+"examples": [
+{"spec": "layout/empty_comment_spec.rb:6", "ruby": "2.7",
+"source": [
+"#",
+""],
+"corrected": [""],
+"offenses": [{"at":[1,1,1,1,1],"severity":"convention","message":"Source code comment is empty.","correctable":true,"safe":true,"edits":[[0,2,""]]}]},
+{"spec": "layout/empty_comment_spec.rb:15", "ruby": "2.7",
+"source": [
+"#",
+"#",
+""],
+"corrected": [""],
+"offenses": [
+{"at":[1,1,1,1,1],"severity":"convention","message":"Source code comment is empty.","correctable":true,"safe":true,"edits":[[0,2,""]]},
+{"at":[2,1,2,1,1],"severity":"convention","message":"Source code comment is empty.","correctable":true,"safe":true,"edits":[[2,4,""]]}]},
+{"spec": "layout/empty_comment_spec.rb:26", "ruby": "2.7",
+"source": [
+"def foo #",
+"  something",
+"end",
+""],
+"corrected": [
+"def foo",
+"  something",
+"end",
+""],
+"offenses": [{"at":[1,9,1,9,1],"severity":"convention","message":"Source code comment is empty.","correctable":true,"safe":true,"edits":[[7,9,""]]}]},
+{"spec": "layout/empty_comment_spec.rb:41", "ruby": "2.7",
+"source": [
+"x = <<~HEREDOC #",
+"  hello",
+"HEREDOC",
+""],
+"corrected": [
+"x = <<~HEREDOC",
+"  hello",
+"HEREDOC",
+""],
+"offenses": [{"at":[1,16,1,16,1],"severity":"convention","message":"Source code comment is empty.","correctable":true,"safe":true,"edits":[[14,16,""]]}]},
+{"spec": "layout/empty_comment_spec.rb:56", "ruby": "2.7",
+"source": [
+"# comment",
+"def foo #",
+"  something",
+"end",
+""],
+"corrected": [
+"# comment",
+"def foo",
+"  something",
+"end",
+""],
+"offenses": [{"at":[2,9,2,9,1],"severity":"convention","message":"Source code comment is empty.","correctable":true,"safe":true,"edits":[[17,19,""]]}]},
+{"spec": "layout/empty_comment_spec.rb:73", "ruby": "2.7",
+"source": [
+"# Description of `Foo` class.",
+"class Foo",
+"  # Description of `hello` method.",
+"  def hello",
+"  end",
+"end",
+""],
+"offenses": []},
+{"spec": "layout/empty_comment_spec.rb:84", "ruby": "2.7",
+"source": [
+"#",
+"# Description of `Foo` class.",
+"#",
+"class Foo",
+"  #",
+"  # Description of `hello` method.",
+"  #",
+"  def hello",
+"  end",
+"end",
+""],
+"offenses": []},
+{"spec": "layout/empty_comment_spec.rb:163", "ruby": "2.7",
+"source": [
+"def foo#",
+"  something",
+"end",
+""],
+"corrected": [
+"def foo",
+"  something",
+"end",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Source code comment is empty.","correctable":true,"safe":true,"edits":[[7,8,""]]}]},
+{"spec": "layout/empty_comment_spec.rb:178", "ruby": "2.7",
+"source": [
+"def foo #",
+"  something #",
+"end",
+""],
+"corrected": [
+"def foo",
+"  something",
+"end",
+""],
+"offenses": [
+{"at":[1,9,1,9,1],"severity":"convention","message":"Source code comment is empty.","correctable":true,"safe":true,"edits":[[7,9,""]]},
+{"at":[2,13,2,13,1],"severity":"convention","message":"Source code comment is empty.","correctable":true,"safe":true,"edits":[[21,23,""]]}]},
+{"spec": "layout/empty_comment_spec.rb:194", "ruby": "2.7",
+"source": [
+"def foo     #",
+"  something #",
+"end",
+""],
+"corrected": [
+"def foo",
+"  something",
+"end",
+""],
+"offenses": [
+{"at":[1,13,1,13,1],"severity":"convention","message":"Source code comment is empty.","correctable":true,"safe":true,"edits":[[7,13,""]]},
+{"at":[2,13,2,13,1],"severity":"convention","message":"Source code comment is empty.","correctable":true,"safe":true,"edits":[[25,27,""]]}]},
+{"spec": "layout/empty_comment_spec.rb:100", "ruby": "2.7",
+"source": [
+"#################################",
+""],
+"offenses": []},
+{"spec": "layout/empty_comment_spec.rb:110", "ruby": "2.7", "config": {"Layout/EmptyComment":{"AllowBorderComment":false}},
+"source": [
+"#",
+""],
+"corrected": [""],
+"offenses": [{"at":[1,1,1,1,1],"severity":"convention","message":"Source code comment is empty.","correctable":true,"safe":true,"edits":[[0,2,""]]}]},
+{"spec": "layout/empty_comment_spec.rb:119", "ruby": "2.7", "config": {"Layout/EmptyComment":{"AllowBorderComment":false}},
+"source": [
+"#################################",
+""],
+"corrected": [""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Source code comment is empty.","correctable":true,"safe":true,"edits":[[0,34,""]]}]},
+{"spec": "layout/empty_comment_spec.rb:130", "ruby": "2.7",
+"source": [
+"#",
+"# Description of `hello` method.",
+"#",
+"def hello",
+"end",
+""],
+"offenses": []},
+{"spec": "layout/empty_comment_spec.rb:144", "ruby": "2.7", "config": {"Layout/EmptyComment":{"AllowMarginComment":false}},
+"source": [
+"#",
+"# Description of `hello` method.",
+"#",
+"def hello",
+"end",
+""],
+"corrected": [
+"# Description of `hello` method.",
+"def hello",
+"end",
+""],
+"offenses": [
+{"at":[1,1,1,1,1],"severity":"convention","message":"Source code comment is empty.","correctable":true,"safe":true,"edits":[[0,2,""]]},
+{"at":[3,1,3,1,1],"severity":"convention","message":"Source code comment is empty.","correctable":true,"safe":true,"edits":[[35,37,""]]}]}
+]
+}

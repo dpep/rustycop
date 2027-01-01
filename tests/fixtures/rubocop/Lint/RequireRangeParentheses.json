@@ -1,0 +1,67 @@
+{
+"cop": "Lint/RequireRangeParentheses",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/require_range_parentheses_spec.rb:4", "ruby": "2.7",
+"source": [
+"42..",
+"do_something",
+""],
+"offenses": [{"at":[1,1,2,12,17],"severity":"warning","message":"Wrap the range literal `42..` in parentheses to avoid confusion with an endless range.","correctable":false}]},
+{"spec": "lint/require_range_parentheses_spec.rb:12", "ruby": "2.7",
+"source": [
+"42...",
+"do_something",
+""],
+"offenses": [{"at":[1,1,2,12,18],"severity":"warning","message":"Wrap the range literal `42...` in parentheses to avoid confusion with an endless range.","correctable":false}]},
+{"spec": "lint/require_range_parentheses_spec.rb:20", "ruby": "2.7",
+"source": [
+"case condition",
+"when 42..",
+"  do_something",
+"end",
+""],
+"offenses": [{"at":[2,6,3,14,19],"severity":"warning","message":"Wrap the range literal `42..` in parentheses to avoid confusion with an endless range.","correctable":false}]},
+{"spec": "lint/require_range_parentheses_spec.rb:30", "ruby": "2.7",
+"source": [
+"(42..",
+"do_something)",
+""],
+"offenses": []},
+{"spec": "lint/require_range_parentheses_spec.rb:53", "ruby": "2.7",
+"source": [
+"42..nil",
+""],
+"offenses": []},
+{"spec": "lint/require_range_parentheses_spec.rb:59", "ruby": "2.7",
+"source": [
+"nil..42",
+""],
+"offenses": []},
+{"spec": "lint/require_range_parentheses_spec.rb:65", "ruby": "2.7",
+"source": [
+"42..do_something",
+""],
+"offenses": []},
+{"spec": "lint/require_range_parentheses_spec.rb:71", "ruby": "2.7",
+"source": [
+"foo(",
+"  bar)..baz(quux)",
+""],
+"offenses": []},
+{"spec": "lint/require_range_parentheses_spec.rb:38", "ruby": "2.6",
+"source": [
+"42..",
+""],
+"offenses": []},
+{"spec": "lint/require_range_parentheses_spec.rb:46", "ruby": "2.7",
+"source": [
+"..42",
+""],
+"offenses": []}
+]
+}

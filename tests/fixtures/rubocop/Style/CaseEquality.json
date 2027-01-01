@@ -1,0 +1,183 @@
+{
+"cop": "Style/CaseEquality",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AllowOnConstant": false,
+"AllowOnSelfClass": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/case_equality_spec.rb:48", "ruby": "2.7",
+"source": [
+"Array === var",
+""],
+"corrected": [
+"var.is_a?(Array)",
+""],
+"offenses": [{"at":[1,7,1,9,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":true,"safe":true,"edits":[[0,13,"var.is_a?(Array)"]]}]},
+{"spec": "style/case_equality_spec.rb:59", "ruby": "2.7",
+"source": [
+"Array === a + b",
+""],
+"corrected": [
+"(a + b).is_a?(Array)",
+""],
+"offenses": [{"at":[1,7,1,9,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":true,"safe":true,"edits":[[0,15,"(a + b).is_a?(Array)"]]}]},
+{"spec": "style/case_equality_spec.rb:70", "ruby": "2.7",
+"source": [
+"Array === !foo",
+""],
+"corrected": [
+"(!foo).is_a?(Array)",
+""],
+"offenses": [{"at":[1,7,1,9,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":true,"safe":true,"edits":[[0,14,"(!foo).is_a?(Array)"]]}]},
+{"spec": "style/case_equality_spec.rb:5", "ruby": "2.7",
+"source": [
+"puts \"No offense\"",
+""],
+"offenses": []},
+{"spec": "style/case_equality_spec.rb:11", "ruby": "2.7",
+"source": [
+"REGEXP_CONSTANT === var",
+""],
+"offenses": []},
+{"spec": "style/case_equality_spec.rb:17", "ruby": "2.7",
+"source": [
+"/OMG/ === var",
+""],
+"offenses": []},
+{"spec": "style/case_equality_spec.rb:24", "ruby": "2.7",
+"source": [
+"(1..10) === var",
+""],
+"corrected": [
+"(1..10).include?(var)",
+""],
+"offenses": [{"at":[1,9,1,11,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":true,"safe":true,"edits":[[0,15,"(1..10).include?(var)"]]}]},
+{"spec": "style/case_equality_spec.rb:35", "ruby": "2.7",
+"source": [
+"foo === var",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":false}]},
+{"spec": "style/case_equality_spec.rb:87", "ruby": "2.7", "config": {"Style/CaseEquality":{"AllowOnConstant":true}},
+"source": [
+"Array === var",
+""],
+"offenses": []},
+{"spec": "style/case_equality_spec.rb:5", "ruby": "2.7", "config": {"Style/CaseEquality":{"AllowOnConstant":true}},
+"source": [
+"puts \"No offense\"",
+""],
+"offenses": []},
+{"spec": "style/case_equality_spec.rb:11", "ruby": "2.7", "config": {"Style/CaseEquality":{"AllowOnConstant":true}},
+"source": [
+"REGEXP_CONSTANT === var",
+""],
+"offenses": []},
+{"spec": "style/case_equality_spec.rb:17", "ruby": "2.7", "config": {"Style/CaseEquality":{"AllowOnConstant":true}},
+"source": [
+"/OMG/ === var",
+""],
+"offenses": []},
+{"spec": "style/case_equality_spec.rb:24", "ruby": "2.7", "config": {"Style/CaseEquality":{"AllowOnConstant":true}},
+"source": [
+"(1..10) === var",
+""],
+"corrected": [
+"(1..10).include?(var)",
+""],
+"offenses": [{"at":[1,9,1,11,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":true,"safe":true,"edits":[[0,15,"(1..10).include?(var)"]]}]},
+{"spec": "style/case_equality_spec.rb:35", "ruby": "2.7", "config": {"Style/CaseEquality":{"AllowOnConstant":true}},
+"source": [
+"foo === var",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":false}]},
+{"spec": "style/case_equality_spec.rb:99", "ruby": "2.7",
+"source": [
+"self.class === var",
+""],
+"corrected": [
+"var.is_a?(self.class)",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":true,"safe":true,"edits":[[0,18,"var.is_a?(self.class)"]]}]},
+{"spec": "style/case_equality_spec.rb:116", "ruby": "2.7", "config": {"Style/CaseEquality":{"AllowOnSelfClass":true}},
+"source": [
+"self.class === var",
+""],
+"offenses": []},
+{"spec": "style/case_equality_spec.rb:122", "ruby": "2.7", "config": {"Style/CaseEquality":{"AllowOnSelfClass":true}},
+"source": [
+"self.klass === var",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":false}]},
+{"spec": "style/case_equality_spec.rb:5", "ruby": "2.7", "config": {"Style/CaseEquality":{"AllowOnSelfClass":true}},
+"source": [
+"puts \"No offense\"",
+""],
+"offenses": []},
+{"spec": "style/case_equality_spec.rb:11", "ruby": "2.7", "config": {"Style/CaseEquality":{"AllowOnSelfClass":true}},
+"source": [
+"REGEXP_CONSTANT === var",
+""],
+"offenses": []},
+{"spec": "style/case_equality_spec.rb:17", "ruby": "2.7", "config": {"Style/CaseEquality":{"AllowOnSelfClass":true}},
+"source": [
+"/OMG/ === var",
+""],
+"offenses": []},
+{"spec": "style/case_equality_spec.rb:24", "ruby": "2.7", "config": {"Style/CaseEquality":{"AllowOnSelfClass":true}},
+"source": [
+"(1..10) === var",
+""],
+"corrected": [
+"(1..10).include?(var)",
+""],
+"offenses": [{"at":[1,9,1,11,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":true,"safe":true,"edits":[[0,15,"(1..10).include?(var)"]]}]},
+{"spec": "style/case_equality_spec.rb:35", "ruby": "2.7", "config": {"Style/CaseEquality":{"AllowOnSelfClass":true}},
+"source": [
+"foo === var",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":false}]},
+{"spec": "style/case_equality_spec.rb:136", "ruby": "2.7",
+"source": [
+"('a'..'z') === var",
+""],
+"corrected": [
+"('a'..'z').cover?(var)",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":true,"safe":true,"edits":[[0,18,"('a'..'z').cover?(var)"]]}]},
+{"spec": "style/case_equality_spec.rb:147", "ruby": "2.7",
+"source": [
+"(min...max) === var",
+""],
+"corrected": [
+"(min...max).cover?(var)",
+""],
+"offenses": [{"at":[1,13,1,15,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":true,"safe":true,"edits":[[0,19,"(min...max).cover?(var)"]]}]},
+{"spec": "style/case_equality_spec.rb:158", "ruby": "2.7",
+"source": [
+"(1.5..) === var",
+""],
+"corrected": [
+"(1.5..).include?(var)",
+""],
+"offenses": [{"at":[1,9,1,11,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":true,"safe":true,"edits":[[0,15,"(1.5..).include?(var)"]]}]},
+{"spec": "style/case_equality_spec.rb:171", "ruby": "2.6",
+"source": [
+"('a'..'z') === var",
+""],
+"corrected": [
+"('a'..'z').include?(var)",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":true,"safe":true,"edits":[[0,18,"('a'..'z').include?(var)"]]}]},
+{"spec": "style/case_equality_spec.rb:182", "ruby": "2.6",
+"source": [
+"(min...max) === var",
+""],
+"corrected": [
+"(min...max).include?(var)",
+""],
+"offenses": [{"at":[1,13,1,15,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":true,"safe":true,"edits":[[0,19,"(min...max).include?(var)"]]}]}
+]
+}

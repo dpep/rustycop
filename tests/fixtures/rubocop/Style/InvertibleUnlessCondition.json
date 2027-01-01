@@ -1,0 +1,135 @@
+{
+"cop": "Style/InvertibleUnlessCondition",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"InverseMethods": {":!=":{"$symbol":"=="},":>":{"$symbol":"<="},":<=":{"$symbol":">"},":<":{"$symbol":">="},":>=":{"$symbol":"<"},":!~":{"$symbol":"=~"},":zero?":{"$symbol":"nonzero?"},":nonzero?":{"$symbol":"zero?"},":any?":{"$symbol":"none?"},":none?":{"$symbol":"any?"},":even?":{"$symbol":"odd?"},":odd?":{"$symbol":"even?"}},
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/invertible_unless_condition_spec.rb:105", "ruby": "2.7", "config": {"Style/InvertibleUnlessCondition":{"InverseMethods":{":!=":{"$symbol":"=="},":even?":{"$symbol":"odd?"},":odd?":{"$symbol":"even?"},":>=":{"$symbol":"<"},":<":{"$symbol":">="},":zero?":{"$symbol":"nonzero?"},":include?":{"$symbol":"exclude?"},":exclude?":{"$symbol":"include?"}}}},
+"source": [
+"foo unless odd?",
+""],
+"corrected": [
+"foo if even?",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Prefer `if even?` over `unless odd?`.","correctable":true,"safe":false,"edits":[[4,10,"if"],[11,15,"even?"]]}]},
+{"spec": "style/invertible_unless_condition_spec.rb:116", "ruby": "2.7", "config": {"Style/InvertibleUnlessCondition":{"InverseMethods":{":!=":{"$symbol":"=="},":even?":{"$symbol":"odd?"},":odd?":{"$symbol":"even?"},":>=":{"$symbol":"<"},":<":{"$symbol":">="},":zero?":{"$symbol":"nonzero?"},":include?":{"$symbol":"exclude?"},":exclude?":{"$symbol":"include?"}}}},
+"source": [
+"foo unless include?(value)",
+""],
+"corrected": [
+"foo if exclude?(value)",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Prefer `if exclude?(value)` over `unless include?(value)`.","correctable":true,"safe":false,"edits":[[4,10,"if"],[11,19,"exclude?"]]}]},
+{"spec": "style/invertible_unless_condition_spec.rb:127", "ruby": "2.7", "config": {"Style/InvertibleUnlessCondition":{"InverseMethods":{":!=":{"$symbol":"=="},":even?":{"$symbol":"odd?"},":odd?":{"$symbol":"even?"},":>=":{"$symbol":"<"},":<":{"$symbol":">="},":zero?":{"$symbol":"nonzero?"},":include?":{"$symbol":"exclude?"},":exclude?":{"$symbol":"include?"}}}},
+"source": [
+"foo unless include? value",
+""],
+"corrected": [
+"foo if exclude? value",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Prefer `if exclude? value` over `unless include? value`.","correctable":true,"safe":false,"edits":[[4,10,"if"],[11,19,"exclude?"]]}]},
+{"spec": "style/invertible_unless_condition_spec.rb:138", "ruby": "2.7", "config": {"Style/InvertibleUnlessCondition":{"InverseMethods":{":!=":{"$symbol":"=="},":even?":{"$symbol":"odd?"},":odd?":{"$symbol":"even?"},":>=":{"$symbol":"<"},":<":{"$symbol":">="},":zero?":{"$symbol":"nonzero?"},":include?":{"$symbol":"exclude?"},":exclude?":{"$symbol":"include?"}}}},
+"source": [
+"foo unless begin x != y end",
+""],
+"offenses": []},
+{"spec": "style/invertible_unless_condition_spec.rb:144", "ruby": "2.7", "config": {"Style/InvertibleUnlessCondition":{"InverseMethods":{":!=":{"$symbol":"=="},":even?":{"$symbol":"odd?"},":odd?":{"$symbol":"even?"},":>=":{"$symbol":"<"},":<":{"$symbol":">="},":zero?":{"$symbol":"nonzero?"},":include?":{"$symbol":"exclude?"},":exclude?":{"$symbol":"include?"}}}},
+"source": [
+"foo unless (x != y; x.odd?)",
+""],
+"offenses": []},
+{"spec": "style/invertible_unless_condition_spec.rb:150", "ruby": "2.7", "config": {"Style/InvertibleUnlessCondition":{"InverseMethods":{":!=":{"$symbol":"=="},":even?":{"$symbol":"odd?"},":odd?":{"$symbol":"even?"},":>=":{"$symbol":"<"},":<":{"$symbol":">="},":zero?":{"$symbol":"nonzero?"},":include?":{"$symbol":"exclude?"},":exclude?":{"$symbol":"include?"}}}},
+"source": [
+"foo unless x != y || x.awesome?",
+""],
+"offenses": []},
+{"spec": "style/invertible_unless_condition_spec.rb:156", "ruby": "2.7", "config": {"Style/InvertibleUnlessCondition":{"InverseMethods":{":!=":{"$symbol":"=="},":even?":{"$symbol":"odd?"},":odd?":{"$symbol":"even?"},":>=":{"$symbol":"<"},":<":{"$symbol":">="},":zero?":{"$symbol":"nonzero?"},":include?":{"$symbol":"exclude?"},":exclude?":{"$symbol":"include?"}}}},
+"source": [
+"foo unless x < Foo",
+""],
+"offenses": []},
+{"spec": "style/invertible_unless_condition_spec.rb:162", "ruby": "2.7", "config": {"Style/InvertibleUnlessCondition":{"InverseMethods":{":!=":{"$symbol":"=="},":even?":{"$symbol":"odd?"},":odd?":{"$symbol":"even?"},":>=":{"$symbol":"<"},":<":{"$symbol":">="},":zero?":{"$symbol":"nonzero?"},":include?":{"$symbol":"exclude?"},":exclude?":{"$symbol":"include?"}}}},
+"source": [
+"foo if !condition",
+""],
+"offenses": []},
+{"spec": "style/invertible_unless_condition_spec.rb:168", "ruby": "2.7", "config": {"Style/InvertibleUnlessCondition":{"InverseMethods":{":!=":{"$symbol":"=="},":even?":{"$symbol":"odd?"},":odd?":{"$symbol":"even?"},":>=":{"$symbol":"<"},":<":{"$symbol":">="},":zero?":{"$symbol":"nonzero?"},":include?":{"$symbol":"exclude?"},":exclude?":{"$symbol":"include?"}}}},
+"source": [
+"foo unless ()",
+""],
+"offenses": []},
+{"spec": "style/invertible_unless_condition_spec.rb:174", "ruby": "2.7", "config": {"Style/InvertibleUnlessCondition":{"InverseMethods":{":!=":{"$symbol":"=="},":even?":{"$symbol":"odd?"},":odd?":{"$symbol":"even?"},":>=":{"$symbol":"<"},":<":{"$symbol":">="},":zero?":{"$symbol":"nonzero?"},":include?":{"$symbol":"exclude?"},":exclude?":{"$symbol":"include?"}}}},
+"source": [
+"foo if !()",
+""],
+"offenses": []},
+{"spec": "style/invertible_unless_condition_spec.rb:21", "ruby": "2.7", "config": {"Style/InvertibleUnlessCondition":{"InverseMethods":{":!=":{"$symbol":"=="},":even?":{"$symbol":"odd?"},":odd?":{"$symbol":"even?"},":>=":{"$symbol":"<"},":<":{"$symbol":">="},":zero?":{"$symbol":"nonzero?"},":include?":{"$symbol":"exclude?"},":exclude?":{"$symbol":"include?"}}}},
+"source": [
+"foo unless !x",
+"foo unless !!x",
+""],
+"corrected": [
+"foo if x",
+"foo if !x",
+""],
+"offenses": [
+{"at":[1,1,1,13,13],"severity":"convention","message":"Prefer `if x` over `unless !x`.","correctable":true,"safe":false,"edits":[[4,10,"if"],[11,12,""]]},
+{"at":[2,1,2,14,14],"severity":"convention","message":"Prefer `if !x` over `unless !!x`.","correctable":true,"safe":false,"edits":[[18,24,"if"],[25,26,""]]}]},
+{"spec": "style/invertible_unless_condition_spec.rb:35", "ruby": "2.7", "config": {"Style/InvertibleUnlessCondition":{"InverseMethods":{":!=":{"$symbol":"=="},":even?":{"$symbol":"odd?"},":odd?":{"$symbol":"even?"},":>=":{"$symbol":"<"},":<":{"$symbol":">="},":zero?":{"$symbol":"nonzero?"},":include?":{"$symbol":"exclude?"},":exclude?":{"$symbol":"include?"}}}},
+"source": [
+"foo unless x != y",
+""],
+"corrected": [
+"foo if x == y",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Prefer `if x == y` over `unless x != y`.","correctable":true,"safe":false,"edits":[[4,10,"if"],[13,15,"=="]]}]},
+{"spec": "style/invertible_unless_condition_spec.rb:46", "ruby": "2.7", "config": {"Style/InvertibleUnlessCondition":{"InverseMethods":{":!=":{"$symbol":"=="},":even?":{"$symbol":"odd?"},":odd?":{"$symbol":"even?"},":>=":{"$symbol":"<"},":<":{"$symbol":">="},":zero?":{"$symbol":"nonzero?"},":include?":{"$symbol":"exclude?"},":exclude?":{"$symbol":"include?"}}}},
+"source": [
+"foo unless x.odd?",
+""],
+"corrected": [
+"foo if x.even?",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Prefer `if x.even?` over `unless x.odd?`.","correctable":true,"safe":false,"edits":[[4,10,"if"],[13,17,"even?"]]}]},
+{"spec": "style/invertible_unless_condition_spec.rb:57", "ruby": "2.7", "config": {"Style/InvertibleUnlessCondition":{"InverseMethods":{":!=":{"$symbol":"=="},":even?":{"$symbol":"odd?"},":odd?":{"$symbol":"even?"},":>=":{"$symbol":"<"},":<":{"$symbol":">="},":zero?":{"$symbol":"nonzero?"},":include?":{"$symbol":"exclude?"},":exclude?":{"$symbol":"include?"}}}},
+"source": [
+"foo unless array.include?(value)",
+"foo unless array.exclude? value # no parentheses",
+""],
+"corrected": [
+"foo if array.exclude?(value)",
+"foo if array.include? value # no parentheses",
+""],
+"offenses": [
+{"at":[1,1,1,32,32],"severity":"convention","message":"Prefer `if array.exclude?(value)` over `unless array.include?(value)`.","correctable":true,"safe":false,"edits":[[4,10,"if"],[17,25,"exclude?"]]},
+{"at":[2,1,2,31,31],"severity":"convention","message":"Prefer `if array.include? value` over `unless array.exclude? value`.","correctable":true,"safe":false,"edits":[[37,43,"if"],[50,58,"include?"]]}]},
+{"spec": "style/invertible_unless_condition_spec.rb:71", "ruby": "2.7", "config": {"Style/InvertibleUnlessCondition":{"InverseMethods":{":!=":{"$symbol":"=="},":even?":{"$symbol":"odd?"},":odd?":{"$symbol":"even?"},":>=":{"$symbol":"<"},":<":{"$symbol":">="},":zero?":{"$symbol":"nonzero?"},":include?":{"$symbol":"exclude?"},":exclude?":{"$symbol":"include?"}}}},
+"source": [
+"foo unless ((x != y))",
+""],
+"corrected": [
+"foo if ((x == y))",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Prefer `if ((x == y))` over `unless ((x != y))`.","correctable":true,"safe":false,"edits":[[4,10,"if"],[15,17,"=="]]}]},
+{"spec": "style/invertible_unless_condition_spec.rb:82", "ruby": "2.7", "config": {"Style/InvertibleUnlessCondition":{"InverseMethods":{":!=":{"$symbol":"=="},":even?":{"$symbol":"odd?"},":odd?":{"$symbol":"even?"},":>=":{"$symbol":"<"},":<":{"$symbol":">="},":zero?":{"$symbol":"nonzero?"},":include?":{"$symbol":"exclude?"},":exclude?":{"$symbol":"include?"}}}},
+"source": [
+"foo unless x != y && (((x.odd?) || (((y >= 5)))) || z.zero?)",
+""],
+"corrected": [
+"foo if x == y || (((x.even?) && (((y < 5)))) && z.nonzero?)",
+""],
+"offenses": [{"at":[1,1,1,60,60],"severity":"convention","message":"Prefer `if x == y || (((x.even?) && (((y < 5)))) && z.nonzero?)` over `unless x != y && (((x.odd?) || (((y >= 5)))) || z.zero?)`.","correctable":true,"safe":false,"edits":[[4,10,"if"],[13,15,"=="],[18,20,"||"],[26,30,"even?"],[32,34,"&&"],[40,42,"<"],[49,51,"&&"],[54,59,"nonzero?"]]}]},
+{"spec": "style/invertible_unless_condition_spec.rb:93", "ruby": "2.7", "config": {"Style/InvertibleUnlessCondition":{"InverseMethods":{":!=":{"$symbol":"=="},":even?":{"$symbol":"odd?"},":odd?":{"$symbol":"even?"},":>=":{"$symbol":"<"},":<":{"$symbol":">="},":zero?":{"$symbol":"nonzero?"},":include?":{"$symbol":"exclude?"},":exclude?":{"$symbol":"include?"}}}},
+"source": [
+"foo unless x != y && y >= 5 || x.odd?",
+""],
+"corrected": [
+"foo if (x == y || y < 5) && x.even?",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Prefer `if (x == y || y < 5) && x.even?` over `unless x != y && y >= 5 || x.odd?`.","correctable":true,"safe":false,"edits":[[4,10,"if"],[11,11,"("],[13,15,"=="],[18,20,"||"],[23,25,"<"],[27,27,")"],[28,30,"&&"],[33,37,"even?"]]}]}
+]
+}

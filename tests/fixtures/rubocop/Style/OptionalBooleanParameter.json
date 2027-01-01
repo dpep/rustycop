@@ -1,0 +1,62 @@
+{
+"cop": "Style/OptionalBooleanParameter",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AllowedMethods": ["respond_to_missing?"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/optional_boolean_parameter_spec.rb:6", "ruby": "2.7", "config": {"Style/OptionalBooleanParameter":{"AllowedMethods":[]}},
+"source": [
+"def some_method(bar = false)",
+"end",
+""],
+"offenses": [{"at":[1,17,1,27,11],"severity":"convention","message":"Prefer keyword arguments for arguments with a boolean default value; use `bar: false` instead of `bar = false`.","correctable":false}]},
+{"spec": "style/optional_boolean_parameter_spec.rb:14", "ruby": "2.7", "config": {"Style/OptionalBooleanParameter":{"AllowedMethods":[]}},
+"source": [
+"def some_method(bar=false)",
+"end",
+""],
+"offenses": [{"at":[1,17,1,25,9],"severity":"convention","message":"Prefer keyword arguments for arguments with a boolean default value; use `bar: false` instead of `bar=false`.","correctable":false}]},
+{"spec": "style/optional_boolean_parameter_spec.rb:22", "ruby": "2.7", "config": {"Style/OptionalBooleanParameter":{"AllowedMethods":[]}},
+"source": [
+"def self.some_method(bar = false)",
+"end",
+""],
+"offenses": [{"at":[1,22,1,32,11],"severity":"convention","message":"Prefer keyword arguments for arguments with a boolean default value; use `bar: false` instead of `bar = false`.","correctable":false}]},
+{"spec": "style/optional_boolean_parameter_spec.rb:30", "ruby": "2.7", "config": {"Style/OptionalBooleanParameter":{"AllowedMethods":[]}},
+"source": [
+"def some_method(foo = true, bar = 1, baz = false, quux: true)",
+"end",
+""],
+"offenses": [
+{"at":[1,17,1,26,10],"severity":"convention","message":"Prefer keyword arguments for arguments with a boolean default value; use `foo: true` instead of `foo = true`.","correctable":false},
+{"at":[1,38,1,48,11],"severity":"convention","message":"Prefer keyword arguments for arguments with a boolean default value; use `baz: false` instead of `baz = false`.","correctable":false}]},
+{"spec": "style/optional_boolean_parameter_spec.rb:39", "ruby": "2.7", "config": {"Style/OptionalBooleanParameter":{"AllowedMethods":[]}},
+"source": [
+"def some_method(bar: false)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/optional_boolean_parameter_spec.rb:46", "ruby": "2.7", "config": {"Style/OptionalBooleanParameter":{"AllowedMethods":[]}},
+"source": [
+"def some_method",
+"end",
+""],
+"offenses": []},
+{"spec": "style/optional_boolean_parameter_spec.rb:53", "ruby": "2.7", "config": {"Style/OptionalBooleanParameter":{"AllowedMethods":[]}},
+"source": [
+"def some_method(bar = 'foo')",
+"end",
+""],
+"offenses": []},
+{"spec": "style/optional_boolean_parameter_spec.rb:63", "ruby": "2.7",
+"source": [
+"def respond_to_missing?(method, include_all = false)",
+"end",
+""],
+"offenses": []}
+]
+}

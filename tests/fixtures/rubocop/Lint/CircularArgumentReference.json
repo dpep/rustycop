@@ -1,0 +1,103 @@
+{
+"cop": "Lint/CircularArgumentReference",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/circular_argument_reference_spec.rb:7", "ruby": "3.4",
+"source": [
+"def omg_wow(msg = msg)",
+"  puts msg",
+"end",
+""],
+"offenses": [{"at":[1,19,1,21,3],"severity":"warning","message":"Circular argument reference - `msg`.","correctable":false}]},
+{"spec": "lint/circular_argument_reference_spec.rb:18", "ruby": "3.4",
+"source": [
+"def omg_wow(msg = msg = msg)",
+"  puts msg",
+"end",
+""],
+"offenses": [{"at":[1,25,1,27,3],"severity":"warning","message":"Circular argument reference - `msg`.","correctable":false}]},
+{"spec": "lint/circular_argument_reference_spec.rb:29", "ruby": "3.4",
+"source": [
+"def omg_wow(msg = foo = msg)",
+"  puts msg",
+"end",
+""],
+"offenses": [{"at":[1,25,1,27,3],"severity":"warning","message":"Circular argument reference - `msg`.","correctable":false}]},
+{"spec": "lint/circular_argument_reference_spec.rb:40", "ruby": "3.4",
+"source": [
+"def omg_wow(msg = foo = msg2 = foo)",
+"  puts msg",
+"end",
+""],
+"offenses": [{"at":[1,32,1,34,3],"severity":"warning","message":"Circular argument reference - `msg`.","correctable":false}]},
+{"spec": "lint/circular_argument_reference_spec.rb:51", "ruby": "3.4",
+"source": [
+"def omg_wow(msg = foo = self.msg)",
+"  puts msg",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/circular_argument_reference_spec.rb:61", "ruby": "3.4",
+"source": [
+"def omg_wow(msg)",
+"  puts msg",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/circular_argument_reference_spec.rb:71", "ruby": "3.4",
+"source": [
+"def omg_wow(msg = self.msg)",
+"  puts msg",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/circular_argument_reference_spec.rb:83", "ruby": "3.4",
+"source": [
+"def some_method(some_arg: nil)",
+"  puts some_arg",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/circular_argument_reference_spec.rb:93", "ruby": "3.4",
+"source": [
+"def some_method(some_arg: some_method)",
+"  puts some_arg",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/circular_argument_reference_spec.rb:103", "ruby": "3.4",
+"source": [
+"def some_method(some_arg: some_arg)",
+"  puts some_arg",
+"end",
+""],
+"offenses": [{"at":[1,27,1,34,8],"severity":"warning","message":"Circular argument reference - `some_arg`.","correctable":false}]},
+{"spec": "lint/circular_argument_reference_spec.rb:115", "ruby": "3.4",
+"source": [
+"def puts_value(value: self.class.value, smile: self.smile)",
+"  puts value",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/circular_argument_reference_spec.rb:126", "ruby": "3.4",
+"source": [
+"def puts_length(length: mystring.length)",
+"  puts length",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/circular_argument_reference_spec.rb:136", "ruby": "3.4",
+"source": [
+"def some_method(some_arg: some_arg, other_arg: other_arg)",
+"  puts [some_arg, other_arg]",
+"end",
+""],
+"offenses": [
+{"at":[1,27,1,34,8],"severity":"warning","message":"Circular argument reference - `some_arg`.","correctable":false},
+{"at":[1,48,1,56,9],"severity":"warning","message":"Circular argument reference - `other_arg`.","correctable":false}]}
+]
+}

@@ -1,0 +1,215 @@
+{
+"cop": "Style/ClassEqualityComparison",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AllowedMethods": ["==","equal?","eql?"],
+"AllowedPatterns": [],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/class_equality_comparison_spec.rb:6", "ruby": "2.7", "config": {"Style/ClassEqualityComparison":{"AllowedMethods":[]}},
+"source": [
+"var.class == Date",
+""],
+"corrected": [
+"var.instance_of?(Date)",
+""],
+"offenses": [{"at":[1,5,1,17,13],"severity":"convention","message":"Use `instance_of?(Date)` instead of comparing classes.","correctable":true,"safe":false,"edits":[[4,17,"instance_of?(Date)"]]}]},
+{"spec": "style/class_equality_comparison_spec.rb:17", "ruby": "2.7", "config": {"Style/ClassEqualityComparison":{"AllowedMethods":[]}},
+"source": [
+"var.class.equal?(Date)",
+""],
+"corrected": [
+"var.instance_of?(Date)",
+""],
+"offenses": [{"at":[1,5,1,22,18],"severity":"convention","message":"Use `instance_of?(Date)` instead of comparing classes.","correctable":true,"safe":false,"edits":[[4,22,"instance_of?(Date)"]]}]},
+{"spec": "style/class_equality_comparison_spec.rb:28", "ruby": "2.7", "config": {"Style/ClassEqualityComparison":{"AllowedMethods":[]}},
+"source": [
+"var.class.eql?(Date)",
+""],
+"corrected": [
+"var.instance_of?(Date)",
+""],
+"offenses": [{"at":[1,5,1,20,16],"severity":"convention","message":"Use `instance_of?(Date)` instead of comparing classes.","correctable":true,"safe":false,"edits":[[4,20,"instance_of?(Date)"]]}]},
+{"spec": "style/class_equality_comparison_spec.rb:187", "ruby": "2.7", "config": {"Style/ClassEqualityComparison":{"AllowedMethods":[]}},
+"source": [
+"var.instance_of?(Date)",
+""],
+"offenses": []},
+{"spec": "style/class_equality_comparison_spec.rb:40", "ruby": "2.7", "config": {"Style/ClassEqualityComparison":{"AllowedMethods":[]}},
+"source": [
+"var.class.name == 'Date'",
+""],
+"corrected": [
+"var.instance_of?(Date)",
+""],
+"offenses": [{"at":[1,5,1,24,20],"severity":"convention","message":"Use `instance_of?(Date)` instead of comparing classes.","correctable":true,"safe":false,"edits":[[4,24,"instance_of?(Date)"]]}]},
+{"spec": "style/class_equality_comparison_spec.rb:51", "ruby": "2.7", "config": {"Style/ClassEqualityComparison":{"AllowedMethods":[]}},
+"source": [
+"var.class.name == Date.name",
+""],
+"corrected": [
+"var.instance_of?(Date)",
+""],
+"offenses": [{"at":[1,5,1,27,23],"severity":"convention","message":"Use `instance_of?(Date)` instead of comparing classes.","correctable":true,"safe":false,"edits":[[4,27,"instance_of?(Date)"]]}]},
+{"spec": "style/class_equality_comparison_spec.rb:62", "ruby": "2.7", "config": {"Style/ClassEqualityComparison":{"AllowedMethods":[]}},
+"source": [
+"var.class.name == \"Date\"",
+""],
+"corrected": [
+"var.instance_of?(Date)",
+""],
+"offenses": [{"at":[1,5,1,24,20],"severity":"convention","message":"Use `instance_of?(Date)` instead of comparing classes.","correctable":true,"safe":false,"edits":[[4,24,"instance_of?(Date)"]]}]},
+{"spec": "style/class_equality_comparison_spec.rb:73", "ruby": "2.7", "config": {"Style/ClassEqualityComparison":{"AllowedMethods":[]}},
+"source": [
+"var.class.name == \"String#{interpolation}\"",
+""],
+"offenses": []},
+{"spec": "style/class_equality_comparison_spec.rb:79", "ruby": "2.7", "config": {"Style/ClassEqualityComparison":{"AllowedMethods":[]}},
+"source": [
+"class_name = 'Model'",
+"var.class.name == class_name",
+""],
+"offenses": [{"at":[2,5,2,28,24],"severity":"convention","message":"Use `instance_of?` instead of comparing classes.","correctable":false}]},
+{"spec": "style/class_equality_comparison_spec.rb:89", "ruby": "2.7", "config": {"Style/ClassEqualityComparison":{"AllowedMethods":[]}},
+"source": [
+"var.class.name == @class_name",
+""],
+"offenses": [{"at":[1,5,1,29,25],"severity":"convention","message":"Use `instance_of?` instead of comparing classes.","correctable":false}]},
+{"spec": "style/class_equality_comparison_spec.rb:98", "ruby": "2.7", "config": {"Style/ClassEqualityComparison":{"AllowedMethods":[]}},
+"source": [
+"var.class.name == class_name",
+""],
+"offenses": [{"at":[1,5,1,28,24],"severity":"convention","message":"Use `instance_of?` instead of comparing classes.","correctable":false}]},
+{"spec": "style/class_equality_comparison_spec.rb:107", "ruby": "2.7", "config": {"Style/ClassEqualityComparison":{"AllowedMethods":[]}},
+"source": [
+"var.class.name == obj&.class_name",
+""],
+"offenses": [{"at":[1,5,1,33,29],"severity":"convention","message":"Use `instance_of?` instead of comparing classes.","correctable":false}]},
+{"spec": "style/class_equality_comparison_spec.rb:118", "ruby": "2.7", "config": {"Style/ClassEqualityComparison":{"AllowedMethods":[]}},
+"source": [
+"var.class.to_s == 'Date'",
+""],
+"corrected": [
+"var.instance_of?(Date)",
+""],
+"offenses": [{"at":[1,5,1,24,20],"severity":"convention","message":"Use `instance_of?(Date)` instead of comparing classes.","correctable":true,"safe":false,"edits":[[4,24,"instance_of?(Date)"]]}]},
+{"spec": "style/class_equality_comparison_spec.rb:129", "ruby": "2.7", "config": {"Style/ClassEqualityComparison":{"AllowedMethods":[]}},
+"source": [
+"var.class.to_s == Date.to_s",
+""],
+"corrected": [
+"var.instance_of?(Date)",
+""],
+"offenses": [{"at":[1,5,1,27,23],"severity":"convention","message":"Use `instance_of?(Date)` instead of comparing classes.","correctable":true,"safe":false,"edits":[[4,27,"instance_of?(Date)"]]}]},
+{"spec": "style/class_equality_comparison_spec.rb:140", "ruby": "2.7", "config": {"Style/ClassEqualityComparison":{"AllowedMethods":[]}},
+"source": [
+"var.class.to_s == \"Date\"",
+""],
+"corrected": [
+"var.instance_of?(Date)",
+""],
+"offenses": [{"at":[1,5,1,24,20],"severity":"convention","message":"Use `instance_of?(Date)` instead of comparing classes.","correctable":true,"safe":false,"edits":[[4,24,"instance_of?(Date)"]]}]},
+{"spec": "style/class_equality_comparison_spec.rb:153", "ruby": "2.7", "config": {"Style/ClassEqualityComparison":{"AllowedMethods":[]}},
+"source": [
+"var.class.inspect == 'Date'",
+""],
+"corrected": [
+"var.instance_of?(Date)",
+""],
+"offenses": [{"at":[1,5,1,27,23],"severity":"convention","message":"Use `instance_of?(Date)` instead of comparing classes.","correctable":true,"safe":false,"edits":[[4,27,"instance_of?(Date)"]]}]},
+{"spec": "style/class_equality_comparison_spec.rb:164", "ruby": "2.7", "config": {"Style/ClassEqualityComparison":{"AllowedMethods":[]}},
+"source": [
+"var.class.inspect == Date.inspect",
+""],
+"corrected": [
+"var.instance_of?(Date)",
+""],
+"offenses": [{"at":[1,5,1,33,29],"severity":"convention","message":"Use `instance_of?(Date)` instead of comparing classes.","correctable":true,"safe":false,"edits":[[4,33,"instance_of?(Date)"]]}]},
+{"spec": "style/class_equality_comparison_spec.rb:175", "ruby": "2.7", "config": {"Style/ClassEqualityComparison":{"AllowedMethods":[]}},
+"source": [
+"var.class.inspect == \"Date\"",
+""],
+"corrected": [
+"var.instance_of?(Date)",
+""],
+"offenses": [{"at":[1,5,1,27,23],"severity":"convention","message":"Use `instance_of?(Date)` instead of comparing classes.","correctable":true,"safe":false,"edits":[[4,27,"instance_of?(Date)"]]}]},
+{"spec": "style/class_equality_comparison_spec.rb:196", "ruby": "2.7", "config": {"Style/ClassEqualityComparison":{"AllowedMethods":["=="]}},
+"source": [
+"def ==(other)",
+"  self.class == other.class &&",
+"    name == other.name",
+"end",
+""],
+"offenses": []},
+{"spec": "style/class_equality_comparison_spec.rb:209", "ruby": "2.7", "config": {"Style/ClassEqualityComparison":{"AllowedPatterns":["equal"]}},
+"source": [
+"def equal?(other)",
+"  self.class == other.class &&",
+"    name == other.name",
+"end",
+""],
+"offenses": []},
+{"spec": "style/class_equality_comparison_spec.rb:220", "ruby": "2.7", "config": {"Style/ClassEqualityComparison":{"AllowedMethods":[]}},
+"source": [
+"module Foo",
+"  def bar?(value)",
+"    bar.class.name == 'Bar'",
+"  end",
+"",
+"  class Bar",
+"  end",
+"end",
+""],
+"corrected": [
+"module Foo",
+"  def bar?(value)",
+"    bar.instance_of?(::Bar)",
+"  end",
+"",
+"  class Bar",
+"  end",
+"end",
+""],
+"offenses": [{"at":[3,9,3,27,19],"severity":"convention","message":"Use `instance_of?(::Bar)` instead of comparing classes.","correctable":true,"safe":false,"edits":[[37,56,"instance_of?(::Bar)"]]}]},
+{"spec": "style/class_equality_comparison_spec.rb:245", "ruby": "2.7", "config": {"Style/ClassEqualityComparison":{"AllowedMethods":[]}},
+"source": [
+"module Foo",
+"  def bar?(value)",
+"    bar.class.name == '::Bar'",
+"  end",
+"end",
+""],
+"corrected": [
+"module Foo",
+"  def bar?(value)",
+"    bar.instance_of?(::Bar)",
+"  end",
+"end",
+""],
+"offenses": [{"at":[3,9,3,29,21],"severity":"convention","message":"Use `instance_of?(::Bar)` instead of comparing classes.","correctable":true,"safe":false,"edits":[[37,58,"instance_of?(::Bar)"]]}]},
+{"spec": "style/class_equality_comparison_spec.rb:266", "ruby": "2.7", "config": {"Style/ClassEqualityComparison":{"AllowedMethods":[]}},
+"source": [
+"var.class == 'Date'",
+""],
+"offenses": [{"at":[1,5,1,19,15],"severity":"convention","message":"Use `instance_of?` instead of comparing classes.","correctable":false}]},
+{"spec": "style/class_equality_comparison_spec.rb:277", "ruby": "2.7", "config": {"Style/ClassEqualityComparison":{"AllowedMethods":[]}},
+"source": [
+"module Foo",
+"  def bar?(value)",
+"    bar.class.name == Model",
+"  end",
+"end",
+""],
+"corrected": [
+"module Foo",
+"  def bar?(value)",
+"    bar.instance_of?(Model)",
+"  end",
+"end",
+""],
+"offenses": [{"at":[3,9,3,27,19],"severity":"convention","message":"Use `instance_of?(Model)` instead of comparing classes.","correctable":true,"safe":false,"edits":[[37,56,"instance_of?(Model)"]]}]}
+]
+}

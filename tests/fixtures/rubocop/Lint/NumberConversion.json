@@ -1,0 +1,330 @@
+{
+"cop": "Lint/NumberConversion",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AllowedMethods": [],
+"AllowedPatterns": [],
+"AllowedClasses": ["Time","DateTime"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/number_conversion_spec.rb:5", "ruby": "2.7",
+"source": [
+"\"10\".to_i",
+""],
+"corrected": [
+"Integer(\"10\", 10)",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"warning","message":"Replace unsafe number conversion with number class parsing, instead of using `\"10\".to_i`, use stricter `Integer(\"10\", 10)`.","correctable":true,"safe":false,"edits":[[0,9,"Integer(\"10\", 10)"]]}]},
+{"spec": "lint/number_conversion_spec.rb:16", "ruby": "2.7",
+"source": [
+"foo&.to_i",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"warning","message":"Replace unsafe number conversion with number class parsing, instead of using `foo&.to_i`, use stricter `Integer(foo, 10)`.","correctable":false}]},
+{"spec": "lint/number_conversion_spec.rb:25", "ruby": "2.7",
+"source": [
+"foo&.bar.to_i",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"warning","message":"Replace unsafe number conversion with number class parsing, instead of using `foo&.bar.to_i`, use stricter `Integer(foo&.bar, 10)`.","correctable":false}]},
+{"spec": "lint/number_conversion_spec.rb:34", "ruby": "2.7",
+"source": [
+"\"10.2\".to_f",
+""],
+"corrected": [
+"Float(\"10.2\")",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"warning","message":"Replace unsafe number conversion with number class parsing, instead of using `\"10.2\".to_f`, use stricter `Float(\"10.2\")`.","correctable":true,"safe":false,"edits":[[0,11,"Float(\"10.2\")"]]}]},
+{"spec": "lint/number_conversion_spec.rb:45", "ruby": "2.7",
+"source": [
+"\"10\".to_c",
+""],
+"corrected": [
+"Complex(\"10\")",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"warning","message":"Replace unsafe number conversion with number class parsing, instead of using `\"10\".to_c`, use stricter `Complex(\"10\")`.","correctable":true,"safe":false,"edits":[[0,9,"Complex(\"10\")"]]}]},
+{"spec": "lint/number_conversion_spec.rb:56", "ruby": "2.7",
+"source": [
+"\"1/3\".to_r",
+""],
+"corrected": [
+"Rational(\"1/3\")",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"warning","message":"Replace unsafe number conversion with number class parsing, instead of using `\"1/3\".to_r`, use stricter `Rational(\"1/3\")`.","correctable":true,"safe":false,"edits":[[0,10,"Rational(\"1/3\")"]]}]},
+{"spec": "lint/number_conversion_spec.rb:67", "ruby": "2.7",
+"source": [
+"42.to_i",
+"42.0.to_i",
+""],
+"offenses": []},
+{"spec": "lint/number_conversion_spec.rb:74", "ruby": "2.7",
+"source": [
+"42.to_f",
+"42.0.to_f",
+""],
+"offenses": []},
+{"spec": "lint/number_conversion_spec.rb:81", "ruby": "2.7",
+"source": [
+"42.to_c",
+"42.0.to_c",
+""],
+"offenses": []},
+{"spec": "lint/number_conversion_spec.rb:88", "ruby": "2.7",
+"source": [
+"42.to_r",
+"42.0.to_r",
+""],
+"offenses": []},
+{"spec": "lint/number_conversion_spec.rb:95", "ruby": "2.7",
+"source": [
+"string_value = '10'",
+"string_value.to_i",
+""],
+"corrected": [
+"string_value = '10'",
+"Integer(string_value, 10)",
+""],
+"offenses": [{"at":[2,1,2,17,17],"severity":"warning","message":"Replace unsafe number conversion with number class parsing, instead of using `string_value.to_i`, use stricter `Integer(string_value, 10)`.","correctable":true,"safe":false,"edits":[[20,37,"Integer(string_value, 10)"]]}]},
+{"spec": "lint/number_conversion_spec.rb:108", "ruby": "2.7",
+"source": [
+"lookup(<<~TEXT)",
+"  key",
+"TEXT",
+"  .to_i",
+""],
+"offenses": [{"at":[1,1,4,7,34],"severity":"warning","message":"Replace unsafe number conversion with number class parsing, instead of using `lookup(<<~TEXT).to_i`, use stricter `Integer(lookup(<<~TEXT), 10)`.","correctable":false}]},
+{"spec": "lint/number_conversion_spec.rb:120", "ruby": "2.7",
+"source": [
+"value.to_i( # keep",
+")",
+""],
+"offenses": [{"at":[1,1,2,1,20],"severity":"warning","message":"Replace unsafe number conversion with number class parsing, instead of using `value.to_i`, use stricter `Integer(value, 10)`.","correctable":false}]},
+{"spec": "lint/number_conversion_spec.rb:130", "ruby": "2.7",
+"source": [
+"lookup(<<~TEXT).to_i",
+"  key",
+"TEXT",
+""],
+"corrected": [
+"Integer(lookup(<<~TEXT), 10)",
+"  key",
+"TEXT",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"warning","message":"Replace unsafe number conversion with number class parsing, instead of using `lookup(<<~TEXT).to_i`, use stricter `Integer(lookup(<<~TEXT), 10)`.","correctable":true,"safe":false,"edits":[[0,20,"Integer(lookup(<<~TEXT), 10)"]]}]},
+{"spec": "lint/number_conversion_spec.rb:145", "ruby": "2.7",
+"source": [
+"params = { id: 10 }",
+"params[:id].to_i",
+""],
+"corrected": [
+"params = { id: 10 }",
+"Integer(params[:id], 10)",
+""],
+"offenses": [{"at":[2,1,2,16,16],"severity":"warning","message":"Replace unsafe number conversion with number class parsing, instead of using `params[:id].to_i`, use stricter `Integer(params[:id], 10)`.","correctable":true,"safe":false,"edits":[[20,36,"Integer(params[:id], 10)"]]}]},
+{"spec": "lint/number_conversion_spec.rb:158", "ruby": "2.7",
+"source": [
+"args = [1,2,3]",
+"args[0].to_i",
+""],
+"corrected": [
+"args = [1,2,3]",
+"Integer(args[0], 10)",
+""],
+"offenses": [{"at":[2,1,2,12,12],"severity":"warning","message":"Replace unsafe number conversion with number class parsing, instead of using `args[0].to_i`, use stricter `Integer(args[0], 10)`.","correctable":true,"safe":false,"edits":[[15,27,"Integer(args[0], 10)"]]}]},
+{"spec": "lint/number_conversion_spec.rb:171", "ruby": "2.7",
+"source": [
+"params[:field].to_i",
+""],
+"corrected": [
+"Integer(params[:field], 10)",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"warning","message":"Replace unsafe number conversion with number class parsing, instead of using `params[:field].to_i`, use stricter `Integer(params[:field], 10)`.","correctable":true,"safe":false,"edits":[[0,19,"Integer(params[:field], 10)"]]}]},
+{"spec": "lint/number_conversion_spec.rb:184", "ruby": "2.7",
+"source": [
+"Integer(10)",
+""],
+"offenses": []},
+{"spec": "lint/number_conversion_spec.rb:190", "ruby": "2.7",
+"source": [
+"Float('10')",
+""],
+"offenses": []},
+{"spec": "lint/number_conversion_spec.rb:196", "ruby": "2.7",
+"source": [
+"Complex('10')",
+""],
+"offenses": []},
+{"spec": "lint/number_conversion_spec.rb:202", "ruby": "2.7",
+"source": [
+"to_i",
+""],
+"offenses": []},
+{"spec": "lint/number_conversion_spec.rb:208", "ruby": "2.7",
+"source": [
+"delegate :to_f, to: :description, allow_nil: true",
+""],
+"offenses": []},
+{"spec": "lint/number_conversion_spec.rb:216", "ruby": "2.7",
+"source": [
+"\"1,2,3,foo,5,6,7,8\".split(',').map(&:to_i)",
+""],
+"corrected": [
+"\"1,2,3,foo,5,6,7,8\".split(',').map { |i| Integer(i, 10) }",
+""],
+"offenses": [{"at":[1,1,1,42,42],"severity":"warning","message":"Replace unsafe number conversion with number class parsing, instead of using `&:to_i`, use stricter `{ |i| Integer(i, 10) }`.","correctable":true,"safe":false,"edits":[[34,35," "],[35,41,"{ |i| Integer(i, 10) }"],[41,42,""]]}]},
+{"spec": "lint/number_conversion_spec.rb:227", "ruby": "2.7",
+"source": [
+"\"1,2,3,foo,5,6,7,8\".split(',')&.map(&:to_i)",
+""],
+"corrected": [
+"\"1,2,3,foo,5,6,7,8\".split(',')&.map { |i| Integer(i, 10) }",
+""],
+"offenses": [{"at":[1,1,1,43,43],"severity":"warning","message":"Replace unsafe number conversion with number class parsing, instead of using `&:to_i`, use stricter `{ |i| Integer(i, 10) }`.","correctable":true,"safe":false,"edits":[[35,36," "],[36,42,"{ |i| Integer(i, 10) }"],[42,43,""]]}]},
+{"spec": "lint/number_conversion_spec.rb:238", "ruby": "2.7",
+"source": [
+"\"1,2,3,foo,5,6,7,8\".split(',').map &:to_i",
+""],
+"corrected": [
+"\"1,2,3,foo,5,6,7,8\".split(',').map { |i| Integer(i, 10) }",
+""],
+"offenses": [{"at":[1,1,1,41,41],"severity":"warning","message":"Replace unsafe number conversion with number class parsing, instead of using `&:to_i`, use stricter `{ |i| Integer(i, 10) }`.","correctable":true,"safe":false,"edits":[[35,41,"{ |i| Integer(i, 10) }"]]}]},
+{"spec": "lint/number_conversion_spec.rb:249", "ruby": "2.7",
+"source": [
+"\"foo\".try(:to_f)",
+""],
+"corrected": [
+"\"foo\".try { |i| Float(i) }",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"warning","message":"Replace unsafe number conversion with number class parsing, instead of using `:to_f`, use stricter `{ |i| Float(i) }`.","correctable":true,"safe":false,"edits":[[9,10," "],[10,15,"{ |i| Float(i) }"],[15,16,""]]}]},
+{"spec": "lint/number_conversion_spec.rb:260", "ruby": "2.7",
+"source": [
+"\"foo\"&.try(:to_f)",
+""],
+"corrected": [
+"\"foo\"&.try { |i| Float(i) }",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"warning","message":"Replace unsafe number conversion with number class parsing, instead of using `:to_f`, use stricter `{ |i| Float(i) }`.","correctable":true,"safe":false,"edits":[[10,11," "],[11,16,"{ |i| Float(i) }"],[16,17,""]]}]},
+{"spec": "lint/number_conversion_spec.rb:271", "ruby": "2.7",
+"source": [
+"var.to_i.to_f",
+""],
+"corrected": [
+"Integer(var, 10).to_f",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"warning","message":"Replace unsafe number conversion with number class parsing, instead of using `var.to_i`, use stricter `Integer(var, 10)`.","correctable":true,"safe":false,"edits":[[0,8,"Integer(var, 10)"]]}]},
+{"spec": "lint/number_conversion_spec.rb:282", "ruby": "2.7",
+"source": [
+"case foo.to_f",
+"when 0.0",
+"  bar",
+"else",
+"  baz",
+"end.to_i",
+""],
+"corrected": [
+"Integer(case foo.to_f",
+"when 0.0",
+"  bar",
+"else",
+"  baz",
+"end, 10)",
+""],
+"offenses": [
+{"at":[1,1,6,8,48],"severity":"warning","message":"Replace unsafe number conversion with number class parsing, instead of using `case foo.to_f\nwhen 0.0\n  bar\nelse\n  baz\nend.to_i`, use stricter `Integer(case foo.to_f\nwhen 0.0\n  bar\nelse\n  baz\nend, 10)`.","correctable":true,"safe":false,"edits":[[0,48,"Integer(case foo.to_f\nwhen 0.0\n  bar\nelse\n  baz\nend, 10)"]]},
+{"at":[1,6,1,13,8],"severity":"warning","message":"Replace unsafe number conversion with number class parsing, instead of using `foo.to_f`, use stricter `Float(foo)`.","correctable":false}],
+"left": [{"at":[1,14,1,21,8],"severity":"warning","message":"Replace unsafe number conversion with number class parsing, instead of using `foo.to_f`, use stricter `Float(foo)`.","correctable":true,"safe":false,"edits":[[13,21,"Float(foo)"]]}]},
+{"spec": "lint/number_conversion_spec.rb:304", "ruby": "2.7",
+"source": [
+"values.map(&:to_f).inject(:+).to_f",
+""],
+"corrected": [
+"Float(values.map(&:to_f).inject(:+))",
+""],
+"offenses": [
+{"at":[1,1,1,34,34],"severity":"warning","message":"Replace unsafe number conversion with number class parsing, instead of using `values.map(&:to_f).inject(:+).to_f`, use stricter `Float(values.map(&:to_f).inject(:+))`.","correctable":true,"safe":false,"edits":[[0,34,"Float(values.map(&:to_f).inject(:+))"]]},
+{"at":[1,1,1,18,18],"severity":"warning","message":"Replace unsafe number conversion with number class parsing, instead of using `&:to_f`, use stricter `{ |i| Float(i) }`.","correctable":false}],
+"left": [{"at":[1,7,1,24,18],"severity":"warning","message":"Replace unsafe number conversion with number class parsing, instead of using `&:to_f`, use stricter `{ |i| Float(i) }`.","correctable":true,"safe":false,"edits":[[16,17," "],[17,23,"{ |i| Float(i) }"],[23,24,""]]}]},
+{"spec": "lint/number_conversion_spec.rb:316", "ruby": "2.7",
+"source": [
+"Integer(var, 10).to_f",
+""],
+"offenses": []},
+{"spec": "lint/number_conversion_spec.rb:322", "ruby": "2.7",
+"source": [
+"Float(var).to_i",
+""],
+"offenses": []},
+{"spec": "lint/number_conversion_spec.rb:328", "ruby": "2.7",
+"source": [
+"Complex(var).to_f",
+""],
+"offenses": []},
+{"spec": "lint/number_conversion_spec.rb:334", "ruby": "2.7",
+"source": [
+"method_name == :to_i",
+"hash[:to_f]",
+""],
+"offenses": []},
+{"spec": "lint/number_conversion_spec.rb:341", "ruby": "2.7",
+"source": [
+"\"foo\".send(:to_c)",
+""],
+"corrected": [
+"\"foo\".send { |i| Complex(i) }",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"warning","message":"Replace unsafe number conversion with number class parsing, instead of using `:to_c`, use stricter `{ |i| Complex(i) }`.","correctable":true,"safe":false,"edits":[[10,11," "],[11,16,"{ |i| Complex(i) }"],[16,17,""]]}]},
+{"spec": "lint/number_conversion_spec.rb:356", "ruby": "2.7",
+"source": [
+"Time.now.to_i",
+"Time.now.to_f",
+"Time.strptime(\"2000-10-31\", \"%Y-%m-%d\").to_i",
+"Time.httpdate(\"Thu, 06 Oct 2011 02:26:12 GMT\").to_f",
+"Time.now.to_datetime.to_i",
+""],
+"offenses": []},
+{"spec": "lint/number_conversion_spec.rb:366", "ruby": "2.7",
+"source": [
+"DateTime.new(2012, 8, 29, 22, 35, 0).to_i",
+"DateTime.new(2012, 8, 29, 22, 35, 0).to_f",
+""],
+"offenses": []},
+{"spec": "lint/number_conversion_spec.rb:373", "ruby": "2.7",
+"source": [
+"Time.now.to_datetime.to_i",
+"DateTime.civil(2005, 2, 21, 10, 11, 12, Rational(-6, 24)).utc.to_f",
+"Time.zone.now.to_datetime.to_f",
+"DateTime.new(2012, 8, 29, 22, 35, 0)",
+"        .change(day: 1)",
+"        .change(month: 1)",
+"        .change(year: 2020)",
+"        .to_i",
+""],
+"offenses": []},
+{"spec": "lint/number_conversion_spec.rb:390", "ruby": "2.7", "config": {"Lint/NumberConversion":{"AllowedMethods":["minutes"]}},
+"source": [
+"10.minutes.to_i",
+""],
+"offenses": []},
+{"spec": "lint/number_conversion_spec.rb:396", "ruby": "2.7", "config": {"Lint/NumberConversion":{"AllowedMethods":["minutes"]}},
+"source": [
+"10&.minutes.to_i",
+""],
+"offenses": []},
+{"spec": "lint/number_conversion_spec.rb:402", "ruby": "2.7", "config": {"Lint/NumberConversion":{"AllowedMethods":["minutes"]}},
+"source": [
+"10.hours.to_i",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"warning","message":"Replace unsafe number conversion with number class parsing, instead of using `10.hours.to_i`, use stricter `Integer(10.hours, 10)`.","correctable":true,"safe":false,"edits":[[0,13,"Integer(10.hours, 10)"]]}]},
+{"spec": "lint/number_conversion_spec.rb:413", "ruby": "2.7", "config": {"Lint/NumberConversion":{"AllowedPatterns":[{"$regexp":"/min/"}]}},
+"source": [
+"10.minutes.to_i",
+""],
+"offenses": []},
+{"spec": "lint/number_conversion_spec.rb:419", "ruby": "2.7", "config": {"Lint/NumberConversion":{"AllowedPatterns":[{"$regexp":"/min/"}]}},
+"source": [
+"10.hours.to_i",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"warning","message":"Replace unsafe number conversion with number class parsing, instead of using `10.hours.to_i`, use stricter `Integer(10.hours, 10)`.","correctable":true,"safe":false,"edits":[[0,13,"Integer(10.hours, 10)"]]}]}
+]
+}

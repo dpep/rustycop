@@ -1,0 +1,220 @@
+{
+"cop": "Style/RandomWithOffset",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/random_with_offset_spec.rb:4", "ruby": "2.7",
+"source": [
+"rand(6) + 1",
+""],
+"corrected": [
+"rand(1..6)",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[0,11,"rand(1..6)"]]}]},
+{"spec": "style/random_with_offset_spec.rb:15", "ruby": "2.7",
+"source": [
+"1 + rand(6)",
+""],
+"corrected": [
+"rand(1..6)",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[0,11,"rand(1..6)"]]}]},
+{"spec": "style/random_with_offset_spec.rb:26", "ruby": "2.7",
+"source": [
+"rand(6).succ",
+""],
+"corrected": [
+"rand(1..6)",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[0,12,"rand(1..6)"]]}]},
+{"spec": "style/random_with_offset_spec.rb:37", "ruby": "2.7",
+"source": [
+"rand(6) - 1",
+""],
+"corrected": [
+"rand(-1..4)",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[0,11,"rand(-1..4)"]]}]},
+{"spec": "style/random_with_offset_spec.rb:48", "ruby": "2.7",
+"source": [
+"1 - rand(6)",
+""],
+"corrected": [
+"rand(-4..1)",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[0,11,"rand(-4..1)"]]}]},
+{"spec": "style/random_with_offset_spec.rb:59", "ruby": "2.7",
+"source": [
+"rand(6).pred",
+""],
+"corrected": [
+"rand(-1..4)",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[0,12,"rand(-1..4)"]]}]},
+{"spec": "style/random_with_offset_spec.rb:70", "ruby": "2.7",
+"source": [
+"rand(6).next",
+""],
+"corrected": [
+"rand(1..6)",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[0,12,"rand(1..6)"]]}]},
+{"spec": "style/random_with_offset_spec.rb:81", "ruby": "2.7",
+"source": [
+"Kernel.rand(6) + 1",
+""],
+"corrected": [
+"Kernel.rand(1..6)",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[0,18,"Kernel.rand(1..6)"]]}]},
+{"spec": "style/random_with_offset_spec.rb:92", "ruby": "2.7",
+"source": [
+"::Kernel.rand(6) + 1",
+""],
+"corrected": [
+"::Kernel.rand(1..6)",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[0,20,"::Kernel.rand(1..6)"]]}]},
+{"spec": "style/random_with_offset_spec.rb:103", "ruby": "2.7",
+"source": [
+"Random.rand(6) + 1",
+""],
+"corrected": [
+"Random.rand(1..6)",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[0,18,"Random.rand(1..6)"]]}]},
+{"spec": "style/random_with_offset_spec.rb:114", "ruby": "2.7",
+"source": [
+"::Random.rand(6) + 1",
+""],
+"corrected": [
+"::Random.rand(1..6)",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[0,20,"::Random.rand(1..6)"]]}]},
+{"spec": "style/random_with_offset_spec.rb:125", "ruby": "2.7",
+"source": [
+"rand(0..6) + 1",
+""],
+"corrected": [
+"rand(1..7)",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[0,14,"rand(1..7)"]]}]},
+{"spec": "style/random_with_offset_spec.rb:136", "ruby": "2.7",
+"source": [
+"rand(0...6) + 1",
+""],
+"corrected": [
+"rand(1..6)",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[0,15,"rand(1..6)"]]}]},
+{"spec": "style/random_with_offset_spec.rb:147", "ruby": "2.7",
+"source": [
+"1 + Random.rand(6)",
+""],
+"corrected": [
+"Random.rand(1..6)",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[0,18,"Random.rand(1..6)"]]}]},
+{"spec": "style/random_with_offset_spec.rb:158", "ruby": "2.7",
+"source": [
+"1 - ::Random.rand(6)",
+""],
+"corrected": [
+"::Random.rand(-4..1)",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[0,20,"::Random.rand(-4..1)"]]}]},
+{"spec": "style/random_with_offset_spec.rb:169", "ruby": "2.7",
+"source": [
+"Random.rand(6).succ",
+""],
+"corrected": [
+"Random.rand(1..6)",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[0,19,"Random.rand(1..6)"]]}]},
+{"spec": "style/random_with_offset_spec.rb:180", "ruby": "2.7",
+"source": [
+"::Random.rand(6).pred",
+""],
+"corrected": [
+"::Random.rand(-1..4)",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[0,21,"::Random.rand(-1..4)"]]}]},
+{"spec": "style/random_with_offset_spec.rb:191", "ruby": "2.7",
+"source": [
+"rand(0..6) - 1",
+""],
+"corrected": [
+"rand(-1..5)",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[0,14,"rand(-1..5)"]]}]},
+{"spec": "style/random_with_offset_spec.rb:202", "ruby": "2.7",
+"source": [
+"rand(0...6) - 1",
+""],
+"corrected": [
+"rand(-1..4)",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[0,15,"rand(-1..4)"]]}]},
+{"spec": "style/random_with_offset_spec.rb:213", "ruby": "2.7",
+"source": [
+"1 - rand(0..6)",
+""],
+"corrected": [
+"rand(-5..1)",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[0,14,"rand(-5..1)"]]}]},
+{"spec": "style/random_with_offset_spec.rb:224", "ruby": "2.7",
+"source": [
+"1 - rand(0...6)",
+""],
+"corrected": [
+"rand(-4..1)",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[0,15,"rand(-4..1)"]]}]},
+{"spec": "style/random_with_offset_spec.rb:235", "ruby": "2.7",
+"source": [
+"rand(0..6).succ",
+""],
+"corrected": [
+"rand(1..7)",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[0,15,"rand(1..7)"]]}]},
+{"spec": "style/random_with_offset_spec.rb:246", "ruby": "2.7",
+"source": [
+"rand(0...6).succ",
+""],
+"corrected": [
+"rand(1..6)",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[0,16,"rand(1..6)"]]}]},
+{"spec": "style/random_with_offset_spec.rb:257", "ruby": "2.7",
+"source": [
+"rand(0..limit) + 1",
+""],
+"offenses": []},
+{"spec": "style/random_with_offset_spec.rb:263", "ruby": "2.7",
+"source": [
+"1 - rand(0...limit)",
+""],
+"offenses": []},
+{"spec": "style/random_with_offset_spec.rb:269", "ruby": "2.7",
+"source": [
+"rand(0..limit).succ",
+""],
+"offenses": []},
+{"spec": "style/random_with_offset_spec.rb:275", "ruby": "2.7",
+"source": [
+"rand(0...limit).pred",
+""],
+"offenses": []},
+{"spec": "style/random_with_offset_spec.rb:281", "ruby": "2.7",
+"source": ["rand(1..6)"],
+"offenses": []},
+{"spec": "style/random_with_offset_spec.rb:285", "ruby": "2.7",
+"source": ["rand(1...6)"],
+"offenses": []}
+]
+}

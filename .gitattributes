@@ -1,0 +1,4 @@
+# Sources under test hold carriage returns and odd bytes.
+tests/fixtures/rubocop/** -text linguist-generated
+# Lanes add lines in parallel.
+tests/fixtures/known-differences.tsv merge=union

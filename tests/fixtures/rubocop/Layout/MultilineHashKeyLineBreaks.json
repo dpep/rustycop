@@ -1,0 +1,122 @@
+{
+"cop": "Layout/MultilineHashKeyLineBreaks",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AllowMultilineFinalElement": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "layout/multiline_hash_key_line_breaks_spec.rb:25", "ruby": "2.7",
+"source": [
+"{",
+"  foo: 1,",
+"  baz: 3, bar: \"2\"}",
+""],
+"corrected": [
+"{",
+"  foo: 1,",
+"  baz: 3, ",
+"bar: \"2\"}",
+""],
+"offenses": [{"at":[3,11,3,18,8],"severity":"convention","message":"Each key in a multi-line hash must start on a separate line.","correctable":true,"safe":true,"edits":[[22,22,"\n"]]}]},
+{"spec": "layout/multiline_hash_key_line_breaks_spec.rb:6", "ruby": "2.7",
+"source": [
+"{",
+"  foo: 1, bar: \"2\"",
+"}",
+""],
+"offenses": []},
+{"spec": "layout/multiline_hash_key_line_breaks_spec.rb:16", "ruby": "2.7",
+"source": [
+"{",
+"  foo => 1, bar => \"2\"",
+"}",
+""],
+"offenses": []},
+{"spec": "layout/multiline_hash_key_line_breaks_spec.rb:42", "ruby": "2.7",
+"source": [
+"{",
+"  foo => 1,",
+"  baz => 3, bar: \"2\"}",
+""],
+"corrected": [
+"{",
+"  foo => 1,",
+"  baz => 3, ",
+"bar: \"2\"}",
+""],
+"offenses": [{"at":[3,13,3,20,8],"severity":"convention","message":"Each key in a multi-line hash must start on a separate line.","correctable":true,"safe":true,"edits":[[26,26,"\n"]]}]},
+{"spec": "layout/multiline_hash_key_line_breaks_spec.rb:69", "ruby": "2.7",
+"source": [
+"{foo: 1,",
+"  baz: 3, bar: \"2\"}",
+""],
+"corrected": [
+"{foo: 1,",
+"  baz: 3, ",
+"bar: \"2\"}",
+""],
+"offenses": [{"at":[2,11,2,18,8],"severity":"convention","message":"Each key in a multi-line hash must start on a separate line.","correctable":true,"safe":true,"edits":[[19,19,"\n"]]}]},
+{"spec": "layout/multiline_hash_key_line_breaks_spec.rb:83", "ruby": "2.7",
+"source": [
+"{foo: 1,",
+"  baz: {",
+"    as: 12,",
+"  }, bar: \"2\"}",
+""],
+"corrected": [
+"{foo: 1,",
+"  baz: {",
+"    as: 12,",
+"  }, ",
+"bar: \"2\"}",
+""],
+"offenses": [{"at":[4,6,4,13,8],"severity":"convention","message":"Each key in a multi-line hash must start on a separate line.","correctable":true,"safe":true,"edits":[[35,35,"\n"]]}]},
+{"spec": "layout/multiline_hash_key_line_breaks_spec.rb:62", "ruby": "2.7",
+"source": [
+"{foo: 1, bar: \"2\"}",
+""],
+"offenses": []},
+{"spec": "layout/multiline_hash_key_line_breaks_spec.rb:104", "ruby": "2.7", "config": {"Layout/MultilineHashKeyLineBreaks":{"AllowMultilineFinalElement":true}},
+"source": [
+"{foo: 1, bar: {",
+"  a: 1",
+"}}",
+""],
+"offenses": []},
+{"spec": "layout/multiline_hash_key_line_breaks_spec.rb:112", "ruby": "2.7", "config": {"Layout/MultilineHashKeyLineBreaks":{"AllowMultilineFinalElement":true}},
+"source": [
+"{foo: 1, bar: {",
+"  a: 1,",
+"}, baz: 3}",
+""],
+"corrected": [
+"{foo: 1, ",
+"bar: {",
+"  a: 1,",
+"}, ",
+"baz: 3}",
+""],
+"offenses": [{"at":[1,10,3,1,16],"severity":"convention","message":"Each key in a multi-line hash must start on a separate line.","correctable":true,"safe":true,"edits":[[9,9,"\n"]]}]},
+{"spec": "layout/multiline_hash_key_line_breaks_spec.rb:112", "ruby": "2.7", "config": {"Layout/MultilineHashKeyLineBreaks":{"AllowMultilineFinalElement":true}},
+"source": [
+"{foo: 1, ",
+"bar: {",
+"  a: 1,",
+"}, baz: 3}",
+""],
+"offenses": [{"at":[4,4,4,9,6],"severity":"convention","message":"Each key in a multi-line hash must start on a separate line.","correctable":true,"safe":true,"edits":[[28,28,"\n"]]}]},
+{"spec": "layout/multiline_hash_key_line_breaks_spec.rb:129", "ruby": "2.7", "config": {"Layout/MultilineHashKeyLineBreaks":{"AllowMultilineFinalElement":true}},
+"source": [
+"{foo: 1, bar: 2,",
+"  baz: 3}",
+""],
+"corrected": [
+"{foo: 1, ",
+"bar: 2,",
+"  baz: 3}",
+""],
+"offenses": [{"at":[1,10,1,15,6],"severity":"convention","message":"Each key in a multi-line hash must start on a separate line.","correctable":true,"safe":true,"edits":[[9,9,"\n"]]}]}
+]
+}

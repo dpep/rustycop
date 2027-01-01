@@ -1,0 +1,243 @@
+{
+"cop": "Style/MapToSet",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/map_to_set_spec.rb:6", "ruby": "2.7",
+"source": [
+"foo.map { |x| [x, x * 2] }.to_set",
+""],
+"corrected": [
+"foo.to_set { |x| [x, x * 2] }",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Pass a block to `to_set` instead of calling `map.to_set`.","correctable":true,"safe":false,"edits":[[4,7,"to_set"],[26,33,""]]}]},
+{"spec": "style/map_to_set_spec.rb:19", "ruby": "2.7",
+"source": [
+"foo.map { |x, y| [x.to_s, y.to_i] }.to_set",
+""],
+"corrected": [
+"foo.to_set { |x, y| [x.to_s, y.to_i] }",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Pass a block to `to_set` instead of calling `map.to_set`.","correctable":true,"safe":false,"edits":[[4,7,"to_set"],[35,42,""]]}]},
+{"spec": "style/map_to_set_spec.rb:33", "ruby": "2.7",
+"source": [
+"foo.map { [_1, _1 * 2] }.to_set",
+""],
+"corrected": [
+"foo.to_set { [_1, _1 * 2] }",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Pass a block to `to_set` instead of calling `map.to_set`.","correctable":true,"safe":false,"edits":[[4,7,"to_set"],[24,31,""]]}]},
+{"spec": "style/map_to_set_spec.rb:46", "ruby": "2.7",
+"source": [
+"foo.map { [_1.to_s, _2.to_i] }.to_set",
+""],
+"corrected": [
+"foo.to_set { [_1.to_s, _2.to_i] }",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Pass a block to `to_set` instead of calling `map.to_set`.","correctable":true,"safe":false,"edits":[[4,7,"to_set"],[30,37,""]]}]},
+{"spec": "style/map_to_set_spec.rb:60", "ruby": "2.7",
+"source": [
+"foo.map(&:do_something).to_set",
+""],
+"corrected": [
+"foo.to_set(&:do_something)",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Pass a block to `to_set` instead of calling `map.to_set`.","correctable":true,"safe":false,"edits":[[4,7,"to_set"],[23,30,""]]}]},
+{"spec": "style/map_to_set_spec.rb:73", "ruby": "2.7",
+"source": [
+"[1, 2, 3].map { |x| [x, x * 2] }.to_set",
+""],
+"corrected": [
+"[1, 2, 3].to_set { |x| [x, x * 2] }",
+""],
+"offenses": [{"at":[1,11,1,13,3],"severity":"convention","message":"Pass a block to `to_set` instead of calling `map.to_set`.","correctable":true,"safe":false,"edits":[[10,13,"to_set"],[32,39,""]]}]},
+{"spec": "style/map_to_set_spec.rb:86", "ruby": "2.7",
+"source": [
+"{ foo: :bar }.map { |x, y| [x.to_s, y.to_s] }.to_set",
+""],
+"corrected": [
+"{ foo: :bar }.to_set { |x, y| [x.to_s, y.to_s] }",
+""],
+"offenses": [{"at":[1,15,1,17,3],"severity":"convention","message":"Pass a block to `to_set` instead of calling `map.to_set`.","correctable":true,"safe":false,"edits":[[14,17,"to_set"],[45,52,""]]}]},
+{"spec": "style/map_to_set_spec.rb:99", "ruby": "2.7",
+"source": [
+"foo.map { |x| x * 2 }.to_set.bar",
+""],
+"corrected": [
+"foo.to_set { |x| x * 2 }.bar",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Pass a block to `to_set` instead of calling `map.to_set`.","correctable":true,"safe":false,"edits":[[4,7,"to_set"],[21,28,""]]}]},
+{"spec": "style/map_to_set_spec.rb:112", "ruby": "2.7",
+"source": [
+"foo.map { |x| x * 2 }",
+""],
+"offenses": []},
+{"spec": "style/map_to_set_spec.rb:120", "ruby": "2.7",
+"source": [
+"foo.map { |x| x * 2 }.to_set { |x| [x.to_s, x] }",
+""],
+"offenses": []},
+{"spec": "style/map_to_set_spec.rb:136", "ruby": "3.4",
+"source": [
+"foo.map { |x| x * 2 }.to_set { |x| [x.to_s, x] }",
+""],
+"offenses": []},
+{"spec": "style/map_to_set_spec.rb:144", "ruby": "2.7",
+"source": [
+"{foo: bar}",
+"  .map { |k, v| [k.to_s, v.do_something] }",
+"  .to_set",
+"  .freeze",
+""],
+"corrected": [
+"{foo: bar}",
+"  .to_set { |k, v| [k.to_s, v.do_something] }",
+"  .freeze",
+""],
+"offenses": [{"at":[2,4,2,6,3],"severity":"convention","message":"Pass a block to `to_set` instead of calling `map.to_set`.","correctable":true,"safe":false,"edits":[[14,17,"to_set"],[53,63,""]]}]},
+{"spec": "style/map_to_set_spec.rb:162", "ruby": "2.7",
+"source": [
+"foo&.map { |x| [x, x * 2] }.to_set",
+""],
+"corrected": [
+"foo&.to_set { |x| [x, x * 2] }",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Pass a block to `to_set` instead of calling `map.to_set`.","correctable":true,"safe":false,"edits":[[5,8,"to_set"],[27,34,""]]}]},
+{"spec": "style/map_to_set_spec.rb:173", "ruby": "2.7",
+"source": [
+"foo.map { |x| [x, x * 2] }&.to_set",
+""],
+"corrected": [
+"foo.to_set { |x| [x, x * 2] }",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Pass a block to `to_set` instead of calling `map.to_set`.","correctable":true,"safe":false,"edits":[[4,7,"to_set"],[26,34,""]]}]},
+{"spec": "style/map_to_set_spec.rb:184", "ruby": "2.7",
+"source": [
+"foo&.map { |x| [x, x * 2] }&.to_set",
+""],
+"corrected": [
+"foo&.to_set { |x| [x, x * 2] }",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Pass a block to `to_set` instead of calling `map.to_set`.","correctable":true,"safe":false,"edits":[[5,8,"to_set"],[27,35,""]]}]},
+{"spec": "style/map_to_set_spec.rb:6", "ruby": "2.7",
+"source": [
+"foo.collect { |x| [x, x * 2] }.to_set",
+""],
+"corrected": [
+"foo.to_set { |x| [x, x * 2] }",
+""],
+"offenses": [{"at":[1,5,1,11,7],"severity":"convention","message":"Pass a block to `to_set` instead of calling `collect.to_set`.","correctable":true,"safe":false,"edits":[[4,11,"to_set"],[30,37,""]]}]},
+{"spec": "style/map_to_set_spec.rb:19", "ruby": "2.7",
+"source": [
+"foo.collect { |x, y| [x.to_s, y.to_i] }.to_set",
+""],
+"corrected": [
+"foo.to_set { |x, y| [x.to_s, y.to_i] }",
+""],
+"offenses": [{"at":[1,5,1,11,7],"severity":"convention","message":"Pass a block to `to_set` instead of calling `collect.to_set`.","correctable":true,"safe":false,"edits":[[4,11,"to_set"],[39,46,""]]}]},
+{"spec": "style/map_to_set_spec.rb:33", "ruby": "2.7",
+"source": [
+"foo.collect { [_1, _1 * 2] }.to_set",
+""],
+"corrected": [
+"foo.to_set { [_1, _1 * 2] }",
+""],
+"offenses": [{"at":[1,5,1,11,7],"severity":"convention","message":"Pass a block to `to_set` instead of calling `collect.to_set`.","correctable":true,"safe":false,"edits":[[4,11,"to_set"],[28,35,""]]}]},
+{"spec": "style/map_to_set_spec.rb:46", "ruby": "2.7",
+"source": [
+"foo.collect { [_1.to_s, _2.to_i] }.to_set",
+""],
+"corrected": [
+"foo.to_set { [_1.to_s, _2.to_i] }",
+""],
+"offenses": [{"at":[1,5,1,11,7],"severity":"convention","message":"Pass a block to `to_set` instead of calling `collect.to_set`.","correctable":true,"safe":false,"edits":[[4,11,"to_set"],[34,41,""]]}]},
+{"spec": "style/map_to_set_spec.rb:60", "ruby": "2.7",
+"source": [
+"foo.collect(&:do_something).to_set",
+""],
+"corrected": [
+"foo.to_set(&:do_something)",
+""],
+"offenses": [{"at":[1,5,1,11,7],"severity":"convention","message":"Pass a block to `to_set` instead of calling `collect.to_set`.","correctable":true,"safe":false,"edits":[[4,11,"to_set"],[27,34,""]]}]},
+{"spec": "style/map_to_set_spec.rb:73", "ruby": "2.7",
+"source": [
+"[1, 2, 3].collect { |x| [x, x * 2] }.to_set",
+""],
+"corrected": [
+"[1, 2, 3].to_set { |x| [x, x * 2] }",
+""],
+"offenses": [{"at":[1,11,1,17,7],"severity":"convention","message":"Pass a block to `to_set` instead of calling `collect.to_set`.","correctable":true,"safe":false,"edits":[[10,17,"to_set"],[36,43,""]]}]},
+{"spec": "style/map_to_set_spec.rb:86", "ruby": "2.7",
+"source": [
+"{ foo: :bar }.collect { |x, y| [x.to_s, y.to_s] }.to_set",
+""],
+"corrected": [
+"{ foo: :bar }.to_set { |x, y| [x.to_s, y.to_s] }",
+""],
+"offenses": [{"at":[1,15,1,21,7],"severity":"convention","message":"Pass a block to `to_set` instead of calling `collect.to_set`.","correctable":true,"safe":false,"edits":[[14,21,"to_set"],[49,56,""]]}]},
+{"spec": "style/map_to_set_spec.rb:99", "ruby": "2.7",
+"source": [
+"foo.collect { |x| x * 2 }.to_set.bar",
+""],
+"corrected": [
+"foo.to_set { |x| x * 2 }.bar",
+""],
+"offenses": [{"at":[1,5,1,11,7],"severity":"convention","message":"Pass a block to `to_set` instead of calling `collect.to_set`.","correctable":true,"safe":false,"edits":[[4,11,"to_set"],[25,32,""]]}]},
+{"spec": "style/map_to_set_spec.rb:112", "ruby": "2.7",
+"source": [
+"foo.collect { |x| x * 2 }",
+""],
+"offenses": []},
+{"spec": "style/map_to_set_spec.rb:120", "ruby": "2.7",
+"source": [
+"foo.collect { |x| x * 2 }.to_set { |x| [x.to_s, x] }",
+""],
+"offenses": []},
+{"spec": "style/map_to_set_spec.rb:136", "ruby": "3.4",
+"source": [
+"foo.collect { |x| x * 2 }.to_set { |x| [x.to_s, x] }",
+""],
+"offenses": []},
+{"spec": "style/map_to_set_spec.rb:144", "ruby": "2.7",
+"source": [
+"{foo: bar}",
+"  .collect { |k, v| [k.to_s, v.do_something] }",
+"  .to_set",
+"  .freeze",
+""],
+"corrected": [
+"{foo: bar}",
+"  .to_set { |k, v| [k.to_s, v.do_something] }",
+"  .freeze",
+""],
+"offenses": [{"at":[2,4,2,10,7],"severity":"convention","message":"Pass a block to `to_set` instead of calling `collect.to_set`.","correctable":true,"safe":false,"edits":[[14,21,"to_set"],[57,67,""]]}]},
+{"spec": "style/map_to_set_spec.rb:162", "ruby": "2.7",
+"source": [
+"foo&.collect { |x| [x, x * 2] }.to_set",
+""],
+"corrected": [
+"foo&.to_set { |x| [x, x * 2] }",
+""],
+"offenses": [{"at":[1,6,1,12,7],"severity":"convention","message":"Pass a block to `to_set` instead of calling `collect.to_set`.","correctable":true,"safe":false,"edits":[[5,12,"to_set"],[31,38,""]]}]},
+{"spec": "style/map_to_set_spec.rb:173", "ruby": "2.7",
+"source": [
+"foo.collect { |x| [x, x * 2] }&.to_set",
+""],
+"corrected": [
+"foo.to_set { |x| [x, x * 2] }",
+""],
+"offenses": [{"at":[1,5,1,11,7],"severity":"convention","message":"Pass a block to `to_set` instead of calling `collect.to_set`.","correctable":true,"safe":false,"edits":[[4,11,"to_set"],[30,38,""]]}]},
+{"spec": "style/map_to_set_spec.rb:184", "ruby": "2.7",
+"source": [
+"foo&.collect { |x| [x, x * 2] }&.to_set",
+""],
+"corrected": [
+"foo&.to_set { |x| [x, x * 2] }",
+""],
+"offenses": [{"at":[1,6,1,12,7],"severity":"convention","message":"Pass a block to `to_set` instead of calling `collect.to_set`.","correctable":true,"safe":false,"edits":[[5,12,"to_set"],[31,39,""]]}]}
+]
+}

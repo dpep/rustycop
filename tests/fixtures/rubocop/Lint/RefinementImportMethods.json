@@ -1,0 +1,92 @@
+{
+"cop": "Lint/RefinementImportMethods",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/refinement_import_methods_spec.rb:7", "ruby": "3.1",
+"source": [
+"refine Foo do",
+"  include Bar",
+"end",
+""],
+"corrected": [
+"refine Foo do",
+"  import_methods Bar",
+"end",
+""],
+"offenses": [{"at":[2,3,2,9,7],"severity":"warning","message":"Use `import_methods` instead of `include` because it is deprecated in Ruby 3.1.","correctable":true,"safe":false,"edits":[[16,23,"import_methods"]]}]},
+{"spec": "lint/refinement_import_methods_spec.rb:22", "ruby": "3.1",
+"source": [
+"refine Foo do",
+"  prepend Bar",
+"end",
+""],
+"corrected": [
+"refine Foo do",
+"  import_methods Bar",
+"end",
+""],
+"offenses": [{"at":[2,3,2,9,7],"severity":"warning","message":"Use `import_methods` instead of `prepend` because it is deprecated in Ruby 3.1.","correctable":true,"safe":false,"edits":[[16,23,"import_methods"]]}]},
+{"spec": "lint/refinement_import_methods_spec.rb:39", "ruby": "3.1",
+"source": [
+"refine Foo do",
+"  import_methods Bar",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/refinement_import_methods_spec.rb:47", "ruby": "3.1",
+"source": [
+"refine Foo do",
+"  Bar.include Baz",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/refinement_import_methods_spec.rb:55", "ruby": "3.1",
+"source": [
+"include Foo",
+""],
+"offenses": []},
+{"spec": "lint/refinement_import_methods_spec.rb:63", "ruby": "3.2",
+"source": [
+"refine Foo do",
+"  include Bar",
+"end",
+""],
+"corrected": [
+"refine Foo do",
+"  import_methods Bar",
+"end",
+""],
+"offenses": [{"at":[2,3,2,9,7],"severity":"warning","message":"Use `import_methods` instead of `include` because it was removed in Ruby 3.2.","correctable":true,"safe":false,"edits":[[16,23,"import_methods"]]}]},
+{"spec": "lint/refinement_import_methods_spec.rb:78", "ruby": "3.2",
+"source": [
+"refine Foo do",
+"  prepend Bar",
+"end",
+""],
+"corrected": [
+"refine Foo do",
+"  import_methods Bar",
+"end",
+""],
+"offenses": [{"at":[2,3,2,9,7],"severity":"warning","message":"Use `import_methods` instead of `prepend` because it was removed in Ruby 3.2.","correctable":true,"safe":false,"edits":[[16,23,"import_methods"]]}]},
+{"spec": "lint/refinement_import_methods_spec.rb:95", "ruby": "3.0",
+"source": [
+"refine Foo do",
+"  include Bar",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/refinement_import_methods_spec.rb:103", "ruby": "3.0",
+"source": [
+"refine Foo do",
+"  prepend Bar",
+"end",
+""],
+"offenses": []}
+]
+}

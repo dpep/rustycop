@@ -1,0 +1,53 @@
+{
+"cop": "Layout/SpaceAfterSemicolon",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "layout/space_after_semicolon_spec.rb:7", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideBlockBraces":{}},
+"source": [
+"x = 1;y = 2",
+""],
+"corrected": [
+"x = 1; y = 2",
+""],
+"offenses": [{"at":[1,6,1,6,1],"severity":"convention","message":"Space missing after semicolon.","correctable":true,"safe":true,"edits":[[5,6,"; "]]}]},
+{"spec": "layout/space_after_semicolon_spec.rb:18", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideBlockBraces":{}},
+"source": ["x = 1;"],
+"offenses": []},
+{"spec": "layout/space_after_semicolon_spec.rb:22", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideBlockBraces":{}},
+"source": [
+"foo;; bar",
+""],
+"offenses": []},
+{"spec": "layout/space_after_semicolon_spec.rb:46", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideBlockBraces":{"Enabled":true,"EnforcedStyle":"space"}},
+"source": [
+"test { ;}",
+""],
+"corrected": [
+"test { ; }",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Space missing after semicolon.","correctable":true,"safe":true,"edits":[[7,8,"; "]]}]},
+{"spec": "layout/space_after_semicolon_spec.rb:30", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideBlockBraces":{"Enabled":true,"EnforcedStyle":"space"}},
+"source": ["test { ; }"],
+"offenses": []},
+{"spec": "layout/space_after_semicolon_spec.rb:34", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideBlockBraces":{"Enabled":true,"EnforcedStyle":"space"}},
+"source": [
+"\"#{ ;}\"",
+""],
+"offenses": []},
+{"spec": "layout/space_after_semicolon_spec.rb:63", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideBlockBraces":{"Enabled":true,"EnforcedStyle":"no_space"}},
+"source": ["test { ;}"],
+"offenses": []},
+{"spec": "layout/space_after_semicolon_spec.rb:30", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideBlockBraces":{"Enabled":true,"EnforcedStyle":"no_space"}},
+"source": ["test { ; }"],
+"offenses": []},
+{"spec": "layout/space_after_semicolon_spec.rb:34", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideBlockBraces":{"Enabled":true,"EnforcedStyle":"no_space"}},
+"source": [
+"\"#{ ;}\"",
+""],
+"offenses": []}
+]
+}

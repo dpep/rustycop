@@ -1,0 +1,79 @@
+{
+"cop": "Style/RedundantConstantBase",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/redundant_constant_base_spec.rb:7", "ruby": "2.7", "config": {"Lint/ConstantResolution":{"Enabled":false}},
+"source": [
+"class Foo",
+"  ::Bar",
+"end",
+""],
+"offenses": []},
+{"spec": "style/redundant_constant_base_spec.rb:17", "ruby": "2.7", "config": {"Lint/ConstantResolution":{"Enabled":false}},
+"source": [
+"module Foo",
+"  ::Bar",
+"end",
+""],
+"offenses": []},
+{"spec": "style/redundant_constant_base_spec.rb:27", "ruby": "2.7", "config": {"Lint/ConstantResolution":{"Enabled":false}},
+"source": [
+"::Bar",
+""],
+"corrected": [
+"Bar",
+""],
+"offenses": [{"at":[1,1,1,2,2],"severity":"convention","message":"Remove redundant `::`.","correctable":true,"safe":true,"edits":[[0,2,""]]}]},
+{"spec": "style/redundant_constant_base_spec.rb:40", "ruby": "2.7", "config": {"Lint/ConstantResolution":{"Enabled":false}},
+"source": [
+"::Bar::Baz",
+""],
+"corrected": [
+"Bar::Baz",
+""],
+"offenses": [{"at":[1,1,1,2,2],"severity":"convention","message":"Remove redundant `::`.","correctable":true,"safe":true,"edits":[[0,2,""]]}]},
+{"spec": "style/redundant_constant_base_spec.rb:53", "ruby": "2.7", "config": {"Lint/ConstantResolution":{"Enabled":false}},
+"source": [
+"class << self",
+"  ::Bar",
+"end",
+""],
+"corrected": [
+"class << self",
+"  Bar",
+"end",
+""],
+"offenses": [{"at":[2,3,2,4,2],"severity":"convention","message":"Remove redundant `::`.","correctable":true,"safe":true,"edits":[[16,18,""]]}]},
+{"spec": "style/redundant_constant_base_spec.rb:70", "ruby": "2.7", "config": {"Lint/ConstantResolution":{"Enabled":false}},
+"source": [
+"class Foo < ::Bar",
+"end",
+""],
+"corrected": [
+"class Foo < Bar",
+"end",
+""],
+"offenses": [{"at":[1,13,1,14,2],"severity":"convention","message":"Remove redundant `::`.","correctable":true,"safe":true,"edits":[[12,14,""]]}]},
+{"spec": "style/redundant_constant_base_spec.rb:85", "ruby": "2.7", "config": {"Lint/ConstantResolution":{"Enabled":false}},
+"source": [
+"class Foo < ::Bar",
+"  ::A",
+"end",
+""],
+"corrected": [
+"class Foo < Bar",
+"  ::A",
+"end",
+""],
+"offenses": [{"at":[1,13,1,14,2],"severity":"convention","message":"Remove redundant `::`.","correctable":true,"safe":true,"edits":[[12,14,""]]}]},
+{"spec": "style/redundant_constant_base_spec.rb:105", "ruby": "2.7", "config": {"Lint/ConstantResolution":{"Enabled":true}},
+"source": [
+"::Bar",
+""],
+"offenses": []}
+]
+}

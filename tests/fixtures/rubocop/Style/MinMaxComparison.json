@@ -1,0 +1,175 @@
+{
+"cop": "Style/MinMaxComparison",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/min_max_comparison_spec.rb:4", "ruby": "2.7",
+"source": [
+"a > b ? a : b",
+""],
+"corrected": [
+"[a, b].max",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use `[a, b].max` instead.","correctable":true,"safe":false,"edits":[[0,13,"[a, b].max"]]}]},
+{"spec": "style/min_max_comparison_spec.rb:15", "ruby": "2.7",
+"source": [
+"a >= b ? a : b",
+""],
+"corrected": [
+"[a, b].max",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use `[a, b].max` instead.","correctable":true,"safe":false,"edits":[[0,14,"[a, b].max"]]}]},
+{"spec": "style/min_max_comparison_spec.rb:26", "ruby": "2.7",
+"source": [
+"a < b ? b : a",
+""],
+"corrected": [
+"[a, b].max",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use `[a, b].max` instead.","correctable":true,"safe":false,"edits":[[0,13,"[a, b].max"]]}]},
+{"spec": "style/min_max_comparison_spec.rb:37", "ruby": "2.7",
+"source": [
+"a <= b ? b : a",
+""],
+"corrected": [
+"[a, b].max",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use `[a, b].max` instead.","correctable":true,"safe":false,"edits":[[0,14,"[a, b].max"]]}]},
+{"spec": "style/min_max_comparison_spec.rb:48", "ruby": "2.7",
+"source": [
+"a < b ? a : b",
+""],
+"corrected": [
+"[a, b].min",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use `[a, b].min` instead.","correctable":true,"safe":false,"edits":[[0,13,"[a, b].min"]]}]},
+{"spec": "style/min_max_comparison_spec.rb:59", "ruby": "2.7",
+"source": [
+"a <= b ? a : b",
+""],
+"corrected": [
+"[a, b].min",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use `[a, b].min` instead.","correctable":true,"safe":false,"edits":[[0,14,"[a, b].min"]]}]},
+{"spec": "style/min_max_comparison_spec.rb:70", "ruby": "2.7",
+"source": [
+"a > b ? b : a",
+""],
+"corrected": [
+"[a, b].min",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use `[a, b].min` instead.","correctable":true,"safe":false,"edits":[[0,13,"[a, b].min"]]}]},
+{"spec": "style/min_max_comparison_spec.rb:81", "ruby": "2.7",
+"source": [
+"a >= b ? b : a",
+""],
+"corrected": [
+"[a, b].min",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use `[a, b].min` instead.","correctable":true,"safe":false,"edits":[[0,14,"[a, b].min"]]}]},
+{"spec": "style/min_max_comparison_spec.rb:93", "ruby": "2.7",
+"source": [
+"(a >= b) ? b : a",
+""],
+"corrected": [
+"[a, b].min",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `[a, b].min` instead.","correctable":true,"safe":false,"edits":[[0,16,"[a, b].min"]]}]},
+{"spec": "style/min_max_comparison_spec.rb:104", "ruby": "2.7",
+"source": [
+"if a > b",
+"  a",
+"else",
+"  b",
+"end",
+""],
+"corrected": [
+"[a, b].max",
+""],
+"offenses": [{"at":[1,1,5,3,25],"severity":"convention","message":"Use `[a, b].max` instead.","correctable":true,"safe":false,"edits":[[0,25,"[a, b].max"]]}]},
+{"spec": "style/min_max_comparison_spec.rb:119", "ruby": "2.7",
+"source": [
+"if a < b",
+"  a",
+"else",
+"  b",
+"end",
+""],
+"corrected": [
+"[a, b].min",
+""],
+"offenses": [{"at":[1,1,5,3,25],"severity":"convention","message":"Use `[a, b].min` instead.","correctable":true,"safe":false,"edits":[[0,25,"[a, b].min"]]}]},
+{"spec": "style/min_max_comparison_spec.rb:134", "ruby": "2.7",
+"source": [
+"unless a > b",
+"  a",
+"else",
+"  b",
+"end",
+""],
+"corrected": [
+"[a, b].min",
+""],
+"offenses": [{"at":[1,1,5,3,29],"severity":"convention","message":"Use `[a, b].min` instead.","correctable":true,"safe":false,"edits":[[0,29,"[a, b].min"]]}]},
+{"spec": "style/min_max_comparison_spec.rb:149", "ruby": "2.7",
+"source": [
+"unless a < b",
+"  a",
+"else",
+"  b",
+"end",
+""],
+"corrected": [
+"[a, b].max",
+""],
+"offenses": [{"at":[1,1,5,3,29],"severity":"convention","message":"Use `[a, b].max` instead.","correctable":true,"safe":false,"edits":[[0,29,"[a, b].max"]]}]},
+{"spec": "style/min_max_comparison_spec.rb:164", "ruby": "2.7",
+"source": [
+"if x",
+"elsif a < b",
+"  a",
+"else",
+"  b",
+"end",
+""],
+"corrected": [
+"if x",
+"else",
+"  [a, b].min",
+"end",
+""],
+"offenses": [{"at":[2,1,5,3,24],"severity":"convention","message":"Use `[a, b].min` instead.","correctable":true,"safe":false,"edits":[[5,21,""],[28,29,"[a, b].min"]]}]},
+{"spec": "style/min_max_comparison_spec.rb:183", "ruby": "2.7",
+"source": [
+"a > b ? c : d",
+""],
+"offenses": []},
+{"spec": "style/min_max_comparison_spec.rb:189", "ruby": "2.7",
+"source": [
+"condition ? a : b",
+""],
+"offenses": []},
+{"spec": "style/min_max_comparison_spec.rb:195", "ruby": "2.7",
+"source": [
+"if a",
+"elsif foo(b)",
+"  b",
+"end",
+""],
+"offenses": []},
+{"spec": "style/min_max_comparison_spec.rb:204", "ruby": "2.7",
+"source": [
+"[a, b].max",
+""],
+"offenses": []},
+{"spec": "style/min_max_comparison_spec.rb:210", "ruby": "2.7",
+"source": [
+"[a, b].min",
+""],
+"offenses": []}
+]
+}

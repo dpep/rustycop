@@ -1,0 +1,136 @@
+{
+"cop": "Style/ItAssignment",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/it_assignment_spec.rb:4", "ruby": "2.7",
+"source": [
+"it = 5",
+""],
+"offenses": [{"at":[1,1,1,2,2],"severity":"convention","message":"`it` is the default block parameter; consider another name.","correctable":false}]},
+{"spec": "style/it_assignment_spec.rb:11", "ruby": "2.7",
+"source": [
+"def foo(it)",
+"end",
+""],
+"offenses": [{"at":[1,9,1,10,2],"severity":"convention","message":"`it` is the default block parameter; consider another name.","correctable":false}]},
+{"spec": "style/it_assignment_spec.rb:19", "ruby": "2.7",
+"source": [
+"def foo(it:)",
+"end",
+""],
+"offenses": [{"at":[1,9,1,10,2],"severity":"convention","message":"`it` is the default block parameter; consider another name.","correctable":false}]},
+{"spec": "style/it_assignment_spec.rb:27", "ruby": "2.7",
+"source": [
+"def foo(it = 5)",
+"end",
+""],
+"offenses": [{"at":[1,9,1,10,2],"severity":"convention","message":"`it` is the default block parameter; consider another name.","correctable":false}]},
+{"spec": "style/it_assignment_spec.rb:35", "ruby": "2.7",
+"source": [
+"def foo(it: 5)",
+"end",
+""],
+"offenses": [{"at":[1,9,1,10,2],"severity":"convention","message":"`it` is the default block parameter; consider another name.","correctable":false}]},
+{"spec": "style/it_assignment_spec.rb:43", "ruby": "2.7",
+"source": [
+"def foo(*it)",
+"end",
+""],
+"offenses": [{"at":[1,10,1,11,2],"severity":"convention","message":"`it` is the default block parameter; consider another name.","correctable":false}]},
+{"spec": "style/it_assignment_spec.rb:51", "ruby": "2.7",
+"source": [
+"def foo(**it)",
+"end",
+""],
+"offenses": [{"at":[1,11,1,12,2],"severity":"convention","message":"`it` is the default block parameter; consider another name.","correctable":false}]},
+{"spec": "style/it_assignment_spec.rb:59", "ruby": "2.7",
+"source": [
+"def foo(&it)",
+"end",
+""],
+"offenses": [{"at":[1,10,1,11,2],"severity":"convention","message":"`it` is the default block parameter; consider another name.","correctable":false}]},
+{"spec": "style/it_assignment_spec.rb:67", "ruby": "2.7",
+"source": [
+"foo { it = 5 }",
+""],
+"offenses": [{"at":[1,7,1,8,2],"severity":"convention","message":"`it` is the default block parameter; consider another name.","correctable":false}]},
+{"spec": "style/it_assignment_spec.rb:74", "ruby": "2.7",
+"source": [
+"foo do",
+"  it = 5",
+"  bar(it)",
+"end",
+""],
+"offenses": [{"at":[2,3,2,4,2],"severity":"convention","message":"`it` is the default block parameter; consider another name.","correctable":false}]},
+{"spec": "style/it_assignment_spec.rb:84", "ruby": "2.7",
+"source": [
+"foo { |x| it = x }",
+""],
+"offenses": [{"at":[1,11,1,12,2],"severity":"convention","message":"`it` is the default block parameter; consider another name.","correctable":false}]},
+{"spec": "style/it_assignment_spec.rb:91", "ruby": "2.7",
+"source": [
+"foo { it = _2 }",
+""],
+"offenses": [{"at":[1,7,1,8,2],"severity":"convention","message":"`it` is the default block parameter; consider another name.","correctable":false}]},
+{"spec": "style/it_assignment_spec.rb:98", "ruby": "2.7",
+"source": [
+"-> { it = 5 }",
+""],
+"offenses": [{"at":[1,6,1,7,2],"severity":"convention","message":"`it` is the default block parameter; consider another name.","correctable":false}]},
+{"spec": "style/it_assignment_spec.rb:105", "ruby": "2.7",
+"source": [
+"self.it = 5",
+""],
+"offenses": []},
+{"spec": "style/it_assignment_spec.rb:111", "ruby": "2.7",
+"source": [
+"foo { self.it = 5 }",
+""],
+"offenses": []},
+{"spec": "style/it_assignment_spec.rb:117", "ruby": "2.7",
+"source": [
+"@it = 5",
+""],
+"offenses": []},
+{"spec": "style/it_assignment_spec.rb:123", "ruby": "2.7",
+"source": [
+"foo { @it = 5 }",
+""],
+"offenses": []},
+{"spec": "style/it_assignment_spec.rb:129", "ruby": "2.7",
+"source": [
+"$it = 5",
+""],
+"offenses": []},
+{"spec": "style/it_assignment_spec.rb:135", "ruby": "2.7",
+"source": [
+"foo { $it = 5 }",
+""],
+"offenses": []},
+{"spec": "style/it_assignment_spec.rb:141", "ruby": "2.7",
+"source": [
+"IT = 5",
+""],
+"offenses": []},
+{"spec": "style/it_assignment_spec.rb:147", "ruby": "2.7",
+"source": [
+"def it",
+"end",
+""],
+"offenses": []},
+{"spec": "style/it_assignment_spec.rb:155", "ruby": "3.3",
+"source": [
+"foo { puts it }",
+""],
+"offenses": []},
+{"spec": "style/it_assignment_spec.rb:163", "ruby": "3.4",
+"source": [
+"foo { puts it }",
+""],
+"offenses": []}
+]
+}

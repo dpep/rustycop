@@ -1,0 +1,57 @@
+{
+"cop": "Naming/ClassAndModuleCamelCase",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AllowedNames": ["module_parent"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "naming/class_and_module_camel_case_spec.rb:4", "ruby": "2.7",
+"source": [
+"class My_Class",
+"end",
+"",
+"module My_Module",
+"end",
+""],
+"offenses": [
+{"at":[1,7,1,14,8],"severity":"convention","message":"Use CamelCase for classes and modules.","correctable":false},
+{"at":[4,8,4,16,9],"severity":"convention","message":"Use CamelCase for classes and modules.","correctable":false}]},
+{"spec": "naming/class_and_module_camel_case_spec.rb:16", "ruby": "2.7",
+"source": [
+"class Top::My_Class",
+"end",
+"",
+"module My_Module::Ala",
+"end",
+""],
+"offenses": [
+{"at":[1,7,1,19,13],"severity":"convention","message":"Use CamelCase for classes and modules.","correctable":false},
+{"at":[4,8,4,21,14],"severity":"convention","message":"Use CamelCase for classes and modules.","correctable":false}]},
+{"spec": "naming/class_and_module_camel_case_spec.rb:28", "ruby": "2.7",
+"source": [
+"class MyClass",
+"end",
+"",
+"module Mine",
+"end",
+""],
+"offenses": []},
+{"spec": "naming/class_and_module_camel_case_spec.rb:38", "ruby": "2.7",
+"source": [
+"class module_parent::MyClass",
+"end",
+""],
+"offenses": []},
+{"spec": "naming/class_and_module_camel_case_spec.rb:48", "ruby": "2.7", "config": {"Naming/ClassAndModuleCamelCase":{"AllowedNames":["getter_class","setter_class"]}},
+"source": [
+"class getter_class::MyClass",
+"end",
+"",
+"class setter_class::MyClass",
+"end",
+""],
+"offenses": []}
+]
+}

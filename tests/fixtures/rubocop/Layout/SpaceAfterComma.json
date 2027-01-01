@@ -1,0 +1,57 @@
+{
+"cop": "Layout/SpaceAfterComma",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "layout/space_after_comma_spec.rb:8", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideHashLiteralBraces":{}},
+"source": [
+"each { |s,t| }",
+""],
+"corrected": [
+"each { |s, t| }",
+""],
+"offenses": [{"at":[1,10,1,10,1],"severity":"convention","message":"Space missing after comma.","correctable":true,"safe":true,"edits":[[9,10,", "]]}]},
+{"spec": "layout/space_after_comma_spec.rb:21", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideHashLiteralBraces":{}},
+"source": ["each { |s, t,| }"],
+"offenses": []},
+{"spec": "layout/space_after_comma_spec.rb:8", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideHashLiteralBraces":{}},
+"source": [
+"formats[0,1]",
+""],
+"corrected": [
+"formats[0, 1]",
+""],
+"offenses": [{"at":[1,10,1,10,1],"severity":"convention","message":"Space missing after comma.","correctable":true,"safe":true,"edits":[[9,10,", "]]}]},
+{"spec": "layout/space_after_comma_spec.rb:21", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideHashLiteralBraces":{}},
+"source": ["formats[0,]"],
+"offenses": []},
+{"spec": "layout/space_after_comma_spec.rb:8", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideHashLiteralBraces":{}},
+"source": [
+"a(1,2)",
+""],
+"corrected": [
+"a(1, 2)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Space missing after comma.","correctable":true,"safe":true,"edits":[[3,4,", "]]}]},
+{"spec": "layout/space_after_comma_spec.rb:58", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideHashLiteralBraces":{"Enabled":true,"EnforcedStyle":"space"}},
+"source": [
+"{ foo:bar,}",
+""],
+"corrected": [
+"{ foo:bar, }",
+""],
+"offenses": [{"at":[1,10,1,10,1],"severity":"convention","message":"Space missing after comma.","correctable":true,"safe":true,"edits":[[9,10,", "]]}]},
+{"spec": "layout/space_after_comma_spec.rb:48", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideHashLiteralBraces":{"Enabled":true,"EnforcedStyle":"space"}},
+"source": ["{ foo:bar, }"],
+"offenses": []},
+{"spec": "layout/space_after_comma_spec.rb:75", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideHashLiteralBraces":{"Enabled":true,"EnforcedStyle":"no_space"}},
+"source": ["{foo:bar,}"],
+"offenses": []},
+{"spec": "layout/space_after_comma_spec.rb:48", "ruby": "2.7", "bare": true, "config": {"Layout/SpaceInsideHashLiteralBraces":{"Enabled":true,"EnforcedStyle":"no_space"}},
+"source": ["{ foo:bar, }"],
+"offenses": []}
+]
+}

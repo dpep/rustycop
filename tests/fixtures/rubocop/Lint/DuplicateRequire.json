@@ -1,0 +1,142 @@
+{
+"cop": "Lint/DuplicateRequire",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/duplicate_require_spec.rb:4", "ruby": "2.7",
+"source": [
+"require 'foo'",
+"require 'foo'",
+""],
+"corrected": [
+"require 'foo'",
+""],
+"offenses": [{"at":[2,1,2,13,13],"severity":"warning","message":"Duplicate `require` detected.","correctable":true,"safe":false,"edits":[[14,28,""]]}]},
+{"spec": "lint/duplicate_require_spec.rb:16", "ruby": "2.7",
+"source": [
+"require_relative '../bar'",
+"require_relative '../bar'",
+""],
+"corrected": [
+"require_relative '../bar'",
+""],
+"offenses": [{"at":[2,1,2,25,25],"severity":"warning","message":"Duplicate `require_relative` detected.","correctable":true,"safe":false,"edits":[[26,52,""]]}]},
+{"spec": "lint/duplicate_require_spec.rb:28", "ruby": "2.7",
+"source": [
+"require 'foo'",
+"Kernel.require 'foo'",
+""],
+"corrected": [
+"require 'foo'",
+""],
+"offenses": [{"at":[2,1,2,20,20],"severity":"warning","message":"Duplicate `require` detected.","correctable":true,"safe":false,"edits":[[14,35,""]]}]},
+{"spec": "lint/duplicate_require_spec.rb:40", "ruby": "2.7",
+"source": [
+"require 'foo'",
+"require_relative '../bar'",
+"require 'foo/baz'",
+"require_relative '../bar'",
+"Kernel.require 'foo'",
+"require 'quux'",
+""],
+"corrected": [
+"require 'foo'",
+"require_relative '../bar'",
+"require 'foo/baz'",
+"require 'quux'",
+""],
+"offenses": [
+{"at":[4,1,4,25,25],"severity":"warning","message":"Duplicate `require_relative` detected.","correctable":true,"safe":false,"edits":[[58,84,""]]},
+{"at":[5,1,5,20,20],"severity":"warning","message":"Duplicate `require` detected.","correctable":true,"safe":false,"edits":[[84,105,""]]}]},
+{"spec": "lint/duplicate_require_spec.rb:60", "ruby": "2.7",
+"source": [
+"require 'foo'",
+"def m",
+"end",
+"require 'foo'",
+""],
+"corrected": [
+"require 'foo'",
+"def m",
+"end",
+""],
+"offenses": [{"at":[4,1,4,13,13],"severity":"warning","message":"Duplicate `require` detected.","correctable":true,"safe":false,"edits":[[24,38,""]]}]},
+{"spec": "lint/duplicate_require_spec.rb:76", "ruby": "2.7",
+"source": [
+"def m",
+"  require 'foo'",
+"  require 'foo'",
+"end",
+""],
+"corrected": [
+"def m",
+"  require 'foo'",
+"end",
+""],
+"offenses": [{"at":[3,3,3,15,13],"severity":"warning","message":"Duplicate `require` detected.","correctable":true,"safe":false,"edits":[[22,38,""]]}]},
+{"spec": "lint/duplicate_require_spec.rb:92", "ruby": "2.7",
+"source": [
+"\"#{require 'foo'",
+"require 'foo'}\"",
+""],
+"corrected": [
+"\"#{require 'foo'",
+"}\"",
+""],
+"offenses": [{"at":[2,1,2,13,13],"severity":"warning","message":"Duplicate `require` detected.","correctable":true,"safe":false,"edits":[[17,30,""]]}]},
+{"spec": "lint/duplicate_require_spec.rb:105", "ruby": "2.7",
+"source": [
+"require 'foo'",
+"require 'foo' # comment",
+"require 'bar'",
+""],
+"corrected": [
+"require 'foo'",
+"require 'bar'",
+""],
+"offenses": [{"at":[2,1,2,13,13],"severity":"warning","message":"Duplicate `require` detected.","correctable":true,"safe":false,"edits":[[14,38,""]]}]},
+{"spec": "lint/duplicate_require_spec.rb:119", "ruby": "2.7",
+"source": [
+"require 'foo' and require 'foo'",
+""],
+"offenses": []},
+{"spec": "lint/duplicate_require_spec.rb:125", "ruby": "2.7",
+"source": [
+"do_something(require('foo'), require('foo'))",
+""],
+"offenses": []},
+{"spec": "lint/duplicate_require_spec.rb:131", "ruby": "2.7",
+"source": [
+"require 'foo'",
+"require 'bar'",
+""],
+"offenses": []},
+{"spec": "lint/duplicate_require_spec.rb:138", "ruby": "2.7",
+"source": [
+"require 'foo'",
+""],
+"offenses": []},
+{"spec": "lint/duplicate_require_spec.rb:144", "ruby": "2.7",
+"source": [
+"require 'feature'",
+"require_relative 'feature'",
+""],
+"offenses": []},
+{"spec": "lint/duplicate_require_spec.rb:151", "ruby": "2.7",
+"source": [
+"params.require(:user)",
+"params.require(:user)",
+""],
+"offenses": []},
+{"spec": "lint/duplicate_require_spec.rb:158", "ruby": "2.7",
+"source": [
+"require 'foo'",
+"My::Kernel.require 'foo'",
+""],
+"offenses": []}
+]
+}

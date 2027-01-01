@@ -1,0 +1,19 @@
+{
+"cop": "Lint/NameTypo",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"CheckConstants": true,
+"CheckMethods": true,
+"AllowedNames": [],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/name_typo_spec.rb:4", "ruby": "2.7",
+"source": [
+"Services::UserCraetor.new",
+"Report.generate_sumary",
+""],
+"offenses": []}
+]
+}

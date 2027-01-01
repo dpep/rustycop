@@ -1,0 +1,228 @@
+{
+"cop": "Style/OrAssignment",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/or_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo = foo ? foo : 'default'",
+""],
+"corrected": [
+"foo ||= 'default'",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"convention","message":"Use the double pipe equals operator `||=` instead.","correctable":true,"safe":true,"edits":[[0,27,"foo ||= 'default'"]]}]},
+{"spec": "style/or_assignment_spec.rb:16", "ruby": "2.7",
+"source": [
+"@foo = @foo ? @foo : 'default'",
+""],
+"corrected": [
+"@foo ||= 'default'",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Use the double pipe equals operator `||=` instead.","correctable":true,"safe":true,"edits":[[0,30,"@foo ||= 'default'"]]}]},
+{"spec": "style/or_assignment_spec.rb:27", "ruby": "2.7",
+"source": [
+"@@foo = @@foo ? @@foo : 'default'",
+""],
+"corrected": [
+"@@foo ||= 'default'",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Use the double pipe equals operator `||=` instead.","correctable":true,"safe":true,"edits":[[0,33,"@@foo ||= 'default'"]]}]},
+{"spec": "style/or_assignment_spec.rb:38", "ruby": "2.7",
+"source": [
+"$foo = $foo ? $foo : 'default'",
+""],
+"corrected": [
+"$foo ||= 'default'",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Use the double pipe equals operator `||=` instead.","correctable":true,"safe":true,"edits":[[0,30,"$foo ||= 'default'"]]}]},
+{"spec": "style/or_assignment_spec.rb:49", "ruby": "2.7",
+"source": ["foo = bar ? foo : 3"],
+"offenses": []},
+{"spec": "style/or_assignment_spec.rb:49", "ruby": "2.7",
+"source": ["foo = foo ? bar : 3"],
+"offenses": []},
+{"spec": "style/or_assignment_spec.rb:56", "ruby": "2.7",
+"source": [
+"foo = if foo",
+"        foo",
+"      else",
+"        'default'",
+"      end",
+""],
+"corrected": [
+"foo ||= 'default'",
+""],
+"offenses": [{"at":[1,1,5,9,63],"severity":"convention","message":"Use the double pipe equals operator `||=` instead.","correctable":true,"safe":true,"edits":[[0,63,"foo ||= 'default'"]]}]},
+{"spec": "style/or_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"@foo = if @foo",
+"         @foo",
+"       else",
+"         'default'",
+"       end",
+""],
+"corrected": [
+"@foo ||= 'default'",
+""],
+"offenses": [{"at":[1,1,5,10,70],"severity":"convention","message":"Use the double pipe equals operator `||=` instead.","correctable":true,"safe":true,"edits":[[0,70,"@foo ||= 'default'"]]}]},
+{"spec": "style/or_assignment_spec.rb:86", "ruby": "2.7",
+"source": [
+"@@foo = if @@foo",
+"          @@foo",
+"        else",
+"          'default'",
+"        end",
+""],
+"corrected": [
+"@@foo ||= 'default'",
+""],
+"offenses": [{"at":[1,1,5,11,77],"severity":"convention","message":"Use the double pipe equals operator `||=` instead.","correctable":true,"safe":true,"edits":[[0,77,"@@foo ||= 'default'"]]}]},
+{"spec": "style/or_assignment_spec.rb:101", "ruby": "2.7",
+"source": [
+"$foo = if $foo",
+"         $foo",
+"       else",
+"         'default'",
+"       end",
+""],
+"corrected": [
+"$foo ||= 'default'",
+""],
+"offenses": [{"at":[1,1,5,10,70],"severity":"convention","message":"Use the double pipe equals operator `||=` instead.","correctable":true,"safe":true,"edits":[[0,70,"$foo ||= 'default'"]]}]},
+{"spec": "style/or_assignment_spec.rb:116", "ruby": "2.7",
+"source": [
+"foo = if foo",
+"        bar",
+"      else",
+"        3",
+"      end",
+""],
+"offenses": []},
+{"spec": "style/or_assignment_spec.rb:116", "ruby": "2.7",
+"source": [
+"foo = if bar",
+"        foo",
+"      else",
+"        3",
+"      end",
+""],
+"offenses": []},
+{"spec": "style/or_assignment_spec.rb:135", "ruby": "2.7",
+"source": [
+"foo = 'default' unless foo",
+""],
+"corrected": [
+"foo ||= 'default'",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Use the double pipe equals operator `||=` instead.","correctable":true,"safe":true,"edits":[[0,26,"foo ||= 'default'"]]}]},
+{"spec": "style/or_assignment_spec.rb:146", "ruby": "2.7",
+"source": [
+"@foo = 'default' unless @foo",
+""],
+"corrected": [
+"@foo ||= 'default'",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Use the double pipe equals operator `||=` instead.","correctable":true,"safe":true,"edits":[[0,28,"@foo ||= 'default'"]]}]},
+{"spec": "style/or_assignment_spec.rb:157", "ruby": "2.7",
+"source": [
+"@@foo = 'default' unless @@foo",
+""],
+"corrected": [
+"@@foo ||= 'default'",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Use the double pipe equals operator `||=` instead.","correctable":true,"safe":true,"edits":[[0,30,"@@foo ||= 'default'"]]}]},
+{"spec": "style/or_assignment_spec.rb:168", "ruby": "2.7",
+"source": [
+"$foo = 'default' unless $foo",
+""],
+"corrected": [
+"$foo ||= 'default'",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Use the double pipe equals operator `||=` instead.","correctable":true,"safe":true,"edits":[[0,28,"$foo ||= 'default'"]]}]},
+{"spec": "style/or_assignment_spec.rb:179", "ruby": "2.7",
+"source": ["foo = 3 unless bar"],
+"offenses": []},
+{"spec": "style/or_assignment_spec.rb:179", "ruby": "2.7",
+"source": [
+"unless foo",
+"  bar = 3",
+"end",
+""],
+"offenses": []},
+{"spec": "style/or_assignment_spec.rb:190", "ruby": "2.7",
+"source": [
+"foo = nil",
+"unless foo",
+"  foo = 'default'",
+"end",
+""],
+"corrected": [
+"foo = nil",
+"foo ||= 'default'",
+""],
+"offenses": [{"at":[2,1,4,3,32],"severity":"convention","message":"Use the double pipe equals operator `||=` instead.","correctable":true,"safe":true,"edits":[[10,42,"foo ||= 'default'"]]}]},
+{"spec": "style/or_assignment_spec.rb:205", "ruby": "2.7",
+"source": [
+"@foo = nil",
+"unless @foo",
+"  @foo = 'default'",
+"end",
+""],
+"corrected": [
+"@foo = nil",
+"@foo ||= 'default'",
+""],
+"offenses": [{"at":[2,1,4,3,34],"severity":"convention","message":"Use the double pipe equals operator `||=` instead.","correctable":true,"safe":true,"edits":[[11,45,"@foo ||= 'default'"]]}]},
+{"spec": "style/or_assignment_spec.rb:220", "ruby": "2.7",
+"source": [
+"@@foo = nil",
+"unless @@foo",
+"  @@foo = 'default'",
+"end",
+""],
+"corrected": [
+"@@foo = nil",
+"@@foo ||= 'default'",
+""],
+"offenses": [{"at":[2,1,4,3,36],"severity":"convention","message":"Use the double pipe equals operator `||=` instead.","correctable":true,"safe":true,"edits":[[12,48,"@@foo ||= 'default'"]]}]},
+{"spec": "style/or_assignment_spec.rb:235", "ruby": "2.7",
+"source": [
+"$foo = nil",
+"unless $foo",
+"  $foo = 'default'",
+"end",
+""],
+"corrected": [
+"$foo = nil",
+"$foo ||= 'default'",
+""],
+"offenses": [{"at":[2,1,4,3,34],"severity":"convention","message":"Use the double pipe equals operator `||=` instead.","correctable":true,"safe":true,"edits":[[11,45,"$foo ||= 'default'"]]}]},
+{"spec": "style/or_assignment_spec.rb:260", "ruby": "2.7",
+"source": [
+"foo = nil",
+"if foo",
+"else",
+"  foo = 2",
+"end",
+""],
+"corrected": [
+"foo = nil",
+"foo ||= 2",
+""],
+"offenses": [{"at":[2,1,5,3,25],"severity":"convention","message":"Use the double pipe equals operator `||=` instead.","correctable":true,"safe":true,"edits":[[10,35,"foo ||= 2"]]}]},
+{"spec": "style/or_assignment_spec.rb:278", "ruby": "2.7",
+"source": [
+"foo = if foo",
+"        foo",
+"      elsif",
+"        bar",
+"      else",
+"        'default'",
+"      end",
+""],
+"offenses": []}
+]
+}

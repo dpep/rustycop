@@ -1,0 +1,391 @@
+{
+"cop": "Style/EmptyLiteral",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/empty_literal_spec.rb:27", "ruby": "2.7",
+"source": ["test = Array.new(3)"],
+"offenses": []},
+{"spec": "style/empty_literal_spec.rb:31", "ruby": "2.7",
+"source": [
+"puts { Array.new }",
+""],
+"corrected": [
+"puts { [] }",
+""],
+"offenses": [{"at":[1,8,1,16,9],"severity":"convention","message":"Use array literal `[]` instead of `Array.new`.","correctable":true,"safe":true,"edits":[[7,16,"[]"]]}]},
+{"spec": "style/empty_literal_spec.rb:42", "ruby": "2.7",
+"source": ["test = Array.new { 1 }"],
+"offenses": []},
+{"spec": "style/empty_literal_spec.rb:46", "ruby": "2.7",
+"source": ["test = ::Array.new { 1 }"],
+"offenses": []},
+{"spec": "style/empty_literal_spec.rb:50", "ruby": "2.7",
+"source": ["puts { Array.new { 1 } }"],
+"offenses": []},
+{"spec": "style/empty_literal_spec.rb:54", "ruby": "2.7",
+"source": ["Array[3]"],
+"offenses": []},
+{"spec": "style/empty_literal_spec.rb:58", "ruby": "2.7",
+"source": ["Array [3]"],
+"offenses": []},
+{"spec": "style/empty_literal_spec.rb:6", "ruby": "2.7",
+"source": [
+"test = Array.new()",
+""],
+"corrected": [
+"test = []",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"convention","message":"Use array literal `[]` instead of `Array.new()`.","correctable":true,"safe":true,"edits":[[7,18,"[]"]]}]},
+{"spec": "style/empty_literal_spec.rb:6", "ruby": "2.7",
+"source": [
+"test = Array.new",
+""],
+"corrected": [
+"test = []",
+""],
+"offenses": [{"at":[1,8,1,16,9],"severity":"convention","message":"Use array literal `[]` instead of `Array.new`.","correctable":true,"safe":true,"edits":[[7,16,"[]"]]}]},
+{"spec": "style/empty_literal_spec.rb:6", "ruby": "2.7",
+"source": [
+"test = ::Array.new()",
+""],
+"corrected": [
+"test = []",
+""],
+"offenses": [{"at":[1,8,1,20,13],"severity":"convention","message":"Use array literal `[]` instead of `::Array.new()`.","correctable":true,"safe":true,"edits":[[7,20,"[]"]]}]},
+{"spec": "style/empty_literal_spec.rb:6", "ruby": "2.7",
+"source": [
+"test = Array.new([])",
+""],
+"corrected": [
+"test = []",
+""],
+"offenses": [{"at":[1,8,1,20,13],"severity":"convention","message":"Use array literal `[]` instead of `Array.new([])`.","correctable":true,"safe":true,"edits":[[7,20,"[]"]]}]},
+{"spec": "style/empty_literal_spec.rb:6", "ruby": "2.7",
+"source": [
+"test = Array[]",
+""],
+"corrected": [
+"test = []",
+""],
+"offenses": [{"at":[1,8,1,14,7],"severity":"convention","message":"Use array literal `[]` instead of `Array[]`.","correctable":true,"safe":true,"edits":[[7,14,"[]"]]}]},
+{"spec": "style/empty_literal_spec.rb:6", "ruby": "2.7",
+"source": [
+"test = Array([])",
+""],
+"corrected": [
+"test = []",
+""],
+"offenses": [{"at":[1,8,1,16,9],"severity":"convention","message":"Use array literal `[]` instead of `Array([])`.","correctable":true,"safe":true,"edits":[[7,16,"[]"]]}]},
+{"spec": "style/empty_literal_spec.rb:85", "ruby": "2.7",
+"source": ["Hash[3,4]"],
+"offenses": []},
+{"spec": "style/empty_literal_spec.rb:89", "ruby": "2.7",
+"source": ["Hash [3,4]"],
+"offenses": []},
+{"spec": "style/empty_literal_spec.rb:93", "ruby": "2.7",
+"source": ["test = Hash.new(3)"],
+"offenses": []},
+{"spec": "style/empty_literal_spec.rb:97", "ruby": "2.7",
+"source": ["test = ::Hash.new(3)"],
+"offenses": []},
+{"spec": "style/empty_literal_spec.rb:101", "ruby": "2.7",
+"source": ["test = Hash.new { block }"],
+"offenses": []},
+{"spec": "style/empty_literal_spec.rb:105", "ruby": "2.7",
+"source": ["test = ::Hash.new { block }"],
+"offenses": []},
+{"spec": "style/empty_literal_spec.rb:109", "ruby": "2.7",
+"source": ["Hash.new([])"],
+"offenses": []},
+{"spec": "style/empty_literal_spec.rb:137", "ruby": "2.7",
+"source": [
+"puts { Hash.new }",
+""],
+"corrected": [
+"puts { {} }",
+""],
+"offenses": [{"at":[1,8,1,15,8],"severity":"convention","message":"Use hash literal `{}` instead of `Hash.new`.","correctable":true,"safe":true,"edits":[[7,15,"{}"]]}]},
+{"spec": "style/empty_literal_spec.rb:148", "ruby": "2.7",
+"source": [
+"test = Hash.new",
+"Hash.new.merge(\"a\" => 3)",
+"yadayada.map { a }.reduce(Hash.new, :merge)",
+""],
+"corrected": [
+"test = {}",
+"{}.merge(\"a\" => 3)",
+"yadayada.map { a }.reduce({}, :merge)",
+""],
+"offenses": [
+{"at":[1,8,1,15,8],"severity":"convention","message":"Use hash literal `{}` instead of `Hash.new`.","correctable":true,"safe":true,"edits":[[7,15,"{}"]]},
+{"at":[2,1,2,8,8],"severity":"convention","message":"Use hash literal `{}` instead of `Hash.new`.","correctable":true,"safe":true,"edits":[[16,24,"{}"]]},
+{"at":[3,27,3,34,8],"severity":"convention","message":"Use hash literal `{}` instead of `Hash.new`.","correctable":true,"safe":true,"edits":[[67,75,"{}"]]}]},
+{"spec": "style/empty_literal_spec.rb:165", "ruby": "2.7",
+"source": [
+"yadayada.map { a }.reduce Hash.new",
+""],
+"corrected": [
+"yadayada.map { a }.reduce({})",
+""],
+"offenses": [{"at":[1,27,1,34,8],"severity":"convention","message":"Use hash literal `{}` instead of `Hash.new`.","correctable":true,"safe":true,"edits":[[25,34,"({})"]]}]},
+{"spec": "style/empty_literal_spec.rb:176", "ruby": "2.7",
+"source": [
+"yadayada.map { a }.reduce Hash.new, :merge",
+""],
+"corrected": [
+"yadayada.map { a }.reduce({}, :merge)",
+""],
+"offenses": [{"at":[1,27,1,34,8],"severity":"convention","message":"Use hash literal `{}` instead of `Hash.new`.","correctable":true,"safe":true,"edits":[[25,42,"({}, :merge)"]]}]},
+{"spec": "style/empty_literal_spec.rb:188", "ruby": "2.7",
+"source": [
+"def foo",
+"  super Hash.new",
+"end",
+""],
+"corrected": [
+"def foo",
+"  super({})",
+"end",
+""],
+"offenses": [{"at":[2,9,2,16,8],"severity":"convention","message":"Use hash literal `{}` instead of `Hash.new`.","correctable":true,"safe":true,"edits":[[15,24,"({})"]]}]},
+{"spec": "style/empty_literal_spec.rb:204", "ruby": "2.7",
+"source": [
+"assert_equal Hash[], foo",
+""],
+"corrected": [
+"assert_equal({}, foo)",
+""],
+"offenses": [{"at":[1,14,1,19,6],"severity":"convention","message":"Use hash literal `{}` instead of `Hash[]`.","correctable":true,"safe":true,"edits":[[12,24,"({}, foo)"]]}]},
+{"spec": "style/empty_literal_spec.rb:216", "ruby": "2.7",
+"source": [
+"puts Hash([])",
+""],
+"corrected": [
+"puts({})",
+""],
+"offenses": [{"at":[1,6,1,13,8],"severity":"convention","message":"Use hash literal `{}` instead of `Hash([])`.","correctable":true,"safe":true,"edits":[[4,13,"({})"]]}]},
+{"spec": "style/empty_literal_spec.rb:228", "ruby": "2.7",
+"source": [
+"def foo",
+"  super Hash.new, something",
+"end",
+""],
+"corrected": [
+"def foo",
+"  super({}, something)",
+"end",
+""],
+"offenses": [{"at":[2,9,2,16,8],"severity":"convention","message":"Use hash literal `{}` instead of `Hash.new`.","correctable":true,"safe":true,"edits":[[15,35,"({}, something)"]]}]},
+{"spec": "style/empty_literal_spec.rb:243", "ruby": "2.7",
+"source": [
+"foo[Hash[]]",
+""],
+"corrected": [
+"foo[{}]",
+""],
+"offenses": [{"at":[1,5,1,10,6],"severity":"convention","message":"Use hash literal `{}` instead of `Hash[]`.","correctable":true,"safe":true,"edits":[[4,10,"{}"]]}]},
+{"spec": "style/empty_literal_spec.rb:254", "ruby": "2.7",
+"source": [
+"foo[Hash.new] = bar",
+""],
+"corrected": [
+"foo[{}] = bar",
+""],
+"offenses": [{"at":[1,5,1,12,8],"severity":"convention","message":"Use hash literal `{}` instead of `Hash.new`.","correctable":true,"safe":true,"edits":[[4,12,"{}"]]}]},
+{"spec": "style/empty_literal_spec.rb:265", "ruby": "2.7",
+"source": [
+"foo == Hash.new",
+""],
+"corrected": [
+"foo == {}",
+""],
+"offenses": [{"at":[1,8,1,15,8],"severity":"convention","message":"Use hash literal `{}` instead of `Hash.new`.","correctable":true,"safe":true,"edits":[[7,15,"{}"]]}]},
+{"spec": "style/empty_literal_spec.rb:276", "ruby": "2.7",
+"source": [
+"foo.== Hash.new",
+""],
+"corrected": [
+"foo.==({})",
+""],
+"offenses": [{"at":[1,8,1,15,8],"severity":"convention","message":"Use hash literal `{}` instead of `Hash.new`.","correctable":true,"safe":true,"edits":[[6,15,"({})"]]}]},
+{"spec": "style/empty_literal_spec.rb:287", "ruby": "2.7",
+"source": [
+"foo.[] Hash.new, bar",
+""],
+"corrected": [
+"foo.[]({}, bar)",
+""],
+"offenses": [{"at":[1,8,1,15,8],"severity":"convention","message":"Use hash literal `{}` instead of `Hash.new`.","correctable":true,"safe":true,"edits":[[6,20,"({}, bar)"]]}]},
+{"spec": "style/empty_literal_spec.rb:65", "ruby": "2.7",
+"source": [
+"test = Hash.new()",
+""],
+"corrected": [
+"test = {}",
+""],
+"offenses": [{"at":[1,8,1,17,10],"severity":"convention","message":"Use hash literal `{}` instead of `Hash.new()`.","correctable":true,"safe":true,"edits":[[7,17,"{}"]]}]},
+{"spec": "style/empty_literal_spec.rb:65", "ruby": "2.7",
+"source": [
+"test = Hash.new",
+""],
+"corrected": [
+"test = {}",
+""],
+"offenses": [{"at":[1,8,1,15,8],"severity":"convention","message":"Use hash literal `{}` instead of `Hash.new`.","correctable":true,"safe":true,"edits":[[7,15,"{}"]]}]},
+{"spec": "style/empty_literal_spec.rb:65", "ruby": "2.7",
+"source": [
+"test = ::Hash.new()",
+""],
+"corrected": [
+"test = {}",
+""],
+"offenses": [{"at":[1,8,1,19,12],"severity":"convention","message":"Use hash literal `{}` instead of `::Hash.new()`.","correctable":true,"safe":true,"edits":[[7,19,"{}"]]}]},
+{"spec": "style/empty_literal_spec.rb:65", "ruby": "2.7",
+"source": [
+"test = Hash[]",
+""],
+"corrected": [
+"test = {}",
+""],
+"offenses": [{"at":[1,8,1,13,6],"severity":"convention","message":"Use hash literal `{}` instead of `Hash[]`.","correctable":true,"safe":true,"edits":[[7,13,"{}"]]}]},
+{"spec": "style/empty_literal_spec.rb:65", "ruby": "2.7",
+"source": [
+"test = Hash([])",
+""],
+"corrected": [
+"test = {}",
+""],
+"offenses": [{"at":[1,8,1,15,8],"severity":"convention","message":"Use hash literal `{}` instead of `Hash([])`.","correctable":true,"safe":true,"edits":[[7,15,"{}"]]}]},
+{"spec": "style/empty_literal_spec.rb:114", "ruby": "2.7",
+"source": ["test = Hash.new { _1[_2] = [] }"],
+"offenses": []},
+{"spec": "style/empty_literal_spec.rb:118", "ruby": "2.7",
+"source": ["test = ::Hash.new { _1[_2] = [] }"],
+"offenses": []},
+{"spec": "style/empty_literal_spec.rb:122", "ruby": "2.7",
+"source": ["test = Array.new { _1 }"],
+"offenses": []},
+{"spec": "style/empty_literal_spec.rb:128", "ruby": "3.4",
+"source": ["test = Array.new { it }"],
+"offenses": []},
+{"spec": "style/empty_literal_spec.rb:132", "ruby": "3.4",
+"source": ["test = Hash.new { it }"],
+"offenses": []},
+{"spec": "style/empty_literal_spec.rb:302", "ruby": "2.7", "config": {"Style/FrozenStringLiteralComment":{"Enabled":false}},
+"source": [
+"test = String.new()",
+""],
+"corrected": [
+"test = ''",
+""],
+"offenses": [{"at":[1,8,1,19,12],"severity":"convention","message":"Use string literal `''` instead of `String.new`.","correctable":true,"safe":true,"edits":[[7,19,"''"]]}]},
+{"spec": "style/empty_literal_spec.rb:313", "ruby": "2.7", "config": {"Style/FrozenStringLiteralComment":{"Enabled":false}},
+"source": [
+"test = String.new",
+""],
+"corrected": [
+"test = ''",
+""],
+"offenses": [{"at":[1,8,1,17,10],"severity":"convention","message":"Use string literal `''` instead of `String.new`.","correctable":true,"safe":true,"edits":[[7,17,"''"]]}]},
+{"spec": "style/empty_literal_spec.rb:324", "ruby": "2.7", "config": {"Style/FrozenStringLiteralComment":{"Enabled":false}},
+"source": [
+"test = ::String.new",
+""],
+"corrected": [
+"test = ''",
+""],
+"offenses": [{"at":[1,8,1,19,12],"severity":"convention","message":"Use string literal `''` instead of `String.new`.","correctable":true,"safe":true,"edits":[[7,19,"''"]]}]},
+{"spec": "style/empty_literal_spec.rb:335", "ruby": "2.7", "config": {"Style/FrozenStringLiteralComment":{"Enabled":false}},
+"source": ["test = String.new(\"top\")"],
+"offenses": []},
+{"spec": "style/empty_literal_spec.rb:339", "ruby": "2.7", "config": {"Style/FrozenStringLiteralComment":{"Enabled":false}},
+"source": ["test = ::String.new(\"top\")"],
+"offenses": []},
+{"spec": "style/empty_literal_spec.rb:348", "ruby": "2.7", "config": {"Style/FrozenStringLiteralComment":{"Enabled":false},"Style/StringLiterals":{"EnforcedStyle":"double_quotes"}},
+"source": [
+"test = String.new",
+""],
+"corrected": [
+"test = \"\"",
+""],
+"offenses": [{"at":[1,8,1,17,10],"severity":"convention","message":"Use string literal `\"\"` instead of `String.new`.","correctable":true,"safe":true,"edits":[[7,17,"\"\""]]}]},
+{"spec": "style/empty_literal_spec.rb:359", "ruby": "2.7", "config": {"Style/FrozenStringLiteralComment":{"Enabled":false},"Style/StringLiterals":{"EnforcedStyle":"double_quotes"}},
+"source": [
+"test = ::String.new",
+""],
+"corrected": [
+"test = \"\"",
+""],
+"offenses": [{"at":[1,8,1,19,12],"severity":"convention","message":"Use string literal `\"\"` instead of `String.new`.","correctable":true,"safe":true,"edits":[[7,19,"\"\""]]}]},
+{"spec": "style/empty_literal_spec.rb:372", "ruby": "2.3", "config": {"Style/FrozenStringLiteralComment":{"Enabled":false}},
+"source": [
+"# frozen_string_literal: true",
+"test = String.new",
+""],
+"offenses": []},
+{"spec": "style/empty_literal_spec.rb:384", "ruby": "2.7", "config": {"Style/FrozenStringLiteralComment":{"Enabled":true}},
+"source": [
+"test = String.new",
+""],
+"offenses": []},
+{"spec": "style/empty_literal_spec.rb:392", "ruby": "2.7", "config": {"Style/FrozenStringLiteralComment":{"Enabled":true}},
+"source": [
+"# frozen_string_literal: false",
+"test = String.new",
+""],
+"corrected": [
+"# frozen_string_literal: false",
+"test = ''",
+""],
+"offenses": [{"at":[2,8,2,17,10],"severity":"convention","message":"Use string literal `''` instead of `String.new`.","correctable":true,"safe":true,"edits":[[38,48,"''"]]}]},
+{"spec": "style/empty_literal_spec.rb:413", "ruby": "2.7", "bare": true, "config": {"AllCops":{"StringLiteralsFrozenByDefault":true}},
+"source": [
+"test = String.new",
+""],
+"offenses": []},
+{"spec": "style/empty_literal_spec.rb:421", "ruby": "2.7", "bare": true, "config": {"AllCops":{"StringLiteralsFrozenByDefault":true}},
+"source": [
+"# frozen_string_literal: true",
+"  test = String.new",
+""],
+"offenses": []},
+{"spec": "style/empty_literal_spec.rb:430", "ruby": "2.7", "bare": true, "config": {"AllCops":{"StringLiteralsFrozenByDefault":true}},
+"source": [
+"# frozen_string_literal: false",
+"test = String.new",
+""],
+"corrected": [
+"# frozen_string_literal: false",
+"test = ''",
+""],
+"offenses": [{"at":[2,8,2,17,10],"severity":"convention","message":"Use string literal `''` instead of `String.new`.","correctable":true,"safe":true,"edits":[[38,48,"''"]]}]},
+{"spec": "style/empty_literal_spec.rb:451", "ruby": "2.7", "bare": true, "config": {"AllCops":{"StringLiteralsFrozenByDefault":false}},
+"source": [
+"test = String.new",
+""],
+"corrected": [
+"test = ''",
+""],
+"offenses": [{"at":[1,8,1,17,10],"severity":"convention","message":"Use string literal `''` instead of `String.new`.","correctable":true,"safe":true,"edits":[[7,17,"''"]]}]},
+{"spec": "style/empty_literal_spec.rb:464", "ruby": "2.7", "bare": true, "config": {"AllCops":{"StringLiteralsFrozenByDefault":false}},
+"source": [
+"# frozen_string_literal: true",
+"  test = String.new",
+""],
+"offenses": []},
+{"spec": "style/empty_literal_spec.rb:473", "ruby": "2.7", "bare": true, "config": {"AllCops":{"StringLiteralsFrozenByDefault":false}},
+"source": [
+"# frozen_string_literal: false",
+"test = String.new",
+""],
+"corrected": [
+"# frozen_string_literal: false",
+"test = ''",
+""],
+"offenses": [{"at":[2,8,2,17,10],"severity":"convention","message":"Use string literal `''` instead of `String.new`.","correctable":true,"safe":true,"edits":[[38,48,"''"]]}]}
+]
+}

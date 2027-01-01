@@ -1,0 +1,483 @@
+{
+"cop": "Style/PredicateWithKind",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/predicate_with_kind_spec.rb:155", "ruby": "3.4",
+"source": [
+"array.any? { it.is_a?(Integer) }",
+""],
+"corrected": [
+"array.any?(Integer)",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"convention","message":"Prefer `any?(Integer)` to `any? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,32,"any?(Integer)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:166", "ruby": "3.4",
+"source": [
+"array.any? { it.kind_of?(String) }",
+""],
+"corrected": [
+"array.any?(String)",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Prefer `any?(String)` to `any? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,34,"any?(String)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:155", "ruby": "3.4",
+"source": [
+"array.all? { it.is_a?(Integer) }",
+""],
+"corrected": [
+"array.all?(Integer)",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"convention","message":"Prefer `all?(Integer)` to `all? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,32,"all?(Integer)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:166", "ruby": "3.4",
+"source": [
+"array.all? { it.kind_of?(String) }",
+""],
+"corrected": [
+"array.all?(String)",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Prefer `all?(String)` to `all? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,34,"all?(String)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:155", "ruby": "3.4",
+"source": [
+"array.none? { it.is_a?(Integer) }",
+""],
+"corrected": [
+"array.none?(Integer)",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Prefer `none?(Integer)` to `none? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,33,"none?(Integer)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:166", "ruby": "3.4",
+"source": [
+"array.none? { it.kind_of?(String) }",
+""],
+"corrected": [
+"array.none?(String)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `none?(String)` to `none? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,35,"none?(String)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:155", "ruby": "3.4",
+"source": [
+"array.one? { it.is_a?(Integer) }",
+""],
+"corrected": [
+"array.one?(Integer)",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"convention","message":"Prefer `one?(Integer)` to `one? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,32,"one?(Integer)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:166", "ruby": "3.4",
+"source": [
+"array.one? { it.kind_of?(String) }",
+""],
+"corrected": [
+"array.one?(String)",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Prefer `one?(String)` to `one? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,34,"one?(String)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:129", "ruby": "2.7",
+"source": [
+"array.any? { _1.is_a?(Integer) }",
+""],
+"corrected": [
+"array.any?(Integer)",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"convention","message":"Prefer `any?(Integer)` to `any? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,32,"any?(Integer)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:140", "ruby": "2.7",
+"source": [
+"array.any? { _1.kind_of?(String) }",
+""],
+"corrected": [
+"array.any?(String)",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Prefer `any?(String)` to `any? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,34,"any?(String)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:129", "ruby": "2.7",
+"source": [
+"array.all? { _1.is_a?(Integer) }",
+""],
+"corrected": [
+"array.all?(Integer)",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"convention","message":"Prefer `all?(Integer)` to `all? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,32,"all?(Integer)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:140", "ruby": "2.7",
+"source": [
+"array.all? { _1.kind_of?(String) }",
+""],
+"corrected": [
+"array.all?(String)",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Prefer `all?(String)` to `all? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,34,"all?(String)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:129", "ruby": "2.7",
+"source": [
+"array.none? { _1.is_a?(Integer) }",
+""],
+"corrected": [
+"array.none?(Integer)",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Prefer `none?(Integer)` to `none? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,33,"none?(Integer)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:140", "ruby": "2.7",
+"source": [
+"array.none? { _1.kind_of?(String) }",
+""],
+"corrected": [
+"array.none?(String)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `none?(String)` to `none? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,35,"none?(String)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:129", "ruby": "2.7",
+"source": [
+"array.one? { _1.is_a?(Integer) }",
+""],
+"corrected": [
+"array.one?(Integer)",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"convention","message":"Prefer `one?(Integer)` to `one? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,32,"one?(Integer)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:140", "ruby": "2.7",
+"source": [
+"array.one? { _1.kind_of?(String) }",
+""],
+"corrected": [
+"array.one?(String)",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Prefer `one?(String)` to `one? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,34,"one?(String)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:8", "ruby": "2.7",
+"source": [
+"array.any? { |x| x.is_a?(Integer) }",
+""],
+"corrected": [
+"array.any?(Integer)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `any?(Integer)` to `any? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,35,"any?(Integer)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:19", "ruby": "2.7",
+"source": [
+"array.any? { |x| x.kind_of?(String) }",
+""],
+"corrected": [
+"array.any?(String)",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Prefer `any?(String)` to `any? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,37,"any?(String)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:30", "ruby": "2.7",
+"source": [
+"array.any? { |x| x.instance_of?(Float) }",
+""],
+"corrected": [
+"array.any?(Float)",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Prefer `any?(Float)` to `any? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,40,"any?(Float)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:41", "ruby": "2.7",
+"source": [
+"array.any? do |x|",
+"  x.is_a?(Integer)",
+"end",
+""],
+"corrected": [
+"array.any?(Integer)",
+""],
+"offenses": [{"at":[1,1,3,3,40],"severity":"convention","message":"Prefer `any?(Integer)` to `any? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,40,"any?(Integer)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:54", "ruby": "2.7",
+"source": [
+"any? { |x| x.is_a?(Integer) }",
+""],
+"corrected": [
+"any?(Integer)",
+""],
+"offenses": [{"at":[1,1,1,29,29],"severity":"convention","message":"Prefer `any?(Integer)` to `any? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[0,29,"any?(Integer)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:65", "ruby": "2.7",
+"source": [
+"array.any? { |x| x.is_a?(ActiveRecord::Base) }",
+""],
+"corrected": [
+"array.any?(ActiveRecord::Base)",
+""],
+"offenses": [{"at":[1,1,1,46,46],"severity":"convention","message":"Prefer `any?(ActiveRecord::Base)` to `any? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,46,"any?(ActiveRecord::Base)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:76", "ruby": "2.7",
+"source": [
+"array.any?",
+""],
+"offenses": []},
+{"spec": "style/predicate_with_kind_spec.rb:82", "ruby": "2.7",
+"source": [
+"array.any? { |x| x.even? }",
+""],
+"offenses": []},
+{"spec": "style/predicate_with_kind_spec.rb:88", "ruby": "2.7",
+"source": [
+"array.any? do |x|",
+"  next if x.nil?",
+"  x.is_a?(Integer)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/predicate_with_kind_spec.rb:97", "ruby": "2.7",
+"source": [
+"array.any? { |x| y.is_a?(Integer) }",
+""],
+"offenses": []},
+{"spec": "style/predicate_with_kind_spec.rb:103", "ruby": "2.7",
+"source": [
+"array.any?(Integer)",
+""],
+"offenses": []},
+{"spec": "style/predicate_with_kind_spec.rb:114", "ruby": "2.7",
+"source": [
+"array&.any? { |x| x.is_a?(Integer) }",
+""],
+"corrected": [
+"array&.any?(Integer)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `any?(Integer)` to `any? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[7,36,"any?(Integer)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:8", "ruby": "2.7",
+"source": [
+"array.all? { |x| x.is_a?(Integer) }",
+""],
+"corrected": [
+"array.all?(Integer)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `all?(Integer)` to `all? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,35,"all?(Integer)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:19", "ruby": "2.7",
+"source": [
+"array.all? { |x| x.kind_of?(String) }",
+""],
+"corrected": [
+"array.all?(String)",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Prefer `all?(String)` to `all? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,37,"all?(String)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:30", "ruby": "2.7",
+"source": [
+"array.all? { |x| x.instance_of?(Float) }",
+""],
+"corrected": [
+"array.all?(Float)",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Prefer `all?(Float)` to `all? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,40,"all?(Float)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:41", "ruby": "2.7",
+"source": [
+"array.all? do |x|",
+"  x.is_a?(Integer)",
+"end",
+""],
+"corrected": [
+"array.all?(Integer)",
+""],
+"offenses": [{"at":[1,1,3,3,40],"severity":"convention","message":"Prefer `all?(Integer)` to `all? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,40,"all?(Integer)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:54", "ruby": "2.7",
+"source": [
+"all? { |x| x.is_a?(Integer) }",
+""],
+"corrected": [
+"all?(Integer)",
+""],
+"offenses": [{"at":[1,1,1,29,29],"severity":"convention","message":"Prefer `all?(Integer)` to `all? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[0,29,"all?(Integer)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:65", "ruby": "2.7",
+"source": [
+"array.all? { |x| x.is_a?(ActiveRecord::Base) }",
+""],
+"corrected": [
+"array.all?(ActiveRecord::Base)",
+""],
+"offenses": [{"at":[1,1,1,46,46],"severity":"convention","message":"Prefer `all?(ActiveRecord::Base)` to `all? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,46,"all?(ActiveRecord::Base)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:76", "ruby": "2.7",
+"source": [
+"array.all?",
+""],
+"offenses": []},
+{"spec": "style/predicate_with_kind_spec.rb:82", "ruby": "2.7",
+"source": [
+"array.all? { |x| x.even? }",
+""],
+"offenses": []},
+{"spec": "style/predicate_with_kind_spec.rb:88", "ruby": "2.7",
+"source": [
+"array.all? do |x|",
+"  next if x.nil?",
+"  x.is_a?(Integer)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/predicate_with_kind_spec.rb:97", "ruby": "2.7",
+"source": [
+"array.all? { |x| y.is_a?(Integer) }",
+""],
+"offenses": []},
+{"spec": "style/predicate_with_kind_spec.rb:103", "ruby": "2.7",
+"source": [
+"array.all?(Integer)",
+""],
+"offenses": []},
+{"spec": "style/predicate_with_kind_spec.rb:114", "ruby": "2.7",
+"source": [
+"array&.all? { |x| x.is_a?(Integer) }",
+""],
+"corrected": [
+"array&.all?(Integer)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `all?(Integer)` to `all? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[7,36,"all?(Integer)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:8", "ruby": "2.7",
+"source": [
+"array.none? { |x| x.is_a?(Integer) }",
+""],
+"corrected": [
+"array.none?(Integer)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `none?(Integer)` to `none? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,36,"none?(Integer)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:19", "ruby": "2.7",
+"source": [
+"array.none? { |x| x.kind_of?(String) }",
+""],
+"corrected": [
+"array.none?(String)",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `none?(String)` to `none? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,38,"none?(String)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:30", "ruby": "2.7",
+"source": [
+"array.none? { |x| x.instance_of?(Float) }",
+""],
+"corrected": [
+"array.none?(Float)",
+""],
+"offenses": [{"at":[1,1,1,41,41],"severity":"convention","message":"Prefer `none?(Float)` to `none? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,41,"none?(Float)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:41", "ruby": "2.7",
+"source": [
+"array.none? do |x|",
+"  x.is_a?(Integer)",
+"end",
+""],
+"corrected": [
+"array.none?(Integer)",
+""],
+"offenses": [{"at":[1,1,3,3,41],"severity":"convention","message":"Prefer `none?(Integer)` to `none? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,41,"none?(Integer)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:54", "ruby": "2.7",
+"source": [
+"none? { |x| x.is_a?(Integer) }",
+""],
+"corrected": [
+"none?(Integer)",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Prefer `none?(Integer)` to `none? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[0,30,"none?(Integer)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:65", "ruby": "2.7",
+"source": [
+"array.none? { |x| x.is_a?(ActiveRecord::Base) }",
+""],
+"corrected": [
+"array.none?(ActiveRecord::Base)",
+""],
+"offenses": [{"at":[1,1,1,47,47],"severity":"convention","message":"Prefer `none?(ActiveRecord::Base)` to `none? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,47,"none?(ActiveRecord::Base)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:76", "ruby": "2.7",
+"source": [
+"array.none?",
+""],
+"offenses": []},
+{"spec": "style/predicate_with_kind_spec.rb:82", "ruby": "2.7",
+"source": [
+"array.none? { |x| x.even? }",
+""],
+"offenses": []},
+{"spec": "style/predicate_with_kind_spec.rb:88", "ruby": "2.7",
+"source": [
+"array.none? do |x|",
+"  next if x.nil?",
+"  x.is_a?(Integer)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/predicate_with_kind_spec.rb:97", "ruby": "2.7",
+"source": [
+"array.none? { |x| y.is_a?(Integer) }",
+""],
+"offenses": []},
+{"spec": "style/predicate_with_kind_spec.rb:103", "ruby": "2.7",
+"source": [
+"array.none?(Integer)",
+""],
+"offenses": []},
+{"spec": "style/predicate_with_kind_spec.rb:114", "ruby": "2.7",
+"source": [
+"array&.none? { |x| x.is_a?(Integer) }",
+""],
+"corrected": [
+"array&.none?(Integer)",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Prefer `none?(Integer)` to `none? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[7,37,"none?(Integer)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:8", "ruby": "2.7",
+"source": [
+"array.one? { |x| x.is_a?(Integer) }",
+""],
+"corrected": [
+"array.one?(Integer)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `one?(Integer)` to `one? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,35,"one?(Integer)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:19", "ruby": "2.7",
+"source": [
+"array.one? { |x| x.kind_of?(String) }",
+""],
+"corrected": [
+"array.one?(String)",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Prefer `one?(String)` to `one? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,37,"one?(String)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:30", "ruby": "2.7",
+"source": [
+"array.one? { |x| x.instance_of?(Float) }",
+""],
+"corrected": [
+"array.one?(Float)",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Prefer `one?(Float)` to `one? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,40,"one?(Float)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:41", "ruby": "2.7",
+"source": [
+"array.one? do |x|",
+"  x.is_a?(Integer)",
+"end",
+""],
+"corrected": [
+"array.one?(Integer)",
+""],
+"offenses": [{"at":[1,1,3,3,40],"severity":"convention","message":"Prefer `one?(Integer)` to `one? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,40,"one?(Integer)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:54", "ruby": "2.7",
+"source": [
+"one? { |x| x.is_a?(Integer) }",
+""],
+"corrected": [
+"one?(Integer)",
+""],
+"offenses": [{"at":[1,1,1,29,29],"severity":"convention","message":"Prefer `one?(Integer)` to `one? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[0,29,"one?(Integer)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:65", "ruby": "2.7",
+"source": [
+"array.one? { |x| x.is_a?(ActiveRecord::Base) }",
+""],
+"corrected": [
+"array.one?(ActiveRecord::Base)",
+""],
+"offenses": [{"at":[1,1,1,46,46],"severity":"convention","message":"Prefer `one?(ActiveRecord::Base)` to `one? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[6,46,"one?(ActiveRecord::Base)"]]}]},
+{"spec": "style/predicate_with_kind_spec.rb:76", "ruby": "2.7",
+"source": [
+"array.one?",
+""],
+"offenses": []},
+{"spec": "style/predicate_with_kind_spec.rb:82", "ruby": "2.7",
+"source": [
+"array.one? { |x| x.even? }",
+""],
+"offenses": []},
+{"spec": "style/predicate_with_kind_spec.rb:88", "ruby": "2.7",
+"source": [
+"array.one? do |x|",
+"  next if x.nil?",
+"  x.is_a?(Integer)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/predicate_with_kind_spec.rb:97", "ruby": "2.7",
+"source": [
+"array.one? { |x| y.is_a?(Integer) }",
+""],
+"offenses": []},
+{"spec": "style/predicate_with_kind_spec.rb:103", "ruby": "2.7",
+"source": [
+"array.one?(Integer)",
+""],
+"offenses": []},
+{"spec": "style/predicate_with_kind_spec.rb:114", "ruby": "2.7",
+"source": [
+"array&.one? { |x| x.is_a?(Integer) }",
+""],
+"corrected": [
+"array&.one?(Integer)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `one?(Integer)` to `one? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[7,36,"one?(Integer)"]]}]}
+]
+}

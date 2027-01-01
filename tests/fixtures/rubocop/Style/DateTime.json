@@ -1,0 +1,82 @@
+{
+"cop": "Style/DateTime",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AllowCoercion": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/date_time_spec.rb:6", "ruby": "2.7",
+"source": [
+"DateTime.now",
+""],
+"corrected": [
+"Time.now",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Prefer `Time` over `DateTime`.","correctable":true,"safe":false,"edits":[[0,8,"Time"]]}]},
+{"spec": "style/date_time_spec.rb:17", "ruby": "2.7",
+"source": [
+"DateTime&.now",
+""],
+"corrected": [
+"Time&.now",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Prefer `Time` over `DateTime`.","correctable":true,"safe":false,"edits":[[0,8,"Time"]]}]},
+{"spec": "style/date_time_spec.rb:28", "ruby": "2.7",
+"source": [
+"::DateTime.now",
+""],
+"corrected": [
+"::Time.now",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Prefer `Time` over `DateTime`.","correctable":true,"safe":false,"edits":[[2,10,"Time"]]}]},
+{"spec": "style/date_time_spec.rb:39", "ruby": "2.7",
+"source": [
+"DateTime.iso8601('2016-06-29')",
+""],
+"corrected": [
+"Time.iso8601('2016-06-29')",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Prefer `Time` over `DateTime`.","correctable":true,"safe":false,"edits":[[0,8,"Time"]]}]},
+{"spec": "style/date_time_spec.rb:50", "ruby": "2.7",
+"source": ["Time.now"],
+"offenses": []},
+{"spec": "style/date_time_spec.rb:54", "ruby": "2.7",
+"source": ["Date.iso8601('2016-06-29')"],
+"offenses": []},
+{"spec": "style/date_time_spec.rb:58", "ruby": "2.7",
+"source": ["DateTime.iso8601('2016-06-29', Date::ENGLAND)"],
+"offenses": []},
+{"spec": "style/date_time_spec.rb:62", "ruby": "2.7",
+"source": ["::DateTime.iso8601('2016-06-29', ::Date::ITALY)"],
+"offenses": []},
+{"spec": "style/date_time_spec.rb:66", "ruby": "2.7",
+"source": ["DateTime&.iso8601('1751-04-23', Date::ENGLAND)"],
+"offenses": []},
+{"spec": "style/date_time_spec.rb:70", "ruby": "2.7",
+"source": ["Icalendar::Values::DateTime.new(start_at)"],
+"offenses": []},
+{"spec": "style/date_time_spec.rb:77", "ruby": "2.7",
+"source": [
+"thing.to_datetime",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Do not use `#to_datetime`.","correctable":false}]},
+{"spec": "style/date_time_spec.rb:84", "ruby": "2.7",
+"source": [
+"thing&.to_datetime",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Do not use `#to_datetime`.","correctable":false}]},
+{"spec": "style/date_time_spec.rb:91", "ruby": "2.7",
+"source": [
+"def to_time",
+"  to_datetime",
+"end",
+""],
+"offenses": []},
+{"spec": "style/date_time_spec.rb:103", "ruby": "2.7", "config": {"Style/DateTime":{"AllowCoercion":true}},
+"source": ["thing.to_datetime"],
+"offenses": []}
+]
+}

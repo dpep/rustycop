@@ -1,0 +1,30 @@
+{
+"cop": "Lint/UselessElseWithoutRescue",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/useless_else_without_rescue_spec.rb:5", "ruby": "2.5",
+"source": [
+"begin",
+"  do_something",
+"else",
+"  handle_unknown_errors",
+"end",
+""],
+"offenses": [{"at":[3,1,3,4,4],"severity":"warning","message":"`else` without `rescue` is useless.","correctable":false}]},
+{"spec": "lint/useless_else_without_rescue_spec.rb:18", "ruby": "2.7",
+"source": [
+"begin",
+"  do_something",
+"rescue ArgumentError",
+"  handle_argument_error",
+"else",
+"  handle_unknown_errors",
+"end",
+""],
+"offenses": []}
+]
+}

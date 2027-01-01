@@ -1,0 +1,95 @@
+{
+"cop": "Style/RedundantCurrentDirectoryInPath",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/redundant_current_directory_in_path_spec.rb:4", "ruby": "2.7",
+"source": [
+"require_relative './path/to/feature'",
+""],
+"corrected": [
+"require_relative 'path/to/feature'",
+""],
+"offenses": [{"at":[1,19,1,20,2],"severity":"convention","message":"Remove the redundant current directory path.","correctable":true,"safe":true,"edits":[[18,20,""]]}]},
+{"spec": "style/redundant_current_directory_in_path_spec.rb:15", "ruby": "2.7",
+"source": [
+"require_relative './path/#{to}/feature'",
+""],
+"corrected": [
+"require_relative 'path/#{to}/feature'",
+""],
+"offenses": [{"at":[1,19,1,20,2],"severity":"convention","message":"Remove the redundant current directory path.","correctable":true,"safe":true,"edits":[[18,20,""]]}]},
+{"spec": "style/redundant_current_directory_in_path_spec.rb:26", "ruby": "2.7",
+"source": [
+"require_relative \"./path/#{to}/feature\"",
+""],
+"corrected": [
+"require_relative \"path/#{to}/feature\"",
+""],
+"offenses": [{"at":[1,19,1,20,2],"severity":"convention","message":"Remove the redundant current directory path.","correctable":true,"safe":true,"edits":[[18,20,""]]}]},
+{"spec": "style/redundant_current_directory_in_path_spec.rb:37", "ruby": "2.7",
+"source": [
+"require_relative './//./../path/to/feature'",
+""],
+"corrected": [
+"require_relative '../path/to/feature'",
+""],
+"offenses": [{"at":[1,19,1,22,4],"severity":"convention","message":"Remove the redundant current directory path.","correctable":true,"safe":true,"edits":[[18,22,""]]}]},
+{"spec": "style/redundant_current_directory_in_path_spec.rb:37", "ruby": "2.7",
+"source": [
+"require_relative './../path/to/feature'",
+""],
+"offenses": [{"at":[1,19,1,20,2],"severity":"convention","message":"Remove the redundant current directory path.","correctable":true,"safe":true,"edits":[[18,20,""]]}]},
+{"spec": "style/redundant_current_directory_in_path_spec.rb:48", "ruby": "2.7",
+"source": [
+"require_relative %q(./path/to/feature)",
+""],
+"corrected": [
+"require_relative %q(path/to/feature)",
+""],
+"offenses": [{"at":[1,21,1,22,2],"severity":"convention","message":"Remove the redundant current directory path.","correctable":true,"safe":true,"edits":[[20,22,""]]}]},
+{"spec": "style/redundant_current_directory_in_path_spec.rb:59", "ruby": "2.7",
+"source": [
+"require_relative '../path/to/feature'",
+""],
+"offenses": []},
+{"spec": "style/redundant_current_directory_in_path_spec.rb:65", "ruby": "2.7",
+"source": [
+"require_relative '.path'",
+""],
+"offenses": []},
+{"spec": "style/redundant_current_directory_in_path_spec.rb:71", "ruby": "2.7",
+"source": [
+"require_relative 'p/t/feature'",
+""],
+"offenses": []},
+{"spec": "style/redundant_current_directory_in_path_spec.rb:77", "ruby": "2.7",
+"source": [
+"require_relative 'path/to/feature'",
+""],
+"offenses": []},
+{"spec": "style/redundant_current_directory_in_path_spec.rb:83", "ruby": "2.7",
+"source": [
+"require_relative \"path/#{to}/feature\"",
+""],
+"offenses": []},
+{"spec": "style/redundant_current_directory_in_path_spec.rb:89", "ruby": "2.7",
+"source": [
+"do_something './path/to/feature'",
+""],
+"offenses": []},
+{"spec": "style/redundant_current_directory_in_path_spec.rb:95", "ruby": "2.7",
+"source": [
+"do_something",
+""],
+"offenses": []},
+{"spec": "style/redundant_current_directory_in_path_spec.rb:101", "ruby": "2.7",
+"source": [
+"require_relative",
+""],
+"offenses": []}
+]
+}

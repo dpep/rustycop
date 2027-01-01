@@ -1,0 +1,141 @@
+{
+"cop": "Style/KeywordParametersOrder",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/keyword_parameters_order_spec.rb:4", "ruby": "2.7",
+"source": [
+"def m(arg, optional: 1, required:)",
+"end",
+""],
+"corrected": [
+"def m(arg, required:, optional: 1)",
+"end",
+""],
+"offenses": [{"at":[1,12,1,22,11],"severity":"convention","message":"Place optional keyword parameters at the end of the parameters list.","correctable":true,"safe":true,"edits":[[11,11,"required:, "],[22,33,""]]}]},
+{"spec": "style/keyword_parameters_order_spec.rb:17", "ruby": "2.7",
+"source": [
+"def m arg, optional: 1, required:",
+"  do_something",
+"end",
+""],
+"corrected": [
+"def m arg, required:, optional: 1",
+"  do_something",
+"end",
+""],
+"offenses": [{"at":[1,12,1,22,11],"severity":"convention","message":"Place optional keyword parameters at the end of the parameters list.","correctable":true,"safe":true,"edits":[[11,11,"required:, "],[22,22,"\n"],[22,34,""]]}]},
+{"spec": "style/keyword_parameters_order_spec.rb:32", "ruby": "2.7",
+"source": [
+"def m arg, optional1: 1, optional2: 2, required:",
+"  do_something",
+"end",
+""],
+"corrected": [
+"def m arg, required:, optional1: 1, optional2: 2",
+"  do_something",
+"end",
+""],
+"offenses": [
+{"at":[1,12,1,23,12],"severity":"convention","message":"Place optional keyword parameters at the end of the parameters list.","correctable":true,"safe":true,"edits":[[11,11,"required:, "],[37,37,"\n"],[37,49,""]]},
+{"at":[1,26,1,37,12],"severity":"convention","message":"Place optional keyword parameters at the end of the parameters list.","correctable":false}]},
+{"spec": "style/keyword_parameters_order_spec.rb:48", "ruby": "2.7",
+"source": [
+"def m optional: 1, required:, other_optional: 2",
+"  do_something",
+"end",
+""],
+"corrected": [
+"def m required:, optional: 1, other_optional: 2",
+"  do_something",
+"end",
+""],
+"offenses": [{"at":[1,7,1,17,11],"severity":"convention","message":"Place optional keyword parameters at the end of the parameters list.","correctable":true,"safe":true,"edits":[[6,6,"required:, "],[17,28,""]]}]},
+{"spec": "style/keyword_parameters_order_spec.rb:63", "ruby": "2.7",
+"source": [
+"def m(optional: 1, ",
+"      required:, ",
+"      other: 2)",
+"end",
+""],
+"corrected": [
+"def m(required:, optional: 1, ",
+"      other: 2)",
+"end",
+""],
+"offenses": [{"at":[1,7,1,17,11],"severity":"convention","message":"Place optional keyword parameters at the end of the parameters list.","correctable":true,"safe":true,"edits":[[6,6,"required:, "],[17,35,""]]}]},
+{"spec": "style/keyword_parameters_order_spec.rb:79", "ruby": "2.7",
+"source": [
+"def m(arg, optional1: 1, required1:, optional2: 2, required2:, **rest, &block)",
+"end",
+""],
+"corrected": [
+"def m(arg, required1:, required2:, optional1: 1, optional2: 2, **rest, &block)",
+"end",
+""],
+"offenses": [
+{"at":[1,12,1,23,12],"severity":"convention","message":"Place optional keyword parameters at the end of the parameters list.","correctable":true,"safe":true,"edits":[[11,11,"required1:, required2:, "],[23,35,""],[49,61,""]]},
+{"at":[1,38,1,49,12],"severity":"convention","message":"Place optional keyword parameters at the end of the parameters list.","correctable":false}]},
+{"spec": "style/keyword_parameters_order_spec.rb:94", "ruby": "2.7",
+"source": [
+"def m arg, optional1: 1, required1:, optional2: 2, required2:, **rest",
+"  do_something",
+"end",
+""],
+"corrected": [
+"def m arg, required1:, required2:, optional1: 1, optional2: 2, **rest",
+"  do_something",
+"end",
+""],
+"offenses": [
+{"at":[1,12,1,23,12],"severity":"convention","message":"Place optional keyword parameters at the end of the parameters list.","correctable":true,"safe":true,"edits":[[11,11,"required1:, required2:, "],[23,35,""],[49,61,""]]},
+{"at":[1,38,1,49,12],"severity":"convention","message":"Place optional keyword parameters at the end of the parameters list.","correctable":false}]},
+{"spec": "style/keyword_parameters_order_spec.rb:111", "ruby": "2.7",
+"source": [
+"def m arg, optional1: 1, required1:, optional2: 2, required2:, **rest, &block",
+"  do_something",
+"end",
+""],
+"corrected": [
+"def m arg, required1:, required2:, optional1: 1, optional2: 2, **rest, &block",
+"  do_something",
+"end",
+""],
+"offenses": [
+{"at":[1,12,1,23,12],"severity":"convention","message":"Place optional keyword parameters at the end of the parameters list.","correctable":true,"safe":true,"edits":[[11,11,"required1:, required2:, "],[23,35,""],[49,61,""]]},
+{"at":[1,38,1,49,12],"severity":"convention","message":"Place optional keyword parameters at the end of the parameters list.","correctable":false}]},
+{"spec": "style/keyword_parameters_order_spec.rb:127", "ruby": "2.7",
+"source": [
+"def foo(optional: 123,",
+"    # Some explanation",
+"    required:)",
+"end",
+""],
+"offenses": [{"at":[1,9,1,21,13],"severity":"convention","message":"Place optional keyword parameters at the end of the parameters list.","correctable":false}]},
+{"spec": "style/keyword_parameters_order_spec.rb:139", "ruby": "2.7",
+"source": [
+"def m(arg, required:, optional: 1)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/keyword_parameters_order_spec.rb:147", "ruby": "2.7",
+"source": [
+"m(arg) do |block_arg, optional: 1, required:|",
+"end",
+""],
+"corrected": [
+"m(arg) do |block_arg, required:, optional: 1|",
+"end",
+""],
+"offenses": [{"at":[1,23,1,33,11],"severity":"convention","message":"Place optional keyword parameters at the end of the parameters list.","correctable":true,"safe":true,"edits":[[22,22,"required:, "],[33,44,""]]}]},
+{"spec": "style/keyword_parameters_order_spec.rb:160", "ruby": "2.7",
+"source": [
+"m(arg) do |block_arg, required:, optional: 1|",
+"end",
+""],
+"offenses": []}
+]
+}

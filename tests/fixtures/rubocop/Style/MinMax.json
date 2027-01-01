@@ -1,0 +1,79 @@
+{
+"cop": "Style/MinMax",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/min_max_spec.rb:6", "ruby": "2.7",
+"source": [
+"[foo.min, foo.max]",
+""],
+"corrected": [
+"foo.minmax",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `foo.minmax` instead of `[foo.min, foo.max]`.","correctable":true,"safe":true,"edits":[[0,18,"foo.minmax"]]}]},
+{"spec": "style/min_max_spec.rb:17", "ruby": "2.7",
+"source": [
+"[foo.min, bar.max]",
+""],
+"offenses": []},
+{"spec": "style/min_max_spec.rb:23", "ruby": "2.7",
+"source": [
+"[foo.min, foo.baz, foo.max]",
+""],
+"offenses": []},
+{"spec": "style/min_max_spec.rb:29", "ruby": "2.7",
+"source": [
+"[min, max]",
+""],
+"offenses": []},
+{"spec": "style/min_max_spec.rb:37", "ruby": "2.7",
+"source": [
+"bar = foo.min, foo.max",
+""],
+"corrected": [
+"bar = foo.minmax",
+""],
+"offenses": [{"at":[1,7,1,22,16],"severity":"convention","message":"Use `foo.minmax` instead of `foo.min, foo.max`.","correctable":true,"safe":true,"edits":[[6,22,"foo.minmax"]]}]},
+{"spec": "style/min_max_spec.rb:48", "ruby": "2.7",
+"source": [
+"baz = foo.min, bar.max",
+""],
+"offenses": []},
+{"spec": "style/min_max_spec.rb:54", "ruby": "2.7",
+"source": [
+"bar = foo.min, foo.baz, foo.max",
+""],
+"offenses": []},
+{"spec": "style/min_max_spec.rb:60", "ruby": "2.7",
+"source": [
+"bar = min, max",
+""],
+"offenses": []},
+{"spec": "style/min_max_spec.rb:68", "ruby": "2.7",
+"source": [
+"return foo.min, foo.max",
+""],
+"corrected": [
+"return foo.minmax",
+""],
+"offenses": [{"at":[1,8,1,23,16],"severity":"convention","message":"Use `foo.minmax` instead of `foo.min, foo.max`.","correctable":true,"safe":true,"edits":[[7,23,"foo.minmax"]]}]},
+{"spec": "style/min_max_spec.rb:79", "ruby": "2.7",
+"source": [
+"return foo.min, bar.max",
+""],
+"offenses": []},
+{"spec": "style/min_max_spec.rb:85", "ruby": "2.7",
+"source": [
+"return foo.min, foo.baz, foo.max",
+""],
+"offenses": []},
+{"spec": "style/min_max_spec.rb:91", "ruby": "2.7",
+"source": [
+"return min, max",
+""],
+"offenses": []}
+]
+}

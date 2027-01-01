@@ -1,0 +1,146 @@
+{
+"cop": "Style/SingleArgumentDig",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/single_argument_dig_spec.rb:132", "ruby": "2.7",
+"source": [
+"data.dig(",
+"  <<~KEY",
+"    name",
+"  KEY",
+")",
+""],
+"corrected": [
+"data[",
+"  <<~KEY",
+"    name",
+"  KEY",
+"]",
+""],
+"offenses": [{"at":[1,1,5,1,35],"severity":"convention","message":"Use `data[<<~KEY]` instead of `data.dig(\n  <<~KEY\n    name\n  KEY\n)`.","correctable":true,"safe":false,"edits":[[4,9,"["],[34,35,"]"]]}]},
+{"spec": "style/single_argument_dig_spec.rb:151", "ruby": "2.7",
+"source": [
+"lookup(<<~TEXT)",
+"  record",
+"TEXT",
+"  .dig(:name)",
+""],
+"offenses": [{"at":[1,1,4,13,43],"severity":"convention","message":"Use `lookup(<<~TEXT)[:name]` instead of `lookup(<<~TEXT)\n  record\nTEXT\n  .dig(:name)`.","correctable":false}]},
+{"spec": "style/single_argument_dig_spec.rb:163", "ruby": "2.7",
+"source": [
+"data.dig(",
+"  # Select the public key.",
+"  key",
+")",
+""],
+"corrected": [
+"data[",
+"  # Select the public key.",
+"  key",
+"]",
+""],
+"offenses": [{"at":[1,1,4,1,44],"severity":"convention","message":"Use `data[key]` instead of `data.dig(\n  # Select the public key.\n  key\n)`.","correctable":true,"safe":false,"edits":[[4,9,"["],[43,44,"]"]]}]},
+{"spec": "style/single_argument_dig_spec.rb:6", "ruby": "2.7",
+"source": [
+"{ key: 'value' }.dig(:key)",
+""],
+"corrected": [
+"{ key: 'value' }[:key]",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Use `{ key: 'value' }[:key]` instead of `{ key: 'value' }.dig(:key)`.","correctable":true,"safe":false,"edits":[[16,21,"["],[25,26,"]"]]}]},
+{"spec": "style/single_argument_dig_spec.rb:17", "ruby": "2.7",
+"source": [
+"{ key: 'value' }&.dig(:key)",
+""],
+"offenses": []},
+{"spec": "style/single_argument_dig_spec.rb:25", "ruby": "2.7",
+"source": [
+"{ key1: { key2: 'value' } }.dig(:key1, :key2)",
+""],
+"offenses": []},
+{"spec": "style/single_argument_dig_spec.rb:33", "ruby": "2.7",
+"source": [
+"{ key1: { key2: 'value' } }.dig(*%i[key1 key2])",
+""],
+"offenses": []},
+{"spec": "style/single_argument_dig_spec.rb:43", "ruby": "2.7",
+"source": [
+"def foo(...)",
+"  { key: 'value' }.dig(...)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/single_argument_dig_spec.rb:55", "ruby": "3.1",
+"source": [
+"def foo(&)",
+"  { key: 'value' }.dig(&)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/single_argument_dig_spec.rb:67", "ruby": "3.2",
+"source": [
+"def foo(*)",
+"  { key: 'value' }.dig(*)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/single_argument_dig_spec.rb:77", "ruby": "3.2",
+"source": [
+"def foo(**)",
+"  { key: 'value' }.dig(**)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/single_argument_dig_spec.rb:89", "ruby": "2.7",
+"source": [
+"data.dig(var)",
+""],
+"corrected": [
+"data[var]",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use `data[var]` instead of `data.dig(var)`.","correctable":true,"safe":false,"edits":[[4,9,"["],[12,13,"]"]]}]},
+{"spec": "style/single_argument_dig_spec.rb:102", "ruby": "2.7",
+"source": [
+"data.dig(var1, var2)",
+""],
+"offenses": []},
+{"spec": "style/single_argument_dig_spec.rb:110", "ruby": "2.7",
+"source": [
+"data.dig(var1)[0].dig(var2)",
+""],
+"corrected": [
+"data.dig(var1)[0][var2]",
+""],
+"offenses": [
+{"at":[1,1,1,27,27],"severity":"convention","message":"Use `data.dig(var1)[0][var2]` instead of `data.dig(var1)[0].dig(var2)`.","correctable":true,"safe":false,"edits":[[17,22,"["],[26,27,"]"]]},
+{"at":[1,1,1,14,14],"severity":"convention","message":"Use `data[var1]` instead of `data.dig(var1)`.","correctable":false}],
+"left": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use `data[var1]` instead of `data.dig(var1)`.","correctable":true,"safe":false,"edits":[[4,9,"["],[13,14,"]"]]}]},
+{"spec": "style/single_argument_dig_spec.rb:124", "ruby": "2.7",
+"source": [
+"data.dig(*[var1, var2])",
+""],
+"offenses": []},
+{"spec": "style/single_argument_dig_spec.rb:181", "ruby": "2.7",
+"source": [
+"dig(:key)",
+""],
+"offenses": []},
+{"spec": "style/single_argument_dig_spec.rb:194", "ruby": "2.7", "config": {"Style/DigChain":{"Enabled":true}},
+"source": [
+"data.dig(var1).dig(var2)",
+""],
+"offenses": []},
+{"spec": "style/single_argument_dig_spec.rb:206", "ruby": "2.7", "config": {"Style/DigChain":{"Enabled":false}},
+"source": [
+"data.dig(var1).dig(var2)",
+""],
+"offenses": [
+{"at":[1,1,1,24,24],"severity":"convention","message":"Use `data.dig(var1)[var2]` instead of `data.dig(var1).dig(var2)`.","correctable":true,"safe":false,"edits":[[14,19,"["],[23,24,"]"]]},
+{"at":[1,1,1,14,14],"severity":"convention","message":"Use `data[var1]` instead of `data.dig(var1)`.","correctable":false}]}
+]
+}

@@ -1,0 +1,174 @@
+{
+"cop": "Style/ExactRegexpMatch",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/exact_regexp_match_spec.rb:4", "ruby": "2.7",
+"source": [
+"string =~ /\\Astring\\z/",
+""],
+"corrected": [
+"string == 'string'",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `string == 'string'`.","correctable":true,"safe":true,"edits":[[0,22,"string == 'string'"]]}]},
+{"spec": "style/exact_regexp_match_spec.rb:15", "ruby": "2.7",
+"source": [
+"string =~ /\\Afoo'bar\\z/",
+""],
+"corrected": [
+"string == 'foo\\'bar'",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Use `string == 'foo\\'bar'`.","correctable":true,"safe":true,"edits":[[0,23,"string == 'foo\\'bar'"]]}]},
+{"spec": "style/exact_regexp_match_spec.rb:26", "ruby": "2.7",
+"source": [
+"/\\Astring\\z/ === string",
+""],
+"corrected": [
+"string == 'string'",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Use `string == 'string'`.","correctable":true,"safe":true,"edits":[[0,23,"string == 'string'"]]}]},
+{"spec": "style/exact_regexp_match_spec.rb:37", "ruby": "2.7",
+"source": [
+"string === /\\Astring\\z/",
+""],
+"offenses": []},
+{"spec": "style/exact_regexp_match_spec.rb:43", "ruby": "2.7",
+"source": [
+"string.match(/\\Astring\\z/)",
+""],
+"corrected": [
+"string == 'string'",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Use `string == 'string'`.","correctable":true,"safe":true,"edits":[[0,26,"string == 'string'"]]}]},
+{"spec": "style/exact_regexp_match_spec.rb:54", "ruby": "2.7",
+"source": [
+"string&.match(/\\Astring\\z/)",
+""],
+"corrected": [
+"string == 'string'",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"convention","message":"Use `string == 'string'`.","correctable":true,"safe":true,"edits":[[0,27,"string == 'string'"]]}]},
+{"spec": "style/exact_regexp_match_spec.rb:65", "ruby": "2.7",
+"source": ["match(/\\Astring\\z/)"],
+"offenses": []},
+{"spec": "style/exact_regexp_match_spec.rb:69", "ruby": "2.7",
+"source": [
+"string.match?(/\\Astring\\z/)",
+""],
+"corrected": [
+"string == 'string'",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"convention","message":"Use `string == 'string'`.","correctable":true,"safe":true,"edits":[[0,27,"string == 'string'"]]}]},
+{"spec": "style/exact_regexp_match_spec.rb:80", "ruby": "2.7",
+"source": [
+"string !~ /\\Astring\\z/",
+""],
+"corrected": [
+"string != 'string'",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `string != 'string'`.","correctable":true,"safe":true,"edits":[[0,22,"string != 'string'"]]}]},
+{"spec": "style/exact_regexp_match_spec.rb:91", "ruby": "2.7",
+"source": [
+"string =~ /\\Astring#{interpolation}\\z/",
+""],
+"offenses": []},
+{"spec": "style/exact_regexp_match_spec.rb:97", "ruby": "2.7",
+"source": [
+"/\\A0+\\z/ === string",
+""],
+"offenses": []},
+{"spec": "style/exact_regexp_match_spec.rb:103", "ruby": "2.7",
+"source": [
+"string =~ /\\Astring.*\\z/",
+""],
+"offenses": []},
+{"spec": "style/exact_regexp_match_spec.rb:109", "ruby": "2.7",
+"source": [
+"string =~ /^string$/",
+""],
+"offenses": []},
+{"spec": "style/exact_regexp_match_spec.rb:115", "ruby": "2.7",
+"source": [
+"string =~ /\\Astring\\z/i",
+""],
+"offenses": []},
+{"spec": "style/exact_regexp_match_spec.rb:144", "ruby": "2.7",
+"source": [
+"!string.match?(/\\Astring\\z/)",
+""],
+"corrected": [
+"!(string == 'string')",
+""],
+"offenses": [{"at":[1,2,1,28,27],"severity":"convention","message":"Use `string == 'string'`.","correctable":true,"safe":true,"edits":[[1,28,"(string == 'string')"]]}]},
+{"spec": "style/exact_regexp_match_spec.rb:155", "ruby": "2.7",
+"source": [
+"string.match?(/\\Astring\\z/).to_s",
+""],
+"corrected": [
+"(string == 'string').to_s",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"convention","message":"Use `string == 'string'`.","correctable":true,"safe":true,"edits":[[0,27,"(string == 'string')"]]}]},
+{"spec": "style/exact_regexp_match_spec.rb:166", "ruby": "2.7",
+"source": [
+"result = string.match?(/\\Astring\\z/)",
+""],
+"corrected": [
+"result = string == 'string'",
+""],
+"offenses": [{"at":[1,10,1,36,27],"severity":"convention","message":"Use `string == 'string'`.","correctable":true,"safe":true,"edits":[[9,36,"string == 'string'"]]}]},
+{"spec": "style/exact_regexp_match_spec.rb:177", "ruby": "2.7",
+"source": [
+"do_something if string =~ /\\Astring\\z/ && other",
+""],
+"corrected": [
+"do_something if string == 'string' && other",
+""],
+"offenses": [{"at":[1,17,1,38,22],"severity":"convention","message":"Use `string == 'string'`.","correctable":true,"safe":true,"edits":[[16,38,"string == 'string'"]]}]},
+{"spec": "style/exact_regexp_match_spec.rb:188", "ruby": "2.7",
+"source": [
+"do_something unless !string&.match(/\\Astring\\z/)",
+""],
+"corrected": [
+"do_something unless !(string == 'string')",
+""],
+"offenses": [{"at":[1,22,1,48,27],"severity":"convention","message":"Use `string == 'string'`.","correctable":true,"safe":true,"edits":[[21,48,"(string == 'string')"]]}]},
+{"spec": "style/exact_regexp_match_spec.rb:199", "ruby": "2.7",
+"source": [
+"string.match(/\\Astring\\z/).nil?",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Use `string == 'string'`.","correctable":false}]},
+{"spec": "style/exact_regexp_match_spec.rb:208", "ruby": "2.7",
+"source": [
+"index = string =~ /\\Astring\\z/",
+""],
+"offenses": [{"at":[1,9,1,30,22],"severity":"convention","message":"Use `string == 'string'`.","correctable":false}]},
+{"spec": "style/exact_regexp_match_spec.rb:217", "ruby": "2.7",
+"source": [
+"result = string =~ /\\Astring\\z/ && other",
+""],
+"offenses": [{"at":[1,10,1,31,22],"severity":"convention","message":"Use `string == 'string'`.","correctable":false}]},
+{"spec": "style/exact_regexp_match_spec.rb:226", "ruby": "2.7",
+"source": [
+"result = string&.match?(/\\Astring\\z/)",
+""],
+"offenses": [{"at":[1,10,1,37,28],"severity":"convention","message":"Use `string == 'string'`.","correctable":false}]},
+{"spec": "style/exact_regexp_match_spec.rb:124", "ruby": "2.7",
+"source": [
+"string =~ /^\\P$/",
+""],
+"offenses": []},
+{"spec": "style/exact_regexp_match_spec.rb:130", "ruby": "2.7",
+"source": [
+"string =~ /^\\P$/",
+"string.match(/\\Astring\\z/)",
+""],
+"corrected": [
+"string =~ /^\\P$/",
+"string == 'string'",
+""],
+"offenses": [{"at":[2,1,2,26,26],"severity":"convention","message":"Use `string == 'string'`.","correctable":true,"safe":true,"edits":[[17,43,"string == 'string'"]]}]}
+]
+}

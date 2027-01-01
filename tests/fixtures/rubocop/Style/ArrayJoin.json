@@ -1,0 +1,40 @@
+{
+"cop": "Style/ArrayJoin",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/array_join_spec.rb:4", "ruby": "2.7",
+"source": [
+"%w(one two three) * \", \"",
+""],
+"corrected": [
+"%w(one two three).join(\", \")",
+""],
+"offenses": [{"at":[1,19,1,19,1],"severity":"convention","message":"Favor `Array#join` over `Array#*`.","correctable":true,"safe":true,"edits":[[0,24,"%w(one two three).join(\", \")"]]}]},
+{"spec": "style/array_join_spec.rb:15", "ruby": "2.7",
+"source": [
+"%w(one two three)*\", \"",
+""],
+"corrected": [
+"%w(one two three).join(\", \")",
+""],
+"offenses": [{"at":[1,18,1,18,1],"severity":"convention","message":"Favor `Array#join` over `Array#*`.","correctable":true,"safe":true,"edits":[[0,22,"%w(one two three).join(\", \")"]]}]},
+{"spec": "style/array_join_spec.rb:26", "ruby": "2.7",
+"source": [
+"foo = %w(one two three)*\", \"",
+""],
+"corrected": [
+"foo = %w(one two three).join(\", \")",
+""],
+"offenses": [{"at":[1,24,1,24,1],"severity":"convention","message":"Favor `Array#join` over `Array#*`.","correctable":true,"safe":true,"edits":[[6,28,"%w(one two three).join(\", \")"]]}]},
+{"spec": "style/array_join_spec.rb:37", "ruby": "2.7",
+"source": ["%w(one two three) * 4"],
+"offenses": []},
+{"spec": "style/array_join_spec.rb:41", "ruby": "2.7",
+"source": ["%w(one two three) * test"],
+"offenses": []}
+]
+}

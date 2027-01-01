@@ -1,0 +1,721 @@
+{
+"cop": "Layout/SpaceAroundKeyword",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"BEGIN{}",
+""],
+"corrected": [
+"BEGIN {}",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"convention","message":"Space after keyword `BEGIN` is missing.","correctable":true,"safe":true,"edits":[[5,5," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"END{}",
+""],
+"corrected": [
+"END {}",
+""],
+"offenses": [{"at":[1,1,1,3,3],"severity":"convention","message":"Space after keyword `END` is missing.","correctable":true,"safe":true,"edits":[[3,3," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:5", "ruby": "2.7",
+"source": [
+"1and 2",
+""],
+"corrected": [
+"1 and 2",
+""],
+"offenses": [{"at":[1,2,1,4,3],"severity":"convention","message":"Space before keyword `and` is missing.","correctable":true,"safe":true,"edits":[[1,1," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"1 and(2)",
+""],
+"corrected": [
+"1 and (2)",
+""],
+"offenses": [{"at":[1,3,1,5,3],"severity":"convention","message":"Space after keyword `and` is missing.","correctable":true,"safe":true,"edits":[[5,5," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"begin\"\" end",
+""],
+"corrected": [
+"begin \"\" end",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"convention","message":"Space after keyword `begin` is missing.","correctable":true,"safe":true,"edits":[[5,5," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "3.2",
+"source": [
+"break\"\"",
+""],
+"corrected": [
+"break \"\"",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"convention","message":"Space after keyword `break` is missing.","correctable":true,"safe":true,"edits":[[5,5," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:35", "ruby": "3.2",
+"source": ["break(1)"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"case\"\" when 1; end",
+""],
+"corrected": [
+"case \"\" when 1; end",
+""],
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Space after keyword `case` is missing.","correctable":true,"safe":true,"edits":[[4,4," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"case\"\"; in 1; end",
+""],
+"corrected": [
+"case \"\"; in 1; end",
+""],
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Space after keyword `case` is missing.","correctable":true,"safe":true,"edits":[[4,4," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:5", "ruby": "2.7",
+"source": [
+"a \"b\"do end",
+""],
+"corrected": [
+"a \"b\" do end",
+""],
+"offenses": [{"at":[1,6,1,7,2],"severity":"convention","message":"Space before keyword `do` is missing.","correctable":true,"safe":true,"edits":[[5,5," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"a do|x| end",
+""],
+"corrected": [
+"a do |x| end",
+""],
+"offenses": [{"at":[1,3,1,4,2],"severity":"convention","message":"Space after keyword `do` is missing.","correctable":true,"safe":true,"edits":[[4,4," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:65", "ruby": "2.7",
+"source": [
+"a \"b\"do _1 end",
+""],
+"corrected": [
+"a \"b\" do _1 end",
+""],
+"offenses": [{"at":[1,6,1,7,2],"severity":"convention","message":"Space before keyword `do` is missing.","correctable":true,"safe":true,"edits":[[5,5," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:76", "ruby": "2.7",
+"source": [
+"a do _1\"a\"end",
+""],
+"corrected": [
+"a do _1\"a\" end",
+""],
+"offenses": [{"at":[1,11,1,13,3],"severity":"convention","message":"Space before keyword `end` is missing.","correctable":true,"safe":true,"edits":[[10,10," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:89", "ruby": "3.4",
+"source": [
+"a \"b\"do it end",
+""],
+"corrected": [
+"a \"b\" do it end",
+""],
+"offenses": [{"at":[1,6,1,7,2],"severity":"convention","message":"Space before keyword `do` is missing.","correctable":true,"safe":true,"edits":[[5,5," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:100", "ruby": "3.4",
+"source": [
+"a do it.to_s\"a\"end",
+""],
+"corrected": [
+"a do it.to_s\"a\" end",
+""],
+"offenses": [{"at":[1,16,1,18,3],"severity":"convention","message":"Space before keyword `end` is missing.","correctable":true,"safe":true,"edits":[[15,15," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:5", "ruby": "2.7",
+"source": [
+"while 1do end",
+""],
+"corrected": [
+"while 1 do end",
+""],
+"offenses": [{"at":[1,8,1,9,2],"severity":"convention","message":"Space before keyword `do` is missing.","correctable":true,"safe":true,"edits":[[7,7," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"while 1 do\"x\" end",
+""],
+"corrected": [
+"while 1 do \"x\" end",
+""],
+"offenses": [{"at":[1,9,1,10,2],"severity":"convention","message":"Space after keyword `do` is missing.","correctable":true,"safe":true,"edits":[[10,10," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:5", "ruby": "2.7",
+"source": [
+"until 1do end",
+""],
+"corrected": [
+"until 1 do end",
+""],
+"offenses": [{"at":[1,8,1,9,2],"severity":"convention","message":"Space before keyword `do` is missing.","correctable":true,"safe":true,"edits":[[7,7," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"until 1 do\"x\" end",
+""],
+"corrected": [
+"until 1 do \"x\" end",
+""],
+"offenses": [{"at":[1,9,1,10,2],"severity":"convention","message":"Space after keyword `do` is missing.","correctable":true,"safe":true,"edits":[[10,10," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:5", "ruby": "2.7",
+"source": [
+"for x in []do end",
+""],
+"corrected": [
+"for x in [] do end",
+""],
+"offenses": [{"at":[1,12,1,13,2],"severity":"convention","message":"Space before keyword `do` is missing.","correctable":true,"safe":true,"edits":[[11,11," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"for x in [] do\"x\" end",
+""],
+"corrected": [
+"for x in [] do \"x\" end",
+""],
+"offenses": [{"at":[1,13,1,14,2],"severity":"convention","message":"Space after keyword `do` is missing.","correctable":true,"safe":true,"edits":[[14,14," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:5", "ruby": "2.7",
+"source": [
+"begin \"a\"end",
+""],
+"corrected": [
+"begin \"a\" end",
+""],
+"offenses": [{"at":[1,10,1,12,3],"severity":"convention","message":"Space before keyword `end` is missing.","correctable":true,"safe":true,"edits":[[9,9," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:5", "ruby": "2.7",
+"source": [
+"if a; \"b\"end",
+""],
+"corrected": [
+"if a; \"b\" end",
+""],
+"offenses": [{"at":[1,10,1,12,3],"severity":"convention","message":"Space before keyword `end` is missing.","correctable":true,"safe":true,"edits":[[9,9," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:5", "ruby": "2.7",
+"source": [
+"a do \"a\"end",
+""],
+"corrected": [
+"a do \"a\" end",
+""],
+"offenses": [{"at":[1,9,1,11,3],"severity":"convention","message":"Space before keyword `end` is missing.","correctable":true,"safe":true,"edits":[[8,8," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:5", "ruby": "2.7",
+"source": [
+"while 1 do \"x\"end",
+""],
+"corrected": [
+"while 1 do \"x\" end",
+""],
+"offenses": [{"at":[1,15,1,17,3],"severity":"convention","message":"Space before keyword `end` is missing.","correctable":true,"safe":true,"edits":[[14,14," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:5", "ruby": "2.7",
+"source": [
+"until 1 do \"x\"end",
+""],
+"corrected": [
+"until 1 do \"x\" end",
+""],
+"offenses": [{"at":[1,15,1,17,3],"severity":"convention","message":"Space before keyword `end` is missing.","correctable":true,"safe":true,"edits":[[14,14," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:5", "ruby": "2.7",
+"source": [
+"for x in [] do \"x\"end",
+""],
+"corrected": [
+"for x in [] do \"x\" end",
+""],
+"offenses": [{"at":[1,19,1,21,3],"severity":"convention","message":"Space before keyword `end` is missing.","correctable":true,"safe":true,"edits":[[18,18," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:35", "ruby": "2.7",
+"source": ["begin end.inspect"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:5", "ruby": "2.7",
+"source": [
+"if a; \"\"else end",
+""],
+"corrected": [
+"if a; \"\" else end",
+""],
+"offenses": [{"at":[1,9,1,12,4],"severity":"convention","message":"Space before keyword `else` is missing.","correctable":true,"safe":true,"edits":[[8,8," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"if a; else\"\" end",
+""],
+"corrected": [
+"if a; else \"\" end",
+""],
+"offenses": [{"at":[1,7,1,10,4],"severity":"convention","message":"Space after keyword `else` is missing.","correctable":true,"safe":true,"edits":[[10,10," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:5", "ruby": "2.7",
+"source": [
+"begin rescue; \"\"else end",
+""],
+"corrected": [
+"begin rescue; \"\" else end",
+""],
+"offenses": [{"at":[1,17,1,20,4],"severity":"convention","message":"Space before keyword `else` is missing.","correctable":true,"safe":true,"edits":[[16,16," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"begin rescue; else\"\" end",
+""],
+"corrected": [
+"begin rescue; else \"\" end",
+""],
+"offenses": [{"at":[1,15,1,18,4],"severity":"convention","message":"Space after keyword `else` is missing.","correctable":true,"safe":true,"edits":[[18,18," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:5", "ruby": "2.7",
+"source": [
+"case a; when b; \"\"else end",
+""],
+"corrected": [
+"case a; when b; \"\" else end",
+""],
+"offenses": [{"at":[1,19,1,22,4],"severity":"convention","message":"Space before keyword `else` is missing.","correctable":true,"safe":true,"edits":[[18,18," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"case a; when b; else\"\" end",
+""],
+"corrected": [
+"case a; when b; else \"\" end",
+""],
+"offenses": [{"at":[1,17,1,20,4],"severity":"convention","message":"Space after keyword `else` is missing.","correctable":true,"safe":true,"edits":[[20,20," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:5", "ruby": "2.7",
+"source": [
+"case a; in b; \"\"else end",
+""],
+"corrected": [
+"case a; in b; \"\" else end",
+""],
+"offenses": [{"at":[1,17,1,20,4],"severity":"convention","message":"Space before keyword `else` is missing.","correctable":true,"safe":true,"edits":[[16,16," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"case a; in b; else\"\" end",
+""],
+"corrected": [
+"case a; in b; else \"\" end",
+""],
+"offenses": [{"at":[1,15,1,18,4],"severity":"convention","message":"Space after keyword `else` is missing.","correctable":true,"safe":true,"edits":[[18,18," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:5", "ruby": "2.7",
+"source": [
+"case a; in \"pattern\"if \"condition\"; else \"\" end",
+""],
+"corrected": [
+"case a; in \"pattern\" if \"condition\"; else \"\" end",
+""],
+"offenses": [{"at":[1,21,1,22,2],"severity":"convention","message":"Space before keyword `if` is missing.","correctable":true,"safe":true,"edits":[[20,20," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"case a; in \"pattern\" if\"condition\"; else \"\" end",
+""],
+"corrected": [
+"case a; in \"pattern\" if \"condition\"; else \"\" end",
+""],
+"offenses": [{"at":[1,22,1,23,2],"severity":"convention","message":"Space after keyword `if` is missing.","correctable":true,"safe":true,"edits":[[23,23," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:5", "ruby": "2.7",
+"source": [
+"case a; in \"pattern\"unless \"condition\"; else \"\" end",
+""],
+"corrected": [
+"case a; in \"pattern\" unless \"condition\"; else \"\" end",
+""],
+"offenses": [{"at":[1,21,1,26,6],"severity":"convention","message":"Space before keyword `unless` is missing.","correctable":true,"safe":true,"edits":[[20,20," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"case a; in \"pattern\" unless\"condition\"; else \"\" end",
+""],
+"corrected": [
+"case a; in \"pattern\" unless \"condition\"; else \"\" end",
+""],
+"offenses": [{"at":[1,22,1,27,6],"severity":"convention","message":"Space after keyword `unless` is missing.","correctable":true,"safe":true,"edits":[[27,27," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:5", "ruby": "2.7",
+"source": [
+"if a; \"\"elsif b; end",
+""],
+"corrected": [
+"if a; \"\" elsif b; end",
+""],
+"offenses": [{"at":[1,9,1,13,5],"severity":"convention","message":"Space before keyword `elsif` is missing.","correctable":true,"safe":true,"edits":[[8,8," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"if a; elsif\"\"; end",
+""],
+"corrected": [
+"if a; elsif \"\"; end",
+""],
+"offenses": [{"at":[1,7,1,11,5],"severity":"convention","message":"Space after keyword `elsif` is missing.","correctable":true,"safe":true,"edits":[[11,11," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:5", "ruby": "2.7",
+"source": [
+"begin \"\"ensure end",
+""],
+"corrected": [
+"begin \"\" ensure end",
+""],
+"offenses": [{"at":[1,9,1,14,6],"severity":"convention","message":"Space before keyword `ensure` is missing.","correctable":true,"safe":true,"edits":[[8,8," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"begin ensure\"\" end",
+""],
+"corrected": [
+"begin ensure \"\" end",
+""],
+"offenses": [{"at":[1,7,1,12,6],"severity":"convention","message":"Space after keyword `ensure` is missing.","correctable":true,"safe":true,"edits":[[12,12," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"if\"\"; end",
+""],
+"corrected": [
+"if \"\"; end",
+""],
+"offenses": [{"at":[1,1,1,2,2],"severity":"convention","message":"Space after keyword `if` is missing.","correctable":true,"safe":true,"edits":[[2,2," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "3.2",
+"source": [
+"next\"\"",
+""],
+"corrected": [
+"next \"\"",
+""],
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Space after keyword `next` is missing.","correctable":true,"safe":true,"edits":[[4,4," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:35", "ruby": "3.2",
+"source": ["next(1)"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"not\"\"",
+""],
+"corrected": [
+"not \"\"",
+""],
+"offenses": [{"at":[1,1,1,3,3],"severity":"convention","message":"Space after keyword `not` is missing.","correctable":true,"safe":true,"edits":[[3,3," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:35", "ruby": "2.7",
+"source": ["not(1)"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:5", "ruby": "2.7",
+"source": [
+"1or 2",
+""],
+"corrected": [
+"1 or 2",
+""],
+"offenses": [{"at":[1,2,1,3,2],"severity":"convention","message":"Space before keyword `or` is missing.","correctable":true,"safe":true,"edits":[[1,1," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"1 or(2)",
+""],
+"corrected": [
+"1 or (2)",
+""],
+"offenses": [{"at":[1,3,1,4,2],"severity":"convention","message":"Space after keyword `or` is missing.","correctable":true,"safe":true,"edits":[[4,4," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:5", "ruby": "2.7",
+"source": [
+"\"\"rescue a",
+""],
+"corrected": [
+"\"\" rescue a",
+""],
+"offenses": [{"at":[1,3,1,8,6],"severity":"convention","message":"Space before keyword `rescue` is missing.","correctable":true,"safe":true,"edits":[[2,2," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"a rescue\"\"",
+""],
+"corrected": [
+"a rescue \"\"",
+""],
+"offenses": [{"at":[1,3,1,8,6],"severity":"convention","message":"Space after keyword `rescue` is missing.","correctable":true,"safe":true,"edits":[[8,8," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:35", "ruby": "2.7",
+"source": ["begin; rescue(Error); end"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"return\"\"",
+""],
+"corrected": [
+"return \"\"",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Space after keyword `return` is missing.","correctable":true,"safe":true,"edits":[[6,6," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"return(1)",
+""],
+"corrected": [
+"return (1)",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Space after keyword `return` is missing.","correctable":true,"safe":true,"edits":[[6,6," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"super\"\"",
+""],
+"corrected": [
+"super \"\"",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"convention","message":"Space after keyword `super` is missing.","correctable":true,"safe":true,"edits":[[5,5," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:35", "ruby": "2.7",
+"source": ["super(1)"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"super{}",
+""],
+"corrected": [
+"super {}",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"convention","message":"Space after keyword `super` is missing.","correctable":true,"safe":true,"edits":[[5,5," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:35", "ruby": "2.7",
+"source": ["defined?(1)"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"defined?1",
+""],
+"corrected": [
+"defined? 1",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"convention","message":"Space after keyword `defined?` is missing.","correctable":true,"safe":true,"edits":[[8,8," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:5", "ruby": "2.7",
+"source": [
+"if \"\"then a end",
+""],
+"corrected": [
+"if \"\" then a end",
+""],
+"offenses": [{"at":[1,6,1,9,4],"severity":"convention","message":"Space before keyword `then` is missing.","correctable":true,"safe":true,"edits":[[5,5," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"if a then\"\" end",
+""],
+"corrected": [
+"if a then \"\" end",
+""],
+"offenses": [{"at":[1,6,1,9,4],"severity":"convention","message":"Space after keyword `then` is missing.","correctable":true,"safe":true,"edits":[[9,9," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"unless\"\"; end",
+""],
+"corrected": [
+"unless \"\"; end",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Space after keyword `unless` is missing.","correctable":true,"safe":true,"edits":[[6,6," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:5", "ruby": "2.7",
+"source": [
+"1until \"\"",
+""],
+"corrected": [
+"1 until \"\"",
+""],
+"offenses": [{"at":[1,2,1,6,5],"severity":"convention","message":"Space before keyword `until` is missing.","correctable":true,"safe":true,"edits":[[1,1," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"1 until\"\"",
+""],
+"corrected": [
+"1 until \"\"",
+""],
+"offenses": [{"at":[1,3,1,7,5],"severity":"convention","message":"Space after keyword `until` is missing.","correctable":true,"safe":true,"edits":[[7,7," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:5", "ruby": "2.7",
+"source": [
+"case \"\"when a; end",
+""],
+"corrected": [
+"case \"\" when a; end",
+""],
+"offenses": [{"at":[1,8,1,11,4],"severity":"convention","message":"Space before keyword `when` is missing.","correctable":true,"safe":true,"edits":[[7,7," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"case a when\"\"; end",
+""],
+"corrected": [
+"case a when \"\"; end",
+""],
+"offenses": [{"at":[1,8,1,11,4],"severity":"convention","message":"Space after keyword `when` is missing.","correctable":true,"safe":true,"edits":[[11,11," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"case a; in\"\"; end",
+""],
+"corrected": [
+"case a; in \"\"; end",
+""],
+"offenses": [{"at":[1,9,1,10,2],"severity":"convention","message":"Space after keyword `in` is missing.","correctable":true,"safe":true,"edits":[[10,10," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:5", "ruby": "2.7",
+"source": [
+"\"\"in a",
+""],
+"corrected": [
+"\"\" in a",
+""],
+"offenses": [{"at":[1,3,1,4,2],"severity":"convention","message":"Space before keyword `in` is missing.","correctable":true,"safe":true,"edits":[[2,2," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"a in\"\"",
+""],
+"corrected": [
+"a in \"\"",
+""],
+"offenses": [{"at":[1,3,1,4,2],"severity":"convention","message":"Space after keyword `in` is missing.","correctable":true,"safe":true,"edits":[[4,4," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:29", "ruby": "3.0",
+"source": ["\"\"=> a"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:35", "ruby": "3.0",
+"source": ["a =>\"\""],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:5", "ruby": "2.7",
+"source": [
+"1while \"\"",
+""],
+"corrected": [
+"1 while \"\"",
+""],
+"offenses": [{"at":[1,2,1,6,5],"severity":"convention","message":"Space before keyword `while` is missing.","correctable":true,"safe":true,"edits":[[1,1," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"1 while\"\"",
+""],
+"corrected": [
+"1 while \"\"",
+""],
+"offenses": [{"at":[1,3,1,7,5],"severity":"convention","message":"Space after keyword `while` is missing.","correctable":true,"safe":true,"edits":[[7,7," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"yield\"\"",
+""],
+"corrected": [
+"yield \"\"",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"convention","message":"Space after keyword `yield` is missing.","correctable":true,"safe":true,"edits":[[5,5," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:35", "ruby": "2.7",
+"source": ["yield(1)"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:35", "ruby": "2.7",
+"source": ["+begin end"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:17", "ruby": "2.7",
+"source": [
+"begin+1 end",
+""],
+"corrected": [
+"begin +1 end",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"convention","message":"Space after keyword `begin` is missing.","correctable":true,"safe":true,"edits":[[5,5," "]]}]},
+{"spec": "layout/space_around_keyword_spec.rb:35", "ruby": "2.7",
+"source": [
+"test do\\",
+"end"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:35", "ruby": "2.7",
+"source": [
+"test do",
+"end"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:41", "ruby": "3.2",
+"source": ["(next)"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:29", "ruby": "2.7",
+"source": ["!yield"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:35", "ruby": "2.7",
+"source": ["yield.method"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:29", "ruby": "2.7",
+"source": ["!yield.method"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:29", "ruby": "2.7",
+"source": ["!super.method"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:35", "ruby": "2.7",
+"source": ["super::ModuleName"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:35", "ruby": "2.7",
+"source": ["super&.foo"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:35", "ruby": "2.7",
+"source": ["yield&.foo"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:35", "ruby": "2.7",
+"source": ["super[1]"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:35", "ruby": "2.7",
+"source": ["yield[1]"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:29", "ruby": "2.7",
+"source": ["loop { |x|break }"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:29", "ruby": "2.7",
+"source": ["1..super.size"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:29", "ruby": "2.7",
+"source": ["1...super.size"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:29", "ruby": "2.7",
+"source": ["a=begin end"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:29", "ruby": "2.7",
+"source": ["a==begin end"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:29", "ruby": "2.7",
+"source": ["a+begin end"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:29", "ruby": "2.7",
+"source": ["a+begin; end.method"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:29", "ruby": "2.7",
+"source": ["a-begin end"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:29", "ruby": "2.7",
+"source": ["a*begin end"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:29", "ruby": "2.7",
+"source": ["a**begin end"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:29", "ruby": "2.7",
+"source": ["a/begin end"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:29", "ruby": "2.7",
+"source": ["a<begin end"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:29", "ruby": "2.7",
+"source": ["a>begin end"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:29", "ruby": "2.7",
+"source": ["a&&begin end"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:29", "ruby": "2.7",
+"source": ["a||begin end"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:29", "ruby": "2.7",
+"source": ["a=*begin end"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:35", "ruby": "2.7",
+"source": ["loop{}"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:41", "ruby": "2.7",
+"source": ["a 1,foo,1"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:35", "ruby": "3.2",
+"source": ["next#comment"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:41", "ruby": "2.7",
+"source": ["test do;end"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:41", "ruby": "2.7",
+"source": ["[begin end]"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:41", "ruby": "2.7",
+"source": ["loop {next}"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:41", "ruby": "2.7",
+"source": ["{a: begin end}"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:41", "ruby": "2.7",
+"source": ["a[begin end]"],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:41", "ruby": "2.7",
+"source": ["\"#{begin end}\""],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:284", "ruby": "2.7", "config": {"Layout/SpaceBeforeBlockBraces":{"Enabled":true,"EnforcedStyle":"no_space"}},
+"source": [
+"def each",
+"  super{|x| yield x.foo }",
+"end",
+""],
+"offenses": []},
+{"spec": "layout/space_around_keyword_spec.rb:292", "ruby": "2.7", "config": {"Layout/SpaceBeforeBlockBraces":{"Enabled":true,"EnforcedStyle":"no_space"}},
+"source": [
+"def each",
+"  super\"\"",
+"end",
+""],
+"corrected": [
+"def each",
+"  super \"\"",
+"end",
+""],
+"offenses": [{"at":[2,3,2,7,5],"severity":"convention","message":"Space after keyword `super` is missing.","correctable":true,"safe":true,"edits":[[16,16," "]]}]}
+]
+}

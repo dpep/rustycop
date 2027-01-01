@@ -1,0 +1,156 @@
+{
+"cop": "Naming/BinaryOperatorParameterName",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "naming/binary_operator_parameter_name_spec.rb:4", "ruby": "2.7",
+"source": [
+"def +(foo); end",
+""],
+"corrected": [
+"def +(other); end",
+""],
+"offenses": [{"at":[1,7,1,9,3],"severity":"convention","message":"When defining the `+` operator, name its argument `other`.","correctable":true,"safe":true,"edits":[[6,9,"other"]]}]},
+{"spec": "naming/binary_operator_parameter_name_spec.rb:15", "ruby": "2.7",
+"source": [
+"def eql?(foo); end",
+""],
+"corrected": [
+"def eql?(other); end",
+""],
+"offenses": [{"at":[1,10,1,12,3],"severity":"convention","message":"When defining the `eql?` operator, name its argument `other`.","correctable":true,"safe":true,"edits":[[9,12,"other"]]}]},
+{"spec": "naming/binary_operator_parameter_name_spec.rb:26", "ruby": "2.7",
+"source": [
+"def equal?(foo); end",
+""],
+"corrected": [
+"def equal?(other); end",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"convention","message":"When defining the `equal?` operator, name its argument `other`.","correctable":true,"safe":true,"edits":[[11,14,"other"]]}]},
+{"spec": "naming/binary_operator_parameter_name_spec.rb:37", "ruby": "2.7",
+"source": [
+"def + another",
+"  another",
+"end",
+""],
+"corrected": [
+"def + other",
+"  other",
+"end",
+""],
+"offenses": [{"at":[1,7,1,13,7],"severity":"convention","message":"When defining the `+` operator, name its argument `other`.","correctable":true,"safe":true,"edits":[[6,13,"other"],[16,23,"other"]]}]},
+{"spec": "naming/binary_operator_parameter_name_spec.rb:52", "ruby": "2.7",
+"source": [
+"def +(arg)",
+"  lvar = 'lvar'",
+"  do_something(arg, lvar)",
+"end",
+""],
+"corrected": [
+"def +(other)",
+"  lvar = 'lvar'",
+"  do_something(other, lvar)",
+"end",
+""],
+"offenses": [{"at":[1,7,1,9,3],"severity":"convention","message":"When defining the `+` operator, name its argument `other`.","correctable":true,"safe":true,"edits":[[6,9,"other"],[42,45,"other"]]}]},
+{"spec": "naming/binary_operator_parameter_name_spec.rb:69", "ruby": "2.7",
+"source": [
+"def +(foo)",
+"  result = foo",
+"  [1, 2, 3].each do |foo|",
+"    result += foo",
+"  end",
+"  result",
+"end",
+""],
+"corrected": [
+"def +(other)",
+"  result = other",
+"  [1, 2, 3].each do |foo|",
+"    result += foo",
+"  end",
+"  result",
+"end",
+""],
+"offenses": [{"at":[1,7,1,9,3],"severity":"convention","message":"When defining the `+` operator, name its argument `other`.","correctable":true,"safe":true,"edits":[[6,9,"other"],[22,25,"other"]]}]},
+{"spec": "naming/binary_operator_parameter_name_spec.rb:92", "ruby": "2.7",
+"source": [
+"def +(arg)",
+"  arg = do_something",
+"end",
+""],
+"corrected": [
+"def +(other)",
+"  other = do_something",
+"end",
+""],
+"offenses": [{"at":[1,7,1,9,3],"severity":"convention","message":"When defining the `+` operator, name its argument `other`.","correctable":true,"safe":true,"edits":[[6,9,"other"],[13,16,"other"]]}]},
+{"spec": "naming/binary_operator_parameter_name_spec.rb:107", "ruby": "2.7",
+"source": [
+"def +(other)",
+"  other",
+"end",
+""],
+"offenses": []},
+{"spec": "naming/binary_operator_parameter_name_spec.rb:115", "ruby": "2.7",
+"source": [
+"def <=>(_other)",
+"  0",
+"end",
+""],
+"offenses": []},
+{"spec": "naming/binary_operator_parameter_name_spec.rb:123", "ruby": "2.7",
+"source": [
+"def [](index)",
+"  other",
+"end",
+""],
+"offenses": []},
+{"spec": "naming/binary_operator_parameter_name_spec.rb:131", "ruby": "2.7",
+"source": [
+"def []=(index, value)",
+"  other",
+"end",
+""],
+"offenses": []},
+{"spec": "naming/binary_operator_parameter_name_spec.rb:139", "ruby": "2.7",
+"source": [
+"def <<(cop)",
+"  other",
+"end",
+""],
+"offenses": []},
+{"spec": "naming/binary_operator_parameter_name_spec.rb:147", "ruby": "2.7",
+"source": [
+"def ===(string)",
+"  string",
+"end",
+""],
+"offenses": []},
+{"spec": "naming/binary_operator_parameter_name_spec.rb:155", "ruby": "2.7",
+"source": [
+"def ｄｏ＿ｓｏｍｅｔｈｉｎｇ(string)",
+"  string",
+"end",
+""],
+"offenses": []},
+{"spec": "naming/binary_operator_parameter_name_spec.rb:163", "ruby": "2.7",
+"source": [
+"def -@; end",
+"              # This + is not a unary operator. It can only be",
+"              # called with dot notation.",
+"def +; end",
+"def *(a, b); end # Quite strange, but legal ruby.",
+"def `(cmd); end",
+""],
+"offenses": []},
+{"spec": "naming/binary_operator_parameter_name_spec.rb:174", "ruby": "2.7",
+"source": [
+"def =~(regexp); end",
+""],
+"offenses": []}
+]
+}

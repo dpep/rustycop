@@ -1,0 +1,466 @@
+{
+"cop": "Style/RedundantSort",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/redundant_sort_spec.rb:4", "ruby": "2.7",
+"source": [
+"[1, 2, 3].sort.first",
+""],
+"corrected": [
+"[1, 2, 3].min",
+""],
+"offenses": [{"at":[1,11,1,20,10],"severity":"convention","message":"Use `min` instead of `sort...first`.","correctable":true,"safe":false,"edits":[[10,14,"min"],[14,20,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:15", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.sort.first",
+""],
+"corrected": [
+"[1, 2, 3]&.min",
+""],
+"offenses": [{"at":[1,12,1,21,10],"severity":"convention","message":"Use `min` instead of `sort...first`.","correctable":true,"safe":false,"edits":[[11,15,"min"],[15,21,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:26", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.sort&.first",
+""],
+"corrected": [
+"[1, 2, 3]&.min",
+""],
+"offenses": [{"at":[1,12,1,22,11],"severity":"convention","message":"Use `min` instead of `sort...first`.","correctable":true,"safe":false,"edits":[[11,15,"min"],[15,22,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:37", "ruby": "2.7",
+"source": [
+"[1, 2].sort.last",
+""],
+"corrected": [
+"[1, 2].max",
+""],
+"offenses": [{"at":[1,8,1,16,9],"severity":"convention","message":"Use `max` instead of `sort...last`.","correctable":true,"safe":false,"edits":[[7,11,"max"],[11,16,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:48", "ruby": "2.7",
+"source": [
+"[1, 2]&.sort.last",
+""],
+"corrected": [
+"[1, 2]&.max",
+""],
+"offenses": [{"at":[1,9,1,17,9],"severity":"convention","message":"Use `max` instead of `sort...last`.","correctable":true,"safe":false,"edits":[[8,12,"max"],[12,17,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:59", "ruby": "2.7",
+"source": [
+"[1, 2]&.sort&.last",
+""],
+"corrected": [
+"[1, 2]&.max",
+""],
+"offenses": [{"at":[1,9,1,18,10],"severity":"convention","message":"Use `max` instead of `sort...last`.","correctable":true,"safe":false,"edits":[[8,12,"max"],[12,18,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:70", "ruby": "2.7",
+"source": [
+"foo.sort { |a, b| b <=> a }.last",
+""],
+"corrected": [
+"foo.max { |a, b| b <=> a }",
+""],
+"offenses": [{"at":[1,5,1,32,28],"severity":"convention","message":"Use `max` instead of `sort...last`.","correctable":true,"safe":false,"edits":[[4,8,"max"],[27,32,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:81", "ruby": "2.7",
+"source": [
+"foo&.sort { |a, b| b <=> a }.last",
+""],
+"corrected": [
+"foo&.max { |a, b| b <=> a }",
+""],
+"offenses": [{"at":[1,6,1,33,28],"severity":"convention","message":"Use `max` instead of `sort...last`.","correctable":true,"safe":false,"edits":[[5,9,"max"],[28,33,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:92", "ruby": "2.7",
+"source": [
+"foo&.sort { |a, b| b <=> a }&.last",
+""],
+"corrected": [
+"foo&.max { |a, b| b <=> a }",
+""],
+"offenses": [{"at":[1,6,1,34,29],"severity":"convention","message":"Use `max` instead of `sort...last`.","correctable":true,"safe":false,"edits":[[5,9,"max"],[28,34,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:103", "ruby": "2.7",
+"source": [
+"[1, 2, 3].sort_by { |x| x.length }.first",
+""],
+"corrected": [
+"[1, 2, 3].min_by { |x| x.length }",
+""],
+"offenses": [{"at":[1,11,1,40,30],"severity":"convention","message":"Use `min_by` instead of `sort_by...first`.","correctable":true,"safe":false,"edits":[[10,17,"min_by"],[34,40,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:114", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.sort_by { |x| x.length }.first",
+""],
+"corrected": [
+"[1, 2, 3]&.min_by { |x| x.length }",
+""],
+"offenses": [{"at":[1,12,1,41,30],"severity":"convention","message":"Use `min_by` instead of `sort_by...first`.","correctable":true,"safe":false,"edits":[[11,18,"min_by"],[35,41,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:125", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.sort_by { |x| x.length }&.first",
+""],
+"corrected": [
+"[1, 2, 3]&.min_by { |x| x.length }",
+""],
+"offenses": [{"at":[1,12,1,42,31],"severity":"convention","message":"Use `min_by` instead of `sort_by...first`.","correctable":true,"safe":false,"edits":[[11,18,"min_by"],[35,42,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:136", "ruby": "2.7",
+"source": [
+"foo.sort_by { |x| x.something }.last",
+""],
+"corrected": [
+"foo.max_by { |x| x.something }",
+""],
+"offenses": [{"at":[1,5,1,36,32],"severity":"convention","message":"Use `max_by` instead of `sort_by...last`.","correctable":true,"safe":false,"edits":[[4,11,"max_by"],[31,36,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:147", "ruby": "2.7",
+"source": [
+"[1, 2, 3]",
+"  .sort_by { |x| x.length }",
+"  .first",
+""],
+"corrected": [
+"[1, 2, 3]",
+"  .min_by { |x| x.length }",
+""],
+"offenses": [{"at":[2,4,3,8,33],"severity":"convention","message":"Use `min_by` instead of `sort_by...first`.","correctable":true,"safe":false,"edits":[[13,20,"min_by"],[37,46,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:161", "ruby": "2.7",
+"source": [
+"[1, 2, 3]",
+"  .sort_by { |x| x.length }",
+"  .first || []",
+""],
+"corrected": [
+"[1, 2, 3]",
+"  .min_by { |x| x.length } || []",
+""],
+"offenses": [{"at":[2,4,3,8,33],"severity":"convention","message":"Use `min_by` instead of `sort_by...first`.","correctable":true,"safe":false,"edits":[[13,20,"min_by"],[37,46,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:175", "ruby": "2.7",
+"source": [
+"[1, 2, 3]",
+"  .sort_by { |x| x.length }",
+"  .first && []",
+""],
+"corrected": [
+"[1, 2, 3]",
+"  .min_by { |x| x.length } && []",
+""],
+"offenses": [{"at":[2,4,3,8,33],"severity":"convention","message":"Use `min_by` instead of `sort_by...first`.","correctable":true,"safe":false,"edits":[[13,20,"min_by"],[37,46,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:189", "ruby": "2.7",
+"source": [
+"[1, 2, 3]",
+"  .sort_by { |x| x.length }",
+"  .first or []",
+""],
+"corrected": [
+"[1, 2, 3]",
+"  .min_by { |x| x.length } or []",
+""],
+"offenses": [{"at":[2,4,3,8,33],"severity":"convention","message":"Use `min_by` instead of `sort_by...first`.","correctable":true,"safe":false,"edits":[[13,20,"min_by"],[37,46,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:203", "ruby": "2.7",
+"source": [
+"[1, 2, 3]",
+"  .sort_by { |x| x.length }",
+"  .first and []",
+""],
+"corrected": [
+"[1, 2, 3]",
+"  .min_by { |x| x.length } and []",
+""],
+"offenses": [{"at":[2,4,3,8,33],"severity":"convention","message":"Use `min_by` instead of `sort_by...first`.","correctable":true,"safe":false,"edits":[[13,20,"min_by"],[37,46,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:217", "ruby": "2.7",
+"source": [
+"x = obj.sort { |a, b| a <=> b }",
+"  .first if foo",
+""],
+"corrected": [
+"x = obj.min { |a, b| a <=> b } if foo",
+""],
+"offenses": [{"at":[1,9,2,8,32],"severity":"convention","message":"Use `min` instead of `sort...first`.","correctable":true,"safe":false,"edits":[[8,12,"min"],[31,40,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:229", "ruby": "2.7",
+"source": [
+"x = obj&.sort",
+"  &.first unless foo",
+""],
+"corrected": [
+"x = obj&.min unless foo",
+""],
+"offenses": [{"at":[1,10,2,9,14],"severity":"convention","message":"Use `min` instead of `sort...first`.","correctable":true,"safe":false,"edits":[[9,13,"min"],[13,23,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:241", "ruby": "2.7",
+"source": [
+"x = obj.sort_by { |a| a.include?(<<~STR) }",
+"  foo",
+"STR",
+"  .first",
+""],
+"corrected": [
+"x = obj.min_by { |a| a.include?(<<~STR) }",
+"  foo",
+"STR",
+"  ",
+""],
+"offenses": [{"at":[1,9,4,8,53],"severity":"convention","message":"Use `min_by` instead of `sort_by...first`.","correctable":true,"safe":false,"edits":[[8,15,"min_by"],[55,61,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:258", "ruby": "2.7",
+"source": [
+"obj.sort # comment",
+"  .first || []",
+""],
+"corrected": [
+"obj.min || # comment",
+"    []",
+""],
+"offenses": [{"at":[1,5,2,8,23],"severity":"convention","message":"Use `min` instead of `sort...first`.","correctable":true,"safe":false,"edits":[[4,8,"min"],[8,8," ||"],[21,27,""],[28,30,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:271", "ruby": "2.7",
+"source": [
+"x = obj.sort # comment",
+"  .first",
+""],
+"corrected": [
+"x = obj.min # comment",
+"  ",
+""],
+"offenses": [{"at":[1,9,2,8,23],"severity":"convention","message":"Use `min` instead of `sort...first`.","correctable":true,"safe":false,"edits":[[8,12,"min"],[25,31,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:284", "ruby": "2.7",
+"source": [
+"x = obj.sort # comment",
+"  .first if foo",
+""],
+"offenses": []},
+{"spec": "style/redundant_sort_spec.rb:291", "ruby": "2.7",
+"source": [
+"x = obj.sort",
+"  # comment",
+"  .first if foo",
+""],
+"offenses": []},
+{"spec": "style/redundant_sort_spec.rb:299", "ruby": "2.7",
+"source": [
+"foo(obj.sort # comment",
+"  .first, bar)",
+""],
+"offenses": []},
+{"spec": "style/redundant_sort_spec.rb:306", "ruby": "2.7",
+"source": [
+"foo(obj.sort # comment",
+"  .first)",
+""],
+"corrected": [
+"foo(obj.min # comment",
+"  )",
+""],
+"offenses": [{"at":[1,9,2,8,23],"severity":"convention","message":"Use `min` instead of `sort...first`.","correctable":true,"safe":false,"edits":[[8,12,"min"],[25,31,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:319", "ruby": "2.7",
+"source": [
+"x = obj.sort # comment",
+"  .first + 1",
+""],
+"offenses": []},
+{"spec": "style/redundant_sort_spec.rb:326", "ruby": "2.7",
+"source": [
+"[1, 2].sort_by(&:something).first",
+""],
+"corrected": [
+"[1, 2].min_by(&:something)",
+""],
+"offenses": [{"at":[1,8,1,33,26],"severity":"convention","message":"Use `min_by` instead of `sort_by...first`.","correctable":true,"safe":false,"edits":[[7,14,"min_by"],[27,33,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:337", "ruby": "2.7",
+"source": [
+"[1, 2, 3].sort_by(&:length).last",
+""],
+"corrected": [
+"[1, 2, 3].max_by(&:length)",
+""],
+"offenses": [{"at":[1,11,1,32,22],"severity":"convention","message":"Use `max_by` instead of `sort_by...last`.","correctable":true,"safe":false,"edits":[[10,17,"max_by"],[27,32,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:348", "ruby": "2.7",
+"source": [
+"[1, 2].sort.at(-1)",
+""],
+"corrected": [
+"[1, 2].max",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"convention","message":"Use `max` instead of `sort...at(-1)`.","correctable":true,"safe":false,"edits":[[7,11,"max"],[11,18,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:359", "ruby": "2.7",
+"source": [
+"[1, 2]&.sort.at(-1)",
+""],
+"corrected": [
+"[1, 2]&.max",
+""],
+"offenses": [{"at":[1,9,1,19,11],"severity":"convention","message":"Use `max` instead of `sort...at(-1)`.","correctable":true,"safe":false,"edits":[[8,12,"max"],[12,19,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:370", "ruby": "2.7",
+"source": [
+"[1, 2]&.sort&.at(-1)",
+""],
+"corrected": [
+"[1, 2]&.max",
+""],
+"offenses": [{"at":[1,9,1,20,12],"severity":"convention","message":"Use `max` instead of `sort...at(-1)`.","correctable":true,"safe":false,"edits":[[8,12,"max"],[12,20,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:381", "ruby": "2.7",
+"source": [
+"[1, 2, 3].sort.slice(0)",
+""],
+"corrected": [
+"[1, 2, 3].min",
+""],
+"offenses": [{"at":[1,11,1,23,13],"severity":"convention","message":"Use `min` instead of `sort...slice(0)`.","correctable":true,"safe":false,"edits":[[10,14,"min"],[14,23,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:392", "ruby": "2.7",
+"source": [
+"[1, 2, 3].sort[0]",
+""],
+"corrected": [
+"[1, 2, 3].min",
+""],
+"offenses": [{"at":[1,11,1,17,7],"severity":"convention","message":"Use `min` instead of `sort...[0]`.","correctable":true,"safe":false,"edits":[[10,14,"min"],[14,17,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:403", "ruby": "2.7",
+"source": [
+"[1, 2, 3].sort.[](0)",
+""],
+"corrected": [
+"[1, 2, 3].min",
+""],
+"offenses": [{"at":[1,11,1,20,10],"severity":"convention","message":"Use `min` instead of `sort...[](0)`.","correctable":true,"safe":false,"edits":[[10,14,"min"],[14,20,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:414", "ruby": "2.7",
+"source": [
+"foo.sort_by { |x| x.foo }.[](-1)",
+""],
+"corrected": [
+"foo.max_by { |x| x.foo }",
+""],
+"offenses": [{"at":[1,5,1,32,28],"severity":"convention","message":"Use `max_by` instead of `sort_by...[](-1)`.","correctable":true,"safe":false,"edits":[[4,11,"max_by"],[25,32,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:425", "ruby": "2.7",
+"source": [
+"[1, 2, 3].sort_by(&:foo).at(0)",
+""],
+"corrected": [
+"[1, 2, 3].min_by(&:foo)",
+""],
+"offenses": [{"at":[1,11,1,30,20],"severity":"convention","message":"Use `min_by` instead of `sort_by...at(0)`.","correctable":true,"safe":false,"edits":[[10,17,"min_by"],[24,30,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:436", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.sort_by(&:foo)&.at(0)",
+""],
+"corrected": [
+"[1, 2, 3]&.min_by(&:foo)",
+""],
+"offenses": [{"at":[1,12,1,32,21],"severity":"convention","message":"Use `min_by` instead of `sort_by...at(0)`.","correctable":true,"safe":false,"edits":[[11,18,"min_by"],[25,32,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:447", "ruby": "2.7",
+"source": [
+"[1, 2].sort_by(&:foo).slice(0)",
+""],
+"corrected": [
+"[1, 2].min_by(&:foo)",
+""],
+"offenses": [{"at":[1,8,1,30,23],"severity":"convention","message":"Use `min_by` instead of `sort_by...slice(0)`.","correctable":true,"safe":false,"edits":[[7,14,"min_by"],[21,30,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:458", "ruby": "2.7",
+"source": [
+"[1, 2, 3].sort_by(&:foo).slice(-1)",
+""],
+"corrected": [
+"[1, 2, 3].max_by(&:foo)",
+""],
+"offenses": [{"at":[1,11,1,34,24],"severity":"convention","message":"Use `max_by` instead of `sort_by...slice(-1)`.","correctable":true,"safe":false,"edits":[[10,17,"max_by"],[24,34,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:469", "ruby": "2.7",
+"source": [
+"[1, 2, 3].sort[-1]",
+""],
+"corrected": [
+"[1, 2, 3].max",
+""],
+"offenses": [{"at":[1,11,1,18,8],"severity":"convention","message":"Use `max` instead of `sort...[-1]`.","correctable":true,"safe":false,"edits":[[10,14,"max"],[14,18,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:480", "ruby": "2.7",
+"source": [
+"[1, 2].sort_by(&:foo)[0]",
+""],
+"corrected": [
+"[1, 2].min_by(&:foo)",
+""],
+"offenses": [{"at":[1,8,1,24,17],"severity":"convention","message":"Use `min_by` instead of `sort_by...[0]`.","correctable":true,"safe":false,"edits":[[7,14,"min_by"],[21,24,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:491", "ruby": "2.7",
+"source": [
+"foo.sort_by { |x| x.foo }[-1]",
+""],
+"corrected": [
+"foo.max_by { |x| x.foo }",
+""],
+"offenses": [{"at":[1,5,1,29,25],"severity":"convention","message":"Use `max_by` instead of `sort_by...[-1]`.","correctable":true,"safe":false,"edits":[[4,11,"max_by"],[25,29,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:505", "ruby": "2.7",
+"source": ["[1, 2, 3].sort.first(1)"],
+"offenses": []},
+{"spec": "style/redundant_sort_spec.rb:510", "ruby": "2.7",
+"source": ["mongo_client[\"users\"].find.sort(_id: 1).first"],
+"offenses": []},
+{"spec": "style/redundant_sort_spec.rb:514", "ruby": "2.7",
+"source": ["[1, 2, 3].sort!.first"],
+"offenses": []},
+{"spec": "style/redundant_sort_spec.rb:518", "ruby": "2.7",
+"source": ["[1, 2, 3].sort_by!(&:something).last"],
+"offenses": []},
+{"spec": "style/redundant_sort_spec.rb:522", "ruby": "2.7",
+"source": ["[1, 2, 3].sort_by { |x| -x }"],
+"offenses": []},
+{"spec": "style/redundant_sort_spec.rb:526", "ruby": "2.7",
+"source": ["[1, 2, 3].first"],
+"offenses": []},
+{"spec": "style/redundant_sort_spec.rb:530", "ruby": "2.7",
+"source": ["[[1, 2], [3, 4]].first.sort"],
+"offenses": []},
+{"spec": "style/redundant_sort_spec.rb:536", "ruby": "2.7",
+"source": ["[2, 1, 3].sort_by.first"],
+"offenses": []},
+{"spec": "style/redundant_sort_spec.rb:540", "ruby": "2.7",
+"source": [
+"x.sort_by { |y| y.foo || bar }.last",
+""],
+"corrected": [
+"x.max_by { |y| y.foo || bar }",
+""],
+"offenses": [{"at":[1,3,1,35,33],"severity":"convention","message":"Use `max_by` instead of `sort_by...last`.","correctable":true,"safe":false,"edits":[[2,9,"max_by"],[30,35,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:552", "ruby": "2.7",
+"source": ["[1, 2, 3].sort[1]"],
+"offenses": []},
+{"spec": "style/redundant_sort_spec.rb:556", "ruby": "2.7",
+"source": ["[1, 2, 3].sort_by(&:foo).at(-2)"],
+"offenses": []},
+{"spec": "style/redundant_sort_spec.rb:560", "ruby": "2.7",
+"source": ["mongo_client[\"users\"].find.sort(_id: 1)[-1]"],
+"offenses": []},
+{"spec": "style/redundant_sort_spec.rb:567", "ruby": "2.7",
+"source": [
+"foo.sort { _2 <=> _1 }.last",
+""],
+"corrected": [
+"foo.max { _2 <=> _1 }",
+""],
+"offenses": [{"at":[1,5,1,27,23],"severity":"convention","message":"Use `max` instead of `sort...last`.","correctable":true,"safe":false,"edits":[[4,8,"max"],[22,27,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:578", "ruby": "2.7",
+"source": [
+"[1, 2, 3].sort_by { _1.length }.first",
+""],
+"corrected": [
+"[1, 2, 3].min_by { _1.length }",
+""],
+"offenses": [{"at":[1,11,1,37,27],"severity":"convention","message":"Use `min_by` instead of `sort_by...first`.","correctable":true,"safe":false,"edits":[[10,17,"min_by"],[31,37,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:589", "ruby": "2.7",
+"source": [
+"[1, 2, 3].sort_by { _1.foo }.at(0)",
+""],
+"corrected": [
+"[1, 2, 3].min_by { _1.foo }",
+""],
+"offenses": [{"at":[1,11,1,34,24],"severity":"convention","message":"Use `min_by` instead of `sort_by...at(0)`.","correctable":true,"safe":false,"edits":[[10,17,"min_by"],[28,34,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:600", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.sort_by { _1.foo }.at(0)",
+""],
+"corrected": [
+"[1, 2, 3]&.min_by { _1.foo }",
+""],
+"offenses": [{"at":[1,12,1,35,24],"severity":"convention","message":"Use `min_by` instead of `sort_by...at(0)`.","correctable":true,"safe":false,"edits":[[11,18,"min_by"],[29,35,""]]}]},
+{"spec": "style/redundant_sort_spec.rb:611", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.sort_by { _1.foo }&.at(0)",
+""],
+"corrected": [
+"[1, 2, 3]&.min_by { _1.foo }",
+""],
+"offenses": [{"at":[1,12,1,36,25],"severity":"convention","message":"Use `min_by` instead of `sort_by...at(0)`.","correctable":true,"safe":false,"edits":[[11,18,"min_by"],[29,36,""]]}]}
+]
+}

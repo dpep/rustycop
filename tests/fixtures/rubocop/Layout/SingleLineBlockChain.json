@@ -1,0 +1,99 @@
+{
+"cop": "Layout/SingleLineBlockChain",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "layout/single_line_block_chain_spec.rb:4", "ruby": "2.7",
+"source": [
+"example.select { |item| item.cond? }.join('-')",
+""],
+"corrected": [
+"example.select { |item| item.cond? }",
+".join('-')",
+""],
+"offenses": [{"at":[1,37,1,41,5],"severity":"convention","message":"Put method call on a separate line if chained to a single line block.","correctable":true,"safe":true,"edits":[[36,36,"\n"]]}]},
+{"spec": "layout/single_line_block_chain_spec.rb:16", "ruby": "2.7",
+"source": [
+"example.select { _1.cond? }.join('-')",
+""],
+"corrected": [
+"example.select { _1.cond? }",
+".join('-')",
+""],
+"offenses": [{"at":[1,28,1,32,5],"severity":"convention","message":"Put method call on a separate line if chained to a single line block.","correctable":true,"safe":true,"edits":[[27,27,"\n"]]}]},
+{"spec": "layout/single_line_block_chain_spec.rb:28", "ruby": "3.4",
+"source": [
+"example.select { it.cond? }.join('-')",
+""],
+"corrected": [
+"example.select { it.cond? }",
+".join('-')",
+""],
+"offenses": [{"at":[1,28,1,32,5],"severity":"convention","message":"Put method call on a separate line if chained to a single line block.","correctable":true,"safe":true,"edits":[[27,27,"\n"]]}]},
+{"spec": "layout/single_line_block_chain_spec.rb:40", "ruby": "2.7",
+"source": [
+"example.select { |item| item.cond? }&.join('-')",
+""],
+"corrected": [
+"example.select { |item| item.cond? }",
+"&.join('-')",
+""],
+"offenses": [{"at":[1,37,1,42,6],"severity":"convention","message":"Put method call on a separate line if chained to a single line block.","correctable":true,"safe":true,"edits":[[36,36,"\n"]]}]},
+{"spec": "layout/single_line_block_chain_spec.rb:52", "ruby": "2.7",
+"source": [
+"example.select { |item| item.cond? }.(42)",
+""],
+"corrected": [
+"example.select { |item| item.cond? }",
+".(42)",
+""],
+"offenses": [{"at":[1,37,1,38,2],"severity":"convention","message":"Put method call on a separate line if chained to a single line block.","correctable":true,"safe":true,"edits":[[36,36,"\n"]]}]},
+{"spec": "layout/single_line_block_chain_spec.rb:64", "ruby": "2.7",
+"source": [
+"example.select { |item| item.cond? }",
+"       .join('-')",
+""],
+"offenses": []},
+{"spec": "layout/single_line_block_chain_spec.rb:71", "ruby": "2.7",
+"source": [
+"example.select { |item| item.cond? }.",
+"        join('-')",
+""],
+"offenses": []},
+{"spec": "layout/single_line_block_chain_spec.rb:78", "ruby": "2.7",
+"source": [
+"example.select { |item| item.cond? } + 2",
+""],
+"offenses": []},
+{"spec": "layout/single_line_block_chain_spec.rb:84", "ruby": "2.7",
+"source": [
+"example.select do |item|",
+"  item.cond?",
+"end.join('-')",
+""],
+"offenses": []},
+{"spec": "layout/single_line_block_chain_spec.rb:92", "ruby": "2.7",
+"source": [
+"<<~TEXT.each_line.map { |line| line.strip }.join",
+"  text",
+"TEXT",
+""],
+"offenses": []},
+{"spec": "layout/single_line_block_chain_spec.rb:100", "ruby": "2.7",
+"source": [
+"example.map { |item| item.name }.join(<<~SEP)",
+"  ,",
+"SEP",
+""],
+"corrected": [
+"example.map { |item| item.name }",
+".join(<<~SEP)",
+"  ,",
+"SEP",
+""],
+"offenses": [{"at":[1,33,1,37,5],"severity":"convention","message":"Put method call on a separate line if chained to a single line block.","correctable":true,"safe":true,"edits":[[32,32,"\n"]]}]}
+]
+}

@@ -1,0 +1,166 @@
+{
+"cop": "Style/ObjectThen",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "then",
+"SupportedStyles": ["then","yield_self"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/object_then_spec.rb:7", "ruby": "2.7",
+"source": [
+"obj.map { |x| x.foo }",
+""],
+"offenses": []},
+{"spec": "style/object_then_spec.rb:104", "ruby": "2.7",
+"source": [
+"obj.yield_self(&:test)",
+""],
+"corrected": [
+"obj.then(&:test)",
+""],
+"offenses": [{"at":[1,5,1,14,10],"severity":"convention","message":"Prefer `then` over `yield_self`.","correctable":true,"safe":true,"edits":[[4,14,"then"]]}]},
+{"spec": "style/object_then_spec.rb:115", "ruby": "2.7",
+"source": [
+"obj&.yield_self(&:test)",
+""],
+"corrected": [
+"obj&.then(&:test)",
+""],
+"offenses": [{"at":[1,6,1,15,10],"severity":"convention","message":"Prefer `then` over `yield_self`.","correctable":true,"safe":true,"edits":[[5,15,"then"]]}]},
+{"spec": "style/object_then_spec.rb:126", "ruby": "2.7",
+"source": [
+"obj.yield_self(other, &:test)",
+""],
+"offenses": []},
+{"spec": "style/object_then_spec.rb:132", "ruby": "2.7",
+"source": [
+"obj&.yield_self(other, &:test)",
+""],
+"offenses": []},
+{"spec": "style/object_then_spec.rb:138", "ruby": "2.7",
+"source": [
+"obj.yield_self",
+""],
+"offenses": []},
+{"spec": "style/object_then_spec.rb:144", "ruby": "2.7",
+"source": [
+"obj&.yield_self",
+""],
+"offenses": []},
+{"spec": "style/object_then_spec.rb:14", "ruby": "2.5",
+"source": [
+"obj.yield_self { |e| e.test }",
+""],
+"offenses": []},
+{"spec": "style/object_then_spec.rb:22", "ruby": "2.6",
+"source": [
+"obj.yield_self { |e| e.test }",
+""],
+"corrected": [
+"obj.then { |e| e.test }",
+""],
+"offenses": [{"at":[1,5,1,14,10],"severity":"convention","message":"Prefer `then` over `yield_self`.","correctable":true,"safe":true,"edits":[[4,14,"then"]]}]},
+{"spec": "style/object_then_spec.rb:33", "ruby": "2.6",
+"source": [
+"obj&.yield_self { |e| e.test }",
+""],
+"corrected": [
+"obj&.then { |e| e.test }",
+""],
+"offenses": [{"at":[1,6,1,15,10],"severity":"convention","message":"Prefer `then` over `yield_self`.","correctable":true,"safe":true,"edits":[[5,15,"then"]]}]},
+{"spec": "style/object_then_spec.rb:46", "ruby": "2.7",
+"source": [
+"obj.yield_self { _1.test }",
+""],
+"corrected": [
+"obj.then { _1.test }",
+""],
+"offenses": [{"at":[1,5,1,14,10],"severity":"convention","message":"Prefer `then` over `yield_self`.","correctable":true,"safe":true,"edits":[[4,14,"then"]]}]},
+{"spec": "style/object_then_spec.rb:57", "ruby": "2.7",
+"source": [
+"obj&.yield_self { _1.test }",
+""],
+"corrected": [
+"obj&.then { _1.test }",
+""],
+"offenses": [{"at":[1,6,1,15,10],"severity":"convention","message":"Prefer `then` over `yield_self`.","correctable":true,"safe":true,"edits":[[5,15,"then"]]}]},
+{"spec": "style/object_then_spec.rb:68", "ruby": "2.7",
+"source": [
+"yield_self { |obj| obj.test }",
+""],
+"corrected": [
+"self.then { |obj| obj.test }",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer `then` over `yield_self`.","correctable":true,"safe":true,"edits":[[0,10,"self.then"]]}]},
+{"spec": "style/object_then_spec.rb:81", "ruby": "3.4",
+"source": [
+"obj.yield_self { it.test }",
+""],
+"corrected": [
+"obj.then { it.test }",
+""],
+"offenses": [{"at":[1,5,1,14,10],"severity":"convention","message":"Prefer `then` over `yield_self`.","correctable":true,"safe":true,"edits":[[4,14,"then"]]}]},
+{"spec": "style/object_then_spec.rb:92", "ruby": "3.4",
+"source": [
+"obj&.yield_self { it.test }",
+""],
+"corrected": [
+"obj&.then { it.test }",
+""],
+"offenses": [{"at":[1,6,1,15,10],"severity":"convention","message":"Prefer `then` over `yield_self`.","correctable":true,"safe":true,"edits":[[5,15,"then"]]}]},
+{"spec": "style/object_then_spec.rb:154", "ruby": "2.7", "config": {"Style/ObjectThen":{"EnforcedStyle":"yield_self"}},
+"source": [
+"obj.then { |e| e.test }",
+""],
+"corrected": [
+"obj.yield_self { |e| e.test }",
+""],
+"offenses": [{"at":[1,5,1,8,4],"severity":"convention","message":"Prefer `yield_self` over `then`.","correctable":true,"safe":true,"edits":[[4,8,"yield_self"]]}]},
+{"spec": "style/object_then_spec.rb:165", "ruby": "2.7", "config": {"Style/ObjectThen":{"EnforcedStyle":"yield_self"}},
+"source": [
+"obj&.then { |e| e.test }",
+""],
+"corrected": [
+"obj&.yield_self { |e| e.test }",
+""],
+"offenses": [{"at":[1,6,1,9,4],"severity":"convention","message":"Prefer `yield_self` over `then`.","correctable":true,"safe":true,"edits":[[5,9,"yield_self"]]}]},
+{"spec": "style/object_then_spec.rb:176", "ruby": "2.7", "config": {"Style/ObjectThen":{"EnforcedStyle":"yield_self"}},
+"source": [
+"obj.then(&:test)",
+""],
+"corrected": [
+"obj.yield_self(&:test)",
+""],
+"offenses": [{"at":[1,5,1,8,4],"severity":"convention","message":"Prefer `yield_self` over `then`.","correctable":true,"safe":true,"edits":[[4,8,"yield_self"]]}]},
+{"spec": "style/object_then_spec.rb:187", "ruby": "2.7", "config": {"Style/ObjectThen":{"EnforcedStyle":"yield_self"}},
+"source": [
+"obj&.then(&:test)",
+""],
+"corrected": [
+"obj&.yield_self(&:test)",
+""],
+"offenses": [{"at":[1,6,1,9,4],"severity":"convention","message":"Prefer `yield_self` over `then`.","correctable":true,"safe":true,"edits":[[5,9,"yield_self"]]}]},
+{"spec": "style/object_then_spec.rb:198", "ruby": "2.7", "config": {"Style/ObjectThen":{"EnforcedStyle":"yield_self"}},
+"source": [
+"obj.then(other, &:test)",
+""],
+"offenses": []},
+{"spec": "style/object_then_spec.rb:204", "ruby": "2.7", "config": {"Style/ObjectThen":{"EnforcedStyle":"yield_self"}},
+"source": [
+"obj&.then(other, &:test)",
+""],
+"offenses": []},
+{"spec": "style/object_then_spec.rb:210", "ruby": "2.7", "config": {"Style/ObjectThen":{"EnforcedStyle":"yield_self"}},
+"source": [
+"obj.then",
+""],
+"offenses": []},
+{"spec": "style/object_then_spec.rb:216", "ruby": "2.7", "config": {"Style/ObjectThen":{"EnforcedStyle":"yield_self"}},
+"source": [
+"obj&.then",
+""],
+"offenses": []}
+]
+}

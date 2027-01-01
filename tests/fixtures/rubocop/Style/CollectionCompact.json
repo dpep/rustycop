@@ -1,0 +1,312 @@
+{
+"cop": "Style/CollectionCompact",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AllowedReceivers": [],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/collection_compact_spec.rb:4", "ruby": "2.4",
+"source": [
+"array.reject { |e| e.nil? }",
+"array.reject! { |e| e.nil? }",
+""],
+"corrected": [
+"array.compact",
+"array.compact!",
+""],
+"offenses": [
+{"at":[1,7,1,27,21],"severity":"convention","message":"Use `compact` instead of `reject { |e| e.nil? }`.","correctable":true,"safe":false,"edits":[[6,27,"compact"]]},
+{"at":[2,7,2,28,22],"severity":"convention","message":"Use `compact!` instead of `reject! { |e| e.nil? }`.","correctable":true,"safe":false,"edits":[[34,56,"compact!"]]}]},
+{"spec": "style/collection_compact_spec.rb:18", "ruby": "2.4",
+"source": [
+"array&.reject { |e| e&.nil? }",
+"array&.reject! { |e| e&.nil? }",
+""],
+"corrected": [
+"array&.compact",
+"array&.compact!",
+""],
+"offenses": [
+{"at":[1,8,1,29,22],"severity":"convention","message":"Use `compact` instead of `reject { |e| e&.nil? }`.","correctable":true,"safe":false,"edits":[[7,29,"compact"]]},
+{"at":[2,8,2,30,23],"severity":"convention","message":"Use `compact!` instead of `reject! { |e| e&.nil? }`.","correctable":true,"safe":false,"edits":[[37,60,"compact!"]]}]},
+{"spec": "style/collection_compact_spec.rb:32", "ruby": "2.4",
+"source": [
+"array.reject(&:nil?)",
+"array.reject!(&:nil?)",
+""],
+"corrected": [
+"array.compact",
+"array.compact!",
+""],
+"offenses": [
+{"at":[1,7,1,20,14],"severity":"convention","message":"Use `compact` instead of `reject(&:nil?)`.","correctable":true,"safe":false,"edits":[[6,20,"compact"]]},
+{"at":[2,7,2,21,15],"severity":"convention","message":"Use `compact!` instead of `reject!(&:nil?)`.","correctable":true,"safe":false,"edits":[[27,42,"compact!"]]}]},
+{"spec": "style/collection_compact_spec.rb:46", "ruby": "2.4",
+"source": [
+"array&.reject(&:nil?)",
+"array&.reject!(&:nil?)",
+""],
+"corrected": [
+"array&.compact",
+"array&.compact!",
+""],
+"offenses": [
+{"at":[1,8,1,21,14],"severity":"convention","message":"Use `compact` instead of `reject(&:nil?)`.","correctable":true,"safe":false,"edits":[[7,21,"compact"]]},
+{"at":[2,8,2,22,15],"severity":"convention","message":"Use `compact!` instead of `reject!(&:nil?)`.","correctable":true,"safe":false,"edits":[[29,44,"compact!"]]}]},
+{"spec": "style/collection_compact_spec.rb:60", "ruby": "2.4",
+"source": [
+"array.reject &:nil?",
+""],
+"corrected": [
+"array.compact",
+""],
+"offenses": [{"at":[1,7,1,19,13],"severity":"convention","message":"Use `compact` instead of `reject &:nil?`.","correctable":true,"safe":false,"edits":[[6,19,"compact"]]}]},
+{"spec": "style/collection_compact_spec.rb:71", "ruby": "2.4",
+"source": [
+"hash.reject { |k, v| v.nil? }",
+"hash.reject! { |k, v| v.nil? }",
+""],
+"corrected": [
+"hash.compact",
+"hash.compact!",
+""],
+"offenses": [
+{"at":[1,6,1,29,24],"severity":"convention","message":"Use `compact` instead of `reject { |k, v| v.nil? }`.","correctable":true,"safe":false,"edits":[[5,29,"compact"]]},
+{"at":[2,6,2,30,25],"severity":"convention","message":"Use `compact!` instead of `reject! { |k, v| v.nil? }`.","correctable":true,"safe":false,"edits":[[35,60,"compact!"]]}]},
+{"spec": "style/collection_compact_spec.rb:85", "ruby": "2.4",
+"source": [
+"array.select { |e| !e.nil? }",
+"hash.select! { |k, v| !v.nil? }",
+""],
+"corrected": [
+"array.compact",
+"hash.compact!",
+""],
+"offenses": [
+{"at":[1,7,1,28,22],"severity":"convention","message":"Use `compact` instead of `select { |e| !e.nil? }`.","correctable":true,"safe":false,"edits":[[6,28,"compact"]]},
+{"at":[2,6,2,31,26],"severity":"convention","message":"Use `compact!` instead of `select! { |k, v| !v.nil? }`.","correctable":true,"safe":false,"edits":[[34,60,"compact!"]]}]},
+{"spec": "style/collection_compact_spec.rb:99", "ruby": "2.4",
+"source": [
+"array&.select { |e| e&.nil?&.! }",
+"hash&.select! { |k, v| v&.nil?&.! }",
+""],
+"corrected": [
+"array&.compact",
+"hash&.compact!",
+""],
+"offenses": [
+{"at":[1,8,1,32,25],"severity":"convention","message":"Use `compact` instead of `select { |e| e&.nil?&.! }`.","correctable":true,"safe":false,"edits":[[7,32,"compact"]]},
+{"at":[2,7,2,35,29],"severity":"convention","message":"Use `compact!` instead of `select! { |k, v| v&.nil?&.! }`.","correctable":true,"safe":false,"edits":[[39,68,"compact!"]]}]},
+{"spec": "style/collection_compact_spec.rb:161", "ruby": "2.4",
+"source": [
+"def foo(params)",
+"  params.reject { |_k, v| v.nil? }",
+"end",
+""],
+"corrected": [
+"def foo(params)",
+"  params.compact",
+"end",
+""],
+"offenses": [{"at":[2,10,2,34,25],"severity":"convention","message":"Use `compact` instead of `reject { |_k, v| v.nil? }`.","correctable":true,"safe":false,"edits":[[25,50,"compact"]]}]},
+{"spec": "style/collection_compact_spec.rb:176", "ruby": "2.4",
+"source": [
+"array.grep_v(nil)",
+""],
+"corrected": [
+"array.compact",
+""],
+"offenses": [{"at":[1,7,1,17,11],"severity":"convention","message":"Use `compact` instead of `grep_v(nil)`.","correctable":true,"safe":false,"edits":[[6,17,"compact"]]}]},
+{"spec": "style/collection_compact_spec.rb:187", "ruby": "2.4",
+"source": [
+"array.grep_v(NilClass)",
+""],
+"corrected": [
+"array.compact",
+""],
+"offenses": [{"at":[1,7,1,22,16],"severity":"convention","message":"Use `compact` instead of `grep_v(NilClass)`.","correctable":true,"safe":false,"edits":[[6,22,"compact"]]}]},
+{"spec": "style/collection_compact_spec.rb:198", "ruby": "2.4",
+"source": [
+"array&.grep_v(nil)",
+""],
+"corrected": [
+"array&.compact",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"convention","message":"Use `compact` instead of `grep_v(nil)`.","correctable":true,"safe":false,"edits":[[7,18,"compact"]]}]},
+{"spec": "style/collection_compact_spec.rb:209", "ruby": "2.4",
+"source": [
+"array.grep_v(::NilClass)",
+""],
+"corrected": [
+"array.compact",
+""],
+"offenses": [{"at":[1,7,1,24,18],"severity":"convention","message":"Use `compact` instead of `grep_v(::NilClass)`.","correctable":true,"safe":false,"edits":[[6,24,"compact"]]}]},
+{"spec": "style/collection_compact_spec.rb:220", "ruby": "2.4",
+"source": [
+"array.grep_v(pattern)",
+""],
+"offenses": []},
+{"spec": "style/collection_compact_spec.rb:226", "ruby": "2.4",
+"source": [
+"array.reject { |e| e.odd? }",
+""],
+"offenses": []},
+{"spec": "style/collection_compact_spec.rb:232", "ruby": "2.4",
+"source": [
+"array.compact",
+"array.compact!",
+""],
+"offenses": []},
+{"spec": "style/collection_compact_spec.rb:242", "ruby": "2.4",
+"source": [
+"array.delete_if(&:nil?)",
+"array.delete_if { |e| e.nil? }",
+""],
+"offenses": []},
+{"spec": "style/collection_compact_spec.rb:114", "ruby": "2.7",
+"source": [
+"array.reject { _1.nil? }",
+""],
+"corrected": [
+"array.compact",
+""],
+"offenses": [{"at":[1,7,1,24,18],"severity":"convention","message":"Use `compact` instead of `reject { _1.nil? }`.","correctable":true,"safe":false,"edits":[[6,24,"compact"]]}]},
+{"spec": "style/collection_compact_spec.rb:125", "ruby": "2.7",
+"source": [
+"array.select { !_1.nil? }",
+""],
+"corrected": [
+"array.compact",
+""],
+"offenses": [{"at":[1,7,1,25,19],"severity":"convention","message":"Use `compact` instead of `select { !_1.nil? }`.","correctable":true,"safe":false,"edits":[[6,25,"compact"]]}]},
+{"spec": "style/collection_compact_spec.rb:138", "ruby": "3.4",
+"source": [
+"array.reject { it.nil? }",
+""],
+"corrected": [
+"array.compact",
+""],
+"offenses": [{"at":[1,7,1,24,18],"severity":"convention","message":"Use `compact` instead of `reject { it.nil? }`.","correctable":true,"safe":false,"edits":[[6,24,"compact"]]}]},
+{"spec": "style/collection_compact_spec.rb:149", "ruby": "3.4",
+"source": [
+"array.select { !it.nil? }",
+""],
+"corrected": [
+"array.compact",
+""],
+"offenses": [{"at":[1,7,1,25,19],"severity":"convention","message":"Use `compact` instead of `select { !it.nil? }`.","correctable":true,"safe":false,"edits":[[6,25,"compact"]]}]},
+{"spec": "style/collection_compact_spec.rb:250", "ruby": "2.4",
+"source": [
+"reject { |e| e.nil? }",
+"reject! { |e| e.nil? }",
+""],
+"offenses": []},
+{"spec": "style/collection_compact_spec.rb:257", "ruby": "2.4",
+"source": [
+"select { |e| !e.nil? }",
+"select! { |k, v| !v.nil? }",
+""],
+"offenses": []},
+{"spec": "style/collection_compact_spec.rb:266", "ruby": "3.1",
+"source": [
+"array.to_enum.reject { |e| e.nil? }",
+"array.to_enum.reject! { |e| e.nil? }",
+""],
+"corrected": [
+"array.to_enum.compact",
+"array.to_enum.compact!",
+""],
+"offenses": [
+{"at":[1,15,1,35,21],"severity":"convention","message":"Use `compact` instead of `reject { |e| e.nil? }`.","correctable":true,"safe":false,"edits":[[14,35,"compact"]]},
+{"at":[2,15,2,36,22],"severity":"convention","message":"Use `compact!` instead of `reject! { |e| e.nil? }`.","correctable":true,"safe":false,"edits":[[50,72,"compact!"]]}]},
+{"spec": "style/collection_compact_spec.rb:280", "ruby": "3.1",
+"source": [
+"array.lazy.reject { |e| e.nil? }",
+"array.lazy.reject! { |e| e.nil? }",
+""],
+"corrected": [
+"array.lazy.compact",
+"array.lazy.compact!",
+""],
+"offenses": [
+{"at":[1,12,1,32,21],"severity":"convention","message":"Use `compact` instead of `reject { |e| e.nil? }`.","correctable":true,"safe":false,"edits":[[11,32,"compact"]]},
+{"at":[2,12,2,33,22],"severity":"convention","message":"Use `compact!` instead of `reject! { |e| e.nil? }`.","correctable":true,"safe":false,"edits":[[44,66,"compact!"]]}]},
+{"spec": "style/collection_compact_spec.rb:296", "ruby": "3.0",
+"source": [
+"array.to_enum.reject { |e| e.nil? }",
+"array.to_enum.reject! { |e| e.nil? }",
+""],
+"offenses": []},
+{"spec": "style/collection_compact_spec.rb:303", "ruby": "3.0",
+"source": [
+"array&.to_enum.reject { |e| e.nil? }",
+""],
+"offenses": []},
+{"spec": "style/collection_compact_spec.rb:309", "ruby": "3.0",
+"source": [
+"array.lazy.reject { |e| e.nil? }",
+"array.lazy.reject! { |e| e.nil? }",
+""],
+"offenses": []},
+{"spec": "style/collection_compact_spec.rb:318", "ruby": "2.6",
+"source": [
+"array.filter { |e| !e.nil? }",
+"hash.filter! { |k, v| !v.nil? }",
+""],
+"corrected": [
+"array.compact",
+"hash.compact!",
+""],
+"offenses": [
+{"at":[1,7,1,28,22],"severity":"convention","message":"Use `compact` instead of `filter { |e| !e.nil? }`.","correctable":true,"safe":false,"edits":[[6,28,"compact"]]},
+{"at":[2,6,2,31,26],"severity":"convention","message":"Use `compact!` instead of `filter! { |k, v| !v.nil? }`.","correctable":true,"safe":false,"edits":[[34,60,"compact!"]]}]},
+{"spec": "style/collection_compact_spec.rb:332", "ruby": "2.6",
+"source": [
+"array&.filter { |e| e&.nil?&.! }",
+"hash&.filter! { |k, v| v&.nil?&.! }",
+""],
+"corrected": [
+"array&.compact",
+"hash&.compact!",
+""],
+"offenses": [
+{"at":[1,8,1,32,25],"severity":"convention","message":"Use `compact` instead of `filter { |e| e&.nil?&.! }`.","correctable":true,"safe":false,"edits":[[7,32,"compact"]]},
+{"at":[2,7,2,35,29],"severity":"convention","message":"Use `compact!` instead of `filter! { |k, v| v&.nil?&.! }`.","correctable":true,"safe":false,"edits":[[39,68,"compact!"]]}]},
+{"spec": "style/collection_compact_spec.rb:346", "ruby": "2.6",
+"source": [
+"filter { |e| !e.nil? }",
+"filter! { |k, v| !v.nil? }",
+""],
+"offenses": []},
+{"spec": "style/collection_compact_spec.rb:355", "ruby": "2.5",
+"source": [
+"array.filter { |e| !e.nil? }",
+"hash.filter! { |k, v| !v.nil? }",
+""],
+"offenses": []},
+{"spec": "style/collection_compact_spec.rb:364", "ruby": "2.3",
+"source": [
+"hash.reject { |k, v| v.nil? }",
+"hash.reject! { |k, v| v.nil? }",
+""],
+"offenses": []},
+{"spec": "style/collection_compact_spec.rb:375", "ruby": "2.4", "config": {"Style/CollectionCompact":{"AllowedReceivers":["params"]}},
+"source": [
+"params.reject { |param| param.nil? }",
+""],
+"offenses": []},
+{"spec": "style/collection_compact_spec.rb:381", "ruby": "2.4", "config": {"Style/CollectionCompact":{"AllowedReceivers":["params"]}},
+"source": [
+"params.merge(key: value).reject { |_k, v| v.nil? }",
+""],
+"offenses": []},
+{"spec": "style/collection_compact_spec.rb:387", "ruby": "2.4", "config": {"Style/CollectionCompact":{"AllowedReceivers":["params"]}},
+"source": [
+"foo.reject { |param| param.nil? }",
+""],
+"offenses": [{"at":[1,5,1,33,29],"severity":"convention","message":"Use `compact` instead of `reject { |param| param.nil? }`.","correctable":true,"safe":false,"edits":[[4,33,"compact"]]}]}
+]
+}

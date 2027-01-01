@@ -1,0 +1,86 @@
+{
+"cop": "Style/KeywordArgumentsMerging",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/keyword_arguments_merging_spec.rb:4", "ruby": "2.7",
+"source": [
+"foo(x, **options.merge(y: 1))",
+""],
+"corrected": [
+"foo(x, **options, y: 1)",
+""],
+"offenses": [{"at":[1,10,1,28,19],"severity":"convention","message":"Provide additional arguments directly rather than using `merge`.","correctable":true,"safe":true,"edits":[[7,28,"**options, y: 1"]]}]},
+{"spec": "style/keyword_arguments_merging_spec.rb:15", "ruby": "2.7",
+"source": [
+"foo(x, **options.merge(other_options))",
+""],
+"corrected": [
+"foo(x, **options, **other_options)",
+""],
+"offenses": [{"at":[1,10,1,37,28],"severity":"convention","message":"Provide additional arguments directly rather than using `merge`.","correctable":true,"safe":true,"edits":[[7,37,"**options, **other_options"]]}]},
+{"spec": "style/keyword_arguments_merging_spec.rb:26", "ruby": "2.7",
+"source": [
+"foo(x, **options.merge(y: 1, **other_options, z: 2))",
+""],
+"corrected": [
+"foo(x, **options, y: 1, **other_options, z: 2)",
+""],
+"offenses": [{"at":[1,10,1,51,42],"severity":"convention","message":"Provide additional arguments directly rather than using `merge`.","correctable":true,"safe":true,"edits":[[7,51,"**options, y: 1, **other_options, z: 2"]]}]},
+{"spec": "style/keyword_arguments_merging_spec.rb:37", "ruby": "2.7",
+"source": [
+"foo(x, **options.merge({ y: 1 }))",
+""],
+"corrected": [
+"foo(x, **options,  y: 1 )",
+""],
+"offenses": [{"at":[1,10,1,32,23],"severity":"convention","message":"Provide additional arguments directly rather than using `merge`.","correctable":true,"safe":true,"edits":[[7,32,"**options,  y: 1 "]]}]},
+{"spec": "style/keyword_arguments_merging_spec.rb:48", "ruby": "2.7",
+"source": [
+"foo(x, **options.merge(other_options, y: 1, **yet_another_options))",
+""],
+"corrected": [
+"foo(x, **options, **other_options, y: 1, **yet_another_options)",
+""],
+"offenses": [{"at":[1,10,1,66,57],"severity":"convention","message":"Provide additional arguments directly rather than using `merge`.","correctable":true,"safe":true,"edits":[[7,66,"**options, **other_options, y: 1, **yet_another_options"]]}]},
+{"spec": "style/keyword_arguments_merging_spec.rb:59", "ruby": "2.7",
+"source": [
+"foo(x, **options.merge(other_options, yet_another_options))",
+""],
+"corrected": [
+"foo(x, **options, **other_options, **yet_another_options)",
+""],
+"offenses": [{"at":[1,10,1,58,49],"severity":"convention","message":"Provide additional arguments directly rather than using `merge`.","correctable":true,"safe":true,"edits":[[7,58,"**options, **other_options, **yet_another_options"]]}]},
+{"spec": "style/keyword_arguments_merging_spec.rb:70", "ruby": "2.7",
+"source": [
+"foo(x, **options.merge(other_options).merge(more_options))",
+""],
+"corrected": [
+"foo(x, **options, **other_options, **more_options)",
+""],
+"offenses": [{"at":[1,10,1,57,48],"severity":"convention","message":"Provide additional arguments directly rather than using `merge`.","correctable":true,"safe":true,"edits":[[7,57,"**options.merge(other_options), **more_options"]]}]},
+{"spec": "style/keyword_arguments_merging_spec.rb:70", "ruby": "2.7",
+"source": [
+"foo(x, **options.merge(other_options), **more_options)",
+""],
+"offenses": [{"at":[1,10,1,37,28],"severity":"convention","message":"Provide additional arguments directly rather than using `merge`.","correctable":true,"safe":true,"edits":[[7,37,"**options, **other_options"]]}]},
+{"spec": "style/keyword_arguments_merging_spec.rb:81", "ruby": "2.7",
+"source": [
+"foo(x, **options)",
+""],
+"offenses": []},
+{"spec": "style/keyword_arguments_merging_spec.rb:87", "ruby": "2.7",
+"source": [
+"foo(x, **options.merge!(other_options))",
+""],
+"offenses": []},
+{"spec": "style/keyword_arguments_merging_spec.rb:93", "ruby": "2.7",
+"source": [
+"foo(**opts.merge(other, &my_proc))",
+""],
+"offenses": []}
+]
+}

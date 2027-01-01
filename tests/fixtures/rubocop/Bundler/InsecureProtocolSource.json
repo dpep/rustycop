@@ -1,0 +1,55 @@
+{
+"cop": "Bundler/InsecureProtocolSource",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Severity": "warning",
+"AllowHttpProtocol": true,
+"Include": ["**/*.gemfile","**/Gemfile","**/gems.rb"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "bundler/insecure_protocol_source_spec.rb:4", "ruby": "2.7",
+"source": [
+"source :gemcutter",
+""],
+"corrected": [
+"source 'https://rubygems.org'",
+""],
+"offenses": [{"at":[1,8,1,17,10],"severity":"warning","message":"The source `:gemcutter` is deprecated because HTTP requests are insecure. Please change your source to 'https://rubygems.org' if possible, or 'http://rubygems.org' if not.","correctable":true,"safe":true,"edits":[[7,17,"'https://rubygems.org'"]]}]},
+{"spec": "bundler/insecure_protocol_source_spec.rb:15", "ruby": "2.7",
+"source": [
+"source :rubygems",
+""],
+"corrected": [
+"source 'https://rubygems.org'",
+""],
+"offenses": [{"at":[1,8,1,16,9],"severity":"warning","message":"The source `:rubygems` is deprecated because HTTP requests are insecure. Please change your source to 'https://rubygems.org' if possible, or 'http://rubygems.org' if not.","correctable":true,"safe":true,"edits":[[7,16,"'https://rubygems.org'"]]}]},
+{"spec": "bundler/insecure_protocol_source_spec.rb:26", "ruby": "2.7",
+"source": [
+"source :rubyforge",
+""],
+"corrected": [
+"source 'https://rubygems.org'",
+""],
+"offenses": [{"at":[1,8,1,17,10],"severity":"warning","message":"The source `:rubyforge` is deprecated because HTTP requests are insecure. Please change your source to 'https://rubygems.org' if possible, or 'http://rubygems.org' if not.","correctable":true,"safe":true,"edits":[[7,17,"'https://rubygems.org'"]]}]},
+{"spec": "bundler/insecure_protocol_source_spec.rb:37", "ruby": "2.7",
+"source": [
+"source 'https://rubygems.org'",
+""],
+"offenses": []},
+{"spec": "bundler/insecure_protocol_source_spec.rb:46", "ruby": "2.7",
+"source": [
+"source 'http://rubygems.org'",
+""],
+"offenses": []},
+{"spec": "bundler/insecure_protocol_source_spec.rb:56", "ruby": "2.7", "config": {"Bundler/InsecureProtocolSource":{"AllowHttpProtocol":false}},
+"source": [
+"source 'http://rubygems.org'",
+""],
+"corrected": [
+"source 'https://rubygems.org'",
+""],
+"offenses": [{"at":[1,8,1,28,21],"severity":"warning","message":"Use `https://rubygems.org` instead of `http://rubygems.org`.","correctable":true,"safe":true,"edits":[[7,28,"'https://rubygems.org'"]]}]}
+]
+}

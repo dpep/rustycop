@@ -1,0 +1,46 @@
+{
+"cop": "Style/RedundantFileExtensionInRequire",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/redundant_file_extension_in_require_spec.rb:4", "ruby": "2.7",
+"source": [
+"require 'foo.rb'",
+"require_relative '../foo.rb'",
+""],
+"corrected": [
+"require 'foo'",
+"require_relative '../foo'",
+""],
+"offenses": [
+{"at":[1,13,1,15,3],"severity":"convention","message":"Redundant `.rb` file extension detected.","correctable":true,"safe":true,"edits":[[12,15,""]]},
+{"at":[2,25,2,27,3],"severity":"convention","message":"Redundant `.rb` file extension detected.","correctable":true,"safe":true,"edits":[[41,44,""]]}]},
+{"spec": "style/redundant_file_extension_in_require_spec.rb:18", "ruby": "2.7",
+"source": [
+"require 'foo\\.rb'",
+"require 'foo\\\\.rb'",
+""],
+"offenses": []},
+{"spec": "style/redundant_file_extension_in_require_spec.rb:25", "ruby": "2.7",
+"source": [
+"require 'foo.so'",
+"require_relative '../foo.so'",
+""],
+"offenses": []},
+{"spec": "style/redundant_file_extension_in_require_spec.rb:32", "ruby": "2.7",
+"source": [
+"require 'foo'",
+"require_relative '../foo'",
+""],
+"offenses": []},
+{"spec": "style/redundant_file_extension_in_require_spec.rb:39", "ruby": "2.7",
+"source": [
+"require name",
+"require_relative name",
+""],
+"offenses": []}
+]
+}

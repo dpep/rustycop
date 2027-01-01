@@ -1,0 +1,1033 @@
+{
+"cop": "Style/AndOr",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"EnforcedStyle": "conditionals",
+"SupportedStyles": ["always","conditionals"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/and_or_spec.rb:10", "ruby": "2.7",
+"source": [
+"x = a + b and return x",
+""],
+"offenses": []},
+{"spec": "style/and_or_spec.rb:16", "ruby": "2.7",
+"source": [
+"if a and b",
+"  do_something",
+"end",
+""],
+"corrected": [
+"if a && b",
+"  do_something",
+"end",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[5,8,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:31", "ruby": "2.7",
+"source": [
+"if some_condition",
+"  do_something and return",
+"end",
+""],
+"offenses": []},
+{"spec": "style/and_or_spec.rb:39", "ruby": "2.7",
+"source": [
+"while a and b",
+"  do_something",
+"end",
+""],
+"corrected": [
+"while a && b",
+"  do_something",
+"end",
+""],
+"offenses": [{"at":[1,9,1,11,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[8,11,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:54", "ruby": "2.7",
+"source": [
+"while some_condition",
+"  do_something and return",
+"end",
+""],
+"offenses": []},
+{"spec": "style/and_or_spec.rb:62", "ruby": "2.7",
+"source": [
+"until a and b",
+"  do_something",
+"end",
+""],
+"corrected": [
+"until a && b",
+"  do_something",
+"end",
+""],
+"offenses": [{"at":[1,9,1,11,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[8,11,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:77", "ruby": "2.7",
+"source": [
+"until some_condition",
+"  do_something and return",
+"end",
+""],
+"offenses": []},
+{"spec": "style/and_or_spec.rb:85", "ruby": "2.7",
+"source": [
+"begin",
+"  do_something",
+"end while a and b",
+""],
+"corrected": [
+"begin",
+"  do_something",
+"end while a && b",
+""],
+"offenses": [{"at":[3,13,3,15,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[33,36,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:100", "ruby": "2.7",
+"source": [
+"begin",
+"  do_something and return",
+"end while some_condition",
+""],
+"offenses": []},
+{"spec": "style/and_or_spec.rb:108", "ruby": "2.7",
+"source": [
+"begin",
+"  do_something",
+"end until a and b",
+""],
+"corrected": [
+"begin",
+"  do_something",
+"end until a && b",
+""],
+"offenses": [{"at":[3,13,3,15,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[33,36,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:123", "ruby": "2.7",
+"source": [
+"begin",
+"  do_something and return",
+"end until some_condition",
+""],
+"offenses": []},
+{"spec": "style/and_or_spec.rb:10", "ruby": "2.7",
+"source": [
+"x = a + b or return x",
+""],
+"offenses": []},
+{"spec": "style/and_or_spec.rb:16", "ruby": "2.7",
+"source": [
+"if a or b",
+"  do_something",
+"end",
+""],
+"corrected": [
+"if a || b",
+"  do_something",
+"end",
+""],
+"offenses": [{"at":[1,6,1,7,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[5,7,"||"]]}]},
+{"spec": "style/and_or_spec.rb:31", "ruby": "2.7",
+"source": [
+"if some_condition",
+"  do_something or return",
+"end",
+""],
+"offenses": []},
+{"spec": "style/and_or_spec.rb:39", "ruby": "2.7",
+"source": [
+"while a or b",
+"  do_something",
+"end",
+""],
+"corrected": [
+"while a || b",
+"  do_something",
+"end",
+""],
+"offenses": [{"at":[1,9,1,10,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[8,10,"||"]]}]},
+{"spec": "style/and_or_spec.rb:54", "ruby": "2.7",
+"source": [
+"while some_condition",
+"  do_something or return",
+"end",
+""],
+"offenses": []},
+{"spec": "style/and_or_spec.rb:62", "ruby": "2.7",
+"source": [
+"until a or b",
+"  do_something",
+"end",
+""],
+"corrected": [
+"until a || b",
+"  do_something",
+"end",
+""],
+"offenses": [{"at":[1,9,1,10,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[8,10,"||"]]}]},
+{"spec": "style/and_or_spec.rb:77", "ruby": "2.7",
+"source": [
+"until some_condition",
+"  do_something or return",
+"end",
+""],
+"offenses": []},
+{"spec": "style/and_or_spec.rb:85", "ruby": "2.7",
+"source": [
+"begin",
+"  do_something",
+"end while a or b",
+""],
+"corrected": [
+"begin",
+"  do_something",
+"end while a || b",
+""],
+"offenses": [{"at":[3,13,3,14,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[33,35,"||"]]}]},
+{"spec": "style/and_or_spec.rb:100", "ruby": "2.7",
+"source": [
+"begin",
+"  do_something or return",
+"end while some_condition",
+""],
+"offenses": []},
+{"spec": "style/and_or_spec.rb:108", "ruby": "2.7",
+"source": [
+"begin",
+"  do_something",
+"end until a or b",
+""],
+"corrected": [
+"begin",
+"  do_something",
+"end until a || b",
+""],
+"offenses": [{"at":[3,13,3,14,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[33,35,"||"]]}]},
+{"spec": "style/and_or_spec.rb:123", "ruby": "2.7",
+"source": [
+"begin",
+"  do_something or return",
+"end until some_condition",
+""],
+"offenses": []},
+{"spec": "style/and_or_spec.rb:133", "ruby": "2.7",
+"source": [
+"test if a && b",
+""],
+"offenses": []},
+{"spec": "style/and_or_spec.rb:139", "ruby": "2.7",
+"source": [
+"x = a && b",
+""],
+"offenses": []},
+{"spec": "style/and_or_spec.rb:133", "ruby": "2.7",
+"source": [
+"test if a || b",
+""],
+"offenses": []},
+{"spec": "style/and_or_spec.rb:139", "ruby": "2.7",
+"source": [
+"x = a || b",
+""],
+"offenses": []},
+{"spec": "style/and_or_spec.rb:153", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"test if a and b",
+""],
+"corrected": [
+"test if a && b",
+""],
+"offenses": [{"at":[1,11,1,13,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[10,13,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:164", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"def z(a, b)",
+"  return true if a and b",
+"end",
+""],
+"corrected": [
+"def z(a, b)",
+"  return true if a && b",
+"end",
+""],
+"offenses": [{"at":[2,20,2,22,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[31,34,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:153", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"test if a or b",
+""],
+"corrected": [
+"test if a || b",
+""],
+"offenses": [{"at":[1,11,1,12,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[10,12,"||"]]}]},
+{"spec": "style/and_or_spec.rb:164", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"def z(a, b)",
+"  return true if a or b",
+"end",
+""],
+"corrected": [
+"def z(a, b)",
+"  return true if a || b",
+"end",
+""],
+"offenses": [{"at":[2,20,2,21,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[31,33,"||"]]}]},
+{"spec": "style/and_or_spec.rb:180", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"x = y or teststring.include? 'b'",
+""],
+"corrected": [
+"(x = y) || teststring.include?('b')",
+""],
+"offenses": [{"at":[1,7,1,8,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[0,0,"("],[5,5,")"],[6,8,"||"],[28,28,"("],[28,29,""],[32,32,")"]]}]},
+{"spec": "style/and_or_spec.rb:191", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"teststring.include? 'b' or x = y",
+""],
+"corrected": [
+"teststring.include?('b') || (x = y)",
+""],
+"offenses": [{"at":[1,25,1,26,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[19,19,"("],[19,20,""],[23,23,")"],[24,26,"||"],[27,27,"("],[32,32,")"]]}]},
+{"spec": "style/and_or_spec.rb:202", "ruby": "3.0", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"arg in Symbol or raise TypeError, 'x'",
+""],
+"corrected": [
+"(arg in Symbol) || raise(TypeError, 'x')",
+""],
+"offenses": [{"at":[1,15,1,16,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[0,0,"("],[13,13,")"],[14,16,"||"],[22,22,"("],[22,23,""],[37,37,")"]]}]},
+{"spec": "style/and_or_spec.rb:213", "ruby": "3.0", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"foo or arg in Symbol",
+""],
+"corrected": [
+"foo || (arg in Symbol)",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[4,6,"||"],[7,7,"("],[20,20,")"]]}]},
+{"spec": "style/and_or_spec.rb:224", "ruby": "3.0", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"foo and arg => Symbol",
+""],
+"corrected": [
+"foo && (arg => Symbol)",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[4,7,"&&"],[8,8,"("],[21,21,")"]]}]},
+{"spec": "style/and_or_spec.rb:235", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"foo and bar ? baz : qux",
+""],
+"corrected": [
+"foo && (bar ? baz : qux)",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[4,7,"&&"],[8,8,"("],[23,23,")"]]}]},
+{"spec": "style/and_or_spec.rb:246", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"bar ? baz : qux and foo",
+""],
+"corrected": [
+"(bar ? baz : qux) && foo",
+""],
+"offenses": [{"at":[1,17,1,19,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[0,0,"("],[15,15,")"],[16,19,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:257", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"foo and if bar",
+"  baz",
+"end",
+""],
+"corrected": [
+"foo && if bar",
+"  baz",
+"end",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[4,7,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:272", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"foo and bar..baz",
+""],
+"corrected": [
+"foo && (bar..baz)",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[4,7,"&&"],[8,8,"("],[16,16,")"]]}]},
+{"spec": "style/and_or_spec.rb:283", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"bar...baz or foo",
+""],
+"corrected": [
+"(bar...baz) || foo",
+""],
+"offenses": [{"at":[1,11,1,12,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[0,0,"("],[9,9,")"],[10,12,"||"]]}]},
+{"spec": "style/and_or_spec.rb:294", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"defined? bar and foo",
+""],
+"corrected": [
+"(defined? bar) && foo",
+""],
+"offenses": [{"at":[1,14,1,16,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[0,0,"("],[12,12,")"],[13,16,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:305", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"foo and defined? bar",
+""],
+"corrected": [
+"foo && (defined? bar)",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[4,7,"&&"],[8,8,"("],[20,20,")"]]}]},
+{"spec": "style/and_or_spec.rb:316", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"defined?(bar) and foo",
+""],
+"corrected": [
+"defined?(bar) && foo",
+""],
+"offenses": [{"at":[1,15,1,17,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[14,17,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:327", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"foo[:bar] and foo[:baz]",
+""],
+"corrected": [
+"foo[:bar] && foo[:baz]",
+""],
+"offenses": [{"at":[1,11,1,13,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[10,13,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:338", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"bar + baz and qux.quux ** corge",
+""],
+"corrected": [
+"bar + baz && qux.quux ** corge",
+""],
+"offenses": [{"at":[1,11,1,13,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[10,13,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:349", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"bar % baz or qux << quux",
+""],
+"corrected": [
+"bar % baz || qux << quux",
+""],
+"offenses": [{"at":[1,11,1,12,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[10,12,"||"]]}]},
+{"spec": "style/and_or_spec.rb:360", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"foo and bar.+ baz",
+""],
+"corrected": [
+"foo && (bar.+ baz)",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[4,7,"&&"],[8,8,"("],[17,17,")"]]}]},
+{"spec": "style/and_or_spec.rb:371", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"foo and bar.+(baz)",
+""],
+"corrected": [
+"foo && bar.+(baz)",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[4,7,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:382", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"foo and bar.<< baz do",
+"  x",
+"end",
+""],
+"corrected": [
+"foo && (bar.<< baz do",
+"  x",
+"end)",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[4,7,"&&"],[8,8,"("],[29,29,")"]]}]},
+{"spec": "style/and_or_spec.rb:397", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"foo and bar.+ baz do |x|",
+"  x",
+"end.qux",
+""],
+"corrected": [
+"foo && (bar.+ baz do |x|",
+"  x",
+"end).qux",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[4,7,"&&"],[8,8,"("],[32,32,")"]]}]},
+{"spec": "style/and_or_spec.rb:412", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"foo and bar.[] baz",
+""],
+"corrected": [
+"foo && bar.[](baz)",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[4,7,"&&"],[14,14,"("],[14,15,""],[18,18,")"]]}]},
+{"spec": "style/and_or_spec.rb:423", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"foo and bar&.+ baz",
+""],
+"corrected": [
+"foo && bar&.+(baz)",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[4,7,"&&"],[14,14,"("],[14,15,""],[18,18,")"]]}]},
+{"spec": "style/and_or_spec.rb:435", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"x = a + b and return x",
+""],
+"corrected": [
+"(x = a + b) && (return x)",
+""],
+"offenses": [{"at":[1,11,1,13,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[0,0,"("],[9,9,")"],[10,13,"&&"],[14,14,"("],[22,22,")"]]}]},
+{"spec": "style/and_or_spec.rb:446", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"x = a + b if a and b",
+""],
+"corrected": [
+"x = a + b if a && b",
+""],
+"offenses": [{"at":[1,16,1,18,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[15,18,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:457", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"x = a + b unless a and b",
+""],
+"corrected": [
+"x = a + b unless a && b",
+""],
+"offenses": [{"at":[1,20,1,22,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[19,22,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:468", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"x = a + b while a and b",
+""],
+"corrected": [
+"x = a + b while a && b",
+""],
+"offenses": [{"at":[1,19,1,21,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[18,21,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:479", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"x = a + b until a and b",
+""],
+"corrected": [
+"x = a + b until a && b",
+""],
+"offenses": [{"at":[1,19,1,21,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[18,21,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:490", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"method a and b",
+""],
+"corrected": [
+"method(a) && b",
+""],
+"offenses": [{"at":[1,10,1,12,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[6,6,"("],[6,7,""],[8,8,")"],[9,12,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:501", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"method a,b and b",
+""],
+"corrected": [
+"method(a,b) && b",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[6,6,"("],[6,7,""],[10,10,")"],[11,14,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:512", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"obj.method a and b",
+""],
+"corrected": [
+"obj.method(a) && b",
+""],
+"offenses": [{"at":[1,14,1,16,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[10,10,"("],[10,11,""],[12,12,")"],[13,16,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:523", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"obj.method a,b and b",
+""],
+"corrected": [
+"obj.method(a,b) && b",
+""],
+"offenses": [{"at":[1,16,1,18,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[10,10,"("],[10,11,""],[14,14,")"],[15,18,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:534", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"method(a, b) and b",
+""],
+"corrected": [
+"method(a, b) && b",
+""],
+"offenses": [{"at":[1,14,1,16,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[13,16,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:545", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"b and method a,b",
+""],
+"corrected": [
+"b && method(a,b)",
+""],
+"offenses": [{"at":[1,3,1,5,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[2,5,"&&"],[12,12,"("],[12,13,""],[16,16,")"]]}]},
+{"spec": "style/and_or_spec.rb:435", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"x = a + b or return x",
+""],
+"corrected": [
+"(x = a + b) || (return x)",
+""],
+"offenses": [{"at":[1,11,1,12,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[0,0,"("],[9,9,")"],[10,12,"||"],[13,13,"("],[21,21,")"]]}]},
+{"spec": "style/and_or_spec.rb:446", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"x = a + b if a or b",
+""],
+"corrected": [
+"x = a + b if a || b",
+""],
+"offenses": [{"at":[1,16,1,17,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[15,17,"||"]]}]},
+{"spec": "style/and_or_spec.rb:457", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"x = a + b unless a or b",
+""],
+"corrected": [
+"x = a + b unless a || b",
+""],
+"offenses": [{"at":[1,20,1,21,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[19,21,"||"]]}]},
+{"spec": "style/and_or_spec.rb:468", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"x = a + b while a or b",
+""],
+"corrected": [
+"x = a + b while a || b",
+""],
+"offenses": [{"at":[1,19,1,20,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[18,20,"||"]]}]},
+{"spec": "style/and_or_spec.rb:479", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"x = a + b until a or b",
+""],
+"corrected": [
+"x = a + b until a || b",
+""],
+"offenses": [{"at":[1,19,1,20,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[18,20,"||"]]}]},
+{"spec": "style/and_or_spec.rb:490", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"method a or b",
+""],
+"corrected": [
+"method(a) || b",
+""],
+"offenses": [{"at":[1,10,1,11,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[6,6,"("],[6,7,""],[8,8,")"],[9,11,"||"]]}]},
+{"spec": "style/and_or_spec.rb:501", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"method a,b or b",
+""],
+"corrected": [
+"method(a,b) || b",
+""],
+"offenses": [{"at":[1,12,1,13,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[6,6,"("],[6,7,""],[10,10,")"],[11,13,"||"]]}]},
+{"spec": "style/and_or_spec.rb:512", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"obj.method a or b",
+""],
+"corrected": [
+"obj.method(a) || b",
+""],
+"offenses": [{"at":[1,14,1,15,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[10,10,"("],[10,11,""],[12,12,")"],[13,15,"||"]]}]},
+{"spec": "style/and_or_spec.rb:523", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"obj.method a,b or b",
+""],
+"corrected": [
+"obj.method(a,b) || b",
+""],
+"offenses": [{"at":[1,16,1,17,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[10,10,"("],[10,11,""],[14,14,")"],[15,17,"||"]]}]},
+{"spec": "style/and_or_spec.rb:534", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"method(a, b) or b",
+""],
+"corrected": [
+"method(a, b) || b",
+""],
+"offenses": [{"at":[1,14,1,15,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[13,15,"||"]]}]},
+{"spec": "style/and_or_spec.rb:545", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"b or method a,b",
+""],
+"corrected": [
+"b || method(a,b)",
+""],
+"offenses": [{"at":[1,3,1,4,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[2,4,"||"],[11,11,"("],[11,12,""],[15,15,")"]]}]},
+{"spec": "style/and_or_spec.rb:558", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"foo and return",
+""],
+"corrected": [
+"foo && return",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[4,7,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:571", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"foo and return x",
+""],
+"corrected": [
+"foo && (return x)",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[4,7,"&&"],[8,8,"("],[16,16,")"]]}]},
+{"spec": "style/and_or_spec.rb:584", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"foo and bar baz do |x|",
+"  x",
+"end",
+""],
+"corrected": [
+"foo && bar(baz) do |x|",
+"  x",
+"end",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[4,7,"&&"],[11,11,"("],[11,12,""],[15,15,")"]]}]},
+{"spec": "style/and_or_spec.rb:599", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"foo and bar baz do",
+"  _1",
+"end",
+""],
+"corrected": [
+"foo && bar(baz) do",
+"  _1",
+"end",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[4,7,"&&"],[11,11,"("],[11,12,""],[15,15,")"]]}]},
+{"spec": "style/and_or_spec.rb:614", "ruby": "3.4", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"foo and bar baz do",
+"  it",
+"end",
+""],
+"corrected": [
+"foo && bar(baz) do",
+"  it",
+"end",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[4,7,"&&"],[11,11,"("],[11,12,""],[15,15,")"]]}]},
+{"spec": "style/and_or_spec.rb:629", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"foo and bar baz do |x|",
+"  x",
+"end.qux",
+""],
+"corrected": [
+"foo && bar(baz) do |x|",
+"  x",
+"end.qux",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[4,7,"&&"],[11,11,"("],[11,12,""],[15,15,")"]]}]},
+{"spec": "style/and_or_spec.rb:644", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"foo and bar baz do |x|",
+"  x",
+"end.qux quux",
+""],
+"corrected": [
+"foo && bar(baz) do |x|",
+"  x",
+"end.qux(quux)",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[4,7,"&&"],[11,11,"("],[11,12,""],[15,15,")"],[34,34,"("],[34,35,""],[39,39,")"]]}]},
+{"spec": "style/and_or_spec.rb:661", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"foo and !bar.baz qux do |x|",
+"  x",
+"end",
+""],
+"corrected": [
+"foo && !bar.baz(qux) do |x|",
+"  x",
+"end",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[4,7,"&&"],[16,16,"("],[16,17,""],[20,20,")"]]}]},
+{"spec": "style/and_or_spec.rb:676", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"foo and !bar baz do |x|",
+"  x",
+"end",
+""],
+"corrected": [
+"foo && !bar(baz) do |x|",
+"  x",
+"end",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[4,7,"&&"],[12,12,"("],[12,13,""],[16,16,")"]]}]},
+{"spec": "style/and_or_spec.rb:693", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"items.each do |item|",
+"  foo and next 1",
+"  bar and break 2",
+"end",
+""],
+"corrected": [
+"items.each do |item|",
+"  foo && (next 1)",
+"  bar && (break 2)",
+"end",
+""],
+"offenses": [
+{"at":[2,7,2,9,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[27,30,"&&"],[31,31,"("],[37,37,")"]]},
+{"at":[3,7,3,9,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[44,47,"&&"],[48,48,"("],[55,55,")"]]}]},
+{"spec": "style/and_or_spec.rb:713", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"def m",
+"  foo and yield 1",
+"end",
+""],
+"corrected": [
+"def m",
+"  foo && (yield 1)",
+"end",
+""],
+"offenses": [{"at":[2,7,2,9,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[12,15,"&&"],[16,16,"("],[23,23,")"]]}]},
+{"spec": "style/and_or_spec.rb:730", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"def m",
+"  foo and super baz",
+"end",
+""],
+"corrected": [
+"def m",
+"  foo && super(baz)",
+"end",
+""],
+"offenses": [{"at":[2,7,2,9,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[12,15,"&&"],[21,21,"("],[21,22,""],[25,25,")"]]}]},
+{"spec": "style/and_or_spec.rb:745", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"def m",
+"  super baz and foo",
+"end",
+""],
+"corrected": [
+"def m",
+"  super(baz) && foo",
+"end",
+""],
+"offenses": [{"at":[2,13,2,15,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[13,13,"("],[13,14,""],[17,17,")"],[18,21,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:760", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"def m",
+"  foo and super baz do |x|",
+"    x",
+"  end",
+"end",
+""],
+"corrected": [
+"def m",
+"  foo && super(baz) do |x|",
+"    x",
+"  end",
+"end",
+""],
+"offenses": [{"at":[2,7,2,9,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[12,15,"&&"],[21,21,"("],[21,22,""],[25,25,")"]]}]},
+{"spec": "style/and_or_spec.rb:779", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"def m",
+"  foo and !super baz",
+"end",
+""],
+"corrected": [
+"def m",
+"  foo && !super(baz)",
+"end",
+""],
+"offenses": [{"at":[2,7,2,9,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[12,15,"&&"],[22,22,"("],[22,23,""],[26,26,")"]]}]},
+{"spec": "style/and_or_spec.rb:796", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"def m",
+"  foo and super",
+"end",
+""],
+"corrected": [
+"def m",
+"  foo && super",
+"end",
+""],
+"offenses": [{"at":[2,7,2,9,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[12,15,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:813", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"x and !obj.method arg",
+""],
+"corrected": [
+"x && !obj.method(arg)",
+""],
+"offenses": [{"at":[1,3,1,5,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[2,5,"&&"],[17,17,"("],[17,18,""],[21,21,")"]]}]},
+{"spec": "style/and_or_spec.rb:826", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"x and obj&.method arg",
+""],
+"corrected": [
+"x && obj&.method(arg)",
+""],
+"offenses": [{"at":[1,3,1,5,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[2,5,"&&"],[17,17,"("],[17,18,""],[21,21,")"]]}]},
+{"spec": "style/and_or_spec.rb:839", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"x and !obj&.method arg",
+""],
+"corrected": [
+"x && !obj&.method(arg)",
+""],
+"offenses": [{"at":[1,3,1,5,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[2,5,"&&"],[18,18,"("],[18,19,""],[22,22,")"]]}]},
+{"spec": "style/and_or_spec.rb:852", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"!obj.method arg and x",
+""],
+"corrected": [
+"!obj.method(arg) && x",
+""],
+"offenses": [{"at":[1,17,1,19,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[11,11,"("],[11,12,""],[15,15,")"],[16,19,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:865", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"obj.method = arg and x",
+""],
+"corrected": [
+"(obj.method = arg) && x",
+""],
+"offenses": [{"at":[1,18,1,20,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[0,0,"("],[16,16,")"],[17,20,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:878", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"obj.method= arg and x",
+""],
+"corrected": [
+"(obj.method= arg) && x",
+""],
+"offenses": [{"at":[1,17,1,19,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[0,0,"("],[15,15,")"],[16,19,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:891", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"false or 3.is_a?Integer",
+""],
+"corrected": [
+"false || 3.is_a?(Integer)",
+""],
+"offenses": [{"at":[1,7,1,8,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[6,8,"||"],[16,16,"("],[23,23,")"]]}]},
+{"spec": "style/and_or_spec.rb:902", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"false and 3.is_a?Integer",
+""],
+"corrected": [
+"false && 3.is_a?(Integer)",
+""],
+"offenses": [{"at":[1,7,1,9,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[6,9,"&&"],[17,17,"("],[24,24,")"]]}]},
+{"spec": "style/and_or_spec.rb:915", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"'1'.is_a?Integer or 1.is_a?Integer",
+""],
+"corrected": [
+"'1'.is_a?(Integer) || 1.is_a?(Integer)",
+""],
+"offenses": [{"at":[1,18,1,19,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[9,9,"("],[16,16,")"],[17,19,"||"],[27,27,"("],[34,34,")"]]}]},
+{"spec": "style/and_or_spec.rb:926", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"'1'.is_a?Integer and 1.is_a?Integer",
+""],
+"corrected": [
+"'1'.is_a?(Integer) && 1.is_a?(Integer)",
+""],
+"offenses": [{"at":[1,18,1,20,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[9,9,"("],[16,16,")"],[17,20,"&&"],[28,28,"("],[35,35,")"]]}]},
+{"spec": "style/and_or_spec.rb:939", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"'1'.is_a?Integer or 1.is_a? Integer",
+""],
+"corrected": [
+"'1'.is_a?(Integer) || 1.is_a?(Integer)",
+""],
+"offenses": [{"at":[1,18,1,19,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[9,9,"("],[16,16,")"],[17,19,"||"],[27,27,"("],[27,28,""],[35,35,")"]]}]},
+{"spec": "style/and_or_spec.rb:950", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"'1'.is_a?Integer and 1.is_a? Integer",
+""],
+"corrected": [
+"'1'.is_a?(Integer) && 1.is_a?(Integer)",
+""],
+"offenses": [{"at":[1,18,1,20,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[9,9,"("],[16,16,")"],[17,20,"&&"],[28,28,"("],[28,29,""],[36,36,")"]]}]},
+{"spec": "style/and_or_spec.rb:963", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"x and not arg",
+""],
+"corrected": [
+"x && (not arg)",
+""],
+"offenses": [{"at":[1,3,1,5,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[2,5,"&&"],[6,6,"("],[13,13,")"]]}]},
+{"spec": "style/and_or_spec.rb:976", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"not arg and x",
+""],
+"corrected": [
+"(not arg) && x",
+""],
+"offenses": [{"at":[1,9,1,11,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[0,0,"("],[7,7,")"],[8,11,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:989", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"!var or var.empty?",
+""],
+"corrected": [
+"!var || var.empty?",
+""],
+"offenses": [{"at":[1,6,1,7,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[5,7,"||"]]}]},
+{"spec": "style/and_or_spec.rb:1004", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"def x",
+"end",
+"",
+"def y",
+"  a = b and a.c",
+"end",
+""],
+"corrected": [
+"def x",
+"end",
+"",
+"def y",
+"  (a = b) && a.c",
+"end",
+""],
+"offenses": [{"at":[5,9,5,11,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[19,19,"("],[24,24,")"],[25,28,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:1028", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"foo == bar and baz",
+""],
+"corrected": [
+"(foo == bar) && baz",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[0,0,"("],[10,10,")"],[11,14,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:1041", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"foo or bar and baz",
+""],
+"corrected": [
+"(foo || bar) && baz",
+""],
+"offenses": [
+{"at":[1,12,1,14,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[11,14,"&&"]]},
+{"at":[1,5,1,6,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[0,0,"("],[4,6,"||"],[10,10,")"]]}]},
+{"spec": "style/and_or_spec.rb:1055", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"foo or bar && baz",
+""],
+"corrected": [
+"foo || bar && baz",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[4,6,"||"]]}]},
+{"spec": "style/and_or_spec.rb:1068", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"foo and bar or baz",
+""],
+"corrected": [
+"foo && bar || baz",
+""],
+"offenses": [
+{"at":[1,13,1,14,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[12,14,"||"]]},
+{"at":[1,5,1,7,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[4,7,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:1082", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"foo and bar || baz",
+""],
+"corrected": [
+"foo && (bar || baz)",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[4,7,"&&"],[8,8,"("],[18,18,")"]]}]},
+{"spec": "style/and_or_spec.rb:1096", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"(def y",
+"  a = b and a.c",
+"end)",
+""],
+"corrected": [
+"(def y",
+"  (a = b) && a.c",
+"end)",
+""],
+"offenses": [{"at":[2,9,2,11,3],"severity":"convention","message":"Use `&&` instead of `and`.","correctable":true,"safe":false,"edits":[[9,9,"("],[14,14,")"],[15,18,"&&"]]}]},
+{"spec": "style/and_or_spec.rb:1114", "ruby": "2.7", "config": {"Style/AndOr":{"EnforcedStyle":"always"}},
+"source": [
+"APP_ROOT = Pathname.new File.expand_path('../../', __FILE__)",
+"system('bundle check') or system!('bundle install')",
+""],
+"corrected": [
+"APP_ROOT = Pathname.new File.expand_path('../../', __FILE__)",
+"system('bundle check') || system!('bundle install')",
+""],
+"offenses": [{"at":[2,24,2,25,2],"severity":"convention","message":"Use `||` instead of `or`.","correctable":true,"safe":false,"edits":[[84,86,"||"]]}]}
+]
+}

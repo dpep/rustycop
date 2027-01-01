@@ -1,0 +1,89 @@
+{
+"cop": "Layout/MultilineArrayLineBreaks",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AllowMultilineFinalElement": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "layout/multiline_array_line_breaks_spec.rb:5", "ruby": "2.7",
+"source": [
+"[1,2,3]",
+""],
+"offenses": []},
+{"spec": "layout/multiline_array_line_breaks_spec.rb:13", "ruby": "2.7",
+"source": [
+"[",
+"  1,2,3,",
+"]",
+""],
+"offenses": []},
+{"spec": "layout/multiline_array_line_breaks_spec.rb:23", "ruby": "2.7",
+"source": [
+"[1,",
+"  2, 4]",
+""],
+"corrected": [
+"[1,",
+"  2, ",
+"4]",
+""],
+"offenses": [{"at":[2,6,2,6,1],"severity":"convention","message":"Each item in a multi-line array must start on a separate line.","correctable":true,"safe":true,"edits":[[9,9,"\n"]]}]},
+{"spec": "layout/multiline_array_line_breaks_spec.rb:39", "ruby": "2.7",
+"source": [
+"[1,",
+"  <<~TEXT, 2]",
+"    text",
+"  TEXT",
+""],
+"offenses": []},
+{"spec": "layout/multiline_array_line_breaks_spec.rb:50", "ruby": "2.7",
+"source": [
+"[1,",
+"  [2, 3], 4]",
+""],
+"corrected": [
+"[1,",
+"  [2, 3], ",
+"4]",
+""],
+"offenses": [{"at":[2,11,2,11,1],"severity":"convention","message":"Each item in a multi-line array must start on a separate line.","correctable":true,"safe":true,"edits":[[14,14,"\n"]]}]},
+{"spec": "layout/multiline_array_line_breaks_spec.rb:68", "ruby": "2.7", "config": {"Layout/MultilineArrayLineBreaks":{"AllowMultilineFinalElement":true}},
+"source": [
+"[1, 2, 3, {",
+"  a: 1",
+"}]",
+""],
+"offenses": []},
+{"spec": "layout/multiline_array_line_breaks_spec.rb:76", "ruby": "2.7", "config": {"Layout/MultilineArrayLineBreaks":{"AllowMultilineFinalElement":true}},
+"source": [
+"[1, 2, 3, {",
+"  a: 1",
+"}, 4]",
+""],
+"corrected": [
+"[1, ",
+"2, ",
+"3, ",
+"{",
+"  a: 1",
+"}, ",
+"4]",
+""],
+"offenses": [
+{"at":[1,5,1,5,1],"severity":"convention","message":"Each item in a multi-line array must start on a separate line.","correctable":true,"safe":true,"edits":[[4,4,"\n"]]},
+{"at":[1,8,1,8,1],"severity":"convention","message":"Each item in a multi-line array must start on a separate line.","correctable":true,"safe":true,"edits":[[7,7,"\n"]]},
+{"at":[1,11,3,1,10],"severity":"convention","message":"Each item in a multi-line array must start on a separate line.","correctable":true,"safe":true,"edits":[[10,10,"\n"]]}]},
+{"spec": "layout/multiline_array_line_breaks_spec.rb:76", "ruby": "2.7", "config": {"Layout/MultilineArrayLineBreaks":{"AllowMultilineFinalElement":true}},
+"source": [
+"[1, ",
+"2, ",
+"3, ",
+"{",
+"  a: 1",
+"}, 4]",
+""],
+"offenses": [{"at":[6,4,6,4,1],"severity":"convention","message":"Each item in a multi-line array must start on a separate line.","correctable":true,"safe":true,"edits":[[25,25,"\n"]]}]}
+]
+}

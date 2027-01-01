@@ -1,0 +1,139 @@
+{
+"cop": "Style/TrailingCommaInBlockArgs",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/trailing_comma_in_block_args_spec.rb:5", "ruby": "2.7",
+"source": [
+"test { |a, b,| a + b }",
+""],
+"corrected": [
+"test { |a, b| a + b }",
+""],
+"offenses": [{"at":[1,13,1,13,1],"severity":"convention","message":"Useless trailing comma present in block arguments.","correctable":true,"safe":false,"edits":[[12,13,""]]}]},
+{"spec": "style/trailing_comma_in_block_args_spec.rb:16", "ruby": "2.7",
+"source": [
+"test { |a,| a }",
+""],
+"offenses": []},
+{"spec": "style/trailing_comma_in_block_args_spec.rb:22", "ruby": "2.7",
+"source": [
+"test { a }",
+""],
+"offenses": []},
+{"spec": "style/trailing_comma_in_block_args_spec.rb:29", "ruby": "2.7",
+"source": [
+"test { |a, b| a + b }",
+""],
+"offenses": []},
+{"spec": "style/trailing_comma_in_block_args_spec.rb:35", "ruby": "2.7",
+"source": [
+"test { |a, b, c = nil| a + b + c }",
+""],
+"offenses": []},
+{"spec": "style/trailing_comma_in_block_args_spec.rb:41", "ruby": "2.7",
+"source": [
+"test { |a, b, c: 1| a + b + c }",
+""],
+"offenses": []},
+{"spec": "style/trailing_comma_in_block_args_spec.rb:47", "ruby": "2.7",
+"source": [
+"add { |foo, bar = ','| foo + bar }",
+""],
+"offenses": []},
+{"spec": "style/trailing_comma_in_block_args_spec.rb:53", "ruby": "2.7",
+"source": [
+"add { |foo, bar,; baz| foo + bar }",
+""],
+"offenses": []},
+{"spec": "style/trailing_comma_in_block_args_spec.rb:61", "ruby": "2.7",
+"source": [
+"test do |a, b,|",
+"  a + b",
+"end",
+""],
+"corrected": [
+"test do |a, b|",
+"  a + b",
+"end",
+""],
+"offenses": [{"at":[1,14,1,14,1],"severity":"convention","message":"Useless trailing comma present in block arguments.","correctable":true,"safe":false,"edits":[[13,14,""]]}]},
+{"spec": "style/trailing_comma_in_block_args_spec.rb:76", "ruby": "2.7",
+"source": [
+"test do |a,|",
+"  a",
+"end",
+""],
+"offenses": []},
+{"spec": "style/trailing_comma_in_block_args_spec.rb:84", "ruby": "2.7",
+"source": [
+"test do",
+"  a",
+"end",
+""],
+"offenses": []},
+{"spec": "style/trailing_comma_in_block_args_spec.rb:92", "ruby": "2.7",
+"source": [
+"test do ||",
+"end",
+""],
+"offenses": []},
+{"spec": "style/trailing_comma_in_block_args_spec.rb:100", "ruby": "2.7",
+"source": [
+"test do |a, b|",
+"  a + b",
+"end",
+""],
+"offenses": []},
+{"spec": "style/trailing_comma_in_block_args_spec.rb:108", "ruby": "2.7",
+"source": [
+"test do |a, b, c = nil|",
+"   a + b + c",
+"end",
+""],
+"offenses": []},
+{"spec": "style/trailing_comma_in_block_args_spec.rb:116", "ruby": "2.7",
+"source": [
+"test do |a, b, c: 1|",
+"   a + b + c",
+"end",
+""],
+"offenses": []},
+{"spec": "style/trailing_comma_in_block_args_spec.rb:124", "ruby": "2.7",
+"source": [
+"add do |foo, bar = ','|",
+"  foo + bar",
+"end",
+""],
+"offenses": []},
+{"spec": "style/trailing_comma_in_block_args_spec.rb:132", "ruby": "2.7",
+"source": [
+"add do |foo, bar,; baz|",
+"  foo + bar",
+"end",
+""],
+"offenses": []},
+{"spec": "style/trailing_comma_in_block_args_spec.rb:142", "ruby": "2.7",
+"source": [
+"-> (foo, bar) { do_something(foo, bar) }",
+""],
+"offenses": []},
+{"spec": "style/trailing_comma_in_block_args_spec.rb:151", "ruby": "2.7",
+"source": [
+"lambda { |foo, bar| do_something(foo, bar) }",
+""],
+"offenses": []},
+{"spec": "style/trailing_comma_in_block_args_spec.rb:157", "ruby": "2.7",
+"source": [
+"lambda { |foo, bar,| do_something(foo, bar) }",
+""],
+"corrected": [
+"lambda { |foo, bar| do_something(foo, bar) }",
+""],
+"offenses": [{"at":[1,19,1,19,1],"severity":"convention","message":"Useless trailing comma present in block arguments.","correctable":true,"safe":false,"edits":[[18,19,""]]}]}
+]
+}

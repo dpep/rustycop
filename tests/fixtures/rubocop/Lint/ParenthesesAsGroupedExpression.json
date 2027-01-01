@@ -1,0 +1,376 @@
+{
+"cop": "Lint/ParenthesesAsGroupedExpression",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:4", "ruby": "2.7",
+"source": [
+"a.func (x)",
+""],
+"corrected": [
+"a.func(x)",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"warning","message":"`(x)` interpreted as grouped expression.","correctable":true,"safe":true,"edits":[[6,7,""]]}]},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:15", "ruby": "2.7",
+"source": [
+"is? (x)",
+""],
+"corrected": [
+"is?(x)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"warning","message":"`(x)` interpreted as grouped expression.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:26", "ruby": "2.7",
+"source": [
+"a.concat ((1..1).map { |i| i * 10 })",
+""],
+"corrected": [
+"a.concat((1..1).map { |i| i * 10 })",
+""],
+"offenses": [{"at":[1,9,1,9,1],"severity":"warning","message":"`((1..1).map { |i| i * 10 })` interpreted as grouped expression.","correctable":true,"safe":true,"edits":[[8,9,""]]}]},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:37", "ruby": "2.7",
+"source": [
+"a.concat (1..1).map { |i| i * 10 }",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:81", "ruby": "2.7",
+"source": [
+"func (x) || y",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:87", "ruby": "2.7",
+"source": [
+"func (x).func.func.func.func.func",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:93", "ruby": "2.7",
+"source": [
+"func (x).func.func.func.func&.func",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:99", "ruby": "2.7",
+"source": [
+"puts (2 + 3) * 4",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:105", "ruby": "2.7",
+"source": [
+"do_something.eq (foo * bar).to_i",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:112", "ruby": "2.7",
+"source": [
+"transition (foo - bar) => value",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:118", "ruby": "2.7",
+"source": [
+"foo (cond) ? 1 : 2",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:124", "ruby": "2.7",
+"source": ["func"],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:128", "ruby": "2.7",
+"source": ["puts x"],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:132", "ruby": "2.7",
+"source": [
+"a.b",
+"a.b 1",
+"a.b(1)",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:140", "ruby": "2.7",
+"source": ["a b(c)"],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:144", "ruby": "2.7",
+"source": ["a yield(c)"],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:148", "ruby": "2.7",
+"source": ["a super(c)"],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:152", "ruby": "2.7",
+"source": ["a defined?(c)"],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:156", "ruby": "2.7",
+"source": [
+"a % (b + c)",
+"a.b = (c == d)",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:163", "ruby": "2.7",
+"source": ["a( (b) )"],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:167", "ruby": "2.7",
+"source": [
+"      rand (a - b)..(c - d)",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:173", "ruby": "2.7",
+"source": [
+"rand (1..10)",
+""],
+"corrected": [
+"rand(1..10)",
+""],
+"offenses": [{"at":[1,5,1,5,1],"severity":"warning","message":"`(1..10)` interpreted as grouped expression.","correctable":true,"safe":true,"edits":[[4,5,""]]}]},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:184", "ruby": "2.7",
+"source": ["assert_equal (0..1.9), acceleration.domain"],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:188", "ruby": "2.7",
+"source": [
+"foo(",
+"  <<~EOS",
+"    foo (",
+"    )",
+"  EOS",
+")",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:212", "ruby": "2.7",
+"source": [
+"false? (foo and bar)",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:218", "ruby": "2.7",
+"source": [
+"false? (foo or bar)",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:224", "ruby": "2.7",
+"source": [
+"false? (not foo)",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:230", "ruby": "2.7",
+"source": [
+"false? (foo rescue bar)",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:236", "ruby": "2.7",
+"source": [
+"false? (foo if bar)",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:242", "ruby": "3.4",
+"source": [
+"obj.do_something (foo; bar)",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:248", "ruby": "3.4",
+"source": [
+"obj.do_something ((foo; bar))",
+""],
+"corrected": [
+"obj.do_something((foo; bar))",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"warning","message":"`((foo; bar))` interpreted as grouped expression.","correctable":true,"safe":true,"edits":[[16,17,""]]}]},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:259", "ruby": "2.7",
+"source": [
+"obj.do_something ()",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:265", "ruby": "3.4",
+"source": [
+"obj.do_something (;)",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:271", "ruby": "3.4",
+"source": [
+"obj.do_something (; foo)",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:277", "ruby": "3.4",
+"source": [
+"obj.do_something (foo;)",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:283", "ruby": "2.7",
+"source": [
+"obj.do_something (foo { bar; baz })",
+""],
+"corrected": [
+"obj.do_something(foo { bar; baz })",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"warning","message":"`(foo { bar; baz })` interpreted as grouped expression.","correctable":true,"safe":true,"edits":[[16,17,""]]}]},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:294", "ruby": "3.4",
+"source": [
+"obj.do_something ((;))",
+""],
+"corrected": [
+"obj.do_something((;))",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"warning","message":"`((;))` interpreted as grouped expression.","correctable":true,"safe":true,"edits":[[16,17,""]]}]},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:305", "ruby": "3.4",
+"source": [
+"obj.do_something (foo",
+"                  bar)",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:312", "ruby": "3.0",
+"source": [
+"obj.do_something (foo in bar)",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:318", "ruby": "2.7",
+"source": [
+"obj.do_something (x = foo.bar 'baz')",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:324", "ruby": "2.7",
+"source": [
+"obj.do_something (x ||= foo 'baz')",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:330", "ruby": "2.7",
+"source": [
+"obj.do_something (x.y = foo 'baz')",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:336", "ruby": "2.7",
+"source": [
+"obj.do_something (x = y = foo 'baz')",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:342", "ruby": "2.7",
+"source": [
+"obj.do_something (x = foo 'baz' do end)",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:348", "ruby": "2.7",
+"source": [
+"obj.do_something (foo 'baz' do end)",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:354", "ruby": "2.7",
+"source": [
+"obj.do_something (foo 'baz' do end.bar)",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:360", "ruby": "2.7",
+"source": [
+"obj.do_something (x = foo 'baz' do end.bar)",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:366", "ruby": "2.7",
+"source": [
+"obj.do_something (foo('baz') { })",
+""],
+"corrected": [
+"obj.do_something(foo('baz') { })",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"warning","message":"`(foo('baz') { })` interpreted as grouped expression.","correctable":true,"safe":true,"edits":[[16,17,""]]}]},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:377", "ruby": "2.7",
+"source": [
+"obj.do_something (foo('baz') do end)",
+""],
+"corrected": [
+"obj.do_something(foo('baz') do end)",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"warning","message":"`(foo('baz') do end)` interpreted as grouped expression.","correctable":true,"safe":true,"edits":[[16,17,""]]}]},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:388", "ruby": "2.7",
+"source": [
+"obj.do_something (a, b = 1, 2)",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:394", "ruby": "2.7",
+"source": [
+"obj.do_something (*a = foo)",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:400", "ruby": "2.7",
+"source": [
+"obj.do_something (x = 1, 2)",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:406", "ruby": "2.7",
+"source": [
+"obj.do_something (x = *foo)",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:412", "ruby": "2.7",
+"source": [
+"obj.do_something (x.y = 1, 2)",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:418", "ruby": "2.7",
+"source": [
+"obj.do_something (x[0] = 1, 2)",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:424", "ruby": "2.7",
+"source": [
+"obj.do_something (x = [1, 2])",
+""],
+"corrected": [
+"obj.do_something(x = [1, 2])",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"warning","message":"`(x = [1, 2])` interpreted as grouped expression.","correctable":true,"safe":true,"edits":[[16,17,""]]}]},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:435", "ruby": "2.7",
+"source": [
+"obj.do_something (!foo 'baz')",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:441", "ruby": "2.7",
+"source": [
+"obj.do_something (x = foo('baz'))",
+""],
+"corrected": [
+"obj.do_something(x = foo('baz'))",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"warning","message":"`(x = foo('baz'))` interpreted as grouped expression.","correctable":true,"safe":true,"edits":[[16,17,""]]}]},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:452", "ruby": "2.7",
+"source": [
+"obj.do_something (x = foo + bar)",
+""],
+"corrected": [
+"obj.do_something(x = foo + bar)",
+""],
+"offenses": [{"at":[1,17,1,17,1],"severity":"warning","message":"`(x = foo + bar)` interpreted as grouped expression.","correctable":true,"safe":true,"edits":[[16,17,""]]}]},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:463", "ruby": "2.7",
+"source": [
+"false? (foo && bar)",
+""],
+"corrected": [
+"false?(foo && bar)",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"warning","message":"`(foo && bar)` interpreted as grouped expression.","correctable":true,"safe":true,"edits":[[6,7,""]]}]},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:44", "ruby": "2.7",
+"source": [
+"a.concat ((1..1).map { _1 * 10 })",
+""],
+"corrected": [
+"a.concat((1..1).map { _1 * 10 })",
+""],
+"offenses": [{"at":[1,9,1,9,1],"severity":"warning","message":"`((1..1).map { _1 * 10 })` interpreted as grouped expression.","correctable":true,"safe":true,"edits":[[8,9,""]]}]},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:55", "ruby": "2.7",
+"source": [
+"a.concat (1..1).map { _1 * 10 }",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:63", "ruby": "3.4",
+"source": [
+"a.concat ((1..1).map { it * 10 })",
+""],
+"corrected": [
+"a.concat((1..1).map { it * 10 })",
+""],
+"offenses": [{"at":[1,9,1,9,1],"severity":"warning","message":"`((1..1).map { it * 10 })` interpreted as grouped expression.","correctable":true,"safe":true,"edits":[[8,9,""]]}]},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:74", "ruby": "3.4",
+"source": [
+"a.concat (1..1).map { it * 10 }",
+""],
+"offenses": []},
+{"spec": "lint/parentheses_as_grouped_expression_spec.rb:200", "ruby": "2.7",
+"source": [
+"a&.func (x)",
+""],
+"corrected": [
+"a&.func(x)",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"warning","message":"`(x)` interpreted as grouped expression.","correctable":true,"safe":true,"edits":[[7,8,""]]}]}
+]
+}

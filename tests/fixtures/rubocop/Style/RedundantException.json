@@ -1,0 +1,336 @@
+{
+"cop": "Style/RedundantException",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/redundant_exception_spec.rb:63", "ruby": "2.7",
+"source": [
+"raise RuntimeError, \"#{message}\"",
+""],
+"corrected": [
+"raise \"#{message}\"",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"convention","message":"Redundant `RuntimeError` argument can be removed.","correctable":true,"safe":true,"edits":[[6,20,""],[20,32,"\"#{message}\""]]}]},
+{"spec": "style/redundant_exception_spec.rb:74", "ruby": "2.7",
+"source": [
+"raise RuntimeError, `command`",
+""],
+"corrected": [
+"raise `command`",
+""],
+"offenses": [{"at":[1,1,1,29,29],"severity":"convention","message":"Redundant `RuntimeError` argument can be removed.","correctable":true,"safe":true,"edits":[[6,20,""],[20,29,"`command`"]]}]},
+{"spec": "style/redundant_exception_spec.rb:85", "ruby": "2.7",
+"source": [
+"raise RuntimeError, Object.new",
+""],
+"corrected": [
+"raise Object.new.to_s",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Redundant `RuntimeError` argument can be removed.","correctable":true,"safe":true,"edits":[[6,20,""],[20,30,"Object.new.to_s"]]}]},
+{"spec": "style/redundant_exception_spec.rb:96", "ruby": "2.7",
+"source": [
+"raise RuntimeError, nil",
+""],
+"offenses": []},
+{"spec": "style/redundant_exception_spec.rb:102", "ruby": "2.7",
+"source": [
+"raise RuntimeError.new(nil)",
+""],
+"offenses": []},
+{"spec": "style/redundant_exception_spec.rb:108", "ruby": "2.7",
+"source": [
+"raise RuntimeError.new(Object.new)",
+""],
+"corrected": [
+"raise Object.new.to_s",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Redundant `RuntimeError.new` call can be replaced with just the message.","correctable":true,"safe":true,"edits":[[6,34,"Object.new.to_s"]]}]},
+{"spec": "style/redundant_exception_spec.rb:119", "ruby": "2.7",
+"source": [
+"raise RuntimeError.new Object.new",
+""],
+"corrected": [
+"raise Object.new.to_s",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Redundant `RuntimeError.new` call can be replaced with just the message.","correctable":true,"safe":true,"edits":[[6,33,"Object.new.to_s"]]}]},
+{"spec": "style/redundant_exception_spec.rb:130", "ruby": "2.7",
+"source": [
+"raise RuntimeError, variable",
+""],
+"corrected": [
+"raise variable.to_s",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Redundant `RuntimeError` argument can be removed.","correctable":true,"safe":true,"edits":[[6,20,""],[20,28,"variable.to_s"]]}]},
+{"spec": "style/redundant_exception_spec.rb:141", "ruby": "2.7",
+"source": [
+"raise RuntimeError, 1 + 2",
+""],
+"corrected": [
+"raise (1 + 2).to_s",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Redundant `RuntimeError` argument can be removed.","correctable":true,"safe":true,"edits":[[6,20,""],[20,25,"(1 + 2).to_s"]]}]},
+{"spec": "style/redundant_exception_spec.rb:152", "ruby": "2.7",
+"source": [
+"raise RuntimeError.new(a || b)",
+""],
+"corrected": [
+"raise (a || b).to_s",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Redundant `RuntimeError.new` call can be replaced with just the message.","correctable":true,"safe":true,"edits":[[6,30,"(a || b).to_s"]]}]},
+{"spec": "style/redundant_exception_spec.rb:163", "ruby": "2.7",
+"source": [
+"raise RuntimeError.new(foo.bar baz)",
+""],
+"corrected": [
+"raise (foo.bar baz).to_s",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Redundant `RuntimeError.new` call can be replaced with just the message.","correctable":true,"safe":true,"edits":[[6,35,"(foo.bar baz).to_s"]]}]},
+{"spec": "style/redundant_exception_spec.rb:174", "ruby": "2.7",
+"source": [
+"raise RuntimeError, !foo",
+""],
+"corrected": [
+"raise (!foo).to_s",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Redundant `RuntimeError` argument can be removed.","correctable":true,"safe":true,"edits":[[6,20,""],[20,24,"(!foo).to_s"]]}]},
+{"spec": "style/redundant_exception_spec.rb:185", "ruby": "2.7",
+"source": [
+"raise RuntimeError, foo[1]",
+""],
+"corrected": [
+"raise foo[1].to_s",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Redundant `RuntimeError` argument can be removed.","correctable":true,"safe":true,"edits":[[6,20,""],[20,26,"foo[1].to_s"]]}]},
+{"spec": "style/redundant_exception_spec.rb:196", "ruby": "2.7",
+"source": [
+"raise(",
+"  RuntimeError, <<~MSG",
+"    message",
+"  MSG",
+")",
+""],
+"corrected": [
+"raise(",
+"  <<~MSG",
+"    message",
+"  MSG",
+")",
+""],
+"offenses": [{"at":[1,1,5,1,49],"severity":"convention","message":"Redundant `RuntimeError` argument can be removed.","correctable":true,"safe":true,"edits":[[9,23,""],[23,29,"<<~MSG"]]}]},
+{"spec": "style/redundant_exception_spec.rb:215", "ruby": "2.7",
+"source": [
+"raise(",
+"  RuntimeError, <<~MSG.strip",
+"    message",
+"  MSG",
+")",
+""],
+"corrected": [
+"raise(",
+"  <<~MSG.strip.to_s",
+"    message",
+"  MSG",
+")",
+""],
+"offenses": [{"at":[1,1,5,1,55],"severity":"convention","message":"Redundant `RuntimeError` argument can be removed.","correctable":true,"safe":true,"edits":[[9,23,""],[23,35,"<<~MSG.strip.to_s"]]}]},
+{"spec": "style/redundant_exception_spec.rb:234", "ruby": "2.7",
+"source": [
+"raise(",
+"  RuntimeError.new(<<~MSG)",
+"    message",
+"  MSG",
+")",
+""],
+"corrected": [
+"raise(",
+"  <<~MSG",
+"    message",
+"  MSG",
+")",
+""],
+"offenses": [{"at":[1,1,5,1,53],"severity":"convention","message":"Redundant `RuntimeError.new` call can be replaced with just the message.","correctable":true,"safe":true,"edits":[[9,33,"<<~MSG"]]}]},
+{"spec": "style/redundant_exception_spec.rb:253", "ruby": "2.7",
+"source": [
+"raise RuntimeError.new(",
+"  <<~MSG",
+"    message",
+"  MSG",
+")",
+""],
+"offenses": [{"at":[1,1,5,1,52],"severity":"convention","message":"Redundant `RuntimeError.new` call can be replaced with just the message.","correctable":false}]},
+{"spec": "style/redundant_exception_spec.rb:266", "ruby": "2.7",
+"source": [
+"messages.fetch(<<~KEY) { raise RuntimeError.new(",
+"  greeting",
+"KEY",
+"  'missing message'",
+") }",
+""],
+"offenses": [{"at":[1,26,5,1,60],"severity":"convention","message":"Redundant `RuntimeError.new` call can be replaced with just the message.","correctable":false}]},
+{"spec": "style/redundant_exception_spec.rb:279", "ruby": "2.7",
+"source": [
+"messages.fetch(<<~KEY) { raise(RuntimeError,",
+"  greeting",
+"KEY",
+"  'missing message'",
+") }",
+""],
+"offenses": [{"at":[1,26,5,1,56],"severity":"convention","message":"Redundant `RuntimeError` argument can be removed.","correctable":false}]},
+{"spec": "style/redundant_exception_spec.rb:292", "ruby": "2.7",
+"source": [
+"raise RuntimeError.new(",
+"  'missing message' # keep",
+")",
+""],
+"offenses": [{"at":[1,1,3,1,52],"severity":"convention","message":"Redundant `RuntimeError.new` call can be replaced with just the message.","correctable":false}]},
+{"spec": "style/redundant_exception_spec.rb:5", "ruby": "2.7",
+"source": [
+"raise RuntimeError, \"message\"",
+""],
+"corrected": [
+"raise \"message\"",
+""],
+"offenses": [{"at":[1,1,1,29,29],"severity":"convention","message":"Redundant `RuntimeError` argument can be removed.","correctable":true,"safe":true,"edits":[[6,20,""],[20,29,"\"message\""]]}]},
+{"spec": "style/redundant_exception_spec.rb:16", "ruby": "2.7",
+"source": [
+"raise(RuntimeError, \"message\")",
+""],
+"corrected": [
+"raise(\"message\")",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Redundant `RuntimeError` argument can be removed.","correctable":true,"safe":true,"edits":[[6,20,""],[20,29,"\"message\""]]}]},
+{"spec": "style/redundant_exception_spec.rb:27", "ruby": "2.7",
+"source": [
+"raise RuntimeError.new \"message\"",
+""],
+"corrected": [
+"raise \"message\"",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"convention","message":"Redundant `RuntimeError.new` call can be replaced with just the message.","correctable":true,"safe":true,"edits":[[6,32,"\"message\""]]}]},
+{"spec": "style/redundant_exception_spec.rb:38", "ruby": "2.7",
+"source": [
+"raise RuntimeError.new(\"message\")",
+""],
+"corrected": [
+"raise \"message\"",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Redundant `RuntimeError.new` call can be replaced with just the message.","correctable":true,"safe":true,"edits":[[6,33,"\"message\""]]}]},
+{"spec": "style/redundant_exception_spec.rb:49", "ruby": "2.7",
+"source": ["raise RuntimeError, 'message', caller"],
+"offenses": []},
+{"spec": "style/redundant_exception_spec.rb:53", "ruby": "2.7",
+"source": ["raise OtherError, 'message'"],
+"offenses": []},
+{"spec": "style/redundant_exception_spec.rb:5", "ruby": "2.7",
+"source": [
+"raise ::RuntimeError, \"message\"",
+""],
+"corrected": [
+"raise \"message\"",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Redundant `RuntimeError` argument can be removed.","correctable":true,"safe":true,"edits":[[6,22,""],[22,31,"\"message\""]]}]},
+{"spec": "style/redundant_exception_spec.rb:16", "ruby": "2.7",
+"source": [
+"raise(::RuntimeError, \"message\")",
+""],
+"corrected": [
+"raise(\"message\")",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"convention","message":"Redundant `RuntimeError` argument can be removed.","correctable":true,"safe":true,"edits":[[6,22,""],[22,31,"\"message\""]]}]},
+{"spec": "style/redundant_exception_spec.rb:27", "ruby": "2.7",
+"source": [
+"raise ::RuntimeError.new \"message\"",
+""],
+"corrected": [
+"raise \"message\"",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Redundant `RuntimeError.new` call can be replaced with just the message.","correctable":true,"safe":true,"edits":[[6,34,"\"message\""]]}]},
+{"spec": "style/redundant_exception_spec.rb:38", "ruby": "2.7",
+"source": [
+"raise ::RuntimeError.new(\"message\")",
+""],
+"corrected": [
+"raise \"message\"",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Redundant `RuntimeError.new` call can be replaced with just the message.","correctable":true,"safe":true,"edits":[[6,35,"\"message\""]]}]},
+{"spec": "style/redundant_exception_spec.rb:49", "ruby": "2.7",
+"source": ["raise ::RuntimeError, 'message', caller"],
+"offenses": []},
+{"spec": "style/redundant_exception_spec.rb:5", "ruby": "2.7",
+"source": [
+"fail RuntimeError, \"message\"",
+""],
+"corrected": [
+"fail \"message\"",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Redundant `RuntimeError` argument can be removed.","correctable":true,"safe":true,"edits":[[5,19,""],[19,28,"\"message\""]]}]},
+{"spec": "style/redundant_exception_spec.rb:16", "ruby": "2.7",
+"source": [
+"fail(RuntimeError, \"message\")",
+""],
+"corrected": [
+"fail(\"message\")",
+""],
+"offenses": [{"at":[1,1,1,29,29],"severity":"convention","message":"Redundant `RuntimeError` argument can be removed.","correctable":true,"safe":true,"edits":[[5,19,""],[19,28,"\"message\""]]}]},
+{"spec": "style/redundant_exception_spec.rb:27", "ruby": "2.7",
+"source": [
+"fail RuntimeError.new \"message\"",
+""],
+"corrected": [
+"fail \"message\"",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Redundant `RuntimeError.new` call can be replaced with just the message.","correctable":true,"safe":true,"edits":[[5,31,"\"message\""]]}]},
+{"spec": "style/redundant_exception_spec.rb:38", "ruby": "2.7",
+"source": [
+"fail RuntimeError.new(\"message\")",
+""],
+"corrected": [
+"fail \"message\"",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"convention","message":"Redundant `RuntimeError.new` call can be replaced with just the message.","correctable":true,"safe":true,"edits":[[5,32,"\"message\""]]}]},
+{"spec": "style/redundant_exception_spec.rb:49", "ruby": "2.7",
+"source": ["fail RuntimeError, 'message', caller"],
+"offenses": []},
+{"spec": "style/redundant_exception_spec.rb:53", "ruby": "2.7",
+"source": ["fail OtherError, 'message'"],
+"offenses": []},
+{"spec": "style/redundant_exception_spec.rb:5", "ruby": "2.7",
+"source": [
+"fail ::RuntimeError, \"message\"",
+""],
+"corrected": [
+"fail \"message\"",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Redundant `RuntimeError` argument can be removed.","correctable":true,"safe":true,"edits":[[5,21,""],[21,30,"\"message\""]]}]},
+{"spec": "style/redundant_exception_spec.rb:16", "ruby": "2.7",
+"source": [
+"fail(::RuntimeError, \"message\")",
+""],
+"corrected": [
+"fail(\"message\")",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Redundant `RuntimeError` argument can be removed.","correctable":true,"safe":true,"edits":[[5,21,""],[21,30,"\"message\""]]}]},
+{"spec": "style/redundant_exception_spec.rb:27", "ruby": "2.7",
+"source": [
+"fail ::RuntimeError.new \"message\"",
+""],
+"corrected": [
+"fail \"message\"",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Redundant `RuntimeError.new` call can be replaced with just the message.","correctable":true,"safe":true,"edits":[[5,33,"\"message\""]]}]},
+{"spec": "style/redundant_exception_spec.rb:38", "ruby": "2.7",
+"source": [
+"fail ::RuntimeError.new(\"message\")",
+""],
+"corrected": [
+"fail \"message\"",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Redundant `RuntimeError.new` call can be replaced with just the message.","correctable":true,"safe":true,"edits":[[5,34,"\"message\""]]}]},
+{"spec": "style/redundant_exception_spec.rb:49", "ruby": "2.7",
+"source": ["fail ::RuntimeError, 'message', caller"],
+"offenses": []}
+]
+}

@@ -1,0 +1,29 @@
+{
+"cop": "Lint/FloatOutOfRange",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/float_out_of_range_spec.rb:4", "ruby": "2.7",
+"source": ["0.0"],
+"offenses": []},
+{"spec": "lint/float_out_of_range_spec.rb:8", "ruby": "2.7",
+"source": ["1.1e-100"],
+"offenses": []},
+{"spec": "lint/float_out_of_range_spec.rb:12", "ruby": "2.7",
+"source": ["55.7e89"],
+"offenses": []},
+{"spec": "lint/float_out_of_range_spec.rb:17", "ruby": "2.7",
+"source": [
+"9.9999e999",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"warning","message":"Float out of range.","correctable":false}]},
+{"spec": "lint/float_out_of_range_spec.rb:26", "ruby": "2.7",
+"source": [
+"1.0e-400",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"warning","message":"Float out of range.","correctable":false}]}
+]
+}

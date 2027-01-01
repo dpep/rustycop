@@ -1,0 +1,28 @@
+{
+"cop": "Style/InlineComment",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/inline_comment_spec.rb:4", "ruby": "2.7",
+"source": [
+"two = 1 + 1 # A trailing inline comment",
+""],
+"offenses": [{"at":[1,13,1,39,27],"severity":"convention","message":"Avoid trailing inline comments.","correctable":false}]},
+{"spec": "style/inline_comment_spec.rb:11", "ruby": "2.7",
+"source": [
+"two = 1 + 1 # rubocop:disable Layout/ExtraSpacing",
+""],
+"offenses": []},
+{"spec": "style/inline_comment_spec.rb:17", "ruby": "2.7",
+"source": [
+"two = 1 + 1 # rubocop:todo Layout/ExtraSpacing",
+""],
+"offenses": []},
+{"spec": "style/inline_comment_spec.rb:23", "ruby": "2.7",
+"source": ["# A standalone comment"],
+"offenses": []}
+]
+}

@@ -1,0 +1,234 @@
+{
+"cop": "Style/CommentAnnotation",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Keywords": ["TODO","FIXME","OPTIMIZE","HACK","REVIEW","NOTE"],
+"RequireColon": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/comment_annotation_spec.rb:96", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["TODO","FIXME","OPTIMIZE","HACK","REVIEW"]}},
+"source": ["# REVIEW: not sure about this"],
+"offenses": []},
+{"spec": "style/comment_annotation_spec.rb:100", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["TODO","FIXME","OPTIMIZE","HACK","REVIEW"]}},
+"source": ["# OPTIMIZE"],
+"offenses": []},
+{"spec": "style/comment_annotation_spec.rb:104", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["TODO","FIXME","OPTIMIZE","HACK","REVIEW"]}},
+"source": ["# Todo.destroy(1)"],
+"offenses": []},
+{"spec": "style/comment_annotation_spec.rb:108", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["TODO","FIXME","OPTIMIZE","HACK","REVIEW"]}},
+"source": [
+"# Optimize if you want. I wouldn't recommend it.",
+"# Hack is a fun game.",
+""],
+"offenses": []},
+{"spec": "style/comment_annotation_spec.rb:115", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["TODO","FIXME","OPTIMIZE","HACK","REVIEW"]}},
+"source": [
+"# Example: There are three reviews, with ranks 1, 2, and 3. A new",
+"# review is saved with rank 2. The two reviews that originally had",
+"# ranks 2 and 3 will have their ranks increased to 3 and 4.",
+""],
+"offenses": []},
+{"spec": "style/comment_annotation_spec.rb:8", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["TODO","FIXME","OPTIMIZE","HACK","REVIEW"]}},
+"source": [
+"# TODO make better",
+""],
+"corrected": [
+"# TODO: make better",
+""],
+"offenses": [{"at":[1,3,1,7,5],"severity":"convention","message":"Annotation keywords like `TODO` should be all upper case, followed by a colon, and a space, then a note describing the problem.","correctable":true,"safe":true,"edits":[[2,7,"TODO: "]]}]},
+{"spec": "style/comment_annotation_spec.rb:23", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["ISSUE"]}},
+"source": [
+"# ISSUE wrong order",
+""],
+"corrected": [
+"# ISSUE: wrong order",
+""],
+"offenses": [{"at":[1,3,1,8,6],"severity":"convention","message":"Annotation keywords like `ISSUE` should be all upper case, followed by a colon, and a space, then a note describing the problem.","correctable":true,"safe":true,"edits":[[2,8,"ISSUE: "]]}]},
+{"spec": "style/comment_annotation_spec.rb:36", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["TODO","FIXME","OPTIMIZE","HACK","REVIEW"]}},
+"source": [
+"# TODO:make better",
+""],
+"corrected": [
+"# TODO: make better",
+""],
+"offenses": [{"at":[1,3,1,7,5],"severity":"convention","message":"Annotation keywords like `TODO` should be all upper case, followed by a colon, and a space, then a note describing the problem.","correctable":true,"safe":true,"edits":[[2,7,"TODO: "]]}]},
+{"spec": "style/comment_annotation_spec.rb:49", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["TODO","FIXME","OPTIMIZE","HACK","REVIEW"]}},
+"source": [
+"# fixme: does not work",
+""],
+"corrected": [
+"# FIXME: does not work",
+""],
+"offenses": [{"at":[1,3,1,9,7],"severity":"convention","message":"Annotation keywords like `fixme` should be all upper case, followed by a colon, and a space, then a note describing the problem.","correctable":true,"safe":true,"edits":[[2,9,"FIXME: "]]}]},
+{"spec": "style/comment_annotation_spec.rb:62", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["TODO","FIXME","OPTIMIZE","HACK","REVIEW"]}},
+"source": [
+"# Optimize: does not work",
+""],
+"corrected": [
+"# OPTIMIZE: does not work",
+""],
+"offenses": [{"at":[1,3,1,12,10],"severity":"convention","message":"Annotation keywords like `Optimize` should be all upper case, followed by a colon, and a space, then a note describing the problem.","correctable":true,"safe":true,"edits":[[2,12,"OPTIMIZE: "]]}]},
+{"spec": "style/comment_annotation_spec.rb:75", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["TODO","FIXME","OPTIMIZE","HACK","REVIEW"]}},
+"source": [
+"# HACK:",
+""],
+"offenses": [{"at":[1,3,1,7,5],"severity":"convention","message":"Annotation comment, with keyword `HACK`, is missing a note.","correctable":false}]},
+{"spec": "style/comment_annotation_spec.rb:86", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["TODO","FIXME","OPTIMIZE","HACK","REVIEW"]}},
+"source": [
+"# HACK ",
+""],
+"offenses": [{"at":[1,3,1,7,5],"severity":"convention","message":"Annotation comment, with keyword `HACK`, is missing a note.","correctable":false}]},
+{"spec": "style/comment_annotation_spec.rb:126", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["FIXME","OPTIMIZE","HACK","REVIEW"]}},
+"source": ["# TODO make better"],
+"offenses": []},
+{"spec": "style/comment_annotation_spec.rb:132", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["TODO","FIXME","OPTIMIZE","HACK","REVIEW"]}},
+"source": [
+"class ToBeDone",
+"  ITEMS = [",
+"    '', # TODO Item 1",
+"    '', # TODO Item 2",
+"  ].freeze",
+"end",
+""],
+"corrected": [
+"class ToBeDone",
+"  ITEMS = [",
+"    '', # TODO: Item 1",
+"    '', # TODO: Item 2",
+"  ].freeze",
+"end",
+""],
+"offenses": [
+{"at":[3,11,3,15,5],"severity":"convention","message":"Annotation keywords like `TODO` should be all upper case, followed by a colon, and a space, then a note describing the problem.","correctable":true,"safe":true,"edits":[[37,42,"TODO: "]]},
+{"at":[4,11,4,15,5],"severity":"convention","message":"Annotation keywords like `TODO` should be all upper case, followed by a colon, and a space, then a note describing the problem.","correctable":true,"safe":true,"edits":[[59,64,"TODO: "]]}]},
+{"spec": "style/comment_annotation_spec.rb:156", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["TODO","FIXME","OPTIMIZE","HACK","REVIEW"]}},
+"source": [
+"# TODO line 1",
+"# TODO line 2",
+"# TODO line 3",
+""],
+"corrected": [
+"# TODO: line 1",
+"# TODO line 2",
+"# TODO line 3",
+""],
+"offenses": [{"at":[1,3,1,7,5],"severity":"convention","message":"Annotation keywords like `TODO` should be all upper case, followed by a colon, and a space, then a note describing the problem.","correctable":true,"safe":true,"edits":[[2,7,"TODO: "]]}]},
+{"spec": "style/comment_annotation_spec.rb:175", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["TODO","DO SOMETHING","TODO LATER"]}},
+"source": [
+"# TODO blah blah blah",
+""],
+"corrected": [
+"# TODO: blah blah blah",
+""],
+"offenses": [{"at":[1,3,1,7,5],"severity":"convention","message":"Annotation keywords like `TODO` should be all upper case, followed by a colon, and a space, then a note describing the problem.","correctable":true,"safe":true,"edits":[[2,7,"TODO: "]]}]},
+{"spec": "style/comment_annotation_spec.rb:175", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["TODO","DO SOMETHING","TODO LATER"]}},
+"source": [
+"# DO SOMETHING blah blah blah",
+""],
+"corrected": [
+"# DO SOMETHING: blah blah blah",
+""],
+"offenses": [{"at":[1,3,1,15,13],"severity":"convention","message":"Annotation keywords like `DO SOMETHING` should be all upper case, followed by a colon, and a space, then a note describing the problem.","correctable":true,"safe":true,"edits":[[2,15,"DO SOMETHING: "]]}]},
+{"spec": "style/comment_annotation_spec.rb:175", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["TODO","DO SOMETHING","TODO LATER"]}},
+"source": [
+"# TODO LATER blah blah blah",
+""],
+"corrected": [
+"# TODO LATER: blah blah blah",
+""],
+"offenses": [{"at":[1,3,1,13,11],"severity":"convention","message":"Annotation keywords like `TODO LATER` should be all upper case, followed by a colon, and a space, then a note describing the problem.","correctable":true,"safe":true,"edits":[[2,13,"TODO LATER: "]]}]},
+{"spec": "style/comment_annotation_spec.rb:261", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["TODO","FIXME","OPTIMIZE","HACK","REVIEW"],"RequireColon":false}},
+"source": ["# REVIEW not sure about this"],
+"offenses": []},
+{"spec": "style/comment_annotation_spec.rb:265", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["TODO","FIXME","OPTIMIZE","HACK","REVIEW"],"RequireColon":false}},
+"source": ["# OPTIMIZE"],
+"offenses": []},
+{"spec": "style/comment_annotation_spec.rb:269", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["TODO","FIXME","OPTIMIZE","HACK","REVIEW"],"RequireColon":false}},
+"source": ["# Todo.destroy(1)"],
+"offenses": []},
+{"spec": "style/comment_annotation_spec.rb:273", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["TODO","FIXME","OPTIMIZE","HACK","REVIEW"],"RequireColon":false}},
+"source": [
+"# Optimize if you want. I wouldn't recommend it.",
+"# Hack is a fun game.",
+""],
+"offenses": []},
+{"spec": "style/comment_annotation_spec.rb:280", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["TODO","FIXME","OPTIMIZE","HACK","REVIEW"],"RequireColon":false}},
+"source": [
+"# Example: There are three reviews, with ranks 1, 2, and 3. A new",
+"# review is saved with rank 2. The two reviews that originally had",
+"# ranks 2 and 3 will have their ranks increased to 3 and 4.",
+""],
+"offenses": []},
+{"spec": "style/comment_annotation_spec.rb:199", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["TODO","FIXME","OPTIMIZE","HACK","REVIEW"],"RequireColon":false}},
+"source": [
+"# TODO: make better",
+""],
+"corrected": [
+"# TODO make better",
+""],
+"offenses": [{"at":[1,3,1,8,6],"severity":"convention","message":"Annotation keywords like `TODO` should be all upper case, followed by a space, then a note describing the problem.","correctable":true,"safe":true,"edits":[[2,8,"TODO "]]}]},
+{"spec": "style/comment_annotation_spec.rb:214", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["ISSUE"],"RequireColon":false}},
+"source": [
+"# ISSUE: wrong order",
+""],
+"corrected": [
+"# ISSUE wrong order",
+""],
+"offenses": [{"at":[1,3,1,9,7],"severity":"convention","message":"Annotation keywords like `ISSUE` should be all upper case, followed by a space, then a note describing the problem.","correctable":true,"safe":true,"edits":[[2,9,"ISSUE "]]}]},
+{"spec": "style/comment_annotation_spec.rb:227", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["TODO","FIXME","OPTIMIZE","HACK","REVIEW"],"RequireColon":false}},
+"source": [
+"# fixme does not work",
+""],
+"corrected": [
+"# FIXME does not work",
+""],
+"offenses": [{"at":[1,3,1,8,6],"severity":"convention","message":"Annotation keywords like `fixme` should be all upper case, followed by a space, then a note describing the problem.","correctable":true,"safe":true,"edits":[[2,8,"FIXME "]]}]},
+{"spec": "style/comment_annotation_spec.rb:240", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["TODO","FIXME","OPTIMIZE","HACK","REVIEW"],"RequireColon":false}},
+"source": [
+"# HACK:",
+""],
+"offenses": [{"at":[1,3,1,7,5],"severity":"convention","message":"Annotation comment, with keyword `HACK`, is missing a note.","correctable":false}]},
+{"spec": "style/comment_annotation_spec.rb:251", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["TODO","FIXME","OPTIMIZE","HACK","REVIEW"],"RequireColon":false}},
+"source": [
+"# HACK ",
+""],
+"offenses": [{"at":[1,3,1,7,5],"severity":"convention","message":"Annotation comment, with keyword `HACK`, is missing a note.","correctable":false}]},
+{"spec": "style/comment_annotation_spec.rb:296", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["FIXME","OPTIMIZE","HACK","REVIEW"],"RequireColon":false}},
+"source": ["# TODO: make better"],
+"offenses": []},
+{"spec": "style/comment_annotation_spec.rb:302", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["TODO","FIXME","OPTIMIZE","HACK","REVIEW"],"RequireColon":false}},
+"source": [
+"class ToBeDone",
+"  ITEMS = [",
+"    '', # TODO: Item 1",
+"    '', # TODO: Item 2",
+"  ].freeze",
+"end",
+""],
+"corrected": [
+"class ToBeDone",
+"  ITEMS = [",
+"    '', # TODO Item 1",
+"    '', # TODO Item 2",
+"  ].freeze",
+"end",
+""],
+"offenses": [
+{"at":[3,11,3,16,6],"severity":"convention","message":"Annotation keywords like `TODO` should be all upper case, followed by a space, then a note describing the problem.","correctable":true,"safe":true,"edits":[[37,43,"TODO "]]},
+{"at":[4,11,4,16,6],"severity":"convention","message":"Annotation keywords like `TODO` should be all upper case, followed by a space, then a note describing the problem.","correctable":true,"safe":true,"edits":[[60,66,"TODO "]]}]},
+{"spec": "style/comment_annotation_spec.rb:326", "ruby": "2.7", "config": {"Style/CommentAnnotation":{"Keywords":["TODO","FIXME","OPTIMIZE","HACK","REVIEW"],"RequireColon":false}},
+"source": [
+"# TODO: line 1",
+"# TODO: line 2",
+"# TODO: line 3",
+""],
+"corrected": [
+"# TODO line 1",
+"# TODO: line 2",
+"# TODO: line 3",
+""],
+"offenses": [{"at":[1,3,1,8,6],"severity":"convention","message":"Annotation keywords like `TODO` should be all upper case, followed by a space, then a note describing the problem.","correctable":true,"safe":true,"edits":[[2,8,"TODO "]]}]}
+]
+}

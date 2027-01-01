@@ -1,0 +1,2 @@
+# Where we answer differently from RuboCop 1.93.0, and why that is accepted.
+# cop <tab> case, as the conformance run prints it, or `*` for a cop no fixture exercises <tab> reason

@@ -1,0 +1,296 @@
+{
+"cop": "Lint/SafeNavigationConsistency",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AllowedMethods": ["present?","blank?","presence","try","try!"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/safe_navigation_consistency_spec.rb:6", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo && bar",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_consistency_spec.rb:12", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo.bar && foo.baz",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_consistency_spec.rb:18", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo.bar || foo.baz",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_consistency_spec.rb:24", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo == bar || foo == baz",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_consistency_spec.rb:30", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo&.bar || foobar.baz",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_consistency_spec.rb:36", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo&.bar || foo.nil?",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_consistency_spec.rb:42", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo.nil? && foo&.bar",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_consistency_spec.rb:48", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"return true if a.nil? || a&.whatever?",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_consistency_spec.rb:54", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo&.bar && foo.baz",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_consistency_spec.rb:60", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo.bar && foo&.baz",
+""],
+"corrected": [
+"foo.bar && foo.baz",
+""],
+"offenses": [{"at":[1,15,1,16,2],"severity":"warning","message":"Use `.` instead of unnecessary `&.`.","correctable":true,"safe":false,"edits":[[14,16,"."]]}]},
+{"spec": "lint/safe_navigation_consistency_spec.rb:71", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"x.foo.bar && y.foo&.baz",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_consistency_spec.rb:77", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo&.bar && foo&.baz",
+""],
+"corrected": [
+"foo&.bar && foo.baz",
+""],
+"offenses": [{"at":[1,16,1,17,2],"severity":"warning","message":"Use `.` instead of unnecessary `&.`.","correctable":true,"safe":false,"edits":[[15,17,"."]]}]},
+{"spec": "lint/safe_navigation_consistency_spec.rb:88", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo&.bar || foo.baz",
+""],
+"corrected": [
+"foo&.bar || foo&.baz",
+""],
+"offenses": [{"at":[1,16,1,16,1],"severity":"warning","message":"Use `&.` for consistency with safe navigation.","correctable":true,"safe":false,"edits":[[15,16,"&."]]}]},
+{"spec": "lint/safe_navigation_consistency_spec.rb:99", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo.bar || foo&.baz",
+""],
+"corrected": [
+"foo.bar || foo.baz",
+""],
+"offenses": [{"at":[1,15,1,16,2],"severity":"warning","message":"Use `.` instead of unnecessary `&.`.","correctable":true,"safe":false,"edits":[[14,16,"."]]}]},
+{"spec": "lint/safe_navigation_consistency_spec.rb:110", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo = nil",
+"foo&.bar || foo.baz",
+"something",
+""],
+"corrected": [
+"foo = nil",
+"foo&.bar || foo&.baz",
+"something",
+""],
+"offenses": [{"at":[2,16,2,16,1],"severity":"warning","message":"Use `&.` for consistency with safe navigation.","correctable":true,"safe":false,"edits":[[25,26,"&."]]}]},
+{"spec": "lint/safe_navigation_consistency_spec.rb:125", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo > 5 && foo&.zero?",
+""],
+"corrected": [
+"foo > 5 && foo.zero?",
+""],
+"offenses": [{"at":[1,15,1,16,2],"severity":"warning","message":"Use `.` instead of unnecessary `&.`.","correctable":true,"safe":false,"edits":[[14,16,"."]]}]},
+{"spec": "lint/safe_navigation_consistency_spec.rb:136", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo&.zero? || foo > 5",
+""],
+"offenses": [{"at":[1,15,1,21,7],"severity":"warning","message":"Use `&.` for consistency with safe navigation.","correctable":false}]},
+{"spec": "lint/safe_navigation_consistency_spec.rb:145", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo&.bar && foo == 1",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_consistency_spec.rb:151", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo&.bar && foo != 1",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_consistency_spec.rb:157", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo&.bar && foo === 1",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_consistency_spec.rb:163", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo&.bar || foo == 1",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_consistency_spec.rb:169", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo&.bar || foo != 1",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_consistency_spec.rb:175", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo&.bar || foo === 1",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_consistency_spec.rb:181", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo&.bar && foo + 1",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_consistency_spec.rb:187", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo&.bar || foo + 1",
+""],
+"offenses": [{"at":[1,13,1,19,7],"severity":"warning","message":"Use `&.` for consistency with safe navigation.","correctable":false}]},
+{"spec": "lint/safe_navigation_consistency_spec.rb:196", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo&.bar && foo - 1",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_consistency_spec.rb:202", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo&.bar || foo - 1",
+""],
+"offenses": [{"at":[1,13,1,19,7],"severity":"warning","message":"Use `&.` for consistency with safe navigation.","correctable":false}]},
+{"spec": "lint/safe_navigation_consistency_spec.rb:211", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo&.bar && foo << 1",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_consistency_spec.rb:217", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo&.bar || foo << 1",
+""],
+"offenses": [{"at":[1,13,1,20,8],"severity":"warning","message":"Use `&.` for consistency with safe navigation.","correctable":false}]},
+{"spec": "lint/safe_navigation_consistency_spec.rb:226", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo&.bar && foo.baz = 1",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_consistency_spec.rb:232", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo.bar && foo&.baz = 1",
+""],
+"corrected": [
+"foo.bar && foo.baz = 1",
+""],
+"offenses": [{"at":[1,15,1,16,2],"severity":"warning","message":"Use `.` instead of unnecessary `&.`.","correctable":true,"safe":false,"edits":[[14,16,"."]]}]},
+{"spec": "lint/safe_navigation_consistency_spec.rb:243", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo&.bar && foo&.baz = 1",
+""],
+"corrected": [
+"foo&.bar && foo.baz = 1",
+""],
+"offenses": [{"at":[1,16,1,17,2],"severity":"warning","message":"Use `.` instead of unnecessary `&.`.","correctable":true,"safe":false,"edits":[[15,17,"."]]}]},
+{"spec": "lint/safe_navigation_consistency_spec.rb:254", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo&.bar && foobar.baz && foo.qux",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_consistency_spec.rb:260", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo.bar && foobar.baz && foo&.qux",
+""],
+"corrected": [
+"foo.bar && foobar.baz && foo.qux",
+""],
+"offenses": [{"at":[1,29,1,30,2],"severity":"warning","message":"Use `.` instead of unnecessary `&.`.","correctable":true,"safe":false,"edits":[[28,30,"."]]}]},
+{"spec": "lint/safe_navigation_consistency_spec.rb:271", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo.bar || foobar.baz || foo&.qux",
+""],
+"corrected": [
+"foo.bar || foobar.baz || foo.qux",
+""],
+"offenses": [{"at":[1,29,1,30,2],"severity":"warning","message":"Use `.` instead of unnecessary `&.`.","correctable":true,"safe":false,"edits":[[28,30,"."]]}]},
+{"spec": "lint/safe_navigation_consistency_spec.rb:282", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foobar.baz && foo&.bar && foo.qux",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_consistency_spec.rb:288", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foobar.baz && foo&.bar && foo.qux && foo.foobar",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_consistency_spec.rb:294", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo&.bar && foo&.baz || foo&.qux",
+""],
+"corrected": [
+"foo&.bar && foo.baz || foo&.qux",
+""],
+"offenses": [{"at":[1,16,1,17,2],"severity":"warning","message":"Use `.` instead of unnecessary `&.`.","correctable":true,"safe":false,"edits":[[15,17,"."]]}]},
+{"spec": "lint/safe_navigation_consistency_spec.rb:305", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo&.bar && (foo.baz || foo.qux)",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_consistency_spec.rb:311", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo.bar && foo.baz || foo&.qux",
+""],
+"corrected": [
+"foo.bar && foo.baz || foo.qux",
+""],
+"offenses": [{"at":[1,26,1,27,2],"severity":"warning","message":"Use `.` instead of unnecessary `&.`.","correctable":true,"safe":false,"edits":[[25,27,"."]]}]},
+{"spec": "lint/safe_navigation_consistency_spec.rb:322", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo&.bar || foo&.baz && foo.qux",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_consistency_spec.rb:328", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"(foo&.bar && foo.baz) || foo.qux",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_consistency_spec.rb:334", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo&.bar && foo&.baz || foo.qux",
+""],
+"corrected": [
+"foo&.bar && foo.baz || foo.qux",
+""],
+"offenses": [{"at":[1,16,1,17,2],"severity":"warning","message":"Use `.` instead of unnecessary `&.`.","correctable":true,"safe":false,"edits":[[15,17,"."]]}]},
+{"spec": "lint/safe_navigation_consistency_spec.rb:345", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"bar && foo&.baz || qux && foo&.baz",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_consistency_spec.rb:351", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"bar && foo.baz || foo&.qux",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_consistency_spec.rb:357", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"foo.bar && baz || foo&.qux",
+""],
+"corrected": [
+"foo.bar && baz || foo.qux",
+""],
+"offenses": [{"at":[1,22,1,23,2],"severity":"warning","message":"Use `.` instead of unnecessary `&.`.","correctable":true,"safe":false,"edits":[[21,23,"."]]}]},
+{"spec": "lint/safe_navigation_consistency_spec.rb:368", "ruby": "2.7", "config": {"Lint/SafeNavigationConsistency":{"AllowedMethods":["present?","blank?","try","presence"]}},
+"source": [
+"bar || foo.baz && qux || foo&.quux",
+""],
+"corrected": [
+"bar || foo.baz && qux || foo.quux",
+""],
+"offenses": [{"at":[1,29,1,30,2],"severity":"warning","message":"Use `.` instead of unnecessary `&.`.","correctable":true,"safe":false,"edits":[[28,30,"."]]}]}
+]
+}

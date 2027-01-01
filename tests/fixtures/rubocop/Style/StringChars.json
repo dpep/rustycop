@@ -1,0 +1,66 @@
+{
+"cop": "Style/StringChars",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/string_chars_spec.rb:4", "ruby": "2.7",
+"source": [
+"string.split(//)",
+""],
+"corrected": [
+"string.chars",
+""],
+"offenses": [{"at":[1,8,1,16,9],"severity":"convention","message":"Use `chars` instead of `split(//)`.","correctable":true,"safe":false,"edits":[[7,16,"chars"]]}]},
+{"spec": "style/string_chars_spec.rb:15", "ruby": "2.7",
+"source": [
+"string.split('')",
+""],
+"corrected": [
+"string.chars",
+""],
+"offenses": [{"at":[1,8,1,16,9],"severity":"convention","message":"Use `chars` instead of `split('')`.","correctable":true,"safe":false,"edits":[[7,16,"chars"]]}]},
+{"spec": "style/string_chars_spec.rb:26", "ruby": "2.7",
+"source": [
+"string.split(\"\")",
+""],
+"corrected": [
+"string.chars",
+""],
+"offenses": [{"at":[1,8,1,16,9],"severity":"convention","message":"Use `chars` instead of `split(\"\")`.","correctable":true,"safe":false,"edits":[[7,16,"chars"]]}]},
+{"spec": "style/string_chars_spec.rb:37", "ruby": "2.7",
+"source": [
+"do_something { |foo| foo.split '' }",
+""],
+"corrected": [
+"do_something { |foo| foo.chars }",
+""],
+"offenses": [{"at":[1,26,1,33,8],"severity":"convention","message":"Use `chars` instead of `split ''`.","correctable":true,"safe":false,"edits":[[25,33,"chars"]]}]},
+{"spec": "style/string_chars_spec.rb:48", "ruby": "2.7",
+"source": [
+"string&.split(//)",
+""],
+"corrected": [
+"string&.chars",
+""],
+"offenses": [{"at":[1,9,1,17,9],"severity":"convention","message":"Use `chars` instead of `split(//)`.","correctable":true,"safe":false,"edits":[[8,17,"chars"]]}]},
+{"spec": "style/string_chars_spec.rb:59", "ruby": "2.7",
+"source": [
+"string.chars",
+""],
+"offenses": []},
+{"spec": "style/string_chars_spec.rb:65", "ruby": "2.7",
+"source": [
+"string.split(/ /)",
+""],
+"offenses": []},
+{"spec": "style/string_chars_spec.rb:71", "ruby": "2.7",
+"source": [
+"string.split",
+""],
+"offenses": []}
+]
+}

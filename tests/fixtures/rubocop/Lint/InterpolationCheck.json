@@ -1,0 +1,170 @@
+{
+"cop": "Lint/InterpolationCheck",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/interpolation_check_spec.rb:4", "ruby": "2.7",
+"source": [
+"'foo #{bar}'",
+""],
+"corrected": [
+"\"foo #{bar}\"",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"warning","message":"Interpolation in single quoted string detected. Use double quoted strings if you need interpolation.","correctable":true,"safe":false,"edits":[[0,12,"\"foo #{bar}\""]]}]},
+{"spec": "lint/interpolation_check_spec.rb:15", "ruby": "2.7",
+"source": [
+"'foo #{bar} }'",
+""],
+"corrected": [
+"\"foo #{bar} }\"",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"warning","message":"Interpolation in single quoted string detected. Use double quoted strings if you need interpolation.","correctable":true,"safe":false,"edits":[[0,14,"\"foo #{bar} }\""]]}]},
+{"spec": "lint/interpolation_check_spec.rb:26", "ruby": "2.7",
+"source": [
+"'foo \"#{bar}\"'",
+""],
+"corrected": [
+"%{foo \"#{bar}\"}",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"warning","message":"Interpolation in single quoted string detected. Use double quoted strings if you need interpolation.","correctable":true,"safe":false,"edits":[[0,14,"%{foo \"#{bar}\"}"]]}]},
+{"spec": "lint/interpolation_check_spec.rb:37", "ruby": "2.7",
+"source": [
+"'x' \\",
+"  'foo #{bar}'",
+""],
+"offenses": [{"at":[2,3,2,14,12],"severity":"warning","message":"Interpolation in single quoted string detected. Use double quoted strings if you need interpolation.","correctable":true,"safe":false,"edits":[[8,20,"\"foo #{bar}\""]]}]},
+{"spec": "lint/interpolation_check_spec.rb:45", "ruby": "2.7",
+"source": [
+"\"x\" \\",
+"  'foo #{bar}'",
+""],
+"offenses": [{"at":[2,3,2,14,12],"severity":"warning","message":"Interpolation in single quoted string detected. Use double quoted strings if you need interpolation.","correctable":true,"safe":false,"edits":[[8,20,"\"foo #{bar}\""]]}]},
+{"spec": "lint/interpolation_check_spec.rb:53", "ruby": "2.7",
+"source": [
+"'x' \\",
+"  'foo \"#{bar}\"'",
+""],
+"corrected": [
+"'x' \\",
+"  \"foo \\\"#{bar}\\\"\"",
+""],
+"offenses": [{"at":[2,3,2,16,14],"severity":"warning","message":"Interpolation in single quoted string detected. Use double quoted strings if you need interpolation.","correctable":true,"safe":false,"edits":[[8,22,"\"foo \\\"#{bar}\\\"\""]]}]},
+{"spec": "lint/interpolation_check_spec.rb:66", "ruby": "2.7",
+"source": [
+"'x' \\",
+"  'foo \\\\\"#{bar}\"'",
+""],
+"corrected": [
+"'x' \\",
+"  \"foo \\\\\\\"#{bar}\\\"\"",
+""],
+"offenses": [{"at":[2,3,2,18,16],"severity":"warning","message":"Interpolation in single quoted string detected. Use double quoted strings if you need interpolation.","correctable":true,"safe":false,"edits":[[8,24,"\"foo \\\\\\\"#{bar}\\\"\""]]}]},
+{"spec": "lint/interpolation_check_spec.rb:79", "ruby": "2.7",
+"source": [
+"x = %q(a #{b})",
+""],
+"offenses": []},
+{"spec": "lint/interpolation_check_spec.rb:85", "ruby": "2.7",
+"source": [
+"'foo \"#{bar}\"' \\",
+"  'x'",
+""],
+"corrected": [
+"%{foo \"#{bar}\"} \\",
+"  'x'",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"warning","message":"Interpolation in single quoted string detected. Use double quoted strings if you need interpolation.","correctable":true,"safe":false,"edits":[[0,14,"%{foo \"#{bar}\"}"]]}]},
+{"spec": "lint/interpolation_check_spec.rb:98", "ruby": "2.7",
+"source": [
+"hello = \"foo #{bar}\"",
+""],
+"offenses": []},
+{"spec": "lint/interpolation_check_spec.rb:104", "ruby": "2.7",
+"source": [
+"foo = \"bar '#{baz}' qux\"",
+""],
+"offenses": []},
+{"spec": "lint/interpolation_check_spec.rb:110", "ruby": "2.7",
+"source": [
+"/\\#{20}/",
+""],
+"offenses": []},
+{"spec": "lint/interpolation_check_spec.rb:116", "ruby": "2.7",
+"source": [
+"\"\\#{msg}\"",
+""],
+"offenses": []},
+{"spec": "lint/interpolation_check_spec.rb:122", "ruby": "2.7",
+"source": [
+"class FooTest",
+"  it 'x' do",
+"    layout { 'A #{yield.upcase}!' }",
+"  end",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/interpolation_check_spec.rb:132", "ruby": "2.7",
+"source": [
+"def foo",
+"  layout { 'A #{yield.upcase}!' }",
+"end",
+""],
+"corrected": [
+"def foo",
+"  layout { \"A #{yield.upcase}!\" }",
+"end",
+""],
+"offenses": [{"at":[2,12,2,31,20],"severity":"warning","message":"Interpolation in single quoted string detected. Use double quoted strings if you need interpolation.","correctable":true,"safe":false,"edits":[[19,39,"\"A #{yield.upcase}!\""]]}]},
+{"spec": "lint/interpolation_check_spec.rb:147", "ruby": "2.7",
+"source": [
+"foo = \"\\xff\"",
+""],
+"offenses": []},
+{"spec": "lint/interpolation_check_spec.rb:153", "ruby": "2.7",
+"source": [
+"foo = \"alpha #{variable} beta \\#{gamma}\\\" delta\"",
+""],
+"offenses": []},
+{"spec": "lint/interpolation_check_spec.rb:159", "ruby": "2.7",
+"source": [
+"%w(\"#{a}-foo\")",
+""],
+"offenses": []},
+{"spec": "lint/interpolation_check_spec.rb:165", "ruby": "2.7",
+"source": [
+"'#{%<expression>s}'",
+""],
+"offenses": []},
+{"spec": "lint/interpolation_check_spec.rb:171", "ruby": "2.7",
+"source": [
+"'Text `A(\"#{%<base>s}/%<path>s\")` and `B` with C.'",
+""],
+"offenses": []},
+{"spec": "lint/interpolation_check_spec.rb:177", "ruby": "2.7",
+"source": [
+"'a \"b\" } #{c}'",
+""],
+"offenses": []},
+{"spec": "lint/interpolation_check_spec.rb:183", "ruby": "2.7",
+"source": [
+"foo = 'something with #{interpolation}",
+"spanning lines'",
+""],
+"corrected": [
+"foo = \"something with #{interpolation}",
+"spanning lines\"",
+""],
+"offenses": [{"at":[1,7,2,15,48],"severity":"warning","message":"Interpolation in single quoted string detected. Use double quoted strings if you need interpolation.","correctable":true,"safe":false,"edits":[[6,54,"\"something with #{interpolation}\nspanning lines\""]]}]},
+{"spec": "lint/interpolation_check_spec.rb:196", "ruby": "2.7",
+"source": [
+"foo = <<~TEXT",
+"  something with #{interpolation}",
+"TEXT",
+""],
+"offenses": []}
+]
+}

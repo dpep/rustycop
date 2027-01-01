@@ -1,0 +1,47 @@
+{
+"cop": "Gemspec/AddRuntimeDependency",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Include": ["**/*.gemspec"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "gemspec/add_runtime_dependency_spec.rb:4", "ruby": "2.7",
+"source": [
+"Gem::Specification.new do |spec|",
+"  spec.add_runtime_dependency('rubocop')",
+"end",
+""],
+"corrected": [
+"Gem::Specification.new do |spec|",
+"  spec.add_dependency('rubocop')",
+"end",
+""],
+"offenses": [{"at":[2,8,2,29,22],"severity":"convention","message":"Use `add_dependency` instead of `add_runtime_dependency`.","correctable":true,"safe":true,"edits":[[40,62,"add_dependency"]]}]},
+{"spec": "gemspec/add_runtime_dependency_spec.rb:19", "ruby": "2.7",
+"source": [
+"Gem::Specification.new do |spec|",
+"  spec.add_dependency('rubocop')",
+"end",
+""],
+"offenses": []},
+{"spec": "gemspec/add_runtime_dependency_spec.rb:27", "ruby": "2.7",
+"source": [
+"Gem::Specification.new do |spec|",
+"  spec.add_development_dependency('rubocop')",
+"end",
+""],
+"offenses": []},
+{"spec": "gemspec/add_runtime_dependency_spec.rb:35", "ruby": "2.7",
+"source": [
+"add_runtime_dependency('rubocop')",
+""],
+"offenses": []},
+{"spec": "gemspec/add_runtime_dependency_spec.rb:41", "ruby": "2.7",
+"source": [
+"spec.add_runtime_dependency",
+""],
+"offenses": []}
+]
+}

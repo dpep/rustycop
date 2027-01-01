@@ -1,0 +1,67 @@
+{
+"cop": "Layout/EmptyLines",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "layout/empty_lines_spec.rb:4", "ruby": "2.7",
+"source": [
+"test = 5",
+"",
+"",
+"top",
+""],
+"corrected": [
+"test = 5",
+"",
+"top",
+""],
+"offenses": [{"at":[3,1,4,1,1],"severity":"convention","message":"Extra blank line detected.","correctable":true,"safe":true,"edits":[[10,11,""]]}]},
+{"spec": "layout/empty_lines_spec.rb:20", "ruby": "2.7",
+"source": [
+"test = 5\r",
+"\r",
+"\r",
+"top\r",
+""],
+"corrected": [
+"test = 5",
+"",
+"top",
+""],
+"offenses": [{"at":[3,1,4,1,1],"severity":"convention","message":"Extra blank line detected.","correctable":true,"safe":true,"edits":[[10,11,""]]}]},
+{"spec": "layout/empty_lines_spec.rb:36", "ruby": "2.7",
+"source": ["#comment"],
+"offenses": []},
+{"spec": "layout/empty_lines_spec.rb:40", "ruby": "2.7",
+"source": [
+"test",
+"",
+"#comment",
+"top",
+""],
+"offenses": []},
+{"spec": "layout/empty_lines_spec.rb:49", "ruby": "2.7",
+"source": [
+"result = \"test",
+"",
+"",
+"",
+"                                  string\"",
+""],
+"offenses": []},
+{"spec": "layout/empty_lines_spec.rb:59", "ruby": "2.7",
+"source": [
+"str = <<-TEXT",
+"line 1",
+"",
+"",
+"line 2",
+"TEXT",
+"puts str",
+""],
+"offenses": []}
+]
+}

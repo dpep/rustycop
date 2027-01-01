@@ -1,0 +1,94 @@
+{
+"cop": "Naming/BlockParameterName",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"MinNameLength": 1,
+"AllowNamesEndingInNumbers": true,
+"AllowedNames": [],
+"ForbiddenNames": [],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "naming/block_parameter_name_spec.rb:6", "ruby": "2.7", "config": {"Naming/BlockParameterName":{"MinNameLength":2,"AllowNamesEndingInNumbers":false}},
+"source": [
+"something do",
+"  do_stuff",
+"end",
+""],
+"offenses": []},
+{"spec": "naming/block_parameter_name_spec.rb:14", "ruby": "2.7", "config": {"Naming/BlockParameterName":{"MinNameLength":2,"AllowNamesEndingInNumbers":false}},
+"source": [
+"something { do_stuff }",
+""],
+"offenses": []},
+{"spec": "naming/block_parameter_name_spec.rb:20", "ruby": "2.7", "config": {"Naming/BlockParameterName":{"MinNameLength":2,"AllowNamesEndingInNumbers":false}},
+"source": [
+"something { |foo, bar| do_stuff }",
+""],
+"offenses": []},
+{"spec": "naming/block_parameter_name_spec.rb:26", "ruby": "2.7", "config": {"Naming/BlockParameterName":{"MinNameLength":2,"AllowNamesEndingInNumbers":false}},
+"source": [
+"something { |foo1, bar| do_stuff }",
+""],
+"offenses": [{"at":[1,14,1,17,4],"severity":"convention","message":"Do not end block parameter with a number.","correctable":false}]},
+{"spec": "naming/block_parameter_name_spec.rb:33", "ruby": "2.7", "config": {"Naming/BlockParameterName":{"MinNameLength":2,"AllowNamesEndingInNumbers":false}},
+"source": [
+"something do |x|",
+"  do_stuff",
+"end",
+""],
+"offenses": [{"at":[1,15,1,15,1],"severity":"convention","message":"Block parameter must be at least 2 characters long.","correctable":false}]},
+{"spec": "naming/block_parameter_name_spec.rb:42", "ruby": "2.7", "config": {"Naming/BlockParameterName":{"MinNameLength":2,"AllowNamesEndingInNumbers":false}},
+"source": [
+"something do |_a, __b, *c, **__d|",
+"  do_stuff",
+"end",
+""],
+"offenses": [
+{"at":[1,15,1,16,2],"severity":"convention","message":"Block parameter must be at least 2 characters long.","correctable":false},
+{"at":[1,19,1,21,3],"severity":"convention","message":"Block parameter must be at least 2 characters long.","correctable":false},
+{"at":[1,24,1,25,2],"severity":"convention","message":"Block parameter must be at least 2 characters long.","correctable":false},
+{"at":[1,28,1,32,5],"severity":"convention","message":"Block parameter must be at least 2 characters long.","correctable":false}]},
+{"spec": "naming/block_parameter_name_spec.rb:54", "ruby": "2.7", "config": {"Naming/BlockParameterName":{"MinNameLength":2,"AllowNamesEndingInNumbers":false}},
+"source": [
+"something { |number_One| do_stuff }",
+""],
+"offenses": [{"at":[1,14,1,23,10],"severity":"convention","message":"Only use lowercase characters for block parameter.","correctable":false}]},
+{"spec": "naming/block_parameter_name_spec.rb:61", "ruby": "2.7", "config": {"Naming/BlockParameterName":{"MinNameLength":2,"AllowNamesEndingInNumbers":false}},
+"source": [
+"something do |y, num1, oFo|",
+"  do_stuff",
+"end",
+""],
+"offenses": [
+{"at":[1,15,1,15,1],"severity":"convention","message":"Block parameter must be at least 2 characters long.","correctable":false},
+{"at":[1,18,1,21,4],"severity":"convention","message":"Do not end block parameter with a number.","correctable":false},
+{"at":[1,24,1,26,3],"severity":"convention","message":"Only use lowercase characters for block parameter.","correctable":false}]},
+{"spec": "naming/block_parameter_name_spec.rb:80", "ruby": "2.7", "config": {"Naming/BlockParameterName":{"AllowNamesEndingInNumbers":false,"AllowedNames":["foo1","foo2"]}},
+"source": [
+"something { |foo1, foo2| do_things }",
+""],
+"offenses": []},
+{"spec": "naming/block_parameter_name_spec.rb:86", "ruby": "2.7", "config": {"Naming/BlockParameterName":{"AllowNamesEndingInNumbers":false,"AllowedNames":["foo1","foo2"]}},
+"source": [
+"something { |bar, bar1| do_things }",
+""],
+"offenses": [{"at":[1,19,1,22,4],"severity":"convention","message":"Do not end block parameter with a number.","correctable":false}]},
+{"spec": "naming/block_parameter_name_spec.rb:97", "ruby": "2.7", "config": {"Naming/BlockParameterName":{"ForbiddenNames":["arg"]}},
+"source": [
+"something { |arg| do_stuff }",
+""],
+"offenses": [{"at":[1,14,1,16,3],"severity":"convention","message":"Do not use arg as a name for a block parameter.","correctable":false}]},
+{"spec": "naming/block_parameter_name_spec.rb:104", "ruby": "2.7", "config": {"Naming/BlockParameterName":{"ForbiddenNames":["arg"]}},
+"source": [
+"something { |foo_arg| do_stuff }",
+""],
+"offenses": []},
+{"spec": "naming/block_parameter_name_spec.rb:114", "ruby": "2.7",
+"source": [
+"something { |foo1, bar2, qux3| do_that_stuff }",
+""],
+"offenses": []}
+]
+}

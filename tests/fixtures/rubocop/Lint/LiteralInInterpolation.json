@@ -1,0 +1,3599 @@
+{
+"cop": "Lint/LiteralInInterpolation",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/literal_in_interpolation_spec.rb:4", "ruby": "2.7",
+"source": ["\"this is #{a} silly\""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:8", "ruby": "2.7",
+"source": ["\"this is #{`a`} silly\""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:12", "ruby": "2.7",
+"source": ["\"this is an irange: #{var1..var2}\""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:16", "ruby": "2.7",
+"source": ["\"this is an erange: #{var1...var2}\""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:385", "ruby": "2.7",
+"source": [
+"\"this is #{\"#{1}\"} silly\"",
+""],
+"offenses": [{"at":[1,15,1,15,1],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[12,16,"1"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:437", "ruby": "2.7",
+"source": [
+"\"this is #{'\"'} silly\"",
+""],
+"corrected": [
+"\"this is \\\" silly\"",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,15,"\\\""]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:448", "ruby": "2.7",
+"source": [
+"\"this is #{\"\\\"\"} silly\"",
+""],
+"corrected": [
+"\"this is \\\" silly\"",
+""],
+"offenses": [{"at":[1,12,1,15,4],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,16,"\\\""]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:459", "ruby": "2.7",
+"source": [
+"\"this is #{\"\\#{1}\"} silly\"",
+""],
+"corrected": [
+"\"this is \\#{1} silly\"",
+""],
+"offenses": [{"at":[1,12,1,18,7],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,19,"\\#{1}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:470", "ruby": "2.7",
+"source": [
+"/^(#{'#'}{1,6})\\s/",
+""],
+"corrected": [
+"/^(\\#{1,6})\\s/",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[3,9,"\\#"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:481", "ruby": "2.7",
+"source": [
+"\"#{'#'}@foo\"",
+""],
+"corrected": [
+"\"\\#@foo\"",
+""],
+"offenses": [{"at":[1,4,1,6,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[1,7,"\\#"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:492", "ruby": "2.7",
+"source": [
+"\"##{'{'}foo}\"",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:498", "ruby": "2.7",
+"source": [
+"\"##{''}{foo}\"",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:504", "ruby": "2.7",
+"source": [
+"\"##{nil}@foo\"",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:510", "ruby": "2.7",
+"source": [
+"/##{nil}{2}/",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:516", "ruby": "2.7",
+"source": [
+"\"\\##{''}{foo}\"",
+""],
+"corrected": [
+"\"\\#{foo}\"",
+""],
+"offenses": [{"at":[1,6,1,7,2],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[3,8,""]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:527", "ruby": "2.7",
+"source": [
+"\"#{'#'}#{'{'}foo}\"",
+""],
+"corrected": [
+"\"##{'{'}foo}\"",
+""],
+"offenses": [
+{"at":[1,4,1,6,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[1,7,"#"]]},
+{"at":[1,10,1,12,3],"severity":"warning","message":"Literal interpolation detected.","correctable":false}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:539", "ruby": "2.7",
+"source": [
+"\"#{'#'}#{''}{foo}\"",
+""],
+"corrected": [
+"\"##{''}{foo}\"",
+""],
+"offenses": [
+{"at":[1,4,1,6,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[1,7,"#"]]},
+{"at":[1,10,1,11,2],"severity":"warning","message":"Literal interpolation detected.","correctable":false}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:551", "ruby": "2.7",
+"source": [
+"\"#{1}#{2}\"",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[1,5,"1"]]},
+{"at":[1,8,1,8,1],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[5,9,"2"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:563", "ruby": "2.7",
+"source": [
+"x = \"ABC\".gsub(/(A)(B)(C)/, \"D#{'\\2'}F\")",
+"\"this is #{'\\n'} silly\"",
+"\"this is #{%q(\\n)} silly\"",
+""],
+"corrected": [
+"x = \"ABC\".gsub(/(A)(B)(C)/, \"D\\\\2F\")",
+"\"this is \\\\n silly\"",
+"\"this is \\\\n silly\"",
+""],
+"offenses": [
+{"at":[1,33,1,36,4],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[30,37,"\\\\2"]]},
+{"at":[2,12,2,15,4],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[50,57,"\\\\n"]]},
+{"at":[3,12,3,17,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[74,83,"\\\\n"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:580", "ruby": "2.7",
+"source": [
+"\"this is #{\"\\n\"} silly\"",
+"\"this is #{%(\\n)} silly\"",
+"\"this is #{%Q(\\n)} silly\"",
+""],
+"corrected": [
+"\"this is ",
+" silly\"",
+"\"this is ",
+" silly\"",
+"\"this is ",
+" silly\"",
+""],
+"offenses": [
+{"at":[1,12,1,15,4],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,16,"\n"]]},
+{"at":[2,12,2,16,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[33,41,"\n"]]},
+{"at":[3,12,3,17,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[58,67,"\n"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:600", "ruby": "2.7",
+"source": [
+"<<~HERE",
+"  Line with explicit space literal at the end. #{'  '}",
+"HERE",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:608", "ruby": "2.7",
+"source": [
+"<<~HERE",
+"  Line with explicit space literal at the end. #{ ' ' }",
+"HERE",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:616", "ruby": "2.7",
+"source": [
+"<<~HERE",
+"  Line with explicit ideographic space literal at the end. #{'　'}",
+"HERE",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:749", "ruby": "2.7",
+"source": [
+"/#{%w[a b c]}/",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{1}\"",
+""],
+"corrected": [
+"\"this is the 1\"",
+""],
+"offenses": [{"at":[1,16,1,16,1],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,17,"1"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{1} literally\"",
+""],
+"corrected": [
+"\"this is the 1 literally\"",
+""],
+"offenses": [{"at":[1,16,1,16,1],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,17,"1"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{1} with #{1} too\"",
+""],
+"corrected": [
+"\"some 1 with 1 too\"",
+""],
+"offenses": [
+{"at":[1,9,1,9,1],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,10,"1"]]},
+{"at":[1,19,1,19,1],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[16,20,"1"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{1;1}\"",
+""],
+"offenses": [{"at":[1,18,1,18,1],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,19,"1"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{1} with #{a} now\"",
+""],
+"corrected": [
+"\"this is 1 with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,12,1],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,13,"1"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{1} now\"",
+""],
+"corrected": [
+"\"this is #{a} with 1 now\"",
+""],
+"offenses": [{"at":[1,22,1,22,1],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,23,"1"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{-1}\"",
+""],
+"corrected": [
+"\"this is the -1\"",
+""],
+"offenses": [{"at":[1,16,1,17,2],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,18,"-1"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{-1} literally\"",
+""],
+"corrected": [
+"\"this is the -1 literally\"",
+""],
+"offenses": [{"at":[1,16,1,17,2],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,18,"-1"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{-1} with #{-1} too\"",
+""],
+"corrected": [
+"\"some -1 with -1 too\"",
+""],
+"offenses": [
+{"at":[1,9,1,10,2],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,11,"-1"]]},
+{"at":[1,20,1,21,2],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[17,22,"-1"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{-1;-1}\"",
+""],
+"offenses": [{"at":[1,19,1,20,2],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,21,"-1"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{-1} with #{a} now\"",
+""],
+"corrected": [
+"\"this is -1 with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,13,2],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,14,"-1"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{-1} now\"",
+""],
+"corrected": [
+"\"this is #{a} with -1 now\"",
+""],
+"offenses": [{"at":[1,22,1,23,2],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,24,"-1"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{1_123}\"",
+""],
+"corrected": [
+"\"this is the 1123\"",
+""],
+"offenses": [{"at":[1,16,1,20,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,21,"1123"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{1_123} literally\"",
+""],
+"corrected": [
+"\"this is the 1123 literally\"",
+""],
+"offenses": [{"at":[1,16,1,20,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,21,"1123"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{1_123} with #{1_123} too\"",
+""],
+"corrected": [
+"\"some 1123 with 1123 too\"",
+""],
+"offenses": [
+{"at":[1,9,1,13,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,14,"1123"]]},
+{"at":[1,23,1,27,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[20,28,"1123"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{1_123;1_123}\"",
+""],
+"offenses": [{"at":[1,22,1,26,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,27,"1123"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{1_123} with #{a} now\"",
+""],
+"corrected": [
+"\"this is 1123 with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,16,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,17,"1123"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{1_123} now\"",
+""],
+"corrected": [
+"\"this is #{a} with 1123 now\"",
+""],
+"offenses": [{"at":[1,22,1,26,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,27,"1123"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{123_456_789_123_456_789}\"",
+""],
+"corrected": [
+"\"this is the 123456789123456789\"",
+""],
+"offenses": [{"at":[1,16,1,38,23],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,39,"123456789123456789"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{123_456_789_123_456_789} literally\"",
+""],
+"corrected": [
+"\"this is the 123456789123456789 literally\"",
+""],
+"offenses": [{"at":[1,16,1,38,23],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,39,"123456789123456789"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{123_456_789_123_456_789} with #{123_456_789_123_456_789} too\"",
+""],
+"corrected": [
+"\"some 123456789123456789 with 123456789123456789 too\"",
+""],
+"offenses": [
+{"at":[1,9,1,31,23],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,32,"123456789123456789"]]},
+{"at":[1,41,1,63,23],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[38,64,"123456789123456789"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{123_456_789_123_456_789;123_456_789_123_456_789}\"",
+""],
+"offenses": [{"at":[1,40,1,62,23],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,63,"123456789123456789"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{123_456_789_123_456_789} with #{a} now\"",
+""],
+"corrected": [
+"\"this is 123456789123456789 with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,34,23],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,35,"123456789123456789"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{123_456_789_123_456_789} now\"",
+""],
+"corrected": [
+"\"this is #{a} with 123456789123456789 now\"",
+""],
+"offenses": [{"at":[1,22,1,44,23],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,45,"123456789123456789"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{0xaabb}\"",
+""],
+"corrected": [
+"\"this is the 43707\"",
+""],
+"offenses": [{"at":[1,16,1,21,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,22,"43707"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{0xaabb} literally\"",
+""],
+"corrected": [
+"\"this is the 43707 literally\"",
+""],
+"offenses": [{"at":[1,16,1,21,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,22,"43707"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{0xaabb} with #{0xaabb} too\"",
+""],
+"corrected": [
+"\"some 43707 with 43707 too\"",
+""],
+"offenses": [
+{"at":[1,9,1,14,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,15,"43707"]]},
+{"at":[1,24,1,29,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[21,30,"43707"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{0xaabb;0xaabb}\"",
+""],
+"offenses": [{"at":[1,23,1,28,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,29,"43707"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{0xaabb} with #{a} now\"",
+""],
+"corrected": [
+"\"this is 43707 with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,17,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,18,"43707"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{0xaabb} now\"",
+""],
+"corrected": [
+"\"this is #{a} with 43707 now\"",
+""],
+"offenses": [{"at":[1,22,1,27,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,28,"43707"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{0o377}\"",
+""],
+"corrected": [
+"\"this is the 255\"",
+""],
+"offenses": [{"at":[1,16,1,20,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,21,"255"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{0o377} literally\"",
+""],
+"corrected": [
+"\"this is the 255 literally\"",
+""],
+"offenses": [{"at":[1,16,1,20,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,21,"255"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{0o377} with #{0o377} too\"",
+""],
+"corrected": [
+"\"some 255 with 255 too\"",
+""],
+"offenses": [
+{"at":[1,9,1,13,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,14,"255"]]},
+{"at":[1,23,1,27,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[20,28,"255"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{0o377;0o377}\"",
+""],
+"offenses": [{"at":[1,22,1,26,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,27,"255"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{0o377} with #{a} now\"",
+""],
+"corrected": [
+"\"this is 255 with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,16,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,17,"255"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{0o377} now\"",
+""],
+"corrected": [
+"\"this is #{a} with 255 now\"",
+""],
+"offenses": [{"at":[1,22,1,26,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,27,"255"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{1.2e-3}\"",
+""],
+"corrected": [
+"\"this is the 0.0012\"",
+""],
+"offenses": [{"at":[1,16,1,21,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,22,"0.0012"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{1.2e-3} literally\"",
+""],
+"corrected": [
+"\"this is the 0.0012 literally\"",
+""],
+"offenses": [{"at":[1,16,1,21,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,22,"0.0012"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{1.2e-3} with #{1.2e-3} too\"",
+""],
+"corrected": [
+"\"some 0.0012 with 0.0012 too\"",
+""],
+"offenses": [
+{"at":[1,9,1,14,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,15,"0.0012"]]},
+{"at":[1,24,1,29,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[21,30,"0.0012"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{1.2e-3;1.2e-3}\"",
+""],
+"offenses": [{"at":[1,23,1,28,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,29,"0.0012"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{1.2e-3} with #{a} now\"",
+""],
+"corrected": [
+"\"this is 0.0012 with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,17,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,18,"0.0012"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{1.2e-3} now\"",
+""],
+"corrected": [
+"\"this is #{a} with 0.0012 now\"",
+""],
+"offenses": [{"at":[1,22,1,27,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,28,"0.0012"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{2.0}\"",
+""],
+"corrected": [
+"\"this is the 2.0\"",
+""],
+"offenses": [{"at":[1,16,1,18,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,19,"2.0"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{2.0} literally\"",
+""],
+"corrected": [
+"\"this is the 2.0 literally\"",
+""],
+"offenses": [{"at":[1,16,1,18,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,19,"2.0"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{2.0} with #{2.0} too\"",
+""],
+"corrected": [
+"\"some 2.0 with 2.0 too\"",
+""],
+"offenses": [
+{"at":[1,9,1,11,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,12,"2.0"]]},
+{"at":[1,21,1,23,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[18,24,"2.0"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{2.0;2.0}\"",
+""],
+"offenses": [{"at":[1,20,1,22,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,23,"2.0"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{2.0} with #{a} now\"",
+""],
+"corrected": [
+"\"this is 2.0 with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,15,"2.0"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{2.0} now\"",
+""],
+"corrected": [
+"\"this is #{a} with 2.0 now\"",
+""],
+"offenses": [{"at":[1,22,1,24,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,25,"2.0"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{\"double_quot_string\"}\"",
+""],
+"corrected": [
+"\"this is the double_quot_string\"",
+""],
+"offenses": [{"at":[1,16,1,35,20],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,36,"double_quot_string"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{\"double_quot_string\"} literally\"",
+""],
+"corrected": [
+"\"this is the double_quot_string literally\"",
+""],
+"offenses": [{"at":[1,16,1,35,20],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,36,"double_quot_string"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{\"double_quot_string\"} with #{\"double_quot_string\"} too\"",
+""],
+"corrected": [
+"\"some double_quot_string with double_quot_string too\"",
+""],
+"offenses": [
+{"at":[1,9,1,28,20],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,29,"double_quot_string"]]},
+{"at":[1,38,1,57,20],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[35,58,"double_quot_string"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{\"double_quot_string\";\"double_quot_string\"}\"",
+""],
+"offenses": [{"at":[1,37,1,56,20],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,57,"double_quot_string"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{\"double_quot_string\"} with #{a} now\"",
+""],
+"corrected": [
+"\"this is double_quot_string with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,31,20],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,32,"double_quot_string"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{\"double_quot_string\"} now\"",
+""],
+"corrected": [
+"\"this is #{a} with double_quot_string now\"",
+""],
+"offenses": [{"at":[1,22,1,41,20],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,42,"double_quot_string"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{'single_quot_string'}\"",
+""],
+"corrected": [
+"\"this is the single_quot_string\"",
+""],
+"offenses": [{"at":[1,16,1,35,20],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,36,"single_quot_string"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{'single_quot_string'} literally\"",
+""],
+"corrected": [
+"\"this is the single_quot_string literally\"",
+""],
+"offenses": [{"at":[1,16,1,35,20],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,36,"single_quot_string"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{'single_quot_string'} with #{'single_quot_string'} too\"",
+""],
+"corrected": [
+"\"some single_quot_string with single_quot_string too\"",
+""],
+"offenses": [
+{"at":[1,9,1,28,20],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,29,"single_quot_string"]]},
+{"at":[1,38,1,57,20],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[35,58,"single_quot_string"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{'single_quot_string';'single_quot_string'}\"",
+""],
+"offenses": [{"at":[1,37,1,56,20],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,57,"single_quot_string"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{'single_quot_string'} with #{a} now\"",
+""],
+"corrected": [
+"\"this is single_quot_string with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,31,20],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,32,"single_quot_string"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{'single_quot_string'} now\"",
+""],
+"corrected": [
+"\"this is #{a} with single_quot_string now\"",
+""],
+"offenses": [{"at":[1,22,1,41,20],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,42,"single_quot_string"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{\"double_quot_string: '\"}\"",
+""],
+"corrected": [
+"\"this is the double_quot_string: '\"",
+""],
+"offenses": [{"at":[1,16,1,38,23],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,39,"double_quot_string: '"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{\"double_quot_string: '\"} literally\"",
+""],
+"corrected": [
+"\"this is the double_quot_string: ' literally\"",
+""],
+"offenses": [{"at":[1,16,1,38,23],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,39,"double_quot_string: '"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{\"double_quot_string: '\"} with #{\"double_quot_string: '\"} too\"",
+""],
+"corrected": [
+"\"some double_quot_string: ' with double_quot_string: ' too\"",
+""],
+"offenses": [
+{"at":[1,9,1,31,23],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,32,"double_quot_string: '"]]},
+{"at":[1,41,1,63,23],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[38,64,"double_quot_string: '"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{\"double_quot_string: '\";\"double_quot_string: '\"}\"",
+""],
+"offenses": [{"at":[1,40,1,62,23],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,63,"double_quot_string: '"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{\"double_quot_string: '\"} with #{a} now\"",
+""],
+"corrected": [
+"\"this is double_quot_string: ' with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,34,23],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,35,"double_quot_string: '"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{\"double_quot_string: '\"} now\"",
+""],
+"corrected": [
+"\"this is #{a} with double_quot_string: ' now\"",
+""],
+"offenses": [{"at":[1,22,1,44,23],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,45,"double_quot_string: '"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{'single_quot_string: \"'}\"",
+""],
+"corrected": [
+"\"this is the single_quot_string: \\\"\"",
+""],
+"offenses": [{"at":[1,16,1,38,23],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,39,"single_quot_string: \\\""]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{'single_quot_string: \"'} literally\"",
+""],
+"corrected": [
+"\"this is the single_quot_string: \\\" literally\"",
+""],
+"offenses": [{"at":[1,16,1,38,23],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,39,"single_quot_string: \\\""]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{'single_quot_string: \"'} with #{'single_quot_string: \"'} too\"",
+""],
+"corrected": [
+"\"some single_quot_string: \\\" with single_quot_string: \\\" too\"",
+""],
+"offenses": [
+{"at":[1,9,1,31,23],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,32,"single_quot_string: \\\""]]},
+{"at":[1,41,1,63,23],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[38,64,"single_quot_string: \\\""]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{'single_quot_string: \"';'single_quot_string: \"'}\"",
+""],
+"offenses": [{"at":[1,40,1,62,23],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,63,"single_quot_string: \\\""]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{'single_quot_string: \"'} with #{a} now\"",
+""],
+"corrected": [
+"\"this is single_quot_string: \\\" with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,34,23],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,35,"single_quot_string: \\\""]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{'single_quot_string: \"'} now\"",
+""],
+"corrected": [
+"\"this is #{a} with single_quot_string: \\\" now\"",
+""],
+"offenses": [{"at":[1,22,1,44,23],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,45,"single_quot_string: \\\""]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{:symbol}\"",
+""],
+"corrected": [
+"\"this is the symbol\"",
+""],
+"offenses": [{"at":[1,16,1,22,7],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,23,"symbol"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{:symbol} literally\"",
+""],
+"corrected": [
+"\"this is the symbol literally\"",
+""],
+"offenses": [{"at":[1,16,1,22,7],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,23,"symbol"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{:symbol} with #{:symbol} too\"",
+""],
+"corrected": [
+"\"some symbol with symbol too\"",
+""],
+"offenses": [
+{"at":[1,9,1,15,7],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,16,"symbol"]]},
+{"at":[1,25,1,31,7],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[22,32,"symbol"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{:symbol;:symbol}\"",
+""],
+"offenses": [{"at":[1,24,1,30,7],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,31,"symbol"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{:symbol} with #{a} now\"",
+""],
+"corrected": [
+"\"this is symbol with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,18,7],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,19,"symbol"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{:symbol} now\"",
+""],
+"corrected": [
+"\"this is #{a} with symbol now\"",
+""],
+"offenses": [{"at":[1,22,1,28,7],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,29,"symbol"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{:\"symbol\"}\"",
+""],
+"corrected": [
+"\"this is the symbol\"",
+""],
+"offenses": [{"at":[1,16,1,24,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,25,"symbol"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{:\"symbol\"} literally\"",
+""],
+"corrected": [
+"\"this is the symbol literally\"",
+""],
+"offenses": [{"at":[1,16,1,24,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,25,"symbol"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{:\"symbol\"} with #{:\"symbol\"} too\"",
+""],
+"corrected": [
+"\"some symbol with symbol too\"",
+""],
+"offenses": [
+{"at":[1,9,1,17,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,18,"symbol"]]},
+{"at":[1,27,1,35,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[24,36,"symbol"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{:\"symbol\";:\"symbol\"}\"",
+""],
+"offenses": [{"at":[1,26,1,34,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,35,"symbol"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{:\"symbol\"} with #{a} now\"",
+""],
+"corrected": [
+"\"this is symbol with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,20,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,21,"symbol"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{:\"symbol\"} now\"",
+""],
+"corrected": [
+"\"this is #{a} with symbol now\"",
+""],
+"offenses": [{"at":[1,22,1,30,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,31,"symbol"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{:\"single quot in symbol: '\"}\"",
+""],
+"corrected": [
+"\"this is the single quot in symbol: '\"",
+""],
+"offenses": [{"at":[1,16,1,42,27],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,43,"single quot in symbol: '"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{:\"single quot in symbol: '\"} literally\"",
+""],
+"corrected": [
+"\"this is the single quot in symbol: ' literally\"",
+""],
+"offenses": [{"at":[1,16,1,42,27],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,43,"single quot in symbol: '"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{:\"single quot in symbol: '\"} with #{:\"single quot in symbol: '\"} too\"",
+""],
+"corrected": [
+"\"some single quot in symbol: ' with single quot in symbol: ' too\"",
+""],
+"offenses": [
+{"at":[1,9,1,35,27],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,36,"single quot in symbol: '"]]},
+{"at":[1,45,1,71,27],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[42,72,"single quot in symbol: '"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{:\"single quot in symbol: '\";:\"single quot in symbol: '\"}\"",
+""],
+"offenses": [{"at":[1,44,1,70,27],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,71,"single quot in symbol: '"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{:\"single quot in symbol: '\"} with #{a} now\"",
+""],
+"corrected": [
+"\"this is single quot in symbol: ' with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,38,27],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,39,"single quot in symbol: '"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{:\"single quot in symbol: '\"} now\"",
+""],
+"corrected": [
+"\"this is #{a} with single quot in symbol: ' now\"",
+""],
+"offenses": [{"at":[1,22,1,48,27],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,49,"single quot in symbol: '"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{:'double quot in symbol: \"'}\"",
+""],
+"corrected": [
+"\"this is the double quot in symbol: \\\"\"",
+""],
+"offenses": [{"at":[1,16,1,42,27],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,43,"double quot in symbol: \\\""]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{:'double quot in symbol: \"'} literally\"",
+""],
+"corrected": [
+"\"this is the double quot in symbol: \\\" literally\"",
+""],
+"offenses": [{"at":[1,16,1,42,27],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,43,"double quot in symbol: \\\""]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{:'double quot in symbol: \"'} with #{:'double quot in symbol: \"'} too\"",
+""],
+"corrected": [
+"\"some double quot in symbol: \\\" with double quot in symbol: \\\" too\"",
+""],
+"offenses": [
+{"at":[1,9,1,35,27],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,36,"double quot in symbol: \\\""]]},
+{"at":[1,45,1,71,27],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[42,72,"double quot in symbol: \\\""]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{:'double quot in symbol: \"';:'double quot in symbol: \"'}\"",
+""],
+"offenses": [{"at":[1,44,1,70,27],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,71,"double quot in symbol: \\\""]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{:'double quot in symbol: \"'} with #{a} now\"",
+""],
+"corrected": [
+"\"this is double quot in symbol: \\\" with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,38,27],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,39,"double quot in symbol: \\\""]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{:'double quot in symbol: \"'} now\"",
+""],
+"corrected": [
+"\"this is #{a} with double quot in symbol: \\\" now\"",
+""],
+"offenses": [{"at":[1,22,1,48,27],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,49,"double quot in symbol: \\\""]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:138", "ruby": "2.7",
+"source": [
+"\"#{%w[a\\\\b]}\"",
+""],
+"corrected": [
+"\"[\\\"a\\\\\\\\b\\\"]\"",
+""],
+"offenses": [{"at":[1,4,1,11,8],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[1,12,"[\\\"a\\\\\\\\b\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:149", "ruby": "2.7",
+"source": [
+"\"#{[\"a\\\\b\"]}\"",
+""],
+"corrected": [
+"\"[\\\"a\\\\\\\\b\\\"]\"",
+""],
+"offenses": [{"at":[1,4,1,11,8],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[1,12,"[\\\"a\\\\\\\\b\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{[]}\"",
+""],
+"corrected": [
+"\"this is the []\"",
+""],
+"offenses": [{"at":[1,16,1,17,2],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,18,"[]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{[]} literally\"",
+""],
+"corrected": [
+"\"this is the [] literally\"",
+""],
+"offenses": [{"at":[1,16,1,17,2],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,18,"[]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{[]} with #{[]} too\"",
+""],
+"corrected": [
+"\"some [] with [] too\"",
+""],
+"offenses": [
+{"at":[1,9,1,10,2],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,11,"[]"]]},
+{"at":[1,20,1,21,2],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[17,22,"[]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{[];[]}\"",
+""],
+"offenses": [{"at":[1,19,1,20,2],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,21,"[]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{[]} with #{a} now\"",
+""],
+"corrected": [
+"\"this is [] with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,13,2],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,14,"[]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{[]} now\"",
+""],
+"corrected": [
+"\"this is #{a} with [] now\"",
+""],
+"offenses": [{"at":[1,22,1,23,2],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,24,"[]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{[\"a\", \"b\"]}\"",
+""],
+"corrected": [
+"\"this is the [\\\"a\\\", \\\"b\\\"]\"",
+""],
+"offenses": [{"at":[1,16,1,25,10],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,26,"[\\\"a\\\", \\\"b\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{[\"a\", \"b\"]} literally\"",
+""],
+"corrected": [
+"\"this is the [\\\"a\\\", \\\"b\\\"] literally\"",
+""],
+"offenses": [{"at":[1,16,1,25,10],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,26,"[\\\"a\\\", \\\"b\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{[\"a\", \"b\"]} with #{[\"a\", \"b\"]} too\"",
+""],
+"corrected": [
+"\"some [\\\"a\\\", \\\"b\\\"] with [\\\"a\\\", \\\"b\\\"] too\"",
+""],
+"offenses": [
+{"at":[1,9,1,18,10],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,19,"[\\\"a\\\", \\\"b\\\"]"]]},
+{"at":[1,28,1,37,10],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[25,38,"[\\\"a\\\", \\\"b\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{[\"a\", \"b\"];[\"a\", \"b\"]}\"",
+""],
+"offenses": [{"at":[1,27,1,36,10],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,37,"[\\\"a\\\", \\\"b\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{[\"a\", \"b\"]} with #{a} now\"",
+""],
+"corrected": [
+"\"this is [\\\"a\\\", \\\"b\\\"] with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,21,10],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,22,"[\\\"a\\\", \\\"b\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{[\"a\", \"b\"]} now\"",
+""],
+"corrected": [
+"\"this is #{a} with [\\\"a\\\", \\\"b\\\"] now\"",
+""],
+"offenses": [{"at":[1,22,1,31,10],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,32,"[\\\"a\\\", \\\"b\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{%w[]}\"",
+""],
+"corrected": [
+"\"this is the []\"",
+""],
+"offenses": [{"at":[1,16,1,19,4],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,20,"[]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{%w[]} literally\"",
+""],
+"corrected": [
+"\"this is the [] literally\"",
+""],
+"offenses": [{"at":[1,16,1,19,4],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,20,"[]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{%w[]} with #{%w[]} too\"",
+""],
+"corrected": [
+"\"some [] with [] too\"",
+""],
+"offenses": [
+{"at":[1,9,1,12,4],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,13,"[]"]]},
+{"at":[1,22,1,25,4],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,26,"[]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{%w[];%w[]}\"",
+""],
+"offenses": [{"at":[1,21,1,24,4],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,25,"[]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{%w[]} with #{a} now\"",
+""],
+"corrected": [
+"\"this is [] with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,15,4],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,16,"[]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{%w[]} now\"",
+""],
+"corrected": [
+"\"this is #{a} with [] now\"",
+""],
+"offenses": [{"at":[1,22,1,25,4],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,26,"[]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{%w[v1]}\"",
+""],
+"corrected": [
+"\"this is the [\\\"v1\\\"]\"",
+""],
+"offenses": [{"at":[1,16,1,21,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,22,"[\\\"v1\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{%w[v1]} literally\"",
+""],
+"corrected": [
+"\"this is the [\\\"v1\\\"] literally\"",
+""],
+"offenses": [{"at":[1,16,1,21,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,22,"[\\\"v1\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{%w[v1]} with #{%w[v1]} too\"",
+""],
+"corrected": [
+"\"some [\\\"v1\\\"] with [\\\"v1\\\"] too\"",
+""],
+"offenses": [
+{"at":[1,9,1,14,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,15,"[\\\"v1\\\"]"]]},
+{"at":[1,24,1,29,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[21,30,"[\\\"v1\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{%w[v1];%w[v1]}\"",
+""],
+"offenses": [{"at":[1,23,1,28,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,29,"[\\\"v1\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{%w[v1]} with #{a} now\"",
+""],
+"corrected": [
+"\"this is [\\\"v1\\\"] with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,17,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,18,"[\\\"v1\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{%w[v1]} now\"",
+""],
+"corrected": [
+"\"this is #{a} with [\\\"v1\\\"] now\"",
+""],
+"offenses": [{"at":[1,22,1,27,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,28,"[\\\"v1\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{%w[v1 v2]}\"",
+""],
+"corrected": [
+"\"this is the [\\\"v1\\\", \\\"v2\\\"]\"",
+""],
+"offenses": [{"at":[1,16,1,24,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,25,"[\\\"v1\\\", \\\"v2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{%w[v1 v2]} literally\"",
+""],
+"corrected": [
+"\"this is the [\\\"v1\\\", \\\"v2\\\"] literally\"",
+""],
+"offenses": [{"at":[1,16,1,24,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,25,"[\\\"v1\\\", \\\"v2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{%w[v1 v2]} with #{%w[v1 v2]} too\"",
+""],
+"corrected": [
+"\"some [\\\"v1\\\", \\\"v2\\\"] with [\\\"v1\\\", \\\"v2\\\"] too\"",
+""],
+"offenses": [
+{"at":[1,9,1,17,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,18,"[\\\"v1\\\", \\\"v2\\\"]"]]},
+{"at":[1,27,1,35,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[24,36,"[\\\"v1\\\", \\\"v2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{%w[v1 v2];%w[v1 v2]}\"",
+""],
+"offenses": [{"at":[1,26,1,34,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,35,"[\\\"v1\\\", \\\"v2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{%w[v1 v2]} with #{a} now\"",
+""],
+"corrected": [
+"\"this is [\\\"v1\\\", \\\"v2\\\"] with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,20,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,21,"[\\\"v1\\\", \\\"v2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{%w[v1 v2]} now\"",
+""],
+"corrected": [
+"\"this is #{a} with [\\\"v1\\\", \\\"v2\\\"] now\"",
+""],
+"offenses": [{"at":[1,22,1,30,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,31,"[\\\"v1\\\", \\\"v2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{%i[s1 s2]}\"",
+""],
+"corrected": [
+"\"this is the [\\\"s1\\\", \\\"s2\\\"]\"",
+""],
+"offenses": [{"at":[1,16,1,24,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,25,"[\\\"s1\\\", \\\"s2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{%i[s1 s2]} literally\"",
+""],
+"corrected": [
+"\"this is the [\\\"s1\\\", \\\"s2\\\"] literally\"",
+""],
+"offenses": [{"at":[1,16,1,24,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,25,"[\\\"s1\\\", \\\"s2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{%i[s1 s2]} with #{%i[s1 s2]} too\"",
+""],
+"corrected": [
+"\"some [\\\"s1\\\", \\\"s2\\\"] with [\\\"s1\\\", \\\"s2\\\"] too\"",
+""],
+"offenses": [
+{"at":[1,9,1,17,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,18,"[\\\"s1\\\", \\\"s2\\\"]"]]},
+{"at":[1,27,1,35,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[24,36,"[\\\"s1\\\", \\\"s2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{%i[s1 s2];%i[s1 s2]}\"",
+""],
+"offenses": [{"at":[1,26,1,34,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,35,"[\\\"s1\\\", \\\"s2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{%i[s1 s2]} with #{a} now\"",
+""],
+"corrected": [
+"\"this is [\\\"s1\\\", \\\"s2\\\"] with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,20,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,21,"[\\\"s1\\\", \\\"s2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{%i[s1 s2]} now\"",
+""],
+"corrected": [
+"\"this is #{a} with [\\\"s1\\\", \\\"s2\\\"] now\"",
+""],
+"offenses": [{"at":[1,22,1,30,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,31,"[\\\"s1\\\", \\\"s2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{%I[s1 s2]}\"",
+""],
+"corrected": [
+"\"this is the [\\\"s1\\\", \\\"s2\\\"]\"",
+""],
+"offenses": [{"at":[1,16,1,24,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,25,"[\\\"s1\\\", \\\"s2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{%I[s1 s2]} literally\"",
+""],
+"corrected": [
+"\"this is the [\\\"s1\\\", \\\"s2\\\"] literally\"",
+""],
+"offenses": [{"at":[1,16,1,24,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,25,"[\\\"s1\\\", \\\"s2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{%I[s1 s2]} with #{%I[s1 s2]} too\"",
+""],
+"corrected": [
+"\"some [\\\"s1\\\", \\\"s2\\\"] with [\\\"s1\\\", \\\"s2\\\"] too\"",
+""],
+"offenses": [
+{"at":[1,9,1,17,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,18,"[\\\"s1\\\", \\\"s2\\\"]"]]},
+{"at":[1,27,1,35,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[24,36,"[\\\"s1\\\", \\\"s2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{%I[s1 s2];%I[s1 s2]}\"",
+""],
+"offenses": [{"at":[1,26,1,34,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,35,"[\\\"s1\\\", \\\"s2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{%I[s1 s2]} with #{a} now\"",
+""],
+"corrected": [
+"\"this is [\\\"s1\\\", \\\"s2\\\"] with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,20,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,21,"[\\\"s1\\\", \\\"s2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{%I[s1 s2]} now\"",
+""],
+"corrected": [
+"\"this is #{a} with [\\\"s1\\\", \\\"s2\\\"] now\"",
+""],
+"offenses": [{"at":[1,22,1,30,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,31,"[\\\"s1\\\", \\\"s2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{%i[s1     s2]}\"",
+""],
+"corrected": [
+"\"this is the [\\\"s1\\\", \\\"s2\\\"]\"",
+""],
+"offenses": [{"at":[1,16,1,28,13],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,29,"[\\\"s1\\\", \\\"s2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{%i[s1     s2]} literally\"",
+""],
+"corrected": [
+"\"this is the [\\\"s1\\\", \\\"s2\\\"] literally\"",
+""],
+"offenses": [{"at":[1,16,1,28,13],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,29,"[\\\"s1\\\", \\\"s2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{%i[s1     s2]} with #{%i[s1     s2]} too\"",
+""],
+"corrected": [
+"\"some [\\\"s1\\\", \\\"s2\\\"] with [\\\"s1\\\", \\\"s2\\\"] too\"",
+""],
+"offenses": [
+{"at":[1,9,1,21,13],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,22,"[\\\"s1\\\", \\\"s2\\\"]"]]},
+{"at":[1,31,1,43,13],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[28,44,"[\\\"s1\\\", \\\"s2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{%i[s1     s2];%i[s1     s2]}\"",
+""],
+"offenses": [{"at":[1,30,1,42,13],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,43,"[\\\"s1\\\", \\\"s2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{%i[s1     s2]} with #{a} now\"",
+""],
+"corrected": [
+"\"this is [\\\"s1\\\", \\\"s2\\\"] with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,24,13],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,25,"[\\\"s1\\\", \\\"s2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{%i[s1     s2]} now\"",
+""],
+"corrected": [
+"\"this is #{a} with [\\\"s1\\\", \\\"s2\\\"] now\"",
+""],
+"offenses": [{"at":[1,22,1,34,13],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,35,"[\\\"s1\\\", \\\"s2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{%i[ s1   s2 ]}\"",
+""],
+"corrected": [
+"\"this is the [\\\"s1\\\", \\\"s2\\\"]\"",
+""],
+"offenses": [{"at":[1,16,1,28,13],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,29,"[\\\"s1\\\", \\\"s2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{%i[ s1   s2 ]} literally\"",
+""],
+"corrected": [
+"\"this is the [\\\"s1\\\", \\\"s2\\\"] literally\"",
+""],
+"offenses": [{"at":[1,16,1,28,13],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,29,"[\\\"s1\\\", \\\"s2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{%i[ s1   s2 ]} with #{%i[ s1   s2 ]} too\"",
+""],
+"corrected": [
+"\"some [\\\"s1\\\", \\\"s2\\\"] with [\\\"s1\\\", \\\"s2\\\"] too\"",
+""],
+"offenses": [
+{"at":[1,9,1,21,13],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,22,"[\\\"s1\\\", \\\"s2\\\"]"]]},
+{"at":[1,31,1,43,13],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[28,44,"[\\\"s1\\\", \\\"s2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{%i[ s1   s2 ];%i[ s1   s2 ]}\"",
+""],
+"offenses": [{"at":[1,30,1,42,13],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,43,"[\\\"s1\\\", \\\"s2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{%i[ s1   s2 ]} with #{a} now\"",
+""],
+"corrected": [
+"\"this is [\\\"s1\\\", \\\"s2\\\"] with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,24,13],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,25,"[\\\"s1\\\", \\\"s2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{%i[ s1   s2 ]} now\"",
+""],
+"corrected": [
+"\"this is #{a} with [\\\"s1\\\", \\\"s2\\\"] now\"",
+""],
+"offenses": [{"at":[1,22,1,34,13],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,35,"[\\\"s1\\\", \\\"s2\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{%w[\"v1\"]}\"",
+""],
+"corrected": [
+"\"this is the [\\\"\\\\\\\"v1\\\\\\\"\\\"]\"",
+""],
+"offenses": [{"at":[1,16,1,23,8],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,24,"[\\\"\\\\\\\"v1\\\\\\\"\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{%w[\"v1\"]} literally\"",
+""],
+"corrected": [
+"\"this is the [\\\"\\\\\\\"v1\\\\\\\"\\\"] literally\"",
+""],
+"offenses": [{"at":[1,16,1,23,8],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,24,"[\\\"\\\\\\\"v1\\\\\\\"\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{%w[\"v1\"]} with #{%w[\"v1\"]} too\"",
+""],
+"corrected": [
+"\"some [\\\"\\\\\\\"v1\\\\\\\"\\\"] with [\\\"\\\\\\\"v1\\\\\\\"\\\"] too\"",
+""],
+"offenses": [
+{"at":[1,9,1,16,8],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,17,"[\\\"\\\\\\\"v1\\\\\\\"\\\"]"]]},
+{"at":[1,26,1,33,8],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[23,34,"[\\\"\\\\\\\"v1\\\\\\\"\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{%w[\"v1\"];%w[\"v1\"]}\"",
+""],
+"offenses": [{"at":[1,25,1,32,8],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,33,"[\\\"\\\\\\\"v1\\\\\\\"\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{%w[\"v1\"]} with #{a} now\"",
+""],
+"corrected": [
+"\"this is [\\\"\\\\\\\"v1\\\\\\\"\\\"] with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,19,8],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,20,"[\\\"\\\\\\\"v1\\\\\\\"\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{%w[\"v1\"]} now\"",
+""],
+"corrected": [
+"\"this is #{a} with [\\\"\\\\\\\"v1\\\\\\\"\\\"] now\"",
+""],
+"offenses": [{"at":[1,22,1,29,8],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,30,"[\\\"\\\\\\\"v1\\\\\\\"\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{%w[#{v1}]}\"",
+""],
+"corrected": [
+"\"this is the [\\\"\\\\\\#{v1}\\\"]\"",
+""],
+"offenses": [{"at":[1,16,1,24,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,25,"[\\\"\\\\\\#{v1}\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{%w[#{v1}]} literally\"",
+""],
+"corrected": [
+"\"this is the [\\\"\\\\\\#{v1}\\\"] literally\"",
+""],
+"offenses": [{"at":[1,16,1,24,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,25,"[\\\"\\\\\\#{v1}\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{%w[#{v1}]} with #{%w[#{v1}]} too\"",
+""],
+"corrected": [
+"\"some [\\\"\\\\\\#{v1}\\\"] with [\\\"\\\\\\#{v1}\\\"] too\"",
+""],
+"offenses": [
+{"at":[1,9,1,17,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,18,"[\\\"\\\\\\#{v1}\\\"]"]]},
+{"at":[1,27,1,35,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[24,36,"[\\\"\\\\\\#{v1}\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{%w[#{v1}];%w[#{v1}]}\"",
+""],
+"offenses": [{"at":[1,26,1,34,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,35,"[\\\"\\\\\\#{v1}\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{%w[#{v1}]} with #{a} now\"",
+""],
+"corrected": [
+"\"this is [\\\"\\\\\\#{v1}\\\"] with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,20,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,21,"[\\\"\\\\\\#{v1}\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{%w[#{v1}]} now\"",
+""],
+"corrected": [
+"\"this is #{a} with [\\\"\\\\\\#{v1}\\\"] now\"",
+""],
+"offenses": [{"at":[1,22,1,30,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,31,"[\\\"\\\\\\#{v1}\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{%w[d\\ e]}\"",
+""],
+"corrected": [
+"\"this is the [\\\"d e\\\"]\"",
+""],
+"offenses": [{"at":[1,16,1,23,8],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,24,"[\\\"d e\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{%w[d\\ e]} literally\"",
+""],
+"corrected": [
+"\"this is the [\\\"d e\\\"] literally\"",
+""],
+"offenses": [{"at":[1,16,1,23,8],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,24,"[\\\"d e\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{%w[d\\ e]} with #{%w[d\\ e]} too\"",
+""],
+"corrected": [
+"\"some [\\\"d e\\\"] with [\\\"d e\\\"] too\"",
+""],
+"offenses": [
+{"at":[1,9,1,16,8],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,17,"[\\\"d e\\\"]"]]},
+{"at":[1,26,1,33,8],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[23,34,"[\\\"d e\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{%w[d\\ e];%w[d\\ e]}\"",
+""],
+"offenses": [{"at":[1,25,1,32,8],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,33,"[\\\"d e\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{%w[d\\ e]} with #{a} now\"",
+""],
+"corrected": [
+"\"this is [\\\"d e\\\"] with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,19,8],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,20,"[\\\"d e\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{%w[d\\ e]} now\"",
+""],
+"corrected": [
+"\"this is #{a} with [\\\"d e\\\"] now\"",
+""],
+"offenses": [{"at":[1,22,1,29,8],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,30,"[\\\"d e\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{[\"\\\"\"]}\"",
+""],
+"corrected": [
+"\"this is the [\\\"\\\\\\\"\\\"]\"",
+""],
+"offenses": [{"at":[1,16,1,21,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,22,"[\\\"\\\\\\\"\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{[\"\\\"\"]} literally\"",
+""],
+"corrected": [
+"\"this is the [\\\"\\\\\\\"\\\"] literally\"",
+""],
+"offenses": [{"at":[1,16,1,21,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,22,"[\\\"\\\\\\\"\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{[\"\\\"\"]} with #{[\"\\\"\"]} too\"",
+""],
+"corrected": [
+"\"some [\\\"\\\\\\\"\\\"] with [\\\"\\\\\\\"\\\"] too\"",
+""],
+"offenses": [
+{"at":[1,9,1,14,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,15,"[\\\"\\\\\\\"\\\"]"]]},
+{"at":[1,24,1,29,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[21,30,"[\\\"\\\\\\\"\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{[\"\\\"\"];[\"\\\"\"]}\"",
+""],
+"offenses": [{"at":[1,23,1,28,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,29,"[\\\"\\\\\\\"\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{[\"\\\"\"]} with #{a} now\"",
+""],
+"corrected": [
+"\"this is [\\\"\\\\\\\"\\\"] with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,17,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,18,"[\\\"\\\\\\\"\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{[\"\\\"\"]} now\"",
+""],
+"corrected": [
+"\"this is #{a} with [\\\"\\\\\\\"\\\"] now\"",
+""],
+"offenses": [{"at":[1,22,1,27,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,28,"[\\\"\\\\\\\"\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{[\"\\#{v1}\"]}\"",
+""],
+"corrected": [
+"\"this is the [\\\"\\\\\\#{v1}\\\"]\"",
+""],
+"offenses": [{"at":[1,16,1,25,10],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,26,"[\\\"\\\\\\#{v1}\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{[\"\\#{v1}\"]} literally\"",
+""],
+"corrected": [
+"\"this is the [\\\"\\\\\\#{v1}\\\"] literally\"",
+""],
+"offenses": [{"at":[1,16,1,25,10],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,26,"[\\\"\\\\\\#{v1}\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{[\"\\#{v1}\"]} with #{[\"\\#{v1}\"]} too\"",
+""],
+"corrected": [
+"\"some [\\\"\\\\\\#{v1}\\\"] with [\\\"\\\\\\#{v1}\\\"] too\"",
+""],
+"offenses": [
+{"at":[1,9,1,18,10],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,19,"[\\\"\\\\\\#{v1}\\\"]"]]},
+{"at":[1,28,1,37,10],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[25,38,"[\\\"\\\\\\#{v1}\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{[\"\\#{v1}\"];[\"\\#{v1}\"]}\"",
+""],
+"offenses": [{"at":[1,27,1,36,10],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,37,"[\\\"\\\\\\#{v1}\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{[\"\\#{v1}\"]} with #{a} now\"",
+""],
+"corrected": [
+"\"this is [\\\"\\\\\\#{v1}\\\"] with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,21,10],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,22,"[\\\"\\\\\\#{v1}\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{[\"\\#{v1}\"]} now\"",
+""],
+"corrected": [
+"\"this is #{a} with [\\\"\\\\\\#{v1}\\\"] now\"",
+""],
+"offenses": [{"at":[1,22,1,31,10],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,32,"[\\\"\\\\\\#{v1}\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:224", "ruby": "2.7",
+"source": [
+"x = \"#{ { foo: \"\\#{bar}\" } }\"",
+""],
+"corrected": [
+"x = \"{:foo=>\\\"\\\\\\#{bar}\\\"}\"",
+""],
+"offenses": [{"at":[1,9,1,26,18],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[5,28,"{:foo=>\\\"\\\\\\#{bar}\\\"}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:235", "ruby": "2.7",
+"source": [
+"x = \"#{ { \"\\#{bar}\" => 1 } }\"",
+""],
+"corrected": [
+"x = \"{\\\"\\\\\\#{bar}\\\"=>1}\"",
+""],
+"offenses": [{"at":[1,9,1,26,18],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[5,28,"{\\\"\\\\\\#{bar}\\\"=>1}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:246", "ruby": "2.7",
+"source": [
+"x = \"#{ { foo: \"\\\\bar\" } }\"",
+""],
+"corrected": [
+"x = \"{:foo=>\\\"\\\\\\\\bar\\\"}\"",
+""],
+"offenses": [{"at":[1,9,1,24,16],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[5,26,"{:foo=>\\\"\\\\\\\\bar\\\"}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:257", "ruby": "2.7",
+"source": [
+"x = \"#{ { foo: \"\\#@bar\" } }\"",
+""],
+"corrected": [
+"x = \"{:foo=>\\\"\\\\\\#@bar\\\"}\"",
+""],
+"offenses": [{"at":[1,9,1,25,17],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[5,27,"{:foo=>\\\"\\\\\\#@bar\\\"}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{{\"a\" => \"b\"}}\"",
+""],
+"corrected": [
+"\"this is the {\\\"a\\\"=>\\\"b\\\"}\"",
+""],
+"offenses": [{"at":[1,16,1,27,12],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,28,"{\\\"a\\\"=>\\\"b\\\"}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{{\"a\" => \"b\"}} literally\"",
+""],
+"corrected": [
+"\"this is the {\\\"a\\\"=>\\\"b\\\"} literally\"",
+""],
+"offenses": [{"at":[1,16,1,27,12],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,28,"{\\\"a\\\"=>\\\"b\\\"}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{{\"a\" => \"b\"}} with #{{\"a\" => \"b\"}} too\"",
+""],
+"corrected": [
+"\"some {\\\"a\\\"=>\\\"b\\\"} with {\\\"a\\\"=>\\\"b\\\"} too\"",
+""],
+"offenses": [
+{"at":[1,9,1,20,12],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,21,"{\\\"a\\\"=>\\\"b\\\"}"]]},
+{"at":[1,30,1,41,12],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[27,42,"{\\\"a\\\"=>\\\"b\\\"}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{{\"a\" => \"b\"};{\"a\" => \"b\"}}\"",
+""],
+"offenses": [{"at":[1,29,1,40,12],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,41,"{\\\"a\\\"=>\\\"b\\\"}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{{\"a\" => \"b\"}} with #{a} now\"",
+""],
+"corrected": [
+"\"this is {\\\"a\\\"=>\\\"b\\\"} with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,23,12],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,24,"{\\\"a\\\"=>\\\"b\\\"}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{{\"a\" => \"b\"}} now\"",
+""],
+"corrected": [
+"\"this is #{a} with {\\\"a\\\"=>\\\"b\\\"} now\"",
+""],
+"offenses": [{"at":[1,22,1,33,12],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,34,"{\\\"a\\\"=>\\\"b\\\"}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{{ foo: 'bar', :fiz => \"buzz\" }}\"",
+""],
+"corrected": [
+"\"this is the {:foo=>\\\"bar\\\", :fiz=>\\\"buzz\\\"}\"",
+""],
+"offenses": [{"at":[1,16,1,45,30],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,46,"{:foo=>\\\"bar\\\", :fiz=>\\\"buzz\\\"}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{{ foo: 'bar', :fiz => \"buzz\" }} literally\"",
+""],
+"corrected": [
+"\"this is the {:foo=>\\\"bar\\\", :fiz=>\\\"buzz\\\"} literally\"",
+""],
+"offenses": [{"at":[1,16,1,45,30],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,46,"{:foo=>\\\"bar\\\", :fiz=>\\\"buzz\\\"}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{{ foo: 'bar', :fiz => \"buzz\" }} with #{{ foo: 'bar', :fiz => \"buzz\" }} too\"",
+""],
+"corrected": [
+"\"some {:foo=>\\\"bar\\\", :fiz=>\\\"buzz\\\"} with {:foo=>\\\"bar\\\", :fiz=>\\\"buzz\\\"} too\"",
+""],
+"offenses": [
+{"at":[1,9,1,38,30],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,39,"{:foo=>\\\"bar\\\", :fiz=>\\\"buzz\\\"}"]]},
+{"at":[1,48,1,77,30],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[45,78,"{:foo=>\\\"bar\\\", :fiz=>\\\"buzz\\\"}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{{ foo: 'bar', :fiz => \"buzz\" };{ foo: 'bar', :fiz => \"buzz\" }}\"",
+""],
+"offenses": [{"at":[1,47,1,76,30],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,77,"{:foo=>\\\"bar\\\", :fiz=>\\\"buzz\\\"}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{{ foo: 'bar', :fiz => \"buzz\" }} with #{a} now\"",
+""],
+"corrected": [
+"\"this is {:foo=>\\\"bar\\\", :fiz=>\\\"buzz\\\"} with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,41,30],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,42,"{:foo=>\\\"bar\\\", :fiz=>\\\"buzz\\\"}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{{ foo: 'bar', :fiz => \"buzz\" }} now\"",
+""],
+"corrected": [
+"\"this is #{a} with {:foo=>\\\"bar\\\", :fiz=>\\\"buzz\\\"} now\"",
+""],
+"offenses": [{"at":[1,22,1,51,30],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,52,"{:foo=>\\\"bar\\\", :fiz=>\\\"buzz\\\"}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{{ foo: { fiz: 'buzz' } }}\"",
+""],
+"corrected": [
+"\"this is the {:foo=>{:fiz=>\\\"buzz\\\"}}\"",
+""],
+"offenses": [{"at":[1,16,1,39,24],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,40,"{:foo=>{:fiz=>\\\"buzz\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{{ foo: { fiz: 'buzz' } }} literally\"",
+""],
+"corrected": [
+"\"this is the {:foo=>{:fiz=>\\\"buzz\\\"}} literally\"",
+""],
+"offenses": [{"at":[1,16,1,39,24],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,40,"{:foo=>{:fiz=>\\\"buzz\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{{ foo: { fiz: 'buzz' } }} with #{{ foo: { fiz: 'buzz' } }} too\"",
+""],
+"corrected": [
+"\"some {:foo=>{:fiz=>\\\"buzz\\\"}} with {:foo=>{:fiz=>\\\"buzz\\\"}} too\"",
+""],
+"offenses": [
+{"at":[1,9,1,32,24],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,33,"{:foo=>{:fiz=>\\\"buzz\\\"}}"]]},
+{"at":[1,42,1,65,24],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[39,66,"{:foo=>{:fiz=>\\\"buzz\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{{ foo: { fiz: 'buzz' } };{ foo: { fiz: 'buzz' } }}\"",
+""],
+"offenses": [{"at":[1,41,1,64,24],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,65,"{:foo=>{:fiz=>\\\"buzz\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{{ foo: { fiz: 'buzz' } }} with #{a} now\"",
+""],
+"corrected": [
+"\"this is {:foo=>{:fiz=>\\\"buzz\\\"}} with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,35,24],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,36,"{:foo=>{:fiz=>\\\"buzz\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{{ foo: { fiz: 'buzz' } }} now\"",
+""],
+"corrected": [
+"\"this is #{a} with {:foo=>{:fiz=>\\\"buzz\\\"}} now\"",
+""],
+"offenses": [{"at":[1,22,1,45,24],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,46,"{:foo=>{:fiz=>\\\"buzz\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{{ num: { separate: 1_123, long_separate: 123_456_789_123_456_789, exponent: 1.2e-3 } }}\"",
+""],
+"corrected": [
+"\"this is the {:num=>{:separate=>1123, :long_separate=>123456789123456789, :exponent=>0.0012}}\"",
+""],
+"offenses": [{"at":[1,16,1,101,86],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,102,"{:num=>{:separate=>1123, :long_separate=>123456789123456789, :exponent=>0.0012}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{{ num: { separate: 1_123, long_separate: 123_456_789_123_456_789, exponent: 1.2e-3 } }} literally\"",
+""],
+"corrected": [
+"\"this is the {:num=>{:separate=>1123, :long_separate=>123456789123456789, :exponent=>0.0012}} literally\"",
+""],
+"offenses": [{"at":[1,16,1,101,86],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,102,"{:num=>{:separate=>1123, :long_separate=>123456789123456789, :exponent=>0.0012}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{{ num: { separate: 1_123, long_separate: 123_456_789_123_456_789, exponent: 1.2e-3 } }} with #{{ num: { separate: 1_123, long_separate: 123_456_789_123_456_789, exponent: 1.2e-3 } }} too\"",
+""],
+"corrected": [
+"\"some {:num=>{:separate=>1123, :long_separate=>123456789123456789, :exponent=>0.0012}} with {:num=>{:separate=>1123, :long_separate=>123456789123456789, :exponent=>0.0012}} too\"",
+""],
+"offenses": [
+{"at":[1,9,1,94,86],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,95,"{:num=>{:separate=>1123, :long_separate=>123456789123456789, :exponent=>0.0012}}"]]},
+{"at":[1,104,1,189,86],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[101,190,"{:num=>{:separate=>1123, :long_separate=>123456789123456789, :exponent=>0.0012}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{{ num: { separate: 1_123, long_separate: 123_456_789_123_456_789, exponent: 1.2e-3 } };{ num: { separate: 1_123, long_separate: 123_456_789_123_456_789, exponent: 1.2e-3 } }}\"",
+""],
+"offenses": [{"at":[1,103,1,188,86],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,189,"{:num=>{:separate=>1123, :long_separate=>123456789123456789, :exponent=>0.0012}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{{ num: { separate: 1_123, long_separate: 123_456_789_123_456_789, exponent: 1.2e-3 } }} with #{a} now\"",
+""],
+"corrected": [
+"\"this is {:num=>{:separate=>1123, :long_separate=>123456789123456789, :exponent=>0.0012}} with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,97,86],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,98,"{:num=>{:separate=>1123, :long_separate=>123456789123456789, :exponent=>0.0012}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{{ num: { separate: 1_123, long_separate: 123_456_789_123_456_789, exponent: 1.2e-3 } }} now\"",
+""],
+"corrected": [
+"\"this is #{a} with {:num=>{:separate=>1123, :long_separate=>123456789123456789, :exponent=>0.0012}} now\"",
+""],
+"offenses": [{"at":[1,22,1,107,86],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,108,"{:num=>{:separate=>1123, :long_separate=>123456789123456789, :exponent=>0.0012}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{{ n_adic_num: { hex: 0xaabb, oct: 0o377 } }}\"",
+""],
+"corrected": [
+"\"this is the {:n_adic_num=>{:hex=>43707, :oct=>255}}\"",
+""],
+"offenses": [{"at":[1,16,1,58,43],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,59,"{:n_adic_num=>{:hex=>43707, :oct=>255}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{{ n_adic_num: { hex: 0xaabb, oct: 0o377 } }} literally\"",
+""],
+"corrected": [
+"\"this is the {:n_adic_num=>{:hex=>43707, :oct=>255}} literally\"",
+""],
+"offenses": [{"at":[1,16,1,58,43],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,59,"{:n_adic_num=>{:hex=>43707, :oct=>255}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{{ n_adic_num: { hex: 0xaabb, oct: 0o377 } }} with #{{ n_adic_num: { hex: 0xaabb, oct: 0o377 } }} too\"",
+""],
+"corrected": [
+"\"some {:n_adic_num=>{:hex=>43707, :oct=>255}} with {:n_adic_num=>{:hex=>43707, :oct=>255}} too\"",
+""],
+"offenses": [
+{"at":[1,9,1,51,43],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,52,"{:n_adic_num=>{:hex=>43707, :oct=>255}}"]]},
+{"at":[1,61,1,103,43],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[58,104,"{:n_adic_num=>{:hex=>43707, :oct=>255}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{{ n_adic_num: { hex: 0xaabb, oct: 0o377 } };{ n_adic_num: { hex: 0xaabb, oct: 0o377 } }}\"",
+""],
+"offenses": [{"at":[1,60,1,102,43],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,103,"{:n_adic_num=>{:hex=>43707, :oct=>255}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{{ n_adic_num: { hex: 0xaabb, oct: 0o377 } }} with #{a} now\"",
+""],
+"corrected": [
+"\"this is {:n_adic_num=>{:hex=>43707, :oct=>255}} with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,54,43],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,55,"{:n_adic_num=>{:hex=>43707, :oct=>255}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{{ n_adic_num: { hex: 0xaabb, oct: 0o377 } }} now\"",
+""],
+"corrected": [
+"\"this is #{a} with {:n_adic_num=>{:hex=>43707, :oct=>255}} now\"",
+""],
+"offenses": [{"at":[1,22,1,64,43],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,65,"{:n_adic_num=>{:hex=>43707, :oct=>255}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{{ double_quot: { simple: \"double_quot\", single_in_double: \"double_quot: '\" } }}\"",
+""],
+"corrected": [
+"\"this is the {:double_quot=>{:simple=>\\\"double_quot\\\", :single_in_double=>\\\"double_quot: '\\\"}}\"",
+""],
+"offenses": [{"at":[1,16,1,93,78],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,94,"{:double_quot=>{:simple=>\\\"double_quot\\\", :single_in_double=>\\\"double_quot: '\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{{ double_quot: { simple: \"double_quot\", single_in_double: \"double_quot: '\" } }} literally\"",
+""],
+"corrected": [
+"\"this is the {:double_quot=>{:simple=>\\\"double_quot\\\", :single_in_double=>\\\"double_quot: '\\\"}} literally\"",
+""],
+"offenses": [{"at":[1,16,1,93,78],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,94,"{:double_quot=>{:simple=>\\\"double_quot\\\", :single_in_double=>\\\"double_quot: '\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{{ double_quot: { simple: \"double_quot\", single_in_double: \"double_quot: '\" } }} with #{{ double_quot: { simple: \"double_quot\", single_in_double: \"double_quot: '\" } }} too\"",
+""],
+"corrected": [
+"\"some {:double_quot=>{:simple=>\\\"double_quot\\\", :single_in_double=>\\\"double_quot: '\\\"}} with {:double_quot=>{:simple=>\\\"double_quot\\\", :single_in_double=>\\\"double_quot: '\\\"}} too\"",
+""],
+"offenses": [
+{"at":[1,9,1,86,78],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,87,"{:double_quot=>{:simple=>\\\"double_quot\\\", :single_in_double=>\\\"double_quot: '\\\"}}"]]},
+{"at":[1,96,1,173,78],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[93,174,"{:double_quot=>{:simple=>\\\"double_quot\\\", :single_in_double=>\\\"double_quot: '\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{{ double_quot: { simple: \"double_quot\", single_in_double: \"double_quot: '\" } };{ double_quot: { simple: \"double_quot\", single_in_double: \"double_quot: '\" } }}\"",
+""],
+"offenses": [{"at":[1,95,1,172,78],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,173,"{:double_quot=>{:simple=>\\\"double_quot\\\", :single_in_double=>\\\"double_quot: '\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{{ double_quot: { simple: \"double_quot\", single_in_double: \"double_quot: '\" } }} with #{a} now\"",
+""],
+"corrected": [
+"\"this is {:double_quot=>{:simple=>\\\"double_quot\\\", :single_in_double=>\\\"double_quot: '\\\"}} with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,89,78],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,90,"{:double_quot=>{:simple=>\\\"double_quot\\\", :single_in_double=>\\\"double_quot: '\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{{ double_quot: { simple: \"double_quot\", single_in_double: \"double_quot: '\" } }} now\"",
+""],
+"corrected": [
+"\"this is #{a} with {:double_quot=>{:simple=>\\\"double_quot\\\", :single_in_double=>\\\"double_quot: '\\\"}} now\"",
+""],
+"offenses": [{"at":[1,22,1,99,78],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,100,"{:double_quot=>{:simple=>\\\"double_quot\\\", :single_in_double=>\\\"double_quot: '\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{{ single_quot: { simple: 'single_quot', double_in_single: 'single_quot: \"' } }}\"",
+""],
+"corrected": [
+"\"this is the {:single_quot=>{:simple=>\\\"single_quot\\\", :double_in_single=>\\\"single_quot: \\\\\\\"\\\"}}\"",
+""],
+"offenses": [{"at":[1,16,1,93,78],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,94,"{:single_quot=>{:simple=>\\\"single_quot\\\", :double_in_single=>\\\"single_quot: \\\\\\\"\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{{ single_quot: { simple: 'single_quot', double_in_single: 'single_quot: \"' } }} literally\"",
+""],
+"corrected": [
+"\"this is the {:single_quot=>{:simple=>\\\"single_quot\\\", :double_in_single=>\\\"single_quot: \\\\\\\"\\\"}} literally\"",
+""],
+"offenses": [{"at":[1,16,1,93,78],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,94,"{:single_quot=>{:simple=>\\\"single_quot\\\", :double_in_single=>\\\"single_quot: \\\\\\\"\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{{ single_quot: { simple: 'single_quot', double_in_single: 'single_quot: \"' } }} with #{{ single_quot: { simple: 'single_quot', double_in_single: 'single_quot: \"' } }} too\"",
+""],
+"corrected": [
+"\"some {:single_quot=>{:simple=>\\\"single_quot\\\", :double_in_single=>\\\"single_quot: \\\\\\\"\\\"}} with {:single_quot=>{:simple=>\\\"single_quot\\\", :double_in_single=>\\\"single_quot: \\\\\\\"\\\"}} too\"",
+""],
+"offenses": [
+{"at":[1,9,1,86,78],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,87,"{:single_quot=>{:simple=>\\\"single_quot\\\", :double_in_single=>\\\"single_quot: \\\\\\\"\\\"}}"]]},
+{"at":[1,96,1,173,78],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[93,174,"{:single_quot=>{:simple=>\\\"single_quot\\\", :double_in_single=>\\\"single_quot: \\\\\\\"\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{{ single_quot: { simple: 'single_quot', double_in_single: 'single_quot: \"' } };{ single_quot: { simple: 'single_quot', double_in_single: 'single_quot: \"' } }}\"",
+""],
+"offenses": [{"at":[1,95,1,172,78],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,173,"{:single_quot=>{:simple=>\\\"single_quot\\\", :double_in_single=>\\\"single_quot: \\\\\\\"\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{{ single_quot: { simple: 'single_quot', double_in_single: 'single_quot: \"' } }} with #{a} now\"",
+""],
+"corrected": [
+"\"this is {:single_quot=>{:simple=>\\\"single_quot\\\", :double_in_single=>\\\"single_quot: \\\\\\\"\\\"}} with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,89,78],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,90,"{:single_quot=>{:simple=>\\\"single_quot\\\", :double_in_single=>\\\"single_quot: \\\\\\\"\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{{ single_quot: { simple: 'single_quot', double_in_single: 'single_quot: \"' } }} now\"",
+""],
+"corrected": [
+"\"this is #{a} with {:single_quot=>{:simple=>\\\"single_quot\\\", :double_in_single=>\\\"single_quot: \\\\\\\"\\\"}} now\"",
+""],
+"offenses": [{"at":[1,22,1,99,78],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,100,"{:single_quot=>{:simple=>\\\"single_quot\\\", :double_in_single=>\\\"single_quot: \\\\\\\"\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{{ bool: { key: true } }}\"",
+""],
+"corrected": [
+"\"this is the {:bool=>{:key=>true}}\"",
+""],
+"offenses": [{"at":[1,16,1,38,23],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,39,"{:bool=>{:key=>true}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{{ bool: { key: true } }} literally\"",
+""],
+"corrected": [
+"\"this is the {:bool=>{:key=>true}} literally\"",
+""],
+"offenses": [{"at":[1,16,1,38,23],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,39,"{:bool=>{:key=>true}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{{ bool: { key: true } }} with #{{ bool: { key: true } }} too\"",
+""],
+"corrected": [
+"\"some {:bool=>{:key=>true}} with {:bool=>{:key=>true}} too\"",
+""],
+"offenses": [
+{"at":[1,9,1,31,23],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,32,"{:bool=>{:key=>true}}"]]},
+{"at":[1,41,1,63,23],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[38,64,"{:bool=>{:key=>true}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{{ bool: { key: true } };{ bool: { key: true } }}\"",
+""],
+"offenses": [{"at":[1,40,1,62,23],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,63,"{:bool=>{:key=>true}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{{ bool: { key: true } }} with #{a} now\"",
+""],
+"corrected": [
+"\"this is {:bool=>{:key=>true}} with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,34,23],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,35,"{:bool=>{:key=>true}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{{ bool: { key: true } }} now\"",
+""],
+"corrected": [
+"\"this is #{a} with {:bool=>{:key=>true}} now\"",
+""],
+"offenses": [{"at":[1,22,1,44,23],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,45,"{:bool=>{:key=>true}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{{ bool: { key: false } }}\"",
+""],
+"corrected": [
+"\"this is the {:bool=>{:key=>false}}\"",
+""],
+"offenses": [{"at":[1,16,1,39,24],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,40,"{:bool=>{:key=>false}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{{ bool: { key: false } }} literally\"",
+""],
+"corrected": [
+"\"this is the {:bool=>{:key=>false}} literally\"",
+""],
+"offenses": [{"at":[1,16,1,39,24],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,40,"{:bool=>{:key=>false}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{{ bool: { key: false } }} with #{{ bool: { key: false } }} too\"",
+""],
+"corrected": [
+"\"some {:bool=>{:key=>false}} with {:bool=>{:key=>false}} too\"",
+""],
+"offenses": [
+{"at":[1,9,1,32,24],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,33,"{:bool=>{:key=>false}}"]]},
+{"at":[1,42,1,65,24],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[39,66,"{:bool=>{:key=>false}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{{ bool: { key: false } };{ bool: { key: false } }}\"",
+""],
+"offenses": [{"at":[1,41,1,64,24],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,65,"{:bool=>{:key=>false}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{{ bool: { key: false } }} with #{a} now\"",
+""],
+"corrected": [
+"\"this is {:bool=>{:key=>false}} with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,35,24],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,36,"{:bool=>{:key=>false}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{{ bool: { key: false } }} now\"",
+""],
+"corrected": [
+"\"this is #{a} with {:bool=>{:key=>false}} now\"",
+""],
+"offenses": [{"at":[1,22,1,45,24],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,46,"{:bool=>{:key=>false}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{{ nil: { key: nil } }}\"",
+""],
+"corrected": [
+"\"this is the {:nil=>{:key=>nil}}\"",
+""],
+"offenses": [{"at":[1,16,1,36,21],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,37,"{:nil=>{:key=>nil}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{{ nil: { key: nil } }} literally\"",
+""],
+"corrected": [
+"\"this is the {:nil=>{:key=>nil}} literally\"",
+""],
+"offenses": [{"at":[1,16,1,36,21],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,37,"{:nil=>{:key=>nil}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{{ nil: { key: nil } }} with #{{ nil: { key: nil } }} too\"",
+""],
+"corrected": [
+"\"some {:nil=>{:key=>nil}} with {:nil=>{:key=>nil}} too\"",
+""],
+"offenses": [
+{"at":[1,9,1,29,21],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,30,"{:nil=>{:key=>nil}}"]]},
+{"at":[1,39,1,59,21],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[36,60,"{:nil=>{:key=>nil}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{{ nil: { key: nil } };{ nil: { key: nil } }}\"",
+""],
+"offenses": [{"at":[1,38,1,58,21],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,59,"{:nil=>{:key=>nil}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{{ nil: { key: nil } }} with #{a} now\"",
+""],
+"corrected": [
+"\"this is {:nil=>{:key=>nil}} with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,32,21],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,33,"{:nil=>{:key=>nil}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{{ nil: { key: nil } }} now\"",
+""],
+"corrected": [
+"\"this is #{a} with {:nil=>{:key=>nil}} now\"",
+""],
+"offenses": [{"at":[1,22,1,42,21],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,43,"{:nil=>{:key=>nil}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{{ symbol: { key: :symbol } }}\"",
+""],
+"corrected": [
+"\"this is the {:symbol=>{:key=>:symbol}}\"",
+""],
+"offenses": [{"at":[1,16,1,43,28],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,44,"{:symbol=>{:key=>:symbol}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{{ symbol: { key: :symbol } }} literally\"",
+""],
+"corrected": [
+"\"this is the {:symbol=>{:key=>:symbol}} literally\"",
+""],
+"offenses": [{"at":[1,16,1,43,28],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,44,"{:symbol=>{:key=>:symbol}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{{ symbol: { key: :symbol } }} with #{{ symbol: { key: :symbol } }} too\"",
+""],
+"corrected": [
+"\"some {:symbol=>{:key=>:symbol}} with {:symbol=>{:key=>:symbol}} too\"",
+""],
+"offenses": [
+{"at":[1,9,1,36,28],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,37,"{:symbol=>{:key=>:symbol}}"]]},
+{"at":[1,46,1,73,28],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[43,74,"{:symbol=>{:key=>:symbol}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{{ symbol: { key: :symbol } };{ symbol: { key: :symbol } }}\"",
+""],
+"offenses": [{"at":[1,45,1,72,28],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,73,"{:symbol=>{:key=>:symbol}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{{ symbol: { key: :symbol } }} with #{a} now\"",
+""],
+"corrected": [
+"\"this is {:symbol=>{:key=>:symbol}} with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,39,28],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,40,"{:symbol=>{:key=>:symbol}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{{ symbol: { key: :symbol } }} now\"",
+""],
+"corrected": [
+"\"this is #{a} with {:symbol=>{:key=>:symbol}} now\"",
+""],
+"offenses": [{"at":[1,22,1,49,28],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,50,"{:symbol=>{:key=>:symbol}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{{ symbol: { key: :\"symbol\" } }}\"",
+""],
+"corrected": [
+"\"this is the {:symbol=>{:key=>:symbol}}\"",
+""],
+"offenses": [{"at":[1,16,1,45,30],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,46,"{:symbol=>{:key=>:symbol}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{{ symbol: { key: :\"symbol\" } }} literally\"",
+""],
+"corrected": [
+"\"this is the {:symbol=>{:key=>:symbol}} literally\"",
+""],
+"offenses": [{"at":[1,16,1,45,30],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,46,"{:symbol=>{:key=>:symbol}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{{ symbol: { key: :\"symbol\" } }} with #{{ symbol: { key: :\"symbol\" } }} too\"",
+""],
+"corrected": [
+"\"some {:symbol=>{:key=>:symbol}} with {:symbol=>{:key=>:symbol}} too\"",
+""],
+"offenses": [
+{"at":[1,9,1,38,30],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,39,"{:symbol=>{:key=>:symbol}}"]]},
+{"at":[1,48,1,77,30],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[45,78,"{:symbol=>{:key=>:symbol}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{{ symbol: { key: :\"symbol\" } };{ symbol: { key: :\"symbol\" } }}\"",
+""],
+"offenses": [{"at":[1,47,1,76,30],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,77,"{:symbol=>{:key=>:symbol}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{{ symbol: { key: :\"symbol\" } }} with #{a} now\"",
+""],
+"corrected": [
+"\"this is {:symbol=>{:key=>:symbol}} with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,41,30],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,42,"{:symbol=>{:key=>:symbol}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{{ symbol: { key: :\"symbol\" } }} now\"",
+""],
+"corrected": [
+"\"this is #{a} with {:symbol=>{:key=>:symbol}} now\"",
+""],
+"offenses": [{"at":[1,22,1,51,30],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,52,"{:symbol=>{:key=>:symbol}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{{ :'foo-bar' => 1 }}\"",
+""],
+"corrected": [
+"\"this is the {:\\\"foo-bar\\\"=>1}\"",
+""],
+"offenses": [{"at":[1,16,1,34,19],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,35,"{:\\\"foo-bar\\\"=>1}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{{ :'foo-bar' => 1 }} literally\"",
+""],
+"corrected": [
+"\"this is the {:\\\"foo-bar\\\"=>1} literally\"",
+""],
+"offenses": [{"at":[1,16,1,34,19],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,35,"{:\\\"foo-bar\\\"=>1}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{{ :'foo-bar' => 1 }} with #{{ :'foo-bar' => 1 }} too\"",
+""],
+"corrected": [
+"\"some {:\\\"foo-bar\\\"=>1} with {:\\\"foo-bar\\\"=>1} too\"",
+""],
+"offenses": [
+{"at":[1,9,1,27,19],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,28,"{:\\\"foo-bar\\\"=>1}"]]},
+{"at":[1,37,1,55,19],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[34,56,"{:\\\"foo-bar\\\"=>1}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{{ :'foo-bar' => 1 };{ :'foo-bar' => 1 }}\"",
+""],
+"offenses": [{"at":[1,36,1,54,19],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,55,"{:\\\"foo-bar\\\"=>1}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{{ :'foo-bar' => 1 }} with #{a} now\"",
+""],
+"corrected": [
+"\"this is {:\\\"foo-bar\\\"=>1} with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,30,19],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,31,"{:\\\"foo-bar\\\"=>1}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{{ :'foo-bar' => 1 }} now\"",
+""],
+"corrected": [
+"\"this is #{a} with {:\\\"foo-bar\\\"=>1} now\"",
+""],
+"offenses": [{"at":[1,22,1,40,19],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,41,"{:\\\"foo-bar\\\"=>1}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{{ symbol: { key: :\"foo-bar\" } }}\"",
+""],
+"corrected": [
+"\"this is the {:symbol=>{:key=>:\\\"foo-bar\\\"}}\"",
+""],
+"offenses": [{"at":[1,16,1,46,31],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,47,"{:symbol=>{:key=>:\\\"foo-bar\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{{ symbol: { key: :\"foo-bar\" } }} literally\"",
+""],
+"corrected": [
+"\"this is the {:symbol=>{:key=>:\\\"foo-bar\\\"}} literally\"",
+""],
+"offenses": [{"at":[1,16,1,46,31],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,47,"{:symbol=>{:key=>:\\\"foo-bar\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{{ symbol: { key: :\"foo-bar\" } }} with #{{ symbol: { key: :\"foo-bar\" } }} too\"",
+""],
+"corrected": [
+"\"some {:symbol=>{:key=>:\\\"foo-bar\\\"}} with {:symbol=>{:key=>:\\\"foo-bar\\\"}} too\"",
+""],
+"offenses": [
+{"at":[1,9,1,39,31],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,40,"{:symbol=>{:key=>:\\\"foo-bar\\\"}}"]]},
+{"at":[1,49,1,79,31],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[46,80,"{:symbol=>{:key=>:\\\"foo-bar\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{{ symbol: { key: :\"foo-bar\" } };{ symbol: { key: :\"foo-bar\" } }}\"",
+""],
+"offenses": [{"at":[1,48,1,78,31],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,79,"{:symbol=>{:key=>:\\\"foo-bar\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{{ symbol: { key: :\"foo-bar\" } }} with #{a} now\"",
+""],
+"corrected": [
+"\"this is {:symbol=>{:key=>:\\\"foo-bar\\\"}} with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,42,31],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,43,"{:symbol=>{:key=>:\\\"foo-bar\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{{ symbol: { key: :\"foo-bar\" } }} now\"",
+""],
+"corrected": [
+"\"this is #{a} with {:symbol=>{:key=>:\\\"foo-bar\\\"}} now\"",
+""],
+"offenses": [{"at":[1,22,1,52,31],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,53,"{:symbol=>{:key=>:\\\"foo-bar\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{{ single_quot_symbol: { key: :\"single_quot_in_symbol: '\" } }}\"",
+""],
+"corrected": [
+"\"this is the {:single_quot_symbol=>{:key=>:\\\"single_quot_in_symbol: '\\\"}}\"",
+""],
+"offenses": [{"at":[1,16,1,75,60],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,76,"{:single_quot_symbol=>{:key=>:\\\"single_quot_in_symbol: '\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{{ single_quot_symbol: { key: :\"single_quot_in_symbol: '\" } }} literally\"",
+""],
+"corrected": [
+"\"this is the {:single_quot_symbol=>{:key=>:\\\"single_quot_in_symbol: '\\\"}} literally\"",
+""],
+"offenses": [{"at":[1,16,1,75,60],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,76,"{:single_quot_symbol=>{:key=>:\\\"single_quot_in_symbol: '\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{{ single_quot_symbol: { key: :\"single_quot_in_symbol: '\" } }} with #{{ single_quot_symbol: { key: :\"single_quot_in_symbol: '\" } }} too\"",
+""],
+"corrected": [
+"\"some {:single_quot_symbol=>{:key=>:\\\"single_quot_in_symbol: '\\\"}} with {:single_quot_symbol=>{:key=>:\\\"single_quot_in_symbol: '\\\"}} too\"",
+""],
+"offenses": [
+{"at":[1,9,1,68,60],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,69,"{:single_quot_symbol=>{:key=>:\\\"single_quot_in_symbol: '\\\"}}"]]},
+{"at":[1,78,1,137,60],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[75,138,"{:single_quot_symbol=>{:key=>:\\\"single_quot_in_symbol: '\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{{ single_quot_symbol: { key: :\"single_quot_in_symbol: '\" } };{ single_quot_symbol: { key: :\"single_quot_in_symbol: '\" } }}\"",
+""],
+"offenses": [{"at":[1,77,1,136,60],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,137,"{:single_quot_symbol=>{:key=>:\\\"single_quot_in_symbol: '\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{{ single_quot_symbol: { key: :\"single_quot_in_symbol: '\" } }} with #{a} now\"",
+""],
+"corrected": [
+"\"this is {:single_quot_symbol=>{:key=>:\\\"single_quot_in_symbol: '\\\"}} with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,71,60],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,72,"{:single_quot_symbol=>{:key=>:\\\"single_quot_in_symbol: '\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{{ single_quot_symbol: { key: :\"single_quot_in_symbol: '\" } }} now\"",
+""],
+"corrected": [
+"\"this is #{a} with {:single_quot_symbol=>{:key=>:\\\"single_quot_in_symbol: '\\\"}} now\"",
+""],
+"offenses": [{"at":[1,22,1,81,60],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,82,"{:single_quot_symbol=>{:key=>:\\\"single_quot_in_symbol: '\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{{ double_quot_symbol: { key: :'double_quot_in_symbol: \"' } }}\"",
+""],
+"corrected": [
+"\"this is the {:double_quot_symbol=>{:key=>:\\\"double_quot_in_symbol: \\\\\\\"\\\"}}\"",
+""],
+"offenses": [{"at":[1,16,1,75,60],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,76,"{:double_quot_symbol=>{:key=>:\\\"double_quot_in_symbol: \\\\\\\"\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{{ double_quot_symbol: { key: :'double_quot_in_symbol: \"' } }} literally\"",
+""],
+"corrected": [
+"\"this is the {:double_quot_symbol=>{:key=>:\\\"double_quot_in_symbol: \\\\\\\"\\\"}} literally\"",
+""],
+"offenses": [{"at":[1,16,1,75,60],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,76,"{:double_quot_symbol=>{:key=>:\\\"double_quot_in_symbol: \\\\\\\"\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{{ double_quot_symbol: { key: :'double_quot_in_symbol: \"' } }} with #{{ double_quot_symbol: { key: :'double_quot_in_symbol: \"' } }} too\"",
+""],
+"corrected": [
+"\"some {:double_quot_symbol=>{:key=>:\\\"double_quot_in_symbol: \\\\\\\"\\\"}} with {:double_quot_symbol=>{:key=>:\\\"double_quot_in_symbol: \\\\\\\"\\\"}} too\"",
+""],
+"offenses": [
+{"at":[1,9,1,68,60],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,69,"{:double_quot_symbol=>{:key=>:\\\"double_quot_in_symbol: \\\\\\\"\\\"}}"]]},
+{"at":[1,78,1,137,60],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[75,138,"{:double_quot_symbol=>{:key=>:\\\"double_quot_in_symbol: \\\\\\\"\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{{ double_quot_symbol: { key: :'double_quot_in_symbol: \"' } };{ double_quot_symbol: { key: :'double_quot_in_symbol: \"' } }}\"",
+""],
+"offenses": [{"at":[1,77,1,136,60],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,137,"{:double_quot_symbol=>{:key=>:\\\"double_quot_in_symbol: \\\\\\\"\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{{ double_quot_symbol: { key: :'double_quot_in_symbol: \"' } }} with #{a} now\"",
+""],
+"corrected": [
+"\"this is {:double_quot_symbol=>{:key=>:\\\"double_quot_in_symbol: \\\\\\\"\\\"}} with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,71,60],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,72,"{:double_quot_symbol=>{:key=>:\\\"double_quot_in_symbol: \\\\\\\"\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{{ double_quot_symbol: { key: :'double_quot_in_symbol: \"' } }} now\"",
+""],
+"corrected": [
+"\"this is #{a} with {:double_quot_symbol=>{:key=>:\\\"double_quot_in_symbol: \\\\\\\"\\\"}} now\"",
+""],
+"offenses": [{"at":[1,22,1,81,60],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,82,"{:double_quot_symbol=>{:key=>:\\\"double_quot_in_symbol: \\\\\\\"\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{{ single_quot_symbol_not_in_space: { key: :\"single_quot_in_symbol:'\" } }}\"",
+""],
+"corrected": [
+"\"this is the {:single_quot_symbol_not_in_space=>{:key=>:\\\"single_quot_in_symbol:'\\\"}}\"",
+""],
+"offenses": [{"at":[1,16,1,87,72],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,88,"{:single_quot_symbol_not_in_space=>{:key=>:\\\"single_quot_in_symbol:'\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{{ single_quot_symbol_not_in_space: { key: :\"single_quot_in_symbol:'\" } }} literally\"",
+""],
+"corrected": [
+"\"this is the {:single_quot_symbol_not_in_space=>{:key=>:\\\"single_quot_in_symbol:'\\\"}} literally\"",
+""],
+"offenses": [{"at":[1,16,1,87,72],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,88,"{:single_quot_symbol_not_in_space=>{:key=>:\\\"single_quot_in_symbol:'\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{{ single_quot_symbol_not_in_space: { key: :\"single_quot_in_symbol:'\" } }} with #{{ single_quot_symbol_not_in_space: { key: :\"single_quot_in_symbol:'\" } }} too\"",
+""],
+"corrected": [
+"\"some {:single_quot_symbol_not_in_space=>{:key=>:\\\"single_quot_in_symbol:'\\\"}} with {:single_quot_symbol_not_in_space=>{:key=>:\\\"single_quot_in_symbol:'\\\"}} too\"",
+""],
+"offenses": [
+{"at":[1,9,1,80,72],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,81,"{:single_quot_symbol_not_in_space=>{:key=>:\\\"single_quot_in_symbol:'\\\"}}"]]},
+{"at":[1,90,1,161,72],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[87,162,"{:single_quot_symbol_not_in_space=>{:key=>:\\\"single_quot_in_symbol:'\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{{ single_quot_symbol_not_in_space: { key: :\"single_quot_in_symbol:'\" } };{ single_quot_symbol_not_in_space: { key: :\"single_quot_in_symbol:'\" } }}\"",
+""],
+"offenses": [{"at":[1,89,1,160,72],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,161,"{:single_quot_symbol_not_in_space=>{:key=>:\\\"single_quot_in_symbol:'\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{{ single_quot_symbol_not_in_space: { key: :\"single_quot_in_symbol:'\" } }} with #{a} now\"",
+""],
+"corrected": [
+"\"this is {:single_quot_symbol_not_in_space=>{:key=>:\\\"single_quot_in_symbol:'\\\"}} with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,83,72],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,84,"{:single_quot_symbol_not_in_space=>{:key=>:\\\"single_quot_in_symbol:'\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{{ single_quot_symbol_not_in_space: { key: :\"single_quot_in_symbol:'\" } }} now\"",
+""],
+"corrected": [
+"\"this is #{a} with {:single_quot_symbol_not_in_space=>{:key=>:\\\"single_quot_in_symbol:'\\\"}} now\"",
+""],
+"offenses": [{"at":[1,22,1,93,72],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,94,"{:single_quot_symbol_not_in_space=>{:key=>:\\\"single_quot_in_symbol:'\\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{{ single_quot_symbol_in_space: { key: :\"single_quot_in_symbol: \" } }}\"",
+""],
+"corrected": [
+"\"this is the {:single_quot_symbol_in_space=>{:key=>:\\\"single_quot_in_symbol: \\\"}}\"",
+""],
+"offenses": [{"at":[1,16,1,83,68],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,84,"{:single_quot_symbol_in_space=>{:key=>:\\\"single_quot_in_symbol: \\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{{ single_quot_symbol_in_space: { key: :\"single_quot_in_symbol: \" } }} literally\"",
+""],
+"corrected": [
+"\"this is the {:single_quot_symbol_in_space=>{:key=>:\\\"single_quot_in_symbol: \\\"}} literally\"",
+""],
+"offenses": [{"at":[1,16,1,83,68],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,84,"{:single_quot_symbol_in_space=>{:key=>:\\\"single_quot_in_symbol: \\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{{ single_quot_symbol_in_space: { key: :\"single_quot_in_symbol: \" } }} with #{{ single_quot_symbol_in_space: { key: :\"single_quot_in_symbol: \" } }} too\"",
+""],
+"corrected": [
+"\"some {:single_quot_symbol_in_space=>{:key=>:\\\"single_quot_in_symbol: \\\"}} with {:single_quot_symbol_in_space=>{:key=>:\\\"single_quot_in_symbol: \\\"}} too\"",
+""],
+"offenses": [
+{"at":[1,9,1,76,68],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,77,"{:single_quot_symbol_in_space=>{:key=>:\\\"single_quot_in_symbol: \\\"}}"]]},
+{"at":[1,86,1,153,68],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[83,154,"{:single_quot_symbol_in_space=>{:key=>:\\\"single_quot_in_symbol: \\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{{ single_quot_symbol_in_space: { key: :\"single_quot_in_symbol: \" } };{ single_quot_symbol_in_space: { key: :\"single_quot_in_symbol: \" } }}\"",
+""],
+"offenses": [{"at":[1,85,1,152,68],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,153,"{:single_quot_symbol_in_space=>{:key=>:\\\"single_quot_in_symbol: \\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{{ single_quot_symbol_in_space: { key: :\"single_quot_in_symbol: \" } }} with #{a} now\"",
+""],
+"corrected": [
+"\"this is {:single_quot_symbol_in_space=>{:key=>:\\\"single_quot_in_symbol: \\\"}} with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,79,68],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,80,"{:single_quot_symbol_in_space=>{:key=>:\\\"single_quot_in_symbol: \\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{{ single_quot_symbol_in_space: { key: :\"single_quot_in_symbol: \" } }} now\"",
+""],
+"corrected": [
+"\"this is #{a} with {:single_quot_symbol_in_space=>{:key=>:\\\"single_quot_in_symbol: \\\"}} now\"",
+""],
+"offenses": [{"at":[1,22,1,89,68],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,90,"{:single_quot_symbol_in_space=>{:key=>:\\\"single_quot_in_symbol: \\\"}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{{ range: { key: 1..2 } }}\"",
+""],
+"corrected": [
+"\"this is the {:range=>{:key=>1..2}}\"",
+""],
+"offenses": [{"at":[1,16,1,39,24],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,40,"{:range=>{:key=>1..2}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{{ range: { key: 1..2 } }} literally\"",
+""],
+"corrected": [
+"\"this is the {:range=>{:key=>1..2}} literally\"",
+""],
+"offenses": [{"at":[1,16,1,39,24],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,40,"{:range=>{:key=>1..2}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{{ range: { key: 1..2 } }} with #{{ range: { key: 1..2 } }} too\"",
+""],
+"corrected": [
+"\"some {:range=>{:key=>1..2}} with {:range=>{:key=>1..2}} too\"",
+""],
+"offenses": [
+{"at":[1,9,1,32,24],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,33,"{:range=>{:key=>1..2}}"]]},
+{"at":[1,42,1,65,24],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[39,66,"{:range=>{:key=>1..2}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{{ range: { key: 1..2 } };{ range: { key: 1..2 } }}\"",
+""],
+"offenses": [{"at":[1,41,1,64,24],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,65,"{:range=>{:key=>1..2}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{{ range: { key: 1..2 } }} with #{a} now\"",
+""],
+"corrected": [
+"\"this is {:range=>{:key=>1..2}} with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,35,24],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,36,"{:range=>{:key=>1..2}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{{ range: { key: 1..2 } }} now\"",
+""],
+"corrected": [
+"\"this is #{a} with {:range=>{:key=>1..2}} now\"",
+""],
+"offenses": [{"at":[1,22,1,45,24],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,46,"{:range=>{:key=>1..2}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{{ range: { key: 1...2 } }}\"",
+""],
+"corrected": [
+"\"this is the {:range=>{:key=>1...2}}\"",
+""],
+"offenses": [{"at":[1,16,1,40,25],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,41,"{:range=>{:key=>1...2}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{{ range: { key: 1...2 } }} literally\"",
+""],
+"corrected": [
+"\"this is the {:range=>{:key=>1...2}} literally\"",
+""],
+"offenses": [{"at":[1,16,1,40,25],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,41,"{:range=>{:key=>1...2}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{{ range: { key: 1...2 } }} with #{{ range: { key: 1...2 } }} too\"",
+""],
+"corrected": [
+"\"some {:range=>{:key=>1...2}} with {:range=>{:key=>1...2}} too\"",
+""],
+"offenses": [
+{"at":[1,9,1,33,25],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,34,"{:range=>{:key=>1...2}}"]]},
+{"at":[1,43,1,67,25],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[40,68,"{:range=>{:key=>1...2}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{{ range: { key: 1...2 } };{ range: { key: 1...2 } }}\"",
+""],
+"offenses": [{"at":[1,42,1,66,25],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,67,"{:range=>{:key=>1...2}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{{ range: { key: 1...2 } }} with #{a} now\"",
+""],
+"corrected": [
+"\"this is {:range=>{:key=>1...2}} with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,36,25],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,37,"{:range=>{:key=>1...2}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{{ range: { key: 1...2 } }} now\"",
+""],
+"corrected": [
+"\"this is #{a} with {:range=>{:key=>1...2}} now\"",
+""],
+"offenses": [{"at":[1,22,1,46,25],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,47,"{:range=>{:key=>1...2}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{{ array: { key: %w[] } }}\"",
+""],
+"corrected": [
+"\"this is the {:array=>{:key=>[]}}\"",
+""],
+"offenses": [{"at":[1,16,1,39,24],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,40,"{:array=>{:key=>[]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{{ array: { key: %w[] } }} literally\"",
+""],
+"corrected": [
+"\"this is the {:array=>{:key=>[]}} literally\"",
+""],
+"offenses": [{"at":[1,16,1,39,24],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,40,"{:array=>{:key=>[]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{{ array: { key: %w[] } }} with #{{ array: { key: %w[] } }} too\"",
+""],
+"corrected": [
+"\"some {:array=>{:key=>[]}} with {:array=>{:key=>[]}} too\"",
+""],
+"offenses": [
+{"at":[1,9,1,32,24],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,33,"{:array=>{:key=>[]}}"]]},
+{"at":[1,42,1,65,24],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[39,66,"{:array=>{:key=>[]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{{ array: { key: %w[] } };{ array: { key: %w[] } }}\"",
+""],
+"offenses": [{"at":[1,41,1,64,24],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,65,"{:array=>{:key=>[]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{{ array: { key: %w[] } }} with #{a} now\"",
+""],
+"corrected": [
+"\"this is {:array=>{:key=>[]}} with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,35,24],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,36,"{:array=>{:key=>[]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{{ array: { key: %w[] } }} now\"",
+""],
+"corrected": [
+"\"this is #{a} with {:array=>{:key=>[]}} now\"",
+""],
+"offenses": [{"at":[1,22,1,45,24],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,46,"{:array=>{:key=>[]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{{ array: { key: %w[v1] } }}\"",
+""],
+"corrected": [
+"\"this is the {:array=>{:key=>[\\\"v1\\\"]}}\"",
+""],
+"offenses": [{"at":[1,16,1,41,26],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,42,"{:array=>{:key=>[\\\"v1\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{{ array: { key: %w[v1] } }} literally\"",
+""],
+"corrected": [
+"\"this is the {:array=>{:key=>[\\\"v1\\\"]}} literally\"",
+""],
+"offenses": [{"at":[1,16,1,41,26],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,42,"{:array=>{:key=>[\\\"v1\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{{ array: { key: %w[v1] } }} with #{{ array: { key: %w[v1] } }} too\"",
+""],
+"corrected": [
+"\"some {:array=>{:key=>[\\\"v1\\\"]}} with {:array=>{:key=>[\\\"v1\\\"]}} too\"",
+""],
+"offenses": [
+{"at":[1,9,1,34,26],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,35,"{:array=>{:key=>[\\\"v1\\\"]}}"]]},
+{"at":[1,44,1,69,26],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[41,70,"{:array=>{:key=>[\\\"v1\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{{ array: { key: %w[v1] } };{ array: { key: %w[v1] } }}\"",
+""],
+"offenses": [{"at":[1,43,1,68,26],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,69,"{:array=>{:key=>[\\\"v1\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{{ array: { key: %w[v1] } }} with #{a} now\"",
+""],
+"corrected": [
+"\"this is {:array=>{:key=>[\\\"v1\\\"]}} with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,37,26],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,38,"{:array=>{:key=>[\\\"v1\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{{ array: { key: %w[v1] } }} now\"",
+""],
+"corrected": [
+"\"this is #{a} with {:array=>{:key=>[\\\"v1\\\"]}} now\"",
+""],
+"offenses": [{"at":[1,22,1,47,26],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,48,"{:array=>{:key=>[\\\"v1\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{{ array: { key: %w[v1 v2] } }}\"",
+""],
+"corrected": [
+"\"this is the {:array=>{:key=>[\\\"v1\\\", \\\"v2\\\"]}}\"",
+""],
+"offenses": [{"at":[1,16,1,44,29],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,45,"{:array=>{:key=>[\\\"v1\\\", \\\"v2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{{ array: { key: %w[v1 v2] } }} literally\"",
+""],
+"corrected": [
+"\"this is the {:array=>{:key=>[\\\"v1\\\", \\\"v2\\\"]}} literally\"",
+""],
+"offenses": [{"at":[1,16,1,44,29],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,45,"{:array=>{:key=>[\\\"v1\\\", \\\"v2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{{ array: { key: %w[v1 v2] } }} with #{{ array: { key: %w[v1 v2] } }} too\"",
+""],
+"corrected": [
+"\"some {:array=>{:key=>[\\\"v1\\\", \\\"v2\\\"]}} with {:array=>{:key=>[\\\"v1\\\", \\\"v2\\\"]}} too\"",
+""],
+"offenses": [
+{"at":[1,9,1,37,29],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,38,"{:array=>{:key=>[\\\"v1\\\", \\\"v2\\\"]}}"]]},
+{"at":[1,47,1,75,29],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[44,76,"{:array=>{:key=>[\\\"v1\\\", \\\"v2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{{ array: { key: %w[v1 v2] } };{ array: { key: %w[v1 v2] } }}\"",
+""],
+"offenses": [{"at":[1,46,1,74,29],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,75,"{:array=>{:key=>[\\\"v1\\\", \\\"v2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{{ array: { key: %w[v1 v2] } }} with #{a} now\"",
+""],
+"corrected": [
+"\"this is {:array=>{:key=>[\\\"v1\\\", \\\"v2\\\"]}} with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,40,29],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,41,"{:array=>{:key=>[\\\"v1\\\", \\\"v2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{{ array: { key: %w[v1 v2] } }} now\"",
+""],
+"corrected": [
+"\"this is #{a} with {:array=>{:key=>[\\\"v1\\\", \\\"v2\\\"]}} now\"",
+""],
+"offenses": [{"at":[1,22,1,50,29],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,51,"{:array=>{:key=>[\\\"v1\\\", \\\"v2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{{ array: { key: %i[s1 s2] } }}\"",
+""],
+"corrected": [
+"\"this is the {:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}\"",
+""],
+"offenses": [{"at":[1,16,1,44,29],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,45,"{:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{{ array: { key: %i[s1 s2] } }} literally\"",
+""],
+"corrected": [
+"\"this is the {:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}} literally\"",
+""],
+"offenses": [{"at":[1,16,1,44,29],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,45,"{:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{{ array: { key: %i[s1 s2] } }} with #{{ array: { key: %i[s1 s2] } }} too\"",
+""],
+"corrected": [
+"\"some {:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}} with {:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}} too\"",
+""],
+"offenses": [
+{"at":[1,9,1,37,29],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,38,"{:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}"]]},
+{"at":[1,47,1,75,29],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[44,76,"{:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{{ array: { key: %i[s1 s2] } };{ array: { key: %i[s1 s2] } }}\"",
+""],
+"offenses": [{"at":[1,46,1,74,29],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,75,"{:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{{ array: { key: %i[s1 s2] } }} with #{a} now\"",
+""],
+"corrected": [
+"\"this is {:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}} with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,40,29],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,41,"{:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{{ array: { key: %i[s1 s2] } }} now\"",
+""],
+"corrected": [
+"\"this is #{a} with {:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}} now\"",
+""],
+"offenses": [{"at":[1,22,1,50,29],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,51,"{:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{{ array: { key: %I[s1 s2] } }}\"",
+""],
+"corrected": [
+"\"this is the {:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}\"",
+""],
+"offenses": [{"at":[1,16,1,44,29],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,45,"{:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{{ array: { key: %I[s1 s2] } }} literally\"",
+""],
+"corrected": [
+"\"this is the {:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}} literally\"",
+""],
+"offenses": [{"at":[1,16,1,44,29],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,45,"{:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{{ array: { key: %I[s1 s2] } }} with #{{ array: { key: %I[s1 s2] } }} too\"",
+""],
+"corrected": [
+"\"some {:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}} with {:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}} too\"",
+""],
+"offenses": [
+{"at":[1,9,1,37,29],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,38,"{:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}"]]},
+{"at":[1,47,1,75,29],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[44,76,"{:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{{ array: { key: %I[s1 s2] } };{ array: { key: %I[s1 s2] } }}\"",
+""],
+"offenses": [{"at":[1,46,1,74,29],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,75,"{:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{{ array: { key: %I[s1 s2] } }} with #{a} now\"",
+""],
+"corrected": [
+"\"this is {:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}} with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,40,29],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,41,"{:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{{ array: { key: %I[s1 s2] } }} now\"",
+""],
+"corrected": [
+"\"this is #{a} with {:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}} now\"",
+""],
+"offenses": [{"at":[1,22,1,50,29],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,51,"{:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{{ array: { key: %i[s1     s2] } }}\"",
+""],
+"corrected": [
+"\"this is the {:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}\"",
+""],
+"offenses": [{"at":[1,16,1,48,33],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,49,"{:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{{ array: { key: %i[s1     s2] } }} literally\"",
+""],
+"corrected": [
+"\"this is the {:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}} literally\"",
+""],
+"offenses": [{"at":[1,16,1,48,33],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,49,"{:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{{ array: { key: %i[s1     s2] } }} with #{{ array: { key: %i[s1     s2] } }} too\"",
+""],
+"corrected": [
+"\"some {:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}} with {:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}} too\"",
+""],
+"offenses": [
+{"at":[1,9,1,41,33],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,42,"{:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}"]]},
+{"at":[1,51,1,83,33],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[48,84,"{:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{{ array: { key: %i[s1     s2] } };{ array: { key: %i[s1     s2] } }}\"",
+""],
+"offenses": [{"at":[1,50,1,82,33],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,83,"{:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{{ array: { key: %i[s1     s2] } }} with #{a} now\"",
+""],
+"corrected": [
+"\"this is {:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}} with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,44,33],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,45,"{:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{{ array: { key: %i[s1     s2] } }} now\"",
+""],
+"corrected": [
+"\"this is #{a} with {:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}} now\"",
+""],
+"offenses": [{"at":[1,22,1,54,33],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,55,"{:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{{ array: { key: %i[ s1   s2 ] } }}\"",
+""],
+"corrected": [
+"\"this is the {:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}\"",
+""],
+"offenses": [{"at":[1,16,1,48,33],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,49,"{:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{{ array: { key: %i[ s1   s2 ] } }} literally\"",
+""],
+"corrected": [
+"\"this is the {:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}} literally\"",
+""],
+"offenses": [{"at":[1,16,1,48,33],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,49,"{:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{{ array: { key: %i[ s1   s2 ] } }} with #{{ array: { key: %i[ s1   s2 ] } }} too\"",
+""],
+"corrected": [
+"\"some {:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}} with {:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}} too\"",
+""],
+"offenses": [
+{"at":[1,9,1,41,33],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,42,"{:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}"]]},
+{"at":[1,51,1,83,33],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[48,84,"{:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{{ array: { key: %i[ s1   s2 ] } };{ array: { key: %i[ s1   s2 ] } }}\"",
+""],
+"offenses": [{"at":[1,50,1,82,33],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,83,"{:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{{ array: { key: %i[ s1   s2 ] } }} with #{a} now\"",
+""],
+"corrected": [
+"\"this is {:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}} with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,44,33],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,45,"{:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{{ array: { key: %i[ s1   s2 ] } }} now\"",
+""],
+"corrected": [
+"\"this is #{a} with {:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}} now\"",
+""],
+"offenses": [{"at":[1,22,1,54,33],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,55,"{:array=>{:key=>[\\\"s1\\\", \\\"s2\\\"]}}"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:279", "ruby": "2.7",
+"source": [
+"\"#{..'a'}\"",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:285", "ruby": "2.7",
+"source": [
+"\"#{:a..}\"",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:291", "ruby": "2.7",
+"source": [
+"\"#{nil..}\"",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:297", "ruby": "2.7",
+"source": [
+"\"#{1r..}\"",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{nil}\"",
+""],
+"corrected": [
+"\"this is the \"",
+""],
+"offenses": [{"at":[1,16,1,18,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,19,""]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{nil} literally\"",
+""],
+"corrected": [
+"\"this is the  literally\"",
+""],
+"offenses": [{"at":[1,16,1,18,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,19,""]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{nil} with #{nil} too\"",
+""],
+"corrected": [
+"\"some  with  too\"",
+""],
+"offenses": [
+{"at":[1,9,1,11,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,12,""]]},
+{"at":[1,21,1,23,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[18,24,""]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{nil;nil}\"",
+""],
+"offenses": [{"at":[1,20,1,22,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,23,""]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{nil} with #{a} now\"",
+""],
+"corrected": [
+"\"this is  with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,15,""]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{nil} now\"",
+""],
+"corrected": [
+"\"this is #{a} with  now\"",
+""],
+"offenses": [{"at":[1,22,1,24,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,25,""]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{1..2}\"",
+""],
+"corrected": [
+"\"this is the 1..2\"",
+""],
+"offenses": [{"at":[1,16,1,19,4],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,20,"1..2"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{1..2} literally\"",
+""],
+"corrected": [
+"\"this is the 1..2 literally\"",
+""],
+"offenses": [{"at":[1,16,1,19,4],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,20,"1..2"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{1..2} with #{1..2} too\"",
+""],
+"corrected": [
+"\"some 1..2 with 1..2 too\"",
+""],
+"offenses": [
+{"at":[1,9,1,12,4],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,13,"1..2"]]},
+{"at":[1,22,1,25,4],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,26,"1..2"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{1..2;1..2}\"",
+""],
+"offenses": [{"at":[1,21,1,24,4],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,25,"1..2"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{1..2} with #{a} now\"",
+""],
+"corrected": [
+"\"this is 1..2 with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,15,4],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,16,"1..2"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{1..2} now\"",
+""],
+"corrected": [
+"\"this is #{a} with 1..2 now\"",
+""],
+"offenses": [{"at":[1,22,1,25,4],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,26,"1..2"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{1...2}\"",
+""],
+"corrected": [
+"\"this is the 1...2\"",
+""],
+"offenses": [{"at":[1,16,1,20,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,21,"1...2"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{1...2} literally\"",
+""],
+"corrected": [
+"\"this is the 1...2 literally\"",
+""],
+"offenses": [{"at":[1,16,1,20,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,21,"1...2"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{1...2} with #{1...2} too\"",
+""],
+"corrected": [
+"\"some 1...2 with 1...2 too\"",
+""],
+"offenses": [
+{"at":[1,9,1,13,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,14,"1...2"]]},
+{"at":[1,23,1,27,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[20,28,"1...2"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{1...2;1...2}\"",
+""],
+"offenses": [{"at":[1,22,1,26,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,27,"1...2"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{1...2} with #{a} now\"",
+""],
+"corrected": [
+"\"this is 1...2 with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,16,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,17,"1...2"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{1...2} now\"",
+""],
+"corrected": [
+"\"this is #{a} with 1...2 now\"",
+""],
+"offenses": [{"at":[1,22,1,26,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,27,"1...2"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{..2}\"",
+""],
+"corrected": [
+"\"this is the ..2\"",
+""],
+"offenses": [{"at":[1,16,1,18,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,19,"..2"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{..2} literally\"",
+""],
+"corrected": [
+"\"this is the ..2 literally\"",
+""],
+"offenses": [{"at":[1,16,1,18,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,19,"..2"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{..2} with #{..2} too\"",
+""],
+"corrected": [
+"\"some ..2 with ..2 too\"",
+""],
+"offenses": [
+{"at":[1,9,1,11,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,12,"..2"]]},
+{"at":[1,21,1,23,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[18,24,"..2"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{..2;..2}\"",
+""],
+"offenses": [{"at":[1,20,1,22,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,23,"..2"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{..2} with #{a} now\"",
+""],
+"corrected": [
+"\"this is ..2 with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,15,"..2"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{..2} now\"",
+""],
+"corrected": [
+"\"this is #{a} with ..2 now\"",
+""],
+"offenses": [{"at":[1,22,1,24,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,25,"..2"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{1..}\"",
+""],
+"corrected": [
+"\"this is the 1..\"",
+""],
+"offenses": [{"at":[1,16,1,18,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,19,"1.."]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{1..} literally\"",
+""],
+"corrected": [
+"\"this is the 1.. literally\"",
+""],
+"offenses": [{"at":[1,16,1,18,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,19,"1.."]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{1..} with #{1..} too\"",
+""],
+"corrected": [
+"\"some 1.. with 1.. too\"",
+""],
+"offenses": [
+{"at":[1,9,1,11,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,12,"1.."]]},
+{"at":[1,21,1,23,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[18,24,"1.."]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{1..;1..}\"",
+""],
+"offenses": [{"at":[1,20,1,22,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,23,"1.."]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{1..} with #{a} now\"",
+""],
+"corrected": [
+"\"this is 1.. with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,15,"1.."]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{1..} now\"",
+""],
+"corrected": [
+"\"this is #{a} with 1.. now\"",
+""],
+"offenses": [{"at":[1,22,1,24,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,25,"1.."]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{1.5...}\"",
+""],
+"corrected": [
+"\"this is the 1.5...\"",
+""],
+"offenses": [{"at":[1,16,1,21,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,22,"1.5..."]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{1.5...} literally\"",
+""],
+"corrected": [
+"\"this is the 1.5... literally\"",
+""],
+"offenses": [{"at":[1,16,1,21,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,22,"1.5..."]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{1.5...} with #{1.5...} too\"",
+""],
+"corrected": [
+"\"some 1.5... with 1.5... too\"",
+""],
+"offenses": [
+{"at":[1,9,1,14,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,15,"1.5..."]]},
+{"at":[1,24,1,29,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[21,30,"1.5..."]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{1.5...;1.5...}\"",
+""],
+"offenses": [{"at":[1,23,1,28,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,29,"1.5..."]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{1.5...} with #{a} now\"",
+""],
+"corrected": [
+"\"this is 1.5... with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,17,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,18,"1.5..."]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{1.5...} now\"",
+""],
+"corrected": [
+"\"this is #{a} with 1.5... now\"",
+""],
+"offenses": [{"at":[1,22,1,27,6],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,28,"1.5..."]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{true}\"",
+""],
+"corrected": [
+"\"this is the true\"",
+""],
+"offenses": [{"at":[1,16,1,19,4],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,20,"true"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{true} literally\"",
+""],
+"corrected": [
+"\"this is the true literally\"",
+""],
+"offenses": [{"at":[1,16,1,19,4],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,20,"true"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{true} with #{true} too\"",
+""],
+"corrected": [
+"\"some true with true too\"",
+""],
+"offenses": [
+{"at":[1,9,1,12,4],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,13,"true"]]},
+{"at":[1,22,1,25,4],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,26,"true"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{true;true}\"",
+""],
+"offenses": [{"at":[1,21,1,24,4],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,25,"true"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{true} with #{a} now\"",
+""],
+"corrected": [
+"\"this is true with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,15,4],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,16,"true"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{true} now\"",
+""],
+"corrected": [
+"\"this is #{a} with true now\"",
+""],
+"offenses": [{"at":[1,22,1,25,4],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,26,"true"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:22", "ruby": "2.7",
+"source": [
+"\"this is the #{false}\"",
+""],
+"corrected": [
+"\"this is the false\"",
+""],
+"offenses": [{"at":[1,16,1,20,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,21,"false"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:33", "ruby": "2.7",
+"source": [
+"\"this is the #{false} literally\"",
+""],
+"corrected": [
+"\"this is the false literally\"",
+""],
+"offenses": [{"at":[1,16,1,20,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,21,"false"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:44", "ruby": "2.7",
+"source": [
+"\"some #{false} with #{false} too\"",
+""],
+"corrected": [
+"\"some false with false too\"",
+""],
+"offenses": [
+{"at":[1,9,1,13,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,14,"false"]]},
+{"at":[1,23,1,27,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[20,28,"false"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"this is the #{false;false}\"",
+""],
+"offenses": [{"at":[1,22,1,26,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,27,"false"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:58", "ruby": "2.7",
+"source": [
+"\"this is #{false} with #{a} now\"",
+""],
+"corrected": [
+"\"this is false with #{a} now\"",
+""],
+"offenses": [{"at":[1,12,1,16,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[9,17,"false"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"this is #{a} with #{false} now\"",
+""],
+"corrected": [
+"\"this is #{a} with false now\"",
+""],
+"offenses": [{"at":[1,22,1,26,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[19,27,"false"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:307", "ruby": "2.7",
+"source": [
+"%W[#{\"this interpolation\"} is significant]",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:313", "ruby": "2.7",
+"source": [
+"%W[#{\"\"} is significant]",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:319", "ruby": "2.7",
+"source": [
+"%W[#{:\"this interpolation\"} is significant]",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:325", "ruby": "2.7",
+"source": [
+"%W[#{[\"this interpolation\"]} is significant]",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:331", "ruby": "2.7",
+"source": [
+"%W[#{[:\"this interpolation\"]} is significant]",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:337", "ruby": "2.7",
+"source": [
+"%W[this #{\"interpolation\"} is not significant]",
+""],
+"corrected": [
+"%W[this interpolation is not significant]",
+""],
+"offenses": [{"at":[1,11,1,25,15],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[8,26,"interpolation"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:348", "ruby": "2.7",
+"source": [
+"%W[this #{:interpolation} is not significant]",
+""],
+"corrected": [
+"%W[this interpolation is not significant]",
+""],
+"offenses": [{"at":[1,11,1,24,14],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[8,25,"interpolation"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:359", "ruby": "2.7",
+"source": [
+"%W[this #{[\"interpolation\"]} is not significant]",
+""],
+"corrected": [
+"%W[this [\\\"interpolation\\\"] is not significant]",
+""],
+"offenses": [{"at":[1,11,1,27,17],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[8,28,"[\\\"interpolation\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:370", "ruby": "2.7",
+"source": [
+"%W[this #{[:interpolation]} is not significant]",
+""],
+"corrected": [
+"%W[this [:interpolation] is not significant]",
+""],
+"offenses": [{"at":[1,11,1,26,16],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[8,27,"[:interpolation]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:307", "ruby": "2.7",
+"source": [
+"%I[#{\"this interpolation\"} is significant]",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:313", "ruby": "2.7",
+"source": [
+"%I[#{\"\"} is significant]",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:319", "ruby": "2.7",
+"source": [
+"%I[#{:\"this interpolation\"} is significant]",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:325", "ruby": "2.7",
+"source": [
+"%I[#{[\"this interpolation\"]} is significant]",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:331", "ruby": "2.7",
+"source": [
+"%I[#{[:\"this interpolation\"]} is significant]",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:337", "ruby": "2.7",
+"source": [
+"%I[this #{\"interpolation\"} is not significant]",
+""],
+"corrected": [
+"%I[this interpolation is not significant]",
+""],
+"offenses": [{"at":[1,11,1,25,15],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[8,26,"interpolation"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:348", "ruby": "2.7",
+"source": [
+"%I[this #{:interpolation} is not significant]",
+""],
+"corrected": [
+"%I[this interpolation is not significant]",
+""],
+"offenses": [{"at":[1,11,1,24,14],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[8,25,"interpolation"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:359", "ruby": "2.7",
+"source": [
+"%I[this #{[\"interpolation\"]} is not significant]",
+""],
+"corrected": [
+"%I[this [\\\"interpolation\\\"] is not significant]",
+""],
+"offenses": [{"at":[1,11,1,27,17],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[8,28,"[\\\"interpolation\\\"]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:370", "ruby": "2.7",
+"source": [
+"%I[this #{[:interpolation]} is not significant]",
+""],
+"corrected": [
+"%I[this [:interpolation] is not significant]",
+""],
+"offenses": [{"at":[1,11,1,26,16],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[8,27,"[:interpolation]"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:397", "ruby": "2.7",
+"source": [
+"%(\"this is #{__FILE__} silly\")",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:403", "ruby": "2.7",
+"source": [
+"\"this is the #{__FILE__} #{1}\"",
+""],
+"corrected": [
+"\"this is the #{__FILE__} 1\"",
+""],
+"offenses": [{"at":[1,28,1,28,1],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[25,29,"1"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:397", "ruby": "2.7",
+"source": [
+"%(\"this is #{__LINE__} silly\")",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:403", "ruby": "2.7",
+"source": [
+"\"this is the #{__LINE__} #{1}\"",
+""],
+"corrected": [
+"\"this is the #{__LINE__} 1\"",
+""],
+"offenses": [{"at":[1,28,1,28,1],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[25,29,"1"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:397", "ruby": "2.7",
+"source": [
+"%(\"this is #{__END__} silly\")",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:403", "ruby": "2.7",
+"source": [
+"\"this is the #{__END__} #{1}\"",
+""],
+"corrected": [
+"\"this is the #{__END__} 1\"",
+""],
+"offenses": [{"at":[1,27,1,27,1],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[24,28,"1"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:397", "ruby": "2.7",
+"source": [
+"%(\"this is #{__ENCODING__} silly\")",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:403", "ruby": "2.7",
+"source": [
+"\"this is the #{__ENCODING__} #{1}\"",
+""],
+"corrected": [
+"\"this is the #{__ENCODING__} 1\"",
+""],
+"offenses": [{"at":[1,32,1,32,1],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[29,33,"1"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:422", "ruby": "2.7",
+"source": [
+"\"this is the #{'foo'}\"",
+""],
+"corrected": [
+"\"this is the foo\"",
+""],
+"offenses": [{"at":[1,16,1,20,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,21,"foo"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:422", "ruby": "2.7",
+"source": [
+"\"this is the #{\"foo\"}\"",
+""],
+"corrected": [
+"\"this is the foo\"",
+""],
+"offenses": [{"at":[1,16,1,20,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,21,"foo"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:628", "ruby": "2.7",
+"source": [
+":\"this is the #{42}\"",
+""],
+"corrected": [
+":\"this is the 42\"",
+""],
+"offenses": [{"at":[1,17,1,18,2],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[14,19,"42"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:639", "ruby": "2.7",
+"source": [
+"`this is the #{42}`",
+""],
+"corrected": [
+"`this is the 42`",
+""],
+"offenses": [{"at":[1,16,1,17,2],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,18,"42"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:650", "ruby": "2.7",
+"source": [
+"/this is the #{42}/",
+""],
+"corrected": [
+"/this is the 42/",
+""],
+"offenses": [{"at":[1,16,1,17,2],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[13,18,"42"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:664", "ruby": "2.7",
+"source": [
+"/test#{'/'}test/",
+""],
+"corrected": [
+"/test\\/test/",
+""],
+"offenses": [{"at":[1,8,1,10,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[5,11,"\\/"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:675", "ruby": "2.7",
+"source": [
+"/test#{'/a/b/c/'}test/",
+""],
+"corrected": [
+"/test\\/a\\/b\\/c\\/test/",
+""],
+"offenses": [{"at":[1,8,1,16,9],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[5,17,"\\/a\\/b\\/c\\/"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:686", "ruby": "2.7",
+"source": [
+"/test#{'\\\\/'}test/",
+""],
+"corrected": [
+"/test\\/test/",
+""],
+"offenses": [{"at":[1,8,1,12,5],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[5,13,"\\/"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:697", "ruby": "2.7",
+"source": [
+"/test#{'\\\\\\\\/'}test/",
+""],
+"corrected": [
+"/test\\\\\\/test/",
+""],
+"offenses": [{"at":[1,8,1,14,7],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[5,15,"\\\\\\/"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:710", "ruby": "2.7",
+"source": [
+"%r{test#{'/'}test}",
+""],
+"corrected": [
+"%r{test/test}",
+""],
+"offenses": [{"at":[1,10,1,12,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[7,13,"/"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:723", "ruby": "2.7",
+"source": [
+"\"test#{'/'}test\"",
+""],
+"corrected": [
+"\"test/test\"",
+""],
+"offenses": [{"at":[1,8,1,10,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[5,11,"/"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:736", "ruby": "2.7",
+"source": [
+"\"#{\"\\201\\203\"}\"",
+""],
+"corrected": [
+"\"\\201\\203\"",
+""],
+"offenses": [{"at":[1,4,1,13,10],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[1,14,"\\201\\203"]]}]},
+{"spec": "lint/literal_in_interpolation_spec.rb:756", "ruby": "2.7",
+"source": [
+"%r{foo#{'{'}bar}",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:762", "ruby": "2.7",
+"source": [
+"%(foo#{')'}bar)",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:768", "ruby": "2.7",
+"source": [
+"`foo#{'`'}bar`",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:774", "ruby": "2.7",
+"source": [
+"%W[foo#{']'}bar]",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:780", "ruby": "2.7",
+"source": [
+"%/foo#{'/'}bar/",
+""],
+"offenses": []},
+{"spec": "lint/literal_in_interpolation_spec.rb:786", "ruby": "2.7",
+"source": [
+"%Q\"foo#{'\"'}bar\"",
+""],
+"corrected": [
+"%Q\"foo\\\"bar\"",
+""],
+"offenses": [{"at":[1,9,1,11,3],"severity":"warning","message":"Literal interpolation detected.","correctable":true,"safe":true,"edits":[[6,12,"\\\""]]}]}
+]
+}

@@ -1,0 +1,28 @@
+{
+"cop": "Lint/ScriptPermission",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/script_permission_spec.rb:80", "ruby": "2.7", "file": "tmp/file",
+"source": ["#!/usr/bin/ruby"],
+"offenses": []},
+{"spec": "lint/script_permission_spec.rb:86", "ruby": "2.7", "file": "tmp/file",
+"source": ["puts \"hello\""],
+"offenses": []},
+{"spec": "lint/script_permission_spec.rb:92", "ruby": "2.7", "file": "tmp/file",
+"source": [""],
+"offenses": []},
+{"spec": "lint/script_permission_spec.rb:102", "ruby": "2.7",
+"source": ["#!/usr/bin/ruby"],
+"offenses": []},
+{"spec": "lint/script_permission_spec.rb:108", "ruby": "2.7",
+"source": [
+"#!/usr/bin/ruby",
+"puts 'hello, world'",
+""],
+"offenses": []}
+]
+}

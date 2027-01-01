@@ -1,0 +1,79 @@
+{
+"cop": "Style/WhileUntilDo",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/while_until_do_spec.rb:4", "ruby": "2.7",
+"source": [
+"while cond do",
+"end",
+""],
+"corrected": [
+"while cond",
+"end",
+""],
+"offenses": [{"at":[1,12,1,13,2],"severity":"convention","message":"Do not use `do` with multi-line `while`.","correctable":true,"safe":true,"edits":[[10,13,""]]}]},
+{"spec": "style/while_until_do_spec.rb:17", "ruby": "2.7",
+"source": [
+"until cond do",
+"end",
+""],
+"corrected": [
+"until cond",
+"end",
+""],
+"offenses": [{"at":[1,12,1,13,2],"severity":"convention","message":"Do not use `do` with multi-line `until`.","correctable":true,"safe":true,"edits":[[10,13,""]]}]},
+{"spec": "style/while_until_do_spec.rb:30", "ruby": "2.7",
+"source": [
+"while i < 3 do",
+"  i += 1",
+"end",
+""],
+"corrected": [
+"while i < 3",
+"  i += 1",
+"end",
+""],
+"offenses": [{"at":[1,13,1,14,2],"severity":"convention","message":"Do not use `do` with multi-line `while`.","correctable":true,"safe":true,"edits":[[11,14,""]]}]},
+{"spec": "style/while_until_do_spec.rb:45", "ruby": "2.7",
+"source": ["while cond do something end"],
+"offenses": []},
+{"spec": "style/while_until_do_spec.rb:49", "ruby": "2.7",
+"source": ["until cond do something end"],
+"offenses": []},
+{"spec": "style/while_until_do_spec.rb:53", "ruby": "2.7",
+"source": [
+"while i < 3 do i += 1",
+"end",
+""],
+"offenses": []},
+{"spec": "style/while_until_do_spec.rb:60", "ruby": "2.7",
+"source": [
+"until i >= 3 do i += 1",
+"end",
+""],
+"offenses": []},
+{"spec": "style/while_until_do_spec.rb:67", "ruby": "2.7",
+"source": [
+"while i < 3 ||",
+"      j < 3 do i += 1",
+"end",
+""],
+"offenses": []},
+{"spec": "style/while_until_do_spec.rb:75", "ruby": "2.7",
+"source": [
+"while cond",
+"end",
+""],
+"offenses": []},
+{"spec": "style/while_until_do_spec.rb:82", "ruby": "2.7",
+"source": [
+"until cond",
+"end",
+""],
+"offenses": []}
+]
+}

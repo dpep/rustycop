@@ -1,0 +1,51 @@
+{
+"cop": "Gemspec/RubyVersionGlobalsUsage",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Severity": "warning",
+"Include": ["**/*.gemspec"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "gemspec/ruby_version_globals_usage_spec.rb:4", "ruby": "2.7",
+"source": [
+"Gem::Specification.new do |spec|",
+"  RUBY_VERSION",
+"end",
+""],
+"offenses": [{"at":[2,3,2,14,12],"severity":"warning","message":"Do not use `RUBY_VERSION` in gemspec file.","correctable":false}]},
+{"spec": "gemspec/ruby_version_globals_usage_spec.rb:13", "ruby": "2.7",
+"source": [
+"Gem::Specification.new do |spec|",
+"  ::RUBY_VERSION",
+"end",
+""],
+"offenses": [{"at":[2,3,2,16,14],"severity":"warning","message":"Do not use `::RUBY_VERSION` in gemspec file.","correctable":false}]},
+{"spec": "gemspec/ruby_version_globals_usage_spec.rb:22", "ruby": "2.7",
+"source": [
+"Gem::Specification.new do |spec|",
+"  Ruby::VERSION",
+"end",
+""],
+"offenses": [{"at":[2,3,2,15,13],"severity":"warning","message":"Do not use `Ruby::VERSION` in gemspec file.","correctable":false}]},
+{"spec": "gemspec/ruby_version_globals_usage_spec.rb:31", "ruby": "2.7",
+"source": [
+"Gem::Specification.new do |spec|",
+"  ::Ruby::VERSION",
+"end",
+""],
+"offenses": [{"at":[2,3,2,17,15],"severity":"warning","message":"Do not use `::Ruby::VERSION` in gemspec file.","correctable":false}]},
+{"spec": "gemspec/ruby_version_globals_usage_spec.rb:40", "ruby": "2.7",
+"source": [
+"Gem::Specification.new do |spec|",
+"end",
+""],
+"offenses": []},
+{"spec": "gemspec/ruby_version_globals_usage_spec.rb:47", "ruby": "2.7",
+"source": [
+"RUBY_VERSION",
+""],
+"offenses": []}
+]
+}

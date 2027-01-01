@@ -1,0 +1,58 @@
+{
+"cop": "Style/Strip",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/strip_spec.rb:4", "ruby": "2.7",
+"source": [
+"str.lstrip.rstrip",
+""],
+"corrected": [
+"str.strip",
+""],
+"offenses": [{"at":[1,5,1,17,13],"severity":"convention","message":"Use `strip` instead of `lstrip.rstrip`.","correctable":true,"safe":true,"edits":[[4,17,"strip"]]}]},
+{"spec": "style/strip_spec.rb:15", "ruby": "2.7",
+"source": [
+"str&.lstrip.rstrip",
+""],
+"corrected": [
+"str&.strip",
+""],
+"offenses": [{"at":[1,6,1,18,13],"severity":"convention","message":"Use `strip` instead of `lstrip.rstrip`.","correctable":true,"safe":true,"edits":[[5,18,"strip"]]}]},
+{"spec": "style/strip_spec.rb:26", "ruby": "2.7",
+"source": [
+"str&.lstrip&.rstrip",
+""],
+"corrected": [
+"str&.strip",
+""],
+"offenses": [{"at":[1,6,1,19,14],"severity":"convention","message":"Use `strip` instead of `lstrip&.rstrip`.","correctable":true,"safe":true,"edits":[[5,19,"strip"]]}]},
+{"spec": "style/strip_spec.rb:37", "ruby": "2.7",
+"source": [
+"str.rstrip.lstrip",
+""],
+"corrected": [
+"str.strip",
+""],
+"offenses": [{"at":[1,5,1,17,13],"severity":"convention","message":"Use `strip` instead of `rstrip.lstrip`.","correctable":true,"safe":true,"edits":[[4,17,"strip"]]}]},
+{"spec": "style/strip_spec.rb:48", "ruby": "2.7",
+"source": [
+"str&.rstrip.lstrip",
+""],
+"corrected": [
+"str&.strip",
+""],
+"offenses": [{"at":[1,6,1,18,13],"severity":"convention","message":"Use `strip` instead of `rstrip.lstrip`.","correctable":true,"safe":true,"edits":[[5,18,"strip"]]}]},
+{"spec": "style/strip_spec.rb:59", "ruby": "2.7",
+"source": [
+"str&.rstrip&.lstrip",
+""],
+"corrected": [
+"str&.strip",
+""],
+"offenses": [{"at":[1,6,1,19,14],"severity":"convention","message":"Use `strip` instead of `rstrip&.lstrip`.","correctable":true,"safe":true,"edits":[[5,19,"strip"]]}]}
+]
+}

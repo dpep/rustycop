@@ -1,0 +1,222 @@
+{
+"cop": "Lint/ArrayLiteralInRegexp",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/array_literal_in_regexp_spec.rb:68", "ruby": "2.7",
+"source": [
+"/[abc]/",
+""],
+"offenses": []},
+{"spec": "lint/array_literal_in_regexp_spec.rb:74", "ruby": "2.7",
+"source": [
+"/#{foo}/",
+""],
+"offenses": []},
+{"spec": "lint/array_literal_in_regexp_spec.rb:80", "ruby": "2.7",
+"source": [
+"\"#{%w[a b c]}\"",
+""],
+"offenses": []},
+{"spec": "lint/array_literal_in_regexp_spec.rb:86", "ruby": "2.7",
+"source": [
+"/#{}/",
+""],
+"offenses": []},
+{"spec": "lint/array_literal_in_regexp_spec.rb:5", "ruby": "2.7",
+"source": [
+"/#{%w[a]}/",
+""],
+"corrected": [
+"/[a]/",
+""],
+"offenses": [{"at":[1,2,1,9,8],"severity":"warning","message":"Use a character class instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[1,9,"[a]"]]}]},
+{"spec": "lint/array_literal_in_regexp_spec.rb:5", "ruby": "2.7",
+"source": [
+"/#{%w[a b c]}/",
+""],
+"corrected": [
+"/[abc]/",
+""],
+"offenses": [{"at":[1,2,1,13,12],"severity":"warning","message":"Use a character class instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[1,13,"[abc]"]]}]},
+{"spec": "lint/array_literal_in_regexp_spec.rb:5", "ruby": "2.7",
+"source": [
+"/#{[\"a\", \"b\", \"c\"]}/",
+""],
+"corrected": [
+"/[abc]/",
+""],
+"offenses": [{"at":[1,2,1,19,18],"severity":"warning","message":"Use a character class instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[1,19,"[abc]"]]}]},
+{"spec": "lint/array_literal_in_regexp_spec.rb:5", "ruby": "2.7",
+"source": [
+"/#{%i[a b c]}/",
+""],
+"corrected": [
+"/[abc]/",
+""],
+"offenses": [{"at":[1,2,1,13,12],"severity":"warning","message":"Use a character class instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[1,13,"[abc]"]]}]},
+{"spec": "lint/array_literal_in_regexp_spec.rb:5", "ruby": "2.7",
+"source": [
+"/#{[:a, :b, :c]}/",
+""],
+"corrected": [
+"/[abc]/",
+""],
+"offenses": [{"at":[1,2,1,16,15],"severity":"warning","message":"Use a character class instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[1,16,"[abc]"]]}]},
+{"spec": "lint/array_literal_in_regexp_spec.rb:5", "ruby": "2.7",
+"source": [
+"/#{[1, 2, 3]}/",
+""],
+"corrected": [
+"/[123]/",
+""],
+"offenses": [{"at":[1,2,1,13,12],"severity":"warning","message":"Use a character class instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[1,13,"[123]"]]}]},
+{"spec": "lint/array_literal_in_regexp_spec.rb:5", "ruby": "2.7",
+"source": [
+"/#{%w[^ - $ |]}/",
+""],
+"corrected": [
+"/[\\^\\-\\$\\|]/",
+""],
+"offenses": [{"at":[1,2,1,15,14],"severity":"warning","message":"Use a character class instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[1,15,"[\\^\\-\\$\\|]"]]}]},
+{"spec": "lint/array_literal_in_regexp_spec.rb:5", "ruby": "2.7",
+"source": [
+"/#{%w[あ い 🐧]}/",
+""],
+"corrected": [
+"/[あい🐧]/",
+""],
+"offenses": [{"at":[1,2,1,13,12],"severity":"warning","message":"Use a character class instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[1,13,"[あい🐧]"]]}]},
+{"spec": "lint/array_literal_in_regexp_spec.rb:16", "ruby": "2.7",
+"source": [
+"/#{%w[foo]}/",
+""],
+"corrected": [
+"/(?:foo)/",
+""],
+"offenses": [{"at":[1,2,1,11,10],"severity":"warning","message":"Use alternation instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[1,11,"(?:foo)"]]}]},
+{"spec": "lint/array_literal_in_regexp_spec.rb:16", "ruby": "2.7",
+"source": [
+"/#{%w[foo bar baz]}/",
+""],
+"corrected": [
+"/(?:foo|bar|baz)/",
+""],
+"offenses": [{"at":[1,2,1,19,18],"severity":"warning","message":"Use alternation instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[1,19,"(?:foo|bar|baz)"]]}]},
+{"spec": "lint/array_literal_in_regexp_spec.rb:16", "ruby": "2.7",
+"source": [
+"/#{%w[a b cat]}/",
+""],
+"corrected": [
+"/(?:a|b|cat)/",
+""],
+"offenses": [{"at":[1,2,1,15,14],"severity":"warning","message":"Use alternation instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[1,15,"(?:a|b|cat)"]]}]},
+{"spec": "lint/array_literal_in_regexp_spec.rb:16", "ruby": "2.7",
+"source": [
+"/#{[1.0, 2.5, 4.7]}/",
+""],
+"corrected": [
+"/(?:1\\.0|2\\.5|4\\.7)/",
+""],
+"offenses": [{"at":[1,2,1,19,18],"severity":"warning","message":"Use alternation instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[1,19,"(?:1\\.0|2\\.5|4\\.7)"]]}]},
+{"spec": "lint/array_literal_in_regexp_spec.rb:16", "ruby": "2.7",
+"source": [
+"/#{[\"a\", 5, 18.9]}/",
+""],
+"corrected": [
+"/(?:a|5|18\\.9)/",
+""],
+"offenses": [{"at":[1,2,1,18,17],"severity":"warning","message":"Use alternation instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[1,18,"(?:a|5|18\\.9)"]]}]},
+{"spec": "lint/array_literal_in_regexp_spec.rb:16", "ruby": "2.7",
+"source": [
+"/#{%w[^^ -- $$ || ++ **]}/",
+""],
+"corrected": [
+"/(?:\\^\\^|\\-\\-|\\$\\$|\\|\\||\\+\\+|\\*\\*)/",
+""],
+"offenses": [{"at":[1,2,1,25,24],"severity":"warning","message":"Use alternation instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[1,25,"(?:\\^\\^|\\-\\-|\\$\\$|\\|\\||\\+\\+|\\*\\*)"]]}]},
+{"spec": "lint/array_literal_in_regexp_spec.rb:16", "ruby": "2.7",
+"source": [
+"/#{%w[true false nil]}/",
+""],
+"corrected": [
+"/(?:true|false|nil)/",
+""],
+"offenses": [{"at":[1,2,1,22,21],"severity":"warning","message":"Use alternation instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[1,22,"(?:true|false|nil)"]]}]},
+{"spec": "lint/array_literal_in_regexp_spec.rb:16", "ruby": "2.7",
+"source": [
+"/#{[true, false, nil]}/",
+""],
+"corrected": [
+"/(?:true|false|nil)/",
+""],
+"offenses": [{"at":[1,2,1,22,21],"severity":"warning","message":"Use alternation instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[1,22,"(?:true|false|nil)"]]}]},
+{"spec": "lint/array_literal_in_regexp_spec.rb:16", "ruby": "2.7",
+"source": [
+"/#{%w[❤️ 💚 💙]}/",
+""],
+"corrected": [
+"/(?:❤️|💚|💙)/",
+""],
+"offenses": [{"at":[1,2,1,14,13],"severity":"warning","message":"Use alternation instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[1,14,"(?:❤️|💚|💙)"]]}]},
+{"spec": "lint/array_literal_in_regexp_spec.rb:27", "ruby": "2.7",
+"source": [
+"/#{[foo]}/",
+""],
+"offenses": [{"at":[1,2,1,9,8],"severity":"warning","message":"Use alternation or a character class instead of interpolating an array in a regexp.","correctable":false}]},
+{"spec": "lint/array_literal_in_regexp_spec.rb:27", "ruby": "2.7",
+"source": [
+"/#{[\"#{foo}\"]}/",
+""],
+"offenses": [{"at":[1,2,1,14,13],"severity":"warning","message":"Use alternation or a character class instead of interpolating an array in a regexp.","correctable":false}]},
+{"spec": "lint/array_literal_in_regexp_spec.rb:27", "ruby": "2.7",
+"source": [
+"/#{[:\"#{foo}\"]}/",
+""],
+"offenses": [{"at":[1,2,1,15,14],"severity":"warning","message":"Use alternation or a character class instead of interpolating an array in a regexp.","correctable":false}]},
+{"spec": "lint/array_literal_in_regexp_spec.rb:27", "ruby": "2.7",
+"source": [
+"/#{[`foo`]}/",
+""],
+"offenses": [{"at":[1,2,1,11,10],"severity":"warning","message":"Use alternation or a character class instead of interpolating an array in a regexp.","correctable":false}]},
+{"spec": "lint/array_literal_in_regexp_spec.rb:27", "ruby": "2.7",
+"source": [
+"/#{[1r]}/",
+""],
+"offenses": [{"at":[1,2,1,8,7],"severity":"warning","message":"Use alternation or a character class instead of interpolating an array in a regexp.","correctable":false}]},
+{"spec": "lint/array_literal_in_regexp_spec.rb:27", "ruby": "2.7",
+"source": [
+"/#{[1i]}/",
+""],
+"offenses": [{"at":[1,2,1,8,7],"severity":"warning","message":"Use alternation or a character class instead of interpolating an array in a regexp.","correctable":false}]},
+{"spec": "lint/array_literal_in_regexp_spec.rb:27", "ruby": "2.7",
+"source": [
+"/#{[1..2]}/",
+""],
+"offenses": [{"at":[1,2,1,10,9],"severity":"warning","message":"Use alternation or a character class instead of interpolating an array in a regexp.","correctable":false}]},
+{"spec": "lint/array_literal_in_regexp_spec.rb:27", "ruby": "2.7",
+"source": [
+"/#{[1...2]}/",
+""],
+"offenses": [{"at":[1,2,1,11,10],"severity":"warning","message":"Use alternation or a character class instead of interpolating an array in a regexp.","correctable":false}]},
+{"spec": "lint/array_literal_in_regexp_spec.rb:27", "ruby": "2.7",
+"source": [
+"/#{[/abc/]}/",
+""],
+"offenses": [{"at":[1,2,1,11,10],"severity":"warning","message":"Use alternation or a character class instead of interpolating an array in a regexp.","correctable":false}]},
+{"spec": "lint/array_literal_in_regexp_spec.rb:27", "ruby": "2.7",
+"source": [
+"/#{[[]]}/",
+""],
+"offenses": [{"at":[1,2,1,8,7],"severity":"warning","message":"Use alternation or a character class instead of interpolating an array in a regexp.","correctable":false}]},
+{"spec": "lint/array_literal_in_regexp_spec.rb:27", "ruby": "2.7",
+"source": [
+"/#{[{}]}/",
+""],
+"offenses": [{"at":[1,2,1,8,7],"severity":"warning","message":"Use alternation or a character class instead of interpolating an array in a regexp.","correctable":false}]}
+]
+}

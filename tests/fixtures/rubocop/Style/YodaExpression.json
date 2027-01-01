@@ -1,0 +1,130 @@
+{
+"cop": "Style/YodaExpression",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"SupportedOperators": ["*","+","&","|","^"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/yoda_expression_spec.rb:6", "ruby": "2.7", "config": {"Style/YodaExpression":{"SupportedOperators":["*","+"]}},
+"source": [
+"1 + x",
+""],
+"corrected": [
+"x + 1",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"convention","message":"Non-literal operand (`x`) should be first.","correctable":true,"safe":false,"edits":[[0,1,"x"],[4,5,"1"]]}]},
+{"spec": "style/yoda_expression_spec.rb:17", "ruby": "2.7", "config": {"Style/YodaExpression":{"SupportedOperators":["*","+"]}},
+"source": [
+"CONST + x",
+""],
+"corrected": [
+"x + CONST",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Non-literal operand (`x`) should be first.","correctable":true,"safe":false,"edits":[[0,5,"x"],[8,9,"CONST"]]}]},
+{"spec": "style/yoda_expression_spec.rb:28", "ruby": "2.7", "config": {"Style/YodaExpression":{"SupportedOperators":["*","+"]}},
+"source": [
+"2 + (1 + x)",
+""],
+"corrected": [
+"(x + 1) + 2",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Non-literal operand (`(1 + x)`) should be first.","correctable":true,"safe":false,"edits":[[0,1,"(1 + x)"],[4,11,"2"]]}]},
+{"spec": "style/yoda_expression_spec.rb:28", "ruby": "2.7", "config": {"Style/YodaExpression":{"SupportedOperators":["*","+"]}},
+"source": [
+"(1 + x) + 2",
+""],
+"offenses": [{"at":[1,2,1,6,5],"severity":"convention","message":"Non-literal operand (`x`) should be first.","correctable":true,"safe":false,"edits":[[1,2,"x"],[5,6,"1"]]}]},
+{"spec": "style/yoda_expression_spec.rb:39", "ruby": "2.7", "config": {"Style/YodaExpression":{"SupportedOperators":["*","+"]}},
+"source": [
+"TWO + (ONE + x)",
+""],
+"corrected": [
+"(x + ONE) + TWO",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Non-literal operand (`(ONE + x)`) should be first.","correctable":true,"safe":false,"edits":[[0,3,"(ONE + x)"],[6,15,"TWO"]]}]},
+{"spec": "style/yoda_expression_spec.rb:39", "ruby": "2.7", "config": {"Style/YodaExpression":{"SupportedOperators":["*","+"]}},
+"source": [
+"(ONE + x) + TWO",
+""],
+"offenses": [{"at":[1,2,1,8,7],"severity":"convention","message":"Non-literal operand (`x`) should be first.","correctable":true,"safe":false,"edits":[[1,4,"x"],[7,8,"ONE"]]}]},
+{"spec": "style/yoda_expression_spec.rb:50", "ruby": "2.7", "config": {"Style/YodaExpression":{"SupportedOperators":["*","+"]}},
+"source": [
+"x + 42",
+""],
+"offenses": []},
+{"spec": "style/yoda_expression_spec.rb:56", "ruby": "2.7", "config": {"Style/YodaExpression":{"SupportedOperators":["*","+"]}},
+"source": [
+"x + FORTY_TWO",
+""],
+"offenses": []},
+{"spec": "style/yoda_expression_spec.rb:62", "ruby": "2.7", "config": {"Style/YodaExpression":{"SupportedOperators":["*","+"]}},
+"source": [
+"x + y",
+""],
+"offenses": []},
+{"spec": "style/yoda_expression_spec.rb:68", "ruby": "2.7", "config": {"Style/YodaExpression":{"SupportedOperators":["*","+"]}},
+"source": [
+"1 | x",
+""],
+"offenses": []},
+{"spec": "style/yoda_expression_spec.rb:74", "ruby": "2.7", "config": {"Style/YodaExpression":{"SupportedOperators":["*","+"]}},
+"source": [
+"1 + CONST.+(ary)",
+""],
+"corrected": [
+"ary.+(CONST) + 1",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Non-literal operand (`CONST.+(ary)`) should be first.","correctable":true,"safe":false,"edits":[[0,1,"CONST.+(ary)"],[4,16,"1"]]}]},
+{"spec": "style/yoda_expression_spec.rb:74", "ruby": "2.7", "config": {"Style/YodaExpression":{"SupportedOperators":["*","+"]}},
+"source": [
+"CONST.+(ary) + 1",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Non-literal operand (`ary`) should be first.","correctable":true,"safe":false,"edits":[[0,5,"ary"],[8,11,"CONST"]]}]},
+{"spec": "style/yoda_expression_spec.rb:85", "ruby": "2.7", "config": {"Style/YodaExpression":{"SupportedOperators":["*","+"]}},
+"source": [
+"1 + CONST.*",
+""],
+"corrected": [
+"CONST.* + 1",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Non-literal operand (`CONST.*`) should be first.","correctable":true,"safe":false,"edits":[[0,1,"CONST.*"],[4,11,"1"]]}]},
+{"spec": "style/yoda_expression_spec.rb:96", "ruby": "2.7", "config": {"Style/YodaExpression":{"SupportedOperators":["*","+"]}},
+"source": [
+"CONST.+(*ary)",
+""],
+"offenses": []},
+{"spec": "style/yoda_expression_spec.rb:102", "ruby": "2.7", "config": {"Style/YodaExpression":{"SupportedOperators":["*","+"]}},
+"source": [
+"CONST.+(&block)",
+""],
+"offenses": []},
+{"spec": "style/yoda_expression_spec.rb:108", "ruby": "2.7", "config": {"Style/YodaExpression":{"SupportedOperators":["*","+"]}},
+"source": [
+"CONST.+(key: value)",
+"CONST.+(**options)",
+""],
+"offenses": []},
+{"spec": "style/yoda_expression_spec.rb:115", "ruby": "3.2", "config": {"Style/YodaExpression":{"SupportedOperators":["*","+"]}},
+"source": [
+"def do_something(...)",
+"  CONST.+(...)",
+"end",
+"",
+"def do_something_else(*)",
+"  CONST.+(*)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/yoda_expression_spec.rb:127", "ruby": "2.7", "config": {"Style/YodaExpression":{"SupportedOperators":["*","+"]}},
+"source": [
+"CONST.+({ key: value })",
+""],
+"corrected": [
+"{ key: value }.+(CONST)",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Non-literal operand (`{ key: value }`) should be first.","correctable":true,"safe":false,"edits":[[0,5,"{ key: value }"],[8,22,"CONST"]]}]}
+]
+}

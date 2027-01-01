@@ -1,0 +1,86 @@
+{
+"cop": "Style/YAMLFileRead",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/yaml_file_read_spec.rb:5", "ruby": "3.0",
+"source": [
+"YAML.load(File.read(path))",
+""],
+"corrected": [
+"YAML.load_file(path)",
+""],
+"offenses": [{"at":[1,6,1,26,21],"severity":"convention","message":"Use `load_file(path)` instead.","correctable":true,"safe":true,"edits":[[5,26,"load_file(path)"]]}]},
+{"spec": "style/yaml_file_read_spec.rb:16", "ruby": "3.0",
+"source": [
+"YAML.safe_load(File.read(path))",
+""],
+"corrected": [
+"YAML.safe_load_file(path)",
+""],
+"offenses": [{"at":[1,6,1,31,26],"severity":"convention","message":"Use `safe_load_file(path)` instead.","correctable":true,"safe":true,"edits":[[5,31,"safe_load_file(path)"]]}]},
+{"spec": "style/yaml_file_read_spec.rb:27", "ruby": "3.0",
+"source": [
+"YAML.safe_load(File.read(path), permitted_classes: [Regexp, Symbol], aliases: true)",
+""],
+"corrected": [
+"YAML.safe_load_file(path, permitted_classes: [Regexp, Symbol], aliases: true)",
+""],
+"offenses": [{"at":[1,6,1,83,78],"severity":"convention","message":"Use `safe_load_file(path, permitted_classes: [Regexp, Symbol], aliases: true)` instead.","correctable":true,"safe":true,"edits":[[5,83,"safe_load_file(path, permitted_classes: [Regexp, Symbol], aliases: true)"]]}]},
+{"spec": "style/yaml_file_read_spec.rb:38", "ruby": "3.0",
+"source": [
+"YAML.parse(File.read(path))",
+""],
+"corrected": [
+"YAML.parse_file(path)",
+""],
+"offenses": [{"at":[1,6,1,27,22],"severity":"convention","message":"Use `parse_file(path)` instead.","correctable":true,"safe":true,"edits":[[5,27,"parse_file(path)"]]}]},
+{"spec": "style/yaml_file_read_spec.rb:49", "ruby": "3.0",
+"source": [
+"::YAML.load(::File.read(path))",
+""],
+"offenses": [{"at":[1,8,1,30,23],"severity":"convention","message":"Use `load_file(path)` instead.","correctable":true,"safe":true,"edits":[[7,30,"load_file(path)"]]}]},
+{"spec": "style/yaml_file_read_spec.rb:56", "ruby": "3.0",
+"source": [
+"YAML.load(File.read(Rails.root.join('foo', 'bar', 'baz')))",
+""],
+"corrected": [
+"YAML.load_file(Rails.root.join('foo', 'bar', 'baz'))",
+""],
+"offenses": [{"at":[1,6,1,58,53],"severity":"convention","message":"Use `load_file(Rails.root.join('foo', 'bar', 'baz'))` instead.","correctable":true,"safe":true,"edits":[[5,58,"load_file(Rails.root.join('foo', 'bar', 'baz'))"]]}]},
+{"spec": "style/yaml_file_read_spec.rb:67", "ruby": "3.0",
+"source": [
+"YAML.load(yaml)",
+""],
+"offenses": []},
+{"spec": "style/yaml_file_read_spec.rb:73", "ruby": "3.0",
+"source": [
+"YAML.load_file(File.read(path))",
+""],
+"offenses": []},
+{"spec": "style/yaml_file_read_spec.rb:81", "ruby": "2.7",
+"source": [
+"YAML.load(File.read(path))",
+""],
+"corrected": [
+"YAML.load_file(path)",
+""],
+"offenses": [{"at":[1,6,1,26,21],"severity":"convention","message":"Use `load_file(path)` instead.","correctable":true,"safe":true,"edits":[[5,26,"load_file(path)"]]}]},
+{"spec": "style/yaml_file_read_spec.rb:92", "ruby": "2.7",
+"source": [
+"YAML.safe_load(File.read(path))",
+""],
+"offenses": []},
+{"spec": "style/yaml_file_read_spec.rb:98", "ruby": "2.7",
+"source": [
+"YAML.parse(File.read(path))",
+""],
+"corrected": [
+"YAML.parse_file(path)",
+""],
+"offenses": [{"at":[1,6,1,27,22],"severity":"convention","message":"Use `parse_file(path)` instead.","correctable":true,"safe":true,"edits":[[5,27,"parse_file(path)"]]}]}
+]
+}

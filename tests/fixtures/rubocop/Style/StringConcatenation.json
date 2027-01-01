@@ -1,0 +1,317 @@
+{
+"cop": "Style/StringConcatenation",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"Mode": "aggressive",
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/string_concatenation_spec.rb:4", "ruby": "2.7",
+"source": [
+"email_with_name = user.name + ' <' + user.email + '>'",
+""],
+"corrected": [
+"email_with_name = \"#{user.name} <#{user.email}>\"",
+""],
+"offenses": [{"at":[1,19,1,53,35],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[18,53,"\"#{user.name} <#{user.email}>\""]]}]},
+{"spec": "style/string_concatenation_spec.rb:15", "ruby": "2.7",
+"source": [
+"users = (user.name + ' ' + user.email) * 5",
+""],
+"corrected": [
+"users = (\"#{user.name} #{user.email}\") * 5",
+""],
+"offenses": [{"at":[1,10,1,37,28],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[9,37,"\"#{user.name} #{user.email}\""]]}]},
+{"spec": "style/string_concatenation_spec.rb:26", "ruby": "2.7",
+"source": [
+"email_with_name = \"\\n\" + user.name + ' ' + user.email + '\\n'",
+""],
+"corrected": [
+"email_with_name = \"\\n#{user.name} #{user.email}\\\\n\"",
+""],
+"offenses": [{"at":[1,19,1,60,42],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[18,60,"\"\\n#{user.name} #{user.email}\\\\n\""]]}]},
+{"spec": "style/string_concatenation_spec.rb:37", "ruby": "2.7",
+"source": [
+"\"\\x0a\" + \"test\" + \"A\" + \"\\xff\"",
+""],
+"corrected": [
+"\"\\x0atestA\\xff\"",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[0,30,"\"\\x0atestA\\xff\""]]}]},
+{"spec": "style/string_concatenation_spec.rb:48", "ruby": "2.7",
+"source": [
+"\"#\" + \"{\" + '#' + '@foo' + \"#\" + \"$bar\" + \"\\#\" + \"{\"",
+""],
+"corrected": [
+"\"\\#{\\#@foo\\#$bar\\#{\"",
+""],
+"offenses": [{"at":[1,1,1,52,52],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[0,52,"\"\\#{\\#@foo\\#$bar\\#{\""]]}]},
+{"spec": "style/string_concatenation_spec.rb:59", "ruby": "2.7",
+"source": [
+"(user.vip? ? greeting + ', ' : '') + user.name + ' <' + user.email + '>'",
+""],
+"corrected": [
+"\"#{user.vip? ? \"#{greeting}, \" : ''}#{user.name} <#{user.email}>\"",
+""],
+"offenses": [
+{"at":[1,1,1,72,72],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[0,72,"\"#{user.vip? ? greeting + ', ' : ''}#{user.name} <#{user.email}>\""]]},
+{"at":[1,14,1,28,15],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":false}]},
+{"spec": "style/string_concatenation_spec.rb:59", "ruby": "2.7",
+"source": [
+"\"#{user.vip? ? greeting + ', ' : ''}#{user.name} <#{user.email}>\"",
+""],
+"offenses": [{"at":[1,16,1,30,15],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[15,30,"\"#{greeting}, \""]]}]},
+{"spec": "style/string_concatenation_spec.rb:71", "ruby": "2.7",
+"source": [
+"\"foo\" + \"\\\"#{bar}\\\"\" + 'baz'",
+""],
+"corrected": [
+"\"foo\\\"#{bar}\\\"baz\"",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[0,28,"\"foo\\\"#{bar}\\\"baz\""]]}]},
+{"spec": "style/string_concatenation_spec.rb:82", "ruby": "2.7",
+"source": [
+"\"foo\" + \"\\'#{bar}\\'\" + 'baz'",
+""],
+"corrected": [
+"\"foo'#{bar}'baz\"",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[0,28,"\"foo'#{bar}'baz\""]]}]},
+{"spec": "style/string_concatenation_spec.rb:93", "ruby": "2.7",
+"source": [
+"user.name + user.email",
+""],
+"offenses": []},
+{"spec": "style/string_concatenation_spec.rb:100", "ruby": "2.7",
+"source": [
+"\"a\" + \"b\" \"c\"",
+""],
+"corrected": [
+"\"abc\"",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[0,13,"\"abc\""]]}]},
+{"spec": "style/string_concatenation_spec.rb:111", "ruby": "2.7",
+"source": [
+"\"a\" \"b\" + \"c\"",
+""],
+"corrected": [
+"\"abc\"",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[0,13,"\"abc\""]]}]},
+{"spec": "style/string_concatenation_spec.rb:122", "ruby": "2.7",
+"source": [
+"\"a\" + \"b\" \"c\" + \"d\"",
+""],
+"corrected": [
+"\"abcd\"",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[0,19,"\"abcd\""]]}]},
+{"spec": "style/string_concatenation_spec.rb:133", "ruby": "2.7",
+"source": [
+"\"string #{interpolation}\" 'foo' + 'bar'",
+""],
+"corrected": [
+"\"string #{interpolation}foobar\"",
+""],
+"offenses": [{"at":[1,1,1,39,39],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[0,39,"\"string #{interpolation}foobar\""]]}]},
+{"spec": "style/string_concatenation_spec.rb:147", "ruby": "2.7",
+"source": [
+"\"this is a long string \" +",
+"  \"this is a continuation\"",
+""],
+"offenses": []},
+{"spec": "style/string_concatenation_spec.rb:157", "ruby": "2.7",
+"source": [
+"email_with_name = user.name +",
+"  ' ' +",
+"  user.email +",
+"  '\\n'",
+""],
+"corrected": [
+"email_with_name = \"#{user.name} #{user.email}\\\\n\"",
+""],
+"offenses": [{"at":[1,19,4,6,41],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[18,59,"\"#{user.name} #{user.email}\\\\n\""]]}]},
+{"spec": "style/string_concatenation_spec.rb:173", "ruby": "2.7",
+"source": [
+"\"result:\" + if condition",
+"  \"true\"",
+"else",
+"  \"false\"",
+"end",
+""],
+"offenses": [{"at":[1,1,5,3,52],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":false}]},
+{"spec": "style/string_concatenation_spec.rb:188", "ruby": "2.7",
+"source": [
+"'(' + values.map do |v|",
+"    v.titleize",
+"end.join(', ') + ')'",
+""],
+"offenses": [{"at":[1,1,3,20,59],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":false}]},
+{"spec": "style/string_concatenation_spec.rb:202", "ruby": "2.7",
+"source": [
+"\"foo\" + \"bar: #{baz}\"",
+""],
+"corrected": [
+"\"foobar: #{baz}\"",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[0,21,"\"foobar: #{baz}\""]]}]},
+{"spec": "style/string_concatenation_spec.rb:215", "ruby": "2.7",
+"source": [
+"'(' + values.map { |v| v.titleize }.join(', ') + ')'",
+""],
+"offenses": [{"at":[1,1,1,52,52],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":false}]},
+{"spec": "style/string_concatenation_spec.rb:224", "ruby": "2.7",
+"source": [
+"'(' + values.map { _1.titleize }.join(', ') + ')'",
+""],
+"offenses": [{"at":[1,1,1,49,49],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":false}]},
+{"spec": "style/string_concatenation_spec.rb:235", "ruby": "2.7",
+"source": [
+"\"foo\" + <<~STR",
+"  text",
+"STR",
+""],
+"offenses": []},
+{"spec": "style/string_concatenation_spec.rb:243", "ruby": "2.7",
+"source": [
+"\"foo\" + <<~TEXT",
+"  bar",
+"  baz",
+"TEXT",
+""],
+"offenses": []},
+{"spec": "style/string_concatenation_spec.rb:252", "ruby": "2.7",
+"source": [
+"(<<~STR) + 'foo'",
+"  text",
+"STR",
+""],
+"offenses": []},
+{"spec": "style/string_concatenation_spec.rb:260", "ruby": "2.7",
+"source": [
+"'foo' + <<~STR.strip + 'bar'",
+"  text",
+"STR",
+""],
+"offenses": []},
+{"spec": "style/string_concatenation_spec.rb:270", "ruby": "2.7",
+"source": [
+"__FILE__ + '/c'",
+""],
+"corrected": [
+"\"#{__FILE__}/c\"",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[0,15,"\"#{__FILE__}/c\""]]}]},
+{"spec": "style/string_concatenation_spec.rb:281", "ruby": "2.7",
+"source": [
+"\"__FILE__#{c}\" + 'd'",
+""],
+"corrected": [
+"\"__FILE__#{c}d\"",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[0,20,"\"__FILE__#{c}d\""]]}]},
+{"spec": "style/string_concatenation_spec.rb:294", "ruby": "2.7",
+"source": [
+"email_with_name = \"He said \" + \"\\\"Arrest that man!\\\".\"",
+""],
+"corrected": [
+"email_with_name = \"He said \\\"Arrest that man!\\\".\"",
+""],
+"offenses": [{"at":[1,19,1,54,36],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[18,54,"\"He said \\\"Arrest that man!\\\".\""]]}]},
+{"spec": "style/string_concatenation_spec.rb:305", "ruby": "2.7",
+"source": [
+"email_with_name = %(He said ) + %(\"Arrest that man!\".)",
+""],
+"corrected": [
+"email_with_name = \"He said \\\"Arrest that man!\\\".\"",
+""],
+"offenses": [{"at":[1,19,1,54,36],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[18,54,"\"He said \\\"Arrest that man!\\\".\""]]}]},
+{"spec": "style/string_concatenation_spec.rb:316", "ruby": "2.7",
+"source": [
+"command = %(clone \"#{ref}\" \"#{url}\" && ) + %(echo \"done\")",
+""],
+"corrected": [
+"command = \"clone \\\"#{ref}\\\" \\\"#{url}\\\" && echo \\\"done\\\"\"",
+""],
+"offenses": [{"at":[1,11,1,57,47],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[10,57,"\"clone \\\"#{ref}\\\" \\\"#{url}\\\" && echo \\\"done\\\"\""]]}]},
+{"spec": "style/string_concatenation_spec.rb:329", "ruby": "2.7",
+"source": [
+"'\"' + \"foo\" + '\"'",
+"'\"' + \"foo\" + \"'\"",
+"\"'\" + \"foo\" + '\"'",
+"\"'\" + \"foo\" + '\"' + \"bar\"",
+""],
+"corrected": [
+"\"\\\"foo\\\"\"",
+"\"\\\"foo'\"",
+"\"'foo\\\"\"",
+"\"'foo\\\"bar\"",
+""],
+"offenses": [
+{"at":[1,1,1,17,17],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[0,17,"\"\\\"foo\\\"\""]]},
+{"at":[2,1,2,17,17],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[18,35,"\"\\\"foo'\""]]},
+{"at":[3,1,3,17,17],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[36,53,"\"'foo\\\"\""]]},
+{"at":[4,1,4,25,25],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[54,79,"\"'foo\\\"bar\""]]}]},
+{"spec": "style/string_concatenation_spec.rb:351", "ruby": "2.7",
+"source": [
+"'\"bar\"' + foo",
+""],
+"corrected": [
+"\"\\\"bar\\\"#{foo}\"",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[0,13,"\"\\\"bar\\\"#{foo}\""]]}]},
+{"spec": "style/string_concatenation_spec.rb:364", "ruby": "2.7",
+"source": [
+"\"foo\" + '#{bar}'",
+""],
+"corrected": [
+"\"foo\\#{bar}\"",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[0,16,"\"foo\\#{bar}\""]]}]},
+{"spec": "style/string_concatenation_spec.rb:375", "ruby": "2.7",
+"source": [
+"\"foo\" + '#@bar'",
+""],
+"corrected": [
+"\"foo\\#@bar\"",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[0,15,"\"foo\\#@bar\""]]}]},
+{"spec": "style/string_concatenation_spec.rb:386", "ruby": "2.7",
+"source": [
+"\"foo\" + '#@@bar'",
+""],
+"corrected": [
+"\"foo\\#@@bar\"",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[0,16,"\"foo\\#@@bar\""]]}]},
+{"spec": "style/string_concatenation_spec.rb:397", "ruby": "2.7",
+"source": [
+"\"foo\" + '#$bar'",
+""],
+"corrected": [
+"\"foo\\#$bar\"",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[0,15,"\"foo\\#$bar\""]]}]},
+{"spec": "style/string_concatenation_spec.rb:413", "ruby": "2.7", "config": {"Style/StringConcatenation":{"Mode":"conservative"}},
+"source": [
+"user.name + \"!!\"",
+"user.name + \"<\"",
+"user.name + \"<\" + \"user.email\" + \">\"",
+""],
+"offenses": []},
+{"spec": "style/string_concatenation_spec.rb:423", "ruby": "2.7", "config": {"Style/StringConcatenation":{"Mode":"conservative"}},
+"source": [
+"\"Hello \" + user.name",
+"\"Hello \" + user.name + \"!!\"",
+""],
+"corrected": [
+"\"Hello #{user.name}\"",
+"\"Hello #{user.name}!!\"",
+""],
+"offenses": [
+{"at":[1,1,1,20,20],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[0,20,"\"Hello #{user.name}\""]]},
+{"at":[2,1,2,27,27],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[21,48,"\"Hello #{user.name}!!\""]]}]}
+]
+}

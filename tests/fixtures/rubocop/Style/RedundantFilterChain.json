@@ -1,0 +1,338 @@
+{
+"cop": "Style/RedundantFilterChain",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/redundant_filter_chain_spec.rb:9", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr.select { |x| x > 1 }.any?",
+""],
+"corrected": [
+"arr.any? { |x| x > 1 }",
+""],
+"offenses": [{"at":[1,5,1,29,25],"severity":"convention","message":"Use `any?` instead of `select.any?`.","correctable":true,"safe":true,"edits":[[4,10,"any?"],[24,29,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:20", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr.select { |x| x > 1 }.empty?",
+""],
+"corrected": [
+"arr.none? { |x| x > 1 }",
+""],
+"offenses": [{"at":[1,5,1,31,27],"severity":"convention","message":"Use `none?` instead of `select.empty?`.","correctable":true,"safe":true,"edits":[[4,10,"none?"],[24,31,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:31", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr.select { |x| x > 1 }.none?",
+""],
+"corrected": [
+"arr.none? { |x| x > 1 }",
+""],
+"offenses": [{"at":[1,5,1,30,26],"severity":"convention","message":"Use `none?` instead of `select.none?`.","correctable":true,"safe":true,"edits":[[4,10,"none?"],[24,30,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:42", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr.select(&:odd?).none?",
+""],
+"corrected": [
+"arr.none?(&:odd?)",
+""],
+"offenses": [{"at":[1,5,1,24,20],"severity":"convention","message":"Use `none?` instead of `select.none?`.","correctable":true,"safe":true,"edits":[[4,10,"none?"],[18,24,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:53", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr.select { _1 > 1 }.any?",
+""],
+"corrected": [
+"arr.any? { _1 > 1 }",
+""],
+"offenses": [{"at":[1,5,1,26,22],"severity":"convention","message":"Use `any?` instead of `select.any?`.","correctable":true,"safe":true,"edits":[[4,10,"any?"],[21,26,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:64", "ruby": "3.4", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr.select { it > 1 }.any?",
+""],
+"corrected": [
+"arr.any? { it > 1 }",
+""],
+"offenses": [{"at":[1,5,1,26,22],"severity":"convention","message":"Use `any?` instead of `select.any?`.","correctable":true,"safe":true,"edits":[[4,10,"any?"],[21,26,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:75", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr.select { |x| x > 1 }.many?",
+""],
+"offenses": []},
+{"spec": "style/redundant_filter_chain_spec.rb:81", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr.select { |x| x > 1 }.present?",
+""],
+"offenses": []},
+{"spec": "style/redundant_filter_chain_spec.rb:87", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"relation.select(:name).any?",
+"foo.select.any?",
+""],
+"offenses": []},
+{"spec": "style/redundant_filter_chain_spec.rb:94", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr.select(&:odd?).any?(Integer)",
+"arr.select(&:odd?).any? { |x| x > 10 }",
+""],
+"offenses": []},
+{"spec": "style/redundant_filter_chain_spec.rb:9", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr.filter { |x| x > 1 }.any?",
+""],
+"corrected": [
+"arr.any? { |x| x > 1 }",
+""],
+"offenses": [{"at":[1,5,1,29,25],"severity":"convention","message":"Use `any?` instead of `filter.any?`.","correctable":true,"safe":true,"edits":[[4,10,"any?"],[24,29,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:20", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr.filter { |x| x > 1 }.empty?",
+""],
+"corrected": [
+"arr.none? { |x| x > 1 }",
+""],
+"offenses": [{"at":[1,5,1,31,27],"severity":"convention","message":"Use `none?` instead of `filter.empty?`.","correctable":true,"safe":true,"edits":[[4,10,"none?"],[24,31,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:31", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr.filter { |x| x > 1 }.none?",
+""],
+"corrected": [
+"arr.none? { |x| x > 1 }",
+""],
+"offenses": [{"at":[1,5,1,30,26],"severity":"convention","message":"Use `none?` instead of `filter.none?`.","correctable":true,"safe":true,"edits":[[4,10,"none?"],[24,30,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:42", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr.filter(&:odd?).none?",
+""],
+"corrected": [
+"arr.none?(&:odd?)",
+""],
+"offenses": [{"at":[1,5,1,24,20],"severity":"convention","message":"Use `none?` instead of `filter.none?`.","correctable":true,"safe":true,"edits":[[4,10,"none?"],[18,24,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:53", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr.filter { _1 > 1 }.any?",
+""],
+"corrected": [
+"arr.any? { _1 > 1 }",
+""],
+"offenses": [{"at":[1,5,1,26,22],"severity":"convention","message":"Use `any?` instead of `filter.any?`.","correctable":true,"safe":true,"edits":[[4,10,"any?"],[21,26,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:64", "ruby": "3.4", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr.filter { it > 1 }.any?",
+""],
+"corrected": [
+"arr.any? { it > 1 }",
+""],
+"offenses": [{"at":[1,5,1,26,22],"severity":"convention","message":"Use `any?` instead of `filter.any?`.","correctable":true,"safe":true,"edits":[[4,10,"any?"],[21,26,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:75", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr.filter { |x| x > 1 }.many?",
+""],
+"offenses": []},
+{"spec": "style/redundant_filter_chain_spec.rb:81", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr.filter { |x| x > 1 }.present?",
+""],
+"offenses": []},
+{"spec": "style/redundant_filter_chain_spec.rb:87", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"relation.filter(:name).any?",
+"foo.filter.any?",
+""],
+"offenses": []},
+{"spec": "style/redundant_filter_chain_spec.rb:94", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr.filter(&:odd?).any?(Integer)",
+"arr.filter(&:odd?).any? { |x| x > 10 }",
+""],
+"offenses": []},
+{"spec": "style/redundant_filter_chain_spec.rb:9", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr.find_all { |x| x > 1 }.any?",
+""],
+"corrected": [
+"arr.any? { |x| x > 1 }",
+""],
+"offenses": [{"at":[1,5,1,31,27],"severity":"convention","message":"Use `any?` instead of `find_all.any?`.","correctable":true,"safe":true,"edits":[[4,12,"any?"],[26,31,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:20", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr.find_all { |x| x > 1 }.empty?",
+""],
+"corrected": [
+"arr.none? { |x| x > 1 }",
+""],
+"offenses": [{"at":[1,5,1,33,29],"severity":"convention","message":"Use `none?` instead of `find_all.empty?`.","correctable":true,"safe":true,"edits":[[4,12,"none?"],[26,33,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:31", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr.find_all { |x| x > 1 }.none?",
+""],
+"corrected": [
+"arr.none? { |x| x > 1 }",
+""],
+"offenses": [{"at":[1,5,1,32,28],"severity":"convention","message":"Use `none?` instead of `find_all.none?`.","correctable":true,"safe":true,"edits":[[4,12,"none?"],[26,32,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:42", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr.find_all(&:odd?).none?",
+""],
+"corrected": [
+"arr.none?(&:odd?)",
+""],
+"offenses": [{"at":[1,5,1,26,22],"severity":"convention","message":"Use `none?` instead of `find_all.none?`.","correctable":true,"safe":true,"edits":[[4,12,"none?"],[20,26,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:53", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr.find_all { _1 > 1 }.any?",
+""],
+"corrected": [
+"arr.any? { _1 > 1 }",
+""],
+"offenses": [{"at":[1,5,1,28,24],"severity":"convention","message":"Use `any?` instead of `find_all.any?`.","correctable":true,"safe":true,"edits":[[4,12,"any?"],[23,28,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:64", "ruby": "3.4", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr.find_all { it > 1 }.any?",
+""],
+"corrected": [
+"arr.any? { it > 1 }",
+""],
+"offenses": [{"at":[1,5,1,28,24],"severity":"convention","message":"Use `any?` instead of `find_all.any?`.","correctable":true,"safe":true,"edits":[[4,12,"any?"],[23,28,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:75", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr.find_all { |x| x > 1 }.many?",
+""],
+"offenses": []},
+{"spec": "style/redundant_filter_chain_spec.rb:81", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr.find_all { |x| x > 1 }.present?",
+""],
+"offenses": []},
+{"spec": "style/redundant_filter_chain_spec.rb:87", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"relation.find_all(:name).any?",
+"foo.find_all.any?",
+""],
+"offenses": []},
+{"spec": "style/redundant_filter_chain_spec.rb:94", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr.find_all(&:odd?).any?(Integer)",
+"arr.find_all(&:odd?).any? { |x| x > 10 }",
+""],
+"offenses": []},
+{"spec": "style/redundant_filter_chain_spec.rb:148", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr.any? { |x| x > 1 }",
+""],
+"offenses": []},
+{"spec": "style/redundant_filter_chain_spec.rb:102", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr&.select { |x| x > 1 }&.any?",
+""],
+"corrected": [
+"arr&.any? { |x| x > 1 }",
+""],
+"offenses": [{"at":[1,6,1,31,26],"severity":"convention","message":"Use `any?` instead of `select.any?`.","correctable":true,"safe":true,"edits":[[5,11,"any?"],[25,31,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:113", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr&.select { |x| x > 1 }&.empty?",
+""],
+"corrected": [
+"arr&.none? { |x| x > 1 }",
+""],
+"offenses": [{"at":[1,6,1,33,28],"severity":"convention","message":"Use `none?` instead of `select.empty?`.","correctable":true,"safe":true,"edits":[[5,11,"none?"],[25,33,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:124", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr&.select { |x| x > 1 }&.none?",
+""],
+"corrected": [
+"arr&.none? { |x| x > 1 }",
+""],
+"offenses": [{"at":[1,6,1,32,27],"severity":"convention","message":"Use `none?` instead of `select.none?`.","correctable":true,"safe":true,"edits":[[5,11,"none?"],[25,32,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:135", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr&.select(&:odd?)&.none?",
+""],
+"corrected": [
+"arr&.none?(&:odd?)",
+""],
+"offenses": [{"at":[1,6,1,26,21],"severity":"convention","message":"Use `none?` instead of `select.none?`.","correctable":true,"safe":true,"edits":[[5,11,"none?"],[19,26,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:102", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr&.filter { |x| x > 1 }&.any?",
+""],
+"corrected": [
+"arr&.any? { |x| x > 1 }",
+""],
+"offenses": [{"at":[1,6,1,31,26],"severity":"convention","message":"Use `any?` instead of `filter.any?`.","correctable":true,"safe":true,"edits":[[5,11,"any?"],[25,31,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:113", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr&.filter { |x| x > 1 }&.empty?",
+""],
+"corrected": [
+"arr&.none? { |x| x > 1 }",
+""],
+"offenses": [{"at":[1,6,1,33,28],"severity":"convention","message":"Use `none?` instead of `filter.empty?`.","correctable":true,"safe":true,"edits":[[5,11,"none?"],[25,33,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:124", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr&.filter { |x| x > 1 }&.none?",
+""],
+"corrected": [
+"arr&.none? { |x| x > 1 }",
+""],
+"offenses": [{"at":[1,6,1,32,27],"severity":"convention","message":"Use `none?` instead of `filter.none?`.","correctable":true,"safe":true,"edits":[[5,11,"none?"],[25,32,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:135", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr&.filter(&:odd?)&.none?",
+""],
+"corrected": [
+"arr&.none?(&:odd?)",
+""],
+"offenses": [{"at":[1,6,1,26,21],"severity":"convention","message":"Use `none?` instead of `filter.none?`.","correctable":true,"safe":true,"edits":[[5,11,"none?"],[19,26,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:102", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr&.find_all { |x| x > 1 }&.any?",
+""],
+"corrected": [
+"arr&.any? { |x| x > 1 }",
+""],
+"offenses": [{"at":[1,6,1,33,28],"severity":"convention","message":"Use `any?` instead of `find_all.any?`.","correctable":true,"safe":true,"edits":[[5,13,"any?"],[27,33,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:113", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr&.find_all { |x| x > 1 }&.empty?",
+""],
+"corrected": [
+"arr&.none? { |x| x > 1 }",
+""],
+"offenses": [{"at":[1,6,1,35,30],"severity":"convention","message":"Use `none?` instead of `find_all.empty?`.","correctable":true,"safe":true,"edits":[[5,13,"none?"],[27,35,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:124", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr&.find_all { |x| x > 1 }&.none?",
+""],
+"corrected": [
+"arr&.none? { |x| x > 1 }",
+""],
+"offenses": [{"at":[1,6,1,34,29],"severity":"convention","message":"Use `none?` instead of `find_all.none?`.","correctable":true,"safe":true,"edits":[[5,13,"none?"],[27,34,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:135", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":false}},
+"source": [
+"arr&.find_all(&:odd?)&.none?",
+""],
+"corrected": [
+"arr&.none?(&:odd?)",
+""],
+"offenses": [{"at":[1,6,1,28,23],"severity":"convention","message":"Use `none?` instead of `find_all.none?`.","correctable":true,"safe":true,"edits":[[5,13,"none?"],[21,28,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:159", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":true}},
+"source": [
+"arr.select { |x| x > 1 }.many?",
+""],
+"corrected": [
+"arr.many? { |x| x > 1 }",
+""],
+"offenses": [{"at":[1,5,1,30,26],"severity":"convention","message":"Use `many?` instead of `select.many?`.","correctable":true,"safe":true,"edits":[[4,10,"many?"],[24,30,""]]}]},
+{"spec": "style/redundant_filter_chain_spec.rb:170", "ruby": "2.7", "bare": true, "config": {"AllCops":{"ActiveSupportExtensionsEnabled":true}},
+"source": [
+"arr.select { |x| x > 1 }.present?",
+""],
+"corrected": [
+"arr.any? { |x| x > 1 }",
+""],
+"offenses": [{"at":[1,5,1,33,29],"severity":"convention","message":"Use `any?` instead of `select.present?`.","correctable":true,"safe":true,"edits":[[4,10,"any?"],[24,33,""]]}]}
+]
+}

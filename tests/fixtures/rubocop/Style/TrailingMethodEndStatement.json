@@ -1,0 +1,131 @@
+{
+"cop": "Style/TrailingMethodEndStatement",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/trailing_method_end_statement_spec.rb:6", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2}},
+"source": [
+"def some_method",
+"foo; end",
+""],
+"corrected": [
+"def some_method",
+"foo; ",
+"end",
+""],
+"offenses": [{"at":[2,6,2,8,3],"severity":"convention","message":"Place the end statement of a multi-line method on its own line.","correctable":true,"safe":true,"edits":[[21,21,"\n"]]}]},
+{"spec": "style/trailing_method_end_statement_spec.rb:20", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2}},
+"source": [
+"def a",
+"  b",
+"{ foo: bar }; end",
+""],
+"corrected": [
+"def a",
+"  b",
+"{ foo: bar }; ",
+"end",
+""],
+"offenses": [{"at":[3,15,3,17,3],"severity":"convention","message":"Place the end statement of a multi-line method on its own line.","correctable":true,"safe":true,"edits":[[24,24,"\n"]]}]},
+{"spec": "style/trailing_method_end_statement_spec.rb:36", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2}},
+"source": [
+"def c",
+"  b = calculation",
+"  [b] end # because b",
+""],
+"corrected": [
+"def c",
+"  b = calculation",
+"  [b] ",
+"end # because b",
+""],
+"offenses": [{"at":[3,7,3,9,3],"severity":"convention","message":"Place the end statement of a multi-line method on its own line.","correctable":true,"safe":true,"edits":[[30,30,"\n"]]}]},
+{"spec": "style/trailing_method_end_statement_spec.rb:52", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2}},
+"source": [
+"def d",
+"  block do",
+"    foo",
+"  end end",
+""],
+"corrected": [
+"def d",
+"  block do",
+"    foo",
+"  end ",
+"end",
+""],
+"offenses": [{"at":[4,7,4,9,3],"severity":"convention","message":"Place the end statement of a multi-line method on its own line.","correctable":true,"safe":true,"edits":[[31,31,"\n"]]}]},
+{"spec": "style/trailing_method_end_statement_spec.rb:70", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2}},
+"source": [
+"class Foo",
+"  def some_method",
+"  foo; end",
+"end",
+""],
+"corrected": [
+"class Foo",
+"  def some_method",
+"  foo; ",
+"  end",
+"end",
+""],
+"offenses": [{"at":[3,8,3,10,3],"severity":"convention","message":"Place the end statement of a multi-line method on its own line.","correctable":true,"safe":true,"edits":[[35,35,"\n  "]]}]},
+{"spec": "style/trailing_method_end_statement_spec.rb:88", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2}},
+"source": [
+"def no_op; end",
+""],
+"offenses": []},
+{"spec": "style/trailing_method_end_statement_spec.rb:94", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2}},
+"source": [
+"def something; do_stuff; end",
+""],
+"offenses": []},
+{"spec": "style/trailing_method_end_statement_spec.rb:100", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2}},
+"source": [
+"class Foo",
+"  def some_method",
+"    [] end",
+"  def another_method",
+"    {} end",
+"end",
+""],
+"corrected": [
+"class Foo",
+"  def some_method",
+"    [] ",
+"  end",
+"  def another_method",
+"    {} ",
+"  end",
+"end",
+""],
+"offenses": [
+{"at":[3,8,3,10,3],"severity":"convention","message":"Place the end statement of a multi-line method on its own line.","correctable":true,"safe":true,"edits":[[35,35,"\n  "]]},
+{"at":[5,8,5,10,3],"severity":"convention","message":"Place the end statement of a multi-line method on its own line.","correctable":true,"safe":true,"edits":[[67,67,"\n  "]]}]},
+{"spec": "style/trailing_method_end_statement_spec.rb:124", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2}},
+"source": [
+"def self.some_method",
+"foo; end",
+""],
+"corrected": [
+"def self.some_method",
+"foo; ",
+"end",
+""],
+"offenses": [{"at":[2,6,2,8,3],"severity":"convention","message":"Place the end statement of a multi-line method on its own line.","correctable":true,"safe":true,"edits":[[26,26,"\n"]]}]},
+{"spec": "style/trailing_method_end_statement_spec.rb:139", "ruby": "3.0", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2}},
+"source": [
+"def foo = bar",
+""],
+"offenses": []},
+{"spec": "style/trailing_method_end_statement_spec.rb:146", "ruby": "3.0", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2}},
+"source": [
+"def foo =",
+"          bar",
+""],
+"offenses": []}
+]
+}

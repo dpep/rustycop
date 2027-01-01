@@ -1,0 +1,68 @@
+{
+"cop": "Style/NestedParenthesizedCalls",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AllowedMethods": ["be","be_a","be_an","be_between","be_falsey","be_kind_of","be_instance_of","be_truthy","be_within","eq","eql","end_with","include","match","raise_error","respond_to","start_with"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/nested_parenthesized_calls_spec.rb:9", "ruby": "2.7", "bare": true, "config": {"Style/NestedParenthesizedCalls":{"AllowedMethods":["be"]}},
+"source": ["puts 1, 2"],
+"offenses": []},
+{"spec": "style/nested_parenthesized_calls_spec.rb:15", "ruby": "2.7", "bare": true, "config": {"Style/NestedParenthesizedCalls":{"AllowedMethods":["be"]}},
+"source": ["puts"],
+"offenses": []},
+{"spec": "style/nested_parenthesized_calls_spec.rb:21", "ruby": "2.7", "bare": true, "config": {"Style/NestedParenthesizedCalls":{"AllowedMethods":["be"]}},
+"source": ["puts(compute(something))"],
+"offenses": []},
+{"spec": "style/nested_parenthesized_calls_spec.rb:28", "ruby": "2.7", "bare": true, "config": {"Style/NestedParenthesizedCalls":{"AllowedMethods":["be"]}},
+"source": [
+"puts(compute something)",
+""],
+"corrected": [
+"puts(compute(something))",
+""],
+"offenses": [{"at":[1,6,1,22,17],"severity":"convention","message":"Add parentheses to nested method call `compute something`.","correctable":true,"safe":true,"edits":[[12,13,"("],[22,22,")"]]}]},
+{"spec": "style/nested_parenthesized_calls_spec.rb:40", "ruby": "2.7", "bare": true, "config": {"Style/NestedParenthesizedCalls":{"AllowedMethods":["be"]}},
+"source": [
+"puts(receiver&.compute something)",
+""],
+"corrected": [
+"puts(receiver&.compute(something))",
+""],
+"offenses": [{"at":[1,6,1,32,27],"severity":"convention","message":"Add parentheses to nested method call `receiver&.compute something`.","correctable":true,"safe":true,"edits":[[22,23,"("],[32,32,")"]]}]},
+{"spec": "style/nested_parenthesized_calls_spec.rb:54", "ruby": "2.7", "bare": true, "config": {"Style/NestedParenthesizedCalls":{"AllowedMethods":["be"]}},
+"source": [
+"puts(compute first, second)",
+""],
+"corrected": [
+"puts(compute(first, second))",
+""],
+"offenses": [{"at":[1,6,1,26,21],"severity":"convention","message":"Add parentheses to nested method call `compute first, second`.","correctable":true,"safe":true,"edits":[[12,13,"("],[26,26,")"]]}]},
+{"spec": "style/nested_parenthesized_calls_spec.rb:68", "ruby": "2.7", "bare": true, "config": {"Style/NestedParenthesizedCalls":{"AllowedMethods":["be"]}},
+"source": ["puts(compute)"],
+"offenses": []},
+{"spec": "style/nested_parenthesized_calls_spec.rb:74", "ruby": "2.7", "bare": true, "config": {"Style/NestedParenthesizedCalls":{"AllowedMethods":["be"]}},
+"source": ["method(obj[1])"],
+"offenses": []},
+{"spec": "style/nested_parenthesized_calls_spec.rb:80", "ruby": "2.7", "bare": true, "config": {"Style/NestedParenthesizedCalls":{"AllowedMethods":["be"]}},
+"source": ["method(block_taker { another_method 1 })"],
+"offenses": []},
+{"spec": "style/nested_parenthesized_calls_spec.rb:86", "ruby": "2.7", "bare": true, "config": {"Style/NestedParenthesizedCalls":{"AllowedMethods":["be"]}},
+"source": ["expect(obj).to(be true)"],
+"offenses": []},
+{"spec": "style/nested_parenthesized_calls_spec.rb:92", "ruby": "2.7", "bare": true, "config": {"Style/NestedParenthesizedCalls":{"AllowedMethods":["be"]}},
+"source": ["expect(object1.attr = 1).to eq 1"],
+"offenses": []},
+{"spec": "style/nested_parenthesized_calls_spec.rb:98", "ruby": "2.7", "bare": true, "config": {"Style/NestedParenthesizedCalls":{"AllowedMethods":["be"]}},
+"source": [
+"puts(nex \\",
+"       5)",
+""],
+"corrected": [
+"puts(nex(5))",
+""],
+"offenses": [{"at":[1,6,2,8,14],"severity":"convention","message":"Add parentheses to nested method call `nex \\\n       5`.","correctable":true,"safe":true,"edits":[[8,18,"("],[19,19,")"]]}]}
+]
+}

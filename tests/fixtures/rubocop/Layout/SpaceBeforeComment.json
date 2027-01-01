@@ -1,0 +1,43 @@
+{
+"cop": "Layout/SpaceBeforeComment",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "layout/space_before_comment_spec.rb:4", "ruby": "2.7",
+"source": [
+"a += 1# increment",
+""],
+"corrected": [
+"a += 1 # increment",
+""],
+"offenses": [{"at":[1,7,1,17,11],"severity":"convention","message":"Put a space before an end-of-line comment.","correctable":true,"safe":true,"edits":[[6,6," "]]}]},
+{"spec": "layout/space_before_comment_spec.rb:15", "ruby": "2.7",
+"source": ["a += 1 # increment"],
+"offenses": []},
+{"spec": "layout/space_before_comment_spec.rb:19", "ruby": "2.7",
+"source": ["# comment"],
+"offenses": []},
+{"spec": "layout/space_before_comment_spec.rb:23", "ruby": "2.7",
+"source": [
+"=begin",
+"Doc comment",
+"=end",
+""],
+"offenses": []},
+{"spec": "layout/space_before_comment_spec.rb:31", "ruby": "2.7",
+"source": [
+"<<~STR# my string",
+"  text",
+"STR",
+""],
+"corrected": [
+"<<~STR # my string",
+"  text",
+"STR",
+""],
+"offenses": [{"at":[1,7,1,17,11],"severity":"convention","message":"Put a space before an end-of-line comment.","correctable":true,"safe":true,"edits":[[6,6," "]]}]}
+]
+}

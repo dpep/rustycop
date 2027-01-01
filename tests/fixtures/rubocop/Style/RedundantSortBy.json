@@ -1,0 +1,76 @@
+{
+"cop": "Style/RedundantSortBy",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/redundant_sort_by_spec.rb:4", "ruby": "2.7",
+"source": [
+"array.sort_by { |x| x }",
+""],
+"corrected": [
+"array.sort",
+""],
+"offenses": [{"at":[1,7,1,23,17],"severity":"convention","message":"Use `sort` instead of `sort_by { |x| x }`.","correctable":true,"safe":true,"edits":[[6,23,"sort"]]}]},
+{"spec": "style/redundant_sort_by_spec.rb:15", "ruby": "2.7",
+"source": [
+"array&.sort_by { |x| x }",
+""],
+"corrected": [
+"array&.sort",
+""],
+"offenses": [{"at":[1,8,1,24,17],"severity":"convention","message":"Use `sort` instead of `sort_by { |x| x }`.","correctable":true,"safe":true,"edits":[[7,24,"sort"]]}]},
+{"spec": "style/redundant_sort_by_spec.rb:74", "ruby": "2.7",
+"source": [
+"array.sort_by { |y| y }",
+""],
+"corrected": [
+"array.sort",
+""],
+"offenses": [{"at":[1,7,1,23,17],"severity":"convention","message":"Use `sort` instead of `sort_by { |y| y }`.","correctable":true,"safe":true,"edits":[[6,23,"sort"]]}]},
+{"spec": "style/redundant_sort_by_spec.rb:85", "ruby": "2.7",
+"source": [
+"array.sort_by do |x|",
+"  x",
+"end",
+""],
+"corrected": [
+"array.sort",
+""],
+"offenses": [{"at":[1,7,3,3,22],"severity":"convention","message":"Use `sort` instead of `sort_by { |x| x }`.","correctable":true,"safe":true,"edits":[[6,28,"sort"]]}]},
+{"spec": "style/redundant_sort_by_spec.rb:27", "ruby": "2.7",
+"source": [
+"array.sort_by { _1 }",
+""],
+"corrected": [
+"array.sort",
+""],
+"offenses": [{"at":[1,7,1,20,14],"severity":"convention","message":"Use `sort` instead of `sort_by { _1 }`.","correctable":true,"safe":true,"edits":[[6,20,"sort"]]}]},
+{"spec": "style/redundant_sort_by_spec.rb:38", "ruby": "2.7",
+"source": [
+"array&.sort_by { _1 }",
+""],
+"corrected": [
+"array&.sort",
+""],
+"offenses": [{"at":[1,8,1,21,14],"severity":"convention","message":"Use `sort` instead of `sort_by { _1 }`.","correctable":true,"safe":true,"edits":[[7,21,"sort"]]}]},
+{"spec": "style/redundant_sort_by_spec.rb:51", "ruby": "3.4",
+"source": [
+"array.sort_by { it }",
+""],
+"corrected": [
+"array.sort",
+""],
+"offenses": [{"at":[1,7,1,20,14],"severity":"convention","message":"Use `sort` instead of `sort_by { it }`.","correctable":true,"safe":true,"edits":[[6,20,"sort"]]}]},
+{"spec": "style/redundant_sort_by_spec.rb:62", "ruby": "3.4",
+"source": [
+"array&.sort_by { it }",
+""],
+"corrected": [
+"array&.sort",
+""],
+"offenses": [{"at":[1,8,1,21,14],"severity":"convention","message":"Use `sort` instead of `sort_by { it }`.","correctable":true,"safe":true,"edits":[[7,21,"sort"]]}]}
+]
+}

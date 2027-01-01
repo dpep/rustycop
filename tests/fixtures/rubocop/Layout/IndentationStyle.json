@@ -1,0 +1,219 @@
+{
+"cop": "Layout/IndentationStyle",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"IndentationWidth": null,
+"EnforcedStyle": "spaces",
+"SupportedStyles": ["spaces","tabs"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "layout/indentation_style_spec.rb:15", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"EnforcedStyle":"spaces","SupportedStyles":["spaces","tabs"]}},
+"source": [
+"\tx = 0",
+""],
+"corrected": [
+"  x = 0",
+""],
+"offenses": [{"at":[1,1,1,1,1],"severity":"convention","message":"Tab detected in indentation.","correctable":true,"safe":true,"edits":[[0,1,"  "]]}]},
+{"spec": "layout/indentation_style_spec.rb:26", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"EnforcedStyle":"spaces","SupportedStyles":["spaces","tabs"]}},
+"source": [
+"\t\t\tx = 0",
+""],
+"corrected": [
+"      x = 0",
+""],
+"offenses": [{"at":[1,1,1,3,3],"severity":"convention","message":"Tab detected in indentation.","correctable":true,"safe":true,"edits":[[0,3,"      "]]}]},
+{"spec": "layout/indentation_style_spec.rb:37", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"EnforcedStyle":"spaces","SupportedStyles":["spaces","tabs"]}},
+"source": [
+" \tx = 0",
+""],
+"corrected": [
+"   x = 0",
+""],
+"offenses": [{"at":[1,1,1,2,2],"severity":"convention","message":"Tab detected in indentation.","correctable":true,"safe":true,"edits":[[0,2,"   "]]}]},
+{"spec": "layout/indentation_style_spec.rb:48", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"EnforcedStyle":"spaces","SupportedStyles":["spaces","tabs"]}},
+"source": [
+"\tx = 0",
+"__END__",
+"\tx = 0",
+""],
+"corrected": [
+"  x = 0",
+"__END__",
+"\tx = 0",
+""],
+"offenses": [{"at":[1,1,1,1,1],"severity":"convention","message":"Tab detected in indentation.","correctable":true,"safe":true,"edits":[[0,1,"  "]]}]},
+{"spec": "layout/indentation_style_spec.rb:63", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"EnforcedStyle":"spaces","SupportedStyles":["spaces","tabs"]}},
+"source": ["foo \t bar"],
+"offenses": []},
+{"spec": "layout/indentation_style_spec.rb:67", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"EnforcedStyle":"spaces","SupportedStyles":["spaces","tabs"]}},
+"source": ["'foo'\t'bar'"],
+"offenses": []},
+{"spec": "layout/indentation_style_spec.rb:71", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"EnforcedStyle":"spaces","SupportedStyles":["spaces","tabs"]}},
+"source": ["(x = \"\t\")"],
+"offenses": []},
+{"spec": "layout/indentation_style_spec.rb:75", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"EnforcedStyle":"spaces","SupportedStyles":["spaces","tabs"]}},
+"source": [
+"x = '",
+"\thello'"],
+"offenses": []},
+{"spec": "layout/indentation_style_spec.rb:79", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"EnforcedStyle":"spaces","SupportedStyles":["spaces","tabs"]}},
+"source": [
+"x = <<HELLO",
+"\thello",
+"HELLO"],
+"offenses": []},
+{"spec": "layout/indentation_style_spec.rb:83", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"EnforcedStyle":"spaces","SupportedStyles":["spaces","tabs"]}},
+"source": [
+"x = <<HELLO",
+"\thello",
+"\t",
+"\t\t",
+"hello",
+"HELLO"],
+"offenses": []},
+{"spec": "layout/indentation_style_spec.rb:87", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"EnforcedStyle":"spaces","SupportedStyles":["spaces","tabs"]}},
+"source": [
+"x = <<`HELLO`",
+"\techo hello",
+"HELLO"],
+"offenses": []},
+{"spec": "layout/indentation_style_spec.rb:91", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"EnforcedStyle":"spaces","SupportedStyles":["spaces","tabs"]}},
+"source": [
+"x = `echo",
+"\thello`"],
+"offenses": []},
+{"spec": "layout/indentation_style_spec.rb:95", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"EnforcedStyle":"spaces","SupportedStyles":["spaces","tabs"]}},
+"source": [
+"\t(x = \"\t\")",
+""],
+"corrected": [
+"  (x = \"\t\")",
+""],
+"offenses": [{"at":[1,1,1,1,1],"severity":"convention","message":"Tab detected in indentation.","correctable":true,"safe":true,"edits":[[0,1,"  "]]}]},
+{"spec": "layout/indentation_style_spec.rb:109", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"IndentationWidth":3,"EnforcedStyle":"spaces","SupportedStyles":["spaces","tabs"]}},
+"source": [
+"\tx = 0",
+""],
+"corrected": [
+"   x = 0",
+""],
+"offenses": [{"at":[1,1,1,1,1],"severity":"convention","message":"Tab detected in indentation.","correctable":true,"safe":true,"edits":[[0,1,"   "]]}]},
+{"spec": "layout/indentation_style_spec.rb:125", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"EnforcedStyle":"tabs","SupportedStyles":["spaces","tabs"]}},
+"source": [
+"  x = 0",
+""],
+"corrected": [
+"\tx = 0",
+""],
+"offenses": [{"at":[1,1,1,2,2],"severity":"convention","message":"Space detected in indentation.","correctable":true,"safe":true,"edits":[[0,2,"\t"]]}]},
+{"spec": "layout/indentation_style_spec.rb:136", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"EnforcedStyle":"tabs","SupportedStyles":["spaces","tabs"]}},
+"source": [
+"      x = 0",
+""],
+"corrected": [
+"\t\t\tx = 0",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Space detected in indentation.","correctable":true,"safe":true,"edits":[[0,6,"\t\t\t"]]}]},
+{"spec": "layout/indentation_style_spec.rb:147", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"EnforcedStyle":"tabs","SupportedStyles":["spaces","tabs"]}},
+"source": [
+" \tx = 0",
+""],
+"corrected": [
+"\tx = 0",
+""],
+"offenses": [{"at":[1,1,1,1,1],"severity":"convention","message":"Space detected in indentation.","correctable":true,"safe":true,"edits":[[0,1,""]]}]},
+{"spec": "layout/indentation_style_spec.rb:158", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"EnforcedStyle":"tabs","SupportedStyles":["spaces","tabs"]}},
+"source": [
+"  x = 0",
+"__END__",
+"  x = 0",
+""],
+"corrected": [
+"\tx = 0",
+"__END__",
+"  x = 0",
+""],
+"offenses": [{"at":[1,1,1,2,2],"severity":"convention","message":"Space detected in indentation.","correctable":true,"safe":true,"edits":[[0,2,"\t"]]}]},
+{"spec": "layout/indentation_style_spec.rb:173", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"EnforcedStyle":"tabs","SupportedStyles":["spaces","tabs"]}},
+"source": [
+"a = {",
+"\tbb: 1,",
+"\t c: 2",
+"}",
+""],
+"offenses": []},
+{"spec": "layout/indentation_style_spec.rb:182", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"EnforcedStyle":"tabs","SupportedStyles":["spaces","tabs"]}},
+"source": ["\tfoo \t bar"],
+"offenses": []},
+{"spec": "layout/indentation_style_spec.rb:186", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"EnforcedStyle":"tabs","SupportedStyles":["spaces","tabs"]}},
+"source": ["'foo'\t'bar'"],
+"offenses": []},
+{"spec": "layout/indentation_style_spec.rb:190", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"EnforcedStyle":"tabs","SupportedStyles":["spaces","tabs"]}},
+"source": ["(x = \"\t\")"],
+"offenses": []},
+{"spec": "layout/indentation_style_spec.rb:194", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"EnforcedStyle":"tabs","SupportedStyles":["spaces","tabs"]}},
+"source": [
+"x = '",
+"\thello'"],
+"offenses": []},
+{"spec": "layout/indentation_style_spec.rb:198", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"EnforcedStyle":"tabs","SupportedStyles":["spaces","tabs"]}},
+"source": [
+"x = <<HELLO",
+"\thello",
+"HELLO"],
+"offenses": []},
+{"spec": "layout/indentation_style_spec.rb:202", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"EnforcedStyle":"tabs","SupportedStyles":["spaces","tabs"]}},
+"source": [
+"x = <<HELLO",
+"\thello",
+"\t",
+"\t\t",
+"hello",
+"HELLO"],
+"offenses": []},
+{"spec": "layout/indentation_style_spec.rb:206", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"EnforcedStyle":"tabs","SupportedStyles":["spaces","tabs"]}},
+"source": [
+"x = <<~`HELLO`",
+"  echo hello",
+"HELLO"],
+"offenses": []},
+{"spec": "layout/indentation_style_spec.rb:210", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"EnforcedStyle":"tabs","SupportedStyles":["spaces","tabs"]}},
+"source": [
+"foo(<<~A, <<~B)",
+"  #{bar(<<~C)}",
+"    c",
+"  C",
+"A",
+"  b",
+"B",
+""],
+"offenses": []},
+{"spec": "layout/indentation_style_spec.rb:223", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"EnforcedStyle":"tabs","SupportedStyles":["spaces","tabs"]}},
+"source": [
+"   x = 0",
+""],
+"corrected": [
+"\tx = 0",
+""],
+"offenses": [{"at":[1,1,1,3,3],"severity":"convention","message":"Space detected in indentation.","correctable":true,"safe":true,"edits":[[0,3,"\t"]]}]},
+{"spec": "layout/indentation_style_spec.rb:234", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"EnforcedStyle":"tabs","SupportedStyles":["spaces","tabs"]}},
+"source": [
+"  (x = \"\t\")",
+""],
+"corrected": [
+"\t(x = \"\t\")",
+""],
+"offenses": [{"at":[1,1,1,2,2],"severity":"convention","message":"Space detected in indentation.","correctable":true,"safe":true,"edits":[[0,2,"\t"]]}]},
+{"spec": "layout/indentation_style_spec.rb:248", "ruby": "2.7", "bare": true, "config": {"Layout/IndentationWidth":{"Width":2},"Layout/IndentationStyle":{"IndentationWidth":3,"EnforcedStyle":"tabs","SupportedStyles":["spaces","tabs"]}},
+"source": [
+"      x = 0",
+""],
+"corrected": [
+"\t\tx = 0",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Space detected in indentation.","correctable":true,"safe":true,"edits":[[0,6,"\t\t"]]}]}
+]
+}

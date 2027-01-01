@@ -1,0 +1,846 @@
+{
+"cop": "Style/SelfAssignment",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"x = x + y",
+""],
+"corrected": [
+"x += y",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Use self-assignment shorthand `+=`.","correctable":true,"safe":true,"edits":[[2,2,"+"],[4,9,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"@x = @x + y",
+""],
+"corrected": [
+"@x += y",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Use self-assignment shorthand `+=`.","correctable":true,"safe":true,"edits":[[3,3,"+"],[5,11,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"@@x = @@x + y",
+""],
+"corrected": [
+"@@x += y",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use self-assignment shorthand `+=`.","correctable":true,"safe":true,"edits":[[4,4,"+"],[6,13,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"x = x - y",
+""],
+"corrected": [
+"x -= y",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Use self-assignment shorthand `-=`.","correctable":true,"safe":true,"edits":[[2,2,"-"],[4,9,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"@x = @x - y",
+""],
+"corrected": [
+"@x -= y",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Use self-assignment shorthand `-=`.","correctable":true,"safe":true,"edits":[[3,3,"-"],[5,11,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"@@x = @@x - y",
+""],
+"corrected": [
+"@@x -= y",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use self-assignment shorthand `-=`.","correctable":true,"safe":true,"edits":[[4,4,"-"],[6,13,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"x = x * y",
+""],
+"corrected": [
+"x *= y",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Use self-assignment shorthand `*=`.","correctable":true,"safe":true,"edits":[[2,2,"*"],[4,9,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"@x = @x * y",
+""],
+"corrected": [
+"@x *= y",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Use self-assignment shorthand `*=`.","correctable":true,"safe":true,"edits":[[3,3,"*"],[5,11,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"@@x = @@x * y",
+""],
+"corrected": [
+"@@x *= y",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use self-assignment shorthand `*=`.","correctable":true,"safe":true,"edits":[[4,4,"*"],[6,13,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"x = x ** y",
+""],
+"corrected": [
+"x **= y",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Use self-assignment shorthand `**=`.","correctable":true,"safe":true,"edits":[[2,2,"**"],[4,10,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"@x = @x ** y",
+""],
+"corrected": [
+"@x **= y",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Use self-assignment shorthand `**=`.","correctable":true,"safe":true,"edits":[[3,3,"**"],[5,12,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"@@x = @@x ** y",
+""],
+"corrected": [
+"@@x **= y",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use self-assignment shorthand `**=`.","correctable":true,"safe":true,"edits":[[4,4,"**"],[6,14,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"x = x / y",
+""],
+"corrected": [
+"x /= y",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Use self-assignment shorthand `/=`.","correctable":true,"safe":true,"edits":[[2,2,"/"],[4,9,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"@x = @x / y",
+""],
+"corrected": [
+"@x /= y",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Use self-assignment shorthand `/=`.","correctable":true,"safe":true,"edits":[[3,3,"/"],[5,11,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"@@x = @@x / y",
+""],
+"corrected": [
+"@@x /= y",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use self-assignment shorthand `/=`.","correctable":true,"safe":true,"edits":[[4,4,"/"],[6,13,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"x = x % y",
+""],
+"corrected": [
+"x %= y",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Use self-assignment shorthand `%=`.","correctable":true,"safe":true,"edits":[[2,2,"%"],[4,9,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"@x = @x % y",
+""],
+"corrected": [
+"@x %= y",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Use self-assignment shorthand `%=`.","correctable":true,"safe":true,"edits":[[3,3,"%"],[5,11,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"@@x = @@x % y",
+""],
+"corrected": [
+"@@x %= y",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use self-assignment shorthand `%=`.","correctable":true,"safe":true,"edits":[[4,4,"%"],[6,13,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"x = x ^ y",
+""],
+"corrected": [
+"x ^= y",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Use self-assignment shorthand `^=`.","correctable":true,"safe":true,"edits":[[2,2,"^"],[4,9,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"@x = @x ^ y",
+""],
+"corrected": [
+"@x ^= y",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Use self-assignment shorthand `^=`.","correctable":true,"safe":true,"edits":[[3,3,"^"],[5,11,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"@@x = @@x ^ y",
+""],
+"corrected": [
+"@@x ^= y",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use self-assignment shorthand `^=`.","correctable":true,"safe":true,"edits":[[4,4,"^"],[6,13,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"x = x << y",
+""],
+"corrected": [
+"x <<= y",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Use self-assignment shorthand `<<=`.","correctable":true,"safe":true,"edits":[[2,2,"<<"],[4,10,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"@x = @x << y",
+""],
+"corrected": [
+"@x <<= y",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Use self-assignment shorthand `<<=`.","correctable":true,"safe":true,"edits":[[3,3,"<<"],[5,12,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"@@x = @@x << y",
+""],
+"corrected": [
+"@@x <<= y",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use self-assignment shorthand `<<=`.","correctable":true,"safe":true,"edits":[[4,4,"<<"],[6,14,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"x = x >> y",
+""],
+"corrected": [
+"x >>= y",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Use self-assignment shorthand `>>=`.","correctable":true,"safe":true,"edits":[[2,2,">>"],[4,10,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"@x = @x >> y",
+""],
+"corrected": [
+"@x >>= y",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Use self-assignment shorthand `>>=`.","correctable":true,"safe":true,"edits":[[3,3,">>"],[5,12,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"@@x = @@x >> y",
+""],
+"corrected": [
+"@@x >>= y",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use self-assignment shorthand `>>=`.","correctable":true,"safe":true,"edits":[[4,4,">>"],[6,14,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"x = x | y",
+""],
+"corrected": [
+"x |= y",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Use self-assignment shorthand `|=`.","correctable":true,"safe":true,"edits":[[2,2,"|"],[4,9,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"@x = @x | y",
+""],
+"corrected": [
+"@x |= y",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Use self-assignment shorthand `|=`.","correctable":true,"safe":true,"edits":[[3,3,"|"],[5,11,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"@@x = @@x | y",
+""],
+"corrected": [
+"@@x |= y",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use self-assignment shorthand `|=`.","correctable":true,"safe":true,"edits":[[4,4,"|"],[6,13,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"x = x & y",
+""],
+"corrected": [
+"x &= y",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Use self-assignment shorthand `&=`.","correctable":true,"safe":true,"edits":[[2,2,"&"],[4,9,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"@x = @x & y",
+""],
+"corrected": [
+"@x &= y",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Use self-assignment shorthand `&=`.","correctable":true,"safe":true,"edits":[[3,3,"&"],[5,11,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"@@x = @@x & y",
+""],
+"corrected": [
+"@@x &= y",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use self-assignment shorthand `&=`.","correctable":true,"safe":true,"edits":[[4,4,"&"],[6,13,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"x = x || y",
+""],
+"corrected": [
+"x ||= y",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Use self-assignment shorthand `||=`.","correctable":true,"safe":true,"edits":[[2,2,"||"],[4,10,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"@x = @x || y",
+""],
+"corrected": [
+"@x ||= y",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Use self-assignment shorthand `||=`.","correctable":true,"safe":true,"edits":[[3,3,"||"],[5,12,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"@@x = @@x || y",
+""],
+"corrected": [
+"@@x ||= y",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use self-assignment shorthand `||=`.","correctable":true,"safe":true,"edits":[[4,4,"||"],[6,14,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"x = x && y",
+""],
+"corrected": [
+"x &&= y",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Use self-assignment shorthand `&&=`.","correctable":true,"safe":true,"edits":[[2,2,"&&"],[4,10,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"@x = @x && y",
+""],
+"corrected": [
+"@x &&= y",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Use self-assignment shorthand `&&=`.","correctable":true,"safe":true,"edits":[[3,3,"&&"],[5,12,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:5", "ruby": "2.7",
+"source": [
+"@@x = @@x && y",
+""],
+"corrected": [
+"@@x &&= y",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use self-assignment shorthand `&&=`.","correctable":true,"safe":true,"edits":[[4,4,"&&"],[6,14,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:18", "ruby": "2.7",
+"source": [
+"x = (x + y)",
+""],
+"corrected": [
+"x += y",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Use self-assignment shorthand `+=`.","correctable":true,"safe":true,"edits":[[2,2,"+"],[4,11,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:18", "ruby": "2.7",
+"source": [
+"@x = (@x + y)",
+""],
+"corrected": [
+"@x += y",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use self-assignment shorthand `+=`.","correctable":true,"safe":true,"edits":[[3,3,"+"],[5,13,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:18", "ruby": "2.7",
+"source": [
+"@@x = (@@x + y)",
+""],
+"corrected": [
+"@@x += y",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Use self-assignment shorthand `+=`.","correctable":true,"safe":true,"edits":[[4,4,"+"],[6,15,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:18", "ruby": "2.7",
+"source": [
+"x = (x | y)",
+""],
+"corrected": [
+"x |= y",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Use self-assignment shorthand `|=`.","correctable":true,"safe":true,"edits":[[2,2,"|"],[4,11,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:18", "ruby": "2.7",
+"source": [
+"@x = (@x | y)",
+""],
+"corrected": [
+"@x |= y",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use self-assignment shorthand `|=`.","correctable":true,"safe":true,"edits":[[3,3,"|"],[5,13,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:18", "ruby": "2.7",
+"source": [
+"@@x = (@@x | y)",
+""],
+"corrected": [
+"@@x |= y",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Use self-assignment shorthand `|=`.","correctable":true,"safe":true,"edits":[[4,4,"|"],[6,15,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:18", "ruby": "2.7",
+"source": [
+"x = (x || y)",
+""],
+"corrected": [
+"x ||= y",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Use self-assignment shorthand `||=`.","correctable":true,"safe":true,"edits":[[2,2,"||"],[4,12,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:18", "ruby": "2.7",
+"source": [
+"@x = (@x || y)",
+""],
+"corrected": [
+"@x ||= y",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use self-assignment shorthand `||=`.","correctable":true,"safe":true,"edits":[[3,3,"||"],[5,14,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:18", "ruby": "2.7",
+"source": [
+"@@x = (@@x || y)",
+""],
+"corrected": [
+"@@x ||= y",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use self-assignment shorthand `||=`.","correctable":true,"safe":true,"edits":[[4,4,"||"],[6,16,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:30", "ruby": "2.7",
+"source": [
+"x = ((x + y))",
+""],
+"corrected": [
+"x += y",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use self-assignment shorthand `+=`.","correctable":true,"safe":true,"edits":[[2,2,"+"],[4,13,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:41", "ruby": "2.7",
+"source": [
+"x = (foo; x + y)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:47", "ruby": "2.7",
+"source": [
+"x = (x or y)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:53", "ruby": "2.7",
+"source": [
+"x = (x and y)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"x = x.+(y)",
+""],
+"corrected": [
+"x += y",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Use self-assignment shorthand `+=`.","correctable":true,"safe":true,"edits":[[2,2,"+"],[4,10,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"x = x.+(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"@x = @x.+(y)",
+""],
+"corrected": [
+"@x += y",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Use self-assignment shorthand `+=`.","correctable":true,"safe":true,"edits":[[3,3,"+"],[5,12,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"@x = @x.+(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"@@x = @@x.+(y)",
+""],
+"corrected": [
+"@@x += y",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use self-assignment shorthand `+=`.","correctable":true,"safe":true,"edits":[[4,4,"+"],[6,14,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"@@x = @@x.+(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"x = x.-(y)",
+""],
+"corrected": [
+"x -= y",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Use self-assignment shorthand `-=`.","correctable":true,"safe":true,"edits":[[2,2,"-"],[4,10,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"x = x.-(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"@x = @x.-(y)",
+""],
+"corrected": [
+"@x -= y",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Use self-assignment shorthand `-=`.","correctable":true,"safe":true,"edits":[[3,3,"-"],[5,12,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"@x = @x.-(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"@@x = @@x.-(y)",
+""],
+"corrected": [
+"@@x -= y",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use self-assignment shorthand `-=`.","correctable":true,"safe":true,"edits":[[4,4,"-"],[6,14,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"@@x = @@x.-(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"x = x.*(y)",
+""],
+"corrected": [
+"x *= y",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Use self-assignment shorthand `*=`.","correctable":true,"safe":true,"edits":[[2,2,"*"],[4,10,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"x = x.*(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"@x = @x.*(y)",
+""],
+"corrected": [
+"@x *= y",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Use self-assignment shorthand `*=`.","correctable":true,"safe":true,"edits":[[3,3,"*"],[5,12,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"@x = @x.*(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"@@x = @@x.*(y)",
+""],
+"corrected": [
+"@@x *= y",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use self-assignment shorthand `*=`.","correctable":true,"safe":true,"edits":[[4,4,"*"],[6,14,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"@@x = @@x.*(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"x = x.**(y)",
+""],
+"corrected": [
+"x **= y",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Use self-assignment shorthand `**=`.","correctable":true,"safe":true,"edits":[[2,2,"**"],[4,11,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"x = x.**(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"@x = @x.**(y)",
+""],
+"corrected": [
+"@x **= y",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use self-assignment shorthand `**=`.","correctable":true,"safe":true,"edits":[[3,3,"**"],[5,13,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"@x = @x.**(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"@@x = @@x.**(y)",
+""],
+"corrected": [
+"@@x **= y",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Use self-assignment shorthand `**=`.","correctable":true,"safe":true,"edits":[[4,4,"**"],[6,15,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"@@x = @@x.**(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"x = x./(y)",
+""],
+"corrected": [
+"x /= y",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Use self-assignment shorthand `/=`.","correctable":true,"safe":true,"edits":[[2,2,"/"],[4,10,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"x = x./(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"@x = @x./(y)",
+""],
+"corrected": [
+"@x /= y",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Use self-assignment shorthand `/=`.","correctable":true,"safe":true,"edits":[[3,3,"/"],[5,12,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"@x = @x./(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"@@x = @@x./(y)",
+""],
+"corrected": [
+"@@x /= y",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use self-assignment shorthand `/=`.","correctable":true,"safe":true,"edits":[[4,4,"/"],[6,14,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"@@x = @@x./(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"x = x.%(y)",
+""],
+"corrected": [
+"x %= y",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Use self-assignment shorthand `%=`.","correctable":true,"safe":true,"edits":[[2,2,"%"],[4,10,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"x = x.%(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"@x = @x.%(y)",
+""],
+"corrected": [
+"@x %= y",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Use self-assignment shorthand `%=`.","correctable":true,"safe":true,"edits":[[3,3,"%"],[5,12,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"@x = @x.%(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"@@x = @@x.%(y)",
+""],
+"corrected": [
+"@@x %= y",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use self-assignment shorthand `%=`.","correctable":true,"safe":true,"edits":[[4,4,"%"],[6,14,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"@@x = @@x.%(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"x = x.^(y)",
+""],
+"corrected": [
+"x ^= y",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Use self-assignment shorthand `^=`.","correctable":true,"safe":true,"edits":[[2,2,"^"],[4,10,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"x = x.^(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"@x = @x.^(y)",
+""],
+"corrected": [
+"@x ^= y",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Use self-assignment shorthand `^=`.","correctable":true,"safe":true,"edits":[[3,3,"^"],[5,12,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"@x = @x.^(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"@@x = @@x.^(y)",
+""],
+"corrected": [
+"@@x ^= y",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use self-assignment shorthand `^=`.","correctable":true,"safe":true,"edits":[[4,4,"^"],[6,14,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"@@x = @@x.^(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"x = x.<<(y)",
+""],
+"corrected": [
+"x <<= y",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Use self-assignment shorthand `<<=`.","correctable":true,"safe":true,"edits":[[2,2,"<<"],[4,11,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"x = x.<<(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"@x = @x.<<(y)",
+""],
+"corrected": [
+"@x <<= y",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use self-assignment shorthand `<<=`.","correctable":true,"safe":true,"edits":[[3,3,"<<"],[5,13,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"@x = @x.<<(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"@@x = @@x.<<(y)",
+""],
+"corrected": [
+"@@x <<= y",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Use self-assignment shorthand `<<=`.","correctable":true,"safe":true,"edits":[[4,4,"<<"],[6,15,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"@@x = @@x.<<(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"x = x.>>(y)",
+""],
+"corrected": [
+"x >>= y",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Use self-assignment shorthand `>>=`.","correctable":true,"safe":true,"edits":[[2,2,">>"],[4,11,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"x = x.>>(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"@x = @x.>>(y)",
+""],
+"corrected": [
+"@x >>= y",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use self-assignment shorthand `>>=`.","correctable":true,"safe":true,"edits":[[3,3,">>"],[5,13,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"@x = @x.>>(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"@@x = @@x.>>(y)",
+""],
+"corrected": [
+"@@x >>= y",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Use self-assignment shorthand `>>=`.","correctable":true,"safe":true,"edits":[[4,4,">>"],[6,15,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"@@x = @@x.>>(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"x = x.|(y)",
+""],
+"corrected": [
+"x |= y",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Use self-assignment shorthand `|=`.","correctable":true,"safe":true,"edits":[[2,2,"|"],[4,10,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"x = x.|(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"@x = @x.|(y)",
+""],
+"corrected": [
+"@x |= y",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Use self-assignment shorthand `|=`.","correctable":true,"safe":true,"edits":[[3,3,"|"],[5,12,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"@x = @x.|(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"@@x = @@x.|(y)",
+""],
+"corrected": [
+"@@x |= y",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use self-assignment shorthand `|=`.","correctable":true,"safe":true,"edits":[[4,4,"|"],[6,14,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"@@x = @@x.|(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"x = x.&(y)",
+""],
+"corrected": [
+"x &= y",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Use self-assignment shorthand `&=`.","correctable":true,"safe":true,"edits":[[2,2,"&"],[4,10,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"x = x.&(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"@x = @x.&(y)",
+""],
+"corrected": [
+"@x &= y",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Use self-assignment shorthand `&=`.","correctable":true,"safe":true,"edits":[[3,3,"&"],[5,12,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"@x = @x.&(y, z)",
+""],
+"offenses": []},
+{"spec": "style/self_assignment_spec.rb:60", "ruby": "2.7",
+"source": [
+"@@x = @@x.&(y)",
+""],
+"corrected": [
+"@@x &= y",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use self-assignment shorthand `&=`.","correctable":true,"safe":true,"edits":[[4,4,"&"],[6,14,"y"]]}]},
+{"spec": "style/self_assignment_spec.rb:71", "ruby": "2.7",
+"source": [
+"@@x = @@x.&(y, z)",
+""],
+"offenses": []}
+]
+}

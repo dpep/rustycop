@@ -1,0 +1,52 @@
+{
+"cop": "Lint/DuplicateElsifCondition",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/duplicate_elsif_condition_spec.rb:4", "ruby": "2.7",
+"source": [
+"if x == 1",
+"elsif x == 2",
+"elsif x == 1",
+"end",
+""],
+"offenses": [{"at":[3,7,3,12,6],"severity":"warning","message":"Duplicate `elsif` condition detected.","correctable":false}]},
+{"spec": "lint/duplicate_elsif_condition_spec.rb:14", "ruby": "2.7",
+"source": [
+"if x == 1",
+"elsif x == 2",
+"elsif x == 2",
+"end",
+""],
+"offenses": [{"at":[3,7,3,12,6],"severity":"warning","message":"Duplicate `elsif` condition detected.","correctable":false}]},
+{"spec": "lint/duplicate_elsif_condition_spec.rb:24", "ruby": "2.7",
+"source": [
+"if x == 1",
+"elsif x == 2",
+"elsif x == 1",
+"elsif x == 2",
+"end",
+""],
+"offenses": [
+{"at":[3,7,3,12,6],"severity":"warning","message":"Duplicate `elsif` condition detected.","correctable":false},
+{"at":[4,7,4,12,6],"severity":"warning","message":"Duplicate `elsif` condition detected.","correctable":false}]},
+{"spec": "lint/duplicate_elsif_condition_spec.rb:36", "ruby": "2.7",
+"source": [
+"if x == 1",
+"elsif x == 2",
+"else",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/duplicate_elsif_condition_spec.rb:45", "ruby": "2.7",
+"source": [
+"if x == 1",
+"elsif x == 1 && x == 2",
+"end",
+""],
+"offenses": []}
+]
+}

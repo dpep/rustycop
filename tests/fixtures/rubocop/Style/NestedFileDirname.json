@@ -1,0 +1,41 @@
+{
+"cop": "Style/NestedFileDirname",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/nested_file_dirname_spec.rb:5", "ruby": "3.1",
+"source": [
+"File.dirname(File.dirname(path))",
+""],
+"corrected": [
+"File.dirname(path, 2)",
+""],
+"offenses": [{"at":[1,6,1,32,27],"severity":"convention","message":"Use `dirname(path, 2)` instead.","correctable":true,"safe":true,"edits":[[5,32,"dirname(path, 2)"]]}]},
+{"spec": "style/nested_file_dirname_spec.rb:16", "ruby": "3.1",
+"source": [
+"File.dirname(File.dirname(File.dirname(path)))",
+""],
+"corrected": [
+"File.dirname(path, 3)",
+""],
+"offenses": [{"at":[1,6,1,46,41],"severity":"convention","message":"Use `dirname(path, 3)` instead.","correctable":true,"safe":true,"edits":[[5,46,"dirname(path, 3)"]]}]},
+{"spec": "style/nested_file_dirname_spec.rb:27", "ruby": "3.1",
+"source": [
+"File.dirname(path)",
+""],
+"offenses": []},
+{"spec": "style/nested_file_dirname_spec.rb:33", "ruby": "3.1",
+"source": [
+"File.dirname(path, 2)",
+""],
+"offenses": []},
+{"spec": "style/nested_file_dirname_spec.rb:41", "ruby": "3.0",
+"source": [
+"File.dirname(File.dirname(path))",
+""],
+"offenses": []}
+]
+}

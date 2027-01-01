@@ -1,0 +1,92 @@
+{
+"cop": "Lint/RequireParentheses",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/require_parentheses_spec.rb:4", "ruby": "2.7",
+"source": [
+"if day.is? 'monday' && month == :jan",
+"  foo",
+"end",
+""],
+"offenses": [{"at":[1,4,1,36,33],"severity":"warning","message":"Use parentheses in the method call to avoid confusion about precedence.","correctable":false}]},
+{"spec": "lint/require_parentheses_spec.rb:13", "ruby": "2.7",
+"source": [
+"day_is? 'tuesday' || true",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"warning","message":"Use parentheses in the method call to avoid confusion about precedence.","correctable":false}]},
+{"spec": "lint/require_parentheses_spec.rb:20", "ruby": "2.7",
+"source": [
+"wd.include? 'tuesday' && true == true ? a : b",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"warning","message":"Use parentheses in the method call to avoid confusion about precedence.","correctable":false}]},
+{"spec": "lint/require_parentheses_spec.rb:27", "ruby": "2.7",
+"source": [
+"foo a && b ? c : d",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"warning","message":"Use parentheses in the method call to avoid confusion about precedence.","correctable":false}]},
+{"spec": "lint/require_parentheses_spec.rb:45", "ruby": "2.7",
+"source": [
+"if day_is? 'tuesday' + rest",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/require_parentheses_spec.rb:52", "ruby": "2.7",
+"source": [
+"if day.is? 'tuesday' and month == :jan",
+"end",
+"if day.is? 'tuesday' or month == :jan",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/require_parentheses_spec.rb:61", "ruby": "2.7",
+"source": [
+"if current_level == max + 1",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/require_parentheses_spec.rb:68", "ruby": "2.7",
+"source": [
+"if @debug",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/require_parentheses_spec.rb:75", "ruby": "2.7",
+"source": [
+"if day.is?('tuesday' && true == true)",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/require_parentheses_spec.rb:82", "ruby": "2.7",
+"source": ["wd.include?('tuesday' && true == true) ? a : b"],
+"offenses": []},
+{"spec": "lint/require_parentheses_spec.rb:86", "ruby": "2.7",
+"source": ["weekdays.foo 'tuesday' && true == true"],
+"offenses": []},
+{"spec": "lint/require_parentheses_spec.rb:90", "ruby": "2.7",
+"source": ["foo && bar ? baz : qux"],
+"offenses": []},
+{"spec": "lint/require_parentheses_spec.rb:94", "ruby": "2.7",
+"source": ["do_something[foo && bar ? baz : qux]"],
+"offenses": []},
+{"spec": "lint/require_parentheses_spec.rb:98", "ruby": "2.7",
+"source": ["self.foo = bar && baz ? qux : quux"],
+"offenses": []},
+{"spec": "lint/require_parentheses_spec.rb:102", "ruby": "2.7",
+"source": ["s.version = @version || \">= 1.8.5\""],
+"offenses": []},
+{"spec": "lint/require_parentheses_spec.rb:106", "ruby": "2.7",
+"source": ["a[b || c]"],
+"offenses": []},
+{"spec": "lint/require_parentheses_spec.rb:35", "ruby": "2.7",
+"source": [
+"if day&.is? 'monday' && month == :jan",
+"  foo",
+"end",
+""],
+"offenses": [{"at":[1,4,1,37,34],"severity":"warning","message":"Use parentheses in the method call to avoid confusion about precedence.","correctable":false}]}
+]
+}

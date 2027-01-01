@@ -1,0 +1,34 @@
+{
+"cop": "Style/FileTouch",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/file_touch_spec.rb:4", "ruby": "2.7",
+"source": [
+"File.open(filename, 'a') {}",
+""],
+"corrected": [
+"FileUtils.touch(filename)",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"convention","message":"Use `FileUtils.touch(filename)` instead of `File.open` in append mode with empty block.","correctable":true,"safe":false,"edits":[[0,27,"FileUtils.touch(filename)"]]}]},
+{"spec": "style/file_touch_spec.rb:15", "ruby": "2.7",
+"source": [
+"File.open(filename, 'a')",
+""],
+"offenses": []},
+{"spec": "style/file_touch_spec.rb:21", "ruby": "2.7",
+"source": [
+"File.open(filename, 'w') {}",
+""],
+"offenses": []},
+{"spec": "style/file_touch_spec.rb:27", "ruby": "2.7",
+"source": [
+"File.open(filename) {}",
+""],
+"offenses": []}
+]
+}

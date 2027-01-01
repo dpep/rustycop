@@ -1,0 +1,51 @@
+{
+"cop": "Style/ColonMethodDefinition",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/colon_method_definition_spec.rb:4", "ruby": "2.7",
+"source": [
+"class Foo",
+"  def self.bar",
+"    something",
+"  end",
+"end",
+""],
+"offenses": []},
+{"spec": "style/colon_method_definition_spec.rb:15", "ruby": "2.7",
+"source": [
+"class Foo",
+"  def self::bar",
+"    something",
+"  end",
+"end",
+""],
+"corrected": [
+"class Foo",
+"  def self.bar",
+"    something",
+"  end",
+"end",
+""],
+"offenses": [{"at":[2,11,2,12,2],"severity":"convention","message":"Do not use `::` for defining class methods.","correctable":true,"safe":true,"edits":[[20,22,"."]]}]},
+{"spec": "style/colon_method_definition_spec.rb:36", "ruby": "2.7",
+"source": [
+"class Foo",
+"  def Foo::bar",
+"    something",
+"  end",
+"end",
+""],
+"corrected": [
+"class Foo",
+"  def Foo.bar",
+"    something",
+"  end",
+"end",
+""],
+"offenses": [{"at":[2,10,2,11,2],"severity":"convention","message":"Do not use `::` for defining class methods.","correctable":true,"safe":true,"edits":[[19,21,"."]]}]}
+]
+}

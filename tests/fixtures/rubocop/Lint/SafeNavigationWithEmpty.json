@@ -1,0 +1,59 @@
+{
+"cop": "Lint/SafeNavigationWithEmpty",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/safe_navigation_with_empty_spec.rb:5", "ruby": "2.7",
+"source": [
+"return unless foo&.empty?",
+""],
+"corrected": [
+"return unless foo && foo.empty?",
+""],
+"offenses": [{"at":[1,15,1,25,11],"severity":"warning","message":"Avoid calling `empty?` with the safe navigation operator in conditionals.","correctable":true,"safe":true,"edits":[[14,25,"foo && foo.empty?"]]}]},
+{"spec": "lint/safe_navigation_with_empty_spec.rb:16", "ruby": "2.7",
+"source": [
+"foo = build_collection",
+"return if foo&.empty?",
+""],
+"corrected": [
+"foo = build_collection",
+"return if foo && foo.empty?",
+""],
+"offenses": [{"at":[2,11,2,21,11],"severity":"warning","message":"Avoid calling `empty?` with the safe navigation operator in conditionals.","correctable":true,"safe":true,"edits":[[33,44,"foo && foo.empty?"]]}]},
+{"spec": "lint/safe_navigation_with_empty_spec.rb:29", "ruby": "2.7",
+"source": [
+"return if @foo&.empty?",
+""],
+"corrected": [
+"return if @foo && @foo.empty?",
+""],
+"offenses": [{"at":[1,11,1,22,12],"severity":"warning","message":"Avoid calling `empty?` with the safe navigation operator in conditionals.","correctable":true,"safe":true,"edits":[[10,22,"@foo && @foo.empty?"]]}]},
+{"spec": "lint/safe_navigation_with_empty_spec.rb:40", "ruby": "2.7",
+"source": [
+"return if FOO&.empty?",
+""],
+"corrected": [
+"return if FOO && FOO.empty?",
+""],
+"offenses": [{"at":[1,11,1,21,11],"severity":"warning","message":"Avoid calling `empty?` with the safe navigation operator in conditionals.","correctable":true,"safe":true,"edits":[[10,21,"FOO && FOO.empty?"]]}]},
+{"spec": "lint/safe_navigation_with_empty_spec.rb:51", "ruby": "2.7",
+"source": [
+"return if foo.empty?",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_with_empty_spec.rb:57", "ruby": "2.7",
+"source": [
+"return if foo&.bar&.empty?",
+""],
+"offenses": []},
+{"spec": "lint/safe_navigation_with_empty_spec.rb:65", "ruby": "2.7",
+"source": [
+"bar = foo&.empty?",
+""],
+"offenses": []}
+]
+}

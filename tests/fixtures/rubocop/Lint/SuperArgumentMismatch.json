@@ -1,0 +1,19 @@
+{
+"cop": "Lint/SuperArgumentMismatch",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/super_argument_mismatch_spec.rb:4", "ruby": "2.7",
+"source": [
+"class Widget < Base",
+"  def initialize(name)",
+"    super(name)",
+"  end",
+"end",
+""],
+"offenses": []}
+]
+}

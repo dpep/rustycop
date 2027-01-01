@@ -1,0 +1,133 @@
+{
+"cop": "Style/BitwisePredicate",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/bitwise_predicate_spec.rb:6", "ruby": "2.5",
+"source": [
+"(variable & flags).positive?",
+""],
+"corrected": [
+"variable.anybits?(flags)",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Replace with `variable.anybits?(flags)` for comparison with bit flags.","correctable":true,"safe":false,"edits":[[0,28,"variable.anybits?(flags)"]]}]},
+{"spec": "style/bitwise_predicate_spec.rb:17", "ruby": "2.5",
+"source": [
+"(variable & flags) > 0",
+""],
+"corrected": [
+"variable.anybits?(flags)",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Replace with `variable.anybits?(flags)` for comparison with bit flags.","correctable":true,"safe":false,"edits":[[0,22,"variable.anybits?(flags)"]]}]},
+{"spec": "style/bitwise_predicate_spec.rb:28", "ruby": "2.5",
+"source": [
+"(variable & flags) >= 1",
+""],
+"corrected": [
+"variable.anybits?(flags)",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Replace with `variable.anybits?(flags)` for comparison with bit flags.","correctable":true,"safe":false,"edits":[[0,23,"variable.anybits?(flags)"]]}]},
+{"spec": "style/bitwise_predicate_spec.rb:39", "ruby": "2.5",
+"source": [
+"(variable & flags) != 0",
+""],
+"corrected": [
+"variable.anybits?(flags)",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Replace with `variable.anybits?(flags)` for comparison with bit flags.","correctable":true,"safe":false,"edits":[[0,23,"variable.anybits?(flags)"]]}]},
+{"spec": "style/bitwise_predicate_spec.rb:50", "ruby": "2.5",
+"source": [
+"variable.anybits?(flags)",
+""],
+"offenses": []},
+{"spec": "style/bitwise_predicate_spec.rb:56", "ruby": "2.5",
+"source": [
+"(variable & flags) > 1",
+""],
+"offenses": []},
+{"spec": "style/bitwise_predicate_spec.rb:62", "ruby": "2.5",
+"source": [
+"foo == bar",
+""],
+"offenses": []},
+{"spec": "style/bitwise_predicate_spec.rb:70", "ruby": "2.4",
+"source": [
+"(variable & flags).positive?",
+""],
+"offenses": []},
+{"spec": "style/bitwise_predicate_spec.rb:80", "ruby": "2.5",
+"source": [
+"(variable & flags) == flags",
+""],
+"corrected": [
+"variable.allbits?(flags)",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"convention","message":"Replace with `variable.allbits?(flags)` for comparison with bit flags.","correctable":true,"safe":false,"edits":[[0,27,"variable.allbits?(flags)"]]}]},
+{"spec": "style/bitwise_predicate_spec.rb:91", "ruby": "2.5",
+"source": [
+"(flags & variable) == flags",
+""],
+"corrected": [
+"variable.allbits?(flags)",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"convention","message":"Replace with `variable.allbits?(flags)` for comparison with bit flags.","correctable":true,"safe":false,"edits":[[0,27,"variable.allbits?(flags)"]]}]},
+{"spec": "style/bitwise_predicate_spec.rb:102", "ruby": "2.5",
+"source": [
+"variable.allbits?(flags)",
+""],
+"offenses": []},
+{"spec": "style/bitwise_predicate_spec.rb:108", "ruby": "2.5",
+"source": [
+"(flags & variable) == flagments",
+""],
+"offenses": []},
+{"spec": "style/bitwise_predicate_spec.rb:116", "ruby": "2.4",
+"source": [
+"(variable & flags) == flags",
+""],
+"offenses": []},
+{"spec": "style/bitwise_predicate_spec.rb:126", "ruby": "2.5",
+"source": [
+"(variable & flags).zero?",
+""],
+"corrected": [
+"variable.nobits?(flags)",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Replace with `variable.nobits?(flags)` for comparison with bit flags.","correctable":true,"safe":false,"edits":[[0,24,"variable.nobits?(flags)"]]}]},
+{"spec": "style/bitwise_predicate_spec.rb:137", "ruby": "2.5",
+"source": [
+"(variable & flags) == 0",
+""],
+"corrected": [
+"variable.nobits?(flags)",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Replace with `variable.nobits?(flags)` for comparison with bit flags.","correctable":true,"safe":false,"edits":[[0,23,"variable.nobits?(flags)"]]}]},
+{"spec": "style/bitwise_predicate_spec.rb:148", "ruby": "2.5",
+"source": [
+"variable & flags == 0",
+""],
+"corrected": [
+"variable.nobits?(flags)",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Replace with `variable.nobits?(flags)` for comparison with bit flags.","correctable":true,"safe":false,"edits":[[0,21,"variable.nobits?(flags)"]]}]},
+{"spec": "style/bitwise_predicate_spec.rb:159", "ruby": "2.5",
+"source": [
+"variable.nobits?(flags)",
+""],
+"offenses": []},
+{"spec": "style/bitwise_predicate_spec.rb:167", "ruby": "2.4",
+"source": [
+"(variable & flags).zero?",
+""],
+"offenses": []},
+{"spec": "style/bitwise_predicate_spec.rb:176", "ruby": "2.7",
+"source": [
+"zero?",
+""],
+"offenses": []}
+]
+}

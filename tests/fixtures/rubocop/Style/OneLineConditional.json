@@ -1,0 +1,1142 @@
+{
+"cop": "Style/OneLineConditional",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AlwaysCorrectToMultiline": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/one_line_conditional_spec.rb:17", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"if cond then run else dont end",
+""],
+"corrected": [
+"cond ? run : dont",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,30,"cond ? run : dont"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:28", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": ["if cond then run else end"],
+"offenses": []},
+{"spec": "style/one_line_conditional_spec.rb:33", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"if cond then else dont end",
+""],
+"corrected": [
+"cond ? nil : dont",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,26,"cond ? nil : dont"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:44", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": ["if cond then run end"],
+"offenses": []},
+{"spec": "style/one_line_conditional_spec.rb:48", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"if cond then x; y else z end",
+""],
+"offenses": []},
+{"spec": "style/one_line_conditional_spec.rb:54", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"unless cond then run else dont end",
+""],
+"corrected": [
+"cond ? dont : run",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `unless/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,34,"cond ? dont : run"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:65", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"if cond then foo else if cond2; bar else baz end; end",
+""],
+"corrected": [
+"cond ? foo : (if cond2; bar else baz end)",
+""],
+"offenses": [
+{"at":[1,1,1,53,53],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,53,"cond ? foo : (if cond2; bar else baz end)"]]},
+{"at":[1,23,1,48,26],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":false}],
+"left": [{"at":[1,15,1,40,26],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[14,40,"cond2 ? bar : baz"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:77", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"if cond; foo; else bar; baz; end",
+""],
+"corrected": [
+"if cond",
+"  foo",
+"else",
+"  bar; baz",
+"end",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,32,"if cond\n  foo\nelse\n  bar; baz\nend"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:92", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": ["unless cond then run else end"],
+"offenses": []},
+{"spec": "style/one_line_conditional_spec.rb:96", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": ["unless cond then run end"],
+"offenses": []},
+{"spec": "style/one_line_conditional_spec.rb:102", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"a | if cond then run else dont end",
+""],
+"corrected": [
+"a | (cond ? run : dont)",
+""],
+"offenses": [{"at":[1,5,1,34,30],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[4,34,"(cond ? run : dont)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:102", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"a ^ if cond then run else dont end",
+""],
+"corrected": [
+"a ^ (cond ? run : dont)",
+""],
+"offenses": [{"at":[1,5,1,34,30],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[4,34,"(cond ? run : dont)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:102", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"a & if cond then run else dont end",
+""],
+"corrected": [
+"a & (cond ? run : dont)",
+""],
+"offenses": [{"at":[1,5,1,34,30],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[4,34,"(cond ? run : dont)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:102", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"a <=> if cond then run else dont end",
+""],
+"corrected": [
+"a <=> (cond ? run : dont)",
+""],
+"offenses": [{"at":[1,7,1,36,30],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[6,36,"(cond ? run : dont)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:102", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"a == if cond then run else dont end",
+""],
+"corrected": [
+"a == (cond ? run : dont)",
+""],
+"offenses": [{"at":[1,6,1,35,30],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[5,35,"(cond ? run : dont)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:102", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"a === if cond then run else dont end",
+""],
+"corrected": [
+"a === (cond ? run : dont)",
+""],
+"offenses": [{"at":[1,7,1,36,30],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[6,36,"(cond ? run : dont)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:102", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"a =~ if cond then run else dont end",
+""],
+"corrected": [
+"a =~ (cond ? run : dont)",
+""],
+"offenses": [{"at":[1,6,1,35,30],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[5,35,"(cond ? run : dont)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:102", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"a > if cond then run else dont end",
+""],
+"corrected": [
+"a > (cond ? run : dont)",
+""],
+"offenses": [{"at":[1,5,1,34,30],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[4,34,"(cond ? run : dont)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:102", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"a >= if cond then run else dont end",
+""],
+"corrected": [
+"a >= (cond ? run : dont)",
+""],
+"offenses": [{"at":[1,6,1,35,30],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[5,35,"(cond ? run : dont)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:102", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"a < if cond then run else dont end",
+""],
+"corrected": [
+"a < (cond ? run : dont)",
+""],
+"offenses": [{"at":[1,5,1,34,30],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[4,34,"(cond ? run : dont)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:102", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"a <= if cond then run else dont end",
+""],
+"corrected": [
+"a <= (cond ? run : dont)",
+""],
+"offenses": [{"at":[1,6,1,35,30],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[5,35,"(cond ? run : dont)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:102", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"a << if cond then run else dont end",
+""],
+"corrected": [
+"a << (cond ? run : dont)",
+""],
+"offenses": [{"at":[1,6,1,35,30],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[5,35,"(cond ? run : dont)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:102", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"a >> if cond then run else dont end",
+""],
+"corrected": [
+"a >> (cond ? run : dont)",
+""],
+"offenses": [{"at":[1,6,1,35,30],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[5,35,"(cond ? run : dont)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:102", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"a + if cond then run else dont end",
+""],
+"corrected": [
+"a + (cond ? run : dont)",
+""],
+"offenses": [{"at":[1,5,1,34,30],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[4,34,"(cond ? run : dont)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:102", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"a - if cond then run else dont end",
+""],
+"corrected": [
+"a - (cond ? run : dont)",
+""],
+"offenses": [{"at":[1,5,1,34,30],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[4,34,"(cond ? run : dont)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:102", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"a * if cond then run else dont end",
+""],
+"corrected": [
+"a * (cond ? run : dont)",
+""],
+"offenses": [{"at":[1,5,1,34,30],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[4,34,"(cond ? run : dont)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:102", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"a / if cond then run else dont end",
+""],
+"corrected": [
+"a / (cond ? run : dont)",
+""],
+"offenses": [{"at":[1,5,1,34,30],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[4,34,"(cond ? run : dont)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:102", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"a % if cond then run else dont end",
+""],
+"corrected": [
+"a % (cond ? run : dont)",
+""],
+"offenses": [{"at":[1,5,1,34,30],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[4,34,"(cond ? run : dont)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:102", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"a ** if cond then run else dont end",
+""],
+"corrected": [
+"a ** (cond ? run : dont)",
+""],
+"offenses": [{"at":[1,6,1,35,30],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[5,35,"(cond ? run : dont)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:102", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"a ~ if cond then run else dont end",
+""],
+"corrected": [
+"a ~ (cond ? run : dont)",
+""],
+"offenses": [{"at":[1,5,1,34,30],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[4,34,"(cond ? run : dont)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:102", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"a ! if cond then run else dont end",
+""],
+"corrected": [
+"a ! (cond ? run : dont)",
+""],
+"offenses": [{"at":[1,5,1,34,30],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[4,34,"(cond ? run : dont)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:102", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"a != if cond then run else dont end",
+""],
+"corrected": [
+"a != (cond ? run : dont)",
+""],
+"offenses": [{"at":[1,6,1,35,30],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[5,35,"(cond ? run : dont)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:102", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"a !~ if cond then run else dont end",
+""],
+"corrected": [
+"a !~ (cond ? run : dont)",
+""],
+"offenses": [{"at":[1,6,1,35,30],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[5,35,"(cond ? run : dont)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:102", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"a && if cond then run else dont end",
+""],
+"corrected": [
+"a && (cond ? run : dont)",
+""],
+"offenses": [{"at":[1,6,1,35,30],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[5,35,"(cond ? run : dont)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:102", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"a || if cond then run else dont end",
+""],
+"corrected": [
+"a || (cond ? run : dont)",
+""],
+"offenses": [{"at":[1,6,1,35,30],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[5,35,"(cond ? run : dont)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:145", "ruby": "3.0", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"if cond then a += 1 while a < 3 else a => b end",
+"if cond then a rescue b else c until d end",
+""],
+"corrected": [
+"cond ? (a += 1 while a < 3) : (a => b)",
+"cond ? (a rescue b) : (c until d)",
+""],
+"offenses": [
+{"at":[1,1,1,47,47],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,47,"cond ? (a += 1 while a < 3) : (a => b)"]]},
+{"at":[2,1,2,42,42],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[48,90,"cond ? (a rescue b) : (c until d)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:159", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"if cond then begin foo end while bar else baz end",
+"if cond then baz else begin foo end until bar end",
+""],
+"corrected": [
+"cond ? (begin foo end while bar) : baz",
+"cond ? baz : (begin foo end until bar)",
+""],
+"offenses": [
+{"at":[1,1,1,49,49],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,49,"cond ? (begin foo end while bar) : baz"]]},
+{"at":[2,1,2,49,49],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[50,99,"cond ? baz : (begin foo end until bar)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:174", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"x = if cond then 1 else 2 end.to_s",
+"y = if cond then 1 else 2 end&.to_s",
+""],
+"corrected": [
+"x = (cond ? 1 : 2).to_s",
+"y = (cond ? 1 : 2)&.to_s",
+""],
+"offenses": [
+{"at":[1,5,1,29,25],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[4,29,"(cond ? 1 : 2)"]]},
+{"at":[2,5,2,29,25],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[39,64,"(cond ? 1 : 2)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:188", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"x = if cond then Foo else Bar end::Baz",
+"if cond then Foo else Bar end::Baz = 1",
+""],
+"corrected": [
+"x = (cond ? Foo : Bar)::Baz",
+"(cond ? Foo : Bar)::Baz = 1",
+""],
+"offenses": [
+{"at":[1,5,1,33,29],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[4,33,"(cond ? Foo : Bar)"]]},
+{"at":[2,1,2,29,29],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[39,68,"(cond ? Foo : Bar)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:202", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"Foo::Baz = if cond then foo else bar end",
+""],
+"corrected": [
+"Foo::Baz = cond ? foo : bar",
+""],
+"offenses": [{"at":[1,12,1,40,29],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[11,40,"cond ? foo : bar"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:213", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"x = if cond then foo else bar end ? baz : qux",
+""],
+"corrected": [
+"x = (cond ? foo : bar) ? baz : qux",
+""],
+"offenses": [{"at":[1,5,1,33,29],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[4,33,"(cond ? foo : bar)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:225", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"if check 1 then run 2 else dont_run 3 end",
+""],
+"corrected": [
+"(check 1) ? (run 2) : (dont_run 3)",
+""],
+"offenses": [{"at":[1,1,1,41,41],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,41,"(check 1) ? (run 2) : (dont_run 3)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:237", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"if a(0) then puts(1) else yield(2) end",
+""],
+"corrected": [
+"a(0) ? puts(1) : yield(2)",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,38,"a(0) ? puts(1) : yield(2)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:249", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"if 0 + 0 then 1 + 1 else 2 + 2 end",
+""],
+"corrected": [
+"0 + 0 ? 1 + 1 : 2 + 2",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,34,"0 + 0 ? 1 + 1 : 2 + 2"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:284", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"map { |line| if line.match(/^ *#/) || line.strip.empty? then next else line end }",
+""],
+"corrected": [
+"map { |line| (line.match(/^ *#/) || line.strip.empty?) ? next : line }",
+""],
+"offenses": [{"at":[1,14,1,79,66],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[13,79,"(line.match(/^ *#/) || line.strip.empty?) ? next : line"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:295", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"if cond1 then run elsif cond2 then maybe end",
+""],
+"corrected": [
+"if cond1",
+"  run",
+"elsif cond2",
+"  maybe",
+"end",
+""],
+"offenses": [{"at":[1,1,1,44,44],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,44,"if cond1\n  run\nelsif cond2\n  maybe\nend"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:311", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"if cond1 then run elsif cond2 then maybe else dont end",
+""],
+"corrected": [
+"if cond1",
+"  run",
+"elsif cond2",
+"  maybe",
+"else",
+"  dont",
+"end",
+""],
+"offenses": [{"at":[1,1,1,54,54],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,54,"if cond1\n  run\nelsif cond2\n  maybe\nelse\n  dont\nend"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:329", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"if cond1 then run elsif cond2 then maybe elsif cond3 then perhaps else dont end",
+""],
+"corrected": [
+"if cond1",
+"  run",
+"elsif cond2",
+"  maybe",
+"elsif cond3",
+"  perhaps",
+"else",
+"  dont",
+"end",
+""],
+"offenses": [{"at":[1,1,1,79,79],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,79,"if cond1\n  run\nelsif cond2\n  maybe\nelsif cond3\n  perhaps\nelse\n  dont\nend"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:116", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"if puts 1 then puts 1 else puts 1 end",
+""],
+"corrected": [
+"(puts 1) ? (puts 1) : (puts 1)",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,37,"(puts 1) ? (puts 1) : (puts 1)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:116", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"if defined? :A then defined? :A else defined? :A end",
+""],
+"corrected": [
+"(defined? :A) ? (defined? :A) : (defined? :A)",
+""],
+"offenses": [{"at":[1,1,1,52,52],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,52,"(defined? :A) ? (defined? :A) : (defined? :A)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:116", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"if yield a then yield a else yield a end",
+""],
+"corrected": [
+"(yield a) ? (yield a) : (yield a)",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,40,"(yield a) ? (yield a) : (yield a)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:116", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"if super b then super b else super b end",
+""],
+"corrected": [
+"(super b) ? (super b) : (super b)",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,40,"(super b) ? (super b) : (super b)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:116", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"if not a then not a else not a end",
+""],
+"corrected": [
+"(not a) ? (not a) : (not a)",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,34,"(not a) ? (not a) : (not a)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:116", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"if a and b then a and b else a and b end",
+""],
+"corrected": [
+"(a and b) ? (a and b) : (a and b)",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,40,"(a and b) ? (a and b) : (a and b)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:116", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"if a or b then a or b else a or b end",
+""],
+"corrected": [
+"(a or b) ? (a or b) : (a or b)",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,37,"(a or b) ? (a or b) : (a or b)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:116", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"if a = b then a = b else a = b end",
+""],
+"corrected": [
+"(a = b) ? (a = b) : (a = b)",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,34,"(a = b) ? (a = b) : (a = b)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:116", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"if a ? b : c then a ? b : c else a ? b : c end",
+""],
+"corrected": [
+"(a ? b : c) ? (a ? b : c) : (a ? b : c)",
+""],
+"offenses": [{"at":[1,1,1,46,46],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,46,"(a ? b : c) ? (a ? b : c) : (a ? b : c)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:116", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"if a&.b c then a&.b c else a&.b c end",
+""],
+"corrected": [
+"(a&.b c) ? (a&.b c) : (a&.b c)",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,37,"(a&.b c) ? (a&.b c) : (a&.b c)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:116", "ruby": "3.0", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"if a in b then a in b else a in b end",
+""],
+"corrected": [
+"(a in b) ? (a in b) : (a in b)",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,37,"(a in b) ? (a in b) : (a in b)"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:262", "ruby": "3.2", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"if true then retry else 7 end",
+""],
+"corrected": [
+"true ? retry : 7",
+""],
+"offenses": [{"at":[1,1,1,29,29],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,29,"true ? retry : 7"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:262", "ruby": "3.2", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"if true then break else 7 end",
+""],
+"corrected": [
+"true ? break : 7",
+""],
+"offenses": [{"at":[1,1,1,29,29],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,29,"true ? break : 7"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:262", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"if true then self else 7 end",
+""],
+"corrected": [
+"true ? self : 7",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,28,"true ? self : 7"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:262", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":false}},
+"source": [
+"if true then raise else 7 end",
+""],
+"corrected": [
+"true ? raise : 7",
+""],
+"offenses": [{"at":[1,1,1,29,29],"severity":"convention","message":"Favor the ternary operator (`?:`) over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,29,"true ? raise : 7"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:352", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"if cond then run else dont end",
+""],
+"corrected": [
+"if cond",
+"  run",
+"else",
+"  dont",
+"end",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,30,"if cond\n  run\nelse\n  dont\nend"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:367", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": ["if cond then run else end"],
+"offenses": []},
+{"spec": "style/one_line_conditional_spec.rb:372", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"if cond then else dont end",
+""],
+"corrected": [
+"if cond",
+"  nil",
+"else",
+"  dont",
+"end",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,26,"if cond\n  nil\nelse\n  dont\nend"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:387", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": ["if cond then run end"],
+"offenses": []},
+{"spec": "style/one_line_conditional_spec.rb:391", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"unless cond then run else dont end",
+""],
+"corrected": [
+"unless cond",
+"  run",
+"else",
+"  dont",
+"end",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Favor multi-line `unless` over single-line `unless/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,34,"unless cond\n  run\nelse\n  dont\nend"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:406", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"if cond then foo else if cond2; bar else baz end; end",
+""],
+"corrected": [
+"if cond",
+"  foo",
+"else",
+"  if cond2; bar else baz end",
+"end",
+""],
+"offenses": [
+{"at":[1,1,1,53,53],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,53,"if cond\n  foo\nelse\n  if cond2; bar else baz end\nend"]]},
+{"at":[1,23,1,48,26],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":false}],
+"left": [{"at":[4,3,4,28,26],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[21,47,"if cond2\n    bar\n  else\n    baz\n  end"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:422", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": ["unless cond then run else end"],
+"offenses": []},
+{"spec": "style/one_line_conditional_spec.rb:426", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": ["unless cond then run end"],
+"offenses": []},
+{"spec": "style/one_line_conditional_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"a | if cond then run else dont end",
+""],
+"corrected": [
+"a | if cond",
+"      run",
+"    else",
+"      dont",
+"    end",
+""],
+"offenses": [{"at":[1,5,1,34,30],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[4,34,"if cond\n      run\n    else\n      dont\n    end"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"a ^ if cond then run else dont end",
+""],
+"corrected": [
+"a ^ if cond",
+"      run",
+"    else",
+"      dont",
+"    end",
+""],
+"offenses": [{"at":[1,5,1,34,30],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[4,34,"if cond\n      run\n    else\n      dont\n    end"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"a & if cond then run else dont end",
+""],
+"corrected": [
+"a & if cond",
+"      run",
+"    else",
+"      dont",
+"    end",
+""],
+"offenses": [{"at":[1,5,1,34,30],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[4,34,"if cond\n      run\n    else\n      dont\n    end"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"a <=> if cond then run else dont end",
+""],
+"corrected": [
+"a <=> if cond",
+"        run",
+"      else",
+"        dont",
+"      end",
+""],
+"offenses": [{"at":[1,7,1,36,30],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[6,36,"if cond\n        run\n      else\n        dont\n      end"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"a == if cond then run else dont end",
+""],
+"corrected": [
+"a == if cond",
+"       run",
+"     else",
+"       dont",
+"     end",
+""],
+"offenses": [{"at":[1,6,1,35,30],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[5,35,"if cond\n       run\n     else\n       dont\n     end"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"a === if cond then run else dont end",
+""],
+"corrected": [
+"a === if cond",
+"        run",
+"      else",
+"        dont",
+"      end",
+""],
+"offenses": [{"at":[1,7,1,36,30],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[6,36,"if cond\n        run\n      else\n        dont\n      end"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"a =~ if cond then run else dont end",
+""],
+"corrected": [
+"a =~ if cond",
+"       run",
+"     else",
+"       dont",
+"     end",
+""],
+"offenses": [{"at":[1,6,1,35,30],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[5,35,"if cond\n       run\n     else\n       dont\n     end"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"a > if cond then run else dont end",
+""],
+"corrected": [
+"a > if cond",
+"      run",
+"    else",
+"      dont",
+"    end",
+""],
+"offenses": [{"at":[1,5,1,34,30],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[4,34,"if cond\n      run\n    else\n      dont\n    end"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"a >= if cond then run else dont end",
+""],
+"corrected": [
+"a >= if cond",
+"       run",
+"     else",
+"       dont",
+"     end",
+""],
+"offenses": [{"at":[1,6,1,35,30],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[5,35,"if cond\n       run\n     else\n       dont\n     end"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"a < if cond then run else dont end",
+""],
+"corrected": [
+"a < if cond",
+"      run",
+"    else",
+"      dont",
+"    end",
+""],
+"offenses": [{"at":[1,5,1,34,30],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[4,34,"if cond\n      run\n    else\n      dont\n    end"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"a <= if cond then run else dont end",
+""],
+"corrected": [
+"a <= if cond",
+"       run",
+"     else",
+"       dont",
+"     end",
+""],
+"offenses": [{"at":[1,6,1,35,30],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[5,35,"if cond\n       run\n     else\n       dont\n     end"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"a << if cond then run else dont end",
+""],
+"corrected": [
+"a << if cond",
+"       run",
+"     else",
+"       dont",
+"     end",
+""],
+"offenses": [{"at":[1,6,1,35,30],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[5,35,"if cond\n       run\n     else\n       dont\n     end"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"a >> if cond then run else dont end",
+""],
+"corrected": [
+"a >> if cond",
+"       run",
+"     else",
+"       dont",
+"     end",
+""],
+"offenses": [{"at":[1,6,1,35,30],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[5,35,"if cond\n       run\n     else\n       dont\n     end"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"a + if cond then run else dont end",
+""],
+"corrected": [
+"a + if cond",
+"      run",
+"    else",
+"      dont",
+"    end",
+""],
+"offenses": [{"at":[1,5,1,34,30],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[4,34,"if cond\n      run\n    else\n      dont\n    end"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"a - if cond then run else dont end",
+""],
+"corrected": [
+"a - if cond",
+"      run",
+"    else",
+"      dont",
+"    end",
+""],
+"offenses": [{"at":[1,5,1,34,30],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[4,34,"if cond\n      run\n    else\n      dont\n    end"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"a * if cond then run else dont end",
+""],
+"corrected": [
+"a * if cond",
+"      run",
+"    else",
+"      dont",
+"    end",
+""],
+"offenses": [{"at":[1,5,1,34,30],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[4,34,"if cond\n      run\n    else\n      dont\n    end"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"a / if cond then run else dont end",
+""],
+"corrected": [
+"a / if cond",
+"      run",
+"    else",
+"      dont",
+"    end",
+""],
+"offenses": [{"at":[1,5,1,34,30],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[4,34,"if cond\n      run\n    else\n      dont\n    end"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"a % if cond then run else dont end",
+""],
+"corrected": [
+"a % if cond",
+"      run",
+"    else",
+"      dont",
+"    end",
+""],
+"offenses": [{"at":[1,5,1,34,30],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[4,34,"if cond\n      run\n    else\n      dont\n    end"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"a ** if cond then run else dont end",
+""],
+"corrected": [
+"a ** if cond",
+"       run",
+"     else",
+"       dont",
+"     end",
+""],
+"offenses": [{"at":[1,6,1,35,30],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[5,35,"if cond\n       run\n     else\n       dont\n     end"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"a ~ if cond then run else dont end",
+""],
+"corrected": [
+"a ~ if cond",
+"      run",
+"    else",
+"      dont",
+"    end",
+""],
+"offenses": [{"at":[1,5,1,34,30],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[4,34,"if cond\n      run\n    else\n      dont\n    end"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"a ! if cond then run else dont end",
+""],
+"corrected": [
+"a ! if cond",
+"      run",
+"    else",
+"      dont",
+"    end",
+""],
+"offenses": [{"at":[1,5,1,34,30],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[4,34,"if cond\n      run\n    else\n      dont\n    end"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"a != if cond then run else dont end",
+""],
+"corrected": [
+"a != if cond",
+"       run",
+"     else",
+"       dont",
+"     end",
+""],
+"offenses": [{"at":[1,6,1,35,30],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[5,35,"if cond\n       run\n     else\n       dont\n     end"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"a !~ if cond then run else dont end",
+""],
+"corrected": [
+"a !~ if cond",
+"       run",
+"     else",
+"       dont",
+"     end",
+""],
+"offenses": [{"at":[1,6,1,35,30],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[5,35,"if cond\n       run\n     else\n       dont\n     end"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"a && if cond then run else dont end",
+""],
+"corrected": [
+"a && if cond",
+"       run",
+"     else",
+"       dont",
+"     end",
+""],
+"offenses": [{"at":[1,6,1,35,30],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[5,35,"if cond\n       run\n     else\n       dont\n     end"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"a || if cond then run else dont end",
+""],
+"corrected": [
+"a || if cond",
+"       run",
+"     else",
+"       dont",
+"     end",
+""],
+"offenses": [{"at":[1,6,1,35,30],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[5,35,"if cond\n       run\n     else\n       dont\n     end"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:479", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"if check 1 then run 2 else dont_run 3 end",
+""],
+"corrected": [
+"if check 1",
+"  run 2",
+"else",
+"  dont_run 3",
+"end",
+""],
+"offenses": [{"at":[1,1,1,41,41],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,41,"if check 1\n  run 2\nelse\n  dont_run 3\nend"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:495", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"if a(0) then puts(1) else yield(2) end",
+""],
+"corrected": [
+"if a(0)",
+"  puts(1)",
+"else",
+"  yield(2)",
+"end",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,38,"if a(0)\n  puts(1)\nelse\n  yield(2)\nend"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:511", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"if 0 + 0 then 1 + 1 else 2 + 2 end",
+""],
+"corrected": [
+"if 0 + 0",
+"  1 + 1",
+"else",
+"  2 + 2",
+"end",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,34,"if 0 + 0\n  1 + 1\nelse\n  2 + 2\nend"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:554", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"map { |line| if line.match(/^ *#/) || line.strip.empty? then next else line end }",
+""],
+"corrected": [
+"map { |line| if line.match(/^ *#/) || line.strip.empty?",
+"               next",
+"             else",
+"               line",
+"             end }",
+""],
+"offenses": [{"at":[1,14,1,79,66],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[13,79,"if line.match(/^ *#/) || line.strip.empty?\n               next\n             else\n               line\n             end"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:570", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"if cond1 then run elsif cond2 then maybe else dont end",
+""],
+"corrected": [
+"if cond1",
+"  run",
+"elsif cond2",
+"  maybe",
+"else",
+"  dont",
+"end",
+""],
+"offenses": [{"at":[1,1,1,54,54],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,54,"if cond1\n  run\nelsif cond2\n  maybe\nelse\n  dont\nend"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:588", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"if cond1 then run elsif cond2 then maybe elsif cond3 then perhaps else dont end",
+""],
+"corrected": [
+"if cond1",
+"  run",
+"elsif cond2",
+"  maybe",
+"elsif cond3",
+"  perhaps",
+"else",
+"  dont",
+"end",
+""],
+"offenses": [{"at":[1,1,1,79,79],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,79,"if cond1\n  run\nelsif cond2\n  maybe\nelsif cond3\n  perhaps\nelse\n  dont\nend"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:450", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"if puts 1 then puts 1 else puts 1 end",
+""],
+"corrected": [
+"if puts 1",
+"  puts 1",
+"else",
+"  puts 1",
+"end",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,37,"if puts 1\n  puts 1\nelse\n  puts 1\nend"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:450", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"if defined? :A then defined? :A else defined? :A end",
+""],
+"corrected": [
+"if defined? :A",
+"  defined? :A",
+"else",
+"  defined? :A",
+"end",
+""],
+"offenses": [{"at":[1,1,1,52,52],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,52,"if defined? :A\n  defined? :A\nelse\n  defined? :A\nend"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:450", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"if yield a then yield a else yield a end",
+""],
+"corrected": [
+"if yield a",
+"  yield a",
+"else",
+"  yield a",
+"end",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,40,"if yield a\n  yield a\nelse\n  yield a\nend"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:450", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"if super b then super b else super b end",
+""],
+"corrected": [
+"if super b",
+"  super b",
+"else",
+"  super b",
+"end",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,40,"if super b\n  super b\nelse\n  super b\nend"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:450", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"if not a then not a else not a end",
+""],
+"corrected": [
+"if not a",
+"  not a",
+"else",
+"  not a",
+"end",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,34,"if not a\n  not a\nelse\n  not a\nend"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:450", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"if a and b then a and b else a and b end",
+""],
+"corrected": [
+"if a and b",
+"  a and b",
+"else",
+"  a and b",
+"end",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,40,"if a and b\n  a and b\nelse\n  a and b\nend"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:450", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"if a or b then a or b else a or b end",
+""],
+"corrected": [
+"if a or b",
+"  a or b",
+"else",
+"  a or b",
+"end",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,37,"if a or b\n  a or b\nelse\n  a or b\nend"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:450", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"if a = b then a = b else a = b end",
+""],
+"corrected": [
+"if a = b",
+"  a = b",
+"else",
+"  a = b",
+"end",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,34,"if a = b\n  a = b\nelse\n  a = b\nend"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:450", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"if a ? b : c then a ? b : c else a ? b : c end",
+""],
+"corrected": [
+"if a ? b : c",
+"  a ? b : c",
+"else",
+"  a ? b : c",
+"end",
+""],
+"offenses": [{"at":[1,1,1,46,46],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,46,"if a ? b : c\n  a ? b : c\nelse\n  a ? b : c\nend"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:528", "ruby": "3.2", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"if true then retry else 7 end",
+""],
+"corrected": [
+"if true",
+"  retry",
+"else",
+"  7",
+"end",
+""],
+"offenses": [{"at":[1,1,1,29,29],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,29,"if true\n  retry\nelse\n  7\nend"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:528", "ruby": "3.2", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"if true then break else 7 end",
+""],
+"corrected": [
+"if true",
+"  break",
+"else",
+"  7",
+"end",
+""],
+"offenses": [{"at":[1,1,1,29,29],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,29,"if true\n  break\nelse\n  7\nend"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:528", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"if true then self else 7 end",
+""],
+"corrected": [
+"if true",
+"  self",
+"else",
+"  7",
+"end",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,28,"if true\n  self\nelse\n  7\nend"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:528", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true}},
+"source": [
+"if true then raise else 7 end",
+""],
+"corrected": [
+"if true",
+"  raise",
+"else",
+"  7",
+"end",
+""],
+"offenses": [{"at":[1,1,1,29,29],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,29,"if true\n  raise\nelse\n  7\nend"]]}]},
+{"spec": "style/one_line_conditional_spec.rb:610", "ruby": "2.7", "bare": true, "config": {"Style/OneLineConditional":{"AlwaysCorrectToMultiline":true},"Layout/IndentationWidth":{"Width":4}},
+"source": [
+"if cond then run else dont end",
+""],
+"corrected": [
+"if cond",
+"    run",
+"else",
+"    dont",
+"end",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Favor multi-line `if` over single-line `if/then/else/end` constructs.","correctable":true,"safe":true,"edits":[[0,30,"if cond\n    run\nelse\n    dont\nend"]]}]}
+]
+}

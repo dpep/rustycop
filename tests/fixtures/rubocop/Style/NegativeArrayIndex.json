@@ -1,0 +1,2563 @@
+{
+"cop": "Style/NegativeArrayIndex",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/negative_array_index_spec.rb:249", "ruby": "2.7",
+"source": [
+"length = do_something",
+"self[length - 1]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:256", "ruby": "2.7",
+"source": [
+"self[length - 1]",
+""],
+"corrected": [
+"self[-1]",
+""],
+"offenses": [{"at":[1,6,1,15,10],"severity":"convention","message":"Use `self[-1]` instead of `self[length - 1]`.","correctable":true,"safe":false,"edits":[[5,15,"-1"]]}]},
+{"spec": "style/negative_array_index_spec.rb:249", "ruby": "2.7",
+"source": [
+"size = do_something",
+"self[size - 1]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:256", "ruby": "2.7",
+"source": [
+"self[size - 1]",
+""],
+"corrected": [
+"self[-1]",
+""],
+"offenses": [{"at":[1,6,1,13,8],"severity":"convention","message":"Use `self[-1]` instead of `self[size - 1]`.","correctable":true,"safe":false,"edits":[[5,13,"-1"]]}]},
+{"spec": "style/negative_array_index_spec.rb:249", "ruby": "2.7",
+"source": [
+"count = do_something",
+"self[count - 1]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:256", "ruby": "2.7",
+"source": [
+"self[count - 1]",
+""],
+"corrected": [
+"self[-1]",
+""],
+"offenses": [{"at":[1,6,1,14,9],"severity":"convention","message":"Use `self[-1]` instead of `self[count - 1]`.","correctable":true,"safe":false,"edits":[[5,14,"-1"]]}]},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[()]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[index]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[1]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[-2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[..-2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr['_id'][1..]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.uniq[arr.uniq.compact.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.flatten[arr.flatten.map(&:to_s).length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[other.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.sort[other.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.reverse[other.sort.length - 1]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"@arr[@other.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"CONST[OTHER.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.compact[arr.compact.uniq.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0..(other.length - 2)]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0, other.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.length - 0]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.length - n]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0, 1, arr.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0..(arr.length - n)]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0, arr.length - n]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.method.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.sort.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0..(arr.method.length - 2)]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0, arr.method.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.reverse.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.map(&:to_s).length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.length - 2] = value",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.select(&:even?).length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.filter_map(&:to_i).length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0..(arr.reverse.length - 2)]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0...(arr.map(&:to_s).length - 2)]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0, arr.reverse.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0, arr.map(&:to_s).length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.sort[0, arr.method.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.chained.method.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.deeply.nested.method.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.length + 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[2 - arr.length]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.length * 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.length / 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0, arr.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.map(&:to_s)[0, arr.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.select(&:even?)[0, arr.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.filter_map(&:to_i)[0, arr.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[2, arr.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0, arr.length - 0]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0..(arr.length - 0)]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.sort.reverse[arr.sort.map(&:to_s).length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.sort.uniq[arr.sort.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.reject(&:nil?).compact[arr.reject(&:nil?).length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.compact.uniq[arr.compact.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.uniq.compact[arr.uniq.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.map(&:to_s)[arr.select(&:even?).length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.sort[arr.method.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.select(&:even?)[arr.reject(&:even?).length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.map(&:to_i).select(&:even?)[arr.map(&:to_i).length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.map(&:to_s)[arr.map(&:to_i).length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.select(&:even?).reject(&:nil?)[arr.select(&:even?).length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.select(&:even?).map(&:to_s)[arr.select(&:even?).length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.uniq[0..(arr.uniq.length - 2)]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.flatten[arr.flatten.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.slice(1)[arr.slice(1).length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.take(3)[arr.take(3).length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.drop(2)[arr.drop(2).length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.sort.flatten[arr.sort.flatten.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.reverse.slice(1)[arr.reverse.slice(1).length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.shuffle.take(3)[arr.shuffle.take(3).length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.rotate.drop(2)[arr.rotate.drop(2).length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[rand(arr.length - 2)]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.length - 4..-1]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.map[(0..(arr.map.length - 2))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.sort[(0..(other.length - 2))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[(0..(arr.length - 0))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[(0..(arr.length - (-2)))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[(0..(arr.length - n))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.sort[(0..(arr.reverse.length - 2))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.length - 2 + 1]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.length - 2 - 1]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.length * 2 - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[(arr.length - 2) / 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.length(1) - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.select { |x| x > 0 }.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr[0].length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[hash[:key].length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[CONST.length - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[(arr.method..(arr.length - 2))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[(arr.map(&:to_s)..(arr.length - 2))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[(arr.select(&:even?).compact..(arr.length - 2))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.sort[(0..(arr.map.length - 2))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"CONST[CONST.length - 2]",
+""],
+"corrected": [
+"CONST[-2]",
+""],
+"offenses": [{"at":[1,7,1,22,16],"severity":"convention","message":"Use `CONST[-2]` instead of `CONST[CONST.length - 2]`.","correctable":true,"safe":false,"edits":[[6,22,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"@arr[@arr.length - 2]",
+""],
+"corrected": [
+"@arr[-2]",
+""],
+"offenses": [{"at":[1,6,1,20,15],"severity":"convention","message":"Use `@arr[-2]` instead of `@arr[@arr.length - 2]`.","correctable":true,"safe":false,"edits":[[5,20,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr[arr.length - 2]",
+""],
+"corrected": [
+"arr[-2]",
+""],
+"offenses": [{"at":[1,5,1,18,14],"severity":"convention","message":"Use `arr[-2]` instead of `arr[arr.length - 2]`.","correctable":true,"safe":false,"edits":[[4,18,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"@@arr.sort[@@arr.length - 2]",
+""],
+"corrected": [
+"@@arr.sort[-2]",
+""],
+"offenses": [{"at":[1,12,1,27,16],"severity":"convention","message":"Use `@@arr.sort[-2]` instead of `@@arr.sort[@@arr.length - 2]`.","correctable":true,"safe":false,"edits":[[11,27,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.sort[arr.length - 2]",
+""],
+"corrected": [
+"arr.sort[-2]",
+""],
+"offenses": [{"at":[1,10,1,23,14],"severity":"convention","message":"Use `arr.sort[-2]` instead of `arr.sort[arr.length - 2]`.","correctable":true,"safe":false,"edits":[[9,23,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.sort[arr.sort.length - 2]",
+""],
+"corrected": [
+"arr.sort[-2]",
+""],
+"offenses": [{"at":[1,10,1,28,19],"severity":"convention","message":"Use `arr.sort[-2]` instead of `arr.sort[arr.sort.length - 2]`.","correctable":true,"safe":false,"edits":[[9,28,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.sort[arr.reverse.length - 2]",
+""],
+"corrected": [
+"arr.sort[-2]",
+""],
+"offenses": [{"at":[1,10,1,31,22],"severity":"convention","message":"Use `arr.sort[-2]` instead of `arr.sort[arr.reverse.length - 2]`.","correctable":true,"safe":false,"edits":[[9,31,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"@arr.reverse[@arr.reverse.length - 2]",
+""],
+"corrected": [
+"@arr.reverse[-2]",
+""],
+"offenses": [{"at":[1,14,1,36,23],"severity":"convention","message":"Use `@arr.reverse[-2]` instead of `@arr.reverse[@arr.reverse.length - 2]`.","correctable":true,"safe":false,"edits":[[13,36,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.reverse[arr.sort.length - 2]",
+""],
+"corrected": [
+"arr.reverse[-2]",
+""],
+"offenses": [{"at":[1,13,1,31,19],"severity":"convention","message":"Use `arr.reverse[-2]` instead of `arr.reverse[arr.sort.length - 2]`.","correctable":true,"safe":false,"edits":[[12,31,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.shuffle[arr.sort.length - 2]",
+""],
+"corrected": [
+"arr.shuffle[-2]",
+""],
+"offenses": [{"at":[1,13,1,31,19],"severity":"convention","message":"Use `arr.shuffle[-2]` instead of `arr.shuffle[arr.sort.length - 2]`.","correctable":true,"safe":false,"edits":[[12,31,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.rotate[arr.reverse.length - 2]",
+""],
+"corrected": [
+"arr.rotate[-2]",
+""],
+"offenses": [{"at":[1,12,1,33,22],"severity":"convention","message":"Use `arr.rotate[-2]` instead of `arr.rotate[arr.reverse.length - 2]`.","correctable":true,"safe":false,"edits":[[11,33,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"@arr.reverse[@arr.sort.length - 2]",
+""],
+"corrected": [
+"@arr.reverse[-2]",
+""],
+"offenses": [{"at":[1,14,1,33,20],"severity":"convention","message":"Use `@arr.reverse[-2]` instead of `@arr.reverse[@arr.sort.length - 2]`.","correctable":true,"safe":false,"edits":[[13,33,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"@arr.reverse[@arr.length - 2]",
+""],
+"corrected": [
+"@arr.reverse[-2]",
+""],
+"offenses": [{"at":[1,14,1,28,15],"severity":"convention","message":"Use `@arr.reverse[-2]` instead of `@arr.reverse[@arr.length - 2]`.","correctable":true,"safe":false,"edits":[[13,28,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.reverse[arr.reverse.length - 2]",
+""],
+"corrected": [
+"arr.reverse[-2]",
+""],
+"offenses": [{"at":[1,13,1,34,22],"severity":"convention","message":"Use `arr.reverse[-2]` instead of `arr.reverse[arr.reverse.length - 2]`.","correctable":true,"safe":false,"edits":[[12,34,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.shuffle[arr.shuffle.length - 2]",
+""],
+"corrected": [
+"arr.shuffle[-2]",
+""],
+"offenses": [{"at":[1,13,1,34,22],"severity":"convention","message":"Use `arr.shuffle[-2]` instead of `arr.shuffle[arr.shuffle.length - 2]`.","correctable":true,"safe":false,"edits":[[12,34,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.rotate[arr.rotate.length - 2]",
+""],
+"corrected": [
+"arr.rotate[-2]",
+""],
+"offenses": [{"at":[1,12,1,32,21],"severity":"convention","message":"Use `arr.rotate[-2]` instead of `arr.rotate[arr.rotate.length - 2]`.","correctable":true,"safe":false,"edits":[[11,32,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.sort.reverse[arr.sort.reverse.length - 2]",
+""],
+"corrected": [
+"arr.sort.reverse[-2]",
+""],
+"offenses": [{"at":[1,18,1,44,27],"severity":"convention","message":"Use `arr.sort.reverse[-2]` instead of `arr.sort.reverse[arr.sort.reverse.length - 2]`.","correctable":true,"safe":false,"edits":[[17,44,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.sort.shuffle[arr.sort.shuffle.length - 2]",
+""],
+"corrected": [
+"arr.sort.shuffle[-2]",
+""],
+"offenses": [{"at":[1,18,1,44,27],"severity":"convention","message":"Use `arr.sort.shuffle[-2]` instead of `arr.sort.shuffle[arr.sort.shuffle.length - 2]`.","correctable":true,"safe":false,"edits":[[17,44,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.reverse.rotate[arr.reverse.rotate.length - 2]",
+""],
+"corrected": [
+"arr.reverse.rotate[-2]",
+""],
+"offenses": [{"at":[1,20,1,48,29],"severity":"convention","message":"Use `arr.reverse.rotate[-2]` instead of `arr.reverse.rotate[arr.reverse.rotate.length - 2]`.","correctable":true,"safe":false,"edits":[[19,48,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.sort.reverse[arr.sort.length - 2]",
+""],
+"corrected": [
+"arr.sort.reverse[-2]",
+""],
+"offenses": [{"at":[1,18,1,36,19],"severity":"convention","message":"Use `arr.sort.reverse[-2]` instead of `arr.sort.reverse[arr.sort.length - 2]`.","correctable":true,"safe":false,"edits":[[17,36,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:32", "ruby": "2.7",
+"source": [
+"arr.[](arr.length - 2)",
+""],
+"corrected": [
+"arr.[](-2)",
+""],
+"offenses": [{"at":[1,8,1,21,14],"severity":"convention","message":"Use `arr[-2]` instead of `arr[arr.length - 2]`.","correctable":true,"safe":false,"edits":[[7,21,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:32", "ruby": "2.7",
+"source": [
+"arr&.[](arr.length - 2)",
+""],
+"corrected": [
+"arr&.[](-2)",
+""],
+"offenses": [{"at":[1,9,1,22,14],"severity":"convention","message":"Use `arr[-2]` instead of `arr[arr.length - 2]`.","correctable":true,"safe":false,"edits":[[8,22,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(0..(arr.length - 2))]",
+""],
+"corrected": [
+"arr[(0..-2)]",
+""],
+"offenses": [{"at":[1,9,1,24,16],"severity":"convention","message":"Use `arr[(0..-2)]` instead of `arr[(0..(arr.length - 2))]`.","correctable":true,"safe":false,"edits":[[4,25,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(-5..(arr.length - 2))]",
+""],
+"corrected": [
+"arr[(-5..-2)]",
+""],
+"offenses": [{"at":[1,10,1,25,16],"severity":"convention","message":"Use `arr[(-5..-2)]` instead of `arr[(-5..(arr.length - 2))]`.","correctable":true,"safe":false,"edits":[[4,26,"(-5..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(1...(arr.length - 2))]",
+""],
+"corrected": [
+"arr[(1...-2)]",
+""],
+"offenses": [{"at":[1,10,1,25,16],"severity":"convention","message":"Use `arr[(1...-2)]` instead of `arr[(1...(arr.length - 2))]`.","correctable":true,"safe":false,"edits":[[4,26,"(1...-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(0..(arr.length - 100))]",
+""],
+"corrected": [
+"arr[(0..-100)]",
+""],
+"offenses": [{"at":[1,9,1,26,18],"severity":"convention","message":"Use `arr[(0..-100)]` instead of `arr[(0..(arr.length - 100))]`.","correctable":true,"safe":false,"edits":[[4,27,"(0..-100)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(0...(arr.length - 2))]",
+""],
+"corrected": [
+"arr[(0...-2)]",
+""],
+"offenses": [{"at":[1,10,1,25,16],"severity":"convention","message":"Use `arr[(0...-2)]` instead of `arr[(0...(arr.length - 2))]`.","correctable":true,"safe":false,"edits":[[4,26,"(0...-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(2..(arr.length - 2))]",
+""],
+"corrected": [
+"arr[(2..-2)]",
+""],
+"offenses": [{"at":[1,9,1,24,16],"severity":"convention","message":"Use `arr[(2..-2)]` instead of `arr[(2..(arr.length - 2))]`.","correctable":true,"safe":false,"edits":[[4,25,"(2..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(2...(arr.length - 2))]",
+""],
+"corrected": [
+"arr[(2...-2)]",
+""],
+"offenses": [{"at":[1,10,1,25,16],"severity":"convention","message":"Use `arr[(2...-2)]` instead of `arr[(2...(arr.length - 2))]`.","correctable":true,"safe":false,"edits":[[4,26,"(2...-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(n..(arr.length - 2))]",
+""],
+"corrected": [
+"arr[(n..-2)]",
+""],
+"offenses": [{"at":[1,9,1,24,16],"severity":"convention","message":"Use `arr[(n..-2)]` instead of `arr[(n..(arr.length - 2))]`.","correctable":true,"safe":false,"edits":[[4,25,"(n..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(arr.sort..(arr.length - 2))]",
+""],
+"corrected": [
+"arr[(arr.sort..-2)]",
+""],
+"offenses": [{"at":[1,16,1,31,16],"severity":"convention","message":"Use `arr[(arr.sort..-2)]` instead of `arr[(arr.sort..(arr.length - 2))]`.","correctable":true,"safe":false,"edits":[[4,32,"(arr.sort..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(arr.sort.reverse..(arr.length - 2))]",
+""],
+"corrected": [
+"arr[(arr.sort.reverse..-2)]",
+""],
+"offenses": [{"at":[1,24,1,39,16],"severity":"convention","message":"Use `arr[(arr.sort.reverse..-2)]` instead of `arr[(arr.sort.reverse..(arr.length - 2))]`.","correctable":true,"safe":false,"edits":[[4,40,"(arr.sort.reverse..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"CONST[(0..(CONST.length - 2))]",
+""],
+"corrected": [
+"CONST[(0..-2)]",
+""],
+"offenses": [{"at":[1,11,1,28,18],"severity":"convention","message":"Use `CONST[(0..-2)]` instead of `CONST[(0..(CONST.length - 2))]`.","correctable":true,"safe":false,"edits":[[6,29,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"@arr[(0..(@arr.length - 2))]",
+""],
+"corrected": [
+"@arr[(0..-2)]",
+""],
+"offenses": [{"at":[1,10,1,26,17],"severity":"convention","message":"Use `@arr[(0..-2)]` instead of `@arr[(0..(@arr.length - 2))]`.","correctable":true,"safe":false,"edits":[[5,27,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"$arr[(0..($arr.length - 2))]",
+""],
+"corrected": [
+"$arr[(0..-2)]",
+""],
+"offenses": [{"at":[1,10,1,26,17],"severity":"convention","message":"Use `$arr[(0..-2)]` instead of `$arr[(0..($arr.length - 2))]`.","correctable":true,"safe":false,"edits":[[5,27,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"@@arr[(0..(@@arr.length - 2))]",
+""],
+"corrected": [
+"@@arr[(0..-2)]",
+""],
+"offenses": [{"at":[1,11,1,28,18],"severity":"convention","message":"Use `@@arr[(0..-2)]` instead of `@@arr[(0..(@@arr.length - 2))]`.","correctable":true,"safe":false,"edits":[[6,29,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr.reverse[(0..(arr.reverse.length - 2))]",
+""],
+"corrected": [
+"arr.reverse[(0..-2)]",
+""],
+"offenses": [{"at":[1,17,1,40,24],"severity":"convention","message":"Use `arr.reverse[(0..-2)]` instead of `arr.reverse[(0..(arr.reverse.length - 2))]`.","correctable":true,"safe":false,"edits":[[12,41,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr.reverse[(2..(arr.reverse.length - 2))]",
+""],
+"corrected": [
+"arr.reverse[(2..-2)]",
+""],
+"offenses": [{"at":[1,17,1,40,24],"severity":"convention","message":"Use `arr.reverse[(2..-2)]` instead of `arr.reverse[(2..(arr.reverse.length - 2))]`.","correctable":true,"safe":false,"edits":[[12,41,"(2..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr.sort[(0..(arr.sort.length - 2))]",
+""],
+"corrected": [
+"arr.sort[(0..-2)]",
+""],
+"offenses": [{"at":[1,14,1,34,21],"severity":"convention","message":"Use `arr.sort[(0..-2)]` instead of `arr.sort[(0..(arr.sort.length - 2))]`.","correctable":true,"safe":false,"edits":[[9,35,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr.sort[(2...(arr.sort.length - 2))]",
+""],
+"corrected": [
+"arr.sort[(2...-2)]",
+""],
+"offenses": [{"at":[1,15,1,35,21],"severity":"convention","message":"Use `arr.sort[(2...-2)]` instead of `arr.sort[(2...(arr.sort.length - 2))]`.","correctable":true,"safe":false,"edits":[[9,36,"(2...-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr.shuffle[(0..(arr.shuffle.length - 2))]",
+""],
+"corrected": [
+"arr.shuffle[(0..-2)]",
+""],
+"offenses": [{"at":[1,17,1,40,24],"severity":"convention","message":"Use `arr.shuffle[(0..-2)]` instead of `arr.shuffle[(0..(arr.shuffle.length - 2))]`.","correctable":true,"safe":false,"edits":[[12,41,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr.shuffle[(1..(arr.shuffle.length - 2))]",
+""],
+"corrected": [
+"arr.shuffle[(1..-2)]",
+""],
+"offenses": [{"at":[1,17,1,40,24],"severity":"convention","message":"Use `arr.shuffle[(1..-2)]` instead of `arr.shuffle[(1..(arr.shuffle.length - 2))]`.","correctable":true,"safe":false,"edits":[[12,41,"(1..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr.rotate[(0..(arr.rotate.length - 2))]",
+""],
+"corrected": [
+"arr.rotate[(0..-2)]",
+""],
+"offenses": [{"at":[1,16,1,38,23],"severity":"convention","message":"Use `arr.rotate[(0..-2)]` instead of `arr.rotate[(0..(arr.rotate.length - 2))]`.","correctable":true,"safe":false,"edits":[[11,39,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr.rotate[(3...(arr.rotate.length - 2))]",
+""],
+"corrected": [
+"arr.rotate[(3...-2)]",
+""],
+"offenses": [{"at":[1,17,1,39,23],"severity":"convention","message":"Use `arr.rotate[(3...-2)]` instead of `arr.rotate[(3...(arr.rotate.length - 2))]`.","correctable":true,"safe":false,"edits":[[11,40,"(3...-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr.sort.reverse[(0..(arr.sort.reverse.length - 2))]",
+""],
+"corrected": [
+"arr.sort.reverse[(0..-2)]",
+""],
+"offenses": [{"at":[1,22,1,50,29],"severity":"convention","message":"Use `arr.sort.reverse[(0..-2)]` instead of `arr.sort.reverse[(0..(arr.sort.reverse.length - 2))]`.","correctable":true,"safe":false,"edits":[[17,51,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:74", "ruby": "2.7",
+"source": [
+"arr[(0..arr.length - 2)]",
+""],
+"corrected": [
+"arr[(0..-2)]",
+""],
+"offenses": [{"at":[1,9,1,22,14],"severity":"convention","message":"Use `arr[(0..-2)]` instead of `arr[(0..arr.length - 2)]`.","correctable":true,"safe":false,"edits":[[4,23,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:74", "ruby": "2.7",
+"source": [
+"arr[(0...arr.length - 2)]",
+""],
+"corrected": [
+"arr[(0...-2)]",
+""],
+"offenses": [{"at":[1,10,1,23,14],"severity":"convention","message":"Use `arr[(0...-2)]` instead of `arr[(0...arr.length - 2)]`.","correctable":true,"safe":false,"edits":[[4,24,"(0...-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:74", "ruby": "2.7",
+"source": [
+"arr[(2..arr.length - 2)]",
+""],
+"corrected": [
+"arr[(2..-2)]",
+""],
+"offenses": [{"at":[1,9,1,22,14],"severity":"convention","message":"Use `arr[(2..-2)]` instead of `arr[(2..arr.length - 2)]`.","correctable":true,"safe":false,"edits":[[4,23,"(2..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:74", "ruby": "2.7",
+"source": [
+"arr.sort[(0..arr.sort.length - 2)]",
+""],
+"corrected": [
+"arr.sort[(0..-2)]",
+""],
+"offenses": [{"at":[1,14,1,32,19],"severity":"convention","message":"Use `arr.sort[(0..-2)]` instead of `arr.sort[(0..arr.sort.length - 2)]`.","correctable":true,"safe":false,"edits":[[9,33,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:74", "ruby": "2.7",
+"source": [
+"arr.reverse[(0..arr.reverse.length - 2)]",
+""],
+"corrected": [
+"arr.reverse[(0..-2)]",
+""],
+"offenses": [{"at":[1,17,1,38,22],"severity":"convention","message":"Use `arr.reverse[(0..-2)]` instead of `arr.reverse[(0..arr.reverse.length - 2)]`.","correctable":true,"safe":false,"edits":[[12,39,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.uniq[arr.uniq.compact.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.flatten[arr.flatten.map(&:to_s).size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[other.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.sort[other.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.reverse[other.sort.size - 1]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"@arr[@other.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"CONST[OTHER.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.compact[arr.compact.uniq.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0..(other.size - 2)]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0, other.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.size - 0]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.size - n]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0, 1, arr.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0..(arr.size - n)]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0, arr.size - n]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.method.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.sort.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0..(arr.method.size - 2)]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0, arr.method.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.reverse.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.map(&:to_s).size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.size - 2] = value",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.select(&:even?).size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.filter_map(&:to_i).size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0..(arr.reverse.size - 2)]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0...(arr.map(&:to_s).size - 2)]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0, arr.reverse.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0, arr.map(&:to_s).size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.sort[0, arr.method.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.chained.method.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.deeply.nested.method.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.size + 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[2 - arr.size]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.size * 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.size / 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0, arr.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.map(&:to_s)[0, arr.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.select(&:even?)[0, arr.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.filter_map(&:to_i)[0, arr.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[2, arr.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0, arr.size - 0]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0..(arr.size - 0)]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.sort.reverse[arr.sort.map(&:to_s).size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.sort.uniq[arr.sort.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.reject(&:nil?).compact[arr.reject(&:nil?).size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.compact.uniq[arr.compact.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.uniq.compact[arr.uniq.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.map(&:to_s)[arr.select(&:even?).size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.sort[arr.method.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.select(&:even?)[arr.reject(&:even?).size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.map(&:to_i).select(&:even?)[arr.map(&:to_i).size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.map(&:to_s)[arr.map(&:to_i).size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.select(&:even?).reject(&:nil?)[arr.select(&:even?).size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.select(&:even?).map(&:to_s)[arr.select(&:even?).size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.uniq[0..(arr.uniq.size - 2)]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.flatten[arr.flatten.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.slice(1)[arr.slice(1).size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.take(3)[arr.take(3).size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.drop(2)[arr.drop(2).size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.sort.flatten[arr.sort.flatten.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.reverse.slice(1)[arr.reverse.slice(1).size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.shuffle.take(3)[arr.shuffle.take(3).size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.rotate.drop(2)[arr.rotate.drop(2).size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[rand(arr.size - 2)]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.size - 4..-1]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.map[(0..(arr.map.size - 2))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.sort[(0..(other.size - 2))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[(0..(arr.size - 0))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[(0..(arr.size - (-2)))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[(0..(arr.size - n))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.sort[(0..(arr.reverse.size - 2))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.size - 2 + 1]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.size - 2 - 1]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.size * 2 - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[(arr.size - 2) / 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.size(1) - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.select { |x| x > 0 }.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr[0].size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[hash[:key].size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[CONST.size - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[(arr.method..(arr.size - 2))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[(arr.map(&:to_s)..(arr.size - 2))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[(arr.select(&:even?).compact..(arr.size - 2))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.sort[(0..(arr.map.size - 2))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"CONST[CONST.size - 2]",
+""],
+"corrected": [
+"CONST[-2]",
+""],
+"offenses": [{"at":[1,7,1,20,14],"severity":"convention","message":"Use `CONST[-2]` instead of `CONST[CONST.size - 2]`.","correctable":true,"safe":false,"edits":[[6,20,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"@arr[@arr.size - 2]",
+""],
+"corrected": [
+"@arr[-2]",
+""],
+"offenses": [{"at":[1,6,1,18,13],"severity":"convention","message":"Use `@arr[-2]` instead of `@arr[@arr.size - 2]`.","correctable":true,"safe":false,"edits":[[5,18,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr[arr.size - 2]",
+""],
+"corrected": [
+"arr[-2]",
+""],
+"offenses": [{"at":[1,5,1,16,12],"severity":"convention","message":"Use `arr[-2]` instead of `arr[arr.size - 2]`.","correctable":true,"safe":false,"edits":[[4,16,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"@@arr.sort[@@arr.size - 2]",
+""],
+"corrected": [
+"@@arr.sort[-2]",
+""],
+"offenses": [{"at":[1,12,1,25,14],"severity":"convention","message":"Use `@@arr.sort[-2]` instead of `@@arr.sort[@@arr.size - 2]`.","correctable":true,"safe":false,"edits":[[11,25,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.sort[arr.size - 2]",
+""],
+"corrected": [
+"arr.sort[-2]",
+""],
+"offenses": [{"at":[1,10,1,21,12],"severity":"convention","message":"Use `arr.sort[-2]` instead of `arr.sort[arr.size - 2]`.","correctable":true,"safe":false,"edits":[[9,21,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.sort[arr.sort.size - 2]",
+""],
+"corrected": [
+"arr.sort[-2]",
+""],
+"offenses": [{"at":[1,10,1,26,17],"severity":"convention","message":"Use `arr.sort[-2]` instead of `arr.sort[arr.sort.size - 2]`.","correctable":true,"safe":false,"edits":[[9,26,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.sort[arr.reverse.size - 2]",
+""],
+"corrected": [
+"arr.sort[-2]",
+""],
+"offenses": [{"at":[1,10,1,29,20],"severity":"convention","message":"Use `arr.sort[-2]` instead of `arr.sort[arr.reverse.size - 2]`.","correctable":true,"safe":false,"edits":[[9,29,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"@arr.reverse[@arr.reverse.size - 2]",
+""],
+"corrected": [
+"@arr.reverse[-2]",
+""],
+"offenses": [{"at":[1,14,1,34,21],"severity":"convention","message":"Use `@arr.reverse[-2]` instead of `@arr.reverse[@arr.reverse.size - 2]`.","correctable":true,"safe":false,"edits":[[13,34,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.reverse[arr.sort.size - 2]",
+""],
+"corrected": [
+"arr.reverse[-2]",
+""],
+"offenses": [{"at":[1,13,1,29,17],"severity":"convention","message":"Use `arr.reverse[-2]` instead of `arr.reverse[arr.sort.size - 2]`.","correctable":true,"safe":false,"edits":[[12,29,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.shuffle[arr.sort.size - 2]",
+""],
+"corrected": [
+"arr.shuffle[-2]",
+""],
+"offenses": [{"at":[1,13,1,29,17],"severity":"convention","message":"Use `arr.shuffle[-2]` instead of `arr.shuffle[arr.sort.size - 2]`.","correctable":true,"safe":false,"edits":[[12,29,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.rotate[arr.reverse.size - 2]",
+""],
+"corrected": [
+"arr.rotate[-2]",
+""],
+"offenses": [{"at":[1,12,1,31,20],"severity":"convention","message":"Use `arr.rotate[-2]` instead of `arr.rotate[arr.reverse.size - 2]`.","correctable":true,"safe":false,"edits":[[11,31,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"@arr.reverse[@arr.sort.size - 2]",
+""],
+"corrected": [
+"@arr.reverse[-2]",
+""],
+"offenses": [{"at":[1,14,1,31,18],"severity":"convention","message":"Use `@arr.reverse[-2]` instead of `@arr.reverse[@arr.sort.size - 2]`.","correctable":true,"safe":false,"edits":[[13,31,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"@arr.reverse[@arr.size - 2]",
+""],
+"corrected": [
+"@arr.reverse[-2]",
+""],
+"offenses": [{"at":[1,14,1,26,13],"severity":"convention","message":"Use `@arr.reverse[-2]` instead of `@arr.reverse[@arr.size - 2]`.","correctable":true,"safe":false,"edits":[[13,26,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.reverse[arr.reverse.size - 2]",
+""],
+"corrected": [
+"arr.reverse[-2]",
+""],
+"offenses": [{"at":[1,13,1,32,20],"severity":"convention","message":"Use `arr.reverse[-2]` instead of `arr.reverse[arr.reverse.size - 2]`.","correctable":true,"safe":false,"edits":[[12,32,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.shuffle[arr.shuffle.size - 2]",
+""],
+"corrected": [
+"arr.shuffle[-2]",
+""],
+"offenses": [{"at":[1,13,1,32,20],"severity":"convention","message":"Use `arr.shuffle[-2]` instead of `arr.shuffle[arr.shuffle.size - 2]`.","correctable":true,"safe":false,"edits":[[12,32,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.rotate[arr.rotate.size - 2]",
+""],
+"corrected": [
+"arr.rotate[-2]",
+""],
+"offenses": [{"at":[1,12,1,30,19],"severity":"convention","message":"Use `arr.rotate[-2]` instead of `arr.rotate[arr.rotate.size - 2]`.","correctable":true,"safe":false,"edits":[[11,30,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.sort.reverse[arr.sort.reverse.size - 2]",
+""],
+"corrected": [
+"arr.sort.reverse[-2]",
+""],
+"offenses": [{"at":[1,18,1,42,25],"severity":"convention","message":"Use `arr.sort.reverse[-2]` instead of `arr.sort.reverse[arr.sort.reverse.size - 2]`.","correctable":true,"safe":false,"edits":[[17,42,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.sort.shuffle[arr.sort.shuffle.size - 2]",
+""],
+"corrected": [
+"arr.sort.shuffle[-2]",
+""],
+"offenses": [{"at":[1,18,1,42,25],"severity":"convention","message":"Use `arr.sort.shuffle[-2]` instead of `arr.sort.shuffle[arr.sort.shuffle.size - 2]`.","correctable":true,"safe":false,"edits":[[17,42,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.reverse.rotate[arr.reverse.rotate.size - 2]",
+""],
+"corrected": [
+"arr.reverse.rotate[-2]",
+""],
+"offenses": [{"at":[1,20,1,46,27],"severity":"convention","message":"Use `arr.reverse.rotate[-2]` instead of `arr.reverse.rotate[arr.reverse.rotate.size - 2]`.","correctable":true,"safe":false,"edits":[[19,46,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.sort.reverse[arr.sort.size - 2]",
+""],
+"corrected": [
+"arr.sort.reverse[-2]",
+""],
+"offenses": [{"at":[1,18,1,34,17],"severity":"convention","message":"Use `arr.sort.reverse[-2]` instead of `arr.sort.reverse[arr.sort.size - 2]`.","correctable":true,"safe":false,"edits":[[17,34,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:32", "ruby": "2.7",
+"source": [
+"arr.[](arr.size - 2)",
+""],
+"corrected": [
+"arr.[](-2)",
+""],
+"offenses": [{"at":[1,8,1,19,12],"severity":"convention","message":"Use `arr[-2]` instead of `arr[arr.size - 2]`.","correctable":true,"safe":false,"edits":[[7,19,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:32", "ruby": "2.7",
+"source": [
+"arr&.[](arr.size - 2)",
+""],
+"corrected": [
+"arr&.[](-2)",
+""],
+"offenses": [{"at":[1,9,1,20,12],"severity":"convention","message":"Use `arr[-2]` instead of `arr[arr.size - 2]`.","correctable":true,"safe":false,"edits":[[8,20,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(0..(arr.size - 2))]",
+""],
+"corrected": [
+"arr[(0..-2)]",
+""],
+"offenses": [{"at":[1,9,1,22,14],"severity":"convention","message":"Use `arr[(0..-2)]` instead of `arr[(0..(arr.size - 2))]`.","correctable":true,"safe":false,"edits":[[4,23,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(-5..(arr.size - 2))]",
+""],
+"corrected": [
+"arr[(-5..-2)]",
+""],
+"offenses": [{"at":[1,10,1,23,14],"severity":"convention","message":"Use `arr[(-5..-2)]` instead of `arr[(-5..(arr.size - 2))]`.","correctable":true,"safe":false,"edits":[[4,24,"(-5..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(1...(arr.size - 2))]",
+""],
+"corrected": [
+"arr[(1...-2)]",
+""],
+"offenses": [{"at":[1,10,1,23,14],"severity":"convention","message":"Use `arr[(1...-2)]` instead of `arr[(1...(arr.size - 2))]`.","correctable":true,"safe":false,"edits":[[4,24,"(1...-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(0..(arr.size - 100))]",
+""],
+"corrected": [
+"arr[(0..-100)]",
+""],
+"offenses": [{"at":[1,9,1,24,16],"severity":"convention","message":"Use `arr[(0..-100)]` instead of `arr[(0..(arr.size - 100))]`.","correctable":true,"safe":false,"edits":[[4,25,"(0..-100)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(0...(arr.size - 2))]",
+""],
+"corrected": [
+"arr[(0...-2)]",
+""],
+"offenses": [{"at":[1,10,1,23,14],"severity":"convention","message":"Use `arr[(0...-2)]` instead of `arr[(0...(arr.size - 2))]`.","correctable":true,"safe":false,"edits":[[4,24,"(0...-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(2..(arr.size - 2))]",
+""],
+"corrected": [
+"arr[(2..-2)]",
+""],
+"offenses": [{"at":[1,9,1,22,14],"severity":"convention","message":"Use `arr[(2..-2)]` instead of `arr[(2..(arr.size - 2))]`.","correctable":true,"safe":false,"edits":[[4,23,"(2..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(2...(arr.size - 2))]",
+""],
+"corrected": [
+"arr[(2...-2)]",
+""],
+"offenses": [{"at":[1,10,1,23,14],"severity":"convention","message":"Use `arr[(2...-2)]` instead of `arr[(2...(arr.size - 2))]`.","correctable":true,"safe":false,"edits":[[4,24,"(2...-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(n..(arr.size - 2))]",
+""],
+"corrected": [
+"arr[(n..-2)]",
+""],
+"offenses": [{"at":[1,9,1,22,14],"severity":"convention","message":"Use `arr[(n..-2)]` instead of `arr[(n..(arr.size - 2))]`.","correctable":true,"safe":false,"edits":[[4,23,"(n..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(arr.sort..(arr.size - 2))]",
+""],
+"corrected": [
+"arr[(arr.sort..-2)]",
+""],
+"offenses": [{"at":[1,16,1,29,14],"severity":"convention","message":"Use `arr[(arr.sort..-2)]` instead of `arr[(arr.sort..(arr.size - 2))]`.","correctable":true,"safe":false,"edits":[[4,30,"(arr.sort..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(arr.sort.reverse..(arr.size - 2))]",
+""],
+"corrected": [
+"arr[(arr.sort.reverse..-2)]",
+""],
+"offenses": [{"at":[1,24,1,37,14],"severity":"convention","message":"Use `arr[(arr.sort.reverse..-2)]` instead of `arr[(arr.sort.reverse..(arr.size - 2))]`.","correctable":true,"safe":false,"edits":[[4,38,"(arr.sort.reverse..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"CONST[(0..(CONST.size - 2))]",
+""],
+"corrected": [
+"CONST[(0..-2)]",
+""],
+"offenses": [{"at":[1,11,1,26,16],"severity":"convention","message":"Use `CONST[(0..-2)]` instead of `CONST[(0..(CONST.size - 2))]`.","correctable":true,"safe":false,"edits":[[6,27,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"@arr[(0..(@arr.size - 2))]",
+""],
+"corrected": [
+"@arr[(0..-2)]",
+""],
+"offenses": [{"at":[1,10,1,24,15],"severity":"convention","message":"Use `@arr[(0..-2)]` instead of `@arr[(0..(@arr.size - 2))]`.","correctable":true,"safe":false,"edits":[[5,25,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"$arr[(0..($arr.size - 2))]",
+""],
+"corrected": [
+"$arr[(0..-2)]",
+""],
+"offenses": [{"at":[1,10,1,24,15],"severity":"convention","message":"Use `$arr[(0..-2)]` instead of `$arr[(0..($arr.size - 2))]`.","correctable":true,"safe":false,"edits":[[5,25,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"@@arr[(0..(@@arr.size - 2))]",
+""],
+"corrected": [
+"@@arr[(0..-2)]",
+""],
+"offenses": [{"at":[1,11,1,26,16],"severity":"convention","message":"Use `@@arr[(0..-2)]` instead of `@@arr[(0..(@@arr.size - 2))]`.","correctable":true,"safe":false,"edits":[[6,27,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr.reverse[(0..(arr.reverse.size - 2))]",
+""],
+"corrected": [
+"arr.reverse[(0..-2)]",
+""],
+"offenses": [{"at":[1,17,1,38,22],"severity":"convention","message":"Use `arr.reverse[(0..-2)]` instead of `arr.reverse[(0..(arr.reverse.size - 2))]`.","correctable":true,"safe":false,"edits":[[12,39,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr.reverse[(2..(arr.reverse.size - 2))]",
+""],
+"corrected": [
+"arr.reverse[(2..-2)]",
+""],
+"offenses": [{"at":[1,17,1,38,22],"severity":"convention","message":"Use `arr.reverse[(2..-2)]` instead of `arr.reverse[(2..(arr.reverse.size - 2))]`.","correctable":true,"safe":false,"edits":[[12,39,"(2..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr.sort[(0..(arr.sort.size - 2))]",
+""],
+"corrected": [
+"arr.sort[(0..-2)]",
+""],
+"offenses": [{"at":[1,14,1,32,19],"severity":"convention","message":"Use `arr.sort[(0..-2)]` instead of `arr.sort[(0..(arr.sort.size - 2))]`.","correctable":true,"safe":false,"edits":[[9,33,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr.sort[(2...(arr.sort.size - 2))]",
+""],
+"corrected": [
+"arr.sort[(2...-2)]",
+""],
+"offenses": [{"at":[1,15,1,33,19],"severity":"convention","message":"Use `arr.sort[(2...-2)]` instead of `arr.sort[(2...(arr.sort.size - 2))]`.","correctable":true,"safe":false,"edits":[[9,34,"(2...-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr.shuffle[(0..(arr.shuffle.size - 2))]",
+""],
+"corrected": [
+"arr.shuffle[(0..-2)]",
+""],
+"offenses": [{"at":[1,17,1,38,22],"severity":"convention","message":"Use `arr.shuffle[(0..-2)]` instead of `arr.shuffle[(0..(arr.shuffle.size - 2))]`.","correctable":true,"safe":false,"edits":[[12,39,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr.shuffle[(1..(arr.shuffle.size - 2))]",
+""],
+"corrected": [
+"arr.shuffle[(1..-2)]",
+""],
+"offenses": [{"at":[1,17,1,38,22],"severity":"convention","message":"Use `arr.shuffle[(1..-2)]` instead of `arr.shuffle[(1..(arr.shuffle.size - 2))]`.","correctable":true,"safe":false,"edits":[[12,39,"(1..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr.rotate[(0..(arr.rotate.size - 2))]",
+""],
+"corrected": [
+"arr.rotate[(0..-2)]",
+""],
+"offenses": [{"at":[1,16,1,36,21],"severity":"convention","message":"Use `arr.rotate[(0..-2)]` instead of `arr.rotate[(0..(arr.rotate.size - 2))]`.","correctable":true,"safe":false,"edits":[[11,37,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr.rotate[(3...(arr.rotate.size - 2))]",
+""],
+"corrected": [
+"arr.rotate[(3...-2)]",
+""],
+"offenses": [{"at":[1,17,1,37,21],"severity":"convention","message":"Use `arr.rotate[(3...-2)]` instead of `arr.rotate[(3...(arr.rotate.size - 2))]`.","correctable":true,"safe":false,"edits":[[11,38,"(3...-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr.sort.reverse[(0..(arr.sort.reverse.size - 2))]",
+""],
+"corrected": [
+"arr.sort.reverse[(0..-2)]",
+""],
+"offenses": [{"at":[1,22,1,48,27],"severity":"convention","message":"Use `arr.sort.reverse[(0..-2)]` instead of `arr.sort.reverse[(0..(arr.sort.reverse.size - 2))]`.","correctable":true,"safe":false,"edits":[[17,49,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:74", "ruby": "2.7",
+"source": [
+"arr[(0..arr.size - 2)]",
+""],
+"corrected": [
+"arr[(0..-2)]",
+""],
+"offenses": [{"at":[1,9,1,20,12],"severity":"convention","message":"Use `arr[(0..-2)]` instead of `arr[(0..arr.size - 2)]`.","correctable":true,"safe":false,"edits":[[4,21,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:74", "ruby": "2.7",
+"source": [
+"arr[(0...arr.size - 2)]",
+""],
+"corrected": [
+"arr[(0...-2)]",
+""],
+"offenses": [{"at":[1,10,1,21,12],"severity":"convention","message":"Use `arr[(0...-2)]` instead of `arr[(0...arr.size - 2)]`.","correctable":true,"safe":false,"edits":[[4,22,"(0...-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:74", "ruby": "2.7",
+"source": [
+"arr[(2..arr.size - 2)]",
+""],
+"corrected": [
+"arr[(2..-2)]",
+""],
+"offenses": [{"at":[1,9,1,20,12],"severity":"convention","message":"Use `arr[(2..-2)]` instead of `arr[(2..arr.size - 2)]`.","correctable":true,"safe":false,"edits":[[4,21,"(2..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:74", "ruby": "2.7",
+"source": [
+"arr.sort[(0..arr.sort.size - 2)]",
+""],
+"corrected": [
+"arr.sort[(0..-2)]",
+""],
+"offenses": [{"at":[1,14,1,30,17],"severity":"convention","message":"Use `arr.sort[(0..-2)]` instead of `arr.sort[(0..arr.sort.size - 2)]`.","correctable":true,"safe":false,"edits":[[9,31,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:74", "ruby": "2.7",
+"source": [
+"arr.reverse[(0..arr.reverse.size - 2)]",
+""],
+"corrected": [
+"arr.reverse[(0..-2)]",
+""],
+"offenses": [{"at":[1,17,1,36,20],"severity":"convention","message":"Use `arr.reverse[(0..-2)]` instead of `arr.reverse[(0..arr.reverse.size - 2)]`.","correctable":true,"safe":false,"edits":[[12,37,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.uniq[arr.uniq.compact.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.flatten[arr.flatten.map(&:to_s).count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[other.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.sort[other.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.reverse[other.sort.count - 1]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"@arr[@other.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"CONST[OTHER.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.compact[arr.compact.uniq.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0..(other.count - 2)]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0, other.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.count - 0]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.count - n]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0, 1, arr.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0..(arr.count - n)]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0, arr.count - n]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.method.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.sort.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0..(arr.method.count - 2)]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0, arr.method.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.reverse.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.map(&:to_s).count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.count - 2] = value",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.select(&:even?).count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.filter_map(&:to_i).count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0..(arr.reverse.count - 2)]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0...(arr.map(&:to_s).count - 2)]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0, arr.reverse.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0, arr.map(&:to_s).count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.sort[0, arr.method.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.chained.method.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.deeply.nested.method.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.count + 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[2 - arr.count]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.count * 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.count / 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0, arr.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.map(&:to_s)[0, arr.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.select(&:even?)[0, arr.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.filter_map(&:to_i)[0, arr.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[2, arr.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0, arr.count - 0]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[0..(arr.count - 0)]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.sort.reverse[arr.sort.map(&:to_s).count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.sort.uniq[arr.sort.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.reject(&:nil?).compact[arr.reject(&:nil?).count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.compact.uniq[arr.compact.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.uniq.compact[arr.uniq.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.map(&:to_s)[arr.select(&:even?).count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.sort[arr.method.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.select(&:even?)[arr.reject(&:even?).count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.map(&:to_i).select(&:even?)[arr.map(&:to_i).count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.map(&:to_s)[arr.map(&:to_i).count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.select(&:even?).reject(&:nil?)[arr.select(&:even?).count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.select(&:even?).map(&:to_s)[arr.select(&:even?).count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.uniq[0..(arr.uniq.count - 2)]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.flatten[arr.flatten.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.slice(1)[arr.slice(1).count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.take(3)[arr.take(3).count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.drop(2)[arr.drop(2).count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.sort.flatten[arr.sort.flatten.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.reverse.slice(1)[arr.reverse.slice(1).count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.shuffle.take(3)[arr.shuffle.take(3).count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.rotate.drop(2)[arr.rotate.drop(2).count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[rand(arr.count - 2)]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.count - 4..-1]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.map[(0..(arr.map.count - 2))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.sort[(0..(other.count - 2))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[(0..(arr.count - 0))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[(0..(arr.count - (-2)))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[(0..(arr.count - n))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.sort[(0..(arr.reverse.count - 2))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.count - 2 + 1]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.count - 2 - 1]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.count * 2 - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[(arr.count - 2) / 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.count(1) - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr.select { |x| x > 0 }.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[arr[0].count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[hash[:key].count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[CONST.count - 2]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[(arr.method..(arr.count - 2))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[(arr.map(&:to_s)..(arr.count - 2))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr[(arr.select(&:even?).compact..(arr.count - 2))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:87", "ruby": "2.7",
+"source": [
+"arr.sort[(0..(arr.map.count - 2))]",
+""],
+"offenses": []},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"CONST[CONST.count - 2]",
+""],
+"corrected": [
+"CONST[-2]",
+""],
+"offenses": [{"at":[1,7,1,21,15],"severity":"convention","message":"Use `CONST[-2]` instead of `CONST[CONST.count - 2]`.","correctable":true,"safe":false,"edits":[[6,21,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"@arr[@arr.count - 2]",
+""],
+"corrected": [
+"@arr[-2]",
+""],
+"offenses": [{"at":[1,6,1,19,14],"severity":"convention","message":"Use `@arr[-2]` instead of `@arr[@arr.count - 2]`.","correctable":true,"safe":false,"edits":[[5,19,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr[arr.count - 2]",
+""],
+"corrected": [
+"arr[-2]",
+""],
+"offenses": [{"at":[1,5,1,17,13],"severity":"convention","message":"Use `arr[-2]` instead of `arr[arr.count - 2]`.","correctable":true,"safe":false,"edits":[[4,17,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"@@arr.sort[@@arr.count - 2]",
+""],
+"corrected": [
+"@@arr.sort[-2]",
+""],
+"offenses": [{"at":[1,12,1,26,15],"severity":"convention","message":"Use `@@arr.sort[-2]` instead of `@@arr.sort[@@arr.count - 2]`.","correctable":true,"safe":false,"edits":[[11,26,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.sort[arr.count - 2]",
+""],
+"corrected": [
+"arr.sort[-2]",
+""],
+"offenses": [{"at":[1,10,1,22,13],"severity":"convention","message":"Use `arr.sort[-2]` instead of `arr.sort[arr.count - 2]`.","correctable":true,"safe":false,"edits":[[9,22,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.sort[arr.sort.count - 2]",
+""],
+"corrected": [
+"arr.sort[-2]",
+""],
+"offenses": [{"at":[1,10,1,27,18],"severity":"convention","message":"Use `arr.sort[-2]` instead of `arr.sort[arr.sort.count - 2]`.","correctable":true,"safe":false,"edits":[[9,27,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.sort[arr.reverse.count - 2]",
+""],
+"corrected": [
+"arr.sort[-2]",
+""],
+"offenses": [{"at":[1,10,1,30,21],"severity":"convention","message":"Use `arr.sort[-2]` instead of `arr.sort[arr.reverse.count - 2]`.","correctable":true,"safe":false,"edits":[[9,30,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"@arr.reverse[@arr.reverse.count - 2]",
+""],
+"corrected": [
+"@arr.reverse[-2]",
+""],
+"offenses": [{"at":[1,14,1,35,22],"severity":"convention","message":"Use `@arr.reverse[-2]` instead of `@arr.reverse[@arr.reverse.count - 2]`.","correctable":true,"safe":false,"edits":[[13,35,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.reverse[arr.sort.count - 2]",
+""],
+"corrected": [
+"arr.reverse[-2]",
+""],
+"offenses": [{"at":[1,13,1,30,18],"severity":"convention","message":"Use `arr.reverse[-2]` instead of `arr.reverse[arr.sort.count - 2]`.","correctable":true,"safe":false,"edits":[[12,30,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.shuffle[arr.sort.count - 2]",
+""],
+"corrected": [
+"arr.shuffle[-2]",
+""],
+"offenses": [{"at":[1,13,1,30,18],"severity":"convention","message":"Use `arr.shuffle[-2]` instead of `arr.shuffle[arr.sort.count - 2]`.","correctable":true,"safe":false,"edits":[[12,30,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.rotate[arr.reverse.count - 2]",
+""],
+"corrected": [
+"arr.rotate[-2]",
+""],
+"offenses": [{"at":[1,12,1,32,21],"severity":"convention","message":"Use `arr.rotate[-2]` instead of `arr.rotate[arr.reverse.count - 2]`.","correctable":true,"safe":false,"edits":[[11,32,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"@arr.reverse[@arr.sort.count - 2]",
+""],
+"corrected": [
+"@arr.reverse[-2]",
+""],
+"offenses": [{"at":[1,14,1,32,19],"severity":"convention","message":"Use `@arr.reverse[-2]` instead of `@arr.reverse[@arr.sort.count - 2]`.","correctable":true,"safe":false,"edits":[[13,32,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"@arr.reverse[@arr.count - 2]",
+""],
+"corrected": [
+"@arr.reverse[-2]",
+""],
+"offenses": [{"at":[1,14,1,27,14],"severity":"convention","message":"Use `@arr.reverse[-2]` instead of `@arr.reverse[@arr.count - 2]`.","correctable":true,"safe":false,"edits":[[13,27,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.reverse[arr.reverse.count - 2]",
+""],
+"corrected": [
+"arr.reverse[-2]",
+""],
+"offenses": [{"at":[1,13,1,33,21],"severity":"convention","message":"Use `arr.reverse[-2]` instead of `arr.reverse[arr.reverse.count - 2]`.","correctable":true,"safe":false,"edits":[[12,33,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.shuffle[arr.shuffle.count - 2]",
+""],
+"corrected": [
+"arr.shuffle[-2]",
+""],
+"offenses": [{"at":[1,13,1,33,21],"severity":"convention","message":"Use `arr.shuffle[-2]` instead of `arr.shuffle[arr.shuffle.count - 2]`.","correctable":true,"safe":false,"edits":[[12,33,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.rotate[arr.rotate.count - 2]",
+""],
+"corrected": [
+"arr.rotate[-2]",
+""],
+"offenses": [{"at":[1,12,1,31,20],"severity":"convention","message":"Use `arr.rotate[-2]` instead of `arr.rotate[arr.rotate.count - 2]`.","correctable":true,"safe":false,"edits":[[11,31,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.sort.reverse[arr.sort.reverse.count - 2]",
+""],
+"corrected": [
+"arr.sort.reverse[-2]",
+""],
+"offenses": [{"at":[1,18,1,43,26],"severity":"convention","message":"Use `arr.sort.reverse[-2]` instead of `arr.sort.reverse[arr.sort.reverse.count - 2]`.","correctable":true,"safe":false,"edits":[[17,43,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.sort.shuffle[arr.sort.shuffle.count - 2]",
+""],
+"corrected": [
+"arr.sort.shuffle[-2]",
+""],
+"offenses": [{"at":[1,18,1,43,26],"severity":"convention","message":"Use `arr.sort.shuffle[-2]` instead of `arr.sort.shuffle[arr.sort.shuffle.count - 2]`.","correctable":true,"safe":false,"edits":[[17,43,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.reverse.rotate[arr.reverse.rotate.count - 2]",
+""],
+"corrected": [
+"arr.reverse.rotate[-2]",
+""],
+"offenses": [{"at":[1,20,1,47,28],"severity":"convention","message":"Use `arr.reverse.rotate[-2]` instead of `arr.reverse.rotate[arr.reverse.rotate.count - 2]`.","correctable":true,"safe":false,"edits":[[19,47,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:12", "ruby": "2.7",
+"source": [
+"arr.sort.reverse[arr.sort.count - 2]",
+""],
+"corrected": [
+"arr.sort.reverse[-2]",
+""],
+"offenses": [{"at":[1,18,1,35,18],"severity":"convention","message":"Use `arr.sort.reverse[-2]` instead of `arr.sort.reverse[arr.sort.count - 2]`.","correctable":true,"safe":false,"edits":[[17,35,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:32", "ruby": "2.7",
+"source": [
+"arr.[](arr.count - 2)",
+""],
+"corrected": [
+"arr.[](-2)",
+""],
+"offenses": [{"at":[1,8,1,20,13],"severity":"convention","message":"Use `arr[-2]` instead of `arr[arr.count - 2]`.","correctable":true,"safe":false,"edits":[[7,20,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:32", "ruby": "2.7",
+"source": [
+"arr&.[](arr.count - 2)",
+""],
+"corrected": [
+"arr&.[](-2)",
+""],
+"offenses": [{"at":[1,9,1,21,13],"severity":"convention","message":"Use `arr[-2]` instead of `arr[arr.count - 2]`.","correctable":true,"safe":false,"edits":[[8,21,"-2"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(0..(arr.count - 2))]",
+""],
+"corrected": [
+"arr[(0..-2)]",
+""],
+"offenses": [{"at":[1,9,1,23,15],"severity":"convention","message":"Use `arr[(0..-2)]` instead of `arr[(0..(arr.count - 2))]`.","correctable":true,"safe":false,"edits":[[4,24,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(-5..(arr.count - 2))]",
+""],
+"corrected": [
+"arr[(-5..-2)]",
+""],
+"offenses": [{"at":[1,10,1,24,15],"severity":"convention","message":"Use `arr[(-5..-2)]` instead of `arr[(-5..(arr.count - 2))]`.","correctable":true,"safe":false,"edits":[[4,25,"(-5..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(1...(arr.count - 2))]",
+""],
+"corrected": [
+"arr[(1...-2)]",
+""],
+"offenses": [{"at":[1,10,1,24,15],"severity":"convention","message":"Use `arr[(1...-2)]` instead of `arr[(1...(arr.count - 2))]`.","correctable":true,"safe":false,"edits":[[4,25,"(1...-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(0..(arr.count - 100))]",
+""],
+"corrected": [
+"arr[(0..-100)]",
+""],
+"offenses": [{"at":[1,9,1,25,17],"severity":"convention","message":"Use `arr[(0..-100)]` instead of `arr[(0..(arr.count - 100))]`.","correctable":true,"safe":false,"edits":[[4,26,"(0..-100)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(0...(arr.count - 2))]",
+""],
+"corrected": [
+"arr[(0...-2)]",
+""],
+"offenses": [{"at":[1,10,1,24,15],"severity":"convention","message":"Use `arr[(0...-2)]` instead of `arr[(0...(arr.count - 2))]`.","correctable":true,"safe":false,"edits":[[4,25,"(0...-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(2..(arr.count - 2))]",
+""],
+"corrected": [
+"arr[(2..-2)]",
+""],
+"offenses": [{"at":[1,9,1,23,15],"severity":"convention","message":"Use `arr[(2..-2)]` instead of `arr[(2..(arr.count - 2))]`.","correctable":true,"safe":false,"edits":[[4,24,"(2..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(2...(arr.count - 2))]",
+""],
+"corrected": [
+"arr[(2...-2)]",
+""],
+"offenses": [{"at":[1,10,1,24,15],"severity":"convention","message":"Use `arr[(2...-2)]` instead of `arr[(2...(arr.count - 2))]`.","correctable":true,"safe":false,"edits":[[4,25,"(2...-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(n..(arr.count - 2))]",
+""],
+"corrected": [
+"arr[(n..-2)]",
+""],
+"offenses": [{"at":[1,9,1,23,15],"severity":"convention","message":"Use `arr[(n..-2)]` instead of `arr[(n..(arr.count - 2))]`.","correctable":true,"safe":false,"edits":[[4,24,"(n..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(arr.sort..(arr.count - 2))]",
+""],
+"corrected": [
+"arr[(arr.sort..-2)]",
+""],
+"offenses": [{"at":[1,16,1,30,15],"severity":"convention","message":"Use `arr[(arr.sort..-2)]` instead of `arr[(arr.sort..(arr.count - 2))]`.","correctable":true,"safe":false,"edits":[[4,31,"(arr.sort..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr[(arr.sort.reverse..(arr.count - 2))]",
+""],
+"corrected": [
+"arr[(arr.sort.reverse..-2)]",
+""],
+"offenses": [{"at":[1,24,1,38,15],"severity":"convention","message":"Use `arr[(arr.sort.reverse..-2)]` instead of `arr[(arr.sort.reverse..(arr.count - 2))]`.","correctable":true,"safe":false,"edits":[[4,39,"(arr.sort.reverse..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"CONST[(0..(CONST.count - 2))]",
+""],
+"corrected": [
+"CONST[(0..-2)]",
+""],
+"offenses": [{"at":[1,11,1,27,17],"severity":"convention","message":"Use `CONST[(0..-2)]` instead of `CONST[(0..(CONST.count - 2))]`.","correctable":true,"safe":false,"edits":[[6,28,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"@arr[(0..(@arr.count - 2))]",
+""],
+"corrected": [
+"@arr[(0..-2)]",
+""],
+"offenses": [{"at":[1,10,1,25,16],"severity":"convention","message":"Use `@arr[(0..-2)]` instead of `@arr[(0..(@arr.count - 2))]`.","correctable":true,"safe":false,"edits":[[5,26,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"$arr[(0..($arr.count - 2))]",
+""],
+"corrected": [
+"$arr[(0..-2)]",
+""],
+"offenses": [{"at":[1,10,1,25,16],"severity":"convention","message":"Use `$arr[(0..-2)]` instead of `$arr[(0..($arr.count - 2))]`.","correctable":true,"safe":false,"edits":[[5,26,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"@@arr[(0..(@@arr.count - 2))]",
+""],
+"corrected": [
+"@@arr[(0..-2)]",
+""],
+"offenses": [{"at":[1,11,1,27,17],"severity":"convention","message":"Use `@@arr[(0..-2)]` instead of `@@arr[(0..(@@arr.count - 2))]`.","correctable":true,"safe":false,"edits":[[6,28,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr.reverse[(0..(arr.reverse.count - 2))]",
+""],
+"corrected": [
+"arr.reverse[(0..-2)]",
+""],
+"offenses": [{"at":[1,17,1,39,23],"severity":"convention","message":"Use `arr.reverse[(0..-2)]` instead of `arr.reverse[(0..(arr.reverse.count - 2))]`.","correctable":true,"safe":false,"edits":[[12,40,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr.reverse[(2..(arr.reverse.count - 2))]",
+""],
+"corrected": [
+"arr.reverse[(2..-2)]",
+""],
+"offenses": [{"at":[1,17,1,39,23],"severity":"convention","message":"Use `arr.reverse[(2..-2)]` instead of `arr.reverse[(2..(arr.reverse.count - 2))]`.","correctable":true,"safe":false,"edits":[[12,40,"(2..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr.sort[(0..(arr.sort.count - 2))]",
+""],
+"corrected": [
+"arr.sort[(0..-2)]",
+""],
+"offenses": [{"at":[1,14,1,33,20],"severity":"convention","message":"Use `arr.sort[(0..-2)]` instead of `arr.sort[(0..(arr.sort.count - 2))]`.","correctable":true,"safe":false,"edits":[[9,34,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr.sort[(2...(arr.sort.count - 2))]",
+""],
+"corrected": [
+"arr.sort[(2...-2)]",
+""],
+"offenses": [{"at":[1,15,1,34,20],"severity":"convention","message":"Use `arr.sort[(2...-2)]` instead of `arr.sort[(2...(arr.sort.count - 2))]`.","correctable":true,"safe":false,"edits":[[9,35,"(2...-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr.shuffle[(0..(arr.shuffle.count - 2))]",
+""],
+"corrected": [
+"arr.shuffle[(0..-2)]",
+""],
+"offenses": [{"at":[1,17,1,39,23],"severity":"convention","message":"Use `arr.shuffle[(0..-2)]` instead of `arr.shuffle[(0..(arr.shuffle.count - 2))]`.","correctable":true,"safe":false,"edits":[[12,40,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr.shuffle[(1..(arr.shuffle.count - 2))]",
+""],
+"corrected": [
+"arr.shuffle[(1..-2)]",
+""],
+"offenses": [{"at":[1,17,1,39,23],"severity":"convention","message":"Use `arr.shuffle[(1..-2)]` instead of `arr.shuffle[(1..(arr.shuffle.count - 2))]`.","correctable":true,"safe":false,"edits":[[12,40,"(1..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr.rotate[(0..(arr.rotate.count - 2))]",
+""],
+"corrected": [
+"arr.rotate[(0..-2)]",
+""],
+"offenses": [{"at":[1,16,1,37,22],"severity":"convention","message":"Use `arr.rotate[(0..-2)]` instead of `arr.rotate[(0..(arr.rotate.count - 2))]`.","correctable":true,"safe":false,"edits":[[11,38,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr.rotate[(3...(arr.rotate.count - 2))]",
+""],
+"corrected": [
+"arr.rotate[(3...-2)]",
+""],
+"offenses": [{"at":[1,17,1,38,22],"severity":"convention","message":"Use `arr.rotate[(3...-2)]` instead of `arr.rotate[(3...(arr.rotate.count - 2))]`.","correctable":true,"safe":false,"edits":[[11,39,"(3...-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:53", "ruby": "2.7",
+"source": [
+"arr.sort.reverse[(0..(arr.sort.reverse.count - 2))]",
+""],
+"corrected": [
+"arr.sort.reverse[(0..-2)]",
+""],
+"offenses": [{"at":[1,22,1,49,28],"severity":"convention","message":"Use `arr.sort.reverse[(0..-2)]` instead of `arr.sort.reverse[(0..(arr.sort.reverse.count - 2))]`.","correctable":true,"safe":false,"edits":[[17,50,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:74", "ruby": "2.7",
+"source": [
+"arr[(0..arr.count - 2)]",
+""],
+"corrected": [
+"arr[(0..-2)]",
+""],
+"offenses": [{"at":[1,9,1,21,13],"severity":"convention","message":"Use `arr[(0..-2)]` instead of `arr[(0..arr.count - 2)]`.","correctable":true,"safe":false,"edits":[[4,22,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:74", "ruby": "2.7",
+"source": [
+"arr[(0...arr.count - 2)]",
+""],
+"corrected": [
+"arr[(0...-2)]",
+""],
+"offenses": [{"at":[1,10,1,22,13],"severity":"convention","message":"Use `arr[(0...-2)]` instead of `arr[(0...arr.count - 2)]`.","correctable":true,"safe":false,"edits":[[4,23,"(0...-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:74", "ruby": "2.7",
+"source": [
+"arr[(2..arr.count - 2)]",
+""],
+"corrected": [
+"arr[(2..-2)]",
+""],
+"offenses": [{"at":[1,9,1,21,13],"severity":"convention","message":"Use `arr[(2..-2)]` instead of `arr[(2..arr.count - 2)]`.","correctable":true,"safe":false,"edits":[[4,22,"(2..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:74", "ruby": "2.7",
+"source": [
+"arr.sort[(0..arr.sort.count - 2)]",
+""],
+"corrected": [
+"arr.sort[(0..-2)]",
+""],
+"offenses": [{"at":[1,14,1,31,18],"severity":"convention","message":"Use `arr.sort[(0..-2)]` instead of `arr.sort[(0..arr.sort.count - 2)]`.","correctable":true,"safe":false,"edits":[[9,32,"(0..-2)"]]}]},
+{"spec": "style/negative_array_index_spec.rb:74", "ruby": "2.7",
+"source": [
+"arr.reverse[(0..arr.reverse.count - 2)]",
+""],
+"corrected": [
+"arr.reverse[(0..-2)]",
+""],
+"offenses": [{"at":[1,17,1,37,21],"severity":"convention","message":"Use `arr.reverse[(0..-2)]` instead of `arr.reverse[(0..arr.reverse.count - 2)]`.","correctable":true,"safe":false,"edits":[[12,38,"(0..-2)"]]}]}
+]
+}

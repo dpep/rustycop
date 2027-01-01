@@ -1,0 +1,100 @@
+{
+"cop": "Lint/NumericOperationWithConstantResult",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/numeric_operation_with_constant_result_spec.rb:4", "ruby": "2.7",
+"source": [
+"x * 0",
+""],
+"corrected": [
+"0",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"warning","message":"Numeric operation with a constant result detected.","correctable":true,"safe":false,"edits":[[0,5,"0"]]}]},
+{"spec": "lint/numeric_operation_with_constant_result_spec.rb:15", "ruby": "2.7",
+"source": [
+"x / x",
+""],
+"corrected": [
+"1",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"warning","message":"Numeric operation with a constant result detected.","correctable":true,"safe":false,"edits":[[0,5,"1"]]}]},
+{"spec": "lint/numeric_operation_with_constant_result_spec.rb:26", "ruby": "2.7",
+"source": [
+"x ** 0",
+""],
+"corrected": [
+"1",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"warning","message":"Numeric operation with a constant result detected.","correctable":true,"safe":false,"edits":[[0,6,"1"]]}]},
+{"spec": "lint/numeric_operation_with_constant_result_spec.rb:37", "ruby": "2.7",
+"source": [
+"x *= 0",
+""],
+"corrected": [
+"x = 0",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"warning","message":"Numeric operation with a constant result detected.","correctable":true,"safe":false,"edits":[[0,6,"x = 0"]]}]},
+{"spec": "lint/numeric_operation_with_constant_result_spec.rb:48", "ruby": "2.7",
+"source": [
+"x /= x",
+""],
+"corrected": [
+"x = 1",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"warning","message":"Numeric operation with a constant result detected.","correctable":true,"safe":false,"edits":[[0,6,"x = 1"]]}]},
+{"spec": "lint/numeric_operation_with_constant_result_spec.rb:59", "ruby": "2.7",
+"source": [
+"x **= 0",
+""],
+"corrected": [
+"x = 1",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"warning","message":"Numeric operation with a constant result detected.","correctable":true,"safe":false,"edits":[[0,7,"x = 1"]]}]},
+{"spec": "lint/numeric_operation_with_constant_result_spec.rb:78", "ruby": "2.7",
+"source": ["x - x"],
+"offenses": []},
+{"spec": "lint/numeric_operation_with_constant_result_spec.rb:78", "ruby": "2.7",
+"source": ["x -= x"],
+"offenses": []},
+{"spec": "lint/numeric_operation_with_constant_result_spec.rb:78", "ruby": "2.7",
+"source": ["x % x"],
+"offenses": []},
+{"spec": "lint/numeric_operation_with_constant_result_spec.rb:78", "ruby": "2.7",
+"source": ["x %= x"],
+"offenses": []},
+{"spec": "lint/numeric_operation_with_constant_result_spec.rb:78", "ruby": "2.7",
+"source": ["x % 1"],
+"offenses": []},
+{"spec": "lint/numeric_operation_with_constant_result_spec.rb:78", "ruby": "2.7",
+"source": ["x %= 1"],
+"offenses": []},
+{"spec": "lint/numeric_operation_with_constant_result_spec.rb:83", "ruby": "2.7",
+"source": [
+"x.*(0)",
+""],
+"corrected": [
+"0",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"warning","message":"Numeric operation with a constant result detected.","correctable":true,"safe":false,"edits":[[0,6,"0"]]}]},
+{"spec": "lint/numeric_operation_with_constant_result_spec.rb:94", "ruby": "2.7",
+"source": [
+"x./(x)",
+""],
+"corrected": [
+"1",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"warning","message":"Numeric operation with a constant result detected.","correctable":true,"safe":false,"edits":[[0,6,"1"]]}]},
+{"spec": "lint/numeric_operation_with_constant_result_spec.rb:106", "ruby": "2.7",
+"source": [
+"x&.*(0)",
+"x&.**(0)",
+"x&./(x)",
+""],
+"offenses": []}
+]
+}

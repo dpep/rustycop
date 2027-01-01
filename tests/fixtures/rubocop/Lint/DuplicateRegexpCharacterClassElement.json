@@ -1,0 +1,123 @@
+{
+"cop": "Lint/DuplicateRegexpCharacterClassElement",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/duplicate_regexp_character_class_element_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo = /[xyx]/",
+""],
+"corrected": [
+"foo = /[xy]/",
+""],
+"offenses": [{"at":[1,11,1,11,1],"severity":"warning","message":"Duplicate element inside regexp character class","correctable":true,"safe":true,"edits":[[10,11,""]]}]},
+{"spec": "lint/duplicate_regexp_character_class_element_spec.rb:18", "ruby": "2.7",
+"source": [
+"foo = /[xyx]+/",
+""],
+"corrected": [
+"foo = /[xy]+/",
+""],
+"offenses": [{"at":[1,11,1,11,1],"severity":"warning","message":"Duplicate element inside regexp character class","correctable":true,"safe":true,"edits":[[10,11,""]]}]},
+{"spec": "lint/duplicate_regexp_character_class_element_spec.rb:31", "ruby": "2.7",
+"source": [
+"foo = /[xyz]/",
+""],
+"offenses": []},
+{"spec": "lint/duplicate_regexp_character_class_element_spec.rb:39", "ruby": "2.7",
+"source": [
+"foo = /[xyz][xyz]/",
+""],
+"offenses": []},
+{"spec": "lint/duplicate_regexp_character_class_element_spec.rb:47", "ruby": "2.7",
+"source": [
+"/[\\0\\07]/",
+""],
+"offenses": []},
+{"spec": "lint/duplicate_regexp_character_class_element_spec.rb:55", "ruby": "2.7",
+"source": [
+"/[\\0\\08]/",
+""],
+"corrected": [
+"/[\\08]/",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"warning","message":"Duplicate element inside regexp character class","correctable":true,"safe":true,"edits":[[4,6,""]]}]},
+{"spec": "lint/duplicate_regexp_character_class_element_spec.rb:68", "ruby": "2.7",
+"source": [
+"/[\\07\\01\\078]/",
+""],
+"corrected": [
+"/[\\07\\018]/",
+""],
+"offenses": [{"at":[1,9,1,11,3],"severity":"warning","message":"Duplicate element inside regexp character class","correctable":true,"safe":true,"edits":[[8,11,""]]}]},
+{"spec": "lint/duplicate_regexp_character_class_element_spec.rb:81", "ruby": "2.7",
+"source": [
+"/[\\177\\01\\1778]/",
+""],
+"corrected": [
+"/[\\177\\018]/",
+""],
+"offenses": [{"at":[1,10,1,13,4],"severity":"warning","message":"Duplicate element inside regexp character class","correctable":true,"safe":true,"edits":[[9,13,""]]}]},
+{"spec": "lint/duplicate_regexp_character_class_element_spec.rb:94", "ruby": "2.7",
+"source": [
+"foo = %r{[xyx]}",
+""],
+"corrected": [
+"foo = %r{[xy]}",
+""],
+"offenses": [{"at":[1,13,1,13,1],"severity":"warning","message":"Duplicate element inside regexp character class","correctable":true,"safe":true,"edits":[[12,13,""]]}]},
+{"spec": "lint/duplicate_regexp_character_class_element_spec.rb:107", "ruby": "2.7",
+"source": [
+"foo = /([xyx])/",
+""],
+"corrected": [
+"foo = /([xy])/",
+""],
+"offenses": [{"at":[1,12,1,12,1],"severity":"warning","message":"Duplicate element inside regexp character class","correctable":true,"safe":true,"edits":[[11,12,""]]}]},
+{"spec": "lint/duplicate_regexp_character_class_element_spec.rb:120", "ruby": "2.7",
+"source": [
+"foo = /([[:alnum:]y[:alnum:]])/",
+""],
+"corrected": [
+"foo = /([[:alnum:]y])/",
+""],
+"offenses": [{"at":[1,20,1,28,9],"severity":"warning","message":"Duplicate element inside regexp character class","correctable":true,"safe":true,"edits":[[19,28,""]]}]},
+{"spec": "lint/duplicate_regexp_character_class_element_spec.rb:133", "ruby": "2.7",
+"source": [
+"foo = /([a#{foo}a#{bar}a])/",
+""],
+"corrected": [
+"foo = /([a#{foo}#{bar}])/",
+""],
+"offenses": [
+{"at":[1,17,1,17,1],"severity":"warning","message":"Duplicate element inside regexp character class","correctable":true,"safe":true,"edits":[[16,17,""]]},
+{"at":[1,24,1,24,1],"severity":"warning","message":"Duplicate element inside regexp character class","correctable":true,"safe":true,"edits":[[23,24,""]]}]},
+{"spec": "lint/duplicate_regexp_character_class_element_spec.rb:147", "ruby": "2.7",
+"source": [
+"foo = /[0-9x0-9]/",
+""],
+"corrected": [
+"foo = /[0-9x]/",
+""],
+"offenses": [{"at":[1,13,1,15,3],"severity":"warning","message":"Duplicate element inside regexp character class","correctable":true,"safe":true,"edits":[[12,15,""]]}]},
+{"spec": "lint/duplicate_regexp_character_class_element_spec.rb:160", "ruby": "2.7",
+"source": [
+"foo = /[ab&&ab]/",
+""],
+"offenses": []},
+{"spec": "lint/duplicate_regexp_character_class_element_spec.rb:168", "ruby": "2.7",
+"source": [
+"foo = /[a-cb]/",
+""],
+"offenses": []},
+{"spec": "lint/duplicate_regexp_character_class_element_spec.rb:176", "ruby": "2.7",
+"source": [
+"a_field.gsub!(/[#{bad_chars}]/, '')",
+"some_other_field.gsub!(/[#{bad_chars}]/, '')",
+""],
+"offenses": []}
+]
+}

@@ -1,0 +1,540 @@
+{
+"cop": "Style/IfWithSemicolon",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/if_with_semicolon_spec.rb:4", "ruby": "2.7",
+"source": [
+"if cond; run else dont end",
+""],
+"corrected": [
+"cond ? run : dont",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,26,"cond ? run : dont"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:15", "ruby": "2.7",
+"source": [
+"if a = b; run else dont end",
+""],
+"corrected": [
+"(a = b) ? run : dont",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"convention","message":"Do not use `if a = b;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,27,"(a = b) ? run : dont"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:26", "ruby": "2.7",
+"source": [
+"x = if a and b; run else dont end",
+"x = if not a; run else dont end",
+"x = if defined? a; run else dont end",
+"x = if foo a; run else dont end",
+""],
+"corrected": [
+"x = (a and b) ? run : dont",
+"x = (not a) ? run : dont",
+"x = (defined? a) ? run : dont",
+"x = foo(a) ? run : dont",
+""],
+"offenses": [
+{"at":[1,5,1,33,29],"severity":"convention","message":"Do not use `if a and b;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[4,33,"(a and b) ? run : dont"]]},
+{"at":[2,5,2,31,27],"severity":"convention","message":"Do not use `if not a;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[38,65,"(not a) ? run : dont"]]},
+{"at":[3,5,3,36,32],"severity":"convention","message":"Do not use `if defined? a;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[70,102,"(defined? a) ? run : dont"]]},
+{"at":[4,5,4,31,27],"severity":"convention","message":"Do not use `if foo a;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[107,134,"foo(a) ? run : dont"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:46", "ruby": "2.7",
+"source": [
+"if cond; foo if bar else baz end",
+"if cond; not foo else foo and bar end",
+"if cond; foo rescue bar else yield baz end",
+"if cond; super foo else defined? bar end",
+""],
+"corrected": [
+"cond ? (foo if bar) : baz",
+"cond ? (not foo) : (foo and bar)",
+"cond ? (foo rescue bar) : (yield baz)",
+"cond ? (super foo) : (defined? bar)",
+""],
+"offenses": [
+{"at":[1,1,1,32,32],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,32,"cond ? (foo if bar) : baz"]]},
+{"at":[2,1,2,37,37],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[33,70,"cond ? (not foo) : (foo and bar)"]]},
+{"at":[3,1,3,42,42],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[71,113,"cond ? (foo rescue bar) : (yield baz)"]]},
+{"at":[4,1,4,40,40],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[114,154,"cond ? (super foo) : (defined? bar)"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:66", "ruby": "2.7",
+"source": [
+"x = if !foo a; run else dont end",
+""],
+"corrected": [
+"x = (!foo a) ? run : dont",
+""],
+"offenses": [{"at":[1,5,1,32,28],"severity":"convention","message":"Do not use `if !foo a;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[4,32,"(!foo a) ? run : dont"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:77", "ruby": "2.7",
+"source": [
+"if cond; !foo a else !bar.baz b end",
+""],
+"corrected": [
+"cond ? (!foo a) : (!bar.baz b)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,35,"cond ? (!foo a) : (!bar.baz b)"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:88", "ruby": "2.7",
+"source": [
+"if cond; x = foo a else @y ||= bar b end",
+"if cond; x += foo a else Y = z = bar b end",
+"if cond; obj.x = foo a else obj[k] = bar b end",
+""],
+"corrected": [
+"cond ? (x = foo a) : (@y ||= bar b)",
+"cond ? (x += foo a) : (Y = z = bar b)",
+"cond ? (obj.x = foo a) : (obj[k] = bar b)",
+""],
+"offenses": [
+{"at":[1,1,1,40,40],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,40,"cond ? (x = foo a) : (@y ||= bar b)"]]},
+{"at":[2,1,2,42,42],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[41,83,"cond ? (x += foo a) : (Y = z = bar b)"]]},
+{"at":[3,1,3,46,46],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[84,130,"cond ? (obj.x = foo a) : (obj[k] = bar b)"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:105", "ruby": "2.7",
+"source": [
+"if cond; x = foo a do end else y = bar a rescue nil end",
+""],
+"corrected": [
+"cond ? (x = foo a do end) : (y = bar a rescue nil)",
+""],
+"offenses": [{"at":[1,1,1,55,55],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,55,"cond ? (x = foo a do end) : (y = bar a rescue nil)"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:116", "ruby": "2.7",
+"source": [
+"if cond; x = 1, 2 else y = *a end",
+"if cond; obj.x = 1, *a else y end",
+""],
+"corrected": [
+"cond ? (x = 1, 2) : (y = *a)",
+"cond ? (obj.x = 1, *a) : y",
+""],
+"offenses": [
+{"at":[1,1,1,33,33],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,33,"cond ? (x = 1, 2) : (y = *a)"]]},
+{"at":[2,1,2,33,33],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[34,67,"cond ? (obj.x = 1, *a) : y"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:130", "ruby": "2.7",
+"source": [
+"if cond; x = foo(a) else y ||= bar end",
+""],
+"corrected": [
+"cond ? x = foo(a) : y ||= bar",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,38,"cond ? x = foo(a) : y ||= bar"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:141", "ruby": "2.7",
+"source": [
+"if cond; x = a || b else y = a ? b : c end",
+"if cond; x = a == b else y = a rescue b end",
+"if cond; x = defined? a else y = [1, 2] end",
+""],
+"corrected": [
+"cond ? x = a || b : y = a ? b : c",
+"cond ? x = a == b : y = a rescue b",
+"cond ? x = defined? a : y = [1, 2]",
+""],
+"offenses": [
+{"at":[1,1,1,42,42],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,42,"cond ? x = a || b : y = a ? b : c"]]},
+{"at":[2,1,2,43,43],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[43,86,"cond ? x = a == b : y = a rescue b"]]},
+{"at":[3,1,3,43,43],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[87,130,"cond ? x = defined? a : y = [1, 2]"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:158", "ruby": "2.7",
+"source": [
+"if !foo(a); !bar[b] else dont end",
+""],
+"corrected": [
+"!foo(a) ? !bar[b] : dont",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Do not use `if !foo(a);` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,33,"!foo(a) ? !bar[b] : dont"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:169", "ruby": "2.7",
+"source": [
+"if cond; begin foo end while bar else baz end",
+"x = if cond; foo else begin bar end until baz end",
+""],
+"corrected": [
+"cond ? (begin foo end while bar) : baz",
+"x = cond ? foo : (begin bar end until baz)",
+""],
+"offenses": [
+{"at":[1,1,1,45,45],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,45,"cond ? (begin foo end while bar) : baz"]]},
+{"at":[2,5,2,49,45],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[50,95,"cond ? foo : (begin bar end until baz)"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:183", "ruby": "2.7",
+"source": [
+"x = if cond; foo else bar end.baz",
+"x = !if cond; foo else bar end",
+""],
+"corrected": [
+"x = (cond ? foo : bar).baz",
+"x = !(cond ? foo : bar)",
+""],
+"offenses": [
+{"at":[1,5,1,29,25],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[4,29,"(cond ? foo : bar)"]]},
+{"at":[2,6,2,30,25],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[39,64,"(cond ? foo : bar)"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:197", "ruby": "2.7",
+"source": [
+"x = if cond; foo else bar end || baz",
+"x = foo + if cond; bar else baz end",
+""],
+"corrected": [
+"x = (cond ? foo : bar) || baz",
+"x = foo + (cond ? bar : baz)",
+""],
+"offenses": [
+{"at":[1,5,1,29,25],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[4,29,"(cond ? foo : bar)"]]},
+{"at":[2,11,2,35,25],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[47,72,"(cond ? bar : baz)"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:211", "ruby": "2.7",
+"source": [
+"foo(if cond; bar else baz end)",
+"foo[if cond; bar else baz end]",
+"x = not(if cond; bar else baz end)",
+""],
+"corrected": [
+"foo(cond ? bar : baz)",
+"foo[cond ? bar : baz]",
+"x = not(cond ? bar : baz)",
+""],
+"offenses": [
+{"at":[1,5,1,29,25],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[4,29,"cond ? bar : baz"]]},
+{"at":[2,5,2,29,25],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[35,60,"cond ? bar : baz"]]},
+{"at":[3,9,3,33,25],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[70,95,"cond ? bar : baz"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:228", "ruby": "2.7",
+"source": [
+"if cond; else dont end",
+""],
+"corrected": [
+"cond ? nil : dont",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,22,"cond ? nil : dont"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:239", "ruby": "2.7",
+"source": [
+"if cond; run end",
+""],
+"corrected": [
+"cond ? run : nil",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,16,"cond ? run : nil"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:250", "ruby": "2.7",
+"source": [
+"if cond;do_something(arg) end",
+""],
+"corrected": [
+"cond ? do_something(arg) : nil",
+""],
+"offenses": [{"at":[1,1,1,29,29],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,29,"cond ? do_something(arg) : nil"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:261", "ruby": "2.7",
+"source": [
+"if cond;[] end",
+""],
+"corrected": [
+"cond ? [] : nil",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,14,"cond ? [] : nil"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:272", "ruby": "2.7",
+"source": [
+"if cond;do_something arg end",
+""],
+"corrected": [
+"cond ? do_something(arg) : nil",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,28,"cond ? do_something(arg) : nil"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:283", "ruby": "2.7",
+"source": [
+"if cond;obj&.do_something arg end",
+""],
+"corrected": [
+"cond ? obj&.do_something(arg) : nil",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,33,"cond ? obj&.do_something(arg) : nil"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:294", "ruby": "2.7",
+"source": [
+"if cond;foo foo_arg else bar bar_arg end",
+""],
+"corrected": [
+"cond ? foo(foo_arg) : bar(bar_arg)",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,40,"cond ? foo(foo_arg) : bar(bar_arg)"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:305", "ruby": "2.7",
+"source": [
+"if cond;foo obj&.foo_arg else bar obj&.bar_arg end",
+""],
+"corrected": [
+"cond ? foo(obj&.foo_arg) : bar(obj&.bar_arg)",
+""],
+"offenses": [{"at":[1,1,1,50,50],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,50,"cond ? foo(obj&.foo_arg) : bar(obj&.bar_arg)"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:316", "ruby": "2.7",
+"source": [
+"if cond;do_something - arg end",
+""],
+"corrected": [
+"cond ? do_something - arg : nil",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,30,"cond ? do_something - arg : nil"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:327", "ruby": "2.7",
+"source": [
+"if cond; foo[key] else bar end",
+""],
+"corrected": [
+"cond ? foo[key] : bar",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,30,"cond ? foo[key] : bar"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:338", "ruby": "2.7",
+"source": [
+"if cond; foo[key] = value else bar end",
+""],
+"corrected": [
+"cond ? foo[key] = value : bar",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,38,"cond ? foo[key] = value : bar"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:349", "ruby": "2.7",
+"source": [
+"if cond; foo.bar = value else baz end",
+""],
+"corrected": [
+"cond ? foo.bar = value : baz",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,37,"cond ? foo.bar = value : baz"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:360", "ruby": "2.7",
+"source": [
+"if cond; baz else foo&.bar = value end",
+""],
+"corrected": [
+"cond ? baz : foo&.bar = value",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,38,"cond ? baz : foo&.bar = value"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:371", "ruby": "2.7",
+"source": [
+"if cond; foo.bar = value rescue nil else baz end",
+""],
+"corrected": [
+"cond ? foo.bar = value rescue nil : baz",
+""],
+"offenses": [{"at":[1,1,1,48,48],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,48,"cond ? foo.bar = value rescue nil : baz"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:382", "ruby": "2.7",
+"source": [
+"if cond; foo else bar'arg'; baz end",
+""],
+"corrected": [
+"if cond",
+" foo else bar'arg'; baz end",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Do not use `if cond;` - use a newline instead.","correctable":true,"safe":true,"edits":[[7,8,"\n"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:394", "ruby": "2.7",
+"source": [
+"class Hash",
+"end if RUBY_VERSION < \"1.8.7\"",
+""],
+"offenses": []},
+{"spec": "style/if_with_semicolon_spec.rb:402", "ruby": "2.7",
+"source": [
+"if cond; elsif cond2; end",
+""],
+"corrected": [
+"if cond",
+"  ",
+"elsif cond2",
+"  ",
+"end",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Do not use `if cond;` - use `if/else` instead.","correctable":true,"safe":true,"edits":[[0,25,"if cond\n  \nelsif cond2\n  \nend"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:417", "ruby": "2.7",
+"source": [
+"if cond; run elsif cond2; run2 end",
+""],
+"corrected": [
+"if cond",
+"  run",
+"elsif cond2",
+"  run2",
+"end",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Do not use `if cond;` - use `if/else` instead.","correctable":true,"safe":true,"edits":[[0,34,"if cond\n  run\nelsif cond2\n  run2\nend"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:432", "ruby": "2.7",
+"source": [
+"if cond; run elsif cond2; run2 elsif cond3; run3 else dont end",
+""],
+"corrected": [
+"if cond",
+"  run",
+"elsif cond2",
+"  run2",
+"elsif cond3",
+"  run3",
+"else",
+"  dont",
+"end",
+""],
+"offenses": [{"at":[1,1,1,62,62],"severity":"convention","message":"Do not use `if cond;` - use `if/else` instead.","correctable":true,"safe":true,"edits":[[0,62,"if cond\n  run\nelsif cond2\n  run2\nelsif cond3\n  run3\nelse\n  dont\nend"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:451", "ruby": "2.7",
+"source": [
+"if cond; run elsif cond2; run2 else dont end",
+""],
+"corrected": [
+"if cond",
+"  run",
+"elsif cond2",
+"  run2",
+"else",
+"  dont",
+"end",
+""],
+"offenses": [{"at":[1,1,1,44,44],"severity":"convention","message":"Do not use `if cond;` - use `if/else` instead.","correctable":true,"safe":true,"edits":[[0,44,"if cond\n  run\nelsif cond2\n  run2\nelse\n  dont\nend"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:468", "ruby": "2.7",
+"source": [
+"if cond; run",
+"  if cond; run",
+"  end",
+"end",
+""],
+"corrected": [
+"if cond",
+" run",
+"  if cond; run",
+"  end",
+"end",
+""],
+"offenses": [{"at":[1,1,4,3,37],"severity":"convention","message":"Do not use `if cond;` - use a newline instead.","correctable":true,"safe":true,"edits":[[7,8,"\n"]]}],
+"left": [{"at":[3,3,4,5,18],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[15,33,"cond ? run : nil"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:486", "ruby": "2.7",
+"source": [
+"if foo?; bar { if qux?; quux else end } end",
+""],
+"corrected": [
+"if foo?",
+" bar { if qux?; quux else end } end",
+""],
+"offenses": [{"at":[1,1,1,43,43],"severity":"convention","message":"Do not use `if foo?;` - use `if/else` instead.","correctable":true,"safe":true,"edits":[[7,8,"\n"]]}],
+"left": [{"at":[2,8,2,29,22],"severity":"convention","message":"Do not use `if qux?;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[15,37,"qux? ? quux : nil"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:498", "ruby": "2.7",
+"source": [
+"if foo?; bar else baz { if qux?; quux else end } end",
+""],
+"corrected": [
+"if foo?",
+" bar else baz { if qux?; quux else end } end",
+""],
+"offenses": [{"at":[1,1,1,52,52],"severity":"convention","message":"Do not use `if foo?;` - use `if/else` instead.","correctable":true,"safe":true,"edits":[[7,8,"\n"]]}],
+"left": [{"at":[2,17,2,38,22],"severity":"convention","message":"Do not use `if qux?;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[24,46,"qux? ? quux : nil"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:510", "ruby": "2.7",
+"source": [
+"if foo?; bar { if _1; quux else end } end",
+""],
+"corrected": [
+"if foo?",
+" bar { if _1; quux else end } end",
+""],
+"offenses": [{"at":[1,1,1,41,41],"severity":"convention","message":"Do not use `if foo?;` - use `if/else` instead.","correctable":true,"safe":true,"edits":[[7,8,"\n"]]}],
+"left": [{"at":[2,8,2,27,20],"severity":"convention","message":"Do not use `if _1;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[15,35,"_1 ? quux : nil"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:522", "ruby": "2.7",
+"source": [
+"if foo?; bar else baz { if _1; quux else end } end",
+""],
+"corrected": [
+"if foo?",
+" bar else baz { if _1; quux else end } end",
+""],
+"offenses": [{"at":[1,1,1,50,50],"severity":"convention","message":"Do not use `if foo?;` - use `if/else` instead.","correctable":true,"safe":true,"edits":[[7,8,"\n"]]}],
+"left": [{"at":[2,17,2,36,20],"severity":"convention","message":"Do not use `if _1;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[24,44,"_1 ? quux : nil"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:534", "ruby": "2.7",
+"source": [
+"if foo; bar, baz = qux else quux end",
+""],
+"corrected": [
+"if foo",
+" bar, baz = qux else quux end",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Do not use `if foo;` - use `if/else` instead.","correctable":true,"safe":true,"edits":[[6,7,"\n"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:546", "ruby": "2.7",
+"source": [
+"if foo; bar else baz, qux = quux end",
+""],
+"corrected": [
+"if foo",
+" bar else baz, qux = quux end",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Do not use `if foo;` - use `if/else` instead.","correctable":true,"safe":true,"edits":[[6,7,"\n"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:558", "ruby": "2.7",
+"source": [
+"if cond; return value end",
+""],
+"corrected": [
+"if cond",
+" return value end",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Do not use `if cond;` - use a newline instead.","correctable":true,"safe":true,"edits":[[7,8,"\n"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:570", "ruby": "2.7",
+"source": [
+"if cond; run else return value end",
+""],
+"corrected": [
+"if cond",
+" run else return value end",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Do not use `if cond;` - use a newline instead.","correctable":true,"safe":true,"edits":[[7,8,"\n"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:582", "ruby": "2.7",
+"source": [
+"unless cond; run else return value end",
+""],
+"corrected": [
+"unless cond",
+" run else return value end",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Do not use `unless cond;` - use a newline instead.","correctable":true,"safe":true,"edits":[[11,12,"\n"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:594", "ruby": "2.7",
+"source": [
+"if cond; return end",
+""],
+"corrected": [
+"cond ? return : nil",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Do not use `if cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,19,"cond ? return : nil"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:605", "ruby": "2.7",
+"source": [
+"if cond1; foo + if cond2; bar",
+"  else",
+"  end",
+"end",
+""],
+"corrected": [
+"cond1 ? foo + if cond2; bar",
+"  else",
+"  end : nil",
+""],
+"offenses": [{"at":[1,1,4,3,46],"severity":"convention","message":"Do not use `if cond1;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,46,"cond1 ? foo + if cond2; bar\n  else\n  end : nil"]]}],
+"left": [{"at":[1,15,3,5,26],"severity":"convention","message":"Do not use `if cond2;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[14,40,"(cond2 ? bar : nil)"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:623", "ruby": "2.7",
+"source": [
+"unless cond; run end",
+""],
+"corrected": [
+"cond ? nil : run",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Do not use `unless cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,20,"cond ? nil : run"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:634", "ruby": "2.7",
+"source": [
+"unless cond; run else dont end",
+""],
+"corrected": [
+"cond ? dont : run",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Do not use `unless cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,30,"cond ? dont : run"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:645", "ruby": "2.7",
+"source": [
+"unless cond; else dont end",
+""],
+"corrected": [
+"cond ? dont : nil",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Do not use `unless cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,26,"cond ? dont : nil"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:656", "ruby": "2.7",
+"source": [
+"unless cond; do_something arg end",
+""],
+"corrected": [
+"cond ? nil : do_something(arg)",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Do not use `unless cond;` - use a ternary operator instead.","correctable":true,"safe":true,"edits":[[0,33,"cond ? nil : do_something(arg)"]]}]},
+{"spec": "style/if_with_semicolon_spec.rb:667", "ruby": "2.7",
+"source": [
+"unless cond; foo else bar'arg'; baz end",
+""],
+"corrected": [
+"unless cond",
+" foo else bar'arg'; baz end",
+""],
+"offenses": [{"at":[1,1,1,39,39],"severity":"convention","message":"Do not use `unless cond;` - use a newline instead.","correctable":true,"safe":true,"edits":[[11,12,"\n"]]}]}
+]
+}

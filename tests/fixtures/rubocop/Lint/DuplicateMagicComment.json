@@ -1,0 +1,76 @@
+{
+"cop": "Lint/DuplicateMagicComment",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/duplicate_magic_comment_spec.rb:4", "ruby": "2.7",
+"source": [
+"# frozen_string_literal: true",
+"# frozen_string_literal: true",
+""],
+"corrected": [
+"# frozen_string_literal: true",
+""],
+"offenses": [{"at":[2,1,2,29,29],"severity":"warning","message":"Duplicate magic comment detected.","correctable":true,"safe":true,"edits":[[30,60,""]]}]},
+{"spec": "lint/duplicate_magic_comment_spec.rb:16", "ruby": "2.7",
+"source": [
+"# frozen_string_literal: true",
+"# frozen_string_literal: TRUE",
+""],
+"corrected": [
+"# frozen_string_literal: true",
+""],
+"offenses": [{"at":[2,1,2,29,29],"severity":"warning","message":"Duplicate magic comment detected.","correctable":true,"safe":true,"edits":[[30,60,""]]}]},
+{"spec": "lint/duplicate_magic_comment_spec.rb:28", "ruby": "2.7",
+"source": [
+"# encoding: ascii",
+"# encoding: ascii",
+""],
+"corrected": [
+"# encoding: ascii",
+""],
+"offenses": [{"at":[2,1,2,17,17],"severity":"warning","message":"Duplicate magic comment detected.","correctable":true,"safe":true,"edits":[[18,36,""]]}]},
+{"spec": "lint/duplicate_magic_comment_spec.rb:40", "ruby": "2.7",
+"source": [
+"# encoding: ascii",
+"# encoding: utf-8",
+""],
+"corrected": [
+"# encoding: ascii",
+""],
+"offenses": [{"at":[2,1,2,17,17],"severity":"warning","message":"Duplicate magic comment detected.","correctable":true,"safe":true,"edits":[[18,36,""]]}]},
+{"spec": "lint/duplicate_magic_comment_spec.rb:52", "ruby": "2.7",
+"source": [
+"# encoding: ascii",
+"# frozen_string_literal: true",
+"# encoding: ascii",
+"# frozen_string_literal: true",
+""],
+"corrected": [
+"# encoding: ascii",
+"# frozen_string_literal: true",
+""],
+"offenses": [
+{"at":[3,1,3,17,17],"severity":"warning","message":"Duplicate magic comment detected.","correctable":true,"safe":true,"edits":[[48,66,""]]},
+{"at":[4,1,4,29,29],"severity":"warning","message":"Duplicate magic comment detected.","correctable":true,"safe":true,"edits":[[66,96,""]]}]},
+{"spec": "lint/duplicate_magic_comment_spec.rb:68", "ruby": "2.7",
+"source": [
+"# frozen_string_literal: true",
+""],
+"offenses": []},
+{"spec": "lint/duplicate_magic_comment_spec.rb:74", "ruby": "2.7",
+"source": [
+"# encoding: ascii",
+""],
+"offenses": []},
+{"spec": "lint/duplicate_magic_comment_spec.rb:80", "ruby": "2.7",
+"source": [
+"# encoding: ascii",
+"# frozen_string_literal: true",
+""],
+"offenses": []}
+]
+}

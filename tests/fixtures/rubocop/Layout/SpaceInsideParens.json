@@ -1,0 +1,263 @@
+{
+"cop": "Layout/SpaceInsideParens",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "no_space",
+"SupportedStyles": ["space","compact","no_space"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "layout/space_inside_parens_spec.rb:7", "ruby": "2.7",
+"source": [
+"f( 3)",
+"g = (a + 3 )",
+"f( )",
+""],
+"corrected": [
+"f(3)",
+"g = (a + 3)",
+"f()",
+""],
+"offenses": [
+{"at":[1,3,1,3,1],"severity":"convention","message":"Space inside parentheses detected.","correctable":true,"safe":true,"edits":[[2,3,""]]},
+{"at":[2,11,2,11,1],"severity":"convention","message":"Space inside parentheses detected.","correctable":true,"safe":true,"edits":[[16,17,""]]},
+{"at":[3,3,3,3,1],"severity":"convention","message":"Space inside parentheses detected.","correctable":true,"safe":true,"edits":[[21,22,""]]}]},
+{"spec": "layout/space_inside_parens_spec.rb:24", "ruby": "2.7",
+"source": [
+"f( <<~HEREDOC )",
+"  This is my text",
+"HEREDOC",
+""],
+"corrected": [
+"f(<<~HEREDOC)",
+"  This is my text",
+"HEREDOC",
+""],
+"offenses": [
+{"at":[1,3,1,3,1],"severity":"convention","message":"Space inside parentheses detected.","correctable":true,"safe":true,"edits":[[2,3,""]]},
+{"at":[1,14,1,14,1],"severity":"convention","message":"Space inside parentheses detected.","correctable":true,"safe":true,"edits":[[13,14,""]]}]},
+{"spec": "layout/space_inside_parens_spec.rb:40", "ruby": "2.7",
+"source": [
+"list.inject(Tms.new) { |sum, (label, item)|",
+"}",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_parens_spec.rb:47", "ruby": "2.7",
+"source": ["split(\"\\n\")"],
+"offenses": []},
+{"spec": "layout/space_inside_parens_spec.rb:51", "ruby": "2.7",
+"source": [
+"f(",
+"  1)",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_parens_spec.rb:58", "ruby": "2.7",
+"source": [
+"f( # Comment",
+"  1)",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_parens_spec.rb:69", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"EnforcedStyle":"space"}},
+"source": [
+"f( 3)",
+"g = (a + 3 )",
+"split(\"\\n\")",
+""],
+"corrected": [
+"f( 3 )",
+"g = ( a + 3 )",
+"split( \"\\n\" )",
+""],
+"offenses": [
+{"at":[1,5,1,5,1],"severity":"convention","message":"No space inside parentheses detected.","correctable":true,"safe":true,"edits":[[4,4," "]]},
+{"at":[2,6,2,6,1],"severity":"convention","message":"No space inside parentheses detected.","correctable":true,"safe":true,"edits":[[11,11," "]]},
+{"at":[3,7,3,7,1],"severity":"convention","message":"No space inside parentheses detected.","correctable":true,"safe":true,"edits":[[25,25," "]]},
+{"at":[3,11,3,11,1],"severity":"convention","message":"No space inside parentheses detected.","correctable":true,"safe":true,"edits":[[29,29," "]]}]},
+{"spec": "layout/space_inside_parens_spec.rb:87", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"EnforcedStyle":"space"}},
+"source": [
+"f( )",
+""],
+"corrected": [
+"f()",
+""],
+"offenses": [{"at":[1,3,1,3,1],"severity":"convention","message":"Space inside parentheses detected.","correctable":true,"safe":true,"edits":[[2,3,""]]}]},
+{"spec": "layout/space_inside_parens_spec.rb:98", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"EnforcedStyle":"space"}},
+"source": [
+"list.inject( Tms.new ) { |sum, (label, item)|",
+"}",
+""],
+"corrected": [
+"list.inject( Tms.new ) { |sum, ( label, item )|",
+"}",
+""],
+"offenses": [
+{"at":[1,33,1,33,1],"severity":"convention","message":"No space inside parentheses detected.","correctable":true,"safe":true,"edits":[[32,32," "]]},
+{"at":[1,44,1,44,1],"severity":"convention","message":"No space inside parentheses detected.","correctable":true,"safe":true,"edits":[[43,43," "]]}]},
+{"spec": "layout/space_inside_parens_spec.rb:112", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"EnforcedStyle":"space"}},
+"source": [
+"f(<<~HEREDOC)",
+"  This is my text",
+"HEREDOC",
+""],
+"corrected": [
+"f( <<~HEREDOC )",
+"  This is my text",
+"HEREDOC",
+""],
+"offenses": [
+{"at":[1,3,1,3,1],"severity":"convention","message":"No space inside parentheses detected.","correctable":true,"safe":true,"edits":[[2,2," "]]},
+{"at":[1,13,1,13,1],"severity":"convention","message":"No space inside parentheses detected.","correctable":true,"safe":true,"edits":[[12,12," "]]}]},
+{"spec": "layout/space_inside_parens_spec.rb:128", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"EnforcedStyle":"space"}},
+"source": ["f()"],
+"offenses": []},
+{"spec": "layout/space_inside_parens_spec.rb:132", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"EnforcedStyle":"space"}},
+"source": [
+"f( 3 )",
+"g = ( a + 3 )",
+"split( \"\\n\" )",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_parens_spec.rb:140", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"EnforcedStyle":"space"}},
+"source": [
+"f(",
+"  1 )",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_parens_spec.rb:147", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"EnforcedStyle":"space"}},
+"source": [
+"f( # Comment",
+"  1 )",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_parens_spec.rb:158", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"EnforcedStyle":"compact"}},
+"source": [
+"f( 3)",
+"g = (a + 3 )",
+"split(\"\\n\")",
+""],
+"corrected": [
+"f( 3 )",
+"g = ( a + 3 )",
+"split( \"\\n\" )",
+""],
+"offenses": [
+{"at":[1,5,1,5,1],"severity":"convention","message":"No space inside parentheses detected.","correctable":true,"safe":true,"edits":[[4,4," "]]},
+{"at":[2,6,2,6,1],"severity":"convention","message":"No space inside parentheses detected.","correctable":true,"safe":true,"edits":[[11,11," "]]},
+{"at":[3,7,3,7,1],"severity":"convention","message":"No space inside parentheses detected.","correctable":true,"safe":true,"edits":[[25,25," "]]},
+{"at":[3,11,3,11,1],"severity":"convention","message":"No space inside parentheses detected.","correctable":true,"safe":true,"edits":[[29,29," "]]}]},
+{"spec": "layout/space_inside_parens_spec.rb:176", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"EnforcedStyle":"compact"}},
+"source": [
+"f( )",
+""],
+"corrected": [
+"f()",
+""],
+"offenses": [{"at":[1,3,1,3,1],"severity":"convention","message":"Space inside parentheses detected.","correctable":true,"safe":true,"edits":[[2,3,""]]}]},
+{"spec": "layout/space_inside_parens_spec.rb:187", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"EnforcedStyle":"compact"}},
+"source": [
+"list.inject( Tms.new ) { |sum, (label, item)|",
+"}",
+""],
+"corrected": [
+"list.inject( Tms.new ) { |sum, ( label, item )|",
+"}",
+""],
+"offenses": [
+{"at":[1,33,1,33,1],"severity":"convention","message":"No space inside parentheses detected.","correctable":true,"safe":true,"edits":[[32,32," "]]},
+{"at":[1,44,1,44,1],"severity":"convention","message":"No space inside parentheses detected.","correctable":true,"safe":true,"edits":[[43,43," "]]}]},
+{"spec": "layout/space_inside_parens_spec.rb:201", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"EnforcedStyle":"compact"}},
+"source": [
+"f(<<~HEREDOC)",
+"  This is my text",
+"HEREDOC",
+""],
+"corrected": [
+"f( <<~HEREDOC )",
+"  This is my text",
+"HEREDOC",
+""],
+"offenses": [
+{"at":[1,3,1,3,1],"severity":"convention","message":"No space inside parentheses detected.","correctable":true,"safe":true,"edits":[[2,2," "]]},
+{"at":[1,13,1,13,1],"severity":"convention","message":"No space inside parentheses detected.","correctable":true,"safe":true,"edits":[[12,12," "]]}]},
+{"spec": "layout/space_inside_parens_spec.rb:217", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"EnforcedStyle":"compact"}},
+"source": ["f()"],
+"offenses": []},
+{"spec": "layout/space_inside_parens_spec.rb:221", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"EnforcedStyle":"compact"}},
+"source": [
+"f( 3 )",
+"g = ( a + 3 )",
+"split( \"\\n\" )",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_parens_spec.rb:229", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"EnforcedStyle":"compact"}},
+"source": [
+"f(",
+"  1 )",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_parens_spec.rb:236", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"EnforcedStyle":"compact"}},
+"source": [
+"f( # Comment",
+"  1 )",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_parens_spec.rb:243", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"EnforcedStyle":"compact"}},
+"source": [
+"f(( 3 + 5 ) * x )",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_parens_spec.rb:249", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"EnforcedStyle":"compact"}},
+"source": [
+"f( x( 3 ))",
+"g( f( x( 3 )), 5 )",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_parens_spec.rb:256", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"EnforcedStyle":"compact"}},
+"source": [
+"g((( 3 + 5 ) * f ) ** x, 5 )",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_parens_spec.rb:262", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"EnforcedStyle":"compact"}},
+"source": [
+"g( f( x( 3 )))",
+"w( g( f( x( 3 ))), 5 )",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_parens_spec.rb:269", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"EnforcedStyle":"compact"}},
+"source": [
+"f( ( 3 + 5 ) * x )",
+"g( ( ( 3 + 5 ) * f ) ** x, 5 )",
+"f( x( 3 ) )",
+"g( f( x( 3 ) ), 5 )",
+""],
+"corrected": [
+"f(( 3 + 5 ) * x )",
+"g((( 3 + 5 ) * f ) ** x, 5 )",
+"f( x( 3 ))",
+"g( f( x( 3 )), 5 )",
+""],
+"offenses": [
+{"at":[1,3,1,3,1],"severity":"convention","message":"Space inside parentheses detected.","correctable":true,"safe":true,"edits":[[2,3,""]]},
+{"at":[2,3,2,3,1],"severity":"convention","message":"Space inside parentheses detected.","correctable":true,"safe":true,"edits":[[21,22,""]]},
+{"at":[2,5,2,5,1],"severity":"convention","message":"Space inside parentheses detected.","correctable":true,"safe":true,"edits":[[23,24,""]]},
+{"at":[3,10,3,10,1],"severity":"convention","message":"Space inside parentheses detected.","correctable":true,"safe":true,"edits":[[59,60,""]]},
+{"at":[4,13,4,13,1],"severity":"convention","message":"Space inside parentheses detected.","correctable":true,"safe":true,"edits":[[74,75,""]]}]},
+{"spec": "layout/space_inside_parens_spec.rb:290", "ruby": "2.7", "config": {"Layout/SpaceInsideParens":{"EnforcedStyle":"compact"}},
+"source": [
+"g( (( 3 + 5 ) * f) ** x, 5)",
+"(g( f( x( 3 ) ), 5 ) )",
+""],
+"corrected": [
+"g((( 3 + 5 ) * f ) ** x, 5 )",
+"( g( f( x( 3 )), 5 ))",
+""],
+"offenses": [
+{"at":[1,3,1,3,1],"severity":"convention","message":"Space inside parentheses detected.","correctable":true,"safe":true,"edits":[[2,3,""]]},
+{"at":[1,18,1,18,1],"severity":"convention","message":"No space inside parentheses detected.","correctable":true,"safe":true,"edits":[[17,17," "]]},
+{"at":[1,27,1,27,1],"severity":"convention","message":"No space inside parentheses detected.","correctable":true,"safe":true,"edits":[[26,26," "]]},
+{"at":[2,2,2,2,1],"severity":"convention","message":"No space inside parentheses detected.","correctable":true,"safe":true,"edits":[[29,29," "]]},
+{"at":[2,14,2,14,1],"severity":"convention","message":"Space inside parentheses detected.","correctable":true,"safe":true,"edits":[[41,42,""]]},
+{"at":[2,21,2,21,1],"severity":"convention","message":"Space inside parentheses detected.","correctable":true,"safe":true,"edits":[[48,49,""]]}]}
+]
+}

@@ -1,0 +1,210 @@
+{
+"cop": "Style/LineEndConcatenation",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/line_end_concatenation_spec.rb:4", "ruby": "2.7",
+"source": [
+"top = \"test\" +",
+"\"top\"",
+""],
+"corrected": [
+"top = \"test\" \\",
+"\"top\"",
+""],
+"offenses": [{"at":[1,14,1,14,1],"severity":"convention","message":"Use `\\` instead of `+` to concatenate multiline strings.","correctable":true,"safe":false,"edits":[[13,14,"\\"]]}]},
+{"spec": "style/line_end_concatenation_spec.rb:17", "ruby": "2.7",
+"source": [
+"top = \"test\" <<",
+"\"top\"",
+""],
+"corrected": [
+"top = \"test\" \\",
+"\"top\"",
+""],
+"offenses": [{"at":[1,14,1,15,2],"severity":"convention","message":"Use `\\` instead of `<<` to concatenate multiline strings.","correctable":true,"safe":false,"edits":[[13,15,"\\"]]}]},
+{"spec": "style/line_end_concatenation_spec.rb:30", "ruby": "2.7",
+"source": [
+"top = \"test \" \\",
+"\"foo\" <<",
+"\"bar\"",
+""],
+"corrected": [
+"top = \"test \" \\",
+"\"foo\" \\",
+"\"bar\"",
+""],
+"offenses": [{"at":[2,7,2,8,2],"severity":"convention","message":"Use `\\` instead of `<<` to concatenate multiline strings.","correctable":true,"safe":false,"edits":[[22,24,"\\"]]}]},
+{"spec": "style/line_end_concatenation_spec.rb:45", "ruby": "2.7",
+"source": [
+"top = \"test#{x}\" +",
+"\"top\"",
+""],
+"corrected": [
+"top = \"test#{x}\" \\",
+"\"top\"",
+""],
+"offenses": [{"at":[1,18,1,18,1],"severity":"convention","message":"Use `\\` instead of `+` to concatenate multiline strings.","correctable":true,"safe":false,"edits":[[17,18,"\\"]]}]},
+{"spec": "style/line_end_concatenation_spec.rb:58", "ruby": "2.7",
+"source": [
+"top = \"test#{x}\" <<",
+"\"top\"",
+""],
+"corrected": [
+"top = \"test#{x}\" \\",
+"\"top\"",
+""],
+"offenses": [{"at":[1,18,1,19,2],"severity":"convention","message":"Use `\\` instead of `<<` to concatenate multiline strings.","correctable":true,"safe":false,"edits":[[17,19,"\\"]]}]},
+{"spec": "style/line_end_concatenation_spec.rb:71", "ruby": "2.7",
+"source": [
+"top = \"test#{x}\" <<",
+"\"top\" <<",
+"\"ubertop\"",
+""],
+"corrected": [
+"top = \"test#{x}\" \\",
+"\"top\" \\",
+"\"ubertop\"",
+""],
+"offenses": [
+{"at":[1,18,1,19,2],"severity":"convention","message":"Use `\\` instead of `<<` to concatenate multiline strings.","correctable":true,"safe":false,"edits":[[17,19,"\\"]]},
+{"at":[2,7,2,8,2],"severity":"convention","message":"Use `\\` instead of `<<` to concatenate multiline strings.","correctable":true,"safe":false,"edits":[[26,28,"\\"]]}]},
+{"spec": "style/line_end_concatenation_spec.rb:87", "ruby": "2.7",
+"source": [
+"top = \"test#{x}\" +",
+"\"top\" +",
+"\"foo\"",
+""],
+"corrected": [
+"top = \"test#{x}\" \\",
+"\"top\" \\",
+"\"foo\"",
+""],
+"offenses": [
+{"at":[1,18,1,18,1],"severity":"convention","message":"Use `\\` instead of `+` to concatenate multiline strings.","correctable":true,"safe":false,"edits":[[17,18,"\\"]]},
+{"at":[2,7,2,7,1],"severity":"convention","message":"Use `\\` instead of `+` to concatenate multiline strings.","correctable":true,"safe":false,"edits":[[25,26,"\\"]]}]},
+{"spec": "style/line_end_concatenation_spec.rb:103", "ruby": "2.7",
+"source": [
+"top = \"test#{x}\" <<",
+"\"top\" +",
+"\"foo\" <<",
+"\"bar\"",
+""],
+"corrected": [
+"top = \"test#{x}\" \\",
+"\"top\" \\",
+"\"foo\" \\",
+"\"bar\"",
+""],
+"offenses": [
+{"at":[1,18,1,19,2],"severity":"convention","message":"Use `\\` instead of `<<` to concatenate multiline strings.","correctable":true,"safe":false,"edits":[[17,19,"\\"]]},
+{"at":[2,7,2,7,1],"severity":"convention","message":"Use `\\` instead of `+` to concatenate multiline strings.","correctable":true,"safe":false,"edits":[[26,27,"\\"]]},
+{"at":[3,7,3,8,2],"severity":"convention","message":"Use `\\` instead of `<<` to concatenate multiline strings.","correctable":true,"safe":false,"edits":[[34,36,"\\"]]}]},
+{"spec": "style/line_end_concatenation_spec.rb:122", "ruby": "2.7",
+"source": ["top = \"test\" + \"top\""],
+"offenses": []},
+{"spec": "style/line_end_concatenation_spec.rb:126", "ruby": "2.7",
+"source": [
+"content_and_three_spaces = \"content\" +",
+"  \" \" * 3",
+"a_thing = 'a ' +",
+"  'gniht'.reverse",
+"output = 'value: ' +",
+"  '%d' % value",
+"'letter: ' +",
+"  'abcdefghij'[ix]",
+""],
+"offenses": []},
+{"spec": "style/line_end_concatenation_spec.rb:139", "ruby": "2.7",
+"source": [
+"x3a = 'x' +",
+"  \"#{'a' + \"#{3}\"}\".reverse",
+""],
+"offenses": []},
+{"spec": "style/line_end_concatenation_spec.rb:146", "ruby": "2.7",
+"source": [
+"top = \"test\" + # something",
+"\"top\"",
+""],
+"offenses": []},
+{"spec": "style/line_end_concatenation_spec.rb:153", "ruby": "2.7",
+"source": [
+"top = \"test\" +",
+"# something",
+"\"top\"",
+""],
+"offenses": []},
+{"spec": "style/line_end_concatenation_spec.rb:161", "ruby": "2.7",
+"source": [
+"top = %(test) +",
+"\"top\"",
+""],
+"offenses": []},
+{"spec": "style/line_end_concatenation_spec.rb:168", "ruby": "2.7",
+"source": [
+"top = __FILE__ +",
+"\"top\"",
+""],
+"offenses": []},
+{"spec": "style/line_end_concatenation_spec.rb:175", "ruby": "2.7",
+"source": [
+"top = \"test#{x}\" + # comment",
+"\"foo\" +",
+"%(bar) +",
+"\"baz\" +",
+"\"qux\"",
+""],
+"corrected": [
+"top = \"test#{x}\" + # comment",
+"\"foo\" +",
+"%(bar) +",
+"\"baz\" \\",
+"\"qux\"",
+""],
+"offenses": [{"at":[4,7,4,7,1],"severity":"convention","message":"Use `\\` instead of `+` to concatenate multiline strings.","correctable":true,"safe":false,"edits":[[52,53,"\\"]]}]},
+{"spec": "style/line_end_concatenation_spec.rb:198", "ruby": "2.7",
+"source": [
+"top = \"test\" + ",
+"\"top\"",
+""],
+"corrected": [
+"top = \"test\" \\",
+"\"top\"",
+""],
+"offenses": [{"at":[1,14,1,14,1],"severity":"convention","message":"Use `\\` instead of `+` to concatenate multiline strings.","correctable":true,"safe":false,"edits":[[13,15,"\\"]]}]},
+{"spec": "style/line_end_concatenation_spec.rb:211", "ruby": "2.7",
+"source": [
+"top = \"test\" + \\",
+"\"top\"",
+""],
+"corrected": [
+"top = \"test\" \\",
+"\"top\"",
+""],
+"offenses": [{"at":[1,14,1,14,1],"severity":"convention","message":"Use `\\` instead of `+` to concatenate multiline strings.","correctable":true,"safe":false,"edits":[[13,16,"\\"]]}]},
+{"spec": "style/line_end_concatenation_spec.rb:224", "ruby": "2.7",
+"source": [
+"top = \"test#{x}\" <<",
+"\"top\" + # comment",
+"\"foo\" +",
+"\"bar\" +",
+"%(baz) +",
+"\"qux\"",
+""],
+"corrected": [
+"top = \"test#{x}\" \\",
+"\"top\" + # comment",
+"\"foo\" \\",
+"\"bar\" +",
+"%(baz) +",
+"\"qux\"",
+""],
+"offenses": [
+{"at":[1,18,1,19,2],"severity":"convention","message":"Use `\\` instead of `<<` to concatenate multiline strings.","correctable":true,"safe":false,"edits":[[17,19,"\\"]]},
+{"at":[3,7,3,7,1],"severity":"convention","message":"Use `\\` instead of `+` to concatenate multiline strings.","correctable":true,"safe":false,"edits":[[44,45,"\\"]]}]}
+]
+}

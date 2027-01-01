@@ -1,0 +1,476 @@
+{
+"cop": "Style/Sample",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/sample_spec.rb:5", "ruby": "2.7",
+"source": [
+"[1, 2, 3].shuffle.first",
+""],
+"corrected": [
+"[1, 2, 3].sample",
+""],
+"offenses": [{"at":[1,11,1,23,13],"severity":"convention","message":"Use `sample` instead of `shuffle.first`.","correctable":true,"safe":true,"edits":[[10,23,"sample"]]}]},
+{"spec": "style/sample_spec.rb:16", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.shuffle.first",
+""],
+"corrected": [
+"[1, 2, 3]&.sample",
+""],
+"offenses": [{"at":[1,12,1,24,13],"severity":"convention","message":"Use `sample` instead of `shuffle.first`.","correctable":true,"safe":true,"edits":[[11,24,"sample"]]}]},
+{"spec": "style/sample_spec.rb:5", "ruby": "2.7",
+"source": [
+"[1, 2, 3].shuffle.last",
+""],
+"corrected": [
+"[1, 2, 3].sample",
+""],
+"offenses": [{"at":[1,11,1,22,12],"severity":"convention","message":"Use `sample` instead of `shuffle.last`.","correctable":true,"safe":true,"edits":[[10,22,"sample"]]}]},
+{"spec": "style/sample_spec.rb:16", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.shuffle.last",
+""],
+"corrected": [
+"[1, 2, 3]&.sample",
+""],
+"offenses": [{"at":[1,12,1,23,12],"severity":"convention","message":"Use `sample` instead of `shuffle.last`.","correctable":true,"safe":true,"edits":[[11,23,"sample"]]}]},
+{"spec": "style/sample_spec.rb:5", "ruby": "2.7",
+"source": [
+"[1, 2, 3].shuffle&.first",
+""],
+"corrected": [
+"[1, 2, 3].sample",
+""],
+"offenses": [{"at":[1,11,1,24,14],"severity":"convention","message":"Use `sample` instead of `shuffle&.first`.","correctable":true,"safe":true,"edits":[[10,24,"sample"]]}]},
+{"spec": "style/sample_spec.rb:16", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.shuffle&.first",
+""],
+"corrected": [
+"[1, 2, 3]&.sample",
+""],
+"offenses": [{"at":[1,12,1,25,14],"severity":"convention","message":"Use `sample` instead of `shuffle&.first`.","correctable":true,"safe":true,"edits":[[11,25,"sample"]]}]},
+{"spec": "style/sample_spec.rb:5", "ruby": "2.7",
+"source": [
+"[1, 2, 3].shuffle&.last",
+""],
+"corrected": [
+"[1, 2, 3].sample",
+""],
+"offenses": [{"at":[1,11,1,23,13],"severity":"convention","message":"Use `sample` instead of `shuffle&.last`.","correctable":true,"safe":true,"edits":[[10,23,"sample"]]}]},
+{"spec": "style/sample_spec.rb:16", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.shuffle&.last",
+""],
+"corrected": [
+"[1, 2, 3]&.sample",
+""],
+"offenses": [{"at":[1,12,1,24,13],"severity":"convention","message":"Use `sample` instead of `shuffle&.last`.","correctable":true,"safe":true,"edits":[[11,24,"sample"]]}]},
+{"spec": "style/sample_spec.rb:5", "ruby": "2.7",
+"source": [
+"[1, 2, 3].shuffle[0]",
+""],
+"corrected": [
+"[1, 2, 3].sample",
+""],
+"offenses": [{"at":[1,11,1,20,10],"severity":"convention","message":"Use `sample` instead of `shuffle[0]`.","correctable":true,"safe":true,"edits":[[10,20,"sample"]]}]},
+{"spec": "style/sample_spec.rb:16", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.shuffle[0]",
+""],
+"corrected": [
+"[1, 2, 3]&.sample",
+""],
+"offenses": [{"at":[1,12,1,21,10],"severity":"convention","message":"Use `sample` instead of `shuffle[0]`.","correctable":true,"safe":true,"edits":[[11,21,"sample"]]}]},
+{"spec": "style/sample_spec.rb:5", "ruby": "2.7",
+"source": [
+"[1, 2, 3].shuffle[-1]",
+""],
+"corrected": [
+"[1, 2, 3].sample",
+""],
+"offenses": [{"at":[1,11,1,21,11],"severity":"convention","message":"Use `sample` instead of `shuffle[-1]`.","correctable":true,"safe":true,"edits":[[10,21,"sample"]]}]},
+{"spec": "style/sample_spec.rb:16", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.shuffle[-1]",
+""],
+"corrected": [
+"[1, 2, 3]&.sample",
+""],
+"offenses": [{"at":[1,12,1,22,11],"severity":"convention","message":"Use `sample` instead of `shuffle[-1]`.","correctable":true,"safe":true,"edits":[[11,22,"sample"]]}]},
+{"spec": "style/sample_spec.rb:5", "ruby": "2.7",
+"source": [
+"[1, 2, 3].shuffle[...3]",
+""],
+"corrected": [
+"[1, 2, 3].sample(3)",
+""],
+"offenses": [{"at":[1,11,1,23,13],"severity":"convention","message":"Use `sample(3)` instead of `shuffle[...3]`.","correctable":true,"safe":true,"edits":[[10,23,"sample(3)"]]}]},
+{"spec": "style/sample_spec.rb:16", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.shuffle[...3]",
+""],
+"corrected": [
+"[1, 2, 3]&.sample(3)",
+""],
+"offenses": [{"at":[1,12,1,24,13],"severity":"convention","message":"Use `sample(3)` instead of `shuffle[...3]`.","correctable":true,"safe":true,"edits":[[11,24,"sample(3)"]]}]},
+{"spec": "style/sample_spec.rb:5", "ruby": "2.7",
+"source": [
+"[1, 2, 3].shuffle[0, 3]",
+""],
+"corrected": [
+"[1, 2, 3].sample(3)",
+""],
+"offenses": [{"at":[1,11,1,23,13],"severity":"convention","message":"Use `sample(3)` instead of `shuffle[0, 3]`.","correctable":true,"safe":true,"edits":[[10,23,"sample(3)"]]}]},
+{"spec": "style/sample_spec.rb:16", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.shuffle[0, 3]",
+""],
+"corrected": [
+"[1, 2, 3]&.sample(3)",
+""],
+"offenses": [{"at":[1,12,1,24,13],"severity":"convention","message":"Use `sample(3)` instead of `shuffle[0, 3]`.","correctable":true,"safe":true,"edits":[[11,24,"sample(3)"]]}]},
+{"spec": "style/sample_spec.rb:5", "ruby": "2.7",
+"source": [
+"[1, 2, 3].shuffle[0..3]",
+""],
+"corrected": [
+"[1, 2, 3].sample(4)",
+""],
+"offenses": [{"at":[1,11,1,23,13],"severity":"convention","message":"Use `sample(4)` instead of `shuffle[0..3]`.","correctable":true,"safe":true,"edits":[[10,23,"sample(4)"]]}]},
+{"spec": "style/sample_spec.rb:16", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.shuffle[0..3]",
+""],
+"corrected": [
+"[1, 2, 3]&.sample(4)",
+""],
+"offenses": [{"at":[1,12,1,24,13],"severity":"convention","message":"Use `sample(4)` instead of `shuffle[0..3]`.","correctable":true,"safe":true,"edits":[[11,24,"sample(4)"]]}]},
+{"spec": "style/sample_spec.rb:5", "ruby": "2.7",
+"source": [
+"[1, 2, 3].shuffle[0...3]",
+""],
+"corrected": [
+"[1, 2, 3].sample(3)",
+""],
+"offenses": [{"at":[1,11,1,24,14],"severity":"convention","message":"Use `sample(3)` instead of `shuffle[0...3]`.","correctable":true,"safe":true,"edits":[[10,24,"sample(3)"]]}]},
+{"spec": "style/sample_spec.rb:16", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.shuffle[0...3]",
+""],
+"corrected": [
+"[1, 2, 3]&.sample(3)",
+""],
+"offenses": [{"at":[1,12,1,25,14],"severity":"convention","message":"Use `sample(3)` instead of `shuffle[0...3]`.","correctable":true,"safe":true,"edits":[[11,25,"sample(3)"]]}]},
+{"spec": "style/sample_spec.rb:5", "ruby": "2.7",
+"source": [
+"[1, 2, 3].shuffle.first(2)",
+""],
+"corrected": [
+"[1, 2, 3].sample(2)",
+""],
+"offenses": [{"at":[1,11,1,26,16],"severity":"convention","message":"Use `sample(2)` instead of `shuffle.first(2)`.","correctable":true,"safe":true,"edits":[[10,26,"sample(2)"]]}]},
+{"spec": "style/sample_spec.rb:16", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.shuffle.first(2)",
+""],
+"corrected": [
+"[1, 2, 3]&.sample(2)",
+""],
+"offenses": [{"at":[1,12,1,27,16],"severity":"convention","message":"Use `sample(2)` instead of `shuffle.first(2)`.","correctable":true,"safe":true,"edits":[[11,27,"sample(2)"]]}]},
+{"spec": "style/sample_spec.rb:5", "ruby": "2.7",
+"source": [
+"[1, 2, 3].shuffle.last(3)",
+""],
+"corrected": [
+"[1, 2, 3].sample(3)",
+""],
+"offenses": [{"at":[1,11,1,25,15],"severity":"convention","message":"Use `sample(3)` instead of `shuffle.last(3)`.","correctable":true,"safe":true,"edits":[[10,25,"sample(3)"]]}]},
+{"spec": "style/sample_spec.rb:16", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.shuffle.last(3)",
+""],
+"corrected": [
+"[1, 2, 3]&.sample(3)",
+""],
+"offenses": [{"at":[1,12,1,26,15],"severity":"convention","message":"Use `sample(3)` instead of `shuffle.last(3)`.","correctable":true,"safe":true,"edits":[[11,26,"sample(3)"]]}]},
+{"spec": "style/sample_spec.rb:5", "ruby": "2.7",
+"source": [
+"[1, 2, 3].shuffle.first(foo)",
+""],
+"corrected": [
+"[1, 2, 3].sample(foo)",
+""],
+"offenses": [{"at":[1,11,1,28,18],"severity":"convention","message":"Use `sample(foo)` instead of `shuffle.first(foo)`.","correctable":true,"safe":true,"edits":[[10,28,"sample(foo)"]]}]},
+{"spec": "style/sample_spec.rb:16", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.shuffle.first(foo)",
+""],
+"corrected": [
+"[1, 2, 3]&.sample(foo)",
+""],
+"offenses": [{"at":[1,12,1,29,18],"severity":"convention","message":"Use `sample(foo)` instead of `shuffle.first(foo)`.","correctable":true,"safe":true,"edits":[[11,29,"sample(foo)"]]}]},
+{"spec": "style/sample_spec.rb:5", "ruby": "2.7",
+"source": [
+"[1, 2, 3].shuffle.last(bar)",
+""],
+"corrected": [
+"[1, 2, 3].sample(bar)",
+""],
+"offenses": [{"at":[1,11,1,27,17],"severity":"convention","message":"Use `sample(bar)` instead of `shuffle.last(bar)`.","correctable":true,"safe":true,"edits":[[10,27,"sample(bar)"]]}]},
+{"spec": "style/sample_spec.rb:16", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.shuffle.last(bar)",
+""],
+"corrected": [
+"[1, 2, 3]&.sample(bar)",
+""],
+"offenses": [{"at":[1,12,1,28,17],"severity":"convention","message":"Use `sample(bar)` instead of `shuffle.last(bar)`.","correctable":true,"safe":true,"edits":[[11,28,"sample(bar)"]]}]},
+{"spec": "style/sample_spec.rb:5", "ruby": "2.7",
+"source": [
+"[1, 2, 3].shuffle.at(0)",
+""],
+"corrected": [
+"[1, 2, 3].sample",
+""],
+"offenses": [{"at":[1,11,1,23,13],"severity":"convention","message":"Use `sample` instead of `shuffle.at(0)`.","correctable":true,"safe":true,"edits":[[10,23,"sample"]]}]},
+{"spec": "style/sample_spec.rb:16", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.shuffle.at(0)",
+""],
+"corrected": [
+"[1, 2, 3]&.sample",
+""],
+"offenses": [{"at":[1,12,1,24,13],"severity":"convention","message":"Use `sample` instead of `shuffle.at(0)`.","correctable":true,"safe":true,"edits":[[11,24,"sample"]]}]},
+{"spec": "style/sample_spec.rb:5", "ruby": "2.7",
+"source": [
+"[1, 2, 3].shuffle.at(-1)",
+""],
+"corrected": [
+"[1, 2, 3].sample",
+""],
+"offenses": [{"at":[1,11,1,24,14],"severity":"convention","message":"Use `sample` instead of `shuffle.at(-1)`.","correctable":true,"safe":true,"edits":[[10,24,"sample"]]}]},
+{"spec": "style/sample_spec.rb:16", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.shuffle.at(-1)",
+""],
+"corrected": [
+"[1, 2, 3]&.sample",
+""],
+"offenses": [{"at":[1,12,1,25,14],"severity":"convention","message":"Use `sample` instead of `shuffle.at(-1)`.","correctable":true,"safe":true,"edits":[[11,25,"sample"]]}]},
+{"spec": "style/sample_spec.rb:5", "ruby": "2.7",
+"source": [
+"[1, 2, 3].shuffle.slice(0)",
+""],
+"corrected": [
+"[1, 2, 3].sample",
+""],
+"offenses": [{"at":[1,11,1,26,16],"severity":"convention","message":"Use `sample` instead of `shuffle.slice(0)`.","correctable":true,"safe":true,"edits":[[10,26,"sample"]]}]},
+{"spec": "style/sample_spec.rb:16", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.shuffle.slice(0)",
+""],
+"corrected": [
+"[1, 2, 3]&.sample",
+""],
+"offenses": [{"at":[1,12,1,27,16],"severity":"convention","message":"Use `sample` instead of `shuffle.slice(0)`.","correctable":true,"safe":true,"edits":[[11,27,"sample"]]}]},
+{"spec": "style/sample_spec.rb:5", "ruby": "2.7",
+"source": [
+"[1, 2, 3].shuffle.slice(-1)",
+""],
+"corrected": [
+"[1, 2, 3].sample",
+""],
+"offenses": [{"at":[1,11,1,27,17],"severity":"convention","message":"Use `sample` instead of `shuffle.slice(-1)`.","correctable":true,"safe":true,"edits":[[10,27,"sample"]]}]},
+{"spec": "style/sample_spec.rb:16", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.shuffle.slice(-1)",
+""],
+"corrected": [
+"[1, 2, 3]&.sample",
+""],
+"offenses": [{"at":[1,12,1,28,17],"severity":"convention","message":"Use `sample` instead of `shuffle.slice(-1)`.","correctable":true,"safe":true,"edits":[[11,28,"sample"]]}]},
+{"spec": "style/sample_spec.rb:5", "ruby": "2.7",
+"source": [
+"[1, 2, 3].shuffle.slice(0, 3)",
+""],
+"corrected": [
+"[1, 2, 3].sample(3)",
+""],
+"offenses": [{"at":[1,11,1,29,19],"severity":"convention","message":"Use `sample(3)` instead of `shuffle.slice(0, 3)`.","correctable":true,"safe":true,"edits":[[10,29,"sample(3)"]]}]},
+{"spec": "style/sample_spec.rb:16", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.shuffle.slice(0, 3)",
+""],
+"corrected": [
+"[1, 2, 3]&.sample(3)",
+""],
+"offenses": [{"at":[1,12,1,30,19],"severity":"convention","message":"Use `sample(3)` instead of `shuffle.slice(0, 3)`.","correctable":true,"safe":true,"edits":[[11,30,"sample(3)"]]}]},
+{"spec": "style/sample_spec.rb:5", "ruby": "2.7",
+"source": [
+"[1, 2, 3].shuffle.slice(0..3)",
+""],
+"corrected": [
+"[1, 2, 3].sample(4)",
+""],
+"offenses": [{"at":[1,11,1,29,19],"severity":"convention","message":"Use `sample(4)` instead of `shuffle.slice(0..3)`.","correctable":true,"safe":true,"edits":[[10,29,"sample(4)"]]}]},
+{"spec": "style/sample_spec.rb:16", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.shuffle.slice(0..3)",
+""],
+"corrected": [
+"[1, 2, 3]&.sample(4)",
+""],
+"offenses": [{"at":[1,12,1,30,19],"severity":"convention","message":"Use `sample(4)` instead of `shuffle.slice(0..3)`.","correctable":true,"safe":true,"edits":[[11,30,"sample(4)"]]}]},
+{"spec": "style/sample_spec.rb:5", "ruby": "2.7",
+"source": [
+"[1, 2, 3].shuffle.slice(0...3)",
+""],
+"corrected": [
+"[1, 2, 3].sample(3)",
+""],
+"offenses": [{"at":[1,11,1,30,20],"severity":"convention","message":"Use `sample(3)` instead of `shuffle.slice(0...3)`.","correctable":true,"safe":true,"edits":[[10,30,"sample(3)"]]}]},
+{"spec": "style/sample_spec.rb:16", "ruby": "2.7",
+"source": [
+"[1, 2, 3]&.shuffle.slice(0...3)",
+""],
+"corrected": [
+"[1, 2, 3]&.sample(3)",
+""],
+"offenses": [{"at":[1,12,1,31,20],"severity":"convention","message":"Use `sample(3)` instead of `shuffle.slice(0...3)`.","correctable":true,"safe":true,"edits":[[11,31,"sample(3)"]]}]},
+{"spec": "style/sample_spec.rb:31", "ruby": "2.7",
+"source": [
+"[1, 2, 3].shuffle(random: Random.new).first",
+""],
+"offenses": [{"at":[1,11,1,43,33],"severity":"convention","message":"Use `sample(random: Random.new)` instead of `shuffle(random: Random.new).first`.","correctable":false}]},
+{"spec": "style/sample_spec.rb:31", "ruby": "2.7",
+"source": [
+"[1, 2, 3].shuffle(random: Random.new).first(2)",
+""],
+"offenses": [{"at":[1,11,1,46,36],"severity":"convention","message":"Use `sample(2, random: Random.new)` instead of `shuffle(random: Random.new).first(2)`.","correctable":false}]},
+{"spec": "style/sample_spec.rb:31", "ruby": "2.7",
+"source": [
+"[1, 2, 3].shuffle(random: foo).last(bar)",
+""],
+"offenses": [{"at":[1,11,1,40,30],"severity":"convention","message":"Use `sample(bar, random: foo)` instead of `shuffle(random: foo).last(bar)`.","correctable":false}]},
+{"spec": "style/sample_spec.rb:31", "ruby": "2.7",
+"source": [
+"[1, 2, 3].shuffle(random: Random.new)[0..3]",
+""],
+"offenses": [{"at":[1,11,1,43,33],"severity":"convention","message":"Use `sample(4, random: Random.new)` instead of `shuffle(random: Random.new)[0..3]`.","correctable":false}]},
+{"spec": "style/sample_spec.rb:31", "ruby": "2.7",
+"source": [
+"[1, 2, 3].shuffle(random: Random.new(123)).first(5)",
+""],
+"offenses": [{"at":[1,11,1,51,41],"severity":"convention","message":"Use `sample(5, random: Random.new(123))` instead of `shuffle(random: Random.new(123)).first(5)`.","correctable":false}]},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].sample"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle.at(2)"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle.at(foo)"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle.slice(2)"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle.slice(3, 3)"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle.slice(2..3)"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle.slice(2..-3)"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle.slice(foo..3)"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle.slice(-4..-3)"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle.slice(foo)"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle.slice(foo, 3)"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle.slice(foo..bar)"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle.slice(foo, bar)"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle[2]"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle[3, 3]"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle[2..3]"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle[2..-3]"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle[foo..3]"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.6",
+"source": ["[1, 2, 3].shuffle[3..]"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.6",
+"source": ["[1, 2, 3].shuffle[3...]"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.6",
+"source": ["[1, 2, 3].shuffle[0..]"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.6",
+"source": ["[1, 2, 3].shuffle[0...]"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.6",
+"source": ["[1, 2, 3].shuffle.slice(0..)"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle[-4..-3]"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle[foo]"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle[foo, 3]"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle[foo..bar]"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle[foo, bar]"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle(random: Random.new)"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle.join([5, 6, 7])"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle.map { |e| e }"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle(random: Random.new)[2]"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle(random: Random.new)[2, 3]"],
+"offenses": []},
+{"spec": "style/sample_spec.rb:42", "ruby": "2.7",
+"source": ["[1, 2, 3].shuffle(random: Random.new).find(&:odd?)"],
+"offenses": []}
+]
+}

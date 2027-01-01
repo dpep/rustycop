@@ -1,0 +1,341 @@
+{
+"cop": "Style/ReduceToHash",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/reduce_to_hash_spec.rb:6", "ruby": "2.6",
+"source": [
+"array.each_with_object({}) { |elem, hash| hash[elem.id] = elem.name }",
+""],
+"corrected": [
+"array.to_h { |elem| [elem.id, elem.name] }",
+""],
+"offenses": [{"at":[1,7,1,22,16],"severity":"convention","message":"Use `to_h { ... }` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[6,26,"to_h"],[29,41,"|elem|"],[42,67,"[elem.id, elem.name]"]]}]},
+{"spec": "style/reduce_to_hash_spec.rb:17", "ruby": "2.6",
+"source": [
+"tables.each_with_object({}) { |table, h|",
+"  h[table.node] = table.columns.each_with_object({}) { |column, i| i[column.name] = column.alias }",
+"}",
+""],
+"corrected": [
+"tables.to_h { |table|",
+"  [table.node, table.columns.to_h { |column| [column.name, column.alias] }]",
+"}",
+""],
+"offenses": [{"at":[2,33,2,48,16],"severity":"convention","message":"Use `to_h { ... }` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[73,93,"to_h"],[96,107,"|column|"],[108,137,"[column.name, column.alias]"]]}]},
+{"spec": "style/reduce_to_hash_spec.rb:17", "ruby": "2.6",
+"source": [
+"tables.each_with_object({}) { |table, h|",
+"  h[table.node] = table.columns.to_h { |column| [column.name, column.alias] }",
+"}",
+""],
+"offenses": [{"at":[1,8,1,23,16],"severity":"convention","message":"Use `to_h { ... }` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[7,27,"to_h"],[30,40,"|table|"],[43,118,"[table.node, table.columns.to_h { |column| [column.name, column.alias] }]"]]}]},
+{"spec": "style/reduce_to_hash_spec.rb:32", "ruby": "2.6",
+"source": [
+"array.each_with_object({}) do |elem, hash|",
+"  hash[elem.id] = elem.name",
+"end",
+""],
+"corrected": [
+"array.to_h do |elem|",
+"  [elem.id, elem.name]",
+"end",
+""],
+"offenses": [{"at":[1,7,1,22,16],"severity":"convention","message":"Use `to_h { ... }` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[6,26,"to_h"],[30,42,"|elem|"],[45,70,"[elem.id, elem.name]"]]}]},
+{"spec": "style/reduce_to_hash_spec.rb:47", "ruby": "2.6",
+"source": [
+"array&.each_with_object({}) { |elem, hash| hash[elem.id] = elem.name }",
+""],
+"corrected": [
+"array&.to_h { |elem| [elem.id, elem.name] }",
+""],
+"offenses": [{"at":[1,8,1,23,16],"severity":"convention","message":"Use `to_h { ... }` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[7,27,"to_h"],[30,42,"|elem|"],[43,68,"[elem.id, elem.name]"]]}]},
+{"spec": "style/reduce_to_hash_spec.rb:58", "ruby": "2.6",
+"source": [
+"each_with_object({}) { |elem, hash| hash[elem] = elem.to_s }",
+""],
+"corrected": [
+"to_h { |elem| [elem, elem.to_s] }",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `to_h { ... }` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[0,20,"to_h"],[23,35,"|elem|"],[36,58,"[elem, elem.to_s]"]]}]},
+{"spec": "style/reduce_to_hash_spec.rb:69", "ruby": "2.6",
+"source": [
+"array.each_with_object({}) { |x, h| h[x] = true }",
+""],
+"corrected": [
+"array.to_h { |x| [x, true] }",
+""],
+"offenses": [{"at":[1,7,1,22,16],"severity":"convention","message":"Use `to_h { ... }` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[6,26,"to_h"],[29,35,"|x|"],[36,47,"[x, true]"]]}]},
+{"spec": "style/reduce_to_hash_spec.rb:80", "ruby": "2.6",
+"source": [
+"array.each_with_object({}) do |elem, hash|",
+"  hash[elem.id] = elem.name",
+"  puts elem",
+"end",
+""],
+"offenses": []},
+{"spec": "style/reduce_to_hash_spec.rb:89", "ruby": "2.6",
+"source": [
+"hash.each_with_object({}) { |(k, v), h| h[k.to_s] = v }",
+""],
+"offenses": []},
+{"spec": "style/reduce_to_hash_spec.rb:95", "ruby": "2.6",
+"source": [
+"array.each_with_object(Hash.new(0)) { |elem, hash| hash[elem] += 1 }",
+""],
+"offenses": []},
+{"spec": "style/reduce_to_hash_spec.rb:101", "ruby": "2.6",
+"source": [
+"array.each_with_object({}) { |elem, hash| hash.merge!(elem => true) }",
+""],
+"offenses": []},
+{"spec": "style/reduce_to_hash_spec.rb:107", "ruby": "2.6",
+"source": [
+"array.each_with_object({}) { |elem, hash| other[elem] = true }",
+""],
+"offenses": []},
+{"spec": "style/reduce_to_hash_spec.rb:113", "ruby": "2.6",
+"source": [
+"array.each_with_object({}) do |elem, hash|",
+"  hash[elem.id] = hash[elem.id].to_i + 1",
+"end",
+""],
+"offenses": []},
+{"spec": "style/reduce_to_hash_spec.rb:121", "ruby": "2.6",
+"source": [
+"array.each_with_object({}) do |elem, hash|",
+"  hash[hash.size] = elem",
+"end",
+""],
+"offenses": []},
+{"spec": "style/reduce_to_hash_spec.rb:131", "ruby": "2.6",
+"source": [
+"array.inject({}) { |hash, elem| hash[elem.id] = elem.name; hash }",
+""],
+"corrected": [
+"array.to_h { |elem| [elem.id, elem.name] }",
+""],
+"offenses": [{"at":[1,7,1,12,6],"severity":"convention","message":"Use `to_h { ... }` instead of `inject`.","correctable":true,"safe":false,"edits":[[6,16,"to_h"],[19,31,"|elem|"],[32,57,"[elem.id, elem.name]"],[57,63,""]]}]},
+{"spec": "style/reduce_to_hash_spec.rb:142", "ruby": "2.6",
+"source": [
+"array.inject({}) do |hash, elem|",
+"  hash[elem.id] = elem.name",
+"  hash",
+"end",
+""],
+"corrected": [
+"array.to_h do |elem|",
+"  [elem.id, elem.name]",
+"end",
+""],
+"offenses": [{"at":[1,7,1,12,6],"severity":"convention","message":"Use `to_h { ... }` instead of `inject`.","correctable":true,"safe":false,"edits":[[6,16,"to_h"],[20,32,"|elem|"],[35,60,"[elem.id, elem.name]"],[60,67,""]]}]},
+{"spec": "style/reduce_to_hash_spec.rb:158", "ruby": "2.6",
+"source": [
+"array&.inject({}) { |hash, elem| hash[elem.id] = elem.name; hash }",
+""],
+"corrected": [
+"array&.to_h { |elem| [elem.id, elem.name] }",
+""],
+"offenses": [{"at":[1,8,1,13,6],"severity":"convention","message":"Use `to_h { ... }` instead of `inject`.","correctable":true,"safe":false,"edits":[[7,17,"to_h"],[20,32,"|elem|"],[33,58,"[elem.id, elem.name]"],[58,64,""]]}]},
+{"spec": "style/reduce_to_hash_spec.rb:169", "ruby": "2.6",
+"source": [
+"array.inject({}) { |hash, elem| hash[elem] = true; other }",
+""],
+"offenses": []},
+{"spec": "style/reduce_to_hash_spec.rb:175", "ruby": "2.6",
+"source": [
+"array.inject({}) do |hash, elem|",
+"  puts elem",
+"  hash[elem] = true",
+"  hash",
+"end",
+""],
+"offenses": []},
+{"spec": "style/reduce_to_hash_spec.rb:185", "ruby": "2.6",
+"source": [
+"array.inject({}) do |hash, elem|",
+"  hash[elem.id] = hash[elem.id].to_i + 1",
+"  hash",
+"end",
+""],
+"offenses": []},
+{"spec": "style/reduce_to_hash_spec.rb:196", "ruby": "2.6",
+"source": [
+"array.reduce({}) { |hash, elem| hash[elem.id] = elem.name; hash }",
+""],
+"corrected": [
+"array.to_h { |elem| [elem.id, elem.name] }",
+""],
+"offenses": [{"at":[1,7,1,12,6],"severity":"convention","message":"Use `to_h { ... }` instead of `reduce`.","correctable":true,"safe":false,"edits":[[6,16,"to_h"],[19,31,"|elem|"],[32,57,"[elem.id, elem.name]"],[57,63,""]]}]},
+{"spec": "style/reduce_to_hash_spec.rb:209", "ruby": "2.6",
+"source": [
+"array.each_with_object({}) { |elem, hash| hash[elem.id] = do_something elem }",
+""],
+"corrected": [
+"array.to_h { |elem| [elem.id, (do_something elem)] }",
+""],
+"offenses": [{"at":[1,7,1,22,16],"severity":"convention","message":"Use `to_h { ... }` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[6,26,"to_h"],[29,41,"|elem|"],[42,75,"[elem.id, (do_something elem)]"]]}]},
+{"spec": "style/reduce_to_hash_spec.rb:220", "ruby": "2.6",
+"source": [
+"array.reduce({}) { |hash, elem| hash[obj.do_something elem] = elem.name; hash }",
+""],
+"corrected": [
+"array.to_h { |elem| [(obj.do_something elem), elem.name] }",
+""],
+"offenses": [{"at":[1,7,1,12,6],"severity":"convention","message":"Use `to_h { ... }` instead of `reduce`.","correctable":true,"safe":false,"edits":[[6,16,"to_h"],[19,31,"|elem|"],[32,71,"[(obj.do_something elem), elem.name]"],[71,77,""]]}]},
+{"spec": "style/reduce_to_hash_spec.rb:231", "ruby": "2.6",
+"source": [
+"array.each_with_object({}) { |elem, hash| hash[elem.id] = yield elem }",
+""],
+"corrected": [
+"array.to_h { |elem| [elem.id, (yield elem)] }",
+""],
+"offenses": [{"at":[1,7,1,22,16],"severity":"convention","message":"Use `to_h { ... }` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[6,26,"to_h"],[29,41,"|elem|"],[42,68,"[elem.id, (yield elem)]"]]}]},
+{"spec": "style/reduce_to_hash_spec.rb:242", "ruby": "2.6",
+"source": [
+"array.each_with_object({}) { |elem, hash| hash[elem.id] = elem.name, elem.value }",
+""],
+"corrected": [
+"array.to_h { |elem| [elem.id, [elem.name, elem.value]] }",
+""],
+"offenses": [{"at":[1,7,1,22,16],"severity":"convention","message":"Use `to_h { ... }` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[6,26,"to_h"],[29,41,"|elem|"],[42,79,"[elem.id, [elem.name, elem.value]]"]]}]},
+{"spec": "style/reduce_to_hash_spec.rb:253", "ruby": "2.6",
+"source": [
+"array.each_with_object({}) { |elem, hash| hash[elem.id] = *elem }",
+""],
+"corrected": [
+"array.to_h { |elem| [elem.id, [*elem]] }",
+""],
+"offenses": [{"at":[1,7,1,22,16],"severity":"convention","message":"Use `to_h { ... }` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[6,26,"to_h"],[29,41,"|elem|"],[42,63,"[elem.id, [*elem]]"]]}]},
+{"spec": "style/reduce_to_hash_spec.rb:264", "ruby": "2.6",
+"source": [
+"array.each_with_object({}) { |elem, hash| hash[elem.id] = x = do_something elem }",
+""],
+"corrected": [
+"array.to_h { |elem| [elem.id, (x = do_something elem)] }",
+""],
+"offenses": [{"at":[1,7,1,22,16],"severity":"convention","message":"Use `to_h { ... }` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[6,26,"to_h"],[29,41,"|elem|"],[42,79,"[elem.id, (x = do_something elem)]"]]}]},
+{"spec": "style/reduce_to_hash_spec.rb:275", "ruby": "2.6",
+"source": [
+"array.each_with_object({}) { |elem, hash| hash[elem.id] = do_something(elem) rescue nil }",
+""],
+"corrected": [
+"array.to_h { |elem| [elem.id, (do_something(elem) rescue nil)] }",
+""],
+"offenses": [{"at":[1,7,1,22,16],"severity":"convention","message":"Use `to_h { ... }` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[6,26,"to_h"],[29,41,"|elem|"],[42,87,"[elem.id, (do_something(elem) rescue nil)]"]]}]},
+{"spec": "style/reduce_to_hash_spec.rb:286", "ruby": "2.6",
+"source": [
+"array.each_with_object({}) { |elem, hash| hash[elem.id + 1] = do_something(elem) }",
+""],
+"corrected": [
+"array.to_h { |elem| [elem.id + 1, do_something(elem)] }",
+""],
+"offenses": [{"at":[1,7,1,22,16],"severity":"convention","message":"Use `to_h { ... }` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[6,26,"to_h"],[29,41,"|elem|"],[42,80,"[elem.id + 1, do_something(elem)]"]]}]},
+{"spec": "style/reduce_to_hash_spec.rb:299", "ruby": "2.6",
+"source": [
+"foo(<<~EOS).each_with_object({}) do |elem, hash|",
+"  text",
+"EOS",
+"  hash[elem.id] = elem.name",
+"end",
+""],
+"corrected": [
+"foo(<<~EOS).to_h do |elem|",
+"  text",
+"EOS",
+"  [elem.id, elem.name]",
+"end",
+""],
+"offenses": [{"at":[1,13,1,28,16],"severity":"convention","message":"Use `to_h { ... }` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[12,32,"to_h"],[36,48,"|elem|"],[62,87,"[elem.id, elem.name]"]]}]},
+{"spec": "style/reduce_to_hash_spec.rb:318", "ruby": "2.6",
+"source": [
+"array.each_with_object({}) do |elem, hash|",
+"  hash[elem] = <<~EOS",
+"    text",
+"  EOS",
+"end",
+""],
+"corrected": [
+"array.to_h do |elem|",
+"  [elem, <<~EOS]",
+"    text",
+"  EOS",
+"end",
+""],
+"offenses": [{"at":[1,7,1,22,16],"severity":"convention","message":"Use `to_h { ... }` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[6,26,"to_h"],[30,42,"|elem|"],[45,64,"[elem, <<~EOS]"]]}]},
+{"spec": "style/reduce_to_hash_spec.rb:337", "ruby": "2.6",
+"source": [
+"array.inject({}) do |hash, elem|",
+"  hash[elem] = <<~EOS",
+"    text",
+"  EOS",
+"  hash",
+"end",
+""],
+"corrected": [
+"array.to_h do |elem|",
+"  [elem, <<~EOS]",
+"    text",
+"  EOS",
+"end",
+""],
+"offenses": [{"at":[1,7,1,12,6],"severity":"convention","message":"Use `to_h { ... }` instead of `inject`.","correctable":true,"safe":false,"edits":[[6,16,"to_h"],[20,32,"|elem|"],[35,54,"[elem, <<~EOS]"],[69,76,""]]}]},
+{"spec": "style/reduce_to_hash_spec.rb:357", "ruby": "2.6",
+"source": [
+"array.inject({}) { |hash, elem| hash[elem] = <<~EOS; hash }",
+"  text",
+"EOS",
+""],
+"corrected": [
+"array.to_h { |elem| [elem, <<~EOS] }",
+"  text",
+"EOS",
+""],
+"offenses": [{"at":[1,7,1,12,6],"severity":"convention","message":"Use `to_h { ... }` instead of `inject`.","correctable":true,"safe":false,"edits":[[6,16,"to_h"],[19,31,"|elem|"],[32,51,"[elem, <<~EOS]"],[51,57,""]]}]},
+{"spec": "style/reduce_to_hash_spec.rb:374", "ruby": "2.7",
+"source": [
+"array.each_with_object({}) { _2[_1.id] = _1.name }",
+""],
+"corrected": [
+"array.to_h { [_1.id, _1.name] }",
+""],
+"offenses": [{"at":[1,7,1,22,16],"severity":"convention","message":"Use `to_h { ... }` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[6,26,"to_h"],[29,48,"[_1.id, _1.name]"]]}]},
+{"spec": "style/reduce_to_hash_spec.rb:385", "ruby": "2.7",
+"source": [
+"array.each_with_object({}) { _2[_1.id] = _2[_1.id].to_i + 1 }",
+""],
+"offenses": []},
+{"spec": "style/reduce_to_hash_spec.rb:391", "ruby": "2.7",
+"source": [
+"array.inject({}) { _1[_2.id] = _2.name; _1 }",
+""],
+"corrected": [
+"array.to_h { [_1.id, _1.name] }",
+""],
+"offenses": [{"at":[1,7,1,12,6],"severity":"convention","message":"Use `to_h { ... }` instead of `inject`.","correctable":true,"safe":false,"edits":[[6,16,"to_h"],[19,38,"[_1.id, _1.name]"],[38,42,""]]}]},
+{"spec": "style/reduce_to_hash_spec.rb:402", "ruby": "2.7",
+"source": [
+"array.inject({}) do",
+"  _1[_2] = <<~EOS",
+"    #{_2}",
+"  EOS",
+"  _1",
+"end",
+""],
+"offenses": []},
+{"spec": "style/reduce_to_hash_spec.rb:416", "ruby": "2.5",
+"source": [
+"array.each_with_object({}) { |elem, hash| hash[elem.id] = elem.name }",
+""],
+"offenses": []},
+{"spec": "style/reduce_to_hash_spec.rb:422", "ruby": "2.5",
+"source": [
+"array.inject({}) { |hash, elem| hash[elem.id] = elem.name; hash }",
+""],
+"offenses": []}
+]
+}

@@ -1,0 +1,108 @@
+{
+"cop": "Style/ReverseFind",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/reverse_find_spec.rb:5", "ruby": "4.0",
+"source": [
+"array.reverse.find { |item| item.even? }",
+""],
+"corrected": [
+"array.rfind { |item| item.even? }",
+""],
+"offenses": [{"at":[1,7,1,18,12],"severity":"convention","message":"Use `rfind` instead.","correctable":true,"safe":false,"edits":[[6,18,"rfind"]]}]},
+{"spec": "style/reverse_find_spec.rb:16", "ruby": "4.0",
+"source": [
+"array&.reverse&.find { |item| item.even? }",
+""],
+"corrected": [
+"array&.rfind { |item| item.even? }",
+""],
+"offenses": [{"at":[1,8,1,20,13],"severity":"convention","message":"Use `rfind` instead.","correctable":true,"safe":false,"edits":[[7,20,"rfind"]]}]},
+{"spec": "style/reverse_find_spec.rb:27", "ruby": "4.0",
+"source": [
+"array.reverse.find { _1.even? }",
+""],
+"corrected": [
+"array.rfind { _1.even? }",
+""],
+"offenses": [{"at":[1,7,1,18,12],"severity":"convention","message":"Use `rfind` instead.","correctable":true,"safe":false,"edits":[[6,18,"rfind"]]}]},
+{"spec": "style/reverse_find_spec.rb:38", "ruby": "4.0",
+"source": [
+"array.reverse.find { it.even? }",
+""],
+"corrected": [
+"array.rfind { it.even? }",
+""],
+"offenses": [{"at":[1,7,1,18,12],"severity":"convention","message":"Use `rfind` instead.","correctable":true,"safe":false,"edits":[[6,18,"rfind"]]}]},
+{"spec": "style/reverse_find_spec.rb:49", "ruby": "4.0",
+"source": [
+"array.reverse.detect { |item| item.even? }",
+""],
+"corrected": [
+"array.rfind { |item| item.even? }",
+""],
+"offenses": [{"at":[1,7,1,20,14],"severity":"convention","message":"Use `rfind` instead.","correctable":true,"safe":false,"edits":[[6,20,"rfind"]]}]},
+{"spec": "style/reverse_find_spec.rb:60", "ruby": "4.0",
+"source": [
+"array.reverse_each.find { |item| item.even? }",
+""],
+"corrected": [
+"array.rfind { |item| item.even? }",
+""],
+"offenses": [{"at":[1,7,1,23,17],"severity":"convention","message":"Use `rfind` instead.","correctable":true,"safe":false,"edits":[[6,23,"rfind"]]}]},
+{"spec": "style/reverse_find_spec.rb:71", "ruby": "4.0",
+"source": [
+"array.reverse_each.detect { |item| item.even? }",
+""],
+"corrected": [
+"array.rfind { |item| item.even? }",
+""],
+"offenses": [{"at":[1,7,1,25,19],"severity":"convention","message":"Use `rfind` instead.","correctable":true,"safe":false,"edits":[[6,25,"rfind"]]}]},
+{"spec": "style/reverse_find_spec.rb:82", "ruby": "4.0",
+"source": [
+"array.reverse.find(&:even?)",
+""],
+"corrected": [
+"array.rfind(&:even?)",
+""],
+"offenses": [{"at":[1,7,1,18,12],"severity":"convention","message":"Use `rfind` instead.","correctable":true,"safe":false,"edits":[[6,18,"rfind"]]}]},
+{"spec": "style/reverse_find_spec.rb:93", "ruby": "4.0",
+"source": [
+"array.reverse.detect(&:even?)",
+""],
+"corrected": [
+"array.rfind(&:even?)",
+""],
+"offenses": [{"at":[1,7,1,20,14],"severity":"convention","message":"Use `rfind` instead.","correctable":true,"safe":false,"edits":[[6,20,"rfind"]]}]},
+{"spec": "style/reverse_find_spec.rb:104", "ruby": "4.0",
+"source": [
+"array.rfind { |item| item.even? }",
+""],
+"offenses": []},
+{"spec": "style/reverse_find_spec.rb:112", "ruby": "3.4",
+"source": [
+"array.reverse.find { |item| item.even? }",
+""],
+"offenses": []},
+{"spec": "style/reverse_find_spec.rb:118", "ruby": "3.4",
+"source": [
+"array.reverse.detect { |item| item.even? }",
+""],
+"offenses": []},
+{"spec": "style/reverse_find_spec.rb:124", "ruby": "3.4",
+"source": [
+"array.reverse.find(&:even?)",
+""],
+"offenses": []},
+{"spec": "style/reverse_find_spec.rb:130", "ruby": "3.4",
+"source": [
+"array.reverse.detect(&:even?)",
+""],
+"offenses": []}
+]
+}

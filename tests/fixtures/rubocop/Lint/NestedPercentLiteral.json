@@ -1,0 +1,62 @@
+{
+"cop": "Lint/NestedPercentLiteral",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/nested_percent_literal_spec.rb:4", "ruby": "2.7",
+"source": ["%i[]"],
+"offenses": []},
+{"spec": "lint/nested_percent_literal_spec.rb:8", "ruby": "2.7",
+"source": ["%i[a b c d xyz]"],
+"offenses": []},
+{"spec": "lint/nested_percent_literal_spec.rb:12", "ruby": "2.7",
+"source": ["%i[% %i %I %q %Q %r %s %w %W %x]"],
+"offenses": []},
+{"spec": "lint/nested_percent_literal_spec.rb:16", "ruby": "2.7",
+"source": ["%[a b %[c d] xyz]"],
+"offenses": []},
+{"spec": "lint/nested_percent_literal_spec.rb:16", "ruby": "2.7",
+"source": ["%[a b %i[c d] xyz]"],
+"offenses": []},
+{"spec": "lint/nested_percent_literal_spec.rb:21", "ruby": "2.7",
+"source": ["%w[1%+ 2]"],
+"offenses": []},
+{"spec": "lint/nested_percent_literal_spec.rb:25", "ruby": "2.7",
+"source": ["%w[%1s %2d %3f]"],
+"offenses": []},
+{"spec": "lint/nested_percent_literal_spec.rb:25", "ruby": "2.7",
+"source": ["%w[%-1s %2d %.3f %+d %#x %<name>s %{name}]"],
+"offenses": []},
+{"spec": "lint/nested_percent_literal_spec.rb:30", "ruby": "2.7",
+"source": [
+"%w[%-5s %w[a b]]",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"warning","message":"Within percent literals, nested percent literals do not function and may be unwanted in the result.","correctable":false}]},
+{"spec": "lint/nested_percent_literal_spec.rb:37", "ruby": "2.7",
+"source": [
+"%i[a b %i[c d] xyz]",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"warning","message":"Within percent literals, nested percent literals do not function and may be unwanted in the result.","correctable":false}]},
+{"spec": "lint/nested_percent_literal_spec.rb:44", "ruby": "2.7",
+"source": [
+"%i[a b %i[c d] %i[xyz]]",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"warning","message":"Within percent literals, nested percent literals do not function and may be unwanted in the result.","correctable":false}]},
+{"spec": "lint/nested_percent_literal_spec.rb:51", "ruby": "2.7",
+"source": [
+"%i[a %i[b %i[c d]] xyz]",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"warning","message":"Within percent literals, nested percent literals do not function and may be unwanted in the result.","correctable":false}]},
+{"spec": "lint/nested_percent_literal_spec.rb:62", "ruby": "2.7",
+"source": ["%W[\\xff]"],
+"offenses": []},
+{"spec": "lint/nested_percent_literal_spec.rb:66", "ruby": "2.7",
+"source": [
+"%W[\\xff %W[]]",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"warning","message":"Within percent literals, nested percent literals do not function and may be unwanted in the result.","correctable":false}]}
+]
+}

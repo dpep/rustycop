@@ -1,0 +1,2023 @@
+{
+"cop": "Style/RedundantFormat",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/redundant_format_spec.rb:6", "ruby": "2.7",
+"source": [
+"format",
+"format()",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:13", "ruby": "2.7",
+"source": [
+"format('%s', foo)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:19", "ruby": "2.7",
+"source": [
+"format('%s', *args)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:25", "ruby": "2.7",
+"source": [
+"format('%s', **args)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:31", "ruby": "2.7",
+"source": [
+"format('%<username>s', **args)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:37", "ruby": "2.7",
+"source": [
+"foo.format('bar')",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:44", "ruby": "2.7",
+"source": [
+"format('foo')",
+""],
+"corrected": [
+"'foo'",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use `'foo'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,13,"'foo'"]]}]},
+{"spec": "style/redundant_format_spec.rb:55", "ruby": "2.7",
+"source": [
+"format(\"#{foo}\")",
+""],
+"corrected": [
+"\"#{foo}\"",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `\"#{foo}\"` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,16,"\"#{foo}\""]]}]},
+{"spec": "style/redundant_format_spec.rb:66", "ruby": "2.7",
+"source": [
+"Kernel.format('foo')",
+""],
+"corrected": [
+"'foo'",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `'foo'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,20,"'foo'"]]}]},
+{"spec": "style/redundant_format_spec.rb:77", "ruby": "2.7",
+"source": [
+"::Kernel.format('foo')",
+""],
+"corrected": [
+"'foo'",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `'foo'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,22,"'foo'"]]}]},
+{"spec": "style/redundant_format_spec.rb:88", "ruby": "2.7",
+"source": [
+"format(\"\\n\")",
+""],
+"corrected": [
+"\"\\n\"",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Use `\"\\n\"` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,12,"\"\\n\""]]}]},
+{"spec": "style/redundant_format_spec.rb:99", "ruby": "2.7",
+"source": ["format('%%')"],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:103", "ruby": "2.7",
+"source": ["format('%s')"],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:220", "ruby": "2.7",
+"source": [
+"format('%% %s', foo)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:226", "ruby": "2.7",
+"source": [
+"format('%d.%d.%d.%d', *@address.unpack('CCCC'))",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%s', 'foo')",
+""],
+"corrected": [
+"'foo'",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `'foo'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,19,"'foo'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format(%{%s}, 'foo')",
+""],
+"corrected": [
+"%{foo}",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `%{foo}` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,20,"%{foo}"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format(%q{%s}, 'foo')",
+""],
+"corrected": [
+"%q{foo}",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use `%q{foo}` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,21,"%q{foo}"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format(%Q{%s}, 'foo')",
+""],
+"corrected": [
+"%Q{foo}",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use `%Q{foo}` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,21,"%Q{foo}"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%s', %q{foo})",
+""],
+"corrected": [
+"'foo'",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use `'foo'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,21,"'foo'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%s', %{foo})",
+""],
+"corrected": [
+"'foo'",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `'foo'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,20,"'foo'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%s', %Q{foo})",
+""],
+"corrected": [
+"'foo'",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use `'foo'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,21,"'foo'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%s', \"#{foo}\")",
+""],
+"corrected": [
+"\"#{foo}\"",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `\"#{foo}\"` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,22,"\"#{foo}\""]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format(%{%s}, \"#{foo}\")",
+""],
+"corrected": [
+"%{#{foo}}",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Use `%{#{foo}}` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,23,"%{#{foo}}"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format(%q{%s}, \"#{foo}\")",
+""],
+"corrected": [
+"%Q{#{foo}}",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Use `%Q{#{foo}}` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,24,"%Q{#{foo}}"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format(%Q{%s}, \"#{foo}\")",
+""],
+"corrected": [
+"%Q{#{foo}}",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Use `%Q{#{foo}}` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,24,"%Q{#{foo}}"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%s', :foo)",
+""],
+"corrected": [
+"'foo'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `'foo'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,18,"'foo'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%s', :\"#{foo}\")",
+""],
+"corrected": [
+"\"#{foo}\"",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Use `\"#{foo}\"` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,23,"\"#{foo}\""]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%s', 1)",
+""],
+"corrected": [
+"'1'",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Use `'1'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,15,"'1'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%s', 1.1)",
+""],
+"corrected": [
+"'1.1'",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `'1.1'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,17,"'1.1'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%s', 1r)",
+""],
+"corrected": [
+"'1/1'",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `'1/1'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,16,"'1/1'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%s', 1i)",
+""],
+"corrected": [
+"'0+1i'",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `'0+1i'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,16,"'0+1i'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%s', true)",
+""],
+"corrected": [
+"'true'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `'true'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,18,"'true'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%s', false)",
+""],
+"corrected": [
+"'false'",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `'false'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,19,"'false'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%s', nil)",
+""],
+"corrected": [
+"''",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `''` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,17,"''"]]}]},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%s', [])",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%s', {})",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%d', 5)",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Use `'5'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,15,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%d', 5.5)",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `'5'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,17,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%d', 5r)",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `'5'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,16,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%d', 3/8r)",
+""],
+"corrected": [
+"'0'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `'0'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,18,"'0'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%d', (3/8r))",
+""],
+"corrected": [
+"'0'",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `'0'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,20,"'0'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%d', 5+0i)",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `'5'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,18,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%d', (5+0i))",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `'5'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,20,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%d', '5')",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `'5'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,17,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%d', '-5')",
+""],
+"corrected": [
+"'-5'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `'-5'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,18,"'-5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%d', '5.5')",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%d', \"abcd\")",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%d', true)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%d', false)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%d', nil)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%d', [])",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%d', {})",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%i', 5)",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Use `'5'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,15,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%i', 5.5)",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `'5'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,17,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%i', 5r)",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `'5'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,16,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%i', 3/8r)",
+""],
+"corrected": [
+"'0'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `'0'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,18,"'0'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%i', (3/8r))",
+""],
+"corrected": [
+"'0'",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `'0'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,20,"'0'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%i', 5+0i)",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `'5'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,18,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%i', (5+0i))",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `'5'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,20,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%i', '5')",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `'5'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,17,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%i', '-5')",
+""],
+"corrected": [
+"'-5'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `'-5'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,18,"'-5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%i', '5.5')",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%i', \"abcd\")",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%i', true)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%i', false)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%i', nil)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%i', [])",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%i', {})",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%u', 5)",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Use `'5'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,15,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%u', 5.5)",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `'5'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,17,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%u', 5r)",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `'5'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,16,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%u', 3/8r)",
+""],
+"corrected": [
+"'0'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `'0'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,18,"'0'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%u', (3/8r))",
+""],
+"corrected": [
+"'0'",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `'0'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,20,"'0'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%u', 5+0i)",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `'5'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,18,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%u', (5+0i))",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `'5'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,20,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%u', '5')",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `'5'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,17,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%u', '-5')",
+""],
+"corrected": [
+"'-5'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `'-5'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,18,"'-5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%u', '5.5')",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%u', \"abcd\")",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%u', true)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%u', false)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%u', nil)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%u', [])",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%u', {})",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%f', 5)",
+""],
+"corrected": [
+"'5.000000'",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Use `'5.000000'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,15,"'5.000000'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%f', 5.5)",
+""],
+"corrected": [
+"'5.500000'",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `'5.500000'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,17,"'5.500000'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%f', 5r)",
+""],
+"corrected": [
+"'5.000000'",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `'5.000000'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,16,"'5.000000'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%f', 3/8r)",
+""],
+"corrected": [
+"'0.375000'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `'0.375000'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,18,"'0.375000'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%f', (3/8r))",
+""],
+"corrected": [
+"'0.375000'",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `'0.375000'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,20,"'0.375000'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%f', 5+0i)",
+""],
+"corrected": [
+"'5.000000'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `'5.000000'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,18,"'5.000000'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%f', (5+0i))",
+""],
+"corrected": [
+"'5.000000'",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `'5.000000'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,20,"'5.000000'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%f', '5')",
+""],
+"corrected": [
+"'5.000000'",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `'5.000000'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,17,"'5.000000'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%f', '-5')",
+""],
+"corrected": [
+"'-5.000000'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `'-5.000000'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,18,"'-5.000000'"]]}]},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%f', \"abcd\")",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%f', true)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%f', false)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%f', nil)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%f', [])",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%f', {})",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%10s', 'foo')",
+""],
+"corrected": [
+"'       foo'",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use `'       foo'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,21,"'       foo'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%-10s', 'foo')",
+""],
+"corrected": [
+"'foo       '",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `'foo       '` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,22,"'foo       '"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%10d', 5)",
+""],
+"corrected": [
+"'         5'",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `'         5'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,17,"'         5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%-10d', 5)",
+""],
+"corrected": [
+"'5         '",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `'5         '` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,18,"'5         '"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('% d', 5)",
+""],
+"corrected": [
+"' 5'",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `' 5'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,16,"' 5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%+d', 5)",
+""],
+"corrected": [
+"'+5'",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `'+5'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,16,"'+5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%.3d', 10)",
+""],
+"corrected": [
+"'010'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `'010'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,18,"'010'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%.d', 0)",
+""],
+"corrected": [
+"''",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `''` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,16,"''"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%05d', 5)",
+""],
+"corrected": [
+"'00005'",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `'00005'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,17,"'00005'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%.2f', 5)",
+""],
+"corrected": [
+"'5.00'",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `'5.00'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,17,"'5.00'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%10.2f', 5)",
+""],
+"corrected": [
+"'      5.00'",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `'      5.00'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,19,"'      5.00'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"format('%-10.2f', 5)",
+""],
+"corrected": [
+"'5.00      '",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `'5.00      '` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,20,"'5.00      '"]]}]},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%10s', \"#{foo}\")",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"format('%.1s', \"#{foo}\")",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:233", "ruby": "2.7",
+"source": [
+"format('%2$s %1$s', 'world', 'hello')",
+""],
+"corrected": [
+"'hello world'",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Use `'hello world'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,37,"'hello world'"]]}]},
+{"spec": "style/redundant_format_spec.rb:244", "ruby": "2.7",
+"source": [
+"format('%2$s %1$i', 'abcd', '5')",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:250", "ruby": "2.7",
+"source": [
+"format('%999999999999999999999999999999999999999999999999999999999999$d', 1)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:258", "ruby": "2.7",
+"source": [
+"format('%*d', 5, 14)",
+""],
+"corrected": [
+"'   14'",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `'   14'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,20,"'   14'"]]}]},
+{"spec": "style/redundant_format_spec.rb:269", "ruby": "2.7",
+"source": [
+"format('$%0*.*f', 5, 2, 0.5)",
+""],
+"corrected": [
+"'$00.50'",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Use `'$00.50'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,28,"'$00.50'"]]}]},
+{"spec": "style/redundant_format_spec.rb:280", "ruby": "2.7",
+"source": [
+"format('%-*d', 5, 14)",
+""],
+"corrected": [
+"'14   '",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use `'14   '` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,21,"'14   '"]]}]},
+{"spec": "style/redundant_format_spec.rb:291", "ruby": "2.7",
+"source": [
+"format('%1$*2$s', 14, 5)",
+""],
+"corrected": [
+"'   14'",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Use `'   14'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,24,"'   14'"]]}]},
+{"spec": "style/redundant_format_spec.rb:302", "ruby": "2.7",
+"source": [
+"format('%1$-*2$s', 14, 5)",
+""],
+"corrected": [
+"'14   '",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Use `'14   '` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,25,"'14   '"]]}]},
+{"spec": "style/redundant_format_spec.rb:313", "ruby": "2.7",
+"source": [
+"format('%*d', 'a', 'foo')",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:319", "ruby": "2.7",
+"source": [
+"format('%*9$d', 1)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:326", "ruby": "2.7",
+"source": [
+"format('%*999999999999999999999999999999999999999999999999999999999999$d', 1)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:332", "ruby": "2.7",
+"source": [
+"format('%*s', foo, 'bar')",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:338", "ruby": "2.7",
+"source": [
+"format('%-*s', foo, 'bar')",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:344", "ruby": "2.7",
+"source": [
+"format('%*d', 5, foo)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:350", "ruby": "2.7",
+"source": [
+"format('%*.*d', 5, 2, foo)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:358", "ruby": "2.7",
+"source": [
+"format('%<foo>s %<bar>s', foo: 'foo', bar: 'bar')",
+""],
+"corrected": [
+"'foo bar'",
+""],
+"offenses": [{"at":[1,1,1,49,49],"severity":"convention","message":"Use `'foo bar'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,49,"'foo bar'"]]}]},
+{"spec": "style/redundant_format_spec.rb:369", "ruby": "2.7",
+"source": [
+"format('%<foo>s %<bar>s', foo: \"#{foo}\", bar: 'bar')",
+""],
+"corrected": [
+"\"#{foo} bar\"",
+""],
+"offenses": [{"at":[1,1,1,52,52],"severity":"convention","message":"Use `\"#{foo} bar\"` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,52,"\"#{foo} bar\""]]}]},
+{"spec": "style/redundant_format_spec.rb:380", "ruby": "2.7",
+"source": [
+"format('%<foo>s', foo: foo)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:386", "ruby": "2.7",
+"source": [
+"format('(%<foo>?%<bar>s:%<baz>s)', 'foobar')",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:394", "ruby": "2.7",
+"source": [
+"format('%{foo}s %{bar}s', foo: 'foo', bar: 'bar')",
+""],
+"corrected": [
+"'foos bars'",
+""],
+"offenses": [{"at":[1,1,1,49,49],"severity":"convention","message":"Use `'foos bars'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,49,"'foos bars'"]]}]},
+{"spec": "style/redundant_format_spec.rb:405", "ruby": "2.7",
+"source": [
+"format('%{foo}s %{bar}s', foo: \"#{foo}\", bar: 'bar')",
+""],
+"corrected": [
+"\"#{foo}s bars\"",
+""],
+"offenses": [{"at":[1,1,1,52,52],"severity":"convention","message":"Use `\"#{foo}s bars\"` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,52,"\"#{foo}s bars\""]]}]},
+{"spec": "style/redundant_format_spec.rb:416", "ruby": "2.7",
+"source": [
+"format('%{foo}', foo: foo)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:422", "ruby": "2.7",
+"source": [
+"format('%{foo}', foo)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:428", "ruby": "2.7",
+"source": [
+"format('%<placeholder>d, %<placeholder>f', placeholder)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:436", "ruby": "2.7",
+"source": [
+"format(\"%0#{width}d\", 3)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:444", "ruby": "2.7",
+"source": [
+"format('%s %s', 'foo', 'bar')",
+""],
+"corrected": [
+"'foo bar'",
+""],
+"offenses": [{"at":[1,1,1,29,29],"severity":"convention","message":"Use `'foo bar'` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,29,"'foo bar'"]]}]},
+{"spec": "style/redundant_format_spec.rb:457", "ruby": "2.7",
+"source": [
+"format('%s %s', 'foo', bar)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:465", "ruby": "2.7",
+"source": [
+"format('%{y}-%{m}-%{d}', 2015, 1, 1)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:474", "ruby": "2.7",
+"source": [
+"format(FORMAT)",
+""],
+"corrected": [
+"FORMAT",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use `FORMAT` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,14,"FORMAT"]]}]},
+{"spec": "style/redundant_format_spec.rb:485", "ruby": "2.7",
+"source": [
+"format(FORMAT, 'foo', 'bar')",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:491", "ruby": "2.7",
+"source": [
+"format(*FORMAT)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:499", "ruby": "2.7",
+"source": [
+"format(\"%s\\a\\b\\t\\n\\v\\f\\r\\e\", 'foo')",
+""],
+"corrected": [
+"\"foo\\a\\b\\t\\n\\v\\f\\r\\e\"",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Use `\"foo\\a\\b\\t\\n\\v\\f\\r\\e\"` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,35,"\"foo\\a\\b\\t\\n\\v\\f\\r\\e\""]]}]},
+{"spec": "style/redundant_format_spec.rb:512", "ruby": "2.7",
+"source": [
+"format(<<~MESSAGE)",
+"  foo",
+"MESSAGE",
+""],
+"corrected": [
+"<<~MESSAGE",
+"  foo",
+"MESSAGE",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `<<~MESSAGE` directly instead of `format`.","correctable":true,"safe":false,"edits":[[0,18,"<<~MESSAGE"]]}]},
+{"spec": "style/redundant_format_spec.rb:527", "ruby": "2.7",
+"source": [
+"format(<<~MESSAGE, greeting: 'Hello')",
+"  %<greeting>s, world!",
+"MESSAGE",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:535", "ruby": "2.7",
+"source": [
+"format(<<~MESSAGE, 1)",
+"  %d",
+"MESSAGE",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:6", "ruby": "2.7",
+"source": [
+"sprintf",
+"sprintf()",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:13", "ruby": "2.7",
+"source": [
+"sprintf('%s', foo)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:19", "ruby": "2.7",
+"source": [
+"sprintf('%s', *args)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:25", "ruby": "2.7",
+"source": [
+"sprintf('%s', **args)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:31", "ruby": "2.7",
+"source": [
+"sprintf('%<username>s', **args)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:37", "ruby": "2.7",
+"source": [
+"foo.sprintf('bar')",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:44", "ruby": "2.7",
+"source": [
+"sprintf('foo')",
+""],
+"corrected": [
+"'foo'",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use `'foo'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,14,"'foo'"]]}]},
+{"spec": "style/redundant_format_spec.rb:55", "ruby": "2.7",
+"source": [
+"sprintf(\"#{foo}\")",
+""],
+"corrected": [
+"\"#{foo}\"",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `\"#{foo}\"` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,17,"\"#{foo}\""]]}]},
+{"spec": "style/redundant_format_spec.rb:66", "ruby": "2.7",
+"source": [
+"Kernel.sprintf('foo')",
+""],
+"corrected": [
+"'foo'",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use `'foo'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,21,"'foo'"]]}]},
+{"spec": "style/redundant_format_spec.rb:77", "ruby": "2.7",
+"source": [
+"::Kernel.sprintf('foo')",
+""],
+"corrected": [
+"'foo'",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Use `'foo'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,23,"'foo'"]]}]},
+{"spec": "style/redundant_format_spec.rb:88", "ruby": "2.7",
+"source": [
+"sprintf(\"\\n\")",
+""],
+"corrected": [
+"\"\\n\"",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use `\"\\n\"` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,13,"\"\\n\""]]}]},
+{"spec": "style/redundant_format_spec.rb:99", "ruby": "2.7",
+"source": ["sprintf('%%')"],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:103", "ruby": "2.7",
+"source": ["sprintf('%s')"],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:220", "ruby": "2.7",
+"source": [
+"sprintf('%% %s', foo)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:226", "ruby": "2.7",
+"source": [
+"sprintf('%d.%d.%d.%d', *@address.unpack('CCCC'))",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%s', 'foo')",
+""],
+"corrected": [
+"'foo'",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `'foo'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,20,"'foo'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf(%{%s}, 'foo')",
+""],
+"corrected": [
+"%{foo}",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use `%{foo}` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,21,"%{foo}"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf(%q{%s}, 'foo')",
+""],
+"corrected": [
+"%q{foo}",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `%q{foo}` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,22,"%q{foo}"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf(%Q{%s}, 'foo')",
+""],
+"corrected": [
+"%Q{foo}",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `%Q{foo}` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,22,"%Q{foo}"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%s', %q{foo})",
+""],
+"corrected": [
+"'foo'",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `'foo'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,22,"'foo'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%s', %{foo})",
+""],
+"corrected": [
+"'foo'",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use `'foo'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,21,"'foo'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%s', %Q{foo})",
+""],
+"corrected": [
+"'foo'",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `'foo'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,22,"'foo'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%s', \"#{foo}\")",
+""],
+"corrected": [
+"\"#{foo}\"",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Use `\"#{foo}\"` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,23,"\"#{foo}\""]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf(%{%s}, \"#{foo}\")",
+""],
+"corrected": [
+"%{#{foo}}",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Use `%{#{foo}}` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,24,"%{#{foo}}"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf(%q{%s}, \"#{foo}\")",
+""],
+"corrected": [
+"%Q{#{foo}}",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Use `%Q{#{foo}}` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,25,"%Q{#{foo}}"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf(%Q{%s}, \"#{foo}\")",
+""],
+"corrected": [
+"%Q{#{foo}}",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Use `%Q{#{foo}}` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,25,"%Q{#{foo}}"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%s', :foo)",
+""],
+"corrected": [
+"'foo'",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `'foo'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,19,"'foo'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%s', :\"#{foo}\")",
+""],
+"corrected": [
+"\"#{foo}\"",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Use `\"#{foo}\"` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,24,"\"#{foo}\""]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%s', 1)",
+""],
+"corrected": [
+"'1'",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `'1'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,16,"'1'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%s', 1.1)",
+""],
+"corrected": [
+"'1.1'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `'1.1'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,18,"'1.1'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%s', 1r)",
+""],
+"corrected": [
+"'1/1'",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `'1/1'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,17,"'1/1'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%s', 1i)",
+""],
+"corrected": [
+"'0+1i'",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `'0+1i'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,17,"'0+1i'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%s', true)",
+""],
+"corrected": [
+"'true'",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `'true'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,19,"'true'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%s', false)",
+""],
+"corrected": [
+"'false'",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `'false'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,20,"'false'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%s', nil)",
+""],
+"corrected": [
+"''",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `''` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,18,"''"]]}]},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%s', [])",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%s', {})",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%d', 5)",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `'5'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,16,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%d', 5.5)",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `'5'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,18,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%d', 5r)",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `'5'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,17,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%d', 3/8r)",
+""],
+"corrected": [
+"'0'",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `'0'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,19,"'0'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%d', (3/8r))",
+""],
+"corrected": [
+"'0'",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use `'0'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,21,"'0'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%d', 5+0i)",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `'5'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,19,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%d', (5+0i))",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use `'5'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,21,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%d', '5')",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `'5'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,18,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%d', '-5')",
+""],
+"corrected": [
+"'-5'",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `'-5'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,19,"'-5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%d', '5.5')",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%d', \"abcd\")",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%d', true)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%d', false)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%d', nil)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%d', [])",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%d', {})",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%i', 5)",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `'5'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,16,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%i', 5.5)",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `'5'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,18,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%i', 5r)",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `'5'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,17,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%i', 3/8r)",
+""],
+"corrected": [
+"'0'",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `'0'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,19,"'0'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%i', (3/8r))",
+""],
+"corrected": [
+"'0'",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use `'0'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,21,"'0'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%i', 5+0i)",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `'5'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,19,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%i', (5+0i))",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use `'5'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,21,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%i', '5')",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `'5'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,18,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%i', '-5')",
+""],
+"corrected": [
+"'-5'",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `'-5'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,19,"'-5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%i', '5.5')",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%i', \"abcd\")",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%i', true)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%i', false)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%i', nil)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%i', [])",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%i', {})",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%u', 5)",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `'5'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,16,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%u', 5.5)",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `'5'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,18,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%u', 5r)",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `'5'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,17,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%u', 3/8r)",
+""],
+"corrected": [
+"'0'",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `'0'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,19,"'0'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%u', (3/8r))",
+""],
+"corrected": [
+"'0'",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use `'0'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,21,"'0'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%u', 5+0i)",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `'5'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,19,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%u', (5+0i))",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use `'5'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,21,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%u', '5')",
+""],
+"corrected": [
+"'5'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `'5'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,18,"'5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%u', '-5')",
+""],
+"corrected": [
+"'-5'",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `'-5'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,19,"'-5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%u', '5.5')",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%u', \"abcd\")",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%u', true)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%u', false)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%u', nil)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%u', [])",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%u', {})",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%f', 5)",
+""],
+"corrected": [
+"'5.000000'",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `'5.000000'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,16,"'5.000000'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%f', 5.5)",
+""],
+"corrected": [
+"'5.500000'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `'5.500000'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,18,"'5.500000'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%f', 5r)",
+""],
+"corrected": [
+"'5.000000'",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `'5.000000'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,17,"'5.000000'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%f', 3/8r)",
+""],
+"corrected": [
+"'0.375000'",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `'0.375000'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,19,"'0.375000'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%f', (3/8r))",
+""],
+"corrected": [
+"'0.375000'",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use `'0.375000'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,21,"'0.375000'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%f', 5+0i)",
+""],
+"corrected": [
+"'5.000000'",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `'5.000000'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,19,"'5.000000'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%f', (5+0i))",
+""],
+"corrected": [
+"'5.000000'",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use `'5.000000'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,21,"'5.000000'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%f', '5')",
+""],
+"corrected": [
+"'5.000000'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `'5.000000'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,18,"'5.000000'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%f', '-5')",
+""],
+"corrected": [
+"'-5.000000'",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `'-5.000000'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,19,"'-5.000000'"]]}]},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%f', \"abcd\")",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%f', true)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%f', false)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%f', nil)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%f', [])",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%f', {})",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%10s', 'foo')",
+""],
+"corrected": [
+"'       foo'",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `'       foo'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,22,"'       foo'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%-10s', 'foo')",
+""],
+"corrected": [
+"'foo       '",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Use `'foo       '` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,23,"'foo       '"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%10d', 5)",
+""],
+"corrected": [
+"'         5'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `'         5'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,18,"'         5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%-10d', 5)",
+""],
+"corrected": [
+"'5         '",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `'5         '` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,19,"'5         '"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('% d', 5)",
+""],
+"corrected": [
+"' 5'",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `' 5'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,17,"' 5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%+d', 5)",
+""],
+"corrected": [
+"'+5'",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `'+5'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,17,"'+5'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%.3d', 10)",
+""],
+"corrected": [
+"'010'",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `'010'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,19,"'010'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%.d', 0)",
+""],
+"corrected": [
+"''",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `''` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,17,"''"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%05d', 5)",
+""],
+"corrected": [
+"'00005'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `'00005'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,18,"'00005'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%.2f', 5)",
+""],
+"corrected": [
+"'5.00'",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `'5.00'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,18,"'5.00'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%10.2f', 5)",
+""],
+"corrected": [
+"'      5.00'",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `'      5.00'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,20,"'      5.00'"]]}]},
+{"spec": "style/redundant_format_spec.rb:111", "ruby": "2.7",
+"source": [
+"sprintf('%-10.2f', 5)",
+""],
+"corrected": [
+"'5.00      '",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use `'5.00      '` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,21,"'5.00      '"]]}]},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%10s', \"#{foo}\")",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:132", "ruby": "2.7",
+"source": [
+"sprintf('%.1s', \"#{foo}\")",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:233", "ruby": "2.7",
+"source": [
+"sprintf('%2$s %1$s', 'world', 'hello')",
+""],
+"corrected": [
+"'hello world'",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Use `'hello world'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,38,"'hello world'"]]}]},
+{"spec": "style/redundant_format_spec.rb:244", "ruby": "2.7",
+"source": [
+"sprintf('%2$s %1$i', 'abcd', '5')",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:250", "ruby": "2.7",
+"source": [
+"sprintf('%999999999999999999999999999999999999999999999999999999999999$d', 1)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:258", "ruby": "2.7",
+"source": [
+"sprintf('%*d', 5, 14)",
+""],
+"corrected": [
+"'   14'",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use `'   14'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,21,"'   14'"]]}]},
+{"spec": "style/redundant_format_spec.rb:269", "ruby": "2.7",
+"source": [
+"sprintf('$%0*.*f', 5, 2, 0.5)",
+""],
+"corrected": [
+"'$00.50'",
+""],
+"offenses": [{"at":[1,1,1,29,29],"severity":"convention","message":"Use `'$00.50'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,29,"'$00.50'"]]}]},
+{"spec": "style/redundant_format_spec.rb:280", "ruby": "2.7",
+"source": [
+"sprintf('%-*d', 5, 14)",
+""],
+"corrected": [
+"'14   '",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `'14   '` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,22,"'14   '"]]}]},
+{"spec": "style/redundant_format_spec.rb:291", "ruby": "2.7",
+"source": [
+"sprintf('%1$*2$s', 14, 5)",
+""],
+"corrected": [
+"'   14'",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Use `'   14'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,25,"'   14'"]]}]},
+{"spec": "style/redundant_format_spec.rb:302", "ruby": "2.7",
+"source": [
+"sprintf('%1$-*2$s', 14, 5)",
+""],
+"corrected": [
+"'14   '",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Use `'14   '` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,26,"'14   '"]]}]},
+{"spec": "style/redundant_format_spec.rb:313", "ruby": "2.7",
+"source": [
+"sprintf('%*d', 'a', 'foo')",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:319", "ruby": "2.7",
+"source": [
+"sprintf('%*9$d', 1)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:326", "ruby": "2.7",
+"source": [
+"sprintf('%*999999999999999999999999999999999999999999999999999999999999$d', 1)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:332", "ruby": "2.7",
+"source": [
+"sprintf('%*s', foo, 'bar')",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:338", "ruby": "2.7",
+"source": [
+"sprintf('%-*s', foo, 'bar')",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:344", "ruby": "2.7",
+"source": [
+"sprintf('%*d', 5, foo)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:350", "ruby": "2.7",
+"source": [
+"sprintf('%*.*d', 5, 2, foo)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:358", "ruby": "2.7",
+"source": [
+"sprintf('%<foo>s %<bar>s', foo: 'foo', bar: 'bar')",
+""],
+"corrected": [
+"'foo bar'",
+""],
+"offenses": [{"at":[1,1,1,50,50],"severity":"convention","message":"Use `'foo bar'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,50,"'foo bar'"]]}]},
+{"spec": "style/redundant_format_spec.rb:369", "ruby": "2.7",
+"source": [
+"sprintf('%<foo>s %<bar>s', foo: \"#{foo}\", bar: 'bar')",
+""],
+"corrected": [
+"\"#{foo} bar\"",
+""],
+"offenses": [{"at":[1,1,1,53,53],"severity":"convention","message":"Use `\"#{foo} bar\"` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,53,"\"#{foo} bar\""]]}]},
+{"spec": "style/redundant_format_spec.rb:380", "ruby": "2.7",
+"source": [
+"sprintf('%<foo>s', foo: foo)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:394", "ruby": "2.7",
+"source": [
+"sprintf('%{foo}s %{bar}s', foo: 'foo', bar: 'bar')",
+""],
+"corrected": [
+"'foos bars'",
+""],
+"offenses": [{"at":[1,1,1,50,50],"severity":"convention","message":"Use `'foos bars'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,50,"'foos bars'"]]}]},
+{"spec": "style/redundant_format_spec.rb:405", "ruby": "2.7",
+"source": [
+"sprintf('%{foo}s %{bar}s', foo: \"#{foo}\", bar: 'bar')",
+""],
+"corrected": [
+"\"#{foo}s bars\"",
+""],
+"offenses": [{"at":[1,1,1,53,53],"severity":"convention","message":"Use `\"#{foo}s bars\"` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,53,"\"#{foo}s bars\""]]}]},
+{"spec": "style/redundant_format_spec.rb:416", "ruby": "2.7",
+"source": [
+"sprintf('%{foo}', foo: foo)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:422", "ruby": "2.7",
+"source": [
+"sprintf('%{foo}', foo)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:428", "ruby": "2.7",
+"source": [
+"sprintf('%<placeholder>d, %<placeholder>f', placeholder)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:436", "ruby": "2.7",
+"source": [
+"sprintf(\"%0#{width}d\", 3)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:444", "ruby": "2.7",
+"source": [
+"sprintf('%s %s', 'foo', 'bar')",
+""],
+"corrected": [
+"'foo bar'",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Use `'foo bar'` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,30,"'foo bar'"]]}]},
+{"spec": "style/redundant_format_spec.rb:457", "ruby": "2.7",
+"source": [
+"sprintf('%s %s', 'foo', bar)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:474", "ruby": "2.7",
+"source": [
+"sprintf(FORMAT)",
+""],
+"corrected": [
+"FORMAT",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Use `FORMAT` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,15,"FORMAT"]]}]},
+{"spec": "style/redundant_format_spec.rb:485", "ruby": "2.7",
+"source": [
+"sprintf(FORMAT, 'foo', 'bar')",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:491", "ruby": "2.7",
+"source": [
+"sprintf(*FORMAT)",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:499", "ruby": "2.7",
+"source": [
+"sprintf(\"%s\\a\\b\\t\\n\\v\\f\\r\\e\", 'foo')",
+""],
+"corrected": [
+"\"foo\\a\\b\\t\\n\\v\\f\\r\\e\"",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Use `\"foo\\a\\b\\t\\n\\v\\f\\r\\e\"` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,36,"\"foo\\a\\b\\t\\n\\v\\f\\r\\e\""]]}]},
+{"spec": "style/redundant_format_spec.rb:512", "ruby": "2.7",
+"source": [
+"sprintf(<<~MESSAGE)",
+"  foo",
+"MESSAGE",
+""],
+"corrected": [
+"<<~MESSAGE",
+"  foo",
+"MESSAGE",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `<<~MESSAGE` directly instead of `sprintf`.","correctable":true,"safe":false,"edits":[[0,19,"<<~MESSAGE"]]}]},
+{"spec": "style/redundant_format_spec.rb:527", "ruby": "2.7",
+"source": [
+"sprintf(<<~MESSAGE, greeting: 'Hello')",
+"  %<greeting>s, world!",
+"MESSAGE",
+""],
+"offenses": []},
+{"spec": "style/redundant_format_spec.rb:535", "ruby": "2.7",
+"source": [
+"sprintf(<<~MESSAGE, 1)",
+"  %d",
+"MESSAGE",
+""],
+"offenses": []}
+]
+}

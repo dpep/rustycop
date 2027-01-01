@@ -1,0 +1,48 @@
+{
+"cop": "Style/ImplicitRuntimeError",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/implicit_runtime_error_spec.rb:4", "ruby": "2.7",
+"source": [
+"raise 'message'",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Use `raise` with an explicit exception class and message, rather than just a message.","correctable":false}]},
+{"spec": "style/implicit_runtime_error_spec.rb:11", "ruby": "2.7",
+"source": [
+"fail 'message'",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use `fail` with an explicit exception class and message, rather than just a message.","correctable":false}]},
+{"spec": "style/implicit_runtime_error_spec.rb:18", "ruby": "2.7",
+"source": [
+"raise 'message' \\",
+"      '2nd line'",
+""],
+"offenses": [{"at":[1,1,2,16,34],"severity":"convention","message":"Use `raise` with an explicit exception class and message, rather than just a message.","correctable":false}]},
+{"spec": "style/implicit_runtime_error_spec.rb:26", "ruby": "2.7",
+"source": [
+"fail 'message' \\",
+"      '2nd line'",
+""],
+"offenses": [{"at":[1,1,2,16,33],"severity":"convention","message":"Use `fail` with an explicit exception class and message, rather than just a message.","correctable":false}]},
+{"spec": "style/implicit_runtime_error_spec.rb:34", "ruby": "2.7",
+"source": [
+"raise StandardError, 'message'",
+""],
+"offenses": []},
+{"spec": "style/implicit_runtime_error_spec.rb:40", "ruby": "2.7",
+"source": [
+"fail StandardError, 'message'",
+""],
+"offenses": []},
+{"spec": "style/implicit_runtime_error_spec.rb:46", "ruby": "2.7",
+"source": ["raise"],
+"offenses": []},
+{"spec": "style/implicit_runtime_error_spec.rb:50", "ruby": "2.7",
+"source": ["fail"],
+"offenses": []}
+]
+}

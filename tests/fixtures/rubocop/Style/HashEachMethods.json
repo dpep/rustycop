@@ -1,0 +1,373 @@
+{
+"cop": "Style/HashEachMethods",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AllowedReceivers": ["Thread.current"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/hash_each_methods_spec.rb:6", "ruby": "2.7",
+"source": [
+"foo.keys.each { |k| p k }",
+""],
+"corrected": [
+"foo.each_key { |k| p k }",
+""],
+"offenses": [{"at":[1,5,1,13,9],"severity":"convention","message":"Use `each_key` instead of `keys.each`.","correctable":true,"safe":false,"edits":[[0,13,"foo.each_key"]]}]},
+{"spec": "style/hash_each_methods_spec.rb:17", "ruby": "2.7",
+"source": [
+"foo&.keys&.each { |k| p k }",
+""],
+"corrected": [
+"foo&.each_key { |k| p k }",
+""],
+"offenses": [{"at":[1,6,1,15,10],"severity":"convention","message":"Use `each_key` instead of `keys&.each`.","correctable":true,"safe":false,"edits":[[0,15,"foo&.each_key"]]}]},
+{"spec": "style/hash_each_methods_spec.rb:28", "ruby": "2.7",
+"source": [
+"foo.values.each { |v| p v }",
+""],
+"corrected": [
+"foo.each_value { |v| p v }",
+""],
+"offenses": [{"at":[1,5,1,15,11],"severity":"convention","message":"Use `each_value` instead of `values.each`.","correctable":true,"safe":false,"edits":[[0,15,"foo.each_value"]]}]},
+{"spec": "style/hash_each_methods_spec.rb:39", "ruby": "2.7",
+"source": [
+"foo&.values&.each { |v| p v }",
+""],
+"corrected": [
+"foo&.each_value { |v| p v }",
+""],
+"offenses": [{"at":[1,6,1,17,12],"severity":"convention","message":"Use `each_value` instead of `values&.each`.","correctable":true,"safe":false,"edits":[[0,17,"foo&.each_value"]]}]},
+{"spec": "style/hash_each_methods_spec.rb:50", "ruby": "2.7",
+"source": [
+"foo.keys.each(&:bar)",
+""],
+"corrected": [
+"foo.each_key(&:bar)",
+""],
+"offenses": [{"at":[1,5,1,13,9],"severity":"convention","message":"Use `each_key` instead of `keys.each`.","correctable":true,"safe":false,"edits":[[4,13,"each_key"]]}]},
+{"spec": "style/hash_each_methods_spec.rb:61", "ruby": "2.7",
+"source": [
+"foo.values.each(&:bar)",
+""],
+"corrected": [
+"foo.each_value(&:bar)",
+""],
+"offenses": [{"at":[1,5,1,15,11],"severity":"convention","message":"Use `each_value` instead of `values.each`.","correctable":true,"safe":false,"edits":[[4,15,"each_value"]]}]},
+{"spec": "style/hash_each_methods_spec.rb:72", "ruby": "2.7",
+"source": ["foo.each { |k, v| do_something(k, v) }"],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:76", "ruby": "2.7",
+"source": ["foo.each { |k, (_, v)| do_something(k, v) }"],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:80", "ruby": "2.7",
+"source": ["foo.each { |(_, k), v| do_something(k, v) }"],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:84", "ruby": "2.7",
+"source": ["foo.each { |k, (_, *v)| do_something(k, *v) }"],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:88", "ruby": "2.7",
+"source": ["foo.each { |(_, *k), v| do_something(*k, v) }"],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:92", "ruby": "2.7",
+"source": ["foo.each { |e| do_something(e) }"],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:96", "ruby": "2.7",
+"source": ["foo.each { |(k, v)| do_something(e) }"],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:100", "ruby": "2.7",
+"source": ["foo.each { |k, *v| do_something(k, *v) }"],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:104", "ruby": "2.7",
+"source": ["foo.each { |*k, v| do_something(*k, v) }"],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:108", "ruby": "2.7",
+"source": ["foo.each { |k, v| do_something }"],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:112", "ruby": "2.7",
+"source": ["foo.each { |k, v| }"],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:116", "ruby": "2.7",
+"source": [
+"foo.each { |k, *v| do_something(*v) }",
+""],
+"corrected": [
+"foo.each_value { |*v| do_something(*v) }",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Use `each_value` instead of `each` and remove the unused `k` block argument.","correctable":true,"safe":false,"edits":[[4,8,"each_value"],[12,15,""]]}]},
+{"spec": "style/hash_each_methods_spec.rb:127", "ruby": "2.7",
+"source": [
+"foo.each { |*k, v| do_something(*k) }",
+""],
+"corrected": [
+"foo.each_key { |*k| do_something(*k) }",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Use `each_key` instead of `each` and remove the unused `v` block argument.","correctable":true,"safe":false,"edits":[[4,8,"each_key"],[14,17,""]]}]},
+{"spec": "style/hash_each_methods_spec.rb:138", "ruby": "2.7",
+"source": [
+"foo.each { |k, unused_value| do_something(k) }",
+""],
+"corrected": [
+"foo.each_key { |k| do_something(k) }",
+""],
+"offenses": [{"at":[1,1,1,46,46],"severity":"convention","message":"Use `each_key` instead of `each` and remove the unused `unused_value` block argument.","correctable":true,"safe":false,"edits":[[4,8,"each_key"],[13,27,""]]}]},
+{"spec": "style/hash_each_methods_spec.rb:149", "ruby": "2.7",
+"source": [
+"foo&.each { |k, unused_value| do_something(k) }",
+""],
+"corrected": [
+"foo&.each_key { |k| do_something(k) }",
+""],
+"offenses": [{"at":[1,1,1,47,47],"severity":"convention","message":"Use `each_key` instead of `each` and remove the unused `unused_value` block argument.","correctable":true,"safe":false,"edits":[[5,9,"each_key"],[14,28,""]]}]},
+{"spec": "style/hash_each_methods_spec.rb:160", "ruby": "2.7",
+"source": [
+"foo.each { |k, (_, unused_value)| do_something(k) }",
+""],
+"corrected": [
+"foo.each_key { |k| do_something(k) }",
+""],
+"offenses": [{"at":[1,1,1,51,51],"severity":"convention","message":"Use `each_key` instead of `each` and remove the unused `(_, unused_value)` block argument.","correctable":true,"safe":false,"edits":[[4,8,"each_key"],[13,32,""]]}]},
+{"spec": "style/hash_each_methods_spec.rb:171", "ruby": "2.7",
+"source": [
+"foo.each { |unused_key, v| do_something(v) }",
+""],
+"corrected": [
+"foo.each_value { |v| do_something(v) }",
+""],
+"offenses": [{"at":[1,1,1,44,44],"severity":"convention","message":"Use `each_value` instead of `each` and remove the unused `unused_key` block argument.","correctable":true,"safe":false,"edits":[[4,8,"each_value"],[12,24,""]]}]},
+{"spec": "style/hash_each_methods_spec.rb:182", "ruby": "2.7",
+"source": [
+"foo.assoc(key).each { |unused_key, v| do_something(v) }",
+""],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:188", "ruby": "2.7",
+"source": [
+"foo.chunk { |i| i.do_something }.each { |unused_key, v| do_something(v) }",
+""],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:194", "ruby": "2.7",
+"source": [
+"foo.flatten.each { |unused_key, v| do_something(v) }",
+""],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:200", "ruby": "2.7",
+"source": [
+"foo.rassoc(value).each { |unused_key, v| do_something(v) }",
+""],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:206", "ruby": "2.7",
+"source": [
+"foo.sort.each { |unused_key, v| do_something(v) }",
+""],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:212", "ruby": "2.7",
+"source": [
+"foo.sort_by { |k, v| v }.each { |unused_key, v| do_something(v) }",
+""],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:218", "ruby": "2.7",
+"source": [
+"foo.sort_by { _2 }.each { |unused_key, v| do_something(v) }",
+""],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:224", "ruby": "2.7",
+"source": [
+"foo.to_a.each { |unused_key, v| do_something(v) }",
+""],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:230", "ruby": "2.7",
+"source": [
+"foo&.to_a.each { |unused_key, v| do_something(v) }",
+""],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:236", "ruby": "2.7",
+"source": [
+"foo.each { |(_, unused_key), v| do_something(v) }",
+""],
+"corrected": [
+"foo.each_value { |v| do_something(v) }",
+""],
+"offenses": [{"at":[1,1,1,49,49],"severity":"convention","message":"Use `each_value` instead of `each` and remove the unused `(_, unused_key)` block argument.","correctable":true,"safe":false,"edits":[[4,8,"each_value"],[12,29,""]]}]},
+{"spec": "style/hash_each_methods_spec.rb:247", "ruby": "2.7",
+"source": [
+"{hash: :literal}.keys.each { |k| p k }",
+""],
+"corrected": [
+"{hash: :literal}.each_key { |k| p k }",
+""],
+"offenses": [{"at":[1,18,1,26,9],"severity":"convention","message":"Use `each_key` instead of `keys.each`.","correctable":true,"safe":false,"edits":[[0,26,"{hash: :literal}.each_key"]]}]},
+{"spec": "style/hash_each_methods_spec.rb:258", "ruby": "2.7",
+"source": [
+"[[1, 2, 3], [4, 5, 6]].each { |a, _| p a }",
+""],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:264", "ruby": "2.7",
+"source": ["foo.each_key { |k| p k }"],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:268", "ruby": "2.7",
+"source": ["foo.each_value { |v| p v }"],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:272", "ruby": "2.7",
+"source": [
+"foo.keys.each do |key|",
+"  foo[\"#{key}_copy\"] = value",
+"end",
+""],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:280", "ruby": "2.7",
+"source": [
+"foo.values.each do |value|",
+"  foo[\"#{value}_copy\"] = value",
+"end",
+""],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:288", "ruby": "2.7",
+"source": [
+"foo.keys.each do |key|",
+"  bar[\"#{key}_copy\"] = value",
+"end",
+""],
+"corrected": [
+"foo.each_key do |key|",
+"  bar[\"#{key}_copy\"] = value",
+"end",
+""],
+"offenses": [{"at":[1,5,1,13,9],"severity":"convention","message":"Use `each_key` instead of `keys.each`.","correctable":true,"safe":false,"edits":[[0,13,"foo.each_key"]]}]},
+{"spec": "style/hash_each_methods_spec.rb:303", "ruby": "2.7",
+"source": [
+"foo.values.each do |value|",
+"  bar[\"#{value}_copy\"] = value",
+"end",
+""],
+"corrected": [
+"foo.each_value do |value|",
+"  bar[\"#{value}_copy\"] = value",
+"end",
+""],
+"offenses": [{"at":[1,5,1,15,11],"severity":"convention","message":"Use `each_value` instead of `values.each`.","correctable":true,"safe":false,"edits":[[0,15,"foo.each_value"]]}]},
+{"spec": "style/hash_each_methods_spec.rb:319", "ruby": "2.7",
+"source": [
+"foo.keys.each { p _1 }",
+""],
+"corrected": [
+"foo.each_key { p _1 }",
+""],
+"offenses": [{"at":[1,5,1,13,9],"severity":"convention","message":"Use `each_key` instead of `keys.each`.","correctable":true,"safe":false,"edits":[[0,13,"foo.each_key"]]}]},
+{"spec": "style/hash_each_methods_spec.rb:332", "ruby": "3.4",
+"source": [
+"foo.keys.each { p it }",
+""],
+"corrected": [
+"foo.each_key { p it }",
+""],
+"offenses": [{"at":[1,5,1,13,9],"severity":"convention","message":"Use `each_key` instead of `keys.each`.","correctable":true,"safe":false,"edits":[[0,13,"foo.each_key"]]}]},
+{"spec": "style/hash_each_methods_spec.rb:346", "ruby": "2.7",
+"source": [
+"{}.keys.each { |k| p k }",
+""],
+"corrected": [
+"{}.each_key { |k| p k }",
+""],
+"offenses": [{"at":[1,4,1,12,9],"severity":"convention","message":"Use `each_key` instead of `keys.each`.","correctable":true,"safe":false,"edits":[[0,12,"{}.each_key"]]}]},
+{"spec": "style/hash_each_methods_spec.rb:357", "ruby": "2.7",
+"source": [
+"{}.values.each { |k| p k }",
+""],
+"corrected": [
+"{}.each_value { |k| p k }",
+""],
+"offenses": [{"at":[1,4,1,14,11],"severity":"convention","message":"Use `each_value` instead of `values.each`.","correctable":true,"safe":false,"edits":[[0,14,"{}.each_value"]]}]},
+{"spec": "style/hash_each_methods_spec.rb:368", "ruby": "2.7",
+"source": [
+"{}.keys.each(&:bar)",
+""],
+"corrected": [
+"{}.each_key(&:bar)",
+""],
+"offenses": [{"at":[1,4,1,12,9],"severity":"convention","message":"Use `each_key` instead of `keys.each`.","correctable":true,"safe":false,"edits":[[3,12,"each_key"]]}]},
+{"spec": "style/hash_each_methods_spec.rb:379", "ruby": "2.7",
+"source": [
+"{}&.keys&.each(&:bar)",
+""],
+"corrected": [
+"{}&.each_key(&:bar)",
+""],
+"offenses": [{"at":[1,5,1,14,10],"severity":"convention","message":"Use `each_key` instead of `keys&.each`.","correctable":true,"safe":false,"edits":[[4,14,"each_key"]]}]},
+{"spec": "style/hash_each_methods_spec.rb:390", "ruby": "2.7",
+"source": [
+"{}.values.each(&:bar)",
+""],
+"corrected": [
+"{}.each_value(&:bar)",
+""],
+"offenses": [{"at":[1,4,1,14,11],"severity":"convention","message":"Use `each_value` instead of `values.each`.","correctable":true,"safe":false,"edits":[[3,14,"each_value"]]}]},
+{"spec": "style/hash_each_methods_spec.rb:401", "ruby": "2.7",
+"source": [
+"{}&.values&.each(&:bar)",
+""],
+"corrected": [
+"{}&.each_value(&:bar)",
+""],
+"offenses": [{"at":[1,5,1,16,12],"severity":"convention","message":"Use `each_value` instead of `values&.each`.","correctable":true,"safe":false,"edits":[[4,16,"each_value"]]}]},
+{"spec": "style/hash_each_methods_spec.rb:412", "ruby": "2.7",
+"source": ["{}.each_key { |k| p k }"],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:416", "ruby": "2.7",
+"source": ["{}.each_value { |v| p v }"],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:422", "ruby": "2.7",
+"source": [
+"keys.each { |k| p k }",
+""],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:428", "ruby": "2.7",
+"source": [
+"values.each { |v| p v }",
+""],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:434", "ruby": "2.7",
+"source": [
+"keys.each(&:bar)",
+""],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:440", "ruby": "2.7",
+"source": [
+"values.each(&:bar)",
+""],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:446", "ruby": "2.7",
+"source": ["each_key { |k| p k }"],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:450", "ruby": "2.7",
+"source": ["each_value { |v| p v }"],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:458", "ruby": "2.7", "config": {"Style/HashEachMethods":{"AllowedReceivers":["execute"]}},
+"source": [
+"execute(sql).values.each { |v| p v }",
+""],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:464", "ruby": "2.7", "config": {"Style/HashEachMethods":{"AllowedReceivers":["execute"]}},
+"source": [
+"execute = do_something(argument)",
+"execute.values.each { |v| p v }",
+""],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:471", "ruby": "2.7", "config": {"Style/HashEachMethods":{"AllowedReceivers":["execute"]}},
+"source": [
+"execute(sql).values.each(&:bar)",
+""],
+"offenses": []},
+{"spec": "style/hash_each_methods_spec.rb:477", "ruby": "2.7", "config": {"Style/HashEachMethods":{"AllowedReceivers":["execute"]}},
+"source": [
+"do_something(arg).values.each { |v| p v }",
+""],
+"offenses": [{"at":[1,19,1,29,11],"severity":"convention","message":"Use `each_value` instead of `values.each`.","correctable":true,"safe":false,"edits":[[0,29,"do_something(arg).each_value"]]}]},
+{"spec": "style/hash_each_methods_spec.rb:488", "ruby": "2.7",
+"source": [
+"Thread.current.keys.each { |k| p k }",
+""],
+"offenses": []}
+]
+}

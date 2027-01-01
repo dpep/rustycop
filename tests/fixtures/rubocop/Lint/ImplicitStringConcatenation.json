@@ -1,0 +1,112 @@
+{
+"cop": "Lint/ImplicitStringConcatenation",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/implicit_string_concatenation_spec.rb:5", "ruby": "2.7",
+"source": ["abc"],
+"offenses": []},
+{"spec": "lint/implicit_string_concatenation_spec.rb:11", "ruby": "2.7",
+"source": [
+"class A; \"abc\" \"def\"; end",
+"class B; 'ghi' 'jkl'; end",
+""],
+"corrected": [
+"class A; \"abc\" + \"def\"; end",
+"class B; 'ghi' + 'jkl'; end",
+""],
+"offenses": [
+{"at":[1,10,1,20,11],"severity":"warning","message":"Combine \"abc\" and \"def\" into a single string literal, rather than using implicit string concatenation.","correctable":true,"safe":true,"edits":[[14,15," + "]]},
+{"at":[2,10,2,20,11],"severity":"warning","message":"Combine 'ghi' and 'jkl' into a single string literal, rather than using implicit string concatenation.","correctable":true,"safe":true,"edits":[[40,41," + "]]}]},
+{"spec": "lint/implicit_string_concatenation_spec.rb:27", "ruby": "2.7",
+"source": [
+"\"string#{interpolation}\" \"def\"",
+""],
+"corrected": [
+"\"string#{interpolation}\" + \"def\"",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"warning","message":"Combine \"string#{interpolation}\" and \"def\" into a single string literal, rather than using implicit string concatenation.","correctable":true,"safe":true,"edits":[[24,25," + "]]}]},
+{"spec": "lint/implicit_string_concatenation_spec.rb:40", "ruby": "2.7",
+"source": [
+"\"foo\"\"string#{interpolation}\"\"bar\"",
+""],
+"corrected": [
+"\"foo\" + \"string#{interpolation}\" + \"bar\"",
+""],
+"offenses": [
+{"at":[1,1,1,29,29],"severity":"warning","message":"Combine \"foo\" and \"string#{interpolation}\" into a single string literal, rather than using implicit string concatenation.","correctable":true,"safe":true,"edits":[[5,5," + "]]},
+{"at":[1,6,1,34,29],"severity":"warning","message":"Combine \"string#{interpolation}\" and \"bar\" into a single string literal, rather than using implicit string concatenation.","correctable":true,"safe":true,"edits":[[29,29," + "]]}]},
+{"spec": "lint/implicit_string_concatenation_spec.rb:54", "ruby": "2.7",
+"source": [
+"\"\"\"string\"\"\"",
+""],
+"corrected": [
+"\"string\"",
+""],
+"offenses": [
+{"at":[1,1,1,10,10],"severity":"warning","message":"Combine \"\" and \"string\" into a single string literal, rather than using implicit string concatenation.","correctable":true,"safe":true,"edits":[[0,2,""]]},
+{"at":[1,3,1,12,10],"severity":"warning","message":"Combine \"string\" and \"\" into a single string literal, rather than using implicit string concatenation.","correctable":true,"safe":true,"edits":[[10,12,""]]}]},
+{"spec": "lint/implicit_string_concatenation_spec.rb:68", "ruby": "2.7",
+"source": [
+"array = [",
+"  'abc'\\",
+"  'def'",
+"]",
+""],
+"offenses": []},
+{"spec": "lint/implicit_string_concatenation_spec.rb:79", "ruby": "2.7",
+"source": [
+"'single-quoted string'\"string",
+"#{interpolation}\"",
+""],
+"corrected": [
+"'single-quoted string' + \"string",
+"#{interpolation}\"",
+""],
+"offenses": [{"at":[1,1,2,17,47],"severity":"warning","message":"Combine 'single-quoted string' and \"string\\n\" into a single string literal, rather than using implicit string concatenation.","correctable":true,"safe":true,"edits":[[22,22," + "]]}]},
+{"spec": "lint/implicit_string_concatenation_spec.rb:94", "ruby": "2.7",
+"source": [
+"def method",
+"  \"ab",
+"c\" \"de",
+"f\"",
+"end",
+""],
+"corrected": [
+"def method",
+"  \"ab",
+"c\" + \"de",
+"f\"",
+"end",
+""],
+"offenses": [{"at":[2,3,4,2,13],"severity":"warning","message":"Combine \"ab\\nc\" and \"de\\nf\" into a single string literal, rather than using implicit string concatenation.","correctable":true,"safe":true,"edits":[[19,20," + "]]}]},
+{"spec": "lint/implicit_string_concatenation_spec.rb:113", "ruby": "2.7",
+"source": [
+"'abc",
+"def'",
+""],
+"offenses": []},
+{"spec": "lint/implicit_string_concatenation_spec.rb:122", "ruby": "2.7",
+"source": ["array = [\"abc#{something}def#{something_else}\"]"],
+"offenses": []},
+{"spec": "lint/implicit_string_concatenation_spec.rb:128", "ruby": "2.7",
+"source": [
+"array = [\"abc\" \"def\"]",
+""],
+"corrected": [
+"array = [\"abc\" + \"def\"]",
+""],
+"offenses": [{"at":[1,10,1,20,11],"severity":"warning","message":"Combine \"abc\" and \"def\" into a single string literal, rather than using implicit string concatenation. Or, if they were intended to be separate array elements, separate them with a comma.","correctable":true,"safe":true,"edits":[[14,15," + "]]}]},
+{"spec": "lint/implicit_string_concatenation_spec.rb:141", "ruby": "2.7",
+"source": [
+"method(\"abc\" \"def\")",
+""],
+"corrected": [
+"method(\"abc\" + \"def\")",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"Combine \"abc\" and \"def\" into a single string literal, rather than using implicit string concatenation. Or, if they were intended to be separate method arguments, separate them with a comma.","correctable":true,"safe":true,"edits":[[12,13," + "]]}]}
+]
+}

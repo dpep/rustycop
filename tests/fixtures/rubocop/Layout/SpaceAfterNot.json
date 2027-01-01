@@ -1,0 +1,60 @@
+{
+"cop": "Layout/SpaceAfterNot",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "layout/space_after_not_spec.rb:4", "ruby": "2.7",
+"source": [
+"! something",
+""],
+"corrected": [
+"!something",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Do not leave space between `!` and its argument.","correctable":true,"safe":true,"edits":[[1,2,""]]}]},
+{"spec": "layout/space_after_not_spec.rb:15", "ruby": "2.7",
+"source": [
+"!   something",
+""],
+"corrected": [
+"!something",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Do not leave space between `!` and its argument.","correctable":true,"safe":true,"edits":[[1,4,""]]}]},
+{"spec": "layout/space_after_not_spec.rb:26", "ruby": "2.7",
+"source": [
+"!",
+"something",
+""],
+"corrected": [
+"!something",
+""],
+"offenses": [{"at":[1,1,2,9,11],"severity":"convention","message":"Do not leave space between `!` and its argument.","correctable":true,"safe":true,"edits":[[1,2,""]]}]},
+{"spec": "layout/space_after_not_spec.rb:38", "ruby": "2.7",
+"source": ["!something"],
+"offenses": []},
+{"spec": "layout/space_after_not_spec.rb:42", "ruby": "2.7",
+"source": ["not something"],
+"offenses": []},
+{"spec": "layout/space_after_not_spec.rb:46", "ruby": "2.7",
+"source": ["! ~something"],
+"offenses": []},
+{"spec": "layout/space_after_not_spec.rb:50", "ruby": "2.7",
+"source": [
+"! (~something).zero?",
+""],
+"corrected": [
+"!(~something).zero?",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Do not leave space between `!` and its argument.","correctable":true,"safe":true,"edits":[[1,2,""]]}]},
+{"spec": "layout/space_after_not_spec.rb:62", "ruby": "2.7",
+"source": [
+"! (model)",
+""],
+"corrected": [
+"!(model)",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Do not leave space between `!` and its argument.","correctable":true,"safe":true,"edits":[[1,2,""]]}]}
+]
+}

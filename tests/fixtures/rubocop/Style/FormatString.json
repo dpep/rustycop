@@ -1,0 +1,416 @@
+{
+"cop": "Style/FormatString",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Preview": {"Enabled":false},
+"EnforcedStyle": "format",
+"SupportedStyles": ["format","sprintf","percent"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/format_string_spec.rb:7", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"sprintf"}},
+"source": [
+"puts \"%d\" % 10",
+""],
+"corrected": [
+"puts sprintf(\"%d\", 10)",
+""],
+"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Favor `sprintf` over `String#%`.","correctable":true,"safe":true,"edits":[[5,14,"sprintf(\"%d\", 10)"]]}]},
+{"spec": "style/format_string_spec.rb:18", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"sprintf"}},
+"source": [
+"puts x % [10, 11]",
+""],
+"corrected": [
+"puts sprintf(x, 10, 11)",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Favor `sprintf` over `String#%`.","correctable":true,"safe":true,"edits":[[5,17,"sprintf(x, 10, 11)"]]}]},
+{"spec": "style/format_string_spec.rb:29", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"sprintf"}},
+"source": [
+"puts x % { a: 10, b: 11 }",
+""],
+"corrected": [
+"puts sprintf(x, a: 10, b: 11)",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Favor `sprintf` over `String#%`.","correctable":true,"safe":true,"edits":[[5,25,"sprintf(x, a: 10, b: 11)"]]}]},
+{"spec": "style/format_string_spec.rb:119", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"sprintf"}},
+"source": [
+"puts \"%f\" % a",
+""],
+"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Favor `sprintf` over `String#%`.","correctable":false}]},
+{"spec": "style/format_string_spec.rb:128", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"sprintf"}},
+"source": [
+"a = something()",
+"puts \"%d\" % a",
+""],
+"offenses": [{"at":[2,11,2,11,1],"severity":"convention","message":"Favor `sprintf` over `String#%`.","correctable":false}]},
+{"spec": "style/format_string_spec.rb:138", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"sprintf"}},
+"source": ["puts 10 % 4"],
+"offenses": []},
+{"spec": "style/format_string_spec.rb:142", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"sprintf"}},
+"source": ["puts x % Y"],
+"offenses": []},
+{"spec": "style/format_string_spec.rb:146", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"sprintf"}},
+"source": [
+"puts \"#{x * 5} %d #{@test}\" % 10",
+""],
+"corrected": [
+"puts sprintf(\"#{x * 5} %d #{@test}\", 10)",
+""],
+"offenses": [{"at":[1,29,1,29,1],"severity":"convention","message":"Favor `sprintf` over `String#%`.","correctable":true,"safe":true,"edits":[[5,32,"sprintf(\"#{x * 5} %d #{@test}\", 10)"]]}]},
+{"spec": "style/format_string_spec.rb:157", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"sprintf"}},
+"source": [
+"format(something, a, b)",
+""],
+"corrected": [
+"sprintf(something, a, b)",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Favor `sprintf` over `format`.","correctable":true,"safe":true,"edits":[[0,6,"sprintf"]]}]},
+{"spec": "style/format_string_spec.rb:168", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"sprintf"}},
+"source": [
+"format(\"%X\", 123)",
+""],
+"corrected": [
+"sprintf(\"%X\", 123)",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Favor `sprintf` over `format`.","correctable":true,"safe":true,"edits":[[0,6,"sprintf"]]}]},
+{"spec": "style/format_string_spec.rb:41", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"sprintf"}},
+"source": [
+"puts \"%s\" % a.to_s",
+""],
+"corrected": [
+"puts sprintf(\"%s\", a.to_s)",
+""],
+"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Favor `sprintf` over `String#%`.","correctable":true,"safe":true,"edits":[[5,18,"sprintf(\"%s\", a.to_s)"]]}]},
+{"spec": "style/format_string_spec.rb:52", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"sprintf"}},
+"source": [
+"puts \"%s\" % a.to_h",
+""],
+"corrected": [
+"puts sprintf(\"%s\", a.to_h)",
+""],
+"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Favor `sprintf` over `String#%`.","correctable":true,"safe":true,"edits":[[5,18,"sprintf(\"%s\", a.to_h)"]]}]},
+{"spec": "style/format_string_spec.rb:63", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"sprintf"}},
+"source": [
+"puts \"%s\" % a.to_i",
+""],
+"corrected": [
+"puts sprintf(\"%s\", a.to_i)",
+""],
+"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Favor `sprintf` over `String#%`.","correctable":true,"safe":true,"edits":[[5,18,"sprintf(\"%s\", a.to_i)"]]}]},
+{"spec": "style/format_string_spec.rb:74", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"sprintf"}},
+"source": [
+"puts \"%s\" % a.to_f",
+""],
+"corrected": [
+"puts sprintf(\"%s\", a.to_f)",
+""],
+"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Favor `sprintf` over `String#%`.","correctable":true,"safe":true,"edits":[[5,18,"sprintf(\"%s\", a.to_f)"]]}]},
+{"spec": "style/format_string_spec.rb:85", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"sprintf"}},
+"source": [
+"puts \"%s\" % a.to_r",
+""],
+"corrected": [
+"puts sprintf(\"%s\", a.to_r)",
+""],
+"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Favor `sprintf` over `String#%`.","correctable":true,"safe":true,"edits":[[5,18,"sprintf(\"%s\", a.to_r)"]]}]},
+{"spec": "style/format_string_spec.rb:96", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"sprintf"}},
+"source": [
+"puts \"%s\" % a.to_d",
+""],
+"corrected": [
+"puts sprintf(\"%s\", a.to_d)",
+""],
+"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Favor `sprintf` over `String#%`.","correctable":true,"safe":true,"edits":[[5,18,"sprintf(\"%s\", a.to_d)"]]}]},
+{"spec": "style/format_string_spec.rb:107", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"sprintf"}},
+"source": [
+"puts \"%s\" % a.to_sym",
+""],
+"corrected": [
+"puts sprintf(\"%s\", a.to_sym)",
+""],
+"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Favor `sprintf` over `String#%`.","correctable":true,"safe":true,"edits":[[5,20,"sprintf(\"%s\", a.to_sym)"]]}]},
+{"spec": "style/format_string_spec.rb:183", "ruby": "2.7",
+"source": [
+"puts \"%d\" % 10",
+""],
+"corrected": [
+"puts format(\"%d\", 10)",
+""],
+"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Favor `format` over `String#%`.","correctable":true,"safe":true,"edits":[[5,14,"format(\"%d\", 10)"]]}]},
+{"spec": "style/format_string_spec.rb:194", "ruby": "2.7",
+"source": [
+"puts x % [10, 11]",
+""],
+"corrected": [
+"puts format(x, 10, 11)",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Favor `format` over `String#%`.","correctable":true,"safe":true,"edits":[[5,17,"format(x, 10, 11)"]]}]},
+{"spec": "style/format_string_spec.rb:205", "ruby": "2.7",
+"source": [
+"puts x % { a: 10, b: 11 }",
+""],
+"corrected": [
+"puts format(x, a: 10, b: 11)",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Favor `format` over `String#%`.","correctable":true,"safe":true,"edits":[[5,25,"format(x, a: 10, b: 11)"]]}]},
+{"spec": "style/format_string_spec.rb:295", "ruby": "2.7",
+"source": [
+"puts \"%f\" % a",
+""],
+"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Favor `format` over `String#%`.","correctable":false}]},
+{"spec": "style/format_string_spec.rb:305", "ruby": "2.7",
+"source": [
+"puts \"%s and %s\" % @pair",
+""],
+"offenses": [{"at":[1,18,1,18,1],"severity":"convention","message":"Favor `format` over `String#%`.","correctable":false}]},
+{"spec": "style/format_string_spec.rb:305", "ruby": "2.7",
+"source": [
+"puts \"%s and %s\" % @@pair",
+""],
+"offenses": [{"at":[1,18,1,18,1],"severity":"convention","message":"Favor `format` over `String#%`.","correctable":false}]},
+{"spec": "style/format_string_spec.rb:305", "ruby": "2.7",
+"source": [
+"puts \"%s and %s\" % $pair",
+""],
+"offenses": [{"at":[1,18,1,18,1],"severity":"convention","message":"Favor `format` over `String#%`.","correctable":false}]},
+{"spec": "style/format_string_spec.rb:305", "ruby": "2.7",
+"source": [
+"puts \"%s and %s\" % PAIR",
+""],
+"offenses": [{"at":[1,18,1,18,1],"severity":"convention","message":"Favor `format` over `String#%`.","correctable":false}]},
+{"spec": "style/format_string_spec.rb:305", "ruby": "2.7",
+"source": [
+"puts \"%s and %s\" % Foo::PAIR",
+""],
+"offenses": [{"at":[1,18,1,18,1],"severity":"convention","message":"Favor `format` over `String#%`.","correctable":false}]},
+{"spec": "style/format_string_spec.rb:305", "ruby": "2.7",
+"source": [
+"puts \"%s and %s\" % (pair)",
+""],
+"offenses": [{"at":[1,18,1,18,1],"severity":"convention","message":"Favor `format` over `String#%`.","correctable":false}]},
+{"spec": "style/format_string_spec.rb:305", "ruby": "2.7",
+"source": [
+"puts \"%s and %s\" % pair&.foo",
+""],
+"offenses": [{"at":[1,18,1,18,1],"severity":"convention","message":"Favor `format` over `String#%`.","correctable":false}]},
+{"spec": "style/format_string_spec.rb:315", "ruby": "2.7",
+"source": [
+"puts \"%s\" % a&.to_s",
+""],
+"corrected": [
+"puts format(\"%s\", a&.to_s)",
+""],
+"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Favor `format` over `String#%`.","correctable":true,"safe":true,"edits":[[5,19,"format(\"%s\", a&.to_s)"]]}]},
+{"spec": "style/format_string_spec.rb:326", "ruby": "2.7",
+"source": ["puts 10 % 4"],
+"offenses": []},
+{"spec": "style/format_string_spec.rb:330", "ruby": "2.7",
+"source": ["puts x % Y"],
+"offenses": []},
+{"spec": "style/format_string_spec.rb:334", "ruby": "2.7",
+"source": [
+"puts \"#{x * 5} %d #{@test}\" % 10",
+""],
+"corrected": [
+"puts format(\"#{x * 5} %d #{@test}\", 10)",
+""],
+"offenses": [{"at":[1,29,1,29,1],"severity":"convention","message":"Favor `format` over `String#%`.","correctable":true,"safe":true,"edits":[[5,32,"format(\"#{x * 5} %d #{@test}\", 10)"]]}]},
+{"spec": "style/format_string_spec.rb:345", "ruby": "2.7",
+"source": [
+"sprintf(something, a, b)",
+""],
+"corrected": [
+"format(something, a, b)",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"convention","message":"Favor `format` over `sprintf`.","correctable":true,"safe":true,"edits":[[0,7,"format"]]}]},
+{"spec": "style/format_string_spec.rb:356", "ruby": "2.7",
+"source": [
+"sprintf('%020d', 123)",
+""],
+"corrected": [
+"format('%020d', 123)",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"convention","message":"Favor `format` over `sprintf`.","correctable":true,"safe":true,"edits":[[0,7,"format"]]}]},
+{"spec": "style/format_string_spec.rb:367", "ruby": "2.7",
+"source": [
+"a = something()",
+"puts \"%d\" % a",
+""],
+"offenses": [{"at":[2,11,2,11,1],"severity":"convention","message":"Favor `format` over `String#%`.","correctable":false}]},
+{"spec": "style/format_string_spec.rb:217", "ruby": "2.7",
+"source": [
+"puts \"%s\" % a.to_s",
+""],
+"corrected": [
+"puts format(\"%s\", a.to_s)",
+""],
+"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Favor `format` over `String#%`.","correctable":true,"safe":true,"edits":[[5,18,"format(\"%s\", a.to_s)"]]}]},
+{"spec": "style/format_string_spec.rb:228", "ruby": "2.7",
+"source": [
+"puts \"%s\" % a.to_h",
+""],
+"corrected": [
+"puts format(\"%s\", a.to_h)",
+""],
+"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Favor `format` over `String#%`.","correctable":true,"safe":true,"edits":[[5,18,"format(\"%s\", a.to_h)"]]}]},
+{"spec": "style/format_string_spec.rb:239", "ruby": "2.7",
+"source": [
+"puts \"%s\" % a.to_i",
+""],
+"corrected": [
+"puts format(\"%s\", a.to_i)",
+""],
+"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Favor `format` over `String#%`.","correctable":true,"safe":true,"edits":[[5,18,"format(\"%s\", a.to_i)"]]}]},
+{"spec": "style/format_string_spec.rb:250", "ruby": "2.7",
+"source": [
+"puts \"%s\" % a.to_f",
+""],
+"corrected": [
+"puts format(\"%s\", a.to_f)",
+""],
+"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Favor `format` over `String#%`.","correctable":true,"safe":true,"edits":[[5,18,"format(\"%s\", a.to_f)"]]}]},
+{"spec": "style/format_string_spec.rb:261", "ruby": "2.7",
+"source": [
+"puts \"%s\" % a.to_r",
+""],
+"corrected": [
+"puts format(\"%s\", a.to_r)",
+""],
+"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Favor `format` over `String#%`.","correctable":true,"safe":true,"edits":[[5,18,"format(\"%s\", a.to_r)"]]}]},
+{"spec": "style/format_string_spec.rb:272", "ruby": "2.7",
+"source": [
+"puts \"%s\" % a.to_d",
+""],
+"corrected": [
+"puts format(\"%s\", a.to_d)",
+""],
+"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Favor `format` over `String#%`.","correctable":true,"safe":true,"edits":[[5,18,"format(\"%s\", a.to_d)"]]}]},
+{"spec": "style/format_string_spec.rb:283", "ruby": "2.7",
+"source": [
+"puts \"%s\" % a.to_sym",
+""],
+"corrected": [
+"puts format(\"%s\", a.to_sym)",
+""],
+"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Favor `format` over `String#%`.","correctable":true,"safe":true,"edits":[[5,20,"format(\"%s\", a.to_sym)"]]}]},
+{"spec": "style/format_string_spec.rb:381", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"percent"}},
+"source": [
+"format(something, a)",
+""],
+"corrected": [
+"something % a",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Favor `String#%` over `format`.","correctable":true,"safe":true,"edits":[[0,20,"something % a"]]}]},
+{"spec": "style/format_string_spec.rb:392", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"percent"}},
+"source": [
+"format(something, a, b)",
+""],
+"corrected": [
+"something % [a, b]",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Favor `String#%` over `format`.","correctable":true,"safe":true,"edits":[[0,23,"something % [a, b]"]]}]},
+{"spec": "style/format_string_spec.rb:403", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"percent"}},
+"source": [
+"format(something, a: 10, b: 11)",
+""],
+"corrected": [
+"something % { a: 10, b: 11 }",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Favor `String#%` over `format`.","correctable":true,"safe":true,"edits":[[0,31,"something % { a: 10, b: 11 }"]]}]},
+{"spec": "style/format_string_spec.rb:414", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"percent"}},
+"source": [
+"format(something, { a: 10, b: 11 })",
+""],
+"corrected": [
+"something % { a: 10, b: 11 }",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Favor `String#%` over `format`.","correctable":true,"safe":true,"edits":[[0,35,"something % { a: 10, b: 11 }"]]}]},
+{"spec": "style/format_string_spec.rb:425", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"percent"}},
+"source": [
+"format(something, *{ a: 10, b: 11 })",
+""],
+"corrected": [
+"something % { a: 10, b: 11 }.to_a",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Favor `String#%` over `format`.","correctable":true,"safe":true,"edits":[[0,36,"something % { a: 10, b: 11 }.to_a"]]}]},
+{"spec": "style/format_string_spec.rb:436", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"percent"}},
+"source": [
+"format(something, a: format(other, b: 1))",
+""],
+"corrected": [
+"something % { a: other % { b: 1 } }",
+""],
+"offenses": [
+{"at":[1,1,1,6,6],"severity":"convention","message":"Favor `String#%` over `format`.","correctable":true,"safe":true,"edits":[[0,41,"something % { a: format(other, b: 1) }"]]},
+{"at":[1,22,1,27,6],"severity":"convention","message":"Favor `String#%` over `format`.","correctable":false}]},
+{"spec": "style/format_string_spec.rb:436", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"percent"}},
+"source": [
+"something % { a: format(other, b: 1) }",
+""],
+"offenses": [{"at":[1,18,1,23,6],"severity":"convention","message":"Favor `String#%` over `format`.","correctable":true,"safe":true,"edits":[[17,36,"other % { b: 1 }"]]}]},
+{"spec": "style/format_string_spec.rb:448", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"percent"}},
+"source": [
+"format('%s', a ? b : c)",
+""],
+"corrected": [
+"'%s' % (a ? b : c)",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Favor `String#%` over `format`.","correctable":true,"safe":true,"edits":[[0,23,"'%s' % (a ? b : c)"]]}]},
+{"spec": "style/format_string_spec.rb:459", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"percent"}},
+"source": [
+"format('%s %s', *args)",
+""],
+"corrected": [
+"'%s %s' % args",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Favor `String#%` over `format`.","correctable":true,"safe":true,"edits":[[0,22,"'%s %s' % args"]]}]},
+{"spec": "style/format_string_spec.rb:470", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"percent"}},
+"source": [
+"sprintf(something, a)",
+""],
+"corrected": [
+"something % a",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"convention","message":"Favor `String#%` over `sprintf`.","correctable":true,"safe":true,"edits":[[0,21,"something % a"]]}]},
+{"spec": "style/format_string_spec.rb:481", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"percent"}},
+"source": [
+"format(something, a + 42)",
+""],
+"corrected": [
+"something % (a + 42)",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Favor `String#%` over `format`.","correctable":true,"safe":true,"edits":[[0,25,"something % (a + 42)"]]}]},
+{"spec": "style/format_string_spec.rb:492", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"percent"}},
+"source": [
+"format(\"%d %04x\", 123, 123)",
+""],
+"corrected": [
+"\"%d %04x\" % [123, 123]",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Favor `String#%` over `format`.","correctable":true,"safe":true,"edits":[[0,27,"\"%d %04x\" % [123, 123]"]]}]},
+{"spec": "style/format_string_spec.rb:503", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"percent"}},
+"source": [
+"sprintf(something, a: 10, b: 11)",
+""],
+"corrected": [
+"something % { a: 10, b: 11 }",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"convention","message":"Favor `String#%` over `sprintf`.","correctable":true,"safe":true,"edits":[[0,32,"something % { a: 10, b: 11 }"]]}]},
+{"spec": "style/format_string_spec.rb:514", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"percent"}},
+"source": ["format :xml"],
+"offenses": []},
+{"spec": "style/format_string_spec.rb:518", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"percent"}},
+"source": ["sprintf :xml"],
+"offenses": []},
+{"spec": "style/format_string_spec.rb:522", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"percent"}},
+"source": ["format"],
+"offenses": []},
+{"spec": "style/format_string_spec.rb:526", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"percent"}},
+"source": ["sprintf"],
+"offenses": []},
+{"spec": "style/format_string_spec.rb:530", "ruby": "2.7", "config": {"Style/FormatString":{"EnforcedStyle":"percent"}},
+"source": ["puts \"%d\" % 10"],
+"offenses": []}
+]
+}

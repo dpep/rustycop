@@ -1,0 +1,81 @@
+{
+"cop": "Layout/SpaceAfterMethodName",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "layout/space_after_method_name_spec.rb:4", "ruby": "2.7",
+"source": [
+"def func (x)",
+"  a",
+"end",
+""],
+"corrected": [
+"def func(x)",
+"  a",
+"end",
+""],
+"offenses": [{"at":[1,9,1,9,1],"severity":"convention","message":"Do not put a space between a method name and the opening parenthesis.","correctable":true,"safe":true,"edits":[[8,9,""]]}]},
+{"spec": "layout/space_after_method_name_spec.rb:19", "ruby": "2.7",
+"source": [
+"def self.func (x)",
+"  a",
+"end",
+""],
+"corrected": [
+"def self.func(x)",
+"  a",
+"end",
+""],
+"offenses": [{"at":[1,14,1,14,1],"severity":"convention","message":"Do not put a space between a method name and the opening parenthesis.","correctable":true,"safe":true,"edits":[[13,14,""]]}]},
+{"spec": "layout/space_after_method_name_spec.rb:34", "ruby": "2.7",
+"source": [
+"def func= (x)",
+"  a",
+"end",
+""],
+"corrected": [
+"def func=(x)",
+"  a",
+"end",
+""],
+"offenses": [{"at":[1,10,1,10,1],"severity":"convention","message":"Do not put a space between a method name and the opening parenthesis.","correctable":true,"safe":true,"edits":[[9,10,""]]}]},
+{"spec": "layout/space_after_method_name_spec.rb:49", "ruby": "2.7",
+"source": [
+"def func",
+"  a",
+"end",
+""],
+"offenses": []},
+{"spec": "layout/space_after_method_name_spec.rb:57", "ruby": "2.7",
+"source": [
+"def self.func",
+"  a",
+"end",
+""],
+"offenses": []},
+{"spec": "layout/space_after_method_name_spec.rb:65", "ruby": "2.7",
+"source": [
+"def func x",
+"  a",
+"end",
+""],
+"offenses": []},
+{"spec": "layout/space_after_method_name_spec.rb:73", "ruby": "2.7",
+"source": [
+"def self.func x",
+"  a",
+"end",
+""],
+"offenses": []},
+{"spec": "layout/space_after_method_name_spec.rb:81", "ruby": "2.7",
+"source": [
+"def func= x",
+"  a",
+"end",
+""],
+"offenses": []}
+]
+}

@@ -1,0 +1,160 @@
+{
+"cop": "Style/RedundantArrayConstructor",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/redundant_array_constructor_spec.rb:4", "ruby": "2.7",
+"source": [
+"Array.new([])",
+""],
+"corrected": [
+"[]",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Remove the redundant `Array` constructor.","correctable":true,"safe":true,"edits":[[0,10,""],[12,13,""]]}]},
+{"spec": "style/redundant_array_constructor_spec.rb:15", "ruby": "2.7",
+"source": [
+"::Array.new([])",
+""],
+"corrected": [
+"[]",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Remove the redundant `Array` constructor.","correctable":true,"safe":true,"edits":[[0,12,""],[14,15,""]]}]},
+{"spec": "style/redundant_array_constructor_spec.rb:26", "ruby": "2.7",
+"source": [
+"Array[]",
+""],
+"corrected": [
+"[]",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"convention","message":"Remove the redundant `Array` constructor.","correctable":true,"safe":true,"edits":[[0,5,""]]}]},
+{"spec": "style/redundant_array_constructor_spec.rb:37", "ruby": "2.7",
+"source": [
+"::Array[]",
+""],
+"corrected": [
+"[]",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"convention","message":"Remove the redundant `Array` constructor.","correctable":true,"safe":true,"edits":[[0,7,""]]}]},
+{"spec": "style/redundant_array_constructor_spec.rb:48", "ruby": "2.7",
+"source": [
+"Array([])",
+""],
+"corrected": [
+"[]",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"convention","message":"Remove the redundant `Array` constructor.","correctable":true,"safe":true,"edits":[[0,6,""],[8,9,""]]}]},
+{"spec": "style/redundant_array_constructor_spec.rb:59", "ruby": "2.7",
+"source": [
+"Array.new(['foo', 'bar', 'baz'])",
+""],
+"corrected": [
+"['foo', 'bar', 'baz']",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Remove the redundant `Array` constructor.","correctable":true,"safe":true,"edits":[[0,10,""],[31,32,""]]}]},
+{"spec": "style/redundant_array_constructor_spec.rb:70", "ruby": "2.7",
+"source": [
+"Array['foo', 'bar', 'baz']",
+""],
+"corrected": [
+"['foo', 'bar', 'baz']",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"convention","message":"Remove the redundant `Array` constructor.","correctable":true,"safe":true,"edits":[[0,5,""]]}]},
+{"spec": "style/redundant_array_constructor_spec.rb:81", "ruby": "2.7",
+"source": [
+"Array(['foo', 'bar', 'baz'])",
+""],
+"corrected": [
+"['foo', 'bar', 'baz']",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"convention","message":"Remove the redundant `Array` constructor.","correctable":true,"safe":true,"edits":[[0,6,""],[27,28,""]]}]},
+{"spec": "style/redundant_array_constructor_spec.rb:92", "ruby": "2.7",
+"source": [
+"Array[Array[Integer]]",
+""],
+"corrected": [
+"[[Integer]]",
+""],
+"offenses": [
+{"at":[1,1,1,5,5],"severity":"convention","message":"Remove the redundant `Array` constructor.","correctable":true,"safe":true,"edits":[[0,5,""]]},
+{"at":[1,7,1,11,5],"severity":"convention","message":"Remove the redundant `Array` constructor.","correctable":true,"safe":true,"edits":[[6,11,""]]}]},
+{"spec": "style/redundant_array_constructor_spec.rb:104", "ruby": "2.7",
+"source": [
+"Array.new([Array.new([1])])",
+""],
+"corrected": [
+"[[1]]",
+""],
+"offenses": [
+{"at":[1,1,1,9,9],"severity":"convention","message":"Remove the redundant `Array` constructor.","correctable":true,"safe":true,"edits":[[0,10,""],[26,27,""]]},
+{"at":[1,12,1,20,9],"severity":"convention","message":"Remove the redundant `Array` constructor.","correctable":true,"safe":true,"edits":[[11,21,""],[24,25,""]]}]},
+{"spec": "style/redundant_array_constructor_spec.rb:116", "ruby": "2.7",
+"source": [
+"Array([Array([1])])",
+""],
+"corrected": [
+"[[1]]",
+""],
+"offenses": [
+{"at":[1,1,1,5,5],"severity":"convention","message":"Remove the redundant `Array` constructor.","correctable":true,"safe":true,"edits":[[0,6,""],[18,19,""]]},
+{"at":[1,8,1,12,5],"severity":"convention","message":"Remove the redundant `Array` constructor.","correctable":true,"safe":true,"edits":[[7,13,""],[16,17,""]]}]},
+{"spec": "style/redundant_array_constructor_spec.rb:128", "ruby": "2.7",
+"source": [
+"register(Array.new([<<~MSG]",
+"  keep this text",
+"MSG",
+"))",
+""],
+"offenses": [{"at":[1,10,1,18,9],"severity":"convention","message":"Remove the redundant `Array` constructor.","correctable":false}]},
+{"spec": "style/redundant_array_constructor_spec.rb:140", "ruby": "2.7",
+"source": [
+"Array(",
+"  [name] # keep",
+")",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"convention","message":"Remove the redundant `Array` constructor.","correctable":false}]},
+{"spec": "style/redundant_array_constructor_spec.rb:151", "ruby": "2.7",
+"source": [
+"Array.new([",
+"  <<~MSG, # keep",
+"    text",
+"  MSG",
+"])",
+""],
+"corrected": [
+"[",
+"  <<~MSG, # keep",
+"    text",
+"  MSG",
+"]",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Remove the redundant `Array` constructor.","correctable":true,"safe":true,"edits":[[0,10,""],[45,46,""]]}]},
+{"spec": "style/redundant_array_constructor_spec.rb:170", "ruby": "2.7",
+"source": [
+"[]",
+""],
+"offenses": []},
+{"spec": "style/redundant_array_constructor_spec.rb:176", "ruby": "2.7",
+"source": [
+"Array.new(array)",
+""],
+"offenses": []},
+{"spec": "style/redundant_array_constructor_spec.rb:182", "ruby": "2.7",
+"source": [
+"Array(array)",
+""],
+"offenses": []},
+{"spec": "style/redundant_array_constructor_spec.rb:188", "ruby": "2.7",
+"source": [
+"Array.new(3, 'foo')",
+""],
+"offenses": []},
+{"spec": "style/redundant_array_constructor_spec.rb:194", "ruby": "2.7",
+"source": [
+"Array.new(3) { 'foo' }",
+""],
+"offenses": []}
+]
+}

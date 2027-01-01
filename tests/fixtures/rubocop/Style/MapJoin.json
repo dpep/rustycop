@@ -1,0 +1,179 @@
+{
+"cop": "Style/MapJoin",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/map_join_spec.rb:6", "ruby": "2.7",
+"source": [
+"array.map(&:to_s).join(', ')",
+""],
+"corrected": [
+"array.join(', ')",
+""],
+"offenses": [{"at":[1,7,1,9,3],"severity":"convention","message":"Remove redundant `map(&:to_s)` before `join`.","correctable":true,"safe":false,"edits":[[5,17,""]]}]},
+{"spec": "style/map_join_spec.rb:19", "ruby": "2.7",
+"source": [
+"array.map(&:to_s).join",
+""],
+"corrected": [
+"array.join",
+""],
+"offenses": [{"at":[1,7,1,9,3],"severity":"convention","message":"Remove redundant `map(&:to_s)` before `join`.","correctable":true,"safe":false,"edits":[[5,17,""]]}]},
+{"spec": "style/map_join_spec.rb:32", "ruby": "2.7",
+"source": [
+"array.map { |x| x.to_s }.join(', ')",
+""],
+"corrected": [
+"array.join(', ')",
+""],
+"offenses": [{"at":[1,7,1,9,3],"severity":"convention","message":"Remove redundant `map(&:to_s)` before `join`.","correctable":true,"safe":false,"edits":[[5,24,""]]}]},
+{"spec": "style/map_join_spec.rb:45", "ruby": "2.7",
+"source": [
+"array&.map(&:to_s)&.join(', ')",
+""],
+"corrected": [
+"array&.join(', ')",
+""],
+"offenses": [{"at":[1,8,1,10,3],"severity":"convention","message":"Remove redundant `map(&:to_s)` before `join`.","correctable":true,"safe":false,"edits":[[5,18,""]]}]},
+{"spec": "style/map_join_spec.rb:58", "ruby": "2.7",
+"source": [
+"map(&:to_s).join(', ')",
+""],
+"corrected": [
+"join(', ')",
+""],
+"offenses": [{"at":[1,1,1,3,3],"severity":"convention","message":"Remove redundant `map(&:to_s)` before `join`.","correctable":true,"safe":false,"edits":[[0,12,""]]}]},
+{"spec": "style/map_join_spec.rb:71", "ruby": "2.7",
+"source": [
+"map { |x| x.to_s }.join(', ')",
+""],
+"corrected": [
+"join(', ')",
+""],
+"offenses": [{"at":[1,1,1,3,3],"severity":"convention","message":"Remove redundant `map(&:to_s)` before `join`.","correctable":true,"safe":false,"edits":[[0,19,""]]}]},
+{"spec": "style/map_join_spec.rb:84", "ruby": "2.7",
+"source": [
+"array.map(&:to_i).join(', ')",
+""],
+"offenses": []},
+{"spec": "style/map_join_spec.rb:92", "ruby": "2.7",
+"source": [
+"array.map { |x| x.to_i }.join(', ')",
+""],
+"offenses": []},
+{"spec": "style/map_join_spec.rb:100", "ruby": "2.7",
+"source": [
+"array.map(&:to_s)",
+""],
+"offenses": []},
+{"spec": "style/map_join_spec.rb:6", "ruby": "2.7",
+"source": [
+"array.collect(&:to_s).join(', ')",
+""],
+"corrected": [
+"array.join(', ')",
+""],
+"offenses": [{"at":[1,7,1,13,7],"severity":"convention","message":"Remove redundant `collect(&:to_s)` before `join`.","correctable":true,"safe":false,"edits":[[5,21,""]]}]},
+{"spec": "style/map_join_spec.rb:19", "ruby": "2.7",
+"source": [
+"array.collect(&:to_s).join",
+""],
+"corrected": [
+"array.join",
+""],
+"offenses": [{"at":[1,7,1,13,7],"severity":"convention","message":"Remove redundant `collect(&:to_s)` before `join`.","correctable":true,"safe":false,"edits":[[5,21,""]]}]},
+{"spec": "style/map_join_spec.rb:32", "ruby": "2.7",
+"source": [
+"array.collect { |x| x.to_s }.join(', ')",
+""],
+"corrected": [
+"array.join(', ')",
+""],
+"offenses": [{"at":[1,7,1,13,7],"severity":"convention","message":"Remove redundant `collect(&:to_s)` before `join`.","correctable":true,"safe":false,"edits":[[5,28,""]]}]},
+{"spec": "style/map_join_spec.rb:45", "ruby": "2.7",
+"source": [
+"array&.collect(&:to_s)&.join(', ')",
+""],
+"corrected": [
+"array&.join(', ')",
+""],
+"offenses": [{"at":[1,8,1,14,7],"severity":"convention","message":"Remove redundant `collect(&:to_s)` before `join`.","correctable":true,"safe":false,"edits":[[5,22,""]]}]},
+{"spec": "style/map_join_spec.rb:58", "ruby": "2.7",
+"source": [
+"collect(&:to_s).join(', ')",
+""],
+"corrected": [
+"join(', ')",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"convention","message":"Remove redundant `collect(&:to_s)` before `join`.","correctable":true,"safe":false,"edits":[[0,16,""]]}]},
+{"spec": "style/map_join_spec.rb:71", "ruby": "2.7",
+"source": [
+"collect { |x| x.to_s }.join(', ')",
+""],
+"corrected": [
+"join(', ')",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"convention","message":"Remove redundant `collect(&:to_s)` before `join`.","correctable":true,"safe":false,"edits":[[0,23,""]]}]},
+{"spec": "style/map_join_spec.rb:84", "ruby": "2.7",
+"source": [
+"array.collect(&:to_i).join(', ')",
+""],
+"offenses": []},
+{"spec": "style/map_join_spec.rb:92", "ruby": "2.7",
+"source": [
+"array.collect { |x| x.to_i }.join(', ')",
+""],
+"offenses": []},
+{"spec": "style/map_join_spec.rb:100", "ruby": "2.7",
+"source": [
+"array.collect(&:to_s)",
+""],
+"offenses": []},
+{"spec": "style/map_join_spec.rb:109", "ruby": "2.7",
+"source": [
+"array.map { _1.to_s }.join(', ')",
+""],
+"corrected": [
+"array.join(', ')",
+""],
+"offenses": [{"at":[1,7,1,9,3],"severity":"convention","message":"Remove redundant `map(&:to_s)` before `join`.","correctable":true,"safe":false,"edits":[[5,21,""]]}]},
+{"spec": "style/map_join_spec.rb:122", "ruby": "3.4",
+"source": [
+"array.map { it.to_s }.join(', ')",
+""],
+"corrected": [
+"array.join(', ')",
+""],
+"offenses": [{"at":[1,7,1,9,3],"severity":"convention","message":"Remove redundant `map(&:to_s)` before `join`.","correctable":true,"safe":false,"edits":[[5,21,""]]}]},
+{"spec": "style/map_join_spec.rb:135", "ruby": "2.7",
+"source": [
+"array",
+"  .map(&:to_s)",
+"  .join(', ')",
+""],
+"corrected": [
+"array",
+"  .join(', ')",
+""],
+"offenses": [{"at":[2,4,2,6,3],"severity":"convention","message":"Remove redundant `map(&:to_s)` before `join`.","correctable":true,"safe":false,"edits":[[5,20,""]]}]},
+{"spec": "style/map_join_spec.rb:151", "ruby": "2.7",
+"source": [
+"array.map(&:to_s).compact",
+""],
+"offenses": []},
+{"spec": "style/map_join_spec.rb:159", "ruby": "2.7",
+"source": [
+"array.join(', ')",
+""],
+"offenses": []},
+{"spec": "style/map_join_spec.rb:167", "ruby": "2.7",
+"source": [
+"array.map { |x| x.to_s(16) }.join(', ')",
+""],
+"offenses": []}
+]
+}

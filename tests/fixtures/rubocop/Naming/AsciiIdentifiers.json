@@ -1,0 +1,67 @@
+{
+"cop": "Naming/AsciiIdentifiers",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AsciiConstants": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "naming/ascii_identifiers_spec.rb:40", "ruby": "2.7",
+"source": [
+"class Foö",
+"end",
+""],
+"offenses": [{"at":[1,9,1,9,1],"severity":"convention","message":"Use only ascii symbols in constants.","correctable":false}]},
+{"spec": "naming/ascii_identifiers_spec.rb:5", "ruby": "2.7",
+"source": [
+"älg = 1",
+""],
+"offenses": [{"at":[1,1,1,1,1],"severity":"convention","message":"Use only ascii symbols in identifiers.","correctable":false}]},
+{"spec": "naming/ascii_identifiers_spec.rb:12", "ruby": "2.7",
+"source": [
+"foo∂∂bar = baz",
+""],
+"offenses": [{"at":[1,4,1,5,2],"severity":"convention","message":"Use only ascii symbols in identifiers.","correctable":false}]},
+{"spec": "naming/ascii_identifiers_spec.rb:19", "ruby": "2.7",
+"source": ["x.empty?"],
+"offenses": []},
+{"spec": "naming/ascii_identifiers_spec.rb:23", "ruby": "2.7",
+"source": [
+"﻿",
+"puts 'foo'",
+""],
+"offenses": []},
+{"spec": "naming/ascii_identifiers_spec.rb:30", "ruby": "2.7",
+"source": [""],
+"offenses": []},
+{"spec": "naming/ascii_identifiers_spec.rb:54", "ruby": "2.7", "config": {"Naming/AsciiIdentifiers":{"AsciiConstants":false}},
+"source": [
+"class Foo",
+"end",
+""],
+"offenses": []},
+{"spec": "naming/ascii_identifiers_spec.rb:5", "ruby": "2.7", "config": {"Naming/AsciiIdentifiers":{"AsciiConstants":false}},
+"source": [
+"älg = 1",
+""],
+"offenses": [{"at":[1,1,1,1,1],"severity":"convention","message":"Use only ascii symbols in identifiers.","correctable":false}]},
+{"spec": "naming/ascii_identifiers_spec.rb:12", "ruby": "2.7", "config": {"Naming/AsciiIdentifiers":{"AsciiConstants":false}},
+"source": [
+"foo∂∂bar = baz",
+""],
+"offenses": [{"at":[1,4,1,5,2],"severity":"convention","message":"Use only ascii symbols in identifiers.","correctable":false}]},
+{"spec": "naming/ascii_identifiers_spec.rb:19", "ruby": "2.7", "config": {"Naming/AsciiIdentifiers":{"AsciiConstants":false}},
+"source": ["x.empty?"],
+"offenses": []},
+{"spec": "naming/ascii_identifiers_spec.rb:23", "ruby": "2.7", "config": {"Naming/AsciiIdentifiers":{"AsciiConstants":false}},
+"source": [
+"﻿",
+"puts 'foo'",
+""],
+"offenses": []},
+{"spec": "naming/ascii_identifiers_spec.rb:30", "ruby": "2.7", "config": {"Naming/AsciiIdentifiers":{"AsciiConstants":false}},
+"source": [""],
+"offenses": []}
+]
+}

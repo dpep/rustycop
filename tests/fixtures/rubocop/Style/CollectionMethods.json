@@ -1,0 +1,515 @@
+{
+"cop": "Style/CollectionMethods",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"PreferredMethods": {"collect":"map","collect!":"map!","collect_concat":"flat_map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"},
+"MethodsAcceptingSymbol": ["inject","reduce"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/collection_methods_spec.rb:18", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].collect { |e| e + 1 }",
+""],
+"corrected": [
+"[1, 2, 3].map { |e| e + 1 }",
+""],
+"offenses": [{"at":[1,11,1,17,7],"severity":"convention","message":"Prefer `map` over `collect`.","correctable":true,"safe":false,"edits":[[10,17,"map"]]}]},
+{"spec": "style/collection_methods_spec.rb:30", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.collect { |e| e + 1 }",
+""],
+"corrected": [
+"[1, 2, 3]&.map { |e| e + 1 }",
+""],
+"offenses": [{"at":[1,12,1,18,7],"severity":"convention","message":"Prefer `map` over `collect`.","correctable":true,"safe":false,"edits":[[11,18,"map"]]}]},
+{"spec": "style/collection_methods_spec.rb:45", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].collect { _1 + 1 }",
+""],
+"corrected": [
+"[1, 2, 3].map { _1 + 1 }",
+""],
+"offenses": [{"at":[1,11,1,17,7],"severity":"convention","message":"Prefer `map` over `collect`.","correctable":true,"safe":false,"edits":[[10,17,"map"]]}]},
+{"spec": "style/collection_methods_spec.rb:57", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.collect { _1 + 1 }",
+""],
+"corrected": [
+"[1, 2, 3]&.map { _1 + 1 }",
+""],
+"offenses": [{"at":[1,12,1,18,7],"severity":"convention","message":"Prefer `map` over `collect`.","correctable":true,"safe":false,"edits":[[11,18,"map"]]}]},
+{"spec": "style/collection_methods_spec.rb:73", "ruby": "3.4", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].collect { it + 1 }",
+""],
+"corrected": [
+"[1, 2, 3].map { it + 1 }",
+""],
+"offenses": [{"at":[1,11,1,17,7],"severity":"convention","message":"Prefer `map` over `collect`.","correctable":true,"safe":false,"edits":[[10,17,"map"]]}]},
+{"spec": "style/collection_methods_spec.rb:85", "ruby": "3.4", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.collect { it + 1 }",
+""],
+"corrected": [
+"[1, 2, 3]&.map { it + 1 }",
+""],
+"offenses": [{"at":[1,12,1,18,7],"severity":"convention","message":"Prefer `map` over `collect`.","correctable":true,"safe":false,"edits":[[11,18,"map"]]}]},
+{"spec": "style/collection_methods_spec.rb:100", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].collect(&:test)",
+""],
+"corrected": [
+"[1, 2, 3].map(&:test)",
+""],
+"offenses": [{"at":[1,11,1,17,7],"severity":"convention","message":"Prefer `map` over `collect`.","correctable":true,"safe":false,"edits":[[10,17,"map"]]}]},
+{"spec": "style/collection_methods_spec.rb:112", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.collect(&:test)",
+""],
+"corrected": [
+"[1, 2, 3]&.map(&:test)",
+""],
+"offenses": [{"at":[1,12,1,18,7],"severity":"convention","message":"Prefer `map` over `collect`.","correctable":true,"safe":false,"edits":[[11,18,"map"]]}]},
+{"spec": "style/collection_methods_spec.rb:126", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].collect(0, &:test)",
+""],
+"corrected": [
+"[1, 2, 3].map(0, &:test)",
+""],
+"offenses": [{"at":[1,11,1,17,7],"severity":"convention","message":"Prefer `map` over `collect`.","correctable":true,"safe":false,"edits":[[10,17,"map"]]}]},
+{"spec": "style/collection_methods_spec.rb:138", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.collect(0, &:test)",
+""],
+"corrected": [
+"[1, 2, 3]&.map(0, &:test)",
+""],
+"offenses": [{"at":[1,12,1,18,7],"severity":"convention","message":"Prefer `map` over `collect`.","correctable":true,"safe":false,"edits":[[11,18,"map"]]}]},
+{"spec": "style/collection_methods_spec.rb:152", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].collect",
+""],
+"offenses": []},
+{"spec": "style/collection_methods_spec.rb:159", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.collect",
+""],
+"offenses": []},
+{"spec": "style/collection_methods_spec.rb:18", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].inject { |e| e + 1 }",
+""],
+"corrected": [
+"[1, 2, 3].reduce { |e| e + 1 }",
+""],
+"offenses": [{"at":[1,11,1,16,6],"severity":"convention","message":"Prefer `reduce` over `inject`.","correctable":true,"safe":false,"edits":[[10,16,"reduce"]]}]},
+{"spec": "style/collection_methods_spec.rb:30", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.inject { |e| e + 1 }",
+""],
+"corrected": [
+"[1, 2, 3]&.reduce { |e| e + 1 }",
+""],
+"offenses": [{"at":[1,12,1,17,6],"severity":"convention","message":"Prefer `reduce` over `inject`.","correctable":true,"safe":false,"edits":[[11,17,"reduce"]]}]},
+{"spec": "style/collection_methods_spec.rb:45", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].inject { _1 + 1 }",
+""],
+"corrected": [
+"[1, 2, 3].reduce { _1 + 1 }",
+""],
+"offenses": [{"at":[1,11,1,16,6],"severity":"convention","message":"Prefer `reduce` over `inject`.","correctable":true,"safe":false,"edits":[[10,16,"reduce"]]}]},
+{"spec": "style/collection_methods_spec.rb:57", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.inject { _1 + 1 }",
+""],
+"corrected": [
+"[1, 2, 3]&.reduce { _1 + 1 }",
+""],
+"offenses": [{"at":[1,12,1,17,6],"severity":"convention","message":"Prefer `reduce` over `inject`.","correctable":true,"safe":false,"edits":[[11,17,"reduce"]]}]},
+{"spec": "style/collection_methods_spec.rb:73", "ruby": "3.4", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].inject { it + 1 }",
+""],
+"corrected": [
+"[1, 2, 3].reduce { it + 1 }",
+""],
+"offenses": [{"at":[1,11,1,16,6],"severity":"convention","message":"Prefer `reduce` over `inject`.","correctable":true,"safe":false,"edits":[[10,16,"reduce"]]}]},
+{"spec": "style/collection_methods_spec.rb:85", "ruby": "3.4", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.inject { it + 1 }",
+""],
+"corrected": [
+"[1, 2, 3]&.reduce { it + 1 }",
+""],
+"offenses": [{"at":[1,12,1,17,6],"severity":"convention","message":"Prefer `reduce` over `inject`.","correctable":true,"safe":false,"edits":[[11,17,"reduce"]]}]},
+{"spec": "style/collection_methods_spec.rb:100", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].inject(&:test)",
+""],
+"corrected": [
+"[1, 2, 3].reduce(&:test)",
+""],
+"offenses": [{"at":[1,11,1,16,6],"severity":"convention","message":"Prefer `reduce` over `inject`.","correctable":true,"safe":false,"edits":[[10,16,"reduce"]]}]},
+{"spec": "style/collection_methods_spec.rb:112", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.inject(&:test)",
+""],
+"corrected": [
+"[1, 2, 3]&.reduce(&:test)",
+""],
+"offenses": [{"at":[1,12,1,17,6],"severity":"convention","message":"Prefer `reduce` over `inject`.","correctable":true,"safe":false,"edits":[[11,17,"reduce"]]}]},
+{"spec": "style/collection_methods_spec.rb:126", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].inject(0, &:test)",
+""],
+"corrected": [
+"[1, 2, 3].reduce(0, &:test)",
+""],
+"offenses": [{"at":[1,11,1,16,6],"severity":"convention","message":"Prefer `reduce` over `inject`.","correctable":true,"safe":false,"edits":[[10,16,"reduce"]]}]},
+{"spec": "style/collection_methods_spec.rb:138", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.inject(0, &:test)",
+""],
+"corrected": [
+"[1, 2, 3]&.reduce(0, &:test)",
+""],
+"offenses": [{"at":[1,12,1,17,6],"severity":"convention","message":"Prefer `reduce` over `inject`.","correctable":true,"safe":false,"edits":[[11,17,"reduce"]]}]},
+{"spec": "style/collection_methods_spec.rb:152", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].inject",
+""],
+"offenses": []},
+{"spec": "style/collection_methods_spec.rb:159", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.inject",
+""],
+"offenses": []},
+{"spec": "style/collection_methods_spec.rb:18", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].detect { |e| e + 1 }",
+""],
+"corrected": [
+"[1, 2, 3].find { |e| e + 1 }",
+""],
+"offenses": [{"at":[1,11,1,16,6],"severity":"convention","message":"Prefer `find` over `detect`.","correctable":true,"safe":false,"edits":[[10,16,"find"]]}]},
+{"spec": "style/collection_methods_spec.rb:30", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.detect { |e| e + 1 }",
+""],
+"corrected": [
+"[1, 2, 3]&.find { |e| e + 1 }",
+""],
+"offenses": [{"at":[1,12,1,17,6],"severity":"convention","message":"Prefer `find` over `detect`.","correctable":true,"safe":false,"edits":[[11,17,"find"]]}]},
+{"spec": "style/collection_methods_spec.rb:45", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].detect { _1 + 1 }",
+""],
+"corrected": [
+"[1, 2, 3].find { _1 + 1 }",
+""],
+"offenses": [{"at":[1,11,1,16,6],"severity":"convention","message":"Prefer `find` over `detect`.","correctable":true,"safe":false,"edits":[[10,16,"find"]]}]},
+{"spec": "style/collection_methods_spec.rb:57", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.detect { _1 + 1 }",
+""],
+"corrected": [
+"[1, 2, 3]&.find { _1 + 1 }",
+""],
+"offenses": [{"at":[1,12,1,17,6],"severity":"convention","message":"Prefer `find` over `detect`.","correctable":true,"safe":false,"edits":[[11,17,"find"]]}]},
+{"spec": "style/collection_methods_spec.rb:73", "ruby": "3.4", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].detect { it + 1 }",
+""],
+"corrected": [
+"[1, 2, 3].find { it + 1 }",
+""],
+"offenses": [{"at":[1,11,1,16,6],"severity":"convention","message":"Prefer `find` over `detect`.","correctable":true,"safe":false,"edits":[[10,16,"find"]]}]},
+{"spec": "style/collection_methods_spec.rb:85", "ruby": "3.4", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.detect { it + 1 }",
+""],
+"corrected": [
+"[1, 2, 3]&.find { it + 1 }",
+""],
+"offenses": [{"at":[1,12,1,17,6],"severity":"convention","message":"Prefer `find` over `detect`.","correctable":true,"safe":false,"edits":[[11,17,"find"]]}]},
+{"spec": "style/collection_methods_spec.rb:100", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].detect(&:test)",
+""],
+"corrected": [
+"[1, 2, 3].find(&:test)",
+""],
+"offenses": [{"at":[1,11,1,16,6],"severity":"convention","message":"Prefer `find` over `detect`.","correctable":true,"safe":false,"edits":[[10,16,"find"]]}]},
+{"spec": "style/collection_methods_spec.rb:112", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.detect(&:test)",
+""],
+"corrected": [
+"[1, 2, 3]&.find(&:test)",
+""],
+"offenses": [{"at":[1,12,1,17,6],"severity":"convention","message":"Prefer `find` over `detect`.","correctable":true,"safe":false,"edits":[[11,17,"find"]]}]},
+{"spec": "style/collection_methods_spec.rb:126", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].detect(0, &:test)",
+""],
+"corrected": [
+"[1, 2, 3].find(0, &:test)",
+""],
+"offenses": [{"at":[1,11,1,16,6],"severity":"convention","message":"Prefer `find` over `detect`.","correctable":true,"safe":false,"edits":[[10,16,"find"]]}]},
+{"spec": "style/collection_methods_spec.rb:138", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.detect(0, &:test)",
+""],
+"corrected": [
+"[1, 2, 3]&.find(0, &:test)",
+""],
+"offenses": [{"at":[1,12,1,17,6],"severity":"convention","message":"Prefer `find` over `detect`.","correctable":true,"safe":false,"edits":[[11,17,"find"]]}]},
+{"spec": "style/collection_methods_spec.rb:152", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].detect",
+""],
+"offenses": []},
+{"spec": "style/collection_methods_spec.rb:159", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.detect",
+""],
+"offenses": []},
+{"spec": "style/collection_methods_spec.rb:18", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].find_all { |e| e + 1 }",
+""],
+"corrected": [
+"[1, 2, 3].select { |e| e + 1 }",
+""],
+"offenses": [{"at":[1,11,1,18,8],"severity":"convention","message":"Prefer `select` over `find_all`.","correctable":true,"safe":false,"edits":[[10,18,"select"]]}]},
+{"spec": "style/collection_methods_spec.rb:30", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.find_all { |e| e + 1 }",
+""],
+"corrected": [
+"[1, 2, 3]&.select { |e| e + 1 }",
+""],
+"offenses": [{"at":[1,12,1,19,8],"severity":"convention","message":"Prefer `select` over `find_all`.","correctable":true,"safe":false,"edits":[[11,19,"select"]]}]},
+{"spec": "style/collection_methods_spec.rb:45", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].find_all { _1 + 1 }",
+""],
+"corrected": [
+"[1, 2, 3].select { _1 + 1 }",
+""],
+"offenses": [{"at":[1,11,1,18,8],"severity":"convention","message":"Prefer `select` over `find_all`.","correctable":true,"safe":false,"edits":[[10,18,"select"]]}]},
+{"spec": "style/collection_methods_spec.rb:57", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.find_all { _1 + 1 }",
+""],
+"corrected": [
+"[1, 2, 3]&.select { _1 + 1 }",
+""],
+"offenses": [{"at":[1,12,1,19,8],"severity":"convention","message":"Prefer `select` over `find_all`.","correctable":true,"safe":false,"edits":[[11,19,"select"]]}]},
+{"spec": "style/collection_methods_spec.rb:73", "ruby": "3.4", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].find_all { it + 1 }",
+""],
+"corrected": [
+"[1, 2, 3].select { it + 1 }",
+""],
+"offenses": [{"at":[1,11,1,18,8],"severity":"convention","message":"Prefer `select` over `find_all`.","correctable":true,"safe":false,"edits":[[10,18,"select"]]}]},
+{"spec": "style/collection_methods_spec.rb:85", "ruby": "3.4", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.find_all { it + 1 }",
+""],
+"corrected": [
+"[1, 2, 3]&.select { it + 1 }",
+""],
+"offenses": [{"at":[1,12,1,19,8],"severity":"convention","message":"Prefer `select` over `find_all`.","correctable":true,"safe":false,"edits":[[11,19,"select"]]}]},
+{"spec": "style/collection_methods_spec.rb:100", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].find_all(&:test)",
+""],
+"corrected": [
+"[1, 2, 3].select(&:test)",
+""],
+"offenses": [{"at":[1,11,1,18,8],"severity":"convention","message":"Prefer `select` over `find_all`.","correctable":true,"safe":false,"edits":[[10,18,"select"]]}]},
+{"spec": "style/collection_methods_spec.rb:112", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.find_all(&:test)",
+""],
+"corrected": [
+"[1, 2, 3]&.select(&:test)",
+""],
+"offenses": [{"at":[1,12,1,19,8],"severity":"convention","message":"Prefer `select` over `find_all`.","correctable":true,"safe":false,"edits":[[11,19,"select"]]}]},
+{"spec": "style/collection_methods_spec.rb:126", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].find_all(0, &:test)",
+""],
+"corrected": [
+"[1, 2, 3].select(0, &:test)",
+""],
+"offenses": [{"at":[1,11,1,18,8],"severity":"convention","message":"Prefer `select` over `find_all`.","correctable":true,"safe":false,"edits":[[10,18,"select"]]}]},
+{"spec": "style/collection_methods_spec.rb:138", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.find_all(0, &:test)",
+""],
+"corrected": [
+"[1, 2, 3]&.select(0, &:test)",
+""],
+"offenses": [{"at":[1,12,1,19,8],"severity":"convention","message":"Prefer `select` over `find_all`.","correctable":true,"safe":false,"edits":[[11,19,"select"]]}]},
+{"spec": "style/collection_methods_spec.rb:152", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].find_all",
+""],
+"offenses": []},
+{"spec": "style/collection_methods_spec.rb:159", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.find_all",
+""],
+"offenses": []},
+{"spec": "style/collection_methods_spec.rb:18", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].member? { |e| e + 1 }",
+""],
+"corrected": [
+"[1, 2, 3].include? { |e| e + 1 }",
+""],
+"offenses": [{"at":[1,11,1,17,7],"severity":"convention","message":"Prefer `include?` over `member?`.","correctable":true,"safe":false,"edits":[[10,17,"include?"]]}]},
+{"spec": "style/collection_methods_spec.rb:30", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.member? { |e| e + 1 }",
+""],
+"corrected": [
+"[1, 2, 3]&.include? { |e| e + 1 }",
+""],
+"offenses": [{"at":[1,12,1,18,7],"severity":"convention","message":"Prefer `include?` over `member?`.","correctable":true,"safe":false,"edits":[[11,18,"include?"]]}]},
+{"spec": "style/collection_methods_spec.rb:45", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].member? { _1 + 1 }",
+""],
+"corrected": [
+"[1, 2, 3].include? { _1 + 1 }",
+""],
+"offenses": [{"at":[1,11,1,17,7],"severity":"convention","message":"Prefer `include?` over `member?`.","correctable":true,"safe":false,"edits":[[10,17,"include?"]]}]},
+{"spec": "style/collection_methods_spec.rb:57", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.member? { _1 + 1 }",
+""],
+"corrected": [
+"[1, 2, 3]&.include? { _1 + 1 }",
+""],
+"offenses": [{"at":[1,12,1,18,7],"severity":"convention","message":"Prefer `include?` over `member?`.","correctable":true,"safe":false,"edits":[[11,18,"include?"]]}]},
+{"spec": "style/collection_methods_spec.rb:73", "ruby": "3.4", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].member? { it + 1 }",
+""],
+"corrected": [
+"[1, 2, 3].include? { it + 1 }",
+""],
+"offenses": [{"at":[1,11,1,17,7],"severity":"convention","message":"Prefer `include?` over `member?`.","correctable":true,"safe":false,"edits":[[10,17,"include?"]]}]},
+{"spec": "style/collection_methods_spec.rb:85", "ruby": "3.4", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.member? { it + 1 }",
+""],
+"corrected": [
+"[1, 2, 3]&.include? { it + 1 }",
+""],
+"offenses": [{"at":[1,12,1,18,7],"severity":"convention","message":"Prefer `include?` over `member?`.","correctable":true,"safe":false,"edits":[[11,18,"include?"]]}]},
+{"spec": "style/collection_methods_spec.rb:100", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].member?(&:test)",
+""],
+"corrected": [
+"[1, 2, 3].include?(&:test)",
+""],
+"offenses": [{"at":[1,11,1,17,7],"severity":"convention","message":"Prefer `include?` over `member?`.","correctable":true,"safe":false,"edits":[[10,17,"include?"]]}]},
+{"spec": "style/collection_methods_spec.rb:112", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.member?(&:test)",
+""],
+"corrected": [
+"[1, 2, 3]&.include?(&:test)",
+""],
+"offenses": [{"at":[1,12,1,18,7],"severity":"convention","message":"Prefer `include?` over `member?`.","correctable":true,"safe":false,"edits":[[11,18,"include?"]]}]},
+{"spec": "style/collection_methods_spec.rb:126", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].member?(0, &:test)",
+""],
+"corrected": [
+"[1, 2, 3].include?(0, &:test)",
+""],
+"offenses": [{"at":[1,11,1,17,7],"severity":"convention","message":"Prefer `include?` over `member?`.","correctable":true,"safe":false,"edits":[[10,17,"include?"]]}]},
+{"spec": "style/collection_methods_spec.rb:138", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.member?(0, &:test)",
+""],
+"corrected": [
+"[1, 2, 3]&.include?(0, &:test)",
+""],
+"offenses": [{"at":[1,12,1,18,7],"severity":"convention","message":"Prefer `include?` over `member?`.","correctable":true,"safe":false,"edits":[[11,18,"include?"]]}]},
+{"spec": "style/collection_methods_spec.rb:152", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].member?",
+""],
+"offenses": []},
+{"spec": "style/collection_methods_spec.rb:159", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.member?",
+""],
+"offenses": []},
+{"spec": "style/collection_methods_spec.rb:170", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].inject(:+)",
+""],
+"corrected": [
+"[1, 2, 3].reduce(:+)",
+""],
+"offenses": [{"at":[1,11,1,16,6],"severity":"convention","message":"Prefer `reduce` over `inject`.","correctable":true,"safe":false,"edits":[[10,16,"reduce"]]}]},
+{"spec": "style/collection_methods_spec.rb:182", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.inject(:+)",
+""],
+"corrected": [
+"[1, 2, 3]&.reduce(:+)",
+""],
+"offenses": [{"at":[1,12,1,17,6],"severity":"convention","message":"Prefer `reduce` over `inject`.","correctable":true,"safe":false,"edits":[[11,17,"reduce"]]}]},
+{"spec": "style/collection_methods_spec.rb:196", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].inject(0, :+)",
+""],
+"corrected": [
+"[1, 2, 3].reduce(0, :+)",
+""],
+"offenses": [{"at":[1,11,1,16,6],"severity":"convention","message":"Prefer `reduce` over `inject`.","correctable":true,"safe":false,"edits":[[10,16,"reduce"]]}]},
+{"spec": "style/collection_methods_spec.rb:208", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.inject(0, :+)",
+""],
+"corrected": [
+"[1, 2, 3]&.reduce(0, :+)",
+""],
+"offenses": [{"at":[1,12,1,17,6],"severity":"convention","message":"Prefer `reduce` over `inject`.","correctable":true,"safe":false,"edits":[[11,17,"reduce"]]}]},
+{"spec": "style/collection_methods_spec.rb:224", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].collect(:+)",
+""],
+"offenses": []},
+{"spec": "style/collection_methods_spec.rb:231", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.collect(:+)",
+""],
+"offenses": []},
+{"spec": "style/collection_methods_spec.rb:240", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3].collect(0, :+)",
+""],
+"offenses": []},
+{"spec": "style/collection_methods_spec.rb:247", "ruby": "2.7", "config": {"Style/CollectionMethods":{"PreferredMethods":{"collect":"map","inject":"reduce","detect":"find","find_all":"select","member?":"include?"}}},
+"source": [
+"[1, 2, 3]&.collect(0, :+)",
+""],
+"offenses": []}
+]
+}

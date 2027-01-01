@@ -1,0 +1,52 @@
+{
+"cop": "Lint/ToJSON",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/to_json_spec.rb:4", "ruby": "2.7",
+"source": [
+"def to_json",
+"end",
+""],
+"corrected": [
+"def to_json(*_args)",
+"end",
+""],
+"offenses": [{"at":[1,1,2,3,15],"severity":"warning","message":"`#to_json` requires an optional argument to be parsable via JSON.generate(obj).","correctable":true,"safe":true,"edits":[[11,11,"(*_args)"]]}]},
+{"spec": "lint/to_json_spec.rb:17", "ruby": "2.7",
+"source": [
+"def to_json()",
+"end",
+""],
+"corrected": [
+"def to_json(*_args)",
+"end",
+""],
+"offenses": [{"at":[1,1,2,3,17],"severity":"warning","message":"`#to_json` requires an optional argument to be parsable via JSON.generate(obj).","correctable":true,"safe":true,"edits":[[12,12,"*_args"]]}]},
+{"spec": "lint/to_json_spec.rb:30", "ruby": "2.7",
+"source": [
+"def self.to_json",
+"end",
+""],
+"corrected": [
+"def self.to_json(*_args)",
+"end",
+""],
+"offenses": [{"at":[1,1,2,3,20],"severity":"warning","message":"`#to_json` requires an optional argument to be parsable via JSON.generate(obj).","correctable":true,"safe":true,"edits":[[16,16,"(*_args)"]]}]},
+{"spec": "lint/to_json_spec.rb:43", "ruby": "2.7",
+"source": [
+"def to_json(*_args)",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/to_json_spec.rb:50", "ruby": "2.7",
+"source": [
+"def self.to_json(*_args)",
+"end",
+""],
+"offenses": []}
+]
+}

@@ -1,0 +1,29 @@
+{
+"cop": "Style/SymbolLiteral",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/symbol_literal_spec.rb:4", "ruby": "2.7",
+"source": [
+"x = { :\"test\" => 0, :\"other\" => 1 }",
+""],
+"corrected": [
+"x = { :test => 0, :other => 1 }",
+""],
+"offenses": [
+{"at":[1,7,1,13,7],"severity":"convention","message":"Do not use strings for word-like symbol literals.","correctable":true,"safe":true,"edits":[[6,13,":test"]]},
+{"at":[1,21,1,28,8],"severity":"convention","message":"Do not use strings for word-like symbol literals.","correctable":true,"safe":true,"edits":[[20,28,":other"]]}]},
+{"spec": "style/symbol_literal_spec.rb:16", "ruby": "2.7",
+"source": ["x = { :\"t o\" => 0 }"],
+"offenses": []},
+{"spec": "style/symbol_literal_spec.rb:20", "ruby": "2.7",
+"source": ["x = { :\"\\tab\" => 1 }"],
+"offenses": []},
+{"spec": "style/symbol_literal_spec.rb:24", "ruby": "2.7",
+"source": ["x = { :\"1\" => 1 }"],
+"offenses": []}
+]
+}

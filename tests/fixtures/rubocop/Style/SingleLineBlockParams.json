@@ -1,0 +1,130 @@
+{
+"cop": "Style/SingleLineBlockParams",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Methods": [{"reduce":["acc","elem"]},{"inject":["acc","elem"]}],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/single_line_block_params_spec.rb:6", "ruby": "2.7", "config": {"Style/SingleLineBlockParams":{"Methods":[{"reduce":["a","e"]},{"test":["x","y"]}]}},
+"source": [
+"def m",
+"  [0, 1].reduce { |c, d| c + d }",
+"  [0, 1].reduce{ |c, d| c + d }",
+"  [0, 1].reduce(5) { |c, d| c + d }",
+"  [0, 1].reduce(5){ |c, d| c + d }",
+"  [0, 1].reduce (5) { |c, d| c + d }",
+"  [0, 1].reduce(5) { |c, d| c + d }",
+"  ala.test { |x, z| bala }",
+"end",
+""],
+"corrected": [
+"def m",
+"  [0, 1].reduce { |a, e| a + e }",
+"  [0, 1].reduce{ |a, e| a + e }",
+"  [0, 1].reduce(5) { |a, e| a + e }",
+"  [0, 1].reduce(5){ |a, e| a + e }",
+"  [0, 1].reduce (5) { |a, e| a + e }",
+"  [0, 1].reduce(5) { |a, e| a + e }",
+"  ala.test { |x, y| bala }",
+"end",
+""],
+"offenses": [
+{"at":[2,19,2,24,6],"severity":"convention","message":"Name `reduce` block params `|a, e|`.","correctable":true,"safe":true,"edits":[[24,30,"|a, e|"],[31,32,"a"],[35,36,"e"]]},
+{"at":[3,18,3,23,6],"severity":"convention","message":"Name `reduce` block params `|a, e|`.","correctable":true,"safe":true,"edits":[[56,62,"|a, e|"],[63,64,"a"],[67,68,"e"]]},
+{"at":[4,22,4,27,6],"severity":"convention","message":"Name `reduce` block params `|a, e|`.","correctable":true,"safe":true,"edits":[[92,98,"|a, e|"],[99,100,"a"],[103,104,"e"]]},
+{"at":[5,21,5,26,6],"severity":"convention","message":"Name `reduce` block params `|a, e|`.","correctable":true,"safe":true,"edits":[[127,133,"|a, e|"],[134,135,"a"],[138,139,"e"]]},
+{"at":[6,23,6,28,6],"severity":"convention","message":"Name `reduce` block params `|a, e|`.","correctable":true,"safe":true,"edits":[[164,170,"|a, e|"],[171,172,"a"],[175,176,"e"]]},
+{"at":[7,22,7,27,6],"severity":"convention","message":"Name `reduce` block params `|a, e|`.","correctable":true,"safe":true,"edits":[[200,206,"|a, e|"],[207,208,"a"],[211,212,"e"]]},
+{"at":[8,14,8,19,6],"severity":"convention","message":"Name `test` block params `|x, y|`.","correctable":true,"safe":true,"edits":[[228,234,"|x, y|"]]}]},
+{"spec": "style/single_line_block_params_spec.rb:39", "ruby": "2.7", "config": {"Style/SingleLineBlockParams":{"Methods":[{"reduce":["a","e"]},{"test":["x","y"]}]}},
+"source": [
+"def m",
+"  [0, 1].reduce { |a, e| a + e }",
+"  [0, 1].reduce{ |a, e| a + e }",
+"  [0, 1].reduce(5) { |a, e| a + e }",
+"  [0, 1].reduce(5){ |a, e| a + e }",
+"  [0, 1].reduce (5) { |a, e| a + e }",
+"  [0, 1].reduce(5) { |a, e| a + e }",
+"  ala.test { |x, y| bala }",
+"end",
+""],
+"offenses": []},
+{"spec": "style/single_line_block_params_spec.rb:53", "ruby": "2.7", "config": {"Style/SingleLineBlockParams":{"Methods":[{"reduce":["a","e"]},{"test":["x","y"]}]}},
+"source": [
+"foo.reduce { |b, c, d| b + c }",
+""],
+"offenses": []},
+{"spec": "style/single_line_block_params_spec.rb:59", "ruby": "2.7", "config": {"Style/SingleLineBlockParams":{"Methods":[{"reduce":["a","e"]},{"test":["x","y"]}]}},
+"source": ["File.foreach(filename).reduce(0) { |a, _e| a + 1 }"],
+"offenses": []},
+{"spec": "style/single_line_block_params_spec.rb:63", "ruby": "2.7", "config": {"Style/SingleLineBlockParams":{"Methods":[{"reduce":["a","e"]},{"test":["x","y"]}]}},
+"source": [
+"File.foreach(filename).reduce(0) { |_x, _y| }",
+""],
+"corrected": [
+"File.foreach(filename).reduce(0) { |_a, _e| }",
+""],
+"offenses": [{"at":[1,36,1,43,8],"severity":"convention","message":"Name `reduce` block params `|_a, _e|`.","correctable":true,"safe":true,"edits":[[35,43,"|_a, _e|"]]}]},
+{"spec": "style/single_line_block_params_spec.rb:74", "ruby": "2.7", "config": {"Style/SingleLineBlockParams":{"Methods":[{"reduce":["a","e"]},{"test":["x","y"]}]}},
+"source": [
+"def m",
+"  [0, 1].reduce do |c, d|",
+"    c + d",
+"  end",
+"end",
+""],
+"offenses": []},
+{"spec": "style/single_line_block_params_spec.rb:84", "ruby": "2.7", "config": {"Style/SingleLineBlockParams":{"Methods":[{"reduce":["a","e"]},{"test":["x","y"]}]}},
+"source": [
+"def m",
+"  call_method(:reduce) { |a, b| a + b}",
+"end",
+""],
+"offenses": []},
+{"spec": "style/single_line_block_params_spec.rb:92", "ruby": "2.7", "config": {"Style/SingleLineBlockParams":{"Methods":[{"reduce":["a","e"]},{"test":["x","y"]}]}},
+"source": [
+"def m",
+"  test.reduce { |a, (id, _)| a + id}",
+"end",
+""],
+"offenses": []},
+{"spec": "style/single_line_block_params_spec.rb:100", "ruby": "2.7", "config": {"Style/SingleLineBlockParams":{"Methods":[{"reduce":["a","e"]},{"test":["x","y"]}]}},
+"source": [
+"def m",
+"  test.reduce { true }",
+"end",
+""],
+"offenses": []},
+{"spec": "style/single_line_block_params_spec.rb:108", "ruby": "2.7", "config": {"Style/SingleLineBlockParams":{"Methods":[{"reduce":["a","e"]},{"test":["x","y"]}]}},
+"source": [
+"test.reduce(x) { |a, b| foo(a, b) }",
+""],
+"corrected": [
+"test.reduce(x) { |a, e| foo(a, e) }",
+""],
+"offenses": [{"at":[1,18,1,23,6],"severity":"convention","message":"Name `reduce` block params `|a, e|`.","correctable":true,"safe":true,"edits":[[17,23,"|a, e|"],[28,29,"a"],[31,32,"e"]]}]},
+{"spec": "style/single_line_block_params_spec.rb:119", "ruby": "2.7", "config": {"Style/SingleLineBlockParams":{"Methods":[{"reduce":["a","e"]},{"test":["x","y"]}]}},
+"source": [
+"test.reduce(x) { |e, a| foo(e, a) }",
+""],
+"corrected": [
+"test.reduce(x) { |a, e| foo(a, e) }",
+""],
+"offenses": [{"at":[1,18,1,23,6],"severity":"convention","message":"Name `reduce` block params `|a, e|`.","correctable":true,"safe":true,"edits":[[17,23,"|a, e|"],[28,29,"a"],[31,32,"e"]]}]},
+{"spec": "style/single_line_block_params_spec.rb:130", "ruby": "2.7", "config": {"Style/SingleLineBlockParams":{"Methods":[{"reduce":["a","e"]},{"test":["x","y"]}]}},
+"source": [
+"test.reduce(x) { |a| foo(a) }",
+""],
+"offenses": []},
+{"spec": "style/single_line_block_params_spec.rb:136", "ruby": "2.7", "config": {"Style/SingleLineBlockParams":{"Methods":[{"reduce":["a","e"]},{"test":["x","y"]}]}},
+"source": [
+"test.reduce(x) { |b| foo(b) }",
+""],
+"corrected": [
+"test.reduce(x) { |a| foo(a) }",
+""],
+"offenses": [{"at":[1,18,1,20,3],"severity":"convention","message":"Name `reduce` block params `|a|`.","correctable":true,"safe":true,"edits":[[17,20,"|a|"],[25,26,"a"]]}]}
+]
+}

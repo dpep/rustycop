@@ -1,0 +1,126 @@
+{
+"cop": "Layout/FirstMethodArgumentLineBreak",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AllowMultilineFinalElement": false,
+"AllowedMethods": [],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "layout/first_method_argument_line_break_spec.rb:48", "ruby": "2.7",
+"source": [
+"something(3, bar: 1,",
+"baz: 2)",
+""],
+"corrected": [
+"something(",
+"3, bar: 1,",
+"baz: 2)",
+""],
+"offenses": [{"at":[1,11,1,11,1],"severity":"convention","message":"Add a line break before the first argument of a multi-line method argument list.","correctable":true,"safe":true,"edits":[[10,10,"\n"]]}]},
+{"spec": "layout/first_method_argument_line_break_spec.rb:62", "ruby": "2.7",
+"source": [
+"something(bar: 1,",
+"baz: 2)",
+""],
+"corrected": [
+"something(",
+"bar: 1,",
+"baz: 2)",
+""],
+"offenses": [{"at":[1,11,1,16,6],"severity":"convention","message":"Add a line break before the first argument of a multi-line method argument list.","correctable":true,"safe":true,"edits":[[10,10,"\n"]]}]},
+{"spec": "layout/first_method_argument_line_break_spec.rb:76", "ruby": "2.7",
+"source": ["foo(bar, baz, bing)"],
+"offenses": []},
+{"spec": "layout/first_method_argument_line_break_spec.rb:80", "ruby": "2.7",
+"source": ["super(foo: 1, bar: 2)"],
+"offenses": []},
+{"spec": "layout/first_method_argument_line_break_spec.rb:84", "ruby": "2.7",
+"source": [
+"foo bar,",
+"  baz",
+""],
+"offenses": []},
+{"spec": "layout/first_method_argument_line_break_spec.rb:91", "ruby": "2.7",
+"source": ["foo"],
+"offenses": []},
+{"spec": "layout/first_method_argument_line_break_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo(bar,",
+"  baz)",
+""],
+"corrected": [
+"foo(",
+"bar,",
+"  baz)",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Add a line break before the first argument of a multi-line method argument list.","correctable":true,"safe":true,"edits":[[4,4,"\n"]]}]},
+{"spec": "layout/first_method_argument_line_break_spec.rb:19", "ruby": "2.7",
+"source": [
+"super(bar,",
+"  baz)",
+""],
+"corrected": [
+"super(",
+"bar,",
+"  baz)",
+""],
+"offenses": [{"at":[1,7,1,9,3],"severity":"convention","message":"Add a line break before the first argument of a multi-line method argument list.","correctable":true,"safe":true,"edits":[[6,6,"\n"]]}]},
+{"spec": "layout/first_method_argument_line_break_spec.rb:33", "ruby": "2.7",
+"source": [
+"receiver&.foo(bar,",
+"  baz)",
+""],
+"corrected": [
+"receiver&.foo(",
+"bar,",
+"  baz)",
+""],
+"offenses": [{"at":[1,15,1,17,3],"severity":"convention","message":"Add a line break before the first argument of a multi-line method argument list.","correctable":true,"safe":true,"edits":[[14,14,"\n"]]}]},
+{"spec": "layout/first_method_argument_line_break_spec.rb:98", "ruby": "2.7", "config": {"Layout/FirstMethodArgumentLineBreak":{"AllowMultilineFinalElement":true}},
+"source": [
+"foo(bar, {",
+"  a: b",
+"})",
+""],
+"offenses": []},
+{"spec": "layout/first_method_argument_line_break_spec.rb:106", "ruby": "2.7", "config": {"Layout/FirstMethodArgumentLineBreak":{"AllowMultilineFinalElement":true}},
+"source": [
+"foo({",
+"  a: b",
+"})",
+""],
+"offenses": []},
+{"spec": "layout/first_method_argument_line_break_spec.rb:114", "ruby": "2.7", "config": {"Layout/FirstMethodArgumentLineBreak":{"AllowMultilineFinalElement":true}},
+"source": [
+"foo(bar, {",
+"  a: b",
+"}, baz)",
+""],
+"corrected": [
+"foo(",
+"bar, {",
+"  a: b",
+"}, baz)",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Add a line break before the first argument of a multi-line method argument list.","correctable":true,"safe":true,"edits":[[4,4,"\n"]]}]},
+{"spec": "layout/first_method_argument_line_break_spec.rb:130", "ruby": "2.7", "config": {"Layout/FirstMethodArgumentLineBreak":{"AllowMultilineFinalElement":true}},
+"source": [
+"foo(bar,",
+"baz)",
+""],
+"corrected": [
+"foo(",
+"bar,",
+"baz)",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Add a line break before the first argument of a multi-line method argument list.","correctable":true,"safe":true,"edits":[[4,4,"\n"]]}]},
+{"spec": "layout/first_method_argument_line_break_spec.rb:148", "ruby": "2.7", "config": {"Layout/FirstMethodArgumentLineBreak":{"AllowedMethods":["something"]}},
+"source": [
+"something(3, bar: 1,",
+"baz: 2)",
+""],
+"offenses": []}
+]
+}

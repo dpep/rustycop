@@ -1,0 +1,145 @@
+{
+"cop": "Lint/InheritException",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"EnforcedStyle": "standard_error",
+"SupportedStyles": ["standard_error","runtime_error"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/inherit_exception_spec.rb:8", "ruby": "2.7", "config": {"Lint/InheritException":{"EnforcedStyle":"runtime_error"}},
+"source": [
+"class C < Exception; end",
+""],
+"corrected": [
+"class C < RuntimeError; end",
+""],
+"offenses": [{"at":[1,11,1,19,9],"severity":"warning","message":"Inherit from `RuntimeError` instead of `Exception`.","correctable":true,"safe":false,"edits":[[10,19,"RuntimeError"]]}]},
+{"spec": "lint/inherit_exception_spec.rb:20", "ruby": "2.7", "config": {"Lint/InheritException":{"EnforcedStyle":"runtime_error"}},
+"source": [
+"Class.new(Exception)",
+""],
+"corrected": [
+"Class.new(RuntimeError)",
+""],
+"offenses": [{"at":[1,11,1,19,9],"severity":"warning","message":"Inherit from `RuntimeError` instead of `Exception`.","correctable":true,"safe":false,"edits":[[10,19,"RuntimeError"]]}]},
+{"spec": "lint/inherit_exception_spec.rb:33", "ruby": "2.7", "config": {"Lint/InheritException":{"EnforcedStyle":"runtime_error"}},
+"source": [
+"module Foo",
+"  class C < Exception; end # This `Exception` is the same as `::Exception`.",
+"  class Exception < RuntimeError; end",
+"end",
+""],
+"corrected": [
+"module Foo",
+"  class C < RuntimeError; end # This `Exception` is the same as `::Exception`.",
+"  class Exception < RuntimeError; end",
+"end",
+""],
+"offenses": [{"at":[2,13,2,21,9],"severity":"warning","message":"Inherit from `RuntimeError` instead of `Exception`.","correctable":true,"safe":false,"edits":[[23,32,"RuntimeError"]]}]},
+{"spec": "lint/inherit_exception_spec.rb:52", "ruby": "2.7", "config": {"Lint/InheritException":{"EnforcedStyle":"runtime_error"}},
+"source": [
+"module Foo",
+"  include Bar",
+"",
+"  class C < Exception; end # This `Exception` is the same as `::Exception`.",
+"  class Exception < RuntimeError; end",
+"end",
+""],
+"corrected": [
+"module Foo",
+"  include Bar",
+"",
+"  class C < RuntimeError; end # This `Exception` is the same as `::Exception`.",
+"  class Exception < RuntimeError; end",
+"end",
+""],
+"offenses": [{"at":[4,13,4,21,9],"severity":"warning","message":"Inherit from `RuntimeError` instead of `Exception`.","correctable":true,"safe":false,"edits":[[38,47,"RuntimeError"]]}]},
+{"spec": "lint/inherit_exception_spec.rb:75", "ruby": "2.7", "config": {"Lint/InheritException":{"EnforcedStyle":"runtime_error"}},
+"source": [
+"module Foo",
+"  class Exception < RuntimeError; end",
+"  class C < ::Exception; end",
+"end",
+""],
+"corrected": [
+"module Foo",
+"  class Exception < RuntimeError; end",
+"  class C < RuntimeError; end",
+"end",
+""],
+"offenses": [{"at":[3,13,3,23,11],"severity":"warning","message":"Inherit from `RuntimeError` instead of `Exception`.","correctable":true,"safe":false,"edits":[[61,72,"RuntimeError"]]}]},
+{"spec": "lint/inherit_exception_spec.rb:94", "ruby": "2.7", "config": {"Lint/InheritException":{"EnforcedStyle":"runtime_error"}},
+"source": [
+"class C < Interrupt; end",
+""],
+"offenses": []},
+{"spec": "lint/inherit_exception_spec.rb:102", "ruby": "2.7", "config": {"Lint/InheritException":{"EnforcedStyle":"runtime_error"}},
+"source": [
+"module Foo",
+"  class Exception < RuntimeError; end # This `Exception` is the same as `Foo::Exception`.",
+"  class C < Exception; end",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/inherit_exception_spec.rb:116", "ruby": "2.7",
+"source": [
+"class C < Exception; end",
+""],
+"corrected": [
+"class C < StandardError; end",
+""],
+"offenses": [{"at":[1,11,1,19,9],"severity":"warning","message":"Inherit from `StandardError` instead of `Exception`.","correctable":true,"safe":false,"edits":[[10,19,"StandardError"]]}]},
+{"spec": "lint/inherit_exception_spec.rb:128", "ruby": "2.7",
+"source": [
+"Class.new(Exception)",
+""],
+"corrected": [
+"Class.new(StandardError)",
+""],
+"offenses": [{"at":[1,11,1,19,9],"severity":"warning","message":"Inherit from `StandardError` instead of `Exception`.","correctable":true,"safe":false,"edits":[[10,19,"StandardError"]]}]},
+{"spec": "lint/inherit_exception_spec.rb:141", "ruby": "2.7",
+"source": [
+"module Foo",
+"  class C < Exception; end # This `Exception` is the same as `::Exception`.",
+"  class Exception < RuntimeError; end",
+"end",
+""],
+"corrected": [
+"module Foo",
+"  class C < StandardError; end # This `Exception` is the same as `::Exception`.",
+"  class Exception < RuntimeError; end",
+"end",
+""],
+"offenses": [{"at":[2,13,2,21,9],"severity":"warning","message":"Inherit from `StandardError` instead of `Exception`.","correctable":true,"safe":false,"edits":[[23,32,"StandardError"]]}]},
+{"spec": "lint/inherit_exception_spec.rb:160", "ruby": "2.7",
+"source": [
+"module Foo",
+"  class Exception < RuntimeError; end",
+"  class C < ::Exception; end",
+"end",
+""],
+"corrected": [
+"module Foo",
+"  class Exception < RuntimeError; end",
+"  class C < StandardError; end",
+"end",
+""],
+"offenses": [{"at":[3,13,3,23,11],"severity":"warning","message":"Inherit from `StandardError` instead of `Exception`.","correctable":true,"safe":false,"edits":[[61,72,"StandardError"]]}]},
+{"spec": "lint/inherit_exception_spec.rb:179", "ruby": "2.7",
+"source": [
+"class C < Interrupt; end",
+""],
+"offenses": []},
+{"spec": "lint/inherit_exception_spec.rb:187", "ruby": "2.7",
+"source": [
+"module Foo",
+"  class Exception < StandardError; end # This `Exception` is the same as `Foo::Exception`.",
+"  class C < Exception; end",
+"end",
+""],
+"offenses": []}
+]
+}

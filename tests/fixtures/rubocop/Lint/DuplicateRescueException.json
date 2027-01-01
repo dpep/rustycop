@@ -1,0 +1,70 @@
+{
+"cop": "Lint/DuplicateRescueException",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/duplicate_rescue_exception_spec.rb:4", "ruby": "2.7",
+"source": [
+"begin",
+"  something",
+"rescue FirstError",
+"rescue SecondError, FirstError",
+"end",
+""],
+"offenses": [{"at":[4,21,4,30,10],"severity":"warning","message":"Duplicate `rescue` exception detected.","correctable":false}]},
+{"spec": "lint/duplicate_rescue_exception_spec.rb:15", "ruby": "2.7",
+"source": [
+"begin",
+"  something",
+"rescue *ERRORS",
+"rescue SecondError, *ERRORS",
+"end",
+""],
+"offenses": [{"at":[4,21,4,27,7],"severity":"warning","message":"Duplicate `rescue` exception detected.","correctable":false}]},
+{"spec": "lint/duplicate_rescue_exception_spec.rb:26", "ruby": "2.7",
+"source": [
+"begin",
+"  something",
+"rescue FirstError",
+"rescue SecondError",
+"rescue FirstError",
+"rescue SecondError",
+"end",
+""],
+"offenses": [
+{"at":[5,8,5,17,10],"severity":"warning","message":"Duplicate `rescue` exception detected.","correctable":false},
+{"at":[6,8,6,18,11],"severity":"warning","message":"Duplicate `rescue` exception detected.","correctable":false}]},
+{"spec": "lint/duplicate_rescue_exception_spec.rb:40", "ruby": "2.7",
+"source": [
+"begin",
+"  something",
+"rescue FirstError",
+"rescue SecondError, FirstError",
+"else",
+"end",
+""],
+"offenses": [{"at":[4,21,4,30,10],"severity":"warning","message":"Duplicate `rescue` exception detected.","correctable":false}]},
+{"spec": "lint/duplicate_rescue_exception_spec.rb:52", "ruby": "2.7",
+"source": [
+"begin",
+"  something",
+"rescue FirstError",
+"rescue SecondError, FirstError",
+"rescue",
+"end",
+""],
+"offenses": [{"at":[4,21,4,30,10],"severity":"warning","message":"Duplicate `rescue` exception detected.","correctable":false}]},
+{"spec": "lint/duplicate_rescue_exception_spec.rb:64", "ruby": "2.7",
+"source": [
+"begin",
+"  something",
+"rescue FirstError",
+"rescue SecondError",
+"end",
+""],
+"offenses": []}
+]
+}

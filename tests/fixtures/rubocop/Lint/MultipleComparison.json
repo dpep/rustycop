@@ -1,0 +1,150 @@
+{
+"cop": "Lint/MultipleComparison",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/multiple_comparison_spec.rb:21", "ruby": "2.7",
+"source": ["x < 1"],
+"offenses": []},
+{"spec": "lint/multiple_comparison_spec.rb:25", "ruby": "2.7",
+"source": ["x >= y & x < z"],
+"offenses": []},
+{"spec": "lint/multiple_comparison_spec.rb:29", "ruby": "2.7",
+"source": ["x >= y | x < z"],
+"offenses": []},
+{"spec": "lint/multiple_comparison_spec.rb:33", "ruby": "2.7",
+"source": ["x >= y ^ x < z"],
+"offenses": []},
+{"spec": "lint/multiple_comparison_spec.rb:5", "ruby": "2.7",
+"source": [
+"x < y < z",
+""],
+"corrected": [
+"x < y && y < z",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"warning","message":"Use the `&&` operator to compare multiple values.","correctable":true,"safe":true,"edits":[[4,5,"y && y"]]}]},
+{"spec": "lint/multiple_comparison_spec.rb:5", "ruby": "2.7",
+"source": [
+"x < y > z",
+""],
+"corrected": [
+"x < y && y > z",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"warning","message":"Use the `&&` operator to compare multiple values.","correctable":true,"safe":true,"edits":[[4,5,"y && y"]]}]},
+{"spec": "lint/multiple_comparison_spec.rb:5", "ruby": "2.7",
+"source": [
+"x < y <= z",
+""],
+"corrected": [
+"x < y && y <= z",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"warning","message":"Use the `&&` operator to compare multiple values.","correctable":true,"safe":true,"edits":[[4,5,"y && y"]]}]},
+{"spec": "lint/multiple_comparison_spec.rb:5", "ruby": "2.7",
+"source": [
+"x < y >= z",
+""],
+"corrected": [
+"x < y && y >= z",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"warning","message":"Use the `&&` operator to compare multiple values.","correctable":true,"safe":true,"edits":[[4,5,"y && y"]]}]},
+{"spec": "lint/multiple_comparison_spec.rb:5", "ruby": "2.7",
+"source": [
+"x > y < z",
+""],
+"corrected": [
+"x > y && y < z",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"warning","message":"Use the `&&` operator to compare multiple values.","correctable":true,"safe":true,"edits":[[4,5,"y && y"]]}]},
+{"spec": "lint/multiple_comparison_spec.rb:5", "ruby": "2.7",
+"source": [
+"x > y > z",
+""],
+"corrected": [
+"x > y && y > z",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"warning","message":"Use the `&&` operator to compare multiple values.","correctable":true,"safe":true,"edits":[[4,5,"y && y"]]}]},
+{"spec": "lint/multiple_comparison_spec.rb:5", "ruby": "2.7",
+"source": [
+"x > y <= z",
+""],
+"corrected": [
+"x > y && y <= z",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"warning","message":"Use the `&&` operator to compare multiple values.","correctable":true,"safe":true,"edits":[[4,5,"y && y"]]}]},
+{"spec": "lint/multiple_comparison_spec.rb:5", "ruby": "2.7",
+"source": [
+"x > y >= z",
+""],
+"corrected": [
+"x > y && y >= z",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"warning","message":"Use the `&&` operator to compare multiple values.","correctable":true,"safe":true,"edits":[[4,5,"y && y"]]}]},
+{"spec": "lint/multiple_comparison_spec.rb:5", "ruby": "2.7",
+"source": [
+"x <= y < z",
+""],
+"corrected": [
+"x <= y && y < z",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"warning","message":"Use the `&&` operator to compare multiple values.","correctable":true,"safe":true,"edits":[[5,6,"y && y"]]}]},
+{"spec": "lint/multiple_comparison_spec.rb:5", "ruby": "2.7",
+"source": [
+"x <= y > z",
+""],
+"corrected": [
+"x <= y && y > z",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"warning","message":"Use the `&&` operator to compare multiple values.","correctable":true,"safe":true,"edits":[[5,6,"y && y"]]}]},
+{"spec": "lint/multiple_comparison_spec.rb:5", "ruby": "2.7",
+"source": [
+"x <= y <= z",
+""],
+"corrected": [
+"x <= y && y <= z",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"warning","message":"Use the `&&` operator to compare multiple values.","correctable":true,"safe":true,"edits":[[5,6,"y && y"]]}]},
+{"spec": "lint/multiple_comparison_spec.rb:5", "ruby": "2.7",
+"source": [
+"x <= y >= z",
+""],
+"corrected": [
+"x <= y && y >= z",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"warning","message":"Use the `&&` operator to compare multiple values.","correctable":true,"safe":true,"edits":[[5,6,"y && y"]]}]},
+{"spec": "lint/multiple_comparison_spec.rb:5", "ruby": "2.7",
+"source": [
+"x >= y < z",
+""],
+"corrected": [
+"x >= y && y < z",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"warning","message":"Use the `&&` operator to compare multiple values.","correctable":true,"safe":true,"edits":[[5,6,"y && y"]]}]},
+{"spec": "lint/multiple_comparison_spec.rb:5", "ruby": "2.7",
+"source": [
+"x >= y > z",
+""],
+"corrected": [
+"x >= y && y > z",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"warning","message":"Use the `&&` operator to compare multiple values.","correctable":true,"safe":true,"edits":[[5,6,"y && y"]]}]},
+{"spec": "lint/multiple_comparison_spec.rb:5", "ruby": "2.7",
+"source": [
+"x >= y <= z",
+""],
+"corrected": [
+"x >= y && y <= z",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"warning","message":"Use the `&&` operator to compare multiple values.","correctable":true,"safe":true,"edits":[[5,6,"y && y"]]}]},
+{"spec": "lint/multiple_comparison_spec.rb:5", "ruby": "2.7",
+"source": [
+"x >= y >= z",
+""],
+"corrected": [
+"x >= y && y >= z",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"warning","message":"Use the `&&` operator to compare multiple values.","correctable":true,"safe":true,"edits":[[5,6,"y && y"]]}]}
+]
+}

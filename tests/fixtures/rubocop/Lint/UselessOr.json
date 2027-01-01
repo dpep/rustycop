@@ -1,0 +1,926 @@
+{
+"cop": "Lint/UselessOr",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/useless_or_spec.rb:5", "ruby": "2.7",
+"source": [
+"x.to_a || fallback",
+""],
+"corrected": [
+"x.to_a",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_a` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,18,"x.to_a"]]}]},
+{"spec": "lint/useless_or_spec.rb:16", "ruby": "2.7",
+"source": [
+"x.to_a or fallback",
+""],
+"corrected": [
+"x.to_a",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_a` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,18,"x.to_a"]]}]},
+{"spec": "lint/useless_or_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.to_a || fallback || other_fallback",
+""],
+"corrected": [
+"x.to_a",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_a` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,18,"x.to_a"]]}]},
+{"spec": "lint/useless_or_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.to_a || other_fallback",
+""],
+"offenses": [{"at":[1,8,1,24,17],"severity":"warning","message":"`other_fallback` will never evaluate because `x.to_a` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,24,"x.to_a"]]}]},
+{"spec": "lint/useless_or_spec.rb:38", "ruby": "2.7",
+"source": [
+"foo || x.to_a || fallback",
+""],
+"corrected": [
+"foo || x.to_a",
+""],
+"offenses": [{"at":[1,15,1,25,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_a` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,25,"foo || x.to_a"]]}]},
+{"spec": "lint/useless_or_spec.rb:49", "ruby": "2.7",
+"source": [
+"(foo || x.to_a) || fallback",
+""],
+"corrected": [
+"(foo || x.to_a)",
+""],
+"offenses": [{"at":[1,17,1,27,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_a` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,27,"(foo || x.to_a)"]]}]},
+{"spec": "lint/useless_or_spec.rb:60", "ruby": "2.7",
+"source": [
+"(foo || x.to_a) && operand",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:66", "ruby": "2.7",
+"source": [
+"foo || x.to_a",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:72", "ruby": "2.7",
+"source": [
+"x&.to_a || fallback",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:78", "ruby": "2.7",
+"source": [
+"x.to_a",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:5", "ruby": "2.7",
+"source": [
+"x.to_c || fallback",
+""],
+"corrected": [
+"x.to_c",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_c` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,18,"x.to_c"]]}]},
+{"spec": "lint/useless_or_spec.rb:16", "ruby": "2.7",
+"source": [
+"x.to_c or fallback",
+""],
+"corrected": [
+"x.to_c",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_c` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,18,"x.to_c"]]}]},
+{"spec": "lint/useless_or_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.to_c || fallback || other_fallback",
+""],
+"corrected": [
+"x.to_c",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_c` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,18,"x.to_c"]]}]},
+{"spec": "lint/useless_or_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.to_c || other_fallback",
+""],
+"offenses": [{"at":[1,8,1,24,17],"severity":"warning","message":"`other_fallback` will never evaluate because `x.to_c` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,24,"x.to_c"]]}]},
+{"spec": "lint/useless_or_spec.rb:38", "ruby": "2.7",
+"source": [
+"foo || x.to_c || fallback",
+""],
+"corrected": [
+"foo || x.to_c",
+""],
+"offenses": [{"at":[1,15,1,25,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_c` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,25,"foo || x.to_c"]]}]},
+{"spec": "lint/useless_or_spec.rb:49", "ruby": "2.7",
+"source": [
+"(foo || x.to_c) || fallback",
+""],
+"corrected": [
+"(foo || x.to_c)",
+""],
+"offenses": [{"at":[1,17,1,27,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_c` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,27,"(foo || x.to_c)"]]}]},
+{"spec": "lint/useless_or_spec.rb:60", "ruby": "2.7",
+"source": [
+"(foo || x.to_c) && operand",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:66", "ruby": "2.7",
+"source": [
+"foo || x.to_c",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:72", "ruby": "2.7",
+"source": [
+"x&.to_c || fallback",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:78", "ruby": "2.7",
+"source": [
+"x.to_c",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:5", "ruby": "2.7",
+"source": [
+"x.to_d || fallback",
+""],
+"corrected": [
+"x.to_d",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_d` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,18,"x.to_d"]]}]},
+{"spec": "lint/useless_or_spec.rb:16", "ruby": "2.7",
+"source": [
+"x.to_d or fallback",
+""],
+"corrected": [
+"x.to_d",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_d` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,18,"x.to_d"]]}]},
+{"spec": "lint/useless_or_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.to_d || fallback || other_fallback",
+""],
+"corrected": [
+"x.to_d",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_d` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,18,"x.to_d"]]}]},
+{"spec": "lint/useless_or_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.to_d || other_fallback",
+""],
+"offenses": [{"at":[1,8,1,24,17],"severity":"warning","message":"`other_fallback` will never evaluate because `x.to_d` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,24,"x.to_d"]]}]},
+{"spec": "lint/useless_or_spec.rb:38", "ruby": "2.7",
+"source": [
+"foo || x.to_d || fallback",
+""],
+"corrected": [
+"foo || x.to_d",
+""],
+"offenses": [{"at":[1,15,1,25,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_d` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,25,"foo || x.to_d"]]}]},
+{"spec": "lint/useless_or_spec.rb:49", "ruby": "2.7",
+"source": [
+"(foo || x.to_d) || fallback",
+""],
+"corrected": [
+"(foo || x.to_d)",
+""],
+"offenses": [{"at":[1,17,1,27,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_d` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,27,"(foo || x.to_d)"]]}]},
+{"spec": "lint/useless_or_spec.rb:60", "ruby": "2.7",
+"source": [
+"(foo || x.to_d) && operand",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:66", "ruby": "2.7",
+"source": [
+"foo || x.to_d",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:72", "ruby": "2.7",
+"source": [
+"x&.to_d || fallback",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:78", "ruby": "2.7",
+"source": [
+"x.to_d",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:5", "ruby": "2.7",
+"source": [
+"x.to_i || fallback",
+""],
+"corrected": [
+"x.to_i",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_i` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,18,"x.to_i"]]}]},
+{"spec": "lint/useless_or_spec.rb:16", "ruby": "2.7",
+"source": [
+"x.to_i or fallback",
+""],
+"corrected": [
+"x.to_i",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_i` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,18,"x.to_i"]]}]},
+{"spec": "lint/useless_or_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.to_i || fallback || other_fallback",
+""],
+"corrected": [
+"x.to_i",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_i` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,18,"x.to_i"]]}]},
+{"spec": "lint/useless_or_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.to_i || other_fallback",
+""],
+"offenses": [{"at":[1,8,1,24,17],"severity":"warning","message":"`other_fallback` will never evaluate because `x.to_i` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,24,"x.to_i"]]}]},
+{"spec": "lint/useless_or_spec.rb:38", "ruby": "2.7",
+"source": [
+"foo || x.to_i || fallback",
+""],
+"corrected": [
+"foo || x.to_i",
+""],
+"offenses": [{"at":[1,15,1,25,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_i` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,25,"foo || x.to_i"]]}]},
+{"spec": "lint/useless_or_spec.rb:49", "ruby": "2.7",
+"source": [
+"(foo || x.to_i) || fallback",
+""],
+"corrected": [
+"(foo || x.to_i)",
+""],
+"offenses": [{"at":[1,17,1,27,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_i` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,27,"(foo || x.to_i)"]]}]},
+{"spec": "lint/useless_or_spec.rb:60", "ruby": "2.7",
+"source": [
+"(foo || x.to_i) && operand",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:66", "ruby": "2.7",
+"source": [
+"foo || x.to_i",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:72", "ruby": "2.7",
+"source": [
+"x&.to_i || fallback",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:78", "ruby": "2.7",
+"source": [
+"x.to_i",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:5", "ruby": "2.7",
+"source": [
+"x.to_f || fallback",
+""],
+"corrected": [
+"x.to_f",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_f` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,18,"x.to_f"]]}]},
+{"spec": "lint/useless_or_spec.rb:16", "ruby": "2.7",
+"source": [
+"x.to_f or fallback",
+""],
+"corrected": [
+"x.to_f",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_f` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,18,"x.to_f"]]}]},
+{"spec": "lint/useless_or_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.to_f || fallback || other_fallback",
+""],
+"corrected": [
+"x.to_f",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_f` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,18,"x.to_f"]]}]},
+{"spec": "lint/useless_or_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.to_f || other_fallback",
+""],
+"offenses": [{"at":[1,8,1,24,17],"severity":"warning","message":"`other_fallback` will never evaluate because `x.to_f` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,24,"x.to_f"]]}]},
+{"spec": "lint/useless_or_spec.rb:38", "ruby": "2.7",
+"source": [
+"foo || x.to_f || fallback",
+""],
+"corrected": [
+"foo || x.to_f",
+""],
+"offenses": [{"at":[1,15,1,25,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_f` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,25,"foo || x.to_f"]]}]},
+{"spec": "lint/useless_or_spec.rb:49", "ruby": "2.7",
+"source": [
+"(foo || x.to_f) || fallback",
+""],
+"corrected": [
+"(foo || x.to_f)",
+""],
+"offenses": [{"at":[1,17,1,27,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_f` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,27,"(foo || x.to_f)"]]}]},
+{"spec": "lint/useless_or_spec.rb:60", "ruby": "2.7",
+"source": [
+"(foo || x.to_f) && operand",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:66", "ruby": "2.7",
+"source": [
+"foo || x.to_f",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:72", "ruby": "2.7",
+"source": [
+"x&.to_f || fallback",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:78", "ruby": "2.7",
+"source": [
+"x.to_f",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:5", "ruby": "2.7",
+"source": [
+"x.to_h || fallback",
+""],
+"corrected": [
+"x.to_h",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_h` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,18,"x.to_h"]]}]},
+{"spec": "lint/useless_or_spec.rb:16", "ruby": "2.7",
+"source": [
+"x.to_h or fallback",
+""],
+"corrected": [
+"x.to_h",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_h` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,18,"x.to_h"]]}]},
+{"spec": "lint/useless_or_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.to_h || fallback || other_fallback",
+""],
+"corrected": [
+"x.to_h",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_h` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,18,"x.to_h"]]}]},
+{"spec": "lint/useless_or_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.to_h || other_fallback",
+""],
+"offenses": [{"at":[1,8,1,24,17],"severity":"warning","message":"`other_fallback` will never evaluate because `x.to_h` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,24,"x.to_h"]]}]},
+{"spec": "lint/useless_or_spec.rb:38", "ruby": "2.7",
+"source": [
+"foo || x.to_h || fallback",
+""],
+"corrected": [
+"foo || x.to_h",
+""],
+"offenses": [{"at":[1,15,1,25,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_h` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,25,"foo || x.to_h"]]}]},
+{"spec": "lint/useless_or_spec.rb:49", "ruby": "2.7",
+"source": [
+"(foo || x.to_h) || fallback",
+""],
+"corrected": [
+"(foo || x.to_h)",
+""],
+"offenses": [{"at":[1,17,1,27,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_h` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,27,"(foo || x.to_h)"]]}]},
+{"spec": "lint/useless_or_spec.rb:60", "ruby": "2.7",
+"source": [
+"(foo || x.to_h) && operand",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:66", "ruby": "2.7",
+"source": [
+"foo || x.to_h",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:72", "ruby": "2.7",
+"source": [
+"x&.to_h || fallback",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:78", "ruby": "2.7",
+"source": [
+"x.to_h",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:5", "ruby": "2.7",
+"source": [
+"x.to_r || fallback",
+""],
+"corrected": [
+"x.to_r",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_r` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,18,"x.to_r"]]}]},
+{"spec": "lint/useless_or_spec.rb:16", "ruby": "2.7",
+"source": [
+"x.to_r or fallback",
+""],
+"corrected": [
+"x.to_r",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_r` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,18,"x.to_r"]]}]},
+{"spec": "lint/useless_or_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.to_r || fallback || other_fallback",
+""],
+"corrected": [
+"x.to_r",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_r` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,18,"x.to_r"]]}]},
+{"spec": "lint/useless_or_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.to_r || other_fallback",
+""],
+"offenses": [{"at":[1,8,1,24,17],"severity":"warning","message":"`other_fallback` will never evaluate because `x.to_r` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,24,"x.to_r"]]}]},
+{"spec": "lint/useless_or_spec.rb:38", "ruby": "2.7",
+"source": [
+"foo || x.to_r || fallback",
+""],
+"corrected": [
+"foo || x.to_r",
+""],
+"offenses": [{"at":[1,15,1,25,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_r` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,25,"foo || x.to_r"]]}]},
+{"spec": "lint/useless_or_spec.rb:49", "ruby": "2.7",
+"source": [
+"(foo || x.to_r) || fallback",
+""],
+"corrected": [
+"(foo || x.to_r)",
+""],
+"offenses": [{"at":[1,17,1,27,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_r` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,27,"(foo || x.to_r)"]]}]},
+{"spec": "lint/useless_or_spec.rb:60", "ruby": "2.7",
+"source": [
+"(foo || x.to_r) && operand",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:66", "ruby": "2.7",
+"source": [
+"foo || x.to_r",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:72", "ruby": "2.7",
+"source": [
+"x&.to_r || fallback",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:78", "ruby": "2.7",
+"source": [
+"x.to_r",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:5", "ruby": "2.7",
+"source": [
+"x.to_s || fallback",
+""],
+"corrected": [
+"x.to_s",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_s` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,18,"x.to_s"]]}]},
+{"spec": "lint/useless_or_spec.rb:16", "ruby": "2.7",
+"source": [
+"x.to_s or fallback",
+""],
+"corrected": [
+"x.to_s",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_s` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,18,"x.to_s"]]}]},
+{"spec": "lint/useless_or_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.to_s || fallback || other_fallback",
+""],
+"corrected": [
+"x.to_s",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_s` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,18,"x.to_s"]]}]},
+{"spec": "lint/useless_or_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.to_s || other_fallback",
+""],
+"offenses": [{"at":[1,8,1,24,17],"severity":"warning","message":"`other_fallback` will never evaluate because `x.to_s` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,24,"x.to_s"]]}]},
+{"spec": "lint/useless_or_spec.rb:38", "ruby": "2.7",
+"source": [
+"foo || x.to_s || fallback",
+""],
+"corrected": [
+"foo || x.to_s",
+""],
+"offenses": [{"at":[1,15,1,25,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_s` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,25,"foo || x.to_s"]]}]},
+{"spec": "lint/useless_or_spec.rb:49", "ruby": "2.7",
+"source": [
+"(foo || x.to_s) || fallback",
+""],
+"corrected": [
+"(foo || x.to_s)",
+""],
+"offenses": [{"at":[1,17,1,27,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_s` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,27,"(foo || x.to_s)"]]}]},
+{"spec": "lint/useless_or_spec.rb:60", "ruby": "2.7",
+"source": [
+"(foo || x.to_s) && operand",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:66", "ruby": "2.7",
+"source": [
+"foo || x.to_s",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:72", "ruby": "2.7",
+"source": [
+"x&.to_s || fallback",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:78", "ruby": "2.7",
+"source": [
+"x.to_s",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:5", "ruby": "2.7",
+"source": [
+"x.to_sym || fallback",
+""],
+"corrected": [
+"x.to_sym",
+""],
+"offenses": [{"at":[1,10,1,20,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_sym` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,20,"x.to_sym"]]}]},
+{"spec": "lint/useless_or_spec.rb:16", "ruby": "2.7",
+"source": [
+"x.to_sym or fallback",
+""],
+"corrected": [
+"x.to_sym",
+""],
+"offenses": [{"at":[1,10,1,20,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_sym` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,20,"x.to_sym"]]}]},
+{"spec": "lint/useless_or_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.to_sym || fallback || other_fallback",
+""],
+"corrected": [
+"x.to_sym",
+""],
+"offenses": [{"at":[1,10,1,20,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_sym` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,20,"x.to_sym"]]}]},
+{"spec": "lint/useless_or_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.to_sym || other_fallback",
+""],
+"offenses": [{"at":[1,10,1,26,17],"severity":"warning","message":"`other_fallback` will never evaluate because `x.to_sym` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,26,"x.to_sym"]]}]},
+{"spec": "lint/useless_or_spec.rb:38", "ruby": "2.7",
+"source": [
+"foo || x.to_sym || fallback",
+""],
+"corrected": [
+"foo || x.to_sym",
+""],
+"offenses": [{"at":[1,17,1,27,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_sym` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,27,"foo || x.to_sym"]]}]},
+{"spec": "lint/useless_or_spec.rb:49", "ruby": "2.7",
+"source": [
+"(foo || x.to_sym) || fallback",
+""],
+"corrected": [
+"(foo || x.to_sym)",
+""],
+"offenses": [{"at":[1,19,1,29,11],"severity":"warning","message":"`fallback` will never evaluate because `x.to_sym` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,29,"(foo || x.to_sym)"]]}]},
+{"spec": "lint/useless_or_spec.rb:60", "ruby": "2.7",
+"source": [
+"(foo || x.to_sym) && operand",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:66", "ruby": "2.7",
+"source": [
+"foo || x.to_sym",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:72", "ruby": "2.7",
+"source": [
+"x&.to_sym || fallback",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:78", "ruby": "2.7",
+"source": [
+"x.to_sym",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:5", "ruby": "2.7",
+"source": [
+"x.intern || fallback",
+""],
+"corrected": [
+"x.intern",
+""],
+"offenses": [{"at":[1,10,1,20,11],"severity":"warning","message":"`fallback` will never evaluate because `x.intern` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,20,"x.intern"]]}]},
+{"spec": "lint/useless_or_spec.rb:16", "ruby": "2.7",
+"source": [
+"x.intern or fallback",
+""],
+"corrected": [
+"x.intern",
+""],
+"offenses": [{"at":[1,10,1,20,11],"severity":"warning","message":"`fallback` will never evaluate because `x.intern` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,20,"x.intern"]]}]},
+{"spec": "lint/useless_or_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.intern || fallback || other_fallback",
+""],
+"corrected": [
+"x.intern",
+""],
+"offenses": [{"at":[1,10,1,20,11],"severity":"warning","message":"`fallback` will never evaluate because `x.intern` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,20,"x.intern"]]}]},
+{"spec": "lint/useless_or_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.intern || other_fallback",
+""],
+"offenses": [{"at":[1,10,1,26,17],"severity":"warning","message":"`other_fallback` will never evaluate because `x.intern` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,26,"x.intern"]]}]},
+{"spec": "lint/useless_or_spec.rb:38", "ruby": "2.7",
+"source": [
+"foo || x.intern || fallback",
+""],
+"corrected": [
+"foo || x.intern",
+""],
+"offenses": [{"at":[1,17,1,27,11],"severity":"warning","message":"`fallback` will never evaluate because `x.intern` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,27,"foo || x.intern"]]}]},
+{"spec": "lint/useless_or_spec.rb:49", "ruby": "2.7",
+"source": [
+"(foo || x.intern) || fallback",
+""],
+"corrected": [
+"(foo || x.intern)",
+""],
+"offenses": [{"at":[1,19,1,29,11],"severity":"warning","message":"`fallback` will never evaluate because `x.intern` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,29,"(foo || x.intern)"]]}]},
+{"spec": "lint/useless_or_spec.rb:60", "ruby": "2.7",
+"source": [
+"(foo || x.intern) && operand",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:66", "ruby": "2.7",
+"source": [
+"foo || x.intern",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:72", "ruby": "2.7",
+"source": [
+"x&.intern || fallback",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:78", "ruby": "2.7",
+"source": [
+"x.intern",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:5", "ruby": "2.7",
+"source": [
+"x.inspect || fallback",
+""],
+"corrected": [
+"x.inspect",
+""],
+"offenses": [{"at":[1,11,1,21,11],"severity":"warning","message":"`fallback` will never evaluate because `x.inspect` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,21,"x.inspect"]]}]},
+{"spec": "lint/useless_or_spec.rb:16", "ruby": "2.7",
+"source": [
+"x.inspect or fallback",
+""],
+"corrected": [
+"x.inspect",
+""],
+"offenses": [{"at":[1,11,1,21,11],"severity":"warning","message":"`fallback` will never evaluate because `x.inspect` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,21,"x.inspect"]]}]},
+{"spec": "lint/useless_or_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.inspect || fallback || other_fallback",
+""],
+"corrected": [
+"x.inspect",
+""],
+"offenses": [{"at":[1,11,1,21,11],"severity":"warning","message":"`fallback` will never evaluate because `x.inspect` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,21,"x.inspect"]]}]},
+{"spec": "lint/useless_or_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.inspect || other_fallback",
+""],
+"offenses": [{"at":[1,11,1,27,17],"severity":"warning","message":"`other_fallback` will never evaluate because `x.inspect` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,27,"x.inspect"]]}]},
+{"spec": "lint/useless_or_spec.rb:38", "ruby": "2.7",
+"source": [
+"foo || x.inspect || fallback",
+""],
+"corrected": [
+"foo || x.inspect",
+""],
+"offenses": [{"at":[1,18,1,28,11],"severity":"warning","message":"`fallback` will never evaluate because `x.inspect` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,28,"foo || x.inspect"]]}]},
+{"spec": "lint/useless_or_spec.rb:49", "ruby": "2.7",
+"source": [
+"(foo || x.inspect) || fallback",
+""],
+"corrected": [
+"(foo || x.inspect)",
+""],
+"offenses": [{"at":[1,20,1,30,11],"severity":"warning","message":"`fallback` will never evaluate because `x.inspect` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,30,"(foo || x.inspect)"]]}]},
+{"spec": "lint/useless_or_spec.rb:60", "ruby": "2.7",
+"source": [
+"(foo || x.inspect) && operand",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:66", "ruby": "2.7",
+"source": [
+"foo || x.inspect",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:72", "ruby": "2.7",
+"source": [
+"x&.inspect || fallback",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:78", "ruby": "2.7",
+"source": [
+"x.inspect",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:5", "ruby": "2.7",
+"source": [
+"x.hash || fallback",
+""],
+"corrected": [
+"x.hash",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"`fallback` will never evaluate because `x.hash` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,18,"x.hash"]]}]},
+{"spec": "lint/useless_or_spec.rb:16", "ruby": "2.7",
+"source": [
+"x.hash or fallback",
+""],
+"corrected": [
+"x.hash",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"`fallback` will never evaluate because `x.hash` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,18,"x.hash"]]}]},
+{"spec": "lint/useless_or_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.hash || fallback || other_fallback",
+""],
+"corrected": [
+"x.hash",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"`fallback` will never evaluate because `x.hash` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,18,"x.hash"]]}]},
+{"spec": "lint/useless_or_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.hash || other_fallback",
+""],
+"offenses": [{"at":[1,8,1,24,17],"severity":"warning","message":"`other_fallback` will never evaluate because `x.hash` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,24,"x.hash"]]}]},
+{"spec": "lint/useless_or_spec.rb:38", "ruby": "2.7",
+"source": [
+"foo || x.hash || fallback",
+""],
+"corrected": [
+"foo || x.hash",
+""],
+"offenses": [{"at":[1,15,1,25,11],"severity":"warning","message":"`fallback` will never evaluate because `x.hash` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,25,"foo || x.hash"]]}]},
+{"spec": "lint/useless_or_spec.rb:49", "ruby": "2.7",
+"source": [
+"(foo || x.hash) || fallback",
+""],
+"corrected": [
+"(foo || x.hash)",
+""],
+"offenses": [{"at":[1,17,1,27,11],"severity":"warning","message":"`fallback` will never evaluate because `x.hash` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,27,"(foo || x.hash)"]]}]},
+{"spec": "lint/useless_or_spec.rb:60", "ruby": "2.7",
+"source": [
+"(foo || x.hash) && operand",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:66", "ruby": "2.7",
+"source": [
+"foo || x.hash",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:72", "ruby": "2.7",
+"source": [
+"x&.hash || fallback",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:78", "ruby": "2.7",
+"source": [
+"x.hash",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:5", "ruby": "2.7",
+"source": [
+"x.object_id || fallback",
+""],
+"corrected": [
+"x.object_id",
+""],
+"offenses": [{"at":[1,13,1,23,11],"severity":"warning","message":"`fallback` will never evaluate because `x.object_id` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,23,"x.object_id"]]}]},
+{"spec": "lint/useless_or_spec.rb:16", "ruby": "2.7",
+"source": [
+"x.object_id or fallback",
+""],
+"corrected": [
+"x.object_id",
+""],
+"offenses": [{"at":[1,13,1,23,11],"severity":"warning","message":"`fallback` will never evaluate because `x.object_id` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,23,"x.object_id"]]}]},
+{"spec": "lint/useless_or_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.object_id || fallback || other_fallback",
+""],
+"corrected": [
+"x.object_id",
+""],
+"offenses": [{"at":[1,13,1,23,11],"severity":"warning","message":"`fallback` will never evaluate because `x.object_id` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,23,"x.object_id"]]}]},
+{"spec": "lint/useless_or_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.object_id || other_fallback",
+""],
+"offenses": [{"at":[1,13,1,29,17],"severity":"warning","message":"`other_fallback` will never evaluate because `x.object_id` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,29,"x.object_id"]]}]},
+{"spec": "lint/useless_or_spec.rb:38", "ruby": "2.7",
+"source": [
+"foo || x.object_id || fallback",
+""],
+"corrected": [
+"foo || x.object_id",
+""],
+"offenses": [{"at":[1,20,1,30,11],"severity":"warning","message":"`fallback` will never evaluate because `x.object_id` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,30,"foo || x.object_id"]]}]},
+{"spec": "lint/useless_or_spec.rb:49", "ruby": "2.7",
+"source": [
+"(foo || x.object_id) || fallback",
+""],
+"corrected": [
+"(foo || x.object_id)",
+""],
+"offenses": [{"at":[1,22,1,32,11],"severity":"warning","message":"`fallback` will never evaluate because `x.object_id` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,32,"(foo || x.object_id)"]]}]},
+{"spec": "lint/useless_or_spec.rb:60", "ruby": "2.7",
+"source": [
+"(foo || x.object_id) && operand",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:66", "ruby": "2.7",
+"source": [
+"foo || x.object_id",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:72", "ruby": "2.7",
+"source": [
+"x&.object_id || fallback",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:78", "ruby": "2.7",
+"source": [
+"x.object_id",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:5", "ruby": "2.7",
+"source": [
+"x.__id__ || fallback",
+""],
+"corrected": [
+"x.__id__",
+""],
+"offenses": [{"at":[1,10,1,20,11],"severity":"warning","message":"`fallback` will never evaluate because `x.__id__` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,20,"x.__id__"]]}]},
+{"spec": "lint/useless_or_spec.rb:16", "ruby": "2.7",
+"source": [
+"x.__id__ or fallback",
+""],
+"corrected": [
+"x.__id__",
+""],
+"offenses": [{"at":[1,10,1,20,11],"severity":"warning","message":"`fallback` will never evaluate because `x.__id__` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,20,"x.__id__"]]}]},
+{"spec": "lint/useless_or_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.__id__ || fallback || other_fallback",
+""],
+"corrected": [
+"x.__id__",
+""],
+"offenses": [{"at":[1,10,1,20,11],"severity":"warning","message":"`fallback` will never evaluate because `x.__id__` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,20,"x.__id__"]]}]},
+{"spec": "lint/useless_or_spec.rb:27", "ruby": "2.7",
+"source": [
+"x.__id__ || other_fallback",
+""],
+"offenses": [{"at":[1,10,1,26,17],"severity":"warning","message":"`other_fallback` will never evaluate because `x.__id__` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,26,"x.__id__"]]}]},
+{"spec": "lint/useless_or_spec.rb:38", "ruby": "2.7",
+"source": [
+"foo || x.__id__ || fallback",
+""],
+"corrected": [
+"foo || x.__id__",
+""],
+"offenses": [{"at":[1,17,1,27,11],"severity":"warning","message":"`fallback` will never evaluate because `x.__id__` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,27,"foo || x.__id__"]]}]},
+{"spec": "lint/useless_or_spec.rb:49", "ruby": "2.7",
+"source": [
+"(foo || x.__id__) || fallback",
+""],
+"corrected": [
+"(foo || x.__id__)",
+""],
+"offenses": [{"at":[1,19,1,29,11],"severity":"warning","message":"`fallback` will never evaluate because `x.__id__` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,29,"(foo || x.__id__)"]]}]},
+{"spec": "lint/useless_or_spec.rb:60", "ruby": "2.7",
+"source": [
+"(foo || x.__id__) && operand",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:66", "ruby": "2.7",
+"source": [
+"foo || x.__id__",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:72", "ruby": "2.7",
+"source": [
+"x&.__id__ || fallback",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:78", "ruby": "2.7",
+"source": [
+"x.__id__",
+""],
+"offenses": []},
+{"spec": "lint/useless_or_spec.rb:85", "ruby": "2.7",
+"source": [
+"x.foo || fallback",
+""],
+"offenses": []}
+]
+}

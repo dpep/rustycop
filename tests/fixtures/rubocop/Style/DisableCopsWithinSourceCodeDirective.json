@@ -1,0 +1,381 @@
+{
+"cop": "Style/DisableCopsWithinSourceCodeDirective",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AllowedCops": [],
+"DisallowedCops": [],
+"AllowWithReason": false,
+"AllowedDirectives": [],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:4", "ruby": "2.7",
+"source": [
+"def foo # rubocop:disable Metrics/CyclomaticComplexity",
+"end",
+""],
+"corrected": [
+"def foo ",
+"end",
+""],
+"offenses": [{"at":[1,9,1,54,46],"severity":"convention","message":"RuboCop disable/enable directives are not permitted.","correctable":true,"safe":true,"edits":[[8,54,""]]}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:17", "ruby": "2.7",
+"source": [
+"def foo # rubocop:enable Metrics/CyclomaticComplexity",
+"end",
+""],
+"corrected": [
+"def foo ",
+"end",
+""],
+"offenses": [{"at":[1,9,1,53,45],"severity":"convention","message":"RuboCop disable/enable directives are not permitted.","correctable":true,"safe":true,"edits":[[8,53,""]]}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:30", "ruby": "2.7",
+"source": [
+"def foo # rubocop:enable all",
+"end",
+""],
+"corrected": [
+"def foo ",
+"end",
+""],
+"offenses": [{"at":[1,9,1,28,20],"severity":"convention","message":"RuboCop disable/enable directives are not permitted.","correctable":true,"safe":true,"edits":[[8,28,""]]}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:357", "ruby": "2.7",
+"source": [
+"# rubocop:disable-next Metrics/AbcSize",
+"def foo",
+"end",
+""],
+"corrected": [
+"",
+"def foo",
+"end",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"RuboCop disable/enable directives are not permitted.","correctable":true,"safe":true,"edits":[[0,38,""]]}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:47", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"AllowedCops":["Metrics/CyclomaticComplexity","Metrics/AbcSize"]}},
+"source": [
+"def foo # rubocop:disable Metrics/CyclomaticComplexity",
+"end",
+""],
+"offenses": []},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:56", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"AllowedCops":["Metrics/CyclomaticComplexity","Metrics/AbcSize"]}},
+"source": [
+"def foo # rubocop:disable Layout/LineLength",
+"end",
+""],
+"corrected": [
+"def foo ",
+"end",
+""],
+"offenses": [{"at":[1,9,1,43,35],"severity":"convention","message":"RuboCop disable/enable directives for `Layout/LineLength` are not permitted.","correctable":true,"safe":true,"edits":[[8,43,""]]}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:71", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"AllowedCops":["Metrics/CyclomaticComplexity","Metrics/AbcSize"]}},
+"source": [
+"def foo # rubocop:disable Metrics/AbcSize, Layout/LineLength, Metrics/CyclomaticComplexity, Style/AndOr",
+"end",
+""],
+"corrected": [
+"def foo # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity",
+"end",
+""],
+"offenses": [{"at":[1,9,1,103,95],"severity":"convention","message":"RuboCop disable/enable directives for `Layout/LineLength`, `Style/AndOr` are not permitted.","correctable":true,"safe":true,"edits":[[8,103,"# rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Style/AndOr"]]}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:71", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"AllowedCops":["Metrics/CyclomaticComplexity","Metrics/AbcSize"]}},
+"source": [
+"def foo # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Style/AndOr",
+"end",
+""],
+"offenses": [{"at":[1,9,1,84,76],"severity":"convention","message":"RuboCop disable/enable directives for `Style/AndOr` are not permitted.","correctable":true,"safe":true,"edits":[[8,84,"# rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity"]]}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:86", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"AllowedCops":["Metrics/CyclomaticComplexity","Metrics/AbcSize"]}},
+"source": [
+"# comment",
+"",
+"class Foo",
+"end",
+""],
+"offenses": []},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:100", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"AllowedDirectives":["todo"]}},
+"source": [
+"x = 0 # rubocop:todo Layout/SpaceAroundOperators",
+""],
+"offenses": []},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:100", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"AllowedDirectives":["todo"]}},
+"source": [
+"y = 0 # rubocop:disable Layout/SpaceAroundOperators",
+""],
+"offenses": [{"at":[1,7,1,51,45],"severity":"convention","message":"RuboCop disable/enable directives are not permitted.","correctable":true,"safe":true,"edits":[[6,51,""]]}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:113", "ruby": "2.7",
+"source": [
+"# rubocop:push -Metrics/AbcSize",
+"# rubocop:push",
+"def foo",
+"end",
+"# rubocop:pop",
+"# rubocop:pop",
+""],
+"corrected": [
+"",
+"# rubocop:push",
+"def foo",
+"end",
+"# rubocop:pop",
+"",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"RuboCop disable/enable directives are not permitted.","correctable":true,"safe":true,"edits":[[0,31,""],[73,86,""]]}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:134", "ruby": "2.7",
+"source": [
+"# rubocop:next -Metrics/AbcSize +Style/For",
+"def foo",
+"end",
+""],
+"corrected": [
+"",
+"def foo",
+"end",
+""],
+"offenses": [{"at":[1,1,1,42,42],"severity":"convention","message":"RuboCop disable/enable directives are not permitted.","correctable":true,"safe":true,"edits":[[0,42,""]]}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:152", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"AllowedCops":["Metrics"]}},
+"source": [
+"# rubocop:push -Metrics/AbcSize -Metrics/MethodLength",
+"def foo",
+"end",
+"# rubocop:pop",
+""],
+"offenses": []},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:161", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"AllowedCops":["Metrics"]}},
+"source": [
+"# rubocop:push -Metrics/AbcSize -Layout/LineLength +Style/For -- legacy",
+"def foo",
+"end",
+"# rubocop:pop",
+""],
+"corrected": [
+"# rubocop:push -Metrics/AbcSize -- legacy",
+"def foo",
+"end",
+"# rubocop:pop",
+""],
+"offenses": [{"at":[1,1,1,71,71],"severity":"convention","message":"RuboCop disable/enable directives for `Layout/LineLength`, `Style/For` are not permitted.","correctable":true,"safe":true,"edits":[[0,61,"# rubocop:push -Metrics/AbcSize"]]}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:184", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"DisallowedCops":["Lint/Void","Security/Eval"]}},
+"source": [
+"foo # rubocop:disable Lint/Void",
+""],
+"corrected": [
+"foo ",
+""],
+"offenses": [{"at":[1,5,1,31,27],"severity":"convention","message":"RuboCop disable/enable directives for `Lint/Void` are not permitted.","correctable":true,"safe":true,"edits":[[4,31,""]]}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:197", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"DisallowedCops":["Lint/Void","Security/Eval"]}},
+"source": [
+"def foo # rubocop:disable Metrics/AbcSize",
+"end",
+""],
+"offenses": []},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:206", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"DisallowedCops":["Lint/Void","Security/Eval"]}},
+"source": [
+"foo # rubocop:disable Lint/Void, Lint/Void",
+""],
+"corrected": [
+"foo ",
+""],
+"offenses": [{"at":[1,5,1,42,38],"severity":"convention","message":"RuboCop disable/enable directives for `Lint/Void` are not permitted.","correctable":true,"safe":true,"edits":[[4,42,"# rubocop:disable Lint/Void"]]}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:219", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"DisallowedCops":["Lint/Void","Security/Eval"]}},
+"source": [
+"foo # rubocop:enable all",
+""],
+"corrected": [
+"foo ",
+""],
+"offenses": [{"at":[1,5,1,24,20],"severity":"convention","message":"RuboCop disable/enable directives for `all` are not permitted.","correctable":true,"safe":true,"edits":[[4,24,""]]}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:232", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"DisallowedCops":["Lint/Void","Security/Eval"]}},
+"source": [
+"foo # rubocop:disable all",
+""],
+"corrected": [
+"foo ",
+""],
+"offenses": [{"at":[1,5,1,25,21],"severity":"convention","message":"RuboCop disable/enable directives for `all` are not permitted.","correctable":true,"safe":true,"edits":[[4,25,""]]}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:245", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"DisallowedCops":["Lint/Void","Security/Eval"]}},
+"source": [
+"foo # rubocop:disable Metrics/AbcSize, Lint/Void, Style/AndOr",
+""],
+"corrected": [
+"foo # rubocop:disable Metrics/AbcSize, Style/AndOr",
+""],
+"offenses": [{"at":[1,5,1,61,57],"severity":"convention","message":"RuboCop disable/enable directives for `Lint/Void` are not permitted.","correctable":true,"safe":true,"edits":[[4,61,"# rubocop:disable Metrics/AbcSize, Style/AndOr"]]}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:258", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"DisallowedCops":["Lint/Void","Security/Eval"]}},
+"source": [
+"foo # rubocop:disable Lint/Void, Metrics/AbcSize, Security/Eval",
+""],
+"corrected": [
+"foo # rubocop:disable Metrics/AbcSize",
+""],
+"offenses": [{"at":[1,5,1,63,59],"severity":"convention","message":"RuboCop disable/enable directives for `Lint/Void`, `Security/Eval` are not permitted.","correctable":true,"safe":true,"edits":[[4,63,"# rubocop:disable Metrics/AbcSize, Security/Eval"]]}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:258", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"DisallowedCops":["Lint/Void","Security/Eval"]}},
+"source": [
+"foo # rubocop:disable Metrics/AbcSize, Security/Eval",
+""],
+"offenses": [{"at":[1,5,1,52,48],"severity":"convention","message":"RuboCop disable/enable directives for `Security/Eval` are not permitted.","correctable":true,"safe":true,"edits":[[4,52,"# rubocop:disable Metrics/AbcSize"]]}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:271", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"DisallowedCops":["Lint/Void","Security/Eval"]}},
+"source": [
+"# rubocop:enable Metrics/AbcSize",
+""],
+"offenses": []},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:279", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"DisallowedCops":["Lint/Void","Security/Eval"]}},
+"source": [
+"# comment",
+"",
+"class Foo",
+"end",
+""],
+"offenses": []},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:295", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"AllowedCops":["Lint/Void"],"DisallowedCops":["Security/Eval"]}},
+"source": [
+"foo # rubocop:disable Lint/Void, Security/Eval",
+""],
+"corrected": [
+"foo # rubocop:disable Lint/Void",
+""],
+"offenses": [{"at":[1,5,1,46,42],"severity":"convention","message":"RuboCop disable/enable directives for `Security/Eval` are not permitted.","correctable":true,"safe":true,"edits":[[4,46,"# rubocop:disable Lint/Void"]]}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:308", "ruby": "2.7",
+"source": [
+"# rubocop:disable Style/DisableCopsWithinSourceCodeDirective",
+"def foo # rubocop:disable Metrics/CyclomaticComplexity",
+"end",
+""],
+"corrected": [
+"",
+"def foo ",
+"end",
+""],
+"offenses": [
+{"at":[1,1,1,60,60],"severity":"convention","message":"RuboCop disable/enable directives are not permitted.","correctable":true,"safe":true,"edits":[[0,60,""]]},
+{"at":[2,9,2,54,46],"severity":"convention","message":"RuboCop disable/enable directives are not permitted.","correctable":true,"safe":true,"edits":[[69,115,""]]}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:324", "ruby": "2.7",
+"source": [
+"# rubocop:disable all",
+"def foo # rubocop:disable Metrics/CyclomaticComplexity",
+"end",
+""],
+"corrected": [
+"",
+"def foo ",
+"end",
+""],
+"offenses": [
+{"at":[1,1,1,21,21],"severity":"convention","message":"RuboCop disable/enable directives are not permitted.","correctable":true,"safe":true,"edits":[[0,21,""]]},
+{"at":[2,9,2,54,46],"severity":"convention","message":"RuboCop disable/enable directives are not permitted.","correctable":true,"safe":true,"edits":[[30,76,""]]}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:340", "ruby": "2.7",
+"source": [
+"# rubocop:disable Style",
+"def foo # rubocop:disable Metrics/CyclomaticComplexity",
+"end",
+""],
+"corrected": [
+"",
+"def foo ",
+"end",
+""],
+"offenses": [
+{"at":[1,1,1,23,23],"severity":"convention","message":"RuboCop disable/enable directives are not permitted.","correctable":true,"safe":true,"edits":[[0,23,""]]},
+{"at":[2,9,2,54,46],"severity":"convention","message":"RuboCop disable/enable directives are not permitted.","correctable":true,"safe":true,"edits":[[32,78,""]]}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:375", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"AllowWithReason":true}},
+"source": [
+"# rubocop:disable-next Metrics/AbcSize -- legacy method",
+"def foo",
+"end",
+""],
+"offenses": []},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:383", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"AllowWithReason":true}},
+"source": [
+"x = 0 # rubocop:disable Layout/SpaceAroundOperators",
+""],
+"offenses": [{"at":[1,7,1,51,45],"severity":"convention","message":"RuboCop disable directives without a `--` justification comment are not permitted.","correctable":false}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:392", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"AllowWithReason":true}},
+"source": [
+"x = 0 # rubocop:disable Layout/SpaceAroundOperators -- aligning with the table below",
+""],
+"offenses": []},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:398", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"AllowWithReason":true}},
+"source": [
+"# rubocop:disable Metrics/AbcSize -- legacy method, tracked in JIRA-123",
+"def foo",
+"end",
+"# rubocop:enable Metrics/AbcSize",
+""],
+"offenses": []},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:407", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"AllowWithReason":true}},
+"source": [
+"x = 0 # rubocop:todo Layout/SpaceAroundOperators",
+""],
+"offenses": [{"at":[1,7,1,48,42],"severity":"convention","message":"RuboCop disable directives without a `--` justification comment are not permitted.","correctable":false}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:421", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"AllowWithReason":true,"AllowedDirectives":["todo","todo-next"]}},
+"source": [
+"x = 0 # rubocop:todo Layout/SpaceAroundOperators",
+""],
+"offenses": []},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:427", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"AllowWithReason":true,"AllowedDirectives":["todo","todo-next"]}},
+"source": [
+"# rubocop:todo-next Layout/SpaceAroundOperators",
+"x = 0",
+""],
+"offenses": []},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:434", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"AllowWithReason":true,"AllowedDirectives":["todo","todo-next"]}},
+"source": [
+"x = 0 # rubocop:disable Layout/SpaceAroundOperators",
+""],
+"offenses": [{"at":[1,7,1,51,45],"severity":"convention","message":"RuboCop disable directives without a `--` justification comment are not permitted.","correctable":false}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:447", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"AllowedCops":["Metrics"],"AllowWithReason":true}},
+"source": [
+"# rubocop:disable Metrics/AbcSize",
+"def foo",
+"end",
+"# rubocop:enable Metrics/AbcSize",
+""],
+"offenses": []},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:456", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"AllowedCops":["Metrics"],"AllowWithReason":true}},
+"source": [
+"x = 0 # rubocop:disable Layout/SpaceAroundOperators",
+""],
+"offenses": [{"at":[1,7,1,51,45],"severity":"convention","message":"RuboCop disable directives without a `--` justification comment are not permitted.","correctable":false}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:469", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"AllowedCops":["Metrics/AbcSize"],"AllowWithReason":true}},
+"source": [
+"# rubocop:disable Metrics",
+"def foo",
+"end",
+"# rubocop:enable Metrics",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"RuboCop disable directives without a `--` justification comment are not permitted.","correctable":false}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:485", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"DisallowedCops":["Lint"],"AllowWithReason":true}},
+"source": [
+"foo # rubocop:disable Lint/Void",
+""],
+"offenses": [{"at":[1,5,1,31,27],"severity":"convention","message":"RuboCop disable directives without a `--` justification comment are not permitted.","correctable":false}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:494", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"DisallowedCops":["Lint"],"AllowWithReason":true}},
+"source": [
+"x = 0 # rubocop:disable Layout/SpaceAroundOperators",
+""],
+"offenses": []},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:506", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"AllowedCops":["Metrics/AbcSize"],"AllowWithReason":true}},
+"source": [
+"# rubocop:disable Metrics/AbcSize",
+"def foo",
+"end",
+"# rubocop:enable Metrics/AbcSize",
+""],
+"offenses": []},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:515", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"AllowedCops":["Metrics/AbcSize"],"AllowWithReason":true}},
+"source": [
+"def foo # rubocop:disable Metrics/CyclomaticComplexity",
+"end",
+""],
+"offenses": [{"at":[1,9,1,54,46],"severity":"convention","message":"RuboCop disable directives without a `--` justification comment are not permitted.","correctable":false}]},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:530", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"AllowTrailingComment":true}},
+"source": [
+"x = 0 # rubocop:disable Layout/SpaceAroundOperators -- would misalign the table",
+""],
+"offenses": []},
+{"spec": "style/disable_cops_within_source_code_directive_spec.rb:530", "ruby": "2.7", "config": {"Style/DisableCopsWithinSourceCodeDirective":{"AllowTrailingComment":true}},
+"source": [
+"x = 0 # rubocop:disable Layout/SpaceAroundOperators",
+""],
+"offenses": [{"at":[1,7,1,51,45],"severity":"convention","message":"RuboCop disable directives without a `--` justification comment are not permitted.","correctable":false}]}
+]
+}

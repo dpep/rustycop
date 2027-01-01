@@ -1,0 +1,336 @@
+{
+"cop": "Style/NilLambda",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/nil_lambda_spec.rb:5", "ruby": "2.7",
+"source": [
+"lambda do",
+"  nil",
+"end",
+""],
+"corrected": [
+"lambda do",
+"end",
+""],
+"offenses": [{"at":[1,1,3,3,19],"severity":"convention","message":"Use an empty lambda instead of always returning nil.","correctable":true,"safe":true,"edits":[[10,16,""]]}]},
+{"spec": "style/nil_lambda_spec.rb:19", "ruby": "2.7",
+"source": [
+"lambda do",
+"  return nil",
+"end",
+""],
+"corrected": [
+"lambda do",
+"end",
+""],
+"offenses": [{"at":[1,1,3,3,26],"severity":"convention","message":"Use an empty lambda instead of always returning nil.","correctable":true,"safe":true,"edits":[[10,23,""]]}]},
+{"spec": "style/nil_lambda_spec.rb:33", "ruby": "2.7",
+"source": [
+"lambda do",
+"  break nil",
+"end",
+""],
+"corrected": [
+"lambda do",
+"end",
+""],
+"offenses": [{"at":[1,1,3,3,25],"severity":"convention","message":"Use an empty lambda instead of always returning nil.","correctable":true,"safe":true,"edits":[[10,22,""]]}]},
+{"spec": "style/nil_lambda_spec.rb:47", "ruby": "2.7",
+"source": [
+"lambda do",
+"  next nil",
+"end",
+""],
+"corrected": [
+"lambda do",
+"end",
+""],
+"offenses": [{"at":[1,1,3,3,24],"severity":"convention","message":"Use an empty lambda instead of always returning nil.","correctable":true,"safe":true,"edits":[[10,21,""]]}]},
+{"spec": "style/nil_lambda_spec.rb:61", "ruby": "2.7",
+"source": [
+"lambda do",
+"  6",
+"end",
+""],
+"offenses": []},
+{"spec": "style/nil_lambda_spec.rb:69", "ruby": "2.7",
+"source": [
+"lambda do |x|",
+"  x ? x.method : nil",
+"end",
+""],
+"offenses": []},
+{"spec": "style/nil_lambda_spec.rb:77", "ruby": "2.7",
+"source": [
+"fn = lambda do |x|",
+"       nil",
+"     end",
+""],
+"corrected": [
+"fn = lambda do |x|",
+"     end",
+""],
+"offenses": [{"at":[1,6,3,8,33],"severity":"convention","message":"Use an empty lambda instead of always returning nil.","correctable":true,"safe":true,"edits":[[19,30,""]]}]},
+{"spec": "style/nil_lambda_spec.rb:91", "ruby": "2.7",
+"source": [
+"lambda { nil }",
+""],
+"corrected": [
+"lambda {}",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use an empty lambda instead of always returning nil.","correctable":true,"safe":true,"edits":[[8,13,""]]}]},
+{"spec": "style/nil_lambda_spec.rb:102", "ruby": "2.7",
+"source": [
+"lambda do nil end",
+""],
+"corrected": [
+"lambda do end",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use an empty lambda instead of always returning nil.","correctable":true,"safe":true,"edits":[[9,14," "]]}]},
+{"spec": "style/nil_lambda_spec.rb:115", "ruby": "2.7",
+"source": [
+"-> { nil }",
+""],
+"corrected": [
+"-> {}",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Use an empty lambda instead of always returning nil.","correctable":true,"safe":true,"edits":[[4,9,""]]}]},
+{"spec": "style/nil_lambda_spec.rb:126", "ruby": "2.7",
+"source": [
+"-> { return nil }",
+""],
+"corrected": [
+"-> {}",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use an empty lambda instead of always returning nil.","correctable":true,"safe":true,"edits":[[4,16,""]]}]},
+{"spec": "style/nil_lambda_spec.rb:137", "ruby": "2.7",
+"source": [
+"-> { break nil }",
+""],
+"corrected": [
+"-> {}",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use an empty lambda instead of always returning nil.","correctable":true,"safe":true,"edits":[[4,15,""]]}]},
+{"spec": "style/nil_lambda_spec.rb:148", "ruby": "2.7",
+"source": [
+"-> { next nil }",
+""],
+"corrected": [
+"-> {}",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Use an empty lambda instead of always returning nil.","correctable":true,"safe":true,"edits":[[4,14,""]]}]},
+{"spec": "style/nil_lambda_spec.rb:159", "ruby": "2.7",
+"source": [
+"-> { 6 }",
+""],
+"offenses": []},
+{"spec": "style/nil_lambda_spec.rb:165", "ruby": "2.7",
+"source": [
+"->(x) { x ? x.method : nil }",
+""],
+"offenses": []},
+{"spec": "style/nil_lambda_spec.rb:171", "ruby": "2.7",
+"source": [
+"-> do next nil end",
+""],
+"corrected": [
+"-> do end",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use an empty lambda instead of always returning nil.","correctable":true,"safe":true,"edits":[[5,15," "]]}]},
+{"spec": "style/nil_lambda_spec.rb:182", "ruby": "2.7",
+"source": [
+"-> do",
+"  nil",
+"end",
+""],
+"corrected": [
+"-> do",
+"end",
+""],
+"offenses": [{"at":[1,1,3,3,15],"severity":"convention","message":"Use an empty lambda instead of always returning nil.","correctable":true,"safe":true,"edits":[[6,12,""]]}]},
+{"spec": "style/nil_lambda_spec.rb:196", "ruby": "2.7",
+"source": [
+"-> do nil",
+"end",
+""],
+"corrected": [
+"-> do",
+"end",
+""],
+"offenses": [{"at":[1,1,2,3,13],"severity":"convention","message":"Use an empty lambda instead of always returning nil.","correctable":true,"safe":true,"edits":[[5,9,""]]}]},
+{"spec": "style/nil_lambda_spec.rb:209", "ruby": "2.7",
+"source": [
+"-> do",
+"  nil end",
+""],
+"corrected": [
+"-> do",
+"  end",
+""],
+"offenses": [{"at":[1,1,2,9,15],"severity":"convention","message":"Use an empty lambda instead of always returning nil.","correctable":true,"safe":true,"edits":[[8,12,""]]}]},
+{"spec": "style/nil_lambda_spec.rb:222", "ruby": "2.7",
+"source": [
+"-> { nil",
+"}",
+""],
+"corrected": [
+"-> {",
+"}",
+""],
+"offenses": [{"at":[1,1,2,1,10],"severity":"convention","message":"Use an empty lambda instead of always returning nil.","correctable":true,"safe":true,"edits":[[4,8,""]]}]},
+{"spec": "style/nil_lambda_spec.rb:235", "ruby": "2.7",
+"source": [
+"-> do",
+"  nil # comment",
+"end",
+""],
+"corrected": [
+"-> do",
+"  # comment",
+"end",
+""],
+"offenses": [{"at":[1,1,3,3,25],"severity":"convention","message":"Use an empty lambda instead of always returning nil.","correctable":true,"safe":true,"edits":[[8,12,""]]}]},
+{"spec": "style/nil_lambda_spec.rb:252", "ruby": "2.7",
+"source": [
+"proc do",
+"  nil",
+"end",
+""],
+"corrected": [
+"proc do",
+"end",
+""],
+"offenses": [{"at":[1,1,3,3,17],"severity":"convention","message":"Use an empty proc instead of always returning nil.","correctable":true,"safe":true,"edits":[[8,14,""]]}]},
+{"spec": "style/nil_lambda_spec.rb:266", "ruby": "2.7",
+"source": [
+"proc do",
+"  return nil",
+"end",
+""],
+"offenses": []},
+{"spec": "style/nil_lambda_spec.rb:276", "ruby": "2.7",
+"source": [
+"proc do",
+"  break nil",
+"end",
+""],
+"offenses": []},
+{"spec": "style/nil_lambda_spec.rb:284", "ruby": "2.7",
+"source": [
+"proc do",
+"  next nil",
+"end",
+""],
+"corrected": [
+"proc do",
+"end",
+""],
+"offenses": [{"at":[1,1,3,3,22],"severity":"convention","message":"Use an empty proc instead of always returning nil.","correctable":true,"safe":true,"edits":[[8,19,""]]}]},
+{"spec": "style/nil_lambda_spec.rb:298", "ruby": "2.7",
+"source": [
+"proc do",
+"  6",
+"end",
+""],
+"offenses": []},
+{"spec": "style/nil_lambda_spec.rb:306", "ruby": "2.7",
+"source": [
+"proc do |x|",
+"  x ? x.method : nil",
+"end",
+""],
+"offenses": []},
+{"spec": "style/nil_lambda_spec.rb:314", "ruby": "2.7",
+"source": [
+"fn = proc do |x|",
+"       nil",
+"     end",
+""],
+"corrected": [
+"fn = proc do |x|",
+"     end",
+""],
+"offenses": [{"at":[1,6,3,8,31],"severity":"convention","message":"Use an empty proc instead of always returning nil.","correctable":true,"safe":true,"edits":[[17,28,""]]}]},
+{"spec": "style/nil_lambda_spec.rb:328", "ruby": "2.7",
+"source": [
+"proc { nil }",
+""],
+"corrected": [
+"proc {}",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Use an empty proc instead of always returning nil.","correctable":true,"safe":true,"edits":[[6,11,""]]}]},
+{"spec": "style/nil_lambda_spec.rb:341", "ruby": "2.7",
+"source": [
+"Proc.new do",
+"  nil",
+"end",
+""],
+"corrected": [
+"Proc.new do",
+"end",
+""],
+"offenses": [{"at":[1,1,3,3,21],"severity":"convention","message":"Use an empty proc instead of always returning nil.","correctable":true,"safe":true,"edits":[[12,18,""]]}]},
+{"spec": "style/nil_lambda_spec.rb:355", "ruby": "2.7",
+"source": [
+"Proc.new do",
+"  return nil",
+"end",
+""],
+"offenses": []},
+{"spec": "style/nil_lambda_spec.rb:365", "ruby": "2.7",
+"source": [
+"Proc.new do",
+"  break nil",
+"end",
+""],
+"offenses": []},
+{"spec": "style/nil_lambda_spec.rb:373", "ruby": "2.7",
+"source": [
+"Proc.new do",
+"  next nil",
+"end",
+""],
+"corrected": [
+"Proc.new do",
+"end",
+""],
+"offenses": [{"at":[1,1,3,3,26],"severity":"convention","message":"Use an empty proc instead of always returning nil.","correctable":true,"safe":true,"edits":[[12,23,""]]}]},
+{"spec": "style/nil_lambda_spec.rb:387", "ruby": "2.7",
+"source": [
+"Proc.new do",
+"  6",
+"end",
+""],
+"offenses": []},
+{"spec": "style/nil_lambda_spec.rb:395", "ruby": "2.7",
+"source": [
+"Proc.new do |x|",
+"  x ? x.method : nil",
+"end",
+""],
+"offenses": []},
+{"spec": "style/nil_lambda_spec.rb:403", "ruby": "2.7",
+"source": [
+"fn = Proc.new do |x|",
+"       nil",
+"     end",
+""],
+"corrected": [
+"fn = Proc.new do |x|",
+"     end",
+""],
+"offenses": [{"at":[1,6,3,8,35],"severity":"convention","message":"Use an empty proc instead of always returning nil.","correctable":true,"safe":true,"edits":[[21,32,""]]}]},
+{"spec": "style/nil_lambda_spec.rb:417", "ruby": "2.7",
+"source": [
+"Proc.new { nil }",
+""],
+"corrected": [
+"Proc.new {}",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use an empty proc instead of always returning nil.","correctable":true,"safe":true,"edits":[[10,15,""]]}]}
+]
+}

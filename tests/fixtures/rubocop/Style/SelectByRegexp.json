@@ -1,0 +1,2485 @@
+{
+"cop": "Style/SelectByRegexp",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/select_by_regexp_spec.rb:347", "ruby": "3.4",
+"source": [
+"array.select { it.match? /regexp/ }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,35,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:358", "ruby": "3.4",
+"source": [
+"array&.select { it.match? /regexp/ }",
+""],
+"corrected": [
+"array&.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[7,36,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:369", "ruby": "3.4",
+"source": [
+"array.select { /regexp/.match?(it) }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,36,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:380", "ruby": "3.4",
+"source": [
+"array.select { it =~ /regexp/ }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,31,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:391", "ruby": "3.4",
+"source": [
+"array.select { /regexp/ =~ it }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,31,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:402", "ruby": "3.4",
+"source": [
+"array.select { /regexp/.match?(foo(it)) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:408", "ruby": "3.4",
+"source": [
+"array.select { |item| match?(item) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:347", "ruby": "3.4",
+"source": [
+"array.find_all { it.match? /regexp/ }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,37,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:358", "ruby": "3.4",
+"source": [
+"array&.find_all { it.match? /regexp/ }",
+""],
+"corrected": [
+"array&.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[7,38,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:369", "ruby": "3.4",
+"source": [
+"array.find_all { /regexp/.match?(it) }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,38,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:380", "ruby": "3.4",
+"source": [
+"array.find_all { it =~ /regexp/ }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,33,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:391", "ruby": "3.4",
+"source": [
+"array.find_all { /regexp/ =~ it }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,33,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:402", "ruby": "3.4",
+"source": [
+"array.find_all { /regexp/.match?(foo(it)) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:408", "ruby": "3.4",
+"source": [
+"array.find_all { |item| match?(item) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:347", "ruby": "3.4",
+"source": [
+"array.filter { it.match? /regexp/ }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `grep` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[6,35,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:358", "ruby": "3.4",
+"source": [
+"array&.filter { it.match? /regexp/ }",
+""],
+"corrected": [
+"array&.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[7,36,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:369", "ruby": "3.4",
+"source": [
+"array.filter { /regexp/.match?(it) }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[6,36,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:380", "ruby": "3.4",
+"source": [
+"array.filter { it =~ /regexp/ }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Prefer `grep` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[6,31,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:391", "ruby": "3.4",
+"source": [
+"array.filter { /regexp/ =~ it }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Prefer `grep` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[6,31,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:402", "ruby": "3.4",
+"source": [
+"array.filter { /regexp/.match?(foo(it)) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:408", "ruby": "3.4",
+"source": [
+"array.filter { |item| match?(item) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:555", "ruby": "3.4",
+"source": [
+"array.reject { it !~ /regexp/ }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[6,31,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:566", "ruby": "3.4",
+"source": [
+"array.reject { /regexp/ !~ it }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[6,31,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:347", "ruby": "3.4",
+"source": [
+"array.reject { it.match? /regexp/ }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `grep_v` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[6,35,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:358", "ruby": "3.4",
+"source": [
+"array&.reject { it.match? /regexp/ }",
+""],
+"corrected": [
+"array&.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep_v` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[7,36,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:369", "ruby": "3.4",
+"source": [
+"array.reject { /regexp/.match?(it) }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep_v` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[6,36,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:380", "ruby": "3.4",
+"source": [
+"array.reject { it =~ /regexp/ }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Prefer `grep_v` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[6,31,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:391", "ruby": "3.4",
+"source": [
+"array.reject { /regexp/ =~ it }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Prefer `grep_v` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[6,31,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:402", "ruby": "3.4",
+"source": [
+"array.reject { /regexp/.match?(foo(it)) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:408", "ruby": "3.4",
+"source": [
+"array.reject { |item| match?(item) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:555", "ruby": "3.4",
+"source": [
+"array.select { it !~ /regexp/ }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Prefer `grep_v` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,31,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:566", "ruby": "3.4",
+"source": [
+"array.select { /regexp/ !~ it }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Prefer `grep_v` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,31,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:555", "ruby": "3.4",
+"source": [
+"array.find_all { it !~ /regexp/ }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,33,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:566", "ruby": "3.4",
+"source": [
+"array.find_all { /regexp/ !~ it }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,33,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:555", "ruby": "3.4",
+"source": [
+"array.filter { it !~ /regexp/ }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Prefer `grep_v` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[6,31,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:566", "ruby": "3.4",
+"source": [
+"array.filter { /regexp/ !~ it }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Prefer `grep_v` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[6,31,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:270", "ruby": "2.7",
+"source": [
+"array.select { _1.match? /regexp/ }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,35,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:281", "ruby": "2.7",
+"source": [
+"array&.select { _1.match? /regexp/ }",
+""],
+"corrected": [
+"array&.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[7,36,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:292", "ruby": "2.7",
+"source": [
+"array.select { /regexp/.match?(_1) }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,36,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:303", "ruby": "2.7",
+"source": [
+"array.select { _1 =~ /regexp/ }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,31,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:314", "ruby": "2.7",
+"source": [
+"array.select { /regexp/ =~ _1 }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,31,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:325", "ruby": "2.7",
+"source": [
+"array.select { _1 =~ _2 }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:331", "ruby": "2.7",
+"source": [
+"array.select { /regexp/.match?(foo(_1)) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:337", "ruby": "2.7",
+"source": [
+"array.select { |item| match?(item) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:270", "ruby": "2.7",
+"source": [
+"array.find_all { _1.match? /regexp/ }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,37,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:281", "ruby": "2.7",
+"source": [
+"array&.find_all { _1.match? /regexp/ }",
+""],
+"corrected": [
+"array&.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[7,38,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:292", "ruby": "2.7",
+"source": [
+"array.find_all { /regexp/.match?(_1) }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,38,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:303", "ruby": "2.7",
+"source": [
+"array.find_all { _1 =~ /regexp/ }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,33,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:314", "ruby": "2.7",
+"source": [
+"array.find_all { /regexp/ =~ _1 }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,33,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:325", "ruby": "2.7",
+"source": [
+"array.find_all { _1 =~ _2 }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:331", "ruby": "2.7",
+"source": [
+"array.find_all { /regexp/.match?(foo(_1)) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:337", "ruby": "2.7",
+"source": [
+"array.find_all { |item| match?(item) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:270", "ruby": "2.7",
+"source": [
+"array.filter { _1.match? /regexp/ }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `grep` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[6,35,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:281", "ruby": "2.7",
+"source": [
+"array&.filter { _1.match? /regexp/ }",
+""],
+"corrected": [
+"array&.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[7,36,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:292", "ruby": "2.7",
+"source": [
+"array.filter { /regexp/.match?(_1) }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[6,36,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:303", "ruby": "2.7",
+"source": [
+"array.filter { _1 =~ /regexp/ }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Prefer `grep` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[6,31,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:314", "ruby": "2.7",
+"source": [
+"array.filter { /regexp/ =~ _1 }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Prefer `grep` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[6,31,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:325", "ruby": "2.7",
+"source": [
+"array.filter { _1 =~ _2 }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:331", "ruby": "2.7",
+"source": [
+"array.filter { /regexp/.match?(foo(_1)) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:337", "ruby": "2.7",
+"source": [
+"array.filter { |item| match?(item) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:523", "ruby": "2.7",
+"source": [
+"array.reject { _1 !~ /regexp/ }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[6,31,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:534", "ruby": "2.7",
+"source": [
+"array.reject { /regexp/ !~ _1 }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[6,31,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:545", "ruby": "2.7",
+"source": [
+"array.reject { _1 !~ _2 }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:270", "ruby": "2.7",
+"source": [
+"array.reject { _1.match? /regexp/ }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `grep_v` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[6,35,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:281", "ruby": "2.7",
+"source": [
+"array&.reject { _1.match? /regexp/ }",
+""],
+"corrected": [
+"array&.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep_v` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[7,36,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:292", "ruby": "2.7",
+"source": [
+"array.reject { /regexp/.match?(_1) }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep_v` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[6,36,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:303", "ruby": "2.7",
+"source": [
+"array.reject { _1 =~ /regexp/ }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Prefer `grep_v` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[6,31,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:314", "ruby": "2.7",
+"source": [
+"array.reject { /regexp/ =~ _1 }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Prefer `grep_v` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[6,31,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:325", "ruby": "2.7",
+"source": [
+"array.reject { _1 =~ _2 }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:331", "ruby": "2.7",
+"source": [
+"array.reject { /regexp/.match?(foo(_1)) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:337", "ruby": "2.7",
+"source": [
+"array.reject { |item| match?(item) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:523", "ruby": "2.7",
+"source": [
+"array.select { _1 !~ /regexp/ }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Prefer `grep_v` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,31,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:534", "ruby": "2.7",
+"source": [
+"array.select { /regexp/ !~ _1 }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Prefer `grep_v` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,31,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:545", "ruby": "2.7",
+"source": [
+"array.select { _1 !~ _2 }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:523", "ruby": "2.7",
+"source": [
+"array.find_all { _1 !~ /regexp/ }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,33,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:534", "ruby": "2.7",
+"source": [
+"array.find_all { /regexp/ !~ _1 }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,33,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:545", "ruby": "2.7",
+"source": [
+"array.find_all { _1 !~ _2 }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:523", "ruby": "2.7",
+"source": [
+"array.filter { _1 !~ /regexp/ }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Prefer `grep_v` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[6,31,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:534", "ruby": "2.7",
+"source": [
+"array.filter { /regexp/ !~ _1 }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Prefer `grep_v` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[6,31,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:545", "ruby": "2.7",
+"source": [
+"array.filter { _1 !~ _2 }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:8", "ruby": "2.6",
+"source": [
+"array.filter { |x| x.match? /regexp/ }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `grep` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[6,38,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:19", "ruby": "2.6",
+"source": [
+"array.filter { |x| /regexp/.match? x }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `grep` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[6,38,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:30", "ruby": "2.6",
+"source": [
+"array.filter { |x| x =~ /regexp/ }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Prefer `grep` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[6,34,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:41", "ruby": "2.6",
+"source": [
+"lvar = /regexp/",
+"array.filter { |x| x =~ lvar }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array.grep(lvar)",
+""],
+"offenses": [{"at":[2,1,2,30,30],"severity":"convention","message":"Prefer `grep` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[22,46,"grep(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:54", "ruby": "2.6",
+"source": [
+"array.filter { |x| /regexp/ =~ x }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Prefer `grep` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[6,34,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:65", "ruby": "2.6",
+"source": [
+"lvar = /regexp/",
+"array.filter { |x| lvar =~ x }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array.grep(lvar)",
+""],
+"offenses": [{"at":[2,1,2,30,30],"severity":"convention","message":"Prefer `grep` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[22,46,"grep(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:78", "ruby": "2.6",
+"source": [
+"array.filter { |x| x =~ y }",
+"array.filter { |x| x =~ REGEXP }",
+"array.filter { |x| x =~ foo.bar.baz(quux) }",
+""],
+"corrected": [
+"array.grep(y)",
+"array.grep(REGEXP)",
+"array.grep(foo.bar.baz(quux))",
+""],
+"offenses": [
+{"at":[1,1,1,27,27],"severity":"convention","message":"Prefer `grep` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[6,27,"grep(y)"]]},
+{"at":[2,1,2,32,32],"severity":"convention","message":"Prefer `grep` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[34,60,"grep(REGEXP)"]]},
+{"at":[3,1,3,43,43],"severity":"convention","message":"Prefer `grep` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[67,104,"grep(foo.bar.baz(quux))"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:95", "ruby": "2.6",
+"source": [
+"array.filter do |x|",
+"  x.match? /regexp/",
+"end",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,3,3,43],"severity":"convention","message":"Prefer `grep` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[6,43,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:108", "ruby": "2.6",
+"source": [
+"array.filter",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:114", "ruby": "2.6",
+"source": [
+"array.filter(&:even?)",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:120", "ruby": "2.6",
+"source": [
+"array.filter { |x| x.even? }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:126", "ruby": "2.6",
+"source": [
+"array.filter do |x|",
+"  next if x.even?",
+"  x.match? /regexp/",
+"end",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:135", "ruby": "2.6",
+"source": [
+"obj.filter { |x, y| y.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:141", "ruby": "2.6",
+"source": [
+"array.filter { |x| y.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:147", "ruby": "2.6",
+"source": [
+"array.filter { |x| /regexp/.match?(foo(x)) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:153", "ruby": "2.6",
+"source": [
+"array.filter { }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:159", "ruby": "2.6",
+"source": [
+"filter { |x| x.match?(/regexp/) }",
+""],
+"corrected": [
+"grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Prefer `grep` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[0,33,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:170", "ruby": "2.6",
+"source": [
+"[].filter { |x| x.match?(/regexp/) }",
+"foo.to_a.filter { |x| x.match?(/regexp/) }",
+""],
+"corrected": [
+"[].grep(/regexp/)",
+"foo.to_a.grep(/regexp/)",
+""],
+"offenses": [
+{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[3,36,"grep(/regexp/)"]]},
+{"at":[2,1,2,42,42],"severity":"convention","message":"Prefer `grep` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[46,79,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:184", "ruby": "2.6",
+"source": [
+"('aaa'...'abc').filter { |x| x.match?(/ab/) }",
+""],
+"corrected": [
+"('aaa'...'abc').grep(/ab/)",
+""],
+"offenses": [{"at":[1,1,1,45,45],"severity":"convention","message":"Prefer `grep` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[16,45,"grep(/ab/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:195", "ruby": "2.6",
+"source": [
+"Set.new.filter { |x| x.match?(/regexp/) }",
+"[].to_set.filter { |x| x.match?(/regexp/) }",
+""],
+"corrected": [
+"Set.new.grep(/regexp/)",
+"[].to_set.grep(/regexp/)",
+""],
+"offenses": [
+{"at":[1,1,1,41,41],"severity":"convention","message":"Prefer `grep` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[8,41,"grep(/regexp/)"]]},
+{"at":[2,1,2,43,43],"severity":"convention","message":"Prefer `grep` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[52,85,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:209", "ruby": "2.6",
+"source": [
+"{}.filter { |x| x.match? /regexp/ }",
+"{ foo: :bar }.filter { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:216", "ruby": "2.6",
+"source": [
+"Hash.new.filter { |x| x.match? /regexp/ }",
+"Hash.new(:default).filter { |x| x.match? /regexp/ }",
+"Hash.new { |hash, key| :default }.filter { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:224", "ruby": "2.6",
+"source": [
+"Hash[h].filter { |x| x.match? /regexp/ }",
+"Hash[:foo, 0, :bar, 1].filter { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:231", "ruby": "2.6",
+"source": [
+"to_h.filter { |x| x.match? /regexp/ }",
+"foo.to_h.filter { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:238", "ruby": "2.6",
+"source": [
+"to_hash.filter { |x| x.match? /regexp/ }",
+"foo.to_hash.filter { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:245", "ruby": "2.6",
+"source": [
+"foo.to_h.bar.filter { |x| x.match? /regexp/ }",
+""],
+"corrected": [
+"foo.to_h.bar.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,45,45],"severity":"convention","message":"Prefer `grep` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[13,45,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:258", "ruby": "2.6",
+"source": [
+"ENV.filter { |x| x.match? /regexp/ }",
+"::ENV.filter { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:418", "ruby": "2.6",
+"source": [
+"array&.filter { |x| x.match? /regexp/ }",
+""],
+"corrected": [
+"array&.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,39,39],"severity":"convention","message":"Prefer `grep` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[7,39,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:429", "ruby": "2.6",
+"source": [
+"Hash&.new.filter { |x| x.match? /regexp/ }",
+"Hash&.new { |hash, key| :default }.filter { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:436", "ruby": "2.6",
+"source": [
+"foo&.to_h.filter { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:442", "ruby": "2.6",
+"source": [
+"foo&.to_hash.filter { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:453", "ruby": "2.6",
+"source": [
+"array.filter { |x| x !~ /regexp/ }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Prefer `grep_v` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[6,34,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:464", "ruby": "2.6",
+"source": [
+"lvar = /regexp/",
+"array.filter { |x| x !~ lvar }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array.grep_v(lvar)",
+""],
+"offenses": [{"at":[2,1,2,30,30],"severity":"convention","message":"Prefer `grep_v` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[22,46,"grep_v(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:477", "ruby": "2.6",
+"source": [
+"array.filter { |x| /regexp/ !~ x }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Prefer `grep_v` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[6,34,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:488", "ruby": "2.6",
+"source": [
+"lvar = /regexp/",
+"array.filter { |x| lvar !~ x }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array.grep_v(lvar)",
+""],
+"offenses": [{"at":[2,1,2,30,30],"severity":"convention","message":"Prefer `grep_v` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[22,46,"grep_v(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:501", "ruby": "2.6",
+"source": [
+"array.filter { |x| x !~ y }",
+"array.filter { |x| x !~ REGEXP }",
+"array.filter { |x| x !~ foo.bar.baz(quux) }",
+""],
+"corrected": [
+"array.grep_v(y)",
+"array.grep_v(REGEXP)",
+"array.grep_v(foo.bar.baz(quux))",
+""],
+"offenses": [
+{"at":[1,1,1,27,27],"severity":"convention","message":"Prefer `grep_v` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[6,27,"grep_v(y)"]]},
+{"at":[2,1,2,32,32],"severity":"convention","message":"Prefer `grep_v` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[34,60,"grep_v(REGEXP)"]]},
+{"at":[3,1,3,43,43],"severity":"convention","message":"Prefer `grep_v` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[67,104,"grep_v(foo.bar.baz(quux))"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:582", "ruby": "2.6",
+"source": [
+"array&.filter { |x| x !~ /regexp/ }",
+""],
+"corrected": [
+"array&.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `grep_v` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[7,35,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:593", "ruby": "2.6",
+"source": [
+"lvar = /regexp/",
+"array&.filter { |x| x !~ lvar }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array&.grep_v(lvar)",
+""],
+"offenses": [{"at":[2,1,2,31,31],"severity":"convention","message":"Prefer `grep_v` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[23,47,"grep_v(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:606", "ruby": "2.6",
+"source": [
+"array&.filter { |x| /regexp/ !~ x }",
+""],
+"corrected": [
+"array&.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `grep_v` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[7,35,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:617", "ruby": "2.6",
+"source": [
+"lvar = /regexp/",
+"array&.filter { |x| lvar !~ x }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array&.grep_v(lvar)",
+""],
+"offenses": [{"at":[2,1,2,31,31],"severity":"convention","message":"Prefer `grep_v` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[23,47,"grep_v(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:630", "ruby": "2.6",
+"source": [
+"array&.filter { |x| x !~ y }",
+"array&.filter { |x| x !~ REGEXP }",
+"array&.filter { |x| x !~ foo.bar.baz(quux) }",
+""],
+"corrected": [
+"array&.grep_v(y)",
+"array&.grep_v(REGEXP)",
+"array&.grep_v(foo.bar.baz(quux))",
+""],
+"offenses": [
+{"at":[1,1,1,28,28],"severity":"convention","message":"Prefer `grep_v` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[7,28,"grep_v(y)"]]},
+{"at":[2,1,2,33,33],"severity":"convention","message":"Prefer `grep_v` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[36,62,"grep_v(REGEXP)"]]},
+{"at":[3,1,3,44,44],"severity":"convention","message":"Prefer `grep_v` to `filter` with a regexp match.","correctable":true,"safe":false,"edits":[[70,107,"grep_v(foo.bar.baz(quux))"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:732", "ruby": "2.5",
+"source": [
+"array.filter { |x| x =~ /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:738", "ruby": "2.5",
+"source": [
+"array.filter { |x| x !~ /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:8", "ruby": "2.3",
+"source": [
+"array.select { |x| x.match? /regexp/ }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,38,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:19", "ruby": "2.3",
+"source": [
+"array.select { |x| /regexp/.match? x }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,38,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:30", "ruby": "2.3",
+"source": [
+"array.select { |x| x =~ /regexp/ }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,34,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:41", "ruby": "2.3",
+"source": [
+"lvar = /regexp/",
+"array.select { |x| x =~ lvar }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array.grep(lvar)",
+""],
+"offenses": [{"at":[2,1,2,30,30],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[22,46,"grep(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:54", "ruby": "2.3",
+"source": [
+"array.select { |x| /regexp/ =~ x }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,34,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:65", "ruby": "2.3",
+"source": [
+"lvar = /regexp/",
+"array.select { |x| lvar =~ x }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array.grep(lvar)",
+""],
+"offenses": [{"at":[2,1,2,30,30],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[22,46,"grep(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:78", "ruby": "2.3",
+"source": [
+"array.select { |x| x =~ y }",
+"array.select { |x| x =~ REGEXP }",
+"array.select { |x| x =~ foo.bar.baz(quux) }",
+""],
+"corrected": [
+"array.grep(y)",
+"array.grep(REGEXP)",
+"array.grep(foo.bar.baz(quux))",
+""],
+"offenses": [
+{"at":[1,1,1,27,27],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,27,"grep(y)"]]},
+{"at":[2,1,2,32,32],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[34,60,"grep(REGEXP)"]]},
+{"at":[3,1,3,43,43],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[67,104,"grep(foo.bar.baz(quux))"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:95", "ruby": "2.3",
+"source": [
+"array.select do |x|",
+"  x.match? /regexp/",
+"end",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,3,3,43],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,43,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:108", "ruby": "2.3",
+"source": [
+"array.select",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:114", "ruby": "2.3",
+"source": [
+"array.select(&:even?)",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:120", "ruby": "2.3",
+"source": [
+"array.select { |x| x.even? }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:126", "ruby": "2.3",
+"source": [
+"array.select do |x|",
+"  next if x.even?",
+"  x.match? /regexp/",
+"end",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:135", "ruby": "2.3",
+"source": [
+"obj.select { |x, y| y.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:141", "ruby": "2.3",
+"source": [
+"array.select { |x| y.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:147", "ruby": "2.3",
+"source": [
+"array.select { |x| /regexp/.match?(foo(x)) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:153", "ruby": "2.3",
+"source": [
+"array.select { }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:159", "ruby": "2.3",
+"source": [
+"select { |x| x.match?(/regexp/) }",
+""],
+"corrected": [
+"grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[0,33,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:170", "ruby": "2.3",
+"source": [
+"[].select { |x| x.match?(/regexp/) }",
+"foo.to_a.select { |x| x.match?(/regexp/) }",
+""],
+"corrected": [
+"[].grep(/regexp/)",
+"foo.to_a.grep(/regexp/)",
+""],
+"offenses": [
+{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[3,36,"grep(/regexp/)"]]},
+{"at":[2,1,2,42,42],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[46,79,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:184", "ruby": "2.3",
+"source": [
+"('aaa'...'abc').select { |x| x.match?(/ab/) }",
+""],
+"corrected": [
+"('aaa'...'abc').grep(/ab/)",
+""],
+"offenses": [{"at":[1,1,1,45,45],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[16,45,"grep(/ab/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:195", "ruby": "2.3",
+"source": [
+"Set.new.select { |x| x.match?(/regexp/) }",
+"[].to_set.select { |x| x.match?(/regexp/) }",
+""],
+"corrected": [
+"Set.new.grep(/regexp/)",
+"[].to_set.grep(/regexp/)",
+""],
+"offenses": [
+{"at":[1,1,1,41,41],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[8,41,"grep(/regexp/)"]]},
+{"at":[2,1,2,43,43],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[52,85,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:209", "ruby": "2.3",
+"source": [
+"{}.select { |x| x.match? /regexp/ }",
+"{ foo: :bar }.select { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:216", "ruby": "2.3",
+"source": [
+"Hash.new.select { |x| x.match? /regexp/ }",
+"Hash.new(:default).select { |x| x.match? /regexp/ }",
+"Hash.new { |hash, key| :default }.select { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:224", "ruby": "2.3",
+"source": [
+"Hash[h].select { |x| x.match? /regexp/ }",
+"Hash[:foo, 0, :bar, 1].select { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:231", "ruby": "2.3",
+"source": [
+"to_h.select { |x| x.match? /regexp/ }",
+"foo.to_h.select { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:238", "ruby": "2.3",
+"source": [
+"to_hash.select { |x| x.match? /regexp/ }",
+"foo.to_hash.select { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:245", "ruby": "2.3",
+"source": [
+"foo.to_h.bar.select { |x| x.match? /regexp/ }",
+""],
+"corrected": [
+"foo.to_h.bar.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,45,45],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[13,45,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:258", "ruby": "2.3",
+"source": [
+"ENV.select { |x| x.match? /regexp/ }",
+"::ENV.select { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:418", "ruby": "2.3",
+"source": [
+"array&.select { |x| x.match? /regexp/ }",
+""],
+"corrected": [
+"array&.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,39,39],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[7,39,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:429", "ruby": "2.3",
+"source": [
+"Hash&.new.select { |x| x.match? /regexp/ }",
+"Hash&.new { |hash, key| :default }.select { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:436", "ruby": "2.3",
+"source": [
+"foo&.to_h.select { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:442", "ruby": "2.3",
+"source": [
+"foo&.to_hash.select { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:8", "ruby": "2.3",
+"source": [
+"array.find_all { |x| x.match? /regexp/ }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,40,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:19", "ruby": "2.3",
+"source": [
+"array.find_all { |x| /regexp/.match? x }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,40,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:30", "ruby": "2.3",
+"source": [
+"array.find_all { |x| x =~ /regexp/ }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,36,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:41", "ruby": "2.3",
+"source": [
+"lvar = /regexp/",
+"array.find_all { |x| x =~ lvar }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array.grep(lvar)",
+""],
+"offenses": [{"at":[2,1,2,32,32],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[22,48,"grep(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:54", "ruby": "2.3",
+"source": [
+"array.find_all { |x| /regexp/ =~ x }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,36,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:65", "ruby": "2.3",
+"source": [
+"lvar = /regexp/",
+"array.find_all { |x| lvar =~ x }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array.grep(lvar)",
+""],
+"offenses": [{"at":[2,1,2,32,32],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[22,48,"grep(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:78", "ruby": "2.3",
+"source": [
+"array.find_all { |x| x =~ y }",
+"array.find_all { |x| x =~ REGEXP }",
+"array.find_all { |x| x =~ foo.bar.baz(quux) }",
+""],
+"corrected": [
+"array.grep(y)",
+"array.grep(REGEXP)",
+"array.grep(foo.bar.baz(quux))",
+""],
+"offenses": [
+{"at":[1,1,1,29,29],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,29,"grep(y)"]]},
+{"at":[2,1,2,34,34],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[36,64,"grep(REGEXP)"]]},
+{"at":[3,1,3,45,45],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[71,110,"grep(foo.bar.baz(quux))"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:95", "ruby": "2.3",
+"source": [
+"array.find_all do |x|",
+"  x.match? /regexp/",
+"end",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,3,3,45],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,45,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:108", "ruby": "2.3",
+"source": [
+"array.find_all",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:114", "ruby": "2.3",
+"source": [
+"array.find_all(&:even?)",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:120", "ruby": "2.3",
+"source": [
+"array.find_all { |x| x.even? }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:126", "ruby": "2.3",
+"source": [
+"array.find_all do |x|",
+"  next if x.even?",
+"  x.match? /regexp/",
+"end",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:135", "ruby": "2.3",
+"source": [
+"obj.find_all { |x, y| y.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:141", "ruby": "2.3",
+"source": [
+"array.find_all { |x| y.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:147", "ruby": "2.3",
+"source": [
+"array.find_all { |x| /regexp/.match?(foo(x)) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:153", "ruby": "2.3",
+"source": [
+"array.find_all { }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:159", "ruby": "2.3",
+"source": [
+"find_all { |x| x.match?(/regexp/) }",
+""],
+"corrected": [
+"grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[0,35,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:170", "ruby": "2.3",
+"source": [
+"[].find_all { |x| x.match?(/regexp/) }",
+"foo.to_a.find_all { |x| x.match?(/regexp/) }",
+""],
+"corrected": [
+"[].grep(/regexp/)",
+"foo.to_a.grep(/regexp/)",
+""],
+"offenses": [
+{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[3,38,"grep(/regexp/)"]]},
+{"at":[2,1,2,44,44],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[48,83,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:184", "ruby": "2.3",
+"source": [
+"('aaa'...'abc').find_all { |x| x.match?(/ab/) }",
+""],
+"corrected": [
+"('aaa'...'abc').grep(/ab/)",
+""],
+"offenses": [{"at":[1,1,1,47,47],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[16,47,"grep(/ab/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:195", "ruby": "2.3",
+"source": [
+"Set.new.find_all { |x| x.match?(/regexp/) }",
+"[].to_set.find_all { |x| x.match?(/regexp/) }",
+""],
+"corrected": [
+"Set.new.grep(/regexp/)",
+"[].to_set.grep(/regexp/)",
+""],
+"offenses": [
+{"at":[1,1,1,43,43],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[8,43,"grep(/regexp/)"]]},
+{"at":[2,1,2,45,45],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[54,89,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:209", "ruby": "2.3",
+"source": [
+"{}.find_all { |x| x.match? /regexp/ }",
+"{ foo: :bar }.find_all { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:216", "ruby": "2.3",
+"source": [
+"Hash.new.find_all { |x| x.match? /regexp/ }",
+"Hash.new(:default).find_all { |x| x.match? /regexp/ }",
+"Hash.new { |hash, key| :default }.find_all { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:224", "ruby": "2.3",
+"source": [
+"Hash[h].find_all { |x| x.match? /regexp/ }",
+"Hash[:foo, 0, :bar, 1].find_all { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:231", "ruby": "2.3",
+"source": [
+"to_h.find_all { |x| x.match? /regexp/ }",
+"foo.to_h.find_all { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:238", "ruby": "2.3",
+"source": [
+"to_hash.find_all { |x| x.match? /regexp/ }",
+"foo.to_hash.find_all { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:245", "ruby": "2.3",
+"source": [
+"foo.to_h.bar.find_all { |x| x.match? /regexp/ }",
+""],
+"corrected": [
+"foo.to_h.bar.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,47,47],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[13,47,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:258", "ruby": "2.3",
+"source": [
+"ENV.find_all { |x| x.match? /regexp/ }",
+"::ENV.find_all { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:418", "ruby": "2.3",
+"source": [
+"array&.find_all { |x| x.match? /regexp/ }",
+""],
+"corrected": [
+"array&.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,41,41],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[7,41,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:429", "ruby": "2.3",
+"source": [
+"Hash&.new.find_all { |x| x.match? /regexp/ }",
+"Hash&.new { |hash, key| :default }.find_all { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:436", "ruby": "2.3",
+"source": [
+"foo&.to_h.find_all { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:442", "ruby": "2.3",
+"source": [
+"foo&.to_hash.find_all { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:453", "ruby": "2.3",
+"source": [
+"array.reject { |x| x !~ /regexp/ }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[6,34,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:464", "ruby": "2.3",
+"source": [
+"lvar = /regexp/",
+"array.reject { |x| x !~ lvar }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array.grep(lvar)",
+""],
+"offenses": [{"at":[2,1,2,30,30],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[22,46,"grep(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:477", "ruby": "2.3",
+"source": [
+"array.reject { |x| /regexp/ !~ x }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[6,34,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:488", "ruby": "2.3",
+"source": [
+"lvar = /regexp/",
+"array.reject { |x| lvar !~ x }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array.grep(lvar)",
+""],
+"offenses": [{"at":[2,1,2,30,30],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[22,46,"grep(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:501", "ruby": "2.3",
+"source": [
+"array.reject { |x| x !~ y }",
+"array.reject { |x| x !~ REGEXP }",
+"array.reject { |x| x !~ foo.bar.baz(quux) }",
+""],
+"corrected": [
+"array.grep(y)",
+"array.grep(REGEXP)",
+"array.grep(foo.bar.baz(quux))",
+""],
+"offenses": [
+{"at":[1,1,1,27,27],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[6,27,"grep(y)"]]},
+{"at":[2,1,2,32,32],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[34,60,"grep(REGEXP)"]]},
+{"at":[3,1,3,43,43],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[67,104,"grep(foo.bar.baz(quux))"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:582", "ruby": "2.3",
+"source": [
+"array&.reject { |x| x !~ /regexp/ }",
+""],
+"corrected": [
+"array&.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[7,35,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:593", "ruby": "2.3",
+"source": [
+"lvar = /regexp/",
+"array&.reject { |x| x !~ lvar }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array&.grep(lvar)",
+""],
+"offenses": [{"at":[2,1,2,31,31],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[23,47,"grep(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:606", "ruby": "2.3",
+"source": [
+"array&.reject { |x| /regexp/ !~ x }",
+""],
+"corrected": [
+"array&.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[7,35,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:617", "ruby": "2.3",
+"source": [
+"lvar = /regexp/",
+"array&.reject { |x| lvar !~ x }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array&.grep(lvar)",
+""],
+"offenses": [{"at":[2,1,2,31,31],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[23,47,"grep(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:630", "ruby": "2.3",
+"source": [
+"array&.reject { |x| x !~ y }",
+"array&.reject { |x| x !~ REGEXP }",
+"array&.reject { |x| x !~ foo.bar.baz(quux) }",
+""],
+"corrected": [
+"array&.grep(y)",
+"array&.grep(REGEXP)",
+"array&.grep(foo.bar.baz(quux))",
+""],
+"offenses": [
+{"at":[1,1,1,28,28],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[7,28,"grep(y)"]]},
+{"at":[2,1,2,33,33],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[36,62,"grep(REGEXP)"]]},
+{"at":[3,1,3,44,44],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[70,107,"grep(foo.bar.baz(quux))"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:653", "ruby": "2.3",
+"source": [
+"array.select { |x| !x.match?(/regexp/) }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Prefer `grep_v` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,40,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:664", "ruby": "2.3",
+"source": [
+"array.select { |x| !/regexp/.match?(x) }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Prefer `grep_v` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,40,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:675", "ruby": "2.3",
+"source": [
+"array.select { |x| !(x =~ /regexp/) }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Prefer `grep_v` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,37,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:686", "ruby": "2.3",
+"source": [
+"array.select { |x| !(/regexp/ =~ x) }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Prefer `grep_v` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,37,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:653", "ruby": "2.3",
+"source": [
+"array.find_all { |x| !x.match?(/regexp/) }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,42,42],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,42,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:664", "ruby": "2.3",
+"source": [
+"array.find_all { |x| !/regexp/.match?(x) }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,42,42],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,42,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:675", "ruby": "2.3",
+"source": [
+"array.find_all { |x| !(x =~ /regexp/) }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,39,39],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,39,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:686", "ruby": "2.3",
+"source": [
+"array.find_all { |x| !(/regexp/ =~ x) }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,39,39],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,39,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:653", "ruby": "2.3",
+"source": [
+"array.reject { |x| !x.match?(/regexp/) }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[6,40,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:664", "ruby": "2.3",
+"source": [
+"array.reject { |x| !/regexp/.match?(x) }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[6,40,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:675", "ruby": "2.3",
+"source": [
+"array.reject { |x| !(x =~ /regexp/) }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[6,37,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:686", "ruby": "2.3",
+"source": [
+"array.reject { |x| !(/regexp/ =~ x) }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[6,37,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:8", "ruby": "2.3",
+"source": [
+"array.reject { |x| x.match? /regexp/ }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `grep_v` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[6,38,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:19", "ruby": "2.3",
+"source": [
+"array.reject { |x| /regexp/.match? x }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `grep_v` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[6,38,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:30", "ruby": "2.3",
+"source": [
+"array.reject { |x| x =~ /regexp/ }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Prefer `grep_v` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[6,34,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:41", "ruby": "2.3",
+"source": [
+"lvar = /regexp/",
+"array.reject { |x| x =~ lvar }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array.grep_v(lvar)",
+""],
+"offenses": [{"at":[2,1,2,30,30],"severity":"convention","message":"Prefer `grep_v` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[22,46,"grep_v(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:54", "ruby": "2.3",
+"source": [
+"array.reject { |x| /regexp/ =~ x }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Prefer `grep_v` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[6,34,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:65", "ruby": "2.3",
+"source": [
+"lvar = /regexp/",
+"array.reject { |x| lvar =~ x }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array.grep_v(lvar)",
+""],
+"offenses": [{"at":[2,1,2,30,30],"severity":"convention","message":"Prefer `grep_v` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[22,46,"grep_v(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:78", "ruby": "2.3",
+"source": [
+"array.reject { |x| x =~ y }",
+"array.reject { |x| x =~ REGEXP }",
+"array.reject { |x| x =~ foo.bar.baz(quux) }",
+""],
+"corrected": [
+"array.grep_v(y)",
+"array.grep_v(REGEXP)",
+"array.grep_v(foo.bar.baz(quux))",
+""],
+"offenses": [
+{"at":[1,1,1,27,27],"severity":"convention","message":"Prefer `grep_v` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[6,27,"grep_v(y)"]]},
+{"at":[2,1,2,32,32],"severity":"convention","message":"Prefer `grep_v` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[34,60,"grep_v(REGEXP)"]]},
+{"at":[3,1,3,43,43],"severity":"convention","message":"Prefer `grep_v` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[67,104,"grep_v(foo.bar.baz(quux))"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:95", "ruby": "2.3",
+"source": [
+"array.reject do |x|",
+"  x.match? /regexp/",
+"end",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,3,3,43],"severity":"convention","message":"Prefer `grep_v` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[6,43,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:108", "ruby": "2.3",
+"source": [
+"array.reject",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:114", "ruby": "2.3",
+"source": [
+"array.reject(&:even?)",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:120", "ruby": "2.3",
+"source": [
+"array.reject { |x| x.even? }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:126", "ruby": "2.3",
+"source": [
+"array.reject do |x|",
+"  next if x.even?",
+"  x.match? /regexp/",
+"end",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:135", "ruby": "2.3",
+"source": [
+"obj.reject { |x, y| y.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:141", "ruby": "2.3",
+"source": [
+"array.reject { |x| y.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:147", "ruby": "2.3",
+"source": [
+"array.reject { |x| /regexp/.match?(foo(x)) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:153", "ruby": "2.3",
+"source": [
+"array.reject { }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:159", "ruby": "2.3",
+"source": [
+"reject { |x| x.match?(/regexp/) }",
+""],
+"corrected": [
+"grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Prefer `grep_v` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[0,33,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:170", "ruby": "2.3",
+"source": [
+"[].reject { |x| x.match?(/regexp/) }",
+"foo.to_a.reject { |x| x.match?(/regexp/) }",
+""],
+"corrected": [
+"[].grep_v(/regexp/)",
+"foo.to_a.grep_v(/regexp/)",
+""],
+"offenses": [
+{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep_v` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[3,36,"grep_v(/regexp/)"]]},
+{"at":[2,1,2,42,42],"severity":"convention","message":"Prefer `grep_v` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[46,79,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:184", "ruby": "2.3",
+"source": [
+"('aaa'...'abc').reject { |x| x.match?(/ab/) }",
+""],
+"corrected": [
+"('aaa'...'abc').grep_v(/ab/)",
+""],
+"offenses": [{"at":[1,1,1,45,45],"severity":"convention","message":"Prefer `grep_v` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[16,45,"grep_v(/ab/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:195", "ruby": "2.3",
+"source": [
+"Set.new.reject { |x| x.match?(/regexp/) }",
+"[].to_set.reject { |x| x.match?(/regexp/) }",
+""],
+"corrected": [
+"Set.new.grep_v(/regexp/)",
+"[].to_set.grep_v(/regexp/)",
+""],
+"offenses": [
+{"at":[1,1,1,41,41],"severity":"convention","message":"Prefer `grep_v` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[8,41,"grep_v(/regexp/)"]]},
+{"at":[2,1,2,43,43],"severity":"convention","message":"Prefer `grep_v` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[52,85,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:209", "ruby": "2.3",
+"source": [
+"{}.reject { |x| x.match? /regexp/ }",
+"{ foo: :bar }.reject { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:216", "ruby": "2.3",
+"source": [
+"Hash.new.reject { |x| x.match? /regexp/ }",
+"Hash.new(:default).reject { |x| x.match? /regexp/ }",
+"Hash.new { |hash, key| :default }.reject { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:224", "ruby": "2.3",
+"source": [
+"Hash[h].reject { |x| x.match? /regexp/ }",
+"Hash[:foo, 0, :bar, 1].reject { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:231", "ruby": "2.3",
+"source": [
+"to_h.reject { |x| x.match? /regexp/ }",
+"foo.to_h.reject { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:238", "ruby": "2.3",
+"source": [
+"to_hash.reject { |x| x.match? /regexp/ }",
+"foo.to_hash.reject { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:245", "ruby": "2.3",
+"source": [
+"foo.to_h.bar.reject { |x| x.match? /regexp/ }",
+""],
+"corrected": [
+"foo.to_h.bar.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,45,45],"severity":"convention","message":"Prefer `grep_v` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[13,45,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:258", "ruby": "2.3",
+"source": [
+"ENV.reject { |x| x.match? /regexp/ }",
+"::ENV.reject { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:418", "ruby": "2.3",
+"source": [
+"array&.reject { |x| x.match? /regexp/ }",
+""],
+"corrected": [
+"array&.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,39,39],"severity":"convention","message":"Prefer `grep_v` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[7,39,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:429", "ruby": "2.3",
+"source": [
+"Hash&.new.reject { |x| x.match? /regexp/ }",
+"Hash&.new { |hash, key| :default }.reject { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:436", "ruby": "2.3",
+"source": [
+"foo&.to_h.reject { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:442", "ruby": "2.3",
+"source": [
+"foo&.to_hash.reject { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:453", "ruby": "2.3",
+"source": [
+"array.select { |x| x !~ /regexp/ }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Prefer `grep_v` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,34,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:464", "ruby": "2.3",
+"source": [
+"lvar = /regexp/",
+"array.select { |x| x !~ lvar }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array.grep_v(lvar)",
+""],
+"offenses": [{"at":[2,1,2,30,30],"severity":"convention","message":"Prefer `grep_v` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[22,46,"grep_v(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:477", "ruby": "2.3",
+"source": [
+"array.select { |x| /regexp/ !~ x }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Prefer `grep_v` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,34,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:488", "ruby": "2.3",
+"source": [
+"lvar = /regexp/",
+"array.select { |x| lvar !~ x }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array.grep_v(lvar)",
+""],
+"offenses": [{"at":[2,1,2,30,30],"severity":"convention","message":"Prefer `grep_v` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[22,46,"grep_v(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:501", "ruby": "2.3",
+"source": [
+"array.select { |x| x !~ y }",
+"array.select { |x| x !~ REGEXP }",
+"array.select { |x| x !~ foo.bar.baz(quux) }",
+""],
+"corrected": [
+"array.grep_v(y)",
+"array.grep_v(REGEXP)",
+"array.grep_v(foo.bar.baz(quux))",
+""],
+"offenses": [
+{"at":[1,1,1,27,27],"severity":"convention","message":"Prefer `grep_v` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,27,"grep_v(y)"]]},
+{"at":[2,1,2,32,32],"severity":"convention","message":"Prefer `grep_v` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[34,60,"grep_v(REGEXP)"]]},
+{"at":[3,1,3,43,43],"severity":"convention","message":"Prefer `grep_v` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[67,104,"grep_v(foo.bar.baz(quux))"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:582", "ruby": "2.3",
+"source": [
+"array&.select { |x| x !~ /regexp/ }",
+""],
+"corrected": [
+"array&.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `grep_v` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[7,35,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:593", "ruby": "2.3",
+"source": [
+"lvar = /regexp/",
+"array&.select { |x| x !~ lvar }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array&.grep_v(lvar)",
+""],
+"offenses": [{"at":[2,1,2,31,31],"severity":"convention","message":"Prefer `grep_v` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[23,47,"grep_v(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:606", "ruby": "2.3",
+"source": [
+"array&.select { |x| /regexp/ !~ x }",
+""],
+"corrected": [
+"array&.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `grep_v` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[7,35,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:617", "ruby": "2.3",
+"source": [
+"lvar = /regexp/",
+"array&.select { |x| lvar !~ x }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array&.grep_v(lvar)",
+""],
+"offenses": [{"at":[2,1,2,31,31],"severity":"convention","message":"Prefer `grep_v` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[23,47,"grep_v(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:630", "ruby": "2.3",
+"source": [
+"array&.select { |x| x !~ y }",
+"array&.select { |x| x !~ REGEXP }",
+"array&.select { |x| x !~ foo.bar.baz(quux) }",
+""],
+"corrected": [
+"array&.grep_v(y)",
+"array&.grep_v(REGEXP)",
+"array&.grep_v(foo.bar.baz(quux))",
+""],
+"offenses": [
+{"at":[1,1,1,28,28],"severity":"convention","message":"Prefer `grep_v` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[7,28,"grep_v(y)"]]},
+{"at":[2,1,2,33,33],"severity":"convention","message":"Prefer `grep_v` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[36,62,"grep_v(REGEXP)"]]},
+{"at":[3,1,3,44,44],"severity":"convention","message":"Prefer `grep_v` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[70,107,"grep_v(foo.bar.baz(quux))"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:453", "ruby": "2.3",
+"source": [
+"array.find_all { |x| x !~ /regexp/ }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,36,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:464", "ruby": "2.3",
+"source": [
+"lvar = /regexp/",
+"array.find_all { |x| x !~ lvar }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array.grep_v(lvar)",
+""],
+"offenses": [{"at":[2,1,2,32,32],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[22,48,"grep_v(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:477", "ruby": "2.3",
+"source": [
+"array.find_all { |x| /regexp/ !~ x }",
+""],
+"corrected": [
+"array.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,36,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:488", "ruby": "2.3",
+"source": [
+"lvar = /regexp/",
+"array.find_all { |x| lvar !~ x }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array.grep_v(lvar)",
+""],
+"offenses": [{"at":[2,1,2,32,32],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[22,48,"grep_v(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:501", "ruby": "2.3",
+"source": [
+"array.find_all { |x| x !~ y }",
+"array.find_all { |x| x !~ REGEXP }",
+"array.find_all { |x| x !~ foo.bar.baz(quux) }",
+""],
+"corrected": [
+"array.grep_v(y)",
+"array.grep_v(REGEXP)",
+"array.grep_v(foo.bar.baz(quux))",
+""],
+"offenses": [
+{"at":[1,1,1,29,29],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,29,"grep_v(y)"]]},
+{"at":[2,1,2,34,34],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[36,64,"grep_v(REGEXP)"]]},
+{"at":[3,1,3,45,45],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[71,110,"grep_v(foo.bar.baz(quux))"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:582", "ruby": "2.3",
+"source": [
+"array&.find_all { |x| x !~ /regexp/ }",
+""],
+"corrected": [
+"array&.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[7,37,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:593", "ruby": "2.3",
+"source": [
+"lvar = /regexp/",
+"array&.find_all { |x| x !~ lvar }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array&.grep_v(lvar)",
+""],
+"offenses": [{"at":[2,1,2,33,33],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[23,49,"grep_v(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:606", "ruby": "2.3",
+"source": [
+"array&.find_all { |x| /regexp/ !~ x }",
+""],
+"corrected": [
+"array&.grep_v(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[7,37,"grep_v(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:617", "ruby": "2.3",
+"source": [
+"lvar = /regexp/",
+"array&.find_all { |x| lvar !~ x }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array&.grep_v(lvar)",
+""],
+"offenses": [{"at":[2,1,2,33,33],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[23,49,"grep_v(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:630", "ruby": "2.3",
+"source": [
+"array&.find_all { |x| x !~ y }",
+"array&.find_all { |x| x !~ REGEXP }",
+"array&.find_all { |x| x !~ foo.bar.baz(quux) }",
+""],
+"corrected": [
+"array&.grep_v(y)",
+"array&.grep_v(REGEXP)",
+"array&.grep_v(foo.bar.baz(quux))",
+""],
+"offenses": [
+{"at":[1,1,1,30,30],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[7,30,"grep_v(y)"]]},
+{"at":[2,1,2,35,35],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[38,66,"grep_v(REGEXP)"]]},
+{"at":[3,1,3,46,46],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[74,113,"grep_v(foo.bar.baz(quux))"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:770", "ruby": "2.2",
+"source": [
+"array.reject { |x| x =~ /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:776", "ruby": "2.2",
+"source": [
+"array.select { |x| x !~ /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:782", "ruby": "2.2",
+"source": [
+"array.find_all { |x| x !~ /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:8", "ruby": "2.2",
+"source": [
+"array.select { |x| x.match? /regexp/ }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,38,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:19", "ruby": "2.2",
+"source": [
+"array.select { |x| /regexp/.match? x }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,38,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:30", "ruby": "2.2",
+"source": [
+"array.select { |x| x =~ /regexp/ }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,34,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:41", "ruby": "2.2",
+"source": [
+"lvar = /regexp/",
+"array.select { |x| x =~ lvar }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array.grep(lvar)",
+""],
+"offenses": [{"at":[2,1,2,30,30],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[22,46,"grep(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:54", "ruby": "2.2",
+"source": [
+"array.select { |x| /regexp/ =~ x }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,34,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:65", "ruby": "2.2",
+"source": [
+"lvar = /regexp/",
+"array.select { |x| lvar =~ x }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array.grep(lvar)",
+""],
+"offenses": [{"at":[2,1,2,30,30],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[22,46,"grep(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:78", "ruby": "2.2",
+"source": [
+"array.select { |x| x =~ y }",
+"array.select { |x| x =~ REGEXP }",
+"array.select { |x| x =~ foo.bar.baz(quux) }",
+""],
+"corrected": [
+"array.grep(y)",
+"array.grep(REGEXP)",
+"array.grep(foo.bar.baz(quux))",
+""],
+"offenses": [
+{"at":[1,1,1,27,27],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,27,"grep(y)"]]},
+{"at":[2,1,2,32,32],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[34,60,"grep(REGEXP)"]]},
+{"at":[3,1,3,43,43],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[67,104,"grep(foo.bar.baz(quux))"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:95", "ruby": "2.2",
+"source": [
+"array.select do |x|",
+"  x.match? /regexp/",
+"end",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,3,3,43],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[6,43,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:108", "ruby": "2.2",
+"source": [
+"array.select",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:114", "ruby": "2.2",
+"source": [
+"array.select(&:even?)",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:120", "ruby": "2.2",
+"source": [
+"array.select { |x| x.even? }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:126", "ruby": "2.2",
+"source": [
+"array.select do |x|",
+"  next if x.even?",
+"  x.match? /regexp/",
+"end",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:135", "ruby": "2.2",
+"source": [
+"obj.select { |x, y| y.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:141", "ruby": "2.2",
+"source": [
+"array.select { |x| y.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:147", "ruby": "2.2",
+"source": [
+"array.select { |x| /regexp/.match?(foo(x)) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:153", "ruby": "2.2",
+"source": [
+"array.select { }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:159", "ruby": "2.2",
+"source": [
+"select { |x| x.match?(/regexp/) }",
+""],
+"corrected": [
+"grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[0,33,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:170", "ruby": "2.2",
+"source": [
+"[].select { |x| x.match?(/regexp/) }",
+"foo.to_a.select { |x| x.match?(/regexp/) }",
+""],
+"corrected": [
+"[].grep(/regexp/)",
+"foo.to_a.grep(/regexp/)",
+""],
+"offenses": [
+{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[3,36,"grep(/regexp/)"]]},
+{"at":[2,1,2,42,42],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[46,79,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:184", "ruby": "2.2",
+"source": [
+"('aaa'...'abc').select { |x| x.match?(/ab/) }",
+""],
+"corrected": [
+"('aaa'...'abc').grep(/ab/)",
+""],
+"offenses": [{"at":[1,1,1,45,45],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[16,45,"grep(/ab/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:195", "ruby": "2.2",
+"source": [
+"Set.new.select { |x| x.match?(/regexp/) }",
+"[].to_set.select { |x| x.match?(/regexp/) }",
+""],
+"corrected": [
+"Set.new.grep(/regexp/)",
+"[].to_set.grep(/regexp/)",
+""],
+"offenses": [
+{"at":[1,1,1,41,41],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[8,41,"grep(/regexp/)"]]},
+{"at":[2,1,2,43,43],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[52,85,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:209", "ruby": "2.2",
+"source": [
+"{}.select { |x| x.match? /regexp/ }",
+"{ foo: :bar }.select { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:216", "ruby": "2.2",
+"source": [
+"Hash.new.select { |x| x.match? /regexp/ }",
+"Hash.new(:default).select { |x| x.match? /regexp/ }",
+"Hash.new { |hash, key| :default }.select { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:224", "ruby": "2.2",
+"source": [
+"Hash[h].select { |x| x.match? /regexp/ }",
+"Hash[:foo, 0, :bar, 1].select { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:231", "ruby": "2.2",
+"source": [
+"to_h.select { |x| x.match? /regexp/ }",
+"foo.to_h.select { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:238", "ruby": "2.2",
+"source": [
+"to_hash.select { |x| x.match? /regexp/ }",
+"foo.to_hash.select { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:245", "ruby": "2.2",
+"source": [
+"foo.to_h.bar.select { |x| x.match? /regexp/ }",
+""],
+"corrected": [
+"foo.to_h.bar.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,45,45],"severity":"convention","message":"Prefer `grep` to `select` with a regexp match.","correctable":true,"safe":false,"edits":[[13,45,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:258", "ruby": "2.2",
+"source": [
+"ENV.select { |x| x.match? /regexp/ }",
+"::ENV.select { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:8", "ruby": "2.2",
+"source": [
+"array.find_all { |x| x.match? /regexp/ }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,40,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:19", "ruby": "2.2",
+"source": [
+"array.find_all { |x| /regexp/.match? x }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,40,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:30", "ruby": "2.2",
+"source": [
+"array.find_all { |x| x =~ /regexp/ }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,36,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:41", "ruby": "2.2",
+"source": [
+"lvar = /regexp/",
+"array.find_all { |x| x =~ lvar }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array.grep(lvar)",
+""],
+"offenses": [{"at":[2,1,2,32,32],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[22,48,"grep(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:54", "ruby": "2.2",
+"source": [
+"array.find_all { |x| /regexp/ =~ x }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,36,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:65", "ruby": "2.2",
+"source": [
+"lvar = /regexp/",
+"array.find_all { |x| lvar =~ x }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array.grep(lvar)",
+""],
+"offenses": [{"at":[2,1,2,32,32],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[22,48,"grep(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:78", "ruby": "2.2",
+"source": [
+"array.find_all { |x| x =~ y }",
+"array.find_all { |x| x =~ REGEXP }",
+"array.find_all { |x| x =~ foo.bar.baz(quux) }",
+""],
+"corrected": [
+"array.grep(y)",
+"array.grep(REGEXP)",
+"array.grep(foo.bar.baz(quux))",
+""],
+"offenses": [
+{"at":[1,1,1,29,29],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,29,"grep(y)"]]},
+{"at":[2,1,2,34,34],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[36,64,"grep(REGEXP)"]]},
+{"at":[3,1,3,45,45],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[71,110,"grep(foo.bar.baz(quux))"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:95", "ruby": "2.2",
+"source": [
+"array.find_all do |x|",
+"  x.match? /regexp/",
+"end",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,3,3,45],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[6,45,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:108", "ruby": "2.2",
+"source": [
+"array.find_all",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:114", "ruby": "2.2",
+"source": [
+"array.find_all(&:even?)",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:120", "ruby": "2.2",
+"source": [
+"array.find_all { |x| x.even? }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:126", "ruby": "2.2",
+"source": [
+"array.find_all do |x|",
+"  next if x.even?",
+"  x.match? /regexp/",
+"end",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:135", "ruby": "2.2",
+"source": [
+"obj.find_all { |x, y| y.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:141", "ruby": "2.2",
+"source": [
+"array.find_all { |x| y.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:147", "ruby": "2.2",
+"source": [
+"array.find_all { |x| /regexp/.match?(foo(x)) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:153", "ruby": "2.2",
+"source": [
+"array.find_all { }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:159", "ruby": "2.2",
+"source": [
+"find_all { |x| x.match?(/regexp/) }",
+""],
+"corrected": [
+"grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[0,35,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:170", "ruby": "2.2",
+"source": [
+"[].find_all { |x| x.match?(/regexp/) }",
+"foo.to_a.find_all { |x| x.match?(/regexp/) }",
+""],
+"corrected": [
+"[].grep(/regexp/)",
+"foo.to_a.grep(/regexp/)",
+""],
+"offenses": [
+{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[3,38,"grep(/regexp/)"]]},
+{"at":[2,1,2,44,44],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[48,83,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:184", "ruby": "2.2",
+"source": [
+"('aaa'...'abc').find_all { |x| x.match?(/ab/) }",
+""],
+"corrected": [
+"('aaa'...'abc').grep(/ab/)",
+""],
+"offenses": [{"at":[1,1,1,47,47],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[16,47,"grep(/ab/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:195", "ruby": "2.2",
+"source": [
+"Set.new.find_all { |x| x.match?(/regexp/) }",
+"[].to_set.find_all { |x| x.match?(/regexp/) }",
+""],
+"corrected": [
+"Set.new.grep(/regexp/)",
+"[].to_set.grep(/regexp/)",
+""],
+"offenses": [
+{"at":[1,1,1,43,43],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[8,43,"grep(/regexp/)"]]},
+{"at":[2,1,2,45,45],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[54,89,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:209", "ruby": "2.2",
+"source": [
+"{}.find_all { |x| x.match? /regexp/ }",
+"{ foo: :bar }.find_all { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:216", "ruby": "2.2",
+"source": [
+"Hash.new.find_all { |x| x.match? /regexp/ }",
+"Hash.new(:default).find_all { |x| x.match? /regexp/ }",
+"Hash.new { |hash, key| :default }.find_all { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:224", "ruby": "2.2",
+"source": [
+"Hash[h].find_all { |x| x.match? /regexp/ }",
+"Hash[:foo, 0, :bar, 1].find_all { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:231", "ruby": "2.2",
+"source": [
+"to_h.find_all { |x| x.match? /regexp/ }",
+"foo.to_h.find_all { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:238", "ruby": "2.2",
+"source": [
+"to_hash.find_all { |x| x.match? /regexp/ }",
+"foo.to_hash.find_all { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:245", "ruby": "2.2",
+"source": [
+"foo.to_h.bar.find_all { |x| x.match? /regexp/ }",
+""],
+"corrected": [
+"foo.to_h.bar.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,47,47],"severity":"convention","message":"Prefer `grep` to `find_all` with a regexp match.","correctable":true,"safe":false,"edits":[[13,47,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:258", "ruby": "2.2",
+"source": [
+"ENV.find_all { |x| x.match? /regexp/ }",
+"::ENV.find_all { |x| x.match? /regexp/ }",
+""],
+"offenses": []},
+{"spec": "style/select_by_regexp_spec.rb:453", "ruby": "2.2",
+"source": [
+"array.reject { |x| x !~ /regexp/ }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[6,34,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:464", "ruby": "2.2",
+"source": [
+"lvar = /regexp/",
+"array.reject { |x| x !~ lvar }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array.grep(lvar)",
+""],
+"offenses": [{"at":[2,1,2,30,30],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[22,46,"grep(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:477", "ruby": "2.2",
+"source": [
+"array.reject { |x| /regexp/ !~ x }",
+""],
+"corrected": [
+"array.grep(/regexp/)",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[6,34,"grep(/regexp/)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:488", "ruby": "2.2",
+"source": [
+"lvar = /regexp/",
+"array.reject { |x| lvar !~ x }",
+""],
+"corrected": [
+"lvar = /regexp/",
+"array.grep(lvar)",
+""],
+"offenses": [{"at":[2,1,2,30,30],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[22,46,"grep(lvar)"]]}]},
+{"spec": "style/select_by_regexp_spec.rb:501", "ruby": "2.2",
+"source": [
+"array.reject { |x| x !~ y }",
+"array.reject { |x| x !~ REGEXP }",
+"array.reject { |x| x !~ foo.bar.baz(quux) }",
+""],
+"corrected": [
+"array.grep(y)",
+"array.grep(REGEXP)",
+"array.grep(foo.bar.baz(quux))",
+""],
+"offenses": [
+{"at":[1,1,1,27,27],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[6,27,"grep(y)"]]},
+{"at":[2,1,2,32,32],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[34,60,"grep(REGEXP)"]]},
+{"at":[3,1,3,43,43],"severity":"convention","message":"Prefer `grep` to `reject` with a regexp match.","correctable":true,"safe":false,"edits":[[67,104,"grep(foo.bar.baz(quux))"]]}]}
+]
+}

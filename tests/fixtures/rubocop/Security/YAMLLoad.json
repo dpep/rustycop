@@ -1,0 +1,47 @@
+{
+"cop": "Security/YAMLLoad",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "security/yaml_load_spec.rb:4", "ruby": "2.7",
+"source": [
+"YAML.dump(\"foo\")",
+"::YAML.dump(\"foo\")",
+"Module::YAML.dump(\"foo\")",
+""],
+"offenses": []},
+{"spec": "security/yaml_load_spec.rb:12", "ruby": "2.7",
+"source": ["Module::YAML.load(\"foo\")"],
+"offenses": []},
+{"spec": "security/yaml_load_spec.rb:17", "ruby": "3.0",
+"source": [
+"YAML.load(\"--- !ruby/object:Foo {}\")",
+""],
+"corrected": [
+"YAML.safe_load(\"--- !ruby/object:Foo {}\")",
+""],
+"offenses": [{"at":[1,6,1,9,4],"severity":"warning","message":"Prefer using `YAML.safe_load` over `YAML.load`.","correctable":true,"safe":false,"edits":[[5,9,"safe_load"]]}]},
+{"spec": "security/yaml_load_spec.rb:28", "ruby": "3.0",
+"source": [
+"::YAML.load(\"--- foo\")",
+""],
+"corrected": [
+"::YAML.safe_load(\"--- foo\")",
+""],
+"offenses": [{"at":[1,8,1,11,4],"severity":"warning","message":"Prefer using `YAML.safe_load` over `YAML.load`.","correctable":true,"safe":false,"edits":[[7,11,"safe_load"]]}]},
+{"spec": "security/yaml_load_spec.rb:43", "ruby": "3.1",
+"source": [
+"YAML.load(\"--- !ruby/object:Foo {}\", permitted_classes: [Foo])",
+""],
+"offenses": []},
+{"spec": "security/yaml_load_spec.rb:49", "ruby": "3.1",
+"source": [
+"::YAML.load(\"--- !ruby/object:Foo {}\", permitted_classes: [Foo])",
+""],
+"offenses": []}
+]
+}

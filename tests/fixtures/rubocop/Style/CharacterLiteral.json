@@ -1,0 +1,40 @@
+{
+"cop": "Style/CharacterLiteral",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/character_literal_spec.rb:4", "ruby": "2.7",
+"source": [
+"x = ?x",
+""],
+"corrected": [
+"x = 'x'",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Do not use the character literal - use string literal instead.","correctable":true,"safe":true,"edits":[[4,6,"'x'"]]}]},
+{"spec": "style/character_literal_spec.rb:15", "ruby": "2.7",
+"source": [
+"x = ?\\n",
+""],
+"corrected": [
+"x = \"\\n\"",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Do not use the character literal - use string literal instead.","correctable":true,"safe":true,"edits":[[4,7,"\"\\n\""]]}]},
+{"spec": "style/character_literal_spec.rb:26", "ruby": "2.7",
+"source": ["x = ?\\C-\\M-d"],
+"offenses": []},
+{"spec": "style/character_literal_spec.rb:30", "ruby": "2.7",
+"source": ["%w{? A}"],
+"offenses": []},
+{"spec": "style/character_literal_spec.rb:34", "ruby": "2.7",
+"source": [
+"x = ?'",
+""],
+"corrected": [
+"x = \"'\"",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Do not use the character literal - use string literal instead.","correctable":true,"safe":true,"edits":[[4,6,"\"'\""]]}]}
+]
+}

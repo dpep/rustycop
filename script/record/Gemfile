@@ -1,0 +1,21 @@
+# What RuboCop's own specs need. RuboCop itself comes from the checkout's lib,
+# on the load path, so that the lockfile names no local directory.
+source "https://rubygems.org"
+
+# These shape RuboCop's answers, so they move with the reference version.
+gem "parser", "3.3.14.0"
+gem "prism", "2.3.0"
+gem "regexp_parser", "2.14.2"
+gem "rubocop-ast", "1.54.0"
+gem "unicode-display_width", "3.3.0"
+
+gem "json", "3.3.2"
+gem "language_server-protocol", "3.17.0.6"
+gem "lint_roller", "1.1.0"
+gem "parallel", "2.3.1"
+gem "rainbow", "3.1.1"
+gem "ruby-progressbar", "1.13.0"
+
+gem "mcp", "1.7.0" # its spec helper loads for every spec
+gem "rspec", "3.13.2"
+gem "webmock", "6.0.0"

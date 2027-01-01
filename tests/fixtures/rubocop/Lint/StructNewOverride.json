@@ -1,0 +1,71 @@
+{
+"cop": "Lint/StructNewOverride",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/struct_new_override_spec.rb:4", "ruby": "2.7",
+"source": [
+"Bad = Struct.new(:members)",
+""],
+"offenses": [{"at":[1,18,1,25,8],"severity":"warning","message":"`:members` member overrides `Struct#members` and it may be unexpected.","correctable":false}]},
+{"spec": "lint/struct_new_override_spec.rb:11", "ruby": "2.7",
+"source": [
+"Bad = ::Struct.new(:members)",
+""],
+"offenses": [{"at":[1,20,1,27,8],"severity":"warning","message":"`:members` member overrides `Struct#members` and it may be unexpected.","correctable":false}]},
+{"spec": "lint/struct_new_override_spec.rb:18", "ruby": "2.7",
+"source": [
+"Struct.new('Bad', :members, :name)",
+""],
+"offenses": [{"at":[1,19,1,26,8],"severity":"warning","message":"`:members` member overrides `Struct#members` and it may be unexpected.","correctable":false}]},
+{"spec": "lint/struct_new_override_spec.rb:25", "ruby": "2.7",
+"source": [
+"Bad = Struct.new(:name, :members, :address)",
+""],
+"offenses": [{"at":[1,25,1,32,8],"severity":"warning","message":"`:members` member overrides `Struct#members` and it may be unexpected.","correctable":false}]},
+{"spec": "lint/struct_new_override_spec.rb:32", "ruby": "2.7",
+"source": [
+"Bad = Struct.new(:name, \"members\")",
+""],
+"offenses": [{"at":[1,25,1,33,9],"severity":"warning","message":"`\"members\"` member overrides `Struct#members` and it may be unexpected.","correctable":false}]},
+{"spec": "lint/struct_new_override_spec.rb:39", "ruby": "2.7",
+"source": [
+"Struct.new(:members) do",
+"  def members?",
+"    !members.empty?",
+"  end",
+"end",
+""],
+"offenses": [{"at":[1,12,1,19,8],"severity":"warning","message":"`:members` member overrides `Struct#members` and it may be unexpected.","correctable":false}]},
+{"spec": "lint/struct_new_override_spec.rb:50", "ruby": "2.7",
+"source": [
+"Struct.new(:members, :clone, :zip)",
+""],
+"offenses": [
+{"at":[1,12,1,19,8],"severity":"warning","message":"`:members` member overrides `Struct#members` and it may be unexpected.","correctable":false},
+{"at":[1,22,1,27,6],"severity":"warning","message":"`:clone` member overrides `Struct#clone` and it may be unexpected.","correctable":false},
+{"at":[1,30,1,33,4],"severity":"warning","message":"`:zip` member overrides `Struct#zip` and it may be unexpected.","correctable":false}]},
+{"spec": "lint/struct_new_override_spec.rb:59", "ruby": "2.7",
+"source": [
+"Struct.new(:members, keyword_init: true)",
+""],
+"offenses": [{"at":[1,12,1,19,8],"severity":"warning","message":"`:members` member overrides `Struct#members` and it may be unexpected.","correctable":false}]},
+{"spec": "lint/struct_new_override_spec.rb:66", "ruby": "2.7",
+"source": [
+"Good = Struct.new(:id, :name)",
+""],
+"offenses": []},
+{"spec": "lint/struct_new_override_spec.rb:72", "ruby": "2.7",
+"source": [
+"Good = Struct.new(:id, :name) do",
+"  def members",
+"    super.tap { |ret| pp \"members: \" + ret.to_s }",
+"  end",
+"end",
+""],
+"offenses": []}
+]
+}

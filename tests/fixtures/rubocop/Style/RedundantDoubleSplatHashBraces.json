@@ -1,0 +1,209 @@
+{
+"cop": "Style/RedundantDoubleSplatHashBraces",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:4", "ruby": "2.7",
+"source": [
+"do_something(**{foo: bar, baz: qux})",
+""],
+"corrected": [
+"do_something(foo: bar, baz: qux)",
+""],
+"offenses": [{"at":[1,14,1,35,22],"severity":"convention","message":"Remove the redundant double splat and braces, use keyword arguments directly.","correctable":true,"safe":true,"edits":[[13,15,""],[15,16,""],[34,35,""]]}]},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:15", "ruby": "2.7",
+"source": [
+"do_something(**{foo: bar, **{baz: qux}})",
+""],
+"corrected": [
+"do_something(foo: bar, baz: qux)",
+""],
+"offenses": [
+{"at":[1,14,1,39,26],"severity":"convention","message":"Remove the redundant double splat and braces, use keyword arguments directly.","correctable":true,"safe":true,"edits":[[13,15,""],[15,16,""],[38,39,""]]},
+{"at":[1,27,1,38,12],"severity":"convention","message":"Remove the redundant double splat and braces, use keyword arguments directly.","correctable":true,"safe":true,"edits":[[26,28,""],[28,29,""],[37,38,""]]}]},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:27", "ruby": "2.7",
+"source": [
+"do_something(**{foo: bar, **options})",
+""],
+"corrected": [
+"do_something(foo: bar, **options)",
+""],
+"offenses": [{"at":[1,14,1,36,23],"severity":"convention","message":"Remove the redundant double splat and braces, use keyword arguments directly.","correctable":true,"safe":true,"edits":[[13,15,""],[15,16,""],[35,36,""]]}]},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:38", "ruby": "2.7",
+"source": [
+"do_something(**{foo: bar, baz: qux}.merge(options))",
+""],
+"corrected": [
+"do_something(foo: bar, baz: qux, **options)",
+""],
+"offenses": [{"at":[1,14,1,50,37],"severity":"convention","message":"Remove the redundant double splat and braces, use keyword arguments directly.","correctable":true,"safe":true,"edits":[[13,15,""],[15,16,""],[34,35,""],[35,50,", **options"]]}]},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:49", "ruby": "2.7",
+"source": [
+"do_something(**{foo: bar, baz: qux}.merge!(options))",
+""],
+"corrected": [
+"do_something(foo: bar, baz: qux, **options)",
+""],
+"offenses": [{"at":[1,14,1,51,38],"severity":"convention","message":"Remove the redundant double splat and braces, use keyword arguments directly.","correctable":true,"safe":true,"edits":[[13,15,""],[15,16,""],[34,35,""],[35,51,", **options"]]}]},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:60", "ruby": "2.7",
+"source": [
+"do_something(**{foo: bar, baz: qux}.merge(x: y))",
+""],
+"corrected": [
+"do_something(foo: bar, baz: qux, x: y)",
+""],
+"offenses": [{"at":[1,14,1,47,34],"severity":"convention","message":"Remove the redundant double splat and braces, use keyword arguments directly.","correctable":true,"safe":true,"edits":[[13,15,""],[15,16,""],[34,35,""],[35,47,", x: y"]]}]},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:71", "ruby": "2.7",
+"source": [
+"do_something(**{foo: bar}.merge({baz: qux}))",
+""],
+"corrected": [
+"do_something(foo: bar, baz: qux)",
+""],
+"offenses": [{"at":[1,14,1,43,30],"severity":"convention","message":"Remove the redundant double splat and braces, use keyword arguments directly.","correctable":true,"safe":true,"edits":[[13,15,""],[15,16,""],[24,25,""],[25,43,", baz: qux"]]}]},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:82", "ruby": "2.7",
+"source": [
+"do_something(**{foo: bar, baz: qux}&.merge(options))",
+""],
+"corrected": [
+"do_something(foo: bar, baz: qux, **options)",
+""],
+"offenses": [{"at":[1,14,1,51,38],"severity":"convention","message":"Remove the redundant double splat and braces, use keyword arguments directly.","correctable":true,"safe":true,"edits":[[13,15,""],[15,16,""],[34,35,""],[35,51,", **options"]]}]},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:93", "ruby": "2.7",
+"source": [
+"do_something(**{ foo: bar }.merge(options))",
+"do_something(**{ baz: qux }.merge(options))",
+""],
+"corrected": [
+"do_something(foo: bar, **options)",
+"do_something(baz: qux, **options)",
+""],
+"offenses": [
+{"at":[1,14,1,42,29],"severity":"convention","message":"Remove the redundant double splat and braces, use keyword arguments directly.","correctable":true,"safe":true,"edits":[[13,15,""],[15,17,""],[25,27,""],[27,42,", **options"]]},
+{"at":[2,14,2,42,29],"severity":"convention","message":"Remove the redundant double splat and braces, use keyword arguments directly.","correctable":true,"safe":true,"edits":[[57,59,""],[59,61,""],[69,71,""],[71,86,", **options"]]}]},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:107", "ruby": "2.7",
+"source": [
+"do_something(**{foo: bar, baz: qux}.merge(options1, options2))",
+""],
+"corrected": [
+"do_something(foo: bar, baz: qux, **options1, **options2)",
+""],
+"offenses": [{"at":[1,14,1,61,48],"severity":"convention","message":"Remove the redundant double splat and braces, use keyword arguments directly.","correctable":true,"safe":true,"edits":[[13,15,""],[15,16,""],[34,35,""],[35,61,", **options1, **options2"]]}]},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:118", "ruby": "2.7",
+"source": [
+"do_something(**{foo: bar, baz: qux}.merge(options1, options2).merge(options3))",
+""],
+"corrected": [
+"do_something(foo: bar, baz: qux, **options1, **options2, **options3)",
+""],
+"offenses": [{"at":[1,14,1,77,64],"severity":"convention","message":"Remove the redundant double splat and braces, use keyword arguments directly.","correctable":true,"safe":true,"edits":[[13,15,""],[15,16,""],[34,35,""],[35,77,", **options1, **options2, **options3"]]}]},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:129", "ruby": "2.7",
+"source": [
+"do_something(**{foo: bar, baz: qux}.merge(options1, options2)&.merge!(options3))",
+""],
+"corrected": [
+"do_something(foo: bar, baz: qux, **options1, **options2, **options3)",
+""],
+"offenses": [{"at":[1,14,1,79,66],"severity":"convention","message":"Remove the redundant double splat and braces, use keyword arguments directly.","correctable":true,"safe":true,"edits":[[13,15,""],[15,16,""],[34,35,""],[35,79,", **options1, **options2, **options3"]]}]},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:140", "ruby": "2.7",
+"source": [
+"block do",
+"  do_something(**{foo: bar, baz: qux})",
+"end",
+""],
+"corrected": [
+"block do",
+"  do_something(foo: bar, baz: qux)",
+"end",
+""],
+"offenses": [{"at":[2,16,2,37,22],"severity":"convention","message":"Remove the redundant double splat and braces, use keyword arguments directly.","correctable":true,"safe":true,"edits":[[24,26,""],[26,27,""],[45,46,""]]}]},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:155", "ruby": "2.7",
+"source": [
+"do_something(foo: bar, baz: qux)",
+""],
+"offenses": []},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:161", "ruby": "2.7",
+"source": [
+"do_something(**options.merge(foo: bar, baz: qux))",
+""],
+"offenses": []},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:167", "ruby": "2.7",
+"source": [
+"do_something(**options.merge({foo: bar}))",
+""],
+"offenses": []},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:173", "ruby": "2.7",
+"source": [
+"do_something(**options&.merge({foo: bar}))",
+""],
+"offenses": []},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:179", "ruby": "2.7",
+"source": [
+"do_something(**(options.merge(foo: bar)))",
+""],
+"offenses": []},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:185", "ruby": "2.7",
+"source": [
+"do_something(**{})",
+""],
+"offenses": []},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:191", "ruby": "2.7",
+"source": [
+"do_something({})",
+""],
+"offenses": []},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:197", "ruby": "2.7",
+"source": [
+"do_something(**{foo => bar})",
+""],
+"offenses": []},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:203", "ruby": "2.7",
+"source": [
+"do_something(**{foo: bar}.invert)",
+""],
+"offenses": []},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:209", "ruby": "2.7",
+"source": [
+"do_something(**{foo: bar, baz: qux}.merge(options).compact_blank)",
+""],
+"offenses": []},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:215", "ruby": "2.7",
+"source": [
+"do_something({foo: bar, baz: qux})",
+""],
+"offenses": []},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:221", "ruby": "2.7",
+"source": [
+"do_something(**h)",
+""],
+"offenses": []},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:227", "ruby": "2.7",
+"source": [
+"{ a: a }",
+""],
+"offenses": []},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:233", "ruby": "2.7",
+"source": [
+"do_something(**x.do_something { [foo: bar] })",
+""],
+"offenses": []},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:239", "ruby": "2.7",
+"source": [
+"do_something(**x.do_something { {foo: {bar: baz}} })",
+""],
+"offenses": []},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:245", "ruby": "2.7",
+"source": [
+"do_something(**x.do_something { {foo: {bar: _1}} })",
+""],
+"offenses": []},
+{"spec": "style/redundant_double_splat_hash_braces_spec.rb:251", "ruby": "2.7",
+"source": [
+"do_something(**(foo ? {bar: bar} : baz))",
+""],
+"offenses": []}
+]
+}

@@ -1,0 +1,77 @@
+{
+"cop": "Style/VariableInterpolation",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/variable_interpolation_spec.rb:4", "ruby": "2.7",
+"source": [
+"puts \"this is a #$test\"",
+""],
+"corrected": [
+"puts \"this is a #{$test}\"",
+""],
+"offenses": [{"at":[1,18,1,22,5],"severity":"convention","message":"Replace interpolated variable `$test` with expression `#{$test}`.","correctable":true,"safe":true,"edits":[[17,22,"{$test}"]]}]},
+{"spec": "style/variable_interpolation_spec.rb:15", "ruby": "2.7",
+"source": [
+"puts /this is a #$test/",
+""],
+"corrected": [
+"puts /this is a #{$test}/",
+""],
+"offenses": [{"at":[1,18,1,22,5],"severity":"convention","message":"Replace interpolated variable `$test` with expression `#{$test}`.","correctable":true,"safe":true,"edits":[[17,22,"{$test}"]]}]},
+{"spec": "style/variable_interpolation_spec.rb:26", "ruby": "2.7",
+"source": [
+"puts `this is a #$test`",
+""],
+"corrected": [
+"puts `this is a #{$test}`",
+""],
+"offenses": [{"at":[1,18,1,22,5],"severity":"convention","message":"Replace interpolated variable `$test` with expression `#{$test}`.","correctable":true,"safe":true,"edits":[[17,22,"{$test}"]]}]},
+{"spec": "style/variable_interpolation_spec.rb:37", "ruby": "2.7",
+"source": [
+"puts :\"this is a #$test\"",
+""],
+"corrected": [
+"puts :\"this is a #{$test}\"",
+""],
+"offenses": [{"at":[1,19,1,23,5],"severity":"convention","message":"Replace interpolated variable `$test` with expression `#{$test}`.","correctable":true,"safe":true,"edits":[[18,23,"{$test}"]]}]},
+{"spec": "style/variable_interpolation_spec.rb:48", "ruby": "2.7",
+"source": [
+"puts \"this is a #$1\"",
+""],
+"corrected": [
+"puts \"this is a #{$1}\"",
+""],
+"offenses": [{"at":[1,18,1,19,2],"severity":"convention","message":"Replace interpolated variable `$1` with expression `#{$1}`.","correctable":true,"safe":true,"edits":[[17,19,"{$1}"]]}]},
+{"spec": "style/variable_interpolation_spec.rb:59", "ruby": "2.7",
+"source": [
+"puts \"this is a #$+\"",
+""],
+"corrected": [
+"puts \"this is a #{$+}\"",
+""],
+"offenses": [{"at":[1,18,1,19,2],"severity":"convention","message":"Replace interpolated variable `$+` with expression `#{$+}`.","correctable":true,"safe":true,"edits":[[17,19,"{$+}"]]}]},
+{"spec": "style/variable_interpolation_spec.rb:70", "ruby": "2.7",
+"source": [
+"puts \"this is a #@test\"",
+""],
+"corrected": [
+"puts \"this is a #{@test}\"",
+""],
+"offenses": [{"at":[1,18,1,22,5],"severity":"convention","message":"Replace interpolated variable `@test` with expression `#{@test}`.","correctable":true,"safe":true,"edits":[[17,22,"{@test}"]]}]},
+{"spec": "style/variable_interpolation_spec.rb:81", "ruby": "2.7",
+"source": [
+"puts \"this is a #@@t\"",
+""],
+"corrected": [
+"puts \"this is a #{@@t}\"",
+""],
+"offenses": [{"at":[1,18,1,20,3],"severity":"convention","message":"Replace interpolated variable `@@t` with expression `#{@@t}`.","correctable":true,"safe":true,"edits":[[17,20,"{@@t}"]]}]},
+{"spec": "style/variable_interpolation_spec.rb:92", "ruby": "2.7",
+"source": ["puts \"this is a #{@test} #{@@t} #{$t} #{$1} #{$+}\""],
+"offenses": []}
+]
+}

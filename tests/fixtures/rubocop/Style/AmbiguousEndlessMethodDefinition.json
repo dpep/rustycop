@@ -1,0 +1,291 @@
+{
+"cop": "Style/AmbiguousEndlessMethodDefinition",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:5", "ruby": "3.0",
+"source": [
+"def foo",
+"end",
+""],
+"offenses": []},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:71", "ruby": "3.0",
+"source": [
+"def foo = true && bar",
+""],
+"offenses": []},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:77", "ruby": "3.0",
+"source": [
+"def foo = true || bar",
+""],
+"offenses": []},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:83", "ruby": "3.0",
+"source": [
+"def foo = bar(<<~EOS) if baz",
+"  text",
+"EOS",
+""],
+"offenses": []},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:91", "ruby": "3.0",
+"source": [
+"def foo = bar if baz(<<~EOS)",
+"  text",
+"EOS",
+""],
+"corrected": [
+"def foo",
+"  bar",
+"end if baz(<<~EOS)",
+"  text",
+"EOS",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Avoid using `if` statements with endless methods.","correctable":true,"safe":true,"edits":[[0,13,"def foo\n  bar\nend"]]}]},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:14", "ruby": "3.0",
+"source": [
+"def foo",
+"end and bar",
+""],
+"offenses": []},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:21", "ruby": "3.0",
+"source": [
+"def foo = (true and bar)",
+""],
+"offenses": []},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:27", "ruby": "3.0",
+"source": [
+"(def foo = true) and bar",
+""],
+"offenses": []},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:43", "ruby": "3.0",
+"source": [
+"def foo = true and bar",
+""],
+"corrected": [
+"def foo",
+"  true",
+"end and bar",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Avoid using `and` statements with endless methods.","correctable":true,"safe":true,"edits":[[0,14,"def foo\n  true\nend"]]}]},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:56", "ruby": "3.0",
+"source": [
+"def self.foo = true and bar",
+""],
+"corrected": [
+"def self.foo",
+"  true",
+"end and bar",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"convention","message":"Avoid using `and` statements with endless methods.","correctable":true,"safe":true,"edits":[[0,19,"def self.foo\n  true\nend"]]}]},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:14", "ruby": "3.0",
+"source": [
+"def foo",
+"end or bar",
+""],
+"offenses": []},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:21", "ruby": "3.0",
+"source": [
+"def foo = (true or bar)",
+""],
+"offenses": []},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:27", "ruby": "3.0",
+"source": [
+"(def foo = true) or bar",
+""],
+"offenses": []},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:43", "ruby": "3.0",
+"source": [
+"def foo = true or bar",
+""],
+"corrected": [
+"def foo",
+"  true",
+"end or bar",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Avoid using `or` statements with endless methods.","correctable":true,"safe":true,"edits":[[0,14,"def foo\n  true\nend"]]}]},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:56", "ruby": "3.0",
+"source": [
+"def self.foo = true or bar",
+""],
+"corrected": [
+"def self.foo",
+"  true",
+"end or bar",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Avoid using `or` statements with endless methods.","correctable":true,"safe":true,"edits":[[0,19,"def self.foo\n  true\nend"]]}]},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:14", "ruby": "3.0",
+"source": [
+"def foo",
+"end if bar",
+""],
+"offenses": []},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:21", "ruby": "3.0",
+"source": [
+"def foo = (true if bar)",
+""],
+"offenses": []},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:27", "ruby": "3.0",
+"source": [
+"(def foo = true) if bar",
+""],
+"offenses": []},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:34", "ruby": "3.0",
+"source": [
+"if bar",
+"  def foo = true",
+"end",
+""],
+"offenses": []},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:43", "ruby": "3.0",
+"source": [
+"def foo = true if bar",
+""],
+"corrected": [
+"def foo",
+"  true",
+"end if bar",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Avoid using `if` statements with endless methods.","correctable":true,"safe":true,"edits":[[0,14,"def foo\n  true\nend"]]}]},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:56", "ruby": "3.0",
+"source": [
+"def self.foo = true if bar",
+""],
+"corrected": [
+"def self.foo",
+"  true",
+"end if bar",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Avoid using `if` statements with endless methods.","correctable":true,"safe":true,"edits":[[0,19,"def self.foo\n  true\nend"]]}]},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:14", "ruby": "3.0",
+"source": [
+"def foo",
+"end unless bar",
+""],
+"offenses": []},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:21", "ruby": "3.0",
+"source": [
+"def foo = (true unless bar)",
+""],
+"offenses": []},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:27", "ruby": "3.0",
+"source": [
+"(def foo = true) unless bar",
+""],
+"offenses": []},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:34", "ruby": "3.0",
+"source": [
+"unless bar",
+"  def foo = true",
+"end",
+""],
+"offenses": []},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:43", "ruby": "3.0",
+"source": [
+"def foo = true unless bar",
+""],
+"corrected": [
+"def foo",
+"  true",
+"end unless bar",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Avoid using `unless` statements with endless methods.","correctable":true,"safe":true,"edits":[[0,14,"def foo\n  true\nend"]]}]},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:56", "ruby": "3.0",
+"source": [
+"def self.foo = true unless bar",
+""],
+"corrected": [
+"def self.foo",
+"  true",
+"end unless bar",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Avoid using `unless` statements with endless methods.","correctable":true,"safe":true,"edits":[[0,19,"def self.foo\n  true\nend"]]}]},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:14", "ruby": "3.0",
+"source": [
+"def foo",
+"end while bar",
+""],
+"offenses": []},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:21", "ruby": "3.0",
+"source": [
+"def foo = (true while bar)",
+""],
+"offenses": []},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:27", "ruby": "3.0",
+"source": [
+"(def foo = true) while bar",
+""],
+"offenses": []},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:34", "ruby": "3.0",
+"source": [
+"while bar",
+"  def foo = true",
+"end",
+""],
+"offenses": []},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:43", "ruby": "3.0",
+"source": [
+"def foo = true while bar",
+""],
+"corrected": [
+"def foo",
+"  true",
+"end while bar",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Avoid using `while` statements with endless methods.","correctable":true,"safe":true,"edits":[[0,14,"def foo\n  true\nend"]]}]},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:56", "ruby": "3.0",
+"source": [
+"def self.foo = true while bar",
+""],
+"corrected": [
+"def self.foo",
+"  true",
+"end while bar",
+""],
+"offenses": [{"at":[1,1,1,29,29],"severity":"convention","message":"Avoid using `while` statements with endless methods.","correctable":true,"safe":true,"edits":[[0,19,"def self.foo\n  true\nend"]]}]},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:14", "ruby": "3.0",
+"source": [
+"def foo",
+"end until bar",
+""],
+"offenses": []},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:21", "ruby": "3.0",
+"source": [
+"def foo = (true until bar)",
+""],
+"offenses": []},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:27", "ruby": "3.0",
+"source": [
+"(def foo = true) until bar",
+""],
+"offenses": []},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:34", "ruby": "3.0",
+"source": [
+"until bar",
+"  def foo = true",
+"end",
+""],
+"offenses": []},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:43", "ruby": "3.0",
+"source": [
+"def foo = true until bar",
+""],
+"corrected": [
+"def foo",
+"  true",
+"end until bar",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Avoid using `until` statements with endless methods.","correctable":true,"safe":true,"edits":[[0,14,"def foo\n  true\nend"]]}]},
+{"spec": "style/ambiguous_endless_method_definition_spec.rb:56", "ruby": "3.0",
+"source": [
+"def self.foo = true until bar",
+""],
+"corrected": [
+"def self.foo",
+"  true",
+"end until bar",
+""],
+"offenses": [{"at":[1,1,1,29,29],"severity":"convention","message":"Avoid using `until` statements with endless methods.","correctable":true,"safe":true,"edits":[[0,19,"def self.foo\n  true\nend"]]}]}
+]
+}

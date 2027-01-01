@@ -1,0 +1,111 @@
+{
+"cop": "Style/FileNull",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/file_null_spec.rb:4", "ruby": "2.7",
+"source": [
+"\"\"",
+""],
+"offenses": []},
+{"spec": "style/file_null_spec.rb:10", "ruby": "2.7",
+"source": [
+"\"\\xa4\"",
+""],
+"offenses": []},
+{"spec": "style/file_null_spec.rb:16", "ruby": "2.7",
+"source": [
+"path = '/dev/null'",
+""],
+"corrected": [
+"path = File::NULL",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"convention","message":"Use `File::NULL` instead of `/dev/null`.","correctable":true,"safe":false,"edits":[[7,18,"File::NULL"]]}]},
+{"spec": "style/file_null_spec.rb:27", "ruby": "2.7",
+"source": [
+"CONST = '/dev/null'",
+"path = 'NUL'",
+""],
+"corrected": [
+"CONST = File::NULL",
+"path = File::NULL",
+""],
+"offenses": [
+{"at":[1,9,1,19,11],"severity":"convention","message":"Use `File::NULL` instead of `/dev/null`.","correctable":true,"safe":false,"edits":[[8,19,"File::NULL"]]},
+{"at":[2,8,2,12,5],"severity":"convention","message":"Use `File::NULL` instead of `NUL`.","correctable":true,"safe":false,"edits":[[27,32,"File::NULL"]]}]},
+{"spec": "style/file_null_spec.rb:41", "ruby": "2.7",
+"source": [
+"path = 'NUL'",
+""],
+"offenses": []},
+{"spec": "style/file_null_spec.rb:47", "ruby": "2.7",
+"source": [
+"path = cond ? '/dev/null' : 'NUL:'",
+""],
+"corrected": [
+"path = cond ? File::NULL : File::NULL",
+""],
+"offenses": [
+{"at":[1,15,1,25,11],"severity":"convention","message":"Use `File::NULL` instead of `/dev/null`.","correctable":true,"safe":false,"edits":[[14,25,"File::NULL"]]},
+{"at":[1,29,1,34,6],"severity":"convention","message":"Use `File::NULL` instead of `NUL:`.","correctable":true,"safe":false,"edits":[[28,34,"File::NULL"]]}]},
+{"spec": "style/file_null_spec.rb:60", "ruby": "2.7",
+"source": [
+"path = 'NUL:'",
+""],
+"corrected": [
+"path = File::NULL",
+""],
+"offenses": [{"at":[1,8,1,13,6],"severity":"convention","message":"Use `File::NULL` instead of `NUL:`.","correctable":true,"safe":false,"edits":[[7,13,"File::NULL"]]}]},
+{"spec": "style/file_null_spec.rb:71", "ruby": "2.7",
+"source": [
+"file = \"nul\"",
+"path = \"/DEV/NULL\"",
+""],
+"corrected": [
+"file = File::NULL",
+"path = File::NULL",
+""],
+"offenses": [
+{"at":[1,8,1,12,5],"severity":"convention","message":"Use `File::NULL` instead of `nul`.","correctable":true,"safe":false,"edits":[[7,12,"File::NULL"]]},
+{"at":[2,8,2,18,11],"severity":"convention","message":"Use `File::NULL` instead of `/DEV/NULL`.","correctable":true,"safe":false,"edits":[[20,31,"File::NULL"]]}]},
+{"spec": "style/file_null_spec.rb:85", "ruby": "2.7",
+"source": [
+"'the null devices are /dev/null on Unix and NUL on Windows'",
+""],
+"offenses": []},
+{"spec": "style/file_null_spec.rb:91", "ruby": "2.7",
+"source": [
+"path = \"/dev/null#{suffix}\"",
+""],
+"offenses": []},
+{"spec": "style/file_null_spec.rb:97", "ruby": "2.7",
+"source": [
+"path = \"/dev/null\" \"more\"",
+""],
+"offenses": []},
+{"spec": "style/file_null_spec.rb:103", "ruby": "2.7",
+"source": [
+"['/dev/null', 'NUL']",
+""],
+"offenses": []},
+{"spec": "style/file_null_spec.rb:109", "ruby": "2.7",
+"source": [
+"%w[/dev/null NUL]",
+""],
+"offenses": []},
+{"spec": "style/file_null_spec.rb:115", "ruby": "2.7",
+"source": [
+"{ \"/dev/null\" => true, \"nul\" => false }",
+""],
+"offenses": []},
+{"spec": "style/file_null_spec.rb:121", "ruby": "2.7",
+"source": [
+"{ unix: \"/dev/null\", windows: \"nul\" }",
+""],
+"offenses": []}
+]
+}

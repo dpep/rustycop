@@ -1,0 +1,39 @@
+{
+"cop": "Lint/EachWithObjectArgument",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/each_with_object_argument_spec.rb:4", "ruby": "2.7",
+"source": [
+"collection.each_with_object(0) { |e, a| a + e }",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"warning","message":"The argument to each_with_object cannot be immutable.","correctable":false}]},
+{"spec": "lint/each_with_object_argument_spec.rb:11", "ruby": "2.7",
+"source": [
+"collection.each_with_object(0.1) { |e, a| a + e }",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"warning","message":"The argument to each_with_object cannot be immutable.","correctable":false}]},
+{"spec": "lint/each_with_object_argument_spec.rb:18", "ruby": "2.7",
+"source": [
+"c.each_with_object(100000000000000000000) { |e, o| o + e }",
+""],
+"offenses": [{"at":[1,1,1,41,41],"severity":"warning","message":"The argument to each_with_object cannot be immutable.","correctable":false}]},
+{"spec": "lint/each_with_object_argument_spec.rb:25", "ruby": "2.7",
+"source": ["collection.each_with_object(x) { |e, a| a.add(e) }"],
+"offenses": []},
+{"spec": "lint/each_with_object_argument_spec.rb:29", "ruby": "2.7",
+"source": ["collection.each_with_object(1, 2) { |e, a| a.add(e) }"],
+"offenses": []},
+{"spec": "lint/each_with_object_argument_spec.rb:34", "ruby": "2.7",
+"source": ["collection.each_with_object('') { |e, a| a << e.to_s }"],
+"offenses": []},
+{"spec": "lint/each_with_object_argument_spec.rb:39", "ruby": "2.7",
+"source": [
+"collection&.each_with_object(0) { |e, a| a + e }",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"warning","message":"The argument to each_with_object cannot be immutable.","correctable":false}]}
+]
+}

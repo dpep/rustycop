@@ -1,0 +1,63 @@
+{
+"cop": "Lint/Loop",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/loop_spec.rb:4", "ruby": "2.7",
+"source": [
+"begin",
+"  something",
+"end while test",
+""],
+"corrected": [
+"loop do",
+"  something",
+"break unless test",
+"end",
+""],
+"offenses": [{"at":[3,5,3,9,5],"severity":"warning","message":"Use `Kernel#loop` with `break` rather than `begin/end/until`(or `while`).","correctable":true,"safe":false,"edits":[[0,5,"loop do"],[18,18,"break unless test\n"],[21,32,""]]}]},
+{"spec": "lint/loop_spec.rb:20", "ruby": "2.7",
+"source": [
+"begin",
+"  something",
+"end until test",
+""],
+"corrected": [
+"loop do",
+"  something",
+"break if test",
+"end",
+""],
+"offenses": [{"at":[3,5,3,9,5],"severity":"warning","message":"Use `Kernel#loop` with `break` rather than `begin/end/until`(or `while`).","correctable":true,"safe":false,"edits":[[0,5,"loop do"],[18,18,"break if test\n"],[21,32,""]]}]},
+{"spec": "lint/loop_spec.rb:36", "ruby": "2.7",
+"source": [
+"begin something end while test",
+""],
+"corrected": [
+"loop do something",
+"  break unless test",
+"end",
+""],
+"offenses": [{"at":[1,21,1,25,5],"severity":"warning","message":"Use `Kernel#loop` with `break` rather than `begin/end/until`(or `while`).","correctable":true,"safe":false,"edits":[[0,5,"loop do"],[15,16,"\n  break unless test\n"],[19,30,""]]}]},
+{"spec": "lint/loop_spec.rb:49", "ruby": "2.7",
+"source": [
+"begin something end until test",
+""],
+"corrected": [
+"loop do something",
+"  break if test",
+"end",
+""],
+"offenses": [{"at":[1,21,1,25,5],"severity":"warning","message":"Use `Kernel#loop` with `break` rather than `begin/end/until`(or `while`).","correctable":true,"safe":false,"edits":[[0,5,"loop do"],[15,16,"\n  break if test\n"],[19,30,""]]}]},
+{"spec": "lint/loop_spec.rb:62", "ruby": "2.7",
+"source": ["loop do; one; two; break unless test; end"],
+"offenses": []},
+{"spec": "lint/loop_spec.rb:66", "ruby": "2.7",
+"source": ["loop do; one; two; break if test; end"],
+"offenses": []}
+]
+}

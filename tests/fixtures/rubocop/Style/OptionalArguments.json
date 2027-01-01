@@ -1,0 +1,91 @@
+{
+"cop": "Style/OptionalArguments",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/optional_arguments_spec.rb:4", "ruby": "2.7",
+"source": [
+"def foo(a = 1, b)",
+"end",
+""],
+"offenses": [{"at":[1,9,1,13,5],"severity":"convention","message":"Optional arguments should appear at the end of the argument list.","correctable":false}]},
+{"spec": "style/optional_arguments_spec.rb:13", "ruby": "2.7",
+"source": [
+"def foo(a = 1, b = 2, c)",
+"end",
+""],
+"offenses": [
+{"at":[1,9,1,13,5],"severity":"convention","message":"Optional arguments should appear at the end of the argument list.","correctable":false},
+{"at":[1,16,1,20,5],"severity":"convention","message":"Optional arguments should appear at the end of the argument list.","correctable":false}]},
+{"spec": "style/optional_arguments_spec.rb:22", "ruby": "2.7",
+"source": [
+"def self.foo(a = 1, b)",
+"end",
+""],
+"offenses": [{"at":[1,14,1,18,5],"severity":"convention","message":"Optional arguments should appear at the end of the argument list.","correctable":false}]},
+{"spec": "style/optional_arguments_spec.rb:30", "ruby": "2.7",
+"source": [
+"def foo",
+"end",
+""],
+"offenses": []},
+{"spec": "style/optional_arguments_spec.rb:37", "ruby": "2.7",
+"source": [
+"def foo(a)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/optional_arguments_spec.rb:44", "ruby": "2.7",
+"source": [
+"def foo(a, b, c)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/optional_arguments_spec.rb:51", "ruby": "2.7",
+"source": [
+"def foo(a = 1)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/optional_arguments_spec.rb:58", "ruby": "2.7",
+"source": [
+"def foo(a = 1, b = 2, c = 3)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/optional_arguments_spec.rb:65", "ruby": "2.7",
+"source": [
+"def foo(a, b = 2, c = 3)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/optional_arguments_spec.rb:74", "ruby": "2.7",
+"source": [
+"def foo(a = 1, b: 2)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/optional_arguments_spec.rb:84", "ruby": "2.1",
+"source": [
+"def foo(a = 1, b, c:, d: 4)",
+"end",
+""],
+"offenses": [{"at":[1,9,1,13,5],"severity":"convention","message":"Optional arguments should appear at the end of the argument list.","correctable":false}]},
+{"spec": "style/optional_arguments_spec.rb:92", "ruby": "2.1",
+"source": [
+"def foo(a = 1, b:)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/optional_arguments_spec.rb:99", "ruby": "2.1",
+"source": [
+"def foo(a = 1, b:, c: 3)",
+"end",
+""],
+"offenses": []}
+]
+}

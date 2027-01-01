@@ -1,0 +1,121 @@
+{
+"cop": "Lint/RedundantWithObject",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/redundant_with_object_spec.rb:4", "ruby": "2.7",
+"source": [
+"ary.each_with_object([]) { |v| v }",
+""],
+"corrected": [
+"ary.each { |v| v }",
+""],
+"offenses": [{"at":[1,5,1,24,20],"severity":"warning","message":"Use `each` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[4,24,"each"]]}]},
+{"spec": "lint/redundant_with_object_spec.rb:15", "ruby": "2.7",
+"source": [
+"ary&.each_with_object([]) { |v| v }",
+""],
+"corrected": [
+"ary&.each { |v| v }",
+""],
+"offenses": [{"at":[1,6,1,25,20],"severity":"warning","message":"Use `each` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[5,25,"each"]]}]},
+{"spec": "lint/redundant_with_object_spec.rb:26", "ruby": "2.7",
+"source": [
+"ary.each.with_object([]) { |v| v }",
+""],
+"corrected": [
+"ary.each { |v| v }",
+""],
+"offenses": [{"at":[1,10,1,24,15],"severity":"warning","message":"Remove redundant `with_object`.","correctable":true,"safe":false,"edits":[[8,9,""],[9,24,""]]}]},
+{"spec": "lint/redundant_with_object_spec.rb:37", "ruby": "2.7",
+"source": [
+"ary.each_with_object([]) do |v|",
+"  v",
+"end",
+""],
+"corrected": [
+"ary.each do |v|",
+"  v",
+"end",
+""],
+"offenses": [{"at":[1,5,1,24,20],"severity":"warning","message":"Use `each` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[4,24,"each"]]}]},
+{"spec": "lint/redundant_with_object_spec.rb:53", "ruby": "2.7",
+"source": [
+"ary.each_with_object [] do |v|",
+"  v",
+"end",
+""],
+"corrected": [
+"ary.each do |v|",
+"  v",
+"end",
+""],
+"offenses": [{"at":[1,5,1,23,19],"severity":"warning","message":"Use `each` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[4,23,"each"]]}]},
+{"spec": "lint/redundant_with_object_spec.rb:68", "ruby": "2.7",
+"source": ["ary.each_with_object([]) { |v, o| v; o }"],
+"offenses": []},
+{"spec": "lint/redundant_with_object_spec.rb:73", "ruby": "2.7",
+"source": ["ary.each_with_object { |v, o| v; o }"],
+"offenses": []},
+{"spec": "lint/redundant_with_object_spec.rb:77", "ruby": "2.7",
+"source": ["ary.each_with_object { |v| v }"],
+"offenses": []},
+{"spec": "lint/redundant_with_object_spec.rb:83", "ruby": "2.7",
+"source": [
+"ary.each_with_object([]) { _1 << _2 }",
+""],
+"offenses": []},
+{"spec": "lint/redundant_with_object_spec.rb:89", "ruby": "2.7",
+"source": [
+"ary.each_with_object([]) { _1 }",
+""],
+"corrected": [
+"ary.each { _1 }",
+""],
+"offenses": [{"at":[1,5,1,24,20],"severity":"warning","message":"Use `each` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[4,24,"each"]]}]},
+{"spec": "lint/redundant_with_object_spec.rb:100", "ruby": "2.7",
+"source": [
+"ary&.each_with_object([]) { _1 }",
+""],
+"corrected": [
+"ary&.each { _1 }",
+""],
+"offenses": [{"at":[1,6,1,25,20],"severity":"warning","message":"Use `each` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[5,25,"each"]]}]},
+{"spec": "lint/redundant_with_object_spec.rb:111", "ruby": "2.7",
+"source": [
+"ary.each.with_object([]) { _1 }",
+""],
+"corrected": [
+"ary.each { _1 }",
+""],
+"offenses": [{"at":[1,10,1,24,15],"severity":"warning","message":"Remove redundant `with_object`.","correctable":true,"safe":false,"edits":[[8,9,""],[9,24,""]]}]},
+{"spec": "lint/redundant_with_object_spec.rb:124", "ruby": "3.4",
+"source": [
+"ary.each_with_object([]) { it }",
+""],
+"corrected": [
+"ary.each { it }",
+""],
+"offenses": [{"at":[1,5,1,24,20],"severity":"warning","message":"Use `each` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[4,24,"each"]]}]},
+{"spec": "lint/redundant_with_object_spec.rb:135", "ruby": "3.4",
+"source": [
+"ary&.each_with_object([]) { it }",
+""],
+"corrected": [
+"ary&.each { it }",
+""],
+"offenses": [{"at":[1,6,1,25,20],"severity":"warning","message":"Use `each` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[5,25,"each"]]}]},
+{"spec": "lint/redundant_with_object_spec.rb:146", "ruby": "3.4",
+"source": [
+"ary.each.with_object([]) { it }",
+""],
+"corrected": [
+"ary.each { it }",
+""],
+"offenses": [{"at":[1,10,1,24,15],"severity":"warning","message":"Remove redundant `with_object`.","correctable":true,"safe":false,"edits":[[8,9,""],[9,24,""]]}]}
+]
+}

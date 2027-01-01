@@ -1,0 +1,131 @@
+{
+"cop": "Lint/BinaryOperatorWithIdenticalOperands",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/binary_operator_with_identical_operands_spec.rb:5", "ruby": "2.7",
+"source": [
+"y = a.x(arg) == a.x(arg)",
+""],
+"offenses": [{"at":[1,5,1,24,20],"severity":"warning","message":"Binary operator `==` has identical operands.","correctable":false}]},
+{"spec": "lint/binary_operator_with_identical_operands_spec.rb:5", "ruby": "2.7",
+"source": [
+"y = a.x(arg) != a.x(arg)",
+""],
+"offenses": [{"at":[1,5,1,24,20],"severity":"warning","message":"Binary operator `!=` has identical operands.","correctable":false}]},
+{"spec": "lint/binary_operator_with_identical_operands_spec.rb:5", "ruby": "2.7",
+"source": [
+"y = a.x(arg) === a.x(arg)",
+""],
+"offenses": [{"at":[1,5,1,25,21],"severity":"warning","message":"Binary operator `===` has identical operands.","correctable":false}]},
+{"spec": "lint/binary_operator_with_identical_operands_spec.rb:5", "ruby": "2.7",
+"source": [
+"y = a.x(arg) <=> a.x(arg)",
+""],
+"offenses": [{"at":[1,5,1,25,21],"severity":"warning","message":"Binary operator `<=>` has identical operands.","correctable":false}]},
+{"spec": "lint/binary_operator_with_identical_operands_spec.rb:5", "ruby": "2.7",
+"source": [
+"y = a.x(arg) =~ a.x(arg)",
+""],
+"offenses": [{"at":[1,5,1,24,20],"severity":"warning","message":"Binary operator `=~` has identical operands.","correctable":false}]},
+{"spec": "lint/binary_operator_with_identical_operands_spec.rb:5", "ruby": "2.7",
+"source": [
+"y = a.x(arg) && a.x(arg)",
+""],
+"offenses": [{"at":[1,5,1,24,20],"severity":"warning","message":"Binary operator `&&` has identical operands.","correctable":false}]},
+{"spec": "lint/binary_operator_with_identical_operands_spec.rb:5", "ruby": "2.7",
+"source": [
+"y = a.x(arg) || a.x(arg)",
+""],
+"offenses": [{"at":[1,5,1,24,20],"severity":"warning","message":"Binary operator `||` has identical operands.","correctable":false}]},
+{"spec": "lint/binary_operator_with_identical_operands_spec.rb:5", "ruby": "2.7",
+"source": [
+"y = a.x(arg) > a.x(arg)",
+""],
+"offenses": [{"at":[1,5,1,23,19],"severity":"warning","message":"Binary operator `>` has identical operands.","correctable":false}]},
+{"spec": "lint/binary_operator_with_identical_operands_spec.rb:5", "ruby": "2.7",
+"source": [
+"y = a.x(arg) >= a.x(arg)",
+""],
+"offenses": [{"at":[1,5,1,24,20],"severity":"warning","message":"Binary operator `>=` has identical operands.","correctable":false}]},
+{"spec": "lint/binary_operator_with_identical_operands_spec.rb:5", "ruby": "2.7",
+"source": [
+"y = a.x(arg) < a.x(arg)",
+""],
+"offenses": [{"at":[1,5,1,23,19],"severity":"warning","message":"Binary operator `<` has identical operands.","correctable":false}]},
+{"spec": "lint/binary_operator_with_identical_operands_spec.rb:5", "ruby": "2.7",
+"source": [
+"y = a.x(arg) <= a.x(arg)",
+""],
+"offenses": [{"at":[1,5,1,24,20],"severity":"warning","message":"Binary operator `<=` has identical operands.","correctable":false}]},
+{"spec": "lint/binary_operator_with_identical_operands_spec.rb:5", "ruby": "2.7",
+"source": [
+"y = a.x(arg) | a.x(arg)",
+""],
+"offenses": [{"at":[1,5,1,23,19],"severity":"warning","message":"Binary operator `|` has identical operands.","correctable":false}]},
+{"spec": "lint/binary_operator_with_identical_operands_spec.rb:5", "ruby": "2.7",
+"source": [
+"y = a.x(arg) ^ a.x(arg)",
+""],
+"offenses": [{"at":[1,5,1,23,19],"severity":"warning","message":"Binary operator `^` has identical operands.","correctable":false}]},
+{"spec": "lint/binary_operator_with_identical_operands_spec.rb:14", "ruby": "2.7",
+"source": [
+"y = a.x(arg) - a.x(arg)",
+""],
+"offenses": []},
+{"spec": "lint/binary_operator_with_identical_operands_spec.rb:14", "ruby": "2.7",
+"source": [
+"y = a.x(arg) + a.x(arg)",
+""],
+"offenses": []},
+{"spec": "lint/binary_operator_with_identical_operands_spec.rb:14", "ruby": "2.7",
+"source": [
+"y = a.x(arg) * a.x(arg)",
+""],
+"offenses": []},
+{"spec": "lint/binary_operator_with_identical_operands_spec.rb:14", "ruby": "2.7",
+"source": [
+"y = a.x(arg) / a.x(arg)",
+""],
+"offenses": []},
+{"spec": "lint/binary_operator_with_identical_operands_spec.rb:14", "ruby": "2.7",
+"source": [
+"y = a.x(arg) ** a.x(arg)",
+""],
+"offenses": []},
+{"spec": "lint/binary_operator_with_identical_operands_spec.rb:14", "ruby": "2.7",
+"source": [
+"y = a.x(arg) << a.x(arg)",
+""],
+"offenses": []},
+{"spec": "lint/binary_operator_with_identical_operands_spec.rb:14", "ruby": "2.7",
+"source": [
+"y = a.x(arg) >> a.x(arg)",
+""],
+"offenses": []},
+{"spec": "lint/binary_operator_with_identical_operands_spec.rb:21", "ruby": "2.7",
+"source": [
+"x == y",
+"y = x && z",
+"y = a.x + b.x",
+"a.x(arg) > b.x(arg)",
+"a.(x) > b.(x)",
+""],
+"offenses": []},
+{"spec": "lint/binary_operator_with_identical_operands_spec.rb:31", "ruby": "2.7",
+"source": [
+"x = 2 + 2",
+"x = 1 << 1",
+""],
+"offenses": []},
+{"spec": "lint/binary_operator_with_identical_operands_spec.rb:38", "ruby": "2.7",
+"source": [
+"foo.*",
+""],
+"offenses": []}
+]
+}

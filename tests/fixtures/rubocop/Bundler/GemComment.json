@@ -1,0 +1,154 @@
+{
+"cop": "Bundler/GemComment",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Include": ["**/*.gemfile","**/Gemfile","**/gems.rb"],
+"AllowedGems": [],
+"OnlyFor": [],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "bundler/gem_comment_spec.rb:13", "ruby": "2.7", "file": "foo.rb", "config": {"Bundler/GemComment":{"Include":["**/Gemfile"],"AllowedGems":["rake"]}},
+"source": [
+"gem('rubocop')",
+""],
+"offenses": []},
+{"spec": "bundler/gem_comment_spec.rb:22", "ruby": "2.7", "file": "Gemfile", "config": {"Bundler/GemComment":{"Include":["**/Gemfile"],"AllowedGems":["rake"]}},
+"source": [""],
+"offenses": []},
+{"spec": "bundler/gem_comment_spec.rb:28", "ruby": "2.7", "file": "Gemfile", "config": {"Bundler/GemComment":{"Include":["**/Gemfile"],"AllowedGems":["rake"]}},
+"source": [
+"# Style-guide enforcer.",
+"gem 'rubocop'",
+""],
+"offenses": []},
+{"spec": "bundler/gem_comment_spec.rb:37", "ruby": "2.7", "file": "Gemfile", "config": {"Bundler/GemComment":{"Include":["**/Gemfile"],"AllowedGems":["rake"]}},
+"source": [
+"gem 'rubocop' # Style-guide enforcer.",
+""],
+"offenses": []},
+{"spec": "bundler/gem_comment_spec.rb:45", "ruby": "2.7", "file": "Gemfile", "config": {"Bundler/GemComment":{"Include":["**/Gemfile"],"AllowedGems":["rake"]}},
+"source": [
+"gem 'rake'",
+""],
+"offenses": []},
+{"spec": "bundler/gem_comment_spec.rb:53", "ruby": "2.7", "file": "Gemfile", "config": {"Bundler/GemComment":{"Include":["**/Gemfile"],"AllowedGems":["rake"]}},
+"source": [
+"source 'http://rubygems.org'",
+"",
+"# Style-guide enforcer.",
+"group :development do",
+"  # …",
+"end",
+""],
+"offenses": []},
+{"spec": "bundler/gem_comment_spec.rb:66", "ruby": "2.7", "file": "Gemfile", "config": {"Bundler/GemComment":{"Include":["**/Gemfile"],"AllowedGems":["rake"]}},
+"source": [
+"gem 'rubocop'",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Missing gem description comment.","correctable":false}]},
+{"spec": "bundler/gem_comment_spec.rb:81", "ruby": "2.7", "file": "Gemfile", "config": {"Bundler/GemComment":{"Include":["**/Gemfile"],"AllowedGems":["rake"],"OnlyFor":["version_specifiers"]}},
+"source": [
+"# Style-guide enforcer.",
+"gem 'rubocop'",
+""],
+"offenses": []},
+{"spec": "bundler/gem_comment_spec.rb:90", "ruby": "2.7", "file": "Gemfile", "config": {"Bundler/GemComment":{"Include":["**/Gemfile"],"AllowedGems":["rake"],"OnlyFor":["version_specifiers"]}},
+"source": [
+"gem 'rubocop'",
+""],
+"offenses": []},
+{"spec": "bundler/gem_comment_spec.rb:98", "ruby": "2.7", "file": "Gemfile", "config": {"Bundler/GemComment":{"Include":["**/Gemfile"],"AllowedGems":["rake"],"OnlyFor":["version_specifiers"]}},
+"source": [
+"gem 'rubocop', group: development",
+""],
+"offenses": []},
+{"spec": "bundler/gem_comment_spec.rb:106", "ruby": "2.7", "file": "Gemfile", "config": {"Bundler/GemComment":{"Include":["**/Gemfile"],"AllowedGems":["rake"],"OnlyFor":["version_specifiers"]}},
+"source": [
+"gem 'rubocop', '~> 12.0'",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Missing gem description comment.","correctable":false}]},
+{"spec": "bundler/gem_comment_spec.rb:115", "ruby": "2.7", "file": "Gemfile", "config": {"Bundler/GemComment":{"Include":["**/Gemfile"],"AllowedGems":["rake"],"OnlyFor":["version_specifiers"]}},
+"source": [
+"gem 'rubocop', '~> 12.0', '>= 11.0'",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Missing gem description comment.","correctable":false}]},
+{"spec": "bundler/gem_comment_spec.rb:124", "ruby": "2.7", "file": "Gemfile", "config": {"Bundler/GemComment":{"Include":["**/Gemfile"],"AllowedGems":["rake"],"OnlyFor":["version_specifiers"]}},
+"source": [
+"gem 'rubocop', '~> 12.0', required: true",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Missing gem description comment.","correctable":false}]},
+{"spec": "bundler/gem_comment_spec.rb:137", "ruby": "2.7", "file": "Gemfile", "config": {"Bundler/GemComment":{"Include":["**/Gemfile"],"AllowedGems":["rake"],"OnlyFor":["restrictive_version_specifiers"]}},
+"source": [
+"# Style-guide enforcer.",
+"gem 'rubocop'",
+""],
+"offenses": []},
+{"spec": "bundler/gem_comment_spec.rb:146", "ruby": "2.7", "file": "Gemfile", "config": {"Bundler/GemComment":{"Include":["**/Gemfile"],"AllowedGems":["rake"],"OnlyFor":["restrictive_version_specifiers"]}},
+"source": [
+"gem 'rubocop'",
+""],
+"offenses": []},
+{"spec": "bundler/gem_comment_spec.rb:154", "ruby": "2.7", "file": "Gemfile", "config": {"Bundler/GemComment":{"Include":["**/Gemfile"],"AllowedGems":["rake"],"OnlyFor":["restrictive_version_specifiers"]}},
+"source": [
+"gem 'rubocop', group: development",
+""],
+"offenses": []},
+{"spec": "bundler/gem_comment_spec.rb:162", "ruby": "2.7", "file": "Gemfile", "config": {"Bundler/GemComment":{"Include":["**/Gemfile"],"AllowedGems":["rake"],"OnlyFor":["restrictive_version_specifiers"]}},
+"source": [
+"gem 'rubocop', '>= 12.0'",
+""],
+"offenses": []},
+{"spec": "bundler/gem_comment_spec.rb:170", "ruby": "2.7", "file": "Gemfile", "config": {"Bundler/GemComment":{"Include":["**/Gemfile"],"AllowedGems":["rake"],"OnlyFor":["restrictive_version_specifiers"]}},
+"source": [
+"gem 'rubocop', ' ~> 12.0'",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Missing gem description comment.","correctable":false}]},
+{"spec": "bundler/gem_comment_spec.rb:179", "ruby": "2.7", "file": "Gemfile", "config": {"Bundler/GemComment":{"Include":["**/Gemfile"],"AllowedGems":["rake"],"OnlyFor":["restrictive_version_specifiers"]}},
+"source": [
+"gem 'rubocop', '12.0'",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Missing gem description comment.","correctable":false}]},
+{"spec": "bundler/gem_comment_spec.rb:188", "ruby": "2.7", "file": "Gemfile", "config": {"Bundler/GemComment":{"Include":["**/Gemfile"],"AllowedGems":["rake"],"OnlyFor":["restrictive_version_specifiers"]}},
+"source": [
+"gem 'rubocop', '= 12.0'",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Missing gem description comment.","correctable":false}]},
+{"spec": "bundler/gem_comment_spec.rb:197", "ruby": "2.7", "file": "Gemfile", "config": {"Bundler/GemComment":{"Include":["**/Gemfile"],"AllowedGems":["rake"],"OnlyFor":["restrictive_version_specifiers"]}},
+"source": [
+"gem 'rubocop', '~> 12.0'",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Missing gem description comment.","correctable":false}]},
+{"spec": "bundler/gem_comment_spec.rb:206", "ruby": "2.7", "file": "Gemfile", "config": {"Bundler/GemComment":{"Include":["**/Gemfile"],"AllowedGems":["rake"],"OnlyFor":["restrictive_version_specifiers"]}},
+"source": [
+"gem 'rubocop', '~> 12.0', '>= 11.0'",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Missing gem description comment.","correctable":false}]},
+{"spec": "bundler/gem_comment_spec.rb:215", "ruby": "2.7", "file": "Gemfile", "config": {"Bundler/GemComment":{"Include":["**/Gemfile"],"AllowedGems":["rake"],"OnlyFor":["restrictive_version_specifiers"]}},
+"source": [
+"gem 'rubocop', '~> 12.0', required: true",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Missing gem description comment.","correctable":false}]},
+{"spec": "bundler/gem_comment_spec.rb:228", "ruby": "2.7", "file": "Gemfile", "config": {"Bundler/GemComment":{"Include":["**/Gemfile"],"AllowedGems":["rake"],"OnlyFor":["github","required"]}},
+"source": [
+"gem 'rubocop', github: 'some_user/some_fork'",
+""],
+"offenses": [{"at":[1,1,1,44,44],"severity":"convention","message":"Missing gem description comment.","correctable":false}]},
+{"spec": "bundler/gem_comment_spec.rb:237", "ruby": "2.7", "file": "Gemfile", "config": {"Bundler/GemComment":{"Include":["**/Gemfile"],"AllowedGems":["rake"],"OnlyFor":["github","required"]}},
+"source": [
+"gem 'rubocop', '~> 12.0'",
+""],
+"offenses": []},
+{"spec": "bundler/gem_comment_spec.rb:245", "ruby": "2.7", "file": "Gemfile", "config": {"Bundler/GemComment":{"Include":["**/Gemfile"],"AllowedGems":["rake"],"OnlyFor":["github","required"]}},
+"source": [
+"gem 'rubocop', group: development",
+""],
+"offenses": []},
+{"spec": "bundler/gem_comment_spec.rb:253", "ruby": "2.7", "file": "Gemfile", "config": {"Bundler/GemComment":{"Include":["**/Gemfile"],"AllowedGems":["rake"],"OnlyFor":["github","required"]}},
+"source": [
+"gem 'rubocop', key => 'value'",
+""],
+"offenses": []}
+]
+}

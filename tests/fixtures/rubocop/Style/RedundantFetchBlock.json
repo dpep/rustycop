@@ -1,0 +1,154 @@
+{
+"cop": "Style/RedundantFetchBlock",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"SafeForConstants": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/redundant_fetch_block_spec.rb:9", "ruby": "2.7", "bare": true, "config": {"Style/RedundantFetchBlock":{"SafeForConstants":true}},
+"source": [
+"hash.fetch(:key) { 5 }",
+""],
+"corrected": [
+"hash.fetch(:key, 5)",
+""],
+"offenses": [{"at":[1,6,1,22,17],"severity":"convention","message":"Use `fetch(:key, 5)` instead of `fetch(:key) { 5 }`.","correctable":true,"safe":true,"edits":[[5,22,"fetch(:key, 5)"]]}]},
+{"spec": "style/redundant_fetch_block_spec.rb:20", "ruby": "2.7", "bare": true, "config": {"Style/RedundantFetchBlock":{"SafeForConstants":true}},
+"source": [
+"hash&.fetch(:key) { 5 }",
+""],
+"corrected": [
+"hash&.fetch(:key, 5)",
+""],
+"offenses": [{"at":[1,7,1,23,17],"severity":"convention","message":"Use `fetch(:key, 5)` instead of `fetch(:key) { 5 }`.","correctable":true,"safe":true,"edits":[[6,23,"fetch(:key, 5)"]]}]},
+{"spec": "style/redundant_fetch_block_spec.rb:31", "ruby": "2.7", "bare": true, "config": {"Style/RedundantFetchBlock":{"SafeForConstants":true}},
+"source": [
+"hash.fetch(:key) { 2.5 }",
+""],
+"corrected": [
+"hash.fetch(:key, 2.5)",
+""],
+"offenses": [{"at":[1,6,1,24,19],"severity":"convention","message":"Use `fetch(:key, 2.5)` instead of `fetch(:key) { 2.5 }`.","correctable":true,"safe":true,"edits":[[5,24,"fetch(:key, 2.5)"]]}]},
+{"spec": "style/redundant_fetch_block_spec.rb:42", "ruby": "2.7", "bare": true, "config": {"Style/RedundantFetchBlock":{"SafeForConstants":true}},
+"source": [
+"hash.fetch(:key) { :value }",
+""],
+"corrected": [
+"hash.fetch(:key, :value)",
+""],
+"offenses": [{"at":[1,6,1,27,22],"severity":"convention","message":"Use `fetch(:key, :value)` instead of `fetch(:key) { :value }`.","correctable":true,"safe":true,"edits":[[5,27,"fetch(:key, :value)"]]}]},
+{"spec": "style/redundant_fetch_block_spec.rb:53", "ruby": "2.7", "bare": true, "config": {"Style/RedundantFetchBlock":{"SafeForConstants":true}},
+"source": [
+"hash.fetch(:key) { 2.0r }",
+""],
+"corrected": [
+"hash.fetch(:key, 2.0r)",
+""],
+"offenses": [{"at":[1,6,1,25,20],"severity":"convention","message":"Use `fetch(:key, 2.0r)` instead of `fetch(:key) { 2.0r }`.","correctable":true,"safe":true,"edits":[[5,25,"fetch(:key, 2.0r)"]]}]},
+{"spec": "style/redundant_fetch_block_spec.rb:64", "ruby": "2.7", "bare": true, "config": {"Style/RedundantFetchBlock":{"SafeForConstants":true}},
+"source": [
+"hash.fetch(:key) { 1i }",
+""],
+"corrected": [
+"hash.fetch(:key, 1i)",
+""],
+"offenses": [{"at":[1,6,1,23,18],"severity":"convention","message":"Use `fetch(:key, 1i)` instead of `fetch(:key) { 1i }`.","correctable":true,"safe":true,"edits":[[5,23,"fetch(:key, 1i)"]]}]},
+{"spec": "style/redundant_fetch_block_spec.rb:75", "ruby": "2.7", "bare": true, "config": {"Style/RedundantFetchBlock":{"SafeForConstants":true}},
+"source": [
+"hash.fetch(:key) {}",
+""],
+"corrected": [
+"hash.fetch(:key, nil)",
+""],
+"offenses": [{"at":[1,6,1,19,14],"severity":"convention","message":"Use `fetch(:key, nil)` instead of `fetch(:key) {}`.","correctable":true,"safe":true,"edits":[[5,19,"fetch(:key, nil)"]]}]},
+{"spec": "style/redundant_fetch_block_spec.rb:86", "ruby": "2.7", "bare": true, "config": {"Style/RedundantFetchBlock":{"SafeForConstants":true}},
+"source": [
+"hash.fetch(:key) { CONSTANT }",
+""],
+"corrected": [
+"hash.fetch(:key, CONSTANT)",
+""],
+"offenses": [{"at":[1,6,1,29,24],"severity":"convention","message":"Use `fetch(:key, CONSTANT)` instead of `fetch(:key) { CONSTANT }`.","correctable":true,"safe":true,"edits":[[5,29,"fetch(:key, CONSTANT)"]]}]},
+{"spec": "style/redundant_fetch_block_spec.rb:97", "ruby": "2.7", "bare": true, "config": {"Style/RedundantFetchBlock":{"SafeForConstants":true}},
+"source": [
+"# frozen_string_literal: true",
+"hash.fetch(:key) { 'value' }",
+""],
+"corrected": [
+"# frozen_string_literal: true",
+"hash.fetch(:key, 'value')",
+""],
+"offenses": [{"at":[2,6,2,28,23],"severity":"convention","message":"Use `fetch(:key, 'value')` instead of `fetch(:key) { 'value' }`.","correctable":true,"safe":true,"edits":[[35,58,"fetch(:key, 'value')"]]}]},
+{"spec": "style/redundant_fetch_block_spec.rb:110", "ruby": "2.7", "bare": true, "config": {"Style/RedundantFetchBlock":{"SafeForConstants":true}},
+"source": [
+"hash.fetch(:key) { 'value' }",
+""],
+"offenses": []},
+{"spec": "style/redundant_fetch_block_spec.rb:116", "ruby": "2.7", "bare": true, "config": {"Style/RedundantFetchBlock":{"SafeForConstants":true}},
+"source": [
+"hash.fetch(:key, :value)",
+""],
+"offenses": []},
+{"spec": "style/redundant_fetch_block_spec.rb:122", "ruby": "2.7", "bare": true, "config": {"Style/RedundantFetchBlock":{"SafeForConstants":true}},
+"source": ["hash.fetch(:key) { :\"value_#{value}\" }"],
+"offenses": []},
+{"spec": "style/redundant_fetch_block_spec.rb:126", "ruby": "2.7", "bare": true, "config": {"Style/RedundantFetchBlock":{"SafeForConstants":true}},
+"source": ["hash.fetch(:key) { |k| \"missing-#{k}\" }"],
+"offenses": []},
+{"spec": "style/redundant_fetch_block_spec.rb:130", "ruby": "2.7", "bare": true, "config": {"Style/RedundantFetchBlock":{"SafeForConstants":true}},
+"source": [
+"Rails.cache.fetch(:key) { :value }",
+""],
+"offenses": []},
+{"spec": "style/redundant_fetch_block_spec.rb:136", "ruby": "2.7", "bare": true, "config": {"Style/RedundantFetchBlock":{"SafeForConstants":true}},
+"source": [
+"hash.fetch(*args) { 5 }",
+""],
+"offenses": []},
+{"spec": "style/redundant_fetch_block_spec.rb:142", "ruby": "2.7", "bare": true, "config": {"Style/RedundantFetchBlock":{"SafeForConstants":true}},
+"source": [
+"hash&.fetch(*args) { 5 }",
+""],
+"offenses": []},
+{"spec": "style/redundant_fetch_block_spec.rb:148", "ruby": "2.7", "bare": true, "config": {"Style/RedundantFetchBlock":{"SafeForConstants":true}},
+"source": [
+"hash.fetch(**options) { 5 }",
+""],
+"offenses": []},
+{"spec": "style/redundant_fetch_block_spec.rb:154", "ruby": "2.7", "bare": true, "config": {"Style/RedundantFetchBlock":{"SafeForConstants":true}},
+"source": [
+"hash.fetch(key: :value) { 5 }",
+""],
+"offenses": []},
+{"spec": "style/redundant_fetch_block_spec.rb:160", "ruby": "3.2", "bare": true, "config": {"Style/RedundantFetchBlock":{"SafeForConstants":true}},
+"source": [
+"def m(hash, *)",
+"  hash.fetch(*) { 5 }",
+"end",
+""],
+"offenses": []},
+{"spec": "style/redundant_fetch_block_spec.rb:168", "ruby": "3.2", "bare": true, "config": {"Style/RedundantFetchBlock":{"SafeForConstants":true}},
+"source": [
+"def m(hash, **)",
+"  hash.fetch(**) { 5 }",
+"end",
+""],
+"offenses": []},
+{"spec": "style/redundant_fetch_block_spec.rb:176", "ruby": "2.7", "bare": true, "config": {"Style/RedundantFetchBlock":{"SafeForConstants":true}},
+"source": [
+"hash.fetch({ key: :value }) { 5 }",
+""],
+"corrected": [
+"hash.fetch({ key: :value }, 5)",
+""],
+"offenses": [{"at":[1,6,1,33,28],"severity":"convention","message":"Use `fetch({ key: :value }, 5)` instead of `fetch({ key: :value }) { 5 }`.","correctable":true,"safe":true,"edits":[[5,33,"fetch({ key: :value }, 5)"]]}]},
+{"spec": "style/redundant_fetch_block_spec.rb:193", "ruby": "2.7", "bare": true, "config": {"Style/RedundantFetchBlock":{"SafeForConstants":false}},
+"source": [
+"hash.fetch(:key) { CONSTANT }",
+""],
+"offenses": []}
+]
+}

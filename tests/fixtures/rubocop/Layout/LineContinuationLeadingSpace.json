@@ -1,0 +1,315 @@
+{
+"cop": "Layout/LineContinuationLeadingSpace",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "trailing",
+"SupportedStyles": ["leading","trailing"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "layout/line_continuation_leading_space_spec.rb:7", "ruby": "2.7",
+"source": [
+"'this text is too' \\",
+"' long'",
+""],
+"corrected": [
+"'this text is too ' \\",
+"'long'",
+""],
+"offenses": [{"at":[2,2,2,2,1],"severity":"convention","message":"Move leading spaces to the end of the previous line.","correctable":true,"safe":true,"edits":[[17,17," "],[22,23,""]]}]},
+{"spec": "layout/line_continuation_leading_space_spec.rb:20", "ruby": "2.7",
+"source": [
+"'this text is too' \\",
+"  ' long'",
+""],
+"corrected": [
+"'this text is too ' \\",
+"  'long'",
+""],
+"offenses": [{"at":[2,4,2,4,1],"severity":"convention","message":"Move leading spaces to the end of the previous line.","correctable":true,"safe":true,"edits":[[17,17," "],[24,25,""]]}]},
+{"spec": "layout/line_continuation_leading_space_spec.rb:33", "ruby": "2.7",
+"source": [
+"'this text contains a lot of' \\",
+"'               spaces'",
+""],
+"corrected": [
+"'this text contains a lot of               ' \\",
+"'spaces'",
+""],
+"offenses": [{"at":[2,2,2,16,15],"severity":"convention","message":"Move leading spaces to the end of the previous line.","correctable":true,"safe":true,"edits":[[28,28,"               "],[33,48,""]]}]},
+{"spec": "layout/line_continuation_leading_space_spec.rb:46", "ruby": "2.7",
+"source": [
+"'this text is too' \\",
+"' long' \\",
+"'  long long'",
+""],
+"corrected": [
+"'this text is too ' \\",
+"'long  ' \\",
+"'long long'",
+""],
+"offenses": [
+{"at":[2,2,2,2,1],"severity":"convention","message":"Move leading spaces to the end of the previous line.","correctable":true,"safe":true,"edits":[[17,17," "],[22,23,""]]},
+{"at":[3,2,3,3,2],"severity":"convention","message":"Move leading spaces to the end of the previous line.","correctable":true,"safe":true,"edits":[[27,27,"  "],[32,34,""]]}]},
+{"spec": "layout/line_continuation_leading_space_spec.rb:62", "ruby": "2.7",
+"source": [
+"something_unrelated_to_the_line_continuation_below",
+"'this text is too' \\",
+"' long'",
+""],
+"corrected": [
+"something_unrelated_to_the_line_continuation_below",
+"'this text is too ' \\",
+"'long'",
+""],
+"offenses": [{"at":[3,2,3,2,1],"severity":"convention","message":"Move leading spaces to the end of the previous line.","correctable":true,"safe":true,"edits":[[68,68," "],[73,74,""]]}]},
+{"spec": "layout/line_continuation_leading_space_spec.rb:77", "ruby": "2.7",
+"source": [
+"long_method_name 'this text is too' \\",
+"  ' long' do",
+"end",
+""],
+"corrected": [
+"long_method_name 'this text is too ' \\",
+"  'long' do",
+"end",
+""],
+"offenses": [{"at":[2,4,2,4,1],"severity":"convention","message":"Move leading spaces to the end of the previous line.","correctable":true,"safe":true,"edits":[[34,34," "],[41,42,""]]}]},
+{"spec": "layout/line_continuation_leading_space_spec.rb:92", "ruby": "2.7",
+"source": [
+"long_method_name(",
+"  'this text is too' \\",
+"  ' long'",
+")",
+""],
+"corrected": [
+"long_method_name(",
+"  'this text is too ' \\",
+"  'long'",
+")",
+""],
+"offenses": [{"at":[3,4,3,4,1],"severity":"convention","message":"Move leading spaces to the end of the previous line.","correctable":true,"safe":true,"edits":[[37,37," "],[44,45,""]]}]},
+{"spec": "layout/line_continuation_leading_space_spec.rb:109", "ruby": "2.7",
+"source": [
+"'\"this text is too\" \\",
+"\" long\"'",
+""],
+"offenses": []},
+{"spec": "layout/line_continuation_leading_space_spec.rb:116", "ruby": "2.7",
+"source": [
+"\"\" \"foo",
+"bar\\",
+"\"",
+""],
+"offenses": []},
+{"spec": "layout/line_continuation_leading_space_spec.rb:124", "ruby": "2.7",
+"source": [
+"\"foo",
+"bar\" \\",
+"\" baz\"",
+""],
+"corrected": [
+"\"foo",
+"bar \" \\",
+"\"baz\"",
+""],
+"offenses": [{"at":[3,2,3,2,1],"severity":"convention","message":"Move leading spaces to the end of the previous line.","correctable":true,"safe":true,"edits":[[8,8," "],[13,14,""]]}]},
+{"spec": "layout/line_continuation_leading_space_spec.rb:140", "ruby": "2.7",
+"source": [
+"\"foo #{bar}\"",
+""],
+"offenses": []},
+{"spec": "layout/line_continuation_leading_space_spec.rb:146", "ruby": "2.7",
+"source": [
+"\"foo #{bar} baz #{qux}\"",
+""],
+"offenses": []},
+{"spec": "layout/line_continuation_leading_space_spec.rb:152", "ruby": "2.7",
+"source": [
+"\"foo #{bar}\" \\",
+"' long'",
+""],
+"corrected": [
+"\"foo #{bar} \" \\",
+"'long'",
+""],
+"offenses": [{"at":[2,2,2,2,1],"severity":"convention","message":"Move leading spaces to the end of the previous line.","correctable":true,"safe":true,"edits":[[11,11," "],[16,17,""]]}]},
+{"spec": "layout/line_continuation_leading_space_spec.rb:165", "ruby": "2.7",
+"source": [
+"'this line is' \\",
+"\" #{foo}\"",
+""],
+"corrected": [
+"'this line is ' \\",
+"\"#{foo}\"",
+""],
+"offenses": [{"at":[2,2,2,2,1],"severity":"convention","message":"Move leading spaces to the end of the previous line.","correctable":true,"safe":true,"edits":[[13,13," "],[18,19,""]]}]},
+{"spec": "layout/line_continuation_leading_space_spec.rb:178", "ruby": "2.7",
+"source": [
+"\"five is #{2 + \\",
+"  3}\"",
+""],
+"offenses": []},
+{"spec": "layout/line_continuation_leading_space_spec.rb:185", "ruby": "2.7",
+"source": [
+"\"foo #{'bar ' \\",
+"  'baz'}\"",
+""],
+"offenses": []},
+{"spec": "layout/line_continuation_leading_space_spec.rb:192", "ruby": "2.7",
+"source": [
+"\"foo #{'bar' \\",
+"  ' baz'}\"",
+""],
+"corrected": [
+"\"foo #{'bar ' \\",
+"  'baz'}\"",
+""],
+"offenses": [{"at":[2,4,2,4,1],"severity":"convention","message":"Move leading spaces to the end of the previous line.","correctable":true,"safe":true,"edits":[[11,11," "],[18,19,""]]}]},
+{"spec": "layout/line_continuation_leading_space_spec.rb:210", "ruby": "2.7", "config": {"Layout/LineContinuationLeadingSpace":{"EnforcedStyle":"leading"}},
+"source": [
+"'this text is too ' \\",
+"'long'",
+""],
+"corrected": [
+"'this text is too' \\",
+"' long'",
+""],
+"offenses": [{"at":[1,18,1,18,1],"severity":"convention","message":"Move trailing spaces to the start of the next line.","correctable":true,"safe":true,"edits":[[17,18,""],[23,23," "]]}]},
+{"spec": "layout/line_continuation_leading_space_spec.rb:223", "ruby": "2.7", "config": {"Layout/LineContinuationLeadingSpace":{"EnforcedStyle":"leading"}},
+"source": [
+"'this text is too' \\",
+"  ' very ' \\",
+"  'long'",
+""],
+"corrected": [
+"'this text is too' \\",
+"  ' very' \\",
+"  ' long'",
+""],
+"offenses": [{"at":[2,9,2,9,1],"severity":"convention","message":"Move trailing spaces to the start of the next line.","correctable":true,"safe":true,"edits":[[29,30,""],[37,37," "]]}]},
+{"spec": "layout/line_continuation_leading_space_spec.rb:238", "ruby": "2.7", "config": {"Layout/LineContinuationLeadingSpace":{"EnforcedStyle":"leading"}},
+"source": [
+"'this text contains a lot of               ' \\",
+"'spaces'",
+""],
+"corrected": [
+"'this text contains a lot of' \\",
+"'               spaces'",
+""],
+"offenses": [{"at":[1,29,1,43,15],"severity":"convention","message":"Move trailing spaces to the start of the next line.","correctable":true,"safe":true,"edits":[[28,43,""],[48,48,"               "]]}]},
+{"spec": "layout/line_continuation_leading_space_spec.rb:251", "ruby": "2.7", "config": {"Layout/LineContinuationLeadingSpace":{"EnforcedStyle":"leading"}},
+"source": [
+"'this text is too ' \\",
+"'long  ' \\",
+"'long long'",
+""],
+"corrected": [
+"'this text is too' \\",
+"' long' \\",
+"'  long long'",
+""],
+"offenses": [
+{"at":[1,18,1,18,1],"severity":"convention","message":"Move trailing spaces to the start of the next line.","correctable":true,"safe":true,"edits":[[17,18,""],[23,23," "]]},
+{"at":[2,6,2,7,2],"severity":"convention","message":"Move trailing spaces to the start of the next line.","correctable":true,"safe":true,"edits":[[27,29,""],[34,34,"  "]]}]},
+{"spec": "layout/line_continuation_leading_space_spec.rb:267", "ruby": "2.7", "config": {"Layout/LineContinuationLeadingSpace":{"EnforcedStyle":"leading"}},
+"source": [
+"something_unrelated_to_the_line_continuation_below",
+"'this text is too ' \\",
+"'long'",
+""],
+"corrected": [
+"something_unrelated_to_the_line_continuation_below",
+"'this text is too' \\",
+"' long'",
+""],
+"offenses": [{"at":[2,18,2,18,1],"severity":"convention","message":"Move trailing spaces to the start of the next line.","correctable":true,"safe":true,"edits":[[68,69,""],[74,74," "]]}]},
+{"spec": "layout/line_continuation_leading_space_spec.rb:282", "ruby": "2.7", "config": {"Layout/LineContinuationLeadingSpace":{"EnforcedStyle":"leading"}},
+"source": [
+"long_method_name 'this text is too' \\",
+"  ' very ' \\",
+"  'long' do",
+"end",
+""],
+"corrected": [
+"long_method_name 'this text is too' \\",
+"  ' very' \\",
+"  ' long' do",
+"end",
+""],
+"offenses": [{"at":[2,9,2,9,1],"severity":"convention","message":"Move trailing spaces to the start of the next line.","correctable":true,"safe":true,"edits":[[46,47,""],[54,54," "]]}]},
+{"spec": "layout/line_continuation_leading_space_spec.rb:299", "ruby": "2.7", "config": {"Layout/LineContinuationLeadingSpace":{"EnforcedStyle":"leading"}},
+"source": [
+"long_method_name(",
+"  'this text is too ' \\",
+"  'long'",
+")",
+""],
+"corrected": [
+"long_method_name(",
+"  'this text is too' \\",
+"  ' long'",
+")",
+""],
+"offenses": [{"at":[2,20,2,20,1],"severity":"convention","message":"Move trailing spaces to the start of the next line.","correctable":true,"safe":true,"edits":[[37,38,""],[45,45," "]]}]},
+{"spec": "layout/line_continuation_leading_space_spec.rb:316", "ruby": "2.7", "config": {"Layout/LineContinuationLeadingSpace":{"EnforcedStyle":"leading"}},
+"source": [
+"'\"this text is too \" \\",
+"\"long\"'",
+""],
+"offenses": []},
+{"spec": "layout/line_continuation_leading_space_spec.rb:324", "ruby": "2.7", "config": {"Layout/LineContinuationLeadingSpace":{"EnforcedStyle":"leading"}},
+"source": [
+"\"foo #{bar}\"",
+""],
+"offenses": []},
+{"spec": "layout/line_continuation_leading_space_spec.rb:330", "ruby": "2.7", "config": {"Layout/LineContinuationLeadingSpace":{"EnforcedStyle":"leading"}},
+"source": [
+"\"foo #{bar} baz #{qux}\"",
+""],
+"offenses": []},
+{"spec": "layout/line_continuation_leading_space_spec.rb:336", "ruby": "2.7", "config": {"Layout/LineContinuationLeadingSpace":{"EnforcedStyle":"leading"}},
+"source": [
+"'foo ' \\",
+"\"#{bar} long\"",
+""],
+"corrected": [
+"'foo' \\",
+"\" #{bar} long\"",
+""],
+"offenses": [{"at":[1,5,1,5,1],"severity":"convention","message":"Move trailing spaces to the start of the next line.","correctable":true,"safe":true,"edits":[[4,5,""],[10,10," "]]}]},
+{"spec": "layout/line_continuation_leading_space_spec.rb:349", "ruby": "2.7", "config": {"Layout/LineContinuationLeadingSpace":{"EnforcedStyle":"leading"}},
+"source": [
+"\"this #{foo} is \" \\",
+"'long'",
+""],
+"corrected": [
+"\"this #{foo} is\" \\",
+"' long'",
+""],
+"offenses": [{"at":[1,16,1,16,1],"severity":"convention","message":"Move trailing spaces to the start of the next line.","correctable":true,"safe":true,"edits":[[15,16,""],[21,21," "]]}]},
+{"spec": "layout/line_continuation_leading_space_spec.rb:362", "ruby": "2.7", "config": {"Layout/LineContinuationLeadingSpace":{"EnforcedStyle":"leading"}},
+"source": [
+"\"five is #{2 + \\",
+"  3}\"",
+""],
+"offenses": []},
+{"spec": "layout/line_continuation_leading_space_spec.rb:369", "ruby": "2.7", "config": {"Layout/LineContinuationLeadingSpace":{"EnforcedStyle":"leading"}},
+"source": [
+"\"foo #{'bar' \\",
+"  ' baz'}\"",
+""],
+"offenses": []},
+{"spec": "layout/line_continuation_leading_space_spec.rb:376", "ruby": "2.7", "config": {"Layout/LineContinuationLeadingSpace":{"EnforcedStyle":"leading"}},
+"source": [
+"\"foo #{'bar ' \\",
+"  'baz'}\"",
+""],
+"corrected": [
+"\"foo #{'bar' \\",
+"  ' baz'}\"",
+""],
+"offenses": [{"at":[1,12,1,12,1],"severity":"convention","message":"Move trailing spaces to the start of the next line.","correctable":true,"safe":true,"edits":[[11,12,""],[19,19," "]]}]}
+]
+}

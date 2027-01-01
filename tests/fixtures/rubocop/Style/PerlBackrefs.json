@@ -1,0 +1,135 @@
+{
+"cop": "Style/PerlBackrefs",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Preview": {"Enabled":false},
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/perl_backrefs_spec.rb:4", "ruby": "2.7",
+"source": [
+"puts $1",
+""],
+"corrected": [
+"puts Regexp.last_match(1)",
+""],
+"offenses": [{"at":[1,6,1,7,2],"severity":"convention","message":"Prefer `Regexp.last_match(1)` over `$1`.","correctable":true,"safe":true,"edits":[[5,7,"Regexp.last_match(1)"]]}]},
+{"spec": "style/perl_backrefs_spec.rb:15", "ruby": "2.7",
+"source": [
+"$9",
+""],
+"corrected": [
+"Regexp.last_match(9)",
+""],
+"offenses": [{"at":[1,1,1,2,2],"severity":"convention","message":"Prefer `Regexp.last_match(9)` over `$9`.","correctable":true,"safe":true,"edits":[[0,2,"Regexp.last_match(9)"]]}]},
+{"spec": "style/perl_backrefs_spec.rb:26", "ruby": "2.7",
+"source": [
+"$&",
+""],
+"corrected": [
+"Regexp.last_match(0)",
+""],
+"offenses": [{"at":[1,1,1,2,2],"severity":"convention","message":"Prefer `Regexp.last_match(0)` over `$&`.","correctable":true,"safe":true,"edits":[[0,2,"Regexp.last_match(0)"]]}]},
+{"spec": "style/perl_backrefs_spec.rb:37", "ruby": "2.7",
+"source": [
+"$`",
+""],
+"corrected": [
+"Regexp.last_match.pre_match",
+""],
+"offenses": [{"at":[1,1,1,2,2],"severity":"convention","message":"Prefer `Regexp.last_match.pre_match` over `$``.","correctable":true,"safe":true,"edits":[[0,2,"Regexp.last_match.pre_match"]]}]},
+{"spec": "style/perl_backrefs_spec.rb:48", "ruby": "2.7",
+"source": [
+"$'",
+""],
+"corrected": [
+"Regexp.last_match.post_match",
+""],
+"offenses": [{"at":[1,1,1,2,2],"severity":"convention","message":"Prefer `Regexp.last_match.post_match` over `$'`.","correctable":true,"safe":true,"edits":[[0,2,"Regexp.last_match.post_match"]]}]},
+{"spec": "style/perl_backrefs_spec.rb:59", "ruby": "2.7",
+"source": [
+"$+",
+""],
+"offenses": []},
+{"spec": "style/perl_backrefs_spec.rb:65", "ruby": "2.7",
+"source": [
+"$MATCH",
+""],
+"corrected": [
+"Regexp.last_match(0)",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Prefer `Regexp.last_match(0)` over `$MATCH`.","correctable":true,"safe":true,"edits":[[0,6,"Regexp.last_match(0)"]]}]},
+{"spec": "style/perl_backrefs_spec.rb:76", "ruby": "2.7",
+"source": [
+"$PREMATCH",
+""],
+"corrected": [
+"Regexp.last_match.pre_match",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Prefer `Regexp.last_match.pre_match` over `$PREMATCH`.","correctable":true,"safe":true,"edits":[[0,9,"Regexp.last_match.pre_match"]]}]},
+{"spec": "style/perl_backrefs_spec.rb:87", "ruby": "2.7",
+"source": [
+"$POSTMATCH",
+""],
+"corrected": [
+"Regexp.last_match.post_match",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer `Regexp.last_match.post_match` over `$POSTMATCH`.","correctable":true,"safe":true,"edits":[[0,10,"Regexp.last_match.post_match"]]}]},
+{"spec": "style/perl_backrefs_spec.rb:98", "ruby": "2.7",
+"source": [
+"alias $MATCH $&",
+"alias $PREMATCH $`",
+"alias $POSTMATCH $'",
+"alias $my_match $MATCH",
+""],
+"offenses": []},
+{"spec": "style/perl_backrefs_spec.rb:107", "ruby": "2.7",
+"source": [
+"$LAST_PAREN_MATCH",
+""],
+"offenses": []},
+{"spec": "style/perl_backrefs_spec.rb:113", "ruby": "2.7",
+"source": [
+"\"#$1\"",
+""],
+"corrected": [
+"\"#{Regexp.last_match(1)}\"",
+""],
+"offenses": [{"at":[1,3,1,4,2],"severity":"convention","message":"Prefer `Regexp.last_match(1)` over `$1`.","correctable":true,"safe":true,"edits":[[2,4,"{Regexp.last_match(1)}"]]}]},
+{"spec": "style/perl_backrefs_spec.rb:124", "ruby": "2.7",
+"source": [
+"`#$1`",
+""],
+"corrected": [
+"`#{Regexp.last_match(1)}`",
+""],
+"offenses": [{"at":[1,3,1,4,2],"severity":"convention","message":"Prefer `Regexp.last_match(1)` over `$1`.","correctable":true,"safe":true,"edits":[[2,4,"{Regexp.last_match(1)}"]]}]},
+{"spec": "style/perl_backrefs_spec.rb:135", "ruby": "2.7",
+"source": [
+"/#$1/",
+""],
+"corrected": [
+"/#{Regexp.last_match(1)}/",
+""],
+"offenses": [{"at":[1,3,1,4,2],"severity":"convention","message":"Prefer `Regexp.last_match(1)` over `$1`.","correctable":true,"safe":true,"edits":[[2,4,"{Regexp.last_match(1)}"]]}]},
+{"spec": "style/perl_backrefs_spec.rb:146", "ruby": "2.7",
+"source": [
+"module Foo",
+"  class Regexp",
+"  end",
+"",
+"  puts $1",
+"end",
+""],
+"corrected": [
+"module Foo",
+"  class Regexp",
+"  end",
+"",
+"  puts ::Regexp.last_match(1)",
+"end",
+""],
+"offenses": [{"at":[5,8,5,9,2],"severity":"convention","message":"Prefer `::Regexp.last_match(1)` over `$1`.","correctable":true,"safe":true,"edits":[[40,42,"::Regexp.last_match(1)"]]}]}
+]
+}

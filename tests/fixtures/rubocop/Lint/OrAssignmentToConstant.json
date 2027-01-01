@@ -1,0 +1,75 @@
+{
+"cop": "Lint/OrAssignmentToConstant",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/or_assignment_to_constant_spec.rb:4", "ruby": "2.7",
+"source": [
+"CONST ||= 1",
+""],
+"corrected": [
+"CONST = 1",
+""],
+"offenses": [{"at":[1,7,1,9,3],"severity":"warning","message":"Avoid using or-assignment with constants.","correctable":true,"safe":false,"edits":[[6,9,"="]]}]},
+{"spec": "lint/or_assignment_to_constant_spec.rb:15", "ruby": "2.7",
+"source": [
+"def foo",
+"  M::CONST ||= 1",
+"end",
+""],
+"offenses": [{"at":[2,12,2,14,3],"severity":"warning","message":"Avoid using or-assignment with constants.","correctable":false}]},
+{"spec": "lint/or_assignment_to_constant_spec.rb:26", "ruby": "2.7",
+"source": [
+"def self.foo",
+"  M::CONST ||= 1",
+"end",
+""],
+"offenses": [{"at":[2,12,2,14,3],"severity":"warning","message":"Avoid using or-assignment with constants.","correctable":false}]},
+{"spec": "lint/or_assignment_to_constant_spec.rb:37", "ruby": "2.7",
+"source": [
+"define_method :foo do",
+"  M::CONST ||= 1",
+"end",
+""],
+"corrected": [
+"define_method :foo do",
+"  M::CONST = 1",
+"end",
+""],
+"offenses": [{"at":[2,12,2,14,3],"severity":"warning","message":"Avoid using or-assignment with constants.","correctable":true,"safe":false,"edits":[[33,36,"="]]}]},
+{"spec": "lint/or_assignment_to_constant_spec.rb:52", "ruby": "2.7",
+"source": [
+"CONST = 1",
+""],
+"offenses": []},
+{"spec": "lint/or_assignment_to_constant_spec.rb:65", "ruby": "2.7",
+"source": [
+"var ||= 1",
+""],
+"offenses": []},
+{"spec": "lint/or_assignment_to_constant_spec.rb:65", "ruby": "2.7",
+"source": [
+"@var ||= 1",
+""],
+"offenses": []},
+{"spec": "lint/or_assignment_to_constant_spec.rb:65", "ruby": "2.7",
+"source": [
+"@@var ||= 1",
+""],
+"offenses": []},
+{"spec": "lint/or_assignment_to_constant_spec.rb:65", "ruby": "2.7",
+"source": [
+"$var ||= 1",
+""],
+"offenses": []},
+{"spec": "lint/or_assignment_to_constant_spec.rb:65", "ruby": "2.7",
+"source": [
+"self.var ||= 1",
+""],
+"offenses": []}
+]
+}

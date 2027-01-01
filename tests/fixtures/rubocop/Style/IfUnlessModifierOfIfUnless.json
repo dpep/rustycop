@@ -1,0 +1,82 @@
+{
+"cop": "Style/IfUnlessModifierOfIfUnless",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/if_unless_modifier_of_if_unless_spec.rb:4", "ruby": "2.7",
+"source": [
+"condition ? then_part : else_part unless external_condition",
+""],
+"corrected": [
+"unless external_condition",
+"condition ? then_part : else_part",
+"end",
+""],
+"offenses": [{"at":[1,35,1,40,6],"severity":"convention","message":"Avoid modifier `unless` after another conditional.","correctable":true,"safe":true,"edits":[[0,0,"unless external_condition\n"],[33,33,"\nend"],[33,59,""]]}]},
+{"spec": "style/if_unless_modifier_of_if_unless_spec.rb:33", "ruby": "2.7",
+"source": [
+"condition ? then_part : else_part if inner_condition if outer_condition",
+""],
+"corrected": [
+"if outer_condition",
+"if inner_condition",
+"condition ? then_part : else_part",
+"end",
+"end",
+""],
+"offenses": [
+{"at":[1,54,1,55,2],"severity":"convention","message":"Avoid modifier `if` after another conditional.","correctable":true,"safe":true,"edits":[[0,0,"if outer_condition\n"],[52,52,"\nend"],[52,71,""]]},
+{"at":[1,35,1,36,2],"severity":"convention","message":"Avoid modifier `if` after another conditional.","correctable":true,"safe":true,"edits":[[0,0,"if inner_condition\n"],[33,33,"\nend"],[33,52,""]]}]},
+{"spec": "style/if_unless_modifier_of_if_unless_spec.rb:51", "ruby": "2.7",
+"source": [
+"unless condition",
+"  then_part",
+"end if external_condition",
+""],
+"corrected": [
+"if external_condition",
+"unless condition",
+"  then_part",
+"end",
+"end",
+""],
+"offenses": [{"at":[3,5,3,6,2],"severity":"convention","message":"Avoid modifier `if` after another conditional.","correctable":true,"safe":true,"edits":[[0,0,"if external_condition\n"],[32,32,"\nend"],[32,54,""]]}]},
+{"spec": "style/if_unless_modifier_of_if_unless_spec.rb:70", "ruby": "2.7",
+"source": [
+"unless condition",
+"  then_part",
+"else",
+"  else_part",
+"end if external_condition",
+""],
+"corrected": [
+"if external_condition",
+"unless condition",
+"  then_part",
+"else",
+"  else_part",
+"end",
+"end",
+""],
+"offenses": [{"at":[5,5,5,6,2],"severity":"convention","message":"Avoid modifier `if` after another conditional.","correctable":true,"safe":true,"edits":[[0,0,"if external_condition\n"],[49,49,"\nend"],[49,71,""]]}]},
+{"spec": "style/if_unless_modifier_of_if_unless_spec.rb:93", "ruby": "2.7",
+"source": [
+"if condition",
+"  then_part if maybe?",
+"end",
+""],
+"offenses": []},
+{"spec": "style/if_unless_modifier_of_if_unless_spec.rb:103", "ruby": "2.7",
+"source": [
+"if external_condition",
+"  if condition",
+"    then_part",
+"  end",
+"end",
+""],
+"offenses": []}
+]
+}

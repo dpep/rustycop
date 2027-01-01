@@ -1,0 +1,68 @@
+{
+"cop": "Style/IpAddresses",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AllowedAddresses": ["::"],
+"Exclude": ["/project/**/*.gemfile","/project/**/Gemfile","/project/**/gems.rb","/project/**/*.gemspec"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/ip_addresses_spec.rb:6", "ruby": "2.7",
+"source": ["''"],
+"offenses": []},
+{"spec": "style/ip_addresses_spec.rb:11", "ruby": "2.7",
+"source": [
+"'255.255.255.255'",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Do not hardcode IP addresses.","correctable":false}]},
+{"spec": "style/ip_addresses_spec.rb:18", "ruby": "2.7",
+"source": ["\"578.194.591.059\""],
+"offenses": []},
+{"spec": "style/ip_addresses_spec.rb:22", "ruby": "2.7",
+"source": ["\"My IP is 192.168.1.1\""],
+"offenses": []},
+{"spec": "style/ip_addresses_spec.rb:28", "ruby": "2.7",
+"source": [
+"'2001:0db8:85a3:0000:0000:8a2e:0370:7334'",
+""],
+"offenses": [{"at":[1,1,1,41,41],"severity":"convention","message":"Do not hardcode IP addresses.","correctable":false}]},
+{"spec": "style/ip_addresses_spec.rb:35", "ruby": "2.7",
+"source": [
+"'2001:db8:85a3::8a2e:370:7334'",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Do not hardcode IP addresses.","correctable":false}]},
+{"spec": "style/ip_addresses_spec.rb:42", "ruby": "2.7",
+"source": [
+"'2001:db8::1'",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Do not hardcode IP addresses.","correctable":false}]},
+{"spec": "style/ip_addresses_spec.rb:49", "ruby": "2.7",
+"source": [
+"'1::'",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"convention","message":"Do not hardcode IP addresses.","correctable":false}]},
+{"spec": "style/ip_addresses_spec.rb:56", "ruby": "2.7",
+"source": [
+"'::1'",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"convention","message":"Do not hardcode IP addresses.","correctable":false}]},
+{"spec": "style/ip_addresses_spec.rb:63", "ruby": "2.7",
+"source": ["\"2001:db8::1xyz\""],
+"offenses": []},
+{"spec": "style/ip_addresses_spec.rb:68", "ruby": "2.7",
+"source": ["\"::\""],
+"offenses": []},
+{"spec": "style/ip_addresses_spec.rb:75", "ruby": "2.7", "config": {"Style/IpAddresses":{"AllowedAddresses":[]}},
+"source": [
+"'::'",
+""],
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Do not hardcode IP addresses.","correctable":false}]},
+{"spec": "style/ip_addresses_spec.rb:88", "ruby": "2.7", "config": {"Style/IpAddresses":{"AllowedAddresses":["a::b"]}},
+"source": ["\"a::b\""],
+"offenses": []},
+{"spec": "style/ip_addresses_spec.rb:92", "ruby": "2.7", "config": {"Style/IpAddresses":{"AllowedAddresses":["a::b"]}},
+"source": ["\"A::B\""],
+"offenses": []}
+]
+}

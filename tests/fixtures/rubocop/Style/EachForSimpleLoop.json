@@ -1,0 +1,161 @@
+{
+"cop": "Style/EachForSimpleLoop",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/each_for_simple_loop_spec.rb:4", "ruby": "2.7",
+"source": ["(a..10).each {}"],
+"offenses": []},
+{"spec": "style/each_for_simple_loop_spec.rb:8", "ruby": "2.7",
+"source": ["(0..b).each {}"],
+"offenses": []},
+{"spec": "style/each_for_simple_loop_spec.rb:110", "ruby": "2.7",
+"source": ["('a'..'b').each {}"],
+"offenses": []},
+{"spec": "style/each_for_simple_loop_spec.rb:13", "ruby": "2.7",
+"source": [
+"(0...10).each { do_something }",
+""],
+"corrected": [
+"10.times { do_something }",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use `Integer#times` for a simple loop which iterates a fixed number of times.","correctable":true,"safe":true,"edits":[[0,13,"10.times"]]}]},
+{"spec": "style/each_for_simple_loop_spec.rb:26", "ruby": "2.7",
+"source": [
+"(0...10).each { |n| do_something(n) }",
+""],
+"offenses": []},
+{"spec": "style/each_for_simple_loop_spec.rb:34", "ruby": "2.7",
+"source": [
+"(0...10).each do",
+"  do_something",
+"end",
+""],
+"corrected": [
+"10.times do",
+"  do_something",
+"end",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use `Integer#times` for a simple loop which iterates a fixed number of times.","correctable":true,"safe":true,"edits":[[0,13,"10.times"]]}]},
+{"spec": "style/each_for_simple_loop_spec.rb:51", "ruby": "2.7",
+"source": [
+"(0...10).each do |n|",
+"  do_something(n)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/each_for_simple_loop_spec.rb:62", "ruby": "2.7",
+"source": [
+"(0...10)&.each { do_something }",
+""],
+"corrected": [
+"10.times { do_something }",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use `Integer#times` for a simple loop which iterates a fixed number of times.","correctable":true,"safe":true,"edits":[[0,14,"10.times"]]}]},
+{"spec": "style/each_for_simple_loop_spec.rb:75", "ruby": "2.7",
+"source": [
+"(0...10)&.each { |n| do_something(n) }",
+""],
+"offenses": []},
+{"spec": "style/each_for_simple_loop_spec.rb:83", "ruby": "2.7",
+"source": [
+"(0...10)&.each do",
+"  do_something",
+"end",
+""],
+"corrected": [
+"10.times do",
+"  do_something",
+"end",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use `Integer#times` for a simple loop which iterates a fixed number of times.","correctable":true,"safe":true,"edits":[[0,14,"10.times"]]}]},
+{"spec": "style/each_for_simple_loop_spec.rb:100", "ruby": "2.7",
+"source": [
+"(0...10)&.each do |n|",
+"  do_something(n)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/each_for_simple_loop_spec.rb:115", "ruby": "2.7",
+"source": [
+"(0..10).each {}",
+""],
+"corrected": [
+"11.times {}",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Use `Integer#times` for a simple loop which iterates a fixed number of times.","correctable":true,"safe":true,"edits":[[0,12,"11.times"]]}]},
+{"spec": "style/each_for_simple_loop_spec.rb:126", "ruby": "2.7",
+"source": [
+"(0..10).each do",
+"end",
+""],
+"corrected": [
+"11.times do",
+"end",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Use `Integer#times` for a simple loop which iterates a fixed number of times.","correctable":true,"safe":true,"edits":[[0,12,"11.times"]]}]},
+{"spec": "style/each_for_simple_loop_spec.rb:139", "ruby": "2.7",
+"source": [
+"(3..7).each do",
+"end",
+""],
+"corrected": [
+"5.times do",
+"end",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Use `Integer#times` for a simple loop which iterates a fixed number of times.","correctable":true,"safe":true,"edits":[[0,11,"5.times"]]}]},
+{"spec": "style/each_for_simple_loop_spec.rb:167", "ruby": "2.7",
+"source": [
+"(3..7).each do |n|",
+"end",
+""],
+"offenses": []},
+{"spec": "style/each_for_simple_loop_spec.rb:153", "ruby": "2.7",
+"source": [
+"(3..7)&.each do",
+"end",
+""],
+"corrected": [
+"5.times do",
+"end",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Use `Integer#times` for a simple loop which iterates a fixed number of times.","correctable":true,"safe":true,"edits":[[0,12,"5.times"]]}]},
+{"spec": "style/each_for_simple_loop_spec.rb:176", "ruby": "2.7",
+"source": [
+"(0...10).each {}",
+""],
+"corrected": [
+"10.times {}",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use `Integer#times` for a simple loop which iterates a fixed number of times.","correctable":true,"safe":true,"edits":[[0,13,"10.times"]]}]},
+{"spec": "style/each_for_simple_loop_spec.rb:187", "ruby": "2.7",
+"source": [
+"(0...10).each do",
+"end",
+""],
+"corrected": [
+"10.times do",
+"end",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use `Integer#times` for a simple loop which iterates a fixed number of times.","correctable":true,"safe":true,"edits":[[0,13,"10.times"]]}]},
+{"spec": "style/each_for_simple_loop_spec.rb:200", "ruby": "2.7",
+"source": [
+"(3...7).each do",
+"end",
+""],
+"corrected": [
+"4.times do",
+"end",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Use `Integer#times` for a simple loop which iterates a fixed number of times.","correctable":true,"safe":true,"edits":[[0,12,"4.times"]]}]},
+{"spec": "style/each_for_simple_loop_spec.rb:213", "ruby": "2.7",
+"source": [
+"(3...7).each do |n|",
+"end",
+""],
+"offenses": []}
+]
+}

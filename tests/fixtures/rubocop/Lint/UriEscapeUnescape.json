@@ -1,0 +1,55 @@
+{
+"cop": "Lint/UriEscapeUnescape",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/uri_escape_unescape_spec.rb:4", "ruby": "2.7",
+"source": [
+"URI.escape('http://example.com')",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"warning","message":"`URI.escape` method is obsolete and should not be used. Instead, use `CGI.escape`, `URI.encode_www_form` or `URI.encode_www_form_component` depending on your specific use case.","correctable":false}]},
+{"spec": "lint/uri_escape_unescape_spec.rb:11", "ruby": "2.7",
+"source": [
+"URI.escape('@?@!', '!?')",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"warning","message":"`URI.escape` method is obsolete and should not be used. Instead, use `CGI.escape`, `URI.encode_www_form` or `URI.encode_www_form_component` depending on your specific use case.","correctable":false}]},
+{"spec": "lint/uri_escape_unescape_spec.rb:18", "ruby": "2.7",
+"source": [
+"::URI.escape('http://example.com')",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"warning","message":"`::URI.escape` method is obsolete and should not be used. Instead, use `CGI.escape`, `URI.encode_www_form` or `URI.encode_www_form_component` depending on your specific use case.","correctable":false}]},
+{"spec": "lint/uri_escape_unescape_spec.rb:25", "ruby": "2.7",
+"source": [
+"URI.encode('http://example.com')",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"warning","message":"`URI.encode` method is obsolete and should not be used. Instead, use `CGI.escape`, `URI.encode_www_form` or `URI.encode_www_form_component` depending on your specific use case.","correctable":false}]},
+{"spec": "lint/uri_escape_unescape_spec.rb:32", "ruby": "2.7",
+"source": [
+"::URI.encode('http://example.com')",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"warning","message":"`::URI.encode` method is obsolete and should not be used. Instead, use `CGI.escape`, `URI.encode_www_form` or `URI.encode_www_form_component` depending on your specific use case.","correctable":false}]},
+{"spec": "lint/uri_escape_unescape_spec.rb:39", "ruby": "2.7",
+"source": [
+"URI.unescape(enc_uri)",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"warning","message":"`URI.unescape` method is obsolete and should not be used. Instead, use `CGI.unescape`, `URI.decode_www_form` or `URI.decode_www_form_component` depending on your specific use case.","correctable":false}]},
+{"spec": "lint/uri_escape_unescape_spec.rb:46", "ruby": "2.7",
+"source": [
+"::URI.unescape(enc_uri)",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"warning","message":"`::URI.unescape` method is obsolete and should not be used. Instead, use `CGI.unescape`, `URI.decode_www_form` or `URI.decode_www_form_component` depending on your specific use case.","correctable":false}]},
+{"spec": "lint/uri_escape_unescape_spec.rb:53", "ruby": "2.7",
+"source": [
+"URI.decode(enc_uri)",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"warning","message":"`URI.decode` method is obsolete and should not be used. Instead, use `CGI.unescape`, `URI.decode_www_form` or `URI.decode_www_form_component` depending on your specific use case.","correctable":false}]},
+{"spec": "lint/uri_escape_unescape_spec.rb:60", "ruby": "2.7",
+"source": [
+"::URI.decode(enc_uri)",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"warning","message":"`::URI.decode` method is obsolete and should not be used. Instead, use `CGI.unescape`, `URI.decode_www_form` or `URI.decode_www_form_component` depending on your specific use case.","correctable":false}]}
+]
+}

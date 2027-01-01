@@ -1,0 +1,73 @@
+{
+"cop": "Style/RedundantArrayFlatten",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/redundant_array_flatten_spec.rb:4", "ruby": "2.7",
+"source": [
+"x.flatten.join",
+""],
+"corrected": [
+"x.join",
+""],
+"offenses": [{"at":[1,2,1,9,8],"severity":"convention","message":"Remove the redundant `flatten`.","correctable":true,"safe":false,"edits":[[1,9,""]]}]},
+{"spec": "style/redundant_array_flatten_spec.rb:15", "ruby": "2.7",
+"source": [
+"x.flatten.join(nil)",
+""],
+"corrected": [
+"x.join(nil)",
+""],
+"offenses": [{"at":[1,2,1,9,8],"severity":"convention","message":"Remove the redundant `flatten`.","correctable":true,"safe":false,"edits":[[1,9,""]]}]},
+{"spec": "style/redundant_array_flatten_spec.rb:26", "ruby": "2.7",
+"source": [
+"x.flatten(depth).join",
+""],
+"corrected": [
+"x.join",
+""],
+"offenses": [{"at":[1,2,1,16,15],"severity":"convention","message":"Remove the redundant `flatten`.","correctable":true,"safe":false,"edits":[[1,16,""]]}]},
+{"spec": "style/redundant_array_flatten_spec.rb:37", "ruby": "2.7",
+"source": [
+"x&.flatten&.join",
+""],
+"corrected": [
+"x&.join",
+""],
+"offenses": [{"at":[1,2,1,10,9],"severity":"convention","message":"Remove the redundant `flatten`.","correctable":true,"safe":false,"edits":[[1,10,""]]}]},
+{"spec": "style/redundant_array_flatten_spec.rb:48", "ruby": "2.7",
+"source": [
+"x.flatten.foo",
+""],
+"offenses": []},
+{"spec": "style/redundant_array_flatten_spec.rb:54", "ruby": "2.7",
+"source": [
+"x.flatten",
+""],
+"offenses": []},
+{"spec": "style/redundant_array_flatten_spec.rb:60", "ruby": "2.7",
+"source": [
+"x.flatten.join(separator)",
+""],
+"offenses": []},
+{"spec": "style/redundant_array_flatten_spec.rb:66", "ruby": "2.7",
+"source": [
+"flatten.join",
+""],
+"offenses": []},
+{"spec": "style/redundant_array_flatten_spec.rb:72", "ruby": "2.7",
+"source": [
+"x.flatten(depth, extra_arg).join",
+""],
+"offenses": []},
+{"spec": "style/redundant_array_flatten_spec.rb:78", "ruby": "2.7",
+"source": [
+"x.flatten.join(separator, extra_arg)",
+""],
+"offenses": []}
+]
+}

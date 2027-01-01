@@ -1,0 +1,115 @@
+{
+"cop": "Layout/SpaceBeforeFirstArg",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AllowForAlignment": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "layout/space_before_first_arg_spec.rb:8", "ruby": "2.7",
+"source": [
+"something  x",
+"a.something  y, z",
+""],
+"corrected": [
+"something x",
+"a.something y, z",
+""],
+"offenses": [
+{"at":[1,10,1,11,2],"severity":"convention","message":"Put one space between the method name and the first argument.","correctable":true,"safe":true,"edits":[[9,11," "]]},
+{"at":[2,12,2,13,2],"severity":"convention","message":"Put one space between the method name and the first argument.","correctable":true,"safe":true,"edits":[[24,26," "]]}]},
+{"spec": "layout/space_before_first_arg_spec.rb:35", "ruby": "2.7",
+"source": [
+"something'hello'",
+"a.something'hello world'",
+""],
+"corrected": [
+"something 'hello'",
+"a.something 'hello world'",
+""],
+"offenses": [
+{"at":[1,10,1,9,0],"severity":"convention","message":"Put one space between the method name and the first argument.","correctable":true,"safe":true,"edits":[[9,9," "]]},
+{"at":[2,12,2,11,0],"severity":"convention","message":"Put one space between the method name and the first argument.","correctable":true,"safe":true,"edits":[[28,28," "]]}]},
+{"spec": "layout/space_before_first_arg_spec.rb:64", "ruby": "2.7",
+"source": [
+"something x",
+"a.something y, z",
+""],
+"offenses": []},
+{"spec": "layout/space_before_first_arg_spec.rb:71", "ruby": "2.7",
+"source": [
+"something +",
+"  x",
+""],
+"offenses": []},
+{"spec": "layout/space_before_first_arg_spec.rb:78", "ruby": "2.7",
+"source": [
+"something.x =",
+"  y",
+""],
+"offenses": []},
+{"spec": "layout/space_before_first_arg_spec.rb:85", "ruby": "2.7",
+"source": [
+"something \\",
+"  x",
+""],
+"offenses": []},
+{"spec": "layout/space_before_first_arg_spec.rb:23", "ruby": "2.7",
+"source": [
+"a&.something  y, z",
+""],
+"corrected": [
+"a&.something y, z",
+""],
+"offenses": [{"at":[1,13,1,14,2],"severity":"convention","message":"Put one space between the method name and the first argument.","correctable":true,"safe":true,"edits":[[12,14," "]]}]},
+{"spec": "layout/space_before_first_arg_spec.rb:50", "ruby": "2.7",
+"source": [
+"obj = a_method(arg, arg2)",
+"obj.no_parenthesized'asdf'",
+""],
+"corrected": [
+"obj = a_method(arg, arg2)",
+"obj.no_parenthesized 'asdf'",
+""],
+"offenses": [{"at":[2,21,2,20,0],"severity":"convention","message":"Put one space between the method name and the first argument.","correctable":true,"safe":true,"edits":[[46,46," "]]}]},
+{"spec": "layout/space_before_first_arg_spec.rb:93", "ruby": "2.7",
+"source": [
+"form.inline_input   :full_name,     as: :string",
+"form.disabled_input :password,      as: :passwd",
+"form.masked_input   :zip_code,      as: :string",
+"form.masked_input   :email_address, as: :email",
+"form.masked_input   :phone_number,  as: :tel",
+""],
+"offenses": []},
+{"spec": "layout/space_before_first_arg_spec.rb:107", "ruby": "2.7", "config": {"Layout/SpaceBeforeFirstArg":{"AllowForAlignment":false}},
+"source": [
+"form.inline_input   :full_name,     as: :string",
+"form.disabled_input :password,      as: :passwd",
+"form.masked_input   :zip_code,      as: :string",
+"form.masked_input   :email_address, as: :email",
+"form.masked_input   :phone_number,  as: :tel",
+""],
+"corrected": [
+"form.inline_input :full_name,     as: :string",
+"form.disabled_input :password,      as: :passwd",
+"form.masked_input :zip_code,      as: :string",
+"form.masked_input :email_address, as: :email",
+"form.masked_input :phone_number,  as: :tel",
+""],
+"offenses": [
+{"at":[1,18,1,20,3],"severity":"convention","message":"Put one space between the method name and the first argument.","correctable":true,"safe":true,"edits":[[17,20," "]]},
+{"at":[3,18,3,20,3],"severity":"convention","message":"Put one space between the method name and the first argument.","correctable":true,"safe":true,"edits":[[113,116," "]]},
+{"at":[4,18,4,20,3],"severity":"convention","message":"Put one space between the method name and the first argument.","correctable":true,"safe":true,"edits":[[161,164," "]]},
+{"at":[5,18,5,20,3],"severity":"convention","message":"Put one space between the method name and the first argument.","correctable":true,"safe":true,"edits":[[208,211," "]]}]},
+{"spec": "layout/space_before_first_arg_spec.rb:132", "ruby": "2.7",
+"source": [
+"something(x)",
+"a.something(y, z)",
+""],
+"offenses": []},
+{"spec": "layout/space_before_first_arg_spec.rb:139", "ruby": "2.7",
+"source": ["something(  x  )"],
+"offenses": []}
+]
+}

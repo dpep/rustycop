@@ -1,0 +1,82 @@
+{
+"cop": "Lint/SharedMutableDefault",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/shared_mutable_default_spec.rb:5", "ruby": "2.7",
+"source": [
+"[]",
+"{}",
+"Array.new",
+"Hash.new",
+"Hash.new { |h, k| h[k] = [] }",
+"Hash.new { |h, k| h[k] = {} }",
+"Hash.new { 0 }",
+"Hash.new { Array.new }",
+"Hash.new { Hash.new }",
+"Hash.new { {} }",
+"Hash.new { [] }",
+"Hash.new(0)",
+"Hash.new(false)",
+"Hash.new(true)",
+"Hash.new(nil)",
+"Hash.new(BigDecimal(0))",
+"Hash.new(BigDecimal(0.0))",
+"Hash.new(0.0)",
+"Hash.new(0.0.to_d)",
+""],
+"offenses": []},
+{"spec": "lint/shared_mutable_default_spec.rb:31", "ruby": "2.7",
+"source": [
+"Hash.new([].freeze)",
+"Hash.new({}.freeze)",
+"Hash.new(Array.new.freeze)",
+"Hash.new(Hash.new.freeze)",
+""],
+"offenses": []},
+{"spec": "lint/shared_mutable_default_spec.rb:42", "ruby": "2.7",
+"source": [
+"Hash.new(capacity: 42)",
+""],
+"offenses": []},
+{"spec": "lint/shared_mutable_default_spec.rb:48", "ruby": "2.7",
+"source": [
+"Hash.new([], capacity: 42)",
+"Hash.new(Array.new, capacity: 42)",
+"Hash.new(Hash.new, capacity: 42)",
+""],
+"offenses": [
+{"at":[1,1,1,26,26],"severity":"warning","message":"Do not create a Hash with a mutable default value as the default value can accidentally be changed.","correctable":false},
+{"at":[2,1,2,33,33],"severity":"warning","message":"Do not create a Hash with a mutable default value as the default value can accidentally be changed.","correctable":false},
+{"at":[3,1,3,32,32],"severity":"warning","message":"Do not create a Hash with a mutable default value as the default value can accidentally be changed.","correctable":false}]},
+{"spec": "lint/shared_mutable_default_spec.rb:59", "ruby": "2.7",
+"source": [
+"Hash.new(0, capacity: 42)",
+""],
+"offenses": []},
+{"spec": "lint/shared_mutable_default_spec.rb:67", "ruby": "2.7",
+"source": [
+"Hash.new([])",
+"Hash.new Array.new",
+""],
+"offenses": [
+{"at":[1,1,1,12,12],"severity":"warning","message":"Do not create a Hash with a mutable default value as the default value can accidentally be changed.","correctable":false},
+{"at":[2,1,2,18,18],"severity":"warning","message":"Do not create a Hash with a mutable default value as the default value can accidentally be changed.","correctable":false}]},
+{"spec": "lint/shared_mutable_default_spec.rb:78", "ruby": "2.7",
+"source": [
+"Hash.new({})",
+"Hash.new(Hash.new)",
+""],
+"offenses": [
+{"at":[1,1,1,12,12],"severity":"warning","message":"Do not create a Hash with a mutable default value as the default value can accidentally be changed.","correctable":false},
+{"at":[2,1,2,18,18],"severity":"warning","message":"Do not create a Hash with a mutable default value as the default value can accidentally be changed.","correctable":false}]},
+{"spec": "lint/shared_mutable_default_spec.rb:89", "ruby": "2.7",
+"source": [
+"Hash.new({}, capacity: 42)",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"warning","message":"Do not create a Hash with a mutable default value as the default value can accidentally be changed.","correctable":false}]}
+]
+}

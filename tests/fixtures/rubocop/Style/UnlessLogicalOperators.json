@@ -1,0 +1,164 @@
+{
+"cop": "Style/UnlessLogicalOperators",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "forbid_mixed_logical_operators",
+"SupportedStyles": ["forbid_mixed_logical_operators","forbid_logical_operators"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/unless_logical_operators_spec.rb:7", "ruby": "2.7",
+"source": [
+"return unless a && b || c",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Do not use mixed logical operators in an `unless`.","correctable":false}]},
+{"spec": "style/unless_logical_operators_spec.rb:7", "ruby": "2.7",
+"source": [
+"return unless a || b && c",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Do not use mixed logical operators in an `unless`.","correctable":false}]},
+{"spec": "style/unless_logical_operators_spec.rb:19", "ruby": "2.7",
+"source": [
+"return unless a && b and c",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Do not use mixed logical operators in an `unless`.","correctable":false}]},
+{"spec": "style/unless_logical_operators_spec.rb:19", "ruby": "2.7",
+"source": [
+"return unless a and b && c",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Do not use mixed logical operators in an `unless`.","correctable":false}]},
+{"spec": "style/unless_logical_operators_spec.rb:31", "ruby": "2.7",
+"source": [
+"return unless a && b or c",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Do not use mixed logical operators in an `unless`.","correctable":false}]},
+{"spec": "style/unless_logical_operators_spec.rb:31", "ruby": "2.7",
+"source": [
+"return unless a or b && c",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Do not use mixed logical operators in an `unless`.","correctable":false}]},
+{"spec": "style/unless_logical_operators_spec.rb:43", "ruby": "2.7",
+"source": [
+"return unless a || b or c",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Do not use mixed logical operators in an `unless`.","correctable":false}]},
+{"spec": "style/unless_logical_operators_spec.rb:43", "ruby": "2.7",
+"source": [
+"return unless a or b || c",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Do not use mixed logical operators in an `unless`.","correctable":false}]},
+{"spec": "style/unless_logical_operators_spec.rb:55", "ruby": "2.7",
+"source": [
+"return unless a || b and c",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Do not use mixed logical operators in an `unless`.","correctable":false}]},
+{"spec": "style/unless_logical_operators_spec.rb:55", "ruby": "2.7",
+"source": [
+"return unless a and b || c",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Do not use mixed logical operators in an `unless`.","correctable":false}]},
+{"spec": "style/unless_logical_operators_spec.rb:67", "ruby": "2.7",
+"source": [
+"return unless a || (b && c) || d",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"convention","message":"Do not use mixed logical operators in an `unless`.","correctable":false}]},
+{"spec": "style/unless_logical_operators_spec.rb:74", "ruby": "2.7",
+"source": [
+"return unless a && b && c",
+""],
+"offenses": []},
+{"spec": "style/unless_logical_operators_spec.rb:80", "ruby": "2.7",
+"source": [
+"return unless a || b || c",
+""],
+"offenses": []},
+{"spec": "style/unless_logical_operators_spec.rb:86", "ruby": "2.7",
+"source": [
+"return unless a and b and c",
+""],
+"offenses": []},
+{"spec": "style/unless_logical_operators_spec.rb:92", "ruby": "2.7",
+"source": [
+"return unless a or b or c",
+""],
+"offenses": []},
+{"spec": "style/unless_logical_operators_spec.rb:98", "ruby": "2.7",
+"source": [
+"return if a || b && c || d",
+""],
+"offenses": []},
+{"spec": "style/unless_logical_operators_spec.rb:104", "ruby": "2.7",
+"source": [
+"def condition?",
+"  a or b && c || d",
+"end",
+""],
+"offenses": []},
+{"spec": "style/unless_logical_operators_spec.rb:112", "ruby": "2.7",
+"source": [
+"return unless a?",
+""],
+"offenses": []},
+{"spec": "style/unless_logical_operators_spec.rb:118", "ruby": "2.7",
+"source": [
+"unless condition",
+"  includes_or_in_the_name",
+"",
+"  foo || bar",
+"end",
+""],
+"offenses": []},
+{"spec": "style/unless_logical_operators_spec.rb:128", "ruby": "2.7",
+"source": [
+"unless condition",
+"  includes_and_in_the_name",
+"",
+"  foo && bar",
+"end",
+""],
+"offenses": []},
+{"spec": "style/unless_logical_operators_spec.rb:142", "ruby": "2.7", "config": {"Style/UnlessLogicalOperators":{"EnforcedStyle":"forbid_logical_operators"}},
+"source": [
+"return unless a && b",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Do not use any logical operator in an `unless`.","correctable":false}]},
+{"spec": "style/unless_logical_operators_spec.rb:149", "ruby": "2.7", "config": {"Style/UnlessLogicalOperators":{"EnforcedStyle":"forbid_logical_operators"}},
+"source": [
+"return unless a || b",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Do not use any logical operator in an `unless`.","correctable":false}]},
+{"spec": "style/unless_logical_operators_spec.rb:156", "ruby": "2.7", "config": {"Style/UnlessLogicalOperators":{"EnforcedStyle":"forbid_logical_operators"}},
+"source": [
+"return unless a and b",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Do not use any logical operator in an `unless`.","correctable":false}]},
+{"spec": "style/unless_logical_operators_spec.rb:163", "ruby": "2.7", "config": {"Style/UnlessLogicalOperators":{"EnforcedStyle":"forbid_logical_operators"}},
+"source": [
+"return unless a or b",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Do not use any logical operator in an `unless`.","correctable":false}]},
+{"spec": "style/unless_logical_operators_spec.rb:170", "ruby": "2.7", "config": {"Style/UnlessLogicalOperators":{"EnforcedStyle":"forbid_logical_operators"}},
+"source": [
+"return unless a && b || c",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Do not use any logical operator in an `unless`.","correctable":false}]},
+{"spec": "style/unless_logical_operators_spec.rb:177", "ruby": "2.7", "config": {"Style/UnlessLogicalOperators":{"EnforcedStyle":"forbid_logical_operators"}},
+"source": [
+"return if a || b",
+""],
+"offenses": []},
+{"spec": "style/unless_logical_operators_spec.rb:183", "ruby": "2.7", "config": {"Style/UnlessLogicalOperators":{"EnforcedStyle":"forbid_logical_operators"}},
+"source": [
+"def condition?",
+"  a || b",
+"end",
+""],
+"offenses": []},
+{"spec": "style/unless_logical_operators_spec.rb:191", "ruby": "2.7", "config": {"Style/UnlessLogicalOperators":{"EnforcedStyle":"forbid_logical_operators"}},
+"source": [
+"return unless a?",
+""],
+"offenses": []}
+]
+}

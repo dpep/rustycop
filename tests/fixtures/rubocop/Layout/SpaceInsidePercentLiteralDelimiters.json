@@ -1,0 +1,1490 @@
+{
+"cop": "Layout/SpaceInsidePercentLiteralDelimiters",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:123", "ruby": "2.7",
+"source": [
+"%q( a  b c )",
+"%r( a  b c )",
+"%s( a  b c )",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:131", "ruby": "2.7",
+"source": ["` curl `"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:11", "ruby": "2.7",
+"source": [
+"%i{ 1 2  }",
+""],
+"corrected": [
+"%i{1 2}",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,8,1,9,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[7,9,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:21", "ruby": "2.7",
+"source": [
+"%i{ 1 2}",
+""],
+"corrected": [
+"%i{1 2}",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:30", "ruby": "2.7",
+"source": [
+"%i{1 2 }",
+""],
+"corrected": [
+"%i{1 2}",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[6,7,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:39", "ruby": "2.7",
+"source": [
+"%i{ \\ a b c\\  }",
+""],
+"corrected": [
+"%i{\\ a b c\\ }",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,14,1,14,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[13,14,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:49", "ruby": "2.7",
+"source": ["%i{a b c}"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:53", "ruby": "2.7",
+"source": ["%i{\\ a b c\\ }"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:57", "ruby": "2.7",
+"source": [
+"%i(",
+"  a",
+"  b",
+"  c",
+")",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:67", "ruby": "2.7",
+"source": [
+"def foo",
+"  %i(",
+"    a",
+"    b",
+"    c",
+"  )",
+"end",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:79", "ruby": "2.7",
+"source": [
+"%i(a b",
+"   c)",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:86", "ruby": "2.7",
+"source": ["%i{a  b  c}"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:91", "ruby": "2.7",
+"source": [
+"%i{ }",
+""],
+"corrected": [
+"%i{}",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:102", "ruby": "2.7",
+"source": [
+"%i{  }",
+""],
+"corrected": [
+"%i{}",
+""],
+"offenses": [{"at":[1,4,1,5,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,5,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:113", "ruby": "2.7",
+"source": [
+"%i{",
+"}"],
+"corrected": ["%i{}"],
+"offenses": [{"at":[1,4,2,1,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:11", "ruby": "2.7",
+"source": [
+"%i( 1 2  )",
+""],
+"corrected": [
+"%i(1 2)",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,8,1,9,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[7,9,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:21", "ruby": "2.7",
+"source": [
+"%i( 1 2)",
+""],
+"corrected": [
+"%i(1 2)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:30", "ruby": "2.7",
+"source": [
+"%i(1 2 )",
+""],
+"corrected": [
+"%i(1 2)",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[6,7,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:39", "ruby": "2.7",
+"source": [
+"%i( \\ a b c\\  )",
+""],
+"corrected": [
+"%i(\\ a b c\\ )",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,14,1,14,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[13,14,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:49", "ruby": "2.7",
+"source": ["%i(a b c)"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:53", "ruby": "2.7",
+"source": ["%i(\\ a b c\\ )"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:86", "ruby": "2.7",
+"source": ["%i(a  b  c)"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:91", "ruby": "2.7",
+"source": [
+"%i( )",
+""],
+"corrected": [
+"%i()",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:102", "ruby": "2.7",
+"source": [
+"%i(  )",
+""],
+"corrected": [
+"%i()",
+""],
+"offenses": [{"at":[1,4,1,5,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,5,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:113", "ruby": "2.7",
+"source": [
+"%i(",
+")"],
+"corrected": ["%i()"],
+"offenses": [{"at":[1,4,2,1,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:11", "ruby": "2.7",
+"source": [
+"%i[ 1 2  ]",
+""],
+"corrected": [
+"%i[1 2]",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,8,1,9,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[7,9,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:21", "ruby": "2.7",
+"source": [
+"%i[ 1 2]",
+""],
+"corrected": [
+"%i[1 2]",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:30", "ruby": "2.7",
+"source": [
+"%i[1 2 ]",
+""],
+"corrected": [
+"%i[1 2]",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[6,7,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:39", "ruby": "2.7",
+"source": [
+"%i[ \\ a b c\\  ]",
+""],
+"corrected": [
+"%i[\\ a b c\\ ]",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,14,1,14,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[13,14,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:49", "ruby": "2.7",
+"source": ["%i[a b c]"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:53", "ruby": "2.7",
+"source": ["%i[\\ a b c\\ ]"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:86", "ruby": "2.7",
+"source": ["%i[a  b  c]"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:91", "ruby": "2.7",
+"source": [
+"%i[ ]",
+""],
+"corrected": [
+"%i[]",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:102", "ruby": "2.7",
+"source": [
+"%i[  ]",
+""],
+"corrected": [
+"%i[]",
+""],
+"offenses": [{"at":[1,4,1,5,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,5,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:113", "ruby": "2.7",
+"source": [
+"%i[",
+"]"],
+"corrected": ["%i[]"],
+"offenses": [{"at":[1,4,2,1,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:11", "ruby": "2.7",
+"source": [
+"%i! 1 2  !",
+""],
+"corrected": [
+"%i!1 2!",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,8,1,9,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[7,9,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:21", "ruby": "2.7",
+"source": [
+"%i! 1 2!",
+""],
+"corrected": [
+"%i!1 2!",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:30", "ruby": "2.7",
+"source": [
+"%i!1 2 !",
+""],
+"corrected": [
+"%i!1 2!",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[6,7,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:39", "ruby": "2.7",
+"source": [
+"%i! \\ a b c\\  !",
+""],
+"corrected": [
+"%i!\\ a b c\\ !",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,14,1,14,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[13,14,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:49", "ruby": "2.7",
+"source": ["%i!a b c!"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:53", "ruby": "2.7",
+"source": ["%i!\\ a b c\\ !"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:86", "ruby": "2.7",
+"source": ["%i!a  b  c!"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:91", "ruby": "2.7",
+"source": [
+"%i! !",
+""],
+"corrected": [
+"%i!!",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:102", "ruby": "2.7",
+"source": [
+"%i!  !",
+""],
+"corrected": [
+"%i!!",
+""],
+"offenses": [{"at":[1,4,1,5,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,5,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:113", "ruby": "2.7",
+"source": [
+"%i!",
+"!"],
+"corrected": ["%i!!"],
+"offenses": [{"at":[1,4,2,1,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:11", "ruby": "2.7",
+"source": [
+"%I{ 1 2  }",
+""],
+"corrected": [
+"%I{1 2}",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,8,1,9,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[7,9,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:21", "ruby": "2.7",
+"source": [
+"%I{ 1 2}",
+""],
+"corrected": [
+"%I{1 2}",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:30", "ruby": "2.7",
+"source": [
+"%I{1 2 }",
+""],
+"corrected": [
+"%I{1 2}",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[6,7,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:39", "ruby": "2.7",
+"source": [
+"%I{ \\ a b c\\  }",
+""],
+"corrected": [
+"%I{\\ a b c\\ }",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,14,1,14,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[13,14,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:49", "ruby": "2.7",
+"source": ["%I{a b c}"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:53", "ruby": "2.7",
+"source": ["%I{\\ a b c\\ }"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:57", "ruby": "2.7",
+"source": [
+"%I(",
+"  a",
+"  b",
+"  c",
+")",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:67", "ruby": "2.7",
+"source": [
+"def foo",
+"  %I(",
+"    a",
+"    b",
+"    c",
+"  )",
+"end",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:79", "ruby": "2.7",
+"source": [
+"%I(a b",
+"   c)",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:86", "ruby": "2.7",
+"source": ["%I{a  b  c}"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:91", "ruby": "2.7",
+"source": [
+"%I{ }",
+""],
+"corrected": [
+"%I{}",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:102", "ruby": "2.7",
+"source": [
+"%I{  }",
+""],
+"corrected": [
+"%I{}",
+""],
+"offenses": [{"at":[1,4,1,5,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,5,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:113", "ruby": "2.7",
+"source": [
+"%I{",
+"}"],
+"corrected": ["%I{}"],
+"offenses": [{"at":[1,4,2,1,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:11", "ruby": "2.7",
+"source": [
+"%I( 1 2  )",
+""],
+"corrected": [
+"%I(1 2)",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,8,1,9,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[7,9,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:21", "ruby": "2.7",
+"source": [
+"%I( 1 2)",
+""],
+"corrected": [
+"%I(1 2)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:30", "ruby": "2.7",
+"source": [
+"%I(1 2 )",
+""],
+"corrected": [
+"%I(1 2)",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[6,7,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:39", "ruby": "2.7",
+"source": [
+"%I( \\ a b c\\  )",
+""],
+"corrected": [
+"%I(\\ a b c\\ )",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,14,1,14,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[13,14,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:49", "ruby": "2.7",
+"source": ["%I(a b c)"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:53", "ruby": "2.7",
+"source": ["%I(\\ a b c\\ )"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:86", "ruby": "2.7",
+"source": ["%I(a  b  c)"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:91", "ruby": "2.7",
+"source": [
+"%I( )",
+""],
+"corrected": [
+"%I()",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:102", "ruby": "2.7",
+"source": [
+"%I(  )",
+""],
+"corrected": [
+"%I()",
+""],
+"offenses": [{"at":[1,4,1,5,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,5,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:113", "ruby": "2.7",
+"source": [
+"%I(",
+")"],
+"corrected": ["%I()"],
+"offenses": [{"at":[1,4,2,1,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:11", "ruby": "2.7",
+"source": [
+"%I[ 1 2  ]",
+""],
+"corrected": [
+"%I[1 2]",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,8,1,9,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[7,9,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:21", "ruby": "2.7",
+"source": [
+"%I[ 1 2]",
+""],
+"corrected": [
+"%I[1 2]",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:30", "ruby": "2.7",
+"source": [
+"%I[1 2 ]",
+""],
+"corrected": [
+"%I[1 2]",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[6,7,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:39", "ruby": "2.7",
+"source": [
+"%I[ \\ a b c\\  ]",
+""],
+"corrected": [
+"%I[\\ a b c\\ ]",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,14,1,14,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[13,14,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:49", "ruby": "2.7",
+"source": ["%I[a b c]"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:53", "ruby": "2.7",
+"source": ["%I[\\ a b c\\ ]"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:86", "ruby": "2.7",
+"source": ["%I[a  b  c]"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:91", "ruby": "2.7",
+"source": [
+"%I[ ]",
+""],
+"corrected": [
+"%I[]",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:102", "ruby": "2.7",
+"source": [
+"%I[  ]",
+""],
+"corrected": [
+"%I[]",
+""],
+"offenses": [{"at":[1,4,1,5,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,5,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:113", "ruby": "2.7",
+"source": [
+"%I[",
+"]"],
+"corrected": ["%I[]"],
+"offenses": [{"at":[1,4,2,1,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:11", "ruby": "2.7",
+"source": [
+"%I! 1 2  !",
+""],
+"corrected": [
+"%I!1 2!",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,8,1,9,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[7,9,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:21", "ruby": "2.7",
+"source": [
+"%I! 1 2!",
+""],
+"corrected": [
+"%I!1 2!",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:30", "ruby": "2.7",
+"source": [
+"%I!1 2 !",
+""],
+"corrected": [
+"%I!1 2!",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[6,7,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:39", "ruby": "2.7",
+"source": [
+"%I! \\ a b c\\  !",
+""],
+"corrected": [
+"%I!\\ a b c\\ !",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,14,1,14,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[13,14,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:49", "ruby": "2.7",
+"source": ["%I!a b c!"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:53", "ruby": "2.7",
+"source": ["%I!\\ a b c\\ !"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:86", "ruby": "2.7",
+"source": ["%I!a  b  c!"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:91", "ruby": "2.7",
+"source": [
+"%I! !",
+""],
+"corrected": [
+"%I!!",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:102", "ruby": "2.7",
+"source": [
+"%I!  !",
+""],
+"corrected": [
+"%I!!",
+""],
+"offenses": [{"at":[1,4,1,5,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,5,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:113", "ruby": "2.7",
+"source": [
+"%I!",
+"!"],
+"corrected": ["%I!!"],
+"offenses": [{"at":[1,4,2,1,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:11", "ruby": "2.7",
+"source": [
+"%w{ 1 2  }",
+""],
+"corrected": [
+"%w{1 2}",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,8,1,9,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[7,9,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:21", "ruby": "2.7",
+"source": [
+"%w{ 1 2}",
+""],
+"corrected": [
+"%w{1 2}",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:30", "ruby": "2.7",
+"source": [
+"%w{1 2 }",
+""],
+"corrected": [
+"%w{1 2}",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[6,7,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:39", "ruby": "2.7",
+"source": [
+"%w{ \\ a b c\\  }",
+""],
+"corrected": [
+"%w{\\ a b c\\ }",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,14,1,14,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[13,14,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:49", "ruby": "2.7",
+"source": ["%w{a b c}"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:53", "ruby": "2.7",
+"source": ["%w{\\ a b c\\ }"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:57", "ruby": "2.7",
+"source": [
+"%w(",
+"  a",
+"  b",
+"  c",
+")",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:67", "ruby": "2.7",
+"source": [
+"def foo",
+"  %w(",
+"    a",
+"    b",
+"    c",
+"  )",
+"end",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:79", "ruby": "2.7",
+"source": [
+"%w(a b",
+"   c)",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:86", "ruby": "2.7",
+"source": ["%w{a  b  c}"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:91", "ruby": "2.7",
+"source": [
+"%w{ }",
+""],
+"corrected": [
+"%w{}",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:102", "ruby": "2.7",
+"source": [
+"%w{  }",
+""],
+"corrected": [
+"%w{}",
+""],
+"offenses": [{"at":[1,4,1,5,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,5,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:113", "ruby": "2.7",
+"source": [
+"%w{",
+"}"],
+"corrected": ["%w{}"],
+"offenses": [{"at":[1,4,2,1,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:11", "ruby": "2.7",
+"source": [
+"%w( 1 2  )",
+""],
+"corrected": [
+"%w(1 2)",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,8,1,9,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[7,9,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:21", "ruby": "2.7",
+"source": [
+"%w( 1 2)",
+""],
+"corrected": [
+"%w(1 2)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:30", "ruby": "2.7",
+"source": [
+"%w(1 2 )",
+""],
+"corrected": [
+"%w(1 2)",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[6,7,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:39", "ruby": "2.7",
+"source": [
+"%w( \\ a b c\\  )",
+""],
+"corrected": [
+"%w(\\ a b c\\ )",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,14,1,14,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[13,14,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:49", "ruby": "2.7",
+"source": ["%w(a b c)"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:53", "ruby": "2.7",
+"source": ["%w(\\ a b c\\ )"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:86", "ruby": "2.7",
+"source": ["%w(a  b  c)"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:91", "ruby": "2.7",
+"source": [
+"%w( )",
+""],
+"corrected": [
+"%w()",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:102", "ruby": "2.7",
+"source": [
+"%w(  )",
+""],
+"corrected": [
+"%w()",
+""],
+"offenses": [{"at":[1,4,1,5,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,5,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:113", "ruby": "2.7",
+"source": [
+"%w(",
+")"],
+"corrected": ["%w()"],
+"offenses": [{"at":[1,4,2,1,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:11", "ruby": "2.7",
+"source": [
+"%w[ 1 2  ]",
+""],
+"corrected": [
+"%w[1 2]",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,8,1,9,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[7,9,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:21", "ruby": "2.7",
+"source": [
+"%w[ 1 2]",
+""],
+"corrected": [
+"%w[1 2]",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:30", "ruby": "2.7",
+"source": [
+"%w[1 2 ]",
+""],
+"corrected": [
+"%w[1 2]",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[6,7,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:39", "ruby": "2.7",
+"source": [
+"%w[ \\ a b c\\  ]",
+""],
+"corrected": [
+"%w[\\ a b c\\ ]",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,14,1,14,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[13,14,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:49", "ruby": "2.7",
+"source": ["%w[a b c]"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:53", "ruby": "2.7",
+"source": ["%w[\\ a b c\\ ]"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:86", "ruby": "2.7",
+"source": ["%w[a  b  c]"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:91", "ruby": "2.7",
+"source": [
+"%w[ ]",
+""],
+"corrected": [
+"%w[]",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:102", "ruby": "2.7",
+"source": [
+"%w[  ]",
+""],
+"corrected": [
+"%w[]",
+""],
+"offenses": [{"at":[1,4,1,5,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,5,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:113", "ruby": "2.7",
+"source": [
+"%w[",
+"]"],
+"corrected": ["%w[]"],
+"offenses": [{"at":[1,4,2,1,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:11", "ruby": "2.7",
+"source": [
+"%w! 1 2  !",
+""],
+"corrected": [
+"%w!1 2!",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,8,1,9,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[7,9,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:21", "ruby": "2.7",
+"source": [
+"%w! 1 2!",
+""],
+"corrected": [
+"%w!1 2!",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:30", "ruby": "2.7",
+"source": [
+"%w!1 2 !",
+""],
+"corrected": [
+"%w!1 2!",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[6,7,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:39", "ruby": "2.7",
+"source": [
+"%w! \\ a b c\\  !",
+""],
+"corrected": [
+"%w!\\ a b c\\ !",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,14,1,14,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[13,14,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:49", "ruby": "2.7",
+"source": ["%w!a b c!"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:53", "ruby": "2.7",
+"source": ["%w!\\ a b c\\ !"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:86", "ruby": "2.7",
+"source": ["%w!a  b  c!"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:91", "ruby": "2.7",
+"source": [
+"%w! !",
+""],
+"corrected": [
+"%w!!",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:102", "ruby": "2.7",
+"source": [
+"%w!  !",
+""],
+"corrected": [
+"%w!!",
+""],
+"offenses": [{"at":[1,4,1,5,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,5,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:113", "ruby": "2.7",
+"source": [
+"%w!",
+"!"],
+"corrected": ["%w!!"],
+"offenses": [{"at":[1,4,2,1,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:11", "ruby": "2.7",
+"source": [
+"%W{ 1 2  }",
+""],
+"corrected": [
+"%W{1 2}",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,8,1,9,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[7,9,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:21", "ruby": "2.7",
+"source": [
+"%W{ 1 2}",
+""],
+"corrected": [
+"%W{1 2}",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:30", "ruby": "2.7",
+"source": [
+"%W{1 2 }",
+""],
+"corrected": [
+"%W{1 2}",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[6,7,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:39", "ruby": "2.7",
+"source": [
+"%W{ \\ a b c\\  }",
+""],
+"corrected": [
+"%W{\\ a b c\\ }",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,14,1,14,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[13,14,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:49", "ruby": "2.7",
+"source": ["%W{a b c}"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:53", "ruby": "2.7",
+"source": ["%W{\\ a b c\\ }"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:57", "ruby": "2.7",
+"source": [
+"%W(",
+"  a",
+"  b",
+"  c",
+")",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:67", "ruby": "2.7",
+"source": [
+"def foo",
+"  %W(",
+"    a",
+"    b",
+"    c",
+"  )",
+"end",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:79", "ruby": "2.7",
+"source": [
+"%W(a b",
+"   c)",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:86", "ruby": "2.7",
+"source": ["%W{a  b  c}"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:91", "ruby": "2.7",
+"source": [
+"%W{ }",
+""],
+"corrected": [
+"%W{}",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:102", "ruby": "2.7",
+"source": [
+"%W{  }",
+""],
+"corrected": [
+"%W{}",
+""],
+"offenses": [{"at":[1,4,1,5,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,5,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:113", "ruby": "2.7",
+"source": [
+"%W{",
+"}"],
+"corrected": ["%W{}"],
+"offenses": [{"at":[1,4,2,1,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:11", "ruby": "2.7",
+"source": [
+"%W( 1 2  )",
+""],
+"corrected": [
+"%W(1 2)",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,8,1,9,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[7,9,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:21", "ruby": "2.7",
+"source": [
+"%W( 1 2)",
+""],
+"corrected": [
+"%W(1 2)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:30", "ruby": "2.7",
+"source": [
+"%W(1 2 )",
+""],
+"corrected": [
+"%W(1 2)",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[6,7,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:39", "ruby": "2.7",
+"source": [
+"%W( \\ a b c\\  )",
+""],
+"corrected": [
+"%W(\\ a b c\\ )",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,14,1,14,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[13,14,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:49", "ruby": "2.7",
+"source": ["%W(a b c)"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:53", "ruby": "2.7",
+"source": ["%W(\\ a b c\\ )"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:86", "ruby": "2.7",
+"source": ["%W(a  b  c)"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:91", "ruby": "2.7",
+"source": [
+"%W( )",
+""],
+"corrected": [
+"%W()",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:102", "ruby": "2.7",
+"source": [
+"%W(  )",
+""],
+"corrected": [
+"%W()",
+""],
+"offenses": [{"at":[1,4,1,5,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,5,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:113", "ruby": "2.7",
+"source": [
+"%W(",
+")"],
+"corrected": ["%W()"],
+"offenses": [{"at":[1,4,2,1,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:11", "ruby": "2.7",
+"source": [
+"%W[ 1 2  ]",
+""],
+"corrected": [
+"%W[1 2]",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,8,1,9,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[7,9,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:21", "ruby": "2.7",
+"source": [
+"%W[ 1 2]",
+""],
+"corrected": [
+"%W[1 2]",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:30", "ruby": "2.7",
+"source": [
+"%W[1 2 ]",
+""],
+"corrected": [
+"%W[1 2]",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[6,7,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:39", "ruby": "2.7",
+"source": [
+"%W[ \\ a b c\\  ]",
+""],
+"corrected": [
+"%W[\\ a b c\\ ]",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,14,1,14,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[13,14,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:49", "ruby": "2.7",
+"source": ["%W[a b c]"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:53", "ruby": "2.7",
+"source": ["%W[\\ a b c\\ ]"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:86", "ruby": "2.7",
+"source": ["%W[a  b  c]"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:91", "ruby": "2.7",
+"source": [
+"%W[ ]",
+""],
+"corrected": [
+"%W[]",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:102", "ruby": "2.7",
+"source": [
+"%W[  ]",
+""],
+"corrected": [
+"%W[]",
+""],
+"offenses": [{"at":[1,4,1,5,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,5,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:113", "ruby": "2.7",
+"source": [
+"%W[",
+"]"],
+"corrected": ["%W[]"],
+"offenses": [{"at":[1,4,2,1,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:11", "ruby": "2.7",
+"source": [
+"%W! 1 2  !",
+""],
+"corrected": [
+"%W!1 2!",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,8,1,9,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[7,9,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:21", "ruby": "2.7",
+"source": [
+"%W! 1 2!",
+""],
+"corrected": [
+"%W!1 2!",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:30", "ruby": "2.7",
+"source": [
+"%W!1 2 !",
+""],
+"corrected": [
+"%W!1 2!",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[6,7,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:39", "ruby": "2.7",
+"source": [
+"%W! \\ a b c\\  !",
+""],
+"corrected": [
+"%W!\\ a b c\\ !",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,14,1,14,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[13,14,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:49", "ruby": "2.7",
+"source": ["%W!a b c!"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:53", "ruby": "2.7",
+"source": ["%W!\\ a b c\\ !"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:86", "ruby": "2.7",
+"source": ["%W!a  b  c!"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:91", "ruby": "2.7",
+"source": [
+"%W! !",
+""],
+"corrected": [
+"%W!!",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:102", "ruby": "2.7",
+"source": [
+"%W!  !",
+""],
+"corrected": [
+"%W!!",
+""],
+"offenses": [{"at":[1,4,1,5,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,5,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:113", "ruby": "2.7",
+"source": [
+"%W!",
+"!"],
+"corrected": ["%W!!"],
+"offenses": [{"at":[1,4,2,1,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:11", "ruby": "2.7",
+"source": [
+"%x{ 1 2  }",
+""],
+"corrected": [
+"%x{1 2}",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,8,1,9,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[7,9,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:21", "ruby": "2.7",
+"source": [
+"%x{ 1 2}",
+""],
+"corrected": [
+"%x{1 2}",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:30", "ruby": "2.7",
+"source": [
+"%x{1 2 }",
+""],
+"corrected": [
+"%x{1 2}",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[6,7,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:39", "ruby": "2.7",
+"source": [
+"%x{ \\ a b c\\  }",
+""],
+"corrected": [
+"%x{\\ a b c\\ }",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,14,1,14,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[13,14,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:49", "ruby": "2.7",
+"source": ["%x{a b c}"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:53", "ruby": "2.7",
+"source": ["%x{\\ a b c\\ }"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:57", "ruby": "2.7",
+"source": [
+"%x(",
+"  a",
+"  b",
+"  c",
+")",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:67", "ruby": "2.7",
+"source": [
+"def foo",
+"  %x(",
+"    a",
+"    b",
+"    c",
+"  )",
+"end",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:79", "ruby": "2.7",
+"source": [
+"%x(a b",
+"   c)",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:86", "ruby": "2.7",
+"source": ["%x{a  b  c}"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:91", "ruby": "2.7",
+"source": [
+"%x{ }",
+""],
+"corrected": [
+"%x{}",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:102", "ruby": "2.7",
+"source": [
+"%x{  }",
+""],
+"corrected": [
+"%x{}",
+""],
+"offenses": [{"at":[1,4,1,5,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,5,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:113", "ruby": "2.7",
+"source": [
+"%x{",
+"}"],
+"corrected": ["%x{}"],
+"offenses": [{"at":[1,4,2,1,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:11", "ruby": "2.7",
+"source": [
+"%x( 1 2  )",
+""],
+"corrected": [
+"%x(1 2)",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,8,1,9,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[7,9,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:21", "ruby": "2.7",
+"source": [
+"%x( 1 2)",
+""],
+"corrected": [
+"%x(1 2)",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:30", "ruby": "2.7",
+"source": [
+"%x(1 2 )",
+""],
+"corrected": [
+"%x(1 2)",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[6,7,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:39", "ruby": "2.7",
+"source": [
+"%x( \\ a b c\\  )",
+""],
+"corrected": [
+"%x(\\ a b c\\ )",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,14,1,14,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[13,14,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:49", "ruby": "2.7",
+"source": ["%x(a b c)"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:53", "ruby": "2.7",
+"source": ["%x(\\ a b c\\ )"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:86", "ruby": "2.7",
+"source": ["%x(a  b  c)"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:91", "ruby": "2.7",
+"source": [
+"%x( )",
+""],
+"corrected": [
+"%x()",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:102", "ruby": "2.7",
+"source": [
+"%x(  )",
+""],
+"corrected": [
+"%x()",
+""],
+"offenses": [{"at":[1,4,1,5,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,5,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:113", "ruby": "2.7",
+"source": [
+"%x(",
+")"],
+"corrected": ["%x()"],
+"offenses": [{"at":[1,4,2,1,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:11", "ruby": "2.7",
+"source": [
+"%x[ 1 2  ]",
+""],
+"corrected": [
+"%x[1 2]",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,8,1,9,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[7,9,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:21", "ruby": "2.7",
+"source": [
+"%x[ 1 2]",
+""],
+"corrected": [
+"%x[1 2]",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:30", "ruby": "2.7",
+"source": [
+"%x[1 2 ]",
+""],
+"corrected": [
+"%x[1 2]",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[6,7,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:39", "ruby": "2.7",
+"source": [
+"%x[ \\ a b c\\  ]",
+""],
+"corrected": [
+"%x[\\ a b c\\ ]",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,14,1,14,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[13,14,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:49", "ruby": "2.7",
+"source": ["%x[a b c]"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:53", "ruby": "2.7",
+"source": ["%x[\\ a b c\\ ]"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:86", "ruby": "2.7",
+"source": ["%x[a  b  c]"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:91", "ruby": "2.7",
+"source": [
+"%x[ ]",
+""],
+"corrected": [
+"%x[]",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:102", "ruby": "2.7",
+"source": [
+"%x[  ]",
+""],
+"corrected": [
+"%x[]",
+""],
+"offenses": [{"at":[1,4,1,5,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,5,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:113", "ruby": "2.7",
+"source": [
+"%x[",
+"]"],
+"corrected": ["%x[]"],
+"offenses": [{"at":[1,4,2,1,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:11", "ruby": "2.7",
+"source": [
+"%x! 1 2  !",
+""],
+"corrected": [
+"%x!1 2!",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,8,1,9,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[7,9,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:21", "ruby": "2.7",
+"source": [
+"%x! 1 2!",
+""],
+"corrected": [
+"%x!1 2!",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:30", "ruby": "2.7",
+"source": [
+"%x!1 2 !",
+""],
+"corrected": [
+"%x!1 2!",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[6,7,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:39", "ruby": "2.7",
+"source": [
+"%x! \\ a b c\\  !",
+""],
+"corrected": [
+"%x!\\ a b c\\ !",
+""],
+"offenses": [
+{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]},
+{"at":[1,14,1,14,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[13,14,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:49", "ruby": "2.7",
+"source": ["%x!a b c!"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:53", "ruby": "2.7",
+"source": ["%x!\\ a b c\\ !"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:86", "ruby": "2.7",
+"source": ["%x!a  b  c!"],
+"offenses": []},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:91", "ruby": "2.7",
+"source": [
+"%x! !",
+""],
+"corrected": [
+"%x!!",
+""],
+"offenses": [{"at":[1,4,1,4,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:102", "ruby": "2.7",
+"source": [
+"%x!  !",
+""],
+"corrected": [
+"%x!!",
+""],
+"offenses": [{"at":[1,4,1,5,2],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,5,""]]}]},
+{"spec": "layout/space_inside_percent_literal_delimiters_spec.rb:113", "ruby": "2.7",
+"source": [
+"%x!",
+"!"],
+"corrected": ["%x!!"],
+"offenses": [{"at":[1,4,2,1,1],"severity":"convention","message":"Do not use spaces inside percent literal delimiters.","correctable":true,"safe":true,"edits":[[3,4,""]]}]}
+]
+}

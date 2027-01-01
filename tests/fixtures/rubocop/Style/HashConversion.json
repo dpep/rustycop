@@ -1,0 +1,366 @@
+{
+"cop": "Style/HashConversion",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AllowSplatArgument": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/hash_conversion_spec.rb:4", "ruby": "2.7",
+"source": [
+"Hash[ary]",
+""],
+"corrected": [
+"ary.to_h",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Prefer `ary.to_h` to `Hash[ary]`.","correctable":true,"safe":false,"edits":[[0,9,"ary.to_h"]]}]},
+{"spec": "style/hash_conversion_spec.rb:15", "ruby": "2.7",
+"source": [
+"Hash[a, b, c, d]",
+""],
+"corrected": [
+"{a => b, c => d}",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Prefer literal hash to `Hash[arg1, arg2, ...]`.","correctable":true,"safe":false,"edits":[[0,16,"{a => b, c => d}"]]}]},
+{"spec": "style/hash_conversion_spec.rb:26", "ruby": "2.7",
+"source": [
+"Hash[*ary, x]",
+""],
+"offenses": []},
+{"spec": "style/hash_conversion_spec.rb:33", "ruby": "2.7",
+"source": [
+"Hash[a: b, c: d]",
+""],
+"corrected": [
+"{a: b, c: d}",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Prefer literal hash to `Hash[key: value, ...]`.","correctable":true,"safe":false,"edits":[[0,16,"{a: b, c: d}"]]}]},
+{"spec": "style/hash_conversion_spec.rb:44", "ruby": "2.7",
+"source": [
+"Hash[{a: b, c: d}]",
+"Hash[{}].merge(e)",
+""],
+"corrected": [
+"{a: b, c: d}",
+"{}.merge(e)",
+""],
+"offenses": [
+{"at":[1,1,1,18,18],"severity":"convention","message":"Prefer literal hash to `Hash[key: value, ...]`.","correctable":true,"safe":false,"edits":[[0,18,"{a: b, c: d}"]]},
+{"at":[2,1,2,8,8],"severity":"convention","message":"Prefer literal hash to `Hash[key: value, ...]`.","correctable":true,"safe":false,"edits":[[19,27,"{}"]]}]},
+{"spec": "style/hash_conversion_spec.rb:58", "ruby": "2.7",
+"source": [
+"do_something Hash[{a: b}], 42",
+""],
+"corrected": [
+"do_something({a: b}, 42)",
+""],
+"offenses": [{"at":[1,14,1,25,12],"severity":"convention","message":"Prefer literal hash to `Hash[key: value, ...]`.","correctable":true,"safe":false,"edits":[[12,12,"("],[12,13,""],[13,25,"{a: b}"],[29,29,")"]]}]},
+{"spec": "style/hash_conversion_spec.rb:69", "ruby": "2.7",
+"source": [
+"do_something(Hash[a: b, c: d], 42)",
+""],
+"corrected": [
+"do_something({a: b, c: d}, 42)",
+""],
+"offenses": [{"at":[1,14,1,29,16],"severity":"convention","message":"Prefer literal hash to `Hash[key: value, ...]`.","correctable":true,"safe":false,"edits":[[13,29,"{a: b, c: d}"]]}]},
+{"spec": "style/hash_conversion_spec.rb:80", "ruby": "2.7",
+"source": [
+"do_something Hash[a: b, c: d], 42",
+""],
+"corrected": [
+"do_something({a: b, c: d}, 42)",
+""],
+"offenses": [{"at":[1,14,1,29,16],"severity":"convention","message":"Prefer literal hash to `Hash[key: value, ...]`.","correctable":true,"safe":false,"edits":[[12,12,"("],[12,13,""],[13,29,"{a: b, c: d}"],[33,33,")"]]}]},
+{"spec": "style/hash_conversion_spec.rb:91", "ruby": "2.7",
+"source": [
+"foo&.bar Hash[a => b]",
+""],
+"corrected": [
+"foo&.bar({a => b})",
+""],
+"offenses": [{"at":[1,10,1,21,12],"severity":"convention","message":"Prefer literal hash to `Hash[key: value, ...]`.","correctable":true,"safe":false,"edits":[[8,8,"("],[8,9,""],[9,21,"{a => b}"],[21,21,")"]]}]},
+{"spec": "style/hash_conversion_spec.rb:102", "ruby": "2.7",
+"source": [
+"foo&.bar = Hash[a, b]",
+""],
+"corrected": [
+"foo&.bar = {a => b}",
+""],
+"offenses": [{"at":[1,12,1,21,10],"severity":"convention","message":"Prefer literal hash to `Hash[arg1, arg2, ...]`.","correctable":true,"safe":false,"edits":[[11,21,"{a => b}"]]}]},
+{"spec": "style/hash_conversion_spec.rb:113", "ruby": "2.7",
+"source": [
+"def foo",
+"  super Hash[a => b]",
+"end",
+""],
+"corrected": [
+"def foo",
+"  super({a => b})",
+"end",
+""],
+"offenses": [{"at":[2,9,2,20,12],"severity":"convention","message":"Prefer literal hash to `Hash[key: value, ...]`.","correctable":true,"safe":false,"edits":[[15,15,"("],[15,16,""],[16,28,"{a => b}"],[28,28,")"]]}]},
+{"spec": "style/hash_conversion_spec.rb:128", "ruby": "2.7",
+"source": [
+"def foo",
+"  super x, Hash[a => b]",
+"end",
+""],
+"corrected": [
+"def foo",
+"  super(x, {a => b})",
+"end",
+""],
+"offenses": [{"at":[2,12,2,23,12],"severity":"convention","message":"Prefer literal hash to `Hash[key: value, ...]`.","correctable":true,"safe":false,"edits":[[15,15,"("],[15,16,""],[19,31,"{a => b}"],[31,31,")"]]}]},
+{"spec": "style/hash_conversion_spec.rb:143", "ruby": "2.7",
+"source": [
+"def foo",
+"  yield Hash[a, b]",
+"end",
+""],
+"corrected": [
+"def foo",
+"  yield({a => b})",
+"end",
+""],
+"offenses": [{"at":[2,9,2,18,10],"severity":"convention","message":"Prefer literal hash to `Hash[arg1, arg2, ...]`.","correctable":true,"safe":false,"edits":[[15,15,"("],[15,16,""],[16,26,"{a => b}"],[26,26,")"]]}]},
+{"spec": "style/hash_conversion_spec.rb:158", "ruby": "2.7",
+"source": [
+"do_something Hash[a, b].merge(c)",
+""],
+"corrected": [
+"do_something({a => b}.merge(c))",
+""],
+"offenses": [{"at":[1,14,1,23,10],"severity":"convention","message":"Prefer literal hash to `Hash[arg1, arg2, ...]`.","correctable":true,"safe":false,"edits":[[12,12,"("],[12,13,""],[13,23,"{a => b}"],[32,32,")"]]}]},
+{"spec": "style/hash_conversion_spec.rb:169", "ruby": "2.7",
+"source": [
+"do_something Hash[a => b].size",
+""],
+"corrected": [
+"do_something({a => b}.size)",
+""],
+"offenses": [{"at":[1,14,1,25,12],"severity":"convention","message":"Prefer literal hash to `Hash[key: value, ...]`.","correctable":true,"safe":false,"edits":[[12,12,"("],[12,13,""],[13,25,"{a => b}"],[30,30,")"]]}]},
+{"spec": "style/hash_conversion_spec.rb:180", "ruby": "2.7",
+"source": [
+"do_something Hash[a, b]&.merge(c)",
+""],
+"corrected": [
+"do_something({a => b}&.merge(c))",
+""],
+"offenses": [{"at":[1,14,1,23,10],"severity":"convention","message":"Prefer literal hash to `Hash[arg1, arg2, ...]`.","correctable":true,"safe":false,"edits":[[12,12,"("],[12,13,""],[13,23,"{a => b}"],[33,33,")"]]}]},
+{"spec": "style/hash_conversion_spec.rb:191", "ruby": "2.7",
+"source": [
+"do_something Hash[a, b].map { |k, v| k }",
+""],
+"corrected": [
+"do_something({a => b}.map { |k, v| k })",
+""],
+"offenses": [{"at":[1,14,1,23,10],"severity":"convention","message":"Prefer literal hash to `Hash[arg1, arg2, ...]`.","correctable":true,"safe":false,"edits":[[12,12,"("],[12,13,""],[13,23,"{a => b}"],[40,40,")"]]}]},
+{"spec": "style/hash_conversion_spec.rb:202", "ruby": "2.7",
+"source": [
+"Hash[]",
+""],
+"corrected": [
+"{}",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Prefer literal hash to `Hash[arg1, arg2, ...]`.","correctable":true,"safe":false,"edits":[[0,6,"{}"]]}]},
+{"spec": "style/hash_conversion_spec.rb:213", "ruby": "2.7",
+"source": [
+"do_something Hash[a, b, c, d], arg",
+""],
+"corrected": [
+"do_something({a => b, c => d}, arg)",
+""],
+"offenses": [{"at":[1,14,1,29,16],"severity":"convention","message":"Prefer literal hash to `Hash[arg1, arg2, ...]`.","correctable":true,"safe":false,"edits":[[12,12,"("],[12,13,""],[13,29,"{a => b, c => d}"],[34,34,")"]]}]},
+{"spec": "style/hash_conversion_spec.rb:224", "ruby": "2.7",
+"source": [
+"Hash[a, b, c]",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Prefer literal hash to `Hash[arg1, arg2, ...]`.","correctable":false}]},
+{"spec": "style/hash_conversion_spec.rb:233", "ruby": "2.7",
+"source": [
+"Hash[a.foo :bar]",
+""],
+"corrected": [
+"(a.foo :bar).to_h",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Prefer `ary.to_h` to `Hash[ary]`.","correctable":true,"safe":false,"edits":[[0,16,"(a.foo :bar).to_h"]]}]},
+{"spec": "style/hash_conversion_spec.rb:244", "ruby": "2.7",
+"source": [
+"Hash[array.zip]",
+""],
+"corrected": [
+"array.zip([]).to_h",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Prefer `ary.to_h` to `Hash[ary]`.","correctable":true,"safe":false,"edits":[[14,14,"([])"]]}]},
+{"spec": "style/hash_conversion_spec.rb:244", "ruby": "2.7",
+"source": [
+"Hash[array.zip([])]",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Prefer `ary.to_h` to `Hash[ary]`.","correctable":true,"safe":false,"edits":[[0,19,"array.zip([]).to_h"]]}]},
+{"spec": "style/hash_conversion_spec.rb:255", "ruby": "2.7",
+"source": [
+"Hash[array.zip()]",
+""],
+"corrected": [
+"array.zip([]).to_h",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Prefer `ary.to_h` to `Hash[ary]`.","correctable":true,"safe":false,"edits":[[15,15,"[]"]]}]},
+{"spec": "style/hash_conversion_spec.rb:266", "ruby": "2.7",
+"source": [
+"Hash[a || b]",
+""],
+"corrected": [
+"(a || b).to_h",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Prefer `ary.to_h` to `Hash[ary]`.","correctable":true,"safe":false,"edits":[[0,12,"(a || b).to_h"]]}]},
+{"spec": "style/hash_conversion_spec.rb:277", "ruby": "2.7",
+"source": [
+"Hash[(a || b)]",
+""],
+"corrected": [
+"(a || b).to_h",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Prefer `ary.to_h` to `Hash[ary]`.","correctable":true,"safe":false,"edits":[[0,14,"(a || b).to_h"]]}]},
+{"spec": "style/hash_conversion_spec.rb:288", "ruby": "2.7",
+"source": [
+"Hash[a && b]",
+""],
+"corrected": [
+"(a && b).to_h",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Prefer `ary.to_h` to `Hash[ary]`.","correctable":true,"safe":false,"edits":[[0,12,"(a && b).to_h"]]}]},
+{"spec": "style/hash_conversion_spec.rb:299", "ruby": "2.7",
+"source": [
+"Hash[(a && b)]",
+""],
+"corrected": [
+"(a && b).to_h",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Prefer `ary.to_h` to `Hash[ary]`.","correctable":true,"safe":false,"edits":[[0,14,"(a && b).to_h"]]}]},
+{"spec": "style/hash_conversion_spec.rb:310", "ruby": "2.7",
+"source": [
+"Hash[array.zip([1, 2, 3])]",
+""],
+"corrected": [
+"array.zip([1, 2, 3]).to_h",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Prefer `ary.to_h` to `Hash[ary]`.","correctable":true,"safe":false,"edits":[[0,26,"array.zip([1, 2, 3]).to_h"]]}]},
+{"spec": "style/hash_conversion_spec.rb:321", "ruby": "2.7",
+"source": [
+"Hash[Hash[]]",
+""],
+"corrected": [
+"Hash[].to_h",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Prefer `ary.to_h` to `Hash[ary]`.","correctable":true,"safe":false,"edits":[[0,12,"Hash[].to_h"]]}],
+"left": [{"at":[1,1,1,6,6],"severity":"convention","message":"Prefer literal hash to `Hash[arg1, arg2, ...]`.","correctable":true,"safe":false,"edits":[[0,6,"{}"]]}]},
+{"spec": "style/hash_conversion_spec.rb:332", "ruby": "2.7",
+"source": [
+"Hash[Hash[k, v]]",
+""],
+"corrected": [
+"Hash[k, v].to_h",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Prefer `ary.to_h` to `Hash[ary]`.","correctable":true,"safe":false,"edits":[[0,16,"Hash[k, v].to_h"]]}],
+"left": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer literal hash to `Hash[arg1, arg2, ...]`.","correctable":true,"safe":false,"edits":[[0,10,"{k => v}"]]}]},
+{"spec": "style/hash_conversion_spec.rb:343", "ruby": "2.7",
+"source": [
+"Hash[1, Hash[k, v]]",
+""],
+"corrected": [
+"{1 => Hash[k, v]}",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Prefer literal hash to `Hash[arg1, arg2, ...]`.","correctable":true,"safe":false,"edits":[[0,19,"{1 => Hash[k, v]}"]]}],
+"left": [{"at":[1,7,1,16,10],"severity":"convention","message":"Prefer literal hash to `Hash[arg1, arg2, ...]`.","correctable":true,"safe":false,"edits":[[6,16,"{k => v}"]]}]},
+{"spec": "style/hash_conversion_spec.rb:354", "ruby": "2.7",
+"source": [
+"Hash[].to_h",
+""],
+"corrected": [
+"{}.to_h",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Prefer literal hash to `Hash[arg1, arg2, ...]`.","correctable":true,"safe":false,"edits":[[0,6,"{}"]]}]},
+{"spec": "style/hash_conversion_spec.rb:365", "ruby": "2.7",
+"source": [
+"Hash[a, b].size",
+""],
+"corrected": [
+"{a => b}.size",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer literal hash to `Hash[arg1, arg2, ...]`.","correctable":true,"safe":false,"edits":[[0,10,"{a => b}"]]}]},
+{"spec": "style/hash_conversion_spec.rb:376", "ruby": "2.7",
+"source": [
+"!Hash[a => b]",
+""],
+"corrected": [
+"!{a => b}",
+""],
+"offenses": [{"at":[1,2,1,13,12],"severity":"convention","message":"Prefer literal hash to `Hash[key: value, ...]`.","correctable":true,"safe":false,"edits":[[1,13,"{a => b}"]]}]},
+{"spec": "style/hash_conversion_spec.rb:387", "ruby": "2.7",
+"source": [
+"to_h Hash[a, b]",
+""],
+"corrected": [
+"to_h({a => b})",
+""],
+"offenses": [{"at":[1,6,1,15,10],"severity":"convention","message":"Prefer literal hash to `Hash[arg1, arg2, ...]`.","correctable":true,"safe":false,"edits":[[4,4,"("],[4,5,""],[5,15,"{a => b}"],[15,15,")"]]}]},
+{"spec": "style/hash_conversion_spec.rb:398", "ruby": "2.7",
+"source": [
+"foo[Hash[a, b]]",
+""],
+"corrected": [
+"foo[{a => b}]",
+""],
+"offenses": [{"at":[1,5,1,14,10],"severity":"convention","message":"Prefer literal hash to `Hash[arg1, arg2, ...]`.","correctable":true,"safe":false,"edits":[[4,14,"{a => b}"]]}]},
+{"spec": "style/hash_conversion_spec.rb:409", "ruby": "2.7",
+"source": [
+"foo.bar = Hash[a => b]",
+""],
+"corrected": [
+"foo.bar = {a => b}",
+""],
+"offenses": [{"at":[1,11,1,22,12],"severity":"convention","message":"Prefer literal hash to `Hash[key: value, ...]`.","correctable":true,"safe":false,"edits":[[10,22,"{a => b}"]]}]},
+{"spec": "style/hash_conversion_spec.rb:420", "ruby": "2.7",
+"source": [
+"foo == Hash[a, b]",
+""],
+"corrected": [
+"foo == {a => b}",
+""],
+"offenses": [{"at":[1,8,1,17,10],"severity":"convention","message":"Prefer literal hash to `Hash[arg1, arg2, ...]`.","correctable":true,"safe":false,"edits":[[7,17,"{a => b}"]]}]},
+{"spec": "style/hash_conversion_spec.rb:431", "ruby": "2.7",
+"source": [
+"foo.[] Hash[a, b]",
+""],
+"corrected": [
+"foo.[]({a => b})",
+""],
+"offenses": [{"at":[1,8,1,17,10],"severity":"convention","message":"Prefer literal hash to `Hash[arg1, arg2, ...]`.","correctable":true,"safe":false,"edits":[[6,6,"("],[6,7,""],[7,17,"{a => b}"],[17,17,")"]]}]},
+{"spec": "style/hash_conversion_spec.rb:445", "ruby": "2.7",
+"source": [
+"Hash[*ary]",
+""],
+"offenses": []},
+{"spec": "style/hash_conversion_spec.rb:451", "ruby": "3.2",
+"source": [
+"def foo(*)",
+"  Hash[*]",
+"end",
+""],
+"offenses": []},
+{"spec": "style/hash_conversion_spec.rb:463", "ruby": "2.7", "config": {"Style/HashConversion":{"AllowSplatArgument":false}},
+"source": [
+"Hash[*ary]",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer `array_of_pairs.to_h` to `Hash[*array]`.","correctable":false}]},
+{"spec": "style/hash_conversion_spec.rb:472", "ruby": "3.2", "config": {"Style/HashConversion":{"AllowSplatArgument":false}},
+"source": [
+"def foo(*)",
+"  Hash[*]",
+"end",
+""],
+"offenses": [{"at":[2,3,2,9,7],"severity":"convention","message":"Prefer `array_of_pairs.to_h` to `Hash[*array]`.","correctable":false}]}
+]
+}

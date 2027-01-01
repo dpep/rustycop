@@ -1,0 +1,19 @@
+{
+"cop": "Lint/DeprecatedReference",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/deprecated_reference_spec.rb:4", "ruby": "2.7",
+"source": [
+"class Client",
+"  def call",
+"    old_method",
+"  end",
+"end",
+""],
+"offenses": []}
+]
+}

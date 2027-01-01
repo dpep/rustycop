@@ -1,0 +1,173 @@
+{
+"cop": "Style/EvenOdd",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/even_odd_spec.rb:4", "ruby": "2.7",
+"source": [
+"x % 2 == 0",
+""],
+"corrected": [
+"x.even?",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Replace with `Integer#even?`.","correctable":true,"safe":true,"edits":[[0,10,"x.even?"]]}]},
+{"spec": "style/even_odd_spec.rb:15", "ruby": "2.7",
+"source": [
+"x % 2 != 0",
+""],
+"corrected": [
+"x.odd?",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Replace with `Integer#odd?`.","correctable":true,"safe":true,"edits":[[0,10,"x.odd?"]]}]},
+{"spec": "style/even_odd_spec.rb:26", "ruby": "2.7",
+"source": [
+"(x % 2) == 0",
+""],
+"corrected": [
+"x.even?",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Replace with `Integer#even?`.","correctable":true,"safe":true,"edits":[[0,12,"x.even?"]]}]},
+{"spec": "style/even_odd_spec.rb:37", "ruby": "2.7",
+"source": [
+"(x % 2) != 0",
+""],
+"corrected": [
+"x.odd?",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Replace with `Integer#odd?`.","correctable":true,"safe":true,"edits":[[0,12,"x.odd?"]]}]},
+{"spec": "style/even_odd_spec.rb:48", "ruby": "2.7",
+"source": [
+"x % 2 == 1",
+""],
+"corrected": [
+"x.odd?",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Replace with `Integer#odd?`.","correctable":true,"safe":true,"edits":[[0,10,"x.odd?"]]}]},
+{"spec": "style/even_odd_spec.rb:59", "ruby": "2.7",
+"source": [
+"x % 2 != 1",
+""],
+"corrected": [
+"x.even?",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Replace with `Integer#even?`.","correctable":true,"safe":true,"edits":[[0,10,"x.even?"]]}]},
+{"spec": "style/even_odd_spec.rb:70", "ruby": "2.7",
+"source": [
+"(x % 2) == 1",
+""],
+"corrected": [
+"x.odd?",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Replace with `Integer#odd?`.","correctable":true,"safe":true,"edits":[[0,12,"x.odd?"]]}]},
+{"spec": "style/even_odd_spec.rb:81", "ruby": "2.7",
+"source": [
+"(y % 2) != 1",
+""],
+"corrected": [
+"y.even?",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Replace with `Integer#even?`.","correctable":true,"safe":true,"edits":[[0,12,"y.even?"]]}]},
+{"spec": "style/even_odd_spec.rb:92", "ruby": "2.7",
+"source": [
+"(x.y % 2) != 1",
+""],
+"corrected": [
+"x.y.even?",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Replace with `Integer#even?`.","correctable":true,"safe":true,"edits":[[0,14,"x.y.even?"]]}]},
+{"spec": "style/even_odd_spec.rb:103", "ruby": "2.7",
+"source": [
+"(x(y) % 2) != 1",
+""],
+"corrected": [
+"x(y).even?",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Replace with `Integer#even?`.","correctable":true,"safe":true,"edits":[[0,15,"x(y).even?"]]}]},
+{"spec": "style/even_odd_spec.rb:114", "ruby": "2.7",
+"source": [
+"a * b % 2 == 0",
+""],
+"corrected": [
+"(a * b).even?",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Replace with `Integer#even?`.","correctable":true,"safe":true,"edits":[[0,14,"(a * b).even?"]]}]},
+{"spec": "style/even_odd_spec.rb:125", "ruby": "2.7",
+"source": [
+"-a % 2 == 0",
+""],
+"corrected": [
+"(-a).even?",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Replace with `Integer#even?`.","correctable":true,"safe":true,"edits":[[0,11,"(-a).even?"]]}]},
+{"spec": "style/even_odd_spec.rb:136", "ruby": "2.7",
+"source": [
+"a[0] % 2 == 0",
+""],
+"corrected": [
+"a[0].even?",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Replace with `Integer#even?`.","correctable":true,"safe":true,"edits":[[0,13,"a[0].even?"]]}]},
+{"spec": "style/even_odd_spec.rb:147", "ruby": "2.7",
+"source": ["x % 2 == 2"],
+"offenses": []},
+{"spec": "style/even_odd_spec.rb:151", "ruby": "2.7",
+"source": ["x % 3 == 0"],
+"offenses": []},
+{"spec": "style/even_odd_spec.rb:155", "ruby": "2.7",
+"source": ["x % 3 != 0"],
+"offenses": []},
+{"spec": "style/even_odd_spec.rb:159", "ruby": "2.7",
+"source": [
+"(x._(y) % 2) != 1",
+""],
+"corrected": [
+"x._(y).even?",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Replace with `Integer#even?`.","correctable":true,"safe":true,"edits":[[0,17,"x._(y).even?"]]}]},
+{"spec": "style/even_odd_spec.rb:170", "ruby": "2.7",
+"source": [
+"(x._(y)) % 2 != 1",
+""],
+"corrected": [
+"(x._(y)).even?",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Replace with `Integer#even?`.","correctable":true,"safe":true,"edits":[[0,17,"(x._(y)).even?"]]}]},
+{"spec": "style/even_odd_spec.rb:181", "ruby": "2.7",
+"source": [
+"x._(y) % 2 != 1",
+""],
+"corrected": [
+"x._(y).even?",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Replace with `Integer#even?`.","correctable":true,"safe":true,"edits":[[0,15,"x._(y).even?"]]}]},
+{"spec": "style/even_odd_spec.rb:192", "ruby": "2.7",
+"source": [
+"1 % 2 != 1",
+""],
+"corrected": [
+"1.even?",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Replace with `Integer#even?`.","correctable":true,"safe":true,"edits":[[0,10,"1.even?"]]}]},
+{"spec": "style/even_odd_spec.rb:203", "ruby": "2.7",
+"source": [
+"if (y % 2) != 1",
+"  method == :== ? :even : :odd",
+"elsif x % 2 == 1",
+"  method == :== ? :odd : :even",
+"end",
+""],
+"corrected": [
+"if y.even?",
+"  method == :== ? :even : :odd",
+"elsif x.odd?",
+"  method == :== ? :odd : :even",
+"end",
+""],
+"offenses": [
+{"at":[1,4,1,15,12],"severity":"convention","message":"Replace with `Integer#even?`.","correctable":true,"safe":true,"edits":[[3,15,"y.even?"]]},
+{"at":[3,7,3,16,10],"severity":"convention","message":"Replace with `Integer#odd?`.","correctable":true,"safe":true,"edits":[[53,63,"x.odd?"]]}]}
+]
+}

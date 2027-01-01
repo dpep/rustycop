@@ -1,0 +1,27 @@
+{
+"cop": "Lint/EmptyFile",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AllowComments": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/empty_file_spec.rb:9", "ruby": "2.7", "file": "test",
+"source": [""],
+"offenses": [{"at":[1,1,1,1,0],"severity":"warning","message":"Empty file detected.","correctable":false}]},
+{"spec": "lint/empty_file_spec.rb:16", "ruby": "2.7",
+"source": [
+"foo.bar",
+""],
+"offenses": []},
+{"spec": "lint/empty_file_spec.rb:22", "ruby": "2.7",
+"source": [
+"# comment",
+""],
+"offenses": []},
+{"spec": "lint/empty_file_spec.rb:32", "ruby": "2.7", "file": "test", "config": {"Lint/EmptyFile":{"AllowComments":false}},
+"source": ["# comment"],
+"offenses": [{"at":[1,1,1,1,0],"severity":"warning","message":"Empty file detected.","correctable":false}]}
+]
+}

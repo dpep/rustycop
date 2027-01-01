@@ -1,0 +1,192 @@
+{
+"cop": "Style/RedundantInterpolationUnfreeze",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/redundant_interpolation_unfreeze_spec.rb:5", "ruby": "3.0",
+"source": [
+"+\"#{foo} bar\"",
+""],
+"corrected": [
+"\"#{foo} bar\"",
+""],
+"offenses": [{"at":[1,1,1,1,1],"severity":"convention","message":"Don't unfreeze interpolated strings as they are already unfrozen.","correctable":true,"safe":true,"edits":[[0,1,""]]}]},
+{"spec": "style/redundant_interpolation_unfreeze_spec.rb:16", "ruby": "3.0",
+"source": [
+"String.new( # comment",
+"  \"#{foo} bar\"",
+")",
+""],
+"offenses": []},
+{"spec": "style/redundant_interpolation_unfreeze_spec.rb:24", "ruby": "3.0",
+"source": [
+"String.new(",
+"  \"#{foo} bar\" # comment",
+")",
+""],
+"offenses": []},
+{"spec": "style/redundant_interpolation_unfreeze_spec.rb:32", "ruby": "3.0",
+"source": [
+"\"#{foo} bar\" # comment",
+"  .dup",
+""],
+"offenses": []},
+{"spec": "style/redundant_interpolation_unfreeze_spec.rb:39", "ruby": "3.0",
+"source": [
+"\"#{foo # comment",
+"} bar\".dup",
+""],
+"corrected": [
+"\"#{foo # comment",
+"} bar\"",
+""],
+"offenses": [{"at":[2,8,2,10,3],"severity":"convention","message":"Don't unfreeze interpolated strings as they are already unfrozen.","correctable":true,"safe":true,"edits":[[23,27,""]]}]},
+{"spec": "style/redundant_interpolation_unfreeze_spec.rb:52", "ruby": "3.0",
+"source": [
+"::String.new(\"#{foo} bar\")",
+""],
+"corrected": [
+"\"#{foo} bar\"",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Don't unfreeze interpolated strings as they are already unfrozen.","correctable":true,"safe":true,"edits":[[0,13,""],[25,26,""]]}]},
+{"spec": "style/redundant_interpolation_unfreeze_spec.rb:63", "ruby": "3.0",
+"source": [
+"String.new(\"#{foo} bar\") # comment",
+""],
+"corrected": [
+"\"#{foo} bar\" # comment",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Don't unfreeze interpolated strings as they are already unfrozen.","correctable":true,"safe":true,"edits":[[0,11,""],[23,24,""]]}]},
+{"spec": "style/redundant_interpolation_unfreeze_spec.rb:74", "ruby": "3.0",
+"source": [
+"\"#{foo} bar\".+@",
+""],
+"corrected": [
+"\"#{foo} bar\"",
+""],
+"offenses": [{"at":[1,14,1,15,2],"severity":"convention","message":"Don't unfreeze interpolated strings as they are already unfrozen.","correctable":true,"safe":true,"edits":[[12,15,""]]}]},
+{"spec": "style/redundant_interpolation_unfreeze_spec.rb:85", "ruby": "3.0",
+"source": [
+"\"#{foo} bar\".dup",
+""],
+"corrected": [
+"\"#{foo} bar\"",
+""],
+"offenses": [{"at":[1,14,1,16,3],"severity":"convention","message":"Don't unfreeze interpolated strings as they are already unfrozen.","correctable":true,"safe":true,"edits":[[12,16,""]]}]},
+{"spec": "style/redundant_interpolation_unfreeze_spec.rb:96", "ruby": "3.0",
+"source": [
+"foo(+<<~MSG)",
+"  foo #{bar}",
+"  baz",
+"MSG",
+""],
+"corrected": [
+"foo(<<~MSG)",
+"  foo #{bar}",
+"  baz",
+"MSG",
+""],
+"offenses": [{"at":[1,5,1,5,1],"severity":"convention","message":"Don't unfreeze interpolated strings as they are already unfrozen.","correctable":true,"safe":true,"edits":[[4,5,""]]}]},
+{"spec": "style/redundant_interpolation_unfreeze_spec.rb:113", "ruby": "3.0",
+"source": [
+"+\"#$var\"",
+""],
+"corrected": [
+"\"#$var\"",
+""],
+"offenses": [{"at":[1,1,1,1,1],"severity":"convention","message":"Don't unfreeze interpolated strings as they are already unfrozen.","correctable":true,"safe":true,"edits":[[0,1,""]]}]},
+{"spec": "style/redundant_interpolation_unfreeze_spec.rb:124", "ruby": "3.0",
+"source": [
+"+\"#@var\"",
+""],
+"corrected": [
+"\"#@var\"",
+""],
+"offenses": [{"at":[1,1,1,1,1],"severity":"convention","message":"Don't unfreeze interpolated strings as they are already unfrozen.","correctable":true,"safe":true,"edits":[[0,1,""]]}]},
+{"spec": "style/redundant_interpolation_unfreeze_spec.rb:135", "ruby": "3.0",
+"source": [
+"+\"#@@var\"",
+""],
+"corrected": [
+"\"#@@var\"",
+""],
+"offenses": [{"at":[1,1,1,1,1],"severity":"convention","message":"Don't unfreeze interpolated strings as they are already unfrozen.","correctable":true,"safe":true,"edits":[[0,1,""]]}]},
+{"spec": "style/redundant_interpolation_unfreeze_spec.rb:146", "ruby": "3.0",
+"source": [
+"foo(<<~MSG.dup)",
+"  foo #{bar}",
+"  baz",
+"MSG",
+""],
+"corrected": [
+"foo(<<~MSG)",
+"  foo #{bar}",
+"  baz",
+"MSG",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"convention","message":"Don't unfreeze interpolated strings as they are already unfrozen.","correctable":true,"safe":true,"edits":[[10,14,""]]}]},
+{"spec": "style/redundant_interpolation_unfreeze_spec.rb:163", "ruby": "3.0",
+"source": [
+"String.new(\"#{1}\")",
+""],
+"corrected": [
+"\"#{1}\"",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Don't unfreeze interpolated strings as they are already unfrozen.","correctable":true,"safe":true,"edits":[[0,11,""],[17,18,""]]}]},
+{"spec": "style/redundant_interpolation_unfreeze_spec.rb:174", "ruby": "3.0",
+"source": [
+"+\"#{String.new(\"#{foo}\")} #{\"#{bar}\".dup}\"",
+""],
+"corrected": [
+"\"#{\"#{foo}\"} #{\"#{bar}\"}\"",
+""],
+"offenses": [
+{"at":[1,1,1,1,1],"severity":"convention","message":"Don't unfreeze interpolated strings as they are already unfrozen.","correctable":true,"safe":true,"edits":[[0,1,""]]},
+{"at":[1,5,1,14,10],"severity":"convention","message":"Don't unfreeze interpolated strings as they are already unfrozen.","correctable":true,"safe":true,"edits":[[4,15,""],[23,24,""]]},
+{"at":[1,38,1,40,3],"severity":"convention","message":"Don't unfreeze interpolated strings as they are already unfrozen.","correctable":true,"safe":true,"edits":[[36,40,""]]}]},
+{"spec": "style/redundant_interpolation_unfreeze_spec.rb:187", "ruby": "3.0",
+"source": [
+"foo(+<<~'MSG')",
+"  foo #{bar}",
+"  baz",
+"MSG",
+""],
+"offenses": []},
+{"spec": "style/redundant_interpolation_unfreeze_spec.rb:196", "ruby": "3.0",
+"source": [
+"\"foo\".dup",
+""],
+"offenses": []},
+{"spec": "style/redundant_interpolation_unfreeze_spec.rb:202", "ruby": "3.0",
+"source": [
+"local.dup",
+""],
+"offenses": []},
+{"spec": "style/redundant_interpolation_unfreeze_spec.rb:208", "ruby": "3.0",
+"source": [
+"\"#{foo} bar\".dup(baz)",
+""],
+"offenses": []},
+{"spec": "style/redundant_interpolation_unfreeze_spec.rb:214", "ruby": "3.0",
+"source": [
+"+'foo' 'bar'",
+""],
+"offenses": []},
+{"spec": "style/redundant_interpolation_unfreeze_spec.rb:221", "ruby": "3.0",
+"source": [
+"dup",
+""],
+"offenses": []},
+{"spec": "style/redundant_interpolation_unfreeze_spec.rb:227", "ruby": "3.0",
+"source": [
+"String.new(\"#{1}\", encoding: Encoding::US_ASCII)",
+""],
+"offenses": []},
+{"spec": "style/redundant_interpolation_unfreeze_spec.rb:235", "ruby": "2.7",
+"source": ["+\"#{foo} bar\""],
+"offenses": []}
+]
+}

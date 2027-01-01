@@ -1,0 +1,77 @@
+{
+"cop": "Lint/PercentSymbolArray",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/percent_symbol_array_spec.rb:6", "ruby": "2.7",
+"source": ["%i(foo bar baz)"],
+"offenses": []},
+{"spec": "lint/percent_symbol_array_spec.rb:10", "ruby": "2.7",
+"source": ["%i{$,}"],
+"offenses": []},
+{"spec": "lint/percent_symbol_array_spec.rb:14", "ruby": "2.7",
+"source": [
+"%i(:foo, :bar, :baz)",
+""],
+"corrected": [
+"%i(foo bar baz)",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"warning","message":"Within `%i`/`%I`, ':' and ',' are unnecessary and may be unwanted in the resulting symbols.","correctable":true,"safe":true,"edits":[[3,4,""],[7,8,""],[9,10,""],[13,14,""],[15,16,""]]}]},
+{"spec": "lint/percent_symbol_array_spec.rb:25", "ruby": "2.7",
+"source": [
+"%i(:foo bar baz)",
+""],
+"corrected": [
+"%i(foo bar baz)",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"warning","message":"Within `%i`/`%I`, ':' and ',' are unnecessary and may be unwanted in the resulting symbols.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "lint/percent_symbol_array_spec.rb:36", "ruby": "2.7",
+"source": [
+"%i(foo, bar baz)",
+""],
+"corrected": [
+"%i(foo bar baz)",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"warning","message":"Within `%i`/`%I`, ':' and ',' are unnecessary and may be unwanted in the resulting symbols.","correctable":true,"safe":true,"edits":[[6,7,""]]}]},
+{"spec": "lint/percent_symbol_array_spec.rb:6", "ruby": "2.7",
+"source": ["%I(foo bar baz)"],
+"offenses": []},
+{"spec": "lint/percent_symbol_array_spec.rb:10", "ruby": "2.7",
+"source": ["%I{$,}"],
+"offenses": []},
+{"spec": "lint/percent_symbol_array_spec.rb:14", "ruby": "2.7",
+"source": [
+"%I(:foo, :bar, :baz)",
+""],
+"corrected": [
+"%I(foo bar baz)",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"warning","message":"Within `%i`/`%I`, ':' and ',' are unnecessary and may be unwanted in the resulting symbols.","correctable":true,"safe":true,"edits":[[3,4,""],[7,8,""],[9,10,""],[13,14,""],[15,16,""]]}]},
+{"spec": "lint/percent_symbol_array_spec.rb:25", "ruby": "2.7",
+"source": [
+"%I(:foo bar baz)",
+""],
+"corrected": [
+"%I(foo bar baz)",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"warning","message":"Within `%i`/`%I`, ':' and ',' are unnecessary and may be unwanted in the resulting symbols.","correctable":true,"safe":true,"edits":[[3,4,""]]}]},
+{"spec": "lint/percent_symbol_array_spec.rb:36", "ruby": "2.7",
+"source": [
+"%I(foo, bar baz)",
+""],
+"corrected": [
+"%I(foo bar baz)",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"warning","message":"Within `%i`/`%I`, ':' and ',' are unnecessary and may be unwanted in the resulting symbols.","correctable":true,"safe":true,"edits":[[6,7,""]]}]},
+{"spec": "lint/percent_symbol_array_spec.rb:49", "ruby": "2.7",
+"source": {"hex":"2320656e636f64696e673a2042494e4152590a0a25695bc0203a666f6f5d0a"},
+"corrected": {"hex":"2320656e636f64696e673a2042494e4152590a0a25695bc020666f6f5d0a"},
+"offenses": [{"at":[3,1,3,10,10],"severity":"warning","message":"Within `%i`/`%I`, ':' and ',' are unnecessary and may be unwanted in the resulting symbols.","correctable":true,"safe":true,"edits":[[25,26,""]]}]},
+{"spec": "lint/percent_symbol_array_spec.rb:64", "ruby": "2.7",
+"source": {"hex":"2320656e636f64696e673a2042494e4152590a0a25695bc020c15d0a"},
+"offenses": []}
+]
+}

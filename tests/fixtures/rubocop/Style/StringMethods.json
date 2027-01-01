@@ -1,0 +1,27 @@
+{
+"cop": "Style/StringMethods",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"PreferredMethods": {"intern":"to_sym"},
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/string_methods_spec.rb:6", "ruby": "2.7", "config": {"Style/StringMethods":{"intern":"to_sym"}},
+"source": [
+"'something'.intern",
+""],
+"corrected": [
+"'something'.to_sym",
+""],
+"offenses": [{"at":[1,13,1,18,6],"severity":"convention","message":"Prefer `to_sym` over `intern`.","correctable":true,"safe":true,"edits":[[12,18,"to_sym"]]}]},
+{"spec": "style/string_methods_spec.rb:18", "ruby": "2.7", "config": {"Style/StringMethods":{"intern":"to_sym"}},
+"source": [
+"something&.intern",
+""],
+"corrected": [
+"something&.to_sym",
+""],
+"offenses": [{"at":[1,12,1,17,6],"severity":"convention","message":"Prefer `to_sym` over `intern`.","correctable":true,"safe":true,"edits":[[11,17,"to_sym"]]}]}
+]
+}

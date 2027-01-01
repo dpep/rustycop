@@ -1,0 +1,296 @@
+{
+"cop": "Style/HashLookupMethod",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"EnforcedStyle": "brackets",
+"SupportedStyles": ["brackets","fetch"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/hash_lookup_method_spec.rb:7", "ruby": "2.7",
+"source": [
+"hash.fetch(key)",
+""],
+"corrected": [
+"hash[key]",
+""],
+"offenses": [{"at":[1,6,1,10,5],"severity":"convention","message":"Use `Hash#[]` instead of `Hash#fetch`.","correctable":true,"safe":false,"edits":[[4,15,"[key]"]]}]},
+{"spec": "style/hash_lookup_method_spec.rb:18", "ruby": "2.7",
+"source": [
+"some_method.hash.fetch(key)",
+""],
+"corrected": [
+"some_method.hash[key]",
+""],
+"offenses": [{"at":[1,18,1,22,5],"severity":"convention","message":"Use `Hash#[]` instead of `Hash#fetch`.","correctable":true,"safe":false,"edits":[[16,27,"[key]"]]}]},
+{"spec": "style/hash_lookup_method_spec.rb:29", "ruby": "2.7",
+"source": [
+"do_something(",
+"  hash",
+"    .fetch(key)",
+")",
+""],
+"corrected": [
+"do_something(",
+"  hash[key]",
+")",
+""],
+"offenses": [{"at":[3,6,3,10,5],"severity":"convention","message":"Use `Hash#[]` instead of `Hash#fetch`.","correctable":true,"safe":false,"edits":[[20,36,"[key]"]]}]},
+{"spec": "style/hash_lookup_method_spec.rb:45", "ruby": "2.7",
+"source": [
+"do_something(",
+"  hash # comment",
+"    .fetch(key)",
+")",
+""],
+"offenses": []},
+{"spec": "style/hash_lookup_method_spec.rb:54", "ruby": "2.7",
+"source": ["hash[key]"],
+"offenses": []},
+{"spec": "style/hash_lookup_method_spec.rb:58", "ruby": "2.7",
+"source": [
+"result.fetch(:foo).fetch(:bar)",
+""],
+"corrected": [
+"result[:foo][:bar]",
+""],
+"offenses": [
+{"at":[1,20,1,24,5],"severity":"convention","message":"Use `Hash#[]` instead of `Hash#fetch`.","correctable":true,"safe":false,"edits":[[18,30,"[:bar]"]]},
+{"at":[1,8,1,12,5],"severity":"convention","message":"Use `Hash#[]` instead of `Hash#fetch`.","correctable":true,"safe":false,"edits":[[6,18,"[:foo]"]]}]},
+{"spec": "style/hash_lookup_method_spec.rb:70", "ruby": "2.7",
+"source": ["hash.fetch(key, default)"],
+"offenses": []},
+{"spec": "style/hash_lookup_method_spec.rb:74", "ruby": "2.7",
+"source": ["hash.fetch(key) { default }"],
+"offenses": []},
+{"spec": "style/hash_lookup_method_spec.rb:78", "ruby": "2.7",
+"source": [
+"def do_something(...)",
+"  hash.fetch(...)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/hash_lookup_method_spec.rb:86", "ruby": "3.2",
+"source": [
+"def do_something(*)",
+"  hash.fetch(*)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/hash_lookup_method_spec.rb:94", "ruby": "3.2",
+"source": [
+"def do_something(**)",
+"  hash.fetch(**)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/hash_lookup_method_spec.rb:102", "ruby": "3.1",
+"source": [
+"def do_something(&)",
+"  hash.fetch(&)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/hash_lookup_method_spec.rb:110", "ruby": "2.7",
+"source": ["hash.fetch(*args)"],
+"offenses": []},
+{"spec": "style/hash_lookup_method_spec.rb:114", "ruby": "2.7",
+"source": ["hash.fetch(**options)"],
+"offenses": []},
+{"spec": "style/hash_lookup_method_spec.rb:118", "ruby": "2.7",
+"source": ["hash.fetch(&block)"],
+"offenses": []},
+{"spec": "style/hash_lookup_method_spec.rb:122", "ruby": "2.7",
+"source": [
+"hash.fetch({ **options })",
+""],
+"corrected": [
+"hash[{ **options }]",
+""],
+"offenses": [{"at":[1,6,1,10,5],"severity":"convention","message":"Use `Hash#[]` instead of `Hash#fetch`.","correctable":true,"safe":false,"edits":[[4,25,"[{ **options }]"]]}]},
+{"spec": "style/hash_lookup_method_spec.rb:133", "ruby": "2.7",
+"source": ["fetch(key)"],
+"offenses": []},
+{"spec": "style/hash_lookup_method_spec.rb:137", "ruby": "2.7",
+"source": ["fetch(key) { default }"],
+"offenses": []},
+{"spec": "style/hash_lookup_method_spec.rb:191", "ruby": "2.7",
+"source": [
+"a.fetch(b.fetch(:y))",
+""],
+"corrected": [
+"a[b[:y]]",
+""],
+"offenses": [{"at":[1,3,1,7,5],"severity":"convention","message":"Use `Hash#[]` instead of `Hash#fetch`.","correctable":true,"safe":false,"edits":[[1,20,"[b.fetch(:y)]"]]}]},
+{"spec": "style/hash_lookup_method_spec.rb:191", "ruby": "2.7",
+"source": [
+"a[b.fetch(:y)]",
+""],
+"offenses": [{"at":[1,5,1,9,5],"severity":"convention","message":"Use `Hash#[]` instead of `Hash#fetch`.","correctable":true,"safe":false,"edits":[[3,13,"[:y]"]]}]},
+{"spec": "style/hash_lookup_method_spec.rb:144", "ruby": "2.7", "config": {"Style/FetchEnvVar":{"Enabled":true}},
+"source": [
+"ENV.fetch(key)",
+"::ENV.fetch(key)",
+""],
+"offenses": []},
+{"spec": "style/hash_lookup_method_spec.rb:155", "ruby": "2.7", "config": {"Style/FetchEnvVar":{"Enabled":"pending"}},
+"source": [
+"ENV.fetch(key)",
+""],
+"corrected": [
+"ENV[key]",
+""],
+"offenses": [{"at":[1,5,1,9,5],"severity":"convention","message":"Use `Hash#[]` instead of `Hash#fetch`.","correctable":true,"safe":false,"edits":[[3,14,"[key]"]]}]},
+{"spec": "style/hash_lookup_method_spec.rb:171", "ruby": "2.7", "config": {"AllCops":{"NewCops":"enable"},"Style/FetchEnvVar":{"Enabled":"pending"}},
+"source": ["ENV.fetch(key)"],
+"offenses": []},
+{"spec": "style/hash_lookup_method_spec.rb:179", "ruby": "2.7", "config": {"Style/FetchEnvVar":{"Enabled":false}},
+"source": [
+"ENV.fetch(key)",
+""],
+"corrected": [
+"ENV[key]",
+""],
+"offenses": [{"at":[1,5,1,9,5],"severity":"convention","message":"Use `Hash#[]` instead of `Hash#fetch`.","correctable":true,"safe":false,"edits":[[3,14,"[key]"]]}]},
+{"spec": "style/hash_lookup_method_spec.rb:203", "ruby": "2.7",
+"source": [
+"hash&.fetch(key)",
+""],
+"offenses": []},
+{"spec": "style/hash_lookup_method_spec.rb:215", "ruby": "2.7", "config": {"Style/HashLookupMethod":{"EnforcedStyle":"fetch"}},
+"source": [
+"hash[key]",
+""],
+"corrected": [
+"hash.fetch(key)",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Use `Hash#fetch` instead of `Hash#[]`.","correctable":true,"safe":false,"edits":[[4,9,".fetch(key)"]]}]},
+{"spec": "style/hash_lookup_method_spec.rb:226", "ruby": "2.7", "config": {"Style/HashLookupMethod":{"EnforcedStyle":"fetch"}},
+"source": [
+"some_method.hash[key]",
+""],
+"corrected": [
+"some_method.hash.fetch(key)",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use `Hash#fetch` instead of `Hash#[]`.","correctable":true,"safe":false,"edits":[[16,21,".fetch(key)"]]}]},
+{"spec": "style/hash_lookup_method_spec.rb:237", "ruby": "2.7", "config": {"Style/HashLookupMethod":{"EnforcedStyle":"fetch"}},
+"source": ["hash.fetch(key)"],
+"offenses": []},
+{"spec": "style/hash_lookup_method_spec.rb:241", "ruby": "2.7", "config": {"Style/HashLookupMethod":{"EnforcedStyle":"fetch"}},
+"source": ["hash.fetch(key, default)"],
+"offenses": []},
+{"spec": "style/hash_lookup_method_spec.rb:245", "ruby": "2.7", "config": {"Style/HashLookupMethod":{"EnforcedStyle":"fetch"}},
+"source": ["hash.fetch(key) { default }"],
+"offenses": []},
+{"spec": "style/hash_lookup_method_spec.rb:249", "ruby": "2.7", "config": {"Style/HashLookupMethod":{"EnforcedStyle":"fetch"}},
+"source": ["array[1, 2]"],
+"offenses": []},
+{"spec": "style/hash_lookup_method_spec.rb:253", "ruby": "2.7", "config": {"Style/HashLookupMethod":{"EnforcedStyle":"fetch"}},
+"source": [
+"Array[foo]",
+"::Array[foo]",
+""],
+"offenses": []},
+{"spec": "style/hash_lookup_method_spec.rb:260", "ruby": "2.7", "config": {"Style/HashLookupMethod":{"EnforcedStyle":"fetch"}},
+"source": [
+"Hash[foo]",
+"::Hash[foo]",
+""],
+"offenses": []},
+{"spec": "style/hash_lookup_method_spec.rb:267", "ruby": "2.7", "config": {"Style/HashLookupMethod":{"EnforcedStyle":"fetch"}},
+"source": [
+"Foo::Array[key]",
+""],
+"corrected": [
+"Foo::Array.fetch(key)",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Use `Hash#fetch` instead of `Hash#[]`.","correctable":true,"safe":false,"edits":[[10,15,".fetch(key)"]]}]},
+{"spec": "style/hash_lookup_method_spec.rb:278", "ruby": "2.7", "config": {"Style/HashLookupMethod":{"EnforcedStyle":"fetch"}},
+"source": [
+"result[:foo][:bar]",
+""],
+"corrected": [
+"result.fetch(:foo).fetch(:bar)",
+""],
+"offenses": [
+{"at":[1,1,1,18,18],"severity":"convention","message":"Use `Hash#fetch` instead of `Hash#[]`.","correctable":true,"safe":false,"edits":[[12,18,".fetch(:bar)"]]},
+{"at":[1,1,1,12,12],"severity":"convention","message":"Use `Hash#fetch` instead of `Hash#[]`.","correctable":true,"safe":false,"edits":[[6,12,".fetch(:foo)"]]}]},
+{"spec": "style/hash_lookup_method_spec.rb:303", "ruby": "2.7", "config": {"Style/HashLookupMethod":{"EnforcedStyle":"fetch"}},
+"source": [
+"hash.[](key)",
+""],
+"corrected": [
+"hash.fetch(key)",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Use `Hash#fetch` instead of `Hash#[]`.","correctable":true,"safe":false,"edits":[[5,12,"fetch(key)"]]}]},
+{"spec": "style/hash_lookup_method_spec.rb:291", "ruby": "2.7", "config": {"Style/HashLookupMethod":{"EnforcedStyle":"fetch"}},
+"source": [
+"hash&.[](key)",
+""],
+"corrected": [
+"hash&.fetch(key)",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use `Hash#fetch` instead of `Hash#[]`.","correctable":true,"safe":false,"edits":[[6,13,"fetch(key)"]]}]},
+{"spec": "style/hash_lookup_method_spec.rb:318", "ruby": "2.7", "config": {"Style/HashLookupMethod":{"EnforcedStyle":"fetch"}},
+"source": [
+"a[b[:y]]",
+""],
+"corrected": [
+"a.fetch(b.fetch(:y))",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"convention","message":"Use `Hash#fetch` instead of `Hash#[]`.","correctable":true,"safe":false,"edits":[[1,8,".fetch(b[:y])"]]}]},
+{"spec": "style/hash_lookup_method_spec.rb:318", "ruby": "2.7", "config": {"Style/HashLookupMethod":{"EnforcedStyle":"fetch"}},
+"source": [
+"a.fetch(b[:y])",
+""],
+"offenses": [{"at":[1,9,1,13,5],"severity":"convention","message":"Use `Hash#fetch` instead of `Hash#[]`.","correctable":true,"safe":false,"edits":[[9,13,".fetch(:y)"]]}]},
+{"spec": "style/hash_lookup_method_spec.rb:329", "ruby": "2.7", "config": {"Style/HashLookupMethod":{"EnforcedStyle":"fetch"}},
+"source": [
+"a[:x][:y]",
+""],
+"corrected": [
+"a.fetch(:x).fetch(:y)",
+""],
+"offenses": [
+{"at":[1,1,1,9,9],"severity":"convention","message":"Use `Hash#fetch` instead of `Hash#[]`.","correctable":true,"safe":false,"edits":[[5,9,".fetch(:y)"]]},
+{"at":[1,1,1,5,5],"severity":"convention","message":"Use `Hash#fetch` instead of `Hash#[]`.","correctable":true,"safe":false,"edits":[[1,5,".fetch(:x)"]]}]},
+{"spec": "style/hash_lookup_method_spec.rb:345", "ruby": "2.7", "config": {"Style/HashLookupMethod":{"EnforcedStyle":"fetch"}},
+"source": [
+"a[:x] ||= b",
+""],
+"offenses": []},
+{"spec": "style/hash_lookup_method_spec.rb:351", "ruby": "2.7", "config": {"Style/HashLookupMethod":{"EnforcedStyle":"fetch"}},
+"source": [
+"a[:x] &&= b",
+""],
+"offenses": []},
+{"spec": "style/hash_lookup_method_spec.rb:357", "ruby": "2.7", "config": {"Style/HashLookupMethod":{"EnforcedStyle":"fetch"}},
+"source": [
+"a[:x] += b",
+""],
+"offenses": []},
+{"spec": "style/hash_lookup_method_spec.rb:363", "ruby": "2.7", "config": {"Style/HashLookupMethod":{"EnforcedStyle":"fetch"}},
+"source": [
+"a[:x] ||= b[:y]",
+""],
+"corrected": [
+"a[:x] ||= b.fetch(:y)",
+""],
+"offenses": [{"at":[1,11,1,15,5],"severity":"convention","message":"Use `Hash#fetch` instead of `Hash#[]`.","correctable":true,"safe":false,"edits":[[11,15,".fetch(:y)"]]}]},
+{"spec": "style/hash_lookup_method_spec.rb:374", "ruby": "2.7", "config": {"Style/HashLookupMethod":{"EnforcedStyle":"fetch"}},
+"source": [
+"x = a[:y]",
+""],
+"corrected": [
+"x = a.fetch(:y)",
+""],
+"offenses": [{"at":[1,5,1,9,5],"severity":"convention","message":"Use `Hash#fetch` instead of `Hash#[]`.","correctable":true,"safe":false,"edits":[[5,9,".fetch(:y)"]]}]},
+{"spec": "style/hash_lookup_method_spec.rb:389", "ruby": "2.7", "config": {"Style/HashLookupMethod":{"AllowedReceivers":["Rails.cache"]}},
+"source": [
+"Rails.cache.fetch(name, options) { block }",
+""],
+"offenses": []}
+]
+}

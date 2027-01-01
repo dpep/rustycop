@@ -1,0 +1,199 @@
+{
+"cop": "Style/SlicingWithRange",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/slicing_with_range_spec.rb:5", "ruby": "2.5",
+"source": [
+"ary[1..-1]",
+""],
+"offenses": []},
+{"spec": "style/slicing_with_range_spec.rb:13", "ruby": "2.6",
+"source": [
+"ary[0..-1]",
+""],
+"corrected": [
+"ary",
+""],
+"offenses": [{"at":[1,4,1,10,7],"severity":"convention","message":"Remove the useless `[0..-1]`.","correctable":true,"safe":false,"edits":[[3,10,""]]}]},
+{"spec": "style/slicing_with_range_spec.rb:24", "ruby": "2.6",
+"source": [
+"ary[0...-1]",
+""],
+"offenses": []},
+{"spec": "style/slicing_with_range_spec.rb:30", "ruby": "2.6",
+"source": [
+"ary[0..nil]",
+""],
+"corrected": [
+"ary",
+""],
+"offenses": [{"at":[1,4,1,11,8],"severity":"convention","message":"Remove the useless `[0..nil]`.","correctable":true,"safe":false,"edits":[[3,11,""]]}]},
+{"spec": "style/slicing_with_range_spec.rb:41", "ruby": "2.6",
+"source": [
+"ary[0...nil]",
+""],
+"corrected": [
+"ary",
+""],
+"offenses": [{"at":[1,4,1,12,9],"severity":"convention","message":"Remove the useless `[0...nil]`.","correctable":true,"safe":false,"edits":[[3,12,""]]}]},
+{"spec": "style/slicing_with_range_spec.rb:52", "ruby": "2.6",
+"source": [
+"ary[1..-1]",
+""],
+"corrected": [
+"ary[1..]",
+""],
+"offenses": [{"at":[1,4,1,10,7],"severity":"convention","message":"Prefer `[1..]` over `[1..-1]`.","correctable":true,"safe":false,"edits":[[7,9,""]]}]},
+{"spec": "style/slicing_with_range_spec.rb:63", "ruby": "2.6",
+"source": [
+"ary[1..nil]",
+""],
+"corrected": [
+"ary[1..]",
+""],
+"offenses": [{"at":[1,4,1,11,8],"severity":"convention","message":"Prefer `[1..]` over `[1..nil]`.","correctable":true,"safe":false,"edits":[[7,10,""]]}]},
+{"spec": "style/slicing_with_range_spec.rb:74", "ruby": "2.6",
+"source": [
+"ary[1...nil]",
+""],
+"corrected": [
+"ary[1...]",
+""],
+"offenses": [{"at":[1,4,1,12,9],"severity":"convention","message":"Prefer `[1...]` over `[1...nil]`.","correctable":true,"safe":false,"edits":[[8,11,""]]}]},
+{"spec": "style/slicing_with_range_spec.rb:85", "ruby": "2.6",
+"source": [
+"ary[fetch_start(true).first..-1]",
+""],
+"corrected": [
+"ary[fetch_start(true).first..]",
+""],
+"offenses": [{"at":[1,4,1,32,29],"severity":"convention","message":"Prefer `[fetch_start(true).first..]` over `[fetch_start(true).first..-1]`.","correctable":true,"safe":false,"edits":[[29,31,""]]}]},
+{"spec": "style/slicing_with_range_spec.rb:96", "ruby": "2.6",
+"source": [
+"ary[1...-1]",
+""],
+"offenses": []},
+{"spec": "style/slicing_with_range_spec.rb:102", "ruby": "2.6",
+"source": [
+"ary.push(1..-1)",
+""],
+"offenses": []},
+{"spec": "style/slicing_with_range_spec.rb:108", "ruby": "2.6",
+"source": [
+"ranges = [1..-1]",
+""],
+"offenses": []},
+{"spec": "style/slicing_with_range_spec.rb:114", "ruby": "2.6",
+"source": [
+"ary[0..42]",
+""],
+"offenses": []},
+{"spec": "style/slicing_with_range_spec.rb:121", "ruby": "2.6",
+"source": [
+"ary.[](0..-1)",
+""],
+"corrected": [
+"ary",
+""],
+"offenses": [{"at":[1,4,1,13,10],"severity":"convention","message":"Remove the useless `.[](0..-1)`.","correctable":true,"safe":false,"edits":[[3,13,""]]}]},
+{"spec": "style/slicing_with_range_spec.rb:132", "ruby": "2.6",
+"source": [
+"ary.[] 0..-1",
+""],
+"corrected": [
+"ary",
+""],
+"offenses": [{"at":[1,4,1,12,9],"severity":"convention","message":"Remove the useless `.[] 0..-1`.","correctable":true,"safe":false,"edits":[[3,12,""]]}]},
+{"spec": "style/slicing_with_range_spec.rb:143", "ruby": "2.6",
+"source": [
+"ary.[](1..-1)",
+""],
+"corrected": [
+"ary.[](1..)",
+""],
+"offenses": [{"at":[1,4,1,13,10],"severity":"convention","message":"Prefer `1..` over `1..-1`.","correctable":true,"safe":false,"edits":[[10,12,""]]}]},
+{"spec": "style/slicing_with_range_spec.rb:154", "ruby": "2.6",
+"source": [
+"ary.[] 1..-1",
+""],
+"offenses": []},
+{"spec": "style/slicing_with_range_spec.rb:163", "ruby": "2.7",
+"source": [
+"ary[nil..42]",
+""],
+"corrected": [
+"ary[..42]",
+""],
+"offenses": [{"at":[1,4,1,12,9],"severity":"convention","message":"Prefer `[..42]` over `[nil..42]`.","correctable":true,"safe":false,"edits":[[4,7,""]]}]},
+{"spec": "style/slicing_with_range_spec.rb:174", "ruby": "2.7",
+"source": [
+"ary[0..42]",
+""],
+"offenses": []},
+{"spec": "style/slicing_with_range_spec.rb:180", "ruby": "2.7",
+"source": [
+"ary[..-1]",
+""],
+"offenses": []},
+{"spec": "style/slicing_with_range_spec.rb:187", "ruby": "2.7",
+"source": [
+"ary.[](nil..42)",
+""],
+"corrected": [
+"ary.[](..42)",
+""],
+"offenses": [{"at":[1,4,1,15,12],"severity":"convention","message":"Prefer `..42` over `nil..42`.","correctable":true,"safe":false,"edits":[[7,10,""]]}]},
+{"spec": "style/slicing_with_range_spec.rb:198", "ruby": "2.7",
+"source": [
+"ary.[] nil..42",
+""],
+"offenses": []},
+{"spec": "style/slicing_with_range_spec.rb:206", "ruby": "2.7",
+"source": [
+"ary&.[](0..-1)",
+""],
+"corrected": [
+"ary",
+""],
+"offenses": [{"at":[1,4,1,14,11],"severity":"convention","message":"Remove the useless `&.[](0..-1)`.","correctable":true,"safe":false,"edits":[[3,14,""]]}]},
+{"spec": "style/slicing_with_range_spec.rb:217", "ruby": "2.7",
+"source": [
+"ary.[] 0..-1",
+""],
+"corrected": [
+"ary",
+""],
+"offenses": [{"at":[1,4,1,12,9],"severity":"convention","message":"Remove the useless `.[] 0..-1`.","correctable":true,"safe":false,"edits":[[3,12,""]]}]},
+{"spec": "style/slicing_with_range_spec.rb:228", "ruby": "2.7",
+"source": [
+"ary.[](1..-1)",
+""],
+"corrected": [
+"ary.[](1..)",
+""],
+"offenses": [{"at":[1,4,1,13,10],"severity":"convention","message":"Prefer `1..` over `1..-1`.","correctable":true,"safe":false,"edits":[[10,12,""]]}]},
+{"spec": "style/slicing_with_range_spec.rb:239", "ruby": "2.7",
+"source": [
+"ary.[] 1..-1",
+""],
+"offenses": []},
+{"spec": "style/slicing_with_range_spec.rb:245", "ruby": "2.7",
+"source": [
+"ary&.[](nil..42)",
+""],
+"corrected": [
+"ary&.[](..42)",
+""],
+"offenses": [{"at":[1,4,1,16,13],"severity":"convention","message":"Prefer `..42` over `nil..42`.","correctable":true,"safe":false,"edits":[[8,11,""]]}]},
+{"spec": "style/slicing_with_range_spec.rb:256", "ruby": "2.7",
+"source": [
+"ary&.[] nil..42",
+""],
+"offenses": []}
+]
+}

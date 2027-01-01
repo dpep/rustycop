@@ -1,0 +1,297 @@
+{
+"cop": "Style/CombinableDefined",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/combinable_defined_spec.rb:4", "ruby": "2.7",
+"source": [
+"defined?(Foo)",
+""],
+"offenses": []},
+{"spec": "style/combinable_defined_spec.rb:12", "ruby": "2.7",
+"source": [
+"defined?(Foo) && defined?(Bar)",
+""],
+"offenses": []},
+{"spec": "style/combinable_defined_spec.rb:18", "ruby": "2.7",
+"source": [
+"defined?(Foo) && defined?(Foo)",
+""],
+"offenses": []},
+{"spec": "style/combinable_defined_spec.rb:25", "ruby": "2.7",
+"source": [
+"defined?(Foo) && defined?(::Foo)",
+""],
+"offenses": []},
+{"spec": "style/combinable_defined_spec.rb:31", "ruby": "2.7",
+"source": [
+"defined?(Foo) && defined?(Foo::Bar)",
+""],
+"corrected": [
+"defined?(Foo::Bar)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,17,""]]}]},
+{"spec": "style/combinable_defined_spec.rb:42", "ruby": "2.7",
+"source": [
+"defined?(Foo::Bar) && defined?(Foo)",
+""],
+"corrected": [
+"defined?(Foo::Bar)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[18,35,""]]}]},
+{"spec": "style/combinable_defined_spec.rb:53", "ruby": "2.7",
+"source": [
+"defined?(::Foo) && defined?(::Foo::Bar)",
+""],
+"corrected": [
+"defined?(::Foo::Bar)",
+""],
+"offenses": [{"at":[1,1,1,39,39],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,19,""]]}]},
+{"spec": "style/combinable_defined_spec.rb:64", "ruby": "2.7",
+"source": [
+"defined?(Foo::Bar) && defined?(Foo::Bar::Baz)",
+""],
+"corrected": [
+"defined?(Foo::Bar::Baz)",
+""],
+"offenses": [{"at":[1,1,1,45,45],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,22,""]]}]},
+{"spec": "style/combinable_defined_spec.rb:75", "ruby": "2.7",
+"source": [
+"defined?(Foo) && defined?(Foo::Bar) && defined?(Foo::Bar::Baz)",
+""],
+"corrected": [
+"defined?(Foo::Bar::Baz)",
+""],
+"offenses": [
+{"at":[1,1,1,62,62],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,17,""]]},
+{"at":[1,1,1,35,35],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,17,""]]}]},
+{"spec": "style/combinable_defined_spec.rb:87", "ruby": "2.7",
+"source": [
+"defined?(Foo) && defined?(Foo::Bar) && defined?(Foo::Baz)",
+""],
+"corrected": [
+"defined?(Foo::Bar) && defined?(Foo::Baz)",
+""],
+"offenses": [
+{"at":[1,1,1,57,57],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,17,""]]},
+{"at":[1,1,1,35,35],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,17,""]]}]},
+{"spec": "style/combinable_defined_spec.rb:99", "ruby": "2.7",
+"source": [
+"defined?(Foo::Bar) && defined?(Foo::Baz)",
+""],
+"offenses": []},
+{"spec": "style/combinable_defined_spec.rb:105", "ruby": "2.7",
+"source": [
+"defined?(Foo) && !defined?(Foo::Bar)",
+""],
+"offenses": []},
+{"spec": "style/combinable_defined_spec.rb:111", "ruby": "2.7",
+"source": [
+"defined?(::Foo) && defined?(Foo::Bar)",
+""],
+"offenses": []},
+{"spec": "style/combinable_defined_spec.rb:117", "ruby": "2.7",
+"source": [
+"defined?(Foo) && defined?(Foo::Bar::Baz)",
+""],
+"offenses": []},
+{"spec": "style/combinable_defined_spec.rb:123", "ruby": "2.7",
+"source": [
+"defined?(foo) && defined?(foo::Bar)",
+""],
+"corrected": [
+"defined?(foo::Bar)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,17,""]]}]},
+{"spec": "style/combinable_defined_spec.rb:134", "ruby": "2.7",
+"source": [
+"defined?(foo) && defined?(foo.bar)",
+""],
+"corrected": [
+"defined?(foo.bar)",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,17,""]]}]},
+{"spec": "style/combinable_defined_spec.rb:145", "ruby": "2.7",
+"source": [
+"defined?(foo) && defined?(foo::bar)",
+""],
+"corrected": [
+"defined?(foo::bar)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,17,""]]}]},
+{"spec": "style/combinable_defined_spec.rb:156", "ruby": "2.7",
+"source": [
+"defined?(foo) && defined?(foo.bar) && defined?(foo.bar::BAZ)",
+""],
+"corrected": [
+"defined?(foo.bar::BAZ)",
+""],
+"offenses": [
+{"at":[1,1,1,60,60],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,17,""]]},
+{"at":[1,1,1,34,34],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,17,""]]}]},
+{"spec": "style/combinable_defined_spec.rb:156", "ruby": "2.7",
+"source": [
+"defined?(foo.bar) && defined?(foo.bar::BAZ)",
+""],
+"offenses": [{"at":[1,1,1,43,43],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,21,""]]}]},
+{"spec": "style/combinable_defined_spec.rb:168", "ruby": "2.7",
+"source": [
+"foo && defined?(Foo) && bar && defined?(Foo::Bar)",
+""],
+"offenses": []},
+{"spec": "style/combinable_defined_spec.rb:12", "ruby": "2.7",
+"source": [
+"defined?(Foo) and defined?(Bar)",
+""],
+"offenses": []},
+{"spec": "style/combinable_defined_spec.rb:18", "ruby": "2.7",
+"source": [
+"defined?(Foo) and defined?(Foo)",
+""],
+"offenses": []},
+{"spec": "style/combinable_defined_spec.rb:25", "ruby": "2.7",
+"source": [
+"defined?(Foo) and defined?(::Foo)",
+""],
+"offenses": []},
+{"spec": "style/combinable_defined_spec.rb:31", "ruby": "2.7",
+"source": [
+"defined?(Foo) and defined?(Foo::Bar)",
+""],
+"corrected": [
+"defined?(Foo::Bar)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,18,""]]}]},
+{"spec": "style/combinable_defined_spec.rb:42", "ruby": "2.7",
+"source": [
+"defined?(Foo::Bar) and defined?(Foo)",
+""],
+"corrected": [
+"defined?(Foo::Bar)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[18,36,""]]}]},
+{"spec": "style/combinable_defined_spec.rb:53", "ruby": "2.7",
+"source": [
+"defined?(::Foo) and defined?(::Foo::Bar)",
+""],
+"corrected": [
+"defined?(::Foo::Bar)",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,20,""]]}]},
+{"spec": "style/combinable_defined_spec.rb:64", "ruby": "2.7",
+"source": [
+"defined?(Foo::Bar) and defined?(Foo::Bar::Baz)",
+""],
+"corrected": [
+"defined?(Foo::Bar::Baz)",
+""],
+"offenses": [{"at":[1,1,1,46,46],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,23,""]]}]},
+{"spec": "style/combinable_defined_spec.rb:75", "ruby": "2.7",
+"source": [
+"defined?(Foo) and defined?(Foo::Bar) and defined?(Foo::Bar::Baz)",
+""],
+"corrected": [
+"defined?(Foo::Bar::Baz)",
+""],
+"offenses": [
+{"at":[1,1,1,64,64],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,18,""]]},
+{"at":[1,1,1,36,36],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,18,""]]}]},
+{"spec": "style/combinable_defined_spec.rb:87", "ruby": "2.7",
+"source": [
+"defined?(Foo) and defined?(Foo::Bar) and defined?(Foo::Baz)",
+""],
+"corrected": [
+"defined?(Foo::Bar) and defined?(Foo::Baz)",
+""],
+"offenses": [
+{"at":[1,1,1,59,59],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,18,""]]},
+{"at":[1,1,1,36,36],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,18,""]]}]},
+{"spec": "style/combinable_defined_spec.rb:99", "ruby": "2.7",
+"source": [
+"defined?(Foo::Bar) and defined?(Foo::Baz)",
+""],
+"offenses": []},
+{"spec": "style/combinable_defined_spec.rb:105", "ruby": "2.7",
+"source": [
+"defined?(Foo) and !defined?(Foo::Bar)",
+""],
+"offenses": []},
+{"spec": "style/combinable_defined_spec.rb:111", "ruby": "2.7",
+"source": [
+"defined?(::Foo) and defined?(Foo::Bar)",
+""],
+"offenses": []},
+{"spec": "style/combinable_defined_spec.rb:117", "ruby": "2.7",
+"source": [
+"defined?(Foo) and defined?(Foo::Bar::Baz)",
+""],
+"offenses": []},
+{"spec": "style/combinable_defined_spec.rb:123", "ruby": "2.7",
+"source": [
+"defined?(foo) and defined?(foo::Bar)",
+""],
+"corrected": [
+"defined?(foo::Bar)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,18,""]]}]},
+{"spec": "style/combinable_defined_spec.rb:134", "ruby": "2.7",
+"source": [
+"defined?(foo) and defined?(foo.bar)",
+""],
+"corrected": [
+"defined?(foo.bar)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,18,""]]}]},
+{"spec": "style/combinable_defined_spec.rb:145", "ruby": "2.7",
+"source": [
+"defined?(foo) and defined?(foo::bar)",
+""],
+"corrected": [
+"defined?(foo::bar)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,18,""]]}]},
+{"spec": "style/combinable_defined_spec.rb:156", "ruby": "2.7",
+"source": [
+"defined?(foo) and defined?(foo.bar) and defined?(foo.bar::BAZ)",
+""],
+"corrected": [
+"defined?(foo.bar::BAZ)",
+""],
+"offenses": [
+{"at":[1,1,1,62,62],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,18,""]]},
+{"at":[1,1,1,35,35],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,18,""]]}]},
+{"spec": "style/combinable_defined_spec.rb:156", "ruby": "2.7",
+"source": [
+"defined?(foo.bar) and defined?(foo.bar::BAZ)",
+""],
+"offenses": [{"at":[1,1,1,44,44],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,22,""]]}]},
+{"spec": "style/combinable_defined_spec.rb:168", "ruby": "2.7",
+"source": [
+"foo and defined?(Foo) and bar and defined?(Foo::Bar)",
+""],
+"offenses": []},
+{"spec": "style/combinable_defined_spec.rb:177", "ruby": "2.7",
+"source": [
+"defined?(Foo) && defined?(Foo::Bar) and defined?(Foo::Bar::Baz)",
+""],
+"corrected": [
+"defined?(Foo::Bar::Baz)",
+""],
+"offenses": [
+{"at":[1,1,1,63,63],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,17,""]]},
+{"at":[1,1,1,35,35],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,17,""]]}]},
+{"spec": "style/combinable_defined_spec.rb:189", "ruby": "2.7",
+"source": [
+"defined?(Foo) && defined?(Foo::Bar) and defined?(Foo::Baz)",
+""],
+"corrected": [
+"defined?(Foo::Bar) and defined?(Foo::Baz)",
+""],
+"offenses": [
+{"at":[1,1,1,58,58],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,17,""]]},
+{"at":[1,1,1,35,35],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,17,""]]}]}
+]
+}

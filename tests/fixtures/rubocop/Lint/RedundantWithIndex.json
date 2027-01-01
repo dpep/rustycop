@@ -1,0 +1,132 @@
+{
+"cop": "Lint/RedundantWithIndex",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/redundant_with_index_spec.rb:4", "ruby": "2.7",
+"source": [
+"ary.each_with_index { |v| v }",
+""],
+"corrected": [
+"ary.each { |v| v }",
+""],
+"offenses": [{"at":[1,5,1,19,15],"severity":"warning","message":"Use `each` instead of `each_with_index`.","correctable":true,"safe":true,"edits":[[4,19,"each"]]}]},
+{"spec": "lint/redundant_with_index_spec.rb:15", "ruby": "2.7",
+"source": [
+"ary.each_with_index { do_something }",
+""],
+"corrected": [
+"ary.each { do_something }",
+""],
+"offenses": [{"at":[1,5,1,19,15],"severity":"warning","message":"Use `each` instead of `each_with_index`.","correctable":true,"safe":true,"edits":[[4,19,"each"]]}]},
+{"spec": "lint/redundant_with_index_spec.rb:26", "ruby": "2.7",
+"source": [
+"ary.each.with_index { do_something }",
+""],
+"corrected": [
+"ary.each { do_something }",
+""],
+"offenses": [{"at":[1,10,1,19,10],"severity":"warning","message":"Remove redundant `with_index`.","correctable":true,"safe":true,"edits":[[8,9,""],[9,19,""]]}]},
+{"spec": "lint/redundant_with_index_spec.rb:37", "ruby": "2.7",
+"source": [
+"ary&.each_with_index { |v| v }",
+""],
+"corrected": [
+"ary&.each { |v| v }",
+""],
+"offenses": [{"at":[1,6,1,20,15],"severity":"warning","message":"Use `each` instead of `each_with_index`.","correctable":true,"safe":true,"edits":[[5,20,"each"]]}]},
+{"spec": "lint/redundant_with_index_spec.rb:48", "ruby": "2.7",
+"source": [
+"ary.each.with_index { |v| v }",
+""],
+"corrected": [
+"ary.each { |v| v }",
+""],
+"offenses": [{"at":[1,10,1,19,10],"severity":"warning","message":"Remove redundant `with_index`.","correctable":true,"safe":true,"edits":[[8,9,""],[9,19,""]]}]},
+{"spec": "lint/redundant_with_index_spec.rb:60", "ruby": "2.7",
+"source": [
+"ary.each.with_index(1) { |v| v }",
+""],
+"corrected": [
+"ary.each { |v| v }",
+""],
+"offenses": [{"at":[1,10,1,22,13],"severity":"warning","message":"Remove redundant `with_index`.","correctable":true,"safe":true,"edits":[[8,9,""],[9,22,""]]}]},
+{"spec": "lint/redundant_with_index_spec.rb:73", "ruby": "2.7",
+"source": [
+"ary.each_with_object([]).with_index { |v| v }",
+""],
+"corrected": [
+"ary.each_with_object([]) { |v| v }",
+""],
+"offenses": [{"at":[1,26,1,35,10],"severity":"warning","message":"Remove redundant `with_index`.","correctable":true,"safe":true,"edits":[[24,25,""],[25,35,""]]}]},
+{"spec": "lint/redundant_with_index_spec.rb:84", "ruby": "2.7",
+"source": ["ary.each_with_index { |v, i| v; i }"],
+"offenses": []},
+{"spec": "lint/redundant_with_index_spec.rb:89", "ruby": "2.7",
+"source": [
+"ary.each_with_index { _1 }",
+""],
+"corrected": [
+"ary.each { _1 }",
+""],
+"offenses": [{"at":[1,5,1,19,15],"severity":"warning","message":"Use `each` instead of `each_with_index`.","correctable":true,"safe":true,"edits":[[4,19,"each"]]}]},
+{"spec": "lint/redundant_with_index_spec.rb:100", "ruby": "2.7",
+"source": [
+"ary&.each_with_index { _1 }",
+""],
+"corrected": [
+"ary&.each { _1 }",
+""],
+"offenses": [{"at":[1,6,1,20,15],"severity":"warning","message":"Use `each` instead of `each_with_index`.","correctable":true,"safe":true,"edits":[[5,20,"each"]]}]},
+{"spec": "lint/redundant_with_index_spec.rb:111", "ruby": "2.7",
+"source": [
+"ary.each.with_index { _1 }",
+""],
+"corrected": [
+"ary.each { _1 }",
+""],
+"offenses": [{"at":[1,10,1,19,10],"severity":"warning","message":"Remove redundant `with_index`.","correctable":true,"safe":true,"edits":[[8,9,""],[9,19,""]]}]},
+{"spec": "lint/redundant_with_index_spec.rb:122", "ruby": "2.7",
+"source": ["ary.each_with_index { _1; _2 }"],
+"offenses": []},
+{"spec": "lint/redundant_with_index_spec.rb:126", "ruby": "2.7",
+"source": ["ary.with_index { |v| v }"],
+"offenses": []},
+{"spec": "lint/redundant_with_index_spec.rb:130", "ruby": "2.7",
+"source": ["with_index { |v| v }"],
+"offenses": []},
+{"spec": "lint/redundant_with_index_spec.rb:134", "ruby": "2.7",
+"source": ["with_index { _1 }"],
+"offenses": []},
+{"spec": "lint/redundant_with_index_spec.rb:140", "ruby": "3.4",
+"source": [
+"ary.each_with_index { it }",
+""],
+"corrected": [
+"ary.each { it }",
+""],
+"offenses": [{"at":[1,5,1,19,15],"severity":"warning","message":"Use `each` instead of `each_with_index`.","correctable":true,"safe":true,"edits":[[4,19,"each"]]}]},
+{"spec": "lint/redundant_with_index_spec.rb:151", "ruby": "3.4",
+"source": [
+"ary&.each_with_index { it }",
+""],
+"corrected": [
+"ary&.each { it }",
+""],
+"offenses": [{"at":[1,6,1,20,15],"severity":"warning","message":"Use `each` instead of `each_with_index`.","correctable":true,"safe":true,"edits":[[5,20,"each"]]}]},
+{"spec": "lint/redundant_with_index_spec.rb:162", "ruby": "3.4",
+"source": [
+"ary.each.with_index { it }",
+""],
+"corrected": [
+"ary.each { it }",
+""],
+"offenses": [{"at":[1,10,1,19,10],"severity":"warning","message":"Remove redundant `with_index`.","correctable":true,"safe":true,"edits":[[8,9,""],[9,19,""]]}]},
+{"spec": "lint/redundant_with_index_spec.rb:173", "ruby": "3.4",
+"source": ["with_index { it }"],
+"offenses": []}
+]
+}

@@ -1,0 +1,201 @@
+{
+"cop": "Lint/RedundantDirGlobSort",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/redundant_dir_glob_sort_spec.rb:231", "ruby": "2.7",
+"source": [
+"Dir['./lib/**/*.rb'].each do |file|",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/redundant_dir_glob_sort_spec.rb:238", "ruby": "2.7",
+"source": [
+"sort.do_something",
+""],
+"offenses": []},
+{"spec": "lint/redundant_dir_glob_sort_spec.rb:5", "ruby": "3.0",
+"source": [
+"Dir.glob(Rails.root.join('test', '*.rb')).sort.each(&method(:require))",
+""],
+"corrected": [
+"Dir.glob(Rails.root.join('test', '*.rb')).each(&method(:require))",
+""],
+"offenses": [{"at":[1,43,1,46,4],"severity":"warning","message":"Remove redundant `sort`.","correctable":true,"safe":false,"edits":[[41,46,""]]}]},
+{"spec": "lint/redundant_dir_glob_sort_spec.rb:16", "ruby": "3.0",
+"source": [
+"::Dir.glob(Rails.root.join('test', '*.rb')).sort.each(&method(:require))",
+""],
+"corrected": [
+"::Dir.glob(Rails.root.join('test', '*.rb')).each(&method(:require))",
+""],
+"offenses": [{"at":[1,45,1,48,4],"severity":"warning","message":"Remove redundant `sort`.","correctable":true,"safe":false,"edits":[[43,48,""]]}]},
+{"spec": "lint/redundant_dir_glob_sort_spec.rb:27", "ruby": "3.0",
+"source": [
+"Dir['./lib/**/*.rb'].sort.each do |file|",
+"end",
+""],
+"corrected": [
+"Dir['./lib/**/*.rb'].each do |file|",
+"end",
+""],
+"offenses": [{"at":[1,22,1,25,4],"severity":"warning","message":"Remove redundant `sort`.","correctable":true,"safe":false,"edits":[[20,25,""]]}]},
+{"spec": "lint/redundant_dir_glob_sort_spec.rb:40", "ruby": "3.0",
+"source": [
+"Dir",
+"  .glob(pattern)",
+"  .sort",
+"  .each do |file|",
+"  end",
+""],
+"corrected": [
+"Dir",
+"  .glob(pattern)",
+"  .each do |file|",
+"  end",
+""],
+"offenses": [{"at":[3,4,3,7,4],"severity":"warning","message":"Remove redundant `sort`.","correctable":true,"safe":false,"edits":[[20,28,""]]}]},
+{"spec": "lint/redundant_dir_glob_sort_spec.rb:58", "ruby": "3.0",
+"source": [
+"Dir",
+"  .glob(pattern) # comment",
+"  .sort",
+"  .each do |file|",
+"  end",
+""],
+"corrected": [
+"Dir",
+"  .glob(pattern) # comment",
+"  .each do |file|",
+"  end",
+""],
+"offenses": [{"at":[3,4,3,7,4],"severity":"warning","message":"Remove redundant `sort`.","correctable":true,"safe":false,"edits":[[30,38,""]]}]},
+{"spec": "lint/redundant_dir_glob_sort_spec.rb:76", "ruby": "3.0",
+"source": [
+"Dir.glob(pattern) # comment",
+"  .sort.each { |file| file }",
+""],
+"corrected": [
+"Dir.glob(pattern) # comment",
+"  .each { |file| file }",
+""],
+"offenses": [{"at":[2,4,2,7,4],"severity":"warning","message":"Remove redundant `sort`.","correctable":true,"safe":false,"edits":[[30,35,""]]}]},
+{"spec": "lint/redundant_dir_glob_sort_spec.rb:89", "ruby": "3.0",
+"source": [
+"Dir.glob(pattern). # comment",
+"  sort.",
+"  each { |file| file }",
+""],
+"corrected": [
+"Dir.glob(pattern) # comment",
+"  .",
+"  each { |file| file }",
+""],
+"offenses": [{"at":[2,3,2,6,4],"severity":"warning","message":"Remove redundant `sort`.","correctable":true,"safe":false,"edits":[[17,18,""],[31,35,""]]}]},
+{"spec": "lint/redundant_dir_glob_sort_spec.rb:104", "ruby": "3.0",
+"source": [
+"Dir.glob(pattern).",
+"  sort.",
+"  each do |file|",
+"  end",
+""],
+"corrected": [
+"Dir.glob(pattern).",
+"  each do |file|",
+"  end",
+""],
+"offenses": [{"at":[2,3,2,6,4],"severity":"warning","message":"Remove redundant `sort`.","correctable":true,"safe":false,"edits":[[17,25,""]]}]},
+{"spec": "lint/redundant_dir_glob_sort_spec.rb:120", "ruby": "3.0",
+"source": [
+"Dir['./lib/**/*.rb'].sort.each(&method(:require))",
+""],
+"corrected": [
+"Dir['./lib/**/*.rb'].each(&method(:require))",
+""],
+"offenses": [{"at":[1,22,1,25,4],"severity":"warning","message":"Remove redundant `sort`.","correctable":true,"safe":false,"edits":[[20,25,""]]}]},
+{"spec": "lint/redundant_dir_glob_sort_spec.rb:131", "ruby": "3.0",
+"source": [
+"Dir.glob(Rails.root.join('test', '*.rb'), sort: false).each do",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/redundant_dir_glob_sort_spec.rb:138", "ruby": "3.0",
+"source": [
+"Dir.glob('./b/*.txt', './a/*.txt').sort.each(&method(:require))",
+""],
+"offenses": []},
+{"spec": "lint/redundant_dir_glob_sort_spec.rb:144", "ruby": "3.0",
+"source": [
+"Dir.glob(*path).sort.each(&method(:require))",
+""],
+"offenses": []},
+{"spec": "lint/redundant_dir_glob_sort_spec.rb:150", "ruby": "3.0",
+"source": [
+"Dir['./b/*.txt', './a/*.txt'].sort.each(&method(:require))",
+""],
+"offenses": []},
+{"spec": "lint/redundant_dir_glob_sort_spec.rb:156", "ruby": "3.0",
+"source": [
+"Dir[*path].sort.each(&method(:require))",
+""],
+"offenses": []},
+{"spec": "lint/redundant_dir_glob_sort_spec.rb:162", "ruby": "3.0",
+"source": [
+"Dir.glob('./lib/**/*.rb').sort",
+""],
+"corrected": [
+"Dir.glob('./lib/**/*.rb')",
+""],
+"offenses": [{"at":[1,27,1,30,4],"severity":"warning","message":"Remove redundant `sort`.","correctable":true,"safe":false,"edits":[[25,30,""]]}]},
+{"spec": "lint/redundant_dir_glob_sort_spec.rb:173", "ruby": "3.0",
+"source": [
+"sort { |a, b| a <=> b }",
+""],
+"offenses": []},
+{"spec": "lint/redundant_dir_glob_sort_spec.rb:179", "ruby": "3.0",
+"source": [
+"Dir.glob('./lib/**/*.rb').sort { |a, b| b <=> a }.each(&method(:require))",
+""],
+"offenses": []},
+{"spec": "lint/redundant_dir_glob_sort_spec.rb:185", "ruby": "3.0",
+"source": [
+"Dir.glob('./lib/**/*.rb').sort { _2 <=> _1 }.each(&method(:require))",
+""],
+"offenses": []},
+{"spec": "lint/redundant_dir_glob_sort_spec.rb:191", "ruby": "3.0",
+"source": [
+"Dir.glob('./lib/**/*.rb').sort(&comparator).each(&method(:require))",
+""],
+"offenses": []},
+{"spec": "lint/redundant_dir_glob_sort_spec.rb:197", "ruby": "3.0",
+"source": [
+"collection.sort",
+""],
+"offenses": []},
+{"spec": "lint/redundant_dir_glob_sort_spec.rb:205", "ruby": "2.7",
+"source": [
+"Dir.glob(Rails.root.join('test', '*.rb')).sort.each(&method(:require))",
+""],
+"offenses": []},
+{"spec": "lint/redundant_dir_glob_sort_spec.rb:211", "ruby": "2.7",
+"source": [
+"::Dir.glob(Rails.root.join('test', '*.rb')).sort.each(&method(:require))",
+""],
+"offenses": []},
+{"spec": "lint/redundant_dir_glob_sort_spec.rb:217", "ruby": "2.7",
+"source": [
+"Dir['./lib/**/*.rb'].sort.each do |file|",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/redundant_dir_glob_sort_spec.rb:224", "ruby": "2.7",
+"source": [
+"Dir['./lib/**/*.rb'].sort.each(&method(:require))",
+""],
+"offenses": []}
+]
+}

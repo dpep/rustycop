@@ -1,0 +1,55 @@
+{
+"cop": "Style/Send",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/send_spec.rb:6", "ruby": "2.7",
+"source": [
+"Object.send(foo)",
+""],
+"offenses": [{"at":[1,8,1,11,4],"severity":"convention","message":"Prefer `Object#__send__` or `Object#public_send` to `send`.","correctable":false}]},
+{"spec": "style/send_spec.rb:22", "ruby": "2.7",
+"source": ["Object.send"],
+"offenses": []},
+{"spec": "style/send_spec.rb:14", "ruby": "2.7",
+"source": [
+"Object&.send(foo)",
+""],
+"offenses": [{"at":[1,9,1,12,4],"severity":"convention","message":"Prefer `Object#__send__` or `Object#public_send` to `send`.","correctable":false}]},
+{"spec": "style/send_spec.rb:28", "ruby": "2.7",
+"source": [
+"send(foo)",
+""],
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Prefer `Object#__send__` or `Object#public_send` to `send`.","correctable":false}]},
+{"spec": "style/send_spec.rb:35", "ruby": "2.7",
+"source": ["send"],
+"offenses": []},
+{"spec": "style/send_spec.rb:43", "ruby": "2.7",
+"source": ["Object.__send__(foo)"],
+"offenses": []},
+{"spec": "style/send_spec.rb:47", "ruby": "2.7",
+"source": ["Object.__send__"],
+"offenses": []},
+{"spec": "style/send_spec.rb:53", "ruby": "2.7",
+"source": ["__send__(foo)"],
+"offenses": []},
+{"spec": "style/send_spec.rb:57", "ruby": "2.7",
+"source": ["__send__"],
+"offenses": []},
+{"spec": "style/send_spec.rb:65", "ruby": "2.7",
+"source": ["Object.public_send(foo)"],
+"offenses": []},
+{"spec": "style/send_spec.rb:69", "ruby": "2.7",
+"source": ["Object.public_send"],
+"offenses": []},
+{"spec": "style/send_spec.rb:75", "ruby": "2.7",
+"source": ["public_send(foo)"],
+"offenses": []},
+{"spec": "style/send_spec.rb:79", "ruby": "2.7",
+"source": ["public_send"],
+"offenses": []}
+]
+}

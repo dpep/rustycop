@@ -1,0 +1,39 @@
+{
+"cop": "Style/AutoResourceCleanup",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/auto_resource_cleanup_spec.rb:4", "ruby": "2.7",
+"source": [
+"File.open(\"filename\")",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use the block version of `File.open`.","correctable":false}]},
+{"spec": "style/auto_resource_cleanup_spec.rb:11", "ruby": "2.7",
+"source": [
+"Tempfile.open(\"filename\")",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Use the block version of `Tempfile.open`.","correctable":false}]},
+{"spec": "style/auto_resource_cleanup_spec.rb:18", "ruby": "2.7",
+"source": [
+"::File.open(\"filename\")",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Use the block version of `::File.open`.","correctable":false}]},
+{"spec": "style/auto_resource_cleanup_spec.rb:25", "ruby": "2.7",
+"source": [
+"::Tempfile.open(\"filename\")",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"convention","message":"Use the block version of `::Tempfile.open`.","correctable":false}]},
+{"spec": "style/auto_resource_cleanup_spec.rb:32", "ruby": "2.7",
+"source": ["File.open(\"file\") { |f| something }"],
+"offenses": []},
+{"spec": "style/auto_resource_cleanup_spec.rb:36", "ruby": "2.7",
+"source": ["File.open(\"file\", &:read)"],
+"offenses": []},
+{"spec": "style/auto_resource_cleanup_spec.rb:40", "ruby": "2.7",
+"source": ["File.open(\"file\", \"w\", 0o777).close"],
+"offenses": []}
+]
+}

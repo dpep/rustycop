@@ -1,0 +1,629 @@
+{
+"cop": "Layout/SpaceInsideArrayPercentLiteral",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:77", "ruby": "2.7",
+"source": ["%q( a  b c )"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:9", "ruby": "2.7",
+"source": [
+"%i{1   2}",
+""],
+"corrected": [
+"%i{1 2}",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:18", "ruby": "2.7",
+"source": [
+"%i{1   2   3}",
+""],
+"corrected": [
+"%i{1 2 3}",
+""],
+"offenses": [
+{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]},
+{"at":[1,9,1,11,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[8,11," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:28", "ruby": "2.7",
+"source": [
+"%i{a\\   b \\ c}",
+""],
+"corrected": [
+"%i{a\\  b \\ c}",
+""],
+"offenses": [{"at":[1,7,1,8,2],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[6,8," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:37", "ruby": "2.7",
+"source": ["%i{a b c}"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:41", "ruby": "2.7",
+"source": ["%i{a\\  b\\ \\  c}"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:45", "ruby": "2.7",
+"source": [
+"%i(",
+"  a",
+"  b",
+"  c",
+")",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:55", "ruby": "2.7",
+"source": [
+"def foo",
+"  %i(",
+"    a",
+"    b",
+"    c",
+"  )",
+"end",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:67", "ruby": "2.7",
+"source": [
+"%i(a b",
+"   c)",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:9", "ruby": "2.7",
+"source": [
+"%i(1   2)",
+""],
+"corrected": [
+"%i(1 2)",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:18", "ruby": "2.7",
+"source": [
+"%i(1   2   3)",
+""],
+"corrected": [
+"%i(1 2 3)",
+""],
+"offenses": [
+{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]},
+{"at":[1,9,1,11,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[8,11," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:28", "ruby": "2.7",
+"source": [
+"%i(a\\   b \\ c)",
+""],
+"corrected": [
+"%i(a\\  b \\ c)",
+""],
+"offenses": [{"at":[1,7,1,8,2],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[6,8," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:37", "ruby": "2.7",
+"source": ["%i(a b c)"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:41", "ruby": "2.7",
+"source": ["%i(a\\  b\\ \\  c)"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:9", "ruby": "2.7",
+"source": [
+"%i[1   2]",
+""],
+"corrected": [
+"%i[1 2]",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:18", "ruby": "2.7",
+"source": [
+"%i[1   2   3]",
+""],
+"corrected": [
+"%i[1 2 3]",
+""],
+"offenses": [
+{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]},
+{"at":[1,9,1,11,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[8,11," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:28", "ruby": "2.7",
+"source": [
+"%i[a\\   b \\ c]",
+""],
+"corrected": [
+"%i[a\\  b \\ c]",
+""],
+"offenses": [{"at":[1,7,1,8,2],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[6,8," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:37", "ruby": "2.7",
+"source": ["%i[a b c]"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:41", "ruby": "2.7",
+"source": ["%i[a\\  b\\ \\  c]"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:9", "ruby": "2.7",
+"source": [
+"%i!1   2!",
+""],
+"corrected": [
+"%i!1 2!",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:18", "ruby": "2.7",
+"source": [
+"%i!1   2   3!",
+""],
+"corrected": [
+"%i!1 2 3!",
+""],
+"offenses": [
+{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]},
+{"at":[1,9,1,11,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[8,11," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:28", "ruby": "2.7",
+"source": [
+"%i!a\\   b \\ c!",
+""],
+"corrected": [
+"%i!a\\  b \\ c!",
+""],
+"offenses": [{"at":[1,7,1,8,2],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[6,8," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:37", "ruby": "2.7",
+"source": ["%i!a b c!"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:41", "ruby": "2.7",
+"source": ["%i!a\\  b\\ \\  c!"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:9", "ruby": "2.7",
+"source": [
+"%I{1   2}",
+""],
+"corrected": [
+"%I{1 2}",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:18", "ruby": "2.7",
+"source": [
+"%I{1   2   3}",
+""],
+"corrected": [
+"%I{1 2 3}",
+""],
+"offenses": [
+{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]},
+{"at":[1,9,1,11,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[8,11," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:28", "ruby": "2.7",
+"source": [
+"%I{a\\   b \\ c}",
+""],
+"corrected": [
+"%I{a\\  b \\ c}",
+""],
+"offenses": [{"at":[1,7,1,8,2],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[6,8," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:37", "ruby": "2.7",
+"source": ["%I{a b c}"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:41", "ruby": "2.7",
+"source": ["%I{a\\  b\\ \\  c}"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:45", "ruby": "2.7",
+"source": [
+"%I(",
+"  a",
+"  b",
+"  c",
+")",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:55", "ruby": "2.7",
+"source": [
+"def foo",
+"  %I(",
+"    a",
+"    b",
+"    c",
+"  )",
+"end",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:67", "ruby": "2.7",
+"source": [
+"%I(a b",
+"   c)",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:9", "ruby": "2.7",
+"source": [
+"%I(1   2)",
+""],
+"corrected": [
+"%I(1 2)",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:18", "ruby": "2.7",
+"source": [
+"%I(1   2   3)",
+""],
+"corrected": [
+"%I(1 2 3)",
+""],
+"offenses": [
+{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]},
+{"at":[1,9,1,11,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[8,11," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:28", "ruby": "2.7",
+"source": [
+"%I(a\\   b \\ c)",
+""],
+"corrected": [
+"%I(a\\  b \\ c)",
+""],
+"offenses": [{"at":[1,7,1,8,2],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[6,8," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:37", "ruby": "2.7",
+"source": ["%I(a b c)"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:41", "ruby": "2.7",
+"source": ["%I(a\\  b\\ \\  c)"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:9", "ruby": "2.7",
+"source": [
+"%I[1   2]",
+""],
+"corrected": [
+"%I[1 2]",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:18", "ruby": "2.7",
+"source": [
+"%I[1   2   3]",
+""],
+"corrected": [
+"%I[1 2 3]",
+""],
+"offenses": [
+{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]},
+{"at":[1,9,1,11,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[8,11," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:28", "ruby": "2.7",
+"source": [
+"%I[a\\   b \\ c]",
+""],
+"corrected": [
+"%I[a\\  b \\ c]",
+""],
+"offenses": [{"at":[1,7,1,8,2],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[6,8," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:37", "ruby": "2.7",
+"source": ["%I[a b c]"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:41", "ruby": "2.7",
+"source": ["%I[a\\  b\\ \\  c]"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:9", "ruby": "2.7",
+"source": [
+"%I!1   2!",
+""],
+"corrected": [
+"%I!1 2!",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:18", "ruby": "2.7",
+"source": [
+"%I!1   2   3!",
+""],
+"corrected": [
+"%I!1 2 3!",
+""],
+"offenses": [
+{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]},
+{"at":[1,9,1,11,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[8,11," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:28", "ruby": "2.7",
+"source": [
+"%I!a\\   b \\ c!",
+""],
+"corrected": [
+"%I!a\\  b \\ c!",
+""],
+"offenses": [{"at":[1,7,1,8,2],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[6,8," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:37", "ruby": "2.7",
+"source": ["%I!a b c!"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:41", "ruby": "2.7",
+"source": ["%I!a\\  b\\ \\  c!"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:9", "ruby": "2.7",
+"source": [
+"%w{1   2}",
+""],
+"corrected": [
+"%w{1 2}",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:18", "ruby": "2.7",
+"source": [
+"%w{1   2   3}",
+""],
+"corrected": [
+"%w{1 2 3}",
+""],
+"offenses": [
+{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]},
+{"at":[1,9,1,11,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[8,11," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:28", "ruby": "2.7",
+"source": [
+"%w{a\\   b \\ c}",
+""],
+"corrected": [
+"%w{a\\  b \\ c}",
+""],
+"offenses": [{"at":[1,7,1,8,2],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[6,8," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:37", "ruby": "2.7",
+"source": ["%w{a b c}"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:41", "ruby": "2.7",
+"source": ["%w{a\\  b\\ \\  c}"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:45", "ruby": "2.7",
+"source": [
+"%w(",
+"  a",
+"  b",
+"  c",
+")",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:55", "ruby": "2.7",
+"source": [
+"def foo",
+"  %w(",
+"    a",
+"    b",
+"    c",
+"  )",
+"end",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:67", "ruby": "2.7",
+"source": [
+"%w(a b",
+"   c)",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:9", "ruby": "2.7",
+"source": [
+"%w(1   2)",
+""],
+"corrected": [
+"%w(1 2)",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:18", "ruby": "2.7",
+"source": [
+"%w(1   2   3)",
+""],
+"corrected": [
+"%w(1 2 3)",
+""],
+"offenses": [
+{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]},
+{"at":[1,9,1,11,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[8,11," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:28", "ruby": "2.7",
+"source": [
+"%w(a\\   b \\ c)",
+""],
+"corrected": [
+"%w(a\\  b \\ c)",
+""],
+"offenses": [{"at":[1,7,1,8,2],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[6,8," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:37", "ruby": "2.7",
+"source": ["%w(a b c)"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:41", "ruby": "2.7",
+"source": ["%w(a\\  b\\ \\  c)"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:9", "ruby": "2.7",
+"source": [
+"%w[1   2]",
+""],
+"corrected": [
+"%w[1 2]",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:18", "ruby": "2.7",
+"source": [
+"%w[1   2   3]",
+""],
+"corrected": [
+"%w[1 2 3]",
+""],
+"offenses": [
+{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]},
+{"at":[1,9,1,11,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[8,11," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:28", "ruby": "2.7",
+"source": [
+"%w[a\\   b \\ c]",
+""],
+"corrected": [
+"%w[a\\  b \\ c]",
+""],
+"offenses": [{"at":[1,7,1,8,2],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[6,8," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:37", "ruby": "2.7",
+"source": ["%w[a b c]"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:41", "ruby": "2.7",
+"source": ["%w[a\\  b\\ \\  c]"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:9", "ruby": "2.7",
+"source": [
+"%w!1   2!",
+""],
+"corrected": [
+"%w!1 2!",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:18", "ruby": "2.7",
+"source": [
+"%w!1   2   3!",
+""],
+"corrected": [
+"%w!1 2 3!",
+""],
+"offenses": [
+{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]},
+{"at":[1,9,1,11,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[8,11," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:28", "ruby": "2.7",
+"source": [
+"%w!a\\   b \\ c!",
+""],
+"corrected": [
+"%w!a\\  b \\ c!",
+""],
+"offenses": [{"at":[1,7,1,8,2],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[6,8," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:37", "ruby": "2.7",
+"source": ["%w!a b c!"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:41", "ruby": "2.7",
+"source": ["%w!a\\  b\\ \\  c!"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:9", "ruby": "2.7",
+"source": [
+"%W{1   2}",
+""],
+"corrected": [
+"%W{1 2}",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:18", "ruby": "2.7",
+"source": [
+"%W{1   2   3}",
+""],
+"corrected": [
+"%W{1 2 3}",
+""],
+"offenses": [
+{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]},
+{"at":[1,9,1,11,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[8,11," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:28", "ruby": "2.7",
+"source": [
+"%W{a\\   b \\ c}",
+""],
+"corrected": [
+"%W{a\\  b \\ c}",
+""],
+"offenses": [{"at":[1,7,1,8,2],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[6,8," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:37", "ruby": "2.7",
+"source": ["%W{a b c}"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:41", "ruby": "2.7",
+"source": ["%W{a\\  b\\ \\  c}"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:45", "ruby": "2.7",
+"source": [
+"%W(",
+"  a",
+"  b",
+"  c",
+")",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:55", "ruby": "2.7",
+"source": [
+"def foo",
+"  %W(",
+"    a",
+"    b",
+"    c",
+"  )",
+"end",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:67", "ruby": "2.7",
+"source": [
+"%W(a b",
+"   c)",
+""],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:9", "ruby": "2.7",
+"source": [
+"%W(1   2)",
+""],
+"corrected": [
+"%W(1 2)",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:18", "ruby": "2.7",
+"source": [
+"%W(1   2   3)",
+""],
+"corrected": [
+"%W(1 2 3)",
+""],
+"offenses": [
+{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]},
+{"at":[1,9,1,11,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[8,11," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:28", "ruby": "2.7",
+"source": [
+"%W(a\\   b \\ c)",
+""],
+"corrected": [
+"%W(a\\  b \\ c)",
+""],
+"offenses": [{"at":[1,7,1,8,2],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[6,8," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:37", "ruby": "2.7",
+"source": ["%W(a b c)"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:41", "ruby": "2.7",
+"source": ["%W(a\\  b\\ \\  c)"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:9", "ruby": "2.7",
+"source": [
+"%W[1   2]",
+""],
+"corrected": [
+"%W[1 2]",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:18", "ruby": "2.7",
+"source": [
+"%W[1   2   3]",
+""],
+"corrected": [
+"%W[1 2 3]",
+""],
+"offenses": [
+{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]},
+{"at":[1,9,1,11,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[8,11," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:28", "ruby": "2.7",
+"source": [
+"%W[a\\   b \\ c]",
+""],
+"corrected": [
+"%W[a\\  b \\ c]",
+""],
+"offenses": [{"at":[1,7,1,8,2],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[6,8," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:37", "ruby": "2.7",
+"source": ["%W[a b c]"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:41", "ruby": "2.7",
+"source": ["%W[a\\  b\\ \\  c]"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:9", "ruby": "2.7",
+"source": [
+"%W!1   2!",
+""],
+"corrected": [
+"%W!1 2!",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:18", "ruby": "2.7",
+"source": [
+"%W!1   2   3!",
+""],
+"corrected": [
+"%W!1 2 3!",
+""],
+"offenses": [
+{"at":[1,5,1,7,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[4,7," "]]},
+{"at":[1,9,1,11,3],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[8,11," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:28", "ruby": "2.7",
+"source": [
+"%W!a\\   b \\ c!",
+""],
+"corrected": [
+"%W!a\\  b \\ c!",
+""],
+"offenses": [{"at":[1,7,1,8,2],"severity":"convention","message":"Use only a single space inside array percent literal.","correctable":true,"safe":true,"edits":[[6,8," "]]}]},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:37", "ruby": "2.7",
+"source": ["%W!a b c!"],
+"offenses": []},
+{"spec": "layout/space_inside_array_percent_literal_spec.rb:41", "ruby": "2.7",
+"source": ["%W!a\\  b\\ \\  c!"],
+"offenses": []}
+]
+}

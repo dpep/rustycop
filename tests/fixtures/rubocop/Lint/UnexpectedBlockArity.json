@@ -1,0 +1,120 @@
+{
+"cop": "Lint/UnexpectedBlockArity",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"Methods": {"chunk_while":2,"each_with_index":2,"each_with_object":2,"inject":2,"max":2,"min":2,"minmax":2,"reduce":2,"slice_when":2,"sort":2},
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/unexpected_block_arity_spec.rb:194", "ruby": "2.7", "config": {"Lint/UnexpectedBlockArity":{"Methods":{"reduce":2,"inject":2}}},
+"source": [
+"values.reduce { |a| a }",
+"values.inject { }",
+""],
+"offenses": [
+{"at":[1,1,1,23,23],"severity":"warning","message":"`reduce` expects at least 2 positional arguments, got 1.","correctable":false},
+{"at":[2,1,2,17,17],"severity":"warning","message":"`inject` expects at least 2 positional arguments, got 0.","correctable":false}]},
+{"spec": "lint/unexpected_block_arity_spec.rb:8", "ruby": "2.7", "config": {"Lint/UnexpectedBlockArity":{"Methods":{"reduce":2,"inject":2}}},
+"source": [
+"values.reduce { |a, b| a + b }",
+""],
+"offenses": []},
+{"spec": "lint/unexpected_block_arity_spec.rb:16", "ruby": "2.7", "config": {"Lint/UnexpectedBlockArity":{"Methods":{"reduce":2,"inject":2}}},
+"source": [
+"values.reduce { |a, b, c| a + b }",
+""],
+"offenses": []},
+{"spec": "lint/unexpected_block_arity_spec.rb:24", "ruby": "2.7", "config": {"Lint/UnexpectedBlockArity":{"Methods":{"reduce":2,"inject":2}}},
+"source": [
+"values.reduce { |*x| x }",
+""],
+"offenses": []},
+{"spec": "lint/unexpected_block_arity_spec.rb:32", "ruby": "2.7", "config": {"Lint/UnexpectedBlockArity":{"Methods":{"reduce":2,"inject":2}}},
+"source": [
+"values.reduce { }",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"warning","message":"`reduce` expects at least 2 positional arguments, got 0.","correctable":false}]},
+{"spec": "lint/unexpected_block_arity_spec.rb:41", "ruby": "2.7", "config": {"Lint/UnexpectedBlockArity":{"Methods":{"reduce":2,"inject":2}}},
+"source": [
+"values.reduce { |a| a }",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"warning","message":"`reduce` expects at least 2 positional arguments, got 1.","correctable":false}]},
+{"spec": "lint/unexpected_block_arity_spec.rb:50", "ruby": "2.7", "config": {"Lint/UnexpectedBlockArity":{"Methods":{"reduce":2,"inject":2}}},
+"source": [
+"values.reduce { |a:, b:| a + b }",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"warning","message":"`reduce` expects at least 2 positional arguments, got 0.","correctable":false}]},
+{"spec": "lint/unexpected_block_arity_spec.rb:59", "ruby": "2.7", "config": {"Lint/UnexpectedBlockArity":{"Methods":{"reduce":2,"inject":2}}},
+"source": [
+"values.reduce { |**kwargs| kwargs }",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"warning","message":"`reduce` expects at least 2 positional arguments, got 0.","correctable":false}]},
+{"spec": "lint/unexpected_block_arity_spec.rb:69", "ruby": "2.7", "config": {"Lint/UnexpectedBlockArity":{"Methods":{"reduce":2,"inject":2}}},
+"source": [
+"values.reduce { |(a, b)| a + b }",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"warning","message":"`reduce` expects at least 2 positional arguments, got 1.","correctable":false}]},
+{"spec": "lint/unexpected_block_arity_spec.rb:78", "ruby": "2.7", "config": {"Lint/UnexpectedBlockArity":{"Methods":{"reduce":2,"inject":2}}},
+"source": [
+"values.reduce { |(a, b), c| a + b + c }",
+""],
+"offenses": []},
+{"spec": "lint/unexpected_block_arity_spec.rb:88", "ruby": "2.7", "config": {"Lint/UnexpectedBlockArity":{"Methods":{"reduce":2,"inject":2}}},
+"source": [
+"values.reduce { |a = 1| a }",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"warning","message":"`reduce` expects at least 2 positional arguments, got 1.","correctable":false}]},
+{"spec": "lint/unexpected_block_arity_spec.rb:97", "ruby": "2.7", "config": {"Lint/UnexpectedBlockArity":{"Methods":{"reduce":2,"inject":2}}},
+"source": [
+"values.reduce { |a = 1, b = 2| a + b }",
+""],
+"offenses": []},
+{"spec": "lint/unexpected_block_arity_spec.rb:106", "ruby": "2.7", "config": {"Lint/UnexpectedBlockArity":{"Methods":{"reduce":2,"inject":2}}},
+"source": [
+"values.reduce { |a; b| a + b }",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"warning","message":"`reduce` expects at least 2 positional arguments, got 1.","correctable":false}]},
+{"spec": "lint/unexpected_block_arity_spec.rb:115", "ruby": "2.7", "config": {"Lint/UnexpectedBlockArity":{"Methods":{"reduce":2,"inject":2}}},
+"source": [
+"reduce { }",
+""],
+"offenses": []},
+{"spec": "lint/unexpected_block_arity_spec.rb:134", "ruby": "2.7", "config": {"Lint/UnexpectedBlockArity":{"Methods":{"reduce":2,"inject":2}}},
+"source": [
+"values.reduce { _1 }",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"warning","message":"`reduce` expects at least 2 positional arguments, got 1.","correctable":false}]},
+{"spec": "lint/unexpected_block_arity_spec.rb:143", "ruby": "2.7", "config": {"Lint/UnexpectedBlockArity":{"Methods":{"reduce":2,"inject":2}}},
+"source": [
+"values.reduce { _1 + _2 }",
+""],
+"offenses": []},
+{"spec": "lint/unexpected_block_arity_spec.rb:151", "ruby": "2.7", "config": {"Lint/UnexpectedBlockArity":{"Methods":{"reduce":2,"inject":2}}},
+"source": [
+"values.reduce { _1 + _2 + _3 }",
+""],
+"offenses": []},
+{"spec": "lint/unexpected_block_arity_spec.rb:159", "ruby": "2.7", "config": {"Lint/UnexpectedBlockArity":{"Methods":{"reduce":2,"inject":2}}},
+"source": [
+"values.reduce { _2 }",
+""],
+"offenses": []},
+{"spec": "lint/unexpected_block_arity_spec.rb:167", "ruby": "2.7", "config": {"Lint/UnexpectedBlockArity":{"Methods":{"reduce":2,"inject":2}}},
+"source": [
+"reduce { _1 }",
+""],
+"offenses": []},
+{"spec": "lint/unexpected_block_arity_spec.rb:177", "ruby": "3.4", "config": {"Lint/UnexpectedBlockArity":{"Methods":{"reduce":2,"inject":2}}},
+"source": [
+"values.reduce { it }",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"warning","message":"`reduce` expects at least 2 positional arguments, got 1.","correctable":false}]},
+{"spec": "lint/unexpected_block_arity_spec.rb:186", "ruby": "3.4", "config": {"Lint/UnexpectedBlockArity":{"Methods":{"reduce":2,"inject":2}}},
+"source": [
+"reduce { it }",
+""],
+"offenses": []}
+]
+}

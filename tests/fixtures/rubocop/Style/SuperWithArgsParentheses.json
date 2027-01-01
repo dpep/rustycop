@@ -1,0 +1,33 @@
+{
+"cop": "Style/SuperWithArgsParentheses",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/super_with_args_parentheses_spec.rb:4", "ruby": "2.7",
+"source": [
+"super name, age",
+""],
+"corrected": [
+"super(name, age)",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Use parentheses for `super` with arguments.","correctable":true,"safe":true,"edits":[[5,6,"("],[15,15,")"]]}]},
+{"spec": "style/super_with_args_parentheses_spec.rb:15", "ruby": "2.7",
+"source": [
+"super(name, age)",
+""],
+"offenses": []},
+{"spec": "style/super_with_args_parentheses_spec.rb:21", "ruby": "2.7",
+"source": [
+"super()",
+""],
+"offenses": []},
+{"spec": "style/super_with_args_parentheses_spec.rb:27", "ruby": "2.7",
+"source": [
+"super",
+""],
+"offenses": []}
+]
+}

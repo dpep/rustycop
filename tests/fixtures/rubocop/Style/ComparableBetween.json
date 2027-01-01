@@ -1,0 +1,119 @@
+{
+"cop": "Style/ComparableBetween",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/comparable_between_spec.rb:14", "ruby": "2.7",
+"source": [
+"x >= min && x <= max",
+""],
+"corrected": [
+"x.between?(min, max)",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Prefer `x.between?(min, max)` over logical comparison.","correctable":true,"safe":false,"edits":[[0,20,"x.between?(min, max)"]]}]},
+{"spec": "style/comparable_between_spec.rb:14", "ruby": "2.7",
+"source": [
+"x >= min && max >= x",
+""],
+"corrected": [
+"x.between?(min, max)",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Prefer `x.between?(min, max)` over logical comparison.","correctable":true,"safe":false,"edits":[[0,20,"x.between?(min, max)"]]}]},
+{"spec": "style/comparable_between_spec.rb:14", "ruby": "2.7",
+"source": [
+"min <= x && x <= max",
+""],
+"corrected": [
+"x.between?(min, max)",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Prefer `x.between?(min, max)` over logical comparison.","correctable":true,"safe":false,"edits":[[0,20,"x.between?(min, max)"]]}]},
+{"spec": "style/comparable_between_spec.rb:14", "ruby": "2.7",
+"source": [
+"min <= x && max >= x",
+""],
+"corrected": [
+"x.between?(min, max)",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Prefer `x.between?(min, max)` over logical comparison.","correctable":true,"safe":false,"edits":[[0,20,"x.between?(min, max)"]]}]},
+{"spec": "style/comparable_between_spec.rb:14", "ruby": "2.7",
+"source": [
+"x <= max && x >= min",
+""],
+"corrected": [
+"x.between?(min, max)",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Prefer `x.between?(min, max)` over logical comparison.","correctable":true,"safe":false,"edits":[[0,20,"x.between?(min, max)"]]}]},
+{"spec": "style/comparable_between_spec.rb:14", "ruby": "2.7",
+"source": [
+"x <= max && min <= x",
+""],
+"corrected": [
+"x.between?(min, max)",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Prefer `x.between?(min, max)` over logical comparison.","correctable":true,"safe":false,"edits":[[0,20,"x.between?(min, max)"]]}]},
+{"spec": "style/comparable_between_spec.rb:14", "ruby": "2.7",
+"source": [
+"max >= x && x >= min",
+""],
+"corrected": [
+"x.between?(min, max)",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Prefer `x.between?(min, max)` over logical comparison.","correctable":true,"safe":false,"edits":[[0,20,"x.between?(min, max)"]]}]},
+{"spec": "style/comparable_between_spec.rb:14", "ruby": "2.7",
+"source": [
+"max >= x && min <= x",
+""],
+"corrected": [
+"x.between?(min, max)",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Prefer `x.between?(min, max)` over logical comparison.","correctable":true,"safe":false,"edits":[[0,20,"x.between?(min, max)"]]}]},
+{"spec": "style/comparable_between_spec.rb:26", "ruby": "2.7",
+"source": [
+"x >= min and x <= max",
+""],
+"corrected": [
+"x.between?(min, max)",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Prefer `x.between?(min, max)` over logical comparison.","correctable":true,"safe":false,"edits":[[0,21,"x.between?(min, max)"]]}]},
+{"spec": "style/comparable_between_spec.rb:37", "ruby": "2.7",
+"source": [
+"x >= x and x <= max",
+""],
+"corrected": [
+"x.between?(x, max)",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Prefer `x.between?(x, max)` over logical comparison.","correctable":true,"safe":false,"edits":[[0,19,"x.between?(x, max)"]]}]},
+{"spec": "style/comparable_between_spec.rb:48", "ruby": "2.7",
+"source": [
+"x >= x and x <= x",
+""],
+"corrected": [
+"x.between?(x, x)",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Prefer `x.between?(x, x)` over logical comparison.","correctable":true,"safe":false,"edits":[[0,17,"x.between?(x, x)"]]}]},
+{"spec": "style/comparable_between_spec.rb:59", "ruby": "2.7",
+"source": [
+"x >= min && x < max",
+""],
+"offenses": []},
+{"spec": "style/comparable_between_spec.rb:65", "ruby": "2.7",
+"source": [
+"x > min && x <= max",
+""],
+"offenses": []},
+{"spec": "style/comparable_between_spec.rb:71", "ruby": "2.7",
+"source": [
+"x > min && x < max",
+""],
+"offenses": []},
+{"spec": "style/comparable_between_spec.rb:77", "ruby": "2.7",
+"source": [
+"x >= min && y <= max",
+""],
+"offenses": []}
+]
+}

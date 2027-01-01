@@ -1,0 +1,22 @@
+{
+"cop": "Lint/UnusedPrivateMethod",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AllowedNames": [],
+"AllowedPatterns": [],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/unused_private_method_spec.rb:4", "ruby": "2.7",
+"source": [
+"class Service",
+"  private",
+"",
+"  def helper",
+"  end",
+"end",
+""],
+"offenses": []}
+]
+}

@@ -1,0 +1,984 @@
+{
+"cop": "Style/InverseMethods",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"InverseMethods": {":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},
+"InverseBlocks": {":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}},
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/inverse_methods_spec.rb:25", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!foo.none?(&:even?)",
+""],
+"corrected": [
+"foo.any?(&:even?)",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `any?` instead of inverting `none?`.","correctable":true,"safe":true,"edits":[[0,1,""],[5,10,"any?"]]}]},
+{"spec": "style/inverse_methods_spec.rb:36", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!foo&.none?(&:even?)",
+""],
+"offenses": []},
+{"spec": "style/inverse_methods_spec.rb:42", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!foo.none? { |f| f.even? }",
+""],
+"corrected": [
+"foo.any? { |f| f.even? }",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Use `any?` instead of inverting `none?`.","correctable":true,"safe":true,"edits":[[0,1,""],[5,10,"any?"]]}]},
+{"spec": "style/inverse_methods_spec.rb:53", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!foo&.none? { |f| f.even? }",
+""],
+"offenses": []},
+{"spec": "style/inverse_methods_spec.rb:85", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!(foo.any? &:working?)",
+""],
+"corrected": [
+"foo.none? &:working?",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `none?` instead of inverting `any?`.","correctable":true,"safe":true,"edits":[[0,2,""],[6,10,"none?"],[21,22,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:96", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo != !(bar == baz)",
+""],
+"corrected": [
+"foo != (bar != baz)",
+""],
+"offenses": [{"at":[1,8,1,20,13],"severity":"convention","message":"Use `!=` instead of inverting `==`.","correctable":true,"safe":true,"edits":[[7,8,""],[13,15,"!="]]}]},
+{"spec": "style/inverse_methods_spec.rb:107", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo != not(bar == baz)",
+""],
+"corrected": [
+"foo != (bar != baz)",
+""],
+"offenses": [{"at":[1,8,1,22,15],"severity":"convention","message":"Use `!=` instead of inverting `==`.","correctable":true,"safe":true,"edits":[[7,10,""],[15,17,"!="]]}]},
+{"spec": "style/inverse_methods_spec.rb:118", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo + !(bar < baz)",
+""],
+"corrected": [
+"foo + (bar >= baz)",
+""],
+"offenses": [{"at":[1,7,1,18,12],"severity":"convention","message":"Use `>=` instead of inverting `<`.","correctable":true,"safe":true,"edits":[[6,7,""],[12,13,">="]]}]},
+{"spec": "style/inverse_methods_spec.rb:129", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo[!(bar == baz)]",
+""],
+"corrected": [
+"foo[bar != baz]",
+""],
+"offenses": [{"at":[1,5,1,17,13],"severity":"convention","message":"Use `!=` instead of inverting `==`.","correctable":true,"safe":true,"edits":[[4,6,""],[10,12,"!="],[16,17,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:140", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"do_something(!(bar == baz))",
+""],
+"corrected": [
+"do_something(bar != baz)",
+""],
+"offenses": [{"at":[1,14,1,26,13],"severity":"convention","message":"Use `!=` instead of inverting `==`.","correctable":true,"safe":true,"edits":[[13,15,""],[19,21,"!="],[25,26,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:151", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!(foo&.any? &:working?)",
+""],
+"offenses": []},
+{"spec": "style/inverse_methods_spec.rb:157", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": ["foo.none?"],
+"offenses": []},
+{"spec": "style/inverse_methods_spec.rb:161", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": ["!!(string =~ /^\\w+$/)"],
+"offenses": []},
+{"spec": "style/inverse_methods_spec.rb:165", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": ["!!foo.reject { |e| !e }"],
+"offenses": []},
+{"spec": "style/inverse_methods_spec.rb:169", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"class TestClass",
+"  def test_method",
+"    [1, 2, 3, 4].select do |number|",
+"      next if number == 4",
+"",
+"      number != 2",
+"    end",
+"  end",
+"end",
+""],
+"offenses": []},
+{"spec": "style/inverse_methods_spec.rb:224", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!foo.any?",
+""],
+"corrected": [
+"foo.none?",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Use `none?` instead of inverting `any?`.","correctable":true,"safe":true,"edits":[[0,1,""],[5,9,"none?"]]}]},
+{"spec": "style/inverse_methods_spec.rb:224", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!foo.even?",
+""],
+"corrected": [
+"foo.odd?",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Use `odd?` instead of inverting `even?`.","correctable":true,"safe":true,"edits":[[0,1,""],[5,10,"odd?"]]}]},
+{"spec": "style/inverse_methods_spec.rb:224", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!foo.present?",
+""],
+"corrected": [
+"foo.blank?",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use `blank?` instead of inverting `present?`.","correctable":true,"safe":true,"edits":[[0,1,""],[5,13,"blank?"]]}]},
+{"spec": "style/inverse_methods_spec.rb:224", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!foo.include?",
+""],
+"corrected": [
+"foo.exclude?",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use `exclude?` instead of inverting `include?`.","correctable":true,"safe":true,"edits":[[0,1,""],[5,13,"exclude?"]]}]},
+{"spec": "style/inverse_methods_spec.rb:224", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!foo.none?",
+""],
+"corrected": [
+"foo.any?",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Use `any?` instead of inverting `none?`.","correctable":true,"safe":true,"edits":[[0,1,""],[5,10,"any?"]]}]},
+{"spec": "style/inverse_methods_spec.rb:224", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!foo.odd?",
+""],
+"corrected": [
+"foo.even?",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Use `even?` instead of inverting `odd?`.","correctable":true,"safe":true,"edits":[[0,1,""],[5,9,"even?"]]}]},
+{"spec": "style/inverse_methods_spec.rb:224", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!foo.blank?",
+""],
+"corrected": [
+"foo.present?",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Use `present?` instead of inverting `blank?`.","correctable":true,"safe":true,"edits":[[0,1,""],[5,11,"present?"]]}]},
+{"spec": "style/inverse_methods_spec.rb:224", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!foo.exclude?",
+""],
+"corrected": [
+"foo.include?",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use `include?` instead of inverting `exclude?`.","correctable":true,"safe":true,"edits":[[0,1,""],[5,13,"include?"]]}]},
+{"spec": "style/inverse_methods_spec.rb:242", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!(foo == bar)",
+""],
+"corrected": [
+"foo != bar",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use `!=` instead of inverting `==`.","correctable":true,"safe":true,"edits":[[0,2,""],[6,8,"!="],[12,13,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:253", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"not (foo == bar)",
+""],
+"corrected": [
+"foo != bar",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `!=` instead of inverting `==`.","correctable":true,"safe":true,"edits":[[0,5,""],[9,11,"!="],[15,16,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:242", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!(foo != bar)",
+""],
+"corrected": [
+"foo == bar",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use `==` instead of inverting `!=`.","correctable":true,"safe":true,"edits":[[0,2,""],[6,8,"=="],[12,13,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:253", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"not (foo != bar)",
+""],
+"corrected": [
+"foo == bar",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `==` instead of inverting `!=`.","correctable":true,"safe":true,"edits":[[0,5,""],[9,11,"=="],[15,16,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:242", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!(foo =~ bar)",
+""],
+"corrected": [
+"foo !~ bar",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use `!~` instead of inverting `=~`.","correctable":true,"safe":true,"edits":[[0,2,""],[6,8,"!~"],[12,13,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:253", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"not (foo =~ bar)",
+""],
+"corrected": [
+"foo !~ bar",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `!~` instead of inverting `=~`.","correctable":true,"safe":true,"edits":[[0,5,""],[9,11,"!~"],[15,16,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:242", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!(foo !~ bar)",
+""],
+"corrected": [
+"foo =~ bar",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use `=~` instead of inverting `!~`.","correctable":true,"safe":true,"edits":[[0,2,""],[6,8,"=~"],[12,13,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:253", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"not (foo !~ bar)",
+""],
+"corrected": [
+"foo =~ bar",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `=~` instead of inverting `!~`.","correctable":true,"safe":true,"edits":[[0,5,""],[9,11,"=~"],[15,16,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:242", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!(foo < bar)",
+""],
+"corrected": [
+"foo >= bar",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Use `>=` instead of inverting `<`.","correctable":true,"safe":true,"edits":[[0,2,""],[6,7,">="],[11,12,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:253", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"not (foo < bar)",
+""],
+"corrected": [
+"foo >= bar",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Use `>=` instead of inverting `<`.","correctable":true,"safe":true,"edits":[[0,5,""],[9,10,">="],[14,15,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:242", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!(foo > bar)",
+""],
+"corrected": [
+"foo <= bar",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Use `<=` instead of inverting `>`.","correctable":true,"safe":true,"edits":[[0,2,""],[6,7,"<="],[11,12,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:253", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"not (foo > bar)",
+""],
+"corrected": [
+"foo <= bar",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Use `<=` instead of inverting `>`.","correctable":true,"safe":true,"edits":[[0,5,""],[9,10,"<="],[14,15,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:265", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!nullable&.any?(&:odd)",
+""],
+"offenses": []},
+{"spec": "style/inverse_methods_spec.rb:271", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!nullable&.none?(&:odd)",
+""],
+"offenses": []},
+{"spec": "style/inverse_methods_spec.rb:277", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!nullable&.<(0)",
+""],
+"offenses": []},
+{"spec": "style/inverse_methods_spec.rb:283", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!nullable&.<=(0)",
+""],
+"offenses": []},
+{"spec": "style/inverse_methods_spec.rb:289", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!nullable&.>(0)",
+""],
+"offenses": []},
+{"spec": "style/inverse_methods_spec.rb:295", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!nullable&.>=(0)",
+""],
+"offenses": []},
+{"spec": "style/inverse_methods_spec.rb:301", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"klass = self.class",
+"!(klass < BaseClass)",
+""],
+"offenses": []},
+{"spec": "style/inverse_methods_spec.rb:308", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"klass = self.class",
+"!(BaseClass < klass)",
+""],
+"offenses": []},
+{"spec": "style/inverse_methods_spec.rb:315", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"klass = self.class",
+"!(klass < FOO_BAR)",
+""],
+"corrected": [
+"klass = self.class",
+"klass >= FOO_BAR",
+""],
+"offenses": [{"at":[2,1,2,18,18],"severity":"convention","message":"Use `>=` instead of inverting `<`.","correctable":true,"safe":true,"edits":[[19,21,""],[27,28,">="],[36,37,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:328", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"klass = self.class",
+"!(FOO_BAR < klass)",
+""],
+"corrected": [
+"klass = self.class",
+"FOO_BAR >= klass",
+""],
+"offenses": [{"at":[2,1,2,18,18],"severity":"convention","message":"Use `>=` instead of inverting `<`.","correctable":true,"safe":true,"edits":[[19,21,""],[29,30,">="],[36,37,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:60", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!foo.none? { _1.even? }",
+""],
+"corrected": [
+"foo.any? { _1.even? }",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Use `any?` instead of inverting `none?`.","correctable":true,"safe":true,"edits":[[0,1,""],[5,10,"any?"]]}]},
+{"spec": "style/inverse_methods_spec.rb:73", "ruby": "3.4", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!foo.none? { it.even? }",
+""],
+"corrected": [
+"foo.any? { it.even? }",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Use `any?` instead of inverting `none?`.","correctable":true,"safe":true,"edits":[[0,1,""],[5,10,"any?"]]}]},
+{"spec": "style/inverse_methods_spec.rb:195", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"not foo.none?",
+""],
+"corrected": [
+"foo.any?",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use `any?` instead of inverting `none?`.","correctable":true,"safe":true,"edits":[[0,4,""],[8,13,"any?"]]}]},
+{"spec": "style/inverse_methods_spec.rb:184", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!$foo.none?",
+""],
+"corrected": [
+"$foo.any?",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Use `any?` instead of inverting `none?`.","correctable":true,"safe":true,"edits":[[0,1,""],[6,11,"any?"]]}]},
+{"spec": "style/inverse_methods_spec.rb:195", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"not $foo.none?",
+""],
+"corrected": [
+"$foo.any?",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use `any?` instead of inverting `none?`.","correctable":true,"safe":true,"edits":[[0,4,""],[9,14,"any?"]]}]},
+{"spec": "style/inverse_methods_spec.rb:184", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!@foo.none?",
+""],
+"corrected": [
+"@foo.any?",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Use `any?` instead of inverting `none?`.","correctable":true,"safe":true,"edits":[[0,1,""],[6,11,"any?"]]}]},
+{"spec": "style/inverse_methods_spec.rb:195", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"not @foo.none?",
+""],
+"corrected": [
+"@foo.any?",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use `any?` instead of inverting `none?`.","correctable":true,"safe":true,"edits":[[0,4,""],[9,14,"any?"]]}]},
+{"spec": "style/inverse_methods_spec.rb:184", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!@@foo.none?",
+""],
+"corrected": [
+"@@foo.any?",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Use `any?` instead of inverting `none?`.","correctable":true,"safe":true,"edits":[[0,1,""],[7,12,"any?"]]}]},
+{"spec": "style/inverse_methods_spec.rb:195", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"not @@foo.none?",
+""],
+"corrected": [
+"@@foo.any?",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Use `any?` instead of inverting `none?`.","correctable":true,"safe":true,"edits":[[0,4,""],[10,15,"any?"]]}]},
+{"spec": "style/inverse_methods_spec.rb:184", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!FOO.none?",
+""],
+"corrected": [
+"FOO.any?",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Use `any?` instead of inverting `none?`.","correctable":true,"safe":true,"edits":[[0,1,""],[5,10,"any?"]]}]},
+{"spec": "style/inverse_methods_spec.rb:195", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"not FOO.none?",
+""],
+"corrected": [
+"FOO.any?",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use `any?` instead of inverting `none?`.","correctable":true,"safe":true,"edits":[[0,4,""],[8,13,"any?"]]}]},
+{"spec": "style/inverse_methods_spec.rb:184", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!FOO::BAR.none?",
+""],
+"corrected": [
+"FOO::BAR.any?",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Use `any?` instead of inverting `none?`.","correctable":true,"safe":true,"edits":[[0,1,""],[10,15,"any?"]]}]},
+{"spec": "style/inverse_methods_spec.rb:195", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"not FOO::BAR.none?",
+""],
+"corrected": [
+"FOO::BAR.any?",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `any?` instead of inverting `none?`.","correctable":true,"safe":true,"edits":[[0,4,""],[13,18,"any?"]]}]},
+{"spec": "style/inverse_methods_spec.rb:184", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!foo[\"bar\"].none?",
+""],
+"corrected": [
+"foo[\"bar\"].any?",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `any?` instead of inverting `none?`.","correctable":true,"safe":true,"edits":[[0,1,""],[12,17,"any?"]]}]},
+{"spec": "style/inverse_methods_spec.rb:195", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"not foo[\"bar\"].none?",
+""],
+"corrected": [
+"foo[\"bar\"].any?",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `any?` instead of inverting `none?`.","correctable":true,"safe":true,"edits":[[0,4,""],[15,20,"any?"]]}]},
+{"spec": "style/inverse_methods_spec.rb:184", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"!foo.bar.none?",
+""],
+"corrected": [
+"foo.bar.any?",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use `any?` instead of inverting `none?`.","correctable":true,"safe":true,"edits":[[0,1,""],[9,14,"any?"]]}]},
+{"spec": "style/inverse_methods_spec.rb:195", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"not foo.bar.none?",
+""],
+"corrected": [
+"foo.bar.any?",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `any?` instead of inverting `none?`.","correctable":true,"safe":true,"edits":[[0,4,""],[12,17,"any?"]]}]},
+{"spec": "style/inverse_methods_spec.rb:346", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.select { |e| !e }",
+""],
+"corrected": [
+"foo.reject { |e| e }",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use `reject` instead of inverting `select`.","correctable":true,"safe":true,"edits":[[4,10,"reject"],[17,18,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:357", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo&.select { |e| !e }",
+""],
+"corrected": [
+"foo&.reject { |e| e }",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `reject` instead of inverting `select`.","correctable":true,"safe":true,"edits":[[5,11,"reject"],[18,19,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:368", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.select do |e|",
+"  something",
+"  !e.bar",
+"end",
+""],
+"corrected": [
+"foo.reject do |e|",
+"  something",
+"  e.bar",
+"end",
+""],
+"offenses": [{"at":[1,1,4,3,42],"severity":"convention","message":"Use `reject` instead of inverting `select`.","correctable":true,"safe":true,"edits":[[4,10,"reject"],[32,33,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:385", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo&.select do |e|",
+"  something",
+"  e&.bar&.!",
+"end",
+""],
+"corrected": [
+"foo&.reject do |e|",
+"  something",
+"  e&.bar",
+"end",
+""],
+"offenses": [{"at":[1,1,4,3,46],"severity":"convention","message":"Use `reject` instead of inverting `select`.","correctable":true,"safe":true,"edits":[[5,11,"reject"],[39,42,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:402", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.select { |e| e != 2 }",
+""],
+"corrected": [
+"foo.reject { |e| e == 2 }",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Use `reject` instead of inverting `select`.","correctable":true,"safe":true,"edits":[[4,10,"reject"],[19,21,"=="]]}]},
+{"spec": "style/inverse_methods_spec.rb:413", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.select do |e|",
+"  something",
+"  something_else",
+"  e != 2",
+"end",
+""],
+"corrected": [
+"foo.reject do |e|",
+"  something",
+"  something_else",
+"  e == 2",
+"end",
+""],
+"offenses": [{"at":[1,1,5,3,59],"severity":"convention","message":"Use `reject` instead of inverting `select`.","correctable":true,"safe":true,"edits":[[4,10,"reject"],[51,53,"=="]]}]},
+{"spec": "style/inverse_methods_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"y.select { |key, _value| !(key =~ /c\\d/) }",
+""],
+"corrected": [
+"y.reject { |key, _value| (key =~ /c\\d/) }",
+""],
+"offenses": [{"at":[1,1,1,42,42],"severity":"convention","message":"Use `reject` instead of inverting `select`.","correctable":true,"safe":true,"edits":[[2,8,"reject"],[25,26,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:443", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.select { |e| !e.bar? }",
+""],
+"corrected": [
+"foo.reject { |e| e.bar? }",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Use `reject` instead of inverting `select`.","correctable":true,"safe":true,"edits":[[4,10,"reject"],[17,18,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:454", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.select { |e| e.bar?.! }",
+""],
+"corrected": [
+"foo.reject { |e| e.bar? }",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"convention","message":"Use `reject` instead of inverting `select`.","correctable":true,"safe":true,"edits":[[4,10,"reject"],[23,25,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:465", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo&.select { |e| e&.bar?&.! }",
+""],
+"corrected": [
+"foo&.reject { |e| e&.bar? }",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Use `reject` instead of inverting `select`.","correctable":true,"safe":true,"edits":[[5,11,"reject"],[25,28,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:476", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.select { |e| e.bar?.  ! }",
+""],
+"corrected": [
+"foo.reject { |e| e.bar? }",
+""],
+"offenses": [{"at":[1,1,1,29,29],"severity":"convention","message":"Use `reject` instead of inverting `select`.","correctable":true,"safe":true,"edits":[[4,10,"reject"],[23,27,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:487", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"puts 1 if !foo.select { |e| !e.bar? }",
+""],
+"corrected": [
+"puts 1 if !foo.reject { |e| e.bar? }",
+""],
+"offenses": [{"at":[1,12,1,37,26],"severity":"convention","message":"Use `reject` instead of inverting `select`.","correctable":true,"safe":true,"edits":[[15,21,"reject"],[28,29,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:498", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.select do |e|",
+"  !e.bar",
+"end",
+""],
+"corrected": [
+"foo.reject do |e|",
+"  e.bar",
+"end",
+""],
+"offenses": [{"at":[1,1,3,3,30],"severity":"convention","message":"Use `reject` instead of inverting `select`.","correctable":true,"safe":true,"edits":[[4,10,"reject"],[20,21,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:346", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.reject { |e| !e }",
+""],
+"corrected": [
+"foo.select { |e| e }",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use `select` instead of inverting `reject`.","correctable":true,"safe":true,"edits":[[4,10,"select"],[17,18,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:357", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo&.reject { |e| !e }",
+""],
+"corrected": [
+"foo&.select { |e| e }",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `select` instead of inverting `reject`.","correctable":true,"safe":true,"edits":[[5,11,"select"],[18,19,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:368", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.reject do |e|",
+"  something",
+"  !e.bar",
+"end",
+""],
+"corrected": [
+"foo.select do |e|",
+"  something",
+"  e.bar",
+"end",
+""],
+"offenses": [{"at":[1,1,4,3,42],"severity":"convention","message":"Use `select` instead of inverting `reject`.","correctable":true,"safe":true,"edits":[[4,10,"select"],[32,33,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:385", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo&.reject do |e|",
+"  something",
+"  e&.bar&.!",
+"end",
+""],
+"corrected": [
+"foo&.select do |e|",
+"  something",
+"  e&.bar",
+"end",
+""],
+"offenses": [{"at":[1,1,4,3,46],"severity":"convention","message":"Use `select` instead of inverting `reject`.","correctable":true,"safe":true,"edits":[[5,11,"select"],[39,42,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:402", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.reject { |e| e != 2 }",
+""],
+"corrected": [
+"foo.select { |e| e == 2 }",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Use `select` instead of inverting `reject`.","correctable":true,"safe":true,"edits":[[4,10,"select"],[19,21,"=="]]}]},
+{"spec": "style/inverse_methods_spec.rb:413", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.reject do |e|",
+"  something",
+"  something_else",
+"  e != 2",
+"end",
+""],
+"corrected": [
+"foo.select do |e|",
+"  something",
+"  something_else",
+"  e == 2",
+"end",
+""],
+"offenses": [{"at":[1,1,5,3,59],"severity":"convention","message":"Use `select` instead of inverting `reject`.","correctable":true,"safe":true,"edits":[[4,10,"select"],[51,53,"=="]]}]},
+{"spec": "style/inverse_methods_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"y.reject { |key, _value| !(key =~ /c\\d/) }",
+""],
+"corrected": [
+"y.select { |key, _value| (key =~ /c\\d/) }",
+""],
+"offenses": [{"at":[1,1,1,42,42],"severity":"convention","message":"Use `select` instead of inverting `reject`.","correctable":true,"safe":true,"edits":[[2,8,"select"],[25,26,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:443", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.reject { |e| !e.bar? }",
+""],
+"corrected": [
+"foo.select { |e| e.bar? }",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Use `select` instead of inverting `reject`.","correctable":true,"safe":true,"edits":[[4,10,"select"],[17,18,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:454", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.reject { |e| e.bar?.! }",
+""],
+"corrected": [
+"foo.select { |e| e.bar? }",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"convention","message":"Use `select` instead of inverting `reject`.","correctable":true,"safe":true,"edits":[[4,10,"select"],[23,25,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:465", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo&.reject { |e| e&.bar?&.! }",
+""],
+"corrected": [
+"foo&.select { |e| e&.bar? }",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Use `select` instead of inverting `reject`.","correctable":true,"safe":true,"edits":[[5,11,"select"],[25,28,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:476", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.reject { |e| e.bar?.  ! }",
+""],
+"corrected": [
+"foo.select { |e| e.bar? }",
+""],
+"offenses": [{"at":[1,1,1,29,29],"severity":"convention","message":"Use `select` instead of inverting `reject`.","correctable":true,"safe":true,"edits":[[4,10,"select"],[23,27,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:487", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"puts 1 if !foo.reject { |e| !e.bar? }",
+""],
+"corrected": [
+"puts 1 if !foo.select { |e| e.bar? }",
+""],
+"offenses": [{"at":[1,12,1,37,26],"severity":"convention","message":"Use `select` instead of inverting `reject`.","correctable":true,"safe":true,"edits":[[15,21,"select"],[28,29,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:498", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.reject do |e|",
+"  !e.bar",
+"end",
+""],
+"corrected": [
+"foo.select do |e|",
+"  e.bar",
+"end",
+""],
+"offenses": [{"at":[1,1,3,3,30],"severity":"convention","message":"Use `select` instead of inverting `reject`.","correctable":true,"safe":true,"edits":[[4,10,"select"],[20,21,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:346", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.select! { |e| !e }",
+""],
+"corrected": [
+"foo.reject! { |e| e }",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `reject!` instead of inverting `select!`.","correctable":true,"safe":true,"edits":[[4,11,"reject!"],[18,19,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:357", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo&.select! { |e| !e }",
+""],
+"corrected": [
+"foo&.reject! { |e| e }",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Use `reject!` instead of inverting `select!`.","correctable":true,"safe":true,"edits":[[5,12,"reject!"],[19,20,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:368", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.select! do |e|",
+"  something",
+"  !e.bar",
+"end",
+""],
+"corrected": [
+"foo.reject! do |e|",
+"  something",
+"  e.bar",
+"end",
+""],
+"offenses": [{"at":[1,1,4,3,43],"severity":"convention","message":"Use `reject!` instead of inverting `select!`.","correctable":true,"safe":true,"edits":[[4,11,"reject!"],[33,34,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:385", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo&.select! do |e|",
+"  something",
+"  e&.bar&.!",
+"end",
+""],
+"corrected": [
+"foo&.reject! do |e|",
+"  something",
+"  e&.bar",
+"end",
+""],
+"offenses": [{"at":[1,1,4,3,47],"severity":"convention","message":"Use `reject!` instead of inverting `select!`.","correctable":true,"safe":true,"edits":[[5,12,"reject!"],[40,43,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:402", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.select! { |e| e != 2 }",
+""],
+"corrected": [
+"foo.reject! { |e| e == 2 }",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Use `reject!` instead of inverting `select!`.","correctable":true,"safe":true,"edits":[[4,11,"reject!"],[20,22,"=="]]}]},
+{"spec": "style/inverse_methods_spec.rb:413", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.select! do |e|",
+"  something",
+"  something_else",
+"  e != 2",
+"end",
+""],
+"corrected": [
+"foo.reject! do |e|",
+"  something",
+"  something_else",
+"  e == 2",
+"end",
+""],
+"offenses": [{"at":[1,1,5,3,60],"severity":"convention","message":"Use `reject!` instead of inverting `select!`.","correctable":true,"safe":true,"edits":[[4,11,"reject!"],[52,54,"=="]]}]},
+{"spec": "style/inverse_methods_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"y.select! { |key, _value| !(key =~ /c\\d/) }",
+""],
+"corrected": [
+"y.reject! { |key, _value| (key =~ /c\\d/) }",
+""],
+"offenses": [{"at":[1,1,1,43,43],"severity":"convention","message":"Use `reject!` instead of inverting `select!`.","correctable":true,"safe":true,"edits":[[2,9,"reject!"],[26,27,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:443", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.select! { |e| !e.bar? }",
+""],
+"corrected": [
+"foo.reject! { |e| e.bar? }",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"convention","message":"Use `reject!` instead of inverting `select!`.","correctable":true,"safe":true,"edits":[[4,11,"reject!"],[18,19,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:454", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.select! { |e| e.bar?.! }",
+""],
+"corrected": [
+"foo.reject! { |e| e.bar? }",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Use `reject!` instead of inverting `select!`.","correctable":true,"safe":true,"edits":[[4,11,"reject!"],[24,26,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:465", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo&.select! { |e| e&.bar?&.! }",
+""],
+"corrected": [
+"foo&.reject! { |e| e&.bar? }",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Use `reject!` instead of inverting `select!`.","correctable":true,"safe":true,"edits":[[5,12,"reject!"],[26,29,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:476", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.select! { |e| e.bar?.  ! }",
+""],
+"corrected": [
+"foo.reject! { |e| e.bar? }",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Use `reject!` instead of inverting `select!`.","correctable":true,"safe":true,"edits":[[4,11,"reject!"],[24,28,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:487", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"puts 1 if !foo.select! { |e| !e.bar? }",
+""],
+"corrected": [
+"puts 1 if !foo.reject! { |e| e.bar? }",
+""],
+"offenses": [{"at":[1,12,1,38,27],"severity":"convention","message":"Use `reject!` instead of inverting `select!`.","correctable":true,"safe":true,"edits":[[15,22,"reject!"],[29,30,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:498", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.select! do |e|",
+"  !e.bar",
+"end",
+""],
+"corrected": [
+"foo.reject! do |e|",
+"  e.bar",
+"end",
+""],
+"offenses": [{"at":[1,1,3,3,31],"severity":"convention","message":"Use `reject!` instead of inverting `select!`.","correctable":true,"safe":true,"edits":[[4,11,"reject!"],[21,22,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:346", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.reject! { |e| !e }",
+""],
+"corrected": [
+"foo.select! { |e| e }",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `select!` instead of inverting `reject!`.","correctable":true,"safe":true,"edits":[[4,11,"select!"],[18,19,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:357", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo&.reject! { |e| !e }",
+""],
+"corrected": [
+"foo&.select! { |e| e }",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Use `select!` instead of inverting `reject!`.","correctable":true,"safe":true,"edits":[[5,12,"select!"],[19,20,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:368", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.reject! do |e|",
+"  something",
+"  !e.bar",
+"end",
+""],
+"corrected": [
+"foo.select! do |e|",
+"  something",
+"  e.bar",
+"end",
+""],
+"offenses": [{"at":[1,1,4,3,43],"severity":"convention","message":"Use `select!` instead of inverting `reject!`.","correctable":true,"safe":true,"edits":[[4,11,"select!"],[33,34,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:385", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo&.reject! do |e|",
+"  something",
+"  e&.bar&.!",
+"end",
+""],
+"corrected": [
+"foo&.select! do |e|",
+"  something",
+"  e&.bar",
+"end",
+""],
+"offenses": [{"at":[1,1,4,3,47],"severity":"convention","message":"Use `select!` instead of inverting `reject!`.","correctable":true,"safe":true,"edits":[[5,12,"select!"],[40,43,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:402", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.reject! { |e| e != 2 }",
+""],
+"corrected": [
+"foo.select! { |e| e == 2 }",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Use `select!` instead of inverting `reject!`.","correctable":true,"safe":true,"edits":[[4,11,"select!"],[20,22,"=="]]}]},
+{"spec": "style/inverse_methods_spec.rb:413", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.reject! do |e|",
+"  something",
+"  something_else",
+"  e != 2",
+"end",
+""],
+"corrected": [
+"foo.select! do |e|",
+"  something",
+"  something_else",
+"  e == 2",
+"end",
+""],
+"offenses": [{"at":[1,1,5,3,60],"severity":"convention","message":"Use `select!` instead of inverting `reject!`.","correctable":true,"safe":true,"edits":[[4,11,"select!"],[52,54,"=="]]}]},
+{"spec": "style/inverse_methods_spec.rb:432", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"y.reject! { |key, _value| !(key =~ /c\\d/) }",
+""],
+"corrected": [
+"y.select! { |key, _value| (key =~ /c\\d/) }",
+""],
+"offenses": [{"at":[1,1,1,43,43],"severity":"convention","message":"Use `select!` instead of inverting `reject!`.","correctable":true,"safe":true,"edits":[[2,9,"select!"],[26,27,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:443", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.reject! { |e| !e.bar? }",
+""],
+"corrected": [
+"foo.select! { |e| e.bar? }",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"convention","message":"Use `select!` instead of inverting `reject!`.","correctable":true,"safe":true,"edits":[[4,11,"select!"],[18,19,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:454", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.reject! { |e| e.bar?.! }",
+""],
+"corrected": [
+"foo.select! { |e| e.bar? }",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Use `select!` instead of inverting `reject!`.","correctable":true,"safe":true,"edits":[[4,11,"select!"],[24,26,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:465", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo&.reject! { |e| e&.bar?&.! }",
+""],
+"corrected": [
+"foo&.select! { |e| e&.bar? }",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Use `select!` instead of inverting `reject!`.","correctable":true,"safe":true,"edits":[[5,12,"select!"],[26,29,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:476", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.reject! { |e| e.bar?.  ! }",
+""],
+"corrected": [
+"foo.select! { |e| e.bar? }",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Use `select!` instead of inverting `reject!`.","correctable":true,"safe":true,"edits":[[4,11,"select!"],[24,28,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:487", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"puts 1 if !foo.reject! { |e| !e.bar? }",
+""],
+"corrected": [
+"puts 1 if !foo.select! { |e| e.bar? }",
+""],
+"offenses": [{"at":[1,12,1,38,27],"severity":"convention","message":"Use `select!` instead of inverting `reject!`.","correctable":true,"safe":true,"edits":[[15,22,"select!"],[29,30,""]]}]},
+{"spec": "style/inverse_methods_spec.rb:498", "ruby": "2.7", "bare": true, "config": {"Style/InverseMethods":{"InverseMethods":{":any?":{"$symbol":"none?"},":even?":{"$symbol":"odd?"},":present?":{"$symbol":"blank?"},":include?":{"$symbol":"exclude?"},":==":{"$symbol":"!="},":=~":{"$symbol":"!~"},":<":{"$symbol":">="},":>":{"$symbol":"<="}},"InverseBlocks":{":select":{"$symbol":"reject"},":select!":{"$symbol":"reject!"}}}},
+"source": [
+"foo.reject! do |e|",
+"  !e.bar",
+"end",
+""],
+"corrected": [
+"foo.select! do |e|",
+"  e.bar",
+"end",
+""],
+"offenses": [{"at":[1,1,3,3,31],"severity":"convention","message":"Use `select!` instead of inverting `reject!`.","correctable":true,"safe":true,"edits":[[4,11,"select!"],[21,22,""]]}]}
+]
+}

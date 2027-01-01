@@ -1,0 +1,77 @@
+{
+"cop": "Style/EmptyHeredoc",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/empty_heredoc_spec.rb:4", "ruby": "2.7",
+"source": [
+"<<~EOS",
+"EOS",
+""],
+"corrected": [
+"''",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Use an empty string literal instead of heredoc.","correctable":true,"safe":true,"edits":[[0,6,"''"],[7,11,""]]}]},
+{"spec": "style/empty_heredoc_spec.rb:16", "ruby": "2.7",
+"source": [
+"<<-EOS",
+"EOS",
+""],
+"corrected": [
+"''",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Use an empty string literal instead of heredoc.","correctable":true,"safe":true,"edits":[[0,6,"''"],[7,11,""]]}]},
+{"spec": "style/empty_heredoc_spec.rb:28", "ruby": "2.7",
+"source": [
+"<<EOS",
+"EOS",
+""],
+"corrected": [
+"''",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"convention","message":"Use an empty string literal instead of heredoc.","correctable":true,"safe":true,"edits":[[0,5,"''"],[6,10,""]]}]},
+{"spec": "style/empty_heredoc_spec.rb:40", "ruby": "2.7",
+"source": [
+"do_something(<<~EOS)",
+"EOS",
+""],
+"corrected": [
+"do_something('')",
+""],
+"offenses": [{"at":[1,14,1,19,6],"severity":"convention","message":"Use an empty string literal instead of heredoc.","correctable":true,"safe":true,"edits":[[13,19,"''"],[21,25,""]]}]},
+{"spec": "style/empty_heredoc_spec.rb:52", "ruby": "2.7",
+"source": [
+"do_something(<<~EOS, arg)",
+"EOS",
+""],
+"corrected": [
+"do_something('', arg)",
+""],
+"offenses": [{"at":[1,14,1,19,6],"severity":"convention","message":"Use an empty string literal instead of heredoc.","correctable":true,"safe":true,"edits":[[13,19,"''"],[26,30,""]]}]},
+{"spec": "style/empty_heredoc_spec.rb:64", "ruby": "2.7",
+"source": [
+"<<~EOS",
+"  Hello.",
+"EOS",
+""],
+"offenses": []},
+{"spec": "style/empty_heredoc_spec.rb:72", "ruby": "2.7",
+"source": [
+"foo(<<~`SH`)",
+"SH",
+""],
+"offenses": []},
+{"spec": "style/empty_heredoc_spec.rb:84", "ruby": "2.7", "config": {"Style/StringLiterals":{"EnforcedStyle":"double_quotes"}},
+"source": [
+"<<~EOS",
+"EOS",
+""],
+"corrected": [
+"\"\"",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Use an empty string literal instead of heredoc.","correctable":true,"safe":true,"edits":[[0,6,"\"\""],[7,11,""]]}]}
+]
+}

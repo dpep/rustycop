@@ -1,0 +1,63 @@
+{
+"cop": "Style/EnvHome",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/env_home_spec.rb:4", "ruby": "2.7",
+"source": [
+"ENV['HOME']",
+""],
+"corrected": [
+"Dir.home",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Use `Dir.home` instead.","correctable":true,"safe":false,"edits":[[0,11,"Dir.home"]]}]},
+{"spec": "style/env_home_spec.rb:15", "ruby": "2.7",
+"source": [
+"ENV.fetch('HOME')",
+""],
+"corrected": [
+"Dir.home",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `Dir.home` instead.","correctable":true,"safe":false,"edits":[[0,17,"Dir.home"]]}]},
+{"spec": "style/env_home_spec.rb:26", "ruby": "2.7",
+"source": [
+"ENV.fetch('HOME', nil)",
+""],
+"corrected": [
+"Dir.home",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `Dir.home` instead.","correctable":true,"safe":false,"edits":[[0,22,"Dir.home"]]}]},
+{"spec": "style/env_home_spec.rb:37", "ruby": "2.7",
+"source": [
+"::ENV['HOME']",
+""],
+"corrected": [
+"Dir.home",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use `Dir.home` instead.","correctable":true,"safe":false,"edits":[[0,13,"Dir.home"]]}]},
+{"spec": "style/env_home_spec.rb:48", "ruby": "2.7",
+"source": [
+"Dir.home",
+""],
+"offenses": []},
+{"spec": "style/env_home_spec.rb:54", "ruby": "2.7",
+"source": [
+"ENV['HOME'] = '/home/foo'",
+""],
+"offenses": []},
+{"spec": "style/env_home_spec.rb:60", "ruby": "2.7",
+"source": [
+"ENV.fetch('HOME', default)",
+""],
+"offenses": []},
+{"spec": "style/env_home_spec.rb:66", "ruby": "2.7",
+"source": [
+"ENV.fetch('HOME') { default }",
+""],
+"offenses": []}
+]
+}

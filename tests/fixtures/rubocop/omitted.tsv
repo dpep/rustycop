@@ -1,0 +1,16 @@
+cop	spec	reason	times
+Lint/DuplicateMethods	lint/duplicate_methods_spec.rb:1028	needs more than its source and config: stubs, files on disk, options, LSP mode or an earlier file	1
+Lint/DuplicateMethods	lint/duplicate_methods_spec.rb:1134	needs more than its source and config: stubs, files on disk, options, LSP mode or an earlier file	1
+Lint/DuplicateMethods	lint/duplicate_methods_spec.rb:1174	needs more than its source and config: stubs, files on disk, options, LSP mode or an earlier file	1
+Lint/DuplicateMethods	lint/duplicate_methods_spec.rb:1218	needs more than its source and config: stubs, files on disk, options, LSP mode or an earlier file	1
+Lint/DuplicateMethods	lint/duplicate_methods_spec.rb:180	needs more than its source and config: stubs, files on disk, options, LSP mode or an earlier file	7
+Lint/RedundantCopDisableDirective	lint/redundant_cop_disable_directive_spec.rb:156	needs more than its source and config: stubs, files on disk, options, LSP mode or an earlier file	1
+Lint/RedundantCopDisableDirective	lint/redundant_cop_disable_directive_spec.rb:171	needs more than its source and config: stubs, files on disk, options, LSP mode or an earlier file	1
+Lint/RedundantCopDisableDirective	lint/redundant_cop_disable_directive_spec.rb:178	needs more than its source and config: stubs, files on disk, options, LSP mode or an earlier file	1
+Lint/RedundantCopDisableDirective	lint/redundant_cop_disable_directive_spec.rb:189	needs more than its source and config: stubs, files on disk, options, LSP mode or an earlier file	1
+Lint/ScriptPermission	lint/script_permission_spec.rb:33	needs more than its source and config: stubs, files on disk, options, LSP mode or an earlier file	1
+Lint/ScriptPermission	lint/script_permission_spec.rb:50	needs more than its source and config: stubs, files on disk, options, LSP mode or an earlier file	1
+Lint/ScriptPermission	lint/script_permission_spec.rb:64	needs more than its source and config: stubs, files on disk, options, LSP mode or an earlier file	1
+Metrics/ClassLength	metrics/class_length_spec.rb:171	needs more than its source and config: stubs, files on disk, options, LSP mode or an earlier file	1
+Style/Copyright	style/copyright_spec.rb:136	RuboCop raises outside the spec: RuboCop::Warning	1
+Style/RedundantArgument	style/redundant_argument_spec.rb:143	config value is not UTF-8	1

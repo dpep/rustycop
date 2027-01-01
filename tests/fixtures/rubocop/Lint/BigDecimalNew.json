@@ -1,0 +1,31 @@
+{
+"cop": "Lint/BigDecimalNew",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/big_decimal_new_spec.rb:4", "ruby": "2.7",
+"source": [
+"BigDecimal.new(123.456, 3)",
+""],
+"corrected": [
+"BigDecimal(123.456, 3)",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"warning","message":"`BigDecimal.new()` is deprecated. Use `BigDecimal()` instead.","correctable":true,"safe":true,"edits":[[10,11,""],[11,14,""]]}]},
+{"spec": "lint/big_decimal_new_spec.rb:15", "ruby": "2.7",
+"source": [
+"::BigDecimal.new(123.456, 3)",
+""],
+"corrected": [
+"BigDecimal(123.456, 3)",
+""],
+"offenses": [{"at":[1,14,1,16,3],"severity":"warning","message":"`BigDecimal.new()` is deprecated. Use `BigDecimal()` instead.","correctable":true,"safe":true,"edits":[[0,2,""],[12,13,""],[13,16,""]]}]},
+{"spec": "lint/big_decimal_new_spec.rb:26", "ruby": "2.7",
+"source": [
+"BigDecimal(123.456, 3)",
+""],
+"offenses": []}
+]
+}

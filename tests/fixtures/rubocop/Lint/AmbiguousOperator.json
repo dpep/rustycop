@@ -1,0 +1,127 @@
+{
+"cop": "Lint/AmbiguousOperator",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/ambiguous_operator_spec.rb:13", "ruby": "2.7",
+"source": [
+"do_something(+24)",
+"do_something +42",
+""],
+"corrected": [
+"do_something(+24)",
+"do_something(+42)",
+""],
+"offenses": [{"at":[2,14,2,14,1],"severity":"warning","message":"Ambiguous positive number operator. Parenthesize the method arguments if it's surely a positive number operator, or add a whitespace to the right of the `+` if it should be an addition.","correctable":true,"safe":true,"edits":[[30,30,"("],[30,31,""],[34,34,")"]]}]},
+{"spec": "lint/ambiguous_operator_spec.rb:28", "ruby": "2.7",
+"source": [
+"do_something",
+"do_something +42",
+""],
+"corrected": [
+"do_something",
+"do_something(+42)",
+""],
+"offenses": [{"at":[2,14,2,14,1],"severity":"warning","message":"Ambiguous positive number operator. Parenthesize the method arguments if it's surely a positive number operator, or add a whitespace to the right of the `+` if it should be an addition.","correctable":true,"safe":true,"edits":[[25,25,"("],[25,26,""],[29,29,")"]]}]},
+{"spec": "lint/ambiguous_operator_spec.rb:43", "ruby": "2.7",
+"source": [
+"do_something + 42",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_operator_spec.rb:52", "ruby": "2.7",
+"source": [
+"do_something(+42)",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_operator_spec.rb:63", "ruby": "2.7",
+"source": [
+"do_something(-24)",
+"do_something -42",
+""],
+"corrected": [
+"do_something(-24)",
+"do_something(-42)",
+""],
+"offenses": [{"at":[2,14,2,14,1],"severity":"warning","message":"Ambiguous negative number operator. Parenthesize the method arguments if it's surely a negative number operator, or add a whitespace to the right of the `-` if it should be a subtraction.","correctable":true,"safe":true,"edits":[[30,30,"("],[30,31,""],[34,34,")"]]}]},
+{"spec": "lint/ambiguous_operator_spec.rb:78", "ruby": "2.7",
+"source": [
+"do_something - 42",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_operator_spec.rb:87", "ruby": "2.7",
+"source": [
+"do_something(-42)",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_operator_spec.rb:98", "ruby": "2.7",
+"source": [
+"array = [1, 2, 3]",
+"puts *array",
+""],
+"corrected": [
+"array = [1, 2, 3]",
+"puts(*array)",
+""],
+"offenses": [{"at":[2,6,2,6,1],"severity":"warning","message":"Ambiguous splat operator. Parenthesize the method arguments if it's surely a splat operator, or add a whitespace to the right of the `*` if it should be a multiplication.","correctable":true,"safe":true,"edits":[[22,22,"("],[22,23,""],[29,29,")"]]}]},
+{"spec": "lint/ambiguous_operator_spec.rb:113", "ruby": "2.7",
+"source": [
+"array = [1, 2, 3]",
+"puts * array",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_operator_spec.rb:123", "ruby": "2.7",
+"source": [
+"array = [1, 2, 3]",
+"puts(*array)",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_operator_spec.rb:135", "ruby": "2.7",
+"source": [
+"process = proc { do_something }",
+"2.times &process",
+""],
+"corrected": [
+"process = proc { do_something }",
+"2.times(&process)",
+""],
+"offenses": [{"at":[2,9,2,9,1],"severity":"warning","message":"Ambiguous block operator. Parenthesize the method arguments if it's surely a block operator, or add a whitespace to the right of the `&` if it should be a binary AND.","correctable":true,"safe":true,"edits":[[39,39,"("],[39,40,""],[48,48,")"]]}]},
+{"spec": "lint/ambiguous_operator_spec.rb:150", "ruby": "2.7",
+"source": [
+"process = proc { do_something }",
+"2.times & process",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_operator_spec.rb:160", "ruby": "2.7",
+"source": [
+"process = proc { do_something }",
+"2.times(&process)",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_operator_spec.rb:172", "ruby": "2.7",
+"source": [
+"do_something **kwargs",
+""],
+"corrected": [
+"do_something(**kwargs)",
+""],
+"offenses": [{"at":[1,14,1,15,2],"severity":"warning","message":"Ambiguous keyword splat operator. Parenthesize the method arguments if it's surely a keyword splat operator, or add a whitespace to the right of the `**` if it should be an exponent.","correctable":true,"safe":true,"edits":[[12,12,"("],[12,13,""],[21,21,")"]]}]},
+{"spec": "lint/ambiguous_operator_spec.rb:185", "ruby": "2.7",
+"source": [
+"do_something ** kwargs",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_operator_spec.rb:194", "ruby": "2.7",
+"source": [
+"do_something(**kwargs)",
+""],
+"offenses": []},
+{"spec": "lint/ambiguous_operator_spec.rb:203", "ruby": "2.7",
+"source": [
+"do_something&.* -1",
+""],
+"offenses": []}
+]
+}

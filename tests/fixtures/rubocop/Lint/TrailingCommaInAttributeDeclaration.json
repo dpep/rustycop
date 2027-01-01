@@ -1,0 +1,80 @@
+{
+"cop": "Lint/TrailingCommaInAttributeDeclaration",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/trailing_comma_in_attribute_declaration_spec.rb:4", "ruby": "2.7",
+"source": [
+"class Foo",
+"  attr_reader :bar,",
+"",
+"  def baz",
+"    puts \"Qux\"",
+"  end",
+"end",
+""],
+"corrected": [
+"class Foo",
+"  attr_reader :bar",
+"",
+"  def baz",
+"    puts \"Qux\"",
+"  end",
+"end",
+""],
+"offenses": [{"at":[2,19,2,19,1],"severity":"warning","message":"Avoid leaving a trailing comma in attribute declarations.","correctable":true,"safe":true,"edits":[[28,29,""]]}]},
+{"spec": "lint/trailing_comma_in_attribute_declaration_spec.rb:27", "ruby": "2.7",
+"source": [
+"class Foo",
+"  attr_reader :bar,",
+"",
+"  def self.baz; end",
+"end",
+""],
+"corrected": [
+"class Foo",
+"  attr_reader :bar",
+"",
+"  def self.baz; end",
+"end",
+""],
+"offenses": [{"at":[2,19,2,19,1],"severity":"warning","message":"Avoid leaving a trailing comma in attribute declarations.","correctable":true,"safe":true,"edits":[[28,29,""]]}]},
+{"spec": "lint/trailing_comma_in_attribute_declaration_spec.rb:46", "ruby": "2.7",
+"source": [
+"class Foo",
+"  attr_accessor :bar,",
+"",
+"  def baz; end",
+"end",
+""],
+"corrected": [
+"class Foo",
+"  attr_accessor :bar",
+"",
+"  def baz; end",
+"end",
+""],
+"offenses": [{"at":[2,21,2,21,1],"severity":"warning","message":"Avoid leaving a trailing comma in attribute declarations.","correctable":true,"safe":true,"edits":[[30,31,""]]}]},
+{"spec": "lint/trailing_comma_in_attribute_declaration_spec.rb:65", "ruby": "2.7",
+"source": [
+"class Foo",
+"  attr_reader :bar",
+"",
+"  def baz",
+"    puts \"Qux\"",
+"  end",
+"end",
+""],
+"offenses": []},
+{"spec": "lint/trailing_comma_in_attribute_declaration_spec.rb:77", "ruby": "2.7",
+"source": [
+"class Foo",
+"  attr_reader def bar; end",
+"end",
+""],
+"offenses": []}
+]
+}

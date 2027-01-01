@@ -1,0 +1,296 @@
+{
+"cop": "Style/HashFetchChain",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/hash_fetch_chain_spec.rb:94", "ruby": "2.7",
+"source": [
+"hash.fetch('foo').fetch('bar')",
+""],
+"offenses": []},
+{"spec": "style/hash_fetch_chain_spec.rb:102", "ruby": "2.7",
+"source": [
+"hash.fetch('foo') { :default }.fetch('bar') { :default }",
+""],
+"offenses": []},
+{"spec": "style/hash_fetch_chain_spec.rb:110", "ruby": "2.7",
+"source": [
+"hash.fetch",
+""],
+"offenses": []},
+{"spec": "style/hash_fetch_chain_spec.rb:118", "ruby": "2.7",
+"source": [
+"hash.fetch('foo', bar).fetch('baz', quux)",
+""],
+"offenses": []},
+{"spec": "style/hash_fetch_chain_spec.rb:126", "ruby": "2.7",
+"source": [
+"hash.fetch('foo', {}).fetch('bar', {})",
+""],
+"offenses": []},
+{"spec": "style/hash_fetch_chain_spec.rb:8", "ruby": "2.7",
+"source": [
+"hash.fetch('foo', nil)",
+""],
+"offenses": []},
+{"spec": "style/hash_fetch_chain_spec.rb:14", "ruby": "2.7",
+"source": [
+"hash.fetch('foo', nil)&.fetch('bar', nil)",
+""],
+"corrected": [
+"hash.dig('foo', 'bar')",
+""],
+"offenses": [{"at":[1,6,1,41,36],"severity":"convention","message":"Use `dig('foo', 'bar')` instead.","correctable":true,"safe":false,"edits":[[5,41,"dig('foo', 'bar')"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:25", "ruby": "2.7",
+"source": [
+"hash.fetch(:foo, nil)&.fetch(:bar, nil)",
+""],
+"corrected": [
+"hash.dig(:foo, :bar)",
+""],
+"offenses": [{"at":[1,6,1,39,34],"severity":"convention","message":"Use `dig(:foo, :bar)` instead.","correctable":true,"safe":false,"edits":[[5,39,"dig(:foo, :bar)"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:36", "ruby": "2.7",
+"source": [
+"hash.fetch(foo, nil)&.fetch(bar, nil)",
+""],
+"corrected": [
+"hash.dig(foo, bar)",
+""],
+"offenses": [{"at":[1,6,1,37,32],"severity":"convention","message":"Use `dig(foo, bar)` instead.","correctable":true,"safe":false,"edits":[[5,37,"dig(foo, bar)"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:47", "ruby": "2.7",
+"source": [
+"hash.fetch('foo', nil)&.fetch(:bar, nil)&.fetch(baz, nil)",
+""],
+"corrected": [
+"hash.dig('foo', :bar, baz)",
+""],
+"offenses": [{"at":[1,6,1,57,52],"severity":"convention","message":"Use `dig('foo', :bar, baz)` instead.","correctable":true,"safe":false,"edits":[[5,57,"dig('foo', :bar, baz)"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:58", "ruby": "2.7",
+"source": [
+"hash&.fetch('foo', nil)&.fetch('bar', nil)",
+""],
+"corrected": [
+"hash&.dig('foo', 'bar')",
+""],
+"offenses": [{"at":[1,7,1,42,36],"severity":"convention","message":"Use `dig('foo', 'bar')` instead.","correctable":true,"safe":false,"edits":[[6,42,"dig('foo', 'bar')"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:69", "ruby": "2.7",
+"source": [
+"x.hash.fetch('foo', nil)&.fetch('bar', nil)",
+""],
+"corrected": [
+"x.hash.dig('foo', 'bar')",
+""],
+"offenses": [{"at":[1,8,1,43,36],"severity":"convention","message":"Use `dig('foo', 'bar')` instead.","correctable":true,"safe":false,"edits":[[7,43,"dig('foo', 'bar')"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:80", "ruby": "2.7",
+"source": [
+"hash.fetch('foo', nil).fetch 'bar', nil",
+""],
+"corrected": [
+"hash.dig('foo', 'bar')",
+""],
+"offenses": [{"at":[1,6,1,39,34],"severity":"convention","message":"Use `dig('foo', 'bar')` instead.","correctable":true,"safe":false,"edits":[[5,39,"dig('foo', 'bar')"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:8", "ruby": "2.7",
+"source": [
+"hash.fetch('foo', {})",
+""],
+"offenses": []},
+{"spec": "style/hash_fetch_chain_spec.rb:14", "ruby": "2.7",
+"source": [
+"hash.fetch('foo', {})&.fetch('bar', nil)",
+""],
+"corrected": [
+"hash.dig('foo', 'bar')",
+""],
+"offenses": [{"at":[1,6,1,40,35],"severity":"convention","message":"Use `dig('foo', 'bar')` instead.","correctable":true,"safe":false,"edits":[[5,40,"dig('foo', 'bar')"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:25", "ruby": "2.7",
+"source": [
+"hash.fetch(:foo, {})&.fetch(:bar, nil)",
+""],
+"corrected": [
+"hash.dig(:foo, :bar)",
+""],
+"offenses": [{"at":[1,6,1,38,33],"severity":"convention","message":"Use `dig(:foo, :bar)` instead.","correctable":true,"safe":false,"edits":[[5,38,"dig(:foo, :bar)"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:36", "ruby": "2.7",
+"source": [
+"hash.fetch(foo, {})&.fetch(bar, nil)",
+""],
+"corrected": [
+"hash.dig(foo, bar)",
+""],
+"offenses": [{"at":[1,6,1,36,31],"severity":"convention","message":"Use `dig(foo, bar)` instead.","correctable":true,"safe":false,"edits":[[5,36,"dig(foo, bar)"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:47", "ruby": "2.7",
+"source": [
+"hash.fetch('foo', {})&.fetch(:bar, {})&.fetch(baz, nil)",
+""],
+"corrected": [
+"hash.dig('foo', :bar, baz)",
+""],
+"offenses": [{"at":[1,6,1,55,50],"severity":"convention","message":"Use `dig('foo', :bar, baz)` instead.","correctable":true,"safe":false,"edits":[[5,55,"dig('foo', :bar, baz)"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:58", "ruby": "2.7",
+"source": [
+"hash&.fetch('foo', {})&.fetch('bar', nil)",
+""],
+"corrected": [
+"hash&.dig('foo', 'bar')",
+""],
+"offenses": [{"at":[1,7,1,41,35],"severity":"convention","message":"Use `dig('foo', 'bar')` instead.","correctable":true,"safe":false,"edits":[[6,41,"dig('foo', 'bar')"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:69", "ruby": "2.7",
+"source": [
+"x.hash.fetch('foo', {})&.fetch('bar', nil)",
+""],
+"corrected": [
+"x.hash.dig('foo', 'bar')",
+""],
+"offenses": [{"at":[1,8,1,42,35],"severity":"convention","message":"Use `dig('foo', 'bar')` instead.","correctable":true,"safe":false,"edits":[[7,42,"dig('foo', 'bar')"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:80", "ruby": "2.7",
+"source": [
+"hash.fetch('foo', {}).fetch 'bar', nil",
+""],
+"corrected": [
+"hash.dig('foo', 'bar')",
+""],
+"offenses": [{"at":[1,6,1,38,33],"severity":"convention","message":"Use `dig('foo', 'bar')` instead.","correctable":true,"safe":false,"edits":[[5,38,"dig('foo', 'bar')"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:8", "ruby": "2.7",
+"source": [
+"hash.fetch('foo', Hash.new)",
+""],
+"offenses": []},
+{"spec": "style/hash_fetch_chain_spec.rb:14", "ruby": "2.7",
+"source": [
+"hash.fetch('foo', Hash.new)&.fetch('bar', nil)",
+""],
+"corrected": [
+"hash.dig('foo', 'bar')",
+""],
+"offenses": [{"at":[1,6,1,46,41],"severity":"convention","message":"Use `dig('foo', 'bar')` instead.","correctable":true,"safe":false,"edits":[[5,46,"dig('foo', 'bar')"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:25", "ruby": "2.7",
+"source": [
+"hash.fetch(:foo, Hash.new)&.fetch(:bar, nil)",
+""],
+"corrected": [
+"hash.dig(:foo, :bar)",
+""],
+"offenses": [{"at":[1,6,1,44,39],"severity":"convention","message":"Use `dig(:foo, :bar)` instead.","correctable":true,"safe":false,"edits":[[5,44,"dig(:foo, :bar)"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:36", "ruby": "2.7",
+"source": [
+"hash.fetch(foo, Hash.new)&.fetch(bar, nil)",
+""],
+"corrected": [
+"hash.dig(foo, bar)",
+""],
+"offenses": [{"at":[1,6,1,42,37],"severity":"convention","message":"Use `dig(foo, bar)` instead.","correctable":true,"safe":false,"edits":[[5,42,"dig(foo, bar)"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:47", "ruby": "2.7",
+"source": [
+"hash.fetch('foo', Hash.new)&.fetch(:bar, Hash.new)&.fetch(baz, nil)",
+""],
+"corrected": [
+"hash.dig('foo', :bar, baz)",
+""],
+"offenses": [{"at":[1,6,1,67,62],"severity":"convention","message":"Use `dig('foo', :bar, baz)` instead.","correctable":true,"safe":false,"edits":[[5,67,"dig('foo', :bar, baz)"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:58", "ruby": "2.7",
+"source": [
+"hash&.fetch('foo', Hash.new)&.fetch('bar', nil)",
+""],
+"corrected": [
+"hash&.dig('foo', 'bar')",
+""],
+"offenses": [{"at":[1,7,1,47,41],"severity":"convention","message":"Use `dig('foo', 'bar')` instead.","correctable":true,"safe":false,"edits":[[6,47,"dig('foo', 'bar')"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:69", "ruby": "2.7",
+"source": [
+"x.hash.fetch('foo', Hash.new)&.fetch('bar', nil)",
+""],
+"corrected": [
+"x.hash.dig('foo', 'bar')",
+""],
+"offenses": [{"at":[1,8,1,48,41],"severity":"convention","message":"Use `dig('foo', 'bar')` instead.","correctable":true,"safe":false,"edits":[[7,48,"dig('foo', 'bar')"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:80", "ruby": "2.7",
+"source": [
+"hash.fetch('foo', Hash.new).fetch 'bar', nil",
+""],
+"corrected": [
+"hash.dig('foo', 'bar')",
+""],
+"offenses": [{"at":[1,6,1,44,39],"severity":"convention","message":"Use `dig('foo', 'bar')` instead.","correctable":true,"safe":false,"edits":[[5,44,"dig('foo', 'bar')"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:8", "ruby": "2.7",
+"source": [
+"hash.fetch('foo', ::Hash.new)",
+""],
+"offenses": []},
+{"spec": "style/hash_fetch_chain_spec.rb:14", "ruby": "2.7",
+"source": [
+"hash.fetch('foo', ::Hash.new)&.fetch('bar', nil)",
+""],
+"corrected": [
+"hash.dig('foo', 'bar')",
+""],
+"offenses": [{"at":[1,6,1,48,43],"severity":"convention","message":"Use `dig('foo', 'bar')` instead.","correctable":true,"safe":false,"edits":[[5,48,"dig('foo', 'bar')"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:25", "ruby": "2.7",
+"source": [
+"hash.fetch(:foo, ::Hash.new)&.fetch(:bar, nil)",
+""],
+"corrected": [
+"hash.dig(:foo, :bar)",
+""],
+"offenses": [{"at":[1,6,1,46,41],"severity":"convention","message":"Use `dig(:foo, :bar)` instead.","correctable":true,"safe":false,"edits":[[5,46,"dig(:foo, :bar)"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:36", "ruby": "2.7",
+"source": [
+"hash.fetch(foo, ::Hash.new)&.fetch(bar, nil)",
+""],
+"corrected": [
+"hash.dig(foo, bar)",
+""],
+"offenses": [{"at":[1,6,1,44,39],"severity":"convention","message":"Use `dig(foo, bar)` instead.","correctable":true,"safe":false,"edits":[[5,44,"dig(foo, bar)"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:47", "ruby": "2.7",
+"source": [
+"hash.fetch('foo', ::Hash.new)&.fetch(:bar, ::Hash.new)&.fetch(baz, nil)",
+""],
+"corrected": [
+"hash.dig('foo', :bar, baz)",
+""],
+"offenses": [{"at":[1,6,1,71,66],"severity":"convention","message":"Use `dig('foo', :bar, baz)` instead.","correctable":true,"safe":false,"edits":[[5,71,"dig('foo', :bar, baz)"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:58", "ruby": "2.7",
+"source": [
+"hash&.fetch('foo', ::Hash.new)&.fetch('bar', nil)",
+""],
+"corrected": [
+"hash&.dig('foo', 'bar')",
+""],
+"offenses": [{"at":[1,7,1,49,43],"severity":"convention","message":"Use `dig('foo', 'bar')` instead.","correctable":true,"safe":false,"edits":[[6,49,"dig('foo', 'bar')"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:69", "ruby": "2.7",
+"source": [
+"x.hash.fetch('foo', ::Hash.new)&.fetch('bar', nil)",
+""],
+"corrected": [
+"x.hash.dig('foo', 'bar')",
+""],
+"offenses": [{"at":[1,8,1,50,43],"severity":"convention","message":"Use `dig('foo', 'bar')` instead.","correctable":true,"safe":false,"edits":[[7,50,"dig('foo', 'bar')"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:80", "ruby": "2.7",
+"source": [
+"hash.fetch('foo', ::Hash.new).fetch 'bar', nil",
+""],
+"corrected": [
+"hash.dig('foo', 'bar')",
+""],
+"offenses": [{"at":[1,6,1,46,41],"severity":"convention","message":"Use `dig('foo', 'bar')` instead.","correctable":true,"safe":false,"edits":[[5,46,"dig('foo', 'bar')"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:140", "ruby": "2.7",
+"source": [
+"hash",
+"  .fetch('foo', nil)",
+"  .fetch('bar', nil)",
+""],
+"corrected": [
+"hash",
+"  .dig('foo', 'bar')",
+""],
+"offenses": [{"at":[2,4,3,20,38],"severity":"convention","message":"Use `dig('foo', 'bar')` instead.","correctable":true,"safe":false,"edits":[[8,46,"dig('foo', 'bar')"]]}]},
+{"spec": "style/hash_fetch_chain_spec.rb:157", "ruby": "2.2",
+"source": [
+"hash.fetch('foo', {}).fetch('bar', nil)",
+""],
+"offenses": []}
+]
+}

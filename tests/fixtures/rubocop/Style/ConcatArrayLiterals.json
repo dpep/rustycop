@@ -1,0 +1,283 @@
+{
+"cop": "Style/ConcatArrayLiterals",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/concat_array_literals_spec.rb:4", "ruby": "2.7",
+"source": [
+"arr.concat([item])",
+""],
+"corrected": [
+"arr.push(item)",
+""],
+"offenses": [{"at":[1,5,1,18,14],"severity":"convention","message":"Use `push(item)` instead of `concat([item])`.","correctable":true,"safe":false,"edits":[[4,10,"push"],[11,12,""],[16,17,""]]}]},
+{"spec": "style/concat_array_literals_spec.rb:15", "ruby": "2.7",
+"source": [
+"arr&.concat([item])",
+""],
+"corrected": [
+"arr&.push(item)",
+""],
+"offenses": [{"at":[1,6,1,19,14],"severity":"convention","message":"Use `push(item)` instead of `concat([item])`.","correctable":true,"safe":false,"edits":[[5,11,"push"],[12,13,""],[17,18,""]]}]},
+{"spec": "style/concat_array_literals_spec.rb:26", "ruby": "2.7",
+"source": [
+"arr.concat([foo, bar])",
+""],
+"corrected": [
+"arr.push(foo, bar)",
+""],
+"offenses": [{"at":[1,5,1,22,18],"severity":"convention","message":"Use `push(foo, bar)` instead of `concat([foo, bar])`.","correctable":true,"safe":false,"edits":[[4,10,"push"],[11,12,""],[20,21,""]]}]},
+{"spec": "style/concat_array_literals_spec.rb:37", "ruby": "2.7",
+"source": [
+"arr.concat([",
+"  foo,",
+"  bar",
+"])",
+""],
+"corrected": [
+"arr.push(",
+"  foo,",
+"  bar",
+")",
+""],
+"offenses": [{"at":[1,5,4,2,24],"severity":"convention","message":"Use `push(foo, bar)` instead of `concat([\n  foo,\n  bar\n])`.","correctable":true,"safe":false,"edits":[[4,10,"push"],[11,12,""],[26,27,""]]}]},
+{"spec": "style/concat_array_literals_spec.rb:54", "ruby": "2.7",
+"source": [
+"arr.concat([foo, bar], [baz])",
+""],
+"corrected": [
+"arr.push(foo, bar, baz)",
+""],
+"offenses": [{"at":[1,5,1,29,25],"severity":"convention","message":"Use `push(foo, bar, baz)` instead of `concat([foo, bar], [baz])`.","correctable":true,"safe":false,"edits":[[4,10,"push"],[11,12,""],[20,21,""],[23,24,""],[27,28,""]]}]},
+{"spec": "style/concat_array_literals_spec.rb:65", "ruby": "2.7",
+"source": [
+"arr.concat([",
+"  foo",
+"], [",
+"  bar",
+"])",
+""],
+"corrected": [
+"arr.push(",
+"  foo, ",
+"  bar",
+")",
+""],
+"offenses": [{"at":[1,5,5,2,28],"severity":"convention","message":"Use `push(foo, bar)` instead of `concat([\n  foo\n], [\n  bar\n])`.","correctable":true,"safe":false,"edits":[[4,10,"push"],[11,12,""],[18,20,""],[22,23,""],[30,31,""]]}]},
+{"spec": "style/concat_array_literals_spec.rb:83", "ruby": "2.7",
+"source": [
+"arr.concat([",
+"  foo,",
+"], [",
+"  bar,",
+"])",
+""],
+"corrected": [
+"arr.push(",
+"  foo, ",
+"  bar,",
+")",
+""],
+"offenses": [{"at":[1,5,5,2,30],"severity":"convention","message":"Use `push(foo, bar)` instead of `concat([\n  foo,\n], [\n  bar,\n])`.","correctable":true,"safe":false,"edits":[[4,10,"push"],[11,12,""],[18,21,""],[23,24,""],[32,33,""]]}]},
+{"spec": "style/concat_array_literals_spec.rb:101", "ruby": "2.7",
+"source": [
+"arr.concat([",
+"  foo",
+"], [",
+"  bar",
+"],)",
+""],
+"corrected": [
+"arr.push(",
+"  foo, ",
+"  bar,)",
+""],
+"offenses": [{"at":[1,5,5,3,29],"severity":"convention","message":"Use `push(foo, bar)` instead of `concat([\n  foo\n], [\n  bar\n],)`.","correctable":true,"safe":false,"edits":[[4,10,"push"],[11,12,""],[18,20,""],[22,23,""],[29,31,""]]}]},
+{"spec": "style/concat_array_literals_spec.rb:118", "ruby": "2.7",
+"source": [
+"arr.concat([",
+"  foo,",
+"],",
+")",
+""],
+"corrected": [
+"arr.push(",
+"  foo,",
+")",
+""],
+"offenses": [{"at":[1,5,4,1,20],"severity":"convention","message":"Use `push(foo)` instead of `concat([\n  foo,\n],\n)`.","correctable":true,"safe":false,"edits":[[4,10,"push"],[11,12,""],[18,21,""]]}]},
+{"spec": "style/concat_array_literals_spec.rb:134", "ruby": "2.7",
+"source": [
+"arr.concat [",
+"  foo,",
+"  bar,",
+"]",
+""],
+"corrected": [
+"arr.push(",
+"  foo,",
+"  bar,",
+")",
+""],
+"offenses": [{"at":[1,5,4,1,24],"severity":"convention","message":"Use `push(foo, bar)` instead of `concat [\n  foo,\n  bar,\n]`.","correctable":true,"safe":false,"edits":[[4,11,"push("],[11,12,""],[27,28,""],[28,28,")"]]}]},
+{"spec": "style/concat_array_literals_spec.rb:151", "ruby": "2.7",
+"source": [
+"arr.concat [foo,",
+"  bar",
+"] if baz",
+""],
+"corrected": [
+"arr.push(foo,",
+"  bar",
+") if baz",
+""],
+"offenses": [{"at":[1,5,3,1,20],"severity":"convention","message":"Use `push(foo, bar)` instead of `concat [foo,\n  bar\n]`.","correctable":true,"safe":false,"edits":[[4,11,"push("],[11,12,""],[23,24,""],[24,24,")"]]}]},
+{"spec": "style/concat_array_literals_spec.rb:166", "ruby": "2.7",
+"source": [
+"arr&.concat [foo], [",
+"  bar",
+"]",
+""],
+"corrected": [
+"arr&.push(foo, ",
+"  bar",
+")",
+""],
+"offenses": [{"at":[1,6,3,1,23],"severity":"convention","message":"Use `push(foo, bar)` instead of `concat [foo], [\n  bar\n]`.","correctable":true,"safe":false,"edits":[[5,12,"push("],[12,13,""],[16,17,""],[19,20,""],[27,28,""],[28,28,")"]]}]},
+{"spec": "style/concat_array_literals_spec.rb:181", "ruby": "2.7",
+"source": [
+"arr.concat [foo], [bar]",
+""],
+"corrected": [
+"arr.push foo, bar",
+""],
+"offenses": [{"at":[1,5,1,23,19],"severity":"convention","message":"Use `push(foo, bar)` instead of `concat [foo], [bar]`.","correctable":true,"safe":false,"edits":[[4,10,"push"],[11,12,""],[15,16,""],[18,19,""],[22,23,""]]}]},
+{"spec": "style/concat_array_literals_spec.rb:192", "ruby": "2.7",
+"source": [
+"arr.concat([foo,], [bar])",
+""],
+"corrected": [
+"arr.push(foo, bar)",
+""],
+"offenses": [{"at":[1,5,1,25,21],"severity":"convention","message":"Use `push(foo, bar)` instead of `concat([foo,], [bar])`.","correctable":true,"safe":false,"edits":[[4,10,"push"],[11,12,""],[15,17,""],[19,20,""],[23,24,""]]}]},
+{"spec": "style/concat_array_literals_spec.rb:203", "ruby": "2.7",
+"source": [
+"arr.concat([",
+"  foo # comment",
+"], [",
+"  bar",
+"])",
+""],
+"offenses": [{"at":[1,5,5,2,38],"severity":"convention","message":"Use `push(foo, bar)` instead of `concat([\n  foo # comment\n], [\n  bar\n])`.","correctable":false}]},
+{"spec": "style/concat_array_literals_spec.rb:216", "ruby": "2.7",
+"source": [
+"arr.concat([",
+"  <<~TEXT",
+"    foo",
+"  TEXT",
+"], [",
+"  bar",
+"])",
+""],
+"offenses": [{"at":[1,5,7,2,47],"severity":"convention","message":"Use `push(<<~TEXT, bar)` instead of `concat([\n  <<~TEXT\n    foo\n  TEXT\n], [\n  bar\n])`.","correctable":false}]},
+{"spec": "style/concat_array_literals_spec.rb:231", "ruby": "2.7",
+"source": [
+"arr.concat(%i[item])",
+""],
+"corrected": [
+"arr.push(:item)",
+""],
+"offenses": [{"at":[1,5,1,20,16],"severity":"convention","message":"Use `push(:item)` instead of `concat(%i[item])`.","correctable":true,"safe":false,"edits":[[4,20,"push(:item)"]]}]},
+{"spec": "style/concat_array_literals_spec.rb:242", "ruby": "2.7",
+"source": [
+"arr.concat(%I[item #{foo}])",
+""],
+"offenses": [{"at":[1,5,1,27,23],"severity":"convention","message":"Use `push` with elements as arguments without array brackets instead of `concat(%I[item #{foo}])`.","correctable":false}]},
+{"spec": "style/concat_array_literals_spec.rb:251", "ruby": "2.7",
+"source": [
+"arr.concat(%W[item #{foo}])",
+""],
+"offenses": [{"at":[1,5,1,27,23],"severity":"convention","message":"Use `push` with elements as arguments without array brackets instead of `concat(%W[item #{foo}])`.","correctable":false}]},
+{"spec": "style/concat_array_literals_spec.rb:260", "ruby": "2.7",
+"source": [
+"arr.concat(%w[item])",
+""],
+"corrected": [
+"arr.push(\"item\")",
+""],
+"offenses": [{"at":[1,5,1,20,16],"severity":"convention","message":"Use `push(\"item\")` instead of `concat(%w[item])`.","correctable":true,"safe":false,"edits":[[4,20,"push(\"item\")"]]}]},
+{"spec": "style/concat_array_literals_spec.rb:271", "ruby": "2.7",
+"source": [
+"arr.concat(%W[#{foo}])",
+""],
+"offenses": [{"at":[1,5,1,22,18],"severity":"convention","message":"Use `push` with elements as arguments without array brackets instead of `concat(%W[#{foo}])`.","correctable":false}]},
+{"spec": "style/concat_array_literals_spec.rb:280", "ruby": "2.7",
+"source": [
+"arr.concat(items)",
+""],
+"offenses": []},
+{"spec": "style/concat_array_literals_spec.rb:286", "ruby": "2.7",
+"source": [
+"arr.concat([foo, bar], baz)",
+""],
+"offenses": []},
+{"spec": "style/concat_array_literals_spec.rb:292", "ruby": "2.7",
+"source": [
+"arr.concat",
+""],
+"offenses": []},
+{"spec": "style/concat_array_literals_spec.rb:298", "ruby": "2.7",
+"source": [
+"arr.push(item)",
+""],
+"offenses": []},
+{"spec": "style/concat_array_literals_spec.rb:304", "ruby": "2.7",
+"source": [
+"arr << item",
+""],
+"offenses": []},
+{"spec": "style/concat_array_literals_spec.rb:310", "ruby": "2.7",
+"source": [
+"arr.concat([], [b])",
+""],
+"corrected": [
+"arr.push(b)",
+""],
+"offenses": [{"at":[1,5,1,19,15],"severity":"convention","message":"Use `push(b)` instead of `concat([], [b])`.","correctable":true,"safe":false,"edits":[[4,19,"push(b)"]]}]},
+{"spec": "style/concat_array_literals_spec.rb:321", "ruby": "2.7",
+"source": [
+"arr.concat([a], [], [b])",
+""],
+"corrected": [
+"arr.push(a, b)",
+""],
+"offenses": [{"at":[1,5,1,24,20],"severity":"convention","message":"Use `push(a, b)` instead of `concat([a], [], [b])`.","correctable":true,"safe":false,"edits":[[4,24,"push(a, b)"]]}]},
+{"spec": "style/concat_array_literals_spec.rb:332", "ruby": "2.7",
+"source": [
+"arr.concat([ # keep me",
+"], [",
+"  'b' # and me",
+"])",
+""],
+"offenses": [{"at":[1,5,4,2,41],"severity":"convention","message":"Use `push('b')` instead of `concat([ # keep me\n], [\n  'b' # and me\n])`.","correctable":false}]},
+{"spec": "style/concat_array_literals_spec.rb:344", "ruby": "2.7",
+"source": [
+"arr.concat([], [b]) # comment",
+""],
+"corrected": [
+"arr.push(b) # comment",
+""],
+"offenses": [{"at":[1,5,1,19,15],"severity":"convention","message":"Use `push(b)` instead of `concat([], [b])`.","correctable":true,"safe":false,"edits":[[4,19,"push(b)"]]}]},
+{"spec": "style/concat_array_literals_spec.rb:355", "ruby": "2.7",
+"source": [
+"arr.concat(%w[a], [",
+"  b # comment",
+"])",
+""],
+"offenses": [{"at":[1,5,3,2,32],"severity":"convention","message":"Use `push(\"a\", b)` instead of `concat(%w[a], [\n  b # comment\n])`.","correctable":false}]}
+]
+}

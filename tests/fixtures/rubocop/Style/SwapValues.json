@@ -1,0 +1,143 @@
+{
+"cop": "Style/SwapValues",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/swap_values_spec.rb:28", "ruby": "2.7",
+"source": [
+"prepare; tmp = x",
+"x = y",
+"y = tmp; publish",
+""],
+"corrected": [
+"prepare; x, y = y, x; publish",
+""],
+"offenses": [{"at":[1,10,1,16,7],"severity":"convention","message":"Replace this and assignments at lines 2 and 3 with `x, y = y, x`.","correctable":true,"safe":false,"edits":[[9,30,"x, y = y, x"]]}]},
+{"spec": "style/swap_values_spec.rb:41", "ruby": "2.7",
+"source": [
+"if ready",
+"  tmp = x",
+"  x = y",
+"  y = tmp # keep",
+"end",
+""],
+"corrected": [
+"if ready",
+"  x, y = y, x # keep",
+"end",
+""],
+"offenses": [{"at":[2,3,2,9,7],"severity":"convention","message":"Replace this and assignments at lines 3 and 4 with `x, y = y, x`.","correctable":true,"safe":false,"edits":[[11,36,"x, y = y, x"]]}]},
+{"spec": "style/swap_values_spec.rb:58", "ruby": "2.7",
+"source": [
+"log(<<~TEXT); tmp = x",
+"  message",
+"TEXT",
+"x = y",
+"y = tmp",
+""],
+"offenses": [{"at":[1,15,1,21,7],"severity":"convention","message":"Replace this and assignments at lines 4 and 5 with `x, y = y, x`.","correctable":false}]},
+{"spec": "style/swap_values_spec.rb:71", "ruby": "2.7",
+"source": [
+"tmp = x # comment 1",
+"# comment 2",
+"x = y",
+"y = tmp # comment 3",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"convention","message":"Replace this and assignments at lines 3 and 4 with `x, y = y, x`.","correctable":false}]},
+{"spec": "style/swap_values_spec.rb:83", "ruby": "2.7",
+"source": ["emit(tmp = x, x = y, y = tmp)"],
+"offenses": []},
+{"spec": "style/swap_values_spec.rb:87", "ruby": "2.7",
+"source": [
+"x, y = y, x",
+""],
+"offenses": []},
+{"spec": "style/swap_values_spec.rb:93", "ruby": "2.7",
+"source": [
+"tmp = x",
+"x = y",
+"y = not_a_tmp",
+""],
+"offenses": []},
+{"spec": "style/swap_values_spec.rb:101", "ruby": "2.7",
+"source": [
+"def (foo = Object.new).do_something",
+"end",
+""],
+"offenses": []},
+{"spec": "style/swap_values_spec.rb:5", "ruby": "2.7",
+"source": [
+"tmp = x",
+"x = y",
+"y = tmp",
+""],
+"corrected": [
+"x, y = y, x",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"convention","message":"Replace this and assignments at lines 2 and 3 with `x, y = y, x`.","correctable":true,"safe":false,"edits":[[0,21,"x, y = y, x"]]}]},
+{"spec": "style/swap_values_spec.rb:5", "ruby": "2.7",
+"source": [
+"tmp = $x",
+"$x = $y",
+"$y = tmp",
+""],
+"corrected": [
+"$x, $y = $y, $x",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"convention","message":"Replace this and assignments at lines 2 and 3 with `$x, $y = $y, $x`.","correctable":true,"safe":false,"edits":[[0,25,"$x, $y = $y, $x"]]}]},
+{"spec": "style/swap_values_spec.rb:5", "ruby": "2.7",
+"source": [
+"tmp = @x",
+"@x = @y",
+"@y = tmp",
+""],
+"corrected": [
+"@x, @y = @y, @x",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"convention","message":"Replace this and assignments at lines 2 and 3 with `@x, @y = @y, @x`.","correctable":true,"safe":false,"edits":[[0,25,"@x, @y = @y, @x"]]}]},
+{"spec": "style/swap_values_spec.rb:5", "ruby": "2.7",
+"source": [
+"tmp = @@x",
+"@@x = @@y",
+"@@y = tmp",
+""],
+"corrected": [
+"@@x, @@y = @@y, @@x",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Replace this and assignments at lines 2 and 3 with `@@x, @@y = @@y, @@x`.","correctable":true,"safe":false,"edits":[[0,29,"@@x, @@y = @@y, @@x"]]}]},
+{"spec": "style/swap_values_spec.rb:5", "ruby": "2.7",
+"source": [
+"tmp = X",
+"X = Y",
+"Y = tmp",
+""],
+"corrected": [
+"X, Y = Y, X",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"convention","message":"Replace this and assignments at lines 2 and 3 with `X, Y = Y, X`.","correctable":true,"safe":false,"edits":[[0,21,"X, Y = Y, X"]]}]},
+{"spec": "style/swap_values_spec.rb:5", "ruby": "2.7",
+"source": [
+"tmp = ::X",
+"::X = Foo::Y",
+"Foo::Y = tmp",
+""],
+"corrected": [
+"::X, Foo::Y = Foo::Y, ::X",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Replace this and assignments at lines 2 and 3 with `::X, Foo::Y = Foo::Y, ::X`.","correctable":true,"safe":false,"edits":[[0,35,"::X, Foo::Y = Foo::Y, ::X"]]}]},
+{"spec": "style/swap_values_spec.rb:5", "ruby": "2.7",
+"source": [
+"tmp = @x",
+"@x = $y",
+"$y = tmp",
+""],
+"corrected": [
+"@x, $y = $y, @x",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"convention","message":"Replace this and assignments at lines 2 and 3 with `@x, $y = $y, @x`.","correctable":true,"safe":false,"edits":[[0,25,"@x, $y = $y, @x"]]}]}
+]
+}

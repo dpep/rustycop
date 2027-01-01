@@ -1,0 +1,78 @@
+{
+"cop": "Lint/RegexpAsCondition",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "lint/regexp_as_condition_spec.rb:4", "ruby": "2.7",
+"source": [
+"if /foo/",
+"end",
+""],
+"corrected": [
+"if /foo/ =~ $_",
+"end",
+""],
+"offenses": [{"at":[1,4,1,8,5],"severity":"warning","message":"Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.","correctable":true,"safe":true,"edits":[[3,8,"/foo/ =~ $_"]]}]},
+{"spec": "lint/regexp_as_condition_spec.rb:17", "ruby": "2.7",
+"source": [
+"if !/foo/",
+"end",
+""],
+"corrected": [
+"if !(/foo/ =~ $_)",
+"end",
+""],
+"offenses": [{"at":[1,5,1,9,5],"severity":"warning","message":"Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.","correctable":true,"safe":true,"edits":[[3,9,"!(/foo/ =~ $_)"]]}]},
+{"spec": "lint/regexp_as_condition_spec.rb:30", "ruby": "2.7",
+"source": [
+"while /foo/",
+"  bar",
+"end",
+""],
+"corrected": [
+"while /foo/ =~ $_",
+"  bar",
+"end",
+""],
+"offenses": [{"at":[1,7,1,11,5],"severity":"warning","message":"Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.","correctable":true,"safe":true,"edits":[[6,11,"/foo/ =~ $_"]]}]},
+{"spec": "lint/regexp_as_condition_spec.rb:45", "ruby": "2.7",
+"source": [
+"until /foo/",
+"  bar",
+"end",
+""],
+"corrected": [
+"until /foo/ =~ $_",
+"  bar",
+"end",
+""],
+"offenses": [{"at":[1,7,1,11,5],"severity":"warning","message":"Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.","correctable":true,"safe":true,"edits":[[6,11,"/foo/ =~ $_"]]}]},
+{"spec": "lint/regexp_as_condition_spec.rb:60", "ruby": "2.7",
+"source": [
+"/foo/ ? a : b",
+""],
+"corrected": [
+"/foo/ =~ $_ ? a : b",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"warning","message":"Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.","correctable":true,"safe":true,"edits":[[0,5,"/foo/ =~ $_"]]}]},
+{"spec": "lint/regexp_as_condition_spec.rb:71", "ruby": "2.7",
+"source": [
+"/foo/",
+""],
+"offenses": []},
+{"spec": "lint/regexp_as_condition_spec.rb:77", "ruby": "2.7",
+"source": [
+"!/foo/",
+""],
+"offenses": []},
+{"spec": "lint/regexp_as_condition_spec.rb:83", "ruby": "2.7",
+"source": [
+"if /foo/ =~ str",
+"end",
+""],
+"offenses": []}
+]
+}

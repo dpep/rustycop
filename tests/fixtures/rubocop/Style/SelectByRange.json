@@ -1,0 +1,907 @@
+{
+"cop": "Style/SelectByRange",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/select_by_range_spec.rb:276", "ruby": "3.4",
+"source": [
+"array.select { it.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `grep` to `select` with a range check.","correctable":true,"safe":false,"edits":[[6,35,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:287", "ruby": "3.4",
+"source": [
+"array.select { (1..10).cover?(it) }",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `grep` to `select` with a range check.","correctable":true,"safe":false,"edits":[[6,35,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:276", "ruby": "3.4",
+"source": [
+"array.find_all { it.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Prefer `grep` to `find_all` with a range check.","correctable":true,"safe":false,"edits":[[6,37,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:287", "ruby": "3.4",
+"source": [
+"array.find_all { (1..10).cover?(it) }",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Prefer `grep` to `find_all` with a range check.","correctable":true,"safe":false,"edits":[[6,37,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:276", "ruby": "3.4",
+"source": [
+"array.filter { it.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `grep` to `filter` with a range check.","correctable":true,"safe":false,"edits":[[6,35,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:287", "ruby": "3.4",
+"source": [
+"array.filter { (1..10).cover?(it) }",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `grep` to `filter` with a range check.","correctable":true,"safe":false,"edits":[[6,35,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:307", "ruby": "3.4",
+"source": [
+"array.reject { !it.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep` to `reject` with a range check.","correctable":true,"safe":false,"edits":[[6,36,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:318", "ruby": "3.4",
+"source": [
+"array.reject { !(1..10).cover?(it) }",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep` to `reject` with a range check.","correctable":true,"safe":false,"edits":[[6,36,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:307", "ruby": "3.4",
+"source": [
+"array.select { !it.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep_v` to `select` with a range check.","correctable":true,"safe":false,"edits":[[6,36,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:318", "ruby": "3.4",
+"source": [
+"array.select { !(1..10).cover?(it) }",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep_v` to `select` with a range check.","correctable":true,"safe":false,"edits":[[6,36,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:307", "ruby": "3.4",
+"source": [
+"array.find_all { !it.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a range check.","correctable":true,"safe":false,"edits":[[6,38,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:318", "ruby": "3.4",
+"source": [
+"array.find_all { !(1..10).cover?(it) }",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a range check.","correctable":true,"safe":false,"edits":[[6,38,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:307", "ruby": "3.4",
+"source": [
+"array.filter { !it.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep_v` to `filter` with a range check.","correctable":true,"safe":false,"edits":[[6,36,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:318", "ruby": "3.4",
+"source": [
+"array.filter { !(1..10).cover?(it) }",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep_v` to `filter` with a range check.","correctable":true,"safe":false,"edits":[[6,36,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:276", "ruby": "3.4",
+"source": [
+"array.reject { it.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `grep_v` to `reject` with a range check.","correctable":true,"safe":false,"edits":[[6,35,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:287", "ruby": "3.4",
+"source": [
+"array.reject { (1..10).cover?(it) }",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `grep_v` to `reject` with a range check.","correctable":true,"safe":false,"edits":[[6,35,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:428", "ruby": "3.4",
+"source": [
+"array.find { it.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep(1..10).first",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Prefer `grep(...).first` to `find` with a range check.","correctable":true,"safe":false,"edits":[[6,33,"grep(1..10).first"]]}]},
+{"spec": "style/select_by_range_spec.rb:428", "ruby": "3.4",
+"source": [
+"array.detect { it.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep(1..10).first",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `grep(...).first` to `detect` with a range check.","correctable":true,"safe":false,"edits":[[6,35,"grep(1..10).first"]]}]},
+{"spec": "style/select_by_range_spec.rb:444", "ruby": "3.4",
+"source": [
+"array.find { !it.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep_v(1..10).first",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Prefer `grep_v(...).first` to `find` with a range check.","correctable":true,"safe":false,"edits":[[6,34,"grep_v(1..10).first"]]}]},
+{"spec": "style/select_by_range_spec.rb:444", "ruby": "3.4",
+"source": [
+"array.detect { !it.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep_v(1..10).first",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep_v(...).first` to `detect` with a range check.","correctable":true,"safe":false,"edits":[[6,36,"grep_v(1..10).first"]]}]},
+{"spec": "style/select_by_range_spec.rb:214", "ruby": "2.7",
+"source": [
+"array.select { _1.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `grep` to `select` with a range check.","correctable":true,"safe":false,"edits":[[6,35,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:225", "ruby": "2.7",
+"source": [
+"array.select { (1..10).cover?(_1) }",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `grep` to `select` with a range check.","correctable":true,"safe":false,"edits":[[6,35,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:214", "ruby": "2.7",
+"source": [
+"array.find_all { _1.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Prefer `grep` to `find_all` with a range check.","correctable":true,"safe":false,"edits":[[6,37,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:225", "ruby": "2.7",
+"source": [
+"array.find_all { (1..10).cover?(_1) }",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Prefer `grep` to `find_all` with a range check.","correctable":true,"safe":false,"edits":[[6,37,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:214", "ruby": "2.7",
+"source": [
+"array.filter { _1.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `grep` to `filter` with a range check.","correctable":true,"safe":false,"edits":[[6,35,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:225", "ruby": "2.7",
+"source": [
+"array.filter { (1..10).cover?(_1) }",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `grep` to `filter` with a range check.","correctable":true,"safe":false,"edits":[[6,35,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:245", "ruby": "2.7",
+"source": [
+"array.reject { !_1.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep` to `reject` with a range check.","correctable":true,"safe":false,"edits":[[6,36,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:256", "ruby": "2.7",
+"source": [
+"array.reject { !(1..10).cover?(_1) }",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep` to `reject` with a range check.","correctable":true,"safe":false,"edits":[[6,36,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:245", "ruby": "2.7",
+"source": [
+"array.select { !_1.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep_v` to `select` with a range check.","correctable":true,"safe":false,"edits":[[6,36,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:256", "ruby": "2.7",
+"source": [
+"array.select { !(1..10).cover?(_1) }",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep_v` to `select` with a range check.","correctable":true,"safe":false,"edits":[[6,36,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:245", "ruby": "2.7",
+"source": [
+"array.find_all { !_1.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a range check.","correctable":true,"safe":false,"edits":[[6,38,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:256", "ruby": "2.7",
+"source": [
+"array.find_all { !(1..10).cover?(_1) }",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a range check.","correctable":true,"safe":false,"edits":[[6,38,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:245", "ruby": "2.7",
+"source": [
+"array.filter { !_1.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep_v` to `filter` with a range check.","correctable":true,"safe":false,"edits":[[6,36,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:256", "ruby": "2.7",
+"source": [
+"array.filter { !(1..10).cover?(_1) }",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep_v` to `filter` with a range check.","correctable":true,"safe":false,"edits":[[6,36,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:214", "ruby": "2.7",
+"source": [
+"array.reject { _1.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `grep_v` to `reject` with a range check.","correctable":true,"safe":false,"edits":[[6,35,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:225", "ruby": "2.7",
+"source": [
+"array.reject { (1..10).cover?(_1) }",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `grep_v` to `reject` with a range check.","correctable":true,"safe":false,"edits":[[6,35,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:396", "ruby": "2.7",
+"source": [
+"array.find { _1.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep(1..10).first",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Prefer `grep(...).first` to `find` with a range check.","correctable":true,"safe":false,"edits":[[6,33,"grep(1..10).first"]]}]},
+{"spec": "style/select_by_range_spec.rb:396", "ruby": "2.7",
+"source": [
+"array.detect { _1.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep(1..10).first",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `grep(...).first` to `detect` with a range check.","correctable":true,"safe":false,"edits":[[6,35,"grep(1..10).first"]]}]},
+{"spec": "style/select_by_range_spec.rb:412", "ruby": "2.7",
+"source": [
+"array.find { !_1.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep_v(1..10).first",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Prefer `grep_v(...).first` to `find` with a range check.","correctable":true,"safe":false,"edits":[[6,34,"grep_v(1..10).first"]]}]},
+{"spec": "style/select_by_range_spec.rb:412", "ruby": "2.7",
+"source": [
+"array.detect { !_1.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep_v(1..10).first",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep_v(...).first` to `detect` with a range check.","correctable":true,"safe":false,"edits":[[6,36,"grep_v(1..10).first"]]}]},
+{"spec": "style/select_by_range_spec.rb:13", "ruby": "2.7",
+"source": [
+"array.select { |x| x.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `grep` to `select` with a range check.","correctable":true,"safe":false,"edits":[[6,38,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:24", "ruby": "2.7",
+"source": [
+"array.select { |x| (1..10).cover?(x) }",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `grep` to `select` with a range check.","correctable":true,"safe":false,"edits":[[6,38,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:35", "ruby": "2.7",
+"source": [
+"array.select { |x| (1..10).include?(x) }",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Prefer `grep` to `select` with a range check.","correctable":true,"safe":false,"edits":[[6,40,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:46", "ruby": "2.7",
+"source": [
+"array.select { |x| (1...10).cover?(x) }",
+""],
+"corrected": [
+"array.grep(1...10)",
+""],
+"offenses": [{"at":[1,1,1,39,39],"severity":"convention","message":"Prefer `grep` to `select` with a range check.","correctable":true,"safe":false,"edits":[[6,39,"grep(1...10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:62", "ruby": "2.7",
+"source": [
+"array.select do |x|",
+"  x.between?(1, 10)",
+"end",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,3,3,43],"severity":"convention","message":"Prefer `grep` to `select` with a range check.","correctable":true,"safe":false,"edits":[[6,43,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:75", "ruby": "2.7",
+"source": [
+"array.select",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:81", "ruby": "2.7",
+"source": [
+"array.select { |x| x.even? }",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:87", "ruby": "2.7",
+"source": [
+"array.select do |x|",
+"  next if x.even?",
+"  x.between?(1, 10)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:96", "ruby": "2.7",
+"source": [
+"array.select { |x| y.between?(1, 10) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:102", "ruby": "2.7",
+"source": [
+"select { |x| x.between?(1, 10) }",
+""],
+"corrected": [
+"grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"convention","message":"Prefer `grep` to `select` with a range check.","correctable":true,"safe":false,"edits":[[0,32,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:113", "ruby": "2.7",
+"source": [
+"{}.select { |x| x.between?(1, 10) }",
+"{ foo: :bar }.select { |x| x.between?(1, 10) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:120", "ruby": "2.7",
+"source": [
+"Hash.new.select { |x| x.between?(1, 10) }",
+"Hash.new(:default).select { |x| x.between?(1, 10) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:127", "ruby": "2.7",
+"source": [
+"to_h.select { |x| x.between?(1, 10) }",
+"foo.to_h.select { |x| x.between?(1, 10) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:134", "ruby": "2.7",
+"source": [
+"ENV.select { |x| x.between?(1, 10) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:194", "ruby": "2.7",
+"source": [
+"array&.select { |x| x.between?(1, 10) }",
+""],
+"corrected": [
+"array&.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,39,39],"severity":"convention","message":"Prefer `grep` to `select` with a range check.","correctable":true,"safe":false,"edits":[[7,39,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:13", "ruby": "2.7",
+"source": [
+"array.find_all { |x| x.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Prefer `grep` to `find_all` with a range check.","correctable":true,"safe":false,"edits":[[6,40,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:24", "ruby": "2.7",
+"source": [
+"array.find_all { |x| (1..10).cover?(x) }",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Prefer `grep` to `find_all` with a range check.","correctable":true,"safe":false,"edits":[[6,40,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:35", "ruby": "2.7",
+"source": [
+"array.find_all { |x| (1..10).include?(x) }",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,42,42],"severity":"convention","message":"Prefer `grep` to `find_all` with a range check.","correctable":true,"safe":false,"edits":[[6,42,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:46", "ruby": "2.7",
+"source": [
+"array.find_all { |x| (1...10).cover?(x) }",
+""],
+"corrected": [
+"array.grep(1...10)",
+""],
+"offenses": [{"at":[1,1,1,41,41],"severity":"convention","message":"Prefer `grep` to `find_all` with a range check.","correctable":true,"safe":false,"edits":[[6,41,"grep(1...10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:62", "ruby": "2.7",
+"source": [
+"array.find_all do |x|",
+"  x.between?(1, 10)",
+"end",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,3,3,45],"severity":"convention","message":"Prefer `grep` to `find_all` with a range check.","correctable":true,"safe":false,"edits":[[6,45,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:75", "ruby": "2.7",
+"source": [
+"array.find_all",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:81", "ruby": "2.7",
+"source": [
+"array.find_all { |x| x.even? }",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:87", "ruby": "2.7",
+"source": [
+"array.find_all do |x|",
+"  next if x.even?",
+"  x.between?(1, 10)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:96", "ruby": "2.7",
+"source": [
+"array.find_all { |x| y.between?(1, 10) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:102", "ruby": "2.7",
+"source": [
+"find_all { |x| x.between?(1, 10) }",
+""],
+"corrected": [
+"grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Prefer `grep` to `find_all` with a range check.","correctable":true,"safe":false,"edits":[[0,34,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:113", "ruby": "2.7",
+"source": [
+"{}.find_all { |x| x.between?(1, 10) }",
+"{ foo: :bar }.find_all { |x| x.between?(1, 10) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:120", "ruby": "2.7",
+"source": [
+"Hash.new.find_all { |x| x.between?(1, 10) }",
+"Hash.new(:default).find_all { |x| x.between?(1, 10) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:127", "ruby": "2.7",
+"source": [
+"to_h.find_all { |x| x.between?(1, 10) }",
+"foo.to_h.find_all { |x| x.between?(1, 10) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:134", "ruby": "2.7",
+"source": [
+"ENV.find_all { |x| x.between?(1, 10) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:194", "ruby": "2.7",
+"source": [
+"array&.find_all { |x| x.between?(1, 10) }",
+""],
+"corrected": [
+"array&.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,41,41],"severity":"convention","message":"Prefer `grep` to `find_all` with a range check.","correctable":true,"safe":false,"edits":[[7,41,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:13", "ruby": "2.7",
+"source": [
+"array.filter { |x| x.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `grep` to `filter` with a range check.","correctable":true,"safe":false,"edits":[[6,38,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:24", "ruby": "2.7",
+"source": [
+"array.filter { |x| (1..10).cover?(x) }",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `grep` to `filter` with a range check.","correctable":true,"safe":false,"edits":[[6,38,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:35", "ruby": "2.7",
+"source": [
+"array.filter { |x| (1..10).include?(x) }",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Prefer `grep` to `filter` with a range check.","correctable":true,"safe":false,"edits":[[6,40,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:46", "ruby": "2.7",
+"source": [
+"array.filter { |x| (1...10).cover?(x) }",
+""],
+"corrected": [
+"array.grep(1...10)",
+""],
+"offenses": [{"at":[1,1,1,39,39],"severity":"convention","message":"Prefer `grep` to `filter` with a range check.","correctable":true,"safe":false,"edits":[[6,39,"grep(1...10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:62", "ruby": "2.7",
+"source": [
+"array.filter do |x|",
+"  x.between?(1, 10)",
+"end",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,3,3,43],"severity":"convention","message":"Prefer `grep` to `filter` with a range check.","correctable":true,"safe":false,"edits":[[6,43,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:75", "ruby": "2.7",
+"source": [
+"array.filter",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:81", "ruby": "2.7",
+"source": [
+"array.filter { |x| x.even? }",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:87", "ruby": "2.7",
+"source": [
+"array.filter do |x|",
+"  next if x.even?",
+"  x.between?(1, 10)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:96", "ruby": "2.7",
+"source": [
+"array.filter { |x| y.between?(1, 10) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:102", "ruby": "2.7",
+"source": [
+"filter { |x| x.between?(1, 10) }",
+""],
+"corrected": [
+"grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"convention","message":"Prefer `grep` to `filter` with a range check.","correctable":true,"safe":false,"edits":[[0,32,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:113", "ruby": "2.7",
+"source": [
+"{}.filter { |x| x.between?(1, 10) }",
+"{ foo: :bar }.filter { |x| x.between?(1, 10) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:120", "ruby": "2.7",
+"source": [
+"Hash.new.filter { |x| x.between?(1, 10) }",
+"Hash.new(:default).filter { |x| x.between?(1, 10) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:127", "ruby": "2.7",
+"source": [
+"to_h.filter { |x| x.between?(1, 10) }",
+"foo.to_h.filter { |x| x.between?(1, 10) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:134", "ruby": "2.7",
+"source": [
+"ENV.filter { |x| x.between?(1, 10) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:194", "ruby": "2.7",
+"source": [
+"array&.filter { |x| x.between?(1, 10) }",
+""],
+"corrected": [
+"array&.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,39,39],"severity":"convention","message":"Prefer `grep` to `filter` with a range check.","correctable":true,"safe":false,"edits":[[7,39,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:151", "ruby": "2.7",
+"source": [
+"array.reject { |x| !x.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,39,39],"severity":"convention","message":"Prefer `grep` to `reject` with a range check.","correctable":true,"safe":false,"edits":[[6,39,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:162", "ruby": "2.7",
+"source": [
+"array.reject { |x| !(1..10).cover?(x) }",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,39,39],"severity":"convention","message":"Prefer `grep` to `reject` with a range check.","correctable":true,"safe":false,"edits":[[6,39,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:173", "ruby": "2.7",
+"source": [
+"array.reject { |x| !(1..10).include?(x) }",
+""],
+"corrected": [
+"array.grep(1..10)",
+""],
+"offenses": [{"at":[1,1,1,41,41],"severity":"convention","message":"Prefer `grep` to `reject` with a range check.","correctable":true,"safe":false,"edits":[[6,41,"grep(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:151", "ruby": "2.7",
+"source": [
+"array.select { |x| !x.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,39,39],"severity":"convention","message":"Prefer `grep_v` to `select` with a range check.","correctable":true,"safe":false,"edits":[[6,39,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:162", "ruby": "2.7",
+"source": [
+"array.select { |x| !(1..10).cover?(x) }",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,39,39],"severity":"convention","message":"Prefer `grep_v` to `select` with a range check.","correctable":true,"safe":false,"edits":[[6,39,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:173", "ruby": "2.7",
+"source": [
+"array.select { |x| !(1..10).include?(x) }",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,41,41],"severity":"convention","message":"Prefer `grep_v` to `select` with a range check.","correctable":true,"safe":false,"edits":[[6,41,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:151", "ruby": "2.7",
+"source": [
+"array.find_all { |x| !x.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,41,41],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a range check.","correctable":true,"safe":false,"edits":[[6,41,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:162", "ruby": "2.7",
+"source": [
+"array.find_all { |x| !(1..10).cover?(x) }",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,41,41],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a range check.","correctable":true,"safe":false,"edits":[[6,41,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:173", "ruby": "2.7",
+"source": [
+"array.find_all { |x| !(1..10).include?(x) }",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,43,43],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a range check.","correctable":true,"safe":false,"edits":[[6,43,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:151", "ruby": "2.7",
+"source": [
+"array.filter { |x| !x.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,39,39],"severity":"convention","message":"Prefer `grep_v` to `filter` with a range check.","correctable":true,"safe":false,"edits":[[6,39,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:162", "ruby": "2.7",
+"source": [
+"array.filter { |x| !(1..10).cover?(x) }",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,39,39],"severity":"convention","message":"Prefer `grep_v` to `filter` with a range check.","correctable":true,"safe":false,"edits":[[6,39,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:173", "ruby": "2.7",
+"source": [
+"array.filter { |x| !(1..10).include?(x) }",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,41,41],"severity":"convention","message":"Prefer `grep_v` to `filter` with a range check.","correctable":true,"safe":false,"edits":[[6,41,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:13", "ruby": "2.7",
+"source": [
+"array.reject { |x| x.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `grep_v` to `reject` with a range check.","correctable":true,"safe":false,"edits":[[6,38,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:24", "ruby": "2.7",
+"source": [
+"array.reject { |x| (1..10).cover?(x) }",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `grep_v` to `reject` with a range check.","correctable":true,"safe":false,"edits":[[6,38,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:35", "ruby": "2.7",
+"source": [
+"array.reject { |x| (1..10).include?(x) }",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Prefer `grep_v` to `reject` with a range check.","correctable":true,"safe":false,"edits":[[6,40,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:46", "ruby": "2.7",
+"source": [
+"array.reject { |x| (1...10).cover?(x) }",
+""],
+"corrected": [
+"array.grep_v(1...10)",
+""],
+"offenses": [{"at":[1,1,1,39,39],"severity":"convention","message":"Prefer `grep_v` to `reject` with a range check.","correctable":true,"safe":false,"edits":[[6,39,"grep_v(1...10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:62", "ruby": "2.7",
+"source": [
+"array.reject do |x|",
+"  x.between?(1, 10)",
+"end",
+""],
+"corrected": [
+"array.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,3,3,43],"severity":"convention","message":"Prefer `grep_v` to `reject` with a range check.","correctable":true,"safe":false,"edits":[[6,43,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:75", "ruby": "2.7",
+"source": [
+"array.reject",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:81", "ruby": "2.7",
+"source": [
+"array.reject { |x| x.even? }",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:87", "ruby": "2.7",
+"source": [
+"array.reject do |x|",
+"  next if x.even?",
+"  x.between?(1, 10)",
+"end",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:96", "ruby": "2.7",
+"source": [
+"array.reject { |x| y.between?(1, 10) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:102", "ruby": "2.7",
+"source": [
+"reject { |x| x.between?(1, 10) }",
+""],
+"corrected": [
+"grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"convention","message":"Prefer `grep_v` to `reject` with a range check.","correctable":true,"safe":false,"edits":[[0,32,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:113", "ruby": "2.7",
+"source": [
+"{}.reject { |x| x.between?(1, 10) }",
+"{ foo: :bar }.reject { |x| x.between?(1, 10) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:120", "ruby": "2.7",
+"source": [
+"Hash.new.reject { |x| x.between?(1, 10) }",
+"Hash.new(:default).reject { |x| x.between?(1, 10) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:127", "ruby": "2.7",
+"source": [
+"to_h.reject { |x| x.between?(1, 10) }",
+"foo.to_h.reject { |x| x.between?(1, 10) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:134", "ruby": "2.7",
+"source": [
+"ENV.reject { |x| x.between?(1, 10) }",
+""],
+"offenses": []},
+{"spec": "style/select_by_range_spec.rb:194", "ruby": "2.7",
+"source": [
+"array&.reject { |x| x.between?(1, 10) }",
+""],
+"corrected": [
+"array&.grep_v(1..10)",
+""],
+"offenses": [{"at":[1,1,1,39,39],"severity":"convention","message":"Prefer `grep_v` to `reject` with a range check.","correctable":true,"safe":false,"edits":[[7,39,"grep_v(1..10)"]]}]},
+{"spec": "style/select_by_range_spec.rb:339", "ruby": "2.7",
+"source": [
+"array.find { |x| x.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep(1..10).first",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep(...).first` to `find` with a range check.","correctable":true,"safe":false,"edits":[[6,36,"grep(1..10).first"]]}]},
+{"spec": "style/select_by_range_spec.rb:350", "ruby": "2.7",
+"source": [
+"array.find { |x| (1..10).cover?(x) }",
+""],
+"corrected": [
+"array.grep(1..10).first",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `grep(...).first` to `find` with a range check.","correctable":true,"safe":false,"edits":[[6,36,"grep(1..10).first"]]}]},
+{"spec": "style/select_by_range_spec.rb:339", "ruby": "2.7",
+"source": [
+"array.detect { |x| x.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep(1..10).first",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `grep(...).first` to `detect` with a range check.","correctable":true,"safe":false,"edits":[[6,38,"grep(1..10).first"]]}]},
+{"spec": "style/select_by_range_spec.rb:350", "ruby": "2.7",
+"source": [
+"array.detect { |x| (1..10).cover?(x) }",
+""],
+"corrected": [
+"array.grep(1..10).first",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `grep(...).first` to `detect` with a range check.","correctable":true,"safe":false,"edits":[[6,38,"grep(1..10).first"]]}]},
+{"spec": "style/select_by_range_spec.rb:368", "ruby": "2.7",
+"source": [
+"array.find { |x| !x.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep_v(1..10).first",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Prefer `grep_v(...).first` to `find` with a range check.","correctable":true,"safe":false,"edits":[[6,37,"grep_v(1..10).first"]]}]},
+{"spec": "style/select_by_range_spec.rb:379", "ruby": "2.7",
+"source": [
+"array.find { |x| !(1..10).cover?(x) }",
+""],
+"corrected": [
+"array.grep_v(1..10).first",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Prefer `grep_v(...).first` to `find` with a range check.","correctable":true,"safe":false,"edits":[[6,37,"grep_v(1..10).first"]]}]},
+{"spec": "style/select_by_range_spec.rb:368", "ruby": "2.7",
+"source": [
+"array.detect { |x| !x.between?(1, 10) }",
+""],
+"corrected": [
+"array.grep_v(1..10).first",
+""],
+"offenses": [{"at":[1,1,1,39,39],"severity":"convention","message":"Prefer `grep_v(...).first` to `detect` with a range check.","correctable":true,"safe":false,"edits":[[6,39,"grep_v(1..10).first"]]}]},
+{"spec": "style/select_by_range_spec.rb:379", "ruby": "2.7",
+"source": [
+"array.detect { |x| !(1..10).cover?(x) }",
+""],
+"corrected": [
+"array.grep_v(1..10).first",
+""],
+"offenses": [{"at":[1,1,1,39,39],"severity":"convention","message":"Prefer `grep_v(...).first` to `detect` with a range check.","correctable":true,"safe":false,"edits":[[6,39,"grep_v(1..10).first"]]}]}
+]
+}

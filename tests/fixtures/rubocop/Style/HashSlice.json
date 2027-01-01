@@ -1,0 +1,736 @@
+{
+"cop": "Style/HashSlice",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "style/hash_slice_spec.rb:136", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| k == :bar }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(:bar)",
+""],
+"offenses": [{"at":[1,26,1,52,27],"severity":"convention","message":"Use `slice(:bar)` instead.","correctable":true,"safe":false,"edits":[[25,52,"slice(:bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:147", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}&.select { |k, v| k == :bar }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}&.slice(:bar)",
+""],
+"offenses": [{"at":[1,27,1,53,27],"severity":"convention","message":"Use `slice(:bar)` instead.","correctable":true,"safe":false,"edits":[[26,53,"slice(:bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:158", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| :bar == k }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(:bar)",
+""],
+"offenses": [{"at":[1,26,1,52,27],"severity":"convention","message":"Use `slice(:bar)` instead.","correctable":true,"safe":false,"edits":[[25,52,"slice(:bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:169", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.reject { |k, v| k != :bar }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(:bar)",
+""],
+"offenses": [{"at":[1,26,1,52,27],"severity":"convention","message":"Use `slice(:bar)` instead.","correctable":true,"safe":false,"edits":[[25,52,"slice(:bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:180", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.reject { |k, v| :bar != k }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(:bar)",
+""],
+"offenses": [{"at":[1,26,1,52,27],"severity":"convention","message":"Use `slice(:bar)` instead.","correctable":true,"safe":false,"edits":[[25,52,"slice(:bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:191", "ruby": "2.5",
+"source": [
+"hash.select { |k, v| k == 'str' }",
+""],
+"corrected": [
+"hash.slice('str')",
+""],
+"offenses": [{"at":[1,6,1,33,28],"severity":"convention","message":"Use `slice('str')` instead.","correctable":true,"safe":false,"edits":[[5,33,"slice('str')"]]}]},
+{"spec": "style/hash_slice_spec.rb:202", "ruby": "2.5",
+"source": [
+"hash.select { |k, v| k.eql?(0.0) }",
+""],
+"corrected": [
+"hash.slice(0.0)",
+""],
+"offenses": [{"at":[1,6,1,34,29],"severity":"convention","message":"Use `slice(0.0)` instead.","correctable":true,"safe":false,"edits":[[5,34,"slice(0.0)"]]}]},
+{"spec": "style/hash_slice_spec.rb:213", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.filter { |k, v| k == :bar }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(:bar)",
+""],
+"offenses": [{"at":[1,26,1,52,27],"severity":"convention","message":"Use `slice(:bar)` instead.","correctable":true,"safe":false,"edits":[[25,52,"slice(:bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:284", "ruby": "2.5",
+"source": [
+"hash.select { |k, v| k == 0.0 }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:290", "ruby": "2.5",
+"source": [
+"hash.reject { |k, v| k != 0.0 }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:296", "ruby": "2.5",
+"source": [
+"hash.reject { |k, v| !(k == 0.0) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:302", "ruby": "2.5",
+"source": [
+"hash.select { |k, v| !(k != 0.0) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:308", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.delete_if { |k, v| k == :bar }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:314", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.keep_if { |k, v| k != :bar }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:320", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| v.eql? :bar }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:326", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v, o| k == :bar }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:332", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| %i[foo bar].include? }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:766", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| k != :bar }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:772", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| :bar != key }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:778", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.reject { |k, v| k == :bar }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:784", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.reject { |k, v| :bar == key }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:790", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| do_something != :bar }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:796", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:802", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.slice(:bar)",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:6", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| !%i[foo bar].include?(k) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:12", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.reject { |k, v| !%i[foo bar].include?(k) }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(:foo, :bar)",
+""],
+"offenses": [{"at":[1,26,1,67,42],"severity":"convention","message":"Use `slice(:foo, :bar)` instead.","correctable":true,"safe":false,"edits":[[25,67,"slice(:foo, :bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:23", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.filter { |k, v| [:foo, :bar].include?(k) }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(:foo, :bar)",
+""],
+"offenses": [{"at":[1,26,1,67,42],"severity":"convention","message":"Use `slice(:foo, :bar)` instead.","correctable":true,"safe":false,"edits":[[25,67,"slice(:foo, :bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:34", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| %I[#{foo} bar].include?(k) }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(:\"#{foo}\", :bar)",
+""],
+"offenses": [{"at":[1,26,1,69,44],"severity":"convention","message":"Use `slice(:\"#{foo}\", :bar)` instead.","correctable":true,"safe":false,"edits":[[25,69,"slice(:\"#{foo}\", :bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:45", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| %W[#{foo} bar].include?(k) }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(\"#{foo}\", 'bar')",
+""],
+"offenses": [{"at":[1,26,1,69,44],"severity":"convention","message":"Use `slice(\"#{foo}\", 'bar')` instead.","correctable":true,"safe":false,"edits":[[25,69,"slice(\"#{foo}\", 'bar')"]]}]},
+{"spec": "style/hash_slice_spec.rb:56", "ruby": "2.5",
+"source": [
+"{'a' => 1}.select { |k, v| %w[a'b cd].include?(k) }",
+""],
+"corrected": [
+"{'a' => 1}.slice('a\\'b', 'cd')",
+""],
+"offenses": [{"at":[1,12,1,51,40],"severity":"convention","message":"Use `slice('a\\'b', 'cd')` instead.","correctable":true,"safe":false,"edits":[[11,51,"slice('a\\'b', 'cd')"]]}]},
+{"spec": "style/hash_slice_spec.rb:67", "ruby": "2.5",
+"source": [
+"array = %i[foo bar]",
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| !array.include?(k) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:74", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| !array.include?(k) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:80", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| [:bar].include?(k) }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(:bar)",
+""],
+"offenses": [{"at":[1,26,1,61,36],"severity":"convention","message":"Use `slice(:bar)` instead.","correctable":true,"safe":false,"edits":[[25,61,"slice(:bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:91", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| ![1, 2].include?(v) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:97", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| k.include?('oo') }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:103", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| !k.include?('oo') }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:109", "ruby": "2.5",
+"source": [
+"{ foo: 1, bar: 2, baz: 3 }.select{ |k, v| (:baa..:bbb).include?(k) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:115", "ruby": "2.5",
+"source": [
+"{ foo: 1, bar: 2, baz: 3 }.select{ |k, v| (:baa...:bbb).include?(k) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:121", "ruby": "2.5",
+"source": [
+"hash.select { |k, v| k.include?('foo') }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:127", "ruby": "2.5",
+"source": [
+"hash.select { |k, v| v.include?(k) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:227", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| k.in?(%i[foo bar]) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:233", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}&.select { |k, v| k.in?(%i[foo bar]) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:239", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| %i[foo bar].in?(k) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:245", "ruby": "2.5",
+"source": [
+"hash.select { |k, v| k.in?(v) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:253", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| !%i[foo bar].exclude?(k) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:259", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}&.select { |k, v| !%i[foo bar].exclude?(k) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:265", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| k.exclude?('oo') }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:271", "ruby": "2.5",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| !k.exclude?('oo') }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:277", "ruby": "2.5",
+"source": [
+"hash.select { |k, v| !v.exclude?(k) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:346", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| k == :bar }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(:bar)",
+""],
+"offenses": [{"at":[1,26,1,52,27],"severity":"convention","message":"Use `slice(:bar)` instead.","correctable":true,"safe":true,"edits":[[25,52,"slice(:bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:357", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| :bar == k }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(:bar)",
+""],
+"offenses": [{"at":[1,26,1,52,27],"severity":"convention","message":"Use `slice(:bar)` instead.","correctable":true,"safe":true,"edits":[[25,52,"slice(:bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:368", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.reject { |k, v| k != :bar }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(:bar)",
+""],
+"offenses": [{"at":[1,26,1,52,27],"severity":"convention","message":"Use `slice(:bar)` instead.","correctable":true,"safe":true,"edits":[[25,52,"slice(:bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:379", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.reject { |k, v| :bar != k }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(:bar)",
+""],
+"offenses": [{"at":[1,26,1,52,27],"severity":"convention","message":"Use `slice(:bar)` instead.","correctable":true,"safe":true,"edits":[[25,52,"slice(:bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:390", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"hash.select { |k, v| k == 'str' }",
+""],
+"corrected": [
+"hash.slice('str')",
+""],
+"offenses": [{"at":[1,6,1,33,28],"severity":"convention","message":"Use `slice('str')` instead.","correctable":true,"safe":true,"edits":[[5,33,"slice('str')"]]}]},
+{"spec": "style/hash_slice_spec.rb:401", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"hash.select { |k, v| k.eql?(0.0) }",
+""],
+"corrected": [
+"hash.slice(0.0)",
+""],
+"offenses": [{"at":[1,6,1,34,29],"severity":"convention","message":"Use `slice(0.0)` instead.","correctable":true,"safe":true,"edits":[[5,34,"slice(0.0)"]]}]},
+{"spec": "style/hash_slice_spec.rb:412", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.filter { |k, v| k == :bar }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(:bar)",
+""],
+"offenses": [{"at":[1,26,1,52,27],"severity":"convention","message":"Use `slice(:bar)` instead.","correctable":true,"safe":true,"edits":[[25,52,"slice(:bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:711", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"hash.select { |k, v| k == 0.0 }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:717", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"hash.reject { |k, v| k != 0.0 }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:723", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"hash.reject { |k, v| !(k == 0.0) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:729", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"hash.select { |k, v| !(k != 0.0) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:735", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.delete_if { |k, v| k == :bar }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:741", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.keep_if { |k, v| k != :bar }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:747", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| v.eql? :bar }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:753", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v, z| k == :bar }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:759", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| %i[foo bar].include? }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:6", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| !%i[foo bar].include?(k) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:12", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.reject { |k, v| !%i[foo bar].include?(k) }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(:foo, :bar)",
+""],
+"offenses": [{"at":[1,26,1,67,42],"severity":"convention","message":"Use `slice(:foo, :bar)` instead.","correctable":true,"safe":true,"edits":[[25,67,"slice(:foo, :bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:23", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.filter { |k, v| [:foo, :bar].include?(k) }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(:foo, :bar)",
+""],
+"offenses": [{"at":[1,26,1,67,42],"severity":"convention","message":"Use `slice(:foo, :bar)` instead.","correctable":true,"safe":true,"edits":[[25,67,"slice(:foo, :bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:34", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| %I[#{foo} bar].include?(k) }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(:\"#{foo}\", :bar)",
+""],
+"offenses": [{"at":[1,26,1,69,44],"severity":"convention","message":"Use `slice(:\"#{foo}\", :bar)` instead.","correctable":true,"safe":true,"edits":[[25,69,"slice(:\"#{foo}\", :bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:45", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| %W[#{foo} bar].include?(k) }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(\"#{foo}\", 'bar')",
+""],
+"offenses": [{"at":[1,26,1,69,44],"severity":"convention","message":"Use `slice(\"#{foo}\", 'bar')` instead.","correctable":true,"safe":true,"edits":[[25,69,"slice(\"#{foo}\", 'bar')"]]}]},
+{"spec": "style/hash_slice_spec.rb:56", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{'a' => 1}.select { |k, v| %w[a'b cd].include?(k) }",
+""],
+"corrected": [
+"{'a' => 1}.slice('a\\'b', 'cd')",
+""],
+"offenses": [{"at":[1,12,1,51,40],"severity":"convention","message":"Use `slice('a\\'b', 'cd')` instead.","correctable":true,"safe":true,"edits":[[11,51,"slice('a\\'b', 'cd')"]]}]},
+{"spec": "style/hash_slice_spec.rb:67", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"array = %i[foo bar]",
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| !array.include?(k) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:74", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| !array.include?(k) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:80", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| [:bar].include?(k) }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(:bar)",
+""],
+"offenses": [{"at":[1,26,1,61,36],"severity":"convention","message":"Use `slice(:bar)` instead.","correctable":true,"safe":true,"edits":[[25,61,"slice(:bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:91", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| ![1, 2].include?(v) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:97", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| k.include?('oo') }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:103", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| !k.include?('oo') }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:109", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{ foo: 1, bar: 2, baz: 3 }.select{ |k, v| (:baa..:bbb).include?(k) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:115", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{ foo: 1, bar: 2, baz: 3 }.select{ |k, v| (:baa...:bbb).include?(k) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:121", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"hash.select { |k, v| k.include?('foo') }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:127", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"hash.select { |k, v| v.include?(k) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:426", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| k.in?(%i[foo bar]) }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(:foo, :bar)",
+""],
+"offenses": [{"at":[1,26,1,61,36],"severity":"convention","message":"Use `slice(:foo, :bar)` instead.","correctable":true,"safe":true,"edits":[[25,61,"slice(:foo, :bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:437", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}&.select { |k, v| k.in?(%i[foo bar]) }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}&.slice(:foo, :bar)",
+""],
+"offenses": [{"at":[1,27,1,62,36],"severity":"convention","message":"Use `slice(:foo, :bar)` instead.","correctable":true,"safe":true,"edits":[[26,62,"slice(:foo, :bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:448", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.reject { |k, v| !k.in?(%i[foo bar]) }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(:foo, :bar)",
+""],
+"offenses": [{"at":[1,26,1,62,37],"severity":"convention","message":"Use `slice(:foo, :bar)` instead.","correctable":true,"safe":true,"edits":[[25,62,"slice(:foo, :bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:459", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.filter { |k, v| k.in?(%i[foo bar]) }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(:foo, :bar)",
+""],
+"offenses": [{"at":[1,26,1,61,36],"severity":"convention","message":"Use `slice(:foo, :bar)` instead.","correctable":true,"safe":true,"edits":[[25,61,"slice(:foo, :bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:470", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| k.in?(%I[#{foo} bar]) }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(:\"#{foo}\", :bar)",
+""],
+"offenses": [{"at":[1,26,1,64,39],"severity":"convention","message":"Use `slice(:\"#{foo}\", :bar)` instead.","correctable":true,"safe":true,"edits":[[25,64,"slice(:\"#{foo}\", :bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:481", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| k.in?(%W[#{foo} bar]) }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(\"#{foo}\", 'bar')",
+""],
+"offenses": [{"at":[1,26,1,64,39],"severity":"convention","message":"Use `slice(\"#{foo}\", 'bar')` instead.","correctable":true,"safe":true,"edits":[[25,64,"slice(\"#{foo}\", 'bar')"]]}]},
+{"spec": "style/hash_slice_spec.rb:492", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"array = %i[foo bar]",
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| k.in?(array) }",
+""],
+"corrected": [
+"array = %i[foo bar]",
+"{foo: 1, bar: 2, baz: 3}.slice(*array)",
+""],
+"offenses": [{"at":[2,26,2,55,30],"severity":"convention","message":"Use `slice(*array)` instead.","correctable":true,"safe":true,"edits":[[45,75,"slice(*array)"]]}]},
+{"spec": "style/hash_slice_spec.rb:505", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| k.in?(array) }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(*array)",
+""],
+"offenses": [{"at":[1,26,1,55,30],"severity":"convention","message":"Use `slice(*array)` instead.","correctable":true,"safe":true,"edits":[[25,55,"slice(*array)"]]}]},
+{"spec": "style/hash_slice_spec.rb:516", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| !k.in?(%i[foo bar]) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:522", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| %i[foo bar].in?(k) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:528", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| v.in?([1, 2]) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:534", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{ foo: 1, bar: 2, baz: 3 }.select{ |k, v| k.in?(:baa..:bbb) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:540", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{ foo: 1, bar: 2, baz: 3 }.select{ |k, v| k.in?(:baa...:bbb) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:546", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"hash.select { |k, v| 'foo'.in?(k) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:552", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"hash.select { |k, v| k.in?(v) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:558", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"hash.reject { |k, v| !'foo'.in?(k) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:564", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"hash.reject { |k, v| !k.in?(v) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:572", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| !%i[foo bar].exclude?(k) }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(:foo, :bar)",
+""],
+"offenses": [{"at":[1,26,1,67,42],"severity":"convention","message":"Use `slice(:foo, :bar)` instead.","correctable":true,"safe":true,"edits":[[25,67,"slice(:foo, :bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:583", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}&.select { |k, v| !%i[foo bar].exclude?(k) }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}&.slice(:foo, :bar)",
+""],
+"offenses": [{"at":[1,27,1,68,42],"severity":"convention","message":"Use `slice(:foo, :bar)` instead.","correctable":true,"safe":true,"edits":[[26,68,"slice(:foo, :bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:594", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.reject { |k, v| %i[foo bar].exclude?(k) }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(:foo, :bar)",
+""],
+"offenses": [{"at":[1,26,1,66,41],"severity":"convention","message":"Use `slice(:foo, :bar)` instead.","correctable":true,"safe":true,"edits":[[25,66,"slice(:foo, :bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:605", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.reject { |k, v| !%i[foo bar].exclude?(k) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:611", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.filter { |k, v| ![:foo, :bar].exclude?(k) }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(:foo, :bar)",
+""],
+"offenses": [{"at":[1,26,1,68,43],"severity":"convention","message":"Use `slice(:foo, :bar)` instead.","correctable":true,"safe":true,"edits":[[25,68,"slice(:foo, :bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:622", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| !%I[#{foo} bar].exclude?(k) }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(:\"#{foo}\", :bar)",
+""],
+"offenses": [{"at":[1,26,1,70,45],"severity":"convention","message":"Use `slice(:\"#{foo}\", :bar)` instead.","correctable":true,"safe":true,"edits":[[25,70,"slice(:\"#{foo}\", :bar)"]]}]},
+{"spec": "style/hash_slice_spec.rb:633", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| !%W[#{foo} bar].exclude?(k) }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(\"#{foo}\", 'bar')",
+""],
+"offenses": [{"at":[1,26,1,70,45],"severity":"convention","message":"Use `slice(\"#{foo}\", 'bar')` instead.","correctable":true,"safe":true,"edits":[[25,70,"slice(\"#{foo}\", 'bar')"]]}]},
+{"spec": "style/hash_slice_spec.rb:644", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"array = %i[foo bar]",
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| !array.exclude?(k) }",
+""],
+"corrected": [
+"array = %i[foo bar]",
+"{foo: 1, bar: 2, baz: 3}.slice(*array)",
+""],
+"offenses": [{"at":[2,26,2,61,36],"severity":"convention","message":"Use `slice(*array)` instead.","correctable":true,"safe":true,"edits":[[45,81,"slice(*array)"]]}]},
+{"spec": "style/hash_slice_spec.rb:657", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| !array.exclude?(k) }",
+""],
+"corrected": [
+"{foo: 1, bar: 2, baz: 3}.slice(*array)",
+""],
+"offenses": [{"at":[1,26,1,61,36],"severity":"convention","message":"Use `slice(*array)` instead.","correctable":true,"safe":true,"edits":[[25,61,"slice(*array)"]]}]},
+{"spec": "style/hash_slice_spec.rb:668", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| ![1, 2].exclude?(v) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:674", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| k.exclude?('oo') }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:680", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| !k.exclude?('oo') }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:686", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"hash.select { |k, v| !k.exclude?('foo') }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:692", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"hash.select { |k, v| !v.exclude?(k) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:698", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"hash.reject { |k, v| k.exclude?('foo') }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:704", "ruby": "2.5", "bare": true, "config": {"AllCops":{"TargetRubyVersion":"3.0","ActiveSupportExtensionsEnabled":true}},
+"source": [
+"hash.reject { |k, v| v.exclude?(k) }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:810", "ruby": "2.4",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| k == :bar }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:816", "ruby": "2.4",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.select { |k, v| :bar == k }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:822", "ruby": "2.4",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.reject { |k, v| k != :bar }",
+""],
+"offenses": []},
+{"spec": "style/hash_slice_spec.rb:828", "ruby": "2.4",
+"source": [
+"{foo: 1, bar: 2, baz: 3}.reject { |k, v| :bar != k }",
+""],
+"offenses": []}
+]
+}
