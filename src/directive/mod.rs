@@ -11,7 +11,7 @@ pub(crate) use file::{StatementEndOf, WithNames};
 pub(crate) use redundant::{Found, Judge, redundant};
 
 use crate::config::{CopSet, Registry, RubyRegex};
-use crate::source::Comment;
+use crate::source::{Comment, is_blank, is_space};
 use std::collections::{BTreeSet, HashMap};
 use std::sync::{Arc, LazyLock};
 
@@ -587,11 +587,11 @@ impl<'a> Lines<'a> {
         while at < self.text.len() {
             let end = self.next_line(at);
             let text = &self.text[at..end];
-            if text.trim().is_empty() || text.trim_end() == "__END__" {
+            if is_blank(text) || text.trim_end() == "__END__" {
                 return None;
             }
             // No token is on this line, so it counts as one of comments.
-            if text.trim() == "\\" {
+            if text.trim_matches(is_space) == "\\" {
                 line += 1;
                 at = end;
                 continue;

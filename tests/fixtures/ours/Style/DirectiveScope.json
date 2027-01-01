@@ -189,6 +189,13 @@
 "a",
 "# rubocop:enable Metrics/AbcSize",
 ""],
+"offenses": []},
+{"spec": "ours/Style/DirectiveScope.rb:134", "ruby": "3.4",
+"source": [
+" # rubocop:disable Metrics/AbcSize",
+"a",
+"# rubocop:enable Metrics/AbcSize",
+""],
 "offenses": []}
 ]
 }

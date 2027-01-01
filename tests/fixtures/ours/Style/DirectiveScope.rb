@@ -131,3 +131,4 @@ a
 \
 a
 # rubocop:enable Metrics/AbcSize
+#--- {"source":"\u00a0# rubocop:disable Metrics/AbcSize\na\n# rubocop:enable Metrics/AbcSize\n"}

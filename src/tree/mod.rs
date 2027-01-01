@@ -15,7 +15,7 @@ pub use kind::Kind;
 pub(crate) use kind::Shape;
 pub use node::{Children, Descendants, Literal, Node, Slot, Slots};
 
-use crate::source::{ByKind, Comment, Source, Span, Token, TokenKind};
+use crate::source::{ByKind, Comment, Source, Span, Token, TokenKind, is_blank};
 use std::sync::OnceLock;
 
 /// A node's place in its file. Per-file state keeps these, not `Node`s.
@@ -414,15 +414,15 @@ impl Ast {
                 Comment {
                     span,
                     line,
-                    own_line: before.trim().is_empty(),
+                    own_line: is_blank(before),
                     alone: match may_share_newline {
                         // The newline that ends `a \` can be the one after the comment.
                         true => !self.has_token_on(line),
                         false if line == 1 => {
                             let code = before.strip_prefix('\u{feff}').unwrap_or(before);
-                            code.trim().is_empty()
+                            is_blank(code)
                         }
-                        false => before.trim().is_empty(),
+                        false => is_blank(before),
                     },
                 }
             };

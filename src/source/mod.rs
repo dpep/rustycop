@@ -8,6 +8,15 @@ pub use token::{Token, TokenKind};
 
 use std::sync::OnceLock;
 
+/// What is space to Ruby. To its parser, any other one is a letter.
+pub(crate) fn is_space(c: char) -> bool {
+    matches!(c, ' ' | '\t'..='\r')
+}
+
+pub(crate) fn is_blank(text: &str) -> bool {
+    text.chars().all(is_space)
+}
+
 /// The path of code that is in no file, as RuboCop has it.
 pub(crate) const NO_FILE: &str = "(string)";
 

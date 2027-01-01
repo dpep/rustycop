@@ -14,3 +14,4 @@
 #--- {"why": "A carriage return left of `\\r\\r\\n` is not in the line, and counts for what comes after.", "source": "x = 1 \r\r\ny = 2\t\r\r\n\r\r\nz = 3 \r"}
 #--- {"why": "Of a heredoc's line, what is after it is the last token.", "source": "<<A;\n__END__\nb \nA\n"}
 #--- {"why": "Nothing is after the heredoc on its line, so its end is the last token.", "source": "<<A\\\n__END__\nb \nA\n"}
+#--- {"source":" \u00a0#rubocop:disable Layout/TrailingWhitespace\n\t\n"}
