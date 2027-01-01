@@ -1,7 +1,8 @@
 use crate::cops::support::configurable_enforced_style::EnforcedStyle;
 use crate::cops::support::hash_shorthand_syntax::{HashShorthandSyntax, is_keyword};
 use crate::cops::support::range_help::{Side, Space, with_surrounding_space};
-use crate::plugin::{Cop, CopDef, Cx, Fixer, Interests, Kind, Node, Part, Value};
+use crate::cops::support::util::is_space;
+use crate::plugin::{Cop, CopDef, Cx, Fixer, Interests, Kind, Node, Part, Span, Value};
 
 const USE_19: &str = "Use the new Ruby 1.9 hash syntax.";
 const NO_MIXED_KEYS: &str = "Don't mix styles in the same hash.";
@@ -163,11 +164,16 @@ fn use_colon<'a>(fixer: &mut Fixer, hash: Node<'a>, pair: Node<'a>, cx: &Cx<'a>)
         Some(selector) if hash.is_argument() && selector.end == hash.span().start => " ",
         _ => "",
     };
-    let name = key.source();
-    let name = name.strip_prefix(':').filter(|name| !name.contains('\n'));
-    if let Some(name) = name {
-        fixer.replace(at, format!("{before}{name}: "));
-    }
+    // The Ruby's `/^:(.*\S)\s*=>\s*$/` takes along what else the line has, and nothing of
+    // a symbol with line breaks.
+    let code = cx.text(Span::new(key.span().start, operator.start));
+    let code = code.trim_end_matches(is_space);
+    let (above, line) = code.split_at(code.rfind('\n').map_or(0, |newline| newline + 1));
+    let text = match line.strip_prefix(':').filter(|name| !name.is_empty()) {
+        Some(name) => format!("{above}{before}{name}: "),
+        None => cx.text(at).to_owned(),
+    };
+    fixer.replace(at, text);
     let is_returned = hash
         .parent()
         .is_some_and(|parent| parent.kind() == Kind::Return);

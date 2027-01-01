@@ -124,6 +124,7 @@ Style/GlobalStdStream	1	d1b397f993f1e650
 Style/GuardClause	1	134042b1cb657908
 Style/HashAsLastArrayItem	3	a13c2d8e2ca96210
 Style/HashEachMethods	6	8b616c4dc55e7ab5
+Style/HashSyntax	2	7a172ec1ccc8c807
 Style/HashTransformKeys	10	fd5716b331816c4c
 Style/HashTransformValues	6	788eba958205fc61
 Style/IfUnlessModifier	4	da7ba13c493afd37

@@ -1,0 +1,42 @@
+{
+"cop": "Style/HashSyntax",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "ruby19",
+"SupportedStyles": ["ruby19","hash_rockets","no_mixed_keys","ruby19_no_mixed_keys"],
+"EnforcedShorthandSyntax": "either",
+"SupportedShorthandSyntax": ["always","never","either","consistent","either_consistent"],
+"UseHashRocketsWithSymbolValues": false,
+"PreferHashRocketsForNonAlnumEndingSymbols": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/HashSyntax.rb:1", "ruby": "3.4",
+"source": [
+"{:\"t o\" \\",
+"=> 0, b:}",
+"func(3,",
+" :a \\",
+"=> 0)",
+""],
+"offenses": [
+{"at":[1,2,2,2,11],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[1,13,"\"t o\" \\: "]]},
+{"at":[4,2,5,2,7],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[29,37,"a \\: "]]}],
+"allows": [
+["style","EnforcedStyle","hash_rockets"],
+["style","EnforcedStyle","ruby19"],
+["style","EnforcedStyle","hash_rockets"]]},
+{"spec": "ours/Style/HashSyntax.rb:2", "ruby": "3.4",
+"source": [
+"{:\"a",
+":b\"   =>   1}",
+"{:\"a",
+"b\" => 1}",
+""],
+"offenses": [
+{"at":[1,2,2,8,12],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[1,16,":\"a\nb\": "]]},
+{"at":[3,2,4,5,9],"severity":"convention","message":"Use the new Ruby 1.9 hash syntax.","correctable":true,"safe":true,"edits":[[20,30,":\"a\nb\" => "]]}],
+"allows": [["style","EnforcedStyle","hash_rockets"]]}
+]
+}
