@@ -139,7 +139,17 @@ what the cop reports next. So **a cop is ported together with its fix**. What co
 
 Until then, `-a`, `-A` and `--auto-gen-config` hand the whole command to RuboCop and say so.
 
-### D4. Two ways to write a custom cop
+### D4. Custom cops: Ruby as they are, YAML, or Rust
+
+**Existing Ruby cops run unchanged.** A team switches tools without porting anything; porting is an option for speed,
+never a condition. How a Ruby cop runs is our concern and not its author's:
+
+1. *Read natively.* If we can understand the whole cop (its patterns, guards and message), it runs in our engine. We
+   refuse whenever we aren't certain, because a silent mismatch is worse than a slow cop.
+2. *In Ruby, on as little as possible.* Otherwise it runs in the RuboCop child, given only the files it could report on.
+
+The output can say which cops took which route, and why.
+
 
 **YAML rules** use NodePattern syntax, so moving a cop is mostly pasting its pattern:
 
@@ -162,8 +172,7 @@ passing and failing examples, run by `rustycop --test-rules`.
 unstable until the proof cops and one porting batch have used it. A test holds `src/cops/` to the public API: it
 may import only `rustycop::plugin` and `cops::support`.
 
-No scripting tier: the census found too few cops that need one. Converting Ruby cops to YAML
-automatically is a later tool that writes rules for a person to review.
+No scripting tier: the census found too few cops that need one.
 
 ### D5. Config and directives follow RuboCop's code closely
 
