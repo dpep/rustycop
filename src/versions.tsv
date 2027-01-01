@@ -578,7 +578,7 @@ examples	Layout/EmptyLinesAroundExceptionHandlingKeywords 87f4323f2f991726	1.92.
 examples	Layout/EmptyLinesAroundMethodBody 01526e6ab8e3af3a	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/EndAlignment d9be7cedb587648c	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/EndOfLine 9cc544f664b9b113	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-examples	Layout/ExtraSpacing 775d65c610f6cd90	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+examples	Layout/ExtraSpacing 95b995ef6e91e878	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/FirstArgumentIndentation d1ff30bd94eda72a	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/FirstArrayElementIndentation bf44bf9e14f3a983	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/FirstHashElementIndentation 9d4e671ed88945c8	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
@@ -603,6 +603,7 @@ examples	Layout/RescueEnsureAlignment 20f39f4da4f254dc	1.92.3 1.92.2 1.92.1 1.92
 examples	Layout/SpaceAfterColon c3e4f063a7c65d89	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/SpaceAfterComma 66c49485575b4146	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/SpaceAroundBlockParameters c43274c19d043777	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+examples	Layout/SpaceAroundEqualsInParameterDefault 6bafab8010705f9e	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/SpaceAroundMethodCallOperator dd405a849a7dda7a	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/SpaceBeforeBlockBraces 5c62c284bde0e0f0	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/SpaceBeforeComma 44340d21665e394d	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
@@ -616,19 +617,19 @@ examples	Layout/SpaceInsideParens a23546a6c7663607	1.92.3 1.92.2 1.92.1 1.92.0 1
 examples	Layout/SpaceInsideReferenceBrackets 02d62a0bf08f25aa	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/SpaceInsideStringInterpolation c5270c7f4d08ad39	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/TrailingEmptyLines 1d210c914c64d7e8	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-examples	Layout/TrailingWhitespace ce334e0ae92e10fa	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+examples	Layout/TrailingWhitespace 1917ecec4f98dcc6	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Lint/AmbiguousAssignment 68bc6b22bebdf218	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Lint/AmbiguousBlockAssociation 0815f038e56570e3	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Lint/AmbiguousOperator 54bcb7e0b9d73a1a	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Lint/AmbiguousRegexpLiteral b7db1bcd7ed5d129	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Lint/AssignmentInCondition 561abd7f237ece7f	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Lint/BooleanSymbol 2fe955f8d385c11e	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-examples	Lint/ConstantReassignment 688a94645292bfff	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+examples	Lint/ConstantReassignment 5f6f97cdd3696031	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Lint/CopDirectiveSyntax b333d42366728285	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Lint/Debugger 0fc0ae90073db1b5	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Lint/DeprecatedConstants f3c37b4c8685ab61	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Lint/DuplicateHashKey 527a2dd5ad28c1c0	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-examples	Lint/DuplicateMagicComment e939fad668d0090c	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+examples	Lint/DuplicateMagicComment 79e5b9ac995373c1	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Lint/DuplicateMethods bfc9d104c3f58fc6	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Lint/DuplicateRegexpCharacterClassElement 9c4cde9a72281148	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Lint/DuplicateRequire a6c5392cdcfec883	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
@@ -641,6 +642,7 @@ examples	Lint/NextWithoutAccumulator 2aa607d329588246	1.92.3 1.92.2 1.92.1 1.92.
 examples	Lint/OrderedMagicComments 224a9b7255aa9e35	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Lint/OutOfRangeRegexpRef b208e694ee55e47c	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Lint/ParenthesesAsGroupedExpression f1be73a7920d45b3	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+examples	Lint/RaiseException 700ae90818634edd	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Lint/RedundantCopEnableDirective 3d2509cb2b88c715	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Lint/RedundantRegexpQuantifiers d7ead02639ee86d0	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Lint/RedundantTypeConversion d00d7518848afc66	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
@@ -689,14 +691,14 @@ examples	Style/ColonMethodCall 3625449356384b68	1.92.3 1.92.2 1.92.1 1.92.0 1.91
 examples	Style/CommentAnnotation 1967a4fe84dd59f2	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Style/CommentedKeyword 2a43d7bc6006bd4e	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Style/ConditionalAssignment 8c7d433d160f76a1	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-examples	Style/DirectiveScope 1a9db9f89f1405fb	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+examples	Style/DirectiveScope 33415ca572d0cd67	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Style/EmptyBlockParameter e3b09992d07d06bd	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Style/Encoding 2a4850f3b06ff1d0	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Style/ExactRegexpMatch 2d2240b349d3ad7a	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Style/ExplicitBlockArgument bf7074bb62a7b9ce	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Style/FileNull 376ff72b69fea59d	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Style/FormatStringToken 9bda44df348c01aa	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-examples	Style/FrozenStringLiteralComment ea357fc8bc16ae3e	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+examples	Style/FrozenStringLiteralComment e7b2a8580e70d3b0	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Style/GlobalStdStream d1b397f993f1e650	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Style/GuardClause ee5e9bf73871b093	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Style/HashAsLastArrayItem a13c2d8e2ca96210	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
@@ -715,9 +717,10 @@ examples	Style/MultilineBlockChain cde9a236afc34773	1.92.3 1.92.2 1.92.1 1.92.0 
 examples	Style/MutableConstant da8808109fcddaeb	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Style/NestedParenthesizedCalls b47c8a4db5ab15e6	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Style/Next 97f3f101bd4ff6a8	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-examples	Style/NumericLiteralPrefix 789e2084a0f91c1e	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+examples	Style/NumericLiteralPrefix 1e05431d07c542ba	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Style/NumericLiterals 11a3d6adcd3adf26	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Style/OneClassPerFile e2f4bd77b888a160	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+examples	Style/ParallelAssignment 6d9342ac5a84b93f	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Style/PercentQLiterals fd2b3acbd97143cc	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Style/RedundantArgument 7ebbdb8ad31b6a72	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Style/RedundantBegin 3371defffb44b016	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
@@ -745,6 +748,7 @@ examples	Style/SymbolProc 7679c1ad85d27e35	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.
 examples	Style/TrailingCommaInArrayLiteral e67f87d5b752fc9c	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Style/TrailingCommaInHashLiteral 3be1084d2ec4b1f5	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Style/TrivialAccessors 48bf3771f100844f	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+examples	Style/WordArray 7bcd738df1e4f4a3	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 format	clang	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 format	emacs	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 format	files	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
