@@ -21,14 +21,28 @@ pub fn parse_only(source: &Source, version: RubyVersion) -> u32 {
     Ast::parse_only(source, version)
 }
 
+/// The config of a project in the working directory with this `.rubocop.yml`.
+fn config(yaml: &str) -> Result<(Arc<Config>, Arc<CopSet>), ConfigError> {
+    let env = Env::current().map_err(|error| ConfigError(error.to_string()))?;
+    let file = (format!("{}/.rubocop.yml", env.cwd), yaml.to_owned());
+    let options = LoadOptions {
+        files: Arc::new([file].into()),
+        ..LoadOptions::default()
+    };
+    let store = ConfigStore::new(env, options, None, false);
+    let config = store.and_then(|mut store| store.for_cwd());
+    let config = config.map_err(|error| ConfigError(error.to_string()))?;
+    let cops = CopSet::new(config.clone(), &Selection::default());
+    let cops = cops.map_err(|error| ConfigError(error.to_string()))?;
+    Ok((config, Arc::new(cops)))
+}
+
 /// A scan for each built-in cop alone, with RuboCop's defaults and this YAML.
 ///
 /// # Errors
 /// When the config is invalid.
 pub fn built_in_scans(yaml: &str) -> Result<Vec<(String, Scan)>, ConfigError> {
-    let config = Config::from_yaml(yaml)?;
-    let cops = CopSet::new(config.clone(), &Selection::default());
-    let cops = Arc::new(cops.map_err(|error| ConfigError(error.to_string()))?);
+    let (config, cops) = config(yaml)?;
     let scan = |def: CopDef| {
         let name = def.name.to_string();
         let cop = ActiveCop::new(0, &def, &config.cop(&name))?;
@@ -45,9 +59,7 @@ pub fn built_in_scans(yaml: &str) -> Result<Vec<(String, Scan)>, ConfigError> {
 /// # Errors
 /// When the config is invalid.
 pub fn built_in_scan(yaml: &str, all: bool) -> Result<Scan, ConfigError> {
-    let config = Config::from_yaml(yaml)?;
-    let cops = CopSet::new(config.clone(), &Selection::default());
-    let cops = Arc::new(cops.map_err(|error| ConfigError(error.to_string()))?);
+    let (config, cops) = config(yaml)?;
     let is_on = |def: &CopDef| config.cop(&def.name).get("Enabled") != Some(&Value::Bool(false));
     let defs = crate::cops::all().into_iter();
     let defs = defs.filter(|def| all || is_on(def)).enumerate();

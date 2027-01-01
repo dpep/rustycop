@@ -17,6 +17,10 @@
 //! measures them as a run has them: in one scan, over trees that nobody has looked at
 //! yet, so that what cops share counts once. "again" leaves out the first look.
 //!
+//! YAML stands for the `.rubocop.yml` of the working directory. Name the project's plugins
+//! in it, `plugins: [rubocop-rails]`, or `Lint/CopDirectiveSyntax` looks for a cop with a
+//! similar name for each directive of theirs, which costs more than all else.
+//!
 //! `BENCH_RUNS=1000` repeats each scan, for a profiler to look at.
 //!
 //!     cargo run --release --example bench -- --patterns < PATHS

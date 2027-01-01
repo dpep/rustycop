@@ -80,8 +80,8 @@ On discourse three cops are 70% of the bodies: ShadowedArgument, that is scopes 
 HashSyntax (149 M).
 
 **`bench --built-in` misleads for `Lint/CopDirectiveSyntax`.** It says 113% of read + parse + lower on mastodon; in a
-real run the cop takes 9 M instructions. The bench has no plugins, so every `Rails/...` in a directive is an unknown
-cop, and looking for similar names is slow.
+real run the cop takes 9 M instructions. Without plugins, every `Rails/...` in a directive is an unknown cop, and
+looking for similar names is slow. Name the plugins in the bench's YAML: then it says 5%.
 
 **The budget (D9).** All 210 cops cost 298% on discourse and 301% on mastodon without that cop's 113%, of the 400%
 meant for 600. That uses RuboCop's defaults, where discourse has 400,000 offenses.

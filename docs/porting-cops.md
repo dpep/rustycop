@@ -222,7 +222,7 @@ is dropped, and RuboCop inspects the file. Guessing would be a wrong answer, and
 
 `cargo run --release --example bench -- --built-in < PATHS` measures each cop alone, and `--only Style/NilLambda` just
 yours. The budget for an average cop is 0.67% of reading and parsing. With `BENCH_RUNS=1000`, a profiler has time to
-look.
+look. A YAML file after the options stands for `.rubocop.yml`, and can name the plugins that directives mention.
 
 - A callback costs about 35 instructions before your code runs, and calls are a third of all nodes. So name the
   methods. `every_call` is for cops whose Ruby has no `RESTRICT_ON_SEND`, and even then look at what its first lines
