@@ -3,10 +3,11 @@
 
 use onig::{Regex, RegexOptions, Syntax};
 use std::cell::Cell;
+use std::sync::OnceLock;
 
 /// In Ruby `\w`, `\d` and `\s` are ASCII, and `[[:alpha:]]` is not. These are
 /// Oniguruma's WORD_IS_ASCII, DIGIT_IS_ASCII and SPACE_IS_ASCII, which the crate
-/// does not name.
+/// does not name. They also change `[[:word:]]` and `\b`, so see `unicode`.
 const ASCII_CLASSES: RegexOptions = RegexOptions::from_bits_retain(0x10000 | 0x20000 | 0x40000);
 
 /// The byte range of a group, if it matched.
@@ -16,6 +17,77 @@ pub(crate) type Group = Option<(usize, usize)>;
 /// is unknown.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) struct GaveUp;
+
+/// What Ruby has in the classes that `ASCII_CLASSES` changes, and in the one
+/// where Oniguruma counts all symbols.
+const CLASSES: [(&str, &str); 4] = [
+    ("word", r"[:alpha:]\p{M}\p{Nd}\p{Pc}"),
+    ("digit", r"\p{Nd}"),
+    ("space", r"[:blank:]\n\v\f\r\x{85}\x{2028}\x{2029}"),
+    ("punct", r"\p{P}$+<=>\^`|~"),
+];
+
+/// One of these at the start of `text`, as `[:^word:]` or `\p{Word}`: its
+/// length, and a set that is the same.
+fn named_class(text: &str) -> Option<(usize, String)> {
+    let (rest, end, negated) = match text.get(..3)? {
+        r"\p{" => (&text[3..], "}", false),
+        r"\P{" => (&text[3..], "}", true),
+        _ => (text.strip_prefix("[:")?, ":]", false),
+    };
+    let name = &rest[..rest.find(end)?];
+    let (bare, negated) = match name.strip_prefix('^') {
+        Some(bare) => (bare, !negated),
+        None => (name, negated),
+    };
+    let known = |(class, _): &&(&str, &str)| class.eq_ignore_ascii_case(bare);
+    let (_, same) = CLASSES.iter().find(known)?;
+    let length = text.len() - rest.len() + name.len() + end.len();
+    let not = if negated { "^" } else { "" };
+    Some((length, format!("[{not}{same}]")))
+}
+
+/// The same regexp with everything spelled out that differs from Ruby beyond
+/// ASCII: named classes and word boundaries. `None` if it has none.
+fn unicode(source: &str) -> Option<String> {
+    // To `\b`, but not to `[[:word:]]`, Ruby counts `²³¹¼½¾` as letters.
+    let word = format!(
+        r"[{}\x{{b2}}\x{{b3}}\x{{b9}}\x{{bc}}-\x{{be}}]",
+        CLASSES[0].1
+    );
+    let boundary = |before: bool| {
+        let (same, other) = if before { ("=", "!") } else { ("!", "=") };
+        format!("(?:(?<={word})(?{other}{word})|(?<!{word})(?{same}{word}))")
+    };
+    let mut text = String::new();
+    let mut rest = source;
+    let mut depth = 0;
+    let mut differs = false;
+    while let Some(c) = rest.chars().next() {
+        // In brackets `\b` is a backspace.
+        let same = match rest.get(..2) {
+            Some(r"\b") if depth == 0 => Some((2, boundary(true))),
+            Some(r"\B") if depth == 0 => Some((2, boundary(false))),
+            _ => named_class(rest),
+        };
+        let mut taken = c.len_utf8();
+        if let Some((length, same)) = same {
+            differs = true;
+            text.push_str(&same);
+            taken = length;
+        } else {
+            match c {
+                '\\' => taken += rest[1..].chars().next().map_or(0, char::len_utf8),
+                '[' => depth += 1,
+                ']' if depth > 0 => depth -= 1,
+                _ => {}
+            }
+            text.push_str(&rest[..taken]);
+        }
+        rest = &rest[taken..];
+    }
+    differs.then_some(text)
+}
 
 thread_local! {
     static GAVE_UP: Cell<bool> = const { Cell::new(false) };
@@ -39,7 +111,11 @@ pub(crate) fn regexp_to_s(literal: &str) -> String {
 /// A Ruby regular expression, run by Oniguruma, which Ruby's own engine is a
 /// fork of. Its backtracking limit counts the steps of one match, so a result
 /// never depends on load or on what else ran.
-pub struct RubyRegex(Regex);
+pub struct RubyRegex {
+    regex: Regex,
+    /// For text that isn't ASCII, if that makes a difference.
+    unicode: Option<(String, RegexOptions, OnceLock<Option<Regex>>)>,
+}
 
 impl RubyRegex {
     /// Ruby's `Regexp.new(source)`.
@@ -68,15 +144,17 @@ impl RubyRegex {
     }
 
     fn with_options(source: &str, options: RegexOptions) -> Result<Self, String> {
-        Regex::with_options(source, options | ASCII_CLASSES, Syntax::ruby())
-            .map(Self)
-            .map_err(|e| format!("{}: /{source}/", e.description()))
+        let options = options | ASCII_CLASSES;
+        let regex = Regex::with_options(source, options, Syntax::ruby())
+            .map_err(|e| format!("{}: /{source}/", e.description()))?;
+        let unicode = unicode(source).map(|source| (source, options, OnceLock::new()));
+        Ok(Self { regex, unicode })
     }
 
     /// Its named groups with their numbers.
     pub(crate) fn names(&self) -> Vec<(String, usize)> {
         let mut names = Vec::new();
-        self.0.foreach_name(|name, groups| {
+        self.regex.foreach_name(|name, groups| {
             names.push((name.to_owned(), groups[0] as usize));
             true
         });
@@ -99,7 +177,18 @@ impl RubyRegex {
         from: usize,
         region: Option<&mut onig::Region>,
     ) -> Result<bool, GaveUp> {
-        let found = self.0.search_with_param(
+        let regex = match &self.unicode {
+            Some((source, options, regex)) if !text.is_ascii() => {
+                let compile = || Regex::with_options(source, *options, Syntax::ruby()).ok();
+                let Some(regex) = regex.get_or_init(compile) else {
+                    GAVE_UP.set(true);
+                    return Err(GaveUp);
+                };
+                regex
+            }
+            _ => &self.regex,
+        };
+        let found = regex.search_with_param(
             text,
             from,
             text.len(),
@@ -201,5 +290,34 @@ mod tests {
         assert_eq!(re.try_is_match(&text), Err(GaveUp));
         assert_eq!(re.try_captures_from(&text, 0), Err(GaveUp));
         assert!(!re.is_match(&text) && take_gave_up() && !take_gave_up());
+    }
+
+    /// Ruby's answers, recorded by `tests/config/regexp.rb`.
+    #[test]
+    fn classes_and_boundaries_are_those_of_ruby() {
+        let texts = ["xé", "é x", "é\u{8}", "b é", "x", "日本 1"];
+        let others = [
+            0x661, 0x1680, 0x2028, 0x203f, 0x3000, 0x3042, 0xff10, 0xff44,
+        ];
+        let all = || (0..=0x300).chain(others).filter_map(char::from_u32);
+        for line in include_str!("../../tests/config/regexp.tsv").lines() {
+            let fields: Vec<&str> = line.split('\t').collect();
+            let regex = RubyRegex::new(fields[0]).unwrap();
+            let mut expected = Vec::new();
+            for range in fields[1].split_whitespace() {
+                let (from, to) = range.split_once('-').unwrap_or((range, range));
+                let [from, to] = [from, to].map(|code| u32::from_str_radix(code, 16).unwrap());
+                expected.extend((from..=to).filter_map(char::from_u32));
+            }
+            let found = all().filter(|c| regex.is_match(&c.to_string()));
+            let found: Vec<char> = found.collect();
+            let differ = all().filter(|c| found.contains(c) != expected.contains(c));
+            assert_eq!(differ.collect::<String>(), "", "{}", fields[0]);
+            let places = texts.map(|text| match regex.find(text) {
+                Some((at, _)) => at.to_string(),
+                None => "-".to_owned(),
+            });
+            assert_eq!(places.join(" "), fields[2], "{}", fields[0]);
+        }
     }
 }
