@@ -558,6 +558,12 @@ impl CopConfig {
         self.config.all_cops(key)
     }
 
+    /// Whether RuboCop loads no extension but these, and no Ruby code of the project.
+    pub fn loads_only(&self, gems: &[&str]) -> bool {
+        let mut extensions = self.config.extensions().iter();
+        !self.config.may_have_unknown_cops() && extensions.all(|e| gems.contains(&&*e.name))
+    }
+
     /// A file's path for a message: relative to the working directory.
     pub fn smart_path(&self, path: &str) -> String {
         self.config.env.smart(path)
