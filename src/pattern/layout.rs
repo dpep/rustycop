@@ -19,6 +19,8 @@ pub(super) struct Gate {
     names: Vec<Box<str>>,
     /// For the first child, where there has to be one.
     first: Option<Box<Gate>>,
+    /// For the first argument or element, where there has to be one.
+    argument: Option<Box<Gate>>,
 }
 
 impl Gate {
@@ -37,6 +39,13 @@ impl Gate {
                 || !gate.names.is_empty() && !gate.names.iter().any(|name| node.is_named(name))
             {
                 return false;
+            }
+            if let Some(argument) = &gate.argument {
+                let before = node.optionals().count_ones() as usize;
+                match node.children().nth(before) {
+                    Some(child) if argument.admits(child) => {}
+                    _ => return false,
+                }
             }
             let Some(next) = &gate.first else {
                 return true;
@@ -110,6 +119,8 @@ impl Layout {
         let mut optional = 0;
         let mut open = false;
         let mut is_first = true;
+        // Found by counting what is present before it.
+        let mut is_argument_next = !shape.contains(&Shape::One);
         for (i, item) in items.iter().enumerate() {
             let Step::One(test) = &item.step else {
                 open = true;
@@ -152,6 +163,9 @@ impl Layout {
             };
             if is_first && takes == Some(true) {
                 layout.gate.first = test.gate().map(Box::new);
+            }
+            if shape[0] == Shape::Rest && std::mem::take(&mut is_argument_next) && !is_first {
+                layout.gate.argument = test.gate().map(Box::new);
             }
             is_first &= takes == Some(false);
             if shape[0] != Shape::Rest {
