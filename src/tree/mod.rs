@@ -10,7 +10,7 @@ mod views;
 
 pub use dump::dump;
 pub use kind::Kind;
-use kind::Shape;
+pub(crate) use kind::Shape;
 pub use node::{Children, Descendants, Literal, Node, Slot, Slots};
 
 use crate::source::{Comment, Source, Span, Token};
@@ -189,6 +189,7 @@ pub struct Ast {
     comments: OnceCell<Vec<Comment>>,
     tokens: Vec<Token>,
     warnings: Vec<Diagnostic>,
+    scopes: OnceCell<crate::scopes::Table>,
 }
 
 impl Ast {
@@ -236,6 +237,12 @@ impl Ast {
         self.comments = OnceCell::new();
         self.tokens.clear();
         self.warnings.clear();
+        self.scopes = OnceCell::new();
+    }
+
+    /// The file's variables, worked out on first use.
+    pub(crate) fn scope_table(&self) -> &crate::scopes::Table {
+        self.scopes.get_or_init(|| crate::scopes::Table::of(self))
     }
 
     fn read(&mut self, version: RubyVersion, tokens: bool) -> Result<(), ParseError> {

@@ -2,6 +2,8 @@
 Layout/ArrayAlignment	46
 Layout/IndentationWidth	538
 Layout/SpaceInsideParens	4
+Lint/UnusedBlockArgument	4
+Lint/UselessAssignment	4
 Style/GuardClause	215
 Style/NestedTernaryOperator	101
 Style/RedundantParentheses	184

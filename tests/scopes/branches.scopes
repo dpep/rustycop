@@ -1,0 +1,82 @@
+scope 1 body=4 nodes=1908348440
+  a 3 argument method_argument used
+    ref 6
+  b 7 used
+    ref 22
+    asgn 7 in=7 referenced used by=22
+    asgn 12 in=11,9 reassigned
+    asgn 14 in=11,9 referenced used by=22
+    asgn 19 in=19,16,9 referenced used by=22
+  c 17
+    asgn 17 in=16,9
+  d 25 used
+    ref 30
+    asgn 25 in=25
+    asgn 27 referenced used by=30
+  e 31 used
+    ref 35
+    asgn 31 in=31 referenced used by=35
+    asgn 33 in=33 referenced used by=35
+  f 39 used
+    ref 48
+    asgn 39 referenced used by=48
+  g 42 used
+    ref 49
+    asgn 42 in=41 referenced used by=49
+  h 45
+    asgn 45 in=44
+scope 50 body=53 nodes=4228347987
+  a 52 argument method_argument used
+    ref 55
+    ref 77
+    ref 111
+    ref 114
+  b 57
+    asgn 57 in=56
+  c 59
+    asgn 59 in=56
+  d 61 used
+    ref 69
+    asgn 61 in=56 referenced used by=69
+    asgn 65 in=63 referenced used by=69
+    asgn 67 in=67 referenced used by=69
+  e 72
+    asgn 72 in=71 reassigned
+    asgn 74 in=71
+  f 81 used
+    ref 84 in=78
+    ref 87 in=78
+  g 86 used
+    ref 109
+    asgn 86 in=78 referenced used by=109
+    asgn 97 in=88 referenced used by=109
+    asgn 107 in=107 referenced used by=109
+  h 90 used
+    ref 99 in=88
+  j 94 used
+    ref 100 in=88
+  k 96
+  l 104
+  m 112
+  n 115
+scope 116 body=118 nodes=1440081799
+  a 119 used
+    ref 125 in=124
+    asgn 119 referenced reassigned used by=125
+    asgn 122 referenced used by=125
+  b 126 used
+    ref 134 in=131
+    asgn 126 reassigned
+    asgn 129 referenced used by=134
+  c 136 used
+    ref 143
+    asgn 136 reassigned
+    asgn 139 referenced used by=143
+    asgn 141 in=141 referenced used by=143
+  e 147 used
+    ref 149 in=149
+    asgn 147 referenced used by=149
+  d 151 used
+    ref 153
+    asgn 151 in=150 referenced used by=153
+scope 0 top body=0 nodes=2627

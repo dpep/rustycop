@@ -2,6 +2,7 @@
 
 use super::{Fixer, Offense, Severity};
 use crate::engine::ActiveCop;
+use crate::scopes::Scope;
 use crate::source::{Comment, Source, Span, Token};
 use crate::tree::{Ast, Diagnostic, Node, NodeId};
 use rustc_hash::FxHashSet;
@@ -161,6 +162,14 @@ impl<'a> Cx<'a> {
     /// What the parser warns about, such as an ambiguous operator.
     pub fn warnings(&self) -> &'a [Diagnostic] {
         self.ast.warnings()
+    }
+
+    /// The file's scopes and their local variables, worked out when the first cop
+    /// asks. In the order they end, so an inner scope comes before the one around it.
+    pub fn scopes(
+        &self,
+    ) -> impl DoubleEndedIterator<Item = Scope<'a>> + ExactSizeIterator + use<'a> {
+        crate::scopes::scopes(self.ast)
     }
 
     /// Parses another piece of code as if it were in this file. `None` if it is

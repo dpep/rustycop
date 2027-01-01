@@ -8,6 +8,7 @@ pub mod configurable_enforced_style;
 pub mod ignored_node;
 pub mod line_length_help;
 pub mod min_body_length;
+pub mod name_similarity;
 pub mod parentheses;
 pub mod range_help;
 pub mod reparsed_equivalence;

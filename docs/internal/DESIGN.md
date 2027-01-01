@@ -33,6 +33,7 @@ that hands its plugins to `rustycop::cli::main_with`, as [examples/with_plugin.r
 src/
   source/    bytes, offsets to line and column, CRLF, BOM, __END__, tokens, comments
   tree/      node records, lowering from Prism, Node views     (the only code that sees Prism)
+  scopes/    local variables: scopes, assignments, what uses them (RuboCop's VariableForce)
   cop/       Cop trait, Interests, Cx, Offense, Fixer, registry, Plugin
   engine/    plan, scan, per-file state, panic isolation, parallel run
   pattern/   NodePattern parser and matcher; YAML rules
@@ -111,7 +112,9 @@ Interests::new().every_call()                // allowed, and visible in review
 - Cops are immutable. Per-file state is `cx.state::<T>()` and holds `NodeId`s, not `Node`s.
 - **Facts that several cops need**, such as variable scopes, are computed once per file, on first use: a
   `OnceCell` in `Ast` that `Ast::parse` empties, holding `NodeId`s, read through a method on `Cx`. Tokens and
-  comments are always there.
+  comments are always there. `cx.scopes()` is the first such fact. It follows RuboCop's `VariableForce`, quirks
+  included, and costs about 15% of parse. `script/scopes/compare.sh` compares it with the original, and
+  `tests/scopes/` keeps recorded answers.
 - Order between cops matters only when corrections are merged. Duplicate offenses never cross cops.
 - A panic in a cop becomes a reported cop error for that file. Only the callback that panicked is lost.
 - A hook that a cop doesn't override is called once per plan, and then no more.
@@ -136,7 +139,17 @@ what the cop reports next. So **a cop is ported together with its fix**. What co
 
 Until then, `-a`, `-A` and `--auto-gen-config` hand the whole command to RuboCop and say so.
 
-### D4. Two ways to write a custom cop
+### D4. Custom cops: Ruby as they are, YAML, or Rust
+
+**Existing Ruby cops run unchanged.** A team switches tools without porting anything; porting is an option for speed,
+never a condition. How a Ruby cop runs is our concern and not its author's:
+
+1. *Read natively.* If we can understand the whole cop (its patterns, guards and message), it runs in our engine. We
+   refuse whenever we aren't certain, because a silent mismatch is worse than a slow cop.
+2. *In Ruby, on as little as possible.* Otherwise it runs in the RuboCop child, given only the files it could report on.
+
+The output can say which cops took which route, and why.
+
 
 **YAML rules** use NodePattern syntax, so moving a cop is mostly pasting its pattern:
 
@@ -159,8 +172,7 @@ passing and failing examples, run by `rustycop --test-rules`.
 unstable until the proof cops and one porting batch have used it. A test holds `src/cops/` to the public API: it
 may import only `rustycop::plugin` and `cops::support`.
 
-No scripting tier: the census found too few cops that need one. Converting Ruby cops to YAML
-automatically is a later tool that writes rules for a person to review.
+No scripting tier: the census found too few cops that need one.
 
 ### D5. Config and directives follow RuboCop's code closely
 

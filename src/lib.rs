@@ -11,6 +11,8 @@ mod cops;
 pub mod dev;
 mod directive;
 mod engine;
+mod pattern;
+mod scopes;
 mod source;
 pub mod testing;
 mod tree;
@@ -27,6 +29,11 @@ pub mod plugin {
     pub use crate::config::{ConfigError, CopConfig, Map, RubyRegex, Value};
     pub use crate::cop::{Cop, CopDef, CopMeta, Cx, Fixer, Interests, Offense, Plugin, Severity};
     pub use crate::cops::support;
+    pub use crate::pattern::{
+        Arg, Capture, FromCapture, FromCaptures, Function, Pattern, PatternError, RuleDef,
+        RuleFailure, RuleFile, RuleProblem, RustFunction, Supplying, Warning,
+    };
+    pub use crate::scopes::{Assignment, Reference, Scope, Variable};
     pub use crate::source::{Comment, Source, Span, Token, TokenKind};
     pub use crate::tree::{
         Ast, Children, Descendants, Diagnostic, Kind, Literal, Node, NodeId, Part, Slot, Slots,

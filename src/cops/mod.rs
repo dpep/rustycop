@@ -2,6 +2,7 @@
 // Written by script/cops.py.
 
 mod layout;
+mod lint;
 mod style;
 pub mod support;
 
@@ -10,6 +11,7 @@ use crate::plugin::CopDef;
 pub(crate) fn all() -> Vec<CopDef> {
     let mut cops = Vec::new();
     layout::add_to(&mut cops);
+    lint::add_to(&mut cops);
     style::add_to(&mut cops);
     cops
 }

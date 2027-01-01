@@ -40,10 +40,32 @@ impl RubyRegex {
             .map_err(|e| format!("{}: /{source}/", e.description()))
     }
 
+    /// Its named groups with their numbers.
+    pub(crate) fn names(&self) -> Vec<(String, usize)> {
+        let mut names = Vec::new();
+        self.0.foreach_name(|name, groups| {
+            names.push((name.to_owned(), groups[0] as usize));
+            true
+        });
+        names
+    }
+
     /// Whether it matches anywhere in `text`. A match that exceeds the
     /// backtracking limit counts as no match.
     pub fn is_match(&self, text: &str) -> bool {
-        self.find(text).is_some()
+        self.search(text, 0, None)
+    }
+
+    fn search(&self, text: &str, from: usize, region: Option<&mut onig::Region>) -> bool {
+        let found = self.0.search_with_param(
+            text,
+            from,
+            text.len(),
+            onig::SearchOptions::SEARCH_OPTION_NONE,
+            region,
+            onig::MatchParam::default(),
+        );
+        matches!(found, Ok(Some(_)))
     }
 
     /// The byte range of the first match.
@@ -63,17 +85,9 @@ impl RubyRegex {
 
     fn captures_from(&self, text: &str, from: usize) -> Option<Vec<Option<(usize, usize)>>> {
         let mut region = onig::Region::new();
-        self.0
-            .search_with_param(
-                text,
-                from,
-                text.len(),
-                onig::SearchOptions::SEARCH_OPTION_NONE,
-                Some(&mut region),
-                onig::MatchParam::default(),
-            )
-            .ok()
-            .flatten()?;
+        if !self.search(text, from, Some(&mut region)) {
+            return None;
+        }
         Some((0..region.len()).map(|group| region.pos(group)).collect())
     }
 }

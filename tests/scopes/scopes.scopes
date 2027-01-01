@@ -1,0 +1,78 @@
+scope 1 body=6 nodes=161
+scope 9 body=12 nodes=339650
+  b 13
+    asgn 13
+scope 36 body=40 nodes=37767
+  j 39 shadows=30 argument block_argument
+scope 15 body=31 nodes=369936411
+  a 18 shadows=3 argument block_argument captured used
+    ref 23
+    ref 34
+    ref 40
+  b 20 argument block_argument used
+    ref 35
+  c 21 argument block_argument
+  d 22 argument block_argument
+  e 24 argument block_argument
+  f 25 argument block_argument keyword_argument
+  g 26 argument block_argument keyword_argument
+  h 28 argument block_argument
+  i 29 argument block_argument
+  j 30 argument block_argument block_local
+    asgn 32
+scope 49 body=52 nodes=50676
+scope 41 body=46 nodes=43929840
+  a 47 captured used
+    asgn 47
+    asgn 52
+scope 54 body=58 nodes=58
+scope 59 body=61 nodes=61
+scope 62 body=71 nodes=3806658628
+  a 66 argument method_argument used
+    ref 68
+  b 67 argument method_argument
+scope 72 body=76 nodes=69696075
+  a 74 argument method_argument
+scope 78 body=82 nodes=79473
+  a 81 shadows=3 argument block_argument
+scope 83 body=88 nodes=2617666
+  _ 87 argument block_argument
+scope 89 body=91 nodes=2771586
+scope 96 body=99 nodes=3137
+scope 100 body=106 nodes=3361
+scope 107 body=111 nodes=3356482
+  x 110 argument block_argument used
+    ref 112
+scope 127 body=131 nodes=3972162
+  u 130 argument block_argument used
+    ref 132
+scope 122 body=126 nodes=3669334663
+  t 125 argument block_argument captured used
+    ref 133
+    asgn 131 referenced used by=133
+scope 0 top body=0 nodes=3497604982
+  a 3 captured used
+    ref 6
+    ref 88
+    asgn 3 referenced used by=6
+    asgn 7 used
+    asgn 12 referenced used by=88
+  l 44 used
+    ref 114
+    asgn 44 referenced used by=114
+  m 56 used
+    ref 115
+    asgn 56 referenced used by=115
+  o 63
+    asgn 63
+  it 94 captured used
+    ref 99
+    ref 106
+    asgn 94 referenced used by=99,106
+    asgn 111 used
+  r 103 used
+    ref 116
+    asgn 103 referenced used by=116
+  s 118 used
+    ref 121
+    asgn 118 referenced used by=121

@@ -1,0 +1,12 @@
+scope 0 body=11 nodes=3989386508
+  d 10 argument block_argument used
+    ref 13
+  e 14
+    asgn 14
+scope 0 body=11 nodes=3989386508
+  b 4
+    asgn 4 in=4
+    asgn 12
+  c 7 used
+    ref 15
+    asgn 7 referenced used by=15

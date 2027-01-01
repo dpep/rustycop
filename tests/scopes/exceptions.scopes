@@ -1,0 +1,55 @@
+scope 1 body=3 nodes=3707921424
+  a 6 used
+    ref 20 in=12,4!
+    asgn 6 in=5!,4! referenced reassigned used by=20
+    asgn 8 in=5!,4! referenced used by=20
+  b 10 used
+    ref 31
+    asgn 10 in=5!,4! referenced used by=31
+    asgn 25 in=23,4! referenced used by=31
+    asgn 27 in=27,4! referenced used by=31
+  c 15
+    asgn 15 in=12,4!
+  d 17
+    asgn 17 in=12,4! exception
+  e 21
+    asgn 21 in=12,4!
+    asgn 24 in=23,4! exception
+  f 32
+    asgn 32
+scope 34 body=36 nodes=2608432431
+  a 37 used
+    ref 42 in=41!
+    ref 46 in=41!
+    ref 57 in=49
+    asgn 37 referenced used by=42,57
+    asgn 43 in=41! outer=42 referenced used operator by=46,57,40
+  b 45
+    asgn 45 in=41!
+  c 47 used
+    ref 52 in=49
+    asgn 47 in=41! referenced used by=52,40
+    asgn 53 in=49 referenced used by=40
+scope 60 body=62 nodes=3832472911
+  a 69 used
+    ref 83 in=79
+    asgn 69 in=68,65! referenced reassigned used by=83
+    asgn 71 in=68,65! referenced used by=83
+  b 73 used
+    ref 85
+    asgn 73 in=65! referenced used by=85
+    asgn 77 in=77,65! referenced used by=85
+  c 91 used
+    ref 96
+    ref 97
+    asgn 91 in=91,88! referenced used by=96,97
+    asgn 93 in=88! referenced used by=96,97
+scope 98 body=100 nodes=2100066151
+  a 101 used
+    ref 107
+    asgn 105 in=104
+    asgn 101 referenced used by=107
+scope 0 top body=0 nodes=4240996074
+  a 110
+    asgn 110 in=110!
+    asgn 112

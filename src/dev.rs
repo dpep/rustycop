@@ -1,5 +1,6 @@
 //! For this repository's examples and scripts. Not part of the API.
 
+pub use crate::scopes::dump as dump_scopes;
 pub use crate::source::Source;
 pub use crate::tree::{Ast, ParseError, RubyVersion, dump};
 

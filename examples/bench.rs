@@ -1,10 +1,11 @@
 //! What each stage of linting costs, one thread, sources already in memory.
 //!
-//!     cargo run --release --example bench -- [--cops FILE] < PATHS
+//!     cargo run --release --example bench -- [--cops FILE | --rules FILE] < PATHS
 //!
 //! `--cops` adds a scan by cops that do nothing. Each line of the file is a cop:
 //! its name, kinds and method names, separated by tabs, and the lists by commas.
 //! The kind `send` with names means calls of those names, and without, any call.
+//! `--rules` adds a scan by the cops of a YAML rule file.
 //!
 //!     cargo run --release --example bench -- --built-in [YAML] < PATHS
 //!
@@ -14,7 +15,7 @@
 //! Compare instructions: they repeat to about 0.1%, and time does not.
 
 use rustycop::dev::{Ast, RubyVersion, Scan, Source, built_in_scans, parse_only};
-use rustycop::plugin::{Cop, Interests, Kind};
+use rustycop::plugin::{Cop, CopConfig, Cx, Interests, Kind, Map, Node, RuleFile};
 use std::hint::black_box;
 use std::io::BufRead;
 
@@ -28,7 +29,44 @@ impl Cop for Idle {
     }
 }
 
-fn read_cops(path: &str) -> Vec<(String, Idle)> {
+/// Makes the engine work out the file's variables, which cops then share.
+struct AsksForScopes;
+
+impl Cop for AsksForScopes {
+    fn interests(&self) -> Interests {
+        Interests::new()
+    }
+    fn on_start<'a>(&self, cx: &mut Cx<'a>) {
+        black_box(cx.scopes().len());
+    }
+}
+
+/// A cop that is made from its definition.
+struct Made(Box<dyn Cop>);
+
+impl Cop for Made {
+    fn interests(&self) -> Interests {
+        self.0.interests()
+    }
+
+    fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
+        self.0.on_node(node, cx);
+    }
+}
+
+fn read_rules(path: &str) -> Vec<(String, Made)> {
+    let file = RuleFile::read(&std::fs::read_to_string(path).unwrap());
+    let cops = file.cops.iter().map(|cop| {
+        let config = CopConfig::from_sections(cop.name(), Map::new());
+        (
+            cop.name().to_owned(),
+            Made((cop.def().new)(&config).unwrap()),
+        )
+    });
+    cops.collect()
+}
+
+fn read_cops(path: &str) -> Vec<(String, Made)> {
     let text = std::fs::read_to_string(path).unwrap();
     let cop = |line: &str| {
         let fields: Vec<&str> = line.split('\t').collect();
@@ -49,7 +87,7 @@ fn read_cops(path: &str) -> Vec<(String, Idle)> {
                 kind => interests.kinds(&[kind]),
             };
         }
-        (name.to_owned(), Idle(interests))
+        (name.to_owned(), Made(Box::new(Idle(interests))))
     };
     text.lines().map(cop).collect()
 }
@@ -60,9 +98,10 @@ fn main() {
     let cops = match args[..] {
         [] => Vec::new(),
         ["--cops", path] => read_cops(path),
+        ["--rules", path] => read_rules(path),
         ["--built-in"] => return built_in(""),
         ["--built-in", path] => return built_in(&std::fs::read_to_string(path).unwrap()),
-        _ => panic!("usage: bench [--cops FILE | --built-in [YAML]] < PATHS"),
+        _ => panic!("usage: bench [--cops FILE | --rules FILE | --built-in [YAML]] < PATHS"),
     };
     let paths = std::io::stdin().lock().lines().map(Result::unwrap);
     let files: Vec<(String, Vec<u8>)> = paths
@@ -105,6 +144,7 @@ fn main() {
         })
     };
     let empty = scan(&mut Scan::new(Vec::<(String, Idle)>::new()));
+    let scopes = scan(&mut Scan::new([("Scopes".to_owned(), AsksForScopes)]));
     let count = cops.len();
     let mut idle = Scan::new(cops);
     let full = scan(&mut idle);
@@ -118,6 +158,7 @@ fn main() {
         ("lower", lower - parse),
         ("tokens", tokens - lower),
         ("scan, no cops", empty - tokens),
+        ("scopes", scopes - empty),
         (&format!("scan, {count} cops"), full - tokens),
     ] {
         println!(

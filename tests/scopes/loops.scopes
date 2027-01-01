@@ -1,0 +1,71 @@
+scope 1 body=3 nodes=814908822
+  a 4 used
+    ref 8
+    ref 12 in=10
+    ref 13 in=10
+    asgn 4 referenced used by=8,12,13
+    asgn 14 in=10 outer=13 referenced used operator by=6
+  b 11
+    asgn 11 in=10
+  c 16 used
+    ref 28 in=24
+    asgn 16 in=10 reassigned
+    asgn 18 in=10 referenced used by=28
+  d 22
+    asgn 22
+    asgn 25 in=24
+  e 34 used
+    ref 31
+    asgn 34 in=33 referenced used by=31,29
+  f 39 used
+    ref 37
+    asgn 39 in=38 referenced used by=37,36
+  g 41
+    asgn 41 in=38
+scope 43 body=45 nodes=1543280919
+  a 47 used
+    ref 50 in=49
+    asgn 47 outer=46 referenced used for by=50,46
+  b 49 used
+    ref 65
+    asgn 49 in=49 outer=46 referenced used for by=65
+  c 53 used
+    ref 66
+    asgn 53 outer=51 referenced used for by=66
+  d 55
+    asgn 55
+  e 57
+    asgn 57 outer=56 rest
+  f 62
+    asgn 62 outer=61 rest
+scope 86 body=88 nodes=2679234
+  loop_count 89
+    asgn 89
+scope 67 body=69 nodes=461583597
+  a 73 used
+    ref 85 in=81
+    asgn 73 in=72 referenced reassigned used by=79
+    asgn 75 in=72
+    asgn 82 in=81 referenced used by=85,79
+  loop_count 77
+    asgn 77
+scope 91 body=93 nodes=115177353
+  a 94 used
+    ref 100 in=98
+    asgn 94 referenced used by=100
+    asgn 104 in=103,98 referenced reassigned used by=96
+    asgn 106 in=103,98 referenced used by=96
+    asgn 108 in=108,98 referenced used by=96
+scope 110 body=112 nodes=2771264119
+  a 115 used
+    ref 121 in=119,114
+    asgn 115 in=114 referenced used by=121
+    asgn 122 in=119,114 referenced used by=117,112
+  b 124 used
+    ref 127 in=114
+    asgn 124 in=119,114 referenced used by=127,112
+scope 133 body=135 nodes=4289
+scope 128 body=130 nodes=2370693316
+  it 136
+    asgn 136 in=132 referenced used by=130
+scope 0 top body=0 nodes=70427540

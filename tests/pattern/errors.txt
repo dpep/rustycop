@@ -1,0 +1,67 @@
+this `(` is never closed
+  (send nil? :foo
+  ^
+
+this closes nothing
+  (send nil? :foo))
+                  ^
+
+there is no node type `sned`; did you mean `send`?
+  (sned nil? :foo)
+   ^^^^
+
+the pattern has already ended here; to match any of several, use `{ }`
+  (send nil :foo?) (int 1)
+                   ^
+
+there is no node type `foo`; did you mean `for`, or the symbol `:foo`?
+  (send _ foo)
+          ^^^
+
+nodes here don't answer `nul?`; did you mean `nil?`?
+  (send _ nul?)
+          ^^^^
+
+one child goes here, and this union can match another number
+  (send ${:a | :b $_} ...)
+         ^^^^^^^^^^^^
+
+`_x` is only set in some branches of an earlier union, so nothing after it can use it
+  (send {(lvar _x) | nil?} _ _x)
+                             ^^
+
+`nil?` takes no argument, not 1
+  (send _ nil?(1))
+          ^^^^^^^
+
+nodes here don't answer `int?`; for an optional `int`, put a space before the `?`, and for the type, leave it out
+  (send _ int?)
+          ^^^^
+
+a sequence starts with a node type, and another sequence is none
+  ((send ...) :foo)
+   ^^^^^^^^^^
+
+a sequence starts with a node type, and `<>` is none
+  (<send int> ...)
+   ^^^^^^^^^^
+
+this string is not closed on its line
+  (send _ :[] "a)
+              ^
+
+end pattern with unmatched parenthesis: /(/
+  (send _ /(/)
+          ^^^
+
+a term is missing before this
+  (send _ !)
+           ^
+
+a union can't be empty
+    {})
+    ^^
+
+the pattern is empty
+  
+  ^
