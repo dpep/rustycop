@@ -1,4 +1,5 @@
 use crate::cops::support::configurable_enforced_style::EnforcedStyle;
+use crate::cops::support::parser_tokens::token_before;
 use crate::cops::support::util::is_space;
 use crate::plugin::{Cop, CopDef, Cx, Interests, Span, Token, TokenKind};
 
@@ -44,7 +45,10 @@ impl Cop for SpaceInsideParens {
             let Some(&right) = tokens.get(place + 1) else {
                 continue;
             };
-            let left = tokens[place];
+            let mut left = tokens[place];
+            if !opens(left) {
+                left.span = token_before(cx, tokens, place + 1);
+            }
             let (after_open, before_close) = (opens(left), closes(right));
             let between = Span::new(left.span.end, right.span.start);
             if self.style == Style::NoSpace {

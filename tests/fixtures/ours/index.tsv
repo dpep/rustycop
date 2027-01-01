@@ -50,7 +50,7 @@ Layout/SpaceBeforeSemicolon	6	0c4cc7e0b0cb4690
 Layout/SpaceInsideArrayLiteralBrackets	7	ff4a350317e0dd88
 Layout/SpaceInsideBlockBraces	3	28f829e1bdde62f9
 Layout/SpaceInsideHashLiteralBraces	5	3ccb8f5ec6bd477e
-Layout/SpaceInsideParens	5	001c17b977280847
+Layout/SpaceInsideParens	6	a23546a6c7663607
 Layout/SpaceInsideReferenceBrackets	1	02d62a0bf08f25aa
 Layout/SpaceInsideStringInterpolation	4	c5270c7f4d08ad39
 Layout/TrailingEmptyLines	1	1d210c914c64d7e8

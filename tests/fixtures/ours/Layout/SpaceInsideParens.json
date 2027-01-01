@@ -124,6 +124,12 @@
 "f ()",
 "f ( )",
 ""],
+"offenses": []},
+{"spec": "ours/Layout/SpaceInsideParens.rb:78", "ruby": "3.4", "config": {"Layout/SpaceInsideParens":{"EnforcedStyle":"compact"}},
+"source": [
+"a( \"b\\",
+"c\")",
+""],
 "offenses": []}
 ]
 }

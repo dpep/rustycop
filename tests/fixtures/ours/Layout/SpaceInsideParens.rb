@@ -75,3 +75,6 @@ f ()
 #--- {"config":{"EnforcedStyle":"space"}}
 f ()
 f ( )
+#--- {"config":{"EnforcedStyle":"compact"}}
+a( "b\
+c")
