@@ -179,7 +179,8 @@ fn follows_conditional(node: Node<'_>) -> bool {
 
 fn is_trivial(node: Node<'_>) -> bool {
     let branch = node.if_branch();
-    branch.is_some_and(|branch| !branch.is_any(&[Kind::If, Kind::Begin])) && !node.has_else()
+    branch.is_some_and(|branch| !branch.is_any(&[Kind::If, Kind::Begin]))
+        && node.else_branch().is_none()
 }
 
 // --- parts ---

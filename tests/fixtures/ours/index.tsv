@@ -123,7 +123,7 @@ Style/ExplicitBlockArgument	3	bf7074bb62a7b9ce
 Style/FileNull	4	376ff72b69fea59d
 Style/FrozenStringLiteralComment	28	ea357fc8bc16ae3e
 Style/GlobalStdStream	1	d1b397f993f1e650
-Style/GuardClause	1	134042b1cb657908
+Style/GuardClause	2	ee5e9bf73871b093
 Style/HashAsLastArrayItem	3	a13c2d8e2ca96210
 Style/HashEachMethods	6	8b616c4dc55e7ab5
 Style/HashSyntax	2	7a172ec1ccc8c807

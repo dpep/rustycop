@@ -28,6 +28,14 @@
 "  end",
 "end",
 ""],
-"offenses": [{"at":[2,3,2,4,2],"severity":"convention","message":"Use a guard clause (`return unless a(1,\n       2) { é }`) instead of wrapping the code inside a conditional expression.","correctable":true,"safe":true,"edits":[[8,31,"return unless a(1,\n       2) { é }"],[52,55,""]]}]}
+"offenses": [{"at":[2,3,2,4,2],"severity":"convention","message":"Use a guard clause (`return unless a(1,\n       2) { é }`) instead of wrapping the code inside a conditional expression.","correctable":true,"safe":true,"edits":[[8,31,"return unless a(1,\n       2) { é }"],[52,55,""]]}]},
+{"spec": "ours/Style/GuardClause.rb:18", "ruby": "3.4", "config": {"Layout/LineLength":{"Max":80}},
+"source": [
+"if something_that_makes_the_guard_clause_too_long_to_fit_on_one_line",
+"  raise \"the message\"",
+"else",
+"end",
+""],
+"offenses": []}
 ]
 }
