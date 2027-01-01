@@ -1,5 +1,5 @@
 # Trees and the files RuboCop finds in them. `links` maps a symlink to its
-# target. Each run is a command line, started in `cwd`. Recorded by discovery.rb.
+# target, and `closed` lists directories that nobody may read. Each run is a command line, started in `cwd`. Recorded by discovery.rb.
 
 kinds_of_files:
   files:
@@ -173,6 +173,103 @@ symlinks:
     - []
     - [link]
     - [real]
+
+symlinks_to_all_kinds:
+  files:
+    real/a.rb: ""
+    real/deep/b.rb: ""
+    real2/c.rb: ""
+    .hidden/d.rb: ""
+    dir.rb/e.rb: ""
+    tool: "#!/usr/bin/env ruby\n"
+    text.txt: ""
+  links:
+    itself: itself
+    here: .
+    gone: nowhere
+    gone.rb: nowhere
+    linked.rb: real
+    chain: linked.rb
+    text.rb: text.txt
+    to_tool: tool
+    shown: .hidden
+    .not_shown: real
+    real/far: ../real2
+    real2/near: ../real
+    real/deep/up: ..
+    real/deep/c.rb: ../../real2/c.rb
+  runs:
+    - []
+    - [.]
+    - [here]
+    - [itself]
+    - [gone, gone.rb]
+    - [real, real2]
+    - [linked.rb, chain, real]
+    - [real/../chain/a.rb, text.rb, to_tool, tool]
+    - [.hidden, shown]
+    - ["*.rb"]
+    - [--force-exclusion, linked.rb, text.rb, text.txt, to_tool, gone, gone.rb]
+
+unreadable_directories:
+  files:
+    .rubocop.yml: "AllCops: {Exclude: [out/**/*]}"
+    a.rb: ""
+    closed/b.rb: ""
+    open/c.rb: ""
+    open/closed/d.rb: ""
+    open/open/e.rb: ""
+    out/f.rb: ""
+  closed: [closed, open/closed, out]
+  links:
+    link: open/closed
+  runs:
+    - []
+    - [closed]
+    - [link]
+    - [open]
+    - [closed/b.rb]
+    - [closed, a.rb]
+
+# Enough directories for several threads.
+many_directories:
+  files:
+    b/b/1/a.rb: ""
+    b/b/2/a.rb: ""
+    b/b/3/a.rb: ""
+    b/b/4/a.rb: ""
+    b/b/5/a.rb: ""
+    b/b/6/x/y/z/a.rb: ""
+    b/b/a.rb: ""
+    b/c/a.rb: ""
+    b/d/a.rb: ""
+    b/d/b.rb: ""
+    b/e/a.rb: ""
+    b/a.rb: ""
+    b.rb: ""
+    c/a.rb: ""
+    c/a/a.rb: ""
+    c/b/a.rb: ""
+    c/c/a.rb: ""
+    c/d/a.rb: ""
+    c/e/a.rb: ""
+    c/f/Gemfile: ""
+    c-/a.rb: ""
+    d/.a/a.rb: ""
+    d/b/c/d/e/f/g/a.rb: ""
+    e/a.rb: ""
+    f/a.rb: ""
+    g/a.rb: ""
+    h/a.rb: ""
+    i/a.rb: ""
+  links:
+    a: c
+    d/link: ../b/b
+  runs:
+    - []
+    - [c, b]
+    - ["*/*.rb"]
+    - [d, b/b/6, d/b]
 
 odd_names:
   files:

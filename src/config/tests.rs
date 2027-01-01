@@ -399,6 +399,18 @@ fn files_are_found_as_in_rubocop() {
         for (link, target) in scenario.section("links").into_iter().flat_map(Map::iter) {
             std::os::unix::fs::symlink(target.to_string(), join(&project.root, link)).unwrap();
         }
+        let mut closed = strings(scenario.get("closed"));
+        closed.sort_unstable();
+        // SAFETY: a system call that takes nothing and can't fail.
+        if !closed.is_empty() && unsafe { libc::geteuid() } == 0 {
+            // Root can read them.
+            continue;
+        }
+        let set_mode = |dir: &String, mode| {
+            let mode = std::os::unix::fs::PermissionsExt::from_mode(mode);
+            std::fs::set_permissions(join(&project.root, dir), mode).unwrap();
+        };
+        closed.iter().for_each(|dir| set_mode(dir, 0));
         let runs = scenario.get("runs").unwrap().to_list();
         let recorded = expected.get(name).unwrap().to_list();
         for (args, expected) in runs.iter().zip(recorded) {
@@ -433,6 +445,8 @@ fn files_are_found_as_in_rubocop() {
                 .unwrap();
             }
         }
+        // To be able to delete them.
+        closed.iter().for_each(|dir| set_mode(dir, 0o700));
     }
     assert!(failures.is_empty(), "- RuboCop, + ours\n{failures}");
 }

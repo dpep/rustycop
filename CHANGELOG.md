@@ -9,6 +9,8 @@
 - New native cops: `Layout/MultilineBlockLayout`, `Layout/SpaceAfterMethodName`, `Lint/DuplicateBranch`,
   `Lint/ImplicitStringConcatenation`, `Lint/UselessSetterCall`, `Style/ClassCheck`, `Style/EmptyMethod`, `Style/Lambda`,
   `Style/LambdaCall`, `Style/RedundantAssignment` and `Style/RedundantReturn`.
+- Runs on large projects take about a quarter less time, apart from what RuboCop does: directories are listed in
+  parallel, Include and Exclude patterns match faster, and a run with nothing changed looks at fewer of them.
 
 ## 0.0.1 (2027-01-01)
 

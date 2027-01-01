@@ -10,6 +10,12 @@ def build(root, scenario)
     File.write(File.join(root, path), text)
   end
   (scenario['links'] || {}).each { |link, target| File.symlink(target, File.join(root, link)) }
+  chmod(0, root, scenario)
+end
+
+def chmod(mode, root, scenario)
+  dirs = (scenario['closed'] || []).map { |dir| File.join(root, dir) }
+  File.chmod(mode, *dirs.sort) unless dirs.empty?
 end
 
 def find(args)
@@ -30,6 +36,8 @@ recorded = YAML.safe_load_file(File.join(__dir__, 'discovery.yml')).transform_va
     Dir.chdir(File.join(root, scenario['cwd'] || '.')) do
       scenario['runs'].map { |args| [args.join(' '), *find(args).map { |f| f.delete_prefix("#{root}/") }] }
     end
+  ensure
+    chmod(0o700, root, scenario)
   end
 end
 puts '# Recorded by discovery.rb', recorded.to_yaml(line_width: -1)

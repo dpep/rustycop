@@ -9,6 +9,7 @@ use super::value::Value;
 use super::{Config, PathPattern};
 use std::collections::HashSet;
 use std::io::{BufRead, BufReader};
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 #[derive(Clone, Debug, Default)]
 pub(crate) struct FindOptions {
@@ -154,12 +155,7 @@ pub(crate) fn listing(store: &mut ConfigStore, args: &[String]) -> Result<Vec<St
     let mut files = Vec::new();
     for dir in dirs.iter().filter(|dir| std::path::Path::new(dir).is_dir()) {
         let config = store.for_dir(dir)?;
-        let mut walk = Walk {
-            pruned: pruned_dirs(&config, dir),
-            files: Vec::new(),
-        };
-        walk.dir(dir);
-        files.append(&mut walk.files);
+        files.append(&mut Walk::new(&config, dir).files(dir));
     }
     files.sort_unstable();
     Ok(files)
@@ -195,19 +191,13 @@ impl<'a> Finder<'a> {
 
     fn in_dir(&mut self, base: &str) -> Result<Vec<String>, LoadError> {
         let config = self.store.for_dir(base)?;
-        let mut walk = Walk {
-            pruned: pruned_dirs(&config, base),
-            files: Vec::new(),
-        };
-        walk.dir(base);
         let mut files = Vec::new();
-        for file in walk.files {
+        for file in Walk::new(&config, base).files(base) {
             if self.why_not(&config, base, &file)?.is_none() {
                 files.push(file);
             }
         }
         if self.options.newest_first {
-            files.sort_unstable();
             files.sort_by_cached_key(|file| {
                 let modified = std::fs::metadata(file).and_then(|meta| meta.modified());
                 let since = modified
@@ -215,8 +205,6 @@ impl<'a> Finder<'a> {
                     .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok());
                 std::cmp::Reverse(since.map_or(0, |since| since.as_secs()))
             });
-        } else {
-            files.sort_unstable();
         }
         Ok(files)
     }
@@ -326,11 +314,61 @@ fn pruned_dirs(config: &Config, base: &str) -> Vec<String> {
 
 struct Walk {
     pruned: Vec<String>,
+}
+
+/// What a directory holds, by path.
+#[derive(Default)]
+struct Listing {
     files: Vec<String>,
+    /// Those to go on with.
+    dirs: Vec<String>,
 }
 
 impl Walk {
-    fn dir(&mut self, dir: &str) {
+    fn new(config: &Config, base: &str) -> Self {
+        Self {
+            pruned: pruned_dirs(config, base),
+        }
+    }
+
+    /// Every file below `base`, sorted. Takes one level of directories after the other,
+    /// and shares each among threads.
+    fn files(&self, base: &str) -> Vec<String> {
+        let most = std::thread::available_parallelism().map_or(1, usize::from);
+        let mut files = Vec::new();
+        let mut level = vec![base.to_string()];
+        while !level.is_empty() {
+            let next = AtomicUsize::new(0);
+            let work = || {
+                let mut found = Listing::default();
+                while let Some(dir) = level.get(next.fetch_add(1, Ordering::Relaxed)) {
+                    self.list(dir, &mut found);
+                }
+                found
+            };
+            let found = std::thread::scope(|scope| {
+                // A thread costs as much as a few directories.
+                let others = most.min(level.len().div_ceil(4)) - 1;
+                let spawn = |_| std::thread::Builder::new().spawn_scoped(scope, work).ok();
+                let others: Vec<_> = (0..others).filter_map(spawn).collect();
+                let mut found = vec![work()];
+                for other in others {
+                    let other = other.join();
+                    found.push(other.unwrap_or_else(|panic| std::panic::resume_unwind(panic)));
+                }
+                found
+            });
+            level.clear();
+            for mut part in found {
+                files.append(&mut part.files);
+                level.append(&mut part.dirs);
+            }
+        }
+        files.sort_unstable();
+        files
+    }
+
+    fn list(&self, dir: &str, found: &mut Listing) {
         let Ok(entries) = std::fs::read_dir(dir) else {
             return;
         };
@@ -349,19 +387,19 @@ impl Walk {
             };
             let path = format!("{prefix}{name}");
             if kind.is_file() {
-                self.files.push(path);
+                found.files.push(path);
             } else if kind.is_dir() {
                 if !self.is_pruned(&path) {
-                    self.dir(&path);
+                    found.dirs.push(path);
                 }
             } else if kind.is_symlink() {
                 let Ok(target) = std::fs::metadata(&path) else {
                     continue;
                 };
                 if target.is_file() {
-                    self.files.push(path);
+                    found.files.push(path);
                 } else if target.is_dir() && !self.is_pruned(&path) && !self.loops(dir, &path) {
-                    self.dir(&path);
+                    found.dirs.push(path);
                 }
             }
         }
