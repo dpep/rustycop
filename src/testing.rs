@@ -1,9 +1,12 @@
 //! Run one cop on one piece of source, in-process. For tests of cops.
 
-use crate::config::{ConfigError, CopConfig};
+use crate::cli::lint::{File, Inspected, Native};
+use crate::config::{ConfigError, CopConfig, CopSet, Selection, join};
 use crate::cop::CopDef;
-use crate::engine::{ActiveCop, Plan, Worker};
+use crate::engine::{Failure, Plans, Worker};
+use crate::source::NO_FILE;
 use std::cell::RefCell;
+use std::sync::Arc;
 
 pub use crate::cop::Severity;
 pub use crate::engine::{CopError, Correction, Edit, Location, Report, Reported};
@@ -32,39 +35,60 @@ impl std::fmt::Display for LintError {
 
 impl std::error::Error for LintError {}
 
-/// Lints `source` with one cop, as the command line would.
+/// The cops this crate comes with.
+pub fn built_in_cops() -> Vec<CopDef> {
+    crate::cops::all()
+}
+
+/// Lints `source` with one cop, as the command line does with `--only`.
 ///
 /// The config is used as it is, and decides the target Ruby. A cop that
-/// doesn't support that Ruby reports nothing. Include and Exclude are not
-/// consulted, and neither are `# rubocop:` comments.
+/// doesn't support that Ruby, or whose Include and Exclude leave `path` out,
+/// reports nothing. What a `# rubocop:` comment covers is there, marked as
+/// suppressed.
+///
+/// `path` is relative to the project. Without one, Include and Exclude don't
+/// apply.
 ///
 /// # Errors
 /// When the cop rejects its config, or the source is invalid.
 pub fn lint(
     cop: &CopDef,
     config: &CopConfig,
-    path: &str,
+    path: Option<&str>,
     source: impl Into<Vec<u8>>,
 ) -> Result<Report, LintError> {
-    let ruby = config.target_ruby();
     thread_local! {
         static WORKER: RefCell<Worker> = RefCell::default();
     }
-    let active = ActiveCop::new(0, cop, config).map_err(LintError::Config)?;
-    if !cop.meta.supports(ruby) {
-        return Ok(Report::default());
-    }
-    let plan = Plan::new(vec![active]);
+    let rejected = |message| LintError::Config(ConfigError(message));
+    let selection = Selection {
+        only: Some(vec![cop.name.to_string()]),
+        ..Selection::default()
+    };
+    let config = config.whole();
+    let cops = CopSet::new(config.clone(), &selection).map_err(|e| rejected(e.to_string()))?;
+    let path = match path {
+        None => NO_FILE.into(),
+        Some(path) if path.starts_with('/') => path.into(),
+        Some(path) => join(config.base_dir(), path),
+    };
+    let file = File {
+        path: &path,
+        cops: &Arc::new(cops),
+        bytes: source.into(),
+        ignore_directives: false,
+    };
     // Taken, so that a cop under test may lint something itself.
     let mut worker = WORKER.take();
-    let result = match worker.parse(path, source.into(), ruby) {
-        Ok(_) => Ok(worker.scan(&plan, &|_| true, &|_, _, _| false)),
-        Err(failure) => Err(LintError::Source(worker.failed(
-            &failure,
-            ruby,
-            &|_, _, _| false,
-        ))),
-    };
+    let result = Native::new([cop.clone()]).inspect(&mut worker, &Plans::new(), file);
     WORKER.set(worker);
-    result
+    let Inspected {
+        report, failure, ..
+    } = result.map_err(rejected)?;
+    match failure {
+        None => Ok(report),
+        Some(Failure::Unsupported(_)) => Err(LintError::Source(None)),
+        Some(_) => Err(LintError::Source(Some(report))),
+    }
 }

@@ -8,7 +8,7 @@
 //!
 //! `--failures N` prints more than the first 3 failing examples of each cop.
 
-// The stub adapter reads nothing of a case. Remove with the stub.
+// `Case::prior` waits for an adapter to `Lint/RedundantCopDisableDirective`.
 #![expect(dead_code)]
 
 mod adapter;

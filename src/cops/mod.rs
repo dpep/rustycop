@@ -1,1 +1,13 @@
 //! Built-in cops. They may import only `crate::plugin` and `cops::support`.
+// Written by script/cops.py.
+
+mod style;
+pub mod support;
+
+use crate::plugin::CopDef;
+
+pub(crate) fn all() -> Vec<CopDef> {
+    let mut cops = Vec::new();
+    style::add_to(&mut cops);
+    cops
+}

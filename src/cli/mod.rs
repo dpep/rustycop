@@ -2,7 +2,7 @@
 
 mod args;
 mod format;
-mod lint;
+pub(crate) mod lint;
 mod notices;
 mod report;
 mod rubocop;
@@ -61,7 +61,7 @@ pub fn main() -> ExitCode {
         out: &mut BufWriter::with_capacity(1 << 16, stdout.lock()),
         err: &mut io::stderr(),
     };
-    run(&args, env, &mut io, &Native::new([])).into()
+    run(&args, env, &mut io, &Native::new(crate::cops::all())).into()
 }
 
 /// Why a run ends without a result.

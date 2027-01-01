@@ -19,7 +19,8 @@ Take `Style/NilLambda`, with RuboCop checked out at `v1.93.0`:
 ## The loop
 
 1. Read the Ruby, its mixins, and the fixture file. Look for an existing helper in `src/cops/support/` first.
-2. Write the cop with its fix, and register it **(engine)**.
+2. Write the cop with its fix, in a file that exports `pub(crate) fn def() -> CopDef`. Then run
+   `script/cops.py`, which writes the `mod.rs` files. After a merge, run it again.
 3. Run its fixtures until they pass:
 
    ```sh
@@ -36,6 +37,7 @@ Take `Style/NilLambda`, with RuboCop checked out at `v1.93.0`:
    ```
 
    Exit status 3 means RuboCop has no offense for the cop there: that run proves nothing, so try another project.
+   Real code rarely uses a style that isn't the default. `--config options.yml` compares one that isn't.
 5. Run `./script/check.sh`.
 
 ## Done means

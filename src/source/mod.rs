@@ -7,6 +7,9 @@ pub use token::{Token, TokenKind};
 
 use std::cell::OnceCell;
 
+/// The path of code that is in no file, as RuboCop has it.
+pub(crate) const NO_FILE: &str = "(string)";
+
 /// A byte range of the source.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct Span {
@@ -132,7 +135,7 @@ impl Source {
     /// Code that is in no file.
     pub(crate) fn of(code: String) -> Self {
         Self {
-            path: "(string)".into(),
+            path: NO_FILE.into(),
             single_byte: code.is_ascii(),
             text: code,
             ..Self::default()

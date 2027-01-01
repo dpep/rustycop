@@ -127,6 +127,13 @@ impl<'a> Cx<'a> {
         within(self.ast.comments(), at.into())
     }
 
+    /// RuboCop's `comment_at_line`, for a 1-based line.
+    pub fn comment_on_line(&self, line: u32) -> Option<&'a Comment> {
+        let comments = self.ast.comments();
+        let at = comments.partition_point(|comment| comment.line < line);
+        comments.get(at).filter(|comment| comment.line == line)
+    }
+
     /// In source order, comments included.
     pub fn tokens(&self) -> &'a [Token] {
         self.ast.tokens()

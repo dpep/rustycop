@@ -24,7 +24,7 @@ pub(crate) mod yaml;
 pub(crate) use discovery::{FindOptions, find_files};
 pub(crate) use gems::locked_gems;
 pub(crate) use loader::{Extension, LoadError, LoadOptions};
-pub(crate) use paths::{Env, relative};
+pub(crate) use paths::{Env, join, relative};
 pub(crate) use registry::{Registry, RubyVersion, department_of};
 pub(crate) use selection::{CopMask, CopSet, Selection};
 pub(crate) use similar::similar;
@@ -39,6 +39,9 @@ use glob::PathPattern;
 use loader::Defaults;
 use std::sync::{Arc, LazyLock, OnceLock};
 use target::{Place, TargetRuby};
+
+/// Where a config that is in no file applies. Nothing needs to be there.
+const PROJECT: &str = "/project";
 
 #[derive(Debug)]
 pub struct ConfigError(pub String);
@@ -73,7 +76,7 @@ impl Config {
     }
 
     /// See [`CopConfig::from_sections`].
-    fn of_sections(hash: Map) -> Self {
+    fn of_sections(hash: Map, cop: &str) -> Self {
         static BARE: LazyLock<Arc<Defaults>> = LazyLock::new(|| {
             Arc::new(Defaults {
                 hash: Map::new(),
@@ -83,22 +86,31 @@ impl Config {
                 opaque: false,
             })
         });
-        let env = Env::default();
+        let mut defaults = BARE.clone();
+        if defaults.registry.index(cop).is_none() {
+            Arc::make_mut(&mut defaults)
+                .registry
+                .add(cop, registry::CopInfo::default());
+        }
+        let env = Env {
+            cwd: PROJECT.into(),
+            ..Env::default()
+        };
         let place = Place {
             env: &env,
             path: None,
-            base_dir: "",
+            base_dir: PROJECT,
             project_root: None,
         };
         let target_ruby = target::configured_ruby(hash.section("AllCops"), &place)
             .unwrap_or_else(target::default_ruby);
         Self {
             hash,
-            path: String::new(),
-            base_dir: String::new(),
+            path: format!("{PROJECT}/.rubocop.yml"),
+            base_dir: PROJECT.into(),
             project_root: None,
             env,
-            defaults: BARE.clone(),
+            defaults,
             target_ruby,
             target_rails: OnceLock::new(),
             files: discovery::FileRules::default(),
@@ -116,6 +128,11 @@ impl Config {
 
     pub(crate) fn path(&self) -> &str {
         &self.path
+    }
+
+    /// What relative paths in it are relative to.
+    pub(crate) fn base_dir(&self) -> &str {
+        &self.base_dir
     }
 
     /// Ruby code that only RuboCop can run may define cops we don't know of.
@@ -353,9 +370,14 @@ pub struct CopConfig {
 impl CopConfig {
     /// A config made of `sections` and nothing else: cop names and `AllCops`,
     /// with their options. RuboCop's defaults are not added, and a target that
-    /// `AllCops` doesn't give is RuboCop's own default.
+    /// `AllCops` doesn't give is RuboCop's own default. It is the config of a
+    /// project in `/project`.
     pub fn from_sections(cop: &str, sections: Map) -> Self {
-        Arc::new(Config::of_sections(sections)).cop(cop)
+        Arc::new(Config::of_sections(sections, cop)).cop(cop)
+    }
+
+    pub(crate) fn whole(&self) -> &Arc<Config> {
+        &self.config
     }
 
     /// The option, from the cop's section or its department's.

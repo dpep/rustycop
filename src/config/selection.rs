@@ -1,10 +1,11 @@
 //! Which cops run on a file: config, command line, paths and directives.
 
+use super::Config;
 use super::glob::PathPattern;
 use super::loader::LoadError;
 use super::paths::{Env, relative};
 use super::value::Value;
-use super::{Config, department_of};
+use crate::source::NO_FILE;
 use std::collections::HashMap;
 use std::sync::Arc;
 
@@ -59,9 +60,12 @@ impl Selection {
 }
 
 fn names_cop(names: &[String], cop: &str) -> bool {
-    names
-        .iter()
-        .any(|name| name == cop || Some(name.as_str()) == department_of(cop))
+    let holds = |department: &str| {
+        let rest = cop.strip_prefix(department);
+        let rest = rest.and_then(|rest| rest.strip_prefix('/'));
+        rest.is_some_and(|rest| !rest.contains('/'))
+    };
+    names.iter().any(|name| name == cop || holds(name))
 }
 
 /// A config's cops for one command line, ready to answer for each file.
@@ -104,7 +108,7 @@ impl CopSet {
         let guide_only = selection.only_guide_cops || config.is_set("StyleGuideCopsOnly");
         for (index, (name, info)) in config.registry().iter().enumerate() {
             let missing =
-                config.section(name).is_none() && config.defaults.hash.section(name).is_some();
+                || config.section(name).is_none() && config.defaults.hash.section(name).is_some();
             let wanted = match &selection.only {
                 Some(only) => names_cop(only, name),
                 None => {
@@ -116,7 +120,7 @@ impl CopSet {
                 }
             };
             set.by_cop.push(Vec::new());
-            if missing || !wanted || names_cop(&selection.except, name) {
+            if !wanted || missing() || names_cop(&selection.except, name) {
                 continue;
             }
             set.available.insert(index);
@@ -203,6 +207,8 @@ impl CopSet {
 
     /// The cops to run on `path`, an absolute path. `opted_in` are the cops its
     /// directives enable, which beats config and version but not paths.
+    ///
+    /// Lists of paths don't apply to code that is in no file.
     pub(crate) fn for_file(&self, path: &str, opted_in: &[String]) -> CopMask {
         let relative = relative(path, &self.config.base_dir);
         let mut matched: Vec<Option<bool>> = vec![None; self.patterns.len() * 2];
@@ -219,7 +225,7 @@ impl CopSet {
                         let relevant = !list.include || relative.starts_with("..") || anchored;
                         relevant && memo(*id, 1, path)
                     });
-                found == list.include
+                found == list.include || path == NO_FILE
             })
             .collect();
 

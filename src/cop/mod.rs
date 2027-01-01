@@ -41,6 +41,33 @@ pub struct CopDef {
     pub new: Arc<NewCop>,
 }
 
+impl CopDef {
+    /// `build` is called once per resolved config: parse options and regexes
+    /// there.
+    pub fn new<C: Cop + 'static>(
+        name: impl Into<Cow<'static, str>>,
+        build: impl Fn(&CopConfig) -> Result<C, ConfigError> + Send + Sync + 'static,
+    ) -> Self {
+        Self {
+            name: name.into(),
+            meta: CopMeta::default(),
+            new: Arc::new(move |config| Ok(Box::new(build(config)?))),
+        }
+    }
+
+    /// RuboCop's `minimum_target_ruby_version`.
+    pub fn min_ruby(mut self, major: u8, minor: u8) -> Self {
+        self.meta.min_ruby = Some((major, minor));
+        self
+    }
+
+    /// RuboCop's `maximum_target_ruby_version`.
+    pub fn max_ruby(mut self, major: u8, minor: u8) -> Self {
+        self.meta.max_ruby = Some((major, minor));
+        self
+    }
+}
+
 #[derive(Clone, Debug, Default)]
 pub struct CopMeta {
     pub min_ruby: Option<(u8, u8)>,

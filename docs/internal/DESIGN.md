@@ -40,7 +40,8 @@ src/
   directive/ rubocop:disable and friends
   fallback/  the RuboCop child and its cache
   cli/       arguments, formatters, exit codes
-  cops/      built-in cops: cops/<department>/<name>.rs, plus cops/support/ for shared helpers
+  cops/      built-in cops: cops/<department>/<name>.rs, plus cops/support/ for shared helpers,
+             which plugins get as plugin::support. script/cops.py writes the lists of both
 ```
 
 Directives come before the scan for two reasons: whether an offense is suppressed decides whether its fix

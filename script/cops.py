@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Write the module lists of src/cops from the files that are there.
+
+usage: script/cops.py [--check]
+
+Run it after adding or removing a cop or a helper, and after merging branches
+that did: git keeps both sides' lines, and this puts them in order. --check
+changes nothing and exits with 1 if a list is out of date.
+"""
+
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+COPS = ROOT / "src/cops"
+NOTE = "// Written by script/cops.py.\n\n"
+
+
+def names(directory):
+    files = (f.stem for f in directory.glob("*.rs") if f.stem != "mod")
+    return sorted(files)
+
+
+def top(departments):
+    mods = [f"mod {name};" for name in departments] + ["pub mod support;"]
+    adds = [f"    {name}::add_to(&mut cops);" for name in departments]
+    return (
+        "//! Built-in cops. They may import only `crate::plugin` and `cops::support`.\n"
+        + NOTE
+        + "\n".join(sorted(mods, key=lambda line: line.split()[-1]))
+        + "\n\nuse crate::plugin::CopDef;\n\n"
+        + "pub(crate) fn all() -> Vec<CopDef> {\n    let mut cops = Vec::new();\n"
+        + "\n".join(adds)
+        + "\n    cops\n}\n"
+    )
+
+
+def department(cops):
+    return (
+        NOTE
+        + "\n".join(f"mod {name};" for name in cops)
+        + "\n\nuse crate::plugin::CopDef;\n\n"
+        + "pub(super) fn add_to(cops: &mut Vec<CopDef>) {\n"
+        + "\n".join(f"    cops.push({name}::def());" for name in cops)
+        + "\n}\n"
+    )
+
+
+def support(helpers):
+    return (
+        "//! What several cops need, in files named after RuboCop's mixins.\n"
+        + NOTE
+        + "\n".join(f"pub mod {name};" for name in helpers)
+        + "\n"
+    )
+
+
+def main(args):
+    departments = sorted(d.name for d in COPS.iterdir() if d.is_dir() and d.name != "support" and names(d))
+    lists = {COPS: top(departments), COPS / "support": support(names(COPS / "support"))}
+    for name in departments:
+        lists[COPS / name] = department(names(COPS / name))
+    stale = []
+    for directory, text in lists.items():
+        path = directory / "mod.rs"
+        if not path.exists() or path.read_text() != text:
+            stale.append(str(path.relative_to(ROOT)))
+            if args != ["--check"]:
+                path.write_text(text)
+    if stale and args == ["--check"]:
+        print(f"out of date: {', '.join(stale)}; run script/cops.py", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] not in ([], ["--check"]):
+        sys.exit(__doc__)
+    sys.exit(main(sys.argv[1:]))

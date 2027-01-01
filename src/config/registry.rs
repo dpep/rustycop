@@ -15,7 +15,7 @@ pub(crate) fn ruby_version(text: &str) -> Option<RubyVersion> {
     Some((major.parse().ok()?, minor.parse().ok()?))
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Default)]
 pub(crate) struct CopInfo {
     /// `None` if only running Ruby could tell.
     pub(crate) corrects: Option<bool>,

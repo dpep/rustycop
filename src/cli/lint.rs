@@ -83,6 +83,26 @@ pub(crate) struct Offense {
     pub(crate) correction: Option<Correction>,
 }
 
+/// One file for `Native::inspect`.
+pub(crate) struct File<'f> {
+    /// Absolute, or `NO_FILE`.
+    pub(crate) path: &'f str,
+    pub(crate) cops: &'f Arc<CopSet>,
+    pub(crate) bytes: Vec<u8>,
+    pub(crate) ignore_directives: bool,
+}
+
+/// What the cops, or the parser, say of one file.
+#[derive(Default)]
+pub(crate) struct Inspected {
+    pub(crate) report: Report,
+    /// Why there was nothing for cops to look at.
+    pub(crate) failure: Option<Failure>,
+    directives: Directives,
+    /// The cops that apply to the file.
+    mask: CopMask,
+}
+
 /// Runs cops in this process.
 pub(crate) struct Native {
     cops: FxHashMap<String, CopDef>,
@@ -103,11 +123,13 @@ impl Native {
     fn build(&self, cops: &CopSet, opted_in: &[String]) -> Result<Vec<ActiveCop>, String> {
         let config = &cops.config;
         let ruby = config.target_ruby();
+        let id = |def: &CopDef| config.registry().index(&def.name);
+        let known = self.cops.values().filter_map(|def| Some((id(def)?, def)));
+        let mut known: Vec<(usize, &CopDef)> = known.collect();
+        known.sort_unstable_by_key(|(id, _)| *id);
         let mut active = Vec::new();
-        for (id, name) in config.registry().names().enumerate() {
-            let Some(def) = self.cops.get(name) else {
-                continue;
-            };
+        for (id, def) in known {
+            let name = &*def.name;
             let opted_in = opted_in.iter().any(|cop| cop == name);
             if opted_in || (cops.is_enabled(name) && def.meta.supports(ruby)) {
                 let cop = ActiveCop::new(id, def, &config.cop(name));
@@ -117,46 +139,41 @@ impl Native {
         Ok(active)
     }
 
-    fn file(
+    /// Lints one file's bytes, directives and paths considered.
+    ///
+    /// # Errors
+    /// When a cop rejects its config, in words.
+    pub(crate) fn inspect(
         &self,
         worker: &mut Worker,
         plans: &Plans<usize>,
-        target: &Target,
-        request: &Request,
-    ) -> Result<FileReport, String> {
-        let path = &target.path;
-        let cops = &target.cops;
+        file: File<'_>,
+    ) -> Result<Inspected, String> {
+        let File { path, cops, .. } = file;
         let ruby = cops.config.target_ruby();
-        let bytes = match &request.stdin {
-            Some(source) => source.clone(),
-            None => std::fs::read(path).map_err(|error| match error.kind() {
-                std::io::ErrorKind::NotFound => format!("No such file or directory: {path}"),
-                _ => format!("{path}: {error}"),
-            })?,
-        };
-        let failure = worker.parse(path, bytes, ruby).err();
-        match &failure {
-            Some(Failure::Unsupported(reason)) => {
-                return Ok(FileReport {
-                    unsupported: Some(reason.clone()),
-                    ..FileReport::default()
-                });
-            }
-            Some(Failure::Unreadable(_)) => {
-                let report = failure.and_then(|f| worker.failed(&f, ruby, &|_, _, _| false));
-                let report = report.unwrap_or_default();
-                return Ok(finish(path, "", report, &Directives::default(), request));
-            }
-            Some(Failure::Syntax(_)) | None => {}
+        let failure = worker.parse(path, file.bytes, ruby).err();
+        let unreadable = matches!(
+            failure,
+            Some(Failure::Unsupported(_) | Failure::Unreadable(_))
+        );
+        if unreadable {
+            let report = failure
+                .as_ref()
+                .and_then(|failure| worker.failed(failure, ruby, &|_, _, _| false));
+            return Ok(Inspected {
+                report: report.unwrap_or_default(),
+                failure,
+                ..Inspected::default()
+            });
         }
 
         let ast = worker.ast();
-        let source = ast.source();
         let parsed = failure.is_none();
         let statement_end = |line| parsed.then(|| statement_end(ast, line)).flatten();
-        let directives = Directives::new(source.text(), ast.comments(), path, cops, &statement_end);
+        let text = ast.source().text();
+        let directives = Directives::new(text, ast.comments(), path, cops, &statement_end);
         let suppresses = |cop: &str, first, last| {
-            !request.ignore_directives && directives.suppresses(cop, first, last)
+            !file.ignore_directives && directives.suppresses(cop, first, last)
         };
         let mask = cops.for_file(path, directives.opted_in());
         let report = match &failure {
@@ -170,6 +187,54 @@ impl Native {
                 worker.scan(&plan, &|id| mask.contains(id), &suppresses)
             }
         };
+        Ok(Inspected {
+            report,
+            failure,
+            directives,
+            mask,
+        })
+    }
+
+    fn file(
+        &self,
+        worker: &mut Worker,
+        plans: &Plans<usize>,
+        target: &Target,
+        request: &Request,
+    ) -> Result<FileReport, String> {
+        let path = &target.path;
+        let cops = &target.cops;
+        let bytes = match &request.stdin {
+            Some(source) => source.clone(),
+            None => std::fs::read(path).map_err(|error| match error.kind() {
+                std::io::ErrorKind::NotFound => format!("No such file or directory: {path}"),
+                _ => format!("{path}: {error}"),
+            })?,
+        };
+        let file = File {
+            path,
+            cops,
+            bytes,
+            ignore_directives: request.ignore_directives,
+        };
+        let Inspected {
+            report,
+            failure,
+            directives,
+            mask,
+        } = self.inspect(worker, plans, file)?;
+        match failure {
+            Some(Failure::Unsupported(reason)) => {
+                return Ok(FileReport {
+                    unsupported: Some(reason),
+                    ..FileReport::default()
+                });
+            }
+            Some(Failure::Unreadable(_)) => {
+                return Ok(finish(path, "", report, &directives, request));
+            }
+            Some(Failure::Syntax(_)) | None => {}
+        }
         let source = worker.ast().source();
         let mut out = finish(path, source.text(), report, &directives, request);
         if request.check_directives {

@@ -21,6 +21,7 @@ mod tree;
 pub mod plugin {
     pub use crate::config::{ConfigError, CopConfig, Map, RubyRegex, Value};
     pub use crate::cop::{Cop, CopDef, CopMeta, Cx, Fixer, Interests, Offense, Plugin, Severity};
+    pub use crate::cops::support;
     pub use crate::source::{Comment, Source, Span, Token, TokenKind};
     pub use crate::tree::{
         Ast, Children, Descendants, Diagnostic, Kind, Literal, Node, NodeId, Part, Slot, Slots,
