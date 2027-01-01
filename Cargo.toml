@@ -10,6 +10,9 @@ categories = ["development-tools", "command-line-utilities"]
 include = ["/src/**", "/README.md", "/LICENSE*", "/NOTICE.md", "/CHANGELOG.md"]
 
 [dependencies]
+indexmap = "2"
+libyaml-safer = "0.3"
+onig = { version = "6.5", default-features = false }
 # Exact, and the same as the prism gem RuboCop loads: another version parses and
 # words errors differently. After a bump, run script/tree/generate_syntax.py.
 ruby-prism-sys = "=2.3.0"

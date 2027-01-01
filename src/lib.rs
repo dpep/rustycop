@@ -19,7 +19,7 @@ mod tree;
 ///
 /// Unstable until the first batch of built-in cops has been ported on it.
 pub mod plugin {
-    pub use crate::config::{ConfigError, CopConfig, Value};
+    pub use crate::config::{ConfigError, CopConfig, Map, RubyRegex, Value};
     pub use crate::cop::{Cop, CopDef, CopMeta, Cx, Fixer, Interests, Offense, Plugin, Severity};
     pub use crate::source::{Comment, Source, Span, Token, TokenKind};
     pub use crate::tree::{

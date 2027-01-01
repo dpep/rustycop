@@ -1,21 +1,13 @@
 //! `.rubocop.yml`, read the way RuboCop reads it.
 
-use std::collections::BTreeMap;
+mod glob;
+mod paths;
+mod regexp;
+mod value;
+mod yaml;
 
-/// A config value with the type Psych gives it.
-#[derive(Clone, Debug, PartialEq)]
-pub enum Value {
-    Null,
-    Bool(bool),
-    Int(i64),
-    Float(f64),
-    Str(String),
-    Symbol(String),
-    /// A `!ruby/regexp`, as written.
-    Regexp(String),
-    List(Vec<Value>),
-    Map(BTreeMap<String, Value>),
-}
+pub use regexp::RubyRegex;
+pub use value::{Map, Value};
 
 #[derive(Debug)]
 pub struct ConfigError(pub String);
