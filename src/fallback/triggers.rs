@@ -60,7 +60,6 @@ impl<'f> Triggers<'f> {
         in_parallel(
             files,
             std::thread::available_parallelism().map_or(1, usize::from),
-            |file| file.bytes.len() as u64,
             |worker, file| {
                 let Candidate {
                     path,

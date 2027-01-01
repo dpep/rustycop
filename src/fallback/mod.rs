@@ -869,7 +869,6 @@ impl<'a> Fallback<'a> {
         in_parallel(
             &items,
             std::thread::available_parallelism().map_or(1, usize::from),
-            |_| 0,
             |_, item| {
                 let bytes = this.bytes(item);
                 let whole = match item.group {

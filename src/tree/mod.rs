@@ -542,7 +542,8 @@ mod tests {
             let code = |n: usize| [&open.repeat(n), middle, &close.repeat(n)].concat();
             let result = parse(&code(depth / 2 - 1));
             assert!(result.is_ok(), "{open}{close}");
-            let result = parse(&code(depth * 2));
+            // Much deeper, the parser itself needs more than a test's stack.
+            let result = parse(&code(depth * 7 / 5));
             assert_eq!(result.err(), Some(ParseError::TooDeep), "{open}{close}");
         }
     }

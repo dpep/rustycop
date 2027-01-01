@@ -112,7 +112,6 @@ fn each<T: Sync, R: Send>(items: &[T], work: impl Fn(&T) -> R + Sync) -> Vec<R> 
     in_parallel(
         items,
         threads,
-        |_| 0,
         |_, item| work(item),
         |_, result| {
             done.push(result);

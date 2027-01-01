@@ -161,12 +161,10 @@ pub fn lint_project(
     }
     let native = Native::new(cops);
     let plans = Plans::new();
-    let size = |(path, _): &(String, _)| std::fs::metadata(path).map_or(0, |file| file.len());
     let mut failed = Ok(());
     in_parallel(
         &targets,
         threads,
-        size,
         |worker, (path, cops)| {
             let file = File {
                 path,

@@ -12,8 +12,8 @@ use std::ops::ControlFlow;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::mpsc;
 
-/// Lowering and some cops recurse. Only what is used becomes memory.
-const STACK: usize = 16 << 20;
+/// The parser, lowering and some cops recurse. Only what is used becomes memory.
+pub(crate) const STACK: usize = 16 << 20;
 
 /// Why a file has no tree for cops to look at.
 #[derive(Clone, Debug, PartialEq)]
@@ -123,24 +123,21 @@ impl Worker {
 
 /// Does `work` for every item on `threads` threads, and hands `each` the results
 /// in the items' order, as early as it can. Stops when `each` breaks.
-///
-/// Large items go first, so that none is left over at the end.
 pub(crate) fn in_parallel<T: Sync, R: Send>(
     items: &[T],
     threads: usize,
-    size: impl Fn(&T) -> u64,
     work: impl Fn(&mut Worker, &T) -> R + Sync,
     mut each: impl FnMut(usize, R) -> ControlFlow<()>,
 ) {
-    let mut order: Vec<usize> = (0..items.len()).collect();
-    order.sort_by_cached_key(|&i| std::cmp::Reverse(size(&items[i])));
     let next = AtomicUsize::new(0);
     let (send, receive) = mpsc::channel();
-    let (order, next, work) = (&order, &next, &work);
+    let (next, work) = (&next, &work);
     let run = |send: mpsc::Sender<(usize, R)>| {
         let mut worker = Worker::default();
-        while let Some(&i) = order.get(next.fetch_add(1, Ordering::Relaxed)) {
-            if send.send((i, work(&mut worker, &items[i]))).is_err() {
+        loop {
+            let i = next.fetch_add(1, Ordering::Relaxed);
+            let Some(item) = items.get(i) else { return };
+            if send.send((i, work(&mut worker, item))).is_err() {
                 return;
             }
         }

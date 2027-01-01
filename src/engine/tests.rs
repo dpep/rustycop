@@ -439,7 +439,6 @@ fn files_in_parallel_keep_their_order_and_can_stop() {
         in_parallel(
             &files,
             4,
-            |file| file.len() as u64,
             |worker, file| {
                 worker
                     .parse("t.rb", file.clone().into(), RUBY, false)

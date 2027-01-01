@@ -3,9 +3,8 @@
 use crate::cli::lint::{File, Inspected, Native};
 use crate::config::{Config, ConfigError, CopConfig, CopSet, Selection, join, similar};
 use crate::cop::{CopDef, Plugin};
-use crate::engine::{Failure, Plans, Worker};
+use crate::engine::{Failure, Plans, STACK, Worker};
 use crate::source::NO_FILE;
-use std::cell::RefCell;
 use std::sync::Arc;
 
 pub use crate::cop::{Allowed, Settings, Severity};
@@ -110,9 +109,6 @@ pub fn lint(
     path: Option<&str>,
     source: impl Into<Vec<u8>>,
 ) -> Result<Report, LintError> {
-    thread_local! {
-        static WORKER: RefCell<Worker> = RefCell::default();
-    }
     let rejected = |message| LintError::Config(ConfigError(message));
     let config = config.whole();
     let selection = Selection {
@@ -132,10 +128,15 @@ pub fn lint(
         bytes: source.into(),
         ignore_directives: false,
     };
-    // Taken, so that a cop under test may lint something itself.
-    let mut worker = WORKER.take();
-    let result = Native::new([cop.clone()]).inspect(&mut worker, &Plans::new(), file);
-    WORKER.set(worker);
+    let native = Native::new([cop.clone()]);
+    let result = std::thread::scope(|scope| {
+        // Deep nesting overflows the stack that a test has.
+        let thread = std::thread::Builder::new().stack_size(STACK);
+        let inspect = || native.inspect(&mut Worker::default(), &Plans::new(), file);
+        let thread = thread.spawn_scoped(scope, inspect);
+        let result = thread.expect("start a thread").join();
+        result.unwrap_or_else(|panic| std::panic::resume_unwind(panic))
+    });
     let Inspected {
         report, failure, ..
     } = result.map_err(rejected)?;
@@ -143,5 +144,21 @@ pub fn lint(
         None => Ok(report),
         Some(Failure::Unsupported(_)) => Err(LintError::Source(None)),
         Some(_) => Err(LintError::Source(Some(report))),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// An overflow would end the whole test program.
+    #[test]
+    fn nesting_is_no_danger_to_a_tests_thread() {
+        let cop = built_in_cops().swap_remove(0);
+        let config = CopConfig::from_sections(&cop.name, crate::config::Map::new());
+        for (open, close) in [("a && (", ")"), ("-> { ", " }"), ("[", "]")] {
+            let code = [&open.repeat(20_000), "1", &close.repeat(20_000)].concat();
+            assert!(lint(&cop, &config, None, code).is_err(), "{open}");
+        }
     }
 }

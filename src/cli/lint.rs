@@ -334,8 +334,6 @@ impl Native {
         in_parallel(
             targets,
             self.threads,
-            // Asking for sizes takes longer than a large file at the end.
-            |_| 0,
             |worker, target| self.file(worker, &plans, target, request),
             each,
         );
