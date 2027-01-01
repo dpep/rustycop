@@ -5,6 +5,7 @@
 use serde_json::Value;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
+use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
 use std::time::{Duration, Instant};
 
 /// Every cop off but these: one of ours, one that only RuboCop has, and the
@@ -611,86 +612,102 @@ fn recorded_projects_get_rubocops_report() {
     let here = Path::new(env!("CARGO_MANIFEST_DIR"));
     let recorded = std::fs::read_to_string(here.join("tests/fallback/recorded.json")).unwrap();
     let recorded: Value = serde_json::from_str(&recorded).unwrap();
-    for project in recorded.as_array().unwrap() {
-        let name = project["name"].as_str().unwrap();
-        let root = std::env::temp_dir().join(format!("rustycop-rec-{}-{name}", std::process::id()));
-        std::fs::create_dir_all(&root).unwrap();
-        let root = Dir(std::fs::canonicalize(root).unwrap());
-        let (dir, fake) = (root.0.join("project"), root.0.join("fake"));
-        let at = dir.to_str().unwrap();
-        std::fs::create_dir_all(&fake).unwrap();
-        let script = here.join("tests/fallback/replay.sh");
-        std::fs::copy(script, fake.join("rubocop")).unwrap();
-        write_all(&dir, &project["files"]);
-        let all = files_in(&dir);
-
-        for run in project["runs"].as_array().unwrap() {
-            // Each was recorded with an empty cache.
-            let _ = std::fs::remove_dir_all(root.0.join("cache"));
-            write_all(&dir, &run["edit"]);
-            for (i, start) in run["starts"].as_array().unwrap().iter().enumerate() {
-                let fake = fake.join((i + 1).to_string());
-                let _ = std::fs::remove_dir_all(&fake);
-                std::fs::create_dir(&fake).unwrap();
-                let hello = [&start["hello"], &project["registry"]];
-                let hello = hello.map(|text| text.as_str().unwrap()).concat();
-                let hello = hello.replace("\t@", &format!("\t{at}"));
-                std::fs::write(fake.join("hello"), hello).unwrap();
-                for (key, block) in start["blocks"].as_object().unwrap() {
-                    let block = block.as_str().unwrap().replace("\t@/", &format!("\t{at}/"));
-                    let name = key.replace("@/", "").replace('/', "%");
-                    std::fs::write(fake.join(name), block).unwrap();
+    let projects = recorded.as_array().unwrap().iter();
+    let runs: Vec<(&Value, &Value)> = projects
+        .flat_map(|project| {
+            let runs = project["runs"].as_array().unwrap().iter();
+            runs.map(move |run| (project, run))
+        })
+        .collect();
+    // A run mostly waits for the processes it starts.
+    let next = AtomicUsize::new(0);
+    let threads = std::thread::available_parallelism().map_or(1, usize::from);
+    std::thread::scope(|scope| {
+        for _ in 0..threads {
+            scope.spawn(|| {
+                while let Some((project, run)) = runs.get(next.fetch_add(1, Relaxed)) {
+                    replay(project, run);
                 }
-            }
-            let args = run["args"].as_array().unwrap();
-            for start in ["cold", "warm"] {
-                let output = Command::new(env!("CARGO_BIN_EXE_rustycop"))
-                    .args(args.iter().map(|arg| arg.as_str().unwrap()))
-                    .current_dir(&dir)
-                    .env_clear()
-                    .env("PATH", "/bin:/usr/bin")
-                    .env("RUSTYCOP_RUBOCOP", fake.join("rubocop"))
-                    .env("RUBOCOP_CACHE_ROOT", root.0.join("cache"))
-                    .env("GEM_HOME", here.join("tests/config/gems"))
-                    .output()
-                    .unwrap();
-                let case = format!("{name} {args:?} {} {start}", run["edit"]);
-                let errors = String::from_utf8_lossy(&output.stderr);
-                let out = String::from_utf8_lossy(&output.stdout);
-                let expected = run["out"].as_str().unwrap();
-                if expected.starts_with('{') {
-                    let [ours, theirs]: [Value; 2] = [&*out, expected].map(|text| {
-                        serde_json::from_str(text)
-                            .unwrap_or_else(|error| panic!("{case}: {error}\n{errors}"))
-                    });
-                    assert_eq!(ours["files"], theirs["files"], "{case}\n{errors}");
-                    assert_eq!(ours["summary"], theirs["summary"], "{case}");
-                } else {
-                    assert_eq!(out, expected, "{case}\n{errors}");
-                }
-                assert_eq!(
-                    output.status.code(),
-                    run["status"].as_i64().map(|n| n as i32),
-                    "{case}"
-                );
-                let has_started = std::fs::remove_file(fake.join("log")).is_ok();
-                assert!(start == "cold" || !has_started, "{case}");
-
-                for (path, text) in run["after"].as_object().unwrap() {
-                    let ours = std::fs::read_to_string(dir.join(path)).unwrap_or_default();
-                    let (ours, theirs) = (timeless(&ours), text.as_str().unwrap());
-                    assert_eq!(ours, theirs, "{case}: {path}\n{errors}");
-                    std::fs::remove_file(dir.join(path)).unwrap();
-                }
-                write_all(&dir, &project["files"]);
-                assert_eq!(files_in(&dir), all, "{case}");
-                write_all(&dir, &run["edit"]);
-            }
-            for path in run["edit"].as_object().unwrap().keys() {
-                std::fs::remove_file(dir.join(path)).unwrap();
-            }
-            write_all(&dir, &project["files"]);
+            });
         }
+    });
+    assert!(next.into_inner() >= runs.len());
+}
+
+/// In a directory of its own, and so with an empty cache, as it was recorded.
+fn replay(project: &Value, run: &Value) {
+    static COUNT: AtomicUsize = AtomicUsize::new(0);
+    let here = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let name = project["name"].as_str().unwrap();
+    let id = format!("{}-{}", std::process::id(), COUNT.fetch_add(1, Relaxed));
+    let root = std::env::temp_dir().join(format!("rustycop-rec-{id}-{name}"));
+    std::fs::create_dir_all(&root).unwrap();
+    let root = Dir(std::fs::canonicalize(root).unwrap());
+    let (dir, fake) = (root.0.join("project"), root.0.join("fake"));
+    let at = dir.to_str().unwrap();
+    std::fs::create_dir_all(&fake).unwrap();
+    let script = here.join("tests/fallback/replay.sh");
+    std::fs::copy(script, fake.join("rubocop")).unwrap();
+    write_all(&dir, &project["files"]);
+    let all = files_in(&dir);
+    write_all(&dir, &run["edit"]);
+    for (i, start) in run["starts"].as_array().unwrap().iter().enumerate() {
+        let fake = fake.join((i + 1).to_string());
+        let _ = std::fs::remove_dir_all(&fake);
+        std::fs::create_dir(&fake).unwrap();
+        let hello = [&start["hello"], &project["registry"]];
+        let hello = hello.map(|text| text.as_str().unwrap()).concat();
+        let hello = hello.replace("\t@", &format!("\t{at}"));
+        std::fs::write(fake.join("hello"), hello).unwrap();
+        for (key, block) in start["blocks"].as_object().unwrap() {
+            let block = block.as_str().unwrap().replace("\t@/", &format!("\t{at}/"));
+            let name = key.replace("@/", "").replace('/', "%");
+            std::fs::write(fake.join(name), block).unwrap();
+        }
+    }
+    let args = run["args"].as_array().unwrap();
+    for start in ["cold", "warm"] {
+        let output = Command::new(env!("CARGO_BIN_EXE_rustycop"))
+            .args(args.iter().map(|arg| arg.as_str().unwrap()))
+            .current_dir(&dir)
+            .env_clear()
+            .env("PATH", "/bin:/usr/bin")
+            .env("RUSTYCOP_RUBOCOP", fake.join("rubocop"))
+            .env("RUBOCOP_CACHE_ROOT", root.0.join("cache"))
+            .env("GEM_HOME", here.join("tests/config/gems"))
+            .output()
+            .unwrap();
+        let case = format!("{name} {args:?} {} {start}", run["edit"]);
+        let errors = String::from_utf8_lossy(&output.stderr);
+        let out = String::from_utf8_lossy(&output.stdout);
+        let expected = run["out"].as_str().unwrap();
+        if expected.starts_with('{') {
+            let [ours, theirs]: [Value; 2] = [&*out, expected].map(|text| {
+                serde_json::from_str(text)
+                    .unwrap_or_else(|error| panic!("{case}: {error}\n{errors}"))
+            });
+            assert_eq!(ours["files"], theirs["files"], "{case}\n{errors}");
+            assert_eq!(ours["summary"], theirs["summary"], "{case}");
+        } else {
+            assert_eq!(out, expected, "{case}\n{errors}");
+        }
+        assert_eq!(
+            output.status.code(),
+            run["status"].as_i64().map(|n| n as i32),
+            "{case}"
+        );
+        let has_started = std::fs::remove_file(fake.join("log")).is_ok();
+        assert!(start == "cold" || !has_started, "{case}");
+
+        for (path, text) in run["after"].as_object().unwrap() {
+            let ours = std::fs::read_to_string(dir.join(path)).unwrap_or_default();
+            let (ours, theirs) = (timeless(&ours), text.as_str().unwrap());
+            assert_eq!(ours, theirs, "{case}: {path}\n{errors}");
+            std::fs::remove_file(dir.join(path)).unwrap();
+        }
+        write_all(&dir, &project["files"]);
+        assert_eq!(files_in(&dir), all, "{case}");
+        write_all(&dir, &run["edit"]);
     }
 }
 

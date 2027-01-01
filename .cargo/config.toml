@@ -1,0 +1,4 @@
+# rustycop looks for a gemspec in every directory above a project, as RuboCop does. The tests' projects are in the
+# temporary directory, and a Mac's own can hold so many files that listing it takes seconds.
+[env]
+TMPDIR = { value = "/tmp", force = true }
