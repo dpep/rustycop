@@ -241,12 +241,11 @@ fn a_cop_is_not_called_for_what_it_ignores() {
     };
     let calls = |names: &str| {
         format!(
-            "Interests {{ kinds: [], leave: [], sends: [{names}], calls: [], blocks_of: [], every_call: false }}"
+            "Interests {{ kinds: [], leave: [], sends: [{names}], calls: [], blocks_of: [], consts: [], every_call: false }}"
         )
     };
     let on_send = |body: &str| interests(&format!("def on_send(node)\n{body}\nend"));
-    let all =
-        "Interests { kinds: [], leave: [], sends: [], calls: [], blocks_of: [], every_call: true }";
+    let all = "Interests { kinds: [], leave: [], sends: [], calls: [], blocks_of: [], consts: [], every_call: true }";
     for guard in [
         "return unless node.method?(:a) || node.command?(:b)",
         "return unless %i[a b].include?(node.method_name)",
