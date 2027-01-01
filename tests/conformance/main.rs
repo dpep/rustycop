@@ -15,7 +15,7 @@ mod adapter;
 mod fixture;
 mod runner;
 
-use runner::{Known, Status};
+use runner::Known;
 use std::path::Path;
 use std::process::ExitCode;
 
@@ -41,8 +41,12 @@ fn conformance(args: &[String]) -> Result<bool, String> {
         match arg.as_str() {
             "--cop" => wanted.push(value()?.clone()),
             "--failures" => shown = value()?.parse().map_err(|_| "--failures needs a number")?,
+            cop if cop.contains('/') => return Err(format!("say --cop {cop}")),
             // `cargo test NAME` reaches every test binary: behave as the others do.
-            name if !name.starts_with('-') && !"conformance".contains(name) => return Ok(true),
+            name if !name.starts_with('-') && !"conformance".contains(name) => {
+                println!("conformance: nothing run, {name} is a filter for other tests");
+                return Ok(true);
+            }
             _ => {}
         }
     }
@@ -64,44 +68,8 @@ fn conformance(args: &[String]) -> Result<bool, String> {
     let sources = runner::cop_sources(&root.join("src/cops"));
     let reports = runner::run(&adapter::lint, &cops, &known, &sources);
 
-    let mut ok = true;
-    for report in &reports {
-        let asked = wanted.contains(&report.cop);
-        if report.status == Status::NotPorted {
-            if asked {
-                println!("not ported   {}", report.cop);
-                ok = false;
-            }
-            continue;
-        }
-        let label = match report.status {
-            Status::Passed => "passed",
-            Status::Failed => "FAILED",
-            Status::Unexercised => "unexercised",
-            Status::NotPorted => unreachable!(),
-        };
-        let known = match report.known {
-            0 => String::new(),
-            n => format!(", {n} known differences"),
-        };
-        println!("{label:<12} {} ({} cases{known})", report.cop, report.cases);
-        for failure in report.failures.iter().take(shown) {
-            println!("{failure}");
-        }
-        if report.failures.len() > shown {
-            println!("  and {} more\n", report.failures.len() - shown);
-        }
-        ok &= report.failures.is_empty();
-    }
-
-    let count = |status| reports.iter().filter(|r| r.status == status).count();
-    println!(
-        "conformance: {} passed, {} failed, {} unexercised, {} not ported",
-        count(Status::Passed),
-        count(Status::Failed),
-        count(Status::Unexercised),
-        count(Status::NotPorted)
-    );
+    let (text, ok) = runner::summary(&reports, &wanted, shown);
+    print!("{text}");
     Ok(ok)
 }
 

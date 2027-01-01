@@ -112,6 +112,49 @@ pub(crate) fn run(
     reports
 }
 
+/// What to print, with the first `shown` failures of each cop, and whether all
+/// is well. A cop named in `wanted` must be ported.
+pub(crate) fn summary(reports: &[CopReport], wanted: &[String], shown: usize) -> (String, bool) {
+    let mut text = String::new();
+    let mut ok = true;
+    for report in reports {
+        ok &= report.failures.is_empty();
+        let label = match report.status {
+            Status::Passed => "passed",
+            Status::Failed => "FAILED",
+            Status::Unexercised => "unexercised",
+            Status::NotPorted if wanted.contains(&report.cop) => {
+                ok = false;
+                "not ported"
+            }
+            Status::NotPorted => continue,
+        };
+        let known = match report.known {
+            0 => String::new(),
+            n => format!(", {n} known differences"),
+        };
+        let cases = report.cases;
+        writeln!(text, "{label:<12} {} ({cases} cases{known})", report.cop).unwrap();
+        for failure in report.failures.iter().take(shown) {
+            writeln!(text, "{failure}").unwrap();
+        }
+        if report.failures.len() > shown {
+            writeln!(text, "  and {} more\n", report.failures.len() - shown).unwrap();
+        }
+    }
+    let count = |status| reports.iter().filter(|r| r.status == status).count();
+    writeln!(
+        text,
+        "conformance: {} passed, {} failed, {} unexercised, {} not ported",
+        count(Status::Passed),
+        count(Status::Failed),
+        count(Status::Unexercised),
+        count(Status::NotPorted)
+    )
+    .unwrap();
+    (text, ok)
+}
+
 /// Entries for cops that have no fixtures at all: misspelt, or since removed.
 pub(crate) fn unknown_cops(cops: &[CopCases], known: &Known) -> Vec<String> {
     let names: BTreeSet<&str> = cops.iter().map(|c| c.cop.as_str()).collect();

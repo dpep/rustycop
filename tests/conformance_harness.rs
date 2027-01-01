@@ -138,6 +138,25 @@ fn each_field_of_an_offense_is_compared() {
 }
 
 #[test]
+fn the_run_fails_when_a_cop_does_or_a_wanted_one_is_not_ported() {
+    let summary = |linter: &dyn Linter, wanted: &[&str]| {
+        let wanted: Vec<String> = wanted.iter().map(|cop| cop.to_string()).collect();
+        runner::summary(&run(linter, &one("Style/Not")), &wanted, 2)
+    };
+    let (text, ok) = summary(&rubocop, &["Style/Not"]);
+    assert!(ok && text.contains("1 passed, 0 failed"), "{text}");
+    let (text, ok) = summary(&|_: &Case| Outcome::Offenses(vec![]), &[]);
+    assert!(!ok && text.contains("0 passed, 1 failed"), "{text}");
+    let (text, ok) = summary(&|_: &Case| Outcome::NotPorted, &["Style/Not"]);
+    assert!(!ok && text.contains("not ported   Style/Not"), "{text}");
+    let (text, ok) = summary(&|_: &Case| Outcome::NotPorted, &[]);
+    assert!(
+        ok && text.contains("0 passed, 0 failed, 0 unexercised, 1 not ported"),
+        "{text}"
+    );
+}
+
+#[test]
 fn a_failure_shows_both_sides() {
     let linter = |case: &Case| {
         let mut offenses = case.expected.clone();
