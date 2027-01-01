@@ -21,8 +21,8 @@ mod validate;
 mod value;
 pub(crate) mod yaml;
 
-pub(crate) use discovery::{FindOptions, find_files};
-pub(crate) use gems::locked_gems;
+pub(crate) use discovery::{FindOptions, find_files, listing};
+pub(crate) use gems::{locked_gems, lockfile_path};
 pub(crate) use loader::{Extension, LoadError, LoadOptions, PluginConfig};
 pub(crate) use paths::{Env, join, relative};
 pub(crate) use registry::{CopInfo, Registry, RubyVersion, department_of};
@@ -137,6 +137,11 @@ impl Config {
     /// Plugins and required Ruby code.
     pub(crate) fn extensions(&self) -> &[Extension] {
         &self.defaults.extensions
+    }
+
+    /// The settings, defaults included.
+    pub(crate) fn to_yaml(&self) -> String {
+        yaml::emit(&self.hash)
     }
 
     pub(crate) fn path(&self) -> &str {
@@ -263,12 +268,17 @@ impl Config {
     }
 
     /// Whether the cop's corrections are safe, or `None` if it has none.
+    /// RuboCop asks the defaults, whatever the project's config says.
     pub(crate) fn correction_safety(&self, name: &str) -> Option<bool> {
         if self.registry().info(name)?.corrects != Some(true) {
             return None;
         }
-        let options = self.options(name);
-        let on = |key| options.get(key).is_none_or(Value::is_truthy);
+        let options = self.defaults.hash.section(name);
+        let on = |key| {
+            options
+                .and_then(|o| o.get(key))
+                .is_none_or(Value::is_truthy)
+        };
         Some(on("Safe") && on("SafeAutoCorrect"))
     }
 

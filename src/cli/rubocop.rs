@@ -1,32 +1,43 @@
 //! Handing a whole command to RuboCop.
 
 use super::{ERROR, Stop};
-use crate::config::{Env, locked_gems};
+use crate::config::Env;
+use crate::fallback::{Command, how_to_install};
 use std::io::Write;
-use std::process::Command;
+use std::process::Stdio;
 
-/// Runs RuboCop with the same arguments, because of `flag`. It reads
-/// `.rubocop` and `RUBOCOP_OPTS` itself.
+/// Options that RuboCop reads in another way, or not at all.
+const OURS: &[&str] = &["--profile", "--no-fallback"];
+
+/// Runs RuboCop with the same arguments, and says why. It reads `.rubocop` and
+/// `RUBOCOP_OPTS` itself. `source` is what was on stdin, if we have read it.
 pub(super) fn run_instead(
-    flag: &str,
+    reason: &str,
     args: &[String],
     env: &Env,
+    source: Option<&[u8]>,
     err: &mut dyn Write,
 ) -> Result<u8, Stop> {
-    let is_bundled = locked_gems(env).is_some_and(|lock| lock.gems.contains_key("rubocop"));
-    let words: &[&str] = match is_bundled {
-        true => &["bundle", "exec", "rubocop"],
-        false => &["rubocop"],
+    let command = Command::find(env);
+    let shown = command.shown();
+    writeln!(err, "rustycop: {reason}; running `{shown}`.")?;
+    let mut process = command.process(env);
+    process.args(args.iter().filter(|arg| !OURS.contains(&arg.as_str())));
+    if source.is_some() {
+        process.stdin(Stdio::piped());
+    }
+    let mut run = || {
+        let mut process = process.spawn()?;
+        if let (Some(mut stdin), Some(source)) = (process.stdin.take(), source) {
+            // It may end without reading it.
+            let _ = stdin.write_all(source);
+        }
+        process.wait()
     };
-    let shown = words.join(" ");
-    writeln!(err, "rustycop: `{flag}` needs RuboCop; running `{shown}`.")?;
-    let status = Command::new(words[0])
-        .args(&words[1..])
-        .args(args)
-        .current_dir(&env.cwd)
-        .envs(&env.vars)
-        .status()
-        .map_err(|error| Stop::Message(format!("Error: cannot run `{shown}`: {error}")))?;
+    let status = run().map_err(|error| {
+        let help = how_to_install();
+        Stop::Message(format!("Error: cannot run `{shown}`: {error}.\n{help}"))
+    })?;
     // Ended by a signal, it leaves no code.
     let code = status.code().and_then(|code| u8::try_from(code).ok());
     Ok(code.unwrap_or(ERROR))

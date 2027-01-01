@@ -1,0 +1,550 @@
+# frozen_string_literal: true
+
+# rustycop runs the project's RuboCop with `--require` naming this file, for the cops and files it
+# can't handle itself. They talk through files in this one's directory, in the format of wire.rs:
+#
+#   job      rustycop, before the start: options, its own cops, one file per config
+#   hello    RuboCop, once the config is loaded: what it is, and what would change rustycop's part
+#   work1    rustycop: the files to inspect; work2 and so on may follow, and an empty one is the last
+#   results  RuboCop: one block per file, and a line after each round
+#
+# Nothing else it writes matters: rustycop shows it to the user as it is.
+#
+# It relies on RuboCop's internals, which is safe because it runs in one version only.
+require 'fileutils'
+
+module Rustycop
+  DIR = __dir__
+  REFERENCE = File.read(File.join(DIR, 'version'))
+
+  # The format's lines: fields between tabs.
+  module Wire
+    ESCAPES = { '\\' => '\\\\', "\t" => '\\t', "\n" => '\\n', "\r" => '\\r' }.freeze
+    PLAIN = ESCAPES.invert.freeze
+
+    module_function
+
+    def line(*fields)
+      "#{fields.map { |field| utf8(field.to_s).gsub(/[\\\t\n\r]/, ESCAPES) }.join("\t")}\n"
+    end
+
+    def read(name)
+      lines = File.read(File.join(DIR, name), encoding: Encoding::UTF_8).lines(chomp: true)
+      lines.map { |line| line.split("\t", -1).map { |field| field.gsub(/\\./, PLAIN) } }
+    end
+
+    # Renamed into place, so that nobody reads half of it.
+    def write(name, text)
+      path = File.join(DIR, name)
+      File.binwrite("#{path}.part", text)
+      File.rename("#{path}.part", path)
+    end
+
+    # As RuboCop::CachedData.
+    def utf8(text)
+      return text if text.encoding == Encoding::UTF_8 && text.valid_encoding?
+      if [Encoding::UTF_8, Encoding::BINARY].include?(text.encoding)
+        return text.dup.force_encoding(Encoding::UTF_8).scrub
+      end
+
+      text.encode(Encoding::UTF_8, invalid: :replace, undef: :replace)
+    end
+  end
+
+  # Ends this process and its workers when rustycop is gone, however it went. Its end of our stdin
+  # closes then. A wrapper that doesn't pass stdin on never sends the first line.
+  def self.end_with_parent
+    Thread.new do
+      if $stdin.gets == "rustycop\n"
+        $stdin.read
+        FileUtils.rm_rf(DIR)
+        Process.kill(:KILL, 0)
+      end
+    end
+  end
+
+  unless RuboCop::Version::STRING == REFERENCE
+    Wire.write('hello', Wire.line('version', RuboCop::Version::STRING))
+    exit!(0)
+  end
+  end_with_parent
+
+  JOB = Wire.read('job').group_by(&:first).transform_values { |lines| lines.map { |l| l.drop(1) } }
+  # Cops of RuboCop's own, and others, that rustycop runs.
+  BUILT_IN, PORTED = %w[native ported].map { |key| JOB.fetch(key, []).flatten }
+  NATIVE = (BUILT_IN + PORTED).to_h { |name| [name, true] }
+  SYNTAX = 'Lint/Syntax'
+  REDUNDANT = 'Lint/RedundantCopDisableDirective'
+
+  def self.job(key)
+    JOB.fetch(key, [])
+  end
+
+  # RuboCop's options, in place of those it parsed: rustycop has read `.rubocop` too.
+  def self.options
+    options = { display_suppressed: true }
+    job('flag').each { |name, on| options[name.to_sym] = on == 'true' }
+    job('text').each { |name, text| options[name.to_sym] = text }
+    job('list').each { |name, *items| options[name.to_sym] = items }
+    options[:stdin] = File.binread(File.join(DIR, 'stdin')) if JOB.key?('stdin')
+    options
+  end
+
+  # Where code comes from: RuboCop itself, Ruby, a gem, or the project.
+  class Origins
+    def initialize
+      stdlib = RbConfig::CONFIG.values_at('rubylibdir', 'rubyarchdir', 'sitelibdir', 'vendorlibdir')
+      rubocop = File.expand_path('../..', $LOADED_FEATURES.grep(%r{/rubocop/version\.rb\z}).first)
+      @core = [rubocop, DIR, *stdlib.compact, *needed_by('rubocop').map(&:full_gem_path)]
+      @core = @core.map { |dir| "#{real(dir)}/" }.uniq
+      @installed = Gem.path.map { |dir| "#{real(dir)}/" }
+      @files = {}
+    end
+
+    # The file that holds code not RuboCop's or Ruby's own, if it does.
+    def foreign(location)
+      file = location&.first or return
+      file = file[/\A\(eval at (.+):\d+\)\z/, 1] || file
+      return if file.start_with?('<internal:')
+
+      @files.fetch(file) do
+        path = real(file)
+        @files[file] = @core.any? { |dir| path.start_with?(dir) } ? nil : path
+      end
+    end
+
+    # What the results depend on: gems by name, except that the code of RuboCop's extensions and of
+    # the project is listed file by file.
+    def code
+      gems = Gem.loaded_specs.values
+      extensions, others = gems.partition { |gem| extension?(gem) }
+      roots = gems.map { |gem| "#{real(gem.full_gem_path)}/" }
+      loaded = $LOADED_FEATURES.map { |file| real(file) }.grep(%r{\A/})
+      loaded.reject! { |file| (@core + roots).any? { |dir| file.start_with?(dir) } }
+      # Bundler loads itself from a gem that it has no specification for.
+      loaded.reject! { |file| file.match?(%r{/gems/bundler-[^/]*/}) }
+      [['ruby', RUBY_DESCRIPTION],
+       *others.map { |gem| ['gem', gem.full_name, File.basename(gem.full_gem_path)] }.sort,
+       *extensions.flat_map { |gem| files_of(gem) }, *loaded.sort.map { |file| ['code', file] }]
+    end
+
+    private
+
+    # A gem and the gems it needs, whatever code of theirs reaches RuboCop.
+    def needed_by(name, found = [])
+      gem = Gem.loaded_specs[name]
+      return found if gem.nil? || found.include?(gem)
+
+      found << gem
+      gem.runtime_dependencies.each { |needed| needed_by(needed.name, found) }
+      found
+    end
+
+    def real(path)
+      File.realpath(path)
+    rescue SystemCallError
+      path
+    end
+
+    def extension?(gem)
+      return false if @core.include?("#{real(gem.full_gem_path)}/")
+      return true if gem.name.start_with?('rubocop') || !installed?(gem)
+
+      gem.dependencies.any? { |needed| %w[rubocop rubocop-ast lint_roller].include?(needed.name) }
+    end
+
+    def installed?(gem)
+      path = "#{real(gem.full_gem_path)}/"
+      @installed.any? { |dir| path.start_with?(dir) } || path.start_with?(*@core)
+    end
+
+    def files_of(gem)
+      kind = installed?(gem) ? 'fixed' : 'code'
+      Dir[File.join(real(gem.full_gem_path), '{lib,config}/**/*.{rb,yml}')].sort.map { |file| [kind, file] }
+    end
+  end
+
+  # Code outside RuboCop that changes RuboCop.
+  class Patches
+    # Only read when corrections are applied.
+    HARMLESS = %i[autocorrect_incompatible_with].freeze
+    # The first changes how Markdown is read and nothing else, and route.rs knows what the second does.
+    KNOWN = %r{/rubocop-md-[^/]*/|/lib/rubocop/rails/migration_file_skippable\.rb\z}.freeze
+
+    def initialize(origins)
+      @origins = origins
+    end
+
+    # rustycop's cops that have another class here, or a changed one.
+    def cops
+      registry = RuboCop::Cop::Registry.global
+      registry.names
+      # Cops are loaded when needed, and one that isn't loaded yet can't have been changed.
+      loaded = registry.instance_variable_get(:@cops_by_badge).select { |_, cop| cop.is_a?(Class) }
+      loaded.filter_map do |badge, cop|
+        next unless BUILT_IN.include?(badge.to_s)
+
+        file = defined_in(cop) || constant_in(cop) || method_in(cop) || class_method_in(cop)
+        [badge.to_s, file] if file
+      end
+    end
+
+    # Changes to what all cops share, as `RuboCop::Cop::Base` in `file`.
+    def shared
+      name_of = Module.instance_method(:name)
+      modules = ObjectSpace.each_object(Module).select do |mod|
+        name = name_of.bind(mod).call
+        name&.start_with?('RuboCop::') && !name.start_with?('RuboCop::Formatter') &&
+          !(mod.is_a?(Class) && mod < RuboCop::Cop::Base) && !defined_in(mod)
+      end
+      modules.filter_map do |mod|
+        file = method_in(mod) || class_method_in(mod)
+        [name_of.bind(mod).call, file] if file
+      end
+    end
+
+    # Whether RuboCop may find other files than it does by itself.
+    def finder?
+      mod = RuboCop::TargetFinder
+      mod.ancestors.take_while { |ancestor| ancestor != Object }.any? do |owner|
+        methods = owner.instance_methods(false) + owner.private_instance_methods(false)
+        methods.any? { |name| @origins.foreign(owner.instance_method(name).source_location) }
+      end
+    end
+
+    private
+
+    def defined_in(mod)
+      name = Module.instance_method(:name).bind(mod).call
+      @origins.foreign(Object.const_source_location(name))
+    rescue NameError
+      nil
+    end
+
+    def constant_in(cop)
+      files = cop.constants(false).map { |name| @origins.foreign(cop.const_source_location(name, false)) }
+      files.compact.first
+    end
+
+    def class_method_in(mod)
+      method_in(mod.singleton_class, skip: HARMLESS)
+    end
+
+    # The file of a method that code outside RuboCop wrote into `mod`, or that stands in front of
+    # RuboCop's, or that the commissioner calls.
+    def method_in(mod, skip: [])
+      chain = mod.ancestors.take_while { |ancestor| ![Object, Class, Module].include?(ancestor) }
+      chain.each do |owner|
+        # Changes there are for `shared` to find.
+        break if owner == RuboCop::Cop::Base && mod != owner
+        next if rubys?(owner)
+
+        (owner.instance_methods(false) + owner.private_instance_methods(false) - skip).each do |name|
+          file = @origins.foreign(owner.instance_method(name).source_location) or next
+          next if file.match?(KNOWN)
+
+          return file if owner == mod || name.match?(/\A(?:on|after)_/) || replaces?(chain, owner, name)
+        end
+      end
+      nil
+    end
+
+    # Such as Enumerable, which other gems extend.
+    def rubys?(mod)
+      name = Module.instance_method(:name).bind(mod).call
+      name && !name.start_with?('RuboCop::') && defined_in(mod).nil?
+    end
+
+    def replaces?(chain, owner, name)
+      behind = chain.drop(chain.index(owner) + 1)
+      behind.any? do |mod|
+        mod.method_defined?(name, false) || mod.private_method_defined?(name, false)
+      end
+    end
+  end
+
+  # What a cop's answers depend on besides the file, its config and the code: the cop gives a
+  # checksum, and this notes how it came by it, so that rustycop can tell when it is still good.
+  module Dependencies
+    READS = %i[read binread readlines foreach].freeze
+    TESTS = %i[exist? file? directory? readable?].freeze
+    LISTS = %i[glob [] children entries each_child empty? exist?].freeze
+    OTHERS = %i[open new popen stat lstat mtime size ftype readlink zero? empty? realpath].freeze
+
+    class << self
+      attr_reader :seen
+
+      def watch
+        @seen = []
+        yield
+      ensure
+        @seen = nil
+      end
+
+      def note(*entry)
+        @seen&.push(entry)
+      end
+
+      def expand(path)
+        File.expand_path(path) if @seen
+      end
+    end
+
+    FILES = Module.new do
+      READS.each do |name|
+        define_method(name) do |path, *rest, **options, &block|
+          Dependencies.note('read', Dependencies.expand(path))
+          super(path, *rest, **options, &block)
+        end
+      end
+      TESTS.each do |name|
+        define_method(name) do |path|
+          super(path).tap { |found| Dependencies.note(name.to_s.chomp('?'), Dependencies.expand(path), found) }
+        end
+      end
+      OTHERS.each do |name|
+        define_method(name) do |*args, **options, &block|
+          Dependencies.note('unknown')
+          super(*args, **options, &block)
+        end
+      end
+    end
+
+    DIRS = Module.new do
+      LISTS.each do |name|
+        define_method(name) do |*args, **options, &block|
+          plain = %i[glob []].include?(name) && args.size == 1 && args.first.is_a?(String) && options.empty?
+          Dependencies.note('unknown') unless plain
+          return super(*args, **options, &block) if block || !plain
+
+          super(*args).tap { |found| Dependencies.note('glob', args.first, *found.sort) }
+        end
+      end
+    end
+
+    PROCESSES = Module.new do
+      %i[` system spawn].each do |name|
+        define_method(name) do |*args, **options|
+          Dependencies.note('unknown')
+          super(*args, **options)
+        end
+      end
+    end
+
+    def self.install
+      return if @installed
+
+      @installed = true
+      [File, IO, FileTest].each { |owner| owner.singleton_class.prepend(FILES) }
+      Dir.singleton_class.prepend(DIRS)
+      Kernel.prepend(PROCESSES)
+    end
+  end
+
+  # RuboCop's runner, for a part of the cops.
+  class Inspector < RuboCop::Runner
+    # `cops` are the names to run; nil means every cop, as RuboCop alone.
+    def initialize(options, store, cops)
+      super(options, store)
+      @cops = cops
+    end
+
+    def block(file)
+      return Wire.line('file', file, 'skipped') + Wire.line('end') unless needed?(file)
+
+      offenses, (errors, warnings) = collect_problems { process_file(file) }
+      lines = [Wire.line('file', file, 'inspected')]
+      offenses.each { |offense| add(lines, offense) }
+      lines << Wire.line('source', source_of(offenses)) if @cops.nil?
+      plain_messages(errors).each { |error| lines << Wire.line('error', error) }
+      plain_messages(warnings).each { |warning| lines << Wire.line('warning', warning) }
+      lines << Wire.line('end')
+      lines.join
+    end
+
+    def enabled(config)
+      registry = mobilized_cop_classes(config)
+      registry.names - registry.disabled_names(config)
+    end
+
+    # Loads the cops' classes too, once for all workers.
+    def cops_for(config)
+      standby_team(config).cops
+    end
+
+    private
+
+    def add(lines, offense)
+      at = offense.location
+      lines << Wire.line(
+        'offense', offense.cop_name, offense.severity.name, offense.correctable?, offense.disabled?,
+        offense.correction_safe, *position(offense.line, offense.real_column, offense.last_line,
+                                           offense.real_last_column, at.begin_pos, at.end_pos),
+        offense.message, *offense.justification
+      )
+      offense.corrections.each do |edit|
+        range = Parser::Source::Range.new(at.source_buffer, edit.begin_pos, edit.end_pos)
+        last_column = range.last_column.zero? ? 1 : range.last_column
+        lines << Wire.line('edit', *position(range.line, range.column + 1, range.last_line, last_column,
+                                             edit.begin_pos, edit.end_pos), edit.replacement)
+      end
+    end
+
+    def position(*numbers)
+      numbers
+    end
+
+    def source_of(offenses)
+      located = offenses.map(&:location).grep(Parser::Source::Range).first
+      located ? located.source_buffer.source : ''
+    end
+
+    # Parsing costs the most, so a file that no cop looks at is not parsed.
+    def needed?(file)
+      return true if @cops.nil?
+
+      team = standby_team(@config_store.for_file(file))
+      return true if team.cops.any? { |cop| cop.cop_name != SYNTAX && !cop.excluded_file?(file) }
+
+      (@options[:stdin] || File.binread(file)).b.match?(/rubocop\s*:\s*(?:enable|push|next)/)
+    end
+
+    # Only the team is smaller. Cops ask the registry about each other, so that stays whole.
+    def assemble_team(config)
+      cops = mobilized_cop_classes(config)
+      cops = cops.filter_by_badge(@options) { |badge| @cops.call(badge.to_s) } if @cops
+      RuboCop::Cop::Team.mobilize(cops, config, @options)
+    end
+
+    def check_for_redundant_disables?(source)
+      @cops.nil? && super
+    end
+
+    def cached_run?
+      false
+    end
+  end
+
+  # One run, from the loaded config to the last result.
+  class Session
+    def initialize(options, store)
+      @options = options
+      @store = store
+      @inspectors = {}
+    end
+
+    def run
+      hello
+      File.open(File.join(DIR, 'results'), 'wb') do |results|
+        1.step do |round|
+          files = work(round)
+          break if files.empty?
+
+          inspect(files, results)
+        end
+      end
+    end
+
+    private
+
+    def work(round)
+      name = "work#{round}"
+      sleep(0.005) until File.exist?(File.join(DIR, name))
+      Wire.read(name).map { |mode, path, *cops| [inspector(mode, cops), path] }
+    end
+
+    def inspector(mode, cops = [])
+      wanted =
+        case mode
+        when 'share' then ->(name) { name == SYNTAX || (name != REDUNDANT && !NATIVE.key?(name)) }
+        when 'some' then ->(name) { name == SYNTAX || cops.include?(name) }
+        end
+      @inspectors[[mode, cops]] ||= Inspector.new(@options, @store, wanted)
+    end
+
+    def inspect(files, results)
+      files.each { |inspector, path| inspector.cops_for(@store.for_file(path)) }
+      write = lambda do |_, _, block|
+        results.write(block)
+        results.flush
+      end
+      serial = files.one? ? { in_processes: 0 } : {}
+      Parallel.each(files, finish: write, **serial) { |inspector, path| inspector.block(path) }
+      results.write(Wire.line('done'))
+      results.flush
+    end
+
+    def hello
+      configs = Rustycop.job('config').map { |file,| @store.for_file(file) }
+      lines = [['version', RuboCop::Version::STRING]]
+      origins = Origins.new
+      # Loaded first, because a cop's file may change other code.
+      configs.each { |config| inspector('share').cops_for(config) }
+      patches = Patches.new(origins)
+      lines.concat(origins.code)
+      patches.cops.each do |cop, file|
+        lines << ['changed', cop, file]
+        # RuboCop's version is the one that counts.
+        NATIVE.delete(cop)
+      end
+      @inspectors.clear
+      patches.shared.each { |name, file| lines << ['patched', name, file] }
+      custom = RuboCop::Runner.ruby_extractors.size > 1 || RuboCop::Runner.ruby_extractors.any? do |extractor|
+        !extractor.is_a?(Proc) || origins.foreign(extractor.source_location)
+      end
+      lines << ['patched', 'RuboCop::Runner.ruby_extractors', ''] if custom
+      find_targets(lines) if patches.finder?
+      configs.each { |config| describe(config, origins, lines) }
+      lines << ['registry', *RuboCop::Cop::Registry.global.names]
+      Wire.write('hello', lines.map { |fields| Wire.line(*fields) }.join)
+    end
+
+    def describe(config, origins, lines)
+      cops = inspector('share').cops_for(config)
+      lines << ['config', *inspector('share').enabled(config)]
+      cops.each do |cop|
+        lines << ['corrects', cop.cop_name, *(cop.class.new.safe_autocorrect? if cop.correctable?)]
+        # RuboCop's own cops only ask for the project index, which rustycop leaves to RuboCop.
+        next unless origins.foreign(cop.method(:external_dependency_checksum).source_location)
+
+        Dependencies.install
+        checksum = nil
+        seen = Dependencies.watch do
+          checksum = cop.external_dependency_checksum
+          Dependencies.seen
+        end
+        lines << ['external', cop.cop_name, *checksum]
+        seen << ['unknown'] if seen.empty?
+        seen.uniq.each { |entry| lines << ['depends', *entry] }
+      end
+    end
+
+    def find_targets(lines)
+      lines << ['finder']
+      return if @options[:stdin]
+
+      mode = @options[:only_recognized_file_types] ? :only_recognized_file_types : :all_file_types
+      paths = Rustycop.job('path').flatten
+      files = RuboCop::TargetFinder.new(@store, @options).find(paths, mode)
+      files.each { |file| lines << ['target', File.expand_path(file)] }
+    end
+  end
+
+  # rustycop adds names and links to messages itself.
+  RuboCop::Cop::MessageAnnotator.prepend(Module.new do
+    def annotate(message)
+      message
+    end
+  end)
+
+  RuboCop::CLI.prepend(Module.new do
+    private
+
+    def act_on_options
+      @options.replace(Rustycop.options)
+      super
+      Session.new(@options, @config_store).run
+      raise RuboCop::CLI::Finished
+    end
+  end)
+end

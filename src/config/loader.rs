@@ -32,13 +32,23 @@ pub(crate) enum LoadError {
     Invalid(String),
     /// Printed bare.
     NotFound(String),
+    /// We don't find some code, and Ruby might. Printed bare.
+    CannotLoad(String),
+    /// Fine for RuboCop, but it takes Ruby to read.
+    NeedsRuby(String),
 }
 
 impl std::fmt::Display for LoadError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::Invalid(message) => write!(f, "Error: {message}"),
-            Self::NotFound(message) => f.write_str(message),
+            Self::NotFound(message) | Self::CannotLoad(message) => f.write_str(message),
+            Self::NeedsRuby(what) => {
+                write!(
+                    f,
+                    "Error: {what}. rustycop can't read that without RuboCop."
+                )
+            }
         }
     }
 }
@@ -48,7 +58,7 @@ pub(crate) fn invalid<T>(message: impl Into<String>) -> Result<T, LoadError> {
 }
 
 fn cannot_load<T>(feature: &str) -> Result<T, LoadError> {
-    Err(LoadError::NotFound(format!(
+    Err(LoadError::CannotLoad(format!(
         "cannot load such file -- {feature}"
     )))
 }
@@ -270,12 +280,8 @@ impl Loader {
         };
         let text = String::from_utf8_lossy(&bytes);
         let smart = self.env.smart(path);
-        let text = without_erb(&text).ok_or_else(|| {
-            LoadError::Invalid(format!(
-                "{smart} contains ERB (`<% %>`), which needs Ruby to evaluate. rustycop can't read \
-                 it; write the values out, or run `rubocop`."
-            ))
-        })?;
+        let text = without_erb(&text)
+            .ok_or_else(|| LoadError::NeedsRuby(format!("{smart} contains ERB")))?;
         let document =
             yaml::parse(&text).map_err(|e| LoadError::Invalid(format!("({path}): {e}")))?;
         for (key, first, second) in document.duplicates {
@@ -398,7 +404,8 @@ impl Loader {
     pub(crate) fn find_gem(&mut self, name: &str) -> Result<Option<InstalledGem>, LoadError> {
         let env = &self.env;
         let gems = self.gems.get_or_insert_with(|| Gems::new(env));
-        gems.find(name, env).map_err(LoadError::Invalid)
+        let found = gems.find(name, env);
+        found.map_err(|message| LoadError::CannotLoad(format!("Error: {message}")))
     }
 
     fn integrate_gem(&mut self, gem: &InstalledGem) -> Result<(), LoadError> {
@@ -472,7 +479,9 @@ impl Loader {
                 return invalid("can't inherit configuration from the rubocop gem");
             }
             let Some(gem) = self.find_gem(&name)? else {
-                return invalid(format!("Unable to find gem {name}; is the gem installed?"));
+                return Err(LoadError::CannotLoad(format!(
+                    "Error: Unable to find gem {name}; is the gem installed?"
+                )));
             };
             let paths = paths.to_list();
             let paths = paths.iter().filter_map(Value::as_str);
@@ -494,11 +503,10 @@ impl Loader {
                 continue;
             };
             if is_remote(parent) {
-                return invalid(format!(
-                    "{} inherits from {parent}. rustycop does not fetch remote configuration; \
-                     save the file in the project and inherit from that.",
-                    self.env.smart(path)
-                ));
+                let path = self.env.smart(path);
+                return Err(LoadError::NeedsRuby(format!(
+                    "{path} inherits from {parent}"
+                )));
             }
             // Globs are relative to the working directory, and what they find
             // is then read relative to this file.

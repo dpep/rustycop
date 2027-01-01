@@ -12,7 +12,7 @@ use rustc_hash::FxHashMap;
 use std::ops::ControlFlow;
 use std::sync::Arc;
 
-const SYNTAX: &str = "Lint/Syntax";
+pub(crate) const SYNTAX: &str = "Lint/Syntax";
 
 /// A file to lint.
 #[derive(Clone, Debug)]
@@ -37,7 +37,7 @@ pub(crate) struct Request {
     pub(crate) except: Vec<String>,
 }
 
-pub(crate) trait Linter {
+pub(crate) trait Linter: Sync {
     /// Whether it has this cop.
     fn has(&self, cop: &str) -> bool;
 
@@ -61,7 +61,7 @@ pub(crate) trait Linter {
 }
 
 /// What linting one file found.
-#[derive(Clone, Debug, Default)]
+#[derive(Debug, Default)]
 pub(crate) struct FileReport {
     /// Suppressed ones included, in any order.
     pub(crate) offenses: Vec<Offense>,
@@ -73,6 +73,47 @@ pub(crate) struct FileReport {
     pub(crate) warnings: Vec<String>,
     /// Why only RuboCop can inspect the file, if so.
     pub(crate) unsupported: Option<String>,
+    /// The file's directives, if `Lint/RedundantCopDisableDirective` is on.
+    pub(crate) unjudged: Option<Box<Unjudged>>,
+}
+
+impl FileReport {
+    /// Adds the offenses of `Lint/RedundantCopDisableDirective`, which judges
+    /// the other cops' work and so comes last. `ran` tells whether a cop that
+    /// should run on the file did, and `may_have_unknown_cops` whether config
+    /// may mean more cops than our registry has.
+    pub(crate) fn judge_directives(
+        &mut self,
+        ran: &dyn Fn(&str) -> bool,
+        may_have_unknown_cops: bool,
+    ) {
+        if let Some(unjudged) = self.unjudged.take() {
+            unjudged.judge(self, ran, may_have_unknown_cops);
+        }
+    }
+
+    /// Whether the cop is among `errors`.
+    fn crashed(&self, cop: &str) -> bool {
+        let start = format!("An error occurred while {cop} cop ");
+        self.errors.iter().any(|error| error.starts_with(&start))
+    }
+
+    /// Whether the parser rejected the file.
+    pub(crate) fn has_syntax_error(&self) -> bool {
+        self.offenses.iter().any(|offense| *offense.cop == *SYNTAX)
+    }
+}
+
+/// What it takes to judge a file's directives once the offenses are known.
+#[derive(Debug)]
+pub(crate) struct Unjudged {
+    source: Source,
+    directives: Directives,
+    cops: Arc<CopSet>,
+    /// The cops that apply to the file.
+    mask: CopMask,
+    except: Vec<String>,
+    ignore_directives: bool,
 }
 
 #[derive(Clone, Debug)]
@@ -255,27 +296,35 @@ impl Native {
         }
         let source = worker.ast().source();
         let mut out = finish(path, source.text(), report, &directives, request);
-        if request.check_directives {
-            self.check_directives(&mut out, source, &directives, cops, &mask, request);
+        let registry = cops.config.registry();
+        let runs = |cop: &str| registry.index(cop).is_some_and(|id| mask.contains(id));
+        if request.check_directives
+            && !directives.is_empty()
+            && runs(REDUNDANT_DISABLE)
+            && let Ok(source) = Source::new(path, source.raw().to_vec())
+        {
+            out.unjudged = Some(Box::new(Unjudged {
+                source,
+                directives,
+                cops: cops.clone(),
+                mask,
+                except: request.except.clone(),
+                ignore_directives: request.ignore_directives,
+            }));
         }
         Ok(out)
     }
+}
 
-    /// `Lint/RedundantCopDisableDirective`, which judges the other cops' work.
-    fn check_directives(
-        &self,
-        out: &mut FileReport,
-        source: &Source,
-        directives: &Directives,
-        cops: &CopSet,
-        mask: &CopMask,
-        request: &Request,
-    ) {
+impl Unjudged {
+    fn judge(&self, out: &mut FileReport, ran: &dyn Fn(&str) -> bool, may_have_unknown_cops: bool) {
+        let Self {
+            source,
+            directives,
+            cops,
+            ..
+        } = self;
         let registry = cops.config.registry();
-        let runs = |cop: &str| registry.index(cop).is_some_and(|id| mask.contains(id));
-        if !runs(REDUNDANT_DISABLE) {
-            return;
-        }
         let found: Vec<Found<'_>> = out
             .offenses
             .iter()
@@ -285,12 +334,16 @@ impl Native {
                 last_line: offense.at.last_line,
             })
             .collect();
-        let is_settled = |cop: &str| registry.index(cop).is_some() && (self.has(cop) || !runs(cop));
+        let is_settled = |cop: &str| {
+            let id = registry.index(cop);
+            id.is_some_and(|id| !self.mask.contains(id) || (ran(cop) && !out.crashed(cop)))
+        };
         let judge = Judge {
             text: source.text(),
             cops,
-            except: &request.except,
+            except: &self.except,
             is_settled: &is_settled,
+            may_have_unknown_cops,
         };
         let redundant = redundant(directives, &found, &judge);
         if redundant.is_empty() {
@@ -308,7 +361,7 @@ impl Native {
                 cop: cop.clone(),
                 message: found.message,
                 severity: severity.unwrap_or(Severity::Warning),
-                suppressed: suppression(&cop, at, directives, request),
+                suppressed: suppression(&cop, at, directives, self.ignore_directives),
                 at,
                 correctable: fix.is_some(),
                 correction: fix.map(|(span, text)| Correction {
@@ -371,9 +424,9 @@ fn finish(
 ) -> FileReport {
     let text = if report.offenses.is_empty() { "" } else { text };
     let offense = |found: crate::engine::Reported| Offense {
-        suppressed: found
-            .suppressed
-            .then(|| suppression(&found.cop, found.at, directives, request).flatten()),
+        suppressed: found.suppressed.then(|| {
+            suppression(&found.cop, found.at, directives, request.ignore_directives).flatten()
+        }),
         cop: found.cop,
         message: found.message.into_owned(),
         severity: found.severity,
@@ -387,6 +440,7 @@ fn finish(
         errors: report.errors.iter().map(|e| cop_error(path, e)).collect(),
         warnings: directives.warnings().to_vec(),
         unsupported: None,
+        unjudged: None,
     }
 }
 
@@ -394,10 +448,10 @@ fn suppression(
     cop: &str,
     at: Location,
     directives: &Directives,
-    request: &Request,
+    ignore_directives: bool,
 ) -> Option<Option<String>> {
     let (first, last) = (at.start_line, at.last_line);
-    if request.ignore_directives || !directives.suppresses(cop, first, last) {
+    if ignore_directives || !directives.suppresses(cop, first, last) {
         return None;
     }
     let reason = directives.justification(cop, first, last);

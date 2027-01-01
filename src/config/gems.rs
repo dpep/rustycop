@@ -254,7 +254,7 @@ pub(crate) fn locked_gems(env: &Env) -> Option<Lockfile> {
     Lockfile::read(&lockfile_path(env)?)
 }
 
-fn lockfile_path(env: &Env) -> Option<String> {
+pub(crate) fn lockfile_path(env: &Env) -> Option<String> {
     match env.var("BUNDLE_GEMFILE").filter(|path| !path.is_empty()) {
         Some(gemfile) => {
             let gemfile = env.expand(gemfile);

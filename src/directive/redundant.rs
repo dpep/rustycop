@@ -22,6 +22,8 @@ pub(crate) struct Judge<'a> {
     /// Whether we ran the cop, or know that it must not run on this file. A
     /// directive for a cop that fails this is never called redundant.
     pub(crate) is_settled: &'a dyn Fn(&str) -> bool,
+    /// Whether the config's registry may lack cops that RuboCop has.
+    pub(crate) may_have_unknown_cops: bool,
 }
 
 /// One offense of the cop.
@@ -183,7 +185,7 @@ impl Finder<'_> {
     fn is_settled(&self, cop: &str) -> bool {
         match self.judge.cops.config.registry().index(cop) {
             Some(_) => (self.judge.is_settled)(cop),
-            None => !self.judge.cops.config.may_have_unknown_cops(),
+            None => !self.judge.may_have_unknown_cops,
         }
     }
 
@@ -191,10 +193,7 @@ impl Finder<'_> {
     /// still belong to Ruby code we didn't run.
     fn is_known(&self, name: &Name) -> bool {
         match name {
-            Name::Cop(cop) => {
-                let config = &self.judge.cops.config;
-                !config.may_have_unknown_cops() || self.is_registered(cop)
-            }
+            Name::Cop(cop) => !self.judge.may_have_unknown_cops || self.is_registered(cop),
             _ => true,
         }
     }
@@ -259,7 +258,7 @@ impl Finder<'_> {
         let unused = self.judge.except.is_empty()
             && next.is_none_or(|next| range.last != next.first)
             && !self.has_offense(range.first, range.last, |_| true)
-            && !self.judge.cops.config.may_have_unknown_cops()
+            && !self.judge.may_have_unknown_cops
             && registry.names().all(self.judge.is_settled);
         unused.then_some(Name::All)
     }
@@ -273,7 +272,7 @@ impl Finder<'_> {
             .iter()
             .any(|name| name == department || name.starts_with(&prefix))
             && !self.has_offense(first, last, |name| name.starts_with(department))
-            && !config.may_have_unknown_cops()
+            && !self.judge.may_have_unknown_cops
             && config
                 .registry()
                 .names()

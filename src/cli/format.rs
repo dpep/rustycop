@@ -7,6 +7,7 @@ use super::style::{Style, severity_code};
 use crate::config::{Config, Env};
 use crate::cop::Severity;
 use crate::engine::Location;
+use crate::fallback::Corrections;
 use std::collections::BTreeMap;
 use std::fmt::Write;
 use unicode_width::UnicodeWidthStr;
@@ -100,6 +101,8 @@ pub(crate) struct Formatter<'a> {
     errors: usize,
     /// Offenses and links.
     by_cop: BTreeMap<String, (usize, String)>,
+    /// Of cops that RuboCop ran.
+    corrections: Corrections,
     /// In the JSON so far.
     written: usize,
 }
@@ -132,12 +135,16 @@ impl<'a> Formatter<'a> {
             correctable: 0,
             errors: 0,
             by_cop: BTreeMap::new(),
+            corrections: Corrections::new(),
             written: 0,
         }
     }
 
-    pub(crate) fn started(&mut self, files: usize) -> std::fmt::Result {
+    pub(crate) fn started(&mut self, files: usize, corrections: &Corrections) -> std::fmt::Result {
         self.files = files;
+        if self.format == Format::Offenses {
+            self.corrections = corrections.clone();
+        }
         if self.format == Format::Progress {
             writeln!(self.out, "Inspecting {}", count(files, "file"))?;
         }
@@ -373,7 +380,8 @@ impl<'a> Formatter<'a> {
         let width = total.to_string().len() + 2;
         writeln!(self.out)?;
         for (cop, (count, links)) in counts {
-            let correctable = match self.config.correction_safety(cop) {
+            let safety = self.corrections.get(cop).copied();
+            let correctable = match safety.unwrap_or_else(|| self.config.correction_safety(cop)) {
                 Some(true) => self.style.yellow(" [Safe Correctable]"),
                 Some(false) => self.style.yellow(" [Unsafe Correctable]"),
                 None => String::new(),

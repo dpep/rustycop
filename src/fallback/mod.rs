@@ -1,0 +1,746 @@
+//! Runs the cops we lack in the project's RuboCop, whoever wrote them, and
+//! makes one report of its results and ours. DESIGN.md D6 has the reasons.
+//!
+//! A file's part for RuboCop is usually the cops we lack. It is the whole file
+//! where the two would not add up: we can't read it, or we and RuboCop don't
+//! see the same cops there.
+
+mod cache;
+mod child;
+mod command;
+mod facts;
+mod record;
+mod route;
+#[cfg(test)]
+mod tests;
+mod wire;
+
+pub(crate) use command::{Command, how_to_install};
+pub(crate) use facts::Corrections;
+
+use crate::cli::RUBOCOP_VERSION;
+use crate::cli::lint::{FileReport, Linter, Request, SYNTAX, Target};
+use crate::config::{Config, CopSet, Env, LoadError, Registry, Value, lockfile_path};
+use crate::engine::in_parallel;
+use crate::source::Source;
+use cache::{Cache, Digest};
+use child::{Child, SHIM};
+use facts::Facts;
+use record::{Part, Record};
+use route::Shared;
+use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::io;
+use std::ops::ControlFlow;
+use std::sync::{Arc, mpsc};
+use wire::Block;
+
+/// What the command line knows of the project.
+pub(crate) trait Project {
+    fn cops_for(&mut self, file: &str) -> Result<Arc<CopSet>, LoadError>;
+
+    /// Every file where targets are looked for, whether it is one or not.
+    fn listing(&mut self) -> Vec<String>;
+}
+
+pub(crate) struct Settings<'a> {
+    pub(crate) env: &'a Env,
+    /// The working directory's.
+    pub(crate) config: &'a Config,
+    pub(crate) command: Command,
+    /// What the run needs RuboCop for, for when there is none.
+    pub(crate) purpose: String,
+    /// `Options::for_rubocop`
+    pub(crate) options: Vec<Vec<String>>,
+    pub(crate) paths: &'a [String],
+    pub(crate) cache: Option<bool>,
+    pub(crate) cache_root: Option<&'a str>,
+    pub(crate) request: &'a Request,
+}
+
+/// Why there is no result, or only a part of one.
+pub(crate) enum Failed {
+    Config(LoadError),
+    Output(io::Error),
+    /// RuboCop has this version, so what we do ourselves may not match.
+    OtherVersion(String),
+    /// RuboCop could not be run, or not to the end.
+    RuboCop(String),
+    /// Our own linter gave up.
+    Native(String),
+}
+
+impl From<io::Error> for Failed {
+    fn from(error: io::Error) -> Self {
+        Self::Output(error)
+    }
+}
+
+impl From<LoadError> for Failed {
+    fn from(error: LoadError) -> Self {
+        Self::Config(error)
+    }
+}
+
+/// What RuboCop did.
+#[derive(Debug, Default)]
+pub(crate) struct Summary {
+    /// Files in the run.
+    pub(crate) targets: usize,
+    /// Files that RuboCop inspected now, rather than in an earlier run.
+    pub(crate) inspected: usize,
+    /// Cops that are RuboCop's to run, with the reason.
+    pub(crate) cops: BTreeMap<String, String>,
+    /// Why some files were RuboCop's alone, with their number.
+    pub(crate) whole: BTreeMap<String, usize>,
+    /// What it printed.
+    pub(crate) output: String,
+}
+
+/// Hears of a run.
+pub(crate) struct Listener<'a> {
+    /// Gets the number of files, before the first report.
+    pub(crate) started: &'a mut dyn FnMut(usize, &Corrections) -> io::Result<()>,
+    /// Gets each file's report, in order, and may end the run.
+    pub(crate) each: &'a mut dyn FnMut(&Target, FileReport) -> ControlFlow<()>,
+}
+
+/// Files under one config.
+struct Group {
+    cops: Arc<CopSet>,
+    /// One of them.
+    example: String,
+    digest: String,
+}
+
+struct Item {
+    target: Target,
+    /// Its place among the files that our linter gets.
+    native: Option<usize>,
+    /// Among `groups`, unless only RuboCop knew of the file.
+    group: Option<usize>,
+    work: Work,
+}
+
+/// What is left to do for RuboCop's part.
+#[derive(Clone, Debug)]
+enum Work {
+    Nothing,
+    Known(Block),
+    Ask(Ask),
+}
+
+#[derive(Clone, Debug)]
+struct Ask {
+    part: Part,
+    key: String,
+    /// Digest of the file, as it was looked up.
+    content: String,
+    /// What the cache has of it.
+    record: Record,
+}
+
+/// Our linter's reports, which come in on their own time.
+struct Reports {
+    receive: mpsc::Receiver<(usize, FileReport)>,
+    early: HashMap<usize, FileReport>,
+}
+
+impl Reports {
+    fn take(&mut self, index: usize) -> Result<FileReport, Failed> {
+        loop {
+            if let Some(report) = self.early.remove(&index) {
+                return Ok(report);
+            }
+            match self.receive.recv() {
+                Ok((index, report)) => self.early.insert(index, report),
+                // `lint` has the message.
+                Err(_) => return Err(Failed::Native(String::new())),
+            };
+        }
+    }
+}
+
+/// One run.
+pub(crate) struct Fallback<'a> {
+    settings: Settings<'a>,
+    linter: &'a dyn Linter,
+    cache: Cache,
+    groups: Vec<Group>,
+    job: String,
+    /// What all records depend on.
+    context: String,
+    child: Option<Child>,
+    summary: Summary,
+}
+
+impl<'a> Fallback<'a> {
+    pub(crate) fn new(settings: Settings<'a>, targets: &[Target], linter: &'a dyn Linter) -> Self {
+        let cache = Cache::new(
+            settings.config,
+            settings.env,
+            settings.cache,
+            settings.cache_root,
+        );
+        let mut groups: Vec<Group> = Vec::new();
+        for target in targets {
+            let is_known = groups.iter().any(|g| Arc::ptr_eq(&g.cops, &target.cops));
+            if !is_known {
+                groups.push(Group {
+                    cops: target.cops.clone(),
+                    example: target.path.clone(),
+                    digest: config_digest(&target.cops.config),
+                });
+            }
+        }
+        let names = groups.iter().flat_map(|g| g.cops.config.registry().names());
+        let core = Registry::core();
+        let (core, ported): (BTreeSet<&str>, BTreeSet<&str>) = names
+            .filter(|cop| linter.has(cop))
+            .partition(|cop| core.index(cop).is_some());
+        let mut options = String::new();
+        wire::line(&mut options, ["native"].into_iter().chain(core));
+        // Their Ruby class comes from a gem or the project, as it should.
+        wire::line(&mut options, ["ported"].into_iter().chain(ported));
+        for option in &settings.options {
+            wire::line(&mut options, option.iter().map(String::as_str));
+        }
+        let mut job = options.clone();
+        for group in &groups {
+            wire::line(&mut job, ["config", &group.example]);
+        }
+        for path in settings.paths {
+            wire::line(&mut job, ["path", path]);
+        }
+        if settings.request.stdin.is_some() {
+            wire::line(&mut job, ["stdin"]);
+        }
+        let mut context = Digest::default();
+        context
+            .add(env!("CARGO_PKG_VERSION"))
+            .add(RUBOCOP_VERSION)
+            .add(SHIM)
+            .add(options);
+        Self {
+            linter,
+            cache,
+            groups,
+            job,
+            context: context.text(),
+            child: None,
+            summary: Summary::default(),
+            settings,
+        }
+    }
+
+    /// Lints with both sides at once.
+    pub(crate) fn lint(
+        mut self,
+        targets: &[Target],
+        project: &mut dyn Project,
+        listener: Listener<'_>,
+    ) -> Result<Summary, Failed> {
+        let (linter, request) = (self.linter, self.settings.request);
+        let (send, receive) = mpsc::channel();
+        std::thread::scope(|scope| {
+            let native = scope.spawn(move || {
+                let mut each = |index, report| match send.send((index, report)) {
+                    Ok(()) => ControlFlow::Continue(()),
+                    // The run is over.
+                    Err(_) => ControlFlow::Break(()),
+                };
+                linter.lint(targets, request, &mut each)
+            });
+            let reports = Reports {
+                receive,
+                early: HashMap::new(),
+            };
+            let merged = self.merge(targets, project, listener, reports);
+            let native = match native.join() {
+                Ok(native) => native,
+                Err(panic) => std::panic::resume_unwind(panic),
+            };
+            match (merged, native) {
+                (Err(Failed::Native(_)), Err(message)) => Err(Failed::Native(message)),
+                (merged, _) => merged,
+            }
+        })?;
+        if let Some(child) = self.child.take() {
+            self.summary.output = child.finish();
+        }
+        self.cache.prune();
+        Ok(self.summary)
+    }
+
+    fn merge(
+        &mut self,
+        targets: &[Target],
+        project: &mut dyn Project,
+        listener: Listener<'_>,
+        mut reports: Reports,
+    ) -> Result<(), Failed> {
+        let Listener { started, each } = listener;
+        let facts_key = self.facts_key();
+        let known = self.known_facts(&facts_key, project);
+        let mut facts = match known {
+            Some(facts) => facts,
+            None => self.greet(&facts_key, project)?,
+        };
+        let mut shared = self.share(&facts);
+        let mut items = self.plan(targets, &facts, &shared, project)?;
+        let asks = |items: &[Item]| items.iter().any(|item| matches!(item.work, Work::Ask(_)));
+        if self.child.is_none() && asks(&items) {
+            let now = self.greet(&facts_key, project)?;
+            if now.text != facts.text {
+                facts = now;
+                shared = self.share(&facts);
+                items = self.plan(targets, &facts, &shared, project)?;
+            }
+        }
+        for shared in &shared {
+            self.summary.cops.extend(shared.reasons());
+        }
+        self.summary.targets = items.len();
+        started(items.len(), &facts.corrections)?;
+
+        // In the items' order. `None` for a file that turned out to be
+        // RuboCop's alone, and those after it have to wait.
+        let mut waiting: Vec<Option<FileReport>> = Vec::new();
+        let mut again: Vec<usize> = Vec::new();
+        let mut answers = self.ask(&items)?;
+        for (i, item) in items.iter().enumerate() {
+            let block = match &item.work {
+                Work::Nothing => None,
+                Work::Known(block) => Some(block.clone()),
+                Work::Ask(ask) => Some(self.answer(&mut answers, item, ask, &facts)?),
+            };
+            let report = self.settle(item, block, &shared, &facts, &mut reports)?;
+            if report.is_none() {
+                again.push(i);
+            }
+            match report {
+                Some(report) if waiting.is_empty() => {
+                    if each(&item.target, report).is_break() {
+                        return Ok(());
+                    }
+                }
+                report => waiting.push(report),
+            }
+        }
+        self.round_is_over(&answers)?;
+        if again.is_empty() {
+            return Ok(());
+        }
+
+        for i in &again {
+            items[*i].work = self.look_up(&items[*i], Part::Whole, &facts);
+        }
+        let left = again.iter().map(|i| &items[*i]);
+        if left.clone().any(|item| matches!(item.work, Work::Ask(_))) && self.child.is_none() {
+            self.greet(&facts_key, project)?;
+        }
+        let mut answers = self.ask(left)?;
+        let first = items.len() - waiting.len();
+        for (item, report) in items[first..].iter().zip(waiting) {
+            let report = match (report, &item.work) {
+                (Some(report), _) => report,
+                (None, Work::Known(block)) => whole(block.clone(), Vec::new()),
+                (None, Work::Ask(ask)) => {
+                    whole(self.answer(&mut answers, item, ask, &facts)?, Vec::new())
+                }
+                (None, Work::Nothing) => unreachable!("looked up above"),
+            };
+            if each(&item.target, report).is_break() {
+                return Ok(());
+            }
+        }
+        self.round_is_over(&answers)
+    }
+
+    /// What the answer to `job` depends on, except what `Facts::stamp` covers.
+    fn facts_key(&self) -> String {
+        let env = self.settings.env;
+        let mut digest = Digest::default();
+        digest.add(&self.context).add(&env.cwd);
+        for word in &self.settings.command.words {
+            digest.add(word);
+        }
+        let prefixes = ["BUNDLE_", "RUBY", "GEM_", "RBENV_", "RAILS_ENV"];
+        for (name, value) in &env.vars {
+            if name == "PATH" || prefixes.iter().any(|prefix| name.starts_with(prefix)) {
+                digest.add(name).add(value);
+            }
+        }
+        let lockfile = lockfile_path(env).unwrap_or_default();
+        let gemfile = lockfile
+            .strip_suffix(".lock")
+            .unwrap_or_default()
+            .to_string();
+        let files = [lockfile, gemfile, env.expand(".ruby-version")];
+        for path in files.iter().chain([&env.expand(".tool-versions")]) {
+            digest.add(std::fs::read(path).unwrap_or_default());
+        }
+        for group in &self.groups {
+            digest.add(&group.digest);
+        }
+        digest.text()
+    }
+
+    /// RuboCop's answer from an earlier run, if nothing behind it changed.
+    fn known_facts(&self, key: &str, project: &mut dyn Project) -> Option<Facts> {
+        let record = self.cache.get(key)?;
+        let (stamp, text) = record.split_once('\n')?;
+        let facts = Facts::read(text.into())?;
+        (self.stamp(&facts, project)? == stamp).then_some(facts)
+    }
+
+    fn stamp(&self, facts: &Facts, project: &mut dyn Project) -> Option<String> {
+        let paths = self.settings.paths;
+        facts.stamp(&self.settings.env.cwd, || {
+            let mut listing = project.listing();
+            listing.extend_from_slice(paths);
+            listing
+        })
+    }
+
+    /// Starts RuboCop and hears what it makes of the project.
+    fn greet(&mut self, key: &str, project: &mut dyn Project) -> Result<Facts, Failed> {
+        let Settings {
+            env,
+            command,
+            request,
+            ..
+        } = &self.settings;
+        let child = Child::start(command, env, &self.job, request.stdin.as_deref());
+        let mut child = child.map_err(|message| {
+            let purpose = &self.settings.purpose;
+            Failed::RuboCop(format!("{purpose}, and {message}.\n{}", how_to_install()))
+        })?;
+        let text = child.hello().map_err(Failed::RuboCop)?;
+        let facts = Facts::read(text).ok_or_else(|| Failed::RuboCop(child.garbled()))?;
+        if facts.version != RUBOCOP_VERSION {
+            return Err(Failed::OtherVersion(facts.version));
+        }
+        if facts.views.len() != self.groups.len() {
+            return Err(Failed::RuboCop(child.garbled()));
+        }
+        if self.cache.is_on()
+            && let Some(stamp) = self.stamp(&facts, project)
+        {
+            self.cache.put(key, &format!("{stamp}\n{}", facts.text));
+        }
+        self.child = Some(child);
+        Ok(facts)
+    }
+
+    fn share(&self, facts: &Facts) -> Vec<Shared> {
+        let groups = self.groups.iter().zip(&facts.views);
+        groups
+            .map(|(group, view)| Shared::new(&group.cops, view, facts, self.linter))
+            .collect()
+    }
+
+    /// Every file of the run, with what the cache knows of it.
+    fn plan(
+        &mut self,
+        targets: &[Target],
+        facts: &Facts,
+        shared: &[Shared],
+        project: &mut dyn Project,
+    ) -> Result<Vec<Item>, Failed> {
+        let group_of = |target: &Target| {
+            let mut groups = self.groups.iter();
+            groups.position(|g| Arc::ptr_eq(&g.cops, &target.cops))
+        };
+        let ours = targets.iter().enumerate().map(|(i, target)| Item {
+            target: target.clone(),
+            native: Some(i),
+            group: group_of(target),
+            work: Work::Nothing,
+        });
+        let mut items: Vec<Item> = match &facts.targets {
+            None => ours.collect(),
+            Some(paths) => {
+                let mut ours: HashMap<String, Item> =
+                    ours.map(|item| (item.target.path.clone(), item)).collect();
+                let mut items = Vec::with_capacity(paths.len());
+                for path in paths {
+                    items.push(match ours.remove(path) {
+                        Some(item) => item,
+                        None => Item {
+                            target: Target {
+                                path: path.clone(),
+                                cops: project.cops_for(path)?,
+                            },
+                            native: None,
+                            group: None,
+                            work: Work::Nothing,
+                        },
+                    });
+                }
+                items
+            }
+        };
+        self.summary.whole.clear();
+        let parts: Vec<Option<Part>> = items
+            .iter()
+            .map(|item| {
+                let conflict = match item.group {
+                    None => Some("RuboCop plugins added them"),
+                    Some(group) => shared[group].conflict(&item.target.path),
+                }?;
+                *self.summary.whole.entry(conflict.into()).or_default() += 1;
+                Some(Part::Whole)
+            })
+            .collect();
+        let this = &*self;
+        let jobs: Vec<(&Item, Option<Part>)> = items.iter().zip(parts).collect();
+        let mut works = Vec::with_capacity(jobs.len());
+        in_parallel(
+            &jobs,
+            std::thread::available_parallelism().map_or(1, usize::from),
+            |_| 0,
+            |_, (item, part)| match part {
+                Some(part) => this.look_up(item, part.clone(), facts),
+                None => match item.group.map(|group| &shared[group]) {
+                    Some(shared) => this.look_up_share(item, shared, facts),
+                    None => Work::Nothing,
+                },
+            },
+            |_, work| {
+                works.push(work);
+                ControlFlow::Continue(())
+            },
+        );
+        drop(jobs);
+        for (item, work) in items.iter_mut().zip(works) {
+            item.work = work;
+        }
+        Ok(items)
+    }
+
+    fn bytes(&self, item: &Item) -> Vec<u8> {
+        match &self.settings.request.stdin {
+            Some(source) => source.clone(),
+            // Our linter says so if the file can't be read.
+            None => std::fs::read(&item.target.path).unwrap_or_default(),
+        }
+    }
+
+    fn look_up_share(&self, item: &Item, shared: &Shared, facts: &Facts) -> Work {
+        let bytes = self.bytes(item);
+        if !shared.has_work(&item.target, &bytes) {
+            return Work::Nothing;
+        }
+        self.look_up_bytes(item, Part::Share, facts, &bytes)
+    }
+
+    fn look_up(&self, item: &Item, part: Part, facts: &Facts) -> Work {
+        self.look_up_bytes(item, part, facts, &self.bytes(item))
+    }
+
+    fn look_up_bytes(&self, item: &Item, part: Part, facts: &Facts, bytes: &[u8]) -> Work {
+        let none = BTreeMap::new();
+        let externals = item
+            .group
+            .map_or(&none, |group| &facts.views[group].externals);
+        let content = Digest::default().add(bytes).text();
+        let mut key = Digest::default();
+        key.add(&self.context)
+            .add(&facts.code)
+            .add(&item.target.path)
+            .add(&content);
+        match item.group {
+            Some(group) => key.add(&self.groups[group].digest),
+            None => key.add(config_digest(&item.target.cops.config)),
+        };
+        if part == Part::Whole {
+            key.add("whole");
+            // Files of a group that only RuboCop knows could depend on any.
+            for (cop, checksum) in facts.views.iter().flat_map(|view| &view.externals) {
+                key.add(cop).add(checksum);
+            }
+        }
+        let key = key.text();
+        let record = self.cache.get(&key).and_then(|text| Record::read(&text));
+        let record = record.unwrap_or_default();
+        let applicable = externals
+            .iter()
+            .filter(|(cop, _)| part == Part::Share && route::may_apply(&item.target, cop));
+        match record.missing(&part, applicable) {
+            None => record.into_block().map_or(Work::Nothing, Work::Known),
+            Some(part) => Work::Ask(Ask {
+                part,
+                key,
+                content,
+                record,
+            }),
+        }
+    }
+
+    /// Sends a round of work, if there is any. Answers come in any order.
+    fn ask<'i>(
+        &mut self,
+        items: impl IntoIterator<Item = &'i Item>,
+    ) -> Result<Option<HashMap<String, Block>>, Failed> {
+        let mut text = String::new();
+        for item in items {
+            let Work::Ask(ask) = &item.work else {
+                continue;
+            };
+            let path = item.target.path.as_str();
+            match &ask.part {
+                Part::Whole => wire::line(&mut text, ["whole", path]),
+                Part::Share => wire::line(&mut text, ["share", path]),
+                Part::Some(cops) => {
+                    let cops = cops.iter().map(String::as_str);
+                    wire::line(&mut text, ["some", path].into_iter().chain(cops));
+                }
+            }
+            self.summary.inspected += 1;
+        }
+        if text.is_empty() {
+            return Ok(None);
+        }
+        let child = self.child.as_mut().expect("started for the work");
+        child.ask(&text).map_err(Failed::RuboCop)?;
+        Ok(Some(HashMap::new()))
+    }
+
+    /// Waits for RuboCop's answer on a file, and keeps it for the next run.
+    fn answer(
+        &mut self,
+        answers: &mut Option<HashMap<String, Block>>,
+        item: &Item,
+        ask: &Ask,
+        facts: &Facts,
+    ) -> Result<Block, Failed> {
+        let child = self.child.as_mut().expect("started for the work");
+        let answers = answers.as_mut().expect("there was something to ask");
+        let block = loop {
+            if let Some(block) = answers.remove(&item.target.path) {
+                break block;
+            }
+            match child.next().map_err(Failed::RuboCop)? {
+                Some(block) => answers.insert(block.path.clone(), block),
+                None => return Err(Failed::RuboCop(child.garbled())),
+            };
+        };
+        let none = BTreeMap::new();
+        let checksums = item
+            .group
+            .map_or(&none, |group| &facts.views[group].externals);
+        let mut record = ask.record.clone();
+        record.update(&ask.part, block, checksums);
+        // RuboCop may have read a later version of the file.
+        let is_same = || Digest::default().add(self.bytes(item)).text() == ask.content;
+        if self.cache.is_on()
+            && let Some(text) = record.write()
+            && is_same()
+        {
+            self.cache.put(&ask.key, &text);
+        }
+        Ok(record.into_block().expect("just updated"))
+    }
+
+    fn round_is_over(&mut self, answers: &Option<HashMap<String, Block>>) -> Result<(), Failed> {
+        let (Some(answers), Some(child)) = (answers, &mut self.child) else {
+            return Ok(());
+        };
+        match child.next().map_err(Failed::RuboCop)? {
+            None if answers.is_empty() => Ok(()),
+            _ => Err(Failed::RuboCop(child.garbled())),
+        }
+    }
+
+    /// One report of both sides' results, or `None` if they don't add up and
+    /// RuboCop has to inspect all of the file.
+    fn settle(
+        &mut self,
+        item: &Item,
+        block: Option<Block>,
+        shared: &[Shared],
+        facts: &Facts,
+        reports: &mut Reports,
+    ) -> Result<Option<FileReport>, Failed> {
+        let Some(native) = item.native else {
+            return Ok(Some(whole(block.unwrap_or_default(), Vec::new())));
+        };
+        let mut report = reports.take(native)?;
+        let shared = &shared[item.group.expect("our linter's files have one")];
+        if shared.conflict(&item.target.path).is_some() {
+            return Ok(Some(whole(block.unwrap_or_default(), report.warnings)));
+        }
+        let parsed = block.as_ref().filter(|block| block.is_parsed);
+        let rubocop_rejects =
+            parsed.map(|block| block.offenses.iter().any(|offense| *offense.cop == *SYNTAX));
+        let reason = if let Some(reason) = &report.unsupported {
+            Some(format!("rustycop can't read them: {reason}"))
+        } else if rubocop_rejects.is_some_and(|rejects| rejects != report.has_syntax_error()) {
+            Some("the two disagree on their syntax".into())
+        } else if report.unjudged.is_some() && !shared.same_registry {
+            Some("their directives may name cops that only RuboCop knows".into())
+        } else {
+            None
+        };
+        if let Some(reason) = reason {
+            *self.summary.whole.entry(reason).or_default() += 1;
+            return Ok(None);
+        }
+
+        let is_dropped = |cop: &str| {
+            facts.changed.contains_key(cop) || (rubocop_rejects.is_some() && cop == SYNTAX)
+        };
+        report.offenses.retain(|offense| !is_dropped(&offense.cop));
+        if let Some(block) = block {
+            report.offenses.extend(block.offenses);
+            report.errors.extend(block.errors);
+            report.warnings.extend(block.warnings);
+        }
+        if !report.offenses.is_empty() && report.text.is_empty() {
+            let source = Source::new(item.target.path.as_str(), self.bytes(item));
+            report.text = source.map_or(String::new(), |source| source.text().into());
+        }
+        report.judge_directives(&|_| true, false);
+        Ok(Some(report))
+    }
+}
+
+/// The report for a file that was RuboCop's alone.
+fn whole(block: Block, warnings: Vec<String>) -> FileReport {
+    FileReport {
+        offenses: block.offenses,
+        text: block.source.unwrap_or_default(),
+        errors: block.errors,
+        warnings: warnings.into_iter().chain(block.warnings).collect(),
+        ..FileReport::default()
+    }
+}
+
+fn config_digest(config: &Config) -> String {
+    let mut digest = Digest::default();
+    digest.add(config.path()).add(config.base_dir());
+    digest.add(format!(
+        "{:?} {}",
+        config.target_ruby(),
+        config.target_rails()
+    ));
+    digest.add(config.to_yaml());
+    digest.text()
+}
+
+/// Whether config loads Ruby code, which may bring cops and files that we don't
+/// know of.
+pub(crate) fn has_ruby_code(config: &Config, linter: &dyn Linter) -> bool {
+    let ported = linter.plugins();
+    let is_ported = |name: &str| ported.iter().any(|plugin| plugin.name == name);
+    config
+        .extensions()
+        .iter()
+        .any(|extension| !is_ported(&extension.name))
+}
+
+/// Config that we don't act on and RuboCop does.
+pub(crate) fn needs_all_of_rubocop(config: &Config) -> Option<&'static str> {
+    let is_on = config.all_cops("UseProjectIndex") == Some(&Value::Bool(true));
+    is_on.then_some("`AllCops/UseProjectIndex`")
+}

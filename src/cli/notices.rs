@@ -5,6 +5,7 @@ use super::args::Options;
 use super::format::{RUBOCOP_VERSION, count};
 use super::style::Style;
 use crate::config::{Config, Env, department_of, locked_gems};
+use crate::fallback::Summary;
 use std::collections::{BTreeMap, BTreeSet};
 use std::io::{self, Write};
 
@@ -78,6 +79,73 @@ pub(super) fn not_run(cops: &BTreeSet<String>, err: &mut dyn Write) -> io::Resul
     Ok(())
 }
 
+/// What we need RuboCop for.
+pub(super) fn purpose(lacking: &BTreeSet<String>) -> String {
+    match lacking.len() {
+        0 => "the Ruby code that config loads needs RuboCop".into(),
+        1 => "1 enabled cop needs RuboCop".into(),
+        cops => format!("{cops} enabled cops need RuboCop"),
+    }
+}
+
+/// Ruby code that `--no-fallback` left out.
+pub(super) fn not_loaded(config: &Config, err: &mut dyn Write) -> io::Result<()> {
+    let names: Vec<&str> = config
+        .extensions()
+        .iter()
+        .map(|e| e.name.as_str())
+        .collect();
+    writeln!(
+        err,
+        "\nRuby code was not loaded, which may add cops and files: {}",
+        names.join(", ")
+    )
+}
+
+/// What RuboCop did and said. `said` are the lines we have printed.
+pub(super) fn fallback(
+    summary: &Summary,
+    said: &[String],
+    explain: bool,
+    err: &mut dyn Write,
+) -> io::Result<()> {
+    for line in summary.output.lines() {
+        if !said
+            .iter()
+            .any(|text| text.lines().any(|known| known == line))
+        {
+            writeln!(err, "{line}")?;
+        }
+    }
+    if summary.inspected > 0 {
+        let cops = count(summary.cops.len(), "cop");
+        let files = count(summary.inspected, "file");
+        writeln!(err, "rustycop: RuboCop ran {cops} on {files}.")?;
+    }
+    if explain {
+        writeln!(
+            err,
+            "RuboCop inspected {} of {} files",
+            summary.inspected, summary.targets
+        )?;
+        let mut reasons: BTreeMap<&str, usize> = BTreeMap::new();
+        for reason in summary.cops.values() {
+            *reasons.entry(reason).or_default() += 1;
+        }
+        for (reason, cops) in reasons {
+            writeln!(err, "  {} are RuboCop's: {reason}", count(cops, "cop"))?;
+        }
+        for (reason, files) in &summary.whole {
+            writeln!(
+                err,
+                "  {} are RuboCop's alone: {reason}",
+                count(*files, "file")
+            )?;
+        }
+    }
+    Ok(())
+}
+
 /// Cops that failed.
 pub(super) fn errors(errors: &[String], style: Style, err: &mut dyn Write) -> io::Result<()> {
     if errors.is_empty() {
@@ -89,7 +157,8 @@ pub(super) fn errors(errors: &[String], style: Style, err: &mut dyn Write) -> io
         writeln!(err, "{}", style.red(error))?;
     }
     let report = format!(
-        "These are bugs in rustycop {VERSION}. Please report them: {}/issues",
+        "These are bugs in the cops. If a cop is rustycop's own, please report it to {}/issues \
+         with the version, {VERSION}.",
         env!("CARGO_PKG_REPOSITORY")
     );
     writeln!(err, "{}", style.yellow(&report))

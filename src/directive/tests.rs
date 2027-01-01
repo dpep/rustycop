@@ -125,6 +125,7 @@ fn directives_mean_what_they_mean_to_rubocop() {
             cops: &cops,
             except: &[],
             is_settled: &|_| true,
+            may_have_unknown_cops: cops.config.may_have_unknown_cops(),
         };
         let mut redundant: Vec<Redundant> = redundant(&directives, &offenses, &judge);
         redundant.retain(|r| {
@@ -190,6 +191,7 @@ fn a_directive_for_a_cop_that_did_not_run_is_never_redundant() {
         cops: &cops,
         except: &[],
         is_settled: &|cop| cop != "Style/Not",
+        may_have_unknown_cops: false,
     };
     let found = redundant(&directives, &[], &judge);
     let messages: Vec<&str> = found.iter().map(|r| r.message.as_str()).collect();

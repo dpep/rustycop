@@ -265,6 +265,10 @@ impl Directives {
         }
     }
 
+    pub(crate) fn is_empty(&self) -> bool {
+        self.directives.is_empty()
+    }
+
     /// Whether a directive covers any line of `first..=last` for this cop.
     pub(crate) fn suppresses(&self, cop: &str, first: u32, last: u32) -> bool {
         self.suppressing(cop, first, last).is_some()

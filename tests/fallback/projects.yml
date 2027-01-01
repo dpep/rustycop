@@ -1,0 +1,513 @@
+# Small projects for script/fallback/compare.py, each run with `-f json` and the arguments under `runs`, and in
+# every format. A run with `edit` changes files first. What a run does to files must match too.
+#
+# A project with a Gemfile gets its bundle from it. The others need rubocop, rubocop-md and rubocop-rails in
+# $BUNDLE_GEMFILE. Those under `recorded` are also in recorded.json, for `cargo test`.
+
+house_cop:
+  # The case that matters most: a cop of the project's own, next to built-in ones.
+  files: &house
+    .rubocop.yml: |
+      require: ./lib/cops/no_sleep.rb
+      AllCops: {NewCops: enable, SuggestExtensions: false}
+      House/NoSleep: {Severity: error, Exclude: [lib/cops/**/*]}
+      Style/TrailingCommaInArguments: {SafeAutoCorrect: false}
+    lib/cops/no_sleep.rb: |
+      # frozen_string_literal: true
+
+      module RuboCop
+        module Cop
+          module House
+            # Sleeping hides races.
+            class NoSleep < Base
+              extend AutoCorrector
+
+              MSG = 'Wait for something instead.'
+              RESTRICT_ON_SEND = %i[sleep].freeze
+
+              def on_send(node)
+                add_offense(node) { |corrector| corrector.replace(node, 'wait') }
+              end
+            end
+          end
+        end
+      end
+    app/a.rb: |
+      # frozen_string_literal: true
+
+      sleep 1
+      foo(1, 2,)
+      sleep 2 # rubocop:disable House/NoSleep -- hardware
+      wait 2 # rubocop:disable House/NoSleep
+      wait 2 # rubocop:disable House/NoSlep
+      foo(1,) # rubocop:disable Style/TrailingCommaInArguments
+      x = 1 # rubocop:disable all
+      y = "é" ; sleep(3) # rubocop:todo Style
+    app/clean.rb: |
+      # frozen_string_literal: true
+
+      puts 'fine'
+    app/broken.rb: |
+      # frozen_string_literal: true
+
+      def x(
+    app/koi8.rb: "# encoding: koi8-r\nx = 'a'\n"
+    app/enabled.rb: |
+      # frozen_string_literal: true
+
+      # rubocop:enable Style/Copyright
+      puts 1
+  runs:
+    - []
+    - [--only, "House,Style/TrailingCommaInArguments"]
+    - [--except, House/NoSleep]
+    - [--display-suppressed]
+    - [--display-only-correctable]
+    - [--fail-level, error]
+    - [--extra-details, --display-style-guide]
+    - [--ignore-disable-comments]
+    - [app/a.rb, app/clean.rb]
+    - [-L]
+  stdin: app/a.rb
+
+inherited:
+  files:
+    <<: *house
+    .rubocop.yml: |
+      inherit_from: config/base.yml
+      AllCops: {SuggestExtensions: false}
+    config/base.yml: |
+      require: ../lib/cops/no_sleep.rb
+      AllCops: {NewCops: enable}
+      House/NoSleep: {Severity: error}
+    app/.rubocop.yml: |
+      inherit_from: ../.rubocop.yml
+      House/NoSleep: {Severity: warning}
+
+changed_cop:
+  # The project's version of a cop that rustycop has, too.
+  files:
+    .rubocop.yml: |
+      require: ./patch.rb
+      AllCops: {NewCops: enable, SuggestExtensions: false}
+    patch.rb: |
+      # frozen_string_literal: true
+
+      require 'rubocop'
+      # Ours says more.
+      module Louder
+        def add_offense(*args, message: nil, **options)
+          super(*args, message: "#{message}!", **options)
+        end
+      end
+      RuboCop::Cop::Style::TrailingCommaInArguments.prepend(Louder)
+    a.rb: |
+      # frozen_string_literal: true
+
+      foo(1,)
+
+changed_base:
+  # As GitLab does: Include and Exclude work in another way for every cop.
+  files:
+    .rubocop.yml: |
+      require: ./patch.rb
+      AllCops: {NewCops: enable, SuggestExtensions: false}
+      Style/TrailingCommaInArguments: {Exclude: [a.rb]}
+      Style/SymbolArray: {Exclude: [b.rb]}
+    patch.rb: |
+      # frozen_string_literal: true
+
+      # Excludes are for other files than they say.
+      module ExcludesElsewhere
+        def relevant_file?(file)
+          super(file.sub(/b\.rb\z/, 'a.rb'))
+        end
+      end
+      RuboCop::Cop::Base.prepend(ExcludesElsewhere)
+    a.rb: &offends |
+      # frozen_string_literal: true
+
+      foo(1,)
+      foo([:a, :b])
+    b.rb: *offends
+
+markdown:
+  files:
+    .rubocop.yml: |
+      plugins: rubocop-md
+      AllCops: {NewCops: enable, SuggestExtensions: false}
+    a.rb: *offends
+    README.md: |
+      # Title
+
+      ```ruby
+      foo(1,)
+      sleep( 1 )
+      ```
+
+migrations:
+  # rubocop-rails silences every cop in applied migrations.
+  files:
+    .rubocop.yml: |
+      plugins: rubocop-rails
+      AllCops: {NewCops: enable, SuggestExtensions: false, MigratedSchemaVersion: '20240101000000'}
+    db/migrate/20230101000000_old.rb: *offends
+    db/migrate/20250101000000_new.rb: *offends
+
+erb:
+  files:
+    .rubocop.yml: |
+      AllCops: {NewCops: <%= :enable %>, SuggestExtensions: false}
+    a.rb: *offends
+
+opaque_cop:
+  # A cop that no one can find without running Ruby.
+  files:
+    .rubocop.yml: |
+      require: ./cops.rb
+      AllCops: {NewCops: enable, SuggestExtensions: false}
+    cops.rb: |
+      # frozen_string_literal: true
+
+      module RuboCop
+        module Cop
+          # Cops made on the fly.
+          module Made
+            cop = Class.new(Base) do
+              def on_int(node)
+                add_offense(node, message: 'No numbers.')
+              end
+            end
+            const_set(:Number, cop)
+            Registry.global.enlist(cop)
+          end
+        end
+      end
+    a.rb: |
+      # frozen_string_literal: true
+
+      foo(1,)
+      foo(:a) # rubocop:disable Made/Number
+      foo(2) # rubocop:disable Made/Number
+
+todo:
+  # A generated todo file holds for cops on both sides. Sleeping and long methods are RuboCop's to find; quotes and
+  # unused variables are ours.
+  recorded: true
+  files:
+    .rubocop.yml: |
+      inherit_from: .rubocop_todo.yml
+      require: ./lib/cops/no_sleep.rb
+      AllCops: {DisabledByDefault: true, SuggestExtensions: false}
+      Style/StringLiterals: {Enabled: true}
+      Style/TrailingCommaInArguments: {EnforcedStyleForMultiline: comma}
+      Layout/LineLength: {Enabled: true}
+      House/NoSleep: {Enabled: true}
+      House/NoPuts: {Enabled: true}
+    .rubocop_todo.yml: &todo |
+      # This configuration was generated by
+      # `rubocop --auto-gen-config --no-auto-gen-timestamp`
+      # using RuboCop version 1.93.0.
+      # The point is for the user to remove these configuration records
+      # one by one as the offenses are removed from the code base.
+      # Note that changes in the inspected code, or installation of new
+      # versions of RuboCop, may require this file to be generated again.
+
+      # Offense count: 1
+      House/NoSleep:
+        Exclude:
+          - 'app/old.rb'
+
+      # Offense count: 3
+      Style/StringLiterals:
+        Exclude:
+          - 'app/old.rb'
+
+      # Offense count: 1
+      Lint/UselessAssignment:
+        Enabled: false
+
+      # Offense count: 2
+      House/NoPuts:
+        Enabled: false
+
+      # Offense count: 1
+      # Configuration parameters: CountComments, CountAsOne.
+      Metrics/MethodLength:
+        Enabled: true
+        Max: 3
+
+      # Offense count: 1
+      Layout/LineLength:
+        Max: 90
+    lib/cops/no_sleep.rb: &cops |
+      # frozen_string_literal: true
+
+      module RuboCop
+        module Cop
+          module House
+            # Sleeping hides races.
+            class NoSleep < Base
+              extend AutoCorrector
+
+              MSG = 'Wait for something instead.'
+              RESTRICT_ON_SEND = %i[sleep].freeze
+
+              def on_send(node)
+                add_offense(node) { |corrector| corrector.replace(node, 'wait') }
+              end
+            end
+
+            # Nobody can correct this one.
+            class NoPuts < Base
+              MSG = 'Use a logger.'
+              RESTRICT_ON_SEND = %i[puts].freeze
+
+              def on_send(node)
+                add_offense(node)
+              end
+            end
+          end
+        end
+      end
+    app/old.rb: |
+      def old
+        unused = "old"
+        sleep 1
+      end
+    app/new.rb: &new |
+      def fine
+        sleep 1
+        puts "new"
+      end
+
+      def long
+        foo "a line of more than eighty characters, which the limit in the todo file allows"
+        foo "a line of more than ninety characters, which nothing allows, not even the todo file does"
+        foo 1
+        foo(2, 3,)
+      end
+  runs:
+    - []
+    - [--display-suppressed]
+    - [app/old.rb]
+    - [--auto-gen-config, --no-auto-gen-timestamp]
+    - [--regenerate-todo]
+    - edit: {.rubocop_todo.yml: "House/NoPuts: {Enabled: false}\n"}
+    - edit: {.rubocop_todo.yml: "Metrics/MethodLength: {Enabled: true, Max: 1}\nLint/UselessAssignment: {Enabled: true}\n"}
+    - edit: {.rubocop_todo.yml: *todo, app/new.rb: "puts \"short\"\n"}
+
+gems:
+  # Cops and config that come with gems: a plugin, an extension from before there were plugins, and a gem with
+  # nothing but config.
+  recorded: true
+  files:
+    Gemfile: |
+      source 'https://rubygems.org'
+      gem 'rubocop', '1.93.0'
+      gem 'rubocop-plugged', path: 'gems/plugged'
+      gem 'rubocop-older', path: 'gems/older'
+      gem 'house-style', path: 'gems/style'
+    .rubocop.yml: |
+      inherit_gem:
+        house-style: [config/base.yml, config/more.yml]
+      plugins: rubocop-plugged
+      require: rubocop-older
+      AllCops: {SuggestExtensions: false}
+      Plugged/NoExit: {Severity: error}
+    app/a.rb: |
+      sleep 1
+      exit 1
+      abort "now"
+      raise
+      foo(1,)
+    spec/a_spec.rb: |
+      sleep 1
+      exit 1
+    gems/style/house-style.gemspec: |
+      Gem::Specification.new do |s|
+        s.name = 'house-style'
+        s.version = '1.0.0'
+        s.summary = 'Config'
+        s.authors = ['A']
+        s.files = Dir['config/*']
+      end
+    gems/style/config/base.yml: |
+      AllCops: {DisabledByDefault: true, Exclude: [gems/**/*]}
+      Style/TrailingCommaInArguments: {Enabled: true}
+      Style/StringLiterals: {Enabled: true, EnforcedStyle: double_quotes}
+    gems/style/config/more.yml: |
+      Plugged/NoExit: {Enabled: true}
+      Older/NoSleep: {Enabled: true}
+      Style/StringLiterals: {EnforcedStyle: single_quotes}
+      Style/SignalException: {Enabled: true}
+    gems/plugged/rubocop-plugged.gemspec: |
+      Gem::Specification.new do |s|
+        s.name = 'rubocop-plugged'
+        s.version = '2.0.0'
+        s.summary = 'A plugin'
+        s.authors = ['A']
+        s.files = Dir['{config,lib}/**/*']
+        s.metadata['default_lint_roller_plugin'] = 'RuboCop::Plugged::Plugin'
+        s.add_dependency 'lint_roller'
+        s.add_dependency 'rubocop'
+      end
+    gems/plugged/config/default.yml: |
+      Plugged/NoExit:
+        Description: Raise instead.
+        Enabled: pending
+        Exclude: [spec/**/*]
+        VersionAdded: '1.0'
+    gems/plugged/lib/rubocop-plugged.rb: |
+      # frozen_string_literal: true
+
+      require 'rubocop'
+      require 'lint_roller'
+
+      module RuboCop
+        module Plugged
+          class Plugin < LintRoller::Plugin
+            def about
+              LintRoller::About.new(name: 'rubocop-plugged', version: '2.0.0', homepage: '', description: '')
+            end
+
+            def supported?(context)
+              context.engine == :rubocop
+            end
+
+            def rules(_context)
+              LintRoller::Rules.new(
+                type: :path, config_format: :rubocop, value: File.expand_path('../config/default.yml', __dir__)
+              )
+            end
+          end
+        end
+
+        module Cop
+          module Plugged
+            class NoExit < Base
+              MSG = 'Raise instead of %<name>s.'
+              RESTRICT_ON_SEND = %i[exit abort].freeze
+
+              def on_send(node)
+                add_offense(node.loc.selector, message: format(MSG, name: node.method_name))
+              end
+            end
+          end
+        end
+      end
+    gems/older/rubocop-older.gemspec: |
+      Gem::Specification.new do |s|
+        s.name = 'rubocop-older'
+        s.version = '0.3.0'
+        s.summary = 'An extension'
+        s.authors = ['A']
+        s.files = Dir['{config,lib}/**/*']
+        s.add_dependency 'rubocop'
+      end
+    gems/older/config/default.yml: |
+      Older/NoSleep:
+        Description: Wait for something.
+        Enabled: true
+        Exclude: [spec/**/*]
+    gems/older/lib/rubocop-older.rb: |
+      # frozen_string_literal: true
+
+      require 'rubocop'
+
+      module RuboCop
+        module Older
+          PATH = File.expand_path('../config/default.yml', __dir__)
+
+          def self.defaults!
+            hash = ConfigLoader.send(:load_yaml_configuration, PATH)
+            config = Config.new(hash, PATH).tap(&:make_excludes_absolute)
+            config = ConfigLoader.merge_with_default(config, PATH)
+            ConfigLoader.instance_variable_set(:@default_configuration, config)
+          end
+        end
+      end
+      RuboCop::Older.defaults!
+
+      module RuboCop
+        module Cop
+          module Older
+            class NoSleep < Base
+              MSG = 'Wait for something.'
+              RESTRICT_ON_SEND = %i[sleep].freeze
+
+              def on_send(node)
+                add_offense(node)
+              end
+            end
+          end
+        end
+      end
+  runs:
+    - []
+    - [--only, "Older,Plugged/NoExit"]
+    - [--except, Plugged]
+    - edit: {gems/style/config/more.yml: "Older/NoSleep: {Enabled: true}\n"}
+    - edit: {gems/older/config/default.yml: "Older/NoSleep: {Exclude: [app/**/*]}\n"}
+
+comments:
+  # Each line has offenses of one cop of ours, StringLiterals, of the project's own, and of a plugin's.
+  recorded: true
+  files:
+    Gemfile: |
+      source 'https://rubygems.org'
+      gem 'rubocop', '1.93.0'
+      gem 'rubocop-performance', '1.27.0'
+    .rubocop.yml: |
+      require: ./lib/cops/no_sleep.rb
+      plugins: rubocop-performance
+      AllCops: {DisabledByDefault: true, SuggestExtensions: false}
+      Style/StringLiterals: {Enabled: true}
+      House/NoSleep: {Enabled: true}
+      House/NoPuts: {Enabled: true}
+      Performance/Detect: {Enabled: true}
+      Lint/RedundantCopDisableDirective: {Enabled: true}
+      Lint/RedundantCopEnableDirective: {Enabled: true}
+    lib/cops/no_sleep.rb: *cops
+    app/a.rb: |
+      foo "0", sleep(1), a.select { b }.first
+      foo "1", sleep(1), a.select { b }.first # rubocop:disable Style/StringLiterals
+      foo "2", sleep(1), a.select { b }.first # rubocop:disable House/NoSleep -- hardware
+      foo "3", sleep(1), a.select { b }.first # rubocop:disable Performance/Detect
+      foo "4", sleep(1), a.select { b }.first # rubocop:todo House/NoSleep, Style/StringLiterals
+      foo "5", sleep(1), a.select { b }.first # rubocop:disable House
+      foo "6", sleep(1), a.select { b }.first # rubocop:disable Performance, Style -- both
+      foo "7", sleep(1), a.select { b }.first # rubocop:disable all
+      # rubocop:disable House/NoSleep, Style/StringLiterals
+      foo "8", sleep(1), a.select { b }.first
+      # rubocop:enable House/NoSleep
+      foo "9", sleep(1), a.select { b }.first
+      # rubocop:enable Style/StringLiterals
+      # rubocop:push
+      # rubocop:disable House/NoSleep, Performance/Detect
+      foo "10", sleep(1), a.select { b }.first
+      # rubocop:pop
+      foo "11", sleep(1), a.select { b }.first
+      # rubocop:disable-next Style/StringLiterals, House/NoSleep
+      foo "12", sleep(1), a.select { b }.first
+      # rubocop:disable all
+      foo "13", sleep(1), a.select { b }.first
+      # rubocop:enable all
+      foo '14' # rubocop:disable Style/StringLiterals
+      foo '15' # rubocop:disable House/NoSleep
+      foo '16' # rubocop:disable Performance/Detect
+      foo '17' # rubocop:disable House
+      foo '18' # rubocop:disable Performance
+      foo '19' # rubocop:disable all
+      foo "20" # rubocop:disable Style/StringLiterals, House/NoSleep, House/NoNothing
+      puts '21'
+      puts "22" # rubocop:todo House/NoPuts
+      # rubocop:enable Style/StringLiterals
+  runs:
+    - []
+    - [--ignore-disable-comments]
+    - [--display-suppressed]
+    - [--except, House/NoSleep]
+    - [--only, "House,Style/StringLiterals"]
+    - [-a]
+    - [-a, --disable-uncorrectable]

@@ -312,7 +312,11 @@ good # rubocop:disable Style/Copyright
     );
     assert_eq!(status, 1);
 
-    let (status, out, _) = project.run("-f e --display-suppressed directives.rb", "", &linter);
+    let (status, out, _) = project.run(
+        "--no-fallback -f e --display-suppressed directives.rb",
+        "",
+        &linter,
+    );
     assert!(out.contains(":1:1: E: [Suppressed] Style/Send"), "{out}");
     assert!(out.contains(":7:3: E: [Suppressed] Style/Send"), "{out}");
     assert_eq!(status, 1);
@@ -324,7 +328,8 @@ good # rubocop:disable Style/Copyright
     assert!(out.contains(fix), "{out}");
     assert_eq!(status, 1);
 
-    let (status, out, _) = project.run("-f e --except Style/Send a.rb skipped.rb", "", &linter);
+    let args = "--no-fallback -f e --except Style/Send a.rb skipped.rb";
+    let (status, out, _) = project.run(args, "", &linter);
     assert_eq!((status, out.as_str()), (0, ""));
 }
 

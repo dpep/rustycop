@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""Compare rustycop, fallback included, with RuboCop on whole projects.
+
+usage: script/fallback/compare.py [DIR ...] [--name NAME] [--record]
+
+With directories, runs each project as it is, under its own config. Without, the small projects in
+tests/fallback/projects.yml, with each of their command lines and in all formats.
+
+Each is run with RuboCop, with an empty cache, and with a full one. Output, exit status, and for JSON each field of
+each offense must be the same, and the warm run must inspect no file in Ruby.
+
+--record writes tests/fallback/recorded.json instead, for tests/fallback.rs: what RuboCop reports for the projects
+marked `recorded`, and what it told rustycop as its child.
+
+RuboCop is `bundle exec rubocop` in the bundle of $BUNDLE_GEMFILE, which rustycop then uses as well.
+
+Exit status: 0 all match, 1 something differs, 2 a comparison could not be made.
+"""
+
+import argparse
+import json
+import os
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
+BINARY = ROOT / "target/release/rustycop"
+FORMATS = ["progress", "simple", "clang", "json", "emacs", "quiet", "files", "offenses", "github"]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("dirs", nargs="*", type=pathlib.Path)
+    parser.add_argument("--name", help="only this small project")
+    parser.add_argument("--record", action="store_true", help="write tests/fallback/recorded.json")
+    args = parser.parse_args()
+    if "BUNDLE_GEMFILE" not in os.environ:
+        sys.exit("compare: set BUNDLE_GEMFILE to a bundle with rubocop 1.93.0")
+    with tempfile.TemporaryDirectory() as work:
+        work = pathlib.Path(work).resolve()
+        if args.record:
+            (ROOT / "tests/fallback/recorded.json").write_text(json.dumps(record(work), indent=1) + "\n")
+            return
+        if args.dirs:
+            good = [compare(dir.resolve(), ["-f", "json"], work / str(i)) for i, dir in enumerate(args.dirs)]
+        else:
+            good = small_projects(work, args.name)
+    sys.exit(0 if good and all(good) else 1)
+
+
+def small_projects(work, only):
+    results = []
+    for name, project in load_projects().items():
+        if only and name != only:
+            continue
+        dir, cache = work / name, work / f"{name}.cache"
+        write(dir, project["files"])
+        if "Gemfile" in project["files"]:
+            lock(dir)
+        for run, edit in runs(project):
+            results.append(compare(dir, ["-f", "json", *run], cache, edit=edit))
+        for format in FORMATS:
+            results.append(compare(dir, ["-f", format], cache))
+        if path := project.get("stdin"):
+            source = project["files"][path]
+            results.append(compare(dir, ["-f", "json", "--stdin", path], cache, source))
+    return results
+
+
+def runs(project):
+    for run in project.get("runs", [[]]):
+        yield (run.get("args", []), run["edit"]) if isinstance(run, dict) else (run, {})
+
+
+def record(work):
+    recorded = []
+    for name, project in load_projects().items():
+        if not project.get("recorded"):
+            continue
+        dir = work / name
+        write(dir, project["files"])
+        if "Gemfile" in project["files"]:
+            lock(dir)
+        entry = {"name": name, "files": read(dir), "registry": None, "runs": []}
+        for i, (args, edit) in enumerate(runs(project)):
+            said = work / f"{name}.{i}"
+            said.mkdir()
+            write(dir, edit)
+            cache = work / f"{i}.cache" / "none"
+            args = ["-f", "json", *args]
+            theirs = run(["bundle", "exec", "rubocop"], dir, args, cache)
+            os.environ.update(RECORD=str(said), RUSTYCOP_RUBOCOP=str(ROOT / "script/fallback/record.sh"))
+            run([str(BINARY)], dir, args, cache)
+            write(dir, entry["files"])
+            if not (said / "hello").exists():
+                continue  # RuboCop ran the whole command.
+            plain = lambda text: text.replace(str(dir), "@")
+            hello = plain((said / "hello").read_text()).splitlines(keepends=True)
+            # Of no use without the files that they name.
+            hello = [line for line in hello if line.split("\t")[0] not in ("ruby", "gem", "code", "fixed", "depends")]
+            entry["registry"] = hello.pop()
+            report = json.loads(theirs["out"])
+            report.pop("metadata")
+            blocks = {}
+            for n, round in enumerate(plain((said / "results").read_text()).split("done\n")[:-1], 1):
+                work_lines = plain((said / f"work{n}").read_text()).splitlines()
+                part_of = {line.split("\t")[1]: line.split("\t")[0] for line in work_lines}
+                for block in re.findall(r"file\t.*?\nend\n", round, re.DOTALL):
+                    path = block.split("\t")[1]
+                    blocks[f"{part_of[path]} {path}"] = block
+            entry["runs"].append({
+                "args": args, "edit": edit, "status": theirs["status"], "report": report,
+                "hello": "".join(hello), "blocks": dict(sorted(blocks.items())),
+            })
+        recorded.append(entry)
+    return recorded
+
+
+def load_projects():
+    load = "require 'yaml'; require 'json'; puts JSON.dump(YAML.load_file(ARGV[0], aliases: true))"
+    file = ROOT / "tests/fallback/projects.yml"
+    loaded = subprocess.run(["ruby", "-e", load, str(file)], capture_output=True, text=True, check=True)
+    return json.loads(loaded.stdout)
+
+
+def write(dir, files):
+    for path, text in files.items():
+        (dir / path).parent.mkdir(parents=True, exist_ok=True)
+        (dir / path).write_text(text)
+
+
+def read(dir):
+    return {str(f.relative_to(dir)): f.read_text() for f in sorted(dir.rglob("*")) if f.is_file()}
+
+
+def lock(dir):
+    env = {**os.environ, "BUNDLE_GEMFILE": str(dir / "Gemfile")}
+    subprocess.run(["bundle", "lock", "--local"], cwd=dir, env=env, check=True, capture_output=True)
+
+
+def compare(dir, args, cache, source=None, edit=None):
+    label = f"{dir.name} {' '.join(args)}" + (f" after editing {', '.join(edit)}" if edit else "")
+    original = read(dir) if cache.name.endswith(".cache") else None
+
+    def once(command, cache):
+        # RuboCop's cache would bring back messages in the wording of another format.
+        shutil.rmtree(cache / "rubocop_cache", ignore_errors=True)
+        write(dir, edit or {})
+        result = run(command, dir, args, cache, source)
+        result["files"] = None
+        if original is not None:
+            result["files"] = read(dir)
+            for path in result["files"].keys() - original.keys():
+                (dir / path).unlink()
+            write(dir, {path: text for path, text in original.items() if result["files"].get(path) != text})
+        return result
+
+    theirs = once(["bundle", "exec", "rubocop"], cache / "theirs")
+    ours = [str(BINARY), "--profile"]
+    cold = once(ours, cache / "ours")
+    warm = once(ours, cache / "ours")
+    problems = []
+    for name, result in [("cold", cold), ("warm", warm)]:
+        if result["status"] != theirs["status"]:
+            problems.append(f"{name}: exit {result['status']}, not {theirs['status']}\n{result['err']}")
+        problems += [f"{name}: {problem}" for problem in differences(theirs["out"], result["out"], args)]
+        if result["files"] != theirs["files"]:
+            changed = [p for p, text in theirs["files"].items() if result["files"].get(p) != text]
+            problems += [f"{name}: {p} is\n{result['files'].get(p)}\nnot\n{theirs['files'][p]}" for p in changed]
+    inspected = re.search(r"RuboCop inspected (\d+) of (\d+) files", warm["err"])
+    handed_over = "; running `" in warm["err"]
+    if not handed_over and (inspected is None or inspected[1] != "0"):
+        problems.append(f"warm: {inspected and inspected[0]}")
+    times = ", ".join(f"{n} {r['seconds']:.1f}" for n, r in [("RuboCop", theirs), ("cold", cold), ("warm", warm)])
+    note = " (handed over)" if handed_over else ""
+    print(f"{'FAIL' if problems else 'ok  '} {label}{note}: exit {theirs['status']}, seconds: {times}", flush=True)
+    for problem in problems[:10]:
+        print("    " + problem.replace("\n", "\n    "))
+    return not problems
+
+
+def differences(theirs, ours, args):
+    if "json" not in args:
+        return [] if theirs == ours else [f"output differs\n--- RuboCop\n{theirs}\n--- rustycop\n{ours}"]
+    if theirs == ours and not theirs.startswith("{"):
+        return []
+    theirs, ours = offenses(theirs), offenses(ours)
+    only = lambda a, b: [o for o in a if o not in b]
+    sets = [set(theirs), set(ours)]
+    return [f"missing: {o}" for o in only(theirs, sets[1])] + [f"extra: {o}" for o in only(ours, sets[0])]
+
+
+def offenses(text):
+    try:
+        report = json.loads(text)
+    except ValueError:
+        return [f"no report: {text}"]
+    found = [f"summary {json.dumps(report['summary'], sort_keys=True)}"]
+    for file in report["files"]:
+        found.append(f"file {file['path']}")
+        found += [f"{file['path']} {json.dumps(o, sort_keys=True)}" for o in file["offenses"]]
+    return found
+
+
+def run(command, dir, args, cache, source=None):
+    env = {**os.environ, "RUBOCOP_CACHE_ROOT": str(cache), "CI": "1"}
+    if (dir / "Gemfile.lock").exists() and cache.parent.name.endswith(".cache"):
+        env["BUNDLE_GEMFILE"] = str(dir / "Gemfile")
+    started = time.monotonic()
+    result = subprocess.run([*command, *args], cwd=dir, env=env, input=source or "", capture_output=True, text=True)
+    seconds = time.monotonic() - started
+    return {"status": result.returncode, "out": result.stdout, "err": result.stderr, "seconds": seconds}
+
+
+if __name__ == "__main__":
+    main()

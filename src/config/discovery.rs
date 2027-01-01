@@ -92,6 +92,28 @@ pub(crate) fn find_files(
     Ok(files)
 }
 
+/// Every file in the directories that `find_files` looks through, targets or
+/// not.
+pub(crate) fn listing(store: &mut ConfigStore, args: &[String]) -> Result<Vec<String>, LoadError> {
+    let env = store.env().clone();
+    let dirs = match args {
+        [] => vec![env.cwd.clone()],
+        args => args.iter().map(|arg| env.expand(arg)).collect(),
+    };
+    let mut files = Vec::new();
+    for dir in dirs.iter().filter(|dir| std::path::Path::new(dir).is_dir()) {
+        let config = store.for_dir(dir)?;
+        let mut walk = Walk {
+            pruned: pruned_dirs(&config, dir),
+            files: Vec::new(),
+        };
+        walk.dir(dir);
+        files.append(&mut walk.files);
+    }
+    files.sort_unstable();
+    Ok(files)
+}
+
 struct Finder<'a> {
     store: &'a mut ConfigStore,
     options: &'a FindOptions,

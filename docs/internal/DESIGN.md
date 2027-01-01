@@ -23,7 +23,7 @@ API the built-in cops use.
 ```text
 discover files -> resolve config -> [ per file, in parallel:
     read -> parse (Prism) -> lower (our tree) -> directives -> pick plan -> one scan, dispatching cops ]
-  + RuboCop fallback for cops we don't have -> merge -> redundant directives -> format -> exit code
+  + RuboCop, at the same time, for cops we don't have -> merge -> redundant directives -> format -> exit code
 ```
 
 One crate, `rustycop`, with a library and a binary. A project with Rust cops builds its own small binary
@@ -211,13 +211,28 @@ called redundant.
 
 ### D6. RuboCop fallback, with a cache that stays warm
 
-Cops we lack run in one RuboCop child, and its offenses merge into ours. Results are cached per source
-file, keyed on content, config, gem versions and the external checksums of *enabled* cops only. rbcop keys on
-loaded cops, and so re-lints everything on each discourse run.
+Cops we lack run in one RuboCop child, whoever wrote them: RuboCop, a plugin gem, or the project under `require:`.
+Its offenses merge into ours before directives are judged and formatters run.
 
-- On a full hit, Ruby never starts.
-- `--no-fallback` skips those cops and lists them, in the JSON as well.
+- **The child is the project's RuboCop with our `shim.rb` required.** It starts with our own run and talks through
+  files in a private directory, so nothing that Ruby code or a wrapper prints can be taken for a result. The
+  protocol is in `shim.rb`; each line of work names a file and its cops, and rounds can follow each other.
+- **RuboCop is the authority on what code it loaded.** It reports cops of ours that the project redefined, and its
+  version then runs. It reports changes to what all cops share, such as `Cop::Base` or `AST::Node`; files under
+  that config are then its alone, and it applies Include and Exclude itself. It reports the file list if a plugin has
+  a say in that, and the registry, and the enabled cops. Where the two don't agree, the file is RuboCop's.
+- **`fallback/route.rs` decides who runs a cop**, with a reason that `--profile` prints.
+- **Only RuboCop 1.93.0 works as a child.** With another version in the lockfile, that RuboCop runs the whole command:
+  the project chose its behavior, and ours is 1.93.0's. The same goes for what we can't read: ERB or remote
+  config, gems we don't find.
+- **Ruby is bounded.** No progress for five minutes ends it, and it ends itself when we are gone.
+- **The cache holds a record per source file**, under a name made of its content, path, config, options, and the code that
+  RuboCop loaded. A cop with an `external_dependency_checksum` has its own part, so that it goes stale alone. rbcop
+  keys on loaded cops, and so re-lints everything on each discourse run.
+- **On a full hit, Ruby never starts.** What RuboCop said of the project is cached too, with a stamp of every file and
+  listing it came from.
 - Native results are not cached: linting again costs about as much as checking a cache.
+- `--no-fallback` skips those cops and lists them, in the JSON as well.
 
 ### D7. Command line
 
@@ -233,6 +248,9 @@ means with RuboCop.
 
 - **Fixtures recorded by running RuboCop's own specs** at v1.93.0: source, config, full expected offenses.
   Committed with RuboCop's MIT notice, so `cargo test` needs no Ruby.
+- **Small projects** with todo files, gems, directives and patched RuboCops, in `tests/fallback/projects.yml`.
+  `script/fallback/compare.py` runs them, or any project, against RuboCop in every format, with an empty and a full
+  cache. `cargo test` replays a recording of some.
 - **Corpus runs** against real RuboCop on pinned public repositories, with all cops on.
 - **`tests/fixtures/known-differences.tsv`** fails on unlisted differences and on stale entries.
 - A cop that never fired counts as unexercised, not as passing. The harness has tests that it can fail.

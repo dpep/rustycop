@@ -11,6 +11,7 @@ mod cops;
 pub mod dev;
 mod directive;
 mod engine;
+mod fallback;
 mod pattern;
 #[doc(hidden)]
 pub mod rubycop;

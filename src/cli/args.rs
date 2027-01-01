@@ -100,12 +100,10 @@ const FLAGS: &[Flag] = &[
     flag("list-target-files", Some('L'), Nothing, Yes, "List the files that would be inspected"),
     flag("show-cops", None, Maybe, Yes, "COP,...  Print cops and their config"),
     either("parallel", Some('P'), Yes, "Accepted; files are always inspected in parallel"),
-    flag("cache", Some('C'), Value, Yes, "FLAG  Accepted; there is no result cache"),
-    flag("cache-root", None, Value, Yes, "DIR  Accepted; there is no result cache"),
-    flag("plugin", None, Value, No, ""),
-    flag("require", Some('r'), Value, No, ""),
-    flag("plugin", None, Value, No, ""),
-    flag("require", Some('r'), Value, No, ""),
+    flag("cache", Some('C'), Value, Yes, "FLAG  Whether to keep RuboCop's results for the next run: true or false"),
+    flag("cache-root", None, Value, Yes, "DIR  Keep them in rustycop_cache in this directory"),
+    flag("plugin", None, Value, RunsRuboCop, ""),
+    flag("require", Some('r'), Value, RunsRuboCop, ""),
     flag("raise-cop-error", None, Nothing, No, ""),
     flag("editor-mode", None, Nothing, No, ""),
     flag("changed", None, Maybe, No, ""),
@@ -143,7 +141,7 @@ const FLAGS: &[Flag] = &[
     either("auto-gen-only-exclude", None, RunsRuboCop, ""),
     either("auto-gen-timestamp", None, RunsRuboCop, ""),
     either("auto-gen-enforced-style", None, RunsRuboCop, ""),
-    flag("no-fallback", None, Nothing, Yes, "Never start Ruby; list the cops that were not run"),
+    flag("no-fallback", None, Nothing, Yes, "Never start RuboCop; list the cops that were not run"),
     flag("profile", None, Nothing, Yes, "Print timings to stderr"),
     flag("version", Some('v'), Nothing, Yes, "Print the version"),
     flag("verbose-version", Some('V'), Nothing, Yes, "Print the version and what it is analyzing"),
@@ -193,6 +191,8 @@ pub(crate) struct Options {
     pub(crate) list_target_files: bool,
     pub(crate) show_cops: Option<Vec<String>>,
     pub(crate) parallel: bool,
+    pub(crate) cache: Option<bool>,
+    pub(crate) cache_root: Option<String>,
     pub(crate) no_fallback: bool,
     pub(crate) profile: bool,
     pub(crate) version: bool,
@@ -407,8 +407,9 @@ impl Options {
                 if !matches!(text().as_str(), "true" | "false") {
                     return semantic("-C/--cache argument must be true or false");
                 }
+                self.cache = Some(text() == "true");
             }
-            "cache-root" => {}
+            "cache-root" => self.cache_root = value,
             "no-fallback" => self.no_fallback = true,
             "profile" => self.profile = true,
             "version" => self.version = true,
@@ -422,20 +423,6 @@ impl Options {
     fn check(&self) -> Result<(), UsageError> {
         if self.help {
             return Ok(());
-        }
-        if let Some(flag) = &self.needs_rubocop {
-            if self.no_fallback {
-                return semantic(format!(
-                    "`{flag}` needs RuboCop, which --no-fallback keeps from running."
-                ));
-            }
-            // RuboCop checks the rest itself.
-            return Ok(());
-        }
-        if let Some(flag) = &self.unsupported {
-            return semantic(format!(
-                "rustycop does not support `{flag}`. Run `rubocop` for it."
-            ));
         }
         if let Some(flag) = &self.needs_rubocop {
             if self.no_fallback {
@@ -483,6 +470,52 @@ impl Options {
             return semantic(STDIN_NEEDS_A_PATH);
         }
         Ok(())
+    }
+
+    /// The options that change what RuboCop finds, in the fallback's format:
+    /// kind, RuboCop's key, values.
+    pub(crate) fn for_rubocop(&self) -> Vec<Vec<String>> {
+        let flags = [
+            ("safe", self.selection.safe),
+            ("only_guide_cops", self.selection.only_guide_cops),
+            ("enable_pending_cops", self.selection.enable_pending),
+            ("disable_pending_cops", self.selection.disable_pending),
+            ("enable_all_cops", self.load.enable_all_cops),
+            ("disable_all_cops", self.load.disable_all_cops),
+            ("ignore_parent_exclusion", self.load.ignore_parent_exclusion),
+            (
+                "ignore_unrecognized_cops",
+                self.load.ignore_unrecognized_cops,
+            ),
+            ("force_default_config", self.force_default_config),
+            ("ignore_disable_comments", self.ignore_disable_comments),
+            ("force_exclusion", self.force_exclusion),
+            ("only_recognized_file_types", self.only_recognized),
+            ("fail_fast", self.fail_fast),
+        ];
+        let flags = flags.into_iter().filter(|(_, on)| *on);
+        let preview = self.selection.preview.map(|on| ("preview", on));
+        let line = |fields: &[&str]| fields.iter().map(|field| field.to_string()).collect();
+        let mut out: Vec<Vec<String>> = flags
+            .chain(preview)
+            .map(|(name, on)| line(&["flag", name, if on { "true" } else { "false" }]))
+            .collect();
+        out.extend(
+            self.config
+                .iter()
+                .map(|file| line(&["text", "config", file])),
+        );
+        let Selection { only, except, .. } = &self.selection;
+        let lists = [("only", only.as_ref()), ("except", Some(except))];
+        for (name, cops) in lists {
+            let Some(cops) = cops.filter(|cops| !cops.is_empty()) else {
+                continue;
+            };
+            let mut fields: Vec<String> = line(&["list", name]);
+            fields.extend(cops.iter().cloned());
+            out.push(fields);
+        }
+        out
     }
 
     /// The last `--format` as written. RuboCop compares it with exact names.
