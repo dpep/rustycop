@@ -564,3 +564,25 @@ impl Drop for Dir {
         let _ = std::fs::remove_dir_all(&self.0);
     }
 }
+
+#[test]
+fn bundler_under_the_wrong_ruby_is_explained() {
+    let project = Project::new("wrong-ruby");
+    project.write(".ruby-version", "4.1.9\n");
+    project.write("Gemfile.lock", "GEM\n  specs:\n    rubocop (1.93.0)\n");
+    let bundle = "#!/bin/sh\necho \"Could not find 'bundler' (4.0.11)\" >&2\necho 'from x.rb:1' >&2\nexit 1\n";
+    project.write("bin/bundle", bundle);
+    let mode = std::os::unix::fs::PermissionsExt::from_mode(0o755);
+    std::fs::set_permissions(project.root.join("bin/bundle"), mode).unwrap();
+    let (status, _, err) = project.lint("", &[]);
+    assert_eq!(status, 2);
+    for word in [
+        "`bundle exec rubocop` stopped before it got to inspect files",
+        "  --> This is probably the wrong Ruby: ",
+        ".ruby-version asks for 4.1.9",
+        "  --> It printed: Could not find 'bundler' (4.0.11)\n",
+    ] {
+        assert!(err.contains(word), "no {word:?} in {err}");
+    }
+    assert!(!err.contains("from x.rb:1"), "{err}");
+}

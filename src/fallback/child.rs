@@ -3,7 +3,7 @@
 use super::command::{Command, how_to_install};
 use super::wire::Block;
 use crate::cli::RUBOCOP_VERSION;
-use crate::config::Env;
+use crate::config::{Env, POINTER, wrong_ruby_for_rubocop};
 use std::io::{Read, Write};
 use std::os::unix::fs::DirBuilderExt;
 use std::os::unix::process::CommandExt;
@@ -36,6 +36,7 @@ pub(super) struct Child {
     rounds: usize,
     patience: Duration,
     last_sign: Instant,
+    env: Env,
 }
 
 impl Child {
@@ -92,7 +93,11 @@ impl Child {
             .stderr(err)
             .process_group(0);
         let mut process = process.spawn().map_err(|error| match error.kind() {
-            std::io::ErrorKind::NotFound => format!("`{shown}` was not found"),
+            std::io::ErrorKind::NotFound => {
+                let why = wrong_ruby_for_rubocop(env);
+                let why = why.map_or(String::new(), |why| format!("{POINTER}{why}"));
+                format!("`{shown}` was not found{why}")
+            }
             _ => format!("`{shown}` cannot be run: {error}"),
         })?;
         let mut lease = process.stdin.take();
@@ -110,6 +115,7 @@ impl Child {
             rounds: 0,
             patience: patience(env),
             last_sign: Instant::now(),
+            env: env.clone(),
         })
     }
 
@@ -201,7 +207,7 @@ impl Child {
         if self.last_sign.elapsed() > self.patience {
             return Err(format!(
                 "`{}` made no progress for {} seconds, so rustycop stopped it. ${TIMEOUT} sets how \
-                 long to wait.{}",
+                 long to wait, as in {TIMEOUT}=600.{}",
                 self.shown,
                 self.patience.as_secs(),
                 self.quote()
@@ -213,9 +219,25 @@ impl Child {
 
     fn ended(&self, status: ExitStatus, when: &str) -> String {
         // The shell's and rbenv's code for a command that isn't there.
-        let hint = match status.code() {
-            Some(127) => format!("\n{}", how_to_install()),
-            _ => String::new(),
+        let is_missing = status.code() == Some(127);
+        if (is_missing || self.shown.starts_with("bundle "))
+            && let Some(why) = wrong_ruby_for_rubocop(&self.env)
+        {
+            // Bundler's backtrace would only hide it.
+            let output = self.output();
+            let said = output.lines().find(|line| !line.trim().is_empty());
+            let said = said.map_or(String::new(), |line| format!("{POINTER}It printed: {line}"));
+            return format!(
+                "`{}` stopped {when} ({status}).{POINTER}{why}{said}",
+                self.shown
+            );
+        }
+        let hint = match is_missing {
+            true => format!("\n{}", how_to_install()),
+            false => format!(
+                "\nRun `{}` to see all of it. To go without RuboCop's cops, pass --no-fallback.",
+                self.shown
+            ),
         };
         format!(
             "`{}` stopped {when} ({status}).{}{hint}",
@@ -226,7 +248,9 @@ impl Child {
 
     pub(super) fn garbled(&self) -> String {
         format!(
-            "`{}` gave results that rustycop can't read.{}",
+            "`{}` gave results that rustycop can't read. Code that config loads may print to \
+             stdout; `{} -f json` shows it.{}",
+            self.shown,
             self.shown,
             self.quote()
         )

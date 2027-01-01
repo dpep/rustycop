@@ -711,7 +711,7 @@ impl<'a> Fallback<'a> {
         let reason = if let Some(reason) = &report.unsupported {
             Some(format!("rustycop can't read them: {reason}"))
         } else if rubocop_rejects.is_some_and(|rejects| rejects != report.has_syntax_error()) {
-            Some("the two disagree on their syntax".into())
+            Some("it and rustycop disagree on whether they parse".into())
         } else if report.unjudged.is_some() && !shared.same_registry {
             Some("their directives may name cops that only RuboCop knows".into())
         } else {
