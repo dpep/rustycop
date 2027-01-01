@@ -1,6 +1,7 @@
 // Written by script/cops.py.
 
 mod file_null;
+mod frozen_string_literal_comment;
 mod guard_clause;
 mod hash_each_methods;
 mod hash_syntax;
@@ -19,6 +20,7 @@ use crate::plugin::CopDef;
 
 pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(file_null::def());
+    cops.push(frozen_string_literal_comment::def());
     cops.push(guard_clause::def());
     cops.push(hash_each_methods::def());
     cops.push(hash_syntax::def());

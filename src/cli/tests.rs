@@ -275,8 +275,11 @@ fn a_plugin_brings_its_defaults_and_config_changes_them() {
     ];
     let project = Project::new("plugin", files);
     let (status, out, err) = project.run("-f e --no-fallback", "", &linter);
+    // Built-in cops are on as well.
+    let house: Vec<&str> = out.lines().filter(|line| line.contains("House/")).collect();
     assert_eq!(
-        out, "@/a.rb:1:1: E: [Correctable] House/NoBad: Use `good`.\n",
+        house,
+        ["@/a.rb:1:1: E: [Correctable] House/NoBad: Use `good`."],
         "{err}"
     );
     assert_eq!(status, 1);

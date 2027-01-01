@@ -33,6 +33,7 @@ Metrics/MethodLength	114
 Metrics/ModuleLength	10
 Metrics/PerceivedComplexity	114
 Style/FileNull	340
+Style/FrozenStringLiteralComment	4
 Style/GuardClause	215
 Style/HashEachMethods	18
 Style/HashSyntax	35
