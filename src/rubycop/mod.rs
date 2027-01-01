@@ -68,15 +68,14 @@ pub fn read(files: &[(&str, &str)], others: &[(&str, &str)]) -> Vec<Found> {
     // Any cop may use what couldn't be read, or was changed.
     let mut everywhere = library.broken.clone();
     everywhere.extend(read::changes_rubocop(&library, &modules));
+    everywhere.extend(read::unnamed_cops(&library));
     let cops = read::cops(&library, &modules).into_iter();
-    cops.filter_map(|cop| {
-        Some(Found {
-            name: read::cop_name(&modules[cop].path)?,
-            cop: match everywhere.is_empty() {
-                true => compile(&library, &modules, cop),
-                false => Err(everywhere.clone()),
-            },
-        })
+    cops.map(|cop| Found {
+        name: read::cop_name(&modules[cop].path),
+        cop: match everywhere.is_empty() {
+            true => compile(&library, &modules, cop),
+            false => Err(everywhere.clone()),
+        },
     })
     .collect()
 }
@@ -215,7 +214,7 @@ fn compile(
     }
     compiled.interests = compiled.find_interests();
     Ok(RubyCop {
-        name: read::cop_name(&modules[cop].path).expect("only these are compiled"),
+        name: read::cop_name(&modules[cop].path),
         compiled: Arc::new(compiled),
     })
 }

@@ -187,14 +187,15 @@ fn collect<'l>(node: Node<'l>, file: u16, nesting: &[String], into: &mut Vec<Mod
     });
 }
 
-/// `Badge.for`: `RuboCop::Cop::Style::Foo` is `Style/Foo`.
-pub(super) fn cop_name(path: &str) -> Option<String> {
+/// `Badge.for`: `RuboCop::Cop::Style::Foo` is `Style/Foo`, and a `Foo` outside
+/// of any module is `Foo`.
+pub(super) fn cop_name(path: &str) -> String {
     let parts: Vec<&str> = path.split("::").collect();
-    Some(match parts.len() {
-        0 | 1 => return None,
-        2 | 3 => parts[parts.len() - 2..].join("/"),
-        _ => parts[2..].join("/"),
-    })
+    let skipped = match parts.len() {
+        0..4 => parts.len().saturating_sub(2),
+        _ => 2,
+    };
+    parts[skipped..].join("/")
 }
 
 /// The module of this very path, if one file opens it.
@@ -245,7 +246,7 @@ pub(super) fn cops(library: &Library, modules: &[Module<'_>]) -> Vec<usize> {
                     return path == BASE || owned(&path) == Some(Owned::Cop);
                 }
                 // By its name, for a class we don't have.
-                _ => return name.ends_with("Base") || name.ends_with("Cop"),
+                _ => return sounds_like_a_cop(&name) || has_hooks(module),
             }
         }
         false
@@ -271,6 +272,43 @@ pub(super) fn cops(library: &Library, modules: &[Module<'_>]) -> Vec<usize> {
         }
     }
     found
+}
+
+fn sounds_like_a_cop(class: &str) -> bool {
+    class.ends_with("Base") || class.ends_with("Cop")
+}
+
+/// Whether a class has a method that RuboCop would call.
+fn has_hooks(class: &Module<'_>) -> bool {
+    statements(class.node.body()).into_iter().any(|node| {
+        let name = match node.kind() {
+            Kind::Def => node.method_name().unwrap_or_default(),
+            _ => "",
+        };
+        name.starts_with("on_") || name.starts_with("after_")
+    })
+}
+
+/// Where the project's files make a cop in a way that leaves its name unknown to
+/// us. Leaving it out would be silent.
+pub(super) fn unnamed_cops(library: &Library) -> Vec<Refusal> {
+    let files = (0..).zip(&library.files);
+    let files = files.filter(|(file, _)| library.is_cop_file(*file));
+    let nodes = files.flat_map(|(file, read)| {
+        let all = read.ast.root().into_iter().flat_map(Node::each_node);
+        all.map(move |node| (file, node))
+    });
+    let made = nodes.filter(|(_, node)| {
+        let parent = node.first_argument().and_then(constant_name);
+        node.is_method("new")
+            && node.receiver().and_then(constant_name).as_deref() == Some("Class")
+            && parent.is_some_and(|parent| sounds_like_a_cop(&parent))
+    });
+    made.map(|(file, node)| {
+        let what = format!("a cop made with `{}`", node.source());
+        library.refusal(library.place(file, node), what)
+    })
+    .collect()
 }
 
 /// Where the project's files open something of RuboCop's that isn't a cop, so

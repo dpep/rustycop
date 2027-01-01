@@ -1206,7 +1206,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             | "self.class"
             | "self"
             | "cop_name"
-            | "name" => cop_name(&self.modules[self.parts.chain[0]].path),
+            | "name" => Some(cop_name(&self.modules[self.parts.chain[0]].path)),
             _ => match self.value(arg) {
                 Ok(Const::Str(name)) => Some(name.into()),
                 _ => None,
@@ -1353,7 +1353,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             ("target_rails_version", 0) => self.section(Section::TargetRails),
             ("cop_name" | "name", 0) => {
                 let name = cop_name(&self.modules[self.parts.chain[0]].path);
-                Expr::Str(name.unwrap_or_default())
+                Expr::Str(name)
             }
             ("block_given?", 0) => Expr::BlockGiven,
             ("Array", 1) => Expr::Static(Static::ToArray, args, at),

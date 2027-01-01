@@ -235,6 +235,34 @@ fn a_class_that_is_already_there_is_only_changed() {
 }
 
 #[test]
+fn no_cop_is_left_out() {
+    let names = |code: &str| refusals(&[("a.rb", code)], &[]);
+    let cop =
+        |path: &str| format!("class {path} < RuboCop::Cop::Base\ndef on_send(node) = nil\nend");
+    for (path, name) in [
+        ("Foo", "Foo"),
+        ("Mine::Foo", "Mine/Foo"),
+        ("A::Mine::Foo", "Mine/Foo"),
+        ("RuboCop::Cop::A::Mine::Foo", "A/Mine/Foo"),
+    ] {
+        assert_eq!(names(&cop(path)), [format!("{name}: runs")]);
+    }
+    assert_eq!(
+        names("class Foo < Checks::Abstract\ndef on_send(node) = nil\nend"),
+        ["Foo: a.rb:1: the superclass `Checks::Abstract`"]
+    );
+    assert_eq!(
+        names("class Foo < Checks::Abstract\ndef to_s = ''\nend"),
+        [""; 0]
+    );
+    let made = format!("{}\nBar = Class.new(RuboCop::Cop::Base)", cop("Foo"));
+    assert_eq!(
+        names(&made),
+        ["Foo: a.rb:4: a cop made with `Class.new(RuboCop::Cop::Base)`"]
+    );
+}
+
+#[test]
 fn a_cop_that_asks_for_too_much_is_handed_over() {
     let on_send = |body: &str| message(&format!("def on_send(node)\n{body}\nend"), "foo(1)");
     let says = |what: &str| Err(format!("probe.rb:{what}"));
