@@ -10,3 +10,4 @@ src/cops/*/mod.rs merge=union
 # The line endings are the point.
 tests/tree/crlf.rb -text
 tests/rubycop/tokens/crlf.rb -text
+CHANGELOG.md merge=union
