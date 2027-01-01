@@ -67,6 +67,7 @@
 "é = { 2i => 1, 2.0i => 2, 0x2i => 3, 2ri => 4, 2.0ri => 5, 2e0i => 6, -2i => 7, 3i => 8 }",
 "é = { 0r => 1, -0r => 2, 0.0r => 3, 0i => 4, -0i => 5, 0.0i => 6, -0.0i => 7 }",
 "é = { a: 1, b: 2, c: 3, d: 4, e: 5, f: 6, 1r => 7, 1.0r => 8, 0x2i => 9, 2i => 10, 0xffff_ffff_ffff_ffff_f => 11, 295147905179352825855 => 12 }",
+"é = { 0x1_0000_0000_0000_0000_0000 => 1, 0x2_0000_0000_0000_0000_0000 => 2, 0X1_0000_0000_0000_0000_0000 => 3, 0xABCDEF_0123_4567_89ab => 4, 0Xabcdef0123456789AB => 5 }",
 ""],
 "offenses": [
 {"at":[1,16,1,19,4],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false},
@@ -85,6 +86,8 @@
 {"at":[4,67,4,71,5],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false},
 {"at":[5,52,5,55,4],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false},
 {"at":[5,74,5,75,2],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false},
-{"at":[5,115,5,135,21],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false}]}
+{"at":[5,115,5,135,21],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false},
+{"at":[6,77,6,104,28],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false},
+{"at":[6,142,6,161,20],"severity":"warning","message":"Duplicated key in hash literal.","correctable":false}]}
 ]
 }

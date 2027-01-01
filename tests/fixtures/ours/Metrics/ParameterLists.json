@@ -1,0 +1,72 @@
+{
+"cop": "Metrics/ParameterLists",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Preview": {"Enabled":false},
+"Max": 5,
+"CountKeywordArgs": true,
+"MaxOptionalParameters": 3,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Metrics/ParameterLists.rb:1", "ruby": "3.4", "config": {"Metrics/ParameterLists":{"Max":1,"MaxOptionalParameters":1,"CountKeywordArgs":true}},
+"source": [
+"def é(a, b: 1); end",
+"def self.c(a = 1, b = 2); end",
+"a { |b, c| }",
+"a { |b; c| }",
+"a { |b, &c| }",
+"-> (a, b) { }",
+"a.lambda { |b, c| }",
+"a.proc { |b, c| }",
+"proc { |b, c| }",
+"Proc.new { |b, c| }",
+""],
+"offenses": [
+{"at":[1,6,1,14,9],"severity":"refactor","message":"Avoid parameter lists longer than 1 parameters. [2/1]","correctable":false},
+{"at":[2,1,2,29,29],"severity":"refactor","message":"Method has too many optional parameters. [2/1]","correctable":false},
+{"at":[2,11,2,24,14],"severity":"refactor","message":"Avoid parameter lists longer than 1 parameters. [2/1]","correctable":false},
+{"at":[3,5,3,10,6],"severity":"refactor","message":"Avoid parameter lists longer than 1 parameters. [2/1]","correctable":false},
+{"at":[4,5,4,10,6],"severity":"refactor","message":"Avoid parameter lists longer than 1 parameters. [2/1]","correctable":false},
+{"at":[8,10,8,15,6],"severity":"refactor","message":"Avoid parameter lists longer than 1 parameters. [2/1]","correctable":false}],
+"allows": [
+["limit","Max","2"],
+["limit","MaxOptionalParameters","2"],
+["limit","Max","2"]]},
+{"spec": "ours/Metrics/ParameterLists.rb:12", "ruby": "3.4", "config": {"Metrics/ParameterLists":{"Max":1,"MaxOptionalParameters":3,"CountKeywordArgs":false}},
+"source": [
+"def é(a, b:, c: 1, **d); end",
+"def e(a, b:, c: 1); end",
+""],
+"offenses": [{"at":[1,6,1,23,18],"severity":"refactor","message":"Avoid parameter lists longer than 1 parameters. [2/1]","correctable":false}],
+"allows": [["limit","Max","2"]]},
+{"spec": "ours/Metrics/ParameterLists.rb:15", "ruby": "3.4", "config": {"Metrics/ParameterLists":{"Max":1,"MaxOptionalParameters":0,"CountKeywordArgs":true}},
+"source": [
+"Struct.new(:a) do",
+"  def initialize(a, b = 1); end",
+"end",
+"::Data.define(:a) do",
+"  def initialize(a, b); end",
+"  def c(a, b); end",
+"end",
+"Data.define(:a) { def initialize(a, b); end }",
+"Data.new(:a) { def initialize(a, b); end }",
+"Struct.new(:a) { |s| def initialize(a, b); end }",
+"Struct.new(:a) { def self.initialize(a, b); end }",
+"Foo.new(:a) { def initialize(a, b); end }",
+"Struct.new(:a) { def b(c, d); end }",
+""],
+"offenses": [
+{"at":[2,3,2,31,29],"severity":"refactor","message":"Method has too many optional parameters. [1/0]","correctable":false},
+{"at":[5,17,5,22,6],"severity":"refactor","message":"Avoid parameter lists longer than 1 parameters. [2/1]","correctable":false},
+{"at":[6,8,6,13,6],"severity":"refactor","message":"Avoid parameter lists longer than 1 parameters. [2/1]","correctable":false},
+{"at":[9,30,9,35,6],"severity":"refactor","message":"Avoid parameter lists longer than 1 parameters. [2/1]","correctable":false},
+{"at":[10,36,10,41,6],"severity":"refactor","message":"Avoid parameter lists longer than 1 parameters. [2/1]","correctable":false},
+{"at":[12,29,12,34,6],"severity":"refactor","message":"Avoid parameter lists longer than 1 parameters. [2/1]","correctable":false},
+{"at":[13,23,13,28,6],"severity":"refactor","message":"Avoid parameter lists longer than 1 parameters. [2/1]","correctable":false}],
+"allows": [
+["limit","MaxOptionalParameters","1"],
+["limit","Max","2"]]}
+]
+}

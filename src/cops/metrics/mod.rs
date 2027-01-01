@@ -7,6 +7,7 @@ mod class_length;
 mod cyclomatic_complexity;
 mod method_length;
 mod module_length;
+mod parameter_lists;
 mod perceived_complexity;
 
 use crate::plugin::CopDef;
@@ -19,5 +20,6 @@ pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(cyclomatic_complexity::def());
     cops.push(method_length::def());
     cops.push(module_length::def());
+    cops.push(parameter_lists::def());
     cops.push(perceived_complexity::def());
 }

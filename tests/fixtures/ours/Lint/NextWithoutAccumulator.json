@@ -1,0 +1,27 @@
+{
+"cop": "Lint/NextWithoutAccumulator",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/NextWithoutAccumulator.rb:1", "ruby": "3.4",
+"source": [
+"a.reduce(é) do |b, c|",
+"  next if b",
+"  next",
+"  c",
+"end",
+"a&.inject(0) { |b, c| d { next }; next 1; c }",
+"a.reduce(0) { |b, c| next }",
+"a.reduce(:+) { |b, c| next; c }",
+"a.reduce { |b, c| next; c }",
+"a.reduce(0, :+) { |b, c| next; c }",
+"reduce(0) { d { next }; next; _1 }",
+""],
+"offenses": [
+{"at":[2,3,2,6,4],"severity":"warning","message":"Use `next` with an accumulator argument in a `reduce`.","correctable":false},
+{"at":[11,25,11,28,4],"severity":"warning","message":"Use `next` with an accumulator argument in a `reduce`.","correctable":false}]}
+]
+}

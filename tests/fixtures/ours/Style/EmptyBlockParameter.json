@@ -1,0 +1,26 @@
+{
+"cop": "Style/EmptyBlockParameter",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/EmptyBlockParameter.rb:1", "ruby": "3.4",
+"source": [
+"é { | | 1 }",
+"a do || end",
+"a { |;b| }",
+"a { |b| }",
+"a { 1 }",
+"-> () { 1 }",
+"lambda { || 1 }",
+"super { || }",
+""],
+"offenses": [
+{"at":[1,5,1,7,3],"severity":"convention","message":"Omit pipes for the empty block parameters.","correctable":true,"safe":true,"edits":[[3,7,""]]},
+{"at":[2,6,2,7,2],"severity":"convention","message":"Omit pipes for the empty block parameters.","correctable":true,"safe":true,"edits":[[16,19,""]]},
+{"at":[7,10,7,11,2],"severity":"convention","message":"Omit pipes for the empty block parameters.","correctable":true,"safe":true,"edits":[[73,76,""]]},
+{"at":[8,9,8,10,2],"severity":"convention","message":"Omit pipes for the empty block parameters.","correctable":true,"safe":true,"edits":[[88,91,""]]}]}
+]
+}

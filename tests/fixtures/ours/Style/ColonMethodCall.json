@@ -1,0 +1,53 @@
+{
+"cop": "Style/ColonMethodCall",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/ColonMethodCall.rb:1", "ruby": "3.4",
+"source": [
+"é::b + a::b(1)",
+"A::B(1)",
+"Java::int",
+"Java::é::b",
+"::Java::c",
+"a::b = 1",
+"a::()",
+"a { }::b",
+"A::",
+"  é",
+""],
+"offenses": [
+{"at":[1,2,1,3,2],"severity":"convention","message":"Do not use `::` for method calls.","correctable":true,"safe":true,"edits":[[1,3,"."]]},
+{"at":[1,9,1,10,2],"severity":"convention","message":"Do not use `::` for method calls.","correctable":true,"safe":true,"edits":[[8,10,"."]]},
+{"at":[5,7,5,8,2],"severity":"convention","message":"Do not use `::` for method calls.","correctable":true,"safe":true,"edits":[[50,52,"."]]},
+{"at":[6,2,6,3,2],"severity":"convention","message":"Do not use `::` for method calls.","correctable":true,"safe":true,"edits":[[55,57,"."]]},
+{"at":[7,2,7,3,2],"severity":"convention","message":"Do not use `::` for method calls.","correctable":true,"safe":true,"edits":[[64,66,"."]]},
+{"at":[8,6,8,7,2],"severity":"convention","message":"Do not use `::` for method calls.","correctable":true,"safe":true,"edits":[[74,76,"."]]},
+{"at":[9,2,9,3,2],"severity":"convention","message":"Do not use `::` for method calls.","correctable":true,"safe":true,"edits":[[79,81,"."]]}]},
+{"spec": "ours/Style/ColonMethodCall.rb:12", "ruby": "3.4",
+"source": [
+"A::B::É",
+"::C",
+""],
+"offenses": []},
+{"spec": "ours/Style/ColonMethodCall.rb:15", "ruby": "3.4",
+"source": [
+"A::É",
+"é::É()",
+""],
+"offenses": [{"at":[2,2,2,3,2],"severity":"convention","message":"Do not use `::` for method calls.","correctable":true,"safe":true,"edits":[[6,8,"."]]}]},
+{"spec": "ours/Style/ColonMethodCall.rb:18", "ruby": "3.4",
+"source": [
+"A::É::_a",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"convention","message":"Do not use `::` for method calls.","correctable":true,"safe":true,"edits":[[4,6,"."]]}]},
+{"spec": "ours/Style/ColonMethodCall.rb:20", "ruby": "3.4",
+"source": [
+"A::(1)",
+""],
+"offenses": [{"at":[1,2,1,3,2],"severity":"convention","message":"Do not use `::` for method calls.","correctable":true,"safe":true,"edits":[[1,3,"."]]}]}
+]
+}

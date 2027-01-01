@@ -1,0 +1,84 @@
+{
+"cop": "Style/MethodDefParentheses",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "require_parentheses",
+"SupportedStyles": ["require_parentheses","require_no_parentheses","require_no_parentheses_except_multiline"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/MethodDefParentheses.rb:1", "ruby": "3.4",
+"source": [
+"def é a, b",
+"end",
+"def self.a(b); end",
+"def c \\",
+"  d",
+"end",
+"def e; end",
+"def f(); end",
+""],
+"offenses": [
+{"at":[1,7,1,10,4],"severity":"convention","message":"Use def with parentheses when there are parameters.","correctable":true,"safe":true,"edits":[[5,6,"("],[10,10,")"]]},
+{"at":[5,3,5,3,1],"severity":"convention","message":"Use def with parentheses when there are parameters.","correctable":true,"safe":true,"edits":[[39,41,"("],[45,45,")"]]}],
+"allows": [
+["style","EnforcedStyle",""],
+["style","EnforcedStyle","require_parentheses"],
+["style","EnforcedStyle",""],
+["style","EnforcedStyle","require_parentheses"]]},
+{"spec": "ours/Style/MethodDefParentheses.rb:10", "ruby": "3.4", "config": {"Style/MethodDefParentheses":{"EnforcedStyle":"require_no_parentheses"}},
+"source": [
+"def é(a) b end",
+"def c(d); e end",
+"def f(g) # h",
+"end",
+"def i(*) = 1",
+"def j(*); end",
+"def k(**); end",
+"def l(&); end",
+"def m((a, b)); end",
+"def n(",
+"  a)",
+"end",
+"def o(a,",
+"  b)",
+"end",
+"def p(); end",
+"def q a; end",
+"def r(...); end",
+"def s(*t, **u, &v); end",
+""],
+"offenses": [
+{"at":[1,6,1,8,3],"severity":"convention","message":"Use def without parentheses.","correctable":true,"safe":true,"edits":[[5,6," "],[7,8,";"]]},
+{"at":[2,6,2,8,3],"severity":"convention","message":"Use def without parentheses.","correctable":true,"safe":true,"edits":[[20,21," "],[22,23,""]]},
+{"at":[3,6,3,8,3],"severity":"convention","message":"Use def without parentheses.","correctable":true,"safe":true,"edits":[[36,37," "],[38,39,""]]},
+{"at":[13,6,14,4,8],"severity":"convention","message":"Use def without parentheses.","correctable":true,"safe":true,"edits":[[144,145," "],[151,152,""]]},
+{"at":[16,6,16,7,2],"severity":"convention","message":"Use def without parentheses.","correctable":true,"safe":true,"edits":[[162,163," "],[163,164,""]]},
+{"at":[19,6,19,18,13],"severity":"convention","message":"Use def without parentheses.","correctable":true,"safe":true,"edits":[[204,205," "],[216,217,""]]}],
+"allows": [
+["style","EnforcedStyle",""],
+["style","EnforcedStyle","require_no_parentheses"],
+["style","EnforcedStyle",""],
+["style","EnforcedStyle","require_no_parentheses"],
+["style","EnforcedStyle",""]]},
+{"spec": "ours/Style/MethodDefParentheses.rb:30", "ruby": "3.4", "config": {"Style/MethodDefParentheses":{"EnforcedStyle":"require_no_parentheses_except_multiline"}},
+"source": [
+"def é(a); end",
+"def c(a,",
+"  b)",
+"end",
+"def d a,",
+"  b",
+"end",
+"def e; end",
+""],
+"offenses": [
+{"at":[1,6,1,8,3],"severity":"convention","message":"Use def without parentheses.","correctable":true,"safe":true,"edits":[[5,6," "],[7,8,""]]},
+{"at":[5,7,6,3,6],"severity":"convention","message":"Use def with parentheses when there are parameters.","correctable":true,"safe":true,"edits":[[37,38,"("],[44,44,")"]]}],
+"allows": [
+["style","EnforcedStyle",""],
+["style","EnforcedStyle","require_no_parentheses_except_multiline"],
+["style","EnforcedStyle",""]]}
+]
+}
