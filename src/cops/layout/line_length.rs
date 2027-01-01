@@ -219,14 +219,11 @@ impl LineLength {
 impl LineLength {
     fn breaks<'a>(&self, long: &[u32], cx: &Cx<'a>) -> Breaks<'a> {
         let mut breaks = Breaks::default();
-        let Some(root) = cx.root() else {
-            return breaks;
-        };
+        let nodes = || cx.root().into_iter().flat_map(Node::each_node);
         let text = cx.source().text();
         if text.contains("<<") {
-            let strings = root
-                .each_node()
-                .filter(|n| matches!(n.kind(), Kind::Str | Kind::Dstr | Kind::Xstr));
+            let strings =
+                nodes().filter(|n| matches!(n.kind(), Kind::Str | Kind::Dstr | Kind::Xstr));
             breaks.heredocs = strings.filter(|node| node.is_heredoc()).collect();
         }
         let spans: Vec<Span> = long.iter().map(|&n| cx.source().line_span(n)).collect();
@@ -250,7 +247,7 @@ impl LineLength {
             }
         }
         let mut collections = LineBreakable::default();
-        for node in root.each_node() {
+        for node in nodes() {
             let kind = node.kind();
             let may_break = kind.is_any_block()
                 || kind.is_any_def()

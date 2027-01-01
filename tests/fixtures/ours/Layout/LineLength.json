@@ -32,6 +32,20 @@
 {"at":[3,21,3,37,17],"severity":"convention","message":"Line is too long. [37/20]","correctable":true,"safe":true,"edits":[[66,66,"\n"]]}],
 "allows": [
 ["limit","Max","31"],
-["limit","Max","37"]]}
+["limit","Max","37"]]},
+{"spec": "ours/Layout/LineLength.rb:3", "ruby": "3.4", "config": {"Layout/LineLength":{"Max":20}},
+"source": [
+";# a comment that is long",
+""],
+"offenses": [{"at":[1,21,1,25,5],"severity":"convention","message":"Line is too long. [25/20]","correctable":true,"safe":true,"edits":[[1,1,"\n"]]}],
+"allows": [["limit","Max","25"]]},
+{"spec": "ours/Layout/LineLength.rb:4", "ruby": "3.4", "config": {"Layout/LineLength":{"Max":20}},
+"source": [
+"a;",
+"#",
+";# a comment that is long",
+""],
+"offenses": [{"at":[3,21,3,25,5],"severity":"convention","message":"Line is too long. [25/20]","correctable":true,"safe":true,"edits":[[6,6,"\n"]]}],
+"allows": [["limit","Max","25"]]}
 ]
 }
