@@ -305,6 +305,9 @@ impl<'s> Translator<'s> {
             }
             TokenKind::InterpolationBegin => &["tSTRING_DBEG"],
             TokenKind::InterpolationEnd => &["tSTRING_DEND"],
+            TokenKind::PrefixOperator if text == "+" && self.is_before_number(span) => {
+                &["tUNARY_NUM"]
+            }
             TokenKind::Number => return self.number(span, text),
             TokenKind::Character => {
                 words = exactly(text, part(1, 0));
@@ -340,7 +343,12 @@ impl<'s> Translator<'s> {
         Some(())
     }
 
-    fn number(&mut self, mut span: Span, text: &str) -> Option<()> {
+    fn is_before_number(&self, sign: Span) -> bool {
+        self.peek(0)
+            .is_some_and(|next| next.kind == TokenKind::Number && next.span.start == sign.end)
+    }
+
+    fn number(&mut self, span: Span, text: &str) -> Option<()> {
         let digits = text.strip_prefix('+').unwrap_or(text);
         let has_base = digits.starts_with('0')
             && digits[1..].starts_with(|c: char| c.is_ascii_alphabetic() && !"eEri".contains(c));
@@ -350,11 +358,6 @@ impl<'s> Translator<'s> {
             _ if !has_base && digits.contains(['.', 'e', 'E']) => &["tFLOAT"],
             _ => &["tINTEGER"],
         };
-        if digits.len() < text.len() && kind == ["tINTEGER"] {
-            let sign = Span::new(span.start, span.start + 1);
-            self.push(&["tUNARY_NUM"], sign, Words::Part(sign));
-            span.start += 1;
-        }
         // The text is that of the number.
         let is_plain = kind == ["tINTEGER"]
             && digits.bytes().all(|byte| byte.is_ascii_digit())
