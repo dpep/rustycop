@@ -522,6 +522,12 @@ explained:
   err: |
     Unrecognized cop: Style/Copyrigth.
     Did you mean? Style/Copyright
+- args: "--show-docs-url GuardClause"
+  status: 2
+  out: "\n"
+  err: 'Unrecognized cop: GuardClause.
+
+    '
 - args: "--explain"
   status: 2
   out: ''

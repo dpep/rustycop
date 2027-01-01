@@ -1,4 +1,4 @@
-//! `--explain` and `--show-docs-url`. What a cop is comes first, in RuboCop's
+//! `--explain`, `--docs` and `--show-docs-url`. What a cop is comes first, in RuboCop's
 //! words and layout (`CopExplanation`, `CopDocumentation`); what this project
 //! makes of it comes after.
 
@@ -84,7 +84,8 @@ pub(super) fn explain(
     }
 }
 
-pub(super) fn show_docs_url(
+/// `--docs`: where to read about cops, named as for `--explain`.
+pub(super) fn docs(
     names: &[String],
     options: &Options,
     env: &Env,
@@ -92,21 +93,65 @@ pub(super) fn show_docs_url(
     linter: &dyn Linter,
 ) -> Result<u8, Stop> {
     let (project, _) = Project::load(options, env, io, linter)?;
-    let links = Links::new(env, io.out_is_terminal);
     let (cops, mut unknown) = project.find(names)?;
-    if names.is_empty() {
-        writeln!(io.out, "{}", links.url(DOCS_URL))?;
-    }
-    for cop in cops {
-        if let Some(url) = docs_url(&cop, &project.config) {
-            writeln!(io.out, "{}", links.url(&url))?;
-        }
-    }
-    writeln!(io.out)?;
+    write_docs_urls(names, &cops, &project.config, env, io)?;
     if project.is_broken {
         unknown.extend(project.unread);
     }
     finish(unknown)
+}
+
+/// RuboCop's `--show-docs-url`, for scripts: full names, and config must load.
+pub(super) fn show_docs_url(
+    names: &[String],
+    options: &Options,
+    env: &Env,
+    io: &mut Io<'_>,
+    linter: &dyn Linter,
+) -> Result<u8, Stop> {
+    let (mut store, config) = load_config(options, env, linter, options.force_default_config)?;
+    warn_all(&mut store, &mut Vec::new(), io.err)?;
+    let is_known = |name: &&String| config.registry().index(name).is_some();
+    let (cops, unknown): (Vec<&String>, Vec<&String>) = names.iter().partition(is_known);
+    let cops: Vec<String> = cops.into_iter().cloned().collect();
+    write_docs_urls(names, &cops, &config, env, io)?;
+    writeln!(io.out)?;
+    let complaint =
+        |name: &String| with_advice(format!("Unrecognized cop: {name}."), name, &config);
+    finish(unknown.into_iter().map(complaint).collect())
+}
+
+fn write_docs_urls(
+    names: &[String],
+    cops: &[String],
+    config: &Config,
+    env: &Env,
+    io: &mut Io<'_>,
+) -> Result<(), Stop> {
+    let links = Links::new(env, io.out_is_terminal);
+    if names.is_empty() {
+        writeln!(io.out, "{}", links.url(DOCS_URL))?;
+    }
+    for url in cops.iter().filter_map(|cop| docs_url(cop, config)) {
+        writeln!(io.out, "{}", links.url(&url))?;
+    }
+    Ok(())
+}
+
+fn load_config(
+    options: &Options,
+    env: &Env,
+    linter: &dyn Linter,
+    force_default: bool,
+) -> Result<(ConfigStore, Arc<Config>), LoadError> {
+    let load = LoadOptions {
+        plugins: linter.plugins(),
+        ..options.load.clone()
+    };
+    let config = options.config.as_deref().filter(|_| !force_default);
+    let mut store = ConfigStore::new(env.clone(), load, config, force_default)?;
+    let config = store.for_cwd()?;
+    Ok((store, config))
 }
 
 /// Said last, so that a typo doesn't hide what the good names show.
@@ -136,16 +181,7 @@ impl Project {
         io: &mut Io<'_>,
         linter: &dyn Linter,
     ) -> Result<(Self, ConfigStore), Stop> {
-        let load = |force_default| {
-            let load = LoadOptions {
-                plugins: linter.plugins(),
-                ..options.load.clone()
-            };
-            let config = options.config.as_deref().filter(|_| !force_default);
-            let mut store = ConfigStore::new(env.clone(), load, config, force_default)?;
-            let config = store.for_cwd()?;
-            Ok::<_, LoadError>((store, config))
-        };
+        let load = |force_default| load_config(options, env, linter, force_default);
         let mut unread = None;
         let mut is_broken = false;
         let loaded = load(options.force_default_config);

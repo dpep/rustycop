@@ -561,7 +561,7 @@ fn explain_answers_although_config_is_broken() {
     assert!(err.contains("It may come from config, which can't be read: invalid"));
     assert_eq!(status, 2);
 
-    let (status, out, err) = explained(&project, "--show-docs-url Style/For");
+    let (status, out, err) = explained(&project, "--docs Style/For");
     assert!(out.contains("#stylefor") && err.contains("invalid EnforcedStyle"));
     assert_eq!(status, 2);
 }
@@ -680,4 +680,27 @@ fn a_terminal_gets_a_hint_about_the_most_frequent_cop() {
     assert_eq!(run_with(args, false, false), 0);
     assert_eq!(run_with(args, true, true), 0);
     assert_eq!(run_with(&format!("{args} -f quiet"), true, false), 0);
+}
+
+#[test]
+fn docs_takes_the_names_that_explain_takes() {
+    let project = Project::new("docs", [(".rubocop.yml", String::new())]);
+    let url = "https://docs.rubocop.org/rubocop/cops_style.html#styleguardclause\n";
+    for (args, expected) in [
+        ("--docs", (0, "https://docs.rubocop.org/rubocop\n", "")),
+        ("--docs GuardClause", (0, url, "")),
+        (
+            "--docs GuardClose",
+            (2, "", "Did you mean Style/GuardClause?"),
+        ),
+        ("--docs heredoc", (2, "", "Cops about that: ")),
+        (
+            "--show-docs-url GuardClause",
+            (2, "\n", "Style/GuardClause has that name."),
+        ),
+    ] {
+        let (status, out, err) = explained(&project, args);
+        assert_eq!((status, out.as_str()), (expected.0, expected.1), "{args}");
+        assert!(err.contains(expected.2), "{args}: {err}");
+    }
 }

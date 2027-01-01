@@ -6,8 +6,12 @@
   the same report. Results are cached; an unchanged run doesn't start Ruby. Without RuboCop the run exits 2;
   `--no-fallback` skips those cops and lists them. Set `RUSTYCOP_RUBOCOP` to choose the command.
 - `--explain COP` says what a cop does, without Ruby, and then why it is on or off in this project: the file and line
-  that decide, its settings, who runs it, and what to type next. Short names such as `GuardClause` work.
-- `--show-docs-url` prints the address of a cop's documentation, as RuboCop's does.
+  that decide, its settings, who runs it, and what to type next. Short names such as `GuardClause` work, and so does a
+  broken config. `--explain COP FILE` says whether the cop applies to that file, and what keeps it off.
+- `--docs COP` prints the address of a cop's documentation. Short names work here too. RuboCop's spelling,
+  `--show-docs-url`, behaves as in RuboCop.
+- On a terminal, a run with offenses ends with a line on stderr that names `--explain` for the most frequent cop. `CI`
+  and `-f quiet` leave it out.
 - Most config errors name the file and line, suggest the nearest cop, parameter or style, and say when a missing gem is
   probably due to the wrong Ruby. These lines start with `  --> `, after RuboCop's own words.
 - Reads RuboCop's config, todo files, directives and command line, and prints its formats. Options that apply

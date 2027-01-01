@@ -120,6 +120,7 @@ projects:
       - --explain Style/Copyrigth,Style/GuardClause,Style
       - --show-docs-url
       - --show-docs-url Acme/NoSleep,Style/For,Style/Copyrigth
+      - --show-docs-url GuardClause
       - --explain
       - --explain Style/For a.rb gone.rb
   pending:

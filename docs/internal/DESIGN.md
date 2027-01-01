@@ -330,7 +330,8 @@ Where RuboCop's own fix breaks a file, we leave the file alone, report the cop, 
   `-f quiet`.
 - **Which line decided** is found by reading the config files again, and only for an answer or an error that shows it,
   so that a normal run doesn't keep the lines (`src/config/origin.rs`).
-- **Links**: `--show-docs-url` as in RuboCop, with the `DocumentationBaseURL` that plugins set, and the style guide.
+- **Links**: `--docs COP`, with the names that `--explain` takes, the `DocumentationBaseURL` that plugins set, and the
+  style guide. `--show-docs-url` is RuboCop's, and as strict, since scripts use it.
   Clickable where the terminal can do it.
 - **A format that teaches**, chosen with `-f`: the code, the fix, and how to learn more. The default output stays
   RuboCop's.

@@ -266,6 +266,9 @@ impl Run {
         if let Some(names) = &options.explain {
             return explain::explain(names, options, env, io, linter);
         }
+        if let Some(names) = &options.docs {
+            return explain::docs(names, options, env, io, linter);
+        }
         if let Some(names) = &options.show_docs_url {
             return explain::show_docs_url(names, options, env, io, linter);
         }
