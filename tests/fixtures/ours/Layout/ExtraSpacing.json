@@ -944,6 +944,13 @@
 "source": [
 "  # a",
 ""],
-"offenses": []}
+"offenses": []},
+{"spec": "ours/Layout/ExtraSpacing.rb:589", "ruby": "3.4",
+"source": [
+"abcde        = 1",
+"\\",
+"# a",
+""],
+"offenses": [{"at":[1,6,1,12,7],"severity":"convention","message":"Unnecessary spacing detected.","correctable":true,"safe":true,"edits":[[5,12,""]]}]}
 ]
 }

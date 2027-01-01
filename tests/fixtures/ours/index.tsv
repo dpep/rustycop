@@ -20,7 +20,7 @@ Layout/EmptyLinesAroundExceptionHandlingKeywords	1	87f4323f2f991726
 Layout/EmptyLinesAroundMethodBody	2	01526e6ab8e3af3a
 Layout/EndAlignment	7	d9be7cedb587648c
 Layout/EndOfLine	15	115df4e31a9ae7ec
-Layout/ExtraSpacing	31	66e85695eb91158a
+Layout/ExtraSpacing	32	775d65c610f6cd90
 Layout/FirstArgumentIndentation	11	d1ff30bd94eda72a
 Layout/FirstArrayElementIndentation	7	bf44bf9e14f3a983
 Layout/FirstHashElementIndentation	10	9d4e671ed88945c8

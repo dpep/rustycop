@@ -1,7 +1,6 @@
 //! Extra space that lines code up with the lines around it: RuboCop's
 //! `PrecedingFollowingAlignment`. A cop that uses it says `tokens()` in `interests`.
 
-use super::parser_tokens::last_token_start;
 use super::util::is_space;
 use crate::plugin::{Cx, Kind, Part, Span, Token, TokenKind};
 use std::rc::Rc;
@@ -124,7 +123,7 @@ fn operators<'a>(cx: &mut Cx<'a>) -> Rc<Operators> {
     }
     let made = Rc::new(Operators {
         by_line: lines,
-        last_line: last_token_start(tokens, cx).map_or(0, |start| cx.line(start)),
+        last_line: tokens.last().map_or(0, |last| cx.line(last.span.start)),
     });
     *cx.state() = Some(made.clone());
     made
