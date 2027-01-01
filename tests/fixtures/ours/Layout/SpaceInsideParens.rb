@@ -70,3 +70,8 @@ a = foo(b( <<~A, # b
   b
 A
   2))
+#--- {"config":{"EnforcedStyle":"compact"}}
+f ()
+#--- {"config":{"EnforcedStyle":"space"}}
+f ()
+f ( )

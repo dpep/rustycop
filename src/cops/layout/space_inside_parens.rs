@@ -54,10 +54,11 @@ impl Cop for SpaceInsideParens {
                 }
                 continue;
             }
+            if cx.text(left.span.join(right.span)) == "()" {
+                continue;
+            }
             if after_open && before_close {
-                if !between.is_empty() {
-                    report_extra(between, cx);
-                }
+                report_extra(between, cx);
                 continue;
             }
             let consecutive = after_open && opens(right) || closes(left) && before_close;

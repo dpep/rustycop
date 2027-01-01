@@ -113,6 +113,17 @@
 {"at":[16,9,16,9,1],"severity":"convention","message":"No space inside parentheses detected.","correctable":true,"safe":true,"edits":[[151,151," "]]},
 {"at":[16,11,16,11,1],"severity":"convention","message":"No space inside parentheses detected.","correctable":true,"safe":true,"edits":[[153,153," "]]},
 {"at":[20,9,20,9,1],"severity":"convention","message":"No space inside parentheses detected.","correctable":true,"safe":true,"edits":[[180,180," "]]},
-{"at":[23,4,23,4,1],"severity":"convention","message":"No space inside parentheses detected.","correctable":true,"safe":true,"edits":[[202,202," "]]}]}
+{"at":[23,4,23,4,1],"severity":"convention","message":"No space inside parentheses detected.","correctable":true,"safe":true,"edits":[[202,202," "]]}]},
+{"spec": "ours/Layout/SpaceInsideParens.rb:73", "ruby": "3.4", "config": {"Layout/SpaceInsideParens":{"EnforcedStyle":"compact"}},
+"source": [
+"f ()",
+""],
+"offenses": []},
+{"spec": "ours/Layout/SpaceInsideParens.rb:75", "ruby": "3.4", "config": {"Layout/SpaceInsideParens":{"EnforcedStyle":"space"}},
+"source": [
+"f ()",
+"f ( )",
+""],
+"offenses": []}
 ]
 }
