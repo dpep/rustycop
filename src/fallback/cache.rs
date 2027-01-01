@@ -3,7 +3,7 @@
 
 use crate::config::{Config, Env, Value, join};
 use std::collections::HashSet;
-use std::hash::{DefaultHasher, Hash, Hasher};
+use std::hash::{BuildHasher, DefaultHasher, Hash, Hasher, RandomState};
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -95,8 +95,10 @@ impl Cache {
         let Some(path) = self.path(name) else {
             return;
         };
-        let number = self.written.fetch_add(1, Ordering::Relaxed);
-        let part = path.with_extension(format!("{}-{number}", std::process::id()));
+        self.written.fetch_add(1, Ordering::Relaxed);
+        // Containers that share a cache have the same process ids.
+        let random = RandomState::new().build_hasher().finish();
+        let part = path.with_extension(format!("{random:016x}"));
         let text = format!("{}\n{body}", header(body));
         let written = path
             .parent()
