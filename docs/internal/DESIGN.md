@@ -141,6 +141,10 @@ Until then, `-a`, `-A` and `--auto-gen-config` hand the whole command to RuboCop
 
 ### D4. Custom cops: Ruby as they are, YAML, or Rust
 
+**Ruby is the main way to write a cop**, new ones included: it is what authors know, and RuboCop's documentation and
+specs apply. YAML rules are a small extra for teams that want neither Ruby nor Rust. Rust is for cops where speed
+matters most. Effort goes in that order.
+
 **Existing Ruby cops run unchanged.** A team switches tools without porting anything; porting is an option for speed,
 never a condition. How a Ruby cop runs is our concern and not its author's:
 
