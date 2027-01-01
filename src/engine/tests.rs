@@ -75,6 +75,7 @@ fn what_older_parsers_read_differently_is_left_to_rubocop() {
         ((3, 3), "a\n \\\n"),
         ((3, 3), "a\n\\\n__END__"),
         ((3, 3), "-\\\n1"),
+        ((3, 3), "class # a\nB\nend"),
     ];
     for (ruby, source) in since {
         let before = match ruby {

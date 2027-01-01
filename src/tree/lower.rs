@@ -635,6 +635,10 @@ impl<'t> Lower<'t> {
                 )
             }
             Any::Class(n) => {
+                let after = &self.source[n.class_keyword_loc().end as usize..];
+                if after.trim_ascii_start().starts_with(b"#") {
+                    self.since(PRISM, "a comment right after `class`, whose token is first");
+                }
                 let id = self.open(Kind::Class, 0);
                 self.part(Part::Keyword, n.class_keyword_loc());
                 self.part(Part::Operator, n.inheritance_operator_loc());
