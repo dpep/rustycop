@@ -1,0 +1,7 @@
+/target
+**/*.rs.bk
+.DS_Store
+/tmp
+.release.conf
+.claude/worktrees/
+CLAUDE.local.md

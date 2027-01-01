@@ -1,0 +1,26 @@
+[package]
+name = "rustycop"
+version = "0.0.0"
+edition = "2024"
+description = "A very fast RuboCop replacement with a plugin API for custom cops"
+license = "MIT"
+repository = "https://github.com/dpep/rustycop"
+keywords = ["ruby", "rubocop", "linter", "prism"]
+categories = ["development-tools", "command-line-utilities"]
+include = ["/src/**", "/README.md", "/LICENSE*", "/CHANGELOG.md"]
+
+[dependencies]
+# Exact, and the pair moves together with the prism gem RuboCop loads: a
+# different version parses and words errors differently.
+ruby-prism = "=2.3.0"
+ruby-prism-sys = "=2.3.0"
+
+[lints.rust]
+unreachable_pub = "warn"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "deny"
+dbg_macro = "deny"
+
+[profile.release]
+lto = "thin"

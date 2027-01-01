@@ -1,0 +1,200 @@
+# rustycop design
+
+Evidence is in [research/](research/), including the [design review](research/design-review.md).
+
+## What we are building
+
+A drop-in RuboCop replacement: same config, command line, offenses and exit codes, at a small
+multiple of the cost of parsing. Projects can add their own cops as YAML rules or as Rust, on the same
+API the built-in cops use.
+
+**Principles, in the order they win arguments**
+
+1. **Right before fast.** An offense that differs from RuboCop 1.93.0 is a bug, or is listed in
+   `known-differences` with a reason.
+2. **Never skip silently.** A cop we can't run goes to RuboCop or is named in the output.
+3. **One API.** Built-in cops get nothing that plugin authors don't. Two things that carry cop names are
+   engine stages instead: `Lint/Syntax`, and `Lint/RedundantCopDisableDirective`, which reads every cop's
+   offenses, the fallback's included.
+4. **Fast by default.** The easy way to write a cop is the fast way. Slow choices are spelled out.
+
+## Shape
+
+```text
+discover files -> resolve config -> [ per file, in parallel:
+    read -> parse (Prism) -> lower (our tree) -> directives -> pick plan -> one scan, dispatching cops ]
+  + RuboCop fallback for cops we don't have -> merge -> redundant directives -> format -> exit code
+```
+
+One crate, `rustycop`, with a library and a binary. A project with Rust cops builds its own small binary
+that registers a plugin and calls `rustycop::cli::main()`.
+
+```text
+src/
+  source/    bytes, offsets to line and column, CRLF, BOM, __END__, tokens, comments
+  tree/      node records, lowering from Prism, Node views     (the only code that sees Prism)
+  cop/       Cop trait, Interests, Cx, Offense, Fixer, registry, Plugin
+  engine/    plan, scan, per-file state, panic isolation, parallel run
+  pattern/   NodePattern parser and matcher; YAML rules
+  config/    YAML, loading, inheritance, departments, path matching, target versions
+  directive/ rubocop:disable and friends
+  fallback/  the RuboCop child and its cache
+  cli/       arguments, formatters, exit codes
+  cops/      built-in cops: cops/<department>/<name>.rs, plus cops/support/ for shared helpers
+```
+
+Directives come before the scan for two reasons: whether an offense is suppressed decides whether its fix
+runs (D3), and `# rubocop:enable X` can switch on a disabled cop for one file. The plan is therefore picked by
+config plus the set of opted-in cops, and cached on that pair.
+
+## Decisions
+
+### D1. Cops see our tree, never Prism
+
+Each file becomes one preorder array of 24-byte records (start, end, parent, next, name, kind, flags)
+in the parser gem's shape: a block is the parent of its call, single statements are bare, arguments are
+flat. Children of `i` start at `i + 1`; `next` skips a subtree.
+
+- **Why:** RuboCop's cops and every custom NodePattern are written against that shape, and 286 cop files
+  look at parents. rbcop has several partial views and calls unifying them a rewrite.
+- **Cost:** 14% of parse instructions; node counts within 0.05% of RuboCop's tree on mastodon.
+- **Absent children and values.** NodePattern is positional: `(send nil? :foo)` and `(if _ nil? _)` see
+  missing children, and symbols or numbers that are not nodes. Presence bits in `flags` record which
+  optional children exist, and `Node::slots()` iterates over `Node`, `Nil`, `Name` and `Value`. It is an
+  iterator because finding slot `i` walks siblings, so indexing in a loop would be quadratic. One table per
+  kind describes the slots; the lowering, the typed views and the matcher all use it.
+- **Values.** Unescaped string contents and numbers live in a side table, filled during lowering.
+- **Locations.** `node.loc(Part::Selector)` and friends return `Option<Span>`. About 410 cop files need them.
+- `Node` has no `==`. RuboCop's is structural, so we offer `is()` (same node) and `same_code()`.
+- Past a depth limit, a file goes to the fallback. Lowering is generated from Prism's `config.json`, not its visitor hooks, which
+  skip typed children.
+
+### D2. One linear scan, dispatched by kind and call name
+
+```rust
+pub struct CopDef {
+    pub name: Cow<'static, str>,
+    pub meta: CopMeta,
+    pub new: Arc<dyn Fn(&CopConfig) -> Result<Box<dyn Cop>, ConfigError> + Send + Sync>,
+}
+
+pub trait Cop: Send + Sync {
+    fn interests(&self) -> Interests;
+    fn on_start<'a>(&self, cx: &mut Cx<'a>) {}
+    fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {}
+    fn on_leave<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {}
+    fn on_end<'a>(&self, cx: &mut Cx<'a>) {}
+}
+
+Interests::new().sends(&["puts", "p"])       // `puts`, not `a&.puts`, as RuboCop's on_send
+Interests::new().calls(&["puts", "p"])       // both
+Interests::new().kinds(&[Kind::Def])
+Interests::new().leave(&[Kind::Class])
+Interests::new().blocks_of(&["describe"])    // blocks whose call has this name
+Interests::new().every_call()                // allowed, and visible in review
+```
+
+- **A cop is built from its config**, so options and regexes are parsed once. `cfg.for_cop("Layout/LineLength")`
+  reads another cop's options, as about 60 RuboCop files do.
+- **`kinds(&[Kind::Send])` panics** and points to `every_call()`.
+- A `Plan` holds the dispatch tables and is shared across files.
+- Cops are immutable. Per-file state is `cx.state::<T>()` and holds `NodeId`s, not `Node`s. Facts that several
+  cops need (tokens, comments, variable scopes) are computed once per file, on first use.
+- Order between cops matters only when corrections are merged. Duplicate offenses never cross cops.
+- A panic in a cop becomes a reported cop error for that file.
+
+### D3. A cop computes its fix when it reports
+
+`cx.offense(at, message)` and `cx.offense_with_fix(at, message, |fixer, cx| ...)`. Reporting does three things, in
+order:
+
+1. Drop the offense if this cop already reported the same range.
+2. Mark it suppressed if a directive covers any of its lines.
+3. Otherwise run the fix at once, in every mode.
+
+`correctable` is true when the fix produced an edit and the cop's `AutoCorrect` is not disabled. No cop declares
+it: 13 of 351 cops that fired on our corpora give mixed answers. RuboCop's JSON prints the edits, and some fixes change
+what the cop reports next. So **a cop is ported together with its fix**. What comes later is *applying* fixes.
+
+Until then, `-a`, `-A` and `--auto-gen-config` hand the whole command to RuboCop and say so.
+
+### D4. Two ways to write a custom cop
+
+**YAML rules** use NodePattern syntax, so moving a cop is mostly pasting its pattern:
+
+```yaml
+Acme/NoSleep:
+  message: "Don't sleep in tests; use `travel_to`."
+  severity: warning
+  pattern: "(send {nil? (const nil? :Kernel)} :sleep ...)"
+  path: "spec/**/*_spec.rb"
+  not_within: "(block (send nil? :travel_to ...) ...)"
+```
+
+Conditions in the first release: `within`/`not_within`, `path`/`not_path`, `file_has`/`file_lacks`, and
+`source`. Patterns plus the first three cover 96 of the 148 cops in the census. They share captures with the
+main pattern.
+A rule compiles to an ordinary `Cop` and gets its interests from the pattern's root. Rules carry their own
+passing and failing examples, run by `rustycop --test-rules`.
+
+**Rust plugins** use the `Cop` trait and register a department, its cops and a `default.yml`. The API is marked
+unstable until the proof cops and one porting batch have used it. A test holds `src/cops/` to the public API: it
+may import only `rustycop::plugin` and `cops::support`.
+
+No scripting tier: the census found too few cops that need one. Converting Ruby cops to YAML
+automatically is a later tool that writes rules for a person to review.
+
+### D5. Config and directives follow RuboCop's code closely
+
+Port the loader instead of designing one: libyaml-compatible YAML 1.1, `inherit_from`, `inherit_gem`,
+`inherit_mode`, departments, pending cops, per-directory configs, target versions, versions from the
+lockfile. Each distinct config resolves once. Include/Exclude lists are matched once per file, giving one bit
+per cop.
+
+The registry knows every cop name, including ones only RuboCop can run, so a directive that names one is never
+called redundant.
+
+### D6. RuboCop fallback, with a cache that stays warm
+
+Cops we lack run in one RuboCop child, and its offenses merge into ours. Results are cached per source
+file, keyed on content, config, gem versions and the external checksums of *enabled* cops only. rbcop keys on
+loaded cops, and so re-lints everything on each discourse run.
+
+- On a full hit, Ruby never starts.
+- `--no-fallback` skips those cops and lists them, in the JSON as well.
+- Native results are not cached: linting again costs about as much as checking a cache.
+
+### D7. Command line
+
+RuboCop's flags and meanings win wherever they exist, including `-f json` and exit codes 0, 1 and 2. House
+conventions fill the gaps: diagnostics on stderr, `--profile`, `--completions`, `--version`. Where a house
+short flag clashes with a RuboCop one, RuboCop's meaning stands.
+
+### D8. Proof
+
+- **Fixtures recorded by running RuboCop's own specs** at v1.93.0: source, config, full expected offenses.
+  Committed with RuboCop's MIT notice, so `cargo test` needs no Ruby.
+- **Corpus runs** against real RuboCop on pinned public repositories, with all cops on.
+- **`known-differences`** fails on unlisted differences and on stale entries.
+- A cop that never fired counts as unexercised, not as passing. The harness has tests that it can fail.
+- The comparison includes each offense's correction, in characters.
+- **Performance gate:** exact callback counts per cop. Instruction counts can follow.
+
+### D9. Performance budget
+
+About 210 CPU ms per 1,000 files for 600 cops, five times read + parse + lower. That leaves about 0.24 ms per cop
+per 1,000 files. Cop bodies are unmeasured, so the ten costliest cops in rbcop are ported early to
+test it.
+
+## Build order
+
+1. **Skeleton**: core types, module boundaries, gate.
+2. **Foundation**, three lanes: engine and tree; config, directives and CLI; conformance recorder and harness.
+3. **API proof**, each cop with its fix: TrailingCommaInArguments, StringLiterals, IndentationWidth,
+   UselessAssignment, GuardClause, NestedTernaryOperator, RedundantParentheses, SpaceInsideParens, and
+   `Discourse/Services/EmptyLinesAroundBlocks` as an outside author. Then the ten costliest, against the budget.
+   The trait may change here, and only here.
+4. **Fallback**, which makes the tool usable on real projects.
+5. **NodePattern and YAML rules.**
+6. **Port in batches** grouped by shared helper.
+7. Applying fixes (`-a`), then the plugin gems.
