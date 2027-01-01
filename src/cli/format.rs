@@ -61,12 +61,13 @@ impl Format {
         found.map_or(name, |(_, long, _)| long)
     }
 
-    pub(crate) fn from_name(name: &str) -> Result<Self, String> {
+    /// `None` for one that only RuboCop has: one of its own, or a class.
+    pub(crate) fn from_name(name: &str) -> Result<Option<Self>, String> {
         let found = FORMATS
             .iter()
             .find(|(short, long, _)| name == *short || name == *long);
         match found {
-            Some((_, _, Some(format))) => Ok(*format),
+            Some((_, _, format)) => Ok(*format),
             None if !name.starts_with(|c: char| c.is_ascii_uppercase() || c == ':') => {
                 let names: Vec<String> = FORMATS.iter().map(|f| f.1.to_string()).collect();
                 let hint = similar_to(name, &names).map(|n| format!(" Did you mean? \"{n}\""));
@@ -76,11 +77,7 @@ impl Format {
                     "Formatter \"{name}\" not found.{hint}{POINTER}rustycop has: {ours}"
                 ))
             }
-            _ => Err(format!(
-                "rustycop does not support the formatter \"{name}\". It has: {}. Run `rubocop` \
-                     for others.",
-                supported()
-            )),
+            None => Ok(None),
         }
     }
 }

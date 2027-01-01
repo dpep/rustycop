@@ -984,6 +984,10 @@ fn a_command_that_rubocop_would_run_without_cops_of_ours_is_refused() {
         ("layout", "", "-x", ""),
         ("in-ruby", "require: ./no_bad.rb", "-a", ""),
         ("listing", "require: ./other.rb", "-L", ""),
+        ("format", "", "-f junit", on),
+        ("format-off", off, "-f junit a.rb", ""),
+        ("formatter", off, "-f simple -f My::Formatter a.rb", ""),
+        ("server", "", "--server-status", ""),
     ] {
         let files = [
             (".rubocop.yml", config),

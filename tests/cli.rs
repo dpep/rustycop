@@ -75,9 +75,9 @@ fn stdin_is_linted_under_its_path() {
 #[test]
 fn an_unknown_option_is_an_error() {
     let root = project("usage");
-    let run = rustycop(&root, &["--lsp"], "");
+    let run = rustycop(&root, &["--nope"], "");
     assert_eq!((run.status.code(), text(&run.stdout)), (Some(2), ""));
-    assert!(text(&run.stderr).contains("does not support `--lsp`"));
+    assert!(text(&run.stderr).contains("invalid option: --nope"));
     std::fs::remove_dir_all(root).unwrap();
 }
 

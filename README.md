@@ -37,7 +37,7 @@ rustycop --format json
 rustycop --explain GuardClause    # what a cop does, and why it is on or off here
 ```
 
-It reads the same `.rubocop.yml`, todo files, cops from gems and `rubocop:disable` comments. It prints the same output and has the same exit codes. If it doesn't support an option, it says so and exits with 2. `rustycop --help` lists what it supports.
+It reads the same `.rubocop.yml`, todo files, cops from gems and `rubocop:disable` comments. It prints the same output and has the same exit codes. Options and formats that it doesn't have itself, such as `--lsp` or `-f junit`, run your project's RuboCop. `rustycop --help` lists what it has.
 
 ## How it works
 

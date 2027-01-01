@@ -19,11 +19,10 @@ use Takes::{Maybe, Nothing, Value};
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum Support {
     Yes,
-    /// Needs corrections applied, so RuboCop runs the whole command.
+    /// We don't have it, so RuboCop runs the whole command.
     RunsRuboCop,
-    No,
 }
-use Support::{No, RunsRuboCop, Yes};
+use Support::{RunsRuboCop, Yes};
 
 struct Flag {
     name: &'static str,
@@ -87,7 +86,7 @@ const FLAGS: &[Flag] = &[
     flag("stdin", Some('s'), Value, Yes, "FILE  Read the source from stdin, as if it were FILE"),
     flag("fail-fast", Some('F'), Nothing, Yes, "Stop after the first file with offenses, newest first"),
     flag("fail-level", None, Value, Yes, "SEVERITY  Lowest severity that fails the run"),
-    flag("format", Some('f'), Value, Yes, "NAME  progress, simple, clang, json, emacs, quiet, files, offenses, github"),
+    flag("format", Some('f'), Value, Yes, "NAME  progress, simple, clang, json, emacs, quiet, files, offenses, github; RuboCop writes its others"),
     flag("out", Some('o'), Value, Yes, "FILE  Write the preceding format to a file"),
     either("display-cop-names", Some('D'), Yes, "Name the cop in messages (default)"),
     flag("extra-details", Some('E'), Nothing, Yes, "Add details to messages"),
@@ -109,25 +108,25 @@ const FLAGS: &[Flag] = &[
     flag("plugin", None, Value, RunsRuboCop, ""),
     flag("require", Some('r'), Value, RunsRuboCop, ""),
     flag("for-rubocop", None, Nothing, Yes, "How a Ruby class asks for cops in Rust, see docs/custom-cops.md"),
-    flag("raise-cop-error", None, Nothing, No, ""),
-    flag("editor-mode", None, Nothing, No, ""),
-    flag("changed", None, Maybe, No, ""),
-    flag("display-only-failed", None, Nothing, No, ""),
-    flag("display-only-safe-correctable", None, Nothing, No, ""),
-    flag("max-offenses-per-cop", None, Value, No, ""),
-    flag("list-enabled-cops-for", None, Value, No, ""),
-    flag("init", None, Nothing, No, ""),
-    flag("debug", Some('d'), Nothing, No, ""),
-    flag("memory", None, Nothing, No, ""),
-    flag("lsp", None, Nothing, No, ""),
-    flag("mcp", None, Nothing, No, ""),
-    either("server", None, No, ""),
-    flag("restart-server", None, Nothing, No, ""),
-    flag("start-server", None, Nothing, No, ""),
-    flag("stop-server", None, Nothing, No, ""),
-    flag("server-status", None, Nothing, No, ""),
-    flag("no-detach", None, Nothing, No, ""),
-    flag("report-unused-todo-entries", None, Nothing, No, ""),
+    flag("raise-cop-error", None, Nothing, RunsRuboCop, ""),
+    flag("editor-mode", None, Nothing, RunsRuboCop, ""),
+    flag("changed", None, Maybe, RunsRuboCop, ""),
+    flag("display-only-failed", None, Nothing, RunsRuboCop, ""),
+    flag("display-only-safe-correctable", None, Nothing, RunsRuboCop, ""),
+    flag("max-offenses-per-cop", None, Value, RunsRuboCop, ""),
+    flag("list-enabled-cops-for", None, Value, RunsRuboCop, ""),
+    flag("init", None, Nothing, RunsRuboCop, ""),
+    flag("debug", Some('d'), Nothing, RunsRuboCop, ""),
+    flag("memory", None, Nothing, RunsRuboCop, ""),
+    flag("lsp", None, Nothing, RunsRuboCop, ""),
+    flag("mcp", None, Nothing, RunsRuboCop, ""),
+    either("server", None, RunsRuboCop, ""),
+    flag("restart-server", None, Nothing, RunsRuboCop, ""),
+    flag("start-server", None, Nothing, RunsRuboCop, ""),
+    flag("stop-server", None, Nothing, RunsRuboCop, ""),
+    flag("server-status", None, Nothing, RunsRuboCop, ""),
+    flag("no-detach", None, Nothing, RunsRuboCop, ""),
+    flag("report-unused-todo-entries", None, Nothing, RunsRuboCop, ""),
     flag("autocorrect", Some('a'), Nothing, RunsRuboCop, "Correct offenses, safe ones only"),
     flag("autocorrect-all", Some('A'), Nothing, RunsRuboCop, "Correct offenses"),
     flag("auto-correct", None, Nothing, RunsRuboCop, ""),
@@ -232,7 +231,6 @@ pub(crate) struct Options {
     pub(crate) help: bool,
     /// The option that makes RuboCop run the whole command.
     pub(crate) needs_rubocop: Option<String>,
-    unsupported: Option<String>,
     /// Names of the options given.
     given: Vec<&'static str>,
 }
@@ -369,10 +367,6 @@ impl Options {
                 self.needs_rubocop.get_or_insert_with(|| spelled.into());
                 return Ok(());
             }
-            No => {
-                self.unsupported.get_or_insert_with(|| spelled.into());
-                return Ok(());
-            }
         }
         let text = || value.clone().unwrap_or_default();
         match flag.name {
@@ -493,11 +487,6 @@ impl Options {
             }
             // RuboCop checks the rest itself.
             return Ok(());
-        }
-        if let Some(flag) = &self.unsupported {
-            return semantic(format!(
-                "rustycop does not support `{flag}`. Run `rubocop` for it."
-            ));
         }
         let named = |names: &[String], short: &str| {
             names
@@ -784,9 +773,11 @@ mod tests {
     }
 
     #[test]
-    fn options_we_lack_are_refused_or_sent_to_rubocop() {
-        assert!(message("--lsp").contains("does not support `--lsp`"));
-        assert_eq!(parsed("-a").unwrap().needs_rubocop.as_deref(), Some("-a"));
+    fn options_we_lack_are_sent_to_rubocop() {
+        for flag in ["-a", "--lsp", "--max-offenses-per-cop=3"] {
+            let name = flag.split('=').next();
+            assert_eq!(parsed(flag).unwrap().needs_rubocop.as_deref(), name);
+        }
         assert!(message("-a --no-fallback").contains("--no-fallback"));
         // `set` panics on a supported flag it forgot.
         for flag in FLAGS.iter().filter(|flag| flag.support == Yes) {

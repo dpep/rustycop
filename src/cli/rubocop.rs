@@ -26,6 +26,16 @@ fn in_rubocops_words(arg: &str) -> String {
     }
 }
 
+/// RuboCop's options that inspect nothing.
+const NO_FILES: &[&str] = &[
+    "--init",
+    "--list-enabled-cops-for",
+    "--start-server",
+    "--stop-server",
+    "--restart-server",
+    "--server-status",
+];
+
 /// Fails if the command inspects files with cops that exist only in Rust, which
 /// RuboCop would leave out without a word.
 pub(super) fn refuse_to_lose_cops(reason: &str, run: &Run<'_>) -> Result<(), Stop> {
@@ -33,7 +43,11 @@ pub(super) fn refuse_to_lose_cops(reason: &str, run: &Run<'_>) -> Result<(), Sto
     let is_question = options.list_target_files
         || options.docs.is_some()
         || options.show_docs_url.is_some()
-        || options.explain.is_some();
+        || options.explain.is_some()
+        || options
+            .needs_rubocop
+            .as_deref()
+            .is_some_and(|flag| NO_FILES.contains(&flag));
     let core = Registry::core();
     let plugins = run.linter.plugins();
     let cops = plugins.iter().flat_map(|plugin| &plugin.cops);

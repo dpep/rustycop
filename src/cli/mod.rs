@@ -822,7 +822,9 @@ impl Run<'_> {
         };
         let mut outputs = Vec::new();
         for (name, path) in formatters {
-            let format = Format::from_name(&name).map_err(Stop::Message)?;
+            let Some(format) = Format::from_name(&name).map_err(Stop::Message)? else {
+                return Err(Stop::HandOver(format!("the format `{name}` needs RuboCop")));
+            };
             let is_watched = path.is_none() && stream_is_watched;
             let context = Context {
                 env,

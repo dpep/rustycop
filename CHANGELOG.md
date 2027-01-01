@@ -4,6 +4,8 @@
 
 - Every run starts faster, as config loads faster. With `--no-fallback`, one file takes about half the time. A duplicate
   key in a plugin's own config is reported once, as in RuboCop.
+- Every option and format of RuboCop works: what rustycop doesn't have itself, such as `-f junit`, a formatter class or
+  `--lsp`, runs your project's RuboCop.
 - RuboCop can run your cops in Rust: give each a class, `class NoSleep < Rustycop::Cop; end`, and it asks your program. It
   needs that program wherever it runs. See [docs/custom-cops.md](docs/custom-cops.md).
 - If a plugin in Rust has the name of a gem, the gem's `config/default.yml` counts, as in RuboCop. Cops that the gem lacks
