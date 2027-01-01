@@ -63,6 +63,7 @@ fn what_older_parsers_read_differently_is_left_to_rubocop() {
         ((3, 3), "a\n  ..b"),
         ((3, 3), "<<A\n A\nA"),
         ((3, 3), "<<~A\n\\\na\nA"),
+        ((3, 3), "<<A.b \\\na\nA"),
         ((3, 3), "a\n __END__\nb"),
         ((3, 3), "\t__END__"),
         ((3, 3), " __END__\r\nb"),

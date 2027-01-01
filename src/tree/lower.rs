@@ -386,11 +386,16 @@ impl<'t> Lower<'t> {
         memchr::memchr(b'\n', self.slice(span)).is_some()
     }
 
-    /// The `;` that stands in for `then` or `do`, when it comes next.
+    /// The `;` that stands in for `then` or `do`, when it comes next. For the parser gem
+    /// a newline before it does so already, and has no place.
     fn semicolon(&self, from: u32, to: Option<u32>) -> Option<Span> {
         let to = to.unwrap_or(self.source.len() as u32).max(from);
         let gap = self.slice(Span::new(from, to));
-        let space = |b: &u8| b.is_ascii_whitespace() || *b == 0x0b;
+        let newline_ends = self.version.is_before_prism();
+        let space = |b: &u8| match b {
+            b'\n' => !newline_ends,
+            _ => b.is_ascii_whitespace() || *b == 0x0b,
+        };
         let at = gap.iter().position(|b| !space(b))?;
         (gap[at] == b';').then(|| Span::new(from + at as u32, from + at as u32 + 1))
     }
@@ -2560,6 +2565,18 @@ impl<'t> Lower<'t> {
             let mut lines = body.split(|&byte| byte == b'\n').skip(1);
             if lines.any(|line| line.trim_ascii() == text) {
                 self.since(PRISM, "an indented line like the end of its heredoc");
+            }
+        }
+        if self.version.is_before_prism() {
+            let rest = self.slice(Span::new(begin.end, closing.start));
+            let line = rest.split(|&byte| byte == b'\n').next();
+            let code = line.and_then(|line| line.strip_suffix(b"\\"));
+            let last = code.and_then(|code| code.trim_ascii_end().last());
+            if last.is_some_and(|last| last.is_ascii_alphanumeric() || b"_?!".contains(last)) {
+                self.since(
+                    PRISM,
+                    "a continued line with a heredoc and a name at its end",
+                );
             }
         }
         let end = Span::new(closing.start, closing.start + text.len() as u32);
