@@ -76,7 +76,7 @@ read_cops:
   files:
     .rubocop.yml: |
       require: [./lib/cops/mixin.rb, ./lib/cops/no_sleep.rb, ./lib/cops/long_name.rb, ./lib/cops/listed.rb]
-      AllCops: {DisabledByDefault: true, SuggestExtensions: false}
+      AllCops: {DisabledByDefault: true, SuggestExtensions: false, TargetRubyVersion: 3.3}
       House/NoSleep: {Enabled: true, Names: [sleep, nap]}
       House/LongName: {Enabled: true, Exclude: [lib/**/*]}
       House/Listed: {Enabled: true}
@@ -171,7 +171,43 @@ read_cops:
       edit: {app/b.rb: "nap # rubocop:todo House\nnap\n"}
     - edit: {lib/cops/shape.rb: "module RuboCop::Cop::House::Shape\n  def self.long?(_) = true\nend\n"}
     - edit: {lib/cops/mixin.rb: "module RuboCop::Cop::House\n  Shape = Module.new { def self.long?(_) = false }\nend\nmodule House\n  module Asked\n    def asked?(_) = true\n  end\nend\n"}
-    - edit: {app/b.rb: "foo bar\n", .rubocop.yml: "require: ./lib/cops/no_sleep.rb\nAllCops: {DisabledByDefault: true}\nHouse/NoSleep: {Enabled: true, Names: [foo]}\n"}
+    - edit: {app/b.rb: "foo bar\n", .rubocop.yml: "require: ./lib/cops/no_sleep.rb\nAllCops: {DisabledByDefault: true, TargetRubyVersion: 3.3}\nHouse/NoSleep: {Enabled: true, Names: [foo]}\n"}
+
+older_rails:
+  # It writes over a mixin of RuboCop's that no cop there uses, and puts a module in front of each cop.
+  files:
+    Gemfile: |
+      source 'https://rubygems.org'
+      gem 'rubocop', '1.93.0'
+      gem 'rubocop-rails', '2.30.0'
+    .rubocop.yml: |
+      plugins: rubocop-rails
+      AllCops: {DisabledByDefault: true, SuggestExtensions: false, TargetRubyVersion: 3.3}
+      Rails/Exit: {Enabled: true}
+      Rails/ApplicationRecord: {Enabled: true}
+      Style/StringLiterals: {Enabled: true}
+    app/models/a.rb: |
+      class A < ActiveRecord::Base
+        def leave = exit("now")
+      end
+  run_here: [Rails/Exit]
+  runs:
+    - []
+    - edit: {app/models/b.rb: "class B < ApplicationRecord\n  def leave = exit\nend\n"}
+    # Here the project changes a mixin that a cop of ours follows, and the cop finds nothing any more.
+    - edit:
+        .rubocop.yml: |
+          plugins: rubocop-rails
+          require: ./patch.rb
+          AllCops: {DisabledByDefault: true, SuggestExtensions: false, TargetRubyVersion: 3.3}
+          Style/StringLiterals: {Enabled: true}
+        patch.rb: |
+          RuboCop::Cop::Style::StringLiterals
+          module RuboCop::Cop::StringLiteralsHelp
+            private
+
+            def wrong_quotes?(*) = false
+          end
 
 inherited:
   files:

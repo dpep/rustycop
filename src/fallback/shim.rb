@@ -249,8 +249,10 @@ module Rustycop
   class Patches
     # Only read when corrections are applied.
     HARMLESS = %i[autocorrect_incompatible_with].freeze
-    # The first changes how Markdown is read and nothing else, and route.rs knows what the second does.
-    KNOWN = %r{/rubocop-md-[^/]*/|/lib/rubocop/rails/migration_file_skippable\.rb\z}.freeze
+    # Goes in front of all cops, or of each. route.rs knows what it does.
+    SKIPPABLE = %r{/lib/rubocop/rails/migration_file_skippable\.rb\z}.freeze
+    # The first changes how Markdown is read and nothing else.
+    KNOWN = Regexp.union(%r{/rubocop-md-[^/]*/}, SKIPPABLE).freeze
 
     def initialize(origins)
       @origins = origins
@@ -281,7 +283,7 @@ module Rustycop
       end
       modules.filter_map do |mod|
         file = method_in(mod) || class_method_in(mod)
-        [name_of.bind(mod).call, file] if file
+        [name_of.bind(mod).call, file] if file && !unused?(mod, file)
       end
     end
 
@@ -295,6 +297,18 @@ module Rustycop
     end
 
     private
+
+    # RuboCop has an old copy of a mixin that older versions of rubocop-rails write over. That
+    # changes nothing if none of RuboCop's own code uses it.
+    def unused?(mod, file)
+      mixin = 'EnforceSuperclass'
+      gem = Gem.loaded_specs['rubocop-rails']
+      return false unless gem && Rustycop.name_of(mod) == "RuboCop::Cop::#{mixin}"
+      return false unless file == @origins.real("#{gem.full_gem_path}/lib/rubocop/cop/mixin/enforce_superclass.rb")
+
+      code = Dir["#{@origins.rubocop}/**/*.rb"].grep_v(%r{/cop/mixin(?:/enforce_superclass)?\.rb\z})
+      code.none? { |path| File.binread(path).include?(mixin) }
+    end
 
     def defined_in(mod)
       name = Module.instance_method(:name).bind(mod).call
@@ -399,8 +413,9 @@ module Rustycop
     end
 
     def describe(name, mod)
-      # What was put in front of all cops is for `Patches#shared`.
+      # What was put in front of all cops, or of each, is for `Patches`.
       above = mod.ancestors - RuboCop::Cop::Base.ancestors
+      above.reject! { |ancestor| file_of(name(ancestor).to_s)&.match?(Patches::SKIPPABLE) }
       beside = mod.singleton_class.included_modules - @common
       # Some come with another one.
       beside = beside.reject { |mod| beside.any? { |other| other < mod } }
@@ -413,7 +428,7 @@ module Rustycop
     def methods_of(mod)
       (mod.instance_methods(false) + mod.private_instance_methods(false)).sort.filter_map do |name|
         file, line = mod.instance_method(name).source_location
-        [name, @origins.real(file), line] if file
+        [name, @origins.real(file), line] if file && !file.match?(Patches::SKIPPABLE)
       end
     end
 

@@ -116,7 +116,10 @@ impl Facts {
 
     /// What Ruby says of the cops' code.
     pub(super) fn loaded(&self) -> Loaded {
-        let mut loaded = Loaded::default();
+        let mut loaded = Loaded {
+            version: self.version.clone(),
+            ..Loaded::default()
+        };
         let mut module = (String::new(), Module::default());
         for line in self.text.lines() {
             let mut fields = wire::fields(line).into_iter();

@@ -18,6 +18,8 @@ use std::path::Path;
 /// What Ruby says.
 #[derive(Debug, Default)]
 pub(crate) struct Loaded {
+    /// RuboCop's.
+    pub(crate) version: String,
     /// The directories of RuboCop and rubocop-ast, whose code nothing changed.
     pub(crate) sources: Vec<String>,
     /// All other files that may have something to do with cops.
@@ -57,6 +59,40 @@ pub(super) struct Lacks {
     pub(super) blank: bool,
     /// `exclude?`
     pub(super) excludes: bool,
+}
+
+/// A cop of RuboCop's that finds something else here in some versions, as these
+/// parse older Ruby with the parser gem, and our tree is Prism's.
+struct Difference {
+    cop: &'static str,
+    from: (u32, u32),
+    /// The first version that is right again.
+    until: (u32, u32),
+    why: &'static str,
+}
+
+const DIFFERENCES: [Difference; 2] = [
+    Difference {
+        cop: "Style/OperatorMethodCall",
+        from: (0, 0),
+        until: (1, 85),
+        why: "the parser gem calls the method in `a.!@ b` by another name",
+    },
+    Difference {
+        cop: "Style/MultilineIfThen",
+        from: (1, 81),
+        until: (1, 89),
+        why: "the parser gem has no `then` for an `elsif` without one",
+    },
+];
+
+fn known_difference(cop: &str, version: &str) -> Option<&'static str> {
+    let mut numbers = version.split('.').map(|n| n.parse().unwrap_or(0));
+    let version = (numbers.next()?, numbers.next()?);
+    let mut all = DIFFERENCES.iter();
+    let is_it =
+        |known: &&Difference| known.cop == cop && (known.from..known.until).contains(&version);
+    all.find(is_it).map(|known| known.why)
 }
 
 /// Reads these cops.
@@ -102,6 +138,7 @@ pub(crate) fn read_loaded(loaded: &Loaded, wanted: &[&str]) -> Result<Vec<Found>
         let bodies = class.map(|class| modules.named(class));
         let cop_or_refusals = match bodies {
             _ if !everywhere.is_empty() => Err(everywhere.clone()),
+            _ if let Some(why) = known_difference(cop, &loaded.version) => refuse(why.into()),
             None => refuse("its class has no name".into()),
             Some([]) => refuse("its class isn't in any file".into()),
             Some([body, ..]) => compile(&library, &modules, &nodes, *body).and_then(|cop| {
@@ -303,5 +340,32 @@ impl Check<'_, '_> {
                 }
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::known_difference;
+
+    #[test]
+    fn cops_that_go_wrong_in_some_versions_are_known() {
+        let is_known = |cop, versions: [&str; 4]| {
+            versions.map(|version| known_difference(cop, version).is_some())
+        };
+        assert_eq!(
+            is_known(
+                "Style/OperatorMethodCall",
+                ["1.60.0", "1.84.2", "1.85.0", "1.93.0"]
+            ),
+            [true, true, false, false]
+        );
+        assert_eq!(
+            is_known(
+                "Style/MultilineIfThen",
+                ["1.80.0", "1.85.0", "1.88.0", "1.89.0"]
+            ),
+            [false, true, true, false]
+        );
+        assert!(known_difference("Style/IfInsideElse", "1.85.0").is_none());
     }
 }
