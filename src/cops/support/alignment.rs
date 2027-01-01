@@ -132,20 +132,34 @@ pub fn bad_alignments<'a>(
     cx: &Cx<'a>,
 ) -> Vec<(Node<'a>, i64)> {
     let mut column = column;
-    let mut last_line = 0;
+    let mut last = None;
     let mut bad = Vec::new();
     for item in items {
-        let column = *column.get_or_insert_with(|| display_column(cx, item));
-        let line = item.first_line();
-        if line > last_line && begins_its_line(cx, item) {
-            let by = column - display_column(cx, item);
-            if by != 0 {
-                bad.push((item, by));
-            }
+        let start = item.span().start;
+        let own = indentation(cx, start);
+        let column = *column.get_or_insert_with(|| own.unwrap_or_else(|| display_column(cx, item)));
+        // What begins its line is on a later one than an item that starts before it.
+        if let Some(own) = own.filter(|&own| own != column && last < Some(start)) {
+            bad.push((item, column - own));
         }
-        last_line = line;
+        last = Some(start);
     }
     bad
+}
+
+/// The column of code that begins its line. No lookup of the line is needed for that.
+fn indentation(cx: &Cx<'_>, start: u32) -> Option<i64> {
+    if !begins_its_line(cx, Span::new(start, start)) {
+        return None;
+    }
+    let before = &cx.source().text().as_bytes()[..start as usize];
+    Some(
+        before
+            .iter()
+            .rev()
+            .take_while(|&&byte| byte != b'\n')
+            .count() as i64,
+    )
 }
 
 /// The column in a terminal, where some characters take up two.

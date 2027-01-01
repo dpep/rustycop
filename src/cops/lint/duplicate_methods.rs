@@ -3,7 +3,9 @@ use crate::cops::support::module_names::{
 };
 use crate::plugin::{Cop, CopConfig, CopDef, Cx, Interests, Kind, Literal, Node, NodeId, Part};
 use crate::plugin::{Span, Value};
+use rustc_hash::FxBuildHasher;
 use std::collections::{HashMap, HashSet};
+use std::hash::BuildHasher;
 
 /// Without the part that needs a project index: RuboCop runs when that is on.
 pub(crate) fn def() -> CopDef {
@@ -51,26 +53,44 @@ impl Cop for DuplicateMethods {
     }
 
     fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
-        match node.kind() {
-            Kind::Def => {
-                let name = node.method_name().unwrap_or("");
-                if !is_conditional(node) {
-                    self.found_instance_method(node, name, cx);
+        if node.kind() != Kind::Send || node.receiver().is_none() {
+            cx.state::<Places>().0.push(node.id());
+        }
+    }
+
+    /// Working out which module a method is in is most of the work, and a name that
+    /// occurs once needs none of it.
+    fn on_end<'a>(&self, cx: &mut Cx<'a>) {
+        let places = std::mem::take(&mut cx.state::<Places>().0);
+        let hasher = FxBuildHasher;
+        let mut names = Vec::new();
+        for &id in &places {
+            self.each_name(cx.node(id), &mut |action, name| {
+                if !matches!(action, Action::Remove) {
+                    names.push(hasher.hash_one(name));
                 }
-            }
-            Kind::Defs if !is_conditional(node) => self.found_singleton_method(node, cx),
-            Kind::Alias => {
-                let names: Vec<_> = node.children().filter_map(symbol).collect();
-                if let [name, original] = names[..] {
-                    self.found_alias(node, name, original, cx);
+            });
+        }
+        names.sort_unstable();
+        let repeated = names.windows(2).filter(|pair| pair[0] == pair[1]);
+        let repeated: Vec<u64> = repeated.map(|pair| pair[0]).collect();
+        if repeated.is_empty() {
+            return;
+        }
+        for id in places {
+            let node = cx.node(id);
+            self.each_name(node, &mut |action, name| {
+                if repeated.binary_search(&hasher.hash_one(name)).is_ok() {
+                    self.apply(action, node, name, cx);
                 }
-            }
-            Kind::Undef => removed(node, node.children().filter_map(symbol), cx),
-            Kind::Send if node.receiver().is_none() => self.check_call(node, cx),
-            _ => {}
+            });
         }
     }
 }
+
+/// What defines or removes methods.
+#[derive(Default)]
+struct Places(Vec<NodeId>);
 
 /// Where each method was defined.
 #[derive(Default)]
@@ -80,117 +100,94 @@ struct Definitions(HashMap<String, NodeId>);
 #[derive(Default)]
 struct Redefined(HashSet<(Kind, String)>);
 
+#[derive(Clone, Copy)]
+enum Action {
+    Define,
+    /// `def self.name`
+    DefineSingleton,
+    /// What is defined after `undef` isn't a duplicate.
+    Remove,
+}
+
 impl DuplicateMethods {
-    fn check_call<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
-        let arguments: Vec<Node<'a>> = node.arguments().collect();
+    /// The methods that a node defines or removes.
+    fn each_name(&self, node: Node<'_>, act: &mut dyn FnMut(Action, &str)) {
         let name = node.method_name().unwrap_or("");
-        match name {
-            "alias_method" => {
-                let names: Vec<_> = arguments.iter().copied().filter_map(symbol).collect();
-                if let ([name, original], 2) = (&names[..], arguments.len()) {
-                    self.found_alias(node, name, original, cx);
-                }
+        match node.kind() {
+            Kind::Def => act(Action::Define, name),
+            Kind::Defs => act(Action::DefineSingleton, name),
+            Kind::Alias => alias(node.children(), act),
+            Kind::Undef => {
+                let names = node.children().filter_map(symbol);
+                names.for_each(|name| act(Action::Remove, name));
             }
+            _ => self.each_name_in_call(node, name, act),
+        }
+    }
+
+    fn each_name_in_call(&self, call: Node<'_>, method: &str, act: &mut dyn FnMut(Action, &str)) {
+        let arguments = call.arguments();
+        match method {
+            "alias_method" => alias(arguments, act),
             "attr" | "attr_reader" | "attr_writer" | "attr_accessor" => {
-                let is_writable = match (name, &arguments[..]) {
-                    ("attr", [_, last]) => last.kind() == Kind::True,
-                    _ => matches!(name, "attr_writer" | "attr_accessor"),
+                let is_attr = method == "attr";
+                let is_true = |second: Node<'_>| second.kind() == Kind::True;
+                let is_writable = if is_attr {
+                    arguments.clone().count() == 2 && arguments.clone().nth(1).is_some_and(is_true)
+                } else {
+                    method != "attr_reader"
                 };
-                let count = if name == "attr" { 1 } else { arguments.len() };
-                for attribute in arguments.into_iter().take(count).filter_map(symbol) {
-                    if name != "attr_writer" {
-                        self.found_instance_method(node, attribute, cx);
+                let count = if is_attr { 1 } else { usize::MAX };
+                for name in arguments.take(count).filter_map(symbol) {
+                    if method != "attr_writer" {
+                        act(Action::Define, name);
                     }
                     if is_writable {
-                        self.found_instance_method(node, &format!("{attribute}="), cx);
+                        act(Action::Define, &format!("{name}="));
                     }
                 }
             }
-            "remove_method" | "undef_method" => {
-                if arguments.iter().all(|&argument| text(argument).is_some()) {
-                    removed(node, arguments.into_iter().filter_map(text), cx);
-                }
-            }
-            _ if is_conditional(node) => {}
-            _ if self.delegating.iter().any(|known| known == name) => {
-                self.found_delegate(node, &arguments, cx);
-            }
+            _ if self.delegating.iter().any(|known| known == method) => delegated(call, act),
             _ => {
-                let names: Option<Vec<_>> = arguments.into_iter().map(text).collect();
+                let names: Option<Vec<&str>> = arguments.map(text).collect();
                 let names = names.unwrap_or_default();
-                let defined = match name {
-                    "def_delegator" | "def_instance_delegator" => match names[..] {
-                        [_, _] | [_, _, _] => &names[names.len() - 1..],
-                        _ => &[],
-                    },
-                    _ => names.get(1..).unwrap_or_default(),
+                let (action, from) = match (method, names.len()) {
+                    ("remove_method" | "undef_method", _) => (Action::Remove, 0),
+                    ("def_delegator" | "def_instance_delegator", 2 | 3) => {
+                        (Action::Define, names.len() - 1)
+                    }
+                    ("def_delegators" | "def_instance_delegators", 2..) => (Action::Define, 1),
+                    _ => return,
                 };
-                for name in defined {
-                    self.found_instance_method(node, name, cx);
+                names[from..].iter().for_each(|name| act(action, name));
+            }
+        }
+    }
+
+    fn apply<'a>(&self, action: Action, node: Node<'a>, name: &str, cx: &mut Cx<'a>) {
+        let is_attribute = ["attr", "attr_reader", "attr_writer", "attr_accessor"];
+        let is_attribute = is_attribute.iter().any(|name| node.is_method(name));
+        match action {
+            Action::Remove => {
+                if let Some((name, block)) = instance_method(node, name) {
+                    let key = key(node, &name, block);
+                    cx.state::<Definitions>().0.remove(&key);
+                }
+            }
+            _ if is_conditional(node) && !(node.kind() == Kind::Send && is_attribute) => {}
+            Action::Define => {
+                if let Some((name, block)) = instance_method(node, name) {
+                    self.found(node, &name, block, cx);
+                }
+            }
+            Action::DefineSingleton => {
+                if let Some((scope, block)) = singleton(node) {
+                    self.found(node, &format!("{scope}.{name}"), block, cx);
                 }
             }
         }
     }
 
-    fn found_alias<'a>(&self, node: Node<'a>, name: &str, original: &str, cx: &mut Cx<'a>) {
-        if name != original && !is_conditional(node) {
-            self.found_instance_method(node, name, cx);
-        }
-    }
-
-    /// `delegate :a, to: :b`
-    fn found_delegate<'a>(&self, node: Node<'a>, arguments: &[Node<'a>], cx: &mut Cx<'a>) {
-        let Some((&options, names)) = arguments.split_last() else {
-            return;
-        };
-        let option = |name| {
-            let mut pairs = options.pairs();
-            let pair = pairs.find(|pair| pair.key().and_then(symbol) == Some(name));
-            pair.and_then(Node::pair_value)
-        };
-        let names: Option<Vec<_>> = names.iter().map(|&name| text(name)).collect();
-        let (Some(names), Some(to)) = (names, option("to").and_then(text)) else {
-            return;
-        };
-        let prefix = option("prefix").and_then(|prefix| match prefix.kind() {
-            Kind::True => Some(to),
-            _ => text(prefix),
-        });
-        for name in names {
-            match prefix {
-                Some(prefix) => {
-                    self.found_instance_method(node, &format!("{prefix}_{name}"), cx);
-                }
-                None => self.found_instance_method(node, name, cx),
-            }
-        }
-    }
-
-    fn found_singleton_method<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
-        let (Some(on), Some(name)) = (node.receiver(), node.method_name()) else {
-            return;
-        };
-        let mut block = None;
-        let scope = match on.kind() {
-            Kind::Const => on.name().and_then(|name| look_up(node, name)),
-            Kind::SelfRef => parent_module_name(node).or_else(|| {
-                block = anonymous_module(node);
-                block.map(|block| qualified(parent_module_name(block), None, "Object"))
-            }),
-            _ => None,
-        };
-        if let Some(scope) = scope {
-            self.found(node, &format!("{scope}.{name}"), block, cx);
-        }
-    }
-
-    fn found_instance_method<'a>(&self, node: Node<'a>, name: &str, cx: &mut Cx<'a>) {
-        if let Some((name, block)) = instance_method(node, name) {
-            self.found(node, &name, block, cx);
-        }
-    }
-
-    /// `block` is the one that has the method, if it makes a module without a name.
     fn found<'a>(&self, node: Node<'a>, name: &str, block: Option<Node<'a>>, cx: &mut Cx<'a>) {
         let key = key(node, name, block);
         let Some(&earlier) = cx.state::<Definitions>().0.get(&key) else {
@@ -222,13 +219,57 @@ impl DuplicateMethods {
     }
 }
 
-/// What is defined after `undef` isn't a duplicate.
-fn removed<'a, 'n>(node: Node<'a>, names: impl Iterator<Item = &'n str>, cx: &mut Cx<'a>) {
+/// One name for another. A method may have itself for an alias, to silence Ruby.
+fn alias<'a>(names: impl Iterator<Item = Node<'a>>, act: &mut dyn FnMut(Action, &str)) {
+    let names: Vec<_> = names.map(symbol).collect();
+    if let [Some(name), Some(original)] = names[..]
+        && name != original
+    {
+        act(Action::Define, name);
+    }
+}
+
+/// `delegate :a, to: :b`
+fn delegated(call: Node<'_>, act: &mut dyn FnMut(Action, &str)) {
+    let arguments: Vec<_> = call.arguments().collect();
+    let Some((options, names)) = arguments.split_last() else {
+        return;
+    };
+    let option = |name| {
+        let mut pairs = options.pairs();
+        let pair = pairs.find(|pair| pair.key().and_then(symbol) == Some(name));
+        pair.and_then(Node::pair_value)
+    };
+    let names: Option<Vec<_>> = names.iter().map(|&name| text(name)).collect();
+    let (Some(names), Some(to)) = (names, option("to").and_then(text)) else {
+        return;
+    };
+    let prefix = option("prefix").and_then(|prefix| match prefix.kind() {
+        Kind::True => Some(to),
+        _ => text(prefix),
+    });
     for name in names {
-        if let Some((name, block)) = instance_method(node, name) {
-            let key = key(node, &name, block);
-            cx.state::<Definitions>().0.remove(&key);
+        match prefix {
+            Some(prefix) => act(Action::Define, &format!("{prefix}_{name}")),
+            None => act(Action::Define, name),
         }
+    }
+}
+
+/// The module of `def self.a` or `def A.a`, and the block that makes it if it has no name.
+fn singleton(node: Node<'_>) -> Option<(String, Option<Node<'_>>)> {
+    let on = node.receiver()?;
+    match on.kind() {
+        Kind::Const => Some((look_up(node, on.name()?)?, None)),
+        Kind::SelfRef => match parent_module_name(node) {
+            Some(name) => Some((name, None)),
+            None => {
+                let block = anonymous_module(node)?;
+                let name = qualified(parent_module_name(block), None, "Object");
+                Some((name, Some(block)))
+            }
+        },
+        _ => None,
     }
 }
 

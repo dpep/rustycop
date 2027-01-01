@@ -91,35 +91,49 @@ impl Void {
 
     fn check_value<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
         let kind = node.kind();
-        let source = node.source();
-        let mut at = node.span();
-        let is_range = matches!(kind, Kind::Irange | Kind::Erange);
-        let message = if is_entirely_literal(node) {
-            if is_range || matches!(kind, Kind::Xstr | Kind::Nil) {
-                return;
-            }
-            format!("Literal `{source}` used in void context.")
-        } else if kind == Kind::Const && !is_special(node) {
-            format!("Constant `{source}` used in void context.")
-        } else if kind == Kind::Const || Kind::VARIABLE.contains(&kind) {
-            at = node
-                .loc(Part::Name)
-                .filter(|_| kind != Kind::Const)
-                .unwrap_or(at);
-            format!("Variable `{}` used in void context.", cx.text(at))
-        } else if kind == Kind::SelfRef {
-            "`self` used in void context.".to_owned()
-        } else if kind == Kind::Defined || node.is_lambda() || node.is_proc() {
-            format!("`{source}` used in void context.")
-        } else {
-            String::new()
+        let may_be_void = match kind {
+            Kind::Send | Kind::Csend => node.is_method("freeze") || node.is_method("new"),
+            Kind::Block | Kind::Numblock | Kind::Itblock => node.is_lambda() || node.is_proc(),
+            Kind::Const | Kind::SelfRef | Kind::Defined => true,
+            _ => kind.is_literal() || Kind::VARIABLE.contains(&kind),
         };
-        if !message.is_empty() {
-            cx.offense_with_fix(at, message, |fixer, cx| remove(fixer, node, cx));
+        if may_be_void {
+            report_value(node, cx);
         }
         if self.checks_methods {
             check_method(node, cx);
         }
+    }
+}
+
+/// A literal, constant, variable, `self`, `defined?` or proc that nothing uses.
+fn report_value<'a>(node: Node<'a>, cx: &mut Cx<'a>) {
+    let kind = node.kind();
+    let source = node.source();
+    let mut at = node.span();
+    let is_range = matches!(kind, Kind::Irange | Kind::Erange);
+    let message = if is_entirely_literal(node) {
+        if is_range || matches!(kind, Kind::Xstr | Kind::Nil) {
+            return;
+        }
+        format!("Literal `{source}` used in void context.")
+    } else if kind == Kind::Const && !is_special(node) {
+        format!("Constant `{source}` used in void context.")
+    } else if kind == Kind::Const || Kind::VARIABLE.contains(&kind) {
+        at = node
+            .loc(Part::Name)
+            .filter(|_| kind != Kind::Const)
+            .unwrap_or(at);
+        format!("Variable `{}` used in void context.", cx.text(at))
+    } else if kind == Kind::SelfRef {
+        "`self` used in void context.".to_owned()
+    } else if kind == Kind::Defined || node.is_lambda() || node.is_proc() {
+        format!("`{source}` used in void context.")
+    } else {
+        String::new()
+    };
+    if !message.is_empty() {
+        cx.offense_with_fix(at, message, |fixer, cx| remove(fixer, node, cx));
     }
 }
 
@@ -161,7 +175,8 @@ fn check_operator<'a>(mut node: Node<'a>, sequence: Option<Node<'a>>, cx: &mut C
     let Some(name) = node.method_name().filter(|_| node.kind().is_call()) else {
         return;
     };
-    let is_operator = BINARY.contains(&name) || UNARY.contains(&name);
+    let is_word = name.as_bytes().first().is_some_and(u8::is_ascii_alphabetic);
+    let is_operator = !is_word && (BINARY.contains(&name) || UNARY.contains(&name));
     if !is_operator || !is_operation(node, name, cx) || sequence.is_some_and(is_in_each) {
         return;
     }
