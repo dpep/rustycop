@@ -128,7 +128,7 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
         let args = arg.into_iter().collect();
         match self.method(method, args, &[], None, self.program.methods[method].at) {
             Ok(_) => {
-                self.stack.borrow_mut().truncate(0);
+                self.stack.borrow_mut().clear();
                 Ok(())
             }
             Err(Stop::Escape(refusal)) => Err(*refusal),

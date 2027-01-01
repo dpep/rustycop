@@ -172,11 +172,20 @@ here; other mixins are read like any code. A cop is refused if something else ha
 in RuboCop or in another file, or a file reopens one of RuboCop's modules. What a module keeps for the whole run, such
 as `Language.config`, can be read only after the cop has set it for the same file.
 
+*Classes and modules* that a cop uses are read the same way, and so are the methods that rubocop-ast gives its nodes,
+when the library has its source. Our own node methods go first. Names are collected until nothing new is asked for, so
+only code that some cop can reach is read.
+
+*Calls* of a cop are collected during the scan and run at the end of the file, in their order. So its values may borrow
+from the tree, and a cop that stops anywhere leaves nothing behind in the report.
+
+*RuboCop's own cops*, of an installed version, are read with `read_installed`. `script/rubycop/answer_again.rb` asks that
+version about the recorded examples, to compare.
+
 *Settings* come from our config loader and are turned into Ruby's objects once per resolved config. `tests/rubycop/project`
 has a todo file, a department's settings and a config in a subdirectory, and RuboCop's answers.
 
-*Todo files* (D10): `exclude_limit` records what would allow the offense. A file that reaches the calls about styles,
-such as `opposite_style_detected`, goes to Ruby until names known only at run time can be recorded.
+*Todo files* (D10): `exclude_limit` and `style_detected` record what would allow the offense.
 
 Interests come from running each hook on a call whose name is none that it compares with. If that provably returns
 without having done anything, the cop sees only the names it compares with. When in doubt it sees every call.
