@@ -2,7 +2,7 @@
 
 use super::range_help::{Side, Space, by_whole_lines, with_surrounding_space};
 use super::util::is_space;
-use crate::plugin::{Cx, Fixer, Kind, Node, Part, Span};
+use crate::plugin::{Cx, Fixer, Kind, Node, Part, Slot, Span};
 
 /// `parentheses?`
 pub fn has_parentheses(node: Node<'_>) -> bool {
@@ -134,9 +134,15 @@ fn remove_comma_alone(fixer: &mut Fixer, end: Span, node: Node<'_>, cx: &Cx<'_>)
 
 /// The only child is a `begin`: `only_begin_arg?`.
 pub fn only_begin(node: Node<'_>) -> Option<Node<'_>> {
-    let mut children = node.children();
-    let first = children
-        .next()
-        .filter(|first| first.kind() == Kind::Begin)?;
-    (node.slots().count() == 1).then_some(first)
+    let first = match node.slots().next()? {
+        Slot::Node(first) if first.kind() == Kind::Begin => first,
+        _ => return None,
+    };
+    has_one_part(node).then_some(first)
+}
+
+/// `children.one?`, which doesn't count a `nil`: of `while a; end`, `a` is all.
+pub fn has_one_part(node: Node<'_>) -> bool {
+    let parts = node.slots().filter(|part| !matches!(part, Slot::Nil));
+    parts.count() == 1
 }

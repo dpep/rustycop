@@ -42,6 +42,15 @@
 "source": [
 "def same = (foo );(a)\r",
 ""],
-"offenses": [{"at":[1,19,1,21,3],"severity":"convention","message":"Don't use parentheses around a method call.","correctable":true,"safe":true,"edits":[[18,19,""],[20,21,""]]}]}
+"offenses": [{"at":[1,19,1,21,3],"severity":"convention","message":"Don't use parentheses around a method call.","correctable":true,"safe":true,"edits":[[18,19,""],[20,21,""]]}]},
+{"spec": "ours/Style/RedundantParentheses.rb:12", "ruby": "3.4",
+"source": [
+"while (a !~ /b/[0] = 42); end",
+"if (a b) then end",
+"until (a + 1); b; end",
+""],
+"offenses": [
+{"at":[1,7,1,24,18],"severity":"convention","message":"Don't use parentheses around a method call.","correctable":true,"safe":true,"edits":[[6,7,""],[23,24,""]]},
+{"at":[2,4,2,8,5],"severity":"convention","message":"Don't use parentheses around a method call.","correctable":true,"safe":true,"edits":[[33,34,""],[37,38,""]]}]}
 ]
 }

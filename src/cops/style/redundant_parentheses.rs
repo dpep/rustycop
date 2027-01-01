@@ -1,5 +1,6 @@
 use crate::cops::support::parentheses::{
-    has_parentheses, only_begin, remove_parentheses, separate_words, strands_code_after_heredoc,
+    has_one_part, has_parentheses, only_begin, remove_parentheses, separate_words,
+    strands_code_after_heredoc,
 };
 use crate::cops::support::reparsed_equivalence::{Oversized, Reparsed, verified_by_reparse};
 use crate::plugin::{
@@ -320,7 +321,7 @@ fn is_redundant_around(node: Node<'_>, call: Node<'_>) -> bool {
     }
     let is_alone = node
         .parent()
-        .is_none_or(|parent| !parent.is_any(&[Splat, Kwsplat]) && parent.slots().count() == 1);
+        .is_none_or(|parent| !parent.is_any(&[Splat, Kwsplat]) && has_one_part(parent));
     is_alone || !call.has_arguments() || has_parentheses(call) || is_index(call)
 }
 
