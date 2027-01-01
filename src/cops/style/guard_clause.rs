@@ -54,7 +54,7 @@ impl GuardClause {
         {
             (Guard::If, clause, node.keyword().unwrap_or_default())
         } else if let Some(clause) = node.else_branch().and_then(guard_clause) {
-            (Guard::Else, clause, inverse_keyword(node))
+            (Guard::Else, clause, node.inverse_keyword())
         } else {
             return;
         };
@@ -80,7 +80,7 @@ impl GuardClause {
         {
             return;
         }
-        self.report(node, "return", inverse_keyword(node), None, cx);
+        self.report(node, "return", node.inverse_keyword(), None, cx);
         if let Some(branch) = node.if_branch() {
             self.check_end_of(branch, cx);
         }
@@ -198,14 +198,6 @@ fn guard_clause(branch: Node<'_>) -> Option<Node<'_>> {
         branch.rhs()
     } else {
         Some(branch)
-    }
-}
-
-fn inverse_keyword(node: Node<'_>) -> &'static str {
-    match node.keyword() {
-        Some("if") => "unless",
-        Some("unless") => "if",
-        _ => "",
     }
 }
 

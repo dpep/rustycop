@@ -860,6 +860,15 @@ impl<'a> Node<'a> {
         self.kind() == Kind::If && self.keyword() == Some("elsif")
     }
 
+    /// `unless` for `if`, and `if` for `unless`.
+    pub fn inverse_keyword(self) -> &'static str {
+        match self.keyword() {
+            Some("if") => "unless",
+            Some("unless") => "if",
+            _ => "",
+        }
+    }
+
     pub fn is_ternary(self) -> bool {
         self.loc(Part::Question).is_some()
     }

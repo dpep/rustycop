@@ -12,6 +12,10 @@ fn forbidden(code: &str, in_support: bool) -> Vec<String> {
     let mut found = Vec::new();
     for root in ["crate::", "super::"] {
         for (at, _) in code.match_indices(root) {
+            // `missing_super::def` is a module's.
+            if code[..at].ends_with(|c: char| c == '_' || c.is_alphanumeric()) {
+                continue;
+            }
             let path = &code[at..];
             let allowed = match root {
                 "crate::" => ALLOWED.iter().any(|allowed| {
@@ -57,7 +61,7 @@ fn cops_import_only_the_plugin_api() {
 
 #[test]
 fn other_imports_are_noticed() {
-    let code = "use crate::plugin::{Cop, Cx};\nuse crate::cops::support::util;\nuse super::*;";
+    let code = "use crate::plugin::{Cop, Cx};\nuse crate::cops::support::util;\nuse super::*;\na_super::b()";
     assert!(forbidden(code, false).is_empty());
     for code in [
         "use crate::tree::Ast;",

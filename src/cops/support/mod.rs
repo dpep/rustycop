@@ -54,5 +54,6 @@ pub mod statement_modifier;
 pub mod string_literals_help;
 pub mod surrounding_space;
 pub mod trailing_comma;
+pub mod uncommunicative_name;
 pub mod unused_argument;
 pub mod util;

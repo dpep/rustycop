@@ -1,0 +1,8 @@
+#--- {"source": "a.each do |é|\n  if é\n    # é\n    b <<~A\n      c\n    A\n    d \"e\n  f\"\n  end\nend\nloop { if a then b; c; d end }\nloop do\n  a\n  unless b; c\n    d\n    e\n  end # f\nend\n"}
+#--- {"source": "a.each_é { |b| if b\n c\n d\n e\nend }\na&.map do\n  if _1\n    b\n    c\n\n    d\n  end\nend\na.each(&b)\nfor a in b do\n  if c\n    d\n    e\n    f\n  end\nend\nbegin\n  if a\n    b\n    c\n    d\n  end\nend while e\nwhile a\n  b\n  if c\n    d\n    e\n    f\n  end\nend\n"}
+#--- {"source": "a.each do\r\n  if it\r\n    b\r\n    c\r\n    d\r\n  end\r\nend\r\na.each do\r\n\tif b\r\n\t\tc\r\n\t\td\r\n\t\te\r\n\tend  \r\nend\r\n"}
+#--- {"why": "A line that two corrections move counts the first one.", "config": {"MinBodyLength": 1}, "source": "loop do\n  if a\n    b\n    loop do\n      if c\n        d\n        e\n      end\n    end\n  end\nend\n"}
+#--- {"config": {"EnforcedStyle": "always"}, "source": "loop { a if b }\nloop do\n  a\n  é unless b && c\nend\nloop { a if b; }\nloop { break if a }\nloop { return a if b }\nloop { next if a }\nloop { a ? b : c }\nloop { if a; b else c end }\nloop { (a if b) }\nloop { unless a; b if c end }\nuntil a; b if c; end\n"}
+#--- {"config": {"AllowConsecutiveConditionals": true, "MinBodyLength": 1}, "source": "loop do\n  if a\n    b\n    c\n  end\n  if d\n    e\n    f\n  end\nend\nloop do\n  a\n  if b\n    c\n    d\n  end\nend\n"}
+#--- {"why": "The parser gem has no place for a `;` that comes after a newline.", "ruby": "2.7", "config": {"MinBodyLength": 1}, "source": "loop do\nif a\n;\nend\nend\n"}
+#--- {"why": "Prism has.", "config": {"MinBodyLength": 1}, "source": "loop do\nif a\n;\nend\nend\n"}

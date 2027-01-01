@@ -496,6 +496,13 @@ impl CopConfig {
         self.get(option).is_some_and(Value::is_truthy)
     }
 
+    /// The strings in an option that is a list.
+    pub fn names(&self, option: &str) -> Vec<String> {
+        let names = self.get(option).and_then(Value::as_list);
+        let names = names.unwrap_or_default().iter();
+        names.filter_map(Value::as_str).map(str::to_owned).collect()
+    }
+
     /// An option that the Ruby compares with a number.
     ///
     /// # Errors

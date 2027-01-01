@@ -1,0 +1,99 @@
+{
+"cop": "Style/StringConcatenation",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"Mode": "aggressive",
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/StringConcatenation.rb:1", "ruby": "3.4",
+"source": [
+"é + 'é\"\\\\#{a}'",
+"'é' + b(\"#{c}\") + \"\\u00e9\\n\" + 1",
+"'#' + '{a}' + b",
+"\"a\\\\#\" + '{' + b",
+""],
+"offenses": [
+{"at":[1,1,1,14,14],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[0,14,"\"#{é}é\\\"\\\\\\#{a}\""]]},
+{"at":[2,1,2,32,32],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[15,47,"\"é#{b(\"#{c}\")}\\u00e9\\n#{1}\""]]},
+{"at":[3,1,3,15,15],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[48,63,"\"\\#{a}#{b}\""]]},
+{"at":[4,1,4,16,16],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[64,80,"\"a\\\\\\#{#{b}\""]]}]},
+{"spec": "ours/Style/StringConcatenation.rb:2", "ruby": "3.4",
+"source": [
+"a + 'b' + (c { 1 } + 'd')",
+"a + ('b' + c)",
+"('a' + b) + 'c'",
+"a&.+('b')",
+"a.+('b', c)",
+"a.+('b')",
+"'a'.+",
+"'a' + __FILE__ + b",
+""],
+"offenses": [
+{"at":[1,1,1,25,25],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":false},
+{"at":[1,12,1,24,13],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[11,24,"\"#{c { 1 }}d\""]]},
+{"at":[2,6,2,12,7],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[31,38,"\"b#{c}\""]]},
+{"at":[3,1,3,15,15],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[40,55,"\"#{'a' + b}c\""]]},
+{"at":[3,2,3,8,7],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":false},
+{"at":[6,1,6,8,8],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[78,86,"\"#{a}b\""]]},
+{"at":[8,1,8,18,18],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[93,111,"\"a#{__FILE__}#{b}\""]]}]},
+{"spec": "ours/Style/StringConcatenation.rb:3", "ruby": "3.4",
+"source": [
+"a + 'b' +",
+"  'c'",
+"'a' +",
+"  'b'",
+"'a' + b +",
+"  'c'",
+"a + <<~A + 'b'",
+"  c",
+"A",
+"a + 'b' + c(<<A)",
+"A",
+""],
+"offenses": [
+{"at":[1,1,2,5,15],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[0,15,"\"#{a}bc\""]]},
+{"at":[5,1,6,5,15],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[28,43,"\"a#{b}c\""]]}]},
+{"spec": "ours/Style/StringConcatenation.rb:4", "ruby": "3.4",
+"source": [
+"a + %q(b'\"#@c) + %(d\"#{e}) + ?f + 'g' \"h\" + :i.to_s\r",
+"'a' + b { _1 }\r",
+"'a' + b\r",
+"__END__\r",
+"'a' + b\r",
+""],
+"offenses": [
+{"at":[1,1,1,51,51],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[0,51,"\"#{a}b'\\\"\\#@cd\\\"#{e}fgh#{:i.to_s}\""]]},
+{"at":[2,1,2,14,14],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[52,66,"\"a#{b { _1 }}\""]]},
+{"at":[3,1,3,7,7],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[67,74,"\"a#{b}\""]]}]},
+{"spec": "ours/Style/StringConcatenation.rb:5", "ruby": "3.4",
+"source": [
+"'a' + b('c' + d)",
+"'a' + b + ('c' + (d + 'e'))",
+""],
+"offenses": [
+{"at":[1,1,1,16,16],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[0,16,"\"a#{b('c' + d)}\""]]},
+{"at":[1,9,1,15,7],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":false},
+{"at":[2,1,2,27,27],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[17,44,"\"a#{b}#{'c' + (d + 'e')}\""]]},
+{"at":[2,12,2,26,15],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":false},
+{"at":[2,19,2,25,7],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":false}]},
+{"spec": "ours/Style/StringConcatenation.rb:6", "ruby": "3.4", "config": {"Style/StringConcatenation":{"Mode":"conservative"}},
+"source": [
+"a + 'b'",
+"'a' + b",
+"(\"a#{1}\") + 'b'",
+"\"#{a}\" + 'b'",
+"'a' + 'b' + c",
+""],
+"offenses": [
+{"at":[2,1,2,7,7],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[8,15,"\"a#{b}\""]]},
+{"at":[5,1,5,13,13],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[45,58,"\"ab#{c}\""]]}]},
+{"spec": "ours/Style/StringConcatenation.rb:7", "ruby": "3.4",
+"source": [
+"a + \"\\t\\e\" + '\t' + '\\\\n'",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Prefer string interpolation to string concatenation.","correctable":true,"safe":false,"edits":[[0,24,"\"#{a}\\t\\e\t\\\\n\""]]}]}
+]
+}

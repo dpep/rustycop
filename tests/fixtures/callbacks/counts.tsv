@@ -11,6 +11,7 @@ Layout/DefEndAlignment	114
 Layout/DotPosition	51
 Layout/ElseAlignment	113
 Layout/EmptyComment	4
+Layout/EmptyLineAfterGuardClause	101
 Layout/EmptyLineAfterMagicComment	4
 Layout/EmptyLineBetweenDefs	122
 Layout/EmptyLines	4
@@ -34,6 +35,7 @@ Layout/IndentationConsistency	188
 Layout/IndentationStyle	4
 Layout/IndentationWidth	396
 Layout/InitialIndentation	4
+Layout/LeadingCommentSpace	4
 Layout/LeadingEmptyLines	4
 Layout/LineContinuationLeadingSpace	8
 Layout/LineContinuationSpacing	4
@@ -76,6 +78,7 @@ Lint/AmbiguousBlockAssociation	93
 Lint/AmbiguousOperator	4
 Lint/AmbiguousRegexpLiteral	4
 Lint/ArgumentMismatch	0
+Lint/AssignmentInCondition	104
 Lint/BooleanSymbol	155
 Lint/ConstantReassignment	15
 Lint/CopDirectiveSyntax	4
@@ -93,6 +96,7 @@ Lint/InheritException	38
 Lint/InterpolationCheck	382
 Lint/MisplacedMagicComment	4
 Lint/MissingCopEnableDirective	4
+Lint/MissingSuper	114
 Lint/MixedCaseRange	2
 Lint/MixedRegexpCaptureTypes	1
 Lint/NameTypo	0
@@ -142,7 +146,9 @@ Naming/AsciiIdentifiers	4
 Naming/BlockParameterName	93
 Naming/FileName	4
 Naming/MethodName	158
+Naming/MethodParameterName	114
 Naming/PredicateMethod	114
+Naming/PredicatePrefix	114
 Naming/VariableName	940
 Naming/VariableNumber	649
 Style/AccessorGrouping	12
@@ -184,6 +190,7 @@ Style/MultilineBlockChain	65
 Style/MutableConstant	7
 Style/NestedParenthesizedCalls	943
 Style/NestedTernaryOperator	101
+Style/Next	96
 Style/NumericLiteralPrefix	21
 Style/NumericLiterals	21
 Style/NumericPredicate	12
@@ -193,6 +200,7 @@ Style/PercentLiteralDelimiters	584
 Style/PercentQLiterals	340
 Style/RedundantArgument	14
 Style/RedundantBegin	8
+Style/RedundantHeredocDelimiterQuotes	4
 Style/RedundantInitialize	110
 Style/RedundantLineContinuation	4
 Style/RedundantParentheses	184
@@ -211,6 +219,7 @@ Style/Semicolon	184
 Style/SignalException	0
 Style/SoleNestedConditional	101
 Style/SpecialGlobalVars	2
+Style/StringConcatenation	3
 Style/StringLiterals	383
 Style/StringLiteralsInInterpolation	340
 Style/SuperArguments	1
