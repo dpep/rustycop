@@ -58,6 +58,7 @@ pub struct Pattern {
 
 /// What `#name` in a pattern calls.
 #[derive(Clone, Debug)]
+#[non_exhaustive]
 pub enum Function {
     Rust(RustFunction),
     /// Another pattern, whose `%1` is the first argument.
@@ -244,6 +245,7 @@ impl Pattern {
     }
 
     /// The names that [`Pattern::with`] has to supply.
+    #[doc(hidden)]
     pub fn needs(&self) -> &[String] {
         &self.compiled().needs
     }
@@ -371,6 +373,7 @@ impl<'a> Supplying<'_, 'a> {
     ///
     /// # Panics
     /// When something is not supplied.
+    #[doc(hidden)]
     #[track_caller]
     pub fn capture_list(self, slot: Slot<'a>) -> Option<Vec<Capture<'a>>> {
         let compiled = self.pattern.compiled();

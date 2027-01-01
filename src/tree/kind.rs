@@ -27,6 +27,7 @@ macro_rules! kinds {
         /// Parser-gem node types. `repr(u8)` so dispatch is an array index.
         #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
         #[repr(u8)]
+        #[non_exhaustive]
         pub enum Kind { $($(#[$doc])* $kind,)* }
 
         impl Kind {

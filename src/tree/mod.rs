@@ -80,6 +80,7 @@ impl RubyVersion {
 
 /// What the parser says about a file, besides its tree.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct Diagnostic {
     /// Prism's name for it, such as `string_literal_eof`.
     pub kind: String,

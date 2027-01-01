@@ -2,6 +2,7 @@ use indexmap::IndexMap;
 
 /// A config value with the type Psych gives it.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub enum Value {
     Null,
     Bool(bool),

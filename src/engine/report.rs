@@ -8,6 +8,7 @@ use std::sync::Arc;
 
 /// What linting one file found.
 #[derive(Clone, Debug, Default, PartialEq)]
+#[non_exhaustive]
 pub struct Report {
     /// In RuboCop's order.
     pub offenses: Vec<Reported>,
@@ -20,6 +21,7 @@ pub struct Report {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct Reported {
     pub cop: Arc<str>,
     pub message: Cow<'static, str>,
@@ -33,6 +35,7 @@ pub struct Reported {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct Correction {
     pub safe: bool,
     /// In RuboCop's order.
@@ -40,6 +43,7 @@ pub struct Correction {
 }
 
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct Edit {
     pub at: Location,
     pub replacement: String,
@@ -48,6 +52,7 @@ pub struct Edit {
 /// A range as `rubocop -f json` gives it, in characters. Lines and columns
 /// count from 1 and include the last one; positions count from 0 and don't.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[non_exhaustive]
 pub struct Location {
     pub start_line: u32,
     pub start_column: u32,
@@ -93,6 +98,7 @@ impl Location {
 
 /// A cop that couldn't do a file, which RuboCop has to do for it.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct HandedOver {
     pub cop: Arc<str>,
     pub reason: String,
@@ -100,6 +106,7 @@ pub struct HandedOver {
 
 /// A cop that failed on a file. RuboCop has these too, on stderr.
 #[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
 pub struct CopError {
     pub cop: Arc<str>,
     pub message: String,
