@@ -442,14 +442,9 @@ impl<'r> Run<'r, '_, '_> {
             }
             (Value::Source, Method::At, [index @ Value::Int(_)]) => {
                 self.charge(4, x.call.at)?;
-                let (text, count) = match source.data_start() {
-                    Some(end) => (&source.text()[..end as usize], source.line(end) - 1),
-                    None if source.text().is_empty() => return Ok(Some(Value::Nil)),
-                    None => (source.text(), source.line_count()),
-                };
-                match self.index(index, count as usize) {
-                    Some(line) if !text.is_empty() => Value::str(source.line_text(line as u32 + 1)),
-                    _ => Value::Nil,
+                match self.index(index, source.code_line_count() as usize) {
+                    Some(line) => Value::str(source.line_text(line as u32 + 1)),
+                    None => Value::Nil,
                 }
             }
             (Value::Source, Method::At, _) => {
@@ -479,15 +474,10 @@ impl<'r> Run<'r, '_, '_> {
         }))
     }
 
-    /// RuboCop's `processed_source.lines`: with an empty one after a final
-    /// newline, and without what comes after `__END__`.
-    pub(super) fn lines(&self) -> Box<dyn Iterator<Item = &'r str> + 'r> {
+    /// RuboCop's `processed_source.lines`.
+    pub(super) fn lines(&self) -> impl Iterator<Item = &'r str> + 'r {
         let source = self.source();
-        match source.data_start() {
-            Some(end) => Box::new(source.text()[..end as usize].lines()),
-            None if source.text().is_empty() => Box::new(std::iter::empty()),
-            None => Box::new(source.text().split('\n')),
-        }
+        source.code_lines().map(|(_, span)| source.slice(span))
     }
 
     /// A method of the corrector.

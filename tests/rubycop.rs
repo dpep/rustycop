@@ -576,3 +576,16 @@ fn raw_source_has_the_line_endings_of_the_file() {
     assert_eq!(message(body, "1\n"), Ok(Some("2".into())));
     assert!(message(body, "1\r\n").is_err());
 }
+
+#[test]
+fn lines_are_those_of_rubocop() {
+    let body = "def on_int(node) = add_offense(node, message: [*processed_source.lines, processed_source[1]].inspect)";
+    for (source, lines) in [
+        ("1\r\r\nx", r#"["1", "x", "x"]"#),
+        ("1\n", r#"["1", "", ""]"#),
+        ("1\nx\n__END__\ny", r#"["1", "x", "x"]"#),
+        ("1\n=begin\n__END__\n=end", r#"["1", "=begin", "=begin"]"#),
+    ] {
+        assert_eq!(message(body, source), Ok(Some(lines.into())), "{source:?}");
+    }
+}
