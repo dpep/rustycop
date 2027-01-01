@@ -13,6 +13,7 @@
 
 mod adapter;
 mod fixture;
+mod offense;
 mod runner;
 
 use runner::Known;

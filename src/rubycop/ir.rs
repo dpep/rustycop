@@ -2,6 +2,7 @@
 
 use super::facts::{Kinds, nodes_of_class};
 use super::value::Const;
+use crate::cop::Severity;
 use crate::pattern::Pattern;
 use crate::tree::Kind;
 use std::sync::Arc;
@@ -46,6 +47,8 @@ pub(super) struct Program {
     /// Whether the cop extends `AutoCorrector`. RuboCop raises when one that
     /// doesn't makes an edit.
     pub(super) corrects: bool,
+    /// Of an offense when neither the cop nor config says.
+    pub(super) severity: Option<Severity>,
     /// The cop's own `message` method.
     pub(super) message_method: Option<usize>,
     pub(super) message_constant: Option<usize>,

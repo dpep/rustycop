@@ -1,0 +1,26 @@
+# Examples that RuboCop's older parser takes for the targets named, and Prism doesn't,
+# so that no cop sees them here, whatever it is written in. From 3.3 on, RuboCop
+# uses Prism as well. In the terms of tests/fixtures/known-differences.tsv, which
+# has those of the cops in src/cops.
+# cop <tab> case <tab> targets <tab> reason
+Lint/NumberedParameterAssignment	lint/numbered_parameter_assignment_spec.rb:7	2.0 to 2.7	assigns to `_1`, which Ruby allowed before 3.0
+Lint/NumberedParameterAssignment	lint/numbered_parameter_assignment_spec.rb:7.2	2.0 to 2.7	assigns to `_1`, which Ruby allowed before 3.0
+Lint/NumberedParameterAssignment	lint/numbered_parameter_assignment_spec.rb:7.3	2.0 to 2.7	assigns to `_1`, which Ruby allowed before 3.0
+Lint/NumberedParameterAssignment	lint/numbered_parameter_assignment_spec.rb:7.4	2.0 to 2.7	assigns to `_1`, which Ruby allowed before 3.0
+Lint/NumberedParameterAssignment	lint/numbered_parameter_assignment_spec.rb:7.5	2.0 to 2.7	assigns to `_1`, which Ruby allowed before 3.0
+Lint/NumberedParameterAssignment	lint/numbered_parameter_assignment_spec.rb:7.6	2.0 to 2.7	assigns to `_1`, which Ruby allowed before 3.0
+Lint/NumberedParameterAssignment	lint/numbered_parameter_assignment_spec.rb:7.7	2.0 to 2.7	assigns to `_1`, which Ruby allowed before 3.0
+Lint/NumberedParameterAssignment	lint/numbered_parameter_assignment_spec.rb:7.8	2.0 to 2.7	assigns to `_1`, which Ruby allowed before 3.0
+Lint/NumberedParameterAssignment	lint/numbered_parameter_assignment_spec.rb:7.9	2.0 to 2.7	assigns to `_1`, which Ruby allowed before 3.0
+Lint/UnreachableCode	lint/unreachable_code_spec.rb:110.4	2.0 to 3.2	`retry` outside a rescue
+Lint/UnreachableCode	lint/unreachable_code_spec.rb:31.4	2.0 to 3.2	`retry` outside a rescue
+Lint/UnreachableCode	lint/unreachable_code_spec.rb:39.4	2.0 to 3.2	`retry` outside a rescue
+Lint/UnreachableCode	lint/unreachable_code_spec.rb:49.4	2.0 to 3.2	`retry` outside a rescue
+Lint/UnreachableCode	lint/unreachable_code_spec.rb:61.4	2.0 to 3.2	`retry` outside a rescue
+Lint/UnreachableCode	lint/unreachable_code_spec.rb:75.4	2.0 to 3.2	`retry` outside a rescue
+Lint/UnreachableCode	lint/unreachable_code_spec.rb:92.4	2.0 to 3.2	`retry` outside a rescue
+Lint/UselessElseWithoutRescue	lint/useless_else_without_rescue_spec.rb:5	2.0 to 2.5	`else` without a rescue, which Ruby allowed before 2.6
+Naming/HeredocDelimiterNaming	naming/heredoc_delimiter_naming_spec.rb:97	2.3 to 3.2	a heredoc that the end of the file cuts short
+Style/OneLineConditional	style/one_line_conditional_spec.rb:262	2.0 to 3.2	`retry` outside a rescue
+Style/OneLineConditional	style/one_line_conditional_spec.rb:528	2.0 to 3.2	`retry` outside a rescue
+Style/RedundantParentheses	style/redundant_parentheses_spec.rb:5.25	2.0 to 3.2	`retry` outside a rescue

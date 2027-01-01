@@ -63,17 +63,28 @@ pub struct RubyCop {
 /// A cop here may have the name of one of RuboCop's own, which it then changes.
 /// That one must not run as if nothing had happened.
 pub fn read(files: &[(&str, &str)], others: &[(&str, &str)]) -> Vec<Found> {
-    let library = Library::read(files, others);
+    found(&Library::read(files, others))
+}
+
+/// The cops in these files of RuboCop itself, of whatever version. They define
+/// RuboCop's cops, where the same code in `read` would change them.
+pub fn read_rubocops_own(files: &[(&str, &str)], others: &[(&str, &str)]) -> Vec<Found> {
+    let mut library = Library::read(files, others);
+    library.is_rubocop = true;
+    found(&library)
+}
+
+fn found(library: &Library) -> Vec<Found> {
     let modules = library.modules();
     // Any cop may use what couldn't be read, or was changed.
     let mut everywhere = library.broken.clone();
-    everywhere.extend(read::changes_rubocop(&library, &modules));
-    everywhere.extend(read::unnamed_cops(&library));
-    let cops = read::cops(&library, &modules).into_iter();
+    everywhere.extend(read::changes_rubocop(library, &modules));
+    everywhere.extend(read::unnamed_cops(library));
+    let cops = read::cops(library, &modules).into_iter();
     cops.map(|cop| Found {
         name: read::cop_name(&modules[cop].path),
         cop: match everywhere.is_empty() {
-            true => compile(&library, &modules, cop),
+            true => compile(library, &modules, cop),
             false => Err(everywhere.clone()),
         },
     })
@@ -176,6 +187,7 @@ fn compile(
         None
     });
     lowerer.finish();
+    lowerer.program.severity = read::default_severity(modules, &modules[cop].path);
     lowerer.program.message_method = message_method;
     lowerer.program.message_constant = lowerer.own_constant("MSG").and_then(Result::ok);
     let restrict = match lowerer.own_constant("RESTRICT_ON_SEND") {

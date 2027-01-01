@@ -4,7 +4,7 @@
 //! their specs (MIT, see its LICENSE), recorded by `script/rubycop/record.sh`.
 
 use rustycop::plugin::{CopConfig, CopDef, Map};
-use rustycop::rubycop::{Found, read};
+use rustycop::rubycop::{Found, read, read_rubocops_own};
 use rustycop::testing::{Reported, lint};
 use serde_json::{Value as Json, json};
 use std::collections::BTreeMap;
@@ -232,6 +232,23 @@ fn a_class_that_is_already_there_is_only_changed() {
         refusals(&[("a.rb", mine), ("b.rb", "class")], &[]),
         ["Mine/Foo: b.rb:1: a syntax error"]
     );
+}
+
+#[test]
+fn rubocops_own_files_define_its_cops() {
+    let code = "class RuboCop::Cop::Security::Open < RuboCop::Cop::Base\n  def on_send(node) = add_offense(node, message: 'x')\nend";
+    let severity = |base: &str| {
+        let others = [("base.rb", base)];
+        let others = if base.is_empty() { &[][..] } else { &others };
+        let cop = read_rubocops_own(&[("open.rb", code)], others).remove(0);
+        run(&cop.cop.unwrap().def(), None, "foo").unwrap()[0]["severity"].clone()
+    };
+    assert_eq!(severity(""), "warning");
+    // As before RuboCop 1.91.
+    assert_eq!(severity("class RuboCop::Cop::Base\nend"), "convention");
+    let table =
+        "class RuboCop::Cop::Base\nDEPARTMENT_SEVERITIES = { Security: :error }.freeze\nend";
+    assert_eq!(severity(table), "error");
 }
 
 #[test]

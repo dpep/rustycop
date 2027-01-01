@@ -1043,7 +1043,7 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
             None => Value::Nil,
         };
         let severity = match &severity {
-            Value::Nil => None,
+            Value::Nil => self.program.severity,
             Value::Sym(name) => match Severity::from_name(name) {
                 Some(severity) => Some(severity),
                 None => return self.escape(at, format!("the severity `{}`", &**name)),

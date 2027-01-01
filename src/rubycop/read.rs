@@ -2,7 +2,7 @@
 
 use super::facts::{Owned, is_class_method, is_inherited, owned};
 use super::ir::{Place, Refusal};
-use crate::cop::CopMeta;
+use crate::cop::{CopMeta, Severity};
 use crate::tree::{Ast, Kind, Node, RubyVersion};
 use std::sync::Arc;
 
@@ -27,6 +27,8 @@ pub(super) struct Library {
     pub(super) cops: usize,
     /// Files that don't parse, and why.
     pub(super) broken: Vec<Refusal>,
+    /// RuboCop's own cops are read, and not what a project adds.
+    pub(super) is_rubocop: bool,
 }
 
 /// The body of a `class` or `module`, and where it is.
@@ -198,6 +200,38 @@ pub(super) fn cop_name(path: &str) -> String {
     parts[skipped..].join("/")
 }
 
+/// What `Base` has for the cop's department. This changed with RuboCop 1.91, so
+/// its own code is asked, where we have it.
+pub(super) fn default_severity(modules: &[Module<'_>], cop: &str) -> Option<Severity> {
+    let name = cop_name(cop);
+    let (department, _) = name.rsplit_once('/').unwrap_or_default();
+    let base = modules.iter().find(|module| module.path == BASE);
+    let Some(base) = base else {
+        return match department {
+            "Lint" | "Security" => Some(Severity::Warning),
+            "Metrics" => Some(Severity::Refactor),
+            _ => Some(Severity::Convention),
+        };
+    };
+    let table = statements(base.node.body())
+        .into_iter()
+        .find(|node| node.kind() == Kind::Casgn && node.name() == Some("DEPARTMENT_SEVERITIES"));
+    let table = table.into_iter().flat_map(Node::each_node);
+    let pairs = table.filter(|node| node.kind() == Kind::Pair);
+    let listed: Vec<_> = pairs
+        .filter_map(|pair| {
+            let severity = pair.pair_value().and_then(Node::name)?;
+            Some((pair.key()?.name()?, Severity::from_name(severity)?))
+        })
+        .collect();
+    let listed = match listed.is_empty() {
+        true => vec![("Lint", Severity::Warning)],
+        false => listed,
+    };
+    let own = listed.iter().find(|(name, _)| *name == department);
+    Some(own.map_or(Severity::Convention, |(_, severity)| *severity))
+}
+
 /// The module of this very path, if one file opens it.
 pub(super) fn at_path(modules: &[Module<'_>], path: &str) -> Named {
     let mut same = modules.iter().enumerate();
@@ -315,7 +349,9 @@ pub(super) fn unnamed_cops(library: &Library) -> Vec<Refusal> {
 /// that what we know of RuboCop may not hold.
 pub(super) fn changes_rubocop(library: &Library, modules: &[Module<'_>]) -> Vec<Refusal> {
     let ours = modules.iter().filter(|module| {
-        library.is_cop_file(module.file) && owned(&module.path) == Some(Owned::Module)
+        !library.is_rubocop
+            && library.is_cop_file(module.file)
+            && owned(&module.path) == Some(Owned::Module)
     });
     ours.map(|module| {
         let what = format!("`{}`, which is RuboCop's own, is opened again", module.path);
@@ -354,7 +390,7 @@ pub(super) fn parts<'l>(
     };
     let node = modules[cop].node;
     let path = &modules[cop].path;
-    if owned(path).is_some() {
+    if owned(path).is_some() && !library.is_rubocop {
         reader.refuse(
             node,
             format!("`{path}` is RuboCop's own cop, and this only changes parts of it"),
