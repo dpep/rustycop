@@ -79,8 +79,8 @@ flat. Children of `i` start at `i + 1`; `next` skips a subtree.
 - `Node` has no `==`. RuboCop's is structural, so we offer `is()` (same node) and `same_code()`.
 - Node methods are named as in rubocop-ast: `foo?` becomes `is_foo` or `has_foo`.
 - Past a depth limit, a file goes to the fallback.
-- **Known differences:** targets below 3.3 are parsed with the 3.3 grammar, the oldest Prism has. Prism
-  doesn't compile regexps, so an invalid one is no syntax error here.
+- **Known differences:** targets below 3.3 are parsed with the 3.3 grammar, the oldest Prism has. Files that
+  it rejects go to the fallback. Prism doesn't compile regexps, so an invalid one is no syntax error here.
 
 ### D2. One linear scan, dispatched by kind and call name
 

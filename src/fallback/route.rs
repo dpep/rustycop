@@ -34,6 +34,9 @@ pub(super) struct Shared {
     strangers: Vec<String>,
     /// Both know the same cops, so our registry can judge directives.
     pub(super) same_registry: bool,
+    /// RuboCop reads the files with a parser that Ruby 3.3 and later don't use, so it may
+    /// take what ours rejects, and it words errors its own way.
+    pub(super) has_other_parser: bool,
     conflict: Option<String>,
     /// `AllCops/MigratedSchemaVersion`, up to which rubocop-rails silences all
     /// cops in migrations.
@@ -93,6 +96,7 @@ impl Shared {
             theirs,
             strangers,
             same_registry,
+            has_other_parser: cops.config.target_ruby() < (3, 3),
             conflict,
             migrated: migrated.map(Value::to_string),
         }
