@@ -14,6 +14,8 @@ RuboCop is the command in $RUBOCOP (default `rubocop`), which may hold
 arguments. Its report is kept under target/corpus, keyed on the content of DIR,
 the config and the gems, and covers every cop, so later runs need no Ruby.
 
+Files that don't parse are compared too: both sides report Lint/Syntax for them.
+
 Exit status: 0 all match, 1 something differs, 2 the comparison could not be
 made, 3 RuboCop has no offense for these cops here, so a match proves nothing.
 """
@@ -33,6 +35,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 REFERENCE = "1.93.0"
 # RuboCop refuses it with --only, because it judges every other cop's offenses.
 WHOLE_RUN = "Lint/RedundantCopDisableDirective"
+# Both report it whatever --only says: no cop runs on a file that doesn't parse.
+SYNTAX = "Lint/Syntax"
 
 
 class Broken(Exception):
@@ -179,7 +183,7 @@ def edit(e):
 
 def show(reference, ours, cops, examples):
     # Ours is not filtered: an offense nobody asked for is extra.
-    theirs, mine = records(reference, cops), records(ours)
+    theirs, mine = records(reference, cops | {SYNTAX}), records(ours)
     missing, extra = theirs - mine, mine - theirs
     total = by_cop(theirs)
     lacking, surplus = by_cop(missing), by_cop(extra)
@@ -207,7 +211,7 @@ def show(reference, ours, cops, examples):
     silent = sorted(cop for cop in cops if not total[cop] and not surplus[cop])
     if silent:
         print(f"unexercised here, so not shown to match: {', '.join(silent)}")
-    matched = len([cop for cop in cops if total[cop] and cop not in wrong])
+    matched = len([cop for cop in total if cop not in wrong])
     print(
         f"corpus: {len(seen_by[0])} files, {sum(theirs.values())} offenses, "
         f"{sum(missing.values())} missing, {sum(extra.values())} extra; "
@@ -215,7 +219,7 @@ def show(reference, ours, cops, examples):
     )
     if wrong or problems:
         return 1
-    return 0 if theirs else 3
+    return 0 if any(total[cop] for cop in cops) else 3
 
 
 def by_cop(counts):

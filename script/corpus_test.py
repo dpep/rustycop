@@ -109,6 +109,25 @@ class CorpusTest(unittest.TestCase):
         self.ours(lambda o, r: r["files"][1]["offenses"].append({**o, "cop_name": "Style/Other"}))
         self.assert_result(1, "Style/Other")
 
+    def test_files_that_do_not_parse_are_compared(self):
+        def broken(report, line):
+            at = {**OFFENSE["location"], "start_line": line}
+            syntax = {**OFFENSE, "cop_name": "Lint/Syntax", "location": at}
+            report["files"][1]["offenses"] = [syntax]
+            return json.dumps(report)
+
+        report = copy.deepcopy(REPORT)
+        self.print("rubocop", broken(report, 1))
+        self.print("rustycop", broken(report, 1))
+        self.assert_result(0, "2 offenses, 0 missing, 0 extra; 2 cops match")
+        self.print("rustycop", broken(report, 2))
+        self.assert_result(1, "1 missing, 1 extra; 1 cops match, 1 differ")
+        report["files"][0]["offenses"] = []
+        self.print("rubocop", broken(report, 2))
+        self.print("rustycop", broken(report, 2))
+        (self.dir / "a.rb").write_text("not\n")
+        self.assert_result(3, "unexercised here, so not shown to match: Style/Not")
+
     def test_a_file_we_did_not_inspect_is_a_difference(self):
         self.ours(lambda _, r: r["files"].pop())
         self.assert_result(1, "1 files only RuboCop inspected, such as b.rb")
