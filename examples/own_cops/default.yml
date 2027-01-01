@@ -1,0 +1,8 @@
+Acme/NoSleep:
+  Description: Wait for what you need, and not for time to pass.
+  Enabled: true
+  Max: 1
+
+Acme/TodoNeedsTicket:
+  Description: A TODO names its ticket.
+  Enabled: true

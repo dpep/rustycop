@@ -102,6 +102,9 @@ pub(crate) fn fail_level(options: &Options, config: &Config) -> Severity {
 
 /// `MessageAnnotator`, split into what goes before and after the message.
 fn notes(options: &Options, config: &Config, cop: &str) -> (String, String) {
+    if options.for_rubocop {
+        return Default::default();
+    }
     let names_cop = options.display_cop_names.unwrap_or_else(|| {
         options.last_format() != Some("json") && config.is_set("DisplayCopNames")
     });

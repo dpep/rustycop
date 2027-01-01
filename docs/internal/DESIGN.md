@@ -27,7 +27,10 @@ discover files -> resolve config -> [ per file, in parallel:
 ```
 
 One crate, `rustycop`, with a library and a binary. A project with Rust cops builds its own small binary
-that hands its plugins to `rustycop::cli::main_with`, as [examples/with_plugin.rs](../../examples/with_plugin.rs) does.
+that hands its plugins to `rustycop::cli::main_with`, as [examples/own_cops](../../examples/own_cops) does.
+For plain RuboCop, `lib/rustycop/cop.rb` is the class that asks such a program, with `--for-rubocop`. A RuboCop that we
+start is given our own program (`RUSTYCOP_PROGRAM`), so both sides run the same cops. In a file that is RuboCop's alone,
+RuboCop reports them if it has the class, and otherwise we do. `examples/own_cops/test.rb` checks this against RuboCop.
 
 ```text
 src/

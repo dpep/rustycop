@@ -145,7 +145,13 @@ fn run(args: &[String], env: Env, io: &mut Io<'_>, linter: &dyn Linter) -> u8 {
     let mut display_time = false;
     let terminals = io.out_is_terminal && io.err_is_terminal;
     let mut style = Style::for_messages(None, &env, terminals);
-    let options = configured_args(&env).and_then(|mut all| {
+    // Those of `.rubocop` are for the RuboCop that asks.
+    let is_asked = args.iter().any(|arg| arg == "--for-rubocop");
+    let configured = match is_asked {
+        true => Ok(Vec::new()),
+        false => configured_args(&env),
+    };
+    let options = configured.and_then(|mut all| {
         all.extend_from_slice(args);
         let options = args::parse(&all)?;
         match options.regenerate_todo && !options.help {
@@ -631,6 +637,9 @@ impl Run<'_> {
                     let target: &Target = &targets[index];
                     let may_lack_cops = target.cops.config.may_have_unknown_cops();
                     report.judge_directives(&|cop| linter.has(cop), may_lack_cops);
+                    if options.for_rubocop {
+                        fallback::fail_for_leaving(&mut report, &target.path);
+                    }
                     (listener.each)(target, report)
                 };
                 let result = if options.no_fallback {

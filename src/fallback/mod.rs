@@ -1244,7 +1244,8 @@ impl OnlyHere {
             let cops = cops
                 .iter()
                 .filter(|cop| route::may_apply(&item.target, cop));
-            cops.map(|cop| failed(cop, item, &why)).collect()
+            cops.map(|cop| failed(cop, &item.target.path, &why))
+                .collect()
         });
         fail_for_handing_over(&mut report, cops, item);
         let is_kept = |cop: &str| cops.iter().any(|known| known == cop);
@@ -1338,8 +1339,18 @@ fn fail_for_handing_over(report: &mut FileReport, only_here: &[String], item: &I
                 "RuboCop lacks the cop, which left the file to it: {}",
                 left.reason
             );
-            report.errors.push(failed(&left.cop, item, &why));
+            report
+                .errors
+                .push(failed(&left.cop, &item.target.path, &why));
         }
+    }
+}
+
+/// For when RuboCop asks us, so that nothing can be left to it.
+pub(crate) fn fail_for_leaving(report: &mut FileReport, path: &str) {
+    report.errors.extend(report.unsupported.take());
+    for left in std::mem::take(&mut report.handed_over) {
+        report.errors.push(failed(&left.cop, path, &left.reason));
     }
 }
 
@@ -1348,12 +1359,8 @@ fn failure(cop: &str) -> String {
     format!("An error occurred while {cop} cop ")
 }
 
-fn failed(cop: &str, item: &Item, why: &str) -> String {
-    format!(
-        "{}was inspecting {}.\n{why}",
-        failure(cop),
-        item.target.path
-    )
+fn failed(cop: &str, path: &str, why: &str) -> String {
+    format!("{}was inspecting {path}.\n{why}", failure(cop))
 }
 
 /// What `Verdicts` hold for.

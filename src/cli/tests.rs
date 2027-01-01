@@ -874,6 +874,34 @@ fn a_cop_that_rubocop_lacks_is_heard_on_files_that_are_rubocops_alone() {
     }
 }
 
+/// What `lib/rustycop/cop.rb` relies on.
+#[test]
+fn a_rubocop_that_asks_hears_everything_and_nothing_of_its_own() {
+    let defaults = "Acme/NoBad: {Enabled: pending, Details: More.}\nAcme/Unsure: {Enabled: true}\n";
+    let plugin = Plugin::new("rubocop-acme", "1.0", defaults)
+        .cop(no_bad("Acme/NoBad"))
+        .cop(CopDef::new("Acme/Unsure", |_| Ok(Unsure)));
+    let linter = Native::with_plugins(vec![plugin]);
+    let files = [(
+        ".rubocop",
+        "-a --extra-details --display-cop-names\n".to_string(),
+    )];
+    let project = Project::new("for-rubocop", files);
+    let ask = |cops: &str, source: &str| {
+        let args = format!("--for-rubocop --only {cops} --stdin a.rb");
+        project.run_with([], &args, source, &linter)
+    };
+
+    let (status, out, err) = ask("Acme/NoBad", "bad # rubocop:disable all\n");
+    assert_eq!((status, &*err), (1, ""));
+    assert!(out.contains(r#""message":"Use `good`.""#), "{out}");
+
+    let (_, out, _) = ask("Acme/NoBad,Acme/Unsure", "unsure\nbad\n");
+    assert!(out.contains(r#""cop_name":"Acme/NoBad""#), "{out}");
+    let error = "An error occurred while Acme/Unsure cop was inspecting";
+    assert!(out.contains(error) && out.contains("who knows"), "{out}");
+}
+
 /// The gem has the same cop in Ruby, and settings that differ.
 #[test]
 fn a_gems_defaults_beat_those_of_the_plugin_of_its_name() {

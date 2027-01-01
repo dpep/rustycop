@@ -108,6 +108,7 @@ const FLAGS: &[Flag] = &[
     flag("cache-root", None, Value, Yes, "DIR  Keep them in rustycop_cache in this directory"),
     flag("plugin", None, Value, RunsRuboCop, ""),
     flag("require", Some('r'), Value, RunsRuboCop, ""),
+    flag("for-rubocop", None, Nothing, Yes, "How a Ruby class asks for cops in Rust, see docs/custom-cops.md"),
     flag("raise-cop-error", None, Nothing, No, ""),
     flag("editor-mode", None, Nothing, No, ""),
     flag("changed", None, Maybe, No, ""),
@@ -219,6 +220,9 @@ pub(crate) struct Options {
     pub(crate) cache: Option<bool>,
     pub(crate) cache_root: Option<String>,
     pub(crate) no_fallback: bool,
+    /// For `lib/rustycop/cop.rb`, a cop of RuboCop that asks us: as JSON, all that
+    /// the cops find, with nothing that RuboCop adds or takes away itself.
+    pub(crate) for_rubocop: bool,
     pub(crate) profile: bool,
     pub(crate) version: bool,
     pub(crate) verbose_version: bool,
@@ -445,6 +449,15 @@ impl Options {
             }
             "cache-root" => self.cache_root = value,
             "no-fallback" => self.no_fallback = true,
+            "for-rubocop" => {
+                self.for_rubocop = true;
+                self.no_fallback = true;
+                self.ignore_disable_comments = true;
+                self.cache = Some(false);
+                // Those asked for run anyway, and nobody reads that others are pending.
+                self.selection.disable_pending = true;
+                self.formatters.push(("json".into(), None));
+            }
             "profile" => self.profile = true,
             "version" => self.version = true,
             "verbose-version" => self.verbose_version = true,

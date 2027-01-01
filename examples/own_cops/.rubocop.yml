@@ -1,0 +1,5 @@
+require: ./cops.rb
+inherit_from: default.yml
+
+Acme/NoSleep:
+  Max: 2
