@@ -1,10 +1,12 @@
 //! One resolved config per config file, and which one a source file gets.
 
 use super::Config;
+use super::discovery::FileRules;
 use super::loader::{DEFAULT_FILE, LoadError, LoadOptions, Loader, base_dir};
 use super::paths::{Env, dirname};
+use super::selection::compile;
 use super::target;
-use super::value::Map;
+use super::value::{Map, Value};
 use std::collections::HashMap;
 use std::sync::{Arc, OnceLock};
 
@@ -38,7 +40,7 @@ impl ConfigStore {
         }
         if force_default {
             let defaults = store.loader.plain_defaults();
-            store.fixed = Some(store.build(defaults, DEFAULT_FILE.into()));
+            store.fixed = Some(store.build(defaults, DEFAULT_FILE.into())?);
         }
         store.for_cwd()?;
         Ok(store)
@@ -46,6 +48,10 @@ impl ConfigStore {
 
     pub(crate) fn env(&self) -> &Env {
         &self.loader.env
+    }
+
+    pub(crate) fn ignores_parent_exclusion(&self) -> bool {
+        self.loader.options.ignore_parent_exclusion
     }
 
     /// Messages for stderr that no one has taken yet.
@@ -90,7 +96,7 @@ impl ConfigStore {
     fn load(&mut self, path: &str) -> Result<Arc<Config>, LoadError> {
         if path == DEFAULT_FILE {
             let defaults = self.loader.plain_defaults();
-            return Ok(self.build(defaults, path.into()));
+            return self.build(defaults, path.into());
         }
         let mut layer = self.loader.load_file(path, true)?;
         let target = self.loader.target_ruby(&layer.hash, Some(path));
@@ -99,28 +105,35 @@ impl ConfigStore {
             self.loader.add_parent_excludes(&mut layer)?;
         }
         let hash = self.loader.merge_with_defaults(layer.hash, true, true);
-        Ok(self.build(hash, layer.path))
+        self.build(hash, layer.path)
     }
 
     fn finish(&mut self, hash: Map, path: String) -> Result<Arc<Config>, LoadError> {
         let target = self.loader.target_ruby(&hash, Some(&path));
         target::check_supported(&target).map_err(LoadError::Invalid)?;
         let hash = self.loader.merge_with_defaults(hash, true, true);
-        Ok(self.build(hash, path))
+        self.build(hash, path)
     }
 
-    fn build(&mut self, hash: Map, path: String) -> Arc<Config> {
+    fn build(&mut self, hash: Map, path: String) -> Result<Arc<Config>, LoadError> {
         let target_ruby = self.loader.target_ruby(&hash, Some(&path));
-        Arc::new(Config {
+        let env = self.loader.env.clone();
+        let list = |key: &str| {
+            let list = hash.section("AllCops").and_then(|all| all.get(key));
+            list.map(Value::to_list).unwrap_or_default()
+        };
+        let files = FileRules::new(list, |value| compile(value, &env))?;
+        Ok(Arc::new(Config {
+            files,
             base_dir: base_dir(&path, &self.loader.env),
             project_root: self.loader.project_root(),
-            env: self.loader.env.clone(),
+            env,
             defaults: self.loader.defaults.clone(),
             target_rails: OnceLock::new(),
             target_ruby,
             hash,
             path,
-        })
+        }))
     }
 }
 

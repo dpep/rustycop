@@ -1,0 +1,187 @@
+# Trees and the files RuboCop finds in them. `links` maps a symlink to its
+# target. Each run is a command line, started in `cwd`. Recorded by discovery.rb.
+
+kinds_of_files:
+  files:
+    a.rb: ""
+    b.txt: ""
+    c.rake: ""
+    d.gemspec: ""
+    e.RB: ""
+    Gemfile: ""
+    Rakefile: ""
+    Rakefile.old: ""
+    config.ru: ""
+    .irbrc: ""
+    .pryrc: ""
+    .hidden.rb: ""
+    .hidden.gemspec: ""
+    lib/.simplecov: ""
+    script/ruby: "#!/usr/bin/env ruby\nputs 1\n"
+    script/rake: "#! /usr/bin/rake\n"
+    script/shell: "#!/bin/sh\nruby x.rb\n"
+    script/second_line: "\n#!/usr/bin/env ruby\n"
+    script/plain: "puts 1\n"
+    script/empty: ""
+    script/with.ext: "#!/usr/bin/env ruby\n"
+    script/.tool: "#!/usr/bin/env ruby\n"
+    Dangerfile: ""
+    sub/Gemfile: ""
+  runs:
+    - []
+    - [.]
+    - [script, sub]
+    - [sub, script, sub/]
+    - [b.txt, script/shell, .hidden.rb]
+    - [--force-exclusion, b.txt, script/shell, script/ruby, .hidden.rb, a.rb]
+    - [--only-recognized-file-types, b.txt, script/shell, script/ruby, .hidden.rb, a.rb]
+    - ["a*.rb"]
+    - ["**/*", a.rb]
+    - ["script/*"]
+    - [./a.rb, a.rb, sub/../a.rb]
+    - [nope.rb]
+
+hidden_directories:
+  files:
+    a.rb: ""
+    .github/b.rb: ""
+    .github/scripts/c.rb: ""
+    lib/.cache/d.rb: ""
+    .github/.deep/e.rb: ""
+    .github/Gemfile: ""
+  runs:
+    - []
+    - [.github]
+    - [.github/scripts]
+    - [lib]
+
+hidden_directory_included:
+  files:
+    .rubocop.yml: "inherit_mode: {merge: [Include]}\nAllCops: {Include: ['.github/**/*.rb', '**/.cache/**/*']}"
+    a.rb: ""
+    .github/b.rb: ""
+    .github/b.txt: ""
+    lib/.cache/d.txt: ""
+    other/.x/e.rb: ""
+  runs:
+    - []
+
+excludes:
+  files:
+    .rubocop.yml: |
+      AllCops:
+        Exclude:
+          - generated/**/*
+          - lib/old.rb
+          - "**/tmp/*.rb"
+          - "{one,two}/**/*"
+          - !ruby/regexp /skip/
+          - plain
+          - three/**
+    a.rb: ""
+    generated/a.rb: ""
+    generated/deep/a.rb: ""
+    lib/old.rb: ""
+    lib/new.rb: ""
+    lib/generated/a.rb: ""
+    lib/tmp/a.rb: ""
+    lib/tmp/deep/a.rb: ""
+    one/a.rb: ""
+    two/b/a.rb: ""
+    three/a.rb: ""
+    three/b/a.rb: ""
+    plain/a.rb: ""
+    no_skip.rb: ""
+    vendor/a.rb: ""
+    node_modules/a.rb: ""
+  runs:
+    - []
+    - [lib]
+    - [generated]
+    - [generated/a.rb, lib/old.rb, no_skip.rb]
+    - [--force-exclusion, generated/a.rb, lib/old.rb, no_skip.rb, lib/new.rb]
+    - [--force-exclusion, generated]
+    - [vendor, node_modules/a.rb]
+
+include_inside_an_excluded_directory:
+  files:
+    .rubocop.yml: |
+      AllCops:
+        Include: ["**/*.rb", "build/.tool/x"]
+        Exclude: ["build/**/*", "cache/*"]
+    build/.tool/x: ""
+    cache/a.rb: ""
+    cache/b/a.rb: ""
+  runs:
+    - []
+
+include_replaced:
+  files:
+    .rubocop.yml: "AllCops: {Include: ['**/*.foo', lib/special, '**/Thing']}"
+    a.rb: ""
+    a.foo: ""
+    lib/special: ""
+    special: ""
+    sub/Thing: ""
+    bin: "#!/usr/bin/env ruby\n"
+  runs:
+    - []
+    - [--force-exclusion, a.rb, a.foo, lib/special]
+
+nested_configs:
+  files:
+    .rubocop.yml: "AllCops: {Exclude: [lib/a.rb]}"
+    lib/.rubocop.yml: "AllCops: {Exclude: [b.rb]}"
+    lib/a.rb: ""
+    lib/b.rb: ""
+    lib/c.rb: ""
+  runs:
+    - []
+    - [lib]
+    - [--force-exclusion, lib/a.rb, lib/b.rb, lib/c.rb]
+    - [--force-exclusion, --ignore-parent-exclusion, lib/a.rb, lib/b.rb, lib/c.rb]
+    - [--ignore-parent-exclusion, lib]
+
+from_a_subdirectory:
+  cwd: lib
+  files:
+    .rubocop.yml: "AllCops: {Exclude: [lib/a.rb, other/**/*]}"
+    lib/a.rb: ""
+    lib/b.rb: ""
+    other/c.rb: ""
+    d.rb: ""
+  runs:
+    - []
+    - [..]
+    - [../other]
+    - [--force-exclusion, ../other/c.rb, ../d.rb]
+
+symlinks:
+  files:
+    .rubocop.yml: "AllCops: {Exclude: [secret/**/*]}"
+    real/a.rb: ""
+    secret/b.rb: ""
+    file.rb: ""
+  links:
+    link: real
+    to_secret: secret
+    real/loop: ..
+    linked.rb: file.rb
+    broken.rb: nowhere.rb
+    real/up: ../real
+  runs:
+    - []
+    - [link]
+    - [real]
+
+odd_names:
+  files:
+    "sp ace.rb": ""
+    "é.rb": ""
+    "a-b.rb": ""
+    "a.b.rb": ""
+    "B.rb": ""
+    "a/z.rb": ""
+    "no_ext.": "#!/usr/bin/env ruby\n"
+  runs:
+    - []

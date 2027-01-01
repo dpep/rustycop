@@ -265,3 +265,55 @@ fn project_resolves_as_in_rubocop() {
         panic!("- RuboCop, + ours\n{difference}");
     }
 }
+
+#[test]
+fn files_are_found_as_in_rubocop() {
+    let load = |text| match yaml::parse(text).unwrap().root {
+        Value::Map(map) => map,
+        _ => panic!("not a map"),
+    };
+    let scenarios = load(include_str!("../../tests/config/discovery.yml"));
+    let expected = load(include_str!("../../tests/config/discovery.expected.yml"));
+    let mut failures = String::new();
+    for (name, scenario) in scenarios.iter() {
+        let scenario = scenario.as_map().unwrap();
+        let project = Project::new(&format!("find-{name}"), scenario);
+        for (link, target) in scenario.section("links").into_iter().flat_map(Map::iter) {
+            std::os::unix::fs::symlink(target.to_string(), join(&project.root, link)).unwrap();
+        }
+        let runs = scenario.get("runs").unwrap().to_list();
+        let recorded = expected.get(name).unwrap().to_list();
+        for (args, expected) in runs.iter().zip(recorded) {
+            let (flags, paths): (Vec<String>, Vec<String>) = strings(Some(args))
+                .into_iter()
+                .partition(|arg| arg.starts_with("--"));
+            let has = |flag: &str| flags.iter().any(|given| given == flag);
+            let load = LoadOptions {
+                ignore_parent_exclusion: has("--ignore-parent-exclusion"),
+                ..LoadOptions::default()
+            };
+            let options = FindOptions {
+                force_exclusion: has("--force-exclusion"),
+                only_recognized: has("--only-recognized-file-types"),
+                newest_first: false,
+            };
+            let mut store = ConfigStore::new(project.env.clone(), load, None, false).unwrap();
+            let found = find_files(&mut store, &paths, &options).unwrap();
+            let prefix = format!("{}/", project.root);
+            let found: Vec<&str> = found
+                .iter()
+                .map(|f| f.strip_prefix(&prefix).unwrap())
+                .collect();
+            let expected = strings(Some(&expected));
+            if found != expected[1..] {
+                writeln!(
+                    failures,
+                    "{name} {args:?}\n  - {:?}\n  + {found:?}",
+                    &expected[1..]
+                )
+                .unwrap();
+            }
+        }
+    }
+    assert!(failures.is_empty(), "- RuboCop, + ours\n{failures}");
+}

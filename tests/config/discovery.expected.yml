@@ -1,0 +1,179 @@
+# Recorded by discovery.rb
+---
+kinds_of_files:
+- - ''
+  - ".irbrc"
+  - ".pryrc"
+  - Dangerfile
+  - Gemfile
+  - Rakefile
+  - a.rb
+  - c.rake
+  - config.ru
+  - d.gemspec
+  - lib/.simplecov
+  - script/rake
+  - script/ruby
+  - sub/Gemfile
+- - "."
+  - ".irbrc"
+  - ".pryrc"
+  - Dangerfile
+  - Gemfile
+  - Rakefile
+  - a.rb
+  - c.rake
+  - config.ru
+  - d.gemspec
+  - lib/.simplecov
+  - script/rake
+  - script/ruby
+  - sub/Gemfile
+- - script sub
+  - script/rake
+  - script/ruby
+  - sub/Gemfile
+- - sub script sub/
+  - sub/Gemfile
+  - script/rake
+  - script/ruby
+- - b.txt script/shell .hidden.rb
+  - b.txt
+  - script/shell
+  - ".hidden.rb"
+- - "--force-exclusion b.txt script/shell script/ruby .hidden.rb a.rb"
+  - script/ruby
+  - ".hidden.rb"
+  - a.rb
+- - "--only-recognized-file-types b.txt script/shell script/ruby .hidden.rb a.rb"
+  - script/ruby
+  - ".hidden.rb"
+  - a.rb
+- - a*.rb
+  - a.rb
+- - "**/* a.rb"
+  - Dangerfile
+  - Gemfile
+  - Rakefile
+  - Rakefile.old
+  - a.rb
+  - b.txt
+  - c.rake
+  - config.ru
+  - d.gemspec
+  - e.RB
+  - script/empty
+  - script/plain
+  - script/rake
+  - script/ruby
+  - script/second_line
+  - script/shell
+  - script/with.ext
+  - sub/Gemfile
+- - script/*
+  - script/empty
+  - script/plain
+  - script/rake
+  - script/ruby
+  - script/second_line
+  - script/shell
+  - script/with.ext
+- - "./a.rb a.rb sub/../a.rb"
+  - a.rb
+- - nope.rb
+  - nope.rb
+hidden_directories:
+- - ''
+  - a.rb
+- - ".github"
+  - ".github/.deep/e.rb"
+  - ".github/Gemfile"
+  - ".github/b.rb"
+  - ".github/scripts/c.rb"
+- - ".github/scripts"
+  - ".github/scripts/c.rb"
+- - lib
+hidden_directory_included:
+- - ''
+  - ".github/b.rb"
+  - a.rb
+  - lib/.cache/d.txt
+excludes:
+- - ''
+  - a.rb
+  - lib/generated/a.rb
+  - lib/new.rb
+  - lib/tmp/deep/a.rb
+  - node_modules/a.rb
+  - plain/a.rb
+  - three/b/a.rb
+  - vendor/a.rb
+- - lib
+  - lib/generated/a.rb
+  - lib/new.rb
+  - lib/tmp/deep/a.rb
+- - generated
+- - generated/a.rb lib/old.rb no_skip.rb
+  - generated/a.rb
+  - lib/old.rb
+  - no_skip.rb
+- - "--force-exclusion generated/a.rb lib/old.rb no_skip.rb lib/new.rb"
+  - lib/new.rb
+- - "--force-exclusion generated"
+- - vendor node_modules/a.rb
+  - vendor/a.rb
+  - node_modules/a.rb
+include_inside_an_excluded_directory:
+- - ''
+  - cache/b/a.rb
+include_replaced:
+- - ''
+  - a.foo
+  - bin
+  - lib/special
+  - sub/Thing
+- - "--force-exclusion a.rb a.foo lib/special"
+  - a.foo
+  - lib/special
+nested_configs:
+- - ''
+  - lib/b.rb
+  - lib/c.rb
+- - lib
+  - lib/c.rb
+- - "--force-exclusion lib/a.rb lib/b.rb lib/c.rb"
+  - lib/b.rb
+  - lib/c.rb
+- - "--force-exclusion --ignore-parent-exclusion lib/a.rb lib/b.rb lib/c.rb"
+  - lib/a.rb
+  - lib/c.rb
+- - "--ignore-parent-exclusion lib"
+  - lib/a.rb
+  - lib/c.rb
+from_a_subdirectory:
+- - ''
+  - lib/b.rb
+- - ".."
+  - d.rb
+  - lib/b.rb
+- - "../other"
+- - "--force-exclusion ../other/c.rb ../d.rb"
+  - d.rb
+symlinks:
+- - ''
+  - file.rb
+  - link/a.rb
+  - linked.rb
+  - real/a.rb
+- - link
+  - link/a.rb
+- - real
+  - real/a.rb
+odd_names:
+- - ''
+  - B.rb
+  - a-b.rb
+  - a.b.rb
+  - a/z.rb
+  - sp ace.rb
+  - é.rb

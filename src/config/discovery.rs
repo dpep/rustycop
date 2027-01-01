@@ -1,0 +1,302 @@
+//! Which files to inspect. Follows `TargetFinder`, whose rules differ for a
+//! directory, a file named on the command line, and a hidden directory.
+
+use super::glob::{dir_glob, expand_braces, fnmatch};
+use super::loader::LoadError;
+use super::paths::{basename, extname, relative};
+use super::store::ConfigStore;
+use super::value::Value;
+use super::{Config, PathPattern};
+use std::collections::HashSet;
+use std::io::{BufRead, BufReader};
+
+#[derive(Clone, Debug, Default)]
+pub(crate) struct FindOptions {
+    /// Excludes also apply to files named on the command line.
+    pub(crate) force_exclusion: bool,
+    /// `--only-recognized-file-types`
+    pub(crate) only_recognized: bool,
+    /// Newest first, for `--fail-fast`.
+    pub(crate) newest_first: bool,
+}
+
+/// `AllCops` Include and Exclude.
+#[derive(Debug)]
+pub(super) struct FileRules {
+    include: Vec<PathPattern>,
+    exclude: Vec<PathPattern>,
+    may_include_hidden: bool,
+}
+
+impl FileRules {
+    pub(super) fn new(
+        list: impl Fn(&str) -> Vec<Value>,
+        compile: impl Fn(&Value) -> Result<PathPattern, LoadError>,
+    ) -> Result<Self, LoadError> {
+        let compile_all = |key| -> Result<Vec<PathPattern>, LoadError> {
+            list(key).iter().map(&compile).collect()
+        };
+        let include = compile_all("Include")?;
+        Ok(Self {
+            may_include_hidden: include.iter().any(PathPattern::may_be_hidden),
+            include,
+            exclude: compile_all("Exclude")?,
+        })
+    }
+}
+
+impl Config {
+    /// `path` is absolute here and below.
+    pub(crate) fn excludes_file(&self, path: &str) -> bool {
+        self.files.exclude.iter().any(|p| p.matches(path))
+    }
+
+    pub(crate) fn includes_file(&self, path: &str) -> bool {
+        let relative = relative(path, &self.base_dir);
+        let outside = relative.starts_with("..");
+        if relative.starts_with('.') && !outside && !self.files.may_include_hidden {
+            return false;
+        }
+        self.files.include.iter().any(|pattern| {
+            let absolute = outside || pattern.is_anchored();
+            pattern.matches(if absolute { path } else { &relative })
+        })
+    }
+}
+
+/// The absolute paths to inspect, in RuboCop's order.
+pub(crate) fn find_files(
+    store: &mut ConfigStore,
+    args: &[String],
+    options: &FindOptions,
+) -> Result<Vec<String>, LoadError> {
+    let env = store.env().clone();
+    let mut finder = Finder::new(store, options)?;
+    if args.is_empty() {
+        return finder.in_dir(&env.cwd);
+    }
+    let mut files = Vec::new();
+    let mut seen_args = HashSet::new();
+    for arg in args.iter().filter(|arg| seen_args.insert(*arg)) {
+        let path = env.expand(arg);
+        if std::path::Path::new(&path).is_dir() {
+            files.extend(finder.in_dir(&path)?);
+        } else {
+            finder.named(arg, &mut files)?;
+        }
+    }
+    let mut seen = HashSet::new();
+    files.retain(|file| seen.insert(file.clone()));
+    Ok(files)
+}
+
+struct Finder<'a> {
+    store: &'a mut ConfigStore,
+    options: &'a FindOptions,
+    /// From the working directory's `AllCops/Include`.
+    extensions: Vec<String>,
+    names: Vec<String>,
+}
+
+impl<'a> Finder<'a> {
+    fn new(store: &'a mut ConfigStore, options: &'a FindOptions) -> Result<Self, LoadError> {
+        let config = store.for_cwd()?;
+        let include = config.all_cops("Include").map(Value::to_list);
+        let (extensions, names): (Vec<String>, Vec<String>) = include
+            .unwrap_or_default()
+            .iter()
+            .map(Value::to_string)
+            .partition(|pattern| pattern.starts_with("**/*."));
+        Ok(Self {
+            store,
+            options,
+            extensions: extensions
+                .iter()
+                .map(|p| p.replacen("**/*", "", 1))
+                .collect(),
+            names: names.iter().map(|p| p.replacen("**/", "", 1)).collect(),
+        })
+    }
+
+    fn in_dir(&mut self, base: &str) -> Result<Vec<String>, LoadError> {
+        let config = self.store.for_dir(base)?;
+        let mut walk = Walk {
+            pruned: pruned_dirs(&config, base),
+            files: Vec::new(),
+        };
+        walk.dir(base);
+        let name = basename(base);
+        let in_hidden_dir = name.starts_with('.') && name != "." && name != "..";
+        let prefix = format!("{}/", base.trim_end_matches('/'));
+        let mut files = Vec::new();
+        for file in walk.files {
+            let wanted = if in_hidden_dir {
+                self.is_ruby(&file)?
+            } else if config.excludes_file(&file) {
+                false
+            } else {
+                let inside = file.strip_prefix(&prefix).unwrap_or(&file);
+                let hidden = inside.starts_with('.') || inside.contains("/.");
+                (!hidden && self.is_ruby(&file)?) || config.includes_file(&file)
+            };
+            if wanted {
+                files.push(file);
+            }
+        }
+        if self.options.newest_first {
+            files.sort_unstable();
+            files.sort_by_cached_key(|file| {
+                let modified = std::fs::metadata(file).and_then(|meta| meta.modified());
+                let since = modified
+                    .ok()
+                    .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok());
+                std::cmp::Reverse(since.map_or(0, |since| since.as_secs()))
+            });
+        } else {
+            files.sort_unstable();
+        }
+        Ok(files)
+    }
+
+    /// A path that isn't a directory. It counts as Ruby whatever its name.
+    fn named(&mut self, arg: &str, files: &mut Vec<String>) -> Result<(), LoadError> {
+        let env = self.store.env().clone();
+        let paths = if arg.contains('*') {
+            dir_glob(arg, &env.cwd)
+        } else {
+            vec![arg.to_string()]
+        };
+        let config = self.store.for_cwd()?;
+        for path in paths {
+            let path = env.expand(&path);
+            let strict = self.options.only_recognized || self.options.force_exclusion;
+            if strict && !self.is_ruby(&path)? && !config.includes_file(&path) {
+                continue;
+            }
+            if std::path::Path::new(&path).is_dir() {
+                continue;
+            }
+            if self.options.force_exclusion {
+                let config = if self.store.ignores_parent_exclusion() {
+                    self.store.for_file(&path)?
+                } else {
+                    config.clone()
+                };
+                if config.excludes_file(&path) {
+                    continue;
+                }
+            }
+            files.push(path);
+        }
+        Ok(())
+    }
+
+    fn is_ruby(&mut self, path: &str) -> Result<bool, LoadError> {
+        let extension = extname(path);
+        let name = basename(path);
+        if self.extensions.iter().any(|known| known == extension)
+            || self.names.iter().any(|known| known == name)
+        {
+            return Ok(true);
+        }
+        if !extension.is_empty() {
+            return Ok(false);
+        }
+        let Some(command) = shebang(path) else {
+            return Ok(false);
+        };
+        let config = self.store.for_file(path)?;
+        let interpreters = config.all_cops("RubyInterpreters").map(Value::to_list);
+        let mut interpreters = interpreters.unwrap_or_default().into_iter();
+        Ok(interpreters.any(|interpreter| command.contains(&interpreter.to_string())))
+    }
+}
+
+/// What follows `#!` in the first line.
+fn shebang(path: &str) -> Option<String> {
+    let mut line = Vec::new();
+    let file = std::fs::File::open(path).ok()?;
+    BufReader::new(file).read_until(b'\n', &mut line).ok()?;
+    let line = String::from_utf8(line).ok()?;
+    Some(line.split_once("#!")?.1.into())
+}
+
+/// Patterns for directories that are not entered. This is more than speed: a
+/// file below one is never seen, even if an Include names it.
+fn pruned_dirs(config: &Config, base: &str) -> Vec<String> {
+    let excludes = config.all_cops("Exclude").map(Value::to_list);
+    let inside = format!("{base}/");
+    let patterns: Vec<String> = excludes
+        .unwrap_or_default()
+        .iter()
+        .filter_map(Value::as_str)
+        .filter(|pattern| pattern.ends_with("/**/*"))
+        .map(|pattern| pattern.replacen(&inside, "", 1))
+        .collect();
+    expand_braces(&format!("{base}/{{{}}}", patterns.join(",")))
+}
+
+struct Walk {
+    pruned: Vec<String>,
+    files: Vec<String>,
+}
+
+impl Walk {
+    fn dir(&mut self, dir: &str) {
+        let Ok(entries) = std::fs::read_dir(dir) else {
+            return;
+        };
+        let prefix = if dir.ends_with('/') {
+            dir
+        } else {
+            &format!("{dir}/")
+        };
+        for entry in entries.flatten() {
+            let Ok(kind) = entry.file_type() else {
+                continue;
+            };
+            let name = entry.file_name();
+            let Some(name) = name.to_str() else {
+                continue;
+            };
+            let path = format!("{prefix}{name}");
+            if kind.is_file() {
+                self.files.push(path);
+            } else if kind.is_dir() {
+                if !self.is_pruned(&path) {
+                    self.dir(&path);
+                }
+            } else if kind.is_symlink() {
+                let Ok(target) = std::fs::metadata(&path) else {
+                    continue;
+                };
+                if target.is_file() {
+                    self.files.push(path);
+                } else if target.is_dir() && !self.is_pruned(&path) && !self.loops(dir, &path) {
+                    self.dir(&path);
+                }
+            }
+        }
+    }
+
+    fn is_pruned(&self, dir: &str) -> bool {
+        let dir = format!("{dir}/");
+        self.pruned
+            .iter()
+            .any(|pattern| fnmatch(pattern, &dir, true))
+    }
+
+    /// Whether a symlink leads to an excluded directory or to one it is in.
+    fn loops(&self, parent: &str, link: &str) -> bool {
+        let real = |path| {
+            std::fs::canonicalize(path)
+                .ok()?
+                .to_str()
+                .map(str::to_string)
+        };
+        let (Some(target), Some(parent)) = (real(link), real(parent)) else {
+            return true;
+        };
+        self.is_pruned(&target) || parent.starts_with(&target)
+    }
+}

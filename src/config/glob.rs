@@ -21,7 +21,7 @@ pub(crate) fn fnmatch_plain(pattern: &str, name: &str) -> bool {
 }
 
 /// Every alternative of `a{b,c}d`. Nothing at all if a brace is unbalanced.
-fn expand_braces(pattern: &str) -> Vec<String> {
+pub(crate) fn expand_braces(pattern: &str) -> Vec<String> {
     let mut out = Vec::new();
     expand_into(pattern, &mut out);
     out

@@ -1,6 +1,7 @@
 //! `.rubocop.yml`, read the way RuboCop reads it.
 #![allow(unused_imports)]
 
+mod discovery;
 mod gems;
 pub(crate) mod glob;
 mod loader;
@@ -20,6 +21,8 @@ mod validate;
 mod value;
 pub(crate) mod yaml;
 
+#[allow(unused_imports)]
+pub(crate) use discovery::{FindOptions, find_files};
 pub(crate) use gems::Lockfile;
 pub(crate) use loader::{Extension, LoadError, LoadOptions};
 pub(crate) use registry::{Registry, RubyVersion, department_of};
@@ -31,6 +34,7 @@ pub use regexp::RubyRegex;
 pub use value::{Map, Value};
 
 use crate::cop::Severity;
+use glob::PathPattern;
 use loader::Defaults;
 use paths::Env;
 use std::sync::{Arc, OnceLock};
@@ -58,6 +62,7 @@ pub(crate) struct Config {
     defaults: Arc<Defaults>,
     target_ruby: TargetRuby,
     target_rails: OnceLock<f64>,
+    files: discovery::FileRules,
 }
 
 impl Config {
