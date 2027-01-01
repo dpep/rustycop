@@ -40,7 +40,7 @@ pub(crate) struct Place<'a> {
 }
 
 impl Place<'_> {
-    fn lockfile(&self) -> Option<String> {
+    pub(crate) fn lockfile(&self) -> Option<String> {
         self.path?;
         find_upwards("Gemfile.lock", self.base_dir, None)
             .or_else(|| find_upwards("gems.locked", self.base_dir, None))

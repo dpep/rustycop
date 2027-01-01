@@ -17,7 +17,9 @@ use crate::pattern::{Arg, Capture};
 use crate::source::{Comment, Source, Span};
 use crate::tree::{Ast, Kind, Literal, Node, Slot};
 use std::cell::{Cell, RefCell};
+use std::collections::BTreeSet;
 use std::rc::Rc;
+use std::sync::{Mutex, PoisonError};
 
 /// How much of the stack a callback may use. The engine's threads have 16 MB,
 /// and those of `cargo test` 2.
@@ -39,6 +41,15 @@ pub(super) enum Stop<'r> {
 
 /// A block by its address, and the `base` of its method.
 type Jump = (usize, usize);
+
+/// For `--auto-gen-config`. The engine gets these after the callback, as an
+/// offense's block can't reach it.
+enum Note<'r> {
+    /// An option of `exclude_limit` and what it would have to be.
+    Limit(&'r str, i64),
+    Styles(&'static str, Vec<&'static str>),
+    NoStyle,
+}
 
 /// An open method.
 struct Frame<'r> {
@@ -63,8 +74,8 @@ pub(super) struct Run<'r, 'c, 'a> {
     pub(super) settings: &'r Settings,
     cx: Option<RefCell<&'c mut Cx<'a>>>,
     pub(super) state: RefCell<FileState<'r>>,
-    /// Options of `exclude_limit` and what they would have to be.
-    limits: RefCell<Vec<(&'r str, i64)>>,
+    /// What would allow the offenses.
+    notes: RefCell<Vec<Note<'r>>>,
     /// The offense's edits, while its block runs.
     pub(super) fixer: RefCell<Option<Fixer>>,
     /// The local variables of every open method.
@@ -102,7 +113,7 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
             cx: cx.map(RefCell::new),
             steps: Cell::new(state.steps),
             state: RefCell::new(state),
-            limits: RefCell::new(Vec::new()),
+            notes: RefCell::new(Vec::new()),
             fixer: RefCell::new(None),
             stack: RefCell::new(Vec::with_capacity(16)),
             frames: RefCell::new(Vec::with_capacity(4)),
@@ -126,8 +137,12 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
     pub(super) fn finish(self) -> FileState<'r> {
         if let Some(cx) = self.cx {
             let cx = cx.into_inner();
-            for (option, value) in self.limits.into_inner() {
-                cx.exclude_limit(option.to_owned(), value);
+            for note in self.notes.into_inner() {
+                match note {
+                    Note::Limit(option, value) => cx.exclude_limit(option.to_owned(), value),
+                    Note::Styles(option, styles) => cx.style_detected(option, &styles),
+                    Note::NoStyle => cx.no_acceptable_style(),
+                }
             }
         }
         let mut state = self.state.into_inner();
@@ -349,7 +364,7 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
                 let Value::Int(value) = self.local(base) else {
                     return self.escape(*at, format!("an unusual value for `{option}`"));
                 };
-                self.limits.borrow_mut().push((option, value));
+                self.notes.borrow_mut().push(Note::Limit(option, value));
                 Value::Int(value)
             }
             Expr::Yield(args, at) => {
@@ -396,6 +411,26 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
                 Value::string(text)
             }
             Expr::AddOffense(offense) => self.add_offense(offense, base)?,
+            Expr::NoStyle => {
+                self.notes.borrow_mut().push(Note::NoStyle);
+                Value::Nil
+            }
+            Expr::StyleDetected(sides, at) => {
+                let option = self.eval(&sides.0, base)?;
+                let Value::Str(option) = option else {
+                    return self.escape(*at, "an unusual style parameter");
+                };
+                let detected = self.eval(&sides.1, base)?;
+                // RuboCop notes `nil` for what isn't a symbol.
+                let name = |style: &Value<'r>| match style {
+                    Value::Sym(name) => interned(name),
+                    _ => "",
+                };
+                let styles: Vec<&str> = self.splat(detected, *at)?.iter().map(name).collect();
+                let note = Note::Styles(interned(&option), styles);
+                self.notes.borrow_mut().push(note);
+                Value::Nil
+            }
             Expr::IgnoreNode(node, at) => {
                 let node = self.expect_node(node, *at, base)?;
                 self.state.borrow_mut().ignore(node);
@@ -1101,6 +1136,19 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
     pub(super) fn source(&self) -> &'r Source {
         self.source.expect("constants are refused before this")
     }
+}
+
+/// The name of a style or its option, for as long as the program runs. There are
+/// only so many.
+fn interned(name: &str) -> &'static str {
+    static NAMES: Mutex<BTreeSet<&'static str>> = Mutex::new(BTreeSet::new());
+    let mut names = NAMES.lock().unwrap_or_else(PoisonError::into_inner);
+    if let Some(known) = names.get(name) {
+        return known;
+    }
+    let new: &'static str = Box::leak(name.into());
+    names.insert(new);
+    new
 }
 
 /// A block's `break` ends the call that the block was given to.

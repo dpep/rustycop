@@ -49,6 +49,8 @@ pub(super) struct Program {
     pub(super) corrects: bool,
     /// Of an offense when neither the cop nor config says.
     pub(super) severity: Option<Severity>,
+    /// What the project has to have for the cop to run.
+    pub(super) requirements: Vec<Requirement>,
     /// The cop's own `message` method.
     pub(super) message_method: Option<usize>,
     pub(super) message_constant: Option<usize>,
@@ -64,6 +66,15 @@ impl Program {
             what: what.into(),
         }
     }
+}
+
+/// A `requires_gem` of a cop.
+#[derive(Clone, Debug)]
+pub(super) struct Requirement {
+    pub(super) gem: String,
+    pub(super) versions: Vec<String>,
+    /// Of the version of Rails that the config targets, and not of the lockfile.
+    pub(super) is_target: bool,
 }
 
 #[derive(Debug)]
@@ -147,6 +158,8 @@ pub(super) enum Section {
     /// `config["Style/Foo"]`, as it is written.
     Raw(String),
     IsEnabled(String),
+    /// `config.for_enabled_cop("Style/Foo")`
+    Enabled(String),
     TargetRuby,
     TargetRails,
 }
@@ -299,6 +312,10 @@ pub(super) enum Expr {
     /// `format(text, name: value)`
     Format(Box<Expr>, Vec<Expr>, Vec<(String, Expr)>, Place),
     AddOffense(Box<AddOffense>),
+    /// `style_detected`, for an option of the cop.
+    StyleDetected(Box<(Expr, Expr)>, Place),
+    /// `no_acceptable_style!`
+    NoStyle,
     IgnoreNode(Box<Expr>, Place),
     PartOfIgnored(Box<Expr>, Place),
     Source,

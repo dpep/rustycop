@@ -140,6 +140,7 @@ impl ConfigStore {
             project_root: self.loader.project_root(),
             env,
             defaults: self.loader.defaults.clone(),
+            lockfile: OnceLock::new(),
             target_rails: OnceLock::new(),
             target_ruby,
             parents: self.loader.parents.clone(),

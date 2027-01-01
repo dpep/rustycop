@@ -1,7 +1,7 @@
 //! Finds the cops in Ruby files, and what makes up each one's class.
 
 use super::facts::{Owned, is_class_method, is_inherited, owned};
-use super::ir::{Place, Refusal};
+use super::ir::{Place, Refusal, Requirement};
 use crate::cop::{CopMeta, Severity};
 use crate::tree::{Ast, Kind, Node, RubyVersion};
 use std::sync::Arc;
@@ -10,6 +10,9 @@ use std::sync::Arc;
 /// calling one that we don't have makes a refusal of its own.
 const HARMLESS_MIXINS: [&str; 3] = ["IgnoredNode", "RangeHelp", "Alignment"];
 const BASE: &str = "RuboCop::Cop::Base";
+/// What rubocop-rails has for `minimum_target_rails_version`.
+const RAILS_MIXIN: &str = "RuboCop::Cop::TargetRailsVersion";
+const RAILS: &str = "railties";
 /// Every cop has these, after all else.
 const UTIL: &str = "RuboCop::Cop::Util";
 
@@ -59,6 +62,7 @@ pub(super) struct Parts<'l> {
     pub(super) corrects: bool,
     /// Which versions of Ruby the cop is for.
     pub(super) meta: CopMeta,
+    pub(super) requirements: Vec<Requirement>,
     /// The class, its mixins and superclasses, in the order that Ruby asks them.
     pub(super) chain: Vec<usize>,
     /// Methods and matchers, in the same order. The first of a name counts.
@@ -84,6 +88,8 @@ pub(super) enum MemberKind<'l> {
     Writer(String),
     /// Of `exclude_limit`, for this option.
     Limit(String),
+    /// Another name of one that the class inherits.
+    Alias(String),
     /// Something defines it that we don't understand.
     Unknown(String),
 }
@@ -385,6 +391,7 @@ pub(super) fn parts<'l>(
         refusals,
         corrects: false,
         meta: CopMeta::default(),
+        requirements: Vec::new(),
         members: Vec::new(),
         mixins: Vec::new(),
     };
@@ -407,7 +414,31 @@ pub(super) fn parts<'l>(
         parts.chain.push(util);
         parts.members.extend(members);
     }
+    for index in 0..parts.members.len() {
+        let (found, rest) = parts.members.split_at_mut(index + 1);
+        let alias = &mut found[index];
+        let MemberKind::Alias(old) = &alias.kind else {
+            continue;
+        };
+        let mut above = rest.iter().filter(|member| member.home != alias.home);
+        match above.find(|member| member.name == *old) {
+            // In it, `super` has the other name.
+            Some(member) if !has_super(&member.kind) => {
+                alias.kind = member.kind.clone();
+                (alias.home, alias.at) = (member.home, member.at);
+            }
+            _ => alias.kind = MemberKind::Unknown(format!("an alias of `{old}`")),
+        }
+    }
     parts
+}
+
+fn has_super(kind: &MemberKind<'_>) -> bool {
+    let MemberKind::Method(node) = kind else {
+        return false;
+    };
+    node.each_node()
+        .any(|node| matches!(node.kind(), Kind::Super | Kind::Zsuper))
 }
 
 /// The methods that a module itself has, as `Foo.bar`.
@@ -433,6 +464,14 @@ pub(super) fn singletons<'l>(
                 members.push(member(node, name, MemberKind::Method(node)));
             }
             Kind::Send if node.is_command("module_function") && !node.has_arguments() => all = true,
+            Kind::Send if node.is_command("module_function") => {
+                for name in node.arguments().filter_map(literal_name) {
+                    let mut all = statements(modules[module].node.body()).into_iter();
+                    let method = all
+                        .find(|node| node.kind() == Kind::Def && node.method_name() == Some(name));
+                    members.extend(method.map(|node| member(node, name, MemberKind::Method(node))));
+                }
+            }
             Kind::Def if all => {
                 let name = node.method_name().unwrap_or_default();
                 members.push(member(node, name, MemberKind::Method(node)));
@@ -479,6 +518,7 @@ struct Reader<'x, 'l> {
     refusals: &'x mut Vec<Refusal>,
     corrects: bool,
     meta: CopMeta,
+    requirements: Vec<Requirement>,
     members: Vec<Member<'l>>,
     /// Those included, in the order that Ruby asks them.
     mixins: Vec<usize>,
@@ -516,10 +556,12 @@ impl<'l> Reader<'_, 'l> {
         self.home = class;
         self.is_class = true;
         self.corrects = inherited.corrects;
+        self.requirements.clone_from(&inherited.requirements);
         let (mixins, members) = self.module(class);
         let mut parts = Parts {
             corrects: self.corrects,
             meta: std::mem::take(&mut self.meta),
+            requirements: std::mem::take(&mut self.requirements),
             chain: vec![class],
             members,
         };
@@ -591,7 +633,7 @@ impl<'l> Reader<'_, 'l> {
                     }
                 }
                 // Constants are looked up when something uses them.
-                Kind::Casgn | Kind::Str | Kind::Class | Kind::Module => {}
+                Kind::Casgn | Kind::Lvasgn | Kind::Str | Kind::Class | Kind::Module => {}
                 kind => self.refuse(node, format!("`{}` in the class body", kind.name())),
             }
         }
@@ -637,7 +679,7 @@ impl<'l> Reader<'_, 'l> {
             ("private" | "protected", [method]) if method.kind() == Kind::Def => {
                 self.method(*method, false);
             }
-            ("private" | "protected" | "public", names) => {
+            ("private" | "protected" | "public" | "module_function", names) => {
                 for arg in names {
                     let name = literal_name(*arg);
                     let members = &mut self.members;
@@ -682,6 +724,25 @@ impl<'l> Reader<'_, 'l> {
                 let kind = MemberKind::Limit(option.to_owned());
                 self.add(node, &format!("{name}="), kind, true);
             }
+            ("requires_gem", [gem, versions @ ..]) => {
+                let versions = versions.iter().map(|version| version.str_value());
+                let versions = versions.map(|version| version.map(str::to_owned));
+                match (gem.str_value(), versions.collect()) {
+                    (Some(gem), Some(versions)) => self.require(gem, versions, false),
+                    _ => self.refuse(node, format!("`{}`", node.source())),
+                }
+            }
+            ("minimum_target_rails_version", [version]) => {
+                let version = match version.kind() {
+                    Kind::Str => version.str_value().map(str::to_owned),
+                    Kind::Int | Kind::Float => Some(format!(">= {}", version.source())),
+                    _ => None,
+                };
+                match version {
+                    Some(version) => self.require(RAILS, vec![version], self.targets_rails()),
+                    None => self.refuse(node, format!("`{}`", node.source())),
+                }
+            }
             ("minimum_target_ruby_version" | "maximum_target_ruby_version", [version])
                 if self.is_class =>
             {
@@ -710,6 +771,25 @@ impl<'l> Reader<'_, 'l> {
         }
     }
 
+    fn require(&mut self, gem: &str, versions: Vec<String>, is_target: bool) {
+        self.requirements.retain(|known| known.gem != gem);
+        self.requirements.push(Requirement {
+            gem: gem.to_owned(),
+            versions,
+            is_target,
+        });
+    }
+
+    /// Whether this rubocop-rails goes by the version that the config targets.
+    /// Some versions in between look at the lockfile alone.
+    fn targets_rails(&self) -> bool {
+        let Named::Here(index) = at_path(self.modules, RAILS_MIXIN) else {
+            return true;
+        };
+        let code = self.modules[index].node.source();
+        !code.contains("requires_gem(") || code.contains("target_satisfies_all_gem_version")
+    }
+
     fn extend(&mut self, node: Node<'l>, module: Node<'l>) {
         let name = constant_name(module).unwrap_or_default();
         let found = resolve(self.modules, &self.modules[self.home].nesting, &name);
@@ -724,6 +804,7 @@ impl<'l> Reader<'_, 'l> {
                 self.corrects |= self.is_class;
                 return;
             }
+            RAILS_MIXIN if self.is_class && matches!(found, Named::Here(_)) => return,
             "RuboCop::ExcludeLimit" | "RuboCop::Cop::TargetRubyVersion" => return,
             // Nothing that a class method could change.
             "RuboCop::Cop::Util" | "RuboCop::AST::NodePattern::Macros" | "Forwardable" => return,
@@ -758,11 +839,27 @@ impl<'l> Reader<'_, 'l> {
         self.add(node, name, MemberKind::Method(node), is_public);
     }
 
+    /// Whether this is a method of `Util` that `Base` doesn't call, so that only
+    /// the cop's own code notices another.
+    fn is_only_util(&self, name: &str) -> bool {
+        let (Named::Here(util), Named::Here(base)) =
+            (at_path(self.modules, UTIL), at_path(self.modules, BASE))
+        else {
+            return false;
+        };
+        let names = |module: usize, kind: Kind| {
+            let all = self.modules[module].node.each_node();
+            all.filter(move |node| node.kind() == kind)
+                .any(|node| node.method_name() == Some(name))
+        };
+        names(util, Kind::Def) && !names(base, Kind::Def) && !names(base, Kind::Send)
+    }
+
     fn alias(&mut self, node: Node<'l>, new: &str, old: &str) {
         let known = self.members.iter().find(|member| member.name == old);
         match known.map(|member| (member.kind.clone(), member.is_public)) {
             Some((kind, is_public)) => self.add(node, new, kind, is_public),
-            None => self.refuse(node, format!("an alias of `{old}`")),
+            None => self.add(node, new, MemberKind::Alias(old.to_owned()), true),
         }
     }
 
@@ -775,7 +872,7 @@ impl<'l> Reader<'_, 'l> {
             "external_dependency_checksum",
         ];
         let is_util = self.modules[self.home].path == UTIL;
-        if is_inherited(name) && !OURS.contains(&name) && !is_util {
+        if is_inherited(name) && !OURS.contains(&name) && !is_util && !self.is_only_util(name) {
             return self.refuse(
                 node,
                 format!("`{name}`, which changes how RuboCop runs the cop"),

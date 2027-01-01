@@ -74,6 +74,7 @@ pub(crate) struct Config {
     defaults: Arc<Defaults>,
     target_ruby: TargetRuby,
     target_rails: OnceLock<f64>,
+    lockfile: OnceLock<Option<gems::Lockfile>>,
     files: discovery::FileRules,
     /// See `Loader::parents`.
     parents: BTreeMap<String, Vec<String>>,
@@ -126,6 +127,7 @@ impl Config {
             defaults,
             target_ruby,
             target_rails: OnceLock::new(),
+            lockfile: OnceLock::new(),
             files: discovery::FileRules::default(),
             parents: BTreeMap::new(),
             load: LoadOptions::default(),
@@ -230,15 +232,37 @@ impl Config {
     }
 
     pub(crate) fn target_rails(&self) -> f64 {
-        *self.target_rails.get_or_init(|| {
-            let place = Around {
-                env: &self.env,
-                path: Some(&self.path),
-                base_dir: &self.base_dir,
-                project_root: self.project_root.as_deref(),
-            };
-            target::target_rails(self.hash.section("AllCops"), &place)
-        })
+        *self
+            .target_rails
+            .get_or_init(|| target::target_rails(self.hash.section("AllCops"), &self.around()))
+    }
+
+    fn around(&self) -> Around<'_> {
+        Around {
+            env: &self.env,
+            path: Some(&self.path),
+            base_dir: &self.base_dir,
+            project_root: self.project_root.as_deref(),
+        }
+    }
+
+    /// Whether the lockfile has this gem in a version like `>= 1.2`, as
+    /// `requires_gem` asks. `None` for a requirement that isn't valid.
+    pub(crate) fn locks_gem(&self, gem: &str, requirements: &[String]) -> Option<bool> {
+        let lockfile = self.lockfile.get_or_init(|| {
+            let path = self.around().lockfile()?;
+            gems::Lockfile::read(&path)
+        });
+        match lockfile.as_ref().and_then(|lockfile| lockfile.version(gem)) {
+            Some(version) => gems::satisfies(requirements, &version),
+            None => Some(false),
+        }
+    }
+
+    /// The same for the version of Rails that the config targets.
+    pub(crate) fn targets_rails(&self, requirements: &[String]) -> Option<bool> {
+        let version = gems::GemVersion::parse(&format!("{:?}", self.target_rails()))?;
+        gems::satisfies(requirements, &version)
     }
 
     /// `Config#for_cop`: the cop's section with `Enabled` worked out.

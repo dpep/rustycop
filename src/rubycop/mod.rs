@@ -30,6 +30,7 @@ mod tests;
 pub use installed::read_installed;
 pub use ir::Refusal;
 
+use crate::config::ConfigError;
 use crate::cop::{Cop, CopDef, CopMeta, Cx, Interests};
 use crate::tree::{Kind, Node};
 use ir::{Callee, Program};
@@ -112,7 +113,18 @@ impl RubyCop {
         let cop = self.compiled.clone();
         let meta = cop.meta.clone();
         let mut def = CopDef::new(self.name.clone(), move |config| {
+            let whole = config.whole();
+            let needs = cop.program.requirements.iter();
+            let needs = needs.map(|need| match need.is_target {
+                true => whole.targets_rails(&need.versions),
+                false => whole.locks_gem(&need.gem, &need.versions),
+            });
+            let needs: Vec<Option<bool>> = needs.collect();
+            if needs.contains(&None) {
+                return Err(ConfigError("an unusual `requires_gem`".into()));
+            }
             Ok(Running {
+                is_wanted: !needs.contains(&Some(false)),
                 settings: Settings::new(&cop.program.sections, config),
                 cop: cop.clone(),
             })
@@ -336,15 +348,20 @@ impl Compiled {
 struct Running {
     cop: Arc<Compiled>,
     settings: Settings,
+    /// The project has the gems that the cop is for.
+    is_wanted: bool,
 }
 
 impl Cop for Running {
     fn interests(&self) -> Interests {
-        self.cop.interests.clone()
+        match self.is_wanted {
+            true => self.cop.interests.clone(),
+            false => Interests::new(),
+        }
     }
 
     fn on_start<'a>(&self, cx: &mut Cx<'a>) {
-        match self.cop.on_start {
+        match self.cop.on_start.filter(|_| self.is_wanted) {
             Some(method) => self.cop.call(method, None, &self.settings, cx),
             None => cx.not_overridden(crate::cop::Hook::Start),
         }
@@ -367,7 +384,7 @@ impl Cop for Running {
     }
 
     fn on_end<'a>(&self, cx: &mut Cx<'a>) {
-        match self.cop.on_end {
+        match self.cop.on_end.filter(|_| self.is_wanted) {
             Some(method) => self.cop.call(method, None, &self.settings, cx),
             None => cx.not_overridden(crate::cop::Hook::End),
         }

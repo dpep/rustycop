@@ -41,6 +41,10 @@ fn one(section: &Section, config: &CopConfig) -> Const {
         Section::Cop(name) => hash(&all.for_cop(name)),
         Section::Raw(name) => all.section(name).map_or(Const::Nil, hash),
         Section::IsEnabled(name) => Const::Bool(config.is_enabled(name)),
+        Section::Enabled(name) => match config.is_enabled(name) {
+            true => hash(&all.for_cop(name)),
+            false => Const::Hash(Box::default()),
+        },
         Section::TargetRuby => format!("{major}.{minor}")
             .parse()
             .map_or(Const::Opaque("the target Ruby"), Const::Float),

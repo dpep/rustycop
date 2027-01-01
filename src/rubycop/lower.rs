@@ -102,6 +102,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         let program = Program {
             files: library.files.iter().map(|file| file.path.clone()).collect(),
             corrects: parts.corrects,
+            requirements: parts.requirements.clone(),
             ..Program::default()
         };
         Self {
@@ -186,6 +187,13 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         let index = self.program.methods.len();
         let mut params = Signature::default();
         let body = match &member.kind {
+            MemberKind::Method(_) if let Some(note) = self.style_note(member) => {
+                params.targets.before.extend(match note {
+                    Expr::NoStyle => None,
+                    _ => Some(Target::Local(0)),
+                });
+                note
+            }
             MemberKind::Method(node) => {
                 self.waiting.push(Waiting {
                     index,
@@ -205,6 +213,11 @@ impl<'x, 'l> Lowerer<'x, 'l> {
                 params.targets.before.push(Target::Local(0));
                 Expr::Limit(option.clone(), member.at)
             }
+            MemberKind::Alias(old) => {
+                return Err(self
+                    .program
+                    .refusal(member.at, format!("an alias of `{old}`")));
+            }
             MemberKind::Unknown(what) => return Err(self.program.refusal(member.at, &**what)),
             MemberKind::Matcher(..) => unreachable!("only methods get here"),
         };
@@ -216,6 +229,27 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             at: member.at,
         });
         Ok(index)
+    }
+
+    /// What `--auto-gen-config` is told of the style of some code. The engine
+    /// keeps that, where RuboCop has a global variable.
+    fn style_note(&mut self, member: &Member<'l>) -> Option<Expr> {
+        let home = &self.modules[member.home].path;
+        if home != "RuboCop::Cop::ConfigurableEnforcedStyle" {
+            return None;
+        }
+        match &*member.name {
+            "no_acceptable_style!" => Some(Expr::NoStyle),
+            "style_detected" => {
+                let option = match self.callee("style_parameter_name")? {
+                    Ok(callee) => Expr::Own(callee, Vec::new(), Vec::new(), None, member.at),
+                    Err(refusal) => self.escape_as(refusal),
+                };
+                let sides = Box::new((option, Expr::Local(0)));
+                Some(Expr::StyleDetected(sides, member.at))
+            }
+            _ => None,
+        }
     }
 
     /// A method of a module itself, as in `Foo.bar`.
@@ -751,6 +785,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             }
             Kind::Lvar => match node.name().and_then(|name| locals.find(name)) {
                 Some(slot) => Expr::Local(slot),
+                None if !locals.in_method => self.class_local(node),
                 None => self.escape(node, "a variable that isn't set"),
             },
             Kind::Ivar if self.has_ivars(locals) => match node.name() {
@@ -835,6 +870,27 @@ impl<'x, 'l> Lowerer<'x, 'l> {
                 Err(escape) => escape,
             },
             kind => self.escape(node, format!("`{}`", kind.name())),
+        }
+    }
+
+    /// A variable of the class body, in a constant or a pattern there.
+    fn class_local(&mut self, node: Node<'l>) -> Expr {
+        let all = self.modules[self.home].node.body();
+        let all = all.into_iter().flat_map(Node::each_node);
+        let mut written = all.filter(|other| {
+            other.kind().is_assignment() && other.name() == node.name()
+                || other.kind() == Kind::Arg && other.name() == node.name()
+        });
+        let value = match (written.next(), written.next()) {
+            (Some(one), None) if one.kind() == Kind::Lvasgn => one.rhs(),
+            _ => None,
+        };
+        match value.map(|value| self.value(value)) {
+            Some(Ok(value)) => {
+                self.program.constants.push(value);
+                Expr::Constant(self.program.constants.len() - 1)
+            }
+            _ => self.escape(node, "a variable of the class body"),
         }
     }
 
@@ -1216,6 +1272,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             ("for_badge", Some(_), None) if arg?.source() == "self.class.badge" => Section::Own,
             ("for_cop", Some(name), None) => Section::Cop(name),
             ("[]", Some(name), None) => Section::Raw(name),
+            ("for_enabled_cop", Some(name), None) => Section::Enabled(name),
             ("for_all_cops", None, None) if arg.is_none() => Section::Raw("AllCops".into()),
             ("cop_enabled?", Some(name), None) => Section::IsEnabled(name),
             ("target_ruby_version", None, None) if arg.is_none() => Section::TargetRuby,
@@ -1354,6 +1411,16 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             ("cop_name" | "name", 0) => {
                 let name = cop_name(&self.modules[self.parts.chain[0]].path);
                 Expr::Str(name)
+            }
+            ("active_support_extensions_enabled?", 0) => {
+                let all = self.section(Section::Raw("AllCops".into()));
+                let option = vec![Expr::Str("ActiveSupportExtensionsEnabled".into())];
+                method_call(all, Method::At, option, at)
+            }
+            ("config_to_allow_offenses=", 1)
+                if node.source().ends_with("= { 'Enabled' => false }") =>
+            {
+                Expr::NoStyle
             }
             ("block_given?", 0) => Expr::BlockGiven,
             ("Array", 1) => Expr::Static(Static::ToArray, args, at),
