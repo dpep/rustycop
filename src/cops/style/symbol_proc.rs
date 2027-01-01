@@ -12,13 +12,12 @@ const NAME: &str = "Style/SymbolProc";
 
 pub(crate) fn def() -> CopDef {
     CopDef::new(NAME, |config| {
-        let is_on = |option| config.get(option).is_some_and(Value::is_truthy);
         let active_support = config.all_cops("ActiveSupportExtensionsEnabled");
         Ok(SymbolProc {
             methods: AllowedMethods::new(config),
             patterns: AllowedPatterns::new(config)?,
-            allows_arguments: is_on("AllowMethodsWithArguments"),
-            allows_comments: is_on("AllowComments"),
+            allows_arguments: config.is_on("AllowMethodsWithArguments"),
+            allows_comments: config.is_on("AllowComments"),
             has_active_support: active_support.is_some_and(Value::is_truthy),
         })
     })

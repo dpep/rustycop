@@ -3,23 +3,20 @@
 use crate::cops::support::ignored_node::{ignore_node, is_ignored_node};
 use crate::cops::support::nil_methods::NilMethods;
 use crate::cops::support::range_help::{Side, Space, with_surrounding_space};
-use crate::plugin::{
-    ConfigError, Cop, CopDef, Cx, Fixer, Interests, Kind, Node, Part, Span, Value,
-};
+use crate::plugin::{ConfigError, Cop, CopDef, Cx, Fixer, Interests, Kind, Node, Part, Span};
 
 const MESSAGE: &str = "Use safe navigation (`&.`) instead of checking if an object exists \
                        before calling the method.";
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Style/SafeNavigation", |config| {
-        let converts = config.get("ConvertCodeThatCanStartToReturnNil");
         let max = match config.get("MaxChainLength") {
             None => Some(2),
             Some(value) => value.as_int().and_then(|max| usize::try_from(max).ok()),
         };
         Ok(SafeNavigation {
             nil_methods: NilMethods::new(config),
-            converts_nil_checks: converts.is_some_and(Value::is_truthy),
+            converts_nil_checks: config.is_on("ConvertCodeThatCanStartToReturnNil"),
             max_chain: max.ok_or_else(|| ConfigError("MaxChainLength is not a number".into()))?,
             may_chain: config.is_enabled("Lint/SafeNavigationChain"),
         })

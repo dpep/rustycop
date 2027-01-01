@@ -1,15 +1,11 @@
-use crate::plugin::{ConfigError, Cop, CopDef, Cx, Interests, Kind, Node, Value};
+use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node};
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Metrics/ParameterLists", |config| {
-        let number = |option: &str| {
-            let value = config.get(option).and_then(Value::as_int);
-            value.ok_or_else(|| ConfigError(format!("{option} is not a number")))
-        };
         Ok(ParameterLists {
-            max: number("Max")?,
-            max_optional: number("MaxOptionalParameters")?,
-            counts_keywords: config.get("CountKeywordArgs").is_some_and(Value::is_truthy),
+            max: config.limit("Max")?,
+            max_optional: config.limit("MaxOptionalParameters")?,
+            counts_keywords: config.is_on("CountKeywordArgs"),
         })
     })
 }

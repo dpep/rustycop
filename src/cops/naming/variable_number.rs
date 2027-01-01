@@ -3,16 +3,15 @@
 
 use crate::cops::support::configurable_formatting::{NUMBERING, NameFormat};
 use crate::cops::support::identifiers::Identifiers;
-use crate::plugin::{Cop, CopConfig, CopDef, Cx, Interests, Kind, Node, Part, Value};
+use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Part};
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Naming/VariableNumber", |config| {
-        let is_on = |config: &CopConfig, option| config.get(option).is_some_and(Value::is_truthy);
         Ok(VariableNumber {
             format: NameFormat::new(config, &NUMBERING)?,
             allowed: Identifiers::allowed(config),
-            checks_methods: is_on(config, "CheckMethodNames"),
-            checks_symbols: is_on(config, "CheckSymbols"),
+            checks_methods: config.is_on("CheckMethodNames"),
+            checks_symbols: config.is_on("CheckSymbols"),
         })
     })
 }

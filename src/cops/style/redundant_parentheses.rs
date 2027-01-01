@@ -12,14 +12,13 @@ pub(crate) fn def() -> CopDef {
         let ternary = config.for_cop("Style/TernaryParentheses");
         let style = ternary.get("EnforcedStyle").and_then(Value::as_str);
         let requires = ["require_parentheses", "require_parentheses_when_complex"];
-        let is_on = ternary.get("Enabled").is_some_and(Value::is_truthy);
+        let is_on = ternary.is_on("Enabled");
         let condition = "Style/ParenthesesAroundCondition";
         let multiline = config.for_cop(condition);
-        let multiline = multiline.get("AllowInMultilineConditions");
         Ok(RedundantParentheses {
             ternaries_require_them: is_on && style.is_some_and(|style| requires.contains(&style)),
             allows_multiline_conditions: config.is_enabled(condition)
-                && multiline.is_some_and(Value::is_truthy),
+                && multiline.is_on("AllowInMultilineConditions"),
             modern_patterns: config.target_ruby() > (2, 7),
         })
     })

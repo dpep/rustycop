@@ -1,13 +1,12 @@
 use crate::cops::support::preceding_following_alignment::is_aligned_with_something;
 use crate::cops::support::range_help::{Side, Space, with_surrounding_space};
 use crate::cops::support::util::{is_space, same_line};
-use crate::plugin::{Cop, CopDef, Cx, Interests, Node, Part, Span, Value};
+use crate::plugin::{Cop, CopDef, Cx, Interests, Node, Part, Span};
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Layout/SpaceBeforeFirstArg", |config| {
-        let alignment = config.get("AllowForAlignment");
         Ok(SpaceBeforeFirstArg {
-            allows_alignment: alignment.is_some_and(Value::is_truthy),
+            allows_alignment: config.is_on("AllowForAlignment"),
         })
     })
 }

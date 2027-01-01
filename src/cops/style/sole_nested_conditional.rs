@@ -8,13 +8,13 @@ use crate::cops::support::range_help::{
 };
 use crate::cops::support::reparsed_equivalence::correction_parses;
 use crate::cops::support::util::same_line;
-use crate::plugin::{Cop, CopDef, Cx, Fixer, Interests, Kind, Node, Part, Span, Value};
+use crate::plugin::{Cop, CopDef, Cx, Fixer, Interests, Kind, Node, Part, Span};
 use std::borrow::Cow;
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Style/SoleNestedConditional", |config| {
         Ok(SoleNestedConditional {
-            allows_modifiers: config.get("AllowModifier").is_some_and(Value::is_truthy),
+            allows_modifiers: config.is_on("AllowModifier"),
         })
     })
 }

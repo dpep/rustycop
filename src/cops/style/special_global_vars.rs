@@ -3,7 +3,7 @@
 
 use crate::cops::support::configurable_enforced_style::EnforcedStyle;
 use crate::cops::support::range_help::by_whole_lines_with_newline;
-use crate::plugin::{Cop, CopDef, Cx, Fixer, Interests, Kind, Node, Value};
+use crate::plugin::{Cop, CopDef, Cx, Fixer, Interests, Kind, Node};
 
 /// What Perl calls them, and the names in English.
 const NAMES: [(&str, &[&str]); 18] = [
@@ -48,7 +48,7 @@ pub(crate) fn def() -> CopDef {
     CopDef::new("Style/SpecialGlobalVars", |config| {
         Ok(SpecialGlobalVars {
             style: EnforcedStyle::new(config, &STYLES)?,
-            requires_english: config.get("RequireEnglish").is_some_and(Value::is_truthy),
+            requires_english: config.is_on("RequireEnglish"),
         })
     })
 }

@@ -1,13 +1,12 @@
 //! Adapted from RuboCop's `lint/self_assignment.rb` (MIT, Copyright (c) Bozhidar Batsov).
 
 use crate::cops::support::ast_with_comments::comments_of;
-use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Value};
+use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node};
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Lint/SelfAssignment", |config| {
-        let allows = config.get("AllowRBSInlineAnnotation");
         Ok(SelfAssignment {
-            allows_annotations: allows.is_some_and(Value::is_truthy),
+            allows_annotations: config.is_on("AllowRBSInlineAnnotation"),
         })
     })
 }

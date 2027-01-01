@@ -3,13 +3,13 @@
 
 use crate::cops::support::annotation_comment::Annotations;
 use crate::cops::support::source_lines::looks_like_comment;
-use crate::plugin::{Comment, Cop, CopDef, Cx, Interests, Span, Value};
+use crate::plugin::{Comment, Cop, CopDef, Cx, Interests, Span};
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Style/CommentAnnotation", |config| {
         Ok(CommentAnnotation {
             annotations: Annotations::new(config)?,
-            has_colon: config.get("RequireColon").is_some_and(Value::is_truthy),
+            has_colon: config.is_on("RequireColon"),
         })
     })
 }

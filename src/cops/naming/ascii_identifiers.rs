@@ -1,8 +1,8 @@
-use crate::plugin::{Cop, CopDef, Cx, Interests, Span, TokenKind, Value};
+use crate::plugin::{Cop, CopDef, Cx, Interests, Span, TokenKind};
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Naming/AsciiIdentifiers", |config| {
-        let constants = config.get("AsciiConstants").is_some_and(Value::is_truthy);
+        let constants = config.is_on("AsciiConstants");
         Ok(AsciiIdentifiers {
             constants,
             old_parser: config.target_ruby() < (3, 3),

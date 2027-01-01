@@ -3,15 +3,14 @@ use crate::cops::support::min_body_length::MinBodyLength;
 use crate::cops::support::range_help::{by_whole_lines, by_whole_lines_with_newline};
 use crate::cops::support::rescue_node::is_rescue_modifier;
 use crate::cops::support::util::is_space;
-use crate::plugin::{Cop, CopDef, Cx, Fixer, Interests, Kind, Node, Part, Span, Value};
+use crate::plugin::{Cop, CopDef, Cx, Fixer, Interests, Kind, Node, Part, Span};
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Style/GuardClause", |config| {
-        let consecutive = config.get("AllowConsecutiveConditionals");
         Ok(GuardClause {
             line_length: LineLength::new(config)?,
             min_body_length: MinBodyLength::new(config)?,
-            allows_consecutive: consecutive.is_some_and(Value::is_truthy),
+            allows_consecutive: config.is_on("AllowConsecutiveConditionals"),
         })
     })
 }

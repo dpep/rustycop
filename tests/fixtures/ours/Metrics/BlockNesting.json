@@ -100,6 +100,16 @@
 "a if b",
 ""],
 "offenses": [{"at":[1,1,1,15,15],"severity":"refactor","message":"Avoid more than 0 levels of block nesting.","correctable":false}],
-"allows": [["limit","Max","1"]]}
+"allows": [["limit","Max","1"]]},
+{"spec": "ours/Metrics/BlockNesting.rb:48", "ruby": "3.4", "config": {"Metrics/BlockNesting":{"Max":1.5}},
+"source": [
+"if a",
+"  if b",
+"    c",
+"  end",
+"end",
+""],
+"offenses": [{"at":[2,3,4,5,16],"severity":"refactor","message":"Avoid more than 1.5 levels of block nesting.","correctable":false}],
+"allows": [["limit","Max","2"]]}
 ]
 }

@@ -23,15 +23,14 @@ pub(crate) fn def() -> CopDef {
             ("assign_to_condition", false),
             ("assign_inside_condition", true),
         ];
-        let is_set = |option| config.get(option).is_some_and(Value::is_truthy);
         let lines = config.for_cop("Layout/LineLength");
-        let max = lines.get("Max").and_then(Value::as_int).unwrap_or(120);
+        let max = lines.limit_or("Max", 120)?;
         let end = config.for_cop("Layout/EndAlignment");
         let end_style = end.get("EnforcedStyleAlignWith").and_then(Value::as_str);
         Ok(ConditionalAssignment {
             assigns_inside: EnforcedStyle::new(config, &styles)?.chosen(),
-            single_line_only: is_set("SingleLineConditionsOnly"),
-            checks_ternaries: is_set("IncludeTernaryExpressions"),
+            single_line_only: config.is_on("SingleLineConditionsOnly"),
+            checks_ternaries: config.is_on("IncludeTernaryExpressions"),
             max_length: config.is_enabled("Layout/LineLength").then_some(max),
             end_is_below_keyword: end_style == Some("keyword"),
         })

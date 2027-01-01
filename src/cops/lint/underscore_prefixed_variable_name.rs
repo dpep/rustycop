@@ -1,13 +1,12 @@
 //! Adapted from RuboCop's `lint/underscore_prefixed_variable_name.rb` (MIT, Copyright (c)
 //! Bozhidar Batsov).
 
-use crate::plugin::{Cop, CopDef, Cx, Interests, Value};
+use crate::plugin::{Cop, CopDef, Cx, Interests};
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Lint/UnderscorePrefixedVariableName", |config| {
-        let allowed = config.get("AllowKeywordBlockArguments");
         Ok(UnderscorePrefixedVariableName {
-            allows_block_keywords: allowed.is_some_and(Value::is_truthy),
+            allows_block_keywords: config.is_on("AllowKeywordBlockArguments"),
         })
     })
 }

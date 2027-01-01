@@ -6,16 +6,15 @@ use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Value, Variable};
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Lint/UnusedMethodArgument", |config| {
-        let is_on = |option| config.get(option).is_some_and(Value::is_truthy);
         let exceptions = match config.get("NotImplementedExceptions") {
             Some(Value::List(names)) => names.iter().filter_map(name).collect(),
             Some(one) => name(one).into_iter().collect(),
             None => Vec::new(),
         };
         Ok(UnusedMethodArgument {
-            allows_unused_keywords: is_on("AllowUnusedKeywordArguments"),
-            ignores_empty_methods: is_on("IgnoreEmptyMethods"),
-            ignores_not_implemented: is_on("IgnoreNotImplementedMethods"),
+            allows_unused_keywords: config.is_on("AllowUnusedKeywordArguments"),
+            ignores_empty_methods: config.is_on("IgnoreEmptyMethods"),
+            ignores_not_implemented: config.is_on("IgnoreNotImplementedMethods"),
             exceptions,
         })
     })

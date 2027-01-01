@@ -6,7 +6,7 @@
 
 use super::allowed_methods::AllowedMethods;
 use super::allowed_pattern::AllowedPatterns;
-use crate::plugin::{ConfigError, CopConfig, Cx, Interests, Kind, Literal, Node, NodeId, Value};
+use crate::plugin::{ConfigError, CopConfig, Cx, Interests, Kind, Literal, Node, NodeId};
 
 /// The options of these cops.
 #[derive(Debug)]
@@ -21,7 +21,7 @@ impl MethodLimit {
     /// On a `Max` that isn't a number, or a pattern that isn't a valid regexp.
     pub fn new(config: &CopConfig) -> Result<Self, ConfigError> {
         Ok(Self {
-            max: max(config)?,
+            max: config.number("Max")?,
             methods: AllowedMethods::new(config),
             patterns: AllowedPatterns::new(config)?,
         })
@@ -47,16 +47,6 @@ impl MethodLimit {
         };
         let body = node.body().filter(|&body| may_exceed(body))?;
         (!self.methods.allow(name) && !self.patterns.allow(name)).then_some((name, body))
-    }
-}
-
-/// # Errors
-/// On a `Max` that isn't a number.
-pub fn max(config: &CopConfig) -> Result<f64, ConfigError> {
-    match config.get("Max") {
-        Some(Value::Int(max)) => Ok(*max as f64),
-        Some(Value::Float(max)) => Ok(*max),
-        _ => Err(ConfigError("Max is not a number".into())),
     }
 }
 

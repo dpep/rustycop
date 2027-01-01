@@ -4,14 +4,13 @@
 //! Adapted from RuboCop's `mixin/code_length.rb` and
 //! `metrics/utils/code_length_calculator.rb` (MIT, Copyright (c) Bozhidar Batsov).
 
-use super::method_complexity::max;
 use crate::plugin::{ConfigError, CopConfig, Cx, Kind, LineTally, Node, Part, Span, Value};
 use std::ops::RangeInclusive;
 
 /// The options of these cops.
 #[derive(Debug)]
 pub struct CodeLength {
-    max: f64,
+    max: i64,
     counts_comments: bool,
     /// What counts as one line, however long it is.
     folds: Vec<Fold>,
@@ -45,8 +44,8 @@ impl CodeLength {
             _ => Err(ConfigError("CountAsOne is not a list of names".into())),
         };
         Ok(Self {
-            max: max(config)?,
-            counts_comments: config.get("CountComments").is_some_and(Value::is_truthy),
+            max: config.limit("Max")?,
+            counts_comments: config.is_on("CountComments"),
             folds: names.iter().map(fold).collect::<Result<_, _>>()?,
         })
     }
@@ -55,7 +54,7 @@ impl CodeLength {
     /// a heredoc whose text comes after the node's last line can't make it too long.
     pub fn may_exceed(&self, node: Node<'_>) -> bool {
         // Every line but the last has a byte at least.
-        f64::from(node.span().len()) >= self.max && f64::from(node.line_count()) > self.max
+        i64::from(node.span().len()) >= self.max && i64::from(node.line_count()) > self.max
     }
 
     /// `check_code_length`. The offense is at `at`.
@@ -67,13 +66,10 @@ impl CodeLength {
         if !self.folds.is_empty() {
             self.fold(node, &mut length, cx);
         }
-        if length as f64 <= self.max {
+        if length <= self.max {
             return;
         }
-        let message = format!(
-            "{label} has too many lines. [{length}/{}]",
-            self.max.trunc()
-        );
+        let message = format!("{label} has too many lines. [{length}/{}]", self.max);
         cx.offense_with_fix(at, message, |_, cx| cx.exclude_limit("Max", length));
     }
 

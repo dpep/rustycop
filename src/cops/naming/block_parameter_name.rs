@@ -11,13 +11,8 @@ pub(crate) fn def() -> CopDef {
             names.filter_map(Value::as_str).map(str::to_owned).collect()
         };
         Ok(BlockParameterName {
-            min_length: config
-                .get("MinNameLength")
-                .and_then(Value::as_int)
-                .unwrap_or(0),
-            allows_numbers: config
-                .get("AllowNamesEndingInNumbers")
-                .is_some_and(Value::is_truthy),
+            min_length: config.minimum("MinNameLength")?,
+            allows_numbers: config.is_on("AllowNamesEndingInNumbers"),
             allowed: names("AllowedNames"),
             forbidden: names("ForbiddenNames"),
         })

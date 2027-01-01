@@ -93,12 +93,12 @@ Lint/UnusedMethodArgument	6	c2bba0d23f0ebd57
 Lint/UselessAccessModifier	10	96a6f6e71d98e411
 Metrics/AbcSize	9	21bc9eec4e1871ca
 Metrics/BlockLength	2	ee8ae1a82023755f
-Metrics/BlockNesting	6	8f40c4f24208d7a1
+Metrics/BlockNesting	7	b1e6d9bee261b96d
 Metrics/ClassLength	8	e42c431fa473d795
 Metrics/CyclomaticComplexity	3	0ebb5ade7d2d7173
-Metrics/MethodLength	7	592ebaa32d799e58
+Metrics/MethodLength	8	12cb516b61aa4c7a
 Metrics/ModuleLength	2	ad15eb1fec203a69
-Metrics/ParameterLists	3	8f24346cce3c0d52
+Metrics/ParameterLists	4	1e2ade9043d599d8
 Metrics/PerceivedComplexity	4	520de92a39468987
 Migration/DepartmentName	1	a91de9662b26e063
 Naming/AsciiIdentifiers	4	452753abd97b5549

@@ -2,7 +2,7 @@ use crate::cops::support::configurable_enforced_style::EnforcedStyle;
 use crate::cops::support::hash_shorthand_syntax::{HashShorthandSyntax, is_keyword};
 use crate::cops::support::range_help::{Side, Space, with_surrounding_space};
 use crate::cops::support::util::is_space;
-use crate::plugin::{Cop, CopDef, Cx, Fixer, Interests, Kind, Node, Part, Span, Value};
+use crate::plugin::{Cop, CopDef, Cx, Fixer, Interests, Kind, Node, Part, Span};
 
 const USE_19: &str = "Use the new Ruby 1.9 hash syntax.";
 const NO_MIXED_KEYS: &str = "Don't mix styles in the same hash.";
@@ -16,12 +16,11 @@ pub(crate) fn def() -> CopDef {
             ("no_mixed_keys", Style::NoMixedKeys),
             ("ruby19_no_mixed_keys", Style::Ruby19NoMixedKeys),
         ];
-        let is_on = |option| config.get(option).is_some_and(Value::is_truthy);
         Ok(HashSyntax {
             style: EnforcedStyle::new(config, &styles)?,
             shorthand: HashShorthandSyntax::new(config),
-            rockets_for_symbols: is_on("UseHashRocketsWithSymbolValues"),
-            rockets_for_signs: is_on("PreferHashRocketsForNonAlnumEndingSymbols"),
+            rockets_for_symbols: config.is_on("UseHashRocketsWithSymbolValues"),
+            rockets_for_signs: config.is_on("PreferHashRocketsForNonAlnumEndingSymbols"),
             quoted_keys: config.target_ruby() > (2, 1),
         })
     })

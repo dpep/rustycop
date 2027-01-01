@@ -15,9 +15,9 @@ pub(crate) fn def() -> CopDef {
             .and_then(Value::as_str)
             .is_some_and(|style| matches!(style, "space" | "compact"));
         let line_length = config.for_cop("Layout/LineLength");
-        let max = line_length.get("Max").and_then(Value::as_int);
+        let has_max = line_length.is_on("Max") && config.is_enabled("Layout/LineLength");
         Ok(RedundantBegin {
-            max_length: max.filter(|_| config.is_enabled("Layout/LineLength")),
+            max_length: has_max.then(|| line_length.limit("Max")).transpose()?,
             parentheses_width: if has_space && config.is_enabled("Layout/SpaceInsideParens") {
                 4
             } else {

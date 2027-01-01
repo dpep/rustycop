@@ -17,7 +17,6 @@ pub(crate) fn def() -> CopDef {
             ("braces_for_chaining", Style::BracesForChaining),
             ("always_braces", Style::AlwaysBraces),
         ];
-        let one_liners = config.get("AllowBracesOnProceduralOneLiners");
         Ok(BlockDelimiters {
             style: EnforcedStyle::new(config, &styles)?.chosen(),
             allowed: AllowedMethods::new(config),
@@ -25,7 +24,7 @@ pub(crate) fn def() -> CopDef {
             with_braces: names(config, "BracesRequiredMethods"),
             functional: names(config, "FunctionalMethods"),
             procedural: names(config, "ProceduralMethods"),
-            allows_braces_on_one_line: one_liners.is_some_and(Value::is_truthy),
+            allows_braces_on_one_line: config.is_on("AllowBracesOnProceduralOneLiners"),
         })
     })
 }

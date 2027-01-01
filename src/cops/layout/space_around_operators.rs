@@ -18,16 +18,15 @@ pub(crate) fn def() -> CopDef {
         let is_space = |option| config.get(option).and_then(Value::as_str) == Some("space");
         let hashes = config.for_cop("Layout/HashAlignment");
         let extra = config.for_cop("Layout/ExtraSpacing");
-        let is_on = |value: Option<&Value>| value.is_some_and(Value::is_truthy);
         Ok(SpaceAroundOperators {
-            allows_alignment: is_on(config.get("AllowForAlignment")),
+            allows_alignment: config.is_on("AllowForAlignment"),
             spaces_exponent: is_space("EnforcedStyleForExponentOperator"),
             spaces_rational: is_space("EnforcedStyleForRationalLiterals"),
             hashes_are_tables: match hashes.get("EnforcedHashRocketStyle") {
                 Some(Value::List(styles)) => styles.iter().any(|s| s.as_str() == Some("table")),
                 style => style.and_then(Value::as_str) == Some("table"),
             },
-            forces_equal_signs: is_on(extra.get("ForceEqualSignAlignment")),
+            forces_equal_signs: extra.is_on("ForceEqualSignAlignment"),
             has_patterns: config.target_ruby() >= (3, 0),
         })
     })

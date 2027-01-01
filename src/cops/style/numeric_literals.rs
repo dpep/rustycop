@@ -21,8 +21,8 @@ pub(crate) fn def() -> CopDef {
         let patterns = ["AllowedPatterns", "IgnoredPatterns"];
         let patterns = patterns.into_iter().flat_map(list).map(whole);
         Ok(NumericLiterals {
-            min_digits: config.get("MinDigits").and_then(Value::as_int).unwrap_or(0),
-            is_strict: config.get("Strict").is_some_and(Value::is_truthy),
+            min_digits: config.minimum("MinDigits")?,
+            is_strict: config.is_on("Strict"),
             allowed: list("AllowedNumbers").iter().map(number).collect(),
             patterns: patterns.collect::<Result<_, _>>()?,
         })

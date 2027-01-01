@@ -125,6 +125,23 @@ For an `EnforcedStyle`, see `Style/StringLiterals` and [todo files](#todo-files)
 a cop that reads tokens says `tokens()` in `interests`. For another cop's
 options, `Layout/IndentationWidth`. For a cop outside this crate, `tests/plugin/`.
 
+## Options
+
+Read them in `def`, as the Ruby does:
+
+| RuboCop | Here |
+|---|---|
+| `cop_config['AllowX']` as a condition | `config.is_on("AllowX")`: all but `nil` and `false` |
+| `count > cop_config['Max']` | `config.limit("Max")?`, and `limit_or("Max", 120)?` for `cop_config['Max'] \|\| 120` |
+| `count < cop_config['Min']` | `config.minimum("Min")?` |
+| a number that isn't compared with a count | `config.number("Max")?` |
+| `config.for_cop('A/B')['C']` | the same methods of `config.for_cop("A/B")` |
+| `config.cop_enabled?('A/B')` | `config.is_enabled("A/B")` |
+| `EnforcedStyle`, `AllowedMethods`, `AllowedPatterns` | `support::configurable_enforced_style`, `allowed_methods`, `allowed_pattern` |
+
+The Ruby raises where it compares `nil` or a word with a number, and then the cop reports nothing. `limit`, `minimum`
+and `number` are errors then.
+
 ## Todo files
 
 `--auto-gen-config` writes `Max: 120` or `EnforcedStyle: compact` where that setting would allow all that a cop found.

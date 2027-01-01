@@ -20,7 +20,7 @@ pub(crate) fn def() -> CopDef {
             is_conservative: mode == "conservative",
             allowed: AllowedMethods::new(config),
             allowed_patterns: AllowedPatterns::new(config)?,
-            allows_bang: config.get("AllowBangMethods").is_some_and(Value::is_truthy),
+            allows_bang: config.is_on("AllowBangMethods"),
             wayward,
         })
     })

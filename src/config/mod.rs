@@ -485,6 +485,51 @@ impl CopConfig {
         self.options.get(key)
     }
 
+    /// An option as a condition: Ruby's `if cop_config['AllowX']`.
+    pub fn is_on(&self, option: &str) -> bool {
+        self.get(option).is_some_and(Value::is_truthy)
+    }
+
+    /// An option that the Ruby compares with a number.
+    ///
+    /// # Errors
+    /// If it isn't one, or is missing: the Ruby raises then.
+    pub fn number(&self, option: &str) -> Result<f64, ConfigError> {
+        match self.get(option) {
+            Some(Value::Int(number)) => Ok(*number as f64),
+            Some(Value::Float(number)) => Ok(*number),
+            _ => Err(ConfigError(format!("{option} is not a number"))),
+        }
+    }
+
+    /// The same for a limit on a count, without its fraction: `count > max` is as true
+    /// without it, and `%d` prints none.
+    ///
+    /// # Errors
+    /// Those of `number`.
+    pub fn limit(&self, option: &str) -> Result<i64, ConfigError> {
+        self.number(option).map(|limit| limit.floor() as i64)
+    }
+
+    /// The same for a count that has to reach it: `count >= min`.
+    ///
+    /// # Errors
+    /// Those of `number`.
+    pub fn minimum(&self, option: &str) -> Result<i64, ConfigError> {
+        self.number(option).map(|minimum| minimum.ceil() as i64)
+    }
+
+    /// `limit` for `cop_config[option] || default`.
+    ///
+    /// # Errors
+    /// Those of `number`, but for a missing option.
+    pub fn limit_or(&self, option: &str, default: i64) -> Result<i64, ConfigError> {
+        match self.is_on(option) {
+            true => self.limit(option),
+            false => Ok(default),
+        }
+    }
+
     pub fn for_cop(&self, name: &str) -> CopConfig {
         self.config.cop(name)
     }

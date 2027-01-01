@@ -1,12 +1,11 @@
 use crate::cops::support::parser_tokens::{LineToken, line_tokens};
 use crate::cops::support::util::same_line;
-use crate::plugin::{Cop, CopDef, Cx, Fixer, Interests, Kind, Node, Part, Span, TokenKind, Value};
+use crate::plugin::{Cop, CopDef, Cx, Fixer, Interests, Kind, Node, Part, Span, TokenKind};
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Style/Semicolon", |config| {
-        let separators = config.get("AllowAsExpressionSeparator");
         Ok(Semicolon {
-            allows_separators: separators.is_some_and(Value::is_truthy),
+            allows_separators: config.is_on("AllowAsExpressionSeparator"),
         })
     })
 }

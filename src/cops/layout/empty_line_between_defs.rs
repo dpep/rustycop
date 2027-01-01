@@ -5,14 +5,13 @@ use std::collections::HashSet;
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Layout/EmptyLineBetweenDefs", |config| {
-        let is_on = |option| config.get(option).is_some_and(Value::is_truthy);
         let (min, max) = numbers_of_lines(config);
         let macros = config.get("DefLikeMacros");
         Ok(EmptyLineBetweenDefs {
-            methods: is_on("EmptyLineBetweenMethodDefs"),
-            classes: is_on("EmptyLineBetweenClassDefs"),
-            modules: is_on("EmptyLineBetweenModuleDefs"),
-            allows_adjacent_one_liners: is_on("AllowAdjacentOneLineDefs"),
+            methods: config.is_on("EmptyLineBetweenMethodDefs"),
+            classes: config.is_on("EmptyLineBetweenClassDefs"),
+            modules: config.is_on("EmptyLineBetweenModuleDefs"),
+            allows_adjacent_one_liners: config.is_on("AllowAdjacentOneLineDefs"),
             macros: macros
                 .into_iter()
                 .flat_map(Value::strings)

@@ -4,7 +4,7 @@
 use super::configurable_enforced_style::EnforcedStyle;
 use super::preferred_delimiters::PreferredDelimiters;
 use super::util::{double_quotes_required, inspect, is_space};
-use crate::plugin::{ConfigError, CopConfig, Cx, Kind, Literal, Node, Part, Span, Value};
+use crate::plugin::{ConfigError, CopConfig, Cx, Kind, Literal, Node, Part, Span};
 
 pub struct PercentArrays {
     wants_percent: bool,
@@ -20,7 +20,7 @@ impl PercentArrays {
     /// On an invalid style, or invalid `PreferredDelimiters`.
     pub fn new(config: &CopConfig, letter: char, items: &'static str) -> Result<Self, ConfigError> {
         let styles = [("percent", true), ("brackets", false)];
-        let min_size = config.get("MinSize").and_then(Value::as_int).unwrap_or(0);
+        let min_size = config.minimum("MinSize")?;
         Ok(Self {
             wants_percent: EnforcedStyle::new(config, &styles)?.chosen(),
             min_size: usize::try_from(min_size).unwrap_or(0),

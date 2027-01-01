@@ -26,3 +26,4 @@ Struct.new(:a) { |s| def initialize(a, b); end }
 Struct.new(:a) { def self.initialize(a, b); end }
 Foo.new(:a) { def initialize(a, b); end }
 Struct.new(:a) { def b(c, d); end }
+#--- {"why": "A limit may be written with a fraction.", "config": {"Max": 2.5, "MaxOptionalParameters": 1.5}, "source": "def a(b, c, d); end\ndef a(b, c); end\ndef a(b = 1, c = 2); end\n"}

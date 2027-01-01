@@ -1,15 +1,14 @@
 use crate::cops::support::allowed_methods::AllowedMethods;
-use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Part, Value};
+use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Part};
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Style/TrivialAccessors", |config| {
-        let is_on = |option| config.get(option).is_some_and(Value::is_truthy);
         Ok(TrivialAccessors {
             allowed: AllowedMethods::new(config),
-            exact_name: is_on("ExactNameMatch"),
-            allows_predicates: is_on("AllowPredicates"),
-            allows_dsl_writers: is_on("AllowDSLWriters"),
-            ignores_class_methods: is_on("IgnoreClassMethods"),
+            exact_name: config.is_on("ExactNameMatch"),
+            allows_predicates: config.is_on("AllowPredicates"),
+            allows_dsl_writers: config.is_on("AllowDSLWriters"),
+            ignores_class_methods: config.is_on("IgnoreClassMethods"),
         })
     })
 }

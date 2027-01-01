@@ -45,3 +45,4 @@ foo { if a then bar { if b then c end } end }
 #--- {"config": {"Max": 0}}
 if a then b end
 a if b
+#--- {"why": "A limit may be written with a fraction.", "config": {"Max": 1.5}, "source": "if a\n  if b\n    c\n  end\nend\n"}

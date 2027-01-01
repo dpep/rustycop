@@ -2,7 +2,7 @@ use crate::cops::support::configurable_enforced_style::EnforcedStyle;
 use crate::cops::support::ignored_node::{ignore_node, is_part_of_ignored_node};
 use crate::cops::support::string_literals_help::{Quotes, is_inside_interpolation};
 use crate::cops::support::util::double_quotes_required;
-use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Part, Value};
+use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Part};
 
 const INCONSISTENT: &str = "Inconsistent quote style.";
 const PREFER_SINGLE: &str = "Prefer single-quoted strings when you don't need string \
@@ -12,10 +12,9 @@ const PREFER_DOUBLE: &str = "Prefer double-quoted strings unless you need single
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Style/StringLiterals", |config| {
-        let consistent = config.get("ConsistentQuotesInMultiline");
         Ok(StringLiterals {
             style: Quotes::enforced(config)?,
-            consistent_multiline: consistent.is_some_and(Value::is_truthy),
+            consistent_multiline: config.is_on("ConsistentQuotesInMultiline"),
         })
     })
 }

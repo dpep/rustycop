@@ -5,17 +5,16 @@ use crate::cops::support::preceding_following_alignment::{
     is_aligned_with_something, is_assignment_to_align, is_comment_line, is_equal_sign,
     is_equals_operator, relevant_lines,
 };
-use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Part, Span, Token, TokenKind, Value};
+use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Part, Span, Token, TokenKind};
 use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Layout/ExtraSpacing", |config| {
-        let is_on = |name| config.get(name).is_some_and(Value::is_truthy);
         Ok(ExtraSpacing {
-            allows_alignment: is_on("AllowForAlignment"),
-            allows_before_comments: is_on("AllowBeforeTrailingComments"),
-            aligns_equal_signs: is_on("ForceEqualSignAlignment"),
+            allows_alignment: config.is_on("AllowForAlignment"),
+            allows_before_comments: config.is_on("AllowBeforeTrailingComments"),
+            aligns_equal_signs: config.is_on("ForceEqualSignAlignment"),
             line_length: LineLength::new(config)?,
         })
     })

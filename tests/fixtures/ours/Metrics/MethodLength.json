@@ -313,6 +313,15 @@
 "end",
 ""],
 "offenses": [{"at":[6,1,8,8,21],"severity":"refactor","message":"Method has too many lines. [3/2]","correctable":false}],
-"allows": [["limit","Max","3"]]}
+"allows": [["limit","Max","3"]]},
+{"spec": "ours/Metrics/MethodLength.rb:252", "ruby": "3.4", "config": {"Metrics/MethodLength":{"Max":1.5}},
+"source": [
+"def a",
+"  b",
+"  c",
+"end",
+""],
+"offenses": [{"at":[1,1,4,3,17],"severity":"refactor","message":"Method has too many lines. [2/1]","correctable":false}],
+"allows": [["limit","Max","2"]]}
 ]
 }

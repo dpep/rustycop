@@ -30,11 +30,10 @@ pub enum Unbreakable {
 
 impl LineLength {
     /// # Errors
-    /// On an invalid `AllowedPatterns`.
+    /// On an invalid `Max` or `AllowedPatterns`.
     pub fn new(config: &CopConfig) -> Result<Self, ConfigError> {
         let options = config.for_cop("Layout/LineLength");
-        let is_set = |option| options.get(option).is_some_and(Value::is_truthy);
-        let max = options.get("Max").and_then(Value::as_int).unwrap_or(120);
+        let max = options.limit_or("Max", 120)?;
         let style = config.for_cop("Layout/IndentationStyle");
         let tab_width = style.get("IndentationWidth").and_then(Value::as_int);
         let old_name = options.get("IgnoreCopDirectives").and_then(Value::as_bool);
@@ -47,10 +46,10 @@ impl LineLength {
             max: config.is_enabled("Layout/LineLength").then_some(max),
             tab_width: tab_width.unwrap_or(Alignment::new(config).width),
             allowed: AllowedPatterns::new(&options)?,
-            allows_directives: old_name.unwrap_or_else(|| is_set("AllowCopDirectives")),
-            allows_uris: is_set("AllowURI"),
-            allows_qualified_names: is_set("AllowQualifiedName"),
-            allows_rbs_annotations: is_set("AllowRBSInlineAnnotation"),
+            allows_directives: old_name.unwrap_or_else(|| options.is_on("AllowCopDirectives")),
+            allows_uris: options.is_on("AllowURI"),
+            allows_qualified_names: options.is_on("AllowQualifiedName"),
+            allows_rbs_annotations: options.is_on("AllowRBSInlineAnnotation"),
             schemes: schemes.map(names),
             uris: OnceLock::new(),
         })

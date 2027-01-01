@@ -1,12 +1,11 @@
 use crate::cops::support::range_help::{Space, with_surrounding_space};
 use crate::cops::support::util::is_space;
-use crate::plugin::{Cop, CopDef, Cx, Interests, Node, NodeId, Part, Span, Value};
+use crate::plugin::{Cop, CopDef, Cx, Interests, Node, NodeId, Part, Span};
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Layout/TrailingWhitespace", |config| {
-        let allows = config.get("AllowInHeredoc");
         Ok(TrailingWhitespace {
-            allows_in_heredoc: allows.is_some_and(Value::is_truthy),
+            allows_in_heredoc: config.is_on("AllowInHeredoc"),
         })
     })
 }

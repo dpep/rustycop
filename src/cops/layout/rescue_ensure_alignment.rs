@@ -8,7 +8,7 @@ pub(crate) fn def() -> CopDef {
         let begin_end = config.for_cop("Layout/BeginEndAlignment");
         let style = begin_end.get("EnforcedStyleAlignWith");
         Ok(RescueEnsureAlignment {
-            aligns_with_line: begin_end.get("Enabled").is_some_and(Value::is_truthy)
+            aligns_with_line: begin_end.is_on("Enabled")
                 && style.and_then(Value::as_str) == Some("start_of_line"),
             uses_tabs: Alignment::new(config).uses_tabs,
         })

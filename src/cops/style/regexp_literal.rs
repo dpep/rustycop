@@ -32,9 +32,7 @@ pub(crate) fn def() -> CopDef {
         let calls = calls.get("EnforcedStyle").and_then(Value::as_str);
         Ok(RegexpLiteral {
             style: EnforcedStyle::new(config, &styles)?.chosen(),
-            allows_slashes: config
-                .get("AllowInnerSlashes")
-                .is_some_and(Value::is_truthy),
+            allows_slashes: config.is_on("AllowInnerSlashes"),
             preferred: [open, close],
             omits_parentheses: calls == Some("omit_parentheses"),
         })

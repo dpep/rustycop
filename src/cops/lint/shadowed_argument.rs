@@ -1,12 +1,11 @@
 //! Adapted from RuboCop's `lint/shadowed_argument.rb` (MIT, Copyright (c) Bozhidar Batsov).
 
-use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Value, Variable};
+use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Variable};
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Lint/ShadowedArgument", |config| {
-        let ignores = config.get("IgnoreImplicitReferences");
         Ok(ShadowedArgument {
-            ignores_implicit_references: ignores.is_some_and(Value::is_truthy),
+            ignores_implicit_references: config.is_on("IgnoreImplicitReferences"),
         })
     })
 }

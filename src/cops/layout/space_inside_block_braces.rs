@@ -7,12 +7,11 @@ use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Part, Span, Value};
 pub(crate) fn def() -> CopDef {
     CopDef::new("Layout/SpaceInsideBlockBraces", |config| {
         let styles = [("space", true), ("no_space", false)];
-        let parameters = config.get("SpaceBeforeBlockParameters");
         let empty = config.get("EnforcedStyleForEmptyBraces");
         Ok(SpaceInsideBlockBraces {
             style: EnforcedStyle::new(config, &styles)?,
             space_in_empty: empty.and_then(Value::as_str) == Some("space"),
-            space_before_parameters: parameters.is_some_and(Value::is_truthy),
+            space_before_parameters: config.is_on("SpaceBeforeBlockParameters"),
         })
     })
 }

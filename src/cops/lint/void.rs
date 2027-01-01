@@ -1,5 +1,5 @@
 use crate::cops::support::range_help::{Side, Space, with_surrounding_space};
-use crate::plugin::{Cop, CopDef, Cx, Fixer, Interests, Kind, Node, Part, Span, Value};
+use crate::plugin::{Cop, CopDef, Cx, Fixer, Interests, Kind, Node, Part, Span};
 
 const BINARY: [&str; 13] = [
     "*", "/", "%", "+", "-", "==", "===", "!=", "<", ">", "<=", ">=", "<=>",
@@ -18,9 +18,8 @@ const WITH_BANG: [&str; 36] = [
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Lint/Void", |config| {
-        let methods = config.get("CheckForMethodsWithNoSideEffects");
         Ok(Void {
-            checks_methods: methods.is_some_and(Value::is_truthy),
+            checks_methods: config.is_on("CheckForMethodsWithNoSideEffects"),
         })
     })
 }

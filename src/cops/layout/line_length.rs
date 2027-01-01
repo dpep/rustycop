@@ -11,7 +11,7 @@ use std::sync::LazyLock;
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Layout/LineLength", |config| {
-        let max = config.get("Max").and_then(Value::as_int).unwrap_or(120);
+        let max = config.limit_or("Max", 120)?;
         let mut lengths = Lengths::new(config)?;
         // It may run although config turns it off.
         lengths.max = Some(max);
@@ -32,7 +32,7 @@ pub(crate) fn def() -> CopDef {
                 }
                 _ => Heredocs::None,
             },
-            splits_strings: config.get("SplitStrings").is_some_and(Value::is_truthy),
+            splits_strings: config.is_on("SplitStrings"),
             has_compact_brackets: style_of(brackets).as_deref() == Some("compact"),
             requires_endless: style_of("Style/EndlessMethod").as_deref() == Some("require_always"),
             rewriter: EndlessMethodRewriter::new(config),

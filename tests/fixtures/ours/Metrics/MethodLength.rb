@@ -249,3 +249,4 @@ def a
 # c
   "
 end
+#--- {"why": "A limit may be written with a fraction.", "config": {"Max": 1.5}, "source": "def a\n  b\n  c\nend\n"}

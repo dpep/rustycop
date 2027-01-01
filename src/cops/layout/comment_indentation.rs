@@ -19,11 +19,10 @@ pub(crate) fn def() -> CopDef {
     CopDef::new("Layout/CommentIndentation", |config| {
         let modifiers = config.for_cop("Layout/AccessModifierIndentation");
         let modifiers = modifiers.get("EnforcedStyle").and_then(Value::as_str);
-        let aligned = config.get("AllowForAlignment");
         Ok(CommentIndentation {
             alignment: Alignment::new(config),
             outdents_modifiers: modifiers == Some("outdent"),
-            allows_alignment: aligned.is_some_and(Value::is_truthy),
+            allows_alignment: config.is_on("AllowForAlignment"),
         })
     })
 }

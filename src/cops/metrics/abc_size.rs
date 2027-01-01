@@ -4,14 +4,13 @@
 use crate::cops::support::method_complexity::{
     MethodLimit, SafeNavigations, is_other_block, report,
 };
-use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Part, Value};
+use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Part};
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Metrics/AbcSize", |config| {
-        let counts = config.get("CountRepeatedAttributes");
         Ok(AbcSize {
             limit: MethodLimit::new(config)?,
-            counts_repeated: counts.is_some_and(Value::is_truthy),
+            counts_repeated: config.is_on("CountRepeatedAttributes"),
         })
     })
 }

@@ -8,7 +8,6 @@ use std::borrow::Cow;
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Naming/FileName", |config| {
-        let is_on = |option| config.get(option).is_some_and(Value::is_truthy);
         let list = |option| -> Vec<String> {
             let values = config.get(option).map(Value::strings);
             values.into_iter().flatten().map(str::to_owned).collect()
@@ -24,9 +23,9 @@ pub(crate) fn def() -> CopDef {
         Ok(FileName {
             regex: regex.map_err(|error| ConfigError(format!("Regex: {error}")))?,
             written,
-            ignores_scripts: is_on("IgnoreExecutableScripts"),
-            expects_definition: is_on("ExpectMatchingDefinition"),
-            checks_hierarchy: is_on("CheckDefinitionPathHierarchy"),
+            ignores_scripts: config.is_on("IgnoreExecutableScripts"),
+            expects_definition: config.is_on("ExpectMatchingDefinition"),
+            checks_hierarchy: config.is_on("CheckDefinitionPathHierarchy"),
             roots: list("CheckDefinitionPathHierarchyRoots"),
             acronyms: list("AllowedAcronyms"),
             config: config.clone(),

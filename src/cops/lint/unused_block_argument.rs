@@ -2,14 +2,13 @@
 //! Batsov).
 
 use crate::cops::support::unused_argument;
-use crate::plugin::{Cop, CopDef, Cx, Interests, Value, Variable};
+use crate::plugin::{Cop, CopDef, Cx, Interests, Variable};
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Lint/UnusedBlockArgument", |config| {
-        let is_on = |option| config.get(option).is_some_and(Value::is_truthy);
         Ok(UnusedBlockArgument {
-            ignores_empty_blocks: is_on("IgnoreEmptyBlocks"),
-            allows_unused_keywords: is_on("AllowUnusedKeywordArguments"),
+            ignores_empty_blocks: config.is_on("IgnoreEmptyBlocks"),
+            allows_unused_keywords: config.is_on("AllowUnusedKeywordArguments"),
         })
     })
 }

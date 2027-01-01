@@ -2,14 +2,13 @@ use crate::cops::support::range_help::{
     Space, by_whole_lines_with_newline, with_surrounding_space,
 };
 use crate::cops::support::util::is_space;
-use crate::plugin::{Comment, Cop, CopDef, Cx, Interests, Value};
+use crate::plugin::{Comment, Cop, CopDef, Cx, Interests};
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Layout/EmptyComment", |config| {
-        let is_on = |option| config.get(option).is_some_and(Value::is_truthy);
         Ok(EmptyComment {
-            allows_borders: is_on("AllowBorderComment"),
-            allows_margins: is_on("AllowMarginComment"),
+            allows_borders: config.is_on("AllowBorderComment"),
+            allows_margins: config.is_on("AllowMarginComment"),
         })
     })
 }

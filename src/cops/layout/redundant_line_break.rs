@@ -1,8 +1,8 @@
 use crate::cops::support::check_single_line_suitability::{SingleLineSuitability, to_single_line};
 use crate::cops::support::reparsed_equivalence::{Oversized, Reparsed, verified_by_reparse};
 use crate::cops::support::util::is_space;
+use crate::plugin::RubyRegex;
 use crate::plugin::{Cop, CopDef, Cx, Fixer, Interests, Kind, Literal, Node, NodeId, Part, Slot};
-use crate::plugin::{RubyRegex, Value};
 use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
 use std::sync::LazyLock;
@@ -13,7 +13,7 @@ pub(crate) fn def() -> CopDef {
     CopDef::new("Layout/RedundantLineBreak", |config| {
         Ok(RedundantLineBreak {
             single_line: SingleLineSuitability::new(config)?,
-            inspects_blocks: config.get("InspectBlocks").is_some_and(Value::is_truthy),
+            inspects_blocks: config.is_on("InspectBlocks"),
             breaks_block_chains: config.is_enabled("Layout/SingleLineBlockChain"),
         })
     })

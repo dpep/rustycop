@@ -12,8 +12,7 @@ use crate::plugin::{ConfigError, CopConfig, Cx, Kind, Node, Part, Span, Value};
 /// On a width for code that isn't indented but aligned.
 pub fn refuse_width_if_aligned(cop: &str, config: &CopConfig) -> Result<(), ConfigError> {
     let style = config.get("EnforcedStyle").and_then(Value::as_str);
-    let width = config.get("IndentationWidth");
-    if style != Some("aligned") || !width.is_some_and(Value::is_truthy) {
+    if style != Some("aligned") || !config.is_on("IndentationWidth") {
         return Ok(());
     }
     Err(ConfigError(format!(
