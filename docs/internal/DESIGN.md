@@ -5,8 +5,8 @@ Evidence is in [research/](research/), including the [design review](research/de
 ## What we are building
 
 A drop-in RuboCop replacement: same config, command line, offenses and exit codes, at a small
-multiple of the cost of parsing. Projects can add their own cops as YAML rules or as Rust, on the same
-API the built-in cops use.
+multiple of the cost of parsing. Custom cops in Ruby work as they are, and projects can write
+cops in Rust, on the API the built-in cops use.
 
 **Principles, in the order they win arguments**
 
@@ -36,7 +36,7 @@ src/
   scopes/    local variables: scopes, assignments, what uses them (RuboCop's VariableForce)
   cop/       Cop trait, Interests, Cx, Offense, Fixer, registry, Plugin
   engine/    plan, scan, per-file state, panic isolation, parallel run
-  pattern/   NodePattern parser and matcher; YAML rules
+  pattern/   NodePattern parser and matcher
   rubycop/   cops written in Ruby, run without Ruby (D4)
   config/    YAML, loading, inheritance, departments, path matching, target versions
   directive/ rubocop:disable and friends
@@ -145,11 +145,10 @@ what the cop reports next. So **a cop is ported together with its fix**. What co
 
 Until then, `-a` and `-A` hand the whole command to RuboCop and say so.
 
-### D4. Custom cops: Ruby as they are, YAML, or Rust
+### D4. Custom cops: Ruby as they are, or Rust
 
 **Ruby is the main way to write a cop**, new ones included: it is what authors know, and RuboCop's documentation and
-specs apply. YAML rules are a small extra for teams that want neither Ruby nor Rust. Rust is for cops where speed
-matters most. Effort goes in that order.
+specs apply. Rust is for cops where speed matters most. Effort goes in that order.
 
 **Existing Ruby cops run unchanged.** A team switches tools without porting anything; porting is an option for speed,
 never a condition. How a Ruby cop runs is our concern and not its author's:
@@ -207,32 +206,16 @@ answer (`probe.txt`), the tokens of files and the comments that belong to nodes 
 plain expressions and methods (`expressions.txt`, `methods.txt`). RuboCop reads Ruby before 3.3 with the parser gem, whose
 tokens differ here and there, so a cop that asks for tokens leaves such files to RuboCop.
 
-**YAML rules** use NodePattern syntax, so moving a cop is mostly pasting its pattern:
-
-```yaml
-Acme/NoSleep:
-  message: "Don't sleep in tests; use `travel_to`."
-  severity: warning
-  pattern: "(send {nil? (const nil? :Kernel)} :sleep ...)"
-  path: "spec/**/*_spec.rb"
-  not_within: "(block (send nil? :travel_to ...) ...)"
-```
-
-Conditions in the first release: `within`/`not_within`, `path`/`not_path`, `file_has`/`file_lacks`, and
-`source`. Patterns plus the first three cover 96 of the 148 cops in the census. They share captures with the
-main pattern.
-A rule compiles to an ordinary `Cop` and gets its interests from the pattern's root. Most nodes that a
-pattern is tried on don't match, so a gate (`pattern/layout.rs`) refuses them by type, name, and the types of
-the first child and first argument before the matcher starts. `bench --patterns` compares that with the same
-checks in Rust. A rule's path is asked before its pattern, once per file. Rules carry their own
-passing and failing examples, run by `rustycop --test-rules`.
+**Patterns in Rust cops** are NodePatterns, as in Ruby cops, so a port starts by pasting them. Most nodes that a pattern is
+tried on don't match, so a gate (`pattern/layout.rs`) refuses them by type, name, and the types of the first child and first
+argument before the matcher starts. `bench --patterns` compares that with the same checks in Rust.
 
 **Rust plugins** use the `Cop` trait and register a department, its cops and a `default.yml`. The API is marked
 unstable until the proof cops and one porting batch have used it. `src/cops/` is held to the public API: a test
 allows imports of `rustycop::plugin` and `cops::support` only, and clippy compiles the cops a second time as another
 crate's (`tests/plugin/cops.rs`), where nothing private can be called.
 
-No scripting tier: the census found too few cops that need one.
+No scripting tier and no rule files: whoever can write a pattern can write the Ruby around it, and that runs in both tools.
 
 ### D5. Config and directives follow RuboCop's code closely
 
@@ -459,7 +442,7 @@ RuboCop alone, and the cops that changed since an older minor release keep it th
    `Discourse/Services/EmptyLinesAroundBlocks` as an outside author. Then the ten costliest, against the budget.
    The trait may change here, and only here.
 4. **Fallback**, which makes the tool usable on real projects.
-5. **NodePattern and YAML rules.**
+5. **NodePattern.**
 6. **Todo files**: the cop API for settings that would allow an offense, then the generator. Before batch porting, so that
    no cop has to be revisited.
 7. **Port in batches** grouped by shared helper.

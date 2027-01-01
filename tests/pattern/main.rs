@@ -4,7 +4,6 @@
 mod allocations;
 mod api;
 mod harness;
-mod rules;
 
 use harness::{Tried, crc32, with_nodes};
 use rustycop::dev::{Ast, Scan};

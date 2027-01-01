@@ -1,7 +1,6 @@
 //! NodePattern, the language RuboCop's cops describe code in.
 //!
-//! [`Pattern`] is for cops written in Rust, and `rules` is for cops written in
-//! YAML. `docs/custom-cops.md` explains the language.
+//! `docs/custom-cops.md` says where the language trips people up.
 
 mod captures;
 mod compile;
@@ -10,12 +9,10 @@ mod layout;
 mod parse;
 mod predicates;
 mod roots;
-mod rules;
 mod run;
 mod value;
 
 pub use captures::{Capture, FromCapture, FromCaptures};
-pub use rules::{RuleDef, RuleFailure, RuleFile, RuleProblem};
 
 /// Whether a pattern may ask nodes this, as in `send_type?`.
 pub(crate) fn is_predicate(name: &str) -> bool {

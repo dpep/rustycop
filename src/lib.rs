@@ -36,8 +36,8 @@ pub mod plugin {
     pub use crate::cops::support;
     pub use crate::directive::{Directive, DisabledLines, FileDirectives, Mode, WrittenDirective};
     pub use crate::pattern::{
-        Arg, Capture, FromCapture, FromCaptures, Function, Pattern, PatternError, RuleDef,
-        RuleFailure, RuleFile, RuleProblem, RustFunction, Supplying, Warning,
+        Arg, Capture, FromCapture, FromCaptures, Function, Pattern, PatternError, RustFunction,
+        Supplying, Warning,
     };
     pub use crate::scopes::{Assignment, Reference, Scope, Variable};
     pub use crate::source::{Comment, LineTally, Source, Span, Token, TokenKind};
