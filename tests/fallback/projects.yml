@@ -379,6 +379,21 @@ generate:
           # `rubocop --auto-gen-config`
     - []
 
+twice:
+  # RuboCop's cop reports the first line twice, with another length. That counts once, in a todo file as well.
+  recorded: true
+  files:
+    .rubocop.yml: |
+      AllCops: {DisabledByDefault: true, SuggestExtensions: false}
+      Style/CombinableDefined: {Enabled: true}
+      Style/StringLiterals: {Enabled: true}
+    a.rb: |
+      defined?(Foo) && defined?(Foo::Bar) && defined?(Foo::Bar::Baz)
+      foo "a"
+  runs:
+    - []
+    - [--auto-gen-config, --no-auto-gen-timestamp]
+
 gems:
   # Cops and config that come with gems: a plugin, an extension from before there were plugins, and a gem with
   # nothing but config.

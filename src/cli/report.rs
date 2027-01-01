@@ -44,9 +44,6 @@ impl<'a> Reporter<'a> {
         report: FileReport,
     ) -> (FileResult, bool) {
         let mut offenses = report.offenses;
-        if !self.options.display_suppressed {
-            offenses.retain(|offense| offense.suppressed.is_none());
-        }
         for offense in &mut offenses {
             let key = (Arc::as_ptr(cops) as usize, offense.cop.clone());
             let options = self.options;
@@ -58,14 +55,16 @@ impl<'a> Reporter<'a> {
                 offense.message = format!("{before}{}{after}", offense.message);
             }
         }
-        offenses.sort_by(|a, b| {
-            let key = |o: &Offense| (o.at.start_line, o.at.start_column);
-            key(a)
-                .cmp(&key(b))
-                .then_with(|| a.cop.cmp(&b.cop))
-                .then_with(|| a.message.cmp(&b.message))
-                .then_with(|| a.severity.cmp(&b.severity))
-        });
+        fn key(o: &Offense) -> (u32, u32, &str, &str, Severity) {
+            let at = (o.at.start_line, o.at.start_column);
+            (at.0, at.1, &o.cop, &o.message, o.severity)
+        }
+        offenses.sort_by(|a, b| key(a).cmp(&key(b)));
+        // To RuboCop these are equal, whatever their length, and the first one stays.
+        offenses.dedup_by(|later, first| key(later) == key(first));
+        if !self.options.display_suppressed {
+            offenses.retain(|offense| offense.suppressed.is_none());
+        }
         if self.options.only_fail_level {
             offenses.retain(|offense| self.fails(offense));
         } else if self.options.only_correctable {
@@ -182,6 +181,40 @@ fn join_url(base: &str, url: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::config::Selection;
+    use crate::engine::Location;
+
+    /// The offenses of an example in `Style/CombinableDefined.json`. RuboCop's report of
+    /// the same code is in the project `twice` of `tests/fallback/recorded.json`.
+    #[test]
+    fn equal_offenses_are_reported_once() {
+        let config = Config::from_yaml("{}").unwrap();
+        let cops = Arc::new(CopSet::new(config.clone(), &Selection::default()).unwrap());
+        let offense = |length| Offense {
+            cop: "Style/CombinableDefined".into(),
+            message: "Combine nested `defined?` calls.".into(),
+            severity: Severity::Convention,
+            suppressed: None,
+            at: Location {
+                start_line: 1,
+                start_column: 1,
+                last_line: 1,
+                last_column: length,
+                begin_pos: 0,
+                end_pos: length,
+            },
+            correctable: true,
+            correction: None,
+        };
+        let report = FileReport {
+            offenses: vec![offense(62), offense(35)],
+            ..FileReport::default()
+        };
+        let options = Options::default();
+        let (file, _) = Reporter::new(&options, &config).file("a.rb", &cops, report);
+        let lengths: Vec<_> = file.offenses.iter().map(|o| o.at.length()).collect();
+        assert_eq!(lengths, [62]);
+    }
 
     #[test]
     fn links_join_as_urls() {
