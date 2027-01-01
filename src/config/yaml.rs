@@ -421,12 +421,16 @@ fn emit_value(value: &Value, events: &mut Vec<Event>) {
 
 /// `Psych::Visitors::YAMLTree#visit_String`
 fn emit_str(s: &str, events: &mut Vec<Event>) {
-    let awkward_start = s.lines().any(|line| {
-        let mut chars = line.chars();
-        chars
-            .next()
-            .is_some_and(|c| !(c.is_alphanumeric() || c == '_'))
-            && !chars.as_str().contains('"')
+    // Psych's `/^[^[:word:]][^"]*$/`, where both classes match a newline too.
+    let starts = std::iter::once(0).chain(s.match_indices('\n').map(|(i, _)| i + 1));
+    let awkward_start = starts.into_iter().any(|start| {
+        let mut chars = s[start..].chars();
+        let is_word = |c: char| c.is_alphanumeric() || c == '_';
+        chars.next().is_some_and(|c| !is_word(c))
+            && match chars.as_str().split_once('"') {
+                Some((before, _)) => before.contains('\n'),
+                None => true,
+            }
     });
     let digits = s.bytes().take_while(u8::is_ascii_digit).count();
     let bad_octal = s.starts_with('0')
@@ -483,5 +487,20 @@ mod tests {
         assert_eq!(root("# nothing\n"), Value::Null);
         assert!(parse("a: [1\nb: 2\n").is_err());
         assert!(parse("a: 1\n---\nb: [\n").is_err());
+    }
+
+    /// Recorded from Psych.
+    #[test]
+    fn strings_are_quoted_as_psych_quotes_them() {
+        let strings = [
+            "\n", "#x", "# \"q\"", "\"\nz", "a\nb", "a\nb\n", "y", "089", "0.5", "", " x", "a: b",
+            "null", "\u{e9}", "-", "x\n", ":a",
+        ];
+        let list = strings.iter().map(|text| Value::Str(text.to_string()));
+        let map: Map = [("a", Value::List(list.collect()))].into_iter().collect();
+        let expected = "a:\n- \"\\n\"\n- \"#x\"\n- '# \"q\"'\n- |-\n  \"\n  z\n- |-\n  a\n  b\n- |\n  a\n  \
+                        b\n- \"y\"\n- '089'\n- '0.5'\n- ''\n- \" x\"\n- 'a: b'\n- 'null'\n- \u{e9}\n- \"-\"\n\
+                        - 'x\n\n  '\n- \":a\"\n";
+        assert_eq!(emit(&map), expected);
     }
 }

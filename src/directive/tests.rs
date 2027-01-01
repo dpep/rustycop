@@ -1,5 +1,6 @@
 //! Compares with what RuboCop recorded: see `tests/config/directives.rb`.
 
+use super::redundant::Redundant;
 use super::*;
 use crate::config::{Config, CopSet, Map, Selection, Value, yaml};
 use crate::source::Span;

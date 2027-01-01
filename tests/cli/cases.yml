@@ -1,0 +1,128 @@
+# Command lines to compare with RuboCop's output. Both sides report the offenses
+# listed here instead of running cops. Positions are in characters, `[]` is the
+# whole file. Recorded by record.rb.
+projects:
+  mixed:
+    config: |
+      AllCops:
+        NewCops: disable
+        SuggestExtensions: false
+        StyleGuideBaseURL: https://example.com/guide
+      Style/StringLiterals:
+        Details: "Quotes matter."
+        References: [https://example.com/a, https://example.com/b]
+      Layout/IndentationWidth:
+        StyleGuide: '#indent'
+    files:
+      lib/clean.rb: "x = 1\n"
+      lib/many.rb: "def foo\n\tbar('é日本', \"b\")  \n  if a\n    b\n  end\nend\n\n"
+      b.rb: "a = '👍' + \"x\\ty\"\nputs a"
+      empty.rb: ""
+    offenses:
+      lib/many.rb:
+        - {cop: Style/StringLiterals, severity: convention, at: [20, 23], message: "Prefer `'b'` over \"b\".", fix: [[20, 23, "'b'"]]}
+        - {cop: Layout/TrailingWhitespace, severity: convention, at: [24, 26], message: Trailing whitespace detected., fix: [[24, 26, ""]], suppressed: true, reason: because}
+        - {cop: Style/GuardClause, severity: refactor, at: [29, 47], message: "100% `if`\nis `bad`"}
+        - {cop: Lint/Void, severity: warning, at: [9, 12], message: "Wide é", suppressed: true}
+        - {cop: Layout/IndentationWidth, severity: convention, at: [8, 9], message: "Use 2.", fix: [[8, 9, "  "], [51, 51, "\n"]], unsafe: true}
+      b.rb:
+        - {cop: Style/Copyright, severity: convention, at: [], message: Missing.}
+        - {cop: Style/StringLiterals, severity: convention, at: [9, 15], message: Quotes.}
+        - {cop: Lint/UselessAssignment, severity: error, at: [0, 1], message: "Useless\tassignment `a`", fix: [[0, 4, ""]]}
+    runs:
+      - ""
+      - -f progress
+      - -f p --color
+      - -f simple
+      - -f s --color
+      - -f clang
+      - -f c --color
+      - -f json
+      - -f j -D
+      - -f json -f quiet -o out/q.txt
+      - -f emacs
+      - -f e --display-suppressed
+      - -f quiet
+      - -f files
+      - -f offenses
+      - -f o -S --color
+      - -f github
+      - -f github --fail-level error
+      - -f clang -E
+      - -f simple -S
+      - -f simple --no-display-cop-names
+      - -f json --display-suppressed
+      - -f clang --display-suppressed --color
+      - -f simple --display-only-correctable
+      - -f simple --display-only-fail-level-offenses --fail-level E
+      - -f simple --fail-level fatal
+      - -f simple --fail-level A lib
+      - --fail-level A lib/clean.rb
+      - -f clang lib/clean.rb
+      - -f quiet lib/clean.rb
+      - -f files lib/clean.rb
+      - -f offenses lib/clean.rb
+      - -f json lib/clean.rb
+      - -f simple --stderr
+      - -f simple -F b.rb lib/many.rb lib/clean.rb
+      - -f simple -s lib/many.rb
+      - -L
+      - -L lib
+      - -f nope
+      - -f jsno
+      - missing.rb
+      - -f quiet --only Style/StringLiterls
+      - -f quiet --only StringLiteral
+      - -f simple --only StringLiterals
+      - -f quiet --except Style/Naming lib
+      - --formt
+      - -c missing.yml
+      - --show-cops Style/Copyright,Lint/V*
+      - --show-cops Style
+      - --show-cops Style/Copyrigth
+  pending:
+    config: |
+      AllCops:
+        SuggestExtensions: false
+        DefaultFormatter: simple
+        DisplayStyleGuide: true
+        DisplayCopNames: false
+        FailLevel: warning
+      Gemspec: {Enabled: false}
+      Lint: {NewCops: enable}
+      Style: {NewCops: enable}
+      Layout: {NewCops: disable}
+      Security: {Enabled: false}
+      Naming: {NewCops: disable}
+    files: {a.rb: "a\n"}
+    offenses:
+      a.rb: [{cop: Style/Alias, severity: convention, at: [0, 1], message: Hm.}]
+    runs: ["", -f json --color, -f progress, --enable-pending-cops, --disable-pending-cops]
+  bundle:
+    config: "AllCops: {NewCops: disable}"
+    files:
+      a.rb: "a\n"
+      .rubocop: "--display-time -f 'p'"
+      Gemfile: ""
+      Gemfile.lock: |
+        GEM
+          remote: https://rubygems.org/
+          specs:
+            rails (8.0.0)
+            rake (13.0.0)
+            rspec (3.0.0)
+            rubocop-rake (0.7.1)
+
+        PLATFORMS
+          ruby
+
+        DEPENDENCIES
+          rails
+          rake
+          rspec
+          rubocop-rake
+
+        BUNDLED WITH
+          2.6.0
+    offenses: {}
+    runs: ["", --only Lint, -f quiet]

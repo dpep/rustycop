@@ -1,0 +1,180 @@
+//! What a run says besides its results.
+
+use super::Io;
+use super::args::Options;
+use super::format::{RUBOCOP_VERSION, count};
+use super::style::Style;
+use crate::config::{Config, Env, department_of, locked_gems};
+use std::collections::{BTreeMap, BTreeSet};
+use std::io::{self, Write};
+
+const VERSION: &str = env!("CARGO_PKG_VERSION");
+
+const PENDING: &str = "\
+The following cops were added to RuboCop, but are not configured. Please set Enabled to either \
+`true` or `false` in your `.rubocop.yml` file.
+
+Please also note that you can opt-in to new cops by default by adding this to your config:
+  AllCops:
+    NewCops: enable
+";
+
+pub(super) fn pending_cops(config: &Config, style: Style, err: &mut dyn Write) -> io::Result<()> {
+    let cops = config.undecided_cops();
+    if cops.is_empty() {
+        return Ok(());
+    }
+    // `warn` adds a newline only where the text has none at its end.
+    let banner = style.yellow(PENDING);
+    writeln!(err, "{}", banner.strip_suffix('\n').unwrap_or(&banner))?;
+    for (cop, version) in cops {
+        let name = format!("{cop}: # new in {version}");
+        writeln!(err, "{}", style.yellow(&name))?;
+        writeln!(err, "{}", style.yellow("  Enabled: true"))?;
+    }
+    let more = "For more information: https://docs.rubocop.org/rubocop/versioning.html";
+    writeln!(err, "{}", style.yellow(more))
+}
+
+pub(super) fn version(out: &mut dyn Write) -> io::Result<()> {
+    writeln!(
+        out,
+        "rustycop {VERSION} (compatible with RuboCop {RUBOCOP_VERSION})"
+    )
+}
+
+pub(super) fn verbose_version(config: &Config, out: &mut dyn Write) -> io::Result<()> {
+    let (major, minor) = config.target_ruby();
+    writeln!(
+        out,
+        "rustycop {VERSION} (compatible with RuboCop {RUBOCOP_VERSION}, analyzing as Ruby \
+         {major}.{minor})"
+    )?;
+    for extension in config.extensions() {
+        if let Some(version) = &extension.version {
+            writeln!(out, "  - {} {version}", extension.name)?;
+        }
+    }
+    Ok(())
+}
+
+/// Cops that config asks for and nobody ran.
+pub(super) fn not_run(cops: &BTreeSet<String>, err: &mut dyn Write) -> io::Result<()> {
+    if cops.is_empty() {
+        return Ok(());
+    }
+    let mut departments: BTreeMap<&str, Vec<&str>> = BTreeMap::new();
+    for cop in cops {
+        let name = cop.rsplit('/').next().unwrap_or(cop);
+        let department = department_of(cop).unwrap_or_default();
+        departments.entry(department).or_default().push(name);
+    }
+    let were = if cops.len() == 1 { "was" } else { "were" };
+    let cops = count(cops.len(), "cop");
+    writeln!(err, "\n{cops} {were} not run, because rustycop lacks them:")?;
+    for (department, names) in departments {
+        writeln!(err, "  {department}: {}", names.join(", "))?;
+    }
+    Ok(())
+}
+
+/// Cops that failed.
+pub(super) fn errors(errors: &[String], style: Style, err: &mut dyn Write) -> io::Result<()> {
+    if errors.is_empty() {
+        return Ok(());
+    }
+    let heading = format!("\n{} occurred:", count(errors.len(), "error"));
+    writeln!(err, "{}", style.red(&heading))?;
+    for error in errors {
+        writeln!(err, "{}", style.red(error))?;
+    }
+    let report = format!(
+        "These are bugs in rustycop {VERSION}. Please report them: {}/issues",
+        env!("CARGO_PKG_REPOSITORY")
+    );
+    writeln!(err, "{}", style.yellow(&report))
+}
+
+/// Files that no cop has seen. The run fails, as it can't vouch for them.
+pub(super) fn unsupported(files: &[String], style: Style, err: &mut dyn Write) -> io::Result<()> {
+    if files.is_empty() {
+        return Ok(());
+    }
+    let heading = format!(
+        "\n{} could not be inspected without RuboCop:",
+        count(files.len(), "file")
+    );
+    writeln!(err, "{}", style.red(&heading))?;
+    for file in files {
+        writeln!(err, "  {file}")?;
+    }
+    Ok(())
+}
+
+/// RuboCop's tip about extensions for the gems in the bundle.
+pub(super) fn suggest_extensions(
+    options: &Options,
+    config: &Config,
+    env: &Env,
+    io: &mut Io<'_>,
+) -> io::Result<()> {
+    let default = config.all_cops("DefaultFormatter").map(ToString::to_string);
+    let format = options.last_format().or(default.as_deref());
+    let is_unwanted = env.var("CI").is_some()
+        || options.selection.only.is_some()
+        || options.stdin.is_some()
+        || options.formatters.iter().any(|(_, path)| path.is_some())
+        || options.output_path.is_some()
+        || !["p", "progress"].contains(&format.unwrap_or("p"));
+    if is_unwanted {
+        return Ok(());
+    }
+    let Some(lock) = locked_gems(env) else {
+        return Ok(());
+    };
+    let wanted = config.suggested_extensions(&lock.dependencies);
+    let (installed, mut missing): (Vec<String>, Vec<String>) = wanted
+        .into_iter()
+        .partition(|name| lock.dependencies.contains(name) || lock.transitive.contains(name));
+    let loaded = config.extensions();
+    let mut unused = installed;
+    unused.retain(|name| !loaded.iter().any(|extension| extension.name == *name));
+    if missing.is_empty() && unused.is_empty() {
+        return Ok(());
+    }
+    missing.sort_unstable();
+    unused.sort_unstable();
+    let out = match options.stderr {
+        true => &mut *io.err,
+        false => &mut *io.out,
+    };
+    if !missing.is_empty() {
+        writeln!(
+            out,
+            "\nTip: Based on detected gems, the following RuboCop extension libraries might be \
+             helpful:"
+        )?;
+        for name in missing {
+            writeln!(out, "  * {name} (https://rubygems.org/gems/{name})")?;
+        }
+    }
+    if !unused.is_empty() {
+        writeln!(
+            out,
+            "\nThe following RuboCop extension libraries are installed but not loaded in config:"
+        )?;
+        for name in unused {
+            writeln!(out, "  * {name}")?;
+        }
+    }
+    writeln!(
+        out,
+        "\nYou can opt out of this message by adding the following to your config (see \
+         https://docs.rubocop.org/rubocop/plugins.html#plugin-suggestions for more options):\n  \
+         AllCops:\n    SuggestExtensions: false"
+    )?;
+    match options.display_time {
+        true => writeln!(out),
+        false => Ok(()),
+    }
+}

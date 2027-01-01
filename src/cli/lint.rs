@@ -1,0 +1,358 @@
+//! Between the command line and the engine: one file in, its offenses out.
+
+use crate::config::{CopMask, CopSet, Value};
+use crate::cop::{CopDef, Severity};
+use crate::directive::{Directives, Found, Judge, REDUNDANT_DISABLE, redundant};
+use crate::engine::{
+    ActiveCop, CopError, Correction, Edit, Failure, Location, Plans, Report, Worker, in_parallel,
+};
+use crate::source::{Source, Span};
+use crate::tree::{Ast, Kind, Part};
+use rustc_hash::FxHashMap;
+use std::ops::ControlFlow;
+use std::sync::Arc;
+
+const SYNTAX: &str = "Lint/Syntax";
+
+/// A file to lint.
+#[derive(Clone, Debug)]
+pub(crate) struct Target {
+    /// Absolute.
+    pub(crate) path: String,
+    /// The config that applies to it, and the cops that config and command line
+    /// select. Files under one config share it.
+    pub(crate) cops: Arc<CopSet>,
+}
+
+/// What is the same for every file.
+#[derive(Clone, Debug, Default)]
+pub(crate) struct Request {
+    /// The source of the only target, which may not exist on disk.
+    pub(crate) stdin: Option<Vec<u8>>,
+    /// Report what directives suppress as if they weren't there.
+    pub(crate) ignore_directives: bool,
+    /// Look for redundant directives where config has that cop on.
+    pub(crate) check_directives: bool,
+    /// `--except`, qualified.
+    pub(crate) except: Vec<String>,
+}
+
+pub(crate) trait Linter {
+    /// Whether it has this cop.
+    fn has(&self, cop: &str) -> bool;
+
+    /// Lints the targets in any order, and hands each report over in the order
+    /// of `targets`, as early as it can. Stops when `each` breaks.
+    ///
+    /// # Errors
+    /// When the run can't go on, in words: a file can't be read, or a cop
+    /// rejects its config.
+    fn lint(
+        &self,
+        targets: &[Target],
+        request: &Request,
+        each: &mut dyn FnMut(usize, FileReport) -> ControlFlow<()>,
+    ) -> Result<(), String>;
+}
+
+/// What linting one file found.
+#[derive(Clone, Debug, Default)]
+pub(crate) struct FileReport {
+    /// Suppressed ones included, in any order.
+    pub(crate) offenses: Vec<Offense>,
+    /// The source that positions refer to. Empty without offenses.
+    pub(crate) text: String,
+    /// Cops that failed, in words.
+    pub(crate) errors: Vec<String>,
+    /// For stderr: directives that name cops badly.
+    pub(crate) warnings: Vec<String>,
+    /// Why only RuboCop can inspect the file, if so.
+    pub(crate) unsupported: Option<String>,
+}
+
+#[derive(Clone, Debug)]
+pub(crate) struct Offense {
+    pub(crate) cop: Arc<str>,
+    /// As the cop words it, without its name.
+    pub(crate) message: String,
+    pub(crate) severity: Severity,
+    pub(crate) at: Location,
+    /// A directive covers it, with the reason it gives.
+    pub(crate) suppressed: Option<Option<String>>,
+    pub(crate) correctable: bool,
+    pub(crate) correction: Option<Correction>,
+}
+
+/// Runs cops in this process.
+pub(crate) struct Native {
+    cops: FxHashMap<String, CopDef>,
+    threads: usize,
+}
+
+impl Native {
+    pub(crate) fn new(cops: impl IntoIterator<Item = CopDef>) -> Self {
+        let cops = cops.into_iter().map(|cop| (cop.name.to_string(), cop));
+        Self {
+            cops: cops.collect(),
+            threads: std::thread::available_parallelism().map_or(1, usize::from),
+        }
+    }
+
+    /// The cops config turns on, and those this file's directives do. Paths
+    /// are left to the file's mask, so that files can share a plan.
+    fn build(&self, cops: &CopSet, opted_in: &[String]) -> Result<Vec<ActiveCop>, String> {
+        let config = &cops.config;
+        let ruby = config.target_ruby();
+        let mut active = Vec::new();
+        for (id, name) in config.registry().names().enumerate() {
+            let Some(def) = self.cops.get(name) else {
+                continue;
+            };
+            let opted_in = opted_in.iter().any(|cop| cop == name);
+            if opted_in || (cops.is_enabled(name) && def.meta.supports(ruby)) {
+                let cop = ActiveCop::new(id, def, &config.cop(name));
+                active.push(cop.map_err(|error| format!("{name}: {error}"))?);
+            }
+        }
+        Ok(active)
+    }
+
+    fn file(
+        &self,
+        worker: &mut Worker,
+        plans: &Plans<usize>,
+        target: &Target,
+        request: &Request,
+    ) -> Result<FileReport, String> {
+        let path = &target.path;
+        let cops = &target.cops;
+        let ruby = cops.config.target_ruby();
+        let bytes = match &request.stdin {
+            Some(source) => source.clone(),
+            None => std::fs::read(path).map_err(|error| match error.kind() {
+                std::io::ErrorKind::NotFound => format!("No such file or directory: {path}"),
+                _ => format!("{path}: {error}"),
+            })?,
+        };
+        let failure = worker.parse(path, bytes, ruby).err();
+        match &failure {
+            Some(Failure::Unsupported(reason)) => {
+                return Ok(FileReport {
+                    unsupported: Some(reason.clone()),
+                    ..FileReport::default()
+                });
+            }
+            Some(Failure::Unreadable(_)) => {
+                let report = failure.and_then(|f| worker.failed(&f, ruby, &|_, _, _| false));
+                let report = report.unwrap_or_default();
+                return Ok(finish(path, "", report, &Directives::default(), request));
+            }
+            Some(Failure::Syntax(_)) | None => {}
+        }
+
+        let ast = worker.ast();
+        let source = ast.source();
+        let parsed = failure.is_none();
+        let statement_end = |line| parsed.then(|| statement_end(ast, line)).flatten();
+        let directives = Directives::new(source.text(), ast.comments(), path, cops, &statement_end);
+        let suppresses = |cop: &str, first, last| {
+            !request.ignore_directives && directives.suppresses(cop, first, last)
+        };
+        let mask = cops.for_file(path, directives.opted_in());
+        let report = match &failure {
+            Some(failure) => worker
+                .failed(failure, ruby, &suppresses)
+                .unwrap_or_default(),
+            None => {
+                let key = Arc::as_ptr(cops) as usize;
+                let opted_in = directives.opted_in();
+                let plan = plans.get(&key, opted_in, || self.build(cops, opted_in))?;
+                worker.scan(&plan, &|id| mask.contains(id), &suppresses)
+            }
+        };
+        let source = worker.ast().source();
+        let mut out = finish(path, source.text(), report, &directives, request);
+        if request.check_directives {
+            self.check_directives(&mut out, source, &directives, cops, &mask, request);
+        }
+        Ok(out)
+    }
+
+    /// `Lint/RedundantCopDisableDirective`, which judges the other cops' work.
+    fn check_directives(
+        &self,
+        out: &mut FileReport,
+        source: &Source,
+        directives: &Directives,
+        cops: &CopSet,
+        mask: &CopMask,
+        request: &Request,
+    ) {
+        let registry = cops.config.registry();
+        let runs = |cop: &str| registry.index(cop).is_some_and(|id| mask.contains(id));
+        if !runs(REDUNDANT_DISABLE) {
+            return;
+        }
+        let found: Vec<Found<'_>> = out
+            .offenses
+            .iter()
+            .map(|offense| Found {
+                cop: &offense.cop,
+                first_line: offense.at.start_line,
+                last_line: offense.at.last_line,
+            })
+            .collect();
+        let is_settled = |cop: &str| registry.index(cop).is_some() && (self.has(cop) || !runs(cop));
+        let judge = Judge {
+            text: source.text(),
+            cops,
+            except: &request.except,
+            is_settled: &is_settled,
+        };
+        let redundant = redundant(directives, &found, &judge);
+        if redundant.is_empty() {
+            return;
+        }
+        let options = cops.config.options(REDUNDANT_DISABLE);
+        let is = |key: &str, value: bool| options.get(key) == Some(&Value::Bool(value));
+        let corrects = !is("AutoCorrect", false);
+        let severity = cops.config.severity(REDUNDANT_DISABLE);
+        let cop: Arc<str> = REDUNDANT_DISABLE.into();
+        for found in redundant {
+            let at = location(source, found.at);
+            let fix = found.fix.filter(|_| corrects);
+            out.offenses.push(Offense {
+                cop: cop.clone(),
+                message: found.message,
+                severity: severity.unwrap_or(Severity::Warning),
+                suppressed: suppression(&cop, at, directives, request),
+                at,
+                correctable: fix.is_some(),
+                correction: fix.map(|(span, text)| Correction {
+                    safe: !is("Safe", false) && !is("SafeAutoCorrect", false),
+                    edits: vec![Edit {
+                        at: location(source, span),
+                        replacement: text.into(),
+                    }],
+                }),
+            });
+        }
+        if out.text.is_empty() {
+            out.text = source.text().into();
+        }
+    }
+}
+
+impl Linter for Native {
+    fn has(&self, cop: &str) -> bool {
+        cop == SYNTAX || cop == REDUNDANT_DISABLE || self.cops.contains_key(cop)
+    }
+
+    fn lint(
+        &self,
+        targets: &[Target],
+        request: &Request,
+        each: &mut dyn FnMut(usize, FileReport) -> ControlFlow<()>,
+    ) -> Result<(), String> {
+        let plans = Plans::new();
+        let size = |target: &Target| std::fs::metadata(&target.path).map_or(0, |meta| meta.len());
+        let mut result = Ok(());
+        in_parallel(
+            targets,
+            self.threads,
+            size,
+            |worker, target| self.file(worker, &plans, target, request),
+            |index, report| match report {
+                Ok(report) => each(index, report),
+                Err(message) => {
+                    result = Err(message);
+                    ControlFlow::Break(())
+                }
+            },
+        );
+        result
+    }
+}
+
+/// From the engine's report to ours, with the directives' reasons.
+fn finish(
+    path: &str,
+    text: &str,
+    report: Report,
+    directives: &Directives,
+    request: &Request,
+) -> FileReport {
+    let text = if report.offenses.is_empty() { "" } else { text };
+    let offense = |found: crate::engine::Reported| Offense {
+        suppressed: found
+            .suppressed
+            .then(|| suppression(&found.cop, found.at, directives, request).flatten()),
+        cop: found.cop,
+        message: found.message.into_owned(),
+        severity: found.severity,
+        at: found.at,
+        correctable: found.correctable,
+        correction: found.correction,
+    };
+    FileReport {
+        offenses: report.offenses.into_iter().map(offense).collect(),
+        text: text.into(),
+        errors: report.errors.iter().map(|e| cop_error(path, e)).collect(),
+        warnings: directives.warnings().to_vec(),
+        unsupported: None,
+    }
+}
+
+fn suppression(
+    cop: &str,
+    at: Location,
+    directives: &Directives,
+    request: &Request,
+) -> Option<Option<String>> {
+    let (first, last) = (at.start_line, at.last_line);
+    if request.ignore_directives || !directives.suppresses(cop, first, last) {
+        return None;
+    }
+    let reason = directives.justification(cop, first, last);
+    Some(reason.map(str::to_string))
+}
+
+fn cop_error(path: &str, error: &CopError) -> String {
+    let at = error.at.map_or(String::new(), |at| {
+        format!(":{}:{}", at.start_line, at.start_column - 1)
+    });
+    format!(
+        "An error occurred while {} cop was inspecting {path}{at}.\n{} ({})",
+        error.cop, error.message, error.thrown_at
+    )
+}
+
+pub(crate) fn location(source: &Source, at: Span) -> Location {
+    Location {
+        start_line: source.line(at.start),
+        start_column: source.column(at.start) + 1,
+        last_line: source.line(at.end),
+        last_column: source.column(at.end).max(1),
+        begin_pos: source.char_offset(at.start),
+        end_pos: source.char_offset(at.end),
+    }
+}
+
+/// The last line of the statement that starts on `line`, its heredocs included.
+fn statement_end(ast: &Ast, line: u32) -> Option<u32> {
+    let mut statement = None;
+    for node in ast.root()?.each_node() {
+        if node.has_span() && node.kind() != Kind::Begin && node.first_line() == line {
+            let last = node.last_line();
+            if statement.is_none_or(|(_, longest)| last > longest) {
+                statement = Some((node, last));
+            }
+        }
+    }
+    let ends = statement?.0.each_node().filter(|node| node.has_span());
+    ends.map(|node| match node.loc(Part::HeredocEnd) {
+        Some(end) => ast.source().line(end.start),
+        None => node.last_line(),
+    })
+    .max()
+}

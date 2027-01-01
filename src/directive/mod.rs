@@ -5,8 +5,7 @@ mod redundant;
 #[cfg(test)]
 mod tests;
 
-#[allow(unused_imports)]
-pub(crate) use redundant::{Found, Judge, Redundant, redundant};
+pub(crate) use redundant::{Found, Judge, redundant};
 
 use crate::config::{CopSet, Registry, RubyRegex};
 use crate::source::Comment;

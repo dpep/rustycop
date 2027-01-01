@@ -1,0 +1,391 @@
+# Recorded by record.rb
+---
+mixed:
+- args: ''
+  status: 1
+  out: "Inspecting 4 files\nE..C\n\nOffenses:\n\nb.rb:1:1: E: [Correctable] Lint/UselessAssignment: Useless\tassignment a\na = '\U0001F44D' + \"x\\ty\"\n^\nb.rb:1:1: C: Style/Copyright: Missing.\nb.rb:1:10: C: Style/StringLiterals: Quotes.\na = '\U0001F44D' + \"x\\ty\"\n          ^^^^^^\nlib/many.rb:2:1: C: [Correctable] Layout/IndentationWidth: Use 2.\n\tbar('é日本', \"b\")  \n^\nlib/many.rb:2:13: C: [Correctable] Style/StringLiterals: Prefer 'b' over \"b\".\n\tbar('é日本', \"b\")  \n\t             ^^^\nlib/many.rb:3:3: R: Style/GuardClause: 100% if\nis bad\n  if a ...\n  ^^^^\n\n4 files inspected, 6 offenses detected, 3 offenses autocorrectable\n"
+  err: ''
+- args: "-f progress"
+  status: 1
+  out: "Inspecting 4 files\nE..C\n\nOffenses:\n\nb.rb:1:1: E: [Correctable] Lint/UselessAssignment: Useless\tassignment a\na = '\U0001F44D' + \"x\\ty\"\n^\nb.rb:1:1: C: Style/Copyright: Missing.\nb.rb:1:10: C: Style/StringLiterals: Quotes.\na = '\U0001F44D' + \"x\\ty\"\n          ^^^^^^\nlib/many.rb:2:1: C: [Correctable] Layout/IndentationWidth: Use 2.\n\tbar('é日本', \"b\")  \n^\nlib/many.rb:2:13: C: [Correctable] Style/StringLiterals: Prefer 'b' over \"b\".\n\tbar('é日本', \"b\")  \n\t             ^^^\nlib/many.rb:3:3: R: Style/GuardClause: 100% if\nis bad\n  if a ...\n  ^^^^\n\n4 files inspected, 6 offenses detected, 3 offenses autocorrectable\n"
+  err: ''
+- args: "-f p --color"
+  status: 1
+  out: "Inspecting 4 files\n\e[31mE\e[0m\e[32m.\e[0m\e[32m.\e[0m\e[33mC\e[0m\n\nOffenses:\n\n\e[36mb.rb\e[0m:1:1: \e[31mE\e[0m: \e[33m[Correctable] \e[0mLint/UselessAssignment: Useless\tassignment \e[33ma\e[0m\na = '\U0001F44D' + \"x\\ty\"\n^\n\e[36mb.rb\e[0m:1:1: \e[33mC\e[0m: Style/Copyright: Missing.\n\e[36mb.rb\e[0m:1:10: \e[33mC\e[0m: Style/StringLiterals: Quotes.\na = '\U0001F44D' + \"x\\ty\"\n          ^^^^^^\n\e[36mlib/many.rb\e[0m:2:1: \e[33mC\e[0m: \e[33m[Correctable] \e[0mLayout/IndentationWidth: Use 2.\n\tbar('é日本', \"b\")  \n^\n\e[36mlib/many.rb\e[0m:2:13: \e[33mC\e[0m: \e[33m[Correctable] \e[0mStyle/StringLiterals: Prefer \e[33m'b'\e[0m over \"b\".\n\tbar('é日本', \"b\")  \n\t             ^^^\n\e[36mlib/many.rb\e[0m:3:3: \e[33mR\e[0m: Style/GuardClause: 100% \e[33mif\e[0m\nis \e[33mbad\e[0m\n  if a \e[33m...\e[0m\n  ^^^^\n\n4 files inspected, \e[31m6 offenses\e[0m detected, \e[33m3 offenses\e[0m autocorrectable\n"
+  err: ''
+- args: "-f simple"
+  status: 1
+  out: "== b.rb ==\nE:  1:  1: [Correctable] Lint/UselessAssignment: Useless\tassignment a\nC:  1:  1: Style/Copyright: Missing.\nC:  1: 10: Style/StringLiterals: Quotes.\n== lib/many.rb ==\nC:  2:  1: [Correctable] Layout/IndentationWidth: Use 2.\nC:  2: 13: [Correctable] Style/StringLiterals: Prefer 'b' over \"b\".\nR:  3:  3: Style/GuardClause: 100% if\nis bad\n\n4 files inspected, 6 offenses detected, 3 offenses autocorrectable\n"
+  err: ''
+- args: "-f s --color"
+  status: 1
+  out: "\e[33m== b.rb ==\e[0m\n\e[31mE\e[0m:  1:  1: \e[33m[Correctable] \e[0mLint/UselessAssignment: Useless\tassignment \e[33ma\e[0m\n\e[33mC\e[0m:  1:  1: Style/Copyright: Missing.\n\e[33mC\e[0m:  1: 10: Style/StringLiterals: Quotes.\n\e[33m== lib/many.rb ==\e[0m\n\e[33mC\e[0m:  2:  1: \e[33m[Correctable] \e[0mLayout/IndentationWidth: Use 2.\n\e[33mC\e[0m:  2: 13: \e[33m[Correctable] \e[0mStyle/StringLiterals: Prefer \e[33m'b'\e[0m over \"b\".\n\e[33mR\e[0m:  3:  3: Style/GuardClause: 100% \e[33mif\e[0m\nis \e[33mbad\e[0m\n\n4 files inspected, \e[31m6 offenses\e[0m detected, \e[33m3 offenses\e[0m autocorrectable\n"
+  err: ''
+- args: "-f clang"
+  status: 1
+  out: "b.rb:1:1: E: [Correctable] Lint/UselessAssignment: Useless\tassignment a\na = '\U0001F44D' + \"x\\ty\"\n^\nb.rb:1:1: C: Style/Copyright: Missing.\nb.rb:1:10: C: Style/StringLiterals: Quotes.\na = '\U0001F44D' + \"x\\ty\"\n          ^^^^^^\nlib/many.rb:2:1: C: [Correctable] Layout/IndentationWidth: Use 2.\n\tbar('é日本', \"b\")  \n^\nlib/many.rb:2:13: C: [Correctable] Style/StringLiterals: Prefer 'b' over \"b\".\n\tbar('é日本', \"b\")  \n\t             ^^^\nlib/many.rb:3:3: R: Style/GuardClause: 100% if\nis bad\n  if a ...\n  ^^^^\n\n4 files inspected, 6 offenses detected, 3 offenses autocorrectable\n"
+  err: ''
+- args: "-f c --color"
+  status: 1
+  out: "\e[36mb.rb\e[0m:1:1: \e[31mE\e[0m: \e[33m[Correctable] \e[0mLint/UselessAssignment: Useless\tassignment \e[33ma\e[0m\na = '\U0001F44D' + \"x\\ty\"\n^\n\e[36mb.rb\e[0m:1:1: \e[33mC\e[0m: Style/Copyright: Missing.\n\e[36mb.rb\e[0m:1:10: \e[33mC\e[0m: Style/StringLiterals: Quotes.\na = '\U0001F44D' + \"x\\ty\"\n          ^^^^^^\n\e[36mlib/many.rb\e[0m:2:1: \e[33mC\e[0m: \e[33m[Correctable] \e[0mLayout/IndentationWidth: Use 2.\n\tbar('é日本', \"b\")  \n^\n\e[36mlib/many.rb\e[0m:2:13: \e[33mC\e[0m: \e[33m[Correctable] \e[0mStyle/StringLiterals: Prefer \e[33m'b'\e[0m over \"b\".\n\tbar('é日本', \"b\")  \n\t             ^^^\n\e[36mlib/many.rb\e[0m:3:3: \e[33mR\e[0m: Style/GuardClause: 100% \e[33mif\e[0m\nis \e[33mbad\e[0m\n  if a \e[33m...\e[0m\n  ^^^^\n\n4 files inspected, \e[31m6 offenses\e[0m detected, \e[33m3 offenses\e[0m autocorrectable\n"
+  err: ''
+- args: "-f json"
+  status: 1
+  out: '{"metadata":{"rubocop_version":"1.93.0"},"files":[{"path":"b.rb","offenses":[{"severity":"error","message":"Useless\tassignment `a`","cop_name":"Lint/UselessAssignment","corrected":false,"correctable":true,"location":{"start_line":1,"start_column":1,"last_line":1,"last_column":1,"length":1,"line":1,"column":1},"correction":{"safe":true,"edits":[{"start_line":1,"start_column":1,"last_line":1,"last_column":4,"begin_pos":0,"end_pos":4,"replacement":""}]}},{"severity":"convention","message":"Missing.","cop_name":"Style/Copyright","corrected":false,"correctable":false,"location":{"start_line":1,"start_column":1,"last_line":1,"last_column":1,"length":0,"line":1,"column":1}},{"severity":"convention","message":"Quotes.","cop_name":"Style/StringLiterals","corrected":false,"correctable":false,"location":{"start_line":1,"start_column":10,"last_line":1,"last_column":15,"length":6,"line":1,"column":10}}]},{"path":"empty.rb","offenses":[]},{"path":"lib/clean.rb","offenses":[]},{"path":"lib/many.rb","offenses":[{"severity":"convention","message":"Use 2.","cop_name":"Layout/IndentationWidth","corrected":false,"correctable":true,"location":{"start_line":2,"start_column":1,"last_line":2,"last_column":1,"length":1,"line":2,"column":1},"correction":{"safe":false,"edits":[{"start_line":2,"start_column":1,"last_line":2,"last_column":1,"begin_pos":8,"end_pos":9,"replacement":"  "},{"start_line":8,"start_column":1,"last_line":8,"last_column":1,"begin_pos":51,"end_pos":51,"replacement":"\n"}]}},{"severity":"convention","message":"Prefer `''b''` over \"b\".","cop_name":"Style/StringLiterals","corrected":false,"correctable":true,"location":{"start_line":2,"start_column":13,"last_line":2,"last_column":15,"length":3,"line":2,"column":13},"correction":{"safe":true,"edits":[{"start_line":2,"start_column":13,"last_line":2,"last_column":15,"begin_pos":20,"end_pos":23,"replacement":"''b''"}]}},{"severity":"refactor","message":"100% `if`\nis `bad`","cop_name":"Style/GuardClause","corrected":false,"correctable":false,"location":{"start_line":3,"start_column":3,"last_line":6,"last_column":1,"length":18,"line":3,"column":3}}]}],"summary":{"offense_count":6,"target_file_count":4,"inspected_file_count":4}}'
+  err: ''
+- args: "-f j -D"
+  status: 1
+  out: '{"metadata":{"rubocop_version":"1.93.0"},"files":[{"path":"b.rb","offenses":[{"severity":"error","message":"Lint/UselessAssignment: Useless\tassignment `a`","cop_name":"Lint/UselessAssignment","corrected":false,"correctable":true,"location":{"start_line":1,"start_column":1,"last_line":1,"last_column":1,"length":1,"line":1,"column":1},"correction":{"safe":true,"edits":[{"start_line":1,"start_column":1,"last_line":1,"last_column":4,"begin_pos":0,"end_pos":4,"replacement":""}]}},{"severity":"convention","message":"Style/Copyright: Missing.","cop_name":"Style/Copyright","corrected":false,"correctable":false,"location":{"start_line":1,"start_column":1,"last_line":1,"last_column":1,"length":0,"line":1,"column":1}},{"severity":"convention","message":"Style/StringLiterals: Quotes.","cop_name":"Style/StringLiterals","corrected":false,"correctable":false,"location":{"start_line":1,"start_column":10,"last_line":1,"last_column":15,"length":6,"line":1,"column":10}}]},{"path":"empty.rb","offenses":[]},{"path":"lib/clean.rb","offenses":[]},{"path":"lib/many.rb","offenses":[{"severity":"convention","message":"Layout/IndentationWidth: Use 2.","cop_name":"Layout/IndentationWidth","corrected":false,"correctable":true,"location":{"start_line":2,"start_column":1,"last_line":2,"last_column":1,"length":1,"line":2,"column":1},"correction":{"safe":false,"edits":[{"start_line":2,"start_column":1,"last_line":2,"last_column":1,"begin_pos":8,"end_pos":9,"replacement":"  "},{"start_line":8,"start_column":1,"last_line":8,"last_column":1,"begin_pos":51,"end_pos":51,"replacement":"\n"}]}},{"severity":"convention","message":"Style/StringLiterals: Prefer `''b''` over \"b\".","cop_name":"Style/StringLiterals","corrected":false,"correctable":true,"location":{"start_line":2,"start_column":13,"last_line":2,"last_column":15,"length":3,"line":2,"column":13},"correction":{"safe":true,"edits":[{"start_line":2,"start_column":13,"last_line":2,"last_column":15,"begin_pos":20,"end_pos":23,"replacement":"''b''"}]}},{"severity":"refactor","message":"Style/GuardClause: 100% `if`\nis `bad`","cop_name":"Style/GuardClause","corrected":false,"correctable":false,"location":{"start_line":3,"start_column":3,"last_line":6,"last_column":1,"length":18,"line":3,"column":3}}]}],"summary":{"offense_count":6,"target_file_count":4,"inspected_file_count":4}}'
+  err: ''
+- args: "-f json -f quiet -o out/q.txt"
+  status: 1
+  out: '{"metadata":{"rubocop_version":"1.93.0"},"files":[{"path":"b.rb","offenses":[{"severity":"error","message":"Lint/UselessAssignment: Useless\tassignment `a`","cop_name":"Lint/UselessAssignment","corrected":false,"correctable":true,"location":{"start_line":1,"start_column":1,"last_line":1,"last_column":1,"length":1,"line":1,"column":1},"correction":{"safe":true,"edits":[{"start_line":1,"start_column":1,"last_line":1,"last_column":4,"begin_pos":0,"end_pos":4,"replacement":""}]}},{"severity":"convention","message":"Style/Copyright: Missing.","cop_name":"Style/Copyright","corrected":false,"correctable":false,"location":{"start_line":1,"start_column":1,"last_line":1,"last_column":1,"length":0,"line":1,"column":1}},{"severity":"convention","message":"Style/StringLiterals: Quotes.","cop_name":"Style/StringLiterals","corrected":false,"correctable":false,"location":{"start_line":1,"start_column":10,"last_line":1,"last_column":15,"length":6,"line":1,"column":10}}]},{"path":"empty.rb","offenses":[]},{"path":"lib/clean.rb","offenses":[]},{"path":"lib/many.rb","offenses":[{"severity":"convention","message":"Layout/IndentationWidth: Use 2.","cop_name":"Layout/IndentationWidth","corrected":false,"correctable":true,"location":{"start_line":2,"start_column":1,"last_line":2,"last_column":1,"length":1,"line":2,"column":1},"correction":{"safe":false,"edits":[{"start_line":2,"start_column":1,"last_line":2,"last_column":1,"begin_pos":8,"end_pos":9,"replacement":"  "},{"start_line":8,"start_column":1,"last_line":8,"last_column":1,"begin_pos":51,"end_pos":51,"replacement":"\n"}]}},{"severity":"convention","message":"Style/StringLiterals: Prefer `''b''` over \"b\".","cop_name":"Style/StringLiterals","corrected":false,"correctable":true,"location":{"start_line":2,"start_column":13,"last_line":2,"last_column":15,"length":3,"line":2,"column":13},"correction":{"safe":true,"edits":[{"start_line":2,"start_column":13,"last_line":2,"last_column":15,"begin_pos":20,"end_pos":23,"replacement":"''b''"}]}},{"severity":"refactor","message":"Style/GuardClause: 100% `if`\nis `bad`","cop_name":"Style/GuardClause","corrected":false,"correctable":false,"location":{"start_line":3,"start_column":3,"last_line":6,"last_column":1,"length":18,"line":3,"column":3}}]}],"summary":{"offense_count":6,"target_file_count":4,"inspected_file_count":4}}'
+  err: ''
+- args: "-f emacs"
+  status: 1
+  out: "@/b.rb:1:1: E: [Correctable] Lint/UselessAssignment: Useless\tassignment `a`\n@/b.rb:1:1: C: Style/Copyright: Missing.\n@/b.rb:1:10: C: Style/StringLiterals: Quotes.\n@/lib/many.rb:2:1: C: [Correctable] Layout/IndentationWidth: Use 2.\n@/lib/many.rb:2:13: C: [Correctable] Style/StringLiterals: Prefer `'b'` over \"b\".\n@/lib/many.rb:3:3: R: Style/GuardClause: 100% `if` is `bad`\n"
+  err: ''
+- args: "-f e --display-suppressed"
+  status: 1
+  out: "@/b.rb:1:1: E: [Correctable] Lint/UselessAssignment: Useless\tassignment `a`\n@/b.rb:1:1: C: Style/Copyright: Missing.\n@/b.rb:1:10: C: Style/StringLiterals: Quotes.\n@/lib/many.rb:2:1: C: [Correctable] Layout/IndentationWidth: Use 2.\n@/lib/many.rb:2:2: W: [Suppressed] Lint/Void: Wide é\n@/lib/many.rb:2:13: C: [Correctable] Style/StringLiterals: Prefer `'b'` over \"b\".\n@/lib/many.rb:2:17: C: [Suppressed] Layout/TrailingWhitespace: Trailing whitespace detected.\n@/lib/many.rb:3:3: R: Style/GuardClause: 100% `if` is `bad`\n"
+  err: ''
+- args: "-f quiet"
+  status: 1
+  out: "== b.rb ==\nE:  1:  1: [Correctable] Lint/UselessAssignment: Useless\tassignment a\nC:  1:  1: Style/Copyright: Missing.\nC:  1: 10: Style/StringLiterals: Quotes.\n== lib/many.rb ==\nC:  2:  1: [Correctable] Layout/IndentationWidth: Use 2.\nC:  2: 13: [Correctable] Style/StringLiterals: Prefer 'b' over \"b\".\nR:  3:  3: Style/GuardClause: 100% if\nis bad\n\n4 files inspected, 6 offenses detected, 3 offenses autocorrectable\n"
+  err: ''
+- args: "-f files"
+  status: 1
+  out: |
+    @/b.rb
+    @/lib/many.rb
+  err: ''
+- args: "-f offenses"
+  status: 1
+  out: |2+
+
+    2  Style/StringLiterals [Safe Correctable]
+    1  Layout/IndentationWidth [Safe Correctable]
+    1  Lint/UselessAssignment [Safe Correctable]
+    1  Style/Copyright [Safe Correctable]
+    1  Style/GuardClause [Safe Correctable]
+    --
+    6  Total in 2 files
+
+  err: ''
+- args: "-f o -S --color"
+  status: 1
+  out: "\n2  Style/StringLiterals\e[33m [Safe Correctable]\e[0m\n1  Layout/IndentationWidth\e[33m [Safe Correctable]\e[0m (https://example.com/guide#indent)\n1  Lint/UselessAssignment\e[33m [Safe Correctable]\e[0m (https://example.com/guide#underscore-unused-vars)\n1  Style/Copyright\e[33m [Safe Correctable]\e[0m\n1  Style/GuardClause\e[33m [Safe Correctable]\e[0m (https://example.com/guide#no-nested-conditionals)\n--\n6  Total in 2 files\n\n"
+  err: ''
+- args: "-f github"
+  status: 1
+  out: "\n::error file=b.rb,line=1,col=1::Lint/UselessAssignment: Useless\tassignment `a`\n::error file=b.rb,line=1,col=1::Style/Copyright: Missing.\n::error file=b.rb,line=1,col=10::Style/StringLiterals: Quotes.\n::error file=lib/many.rb,line=2,col=1::Layout/IndentationWidth: Use 2.\n::error file=lib/many.rb,line=2,col=13::Style/StringLiterals: Prefer `'b'` over \"b\".\n::error file=lib/many.rb,line=3,col=3::Style/GuardClause: 100%25 `if`%0Ais `bad`\n"
+  err: ''
+- args: "-f github --fail-level error"
+  status: 1
+  out: "\n::error file=b.rb,line=1,col=1::Lint/UselessAssignment: Useless\tassignment `a`\n::warning file=b.rb,line=1,col=1::Style/Copyright: Missing.\n::warning file=b.rb,line=1,col=10::Style/StringLiterals: Quotes.\n::warning file=lib/many.rb,line=2,col=1::Layout/IndentationWidth: Use 2.\n::warning file=lib/many.rb,line=2,col=13::Style/StringLiterals: Prefer `'b'` over \"b\".\n::warning file=lib/many.rb,line=3,col=3::Style/GuardClause: 100%25 `if`%0Ais `bad`\n"
+  err: ''
+- args: "-f clang -E"
+  status: 1
+  out: "b.rb:1:1: E: [Correctable] Lint/UselessAssignment: Useless\tassignment a\na = '\U0001F44D' + \"x\\ty\"\n^\nb.rb:1:1: C: Style/Copyright: Missing.\nb.rb:1:10: C: Style/StringLiterals: Quotes. Quotes matter.\na = '\U0001F44D' + \"x\\ty\"\n          ^^^^^^\nlib/many.rb:2:1: C: [Correctable] Layout/IndentationWidth: Use 2.\n\tbar('é日本', \"b\")  \n^\nlib/many.rb:2:13: C: [Correctable] Style/StringLiterals: Prefer 'b' over \"b\". Quotes matter.\n\tbar('é日本', \"b\")  \n\t             ^^^\nlib/many.rb:3:3: R: Style/GuardClause: 100% if\nis bad\n  if a ...\n  ^^^^\n\n4 files inspected, 6 offenses detected, 3 offenses autocorrectable\n"
+  err: ''
+- args: "-f simple -S"
+  status: 1
+  out: "== b.rb ==\nE:  1:  1: [Correctable] Lint/UselessAssignment: Useless\tassignment a (https://example.com/guide#underscore-unused-vars)\nC:  1:  1: Style/Copyright: Missing.\nC:  1: 10: Style/StringLiterals: Quotes. (https://example.com/guide#consistent-string-literals, https://example.com/a, https://example.com/b)\n== lib/many.rb ==\nC:  2:  1: [Correctable] Layout/IndentationWidth: Use 2. (https://example.com/guide#indent)\nC:  2: 13: [Correctable] Style/StringLiterals: Prefer 'b' over \"b\". (https://example.com/guide#consistent-string-literals, https://example.com/a, https://example.com/b)\nR:  3:  3: Style/GuardClause: 100% if\nis bad (https://example.com/guide#no-nested-conditionals)\n\n4 files inspected, 6 offenses detected, 3 offenses autocorrectable\n"
+  err: ''
+- args: "-f simple --no-display-cop-names"
+  status: 1
+  out: "== b.rb ==\nE:  1:  1: [Correctable] Useless\tassignment a\nC:  1:  1: Missing.\nC:  1: 10: Quotes.\n== lib/many.rb ==\nC:  2:  1: [Correctable] Use 2.\nC:  2: 13: [Correctable] Prefer 'b' over \"b\".\nR:  3:  3: 100% if\nis bad\n\n4 files inspected, 6 offenses detected, 3 offenses autocorrectable\n"
+  err: ''
+- args: "-f json --display-suppressed"
+  status: 1
+  out: '{"metadata":{"rubocop_version":"1.93.0"},"files":[{"path":"b.rb","offenses":[{"severity":"error","message":"Useless\tassignment `a`","cop_name":"Lint/UselessAssignment","corrected":false,"correctable":true,"location":{"start_line":1,"start_column":1,"last_line":1,"last_column":1,"length":1,"line":1,"column":1},"correction":{"safe":true,"edits":[{"start_line":1,"start_column":1,"last_line":1,"last_column":4,"begin_pos":0,"end_pos":4,"replacement":""}]}},{"severity":"convention","message":"Missing.","cop_name":"Style/Copyright","corrected":false,"correctable":false,"location":{"start_line":1,"start_column":1,"last_line":1,"last_column":1,"length":0,"line":1,"column":1}},{"severity":"convention","message":"Quotes.","cop_name":"Style/StringLiterals","corrected":false,"correctable":false,"location":{"start_line":1,"start_column":10,"last_line":1,"last_column":15,"length":6,"line":1,"column":10}}]},{"path":"empty.rb","offenses":[]},{"path":"lib/clean.rb","offenses":[]},{"path":"lib/many.rb","offenses":[{"severity":"convention","message":"Use 2.","cop_name":"Layout/IndentationWidth","corrected":false,"correctable":true,"location":{"start_line":2,"start_column":1,"last_line":2,"last_column":1,"length":1,"line":2,"column":1},"correction":{"safe":false,"edits":[{"start_line":2,"start_column":1,"last_line":2,"last_column":1,"begin_pos":8,"end_pos":9,"replacement":"  "},{"start_line":8,"start_column":1,"last_line":8,"last_column":1,"begin_pos":51,"end_pos":51,"replacement":"\n"}]}},{"severity":"warning","message":"Wide é","cop_name":"Lint/Void","corrected":false,"correctable":false,"location":{"start_line":2,"start_column":2,"last_line":2,"last_column":4,"length":3,"line":2,"column":2},"suppressed":true,"justification":null},{"severity":"convention","message":"Prefer `''b''` over \"b\".","cop_name":"Style/StringLiterals","corrected":false,"correctable":true,"location":{"start_line":2,"start_column":13,"last_line":2,"last_column":15,"length":3,"line":2,"column":13},"correction":{"safe":true,"edits":[{"start_line":2,"start_column":13,"last_line":2,"last_column":15,"begin_pos":20,"end_pos":23,"replacement":"''b''"}]}},{"severity":"convention","message":"Trailing whitespace detected.","cop_name":"Layout/TrailingWhitespace","corrected":false,"correctable":false,"location":{"start_line":2,"start_column":17,"last_line":2,"last_column":18,"length":2,"line":2,"column":17},"suppressed":true,"justification":"because","correction":{"safe":true,"edits":[{"start_line":2,"start_column":17,"last_line":2,"last_column":18,"begin_pos":24,"end_pos":26,"replacement":""}]}},{"severity":"refactor","message":"100% `if`\nis `bad`","cop_name":"Style/GuardClause","corrected":false,"correctable":false,"location":{"start_line":3,"start_column":3,"last_line":6,"last_column":1,"length":18,"line":3,"column":3}}]}],"summary":{"offense_count":8,"target_file_count":4,"inspected_file_count":4}}'
+  err: ''
+- args: "-f clang --display-suppressed --color"
+  status: 1
+  out: "\e[36mb.rb\e[0m:1:1: \e[31mE\e[0m: \e[33m[Correctable] \e[0mLint/UselessAssignment: Useless\tassignment \e[33ma\e[0m\na = '\U0001F44D' + \"x\\ty\"\n^\n\e[36mb.rb\e[0m:1:1: \e[33mC\e[0m: Style/Copyright: Missing.\n\e[36mb.rb\e[0m:1:10: \e[33mC\e[0m: Style/StringLiterals: Quotes.\na = '\U0001F44D' + \"x\\ty\"\n          ^^^^^^\n\e[36mlib/many.rb\e[0m:2:1: \e[33mC\e[0m: \e[33m[Correctable] \e[0mLayout/IndentationWidth: Use 2.\n\tbar('é日本', \"b\")  \n^\n\e[36mlib/many.rb\e[0m:2:2: \e[35mW\e[0m: \e[35m[Suppressed] \e[0mLint/Void: Wide é\n\tbar('é日本', \"b\")  \n\t^^^\n\e[36mlib/many.rb\e[0m:2:13: \e[33mC\e[0m: \e[33m[Correctable] \e[0mStyle/StringLiterals: Prefer \e[33m'b'\e[0m over \"b\".\n\tbar('é日本', \"b\")  \n\t             ^^^\n\e[36mlib/many.rb\e[0m:2:17: \e[33mC\e[0m: \e[35m[Suppressed] \e[0mLayout/TrailingWhitespace: Trailing whitespace detected.\n\tbar('é日本', \"b\")  \n\t                 ^^\n\e[36mlib/many.rb\e[0m:3:3: \e[33mR\e[0m: Style/GuardClause: 100% \e[33mif\e[0m\nis \e[33mbad\e[0m\n  if a \e[33m...\e[0m\n  ^^^^\n\n4 files inspected, \e[31m8 offenses\e[0m detected, \e[33m3 offenses\e[0m autocorrectable\n"
+  err: ''
+- args: "-f simple --display-only-correctable"
+  status: 1
+  out: "== b.rb ==\nE:  1:  1: [Correctable] Lint/UselessAssignment: Useless\tassignment a\n== lib/many.rb ==\nC:  2:  1: [Correctable] Layout/IndentationWidth: Use 2.\nC:  2: 13: [Correctable] Style/StringLiterals: Prefer 'b' over \"b\".\n\n4 files inspected, 3 offenses detected, 3 offenses autocorrectable\n"
+  err: ''
+- args: "-f simple --display-only-fail-level-offenses --fail-level E"
+  status: 1
+  out: "== b.rb ==\nE:  1:  1: [Correctable] Lint/UselessAssignment: Useless\tassignment a\n\n4 files inspected, 1 offense detected, 1 offense autocorrectable\n"
+  err: ''
+- args: "-f simple --fail-level fatal"
+  status: 0
+  out: "== b.rb ==\nE:  1:  1: [Correctable] Lint/UselessAssignment: Useless\tassignment a\nC:  1:  1: Style/Copyright: Missing.\nC:  1: 10: Style/StringLiterals: Quotes.\n== lib/many.rb ==\nC:  2:  1: [Correctable] Layout/IndentationWidth: Use 2.\nC:  2: 13: [Correctable] Style/StringLiterals: Prefer 'b' over \"b\".\nR:  3:  3: Style/GuardClause: 100% if\nis bad\n\n4 files inspected, 6 offenses detected, 3 offenses autocorrectable\n"
+  err: ''
+- args: "-f simple --fail-level A lib"
+  status: 1
+  out: |
+    == lib/many.rb ==
+    C:  2:  1: [Correctable] Layout/IndentationWidth: Use 2.
+    C:  2: 13: [Correctable] Style/StringLiterals: Prefer 'b' over "b".
+    R:  3:  3: Style/GuardClause: 100% if
+    is bad
+
+    2 files inspected, 3 offenses detected, 2 offenses autocorrectable
+  err: ''
+- args: "--fail-level A lib/clean.rb"
+  status: 0
+  out: |
+    Inspecting 1 file
+    .
+
+    1 file inspected, no offenses detected
+  err: ''
+- args: "-f clang lib/clean.rb"
+  status: 0
+  out: |2
+
+    1 file inspected, no offenses detected
+  err: ''
+- args: "-f quiet lib/clean.rb"
+  status: 0
+  out: ''
+  err: ''
+- args: "-f files lib/clean.rb"
+  status: 0
+  out: ''
+  err: ''
+- args: "-f offenses lib/clean.rb"
+  status: 0
+  out: |2+
+
+    --
+    0  Total in 0 files
+
+  err: ''
+- args: "-f json lib/clean.rb"
+  status: 0
+  out: '{"metadata":{"rubocop_version":"1.93.0"},"files":[{"path":"lib/clean.rb","offenses":[]}],"summary":{"offense_count":0,"target_file_count":1,"inspected_file_count":1}}'
+  err: ''
+- args: "-f simple --stderr"
+  status: 1
+  out: ''
+  err: "== b.rb ==\nE:  1:  1: [Correctable] Lint/UselessAssignment: Useless\tassignment a\nC:  1:  1: Style/Copyright: Missing.\nC:  1: 10: Style/StringLiterals: Quotes.\n== lib/many.rb ==\nC:  2:  1: [Correctable] Layout/IndentationWidth: Use 2.\nC:  2: 13: [Correctable] Style/StringLiterals: Prefer 'b' over \"b\".\nR:  3:  3: Style/GuardClause: 100% if\nis bad\n\n4 files inspected, 6 offenses detected, 3 offenses autocorrectable\n"
+- args: "-f simple -F b.rb lib/many.rb lib/clean.rb"
+  status: 1
+  out: "== b.rb ==\nE:  1:  1: [Correctable] Lint/UselessAssignment: Useless\tassignment a\nC:  1:  1: Style/Copyright: Missing.\nC:  1: 10: Style/StringLiterals: Quotes.\n\n1 file inspected, 3 offenses detected, 1 offense autocorrectable\n"
+  err: ''
+- args: "-f simple -s lib/many.rb"
+  status: 1
+  out: |
+    == lib/many.rb ==
+    C:  2:  1: [Correctable] Layout/IndentationWidth: Use 2.
+    C:  2: 13: [Correctable] Style/StringLiterals: Prefer 'b' over "b".
+    R:  3:  3: Style/GuardClause: 100% if
+    is bad
+
+    1 file inspected, 3 offenses detected, 2 offenses autocorrectable
+  err: ''
+- args: "-L"
+  status: 0
+  out: |
+    b.rb
+    empty.rb
+    lib/clean.rb
+    lib/many.rb
+  err: ''
+- args: "-L lib"
+  status: 0
+  out: |
+    lib/clean.rb
+    lib/many.rb
+  err: ''
+- args: "-f nope"
+  status: 2
+  out: ''
+  err: 'Formatter "nope" not found.
+
+    '
+- args: "-f jsno"
+  status: 2
+  out: ''
+  err: 'Formatter "jsno" not found. Did you mean? "json"
+
+    '
+- args: missing.rb
+  status: 2
+  out: |
+    Inspecting 1 file
+
+
+    0 files inspected, no offenses detected
+  err: 'Error: No such file or directory: @/missing.rb
+
+    '
+- args: "-f quiet --only Style/StringLiterls"
+  status: 2
+  out: ''
+  err: |
+    Unrecognized cop or department: Style/StringLiterls.
+    Did you mean? Style/StringLiterals, Style/StringChars, Style/StringMethods
+- args: "-f quiet --only StringLiteral"
+  status: 2
+  out: ''
+  err: 'Unrecognized cop or department: StringLiteral.
+
+    '
+- args: "-f simple --only StringLiterals"
+  status: 1
+  out: |
+    == b.rb ==
+    C:  1: 10: Style/StringLiterals: Quotes.
+    == lib/many.rb ==
+    C:  2: 13: [Correctable] Style/StringLiterals: Prefer 'b' over "b".
+
+    4 files inspected, 2 offenses detected, 1 offense autocorrectable
+  err: "--only option: Warning: no department given for StringLiterals.\n"
+- args: "-f quiet --except Style/Naming lib"
+  status: 2
+  out: ''
+  err: |
+    Unrecognized cop or department: Style/Naming.
+    Did you mean? Style/Encoding
+- args: "--formt"
+  status: 2
+  out: ''
+  err: |
+    invalid option: --formt
+    Did you mean?  format
+    For usage information, use --help
+- args: "-c missing.yml"
+  status: 2
+  out: ''
+  err: 'Configuration file not found: @/missing.yml
+
+    '
+- args: "--show-cops Style/Copyright,Lint/V*"
+  status: 0
+  out: |+
+    # Supports --autocorrect
+    Lint/Void:
+      Description: Checks for operators, literals, lambdas, and procs used in void context.
+      Enabled: true
+      AutoCorrect: contextual
+      VersionAdded: '0.9'
+      VersionChanged: '1.61'
+      CheckForMethodsWithNoSideEffects: false
+
+    # Supports --autocorrect
+    Style/Copyright:
+      Description: Include a copyright notice in each file before any code.
+      Enabled: false
+      VersionAdded: '0.30'
+      Notice: "^Copyright (\\(c\\) )?2[0-9]{3} .+"
+      AutocorrectNotice: ''
+
+  err: ''
+- args: "--show-cops Style"
+  status: 2
+  out: ''
+  err: 'Style is a department, not a cop. Name one of its cops, such as Style/AccessModifierDeclarations.
+
+    '
+- args: "--show-cops Style/Copyrigth"
+  status: 2
+  out: ''
+  err: |
+    Unrecognized cop: Style/Copyrigth.
+    Did you mean? Style/Copyright
+pending:
+- args: ''
+  status: 0
+  out: |
+    == a.rb ==
+    C:  1:  1: Hm. (https://rubystyle.guide#alias-method-lexically)
+
+    1 file inspected, 1 offense detected
+  err: |
+    The following cops were added to RuboCop, but are not configured. Please set Enabled to either `true` or `false` in your `.rubocop.yml` file.
+
+    Please also note that you can opt-in to new cops by default by adding this to your config:
+      AllCops:
+        NewCops: enable
+    Metrics/CollectionLiteralLength: # new in 1.47
+      Enabled: true
+    For more information: https://docs.rubocop.org/rubocop/versioning.html
+- args: "-f json --color"
+  status: 0
+  out: '{"metadata":{"rubocop_version":"1.93.0"},"files":[{"path":"a.rb","offenses":[{"severity":"convention","message":"Hm. (https://rubystyle.guide#alias-method-lexically)","cop_name":"Style/Alias","corrected":false,"correctable":false,"location":{"start_line":1,"start_column":1,"last_line":1,"last_column":1,"length":1,"line":1,"column":1}}]}],"summary":{"offense_count":1,"target_file_count":1,"inspected_file_count":1}}'
+  err: "\e[33mThe following cops were added to RuboCop, but are not configured. Please set Enabled to either `true` or `false` in your `.rubocop.yml` file.\n\nPlease also note that you can opt-in to new cops by default by adding this to your config:\n  AllCops:\n    NewCops: enable\n\e[0m\n\e[33mMetrics/CollectionLiteralLength: # new in 1.47\e[0m\n\e[33m  Enabled: true\e[0m\n\e[33mFor more information: https://docs.rubocop.org/rubocop/versioning.html\e[0m\n"
+- args: "-f progress"
+  status: 0
+  out: |
+    Inspecting 1 file
+    C
+
+    Offenses:
+
+    a.rb:1:1: C: Hm. (https://rubystyle.guide#alias-method-lexically)
+    a
+    ^
+
+    1 file inspected, 1 offense detected
+  err: |
+    The following cops were added to RuboCop, but are not configured. Please set Enabled to either `true` or `false` in your `.rubocop.yml` file.
+
+    Please also note that you can opt-in to new cops by default by adding this to your config:
+      AllCops:
+        NewCops: enable
+    Metrics/CollectionLiteralLength: # new in 1.47
+      Enabled: true
+    For more information: https://docs.rubocop.org/rubocop/versioning.html
+- args: "--enable-pending-cops"
+  status: 0
+  out: |
+    == a.rb ==
+    C:  1:  1: Hm. (https://rubystyle.guide#alias-method-lexically)
+
+    1 file inspected, 1 offense detected
+  err: ''
+- args: "--disable-pending-cops"
+  status: 0
+  out: |
+    == a.rb ==
+    C:  1:  1: Hm. (https://rubystyle.guide#alias-method-lexically)
+
+    1 file inspected, 1 offense detected
+  err: ''
+bundle:
+- args: ''
+  status: 0
+  out: |
+    Inspecting 2 files
+    ..
+
+    2 files inspected, no offenses detected
+
+    Tip: Based on detected gems, the following RuboCop extension libraries might be helpful:
+      * rubocop-rails (https://rubygems.org/gems/rubocop-rails)
+      * rubocop-rspec (https://rubygems.org/gems/rubocop-rspec)
+
+    The following RuboCop extension libraries are installed but not loaded in config:
+      * rubocop-rake
+
+    You can opt out of this message by adding the following to your config (see https://docs.rubocop.org/rubocop/plugins.html#plugin-suggestions for more options):
+      AllCops:
+        SuggestExtensions: false
+
+    Finished in N seconds
+  err: ''
+- args: "--only Lint"
+  status: 0
+  out: |
+    Inspecting 2 files
+    ..
+
+    2 files inspected, no offenses detected
+    Finished in N seconds
+  err: ''
+- args: "-f quiet"
+  status: 0
+  out: |
+    Inspecting 2 files
+    ..
+
+    2 files inspected, no offenses detected
+    Finished in N seconds
+  err: ''

@@ -249,19 +249,28 @@ pub(crate) struct Gems {
     homes: Vec<String>,
 }
 
+/// The lockfile of the bundle that covers the working directory.
+pub(crate) fn locked_gems(env: &Env) -> Option<Lockfile> {
+    Lockfile::read(&lockfile_path(env)?)
+}
+
+fn lockfile_path(env: &Env) -> Option<String> {
+    match env.var("BUNDLE_GEMFILE").filter(|path| !path.is_empty()) {
+        Some(gemfile) => {
+            let gemfile = env.expand(gemfile);
+            Some(match gemfile.strip_suffix("gems.rb") {
+                Some(stem) => format!("{stem}gems.locked"),
+                None => format!("{gemfile}.lock"),
+            })
+        }
+        None => find_upwards("Gemfile.lock", &env.cwd, None)
+            .or_else(|| find_upwards("gems.locked", &env.cwd, None)),
+    }
+}
+
 impl Gems {
     pub(crate) fn new(env: &Env) -> Self {
-        let lockfile = match env.var("BUNDLE_GEMFILE").filter(|path| !path.is_empty()) {
-            Some(gemfile) => {
-                let gemfile = env.expand(gemfile);
-                Some(match gemfile.strip_suffix("gems.rb") {
-                    Some(stem) => format!("{stem}gems.locked"),
-                    None => format!("{gemfile}.lock"),
-                })
-            }
-            None => find_upwards("Gemfile.lock", &env.cwd, None)
-                .or_else(|| find_upwards("gems.locked", &env.cwd, None)),
-        };
+        let lockfile = lockfile_path(env);
         let root = lockfile.as_deref().map_or(env.cwd.as_str(), dirname);
         Self {
             homes: gem_homes(env, root),

@@ -1,0 +1,638 @@
+//! RuboCop's formatters, byte for byte.
+
+use super::lint::Offense;
+use super::report::FileResult;
+use super::similar_to;
+use super::style::{Style, severity_code};
+use crate::config::{Config, Env};
+use crate::cop::Severity;
+use crate::engine::Location;
+use std::collections::BTreeMap;
+use std::fmt::Write;
+use unicode_width::UnicodeWidthStr;
+
+/// The release whose behavior and output we match.
+pub(crate) const RUBOCOP_VERSION: &str = "1.93.0";
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Format {
+    Progress,
+    Simple,
+    Clang,
+    Json,
+    Emacs,
+    Quiet,
+    Files,
+    Offenses,
+    GitHub,
+}
+
+/// RuboCop's names with the shortest form of each, and ours if we have it.
+const FORMATS: &[(&str, &str, Option<Format>)] = &[
+    ("a", "autogenconf", None),
+    ("c", "clang", Some(Format::Clang)),
+    ("e", "emacs", Some(Format::Emacs)),
+    ("fi", "files", Some(Format::Files)),
+    ("fu", "fuubar", None),
+    ("g", "github", Some(Format::GitHub)),
+    ("h", "html", None),
+    ("j", "json", Some(Format::Json)),
+    ("ju", "junit", None),
+    ("m", "markdown", None),
+    ("o", "offenses", Some(Format::Offenses)),
+    ("pa", "pacman", None),
+    ("p", "progress", Some(Format::Progress)),
+    ("q", "quiet", Some(Format::Quiet)),
+    ("sa", "sarif", None),
+    ("s", "simple", Some(Format::Simple)),
+    ("t", "tap", None),
+    ("w", "worst", None),
+];
+
+impl Format {
+    pub(crate) fn from_name(name: &str) -> Result<Self, String> {
+        let found = FORMATS
+            .iter()
+            .find(|(short, long, _)| name == *short || name == *long);
+        match found {
+            Some((_, _, Some(format))) => Ok(*format),
+            None if !name.starts_with(|c: char| c.is_ascii_uppercase() || c == ':') => {
+                let names: Vec<String> = FORMATS.iter().map(|f| f.1.to_string()).collect();
+                let hint = similar_to(name, &names).map(|n| format!(" Did you mean? \"{n}\""));
+                let hint = hint.unwrap_or_default();
+                Err(format!("Formatter \"{name}\" not found.{hint}"))
+            }
+            _ => {
+                let ours = FORMATS.iter().filter(|f| f.2.is_some()).map(|f| f.1);
+                Err(format!(
+                    "rustycop does not support the formatter \"{name}\". It has: {}. Run `rubocop` \
+                     for others.",
+                    ours.collect::<Vec<_>>().join(", ")
+                ))
+            }
+        }
+    }
+}
+
+/// What a run tells its formatters at the end.
+#[derive(Clone, Debug, Default)]
+pub(crate) struct Totals {
+    pub(crate) inspected: usize,
+    /// Cops that are on and that nobody ran.
+    pub(crate) not_run: Vec<String>,
+}
+
+/// One `--format`. Writing to a `String` never fails, so neither does this.
+pub(crate) struct Formatter<'a> {
+    format: Format,
+    /// Written and not taken yet.
+    out: String,
+    style: Style,
+    env: &'a Env,
+    config: &'a Config,
+    fail_level: Severity,
+    links: bool,
+    /// Kept for the formats that print at the end.
+    kept: Vec<FileResult>,
+    files: usize,
+    offenses: usize,
+    correctable: usize,
+    errors: usize,
+    /// Offenses and links.
+    by_cop: BTreeMap<String, (usize, String)>,
+    /// In the JSON so far.
+    written: usize,
+}
+
+/// What formatters need to know of the run.
+#[derive(Clone, Copy)]
+pub(crate) struct Context<'a> {
+    pub(crate) env: &'a Env,
+    /// The working directory's.
+    pub(crate) config: &'a Config,
+    pub(crate) fail_level: Severity,
+    pub(crate) style: Style,
+    /// `--display-style-guide`
+    pub(crate) links: bool,
+}
+
+impl<'a> Formatter<'a> {
+    pub(crate) fn new(format: Format, context: Context<'a>) -> Self {
+        Self {
+            format,
+            out: String::new(),
+            style: context.style,
+            env: context.env,
+            config: context.config,
+            fail_level: context.fail_level,
+            links: context.links,
+            kept: Vec::new(),
+            files: 0,
+            offenses: 0,
+            correctable: 0,
+            errors: 0,
+            by_cop: BTreeMap::new(),
+            written: 0,
+        }
+    }
+
+    pub(crate) fn started(&mut self, files: usize) -> std::fmt::Result {
+        self.files = files;
+        if self.format == Format::Progress {
+            writeln!(self.out, "Inspecting {}", count(files, "file"))?;
+        }
+        Ok(())
+    }
+
+    /// What was written since the last call.
+    pub(crate) fn take(&mut self) -> String {
+        std::mem::take(&mut self.out)
+    }
+
+    pub(crate) fn file(&mut self, file: &FileResult) -> std::fmt::Result {
+        self.offenses += file.offenses.len();
+        self.correctable += file.offenses.iter().filter(|o| is_correctable(o)).count();
+        match self.format {
+            Format::Progress => {
+                let worst = file.offenses.iter().map(|offense| offense.severity).max();
+                let mark = match worst {
+                    Some(severity) => self.style.code(severity),
+                    None => self.style.green("."),
+                };
+                self.out.push_str(&mark);
+                self.keep(file);
+            }
+            Format::Clang => {
+                self.clang(file)?;
+            }
+            Format::Simple | Format::Quiet => {
+                if !file.offenses.is_empty() {
+                    self.simple(file)?;
+                }
+            }
+            Format::Emacs => {
+                for offense in &file.offenses {
+                    let message = format!("{}{}", status(offense), offense.message);
+                    writeln!(
+                        self.out,
+                        "{}:{}:{}: {}: {}",
+                        file.path,
+                        offense.at.start_line,
+                        offense.at.start_column,
+                        severity_code(offense.severity),
+                        message.replace('\n', " ")
+                    )?;
+                }
+            }
+            Format::Files => {
+                if !file.offenses.is_empty() {
+                    writeln!(self.out, "{}", file.path)?;
+                }
+            }
+            Format::Offenses => {
+                for offense in &file.offenses {
+                    let entry = self.by_cop.entry(offense.cop.to_string()).or_default();
+                    entry.0 += 1;
+                    if self.links && entry.1.is_empty() {
+                        entry.1 = trailing_links(&offense.message).into();
+                    }
+                }
+                self.keep(file);
+            }
+            Format::GitHub => self.keep(file),
+            Format::Json => {
+                if self.written == 0 {
+                    self.json_start()?;
+                } else {
+                    write!(self.out, ",")?;
+                }
+                self.json_file(file)?;
+                self.written += 1;
+            }
+        }
+        Ok(())
+    }
+
+    fn keep(&mut self, file: &FileResult) {
+        if !file.offenses.is_empty() {
+            self.kept.push(FileResult {
+                path: file.path.clone(),
+                offenses: file.offenses.clone(),
+                text: file.text.clone(),
+                errors: Vec::new(),
+            });
+        }
+    }
+
+    pub(crate) fn finished(&mut self, totals: &Totals) -> std::fmt::Result {
+        match self.format {
+            Format::Progress => {
+                writeln!(self.out)?;
+                if !self.kept.is_empty() {
+                    write!(self.out, "\nOffenses:\n\n")?;
+                    for file in std::mem::take(&mut self.kept) {
+                        self.clang(&file)?;
+                    }
+                }
+                self.summary(totals.inspected)?;
+            }
+            Format::Quiet if self.offenses == 0 => {}
+            Format::Clang | Format::Simple | Format::Quiet => self.summary(totals.inspected)?,
+            Format::Emacs | Format::Files => {}
+            Format::Offenses => self.offense_counts()?,
+            Format::GitHub => {
+                for file in &self.kept {
+                    for offense in &file.offenses {
+                        let is_warning = offense.severity < self.fail_level;
+                        let message = offense.message.replace('%', "%25");
+                        write!(
+                            self.out,
+                            "\n::{} file={},line={},col={}::{}",
+                            if is_warning { "warning" } else { "error" },
+                            self.env.smart(&file.path),
+                            offense.at.start_line,
+                            offense.at.start_column,
+                            message.replace('\n', "%0A").replace('\r', "%0D")
+                        )?;
+                    }
+                }
+                writeln!(self.out)?;
+            }
+            Format::Json => self.json_end(totals)?,
+        }
+        Ok(())
+    }
+
+    fn simple(&mut self, file: &FileResult) -> std::fmt::Result {
+        let heading = format!("== {} ==", self.env.smart(&file.path));
+        writeln!(self.out, "{}", self.style.yellow(&heading))?;
+        for offense in &file.offenses {
+            writeln!(
+                self.out,
+                "{}:{:>3}:{:>3}: {}",
+                self.style.code(offense.severity),
+                offense.at.start_line,
+                offense.at.start_column,
+                self.message(offense)
+            )?;
+        }
+        Ok(())
+    }
+
+    fn clang(&mut self, file: &FileResult) -> std::fmt::Result {
+        let path = self.style.cyan(&self.env.smart(&file.path));
+        let mut lines = Lines::new(&file.text);
+        for offense in &file.offenses {
+            let at = &offense.at;
+            writeln!(
+                self.out,
+                "{path}:{}:{}: {}: {}",
+                at.start_line,
+                at.start_column,
+                self.style.code(offense.severity),
+                self.message(offense)
+            )?;
+            // An offense of the whole file has no line to show.
+            if *at == WHOLE_FILE {
+                continue;
+            }
+            let line = lines.get(at.start_line);
+            if line.trim().is_empty() {
+                continue;
+            }
+            let column = at.start_column as usize - 1;
+            let is_single = at.start_line == at.last_line;
+            let length = if is_single {
+                (at.end_pos - at.begin_pos) as usize
+            } else {
+                line.chars().count().saturating_sub(column)
+            };
+            let more = self.style.yellow("...");
+            match is_single {
+                true => writeln!(self.out, "{line}")?,
+                false => writeln!(self.out, "{line} {more}")?,
+            }
+            let before: String = line.chars().take(column).collect();
+            let marked: String = line.chars().skip(column).take(length).collect();
+            let tabs = before.matches('\t').count();
+            writeln!(
+                self.out,
+                "{}{}{}",
+                "\t".repeat(tabs),
+                " ".repeat(width(&before.replace('\t', ""))),
+                "^".repeat(width(&marked))
+            )?;
+        }
+        Ok(())
+    }
+
+    /// The message with its `code` in color, and the offense's status.
+    fn message(&self, offense: &Offense) -> String {
+        let status = match status(offense) {
+            "" => String::new(),
+            text if offense.suppressed.is_some() => self.style.magenta(text),
+            text => self.style.yellow(text),
+        };
+        let mut out = status;
+        let mut rest = offense.message.as_str();
+        while let Some(start) = rest.find('`') {
+            let Some(length) = rest[start + 1..].find('`') else {
+                break;
+            };
+            let code = &rest[start + 1..start + 1 + length];
+            out.push_str(&rest[..start]);
+            out.push_str(&self.style.yellow(code));
+            rest = &rest[start + length + 2..];
+        }
+        out.push_str(rest);
+        out
+    }
+
+    fn summary(&mut self, inspected: usize) -> std::fmt::Result {
+        let style = self.style;
+        let offenses = match self.offenses {
+            0 => style.green("no offenses"),
+            n => style.red(&count(n, "offense")),
+        };
+        write!(
+            self.out,
+            "\n{} inspected, {offenses} detected",
+            count(inspected, "file")
+        )?;
+        if self.correctable > 0 {
+            let correctable = style.yellow(&count(self.correctable, "offense"));
+            write!(self.out, ", {correctable} autocorrectable")?;
+        }
+        writeln!(self.out)
+    }
+
+    fn offense_counts(&mut self) -> std::fmt::Result {
+        let mut counts: Vec<_> = self.by_cop.iter().collect();
+        counts.sort_by_key(|(_, (count, _))| std::cmp::Reverse(*count));
+        let total: usize = counts.iter().map(|(_, (count, _))| count).sum();
+        let width = total.to_string().len() + 2;
+        writeln!(self.out)?;
+        for (cop, (count, links)) in counts {
+            let correctable = match self.config.correction_safety(cop) {
+                Some(true) => self.style.yellow(" [Safe Correctable]"),
+                Some(false) => self.style.yellow(" [Unsafe Correctable]"),
+                None => String::new(),
+            };
+            writeln!(self.out, "{count:<width$}{cop}{correctable}{links}")?;
+        }
+        writeln!(self.out, "--")?;
+        let files = count(self.kept.len(), "file");
+        writeln!(self.out, "{total}  Total in {files}\n")
+    }
+
+    /// RuboCop's metadata also describes the Ruby that ran it. There is none.
+    fn json_start(&mut self) -> std::fmt::Result {
+        write!(
+            self.out,
+            "{{\"metadata\":{{\"rubocop_version\":\"{RUBOCOP_VERSION}\",\
+             \"rustycop_version\":\"{}\"}},\"files\":[",
+            env!("CARGO_PKG_VERSION")
+        )
+    }
+
+    fn json_end(&mut self, totals: &Totals) -> std::fmt::Result {
+        if self.written == 0 {
+            self.json_start()?;
+        }
+        write!(
+            self.out,
+            "],\"summary\":{{\"offense_count\":{},\"target_file_count\":{},\
+             \"inspected_file_count\":{}",
+            self.offenses, self.files, totals.inspected
+        )?;
+        if self.errors > 0 {
+            write!(self.out, ",\"error_count\":{}", self.errors)?;
+        }
+        if !totals.not_run.is_empty() {
+            let cops = totals.not_run.iter().map(|cop| json(cop));
+            let cops = cops.collect::<Vec<_>>().join(",");
+            write!(self.out, ",\"cops_not_run\":[{cops}]")?;
+        }
+        write!(self.out, "}}}}")
+    }
+
+    fn json_file(&mut self, file: &FileResult) -> std::fmt::Result {
+        let path = self.env.smart(&file.path);
+        write!(self.out, "{{\"path\":{},\"offenses\":[", json(&path))?;
+        for (i, offense) in file.offenses.iter().enumerate() {
+            if i > 0 {
+                write!(self.out, ",")?;
+            }
+            self.json_offense(offense)?;
+        }
+        write!(self.out, "]")?;
+        let errors = unique_problems(&file.errors, &file.path, &path);
+        if !errors.is_empty() {
+            self.errors += errors.len();
+            let listed: Vec<String> = errors.iter().map(|error| json(error)).collect();
+            write!(self.out, ",\"errors\":[{}]", listed.join(","))?;
+        }
+        write!(self.out, "}}")
+    }
+
+    fn json_offense(&mut self, offense: &Offense) -> std::fmt::Result {
+        let at = &offense.at;
+        write!(
+            self.out,
+            "{{\"severity\":\"{}\",\"message\":{},\"cop_name\":{},\"corrected\":false,\
+             \"correctable\":{},\"location\":{{{},\"length\":{},\"line\":{},\"column\":{}}}",
+            offense.severity.name(),
+            json(&offense.message),
+            json(&offense.cop),
+            is_correctable(offense),
+            json_lines(at),
+            at.end_pos - at.begin_pos,
+            at.start_line,
+            at.start_column
+        )?;
+        if let Some(reason) = &offense.suppressed {
+            let reason = reason.as_ref().map_or("null".into(), |reason| json(reason));
+            write!(self.out, ",\"suppressed\":true,\"justification\":{reason}")?;
+        }
+        if let Some(correction) = offense.correction.as_ref().filter(|c| !c.edits.is_empty()) {
+            write!(
+                self.out,
+                ",\"correction\":{{\"safe\":{},\"edits\":[",
+                correction.safe
+            )?;
+            for (i, edit) in correction.edits.iter().enumerate() {
+                write!(
+                    self.out,
+                    "{}{{{},\"begin_pos\":{},\"end_pos\":{},\"replacement\":{}}}",
+                    if i > 0 { "," } else { "" },
+                    json_lines(&edit.at),
+                    edit.at.begin_pos,
+                    edit.at.end_pos,
+                    json(&edit.replacement)
+                )?;
+            }
+            write!(self.out, "]}}")?;
+        }
+        write!(self.out, "}}")
+    }
+}
+
+/// Where RuboCop puts an offense that belongs to no line.
+const WHOLE_FILE: Location = Location {
+    start_line: 1,
+    start_column: 1,
+    last_line: 1,
+    last_column: 1,
+    begin_pos: 0,
+    end_pos: 0,
+};
+
+fn is_correctable(offense: &Offense) -> bool {
+    offense.correctable && offense.suppressed.is_none()
+}
+
+fn status(offense: &Offense) -> &'static str {
+    if offense.suppressed.is_some() {
+        "[Suppressed] "
+    } else if offense.correctable {
+        "[Correctable] "
+    } else {
+        ""
+    }
+}
+
+/// ` (https://…)` at the end of a message.
+fn trailing_links(message: &str) -> &str {
+    match message.find(" (http") {
+        Some(at) if message.ends_with(')') && !message[at + 2..].contains(char::is_whitespace) => {
+            &message[at..]
+        }
+        _ => "",
+    }
+}
+
+/// A cop that fails does so once per node, so messages that differ only in
+/// their line and column are listed once.
+fn unique_problems(problems: &[String], absolute: &str, shown: &str) -> Vec<String> {
+    let mut seen: Vec<String> = Vec::new();
+    let mut out = Vec::new();
+    for problem in problems {
+        let mut bare = String::new();
+        let mut parts = problem.split(absolute);
+        bare.push_str(parts.next().unwrap_or_default());
+        for part in parts {
+            bare.push_str(part.trim_start_matches(|c: char| c == ':' || c.is_ascii_digit()));
+        }
+        if !seen.contains(&bare) {
+            seen.push(bare);
+            out.push(problem.replace(absolute, shown));
+        }
+    }
+    out
+}
+
+pub(crate) fn count(number: usize, thing: &str) -> String {
+    match number {
+        1 => format!("1 {thing}"),
+        _ => format!("{number} {thing}s"),
+    }
+}
+
+/// Columns on a terminal, as the unicode-display_width gem counts them.
+fn width(text: &str) -> usize {
+    let mut columns = 0isize;
+    let mut printed = String::new();
+    for c in text.chars() {
+        match c {
+            '\x08' => columns -= 1,
+            // The gem doesn't widen a character that asks to be shown as emoji.
+            '\0' | '\x05' | '\x07' | '\n'..='\x0f' | '\u{fe0f}' => {}
+            c if c.is_control() => columns += 1,
+            c => printed.push(c),
+        }
+    }
+    (columns + printed.width() as isize).max(0) as usize
+}
+
+fn json_lines(at: &Location) -> String {
+    format!(
+        "\"start_line\":{},\"start_column\":{},\"last_line\":{},\"last_column\":{}",
+        at.start_line, at.start_column, at.last_line, at.last_column
+    )
+}
+
+/// A string as Ruby's `to_json` writes it.
+pub(crate) fn json(text: &str) -> String {
+    let mut out = String::with_capacity(text.len() + 2);
+    out.push('"');
+    for c in text.chars() {
+        match c {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            '\x08' => out.push_str("\\b"),
+            '\x0c' => out.push_str("\\f"),
+            c if (c as u32) < 0x20 => out.push_str(&format!("\\u{:04x}", c as u32)),
+            c => out.push(c),
+        }
+    }
+    out.push('"');
+    out
+}
+
+/// Finds lines by number. Offenses come sorted, so it mostly moves forward.
+struct Lines<'t> {
+    text: &'t str,
+    line: u32,
+    at: usize,
+}
+
+impl<'t> Lines<'t> {
+    fn new(text: &'t str) -> Self {
+        Self {
+            text,
+            line: 1,
+            at: 0,
+        }
+    }
+
+    fn get(&mut self, line: u32) -> &'t str {
+        if line < self.line {
+            *self = Self::new(self.text);
+        }
+        while self.line < line {
+            let Some(end) = self.text[self.at..].find('\n') else {
+                return "";
+            };
+            self.at += end + 1;
+            self.line += 1;
+        }
+        let rest = &self.text[self.at..];
+        &rest[..rest.find('\n').unwrap_or(rest.len())]
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Recorded from `Unicode::DisplayWidth.of`.
+    #[test]
+    fn widths_are_the_gems() {
+        let family = "\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}";
+        for (text, expected) in [
+            ("a\t\x07b\x08", 2),
+            ("\x08", 0),
+            ("\u{65e5}\u{672c}", 4),
+            ("\u{ff71}", 1),
+            ("e\u{301}", 1),
+            ("\u{1f44d}\u{1f3fd}", 2),
+            (family, 2),
+            ("\u{2764}\u{fe0f}", 1),
+        ] {
+            assert_eq!(width(text), expected, "{text:?}");
+        }
+    }
+}

@@ -1,6 +1,5 @@
 //! `.rubocop.yml`, read the way RuboCop reads it. Adapted from RuboCop; see
 //! NOTICE.md.
-#![allow(unused_imports)]
 
 mod discovery;
 mod gems;
@@ -22,11 +21,10 @@ mod validate;
 mod value;
 pub(crate) mod yaml;
 
-#[allow(unused_imports)]
 pub(crate) use discovery::{FindOptions, find_files};
-pub(crate) use gems::Lockfile;
+pub(crate) use gems::locked_gems;
 pub(crate) use loader::{Extension, LoadError, LoadOptions};
-pub(crate) use paths::Env;
+pub(crate) use paths::{Env, relative};
 pub(crate) use registry::{Registry, RubyVersion, department_of};
 pub(crate) use selection::{CopMask, CopSet, Selection};
 pub(crate) use similar::similar;
@@ -242,6 +240,27 @@ impl Config {
         let options = self.options(name);
         let on = |key| options.get(key).is_none_or(Value::is_truthy);
         Some(on("Safe") && on("SafeAutoCorrect"))
+    }
+
+    /// Extensions that suit a bundle with these gems.
+    pub(crate) fn suggested_extensions(&self, gems: &[String]) -> Vec<String> {
+        let setting = match self.all_cops("SuggestExtensions") {
+            Some(Value::Bool(true)) => {
+                let defaults = self.defaults.hash.section("AllCops");
+                defaults.and_then(|all| all.get("SuggestExtensions"))
+            }
+            setting => setting,
+        };
+        let suits = |value: &Value| {
+            let wanted = value.to_list();
+            wanted.iter().any(|gem| gems.contains(&gem.to_string()))
+        };
+        let extensions = setting
+            .and_then(Value::as_map)
+            .into_iter()
+            .flat_map(Map::iter);
+        let suited = extensions.filter(|(_, gems)| suits(gems));
+        suited.map(|(name, _)| name.to_string()).collect()
     }
 
     /// The config's path for messages.
