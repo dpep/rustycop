@@ -22,7 +22,7 @@ impl Cop for EmptyLines {
             while empty.next_if_eq(&end).is_some() {
                 end += 1;
             }
-            if end - start < 2 || end == 2 {
+            if end - start < 2 {
                 continue;
             }
             for line in first_extra_line(start, end, cx)..end {
@@ -51,6 +51,9 @@ fn first_extra_line(start: u32, end: u32, cx: &Cx<'_>) -> u32 {
             let lines = cx.line(after.span.start) - cx.line(last.span.start);
             if lines > 2 { last.span.start + 1 } else { end }
         }
-        _ => start + 1,
+        Some(_) => start + 1,
+        // RuboCop looks for three newlines before it counts lines from the first.
+        None if cx.line(after.span.start) > 3 && cx.source().text().contains("\n\n\n") => start + 1,
+        None => end,
     }
 }
