@@ -4,7 +4,7 @@ use super::facts::{Kinds, nodes_with};
 use super::ir::{Call, Callee, Class, Place};
 use super::regex::{Group, Match, Regex};
 use super::run::{Flow, Run, Stop};
-use super::value::{Dict, List, Text, Value};
+use super::value::{ADDED, Dict, List, Text, Value};
 use crate::tree::Kind;
 use std::rc::Rc;
 
@@ -371,7 +371,14 @@ impl<'r> Run<'r, '_, '_> {
                     if name.ends_with("_type?")
                         || matches!(
                             &**name,
-                            "type" | "loc" | "line" | "method_name" | "children" | "heredoc?"
+                            "type"
+                                | "loc"
+                                | "line"
+                                | "method_name"
+                                | "children"
+                                | "heredoc?"
+                                | "arguments"
+                                | "receiver"
                         ) =>
                 {
                     Value::Bool(false)
@@ -521,6 +528,7 @@ impl<'r> Run<'r, '_, '_> {
     /// Ruby's `==`.
     pub(super) fn eq(&self, a: &Value<'r>, b: &Value<'r>, at: Place) -> Flow<'r, bool> {
         Ok(match (a, b) {
+            (Value::Opaque(ADDED), Value::Sym(_)) => false,
             (unknown @ (Value::Opaque(_) | Value::Truth(_)), _)
             | (_, unknown @ (Value::Opaque(_) | Value::Truth(_))) => {
                 return self.escape(at, format!("comparing {}", unknown.class_name()));

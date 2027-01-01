@@ -4,6 +4,8 @@ use super::ir::{Place, Static};
 use super::regex::Regex;
 use super::run::{Flow, Run, in_order};
 use super::value::{RegexRef, Value};
+use crate::source::TokenKind;
+use crate::tree::Ast;
 use std::rc::Rc;
 
 impl<'r> Run<'r, '_, '_> {
@@ -27,6 +29,15 @@ impl<'r> Run<'r, '_, '_> {
                 let is_first = source.text()[span.start as usize..]
                     .starts_with(|c: char| !matches!(c, ' ' | '\t'..='\r' | '\0'));
                 Value::Bool(is_first && before.chars().all(|c| matches!(c, ' ' | '\t'..='\r')))
+            }
+            (Static::LeadingLines, []) => {
+                let tokens = self.ast.map_or(&[][..], Ast::tokens);
+                let code = tokens.iter().find(|token| token.kind != TokenKind::Comment);
+                let count = code.map_or(usize::MAX, |code| {
+                    self.source().line(code.span.start) as usize - 1
+                });
+                self.charge(tokens.len(), at)?;
+                Value::array(self.lines().take(count).map(Value::str))
             }
             (Static::LastMatch, []) => match &*self.last_match.borrow() {
                 Some(found) => Value::Match(Rc::clone(found)),

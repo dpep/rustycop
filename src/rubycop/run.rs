@@ -11,7 +11,7 @@ use super::nodes::has_no_loc;
 use super::regex::Match;
 use super::settings::Settings;
 use super::state::FileState;
-use super::value::{BlockRef, Const, Dict, Fallback, List, Object, RegexRef, Text, Value};
+use super::value::{ADDED, BlockRef, Const, Dict, Fallback, List, Object, RegexRef, Text, Value};
 use crate::config::take_gave_up;
 use crate::cop::{Cx, Fixer, Offense, Severity};
 use crate::pattern::{Arg, Capture};
@@ -66,6 +66,7 @@ pub(super) struct Run<'r, 'c, 'a> {
     pub(super) program: &'r Program,
     /// The file, or `None` while the cop's constants are worked out.
     pub(super) source: Option<&'r Source>,
+    pub(super) ast: Option<&'r Ast>,
     pub(super) root: Option<Node<'r>>,
     /// Empty unless the cop asks for them.
     pub(super) comments: &'r [Comment],
@@ -106,6 +107,7 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
         Self {
             program,
             source: ast.map(Ast::source),
+            ast,
             root: ast.and_then(Ast::root),
             comments,
             settings,
@@ -1288,7 +1290,7 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
                 }
             }),
         }
-        result.map(|()| Value::Opaque("the result of `add_offense`"))
+        result.map(|()| Value::Opaque(ADDED))
     }
 
     pub(super) fn source(&self) -> &'r Source {

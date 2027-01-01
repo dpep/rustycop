@@ -1766,11 +1766,11 @@ impl<'x, 'l> Lowerer<'x, 'l> {
     }
 
     /// Whether this calls RuboCop's own method, which every version has had.
-    fn is_utils(&self, name: &str) -> bool {
+    fn is_from(&self, module: &str, name: &str) -> bool {
         let parts = self.parts();
         self.member(name).is_some_and(|index| {
             let home = parts.members[index].home;
-            self.modules[home].path == "RuboCop::Cop::Util"
+            self.modules[home].path == module
         })
     }
 
@@ -1788,7 +1788,14 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         if !locals.in_method {
             return self.escape(node, format!("`{name}`"));
         }
-        if name == "begins_its_line?" && args.len() == 1 && self.is_utils(name) {
+        if name == "leading_comment_lines"
+            && args.is_empty()
+            && self.is_from("RuboCop::Cop::FrozenStringLiteral", name)
+        {
+            return Expr::Static(Static::LeadingLines, args, at);
+        }
+        if name == "begins_its_line?" && args.len() == 1 && self.is_from("RuboCop::Cop::Util", name)
+        {
             return Expr::Static(Static::BeginsLine, args, at);
         }
         let callee = match self.me {
@@ -1983,7 +1990,15 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         if let (Some(args), [param]) = (args, &params[..]) {
             let after = (param.span().end - args.span().start) as usize;
             if args.source()[after..].contains(',') {
-                return Err(self.escape(args, "an unusual block parameter"));
+                if param.kind() != Kind::Arg {
+                    return Err(self.escape(args, "an unusual block parameter"));
+                }
+                let name = param.name().unwrap_or_default();
+                return Ok(Params::Each(Targets {
+                    before: vec![Target::Local(locals.declare(name))],
+                    rest: Some(None),
+                    after: Vec::new(),
+                }));
             }
         }
         let signature = self.signature(params, locals)?;

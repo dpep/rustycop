@@ -437,6 +437,8 @@ pub(super) enum Static {
     ExcludesFile,
     /// `begins_its_line?`
     BeginsLine,
+    /// RuboCop's `leading_comment_lines`.
+    LeadingLines,
     /// `Regexp.last_match`, in the block of a `scan`.
     LastMatch,
 }

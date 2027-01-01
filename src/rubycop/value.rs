@@ -7,6 +7,9 @@ use crate::tree::{Literal, Node, Slot};
 use std::cell::RefCell;
 use std::rc::Rc;
 
+/// No symbol, whatever RuboCop it is.
+pub(super) const ADDED: &str = "the result of `add_offense`";
+
 /// A string or a symbol's name.
 #[derive(Clone)]
 pub(super) enum Text<'r> {

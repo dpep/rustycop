@@ -470,7 +470,7 @@ impl<'r> Run<'r, '_, '_> {
 
     /// RuboCop's `processed_source.lines`: with an empty one after a final
     /// newline, and without what comes after `__END__`.
-    fn lines(&self) -> Box<dyn Iterator<Item = &'r str> + 'r> {
+    pub(super) fn lines(&self) -> Box<dyn Iterator<Item = &'r str> + 'r> {
         let source = self.source();
         match source.data_start() {
             Some(end) => Box::new(source.text()[..end as usize].lines()),
