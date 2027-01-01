@@ -61,6 +61,16 @@ pub(crate) struct LoadOptions {
     pub(crate) ignore_parent_exclusion: bool,
     pub(crate) ignore_unrecognized_cops: bool,
     pub(crate) preview: Option<bool>,
+    pub(crate) plugins: Arc<[PluginConfig]>,
+}
+
+/// What a plugin compiled into this program adds to config.
+#[derive(Clone, Debug)]
+pub(crate) struct PluginConfig {
+    pub(crate) name: String,
+    pub(crate) version: String,
+    pub(crate) default_yml: String,
+    pub(crate) cops: Vec<(String, CopInfo)>,
 }
 
 /// An extension: a plugin, or Ruby code named by `require`.
@@ -110,7 +120,8 @@ impl Loader {
             return invalid("malformed defaults");
         };
         absolute_excludes(&mut hash, &env.cwd)?;
-        Ok(Self {
+        let plugins = options.plugins.clone();
+        let mut loader = Self {
             env,
             options,
             defaults: Arc::new(Defaults {
@@ -125,7 +136,50 @@ impl Loader {
             gems: None,
             plugin_all_cops: Vec::new(),
             found_rubies: HashMap::new(),
-        })
+        };
+        for plugin in &*plugins {
+            loader.integrate_plugin(plugin)?;
+        }
+        Ok(loader)
+    }
+
+    /// Config that names the plugin later finds it loaded, as with a gem.
+    fn integrate_plugin(&mut self, plugin: &PluginConfig) -> Result<(), LoadError> {
+        let name = &plugin.name;
+        let parsed = yaml::parse(&plugin.default_yml);
+        let root = parsed
+            .map_err(|error| LoadError::Invalid(format!("{name}: {error}")))?
+            .root;
+        let Value::Map(config) = root else {
+            return invalid(format!("{name}: its defaults are not a mapping"));
+        };
+        let defaults = Arc::make_mut(&mut self.defaults);
+        for (cop, info) in &plugin.cops {
+            defaults.registry.add(cop, info.clone());
+        }
+        let extension = Extension {
+            name: name.clone(),
+            version: Some(plugin.version.clone()),
+        };
+        self.add_plugin_defaults(config)?;
+        Arc::make_mut(&mut self.defaults).extensions.push(extension);
+        Ok(())
+    }
+
+    fn add_plugin_defaults(&mut self, mut config: Map) -> Result<(), LoadError> {
+        let all_cops = self.defaults.hash.section("AllCops").cloned();
+        let added = config.section("AllCops").cloned();
+        let merged = merge_all_cops(
+            all_cops.unwrap_or_default(),
+            added.as_ref(),
+            &mut self.plugin_all_cops,
+        );
+        config.insert("AllCops", Value::Map(merged));
+        absolute_excludes(&mut config, &self.env.cwd)?;
+        let merged = self.merge_with_defaults(config, false, false);
+        let defaults = Arc::make_mut(&mut self.defaults);
+        defaults.hash = merge_plugin_config(&defaults.hash, merged);
+        Ok(())
     }
 
     /// The directory of the topmost Gemfile above the working directory.
@@ -382,34 +436,18 @@ impl Loader {
         for cop in ruby_cops::scan_gem(&gem.dir, &known) {
             defaults.registry.add(&cop.name, info(Some(cop.corrects)));
         }
-        // `inject_defaults!`, the older way, reads the file without inheritance.
-        let mut config = if gem.is_plugin {
-            self.load_file(&file, false)?.hash
-        } else {
-            names
-        };
-        let all_cops = self
-            .defaults
-            .hash
-            .section("AllCops")
-            .cloned()
-            .unwrap_or_default();
         if gem.is_plugin {
-            let added = config.section("AllCops").cloned();
-            let merged = merge_all_cops(all_cops, added.as_ref(), &mut self.plugin_all_cops);
-            config.insert("AllCops", Value::Map(merged));
-        }
-        absolute_excludes(&mut config, &self.env.cwd)?;
-
-        let merged = self.merge_with_defaults(config, !gem.is_plugin, false);
-        let obsoletion = std::fs::read_to_string(join(&gem.dir, "config/obsoletion.yml"));
-
-        let defaults = Arc::make_mut(&mut self.defaults);
-        defaults.hash = if gem.is_plugin {
-            merge_plugin_config(&defaults.hash, merged)
+            let config = self.load_file(&file, false)?.hash;
+            self.add_plugin_defaults(config)?;
         } else {
-            merged
-        };
+            // `inject_defaults!`, the older way, reads the file without inheritance.
+            let mut config = names;
+            absolute_excludes(&mut config, &self.env.cwd)?;
+            let merged = self.merge_with_defaults(config, true, false);
+            Arc::make_mut(&mut self.defaults).hash = merged;
+        }
+        let obsoletion = std::fs::read_to_string(join(&gem.dir, "config/obsoletion.yml"));
+        let defaults = Arc::make_mut(&mut self.defaults);
         if let Ok(text) = obsoletion {
             defaults
                 .obsoletions

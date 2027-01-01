@@ -75,6 +75,7 @@ fn report(scenario: &Map, project: &Project) -> String {
         ignore_parent_exclusion: on("ignore_parent_exclusion"),
         ignore_unrecognized_cops: on("ignore_unrecognized_cops"),
         preview: options.get("preview").and_then(Value::as_bool),
+        ..LoadOptions::default()
     };
     let selection = Selection {
         only: options.get("only").map(|only| strings(Some(only))),

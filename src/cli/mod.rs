@@ -12,9 +12,10 @@ mod style;
 mod tests;
 
 use crate::config::{
-    Config, ConfigStore, CopSet, Env, FindOptions, LoadError, Selection, Value, find_files,
-    relative, similar,
+    Config, ConfigStore, CopSet, Env, FindOptions, LoadError, LoadOptions, Selection, Value,
+    find_files, relative, similar,
 };
+use crate::cop::Plugin;
 use args::{Options, UsageError};
 use format::{Context, Format, Formatter, Totals};
 use lint::{Linter, Native, Request, Target};
@@ -42,6 +43,12 @@ struct Io<'a> {
 }
 
 pub fn main() -> ExitCode {
+    main_with(Vec::new())
+}
+
+/// The same with more cops than the built-in ones. Their defaults apply as if
+/// config had them under `plugins`.
+pub fn main_with(plugins: Vec<Plugin>) -> ExitCode {
     let args: Vec<String> = std::env::args_os()
         .skip(1)
         .map(|arg| arg.to_string_lossy().into_owned())
@@ -61,7 +68,7 @@ pub fn main() -> ExitCode {
         out: &mut BufWriter::with_capacity(1 << 16, stdout.lock()),
         err: &mut io::stderr(),
     };
-    run(&args, env, &mut io, &Native::new(crate::cops::all())).into()
+    run(&args, env, &mut io, &Native::with_plugins(plugins)).into()
 }
 
 /// Why a run ends without a result.
@@ -212,7 +219,10 @@ impl Run {
 
         let mut store = ConfigStore::new(
             env.clone(),
-            options.load.clone(),
+            LoadOptions {
+                plugins: linter.plugins(),
+                ..options.load.clone()
+            },
             options.config.as_deref(),
             options.force_default_config,
         )?;

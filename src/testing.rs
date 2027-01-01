@@ -1,8 +1,8 @@
 //! Run one cop on one piece of source, in-process. For tests of cops.
 
 use crate::cli::lint::{File, Inspected, Native};
-use crate::config::{ConfigError, CopConfig, CopSet, Selection, join};
-use crate::cop::CopDef;
+use crate::config::{Config, ConfigError, CopConfig, CopSet, Selection, join};
+use crate::cop::{CopDef, Plugin};
 use crate::engine::{Failure, Plans, Worker};
 use crate::source::NO_FILE;
 use std::cell::RefCell;
@@ -38,6 +38,18 @@ impl std::error::Error for LintError {}
 /// The cops this crate comes with.
 pub fn built_in_cops() -> Vec<CopDef> {
     crate::cops::all()
+}
+
+/// The config of a plugin's cop in a project that has none: RuboCop's defaults,
+/// with the plugin's.
+///
+/// # Errors
+/// When the plugin's `default.yml` is invalid.
+pub fn default_config(plugin: &Plugin, cop: &str) -> Result<CopConfig, ConfigError> {
+    let config = Config::of_plugin(plugin.config());
+    Ok(config
+        .map_err(|error| ConfigError(error.to_string()))?
+        .cop(cop))
 }
 
 /// Lints `source` with one cop, as the command line does with `--only`.

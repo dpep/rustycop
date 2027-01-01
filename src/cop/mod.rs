@@ -7,7 +7,7 @@ pub use cx::Cx;
 pub(crate) use cx::{Found, Hook, Problem, Scratch, Suppresses};
 pub use fixer::Fixer;
 
-use crate::config::{ConfigError, CopConfig};
+use crate::config::{ConfigError, CopConfig, CopInfo, PluginConfig};
 use crate::source::Span;
 use crate::tree::{Kind, Node};
 use std::borrow::Cow;
@@ -81,12 +81,34 @@ impl CopMeta {
     }
 }
 
-/// A department of cops and its `default.yml`.
+/// Cops and their `default.yml`, for `cli::main_with`.
 pub struct Plugin {
+    /// What config may list under `plugins`, such as `rubocop-discourse`.
     pub name: Cow<'static, str>,
     pub version: Cow<'static, str>,
     pub default_yml: Cow<'static, str>,
     pub cops: Vec<CopDef>,
+}
+
+impl Plugin {
+    pub(crate) fn config(&self) -> PluginConfig {
+        let info = |cop: &CopDef| CopInfo {
+            corrects: None,
+            min_ruby: cop.meta.min_ruby,
+            max_ruby: cop.meta.max_ruby,
+            origin: Some(self.name.to_string()),
+        };
+        let cops = self
+            .cops
+            .iter()
+            .map(|cop| (cop.name.to_string(), info(cop)));
+        PluginConfig {
+            name: self.name.to_string(),
+            version: self.version.to_string(),
+            default_yml: self.default_yml.to_string(),
+            cops: cops.collect(),
+        }
+    }
 }
 
 /// Which nodes a cop is called for. Narrow is fast.

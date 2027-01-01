@@ -1,0 +1,3 @@
+Discourse/Services/EmptyLinesAroundBlocks:
+  Description: Put empty lines around the multiline step blocks of a service.
+  Enabled: true

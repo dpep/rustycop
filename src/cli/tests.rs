@@ -4,7 +4,7 @@
 use super::lint::{FileReport, Linter, Native, Offense, Request, Target};
 use super::{Io, run};
 use crate::config::{Env, Map, Value, yaml};
-use crate::cop::{Cop, CopDef, CopMeta, Cx, Interests, Severity};
+use crate::cop::{Cop, CopDef, CopMeta, Cx, Interests, Plugin, Severity};
 use crate::engine::{Correction, Edit, Location};
 use crate::source::{Source, Span};
 use crate::tree::Node;
@@ -218,12 +218,44 @@ impl Cop for NoBad {
     }
 }
 
-fn native(name: &'static str) -> Native {
-    Native::new([CopDef {
+fn no_bad(name: &'static str) -> CopDef {
+    CopDef {
         name: name.into(),
         meta: CopMeta::default(),
         new: Arc::new(|_| Ok(Box::new(NoBad))),
-    }])
+    }
+}
+
+fn native(name: &'static str) -> Native {
+    Native::new([no_bad(name)])
+}
+
+#[test]
+fn a_plugin_brings_its_defaults_and_config_changes_them() {
+    let defaults = "House/NoBad: {Enabled: true, Severity: error}\nHouse/Off: {Enabled: false}\n";
+    let linter = Native::with_plugins(vec![Plugin {
+        name: "rubocop-house".into(),
+        version: "1.0".into(),
+        default_yml: defaults.into(),
+        cops: vec![no_bad("House/NoBad"), no_bad("House/Off")],
+    }]);
+    let config = "plugins: rubocop-house\nHouse/NoBad: {Exclude: [skipped.rb]}\n";
+    let files = [
+        (".rubocop.yml", config.to_string()),
+        ("a.rb", "bad\n".to_string()),
+        ("skipped.rb", "bad\n".to_string()),
+    ];
+    let project = Project::new("plugin", files);
+    let (status, out, err) = project.run("-f e --no-fallback", "", &linter);
+    assert_eq!(
+        out, "@/a.rb:1:1: E: [Correctable] House/NoBad: Use `good`.\n",
+        "{err}"
+    );
+    assert_eq!(status, 1);
+
+    std::fs::remove_file(format!("{}/.rubocop.yml", project.root)).unwrap();
+    let (_, out, _) = project.run("-f e --no-fallback", "", &linter);
+    assert_eq!(out.matches("House/NoBad").count(), 2, "{out}");
 }
 
 #[test]

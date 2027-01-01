@@ -23,9 +23,9 @@ pub(crate) mod yaml;
 
 pub(crate) use discovery::{FindOptions, find_files};
 pub(crate) use gems::locked_gems;
-pub(crate) use loader::{Extension, LoadError, LoadOptions};
+pub(crate) use loader::{Extension, LoadError, LoadOptions, PluginConfig};
 pub(crate) use paths::{Env, join, relative};
-pub(crate) use registry::{Registry, RubyVersion, department_of};
+pub(crate) use registry::{CopInfo, Registry, RubyVersion, department_of};
 pub(crate) use selection::{CopMask, CopSet, Selection};
 pub(crate) use similar::similar;
 pub(crate) use store::ConfigStore;
@@ -115,6 +115,19 @@ impl Config {
             target_rails: OnceLock::new(),
             files: discovery::FileRules::default(),
         }
+    }
+
+    /// RuboCop's defaults and a plugin's, for a project in `/project`.
+    pub(crate) fn of_plugin(plugin: PluginConfig) -> Result<Arc<Self>, LoadError> {
+        let env = Env {
+            cwd: PROJECT.into(),
+            ..Env::default()
+        };
+        let options = LoadOptions {
+            plugins: [plugin].into(),
+            ..LoadOptions::default()
+        };
+        ConfigStore::new(env, options, None, true)?.for_cwd()
     }
 
     pub(crate) fn registry(&self) -> &Registry {

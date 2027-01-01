@@ -1,7 +1,7 @@
 //! Between the command line and the engine: one file in, its offenses out.
 
-use crate::config::{CopMask, CopSet, Value};
-use crate::cop::{CopDef, Severity};
+use crate::config::{CopMask, CopSet, PluginConfig, Value};
+use crate::cop::{CopDef, Plugin, Severity};
 use crate::directive::{Directives, Found, Judge, REDUNDANT_DISABLE, redundant};
 use crate::engine::{
     ActiveCop, CopError, Correction, Edit, Failure, Location, Plans, Report, Worker, in_parallel,
@@ -40,6 +40,11 @@ pub(crate) struct Request {
 pub(crate) trait Linter {
     /// Whether it has this cop.
     fn has(&self, cop: &str) -> bool;
+
+    /// What its plugins add to config.
+    fn plugins(&self) -> Arc<[PluginConfig]> {
+        Arc::default()
+    }
 
     /// Lints the targets in any order, and hands each report over in the order
     /// of `targets`, as early as it can. Stops when `each` breaks.
@@ -106,6 +111,7 @@ pub(crate) struct Inspected {
 /// Runs cops in this process.
 pub(crate) struct Native {
     cops: FxHashMap<String, CopDef>,
+    plugins: Arc<[PluginConfig]>,
     threads: usize,
 }
 
@@ -114,7 +120,19 @@ impl Native {
         let cops = cops.into_iter().map(|cop| (cop.name.to_string(), cop));
         Self {
             cops: cops.collect(),
+            plugins: Arc::default(),
             threads: std::thread::available_parallelism().map_or(1, usize::from),
+        }
+    }
+
+    /// The built-in cops and those of plugins, which win over built-in ones of
+    /// the same name.
+    pub(crate) fn with_plugins(plugins: Vec<Plugin>) -> Self {
+        let configs = plugins.iter().map(Plugin::config).collect();
+        let cops = plugins.into_iter().flat_map(|plugin| plugin.cops);
+        Self {
+            plugins: configs,
+            ..Self::new(crate::cops::all().into_iter().chain(cops))
         }
     }
 
@@ -311,6 +329,10 @@ impl Native {
 impl Linter for Native {
     fn has(&self, cop: &str) -> bool {
         cop == SYNTAX || cop == REDUNDANT_DISABLE || self.cops.contains_key(cop)
+    }
+
+    fn plugins(&self) -> Arc<[PluginConfig]> {
+        self.plugins.clone()
     }
 
     fn lint(
