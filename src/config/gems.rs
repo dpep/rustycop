@@ -600,6 +600,8 @@ fn ruby_gem_path(env: &Env) -> Vec<String> {
     let output = std::process::Command::new("ruby")
         .args(["--disable-gems", "-rrubygems", "-e", "puts Gem.path"])
         .current_dir(&env.cwd)
+        .env_clear()
+        .envs(&env.vars)
         .output();
     let Ok(output) = output else {
         return Vec::new();
