@@ -1,6 +1,7 @@
 // Written by script/cops.py.
 
 mod guard_clause;
+mod hash_syntax;
 mod nested_ternary_operator;
 mod redundant_parentheses;
 mod redundant_self;
@@ -12,6 +13,7 @@ use crate::plugin::CopDef;
 
 pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(guard_clause::def());
+    cops.push(hash_syntax::def());
     cops.push(nested_ternary_operator::def());
     cops.push(redundant_parentheses::def());
     cops.push(redundant_self::def());
