@@ -85,7 +85,7 @@ impl Search<'_> {
     /// `None` for an effect, or for what isn't understood.
     fn method(&mut self, index: usize, args: Vec<About>) -> Option<About> {
         let method = &self.program.methods[index];
-        if self.depth > 8 || args.len() != method.params {
+        if self.depth > 8 || Some(args.len()) != method.params.plain() {
             return None;
         }
         self.depth += 1;

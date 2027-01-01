@@ -1,0 +1,130 @@
+def answer = add(1) + add(1, 5)
+def add(a, b = a + 1)
+  a + b
+end
+
+def answer = [all(1), all(1, 2), all(1, 2, 3, 4)]
+def all(a, b = :b, *rest) = [a, b, rest]
+
+def answer = [pick(1, 2), pick(1, 2, 3), pick(1, 2, 3, 4, 5)]
+def pick(a, b = :b, *rest, c) = [a, b, rest, c]
+
+def answer = [named(1, to: 2), named(1, to: 2, by: 3), named(1, by: 4, to: 5, a: 6)]
+def named(from, to:, by: from + to, **rest) = [from, to, by, rest.to_a]
+
+def answer = [last(a: 1).to_a, last({ a: 1 }).to_a, last('a' => 1).to_a]
+def last(options) = options
+
+def answer = [with({ a: 1 }).to_a, with(a: 1).to_a]
+def with(options = {}, **rest) = [options.size, rest.size]
+
+def answer = apart([1, [2, 3]])
+def apart((a, (b, c))) = [a, b, c]
+
+def answer
+  found = []
+  two { |n| found << n }
+  found
+end
+def two
+  yield 1
+  yield 2
+end
+
+def answer = two { |a, b| [a, b] } + two { |a| [a] } + two { [_1] } + two { [it] } + two { |*a| a }
+def two = yield(1, 2)
+
+def answer = one { |a, b| [a, b] } + one { |a| a } + one { _1 } + one { |*a| a }
+def one = yield([1, 2])
+
+def answer = [asks { 1 }, asks, asks(&nil)]
+def asks = block_given?
+
+def answer
+  each_one([1, 2, 3]) { |n| return n * 10 if n == 2 }
+  :none
+end
+def each_one(list, &block) = list.each(&block)
+
+def answer = [each_one([1, 2, 3]) { |n| break n * 10 if n == 2 }, :after]
+def each_one(list, &block) = list.each(&block)
+
+def answer = [each_one([1, 2, 3]) { |n| next 5 if n == 2; n }, :after]
+def each_one(list, &block) = list.map(&block)
+
+def answer
+  inner = [1, 2].map { |n| [3, 4].each { |m| break m * n if m > 3 } }
+  [inner, outer]
+end
+def outer
+  [1, 2].each { |n| [3, 4].each { |m| return [n, m] } }
+end
+
+def answer = [call_it(2) { |n| n + 1 }, call_it(2)]
+def call_it(n, &block) = block ? block.call(n) : block
+
+def answer = [1, 2, 3].map(&method(:double))
+def double(n) = n * 2
+
+def answer
+  n = 0
+  while true
+    n += 1
+    next if n < 3
+    break if n > 5
+  end
+  n
+end
+
+def answer
+  n = 0
+  found = while n < 5
+    n += 1
+    break n if n == 3
+  end
+  [n, found]
+end
+
+def answer
+  first, (second, *rest), last = 1, [2, 3, 4], 5
+  *most, final = [1, 2, 3]
+  one, two = 1
+  [first, second, rest, last, most, final, one, two]
+end
+
+def answer
+  @count = 0
+  @a, @b = 1, 2
+  count(3)
+  [@count, @a, @b]
+end
+def count(n)
+  return if n.zero?
+  @count += 1
+  count(n - 1)
+end
+
+def answer = walk([1, [2, [3]]], [])
+def walk(list, found)
+  list.each { |item| item.is_a?(Array) ? walk(item, found) : found << item }
+  found
+end
+
+def answer = outer { |n| n + 1 }
+def outer(&block) = middle(&block) * 2
+def middle = yield(1) + yield(2)
+
+def answer = [splat(*[1, 2]), splat(0, *%w[a b], 3)]
+def splat(*all) = all
+
+def answer
+  seen = Hash.new { |hash, key| hash[key] = [] }
+  %w[a bb c].each { |text| seen[text.size] << text }
+  seen.to_a
+end
+
+def answer
+  a = 1
+  b = [1, 2].map { |n; a| a = n; a }
+  [a, b]
+end

@@ -188,3 +188,109 @@ if nil then 1 end
 /a#{"b"}c/.source
 "xabcx".match?(/a#{"B"}c/i)
 "a b"[/a (?<second>.)/]
+{ a: 1, 'b' => [2] }[:a]
+{ a: 1 }['a']
+{ a: 1, a: 2 }.size
+{ a: 1 }.fetch(:b, 3)
+{ a: 1 }.fetch(:b) { |key| key.to_s }
+{ a: { b: [5, 6] } }.dig(:a, :b, 1)
+{ a: nil }.dig(:a, :b)
+{ a: 1, b: 2 }.key?(:b)
+{ a: 1, b: 2 }.map { |key, value| "#{key}#{value}" }
+{ a: 1, b: 2 }.map { |pair| pair }
+{ a: 1, b: 2 }.map { _1 }
+{ a: 1, b: 2 }.map { it.first }
+{ a: 1, b: 2 }.select { |key| key == :a }.keys
+{ a: 1, b: 2 }.select { |key, value| value == 2 }.values
+{ a: 1, b: 2 }.reject { _1 == :a }.to_a
+{ a: 1, b: 2 }.find { |key, value| value > 1 }
+{ a: 1, b: 2 }.any? { |key, value| value > 1 }
+{ a: 1, b: 2 }.count { |pair| pair.last > 1 }
+{ a: 1, b: 2 }.sum { |key, value| value }
+{ a: 1, b: 2 }.each_with_index.map { |(key, value), index| [key, value, index] }
+{ a: 1, b: 2 }.each_with_object([]) { |(key, value), all| all << value << key }
+{ a: 1, b: 2 }.partition { |key, value| value == 1 }
+{ a: 1, b: 2 }.sort_by { |key, value| -value }
+{ a: 1, b: 2 }.flat_map { |key, value| [key] * value }
+{ a: 1, b: 2 }.filter_map { |key, value| key if value == 2 }
+{ a: 1, b: 2 }.min_by { |key, value| value }
+{ a: 1, b: 2 }.transform_values { |value| value + 1 }.values
+{ a: 1, b: 2 }.to_h { |key, value| [value, key] }[1]
+{ a: 1 }.merge({ b: 2 }, { a: 3 }).to_a
+{ a: 1, **{ b: 2 } }.keys
+{ a: 1 }.each { |key, value| key } == { a: 1 }
+{ a: 1, b: 2 } == { b: 2, a: 1 }
+{ a: 1 } == { a: 2 }
+{ [1, 'a'] => 1 }[[1, 'a']]
+{ 1 => :a }[1.0]
+{}.empty? && {}.none?
+{ a: 1 }.first
+{ a: 1, b: 2 }.include?(:a)
+%w[a bb cc].group_by(&:size).to_a
+%w[a bb cc].group_by { |text| text[0] }.values
+%w[a b a].tally.to_a
+%w[a b].zip([1]).to_h.to_a
+%w[a b].each_with_index.to_h.to_a
+Hash.new(0)[:a]
+Hash.new { |hash, key| hash[key] = key.to_s * 2 }[:a]
+Hash.new { |hash, key| hash[key] = [] }.then { |hash| hash[:a] << 1; hash[:a] << 2; hash.to_a }
+[1, 2, 3].then { |list| [list.pop, list.shift, list] }
+[1, 2].push(3, 4).concat([5]).unshift(0)
+[3, 1, 2].reverse_each.map { |n| n * 2 }
+[3, 1, 2].max_by { |n| n }
+[1, 2, 3, 4, 5].each_slice(2).to_a
+[1, 2, 3, 4].each_cons(3).to_a.map(&:sum)
+[1, 'a', :b, nil].grep(String)
+%w[ab cd].grep(/b/) { |text| text.upcase }
+[1, 2, 3].drop_while { |n| n < 2 }
+[1, 2, 3].sum { |n| n * 2 }
+%w[a b c].uniq { |text| text == 'c' }
+[[1, 2], [3, 4]].map { |a, b| a + b }
+[[1, [2, 3]]].map { |a, (b, c)| [a, b, c] }
+[[1, 2, 3]].map { |a, *b| [a, b] }
+[[1, 2, 3]].map { |*a, b| [a, b] }
+[[1, 2, 3]].map { |*a| a }
+[[1], [2, 3]].map { |a, *, b| [a, b] }
+[1, 2].each_with_object([]) { _2 << _1 }
+[[3, 'c'], [1, 'a']].sort
+[[1, [5]]].dig(0, 1, 0)
+['a', *[1, 2], *nil].size
+File.basename('/a/b_spec.rb')
+File.basename('/a/b_spec.rb', '.rb')
+File.basename('a/b.c.rb', '.*')
+File.basename('/a/.rb', '.*')
+File.basename('a/b/')
+File.basename('/')
+File.extname('/a.b/c')
+File.extname('/a.b/c.rb')
+File.extname('.bashrc')
+File.extname('a.')
+File.dirname('/a/b.rb')
+File.dirname('b.rb')
+File.dirname('/b.rb')
+File.dirname('a//b')
+File.join('a', 'b', 'c.rb')
+File.join('a/', '/b')
+File.join('a/', 'b')
+File.join('', 'b')
+Regexp.escape("a.b c-d_[e]\n#")
+'añb'.bytesize
+'a'.valid_encoding?
+'añ'.chars
+'a1b22'.scan(/\d+/)
+'a1b22'.scan(/([a-z])(\d)/)
+'a-b'.tr('ab', 'xy')
+'abc'.tr('abc', 'x')
+'Abc'.casecmp?('aBC')
+'añb'.index('b')
+'abc'.start_with?(/b/)
+'abc'.start_with?(/a./)
+'%<a>s-%<b>d' % { a: 'x', b: 2 }
+'%{a}' % { a: 'x' }
+[1, 2].dup << 3
+case :b when *%i[a b] then 1 else 2 end
+case 'x' when *%w[a b], 'c' then 1 else 2 end
+[1, [2]].eql?([1, [2]])
+{ a: 1 }.is_a?(Hash)
+%w[a b].each_with_index.select { |text, index| index == 1 }
+nil.to_h.keys

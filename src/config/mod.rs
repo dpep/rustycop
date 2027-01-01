@@ -39,7 +39,7 @@ pub(crate) use validate::SEVERITIES;
 pub(crate) use regexp::regexp_to_s;
 
 pub use regexp::RubyRegex;
-pub(crate) use regexp::{GaveUp, Group, take_gave_up};
+pub(crate) use regexp::{GaveUp, Group, split_literal, take_gave_up};
 pub use value::{Map, Value};
 
 use crate::cop::Severity;
@@ -418,6 +418,11 @@ impl CopConfig {
     /// project in `/project`.
     pub fn from_sections(cop: &str, sections: Map) -> Self {
         Arc::new(Config::of_sections(sections, cop)).cop(cop)
+    }
+
+    /// All of them: RuboCop's `cop_config`.
+    pub(crate) fn options(&self) -> &Map {
+        &self.options
     }
 
     pub(crate) fn whole(&self) -> &Arc<Config> {

@@ -14,6 +14,9 @@ impl<'r> Run<'r, '_, '_> {
     pub(super) fn node(&self, method: Method, node: Node<'r>, x: &Args<'_, 'r>) -> Found<'r> {
         let kind = node.kind();
         let kinds = nodes_with(method.name());
+        if method == Method::RespondsTo {
+            return self.node_with_args(method, node, x);
+        }
         if !kinds.contains(kind) {
             return Ok(None);
         }
@@ -141,6 +144,7 @@ impl<'r> Run<'r, '_, '_> {
             | Method::RightSibling
             | Method::LeftSiblings
             | Method::RightSiblings => self.siblings(method, node, x)?,
+            Method::WhenBranches => Value::nodes(node.when_branches()),
             _ => return Ok(None),
         }))
     }
@@ -169,6 +173,14 @@ impl<'r> Run<'r, '_, '_> {
             return Ok(None);
         }
         Ok(Some(match (method, x.args) {
+            (Method::RespondsTo, [Value::Sym(name)]) => {
+                // Objects have more, which nobody noted.
+                let kinds = nodes_with(name);
+                if kinds == Kinds::default() {
+                    return Ok(None);
+                }
+                Value::Bool(kinds.contains(node.kind()))
+            }
             (Method::IsCalled, [Value::Sym(name) | Value::Str(name)]) => {
                 Value::Bool(node.is_method(name))
             }
@@ -195,6 +207,22 @@ impl<'r> Run<'r, '_, '_> {
     fn walk(&self, method: Method, node: Node<'r>, x: &Args<'_, 'r>) -> Found<'r> {
         if !x.keywords.is_empty() {
             return Ok(None);
+        }
+        if let Method::EachKey | Method::EachValue | Method::EachPair = method {
+            let (Some(given), []) = (&x.call.given, x.args) else {
+                return Ok(None);
+            };
+            let parts = |part: Node<'r>| match (node.kind(), method) {
+                (Kind::Array, _) => vec![Value::Node(part)],
+                (_, Method::EachKey) => vec![Value::node(part.key())],
+                (_, Method::EachValue) => vec![Value::node(part.pair_value())],
+                _ => vec![Value::node(part.key()), Value::node(part.pair_value())],
+            };
+            let is_pair = |part: &Node<'r>| node.kind() == Kind::Array || part.kind() == Kind::Pair;
+            for part in node.children().filter(is_pair) {
+                self.run_given(given, &parts(part), x.call.at, x.base)?;
+            }
+            return Ok(Some(Value::Node(node)));
         }
         let nodes: Box<dyn Iterator<Item = Node<'r>> + 'r> = match method {
             Method::EachAncestor => Box::new(node.ancestors()),
@@ -281,6 +309,35 @@ impl<'r> Run<'r, '_, '_> {
             (Method::Begin, [], []) => Value::Range(span.at_start()),
             (Method::End, [], []) => Value::Range(span.at_end()),
             (Method::SourceLine, [], []) => Value::str(source.line_text(source.line(span.start))),
+            (Method::SourceBuffer, [], []) => Value::Buffer,
+            (Method::Resize, [Value::Int(size)], []) => {
+                let end = i64::from(source.char_offset(span.start)).checked_add(*size);
+                let end = end.and_then(|end| self.byte_at(end));
+                match end.and_then(|end| in_order(span.start, end)) {
+                    Some(span) => Value::Range(span),
+                    None => return Ok(None),
+                }
+            }
+            (Method::Intersect, [Value::Range(other)], []) => {
+                let (start, end) = (span.start.max(other.start), span.end.min(other.end));
+                match in_order(start, end) {
+                    Some(span) => Value::Range(span),
+                    None => return Ok(None),
+                }
+            }
+            (Method::Contains, [Value::Range(other)], []) => {
+                let (before, after) = (other.start.cmp(&span.start), span.end.cmp(&other.end));
+                let least = if other.is_empty() { 2 } else { 1 };
+                Value::Bool(before as i8 + after as i8 >= least)
+            }
+            (Method::Overlaps, [Value::Range(other)], []) => {
+                let is_apart = if span.is_empty() && other.is_empty() {
+                    span.start != other.start
+                } else {
+                    span.start >= other.end || other.start >= span.end
+                };
+                Value::Bool(!is_apart)
+            }
             (Method::Join, [Value::Range(other)], []) => Value::Range(span.join(*other)),
             (Method::Is, texts, []) => {
                 let mut is = false;
@@ -364,6 +421,28 @@ impl<'r> Run<'r, '_, '_> {
                     _ => Value::Nil,
                 }
             }
+            (Value::Source, Method::At, _) => {
+                let lines = List::frozen(self.lines().map(Value::str).collect());
+                self.charge(lines.len(), x.call.at)?;
+                return self.array(Method::At, &lines, x);
+            }
+            (Value::Buffer, Method::Name, []) => match path {
+                Some(path) => Value::str(path),
+                None => return Ok(None),
+            },
+            (Value::Buffer, Method::SourceLine | Method::LineRange, [Value::Int(line)]) => {
+                let line = u32::try_from(*line).ok();
+                match line.filter(|line| (1..=source.line_count()).contains(line)) {
+                    Some(line) if method == Method::SourceLine => {
+                        Value::str(source.line_text(line))
+                    }
+                    Some(line) => Value::Range(source.line_span(line)),
+                    None => return Ok(None),
+                }
+            }
+            (Value::Buffer, Method::SourceRange, []) => {
+                Value::Range(Span::new(0, source.text().len() as u32))
+            }
             (Value::Buffer, Method::Source, []) => Value::str(source.text()),
             _ => return Ok(None),
         }))
@@ -391,6 +470,8 @@ impl<'r> Run<'r, '_, '_> {
         let span = match at {
             Value::Node(node) if node.has_span() => node.span(),
             Value::Range(span) => *span,
+            // RuboCop asks it for its place.
+            Value::Comment(comment) => comment.span,
             _ => return self.escape(x.call.at, format!("an edit of {}", at.class_name())),
         };
         let source = self.source();

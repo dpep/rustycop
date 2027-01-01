@@ -22,7 +22,7 @@ fn main() {
         .collect();
     let files: Vec<(&str, &str)> = files.iter().map(|(a, b)| (&**a, &**b)).collect();
     let mut cops = Vec::new();
-    for found in rustycop::rubycop::read(&files) {
+    for found in rustycop::rubycop::read(&files, &[]) {
         match found.cop {
             Ok(cop) => {
                 eprintln!("{}: runs, {:?}", found.name, cop.interests());

@@ -6,7 +6,10 @@
 //! cop, and something in a method that only Ruby can do, which hands over the
 //! files that get there. Nothing is ever guessed.
 
+mod classes;
+mod comments;
 mod facts;
+mod hashes;
 mod ir;
 mod lists;
 mod lower;
@@ -16,6 +19,7 @@ mod nodes;
 mod read;
 mod regex;
 mod run;
+mod settings;
 mod state;
 mod value;
 
@@ -29,6 +33,7 @@ use crate::tree::{Kind, Node};
 use ir::{Callee, Program};
 use read::Library;
 use run::Run;
+use settings::Settings;
 use state::Kept;
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::Arc;
@@ -49,16 +54,28 @@ pub struct RubyCop {
     compiled: Arc<Compiled>,
 }
 
-/// The cops in these files, given as path and code. What a cop needs from
-/// another file is only found if that file is there too.
-pub fn read(files: &[(&str, &str)]) -> Vec<Found> {
-    let library = Library::read(files);
+/// The cops in these files, given as path and code.
+///
+/// `others` is code that they use, in the same form: helpers, and the files of
+/// RuboCop and its plugins that have a mixin or superclass of theirs. A cop that
+/// needs something from a file that is in neither goes to Ruby.
+///
+/// A cop here may have the name of one of RuboCop's own, which it then changes.
+/// That one must not run as if nothing had happened.
+pub fn read(files: &[(&str, &str)], others: &[(&str, &str)]) -> Vec<Found> {
+    let library = Library::read(files, others);
     let modules = library.modules();
-    let cops = modules.iter().filter(|module| read::is_cop(module));
+    // Any cop may use what couldn't be read, or was changed.
+    let mut everywhere = library.broken.clone();
+    everywhere.extend(read::changes_rubocop(&library, &modules));
+    let cops = read::cops(&library, &modules).into_iter();
     cops.filter_map(|cop| {
         Some(Found {
-            name: read::cop_name(&cop.path)?,
-            cop: compile(&library, &modules, cop),
+            name: read::cop_name(&modules[cop].path)?,
+            cop: match everywhere.is_empty() {
+                true => compile(&library, &modules, cop),
+                false => Err(everywhere.clone()),
+            },
         })
     })
     .collect()
@@ -81,7 +98,12 @@ impl RubyCop {
 
     pub fn def(&self) -> CopDef {
         let cop = self.compiled.clone();
-        CopDef::new(self.name.clone(), move |_| Ok(Running(cop.clone())))
+        CopDef::new(self.name.clone(), move |config| {
+            Ok(Running {
+                settings: Settings::new(&cop.program.sections, config),
+                cop: cop.clone(),
+            })
+        })
     }
 }
 
@@ -101,21 +123,30 @@ struct Compiled {
 fn compile(
     library: &Library,
     modules: &[read::Module<'_>],
-    cop: &read::Module<'_>,
+    cop: usize,
 ) -> Result<RubyCop, Vec<Refusal>> {
     let mut refusals = Vec::new();
     let parts = read::parts(library, modules, cop, &mut refusals);
     if !refusals.is_empty() {
         return Err(refusals);
     }
-    let mut lowerer = lower::Lowerer::new(library, modules, cop, &parts);
+    let mut lowerer = lower::Lowerer::new(library, modules, &parts);
     let mut method = |name: &str| match lowerer.callee(name) {
         Some(Ok(Callee::Method(index))) => Ok(Some(index)),
         Some(Ok(Callee::Matcher(_))) | None => Ok(None),
         Some(Err(refusal)) => Err(refusal),
     };
     let mut hooks = Vec::new();
-    for member in parts.members.iter().filter(|member| member.is_public) {
+    let mut seen = Vec::new();
+    for member in &parts.members {
+        // The first of a name is the one that counts.
+        if seen.contains(&&*member.name) {
+            continue;
+        }
+        seen.push(&*member.name);
+        if !member.is_public {
+            continue;
+        }
         let hook = member.name.strip_prefix("on_").map(|name| (name, true));
         let hook = hook.or(member.name.strip_prefix("after_").map(|name| (name, false)));
         let Some((kind, enter)) = hook else { continue };
@@ -143,20 +174,15 @@ fn compile(
     });
     lowerer.finish();
     lowerer.program.message_method = message_method;
-    lowerer.program.message_constant = lowerer.constant("MSG").ok();
-    let restrict = match lowerer.has_constant("RESTRICT_ON_SEND") {
-        false => None,
-        true => match lowerer.constant("RESTRICT_ON_SEND") {
-            Ok(index) => names_in(&lowerer.program.constants[index]),
-            Err(what) => {
-                refusals.push(Refusal {
-                    path: library.files[usize::from(cop.file)].path.clone(),
-                    line: cop.node.first_line(),
-                    what,
-                });
-                None
-            }
-        },
+    lowerer.program.message_constant = lowerer.own_constant("MSG").and_then(Result::ok);
+    let restrict = match lowerer.own_constant("RESTRICT_ON_SEND") {
+        None => None,
+        Some(Ok(index)) => names_in(&lowerer.program.constants[index]),
+        Some(Err(what)) => {
+            let at = library.place(modules[cop].file, modules[cop].node);
+            refusals.push(library.refusal(at, what));
+            None
+        }
     };
     if !refusals.is_empty() {
         return Err(refusals);
@@ -184,7 +210,7 @@ fn compile(
     }
     compiled.interests = compiled.find_interests();
     Ok(RubyCop {
-        name: read::cop_name(&cop.path).expect("only these are compiled"),
+        name: read::cop_name(&modules[cop].path).expect("only these are compiled"),
         compiled: Arc::new(compiled),
     })
 }
@@ -242,13 +268,22 @@ impl Compiled {
     }
 
     /// Runs one of the cop's methods, and keeps what it changed.
-    fn call<'a>(&self, method: usize, node: Option<Node<'a>>, cx: &mut Cx<'a>) {
+    fn call<'a>(
+        &self,
+        method: usize,
+        node: Option<Node<'a>>,
+        settings: &Settings,
+        cx: &mut Cx<'a>,
+    ) {
         let mut kept = std::mem::take(cx.state::<Kept>());
         // A panic is an edit that RuboCop would raise for.
         let result = catch_unwind(AssertUnwindSafe(|| {
-            let state = kept.restore(cx, self.program.ivars.len());
-            let (source, root) = (cx.source(), cx.root());
-            let run = Run::new(&self.program, Some(source), root, Some(cx), state);
+            let state = kept.restore(
+                cx,
+                [&self.program.constants, &settings.values],
+                &self.program.ivars,
+            );
+            let run = Run::new(&self.program, settings, Some(cx.ast), Some(cx), state);
             if let Some(method) = self.initializer
                 && kept.start()
             {
@@ -280,39 +315,42 @@ impl Compiled {
     }
 }
 
-struct Running(Arc<Compiled>);
+struct Running {
+    cop: Arc<Compiled>,
+    settings: Settings,
+}
 
 impl Cop for Running {
     fn interests(&self) -> Interests {
-        self.0.interests.clone()
+        self.cop.interests.clone()
     }
 
     fn on_start<'a>(&self, cx: &mut Cx<'a>) {
-        match self.0.on_start {
-            Some(method) => self.0.call(method, None, cx),
+        match self.cop.on_start {
+            Some(method) => self.cop.call(method, None, &self.settings, cx),
             None => cx.not_overridden(crate::cop::Hook::Start),
         }
     }
 
     fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
-        if let Some(method) = self.0.enter[node.kind() as usize]
-            && !self.0.is_restricted(node)
+        if let Some(method) = self.cop.enter[node.kind() as usize]
+            && !self.cop.is_restricted(node)
         {
-            self.0.call(method, Some(node), cx);
+            self.cop.call(method, Some(node), &self.settings, cx);
         }
     }
 
     fn on_leave<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
-        if let Some(method) = self.0.leave[node.kind() as usize]
-            && !self.0.is_restricted(node)
+        if let Some(method) = self.cop.leave[node.kind() as usize]
+            && !self.cop.is_restricted(node)
         {
-            self.0.call(method, Some(node), cx);
+            self.cop.call(method, Some(node), &self.settings, cx);
         }
     }
 
     fn on_end<'a>(&self, cx: &mut Cx<'a>) {
-        match self.0.on_end {
-            Some(method) => self.0.call(method, None, cx),
+        match self.cop.on_end {
+            Some(method) => self.cop.call(method, None, &self.settings, cx),
             None => cx.not_overridden(crate::cop::Hook::End),
         }
     }

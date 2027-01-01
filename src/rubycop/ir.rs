@@ -1,8 +1,9 @@
 //! A cop, ready to run: what `lower` makes of its source.
 
-use super::facts::Kinds;
+use super::facts::{Kinds, nodes_of_class};
 use super::value::Const;
 use crate::pattern::Pattern;
+use crate::tree::Kind;
 use std::sync::Arc;
 
 /// Something that only Ruby can do, and where the cop does it.
@@ -36,8 +37,12 @@ pub(super) struct Program {
     pub(super) methods: Vec<Method>,
     pub(super) matchers: Vec<Matcher>,
     pub(super) constants: Vec<Const>,
-    /// The instance variables' names.
+    /// The instance variables' names, and `Foo.bar` for what a module holds.
     pub(super) ivars: Vec<String>,
+    /// The settings it reads.
+    pub(super) sections: Vec<Section>,
+    /// Whether the cop looks at comments.
+    pub(super) wants_comments: bool,
     /// Whether the cop extends `AutoCorrector`. RuboCop raises when one that
     /// doesn't makes an edit.
     pub(super) corrects: bool,
@@ -61,11 +66,86 @@ impl Program {
 #[derive(Debug)]
 pub(super) struct Method {
     pub(super) name: String,
-    pub(super) params: usize,
-    /// Local variables, its parameters first.
+    pub(super) params: Signature,
+    /// Local variables, its parameters first. At least one, so that no two open
+    /// methods have theirs at the same place.
     pub(super) slots: usize,
     pub(super) body: Expr,
     pub(super) at: Place,
+}
+
+/// A method's parameters.
+#[derive(Debug, Default)]
+pub(super) struct Signature {
+    /// Those that take one value each, and `*rest`.
+    pub(super) targets: Targets,
+    /// Between those before and after, with their defaults.
+    pub(super) optional: Vec<(usize, Expr)>,
+    /// A keyword, its place, and its default unless it is required.
+    pub(super) keywords: Vec<(String, usize, Option<Expr>)>,
+    /// `**rest`
+    pub(super) others: Option<usize>,
+    pub(super) block: Option<usize>,
+}
+
+impl Signature {
+    /// How many there are, if they are all of the plain kind. These have the
+    /// first slots, in their order.
+    pub(super) fn plain(&self) -> Option<usize> {
+        let is_plain = self.targets.rest.is_none()
+            && self.targets.after.is_empty()
+            && self.optional.is_empty()
+            && self.keywords.is_empty()
+            && self.others.is_none()
+            && self.block.is_none();
+        let targets = &self.targets.before;
+        let all = targets
+            .iter()
+            .all(|target| matches!(target, Target::Local(_)));
+        (is_plain && all).then_some(targets.len())
+    }
+
+    pub(super) fn takes_keywords(&self) -> bool {
+        !self.keywords.is_empty() || self.others.is_some()
+    }
+}
+
+/// `a, *b, (c, d)`, as it takes a list apart.
+#[derive(Debug, Default)]
+pub(super) struct Targets {
+    pub(super) before: Vec<Target>,
+    /// `*rest`, or a `*` without a name.
+    pub(super) rest: Option<Option<usize>>,
+    pub(super) after: Vec<Target>,
+}
+
+impl Targets {
+    /// Whether a block with these parameters takes a lone array apart.
+    pub(super) fn takes_apart(&self) -> bool {
+        let names = self.before.len() + self.after.len();
+        names > 1 || (names == 1 && self.rest.is_some())
+    }
+}
+
+#[derive(Debug)]
+pub(super) enum Target {
+    Local(usize),
+    Ivar(usize),
+    Apart(Targets),
+}
+
+/// A part of the config.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(super) enum Section {
+    /// `cop_config`
+    Own,
+    /// `config.for_cop("Style/Foo")`
+    Cop(String),
+    /// `config["Style/Foo"]`, as it is written.
+    Raw(String),
+    IsEnabled(String),
+    TargetRuby,
+    TargetRails,
 }
 
 /// What `def_node_matcher` or `def_node_search` defines.
@@ -107,8 +187,8 @@ pub(super) struct Block {
 
 #[derive(Debug)]
 pub(super) enum Params {
-    /// `|a, b|` and `_1, _2`, by slot.
-    Each(Vec<usize>),
+    /// `|a, b|` and `_1, _2`.
+    Each(Targets),
     /// `it`, and `_1` on its own, which don't take an array apart.
     Whole(usize),
 }
@@ -121,6 +201,8 @@ pub(super) enum Given {
     Send(Box<Call>),
     /// `&method(:name)`
     Own(Callee),
+    /// `&block`
+    Value(Box<Expr>),
 }
 
 #[derive(Debug)]
@@ -167,6 +249,10 @@ pub(super) enum Expr {
     Join(Vec<Expr>, Place),
     Regex(Box<super::regex::Regex>),
     Array(Vec<Item>, Place),
+    /// Keys and values, and `**other` with no value.
+    Hash(Vec<(Expr, Option<Expr>)>, Place),
+    /// `*list` among arguments.
+    Splat(Box<Expr>, Place),
     /// From, to, and whether it leaves the last out.
     Ints(Box<(Expr, Expr)>, bool, Place),
     Constant(usize),
@@ -174,13 +260,22 @@ pub(super) enum Expr {
     Local(usize),
     SetLocal(usize, Box<Expr>),
     /// `a, b = c`
-    Unpack(Vec<usize>, Box<Expr>, Place),
+    Unpack(Targets, Box<Expr>, Place),
     Ivar(usize),
     SetIvar(usize, Box<Expr>),
+    /// What a module holds, which outlives the file, so that it has to be set in
+    /// this one before it is read.
+    Global(usize, Place),
+    /// By its place in `Program::sections`.
+    Setting(usize),
+    Yield(Vec<Expr>, Place),
+    BlockGiven,
     Seq(Vec<Expr>),
     If(Box<(Expr, Expr, Expr)>),
     And(Box<(Expr, Expr)>),
     Or(Box<(Expr, Expr)>),
+    /// `when *list`, with the list and what is compared.
+    AnyCase(Box<(Expr, Expr)>, Place),
     /// Condition and body.
     While(Box<(Expr, Expr)>),
     Return(Box<Expr>),
@@ -201,6 +296,10 @@ pub(super) enum Expr {
     IgnoreNode(Box<Expr>, Place),
     PartOfIgnored(Box<Expr>, Place),
     Source,
+    /// A call of something that isn't a cop or a node.
+    Static(Static, Vec<Expr>, Place),
+    /// `Hash.new(0)` and `Hash.new { ... }`
+    NewHash(Option<Box<Expr>>, Option<Box<Given>>, Place),
     /// Ruby has to do this.
     Escape(Box<Refusal>),
 }
@@ -212,6 +311,23 @@ pub(super) enum Item {
     All(Expr),
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum Static {
+    /// `Parser::Source::Range.new`
+    NewRange,
+    Basename,
+    Dirname,
+    Extname,
+    /// `File.join`
+    JoinPath,
+    /// `Regexp.escape`
+    EscapeRegexp,
+    /// `config.file_to_exclude?`
+    ExcludesFile,
+    /// `begins_its_line?`
+    BeginsLine,
+}
+
 /// The classes that a cop can ask about with `is_a?`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum Class {
@@ -219,7 +335,9 @@ pub(super) enum Class {
     String,
     Integer,
     Array,
-    Node,
+    Hash,
+    /// `RuboCop::AST::Node` and those derived from it.
+    Node(Kinds),
 }
 
 impl Class {
@@ -229,8 +347,11 @@ impl Class {
             "String" => Class::String,
             "Integer" => Class::Integer,
             "Array" => Class::Array,
-            "RuboCop::AST::Node" | "AST::Node" | "Parser::AST::Node" => Class::Node,
-            _ => return None,
+            "Hash" => Class::Hash,
+            "RuboCop::AST::Node" | "AST::Node" | "Parser::AST::Node" => {
+                Class::Node(Kinds::of(Kind::ALL))
+            }
+            path => Class::Node(nodes_of_class(path)?),
         })
     }
 }

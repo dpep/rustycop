@@ -29,14 +29,45 @@ struct Facts {
     methods: FxHashMap<&'static str, Kinds>,
     locations: FxHashMap<&'static str, Kinds>,
     base: FxHashSet<&'static str>,
+    class: FxHashSet<&'static str>,
+    ivars: FxHashSet<&'static str>,
+    node_classes: FxHashMap<&'static str, Kinds>,
+    owned: FxHashMap<&'static str, Owned>,
+}
+
+/// What RuboCop itself has under a name.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum Owned {
+    Cop,
+    /// Any other class or module with something in it.
+    Module,
+    Constant,
 }
 
 static FACTS: LazyLock<Facts> = LazyLock::new(|| {
     let mut facts = Facts::default();
     for line in include_str!("facts.txt").lines() {
         let (what, rest) = line.split_once(' ').unwrap_or((line, ""));
-        if what == "base" {
-            facts.base.insert(rest);
+        let owned = match what {
+            "base" => {
+                facts.base.insert(rest);
+                continue;
+            }
+            "ivar" => {
+                facts.ivars.insert(rest);
+                continue;
+            }
+            "class" => {
+                facts.class.insert(rest);
+                continue;
+            }
+            "cop" => Some(Owned::Cop),
+            "module" => Some(Owned::Module),
+            "constant" => Some(Owned::Constant),
+            _ => None,
+        };
+        if let Some(owned) = owned {
+            facts.owned.insert(rest, owned);
             continue;
         }
         // A method name may end in a colon only here.
@@ -52,6 +83,7 @@ static FACTS: LazyLock<Facts> = LazyLock::new(|| {
         };
         let table = match what {
             "node" => &mut facts.methods,
+            "kind" => &mut facts.node_classes,
             _ => &mut facts.locations,
         };
         table.insert(name, kinds);
@@ -116,6 +148,25 @@ pub(super) fn is_inherited(method: &str) -> bool {
     FACTS.base.contains(method)
 }
 
+/// Whether RuboCop or Ruby calls a cop's class by this method, or has it already.
+pub(super) fn is_class_method(method: &str) -> bool {
+    FACTS.class.contains(method)
+}
+
+/// Whether RuboCop keeps something of its own in this variable of a cop.
+pub(super) fn is_rubocops_ivar(name: &str) -> bool {
+    FACTS.ivars.contains(name)
+}
+
+/// The nodes that are a `RuboCop::AST::SendNode` and so on.
+pub(super) fn nodes_of_class(path: &str) -> Option<Kinds> {
+    FACTS.node_classes.get(path).copied()
+}
+
+pub(super) fn owned(path: &str) -> Option<Owned> {
+    FACTS.owned.get(path).copied()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -131,5 +182,15 @@ mod tests {
         assert_eq!(asked_type("send_type?"), Some(sends));
         assert_eq!(asked_type("odd_type?"), None);
         assert!(asked_type("defined_type?").unwrap().contains(Kind::Defined));
+        assert!(is_class_method("support_autocorrect?") && is_class_method("inherited"));
+        assert!(is_rubocops_ivar("@cop_config") && !is_rubocops_ivar("@param"));
+        let sends = nodes_of_class("RuboCop::AST::SendNode").unwrap();
+        assert!(sends.contains(Kind::Csend) && !sends.contains(Kind::Block));
+        assert_eq!(
+            owned("RuboCop::Cop::Style::OneClassPerFile"),
+            Some(Owned::Cop)
+        );
+        assert_eq!(owned("RuboCop::Cop::Base"), Some(Owned::Module));
+        assert_eq!(owned("RuboCop::Cop::Style"), None);
     }
 }

@@ -3,7 +3,7 @@
 use super::ir::{Call, Class, Place};
 use super::regex::{Group, Match, Regex};
 use super::run::{Flow, Run};
-use super::value::{List, Text, Value};
+use super::value::{Dict, List, Text, Value};
 use crate::tree::Kind;
 use std::rc::Rc;
 
@@ -15,6 +15,15 @@ macro_rules! methods {
 
         impl Method {
             pub(super) fn named(name: &str) -> Option<Self> {
+                let name = match name {
+                    "collect" => "map",
+                    "find_index" => "index",
+                    "member?" => "include?",
+                    "has_key?" => "key?",
+                    "append" => "push",
+                    "instance_of?" => return None,
+                    name => name,
+                };
                 Some(match name { $($name => Method::$method,)* _ => return None })
             }
 
@@ -37,6 +46,8 @@ methods! {
     Search "=~" Sub "sub" Gsub "gsub" Split "split" Strip "strip" Lstrip "lstrip" Rstrip "rstrip"
     Chomp "chomp" Downcase "downcase" Upcase "upcase" Capitalize "capitalize"
     DeletePrefix "delete_prefix" DeleteSuffix "delete_suffix" ToI "to_i" Succ "succ"
+    Bytesize "bytesize" IsValidEncoding "valid_encoding?" Chars "chars" Scan "scan" Tr "tr"
+    EachLine "each_line" IsSameLetters "casecmp?"
     // Arrays, sets and enumerators.
     Each "each" EachWithIndex "each_with_index" EachWithObject "each_with_object" Map "map"
     FlatMap "flat_map" FilterMap "filter_map" Select "select" Filter "filter" Reject "reject"
@@ -44,7 +55,14 @@ methods! {
     First "first" Last "last" ToSet "to_set" Uniq "uniq" Compact "compact"
     Flatten "flatten" Reverse "reverse" Push "<<" Take "take" Drop "drop" Index "index"
     Intersects "intersect?" Sum "sum" TakeWhile "take_while" Union "|" Intersection "&"
+    Pop "pop" Shift "shift" PushAll "push" Unshift "unshift" Concat "concat" Dup "dup"
+    ReverseEach "reverse_each" Grep "grep" EachSlice "each_slice" EachCons "each_cons" Zip "zip"
+    DropWhile "drop_while" MinBy "min_by" MaxBy "max_by" GroupBy "group_by" Tally "tally"
     Partition "partition" SortBy "sort_by" Sort "sort" Min "min" Max "max"
+    // Hashes.
+    Fetch "fetch" Dig "dig" HasKey "key?" SetAt "[]=" Delete "delete" Merge "merge" ToH "to_h"
+    EachKey "each_key" EachValue "each_value" EachPair "each_pair"
+    TransformValues "transform_values"
     // Nodes.
     Parent "parent" Receiver "receiver" CalledName "method_name" Arguments "arguments"
     FirstArgument "first_argument" LastArgument "last_argument" Children "children"
@@ -59,16 +77,25 @@ methods! {
     FirstLine "first_line" Join "join" LastLine "last_line" LineCount "line_count" Selector "selector"
     Operator "operator" Lhs "lhs" Rhs "rhs" Keyword "keyword" Conditions "conditions"
     DefModifier "def_modifier" SiblingIndex "sibling_index" StrContent "str_content"
-    IsCalled "method?" IsCommand "command?" IsType "type?" HasLoc "loc?" LocIs "loc_is?"
+    WhenBranches "when_branches" IsCalled "method?" IsCommand "command?" IsType "type?" HasLoc "loc?" LocIs "loc_is?"
     // Source ranges and locations.
     Expression "expression" Begin "begin" End "end" Dot "dot" Else "else" Question "question"
     Colon "colon" DoubleColon "double_colon" In "in" Assoc "assoc" Assignment "assignment"
     HeredocBody "heredoc_body" HeredocEnd "heredoc_end" Line "line" Column "column"
     LastColumn "last_column" BeginPos "begin_pos" EndPos "end_pos" With "with" Adjust "adjust"
-     Is "is?" SourceLine "source_line"
+    Is "is?" SourceLine "source_line" Resize "resize" Intersect "intersect" Contains "contains?"
+    Overlaps "overlaps?"
     // The file.
     Path "path" FilePath "file_path" Buffer "buffer" SourceBuffer "source_buffer" Ast "ast"
-    Lines "lines"
+    Lines "lines" SourceLines "source_lines" LineRange "line_range"
+    // Comments.
+    Comments "comments" EachComment "each_comment" FindComment "find_comment"
+    CommentAtLine "comment_at_line" LineWithComment "line_with_comment?"
+    ContainsComment "contains_comment?" Commented "commented?"
+    EachCommentInLines "each_comment_in_lines" CommentsBeforeLine "comments_before_line"
+    Text "text" IsInline "inline?" IsDocument "document?"
+    // A block.
+    CallIt "call"
     // The corrector.
     Replace "replace" InsertBefore "insert_before" InsertAfter "insert_after" Remove "remove"
     Wrap "wrap" RemovePreceding "remove_preceding" RemoveLeading "remove_leading"
@@ -85,6 +112,23 @@ pub(super) struct Args<'x, 'r> {
 impl<'r> Args<'_, 'r> {
     pub(super) fn is_bare(&self) -> bool {
         self.args.is_empty() && self.keywords.is_empty() && self.call.given.is_none()
+    }
+}
+
+impl Method {
+    pub(super) fn asks_for_comments(self) -> bool {
+        matches!(
+            self,
+            Method::Comments
+                | Method::EachComment
+                | Method::FindComment
+                | Method::CommentAtLine
+                | Method::LineWithComment
+                | Method::ContainsComment
+                | Method::Commented
+                | Method::EachCommentInLines
+                | Method::CommentsBeforeLine
+        )
     }
 }
 
@@ -117,7 +161,25 @@ impl<'r> Run<'r, '_, '_> {
             Value::Node(node) => self.node(method, *node, &x)?,
             Value::Location(node) => self.location(method, *node, &x)?,
             Value::Range(span) => self.range(method, *span, &x)?,
+            Value::Source if method.asks_for_comments() => self.comments_of(method, &x)?,
             Value::Source | Value::Buffer => self.file(method, &receiver, &x)?,
+            Value::Comment(comment) => self.comment(method, comment, &x)?,
+            Value::Spot(span) => match method {
+                Method::Expression if x.is_bare() => Some(Value::Range(*span)),
+                Method::Line
+                | Method::FirstLine
+                | Method::LastLine
+                | Method::Column
+                | Method::LastColumn => self.range(method, *span, &x)?,
+                _ => None,
+            },
+            Value::Block(block) => match method {
+                Method::CallIt if keywords.is_empty() && call.given.is_none() => {
+                    Some(self.call_block(*block, args, call.at)?)
+                }
+                _ => None,
+            },
+            Value::Hash(dict) => self.hash(method, dict, &x)?,
             Value::Corrector => self.correct(method, &x)?,
             Value::Str(text) => self.str(method, text, &x)?,
             Value::Sym(name) => self.sym(method, name, &x)?,
@@ -199,6 +261,7 @@ impl<'r> Run<'r, '_, '_> {
                 (Value::Node(_), Value::Nil) | (Value::Nil, Value::Node(_)) => Value::Bool(false),
                 _ => return Ok(None),
             },
+            (Method::Eql, [other]) => Value::Bool(self.eql(value, other, at)?),
             (Method::CaseEq, [other]) => Value::Bool(self.case_eq(value, other, at)?),
             (Method::IsA | Method::KindOf, [Value::Class(class)]) => {
                 Value::Bool(self.is_a(value, *class, at)?)
@@ -210,6 +273,12 @@ impl<'r> Run<'r, '_, '_> {
                 };
                 self.run_given(given, std::slice::from_ref(value), at, x.base)?
             }
+            (Method::Dup, []) => match value {
+                Value::Array(list) => Value::list(list.to_vec()),
+                Value::Str(_) | Value::Sym(_) | Value::Int(_) | Value::Nil => value.clone(),
+                _ => return Ok(None),
+            },
+            (Method::ToH, []) if matches!(value, Value::Nil) => Value::Hash(Dict::new(Vec::new())),
             (Method::ToS, []) => match value {
                 Value::Str(_) => value.clone(),
                 _ => Value::Str(self.to_s(value, at)?),
@@ -246,6 +315,8 @@ impl<'r> Run<'r, '_, '_> {
             },
             Value::Sym(name) => name.is_empty(),
             Value::Array(list) | Value::Set(list) => list.len() == 0,
+            Value::Hash(dict) => dict.len() == 0,
+            Value::Source => self.root.is_none(),
             // A hash has `empty?`, and other nodes don't, save a method's `args`.
             Value::Node(node) if !matches!(node.kind(), Kind::Hash | Kind::Args) => false,
             other => return self.no_method(other, call),
@@ -274,6 +345,14 @@ impl<'r> Run<'r, '_, '_> {
                 }
                 Ok(false)
             }
+            (Value::Hash(dict), _) => {
+                for (key, _) in dict.to_vec() {
+                    if self.eql(&key, wanted, call.at)? {
+                        return Ok(true);
+                    }
+                }
+                Ok(false)
+            }
             (Value::Str(text), Value::Str(part)) => Ok(text.contains(&**part)),
             (Value::Ints(Some(from), to, exclusive), Value::Int(value)) => {
                 let below = match to {
@@ -295,7 +374,8 @@ impl<'r> Run<'r, '_, '_> {
             | (Value::Str(_), Class::String)
             | (Value::Int(_), Class::Integer)
             | (Value::Array(_), Class::Array)
-            | (Value::Node(_), Class::Node) => true,
+            | (Value::Hash(_), Class::Hash) => true,
+            (Value::Node(node), Class::Node(kinds)) => kinds.contains(node.kind()),
             _ => false,
         })
     }
@@ -332,8 +412,29 @@ impl<'r> Run<'r, '_, '_> {
                 }
                 true
             }
+            (Value::Hash(a), Value::Hash(b)) => {
+                if a.is_same(b) {
+                    return Ok(true);
+                }
+                if a.len() != b.len() {
+                    return Ok(false);
+                }
+                for (key, value) in a.to_vec() {
+                    let other = self.at_key_only(b, &key, at)?;
+                    let Some(other) = other else {
+                        return Ok(false);
+                    };
+                    if !self.eq(&value, &other, at)? {
+                        return Ok(false);
+                    }
+                }
+                true
+            }
+            (Value::Comment(a), Value::Comment(b)) => a == b,
             (
                 Value::Set(_)
+                | Value::Spot(_)
+                | Value::Block(_)
                 | Value::Each(_)
                 | Value::Ints(..)
                 | Value::Location(_)
@@ -352,7 +453,15 @@ impl<'r> Run<'r, '_, '_> {
     pub(super) fn eql(&self, a: &Value<'r>, b: &Value<'r>, at: Place) -> Flow<'r, bool> {
         match (a, b) {
             (Value::Int(_), Value::Float(_)) | (Value::Float(_), Value::Int(_)) => Ok(false),
-            (Value::Array(_), Value::Array(_)) => self.escape(at, "a set of arrays"),
+            (Value::Array(a), Value::Array(b)) => {
+                let (a, b) = (a.to_vec(), b.to_vec());
+                let mut is_same = a.len() == b.len();
+                for (a, b) in a.iter().zip(&b) {
+                    is_same = is_same && self.eql(a, b, at)?;
+                }
+                Ok(is_same)
+            }
+            (Value::Hash(_), Value::Hash(_)) => self.escape(at, "a hash as a key"),
             // Nodes define `==` and `hash`, and `eql?` by class and both of these.
             _ => self.eq(a, b, at),
         }
@@ -463,13 +572,13 @@ impl<'r> Run<'r, '_, '_> {
         &self,
         text: &str,
         args: &[Value<'r>],
-        keywords: &[(&'r str, Value<'r>)],
+        keywords: &[(impl std::ops::Deref<Target = str>, Value<'r>)],
         at: Place,
     ) -> Flow<'r, String> {
         let mut out = String::new();
         let mut args = args.iter();
         let mut rest = text;
-        let named = |name: &str| keywords.iter().find(|(known, _)| *known == name);
+        let named = |name: &str| keywords.iter().find(|(known, _)| **known == *name);
         while let Some(percent) = rest.find('%') {
             out.push_str(&rest[..percent]);
             rest = &rest[percent + 1..];
@@ -570,6 +679,7 @@ impl<'r> Run<'r, '_, '_> {
                 _ => Ok(None),
             };
         }
+        let no_names: &[(&str, Value<'r>)] = &[];
         // Ruby strips these, and zero bytes too: see below.
         let space = |c: char| matches!(c, ' ' | '\t'..='\r');
         let has_zero = || text.contains('\0');
@@ -586,10 +696,63 @@ impl<'r> Run<'r, '_, '_> {
                 Value::string(text.repeat(times))
             }
             (Method::Percent, [Value::Array(list)]) => {
-                Value::string(self.format(text, &list.to_vec(), &[], at)?)
+                Value::string(self.format(text, &list.to_vec(), no_names, at)?)
             }
             (Method::Percent, [value @ (Value::Str(_) | Value::Sym(_) | Value::Int(_))]) => {
-                Value::string(self.format(text, std::slice::from_ref(value), &[], at)?)
+                Value::string(self.format(text, std::slice::from_ref(value), no_names, at)?)
+            }
+            (Method::Percent, [Value::Hash(dict)]) => {
+                let mut names = Vec::new();
+                for (key, value) in dict.to_vec() {
+                    let Value::Sym(name) = key else { continue };
+                    names.push((name, value));
+                }
+                Value::string(self.format(text, &[], &names, at)?)
+            }
+            (Method::Bytesize, []) => Value::Int(text.len() as i64),
+            // Others are opaque.
+            (Method::IsValidEncoding, []) => Value::Bool(true),
+            (Method::IsSameLetters, [Value::Str(other)]) if ascii && other.is_ascii() => {
+                Value::Bool(text.eq_ignore_ascii_case(other))
+            }
+            (Method::Chars, []) => {
+                self.allow_size(text.len() * 32, at)?;
+                Value::array(text.chars().map(Value::string))
+            }
+            (Method::Index, [Value::Str(part)]) => match text.find(&**part) {
+                Some(found) => Value::Int(text[..found].chars().count() as i64),
+                None => Value::Nil,
+            },
+            (Method::Index, [Value::Regex(_)]) => return self.str(Method::Search, text, x),
+            (Method::Scan, [pattern @ (Value::Regex(_) | Value::Str(_))]) => {
+                let found = std::cell::RefCell::new(Vec::new());
+                let keep = |whole: &str, groups: &[Group]| {
+                    let part = |group: &Group| match group {
+                        Some((from, to)) => Value::string(&text[*from..*to]),
+                        None => Value::Nil,
+                    };
+                    found.borrow_mut().push(match groups {
+                        [_] => Value::string(whole),
+                        groups => Value::array(groups[1..].iter().map(part)),
+                    });
+                    Ok(String::new())
+                };
+                self.replace(text, pattern, true, &keep, at)?;
+                Value::list(found.into_inner())
+            }
+            (Method::Tr, [Value::Str(from), Value::Str(to)])
+                if !from.is_empty()
+                    && !from.contains(['-', '^', '\\'])
+                    && !to.contains(['-', '\\']) =>
+            {
+                let to: Vec<char> = to.chars().collect();
+                let changed =
+                    text.chars()
+                        .filter_map(|c| match from.chars().position(|f| f == c) {
+                            Some(n) => to.get(n).or(to.last()).copied(),
+                            None => Some(c),
+                        });
+                Value::string(changed.collect::<String>())
             }
             (Method::Length | Method::Size, []) => Value::Int(text.chars().count() as i64),
             (Method::IsEmpty, []) => Value::Bool(text.is_empty()),
@@ -601,6 +764,11 @@ impl<'r> Run<'r, '_, '_> {
                             text.starts_with(&**part)
                         }
                         Value::Str(part) => text.ends_with(&**part),
+                        // The leftmost match is the one that counts.
+                        Value::Regex(regex) if method == Method::StartsWith => {
+                            let found = self.groups(regex, text, 0, at)?;
+                            found.is_some_and(|all| all[0].is_some_and(|(from, _)| from == 0))
+                        }
                         _ => return Ok(None),
                     };
                 }

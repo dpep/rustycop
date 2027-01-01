@@ -33,7 +33,7 @@ fn discourse() -> (Vec<Found>, Vec<Json>) {
     files.sort();
     let files: Vec<(&str, &str)> = files.iter().map(|(a, b)| (&**a, &**b)).collect();
     let expected = std::fs::read_to_string(dir.join("expected.json")).unwrap();
-    (read(&files), serde_json::from_str(&expected).unwrap())
+    (read(&files, &[]), serde_json::from_str(&expected).unwrap())
 }
 
 /// The offenses, or what was left to Ruby.
@@ -108,8 +108,6 @@ fn what_needs_ruby_says_why_and_where() {
         [
             "no_iteration_over_rspec_definitions.rb:58: the superclass `RuboCop::Cop::RSpec::Base`",
             "request_spec_structure.rb:63: the superclass `RuboCop::Cop::RSpec::Base`",
-            "request_spec_structure.rb:83: `external_dependency_checksum`, which changes how RuboCop \
-             runs the cop",
         ]
     );
     let escapes: Vec<String> = cops
@@ -131,7 +129,7 @@ fn cop(body: &str) -> Found {
     let code = format!(
         "module RuboCop\n  module Cop\n    module Test\n      class Probe < Base\n{body}\n      end\n    end\n  end\nend\n"
     );
-    let mut cops = read(&[("probe.rb", &code)]);
+    let mut cops = read(&[("probe.rb", &code)], &[]);
     assert_eq!(cops.len(), 1, "{code}");
     cops.remove(0)
 }
@@ -162,6 +160,78 @@ fn expressions_are_what_ruby_says() {
         }
     }
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+#[test]
+fn methods_and_blocks_do_what_ruby_does() {
+    let groups = include_str!("rubycop/methods.rb").trim_end().split("\n\n");
+    let answers = include_str!("rubycop/methods.txt").lines();
+    let mut wrong = Vec::new();
+    for (methods, answer) in groups.zip(answers) {
+        let body = format!(
+            "def on_new_investigation\n  add_offense(processed_source.ast, message: answer.inspect)\nend\n{methods}"
+        );
+        let actual = message(&body, "x");
+        if actual != Ok(Some(answer.to_owned())) {
+            wrong.push(format!("{methods}\nis {answer}, not {actual:?}"));
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n\n"));
+}
+
+/// What `read` makes of cop files, by name and with all that keeps one from
+/// running.
+fn refusals(files: &[(&str, &str)], others: &[(&str, &str)]) -> Vec<String> {
+    let all = read(files, others).into_iter().map(|found| {
+        let why = match found.cop {
+            Ok(_) => "runs".into(),
+            Err(all) => all
+                .iter()
+                .map(ToString::to_string)
+                .collect::<Vec<_>>()
+                .join("; "),
+        };
+        format!("{}: {why}", found.name)
+    });
+    all.collect()
+}
+
+#[test]
+fn a_class_that_is_already_there_is_only_changed() {
+    let code = "class RuboCop::Cop::Style::OneClassPerFile < RuboCop::Cop::Base\n  def on_class(node) = add_offense(node, message: 'x')\nend";
+    let own = "is RuboCop's own cop, and this only changes parts of it";
+    assert_eq!(
+        refusals(&[("a.rb", code)], &[]),
+        [format!(
+            "Style/OneClassPerFile: a.rb:1: `RuboCop::Cop::Style::OneClassPerFile` {own}"
+        )]
+    );
+    // Without a superclass it looks like any other class.
+    let code =
+        "module RuboCop\nmodule Cop\nmodule Style\nclass Alias\nMSG = 'x'\nend\nend\nend\nend";
+    assert_eq!(
+        refusals(&[("a.rb", code)], &[]),
+        [format!(
+            "Style/Alias: a.rb:4: `RuboCop::Cop::Style::Alias` {own}"
+        )]
+    );
+    let mine = "module RuboCop::Cop::Mine\nclass Foo < RuboCop::Cop::Base\ndef on_send(node) = nil\nend\nend";
+    let runs = refusals(&[("a.rb", mine)], &[]);
+    assert_eq!(runs, ["Mine/Foo: runs"]);
+    let twice = ["Mine/Foo: a.rb:2: a class that is opened more than once"];
+    assert_eq!(refusals(&[("a.rb", mine), ("b.rb", mine)], &[]), twice);
+    // As when a gem has it.
+    assert_eq!(refusals(&[("a.rb", mine)], &[("gem.rb", mine)]), twice);
+    // All cops have this class's methods.
+    let base = "class RuboCop::Cop::Base\ndef relevant_file?(file) = true\nend";
+    assert_eq!(
+        refusals(&[("a.rb", mine), ("base.rb", base)], &[]),
+        ["Mine/Foo: base.rb:1: `RuboCop::Cop::Base`, which is RuboCop's own, is opened again"]
+    );
+    assert_eq!(
+        refusals(&[("a.rb", mine), ("b.rb", "class")], &[]),
+        ["Mine/Foo: b.rb:1: a syntax error"]
+    );
 }
 
 #[test]

@@ -1,8 +1,8 @@
 //! Ruby's objects, as far as cops use them.
 
-use super::ir::Class;
+use super::ir::{Class, Given};
 use super::regex::{Match, Regex};
-use crate::source::Span;
+use crate::source::{Comment, Span};
 use crate::tree::{Literal, Node, Slot};
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -42,7 +42,10 @@ pub(super) enum Const {
     Str(Box<str>),
     Array(Box<[Const]>),
     Set(Box<[Const]>),
+    Hash(Box<[(Const, Const)]>),
     Regex(Box<Regex>),
+    /// See `Value::Opaque`.
+    Opaque(&'static str),
 }
 
 #[derive(Clone)]
@@ -58,6 +61,7 @@ pub(super) enum Value<'r> {
     Str(Text<'r>),
     Array(List<'r>),
     Set(List<'r>),
+    Hash(Dict<'r>),
     /// An enumerator, or anything that can be gone through but not indexed.
     Each(Rc<[Value<'r>]>),
     /// From, to, and whether it leaves the last out.
@@ -67,6 +71,11 @@ pub(super) enum Value<'r> {
     Location(Node<'r>),
     /// A `Parser::Source::Range`.
     Range(Span),
+    Comment(&'r Comment),
+    /// A comment's `loc`.
+    Spot(Span),
+    /// A block that was given to a method.
+    Block(BlockRef<'r>),
     Regex(RegexRef<'r>),
     Match(Rc<Match<'r>>),
     Class(Class),
@@ -108,6 +117,75 @@ pub(super) struct Items<'r> {
     pub(super) values: RefCell<Vec<Value<'r>>>,
     /// Changing it raises in Ruby.
     pub(super) frozen: bool,
+}
+
+/// A block, and the method call whose local variables it sees.
+#[derive(Clone, Copy)]
+pub(super) struct BlockRef<'r> {
+    pub(super) given: &'r Given,
+    pub(super) base: usize,
+    /// Which call of a method that was.
+    pub(super) frame: u64,
+}
+
+/// The pairs of a hash, in their order.
+#[derive(Clone)]
+pub(super) enum Dict<'r> {
+    /// A constant's, or a setting's.
+    Ref(&'r [(Const, Const)]),
+    Own(Rc<Pairs<'r>>),
+}
+
+pub(super) struct Pairs<'r> {
+    pub(super) values: RefCell<Vec<(Value<'r>, Value<'r>)>>,
+    pub(super) fallback: Fallback<'r>,
+}
+
+/// What a hash has for a key that isn't there.
+pub(super) enum Fallback<'r> {
+    Value(Value<'r>),
+    Block(BlockRef<'r>),
+}
+
+impl<'r> Dict<'r> {
+    pub(super) fn new(values: Vec<(Value<'r>, Value<'r>)>) -> Self {
+        Self::with(values, Fallback::Value(Value::Nil))
+    }
+
+    pub(super) fn with(values: Vec<(Value<'r>, Value<'r>)>, fallback: Fallback<'r>) -> Self {
+        Dict::Own(Rc::new(Pairs {
+            values: RefCell::new(values),
+            fallback,
+        }))
+    }
+
+    pub(super) fn len(&self) -> usize {
+        match self {
+            Dict::Ref(pairs) => pairs.len(),
+            Dict::Own(pairs) => pairs.values.borrow().len(),
+        }
+    }
+
+    pub(super) fn get(&self, index: usize) -> Option<(Value<'r>, Value<'r>)> {
+        match self {
+            Dict::Ref(pairs) => pairs
+                .get(index)
+                .map(|(key, value)| (Value::of(key), Value::of(value))),
+            Dict::Own(pairs) => pairs.values.borrow().get(index).cloned(),
+        }
+    }
+
+    pub(super) fn to_vec(&self) -> Vec<(Value<'r>, Value<'r>)> {
+        (0..).map_while(|n| self.get(n)).collect()
+    }
+
+    pub(super) fn is_same(&self, other: &Self) -> bool {
+        match (self, other) {
+            (Dict::Ref(a), Dict::Ref(b)) => std::ptr::eq(*a, *b),
+            (Dict::Own(a), Dict::Own(b)) => Rc::ptr_eq(a, b),
+            _ => false,
+        }
+    }
 }
 
 impl<'r> List<'r> {
@@ -167,7 +245,9 @@ impl<'r> Value<'r> {
             Const::Str(text) => Value::Str(Text::Ref(text)),
             Const::Array(values) => Value::Array(List::Ref(values)),
             Const::Set(values) => Value::Set(List::Ref(values)),
+            Const::Hash(pairs) => Value::Hash(Dict::Ref(pairs)),
             Const::Regex(regex) => Value::Regex(RegexRef::Ref(regex)),
+            Const::Opaque(what) => Value::Opaque(what),
         }
     }
 
@@ -185,6 +265,16 @@ impl<'r> Value<'r> {
             Value::Str(text) => Const::Str((**text).into()),
             Value::Array(values) => Const::Array(list(values)?),
             Value::Set(values) => Const::Set(list(values)?),
+            Value::Hash(dict) => {
+                if let Dict::Own(pairs) = dict
+                    && !matches!(pairs.fallback, Fallback::Value(Value::Nil))
+                {
+                    return None;
+                }
+                let pairs = dict.to_vec().into_iter();
+                let pairs = pairs.map(|(key, value)| Some((key.to_const()?, value.to_const()?)));
+                Const::Hash(pairs.collect::<Option<_>>()?)
+            }
             Value::Regex(regex) => Const::Regex(Box::new((**regex).clone())),
             _ => return None,
         })
@@ -231,6 +321,10 @@ impl<'r> Value<'r> {
             Value::Str(_) => "a String",
             Value::Array(_) => "an Array",
             Value::Set(_) => "a Set",
+            Value::Hash(_) => "a Hash",
+            Value::Comment(_) => "a comment",
+            Value::Spot(_) => "a comment's loc",
+            Value::Block(_) => "a block",
             Value::Each(_) => "an Enumerator",
             Value::Ints(..) => "a Range",
             Value::Node(_) => "a node",

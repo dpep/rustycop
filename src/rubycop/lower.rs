@@ -1,13 +1,16 @@
 //! From a cop's syntax tree to what `run` can run. What it can't is an
 //! `Escape` at that place, so that only the files that get there need Ruby.
 
-use super::facts::{asked_type, nodes_with};
+use super::facts::{asked_type, is_rubocops_ivar, nodes_with, owned};
 use super::ir::{
     AddOffense, Block, Call, Callee, Class, Expr, Given, Item, Matcher, Method as Compiled, Name,
-    Params, Place, Program, Refusal, Supply,
+    Params, Place, Program, Refusal, Section, Signature, Static, Supply, Target, Targets,
 };
 use super::methods::Method;
-use super::read::{Library, Member, MemberKind, Module, Parts, statements};
+use super::read::{
+    Library, Member, MemberKind, Module, Named, Parts, constant_name, cop_name, resolve,
+    singletons, statements,
+};
 use super::regex::Regex;
 use super::value::Const;
 use crate::pattern::Pattern;
@@ -17,17 +20,39 @@ use rustc_hash::FxHashMap;
 /// A constant found: its index, or why it has no value.
 type Constant = Result<usize, String>;
 
+/// Whose method is being read, which is what `self` is in it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+enum Me {
+    /// The cop, in this member.
+    Cop(usize),
+    /// A module's own method, as `Foo.bar`.
+    Module(usize),
+}
+
 pub(super) struct Lowerer<'x, 'l> {
     library: &'l Library,
     modules: &'x [Module<'l>],
-    cop: &'x Module<'l>,
     parts: &'x Parts<'l>,
     pub(super) program: Program,
     /// By the place of their definition.
     callees: FxHashMap<usize, Callee>,
-    constants: FxHashMap<String, Constant>,
-    /// Methods whose body is still to be read, by their index in the program.
-    waiting: Vec<(usize, Node<'l>)>,
+    /// The methods of modules, by module and name.
+    functions: FxHashMap<(usize, String), Callee>,
+    /// By the module that looks them up.
+    constants: FxHashMap<(usize, String), Constant>,
+    /// The module whose code is being read.
+    home: usize,
+    me: Me,
+    /// Methods whose body is still to be read.
+    waiting: Vec<Waiting<'l>>,
+}
+
+struct Waiting<'l> {
+    /// In the program.
+    index: usize,
+    node: Node<'l>,
+    home: usize,
+    me: Me,
 }
 
 /// The names that a method's code can see.
@@ -39,6 +64,9 @@ struct Locals<'l> {
     /// Inside a method, rather than in the value of a constant.
     in_method: bool,
     in_block: bool,
+    in_loop: bool,
+    /// Its parameters, if all are plain, for a `super` that passes them on.
+    params: Option<usize>,
 }
 
 impl<'l> Locals<'l> {
@@ -69,7 +97,6 @@ impl<'x, 'l> Lowerer<'x, 'l> {
     pub(super) fn new(
         library: &'l Library,
         modules: &'x [Module<'l>],
-        cop: &'x Module<'l>,
         parts: &'x Parts<'l>,
     ) -> Self {
         let program = Program {
@@ -80,17 +107,19 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         Self {
             library,
             modules,
-            cop,
             parts,
             program,
+            home: parts.chain[0],
+            me: Me::Cop(0),
             callees: FxHashMap::default(),
+            functions: FxHashMap::default(),
             constants: FxHashMap::default(),
             waiting: Vec::new(),
         }
     }
 
     fn place(&self, node: Node<'_>) -> Place {
-        self.library.place(self.cop.file, node)
+        self.library.place(self.modules[self.home].file, node)
     }
 
     fn escape(&mut self, node: Node<'_>, what: impl Into<String>) -> Expr {
@@ -117,41 +146,92 @@ impl<'x, 'l> Lowerer<'x, 'l> {
     /// # Errors
     /// For a pattern that we can't use.
     pub(super) fn callee(&mut self, name: &str) -> Option<Result<Callee, Refusal>> {
-        let (index, member) = self.member(name)?;
+        let (index, _) = self.member(name)?;
+        Some(self.callee_at(index))
+    }
+
+    fn callee_at(&mut self, index: usize) -> Result<Callee, Refusal> {
+        let parts: &'x Parts<'l> = self.parts;
+        let member = &parts.members[index];
         if let Some(callee) = self.callees.get(&index) {
+            return Ok(*callee);
+        }
+        // Names in a pattern mean what they mean where it is written.
+        let before = std::mem::replace(&mut self.home, member.home);
+        let callee = match &member.kind {
+            MemberKind::Matcher(pattern, search) => match self.matcher(member, *pattern, *search) {
+                Ok(matcher) => {
+                    self.program.matchers.push(matcher);
+                    Ok(Callee::Matcher(self.program.matchers.len() - 1))
+                }
+                Err(what) => Err(self.program.refusal(member.at, what)),
+            },
+            _ => self.define(member, Me::Cop(index)).map(Callee::Method),
+        };
+        // It is known before its helpers, because one may call it again.
+        let callee = callee.and_then(|callee| {
+            self.callees.insert(index, callee);
+            if let Callee::Matcher(matcher) = callee {
+                self.supply(matcher)?;
+            }
+            Ok(callee)
+        });
+        self.home = before;
+        callee
+    }
+
+    /// Adds a method to the program.
+    fn define(&mut self, member: &Member<'l>, me: Me) -> Result<usize, Refusal> {
+        let index = self.program.methods.len();
+        let mut params = Signature::default();
+        let body = match &member.kind {
+            MemberKind::Method(node) => {
+                self.waiting.push(Waiting {
+                    index,
+                    node: *node,
+                    home: member.home,
+                    me,
+                });
+                Expr::Nil
+            }
+            MemberKind::Reader(name) if name.starts_with('@') => Expr::Ivar(self.slot_of(name)),
+            MemberKind::Reader(name) => Expr::Global(self.slot_of(name), member.at),
+            MemberKind::Writer(name) => {
+                params.targets.before.push(Target::Local(0));
+                Expr::SetIvar(self.slot_of(name), Box::new(Expr::Local(0)))
+            }
+            MemberKind::Unknown(what) => return Err(self.program.refusal(member.at, &**what)),
+            MemberKind::Matcher(..) => unreachable!("only methods get here"),
+        };
+        self.program.methods.push(Compiled {
+            name: member.name.clone(),
+            params,
+            slots: 1,
+            body,
+            at: member.at,
+        });
+        Ok(index)
+    }
+
+    /// A method of a module itself, as in `Foo.bar`.
+    fn function(&mut self, module: usize, name: &str) -> Option<Result<Callee, Refusal>> {
+        let key = (module, name.to_owned());
+        if let Some(callee) = self.functions.get(&key) {
             return Some(Ok(*callee));
         }
-        let callee = match member.kind {
-            MemberKind::Method(node) => {
-                let index = self.program.methods.len();
-                let params = node.args().map_or(0, |args| args.children().count());
-                self.program.methods.push(Compiled {
-                    name: member.name.clone(),
-                    params,
-                    slots: 0,
-                    body: Expr::Nil,
-                    at: member.at,
-                });
-                self.waiting.push((index, node));
-                Callee::Method(index)
-            }
-            MemberKind::Matcher(pattern, search) => {
-                let index = self.program.matchers.len();
-                match self.matcher(member, pattern, search) {
-                    Ok(matcher) => self.program.matchers.push(matcher),
-                    Err(what) => return Some(Err(self.program.refusal(member.at, what))),
-                }
-                Callee::Matcher(index)
-            }
-        };
-        self.callees.insert(index, callee);
-        // After it is known, because a helper may call the matcher again.
-        if let Callee::Matcher(index) = callee
-            && let Err(refusal) = self.supply(index)
-        {
-            return Some(Err(refusal));
+        let members = singletons(self.library, self.modules, module);
+        let mut named = members.iter().filter(|member| member.name == name);
+        let member = named.next()?;
+        if named.next().is_some() {
+            return Some(Err(self
+                .program
+                .refusal(member.at, format!("`{name}` defined twice"))));
         }
-        Some(Ok(callee))
+        let callee = self.define(member, Me::Module(module)).map(Callee::Method);
+        if let Ok(callee) = callee {
+            self.functions.insert(key, callee);
+        }
+        Some(callee)
     }
 
     fn matcher(
@@ -189,7 +269,20 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         let mut supplies = Vec::new();
         for need in needs {
             let is_call = calls(&text, &need);
-            let supply = if is_call {
+            let supply = if let Some((module, method)) = need.rsplit_once('.') {
+                let nesting = &self.modules[self.home].nesting;
+                let callee = match resolve(self.modules, nesting, module) {
+                    Named::Here(module) => self.function(module, method),
+                    _ => None,
+                };
+                match callee {
+                    Some(callee) => Supply::Method(callee?),
+                    None => {
+                        let what = format!("`#{need}` in the pattern of `{name}`");
+                        return Err(self.program.refusal(at, what));
+                    }
+                }
+            } else if is_call {
                 match self.callee(&need) {
                     Some(callee) => Supply::Method(callee?),
                     None => {
@@ -218,37 +311,145 @@ impl<'x, 'l> Lowerer<'x, 'l> {
     /// Reads the bodies of all methods that were asked for, and of those that
     /// they call.
     pub(super) fn finish(&mut self) {
-        while let Some((index, node)) = self.waiting.pop() {
+        while let Some(next) = self.waiting.pop() {
+            (self.home, self.me) = (next.home, next.me);
             let mut locals = Locals {
                 in_method: true,
                 scopes: vec![Vec::new()],
                 ..Locals::default()
             };
-            let params: Vec<Node<'l>> = node.args().into_iter().flat_map(Node::children).collect();
-            let unusual = params.iter().find(|param| param.kind() != Kind::Arg);
-            let body = if let Some(param) = unusual
-                && !node.is_method("initialize")
-            {
-                let what = format!("the parameter `{}`", param.source());
-                self.escape(*param, what)
-            } else {
-                for param in &params {
-                    locals.declare(param.name().unwrap_or_default());
+            let params = next.node.args().into_iter().flat_map(Node::children);
+            let (params, body) = match self.signature(params.collect(), &mut locals) {
+                Ok(params) => {
+                    locals.params = params.plain();
+                    (params, self.optional(next.node.body(), &mut locals))
                 }
-                self.optional(node.body(), &mut locals)
+                // What it is called with doesn't matter then.
+                Err(escape) => {
+                    let any = Signature {
+                        targets: Targets {
+                            rest: Some(None),
+                            ..Targets::default()
+                        },
+                        ..Signature::default()
+                    };
+                    (any, escape)
+                }
             };
-            let method = &mut self.program.methods[index];
-            method.slots = locals.slots;
+            let method = &mut self.program.methods[next.index];
+            method.slots = locals.slots.max(1);
+            method.params = params;
             method.body = body;
         }
+    }
+
+    fn signature(
+        &mut self,
+        params: Vec<Node<'l>>,
+        locals: &mut Locals<'l>,
+    ) -> Result<Signature, Expr> {
+        let mut signature = Signature::default();
+        let has_rest = params.iter().any(|param| param.kind() == Kind::Restarg);
+        for param in params {
+            let name = param.name();
+            let default = param.children().next();
+            match param.kind() {
+                Kind::Arg | Kind::Mlhs => self.target(param, &mut signature.targets, locals)?,
+                Kind::Optarg => {
+                    let slot = locals.declare(name.unwrap_or_default());
+                    let default = self.optional(default, locals);
+                    signature.optional.push((slot, default));
+                    // Those to come are after them.
+                    signature.targets.rest.get_or_insert(None);
+                }
+                Kind::Restarg => {
+                    signature.targets.rest = Some(name.map(|name| locals.declare(name)));
+                }
+                Kind::Kwarg | Kind::Kwoptarg => {
+                    let name = name.unwrap_or_default();
+                    let slot = locals.declare(name);
+                    let default = default.map(|default| self.expr(default, locals));
+                    signature.keywords.push((name.to_owned(), slot, default));
+                }
+                Kind::Kwrestarg => {
+                    signature.others = Some(locals.declare(name.unwrap_or_default()));
+                }
+                Kind::Blockarg if name.is_some() => {
+                    signature.block = Some(locals.declare(name.unwrap_or_default()));
+                }
+                _ => {
+                    let what = format!("the parameter `{}`", param.source());
+                    return Err(self.escape(param, what));
+                }
+            }
+        }
+        if !has_rest {
+            signature.targets.rest = None;
+        }
+        Ok(signature)
+    }
+
+    /// Adds what a name, `*rest` or `(a, b)` takes.
+    fn target(
+        &mut self,
+        node: Node<'l>,
+        into: &mut Targets,
+        locals: &mut Locals<'l>,
+    ) -> Result<(), Expr> {
+        let name = node.name().unwrap_or_default();
+        let target = match node.kind() {
+            Kind::Arg => Target::Local(locals.declare(name)),
+            Kind::Lvasgn => Target::Local(locals.assign(name)),
+            Kind::Ivasgn if self.has_ivars(locals) && !is_rubocops_ivar(name) => {
+                Target::Ivar(self.slot_of(name))
+            }
+            Kind::Mlhs => {
+                let mut parts = Targets::default();
+                for part in node.children() {
+                    self.target(part, &mut parts, locals)?;
+                }
+                Target::Apart(parts)
+            }
+            Kind::Restarg => {
+                let slot = node.name().map(|name| locals.declare(name));
+                into.rest = Some(slot);
+                return Ok(());
+            }
+            Kind::Splat => {
+                let slot = match node.first_child() {
+                    None => None,
+                    Some(inner) if inner.kind() == Kind::Lvasgn => {
+                        Some(locals.assign(inner.name().unwrap_or_default()))
+                    }
+                    Some(_) => return Err(self.escape(node, "an unusual assignment")),
+                };
+                into.rest = Some(slot);
+                return Ok(());
+            }
+            _ => {
+                let what = format!("an assignment to `{}`", node.source());
+                return Err(self.escape(node, what));
+            }
+        };
+        match into.rest {
+            None => into.before.push(target),
+            Some(_) => into.after.push(target),
+        }
+        Ok(())
     }
 
     /// The `initialize` of a cop, without its `super`. `Err` for one that does
     /// something with its arguments.
     pub(super) fn initializer(&mut self) -> Result<Option<usize>, Refusal> {
-        let Some((_, member)) = self.member("initialize") else {
+        let Some((index, member)) = self.member("initialize") else {
             return Ok(None);
         };
+        if self.above(index).is_some() {
+            return Err(self
+                .program
+                .refusal(member.at, "more than one `initialize`"));
+        }
+        (self.home, self.me) = (member.home, Me::Cop(index));
         let MemberKind::Method(node) = member.kind else {
             return Ok(None);
         };
@@ -283,68 +484,162 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         let body = Expr::Seq(body.collect());
         self.program.methods.push(Compiled {
             name: "initialize".into(),
-            params: 0,
-            slots: locals.slots,
+            params: Signature::default(),
+            slots: locals.slots.max(1),
             body,
             at: member.at,
         });
         Ok(Some(self.program.methods.len() - 1))
     }
 
+    /// The member that `super` in this one calls.
+    fn above(&self, index: usize) -> Option<usize> {
+        let members = &self.parts.members;
+        let name = &members[index].name;
+        let mut above = members.iter().enumerate().skip(index + 1);
+        above
+            .find(|(_, member)| member.name == *name)
+            .map(|(index, _)| index)
+    }
+
+    fn call_super(&mut self, node: Node<'l>, locals: &mut Locals<'l>) -> Expr {
+        let Me::Cop(index) = self.me else {
+            return self.escape(node, "`super` in a module's own method");
+        };
+        let args = match (node.kind(), locals.params) {
+            (Kind::Super, _) => match self.arguments(node, locals) {
+                Ok(args) if args.keywords.is_empty() && args.passed.is_none() => args.args,
+                Ok(_) => return self.escape(node, "the arguments of `super`"),
+                Err(escape) => return escape,
+            },
+            (_, Some(count)) => (0..count).map(Expr::Local).collect(),
+            (_, None) => return self.escape(node, "`super` with unusual parameters"),
+        };
+        let at = self.place(node);
+        let Some(above) = self.above(index) else {
+            return match &*self.parts.members[index].name {
+                // These do nothing in RuboCop.
+                "on_new_investigation" | "on_investigation_end" => Expr::Nil,
+                name => self.escape(node, format!("`super` in `{name}`")),
+            };
+        };
+        match self.callee_at(above) {
+            Ok(callee) => Expr::Own(callee, args, Vec::new(), None, at),
+            Err(refusal) => self.escape_as(refusal),
+        }
+    }
+
+    fn escape_as(&mut self, refusal: Refusal) -> Expr {
+        if !self.program.escapes.contains(&refusal) {
+            self.program.escapes.push(refusal.clone());
+        }
+        Expr::Escape(Box::new(refusal))
+    }
+
     // --- constants ---
 
-    /// What a constant holds, looked up from inside the cop.
+    /// What a constant holds, looked up from the code being read.
     pub(super) fn constant(&mut self, name: &str) -> Constant {
-        if let Some(known) = self.constants.get(name) {
+        let found = self.assignment(name);
+        self.constant_at(name, self.home, found)
+    }
+
+    /// The same for one that the cop sets, and not just RuboCop for all cops.
+    pub(super) fn own_constant(&mut self, name: &str) -> Option<Constant> {
+        let found = self.assignment_in(&self.parts.chain, name)?;
+        Some(self.constant_at(&format!("self.class::{name}"), self.home, found))
+    }
+
+    /// The same for one that the cop's class has or inherits, as `self.class::MSG`.
+    pub(super) fn inherited(&mut self, name: &str) -> Option<Constant> {
+        let found = self.in_chain(0, name)?;
+        Some(self.constant_at(&format!("self.class::{name}"), self.home, found))
+    }
+
+    fn constant_at(
+        &mut self,
+        name: &str,
+        home: usize,
+        found: Option<(usize, Node<'l>)>,
+    ) -> Constant {
+        let key = (home, name.to_owned());
+        if let Some(known) = self.constants.get(&key) {
             return known.clone();
         }
         let missing = Err(format!("the constant `{name}`"));
-        self.constants.insert(name.to_owned(), missing.clone());
-        let found = match self.assignment(name) {
-            Some(value) => match self.value(value) {
-                Ok(value) => {
-                    self.program.constants.push(value);
-                    Ok(self.program.constants.len() - 1)
+        self.constants.insert(key.clone(), missing.clone());
+        let found = match found {
+            Some((home, value)) => {
+                let before = std::mem::replace(&mut self.home, home);
+                let value = self.value(value);
+                self.home = before;
+                match value {
+                    Ok(value) => {
+                        self.program.constants.push(value);
+                        Ok(self.program.constants.len() - 1)
+                    }
+                    Err(what) => Err(format!("`{name}`, made with {what}")),
                 }
-                Err(what) => Err(format!("`{name}`, made with {what}")),
-            },
+            }
             None => missing,
         };
-        self.constants.insert(name.to_owned(), found.clone());
+        self.constants.insert(key, found.clone());
         found
     }
 
-    pub(super) fn has_constant(&self, name: &str) -> bool {
-        self.assignment(name).is_some()
+    /// Where the value of a constant is written, and in which module.
+    fn assignment(&self, name: &str) -> Option<(usize, Node<'l>)> {
+        if name.contains("::") {
+            let (module, name) = name.rsplit_once("::")?;
+            let nesting = &self.modules[self.home].nesting;
+            return match resolve(self.modules, nesting, module) {
+                Named::Here(module) => self.assignment_in(&[module], name)?,
+                _ => None,
+            };
+        }
+        let nesting = &self.modules[self.home].nesting;
+        for outer in nesting {
+            let opened = self.modules.iter().enumerate();
+            let opened = opened.filter(|(_, module)| module.path == *outer);
+            let opened: Vec<usize> = opened.map(|(index, _)| index).collect();
+            if let Some(found) = self.assignment_in(&opened, name) {
+                return found;
+            }
+        }
+        // Then what the innermost class or module inherits.
+        let chain = &self.parts.chain;
+        let from = chain.iter().position(|home| *home == self.home)?;
+        self.in_chain(from, name)?
     }
 
-    /// Where the value of a constant is written.
-    fn assignment(&self, name: &str) -> Option<Node<'l>> {
-        if name.contains("::") {
-            return None;
-        }
-        for outer in &self.cop.nesting {
-            let modules = self.modules.iter().filter(|module| module.path == *outer);
-            let mut values = Vec::new();
-            for module in modules.filter(|module| module.file == self.cop.file) {
-                let written = statements(module.node.body()).into_iter().filter(|node| {
-                    node.kind() == Kind::Casgn
-                        && node.name() == Some(name)
-                        && node.namespace().is_none()
-                });
-                values.extend(written.map(Node::rhs));
+    /// Looks in some modules, one after the other. `Some(None)` is a constant that
+    /// is there but that we can't read.
+    fn assignment_in(&self, modules: &[usize], name: &str) -> Option<Option<(usize, Node<'l>)>> {
+        for &index in modules {
+            let module = &self.modules[index];
+            let written = statements(module.node.body()).into_iter().filter(|node| {
+                node.kind() == Kind::Casgn
+                    && node.name() == Some(name)
+                    && node.namespace().is_none()
+            });
+            let mut written = written.map(Node::rhs);
+            match (written.next(), written.next()) {
+                (None, _) => {}
+                (Some(value), None) => return Some(value.map(|value| (index, value))),
+                (Some(_), Some(_)) => return Some(None),
             }
-            match values[..] {
-                [] => {}
-                [value] => return value,
-                _ => return None,
-            }
-            // RuboCop's own modules have constants that we don't see.
-            if outer.starts_with("RuboCop") && *outer != self.cop.path {
-                return None;
+            if owned(&format!("{}::{name}", module.path)).is_some() {
+                return Some(None);
             }
         }
         None
+    }
+
+    /// Looks in the cop's classes and mixins, from one of them on.
+    fn in_chain(&self, from: usize, name: &str) -> Option<Option<(usize, Node<'l>)>> {
+        let is_base = || owned(&format!("RuboCop::Cop::Base::{name}")).is_some();
+        let found = self.assignment_in(&self.parts.chain[from..], name);
+        found.or_else(|| is_base().then_some(None))
     }
 
     /// Works out a constant expression.
@@ -407,8 +702,23 @@ impl<'x, 'l> Lowerer<'x, 'l> {
                 let to = self.optional(node.range_end(), locals);
                 Expr::Ints(Box::new((from, to)), node.kind() == Kind::Erange, at)
             }
+            Kind::Hash => match self.pairs(node, locals) {
+                Ok(pairs) => Expr::Hash(pairs, at),
+                Err(escape) => escape,
+            },
             Kind::Const => {
-                let name = node.const_name().unwrap_or_default();
+                let Some(name) = constant_name(node) else {
+                    let scope = node.namespace().map_or("", Node::source);
+                    let name = node.name().unwrap_or_default();
+                    let found = match scope {
+                        "self" | "self.class" => self.inherited(name),
+                        _ => None,
+                    };
+                    return match found {
+                        Some(Ok(index)) => Expr::Constant(index),
+                        _ => self.escape(node, format!("the constant `{}`", node.source())),
+                    };
+                };
                 if let Some(class) = Class::named(&name)
                     && self.assignment(&name).is_none()
                 {
@@ -423,7 +733,11 @@ impl<'x, 'l> Lowerer<'x, 'l> {
                 Some(slot) => Expr::Local(slot),
                 None => self.escape(node, "a variable that isn't set"),
             },
-            Kind::Ivar if locals.in_method => Expr::Ivar(self.ivar(node)),
+            Kind::Ivar if self.has_ivars(locals) => match node.name() {
+                Some("@processed_source") => Expr::Source,
+                Some(name) if !is_rubocops_ivar(name) => Expr::Ivar(self.slot_of(name)),
+                _ => self.escape(node, format!("`{}`, which is RuboCop's", node.source())),
+            },
             Kind::Lvasgn | Kind::Ivasgn if node.rhs().is_some() => {
                 // The value may already mention the variable.
                 if let (Kind::Lvasgn, Some(name)) = (node.kind(), node.name()) {
@@ -464,7 +778,9 @@ impl<'x, 'l> Lowerer<'x, 'l> {
                     Kind::Until => method_call(condition, Method::Not, Vec::new(), at),
                     _ => condition,
                 };
+                let was_in_loop = std::mem::replace(&mut locals.in_loop, true);
                 let body = self.optional(node.body(), locals);
+                locals.in_loop = was_in_loop;
                 Expr::While(Box::new((condition, body)))
             }
             Kind::Return | Kind::Next | Kind::Break => {
@@ -479,8 +795,8 @@ impl<'x, 'l> Lowerer<'x, 'l> {
                 let value = Box::new(value);
                 match node.kind() {
                     Kind::Return if locals.in_method => Expr::Return(value),
-                    Kind::Next if locals.in_block => Expr::Next(value),
-                    Kind::Break if locals.in_block => Expr::Break(value),
+                    Kind::Next if locals.in_block || locals.in_loop => Expr::Next(value),
+                    Kind::Break if locals.in_block || locals.in_loop => Expr::Break(value),
                     _ => self.escape(node, "a jump out of nowhere"),
                 }
             }
@@ -489,7 +805,14 @@ impl<'x, 'l> Lowerer<'x, 'l> {
                 Some(send) if send.kind().is_call() => self.call(send, Some(node), locals),
                 _ => self.escape(node, "a block of `super`"),
             },
-            Kind::Zsuper | Kind::Super => self.escape(node, "`super`"),
+            Kind::Zsuper | Kind::Super if locals.in_method => self.call_super(node, locals),
+            Kind::Yield if locals.in_method => match self.arguments(node, locals) {
+                Ok(args) if args.keywords.is_empty() && args.passed.is_none() => {
+                    Expr::Yield(args.args, at)
+                }
+                Ok(_) => self.escape(node, "the arguments of `yield`"),
+                Err(escape) => escape,
+            },
             kind => self.escape(node, format!("`{}`", kind.name())),
         }
     }
@@ -519,8 +842,12 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         }
     }
 
-    fn ivar(&mut self, node: Node<'l>) -> usize {
-        let name = node.name().unwrap_or_default();
+    /// A module's own variables outlive the file.
+    fn has_ivars(&self, locals: &Locals<'l>) -> bool {
+        locals.in_method && matches!(self.me, Me::Cop(_))
+    }
+
+    fn slot_of(&mut self, name: &str) -> usize {
         let ivars = &mut self.program.ivars;
         if let Some(index) = ivars.iter().position(|known| known == name) {
             return index;
@@ -533,7 +860,9 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         let name = target.name().unwrap_or_default();
         match target.kind() {
             Kind::Lvasgn => Expr::SetLocal(locals.assign(name), Box::new(value)),
-            Kind::Ivasgn if locals.in_method => Expr::SetIvar(self.ivar(target), Box::new(value)),
+            Kind::Ivasgn if self.has_ivars(locals) && !is_rubocops_ivar(name) => {
+                Expr::SetIvar(self.slot_of(name), Box::new(value))
+            }
             kind => self.escape(target, format!("an assignment to `{}`", kind.name())),
         }
     }
@@ -546,7 +875,9 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         let name = target.name().unwrap_or_default();
         let old = match target.kind() {
             Kind::Lvasgn => Expr::Local(locals.assign(name)),
-            Kind::Ivasgn if locals.in_method => Expr::Ivar(self.ivar(target)),
+            Kind::Ivasgn if self.has_ivars(locals) && !is_rubocops_ivar(name) => {
+                Expr::Ivar(self.slot_of(name))
+            }
             kind => return self.escape(node, format!("an assignment to `{}`", kind.name())),
         };
         let value = self.optional(node.rhs(), locals);
@@ -565,15 +896,14 @@ impl<'x, 'l> Lowerer<'x, 'l> {
     }
 
     fn unpack(&mut self, node: Node<'l>, locals: &mut Locals<'l>) -> Expr {
-        let mut slots = Vec::new();
+        let mut targets = Targets::default();
         for target in node.lhs().into_iter().flat_map(Node::children) {
-            if target.kind() != Kind::Lvasgn {
-                return self.escape(node, "an assignment to several unusual targets");
+            if let Err(escape) = self.target(target, &mut targets, locals) {
+                return escape;
             }
-            slots.push(locals.assign(target.name().unwrap_or_default()));
         }
         let value = self.optional(node.rhs(), locals);
-        Expr::Unpack(slots, Box::new(value), self.place(node))
+        Expr::Unpack(targets, Box::new(value), self.place(node))
     }
 
     fn case(&mut self, node: Node<'l>, locals: &mut Locals<'l>) -> Expr {
@@ -592,7 +922,12 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             for condition in branch.conditions() {
                 let at = self.place(condition);
                 let one = if condition.kind() == Kind::Splat {
-                    self.escape(condition, "`when` with a splat")
+                    // `*LIST` is every item, so any of these may match.
+                    let list = self.optional(condition.first_child(), locals);
+                    match slot {
+                        Some(slot) => Expr::AnyCase(Box::new((list, Expr::Local(slot))), at),
+                        None => self.escape(condition, "`when` with a splat"),
+                    }
                 } else {
                     let condition = self.expr(condition, locals);
                     match slot {
@@ -621,34 +956,92 @@ impl<'x, 'l> Lowerer<'x, 'l> {
 
     // --- calls ---
 
+    /// What is between the parentheses.
+    fn arguments(
+        &mut self,
+        node: Node<'l>,
+        locals: &mut Locals<'l>,
+    ) -> Result<Arguments<'l>, Expr> {
+        let mut found = Arguments::default();
+        for arg in node.arguments() {
+            match arg.kind() {
+                Kind::Hash if !arg.has_braces() || node.is_method("%") => {
+                    let key = |pair: Node<'l>| {
+                        let key = pair.key().filter(|key| key.kind() == Kind::Sym);
+                        key.filter(|_| pair.kind() == Kind::Pair)
+                            .and_then(Node::name)
+                    };
+                    let keys: Vec<Option<&str>> = arg.children().map(key).collect();
+                    if keys.iter().all(Option::is_some) {
+                        for (pair, key) in arg.children().zip(keys) {
+                            let value = self.optional(pair.pair_value(), locals);
+                            let key = key.unwrap_or_default().to_owned();
+                            found.keywords.push((key, value));
+                        }
+                    } else if arg.children().all(|pair| pair.kind() == Kind::Pair) {
+                        // `"a" => 1` is no keyword, and makes a hash of them all.
+                        let pairs = self.pairs(arg, locals)?;
+                        found.args.push(Expr::Hash(pairs, self.place(arg)));
+                    } else {
+                        return Err(self.escape(arg, format!("the arguments `{}`", arg.source())));
+                    }
+                }
+                Kind::BlockPass => {
+                    found.passed = Some(arg);
+                }
+                Kind::Splat => {
+                    let list = self.optional(arg.first_child(), locals);
+                    found
+                        .args
+                        .push(Expr::Splat(Box::new(list), self.place(arg)));
+                }
+                Kind::Kwsplat | Kind::ForwardedArgs | Kind::ForwardedRestarg => {
+                    return Err(self.escape(arg, format!("the argument `{}`", arg.source())));
+                }
+                _ => {
+                    let value = self.expr(arg, locals);
+                    found.args.push(value);
+                }
+            }
+        }
+        Ok(found)
+    }
+
+    fn pairs(
+        &mut self,
+        hash: Node<'l>,
+        locals: &mut Locals<'l>,
+    ) -> Result<Vec<(Expr, Option<Expr>)>, Expr> {
+        let mut pairs = Vec::new();
+        for pair in hash.children() {
+            match pair.kind() {
+                Kind::Pair => {
+                    let key = self.optional(pair.key(), locals);
+                    let value = self.optional(pair.pair_value(), locals);
+                    pairs.push((key, Some(value)));
+                }
+                Kind::Kwsplat => {
+                    let other = self.optional(pair.first_child(), locals);
+                    pairs.push((other, None));
+                }
+                _ => return Err(self.escape(pair, format!("`{}`", pair.source()))),
+            }
+        }
+        Ok(pairs)
+    }
+
     fn call(&mut self, node: Node<'l>, block: Option<Node<'l>>, locals: &mut Locals<'l>) -> Expr {
         let name = node.method_name().unwrap_or_default();
         let receiver = node.receiver();
         let is_own = receiver.is_none_or(|receiver| receiver.kind() == Kind::SelfRef);
-        // `!` and `&.` aside, arguments are plain, a block, or keywords.
-        let mut args = Vec::new();
-        let mut keywords = Vec::new();
-        let mut passed = None;
-        for arg in node.arguments() {
-            match arg.kind() {
-                Kind::Hash if !arg.has_braces() || name == "%" => {
-                    for pair in arg.children() {
-                        let key = pair.key().filter(|key| key.kind() == Kind::Sym);
-                        let (Some(key), Kind::Pair) = (key.and_then(Node::name), pair.kind())
-                        else {
-                            return self.escape(node, format!("the arguments of `{name}`"));
-                        };
-                        let value = self.optional(pair.pair_value(), locals);
-                        keywords.push((key.to_owned(), value));
-                    }
-                }
-                Kind::BlockPass => passed = Some(arg),
-                Kind::Splat | Kind::Kwsplat | Kind::ForwardedArgs => {
-                    return self.escape(node, format!("`{}` given to `{name}`", arg.source()));
-                }
-                _ => args.push(self.expr(arg, locals)),
-            }
-        }
+        let Arguments {
+            args,
+            keywords,
+            passed,
+        } = match self.arguments(node, locals) {
+            Ok(arguments) => arguments,
+            Err(escape) => return escape,
+        };
         let at = self.place(node);
         if name == "%" && !keywords.is_empty() && args.is_empty() && block.is_none() {
             let text = self.optional(receiver, locals);
@@ -659,7 +1052,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
                 Ok(block) => Some(Given::Block(block)),
                 Err(escape) => return escape,
             },
-            (None, Some(passed)) => match self.passed(passed) {
+            (None, Some(passed)) => match self.passed(passed, locals) {
                 Ok(given) => Some(given),
                 Err(escape) => return escape,
             },
@@ -668,10 +1061,15 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         if is_own {
             return self.own_call(node, name, args, keywords, given, locals);
         }
-        if let Some(receiver) = receiver
-            && let Some(known) = self.on_constant(node, receiver, name, &mut args)
-        {
-            return known;
+        if let Some(receiver) = receiver {
+            if let Some(setting) = self.setting(node, receiver, locals) {
+                return setting;
+            }
+            if let Some(class) = constant_name(receiver)
+                && self.constant(&class).is_err()
+            {
+                return self.on_class(node, &class, args, keywords, given);
+            }
         }
         let Some(known) = named(name, args.is_empty()) else {
             // With what it is called on, when that is short enough to help.
@@ -681,6 +1079,9 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             let source = source.filter(|source| !source.contains('\n'));
             return self.escape(node, format!("`{}.{name}`", source.unwrap_or("...")));
         };
+        if let Name::Method(method) = &known {
+            self.program.wants_comments |= method.asks_for_comments();
+        }
         Expr::Call(Box::new(Call {
             receiver: self.optional(receiver, locals),
             name: known,
@@ -692,35 +1093,120 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         }))
     }
 
-    /// Calls of classes, such as `Set.new([1])`.
-    fn on_constant(
+    fn section(&mut self, section: Section) -> Expr {
+        let sections = &mut self.program.sections;
+        let known = sections.iter().position(|known| *known == section);
+        Expr::Setting(known.unwrap_or_else(|| {
+            sections.push(section);
+            sections.len() - 1
+        }))
+    }
+
+    /// What is asked of `config`, as far as it is known beforehand.
+    fn setting(
         &mut self,
         node: Node<'l>,
         receiver: Node<'l>,
-        name: &str,
-        args: &mut Vec<Expr>,
+        locals: &mut Locals<'l>,
     ) -> Option<Expr> {
-        if receiver.kind() != Kind::Const {
+        let is_config = receiver.is_command("config") && !receiver.has_arguments()
+            || receiver.kind() == Kind::Ivar && receiver.name() == Some("@config");
+        if !is_config || !self.has_ivars(locals) {
             return None;
         }
-        let class = receiver.const_name()?;
-        let at = self.place(node);
-        let set = class.trim_start_matches("::") == "Set" && self.assignment("Set").is_none();
-        let list = match (set, name, args.len()) {
-            (true, "[]", _) => {
-                let items = args.drain(..).map(Item::One).collect();
-                Expr::Array(items, at)
+        let mut args = node.arguments();
+        let (arg, rest) = (args.next(), args.next());
+        // A cop's name can be worked out before it runs.
+        let name = arg.and_then(|arg| match arg.source() {
+            "self.class.badge"
+            | "self.class.cop_name"
+            | "self.class"
+            | "self"
+            | "cop_name"
+            | "name" => cop_name(&self.modules[self.parts.chain[0]].path),
+            _ => match self.value(arg) {
+                Ok(Const::Str(name)) => Some(name.into()),
+                _ => None,
+            },
+        });
+        let section = match (node.method_name().unwrap_or_default(), name, rest) {
+            ("for_badge", Some(_), None) if arg?.source() == "self.class.badge" => Section::Own,
+            ("for_cop", Some(name), None) => Section::Cop(name),
+            ("[]", Some(name), None) => Section::Raw(name),
+            ("for_all_cops", None, None) if arg.is_none() => Section::Raw("AllCops".into()),
+            ("cop_enabled?", Some(name), None) => Section::IsEnabled(name),
+            ("target_ruby_version", None, None) if arg.is_none() => Section::TargetRuby,
+            ("target_rails_version", None, None) if arg.is_none() => Section::TargetRails,
+            ("file_to_exclude?", _, None) if arg.is_some() => {
+                let path = self.optional(arg, locals);
+                let at = self.place(node);
+                return Some(Expr::Static(Static::ExcludesFile, vec![path], at));
             }
-            (true, "new", 0) => Expr::Array(Vec::new(), at),
-            (true, "new", 1) => args.remove(0),
-            _ => {
-                if self.constant(&class).is_ok() {
-                    return None;
-                }
-                return Some(self.escape(node, format!("`{}.{name}`", receiver.source())));
-            }
+            (name, ..) => return Some(self.escape(node, format!("`config.{name}`"))),
         };
-        Some(method_call(list, Method::ToSet, Vec::new(), at))
+        let is_all = section == Section::Raw("AllCops".into());
+        let setting = self.section(section);
+        // `for_all_cops` has an empty hash where there is nothing.
+        let none = || Expr::Hash(Vec::new(), self.place(node));
+        Some(match is_all {
+            true => Expr::Or(Box::new((setting, none()))),
+            false => setting,
+        })
+    }
+
+    /// Calls of classes and modules, such as `Set.new([1])`.
+    fn on_class(
+        &mut self,
+        node: Node<'l>,
+        class: &str,
+        mut args: Vec<Expr>,
+        keywords: Vec<(String, Expr)>,
+        given: Option<Given>,
+    ) -> Expr {
+        let at = self.place(node);
+        let name = node.method_name().unwrap_or_default();
+        let found = resolve(self.modules, &self.modules[self.home].nesting, class);
+        if let Named::Here(module) = found {
+            return match self.function(module, name) {
+                Some(Ok(callee)) => Expr::Own(callee, args, keywords, given.map(Box::new), at),
+                Some(Err(refusal)) => self.escape_as(refusal),
+                None => self.escape(node, format!("`{class}.{name}`")),
+            };
+        }
+        let is_plain = matches!(found, Named::Unknown) && keywords.is_empty();
+        if self.assignment(class).is_some()
+            && let Err(why) = self.constant(class)
+        {
+            return self.escape(node, why);
+        }
+        let class = class.trim_start_matches("::");
+        let has_splat = args.iter().any(|arg| matches!(arg, Expr::Splat(..)));
+        let count = if has_splat { usize::MAX } else { args.len() };
+        let to_set = |list| method_call(list, Method::ToSet, Vec::new(), at);
+        match (class, name, count) {
+            _ if !is_plain => self.escape(node, format!("`{class}.{name}`")),
+            ("Hash", "new", 0) => Expr::NewHash(None, given.map(Box::new), at),
+            ("Hash", "new", 1) if given.is_none() => {
+                Expr::NewHash(Some(Box::new(args.remove(0))), None, at)
+            }
+            _ if given.is_some() => self.escape(node, format!("`{class}.{name}`")),
+            ("Set", "[]", _) => {
+                let item = |arg| match arg {
+                    Expr::Splat(list, _) => Item::All(*list),
+                    arg => Item::One(arg),
+                };
+                to_set(Expr::Array(args.into_iter().map(item).collect(), at))
+            }
+            ("Set", "new", 0) => to_set(Expr::Array(Vec::new(), at)),
+            ("Set", "new", 1) => to_set(args.remove(0)),
+            ("Parser::Source::Range", "new", 3) => Expr::Static(Static::NewRange, args, at),
+            ("File", "basename", 1 | 2) => Expr::Static(Static::Basename, args, at),
+            ("File", "dirname", 1) => Expr::Static(Static::Dirname, args, at),
+            ("File", "extname", 1) => Expr::Static(Static::Extname, args, at),
+            ("File", "join", _) => Expr::Static(Static::JoinPath, args, at),
+            ("Regexp", "escape", 1) => Expr::Static(Static::EscapeRegexp, args, at),
+            _ => self.escape(node, format!("`{class}.{name}`")),
+        }
     }
 
     /// A call without a receiver.
@@ -737,24 +1223,20 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         if !locals.in_method {
             return self.escape(node, format!("`{name}`"));
         }
-        match self.callee(name) {
+        let callee = match self.me {
+            Me::Cop(_) => self.callee(name),
+            Me::Module(module) => self.function(module, name),
+        };
+        match callee {
             Some(Ok(callee)) => {
-                if let Callee::Method(index) = callee {
-                    let method = &self.program.methods[index];
-                    if given.is_some() || !keywords.is_empty() || method.params != args.len() {
-                        return self.escape(node, format!("the arguments of `{name}`"));
-                    }
-                }
                 let given = given.map(Box::new);
                 return Expr::Own(callee, args, keywords, given, at);
             }
-            Some(Err(refusal)) => {
-                if !self.program.escapes.contains(&refusal) {
-                    self.program.escapes.push(refusal.clone());
-                }
-                return Expr::Escape(Box::new(refusal));
-            }
+            Some(Err(refusal)) => return self.escape_as(refusal),
             None => {}
+        }
+        if let (Me::Module(_), false) = (self.me, name == "block_given?") {
+            return self.escape(node, format!("`{name}`"));
         }
         let mut take = |key: &str| {
             let index = keywords.iter().position(|(known, _)| known == key)?;
@@ -779,14 +1261,23 @@ impl<'x, 'l> Lowerer<'x, 'l> {
                 Expr::Format(text, args, keywords, at)
             }
             ("processed_source", 0) => Expr::Source,
+            ("cop_config", 0) => self.section(Section::Own),
+            ("target_ruby_version", 0) => self.section(Section::TargetRuby),
+            ("target_rails_version", 0) => self.section(Section::TargetRails),
+            ("cop_name" | "name", 0) => {
+                let name = cop_name(&self.modules[self.parts.chain[0]].path);
+                Expr::Str(name.unwrap_or_default())
+            }
+            ("block_given?", 0) => Expr::BlockGiven,
+            ("begins_its_line?", 1) => Expr::Static(Static::BeginsLine, args, at),
             ("ignore_node", 1) => Expr::IgnoreNode(Box::new(args.remove(0)), at),
             ("part_of_ignored_node?", 1) => Expr::PartOfIgnored(Box::new(args.remove(0)), at),
             _ => self.escape(node, format!("`{name}`")),
         }
     }
 
-    /// `&:name` and `&method(:name)`.
-    fn passed(&mut self, node: Node<'l>) -> Result<Given, Expr> {
+    /// `&:name`, `&method(:name)` and `&block`.
+    fn passed(&mut self, node: Node<'l>, locals: &mut Locals<'l>) -> Result<Given, Expr> {
         let arg = node.first_child();
         if let Some(name) = arg
             .filter(|arg| arg.kind() == Kind::Sym)
@@ -809,57 +1300,87 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         {
             return Ok(Given::Own(callee));
         }
+        if let Some(arg) = arg.filter(|arg| matches!(arg.kind(), Kind::Lvar | Kind::Nil)) {
+            return Ok(Given::Value(Box::new(self.expr(arg, locals))));
+        }
         Err(self.escape(node, format!("`{}`", node.source())))
     }
 
     fn block(&mut self, node: Node<'l>, locals: &mut Locals<'l>) -> Result<Block, Expr> {
-        let first = locals.slots;
         locals.scopes.push(Vec::new());
         let was_in_block = std::mem::replace(&mut locals.in_block, true);
-        let params = match node.kind() {
-            Kind::Itblock => Params::Whole(locals.declare("it")),
-            Kind::Numblock => match node.slots().nth(1) {
-                Some(crate::tree::Slot::Value(Literal::Int(1))) => {
-                    Params::Whole(locals.declare("_1"))
-                }
-                Some(crate::tree::Slot::Value(Literal::Int(count @ 2..=9))) => {
-                    const NAMES: [&str; 9] = ["_1", "_2", "_3", "_4", "_5", "_6", "_7", "_8", "_9"];
-                    let names = NAMES.iter().take(count as usize);
-                    Params::Each(names.map(|name| locals.declare(name)).collect())
-                }
-                _ => return Err(self.escape(node, "an unusual block")),
-            },
-            _ => {
-                let args = node.args();
-                let params: Vec<Node<'l>> = args.into_iter().flat_map(Node::children).collect();
-                let unusual = params.iter().find(|param| param.kind() != Kind::Arg);
-                if let Some(param) = unusual {
-                    let what = format!("the block parameter `{}`", param.source());
-                    return Err(self.escape(*param, what));
-                }
-                // `|a,|` takes an array apart, and the tree doesn't tell.
-                if let (Some(args), [_]) = (args, &params[..])
-                    && args.source().contains(',')
-                {
-                    return Err(self.escape(args, "an unusual block parameter"));
-                }
-                let names = params.iter().map(|param| param.name().unwrap_or_default());
-                Params::Each(names.map(|name| locals.declare(name)).collect())
+        let was_in_loop = std::mem::replace(&mut locals.in_loop, false);
+        let block = self.block_params(node, locals).map(|params| {
+            let after = locals.slots;
+            // `|a; b|`
+            let own = node.args().into_iter().flat_map(Node::children);
+            for own in own.filter(|param| param.kind() == Kind::Shadowarg) {
+                locals.declare(own.name().unwrap_or_default());
             }
-        };
-        let given = match &params {
-            Params::Whole(_) => 1,
-            Params::Each(slots) => slots.len(),
-        };
-        let body = self.optional(node.body(), locals);
+            let body = self.optional(node.body(), locals);
+            Block {
+                params,
+                locals: (after..locals.slots).collect(),
+                body,
+            }
+        });
         locals.in_block = was_in_block;
+        locals.in_loop = was_in_loop;
         locals.scopes.pop();
-        Ok(Block {
-            params,
-            locals: (first + given..locals.slots).collect(),
-            body,
-        })
+        block
     }
+
+    fn block_params(&mut self, node: Node<'l>, locals: &mut Locals<'l>) -> Result<Params, Expr> {
+        let count = match node.kind() {
+            Kind::Itblock => return Ok(Params::Whole(locals.declare("it"))),
+            Kind::Numblock => node.slots().nth(1),
+            _ => None,
+        };
+        match count {
+            Some(crate::tree::Slot::Value(Literal::Int(1))) => {
+                return Ok(Params::Whole(locals.declare("_1")));
+            }
+            Some(crate::tree::Slot::Value(Literal::Int(count @ 2..=9))) => {
+                const NAMES: [&str; 9] = ["_1", "_2", "_3", "_4", "_5", "_6", "_7", "_8", "_9"];
+                let names = NAMES.iter().take(count as usize);
+                return Ok(Params::Each(Targets {
+                    before: names
+                        .map(|name| Target::Local(locals.declare(name)))
+                        .collect(),
+                    ..Targets::default()
+                }));
+            }
+            Some(_) => return Err(self.escape(node, "an unusual block")),
+            None => {}
+        }
+        let args = node.args();
+        let params = args.into_iter().flat_map(Node::children);
+        let params = params.filter(|param| param.kind() != Kind::Shadowarg);
+        let params: Vec<Node<'l>> = params.collect();
+        // `|a,|` takes an array apart, and the tree doesn't tell.
+        if let (Some(args), [param]) = (args, &params[..]) {
+            let after = (param.span().end - args.span().start) as usize;
+            if args.source()[after..].contains(',') {
+                return Err(self.escape(args, "an unusual block parameter"));
+            }
+        }
+        let signature = self.signature(params, locals)?;
+        let only_targets = signature.optional.is_empty()
+            && !signature.takes_keywords()
+            && signature.block.is_none();
+        if !only_targets {
+            return Err(self.escape(node, "an unusual block parameter"));
+        }
+        Ok(Params::Each(signature.targets))
+    }
+}
+
+#[derive(Default)]
+struct Arguments<'l> {
+    args: Vec<Expr>,
+    keywords: Vec<(String, Expr)>,
+    /// `&block`
+    passed: Option<Node<'l>>,
 }
 
 fn method_call(receiver: Expr, method: Method, args: Vec<Expr>, at: Place) -> Expr {

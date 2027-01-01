@@ -4,17 +4,18 @@
 //! an `Escape`, never a guess.
 
 use super::ir::{
-    AddOffense, Block, Call, Callee, Expr, Given, Item, Matcher, Name, Params, Place, Program,
-    Refusal, Supply,
+    AddOffense, Block, Call, Callee, Expr, Given, Item, Matcher, Method, Name, Params, Place,
+    Program, Refusal, Signature, Supply, Target, Targets,
 };
 use super::nodes::has_no_loc;
+use super::settings::Settings;
 use super::state::FileState;
-use super::value::{Const, List, RegexRef, Text, Value};
+use super::value::{BlockRef, Const, Dict, Fallback, List, RegexRef, Text, Value};
 use crate::config::take_gave_up;
 use crate::cop::{Cx, Fixer, Offense, Severity};
 use crate::pattern::{Arg, Capture};
-use crate::source::{Source, Span};
-use crate::tree::{Literal, Node, Slot};
+use crate::source::{Comment, Source, Span};
+use crate::tree::{Ast, Kind, Literal, Node, Slot};
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
@@ -28,10 +29,22 @@ const MAX_SIZE: usize = 16 << 20;
 
 /// Why an expression has no value.
 pub(super) enum Stop<'r> {
-    Return(Value<'r>),
+    /// With the `base` of the method that it leaves.
+    Return(Value<'r>, usize),
     Next(Value<'r>),
-    Break(Value<'r>),
+    /// With the block that it leaves, once that is known. Without, a loop takes it.
+    Break(Value<'r>, Option<Jump>),
     Escape(Box<Refusal>),
+}
+
+/// A block by its address, and the `base` of its method.
+type Jump = (usize, usize);
+
+/// An open method.
+struct Frame<'r> {
+    base: usize,
+    serial: u64,
+    given: Option<BlockRef<'r>>,
 }
 
 pub(super) type Flow<'r, T = Value<'r>> = Result<T, Stop<'r>>;
@@ -45,12 +58,20 @@ pub(super) struct Run<'r, 'c, 'a> {
     /// The file, or `None` while the cop's constants are worked out.
     pub(super) source: Option<&'r Source>,
     pub(super) root: Option<Node<'r>>,
+    /// Empty unless the cop asks for them.
+    pub(super) comments: &'r [Comment],
+    pub(super) settings: &'r Settings,
     cx: Option<RefCell<&'c mut Cx<'a>>>,
     pub(super) state: RefCell<FileState<'r>>,
     /// The offense's edits, while its block runs.
     pub(super) fixer: RefCell<Option<Fixer>>,
     /// The local variables of every open method.
     stack: RefCell<Vec<Value<'r>>>,
+    frames: RefCell<Vec<Frame<'r>>>,
+    /// How many methods have been called.
+    serial: Cell<u64>,
+    /// Blocks that methods of the cop are running.
+    active: RefCell<Vec<Jump>>,
     /// What stopped a method that a pattern called.
     stopped: RefCell<Option<Stop<'r>>>,
     steps: Cell<u64>,
@@ -61,20 +82,29 @@ pub(super) struct Run<'r, 'c, 'a> {
 impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
     pub(super) fn new(
         program: &'r Program,
-        source: Option<&'r Source>,
-        root: Option<Node<'r>>,
+        settings: &'r Settings,
+        ast: Option<&'r Ast>,
         cx: Option<&'c mut Cx<'a>>,
         state: FileState<'r>,
     ) -> Self {
+        let comments = match ast {
+            Some(ast) if program.wants_comments => ast.comments(),
+            _ => &[],
+        };
         Self {
             program,
-            source,
-            root,
+            source: ast.map(Ast::source),
+            root: ast.and_then(Ast::root),
+            comments,
+            settings,
             cx: cx.map(RefCell::new),
             steps: Cell::new(state.steps),
             state: RefCell::new(state),
             fixer: RefCell::new(None),
             stack: RefCell::new(Vec::with_capacity(16)),
+            frames: RefCell::new(Vec::with_capacity(4)),
+            serial: Cell::new(0),
+            active: RefCell::new(Vec::new()),
             stopped: RefCell::new(None),
             bottom: here(),
         }
@@ -83,7 +113,7 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
     /// Runs a method of the cop from outside. `Err` is what only Ruby can do.
     pub(super) fn callback(&self, method: usize, arg: Option<Value<'r>>) -> Result<(), Refusal> {
         let args = arg.into_iter().collect();
-        match self.method(method, args, self.program.methods[method].at) {
+        match self.method(method, args, &[], None, self.program.methods[method].at) {
             Ok(_) => Ok(()),
             Err(Stop::Escape(refusal)) => Err(*refusal),
             Err(_) => unreachable!("a method catches its `return`, a block the rest"),
@@ -136,7 +166,7 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
     fn place(&self, expr: &'r Expr) -> Place {
         match expr {
             Expr::Call(call) => call.at,
-            Expr::Own(_, _, _, _, at) => *at,
+            Expr::Own(_, _, _, _, at) | Expr::Yield(_, at) | Expr::Global(_, at) => *at,
             Expr::AddOffense(offense) => offense.place,
             Expr::Seq(all) => all
                 .last()
@@ -166,6 +196,7 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
             Expr::Regex(regex) => Value::Regex(RegexRef::Ref(regex)),
             Expr::Class(class) => Value::Class(*class),
             Expr::Source => Value::Source,
+            Expr::Setting(index) => Value::of(&self.settings.values[*index]),
             Expr::Constant(index) => Value::of(&self.program.constants[*index]),
             Expr::Local(slot) => self.local(base + slot),
             Expr::SetLocal(slot, value) => {
@@ -176,6 +207,10 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
             Expr::Ivar(index) => self.state.borrow().ivars[*index].clone(),
             Expr::SetIvar(index, value) => {
                 let value = self.eval(value, base)?;
+                if let Value::Block(_) = value {
+                    let at = Place { file: 0, line: 1 };
+                    return self.escape(at, "a block in an instance variable");
+                }
                 self.state.borrow_mut().set_ivar(*index, value.clone());
                 value
             }
@@ -207,9 +242,9 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
                     self.eval(&sides.1, base)?
                 }
             }
-            Expr::Return(value) => return Err(Stop::Return(self.eval(value, base)?)),
+            Expr::Return(value) => return Err(Stop::Return(self.eval(value, base)?, base)),
             Expr::Next(value) => return Err(Stop::Next(self.eval(value, base)?)),
-            Expr::Break(value) => return Err(Stop::Break(self.eval(value, base)?)),
+            Expr::Break(value) => return Err(Stop::Break(self.eval(value, base)?, None)),
             Expr::Call(call) => self.call(call, base)?,
             Expr::Own(callee, args, keywords, given, at) => {
                 self.own(*callee, args, keywords, given.as_deref(), *at, base)?
@@ -237,15 +272,10 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
                 for item in items {
                     match item {
                         Item::One(expr) => values.push(self.eval(expr, base)?),
-                        Item::All(expr) => match self.eval(expr, base)? {
-                            Value::Array(list) | Value::Set(list) => values.extend(list.to_vec()),
-                            Value::Each(list) => values.extend(list.iter().cloned()),
-                            Value::Nil => {}
-                            Value::Node(node) => values.extend(node.slots().map(Value::from)),
-                            other => {
-                                return self.escape(*at, format!("`*` of {}", other.class_name()));
-                            }
-                        },
+                        Item::All(expr) => {
+                            let list = self.eval(expr, base)?;
+                            values.extend(self.splat(list, *at)?);
+                        }
                     }
                 }
                 Value::array(values)
@@ -258,31 +288,80 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
                 };
                 Value::Ints(end(&ends.0)?, end(&ends.1)?, *exclusive)
             }
-            Expr::Unpack(slots, value, at) => {
-                let value = self.eval(value, base)?;
-                let values = match &value {
-                    Value::Array(list) => list.to_vec(),
-                    Value::Nil => Vec::new(),
-                    // A node has `to_a`, but not the `to_ary` that Ruby asks for.
-                    Value::Node(_) | Value::Int(_) | Value::Sym(_) | Value::Str(_) => {
-                        vec![value.clone()]
+            Expr::Hash(pairs, at) => {
+                let hash = Dict::new(Vec::with_capacity(pairs.len()));
+                for (key, value) in pairs {
+                    let key = self.eval(key, base)?;
+                    match (value, key) {
+                        (Some(value), key) => {
+                            let value = self.eval(value, base)?;
+                            self.store(&hash, key, value, *at)?;
+                        }
+                        (None, Value::Hash(other)) => {
+                            for (key, value) in other.to_vec() {
+                                self.store(&hash, key, value, *at)?;
+                            }
+                        }
+                        (None, other) => {
+                            return self.escape(*at, format!("`**` of {}", other.class_name()));
+                        }
                     }
-                    other => {
-                        return self.escape(*at, format!("taking {} apart", other.class_name()));
-                    }
+                }
+                Value::Hash(hash)
+            }
+            Expr::NewHash(default, given, at) => {
+                let fallback = match (default, given.as_deref()) {
+                    (Some(default), _) => Fallback::Value(self.eval(default, base)?),
+                    (None, Some(given)) => match self.given(given, *at, base)? {
+                        Some(block) => Fallback::Block(block),
+                        None => Fallback::Value(Value::Nil),
+                    },
+                    (None, None) => Fallback::Value(Value::Nil),
                 };
-                let mut values = values.into_iter();
-                for slot in slots {
-                    self.set_local(base + slot, values.next().unwrap_or(Value::Nil));
+                Value::Hash(Dict::with(Vec::new(), fallback))
+            }
+            Expr::Splat(_, at) => return self.escape(*at, "an unusual `*`"),
+            Expr::Unpack(targets, value, at) => {
+                let value = self.eval(value, base)?;
+                let values = self.apart(&value, *at)?;
+                self.assign(targets, &values, *at, base)?;
+                value
+            }
+            Expr::Global(index, at) => {
+                let value = self.state.borrow().ivars[*index].clone();
+                if let Value::Opaque(_) = value {
+                    let name = &self.program.ivars[*index];
+                    return self.escape(*at, format!("`{name}`, which another file may have set"));
                 }
                 value
+            }
+            Expr::Yield(args, at) => {
+                let args = self.eval_all(args, base)?;
+                match self.given_to(base) {
+                    Some(block) => self.run_ref(block, &args, *at)?,
+                    None => return self.escape(*at, "`yield` without a block"),
+                }
+            }
+            Expr::BlockGiven => Value::Bool(self.given_to(base).is_some()),
+            Expr::AnyCase(parts, at) => {
+                let list = self.eval(&parts.0, base)?;
+                let value = self.eval(&parts.1, base)?;
+                let mut is_any = false;
+                for item in self.splat(list, *at)? {
+                    is_any = is_any || self.case_eq(&item, &value, *at)?;
+                }
+                Value::Bool(is_any)
+            }
+            Expr::Static(what, args, at) => {
+                let args = self.eval_all(args, base)?;
+                self.on_class(*what, &args, *at)?
             }
             Expr::While(parts) => {
                 while self.test(&parts.0, base)? {
                     self.charge(1, Place { file: 0, line: 1 })?;
                     match self.eval(&parts.1, base) {
                         Ok(_) | Err(Stop::Next(_)) => {}
-                        Err(Stop::Break(value)) => return Ok(value),
+                        Err(Stop::Break(value, None)) => return Ok(value),
                         Err(stop) => return Err(stop),
                     }
                 }
@@ -321,7 +400,88 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
     }
 
     fn eval_all(&self, exprs: &'r [Expr], base: usize) -> Flow<'r, Vec<Value<'r>>> {
-        exprs.iter().map(|expr| self.eval(expr, base)).collect()
+        let mut values = Vec::with_capacity(exprs.len());
+        for expr in exprs {
+            match expr {
+                Expr::Splat(list, at) => {
+                    let list = self.eval(list, base)?;
+                    values.extend(self.splat(list, *at)?);
+                }
+                _ => values.push(self.eval(expr, base)?),
+            }
+        }
+        Ok(values)
+    }
+
+    /// What `*value` puts among the arguments.
+    fn splat(&self, value: Value<'r>, at: Place) -> Flow<'r, Vec<Value<'r>>> {
+        Ok(match value {
+            Value::Array(list) | Value::Set(list) => list.to_vec(),
+            Value::Each(list) => list.to_vec(),
+            Value::Nil => Vec::new(),
+            Value::Node(node) => node.slots().map(Value::from).collect(),
+            Value::Sym(_) | Value::Str(_) | Value::Int(_) => vec![value],
+            Value::Hash(pairs) => pairs.to_vec().into_iter().map(pair).collect(),
+            other => return self.escape(at, format!("`*` of {}", other.class_name())),
+        })
+    }
+
+    /// What `a, b = value` gives to each, which is when Ruby asks for `to_ary`.
+    fn apart(&self, value: &Value<'r>, at: Place) -> Flow<'r, Vec<Value<'r>>> {
+        match value {
+            Value::Array(list) => Ok(list.to_vec()),
+            Value::Node(node) if node.kind() == Kind::Args => {
+                self.escape(at, "taking an `args` node apart")
+            }
+            Value::Opaque(_) | Value::Truth(_) => {
+                self.escape(at, format!("taking {} apart", value.class_name()))
+            }
+            _ => Ok(vec![value.clone()]),
+        }
+    }
+
+    /// Gives each target its value. Those without one get `nil`.
+    fn assign(
+        &self,
+        targets: &'r Targets,
+        values: &[Value<'r>],
+        at: Place,
+        base: usize,
+    ) -> Flow<'r, ()> {
+        let Targets {
+            before,
+            rest,
+            after,
+        } = targets;
+        let one = |n: usize| values.get(n).cloned().unwrap_or(Value::Nil);
+        for (n, target) in before.iter().enumerate() {
+            self.give(target, one(n), at, base)?;
+        }
+        // Without enough values, those after the rest get theirs first.
+        let from = values.len().saturating_sub(after.len()).max(before.len());
+        if let Some(Some(slot)) = rest {
+            let rest = values.get(before.len()..from).unwrap_or_default();
+            self.set_local(base + slot, Value::array(rest.iter().cloned()));
+        }
+        for (n, target) in after.iter().enumerate() {
+            self.give(target, one(from + n), at, base)?;
+        }
+        Ok(())
+    }
+
+    fn give(&self, target: &'r Target, value: Value<'r>, at: Place, base: usize) -> Flow<'r, ()> {
+        match target {
+            Target::Local(slot) => self.set_local(base + slot, value),
+            Target::Ivar(_) if matches!(value, Value::Block(_)) => {
+                return self.escape(at, "a block in an instance variable");
+            }
+            Target::Ivar(index) => self.state.borrow_mut().set_ivar(*index, value),
+            Target::Apart(targets) => {
+                let values = self.apart(&value, at)?;
+                self.assign(targets, &values, at, base)?;
+            }
+        }
+        Ok(())
     }
 
     fn eval_keywords(
@@ -344,6 +504,11 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
         }
         let args = self.eval_all(&call.args, base)?;
         let keywords = self.eval_keywords(&call.keywords, base)?;
+        if let Some(given @ Given::Value(_)) = &call.given
+            && self.given(given, call.at, base)?.is_none()
+        {
+            return self.escape(call.at, "passing a block on that isn't there");
+        }
         self.invoke(receiver, call, &args, &keywords, base)
     }
 
@@ -374,10 +539,7 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
                 other => self.no_method(&other, call),
             },
         };
-        match result {
-            Err(Stop::Break(value)) => Ok(value),
-            result => result,
-        }
+        catch_break(result, call.given.as_ref(), base)
     }
 
     #[cold]
@@ -404,44 +566,106 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
     ) -> Flow<'r> {
         self.charge(1, at)?;
         match given {
-            Given::Block(block) => self.run_block(block, args, base),
+            Given::Block(block) => self.run_block(given, block, args, at, base),
             Given::Send(call) => match args {
                 [receiver, rest @ ..] => self.invoke(receiver.clone(), call, rest, &[], base),
                 [] => self.escape(at, "`&:name` without an argument"),
             },
-            Given::Own(callee) => self.run_own(*callee, args.to_vec(), &[], None, at, base),
+            Given::Own(callee) => self.run_own(*callee, args.to_vec(), &[], None, at),
+            Given::Value(_) => match self.given(given, at, base)? {
+                Some(block) => self.run_ref(block, args, at),
+                None => self.escape(at, "a block that isn't there"),
+            },
         }
     }
 
-    fn run_block(&self, block: &'r Block, args: &[Value<'r>], base: usize) -> Flow<'r> {
-        {
-            let mut stack = self.stack.borrow_mut();
-            for slot in &block.locals {
-                stack[base + slot] = Value::Nil;
+    /// A block as something to hand on. `None` for `&nil`.
+    fn given(&self, given: &'r Given, at: Place, base: usize) -> Flow<'r, Option<BlockRef<'r>>> {
+        if let Given::Value(value) = given {
+            return match self.eval(value, base)? {
+                Value::Nil => Ok(None),
+                Value::Block(block) => Ok(Some(block)),
+                other => self.escape(at, format!("{} as a block", other.class_name())),
+            };
+        }
+        let frame = self.frames.borrow().last().map_or(0, |frame| frame.serial);
+        Ok(Some(BlockRef { given, base, frame }))
+    }
+
+    /// The block that the method with these local variables was called with.
+    fn given_to(&self, base: usize) -> Option<BlockRef<'r>> {
+        let frames = self.frames.borrow();
+        let frame = frames.iter().rev().find(|frame| frame.base == base);
+        frame.and_then(|frame| frame.given)
+    }
+
+    /// Runs a block that was handed on.
+    pub(super) fn run_ref(&self, block: BlockRef<'r>, args: &[Value<'r>], at: Place) -> Flow<'r> {
+        if self.bottom.abs_diff(here()) > MAX_STACK {
+            return self.escape(at, "very deep recursion");
+        }
+        let BlockRef { given, base, frame } = block;
+        let is_open = |open: &Frame<'r>| open.base == base && open.serial == frame;
+        // A constant's block has no method around it.
+        let is_closed = frame != 0 && !self.frames.borrow().iter().any(is_open);
+        if is_closed {
+            return self.escape(at, "a block whose method has returned");
+        }
+        let jump = jump(given, base);
+        // Each run has its own variables in Ruby.
+        if self.active.borrow().contains(&jump) {
+            return self.escape(at, "a block that runs inside itself");
+        }
+        self.active.borrow_mut().push(jump);
+        let result = self.run_given(given, args, at, base);
+        self.active.borrow_mut().pop();
+        result
+    }
+
+    /// `block.call`, for as long as the call that it was given to is running.
+    pub(super) fn call_block(
+        &self,
+        block: BlockRef<'r>,
+        args: &[Value<'r>],
+        at: Place,
+    ) -> Flow<'r> {
+        let wanted = jump(block.given, block.base);
+        let is_it = |frame: &Frame<'r>| {
+            let given = frame.given;
+            given.is_some_and(|given| jump(given.given, given.base) == wanted)
+        };
+        if !self.frames.borrow().iter().any(is_it) {
+            return self.escape(at, "a block that outlives its call");
+        }
+        self.run_ref(block, args, at)
+    }
+
+    fn run_block(
+        &self,
+        given: &'r Given,
+        block: &'r Block,
+        args: &[Value<'r>],
+        at: Place,
+        base: usize,
+    ) -> Flow<'r> {
+        for slot in &block.locals {
+            self.set_local(base + slot, Value::Nil);
+        }
+        match &block.params {
+            Params::Whole(slot) => {
+                self.set_local(base + slot, args.first().cloned().unwrap_or(Value::Nil));
             }
-            let packed = || Value::array(args.iter().cloned());
-            match &block.params {
-                Params::Whole(slot) => {
-                    stack[base + slot] = match args {
-                        [] => Value::Nil,
-                        [arg] => arg.clone(),
-                        _ => packed(),
-                    };
+            Params::Each(targets) => match args {
+                [list @ (Value::Array(_) | Value::Node(_))] if targets.takes_apart() => {
+                    let args = self.apart(list, at)?;
+                    self.assign(targets, &args, at, base)?;
                 }
-                Params::Each(slots) => {
-                    let apart = match args {
-                        [Value::Array(list)] if slots.len() > 1 => Some(list.to_vec()),
-                        _ => None,
-                    };
-                    let args = apart.as_deref().unwrap_or(args);
-                    for (n, slot) in slots.iter().enumerate() {
-                        stack[base + slot] = args.get(n).cloned().unwrap_or(Value::Nil);
-                    }
-                }
-            }
+                args => self.assign(targets, args, at, base)?,
+            },
         }
         match self.eval(&block.body, base) {
             Err(Stop::Next(value)) => Ok(value),
+            Err(Stop::Break(value, None)) => Err(Stop::Break(value, Some(jump(given, base)))),
             result => result,
         }
     }
@@ -459,10 +683,12 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
     ) -> Flow<'r> {
         let args = self.eval_all(args, base)?;
         let keywords = self.eval_keywords(keywords, base)?;
-        match self.run_own(callee, args, &keywords, given, at, base) {
-            Err(Stop::Break(value)) => Ok(value),
-            result => result,
-        }
+        let block = match given {
+            Some(given) => self.given(given, at, base)?,
+            None => None,
+        };
+        let result = self.run_own(callee, args, &keywords, block, at);
+        catch_break(result, given, base)
     }
 
     fn run_own(
@@ -470,46 +696,129 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
         callee: Callee,
         args: Vec<Value<'r>>,
         keywords: &[(&'r str, Value<'r>)],
-        given: Option<&'r Given>,
+        given: Option<BlockRef<'r>>,
         at: Place,
-        base: usize,
     ) -> Flow<'r> {
         match callee {
-            Callee::Method(_) if given.is_some() || !keywords.is_empty() => {
-                self.escape(at, "a method of the cop that takes a block or keywords")
-            }
-            Callee::Method(method) => self.method(method, args, at),
+            Callee::Method(method) => self.method(method, args, keywords, given, at),
             Callee::Matcher(matcher) => {
                 let matcher = &self.program.matchers[matcher];
-                self.matcher(matcher, &args, keywords, given, at, base)
+                self.matcher(matcher, &args, keywords, given, at)
             }
         }
     }
 
-    fn method(&self, index: usize, args: Vec<Value<'r>>, at: Place) -> Flow<'r> {
+    fn method(
+        &self,
+        index: usize,
+        mut args: Vec<Value<'r>>,
+        keywords: &[(&'r str, Value<'r>)],
+        given: Option<BlockRef<'r>>,
+        at: Place,
+    ) -> Flow<'r> {
         if self.bottom.abs_diff(here()) > MAX_STACK {
             return self.escape(at, "very deep recursion");
         }
         self.charge(1, at)?;
         let method = &self.program.methods[index];
-        if args.len() != method.params {
+        let params = &method.params;
+        if !keywords.is_empty() && !params.takes_keywords() {
+            // Without any, they are one more hash.
+            let pairs = keywords.iter();
+            let pairs = pairs.map(|(name, value)| (Value::sym(name), value.clone()));
+            args.push(Value::Hash(Dict::new(pairs.collect())));
+        }
+        let plain = params.plain();
+        let required = params.targets.before.len() + params.targets.after.len();
+        let most = match params.targets.rest {
+            Some(_) => usize::MAX,
+            None => required + params.optional.len(),
+        };
+        if args.len() < required || args.len() > most {
             let what = format!("`{}` with {} arguments", method.name, args.len());
             return self.escape(at, what);
         }
+        let serial = self.serial.get() + 1;
+        self.serial.set(serial);
         let base = {
             let mut stack = self.stack.borrow_mut();
             let base = stack.len();
-            stack.extend(args);
+            if plain.is_some() {
+                stack.append(&mut args);
+            }
             stack.resize_with(base + method.slots, || Value::Nil);
             base
         };
-        let result = self.eval(&method.body, base);
+        self.frames.borrow_mut().push(Frame {
+            base,
+            serial,
+            given,
+        });
+        let result = match plain {
+            Some(_) => Ok(()),
+            None => self.take(method, params, &args, keywords, at, base),
+        };
+        let result = result.and_then(|()| self.eval(&method.body, base));
+        self.frames.borrow_mut().pop();
         self.stack.borrow_mut().truncate(base);
         match result {
-            Err(Stop::Return(value)) => Ok(value),
-            // Lowering leaves no `next` or `break` outside a block.
+            Err(Stop::Return(value, of)) if of == base => Ok(value),
             result => result,
         }
+    }
+
+    /// Gives the parameters their values, in the order that Ruby does it.
+    #[inline(never)]
+    fn take(
+        &self,
+        method: &'r Method,
+        params: &'r Signature,
+        args: &[Value<'r>],
+        keywords: &[(&'r str, Value<'r>)],
+        at: Place,
+        base: usize,
+    ) -> Flow<'r, ()> {
+        let Targets { before, after, .. } = &params.targets;
+        let spare = args.len() - before.len() - after.len();
+        let filled = spare.min(params.optional.len());
+        let (first, others) = args.split_at(before.len());
+        let (optional, others) = others.split_at(filled);
+        for ((slot, _), value) in params.optional.iter().zip(optional) {
+            self.set_local(base + slot, value.clone());
+        }
+        self.assign(&params.targets, &[first, others].concat(), at, base)?;
+        if let (Some(slot), Some(block)) = (params.block, self.given_to(base)) {
+            self.set_local(base + slot, Value::Block(block));
+        }
+        for (slot, default) in &params.optional[filled..] {
+            let value = self.eval(default, base)?;
+            self.set_local(base + slot, value);
+        }
+        if !params.takes_keywords() {
+            return Ok(());
+        }
+        for (name, slot, default) in &params.keywords {
+            let given = keywords.iter().rev().find(|(known, _)| known == name);
+            let value = match (given, default) {
+                (Some((_, value)), _) => value.clone(),
+                (None, Some(default)) => self.eval(default, base)?,
+                (None, None) => {
+                    return self.escape(at, format!("`{}` without `{name}`", method.name));
+                }
+            };
+            self.set_local(base + slot, value);
+        }
+        let is_known = |name: &str| params.keywords.iter().any(|(known, ..)| known == name);
+        let others = keywords.iter().filter(|(name, _)| !is_known(name));
+        let others: Vec<_> = others
+            .map(|(name, value)| (Value::sym(name), value.clone()))
+            .collect();
+        match params.others {
+            Some(slot) => self.set_local(base + slot, Value::Hash(Dict::new(others))),
+            None if others.is_empty() => {}
+            None => return self.escape(at, format!("an unknown keyword for `{}`", method.name)),
+        }
+        Ok(())
     }
 
     fn matcher(
@@ -517,9 +826,8 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
         matcher: &'r Matcher,
         args: &[Value<'r>],
         keywords: &[(&'r str, Value<'r>)],
-        given: Option<&'r Given>,
+        given: Option<BlockRef<'r>>,
         at: Place,
-        base: usize,
     ) -> Flow<'r> {
         let [subject, positional @ ..] = args else {
             return self.escape(at, format!("`{}` of the cop itself", matcher.name));
@@ -533,7 +841,7 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
                 return Ok(Value::Nil);
             };
             return match given {
-                Some(given) => self.run_given(given, &captures, at, base),
+                Some(given) => self.run_ref(given, &captures, at),
                 None => Ok(match <[Value; 1]>::try_from(captures) {
                     Ok([one]) => one,
                     Err(none) if none.is_empty() => Value::Bool(true),
@@ -564,7 +872,7 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
             }
             match given {
                 Some(given) => {
-                    self.run_given(given, &captures, at, base)?;
+                    self.run_ref(given, &captures, at)?;
                 }
                 None if captures.len() == 1 => found.extend(captures),
                 None => found.push(Value::array(captures)),
@@ -619,7 +927,7 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
                                 for arg in args {
                                     values.push(self.value_of_arg(arg, at)?);
                                 }
-                                self.run_own(*callee, values, &[], None, at, 0)
+                                self.run_own(*callee, values, &[], None, at)
                             },
                             at,
                         )
@@ -706,6 +1014,7 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
         let range = match self.eval(&offense.at, base)? {
             Value::Node(node) if node.has_span() => node.span(),
             Value::Range(span) => span,
+            Value::Comment(comment) => comment.span,
             other => return self.escape(at, format!("an offense at {}", other.class_name())),
         };
         let message = match &offense.message {
@@ -728,7 +1037,9 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
         // `message` method does can't be seen otherwise.
         let message = match message {
             Value::Nil => match (self.program.message_method, self.program.message_constant) {
-                (Some(method), _) => self.method(method, vec![Value::Range(range)], at)?,
+                (Some(method), _) => {
+                    self.method(method, vec![Value::Range(range)], &[], None, at)?
+                }
                 (None, Some(constant)) => Value::of(&self.program.constants[constant]),
                 (None, None) => return self.escape(at, "an offense without a message"),
             },
@@ -775,6 +1086,22 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
     }
 }
 
+/// A block's `break` ends the call that the block was given to.
+fn catch_break<'r>(result: Flow<'r>, given: Option<&'r Given>, base: usize) -> Flow<'r> {
+    match (result, given) {
+        (Err(Stop::Break(value, Some(of))), Some(given)) if of == jump(given, base) => Ok(value),
+        (result, _) => result,
+    }
+}
+
+fn jump(given: &Given, base: usize) -> Jump {
+    (std::ptr::from_ref(given).addr(), base)
+}
+
+pub(super) fn pair<'r>((key, value): (Value<'r>, Value<'r>)) -> Value<'r> {
+    Value::array([key, value])
+}
+
 fn value_of(capture: Capture<'_>) -> Value<'_> {
     match capture {
         Capture::One(slot) => slot.into(),
@@ -796,7 +1123,8 @@ pub(super) fn in_order(start: u32, end: u32) -> Option<Span> {
 /// Works out the value of a constant.
 pub(super) fn constant(program: &Program, expr: &Expr, slots: usize) -> Result<Const, Refusal> {
     let at = Place { file: 0, line: 1 };
-    let run = Run::new(program, None, None, None, FileState::default());
+    let settings = Settings::default();
+    let run = Run::new(program, &settings, None, None, FileState::default());
     run.stack.borrow_mut().resize_with(slots, || Value::Nil);
     match run.eval(expr, 0) {
         Ok(value) => match value.to_const() {

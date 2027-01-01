@@ -3,6 +3,7 @@
 use super::ir::{Call, Expr, Name, Place, Program};
 use super::lower::named;
 use super::run::Run;
+use super::settings::Settings;
 use super::state::FileState;
 use super::value::Value;
 use crate::source::{Source, Span};
@@ -55,17 +56,18 @@ fn call(name: Name) -> Call {
 }
 
 /// What a cop gets from `node.a.b`, or `None` if that is left to Ruby.
-fn answer(source: &Source, calls: &[Call], node: Node<'_>) -> Option<String> {
+fn answer(ast: &Ast, calls: &[Call], node: Node<'_>) -> Option<String> {
     let program = Program {
         files: vec!["cop.rb".into()],
         ..Program::default()
     };
-    let run = Run::new(&program, Some(source), None, None, FileState::default());
+    let settings = Settings::default();
+    let run = Run::new(&program, &settings, Some(ast), None, FileState::default());
     let mut value = Value::Node(node);
     for call in calls {
         value = run.invoke(value, call, &[], &[], 0).ok()?;
     }
-    text(source, &value)
+    text(ast.source(), &value)
 }
 
 fn hash(text: &str) -> u32 {
@@ -85,11 +87,11 @@ fn probe(paths: &[String], recorded: &str) -> BTreeMap<String, Vec<&'static str>
             ast
         })
         .collect();
-    let mut nodes: BTreeMap<&str, Vec<(&Source, Node<'_>)>> = BTreeMap::new();
+    let mut nodes: BTreeMap<&str, Vec<(&Ast, Node<'_>)>> = BTreeMap::new();
     for ast in &files {
         for node in ast.root().into_iter().flat_map(Node::each_node) {
             let list = nodes.entry(node.kind().name()).or_default();
-            list.push((ast.source(), node));
+            list.push((ast, node));
         }
     }
     let mut left = BTreeMap::new();
@@ -107,8 +109,8 @@ fn probe(paths: &[String], recorded: &str) -> BTreeMap<String, Vec<&'static str>
         for (kind, nodes) in &nodes {
             let answers: Vec<Option<String>> = nodes
                 .iter()
-                .map(|(source, node)| {
-                    let answer = answer(source, &calls, *node)?;
+                .map(|(ast, node)| {
+                    let answer = answer(ast, &calls, *node)?;
                     Some(match (&*answer, name.ends_with('?')) {
                         ("nil" | "false", true) => "no".into(),
                         (_, true) => "yes".into(),
@@ -173,6 +175,9 @@ const LEFT_TO_RUBY: &str = "\
 body: case case_match ensure kwbegin
 children: complex int rational str
 conditions: and or
+each_key: hash
+each_pair: hash
+each_value: array hash
 loc.begin: and_asgn op_asgn or_asgn
 loc.dot: and_asgn op_asgn or_asgn
 loc.double_colon: and_asgn const op_asgn or_asgn

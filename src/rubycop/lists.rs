@@ -3,7 +3,8 @@
 use super::ir::{Given, Params};
 use super::methods::{Args, Method, bounds};
 use super::run::{Flow, Run};
-use super::value::{List, Value};
+use super::value::{Dict, List, Value};
+use std::cell::RefMut;
 use std::rc::Rc;
 
 type Found<'r> = Flow<'r, Option<Value<'r>>>;
@@ -12,7 +13,13 @@ impl<'r> Run<'r, '_, '_> {
     pub(super) fn array(&self, method: Method, list: &List<'r>, x: &Args<'_, 'r>) -> Found<'r> {
         let at = x.call.at;
         if x.call.given.is_some() || !x.keywords.is_empty() {
-            return self.enumerable(method, &|n| list.get(n), x, Value::Array(list.clone()));
+            let whole = Value::Array(list.clone());
+            if method == Method::ReverseEach {
+                let values = list.to_vec();
+                let back = |n| values.len().checked_sub(n + 1).and_then(|n| values.get(n));
+                return self.enumerable(Method::Each, &|n| back(n).cloned(), x, whole);
+            }
+            return self.enumerable(method, &|n| list.get(n), x, whole);
         }
         let size = list.len();
         self.charge(size / 8, at)?;
@@ -51,6 +58,11 @@ impl<'r> Run<'r, '_, '_> {
                 values.extend(other.to_vec());
                 Value::list(values)
             }
+            (Method::Times, [Value::Int(times)]) if *times >= 0 => {
+                let times = *times as usize;
+                self.allow_size(size.saturating_mul(times).saturating_mul(32), at)?;
+                Value::list(vec![list.to_vec(); times].concat())
+            }
             (Method::Minus, [Value::Array(other)]) => {
                 let other = other.to_vec();
                 let mut values = Vec::new();
@@ -86,16 +98,37 @@ impl<'r> Run<'r, '_, '_> {
                 Value::Bool(false)
             }
             (Method::Push, [value]) => {
-                let List::Own(items) = list else {
-                    return self.escape(at, "changing a constant");
-                };
-                if items.frozen {
-                    return self.escape(at, "changing a frozen array");
-                }
-                self.allow_size(size * 32, at)?;
-                items.values.borrow_mut().push(value.clone());
+                self.change(list, x)?.push(value.clone());
                 Value::Array(list.clone())
             }
+            (Method::PushAll, values) => {
+                self.change(list, x)?.extend(values.iter().cloned());
+                Value::Array(list.clone())
+            }
+            (Method::Concat, [Value::Array(other)]) => {
+                let values = other.to_vec();
+                self.change(list, x)?.extend(values);
+                Value::Array(list.clone())
+            }
+            (Method::Unshift, values) => {
+                self.change(list, x)?.splice(..0, values.iter().cloned());
+                Value::Array(list.clone())
+            }
+            (Method::Pop, []) => self.change(list, x)?.pop().unwrap_or(Value::Nil),
+            (Method::Shift, []) => {
+                let mut values = self.change(list, x)?;
+                match values.is_empty() {
+                    true => Value::Nil,
+                    false => values.remove(0),
+                }
+            }
+            (Method::Fetch, [index @ Value::Int(_)]) => {
+                match self.index(index, size).and_then(|n| list.get(n)) {
+                    Some(value) => value,
+                    None => return Ok(None),
+                }
+            }
+            (Method::Dig, keys) => self.dig(Value::Array(list.clone()), keys, at)?,
             (Method::Length | Method::Size, []) => Value::Int(size as i64),
             (Method::IsEmpty, []) => Value::Bool(size == 0),
             (Method::Join, separator @ ([] | [Value::Str(_)])) => {
@@ -131,6 +164,26 @@ impl<'r> Run<'r, '_, '_> {
                 return self.enumerable(method, &|n| list.get(n), x, whole);
             }
         }))
+    }
+
+    /// An array's values, to change them.
+    fn change<'l>(
+        &self,
+        list: &'l List<'r>,
+        x: &Args<'_, 'r>,
+    ) -> Flow<'r, RefMut<'l, Vec<Value<'r>>>> {
+        let List::Own(items) = list else {
+            return self.escape(x.call.at, "changing a constant");
+        };
+        if items.frozen {
+            return self.escape(x.call.at, "changing a frozen array");
+        }
+        if x.args.iter().any(|value| matches!(value, Value::Block(_))) {
+            return self.escape(x.call.at, "a block in an array");
+        }
+        let values = items.values.borrow_mut();
+        self.allow_size(values.len() * 32, x.call.at)?;
+        Ok(values)
     }
 
     pub(super) fn set(&self, method: Method, list: &List<'r>, x: &Args<'_, 'r>) -> Found<'r> {
@@ -170,7 +223,7 @@ impl<'r> Run<'r, '_, '_> {
         // parameter makes of that depends on the method.
         let one = match &x.call.given {
             Some(Given::Block(block)) => match &block.params {
-                Params::Each(slots) => slots.len() == 1,
+                Params::Each(targets) => !targets.takes_apart(),
                 Params::Whole(_) => true,
             },
             Some(_) => true,
@@ -228,7 +281,7 @@ impl<'r> Run<'r, '_, '_> {
     }
 
     /// What `Enumerable` has. `whole` is what `each` gives back.
-    fn enumerable(
+    pub(super) fn enumerable(
         &self,
         method: Method,
         get: &dyn Fn(usize) -> Option<Value<'r>>,
@@ -304,6 +357,49 @@ impl<'r> Run<'r, '_, '_> {
                 let pair = |(n, value)| Value::array([value, Value::Int(n as i64)]);
                 Value::Each(all().enumerate().map(pair).collect())
             }
+            (Method::ReverseEach, []) => {
+                let mut values: Vec<_> = all().collect();
+                values.reverse();
+                Value::Each(values.into())
+            }
+            (Method::EachSlice | Method::EachCons, [Value::Int(_)]) => {
+                let Some(groups) = groups(method, all().collect(), &x.args[0]) else {
+                    return Ok(None);
+                };
+                Value::Each(groups.into())
+            }
+            (Method::Grep, [wanted]) => {
+                let mut found = Vec::new();
+                for value in all() {
+                    if self.case_eq(wanted, &value, at)? {
+                        found.push(value);
+                    }
+                }
+                Value::list(found)
+            }
+            (Method::Zip, [Value::Array(other)]) => {
+                let with = |(n, value)| Value::array([value, other.get(n).unwrap_or(Value::Nil)]);
+                Value::array(all().enumerate().map(with))
+            }
+            (Method::Tally, []) => {
+                let counts = Dict::new(Vec::new());
+                for value in all() {
+                    let count = match self.at_key(&counts, &value, at)? {
+                        Value::Int(count) => count + 1,
+                        _ => 1,
+                    };
+                    self.store(&counts, value, Value::Int(count), at)?;
+                }
+                Value::Hash(counts)
+            }
+            (Method::ToH, []) => {
+                let hash = Dict::new(Vec::new());
+                for value in all() {
+                    let (key, value) = self.as_pair(value, at)?;
+                    self.store(&hash, key, value, at)?;
+                }
+                Value::Hash(hash)
+            }
             (Method::Sum, []) => {
                 let mut sum = 0i64;
                 for value in all() {
@@ -350,8 +446,44 @@ impl<'r> Run<'r, '_, '_> {
             }
             return Ok(Some(object.clone()));
         }
+        if let (Method::EachSlice | Method::EachCons, [size]) = (method, x.args) {
+            let Some(groups) = groups(method, (0..).map_while(get).collect(), size) else {
+                return Ok(None);
+            };
+            for group in groups {
+                self.run_given(given, &[group], at, base)?;
+            }
+            return Ok(Some(whole));
+        }
+        if let (Method::Grep, [wanted]) = (method, x.args) {
+            let mut found = Vec::new();
+            for value in (0..).map_while(get) {
+                if self.case_eq(wanted, &value, at)? {
+                    found.push(self.run_given(given, &[value], at, base)?);
+                }
+            }
+            return Ok(Some(Value::list(found)));
+        }
         if !x.args.is_empty() {
             return Ok(None);
+        }
+        if let Method::GroupBy | Method::ToH = method {
+            let hash = Dict::new(Vec::new());
+            for value in (0..).map_while(get) {
+                let key = self.run_given(given, std::slice::from_ref(&value), at, base)?;
+                if method == Method::ToH {
+                    let (key, value) = self.as_pair(key, at)?;
+                    self.store(&hash, key, value, at)?;
+                } else if let Value::Array(list) = self.at_key(&hash, &key, at)? {
+                    self.allow_size(list.len() * 32, at)?;
+                    if let List::Own(items) = &list {
+                        items.values.borrow_mut().push(value);
+                    }
+                } else {
+                    self.store(&hash, key, Value::array([value]), at)?;
+                }
+            }
+            return Ok(Some(Value::Hash(hash)));
         }
         let yes = |value: &Value<'r>| -> Flow<'r, bool> {
             let answer = self.run_given(given, std::slice::from_ref(value), at, base)?;
@@ -359,6 +491,7 @@ impl<'r> Run<'r, '_, '_> {
         };
         let mut kept: Vec<Value<'r>> = Vec::new();
         let mut others: Vec<Value<'r>> = Vec::new();
+        let mut sum = Some(0i64);
         let mut n = 0;
         while let Some(value) = get(n) {
             match method {
@@ -412,6 +545,22 @@ impl<'r> Run<'r, '_, '_> {
                     }
                     kept.push(value);
                 }
+                Method::DropWhile => {
+                    if !kept.is_empty() || !yes(&value)? {
+                        kept.push(value);
+                    }
+                }
+                Method::Uniq => {
+                    let key = self.run_given(given, std::slice::from_ref(&value), at, base)?;
+                    if !self.has(&others, &key, x)? {
+                        others.push(key);
+                        kept.push(value);
+                    }
+                }
+                Method::Sum => match self.run_given(given, &[value], at, base)? {
+                    Value::Int(value) => sum = sum.and_then(|sum| sum.checked_add(value)),
+                    _ => return Ok(None),
+                },
                 Method::Any | Method::None => {
                     if yes(&value)? {
                         return Ok(Some(Value::Bool(method == Method::Any)));
@@ -422,7 +571,7 @@ impl<'r> Run<'r, '_, '_> {
                         return Ok(Some(Value::Bool(false)));
                     }
                 }
-                Method::SortBy => {
+                Method::SortBy | Method::MinBy | Method::MaxBy => {
                     let key = self.run_given(given, std::slice::from_ref(&value), at, base)?;
                     others.push(key);
                     kept.push(value);
@@ -439,7 +588,31 @@ impl<'r> Run<'r, '_, '_> {
             | Method::Select
             | Method::Filter
             | Method::Reject
+            | Method::DropWhile
+            | Method::Uniq
             | Method::TakeWhile => Value::list(kept),
+            Method::Sum => match sum {
+                Some(sum) => Value::Int(sum),
+                None => return Ok(None),
+            },
+            Method::MinBy | Method::MaxBy => {
+                // Of several with the same key, the first.
+                let mut best: Option<(Value<'r>, Value<'r>)> = None;
+                for (key, value) in others.into_iter().zip(kept) {
+                    let wins = match &best {
+                        None => true,
+                        Some((known, _)) => match compare(&key, known) {
+                            Some(order) if method == Method::MinBy => order.is_lt(),
+                            Some(order) => order.is_gt(),
+                            None => return Ok(None),
+                        },
+                    };
+                    if wins {
+                        best = Some((key, value));
+                    }
+                }
+                best.map_or(Value::Nil, |(_, value)| value)
+            }
             Method::Partition => Value::array([Value::list(kept), Value::list(others)]),
             Method::Count => Value::Int(kept.len() as i64),
             Method::One => Value::Bool(kept.len() == 1),
@@ -456,14 +629,41 @@ impl<'r> Run<'r, '_, '_> {
     }
 }
 
+/// Ruby's `<=>`, where we know it.
+fn compare<'r>(a: &Value<'r>, b: &Value<'r>) -> Option<std::cmp::Ordering> {
+    match (a, b) {
+        (Value::Int(a), Value::Int(b)) => Some(a.cmp(b)),
+        (Value::Str(a), Value::Str(b)) | (Value::Sym(a), Value::Sym(b)) => Some((**a).cmp(&**b)),
+        (Value::Array(a), Value::Array(b)) => {
+            let (a, b) = (a.to_vec(), b.to_vec());
+            for (a, b) in a.iter().zip(&b) {
+                let order = compare(a, b)?;
+                if order.is_ne() {
+                    return Some(order);
+                }
+            }
+            Some(a.len().cmp(&b.len()))
+        }
+        _ => None,
+    }
+}
+
+/// What `each_slice` and `each_cons` go through.
+fn groups<'r>(method: Method, values: Vec<Value<'r>>, size: &Value<'r>) -> Option<Vec<Value<'r>>> {
+    let Value::Int(size @ 1..=1000) = size else {
+        return None;
+    };
+    let size = *size as usize;
+    let group = |group: &[Value<'r>]| Value::array(group.iter().cloned());
+    Some(match method {
+        Method::EachSlice => values.chunks(size).map(group).collect(),
+        _ => values.windows(size).map(group).collect(),
+    })
+}
+
 /// Sorts by the first of each pair, if they can be compared. Ruby's sort isn't
 /// stable, so nobody knows the order of two with the same key.
 fn sorted<'r>(mut pairs: Vec<(Value<'r>, Value<'r>)>, has_keys: bool) -> Option<Vec<Value<'r>>> {
-    let compare = |a: &Value<'r>, b: &Value<'r>| match (a, b) {
-        (Value::Int(a), Value::Int(b)) => Some(a.cmp(b)),
-        (Value::Str(a), Value::Str(b)) | (Value::Sym(a), Value::Sym(b)) => Some((**a).cmp(&**b)),
-        _ => None,
-    };
     let comparable = |(a, _): &(Value<'r>, Value<'r>)| compare(&pairs[0].0, a).is_some();
     if !pairs.iter().all(comparable) {
         return None;
