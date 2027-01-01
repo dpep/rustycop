@@ -127,8 +127,11 @@ impl ParallelAssignment {
 /// The code for a value, which in percent syntax has no quotes of its own.
 fn code_of(value: Node<'_>) -> Option<String> {
     let is_bare = value.loc(Part::Begin).is_none();
+    let is_word = value.parent().is_some_and(Node::is_percent_literal);
     match value.kind() {
-        Kind::Str if is_bare && !value.is_heredoc() && value.source() != "__FILE__" => {
+        Kind::Str
+            if is_bare && !value.is_heredoc() && (is_word || value.source() != "__FILE__") =>
+        {
             let text = value.str_value()?;
             let text = text.replace('\\', "\\\\").replace('\'', "\\'");
             Some(format!("'{text}'"))

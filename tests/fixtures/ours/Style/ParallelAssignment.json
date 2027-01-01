@@ -1,0 +1,19 @@
+{
+"cop": "Style/ParallelAssignment",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Preview": {"Enabled":false},
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/ParallelAssignment.rb:1", "ruby": "3.4",
+"source": [
+"a, b = %w(a __FILE__)",
+"c, d = [__FILE__, 'c']",
+""],
+"offenses": [
+{"at":[1,1,1,21,21],"severity":"convention","message":"Do not use parallel assignment.","correctable":true,"safe":true,"edits":[[0,21,"a = 'a'\nb = '__FILE__'"]]},
+{"at":[2,1,2,22,22],"severity":"convention","message":"Do not use parallel assignment.","correctable":true,"safe":true,"edits":[[22,44,"c = __FILE__\nd = 'c'"]]}]}
+]
+}
