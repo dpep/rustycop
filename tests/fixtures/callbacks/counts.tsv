@@ -1,7 +1,21 @@
 # Written by: UPDATE=1 cargo test --test callbacks
 Layout/ArrayAlignment	46
+Layout/EmptyComment	4
+Layout/EmptyLineBetweenDefs	122
+Layout/EmptyLines	4
+Layout/EmptyLinesAroundArguments	4
+Layout/EmptyLinesAroundBeginBody	8
+Layout/EmptyLinesAroundBlockBody	93
+Layout/EmptyLinesAroundClassBody	9
+Layout/EmptyLinesAroundExceptionHandlingKeywords	15
+Layout/EmptyLinesAroundMethodBody	114
+Layout/EmptyLinesAroundModuleBody	3
+Layout/EndOfLine	4
 Layout/IndentationConsistency	188
+Layout/IndentationStyle	4
 Layout/IndentationWidth	538
+Layout/InitialIndentation	4
+Layout/LeadingEmptyLines	4
 Layout/LineLength	4
 Layout/RedundantLineBreak	1196
 Layout/SpaceAroundOperators	597
@@ -10,6 +24,7 @@ Lint/AmbiguousBlockAssociation	93
 Lint/AmbiguousOperator	4
 Lint/AmbiguousRegexpLiteral	4
 Lint/Debugger	6
+Layout/TrailingEmptyLines	4
 Lint/DuplicateMethods	129
 Lint/DuplicateRequire	9
 Lint/RequireParentheses	135

@@ -112,8 +112,15 @@ impl<'a> MagicComment<'a> {
 
     /// `frozen_string_literal`, when it is `true` or `false` in any case.
     pub fn frozen_string_literal(&self) -> Option<bool> {
-        let value = self.value(Magic::FrozenStringLiteral)?.to_lowercase();
-        value.parse().ok()
+        match self
+            .value(Magic::FrozenStringLiteral)?
+            .to_lowercase()
+            .as_str()
+        {
+            "true" => Some(true),
+            "false" => Some(false),
+            _ => None,
+        }
     }
 
     /// `without`: the comment with this taken out, which may leave nothing.
@@ -178,6 +185,14 @@ impl<'a> MagicComment<'a> {
                 })
             })
         });
+        // As nearly all of these are written.
+        if magic == Magic::FrozenStringLiteral
+            && let Some(value) = self.text.strip_prefix("# frozen_string_literal: ")
+            && !value.is_empty()
+            && value.bytes().all(|byte| byte.is_ascii_lowercase())
+        {
+            return Some(value);
+        }
         // Most comments are none of these, which their first letter shows.
         let code = self.text.trim_start_matches(is_space).strip_prefix('#')?;
         let first = code.trim_start_matches(is_space).chars().next()?;
