@@ -532,8 +532,10 @@ impl<'a> Node<'a> {
             Kind::Kwbegin | Kind::Begin | Kind::Block | Kind::Numblock | Kind::Itblock => {
                 parent.is_in_macro_scope()
             }
+            // RuboCop compares code, so a condition that reads like a branch counts.
             Kind::If => {
-                !parent.condition().is_some_and(|c| c.is(self)) && parent.is_in_macro_scope()
+                let mut branches = parent.children().skip(1);
+                branches.any(|branch| branch.same_code(self)) && parent.is_in_macro_scope()
             }
             _ => false,
         }

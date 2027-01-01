@@ -1,4 +1,4 @@
-begin 0 1526 | N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N
+begin 0 1576 | N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N
 if 0 15 begin:5-9 end:12-15 keyword:0-2 | N N nil
 send 3 4 selector:3-4 | nil :a
 send 10 11 selector:10-11 | nil :b
@@ -473,3 +473,24 @@ irange 1512 1516 operator:1513-1515 | N N
 lvar 1512 1513 name:1512-1513 | :a
 lvar 1515 1516 name:1515-1516 | :b
 args - - |
+if 1527 1533 keyword:1529-1531 | N N nil
+lvar 1532 1533 name:1532-1533 | :a
+lvar 1527 1528 name:1527-1528 | :a
+if 1534 1544 keyword:1538-1540 | N N nil
+send 1541 1544 selector:1541-1542 | nil :a N
+lvar 1543 1544 name:1543-1544 | :b
+send 1534 1537 selector:1534-1535 | nil :a N
+lvar 1536 1537 name:1536-1537 | :b
+if 1545 1554 colon:1551-1552 question:1547-1548 | N N N
+lvar 1545 1546 name:1545-1546 | :a
+lvar 1549 1550 name:1549-1550 | :b
+lvar 1553 1554 name:1553-1554 | :a
+if 1555 1561 keyword:1557-1559 | N N nil
+lvar 1560 1561 name:1560-1561 | :b
+lvar 1555 1556 name:1555-1556 | :a
+if 1562 1576 colon:1573-1574 question:1569-1570 | N N N
+or 1562 1568 operator:1564-1566 | N N
+lvar 1562 1563 name:1562-1563 | :a
+lvar 1567 1568 name:1567-1568 | :b
+lvar 1571 1572 name:1571-1572 | :b
+lvar 1575 1576 name:1575-1576 | :c

@@ -131,3 +131,8 @@ x = (a in 1)
 (..1)
 (1...)
 (a..b).each { }
+a if a
+a b if a b
+a ? b : a
+a if b
+a || b ? b : c

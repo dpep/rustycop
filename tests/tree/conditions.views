@@ -1,4 +1,4 @@
-0 begin first_line=1 last_line=133
+0 begin first_line=1 last_line=138
 1 if body=3 condition=2 has_then branches=[3] is_if if_branch=3 sibling_index=0 is_conditional first_line=1 last_line=1
 2 send method_name=a selector=3-4 is_value_used sibling_index=0 first_line=1 last_line=1
 3 send method_name=b selector=10-11 is_macro sibling_index=1 first_line=1 last_line=1
@@ -473,3 +473,24 @@
 472 lvar is_value_used sibling_index=0 first_line=133 last_line=133
 473 lvar is_value_used sibling_index=1 first_line=133 last_line=133
 474 args is_value_used sibling_index=1
+475 if body=477 condition=476 is_modifier_form branches=[477] is_if if_branch=477 sibling_index=57 is_conditional first_line=134 last_line=134
+476 lvar is_value_used sibling_index=0 first_line=134 last_line=134
+477 lvar sibling_index=1 first_line=134 last_line=134
+478 if body=481 condition=479 is_modifier_form branches=[481] is_if if_branch=481 sibling_index=58 is_conditional first_line=135 last_line=135
+479 send method_name=a selector=1541-1542 arguments=[480] first_argument=480 last_argument=480 is_value_used is_macro is_command_call sibling_index=0 first_line=135 last_line=135
+480 lvar is_value_used is_argument sibling_index=2 first_line=135 last_line=135
+481 send method_name=a selector=1534-1535 arguments=[482] first_argument=482 last_argument=482 is_macro is_command_call sibling_index=1 first_line=135 last_line=135
+482 lvar is_value_used is_argument sibling_index=2 first_line=135 last_line=135
+483 if body=485 condition=484 branches=[485,486] else_branch=486 is_ternary if_branch=485 sibling_index=59 is_conditional first_line=136 last_line=136
+484 lvar is_value_used sibling_index=0 first_line=136 last_line=136
+485 lvar sibling_index=1 first_line=136 last_line=136
+486 lvar sibling_index=2 first_line=136 last_line=136
+487 if body=489 condition=488 is_modifier_form branches=[489] is_if if_branch=489 sibling_index=60 is_conditional first_line=137 last_line=137
+488 lvar is_value_used sibling_index=0 first_line=137 last_line=137
+489 lvar sibling_index=1 first_line=137 last_line=137
+490 if body=494 condition=491 branches=[494,495] else_branch=495 is_ternary if_branch=494 sibling_index=61 is_conditional first_line=138 last_line=138
+491 or is_value_used is_logical_operator operator=|| rhs=493 sibling_index=0 first_line=138 last_line=138
+492 lvar is_value_used sibling_index=0 first_line=138 last_line=138
+493 lvar is_value_used sibling_index=1 first_line=138 last_line=138
+494 lvar sibling_index=1 first_line=138 last_line=138
+495 lvar sibling_index=2 first_line=138 last_line=138
