@@ -44,6 +44,8 @@ pub(super) enum Const {
     Set(Box<[Const]>),
     Hash(Box<[(Const, Const)]>),
     Regex(Box<Regex>),
+    /// `->(_) { true }`
+    Anything,
     /// See `Value::Opaque`.
     Opaque(&'static str),
     Class(Class),
@@ -86,6 +88,8 @@ pub(super) enum Value<'r> {
     /// `processed_source.buffer`
     Buffer,
     Corrector,
+    /// `->(_) { true }`, which a pattern compares with.
+    Anything,
     /// Something real that nothing here can be done with. It says what it is.
     Opaque(&'static str),
 }
@@ -257,6 +261,7 @@ impl<'r> Value<'r> {
             Const::Hash(pairs) => Value::Hash(Dict::Ref(pairs)),
             Const::Regex(regex) => Value::Regex(RegexRef::Ref(regex)),
             Const::Opaque(what) => Value::Opaque(what),
+            Const::Anything => Value::Anything,
             Const::Class(class) => Value::Class(*class),
         }
     }
@@ -287,6 +292,7 @@ impl<'r> Value<'r> {
             }
             Value::Regex(regex) => Const::Regex(Box::new((**regex).clone())),
             Value::Class(class) => Const::Class(*class),
+            Value::Anything => Const::Anything,
             _ => return None,
         })
     }
@@ -349,6 +355,7 @@ impl<'r> Value<'r> {
             Value::Buffer => "a source buffer",
             Value::Corrector => "the corrector",
             Value::Opaque(what) => what,
+            Value::Anything => "a lambda",
         }
     }
 }

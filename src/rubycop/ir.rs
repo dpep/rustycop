@@ -264,6 +264,20 @@ pub(super) enum Given {
     Value(Box<Expr>),
 }
 
+impl Given {
+    pub(super) fn ignores_arguments(&self) -> bool {
+        match self {
+            Given::Block(block) => match &block.params {
+                Params::Each(params) => {
+                    params.rest.is_none() && params.before.is_empty() && params.after.is_empty()
+                }
+                Params::Whole(_) => false,
+            },
+            _ => false,
+        }
+    }
+}
+
 #[derive(Debug)]
 pub(super) struct Call {
     pub(super) receiver: Expr,
@@ -423,6 +437,8 @@ pub(super) enum Static {
     ExcludesFile,
     /// `begins_its_line?`
     BeginsLine,
+    /// `Regexp.last_match`, in the block of a `scan`.
+    LastMatch,
 }
 
 /// The classes that a cop can ask about with `is_a?`.
@@ -443,6 +459,8 @@ pub(super) enum Class {
     Type(usize),
     /// `Encoding::UTF_8`
     Utf8,
+    /// `Parser::Source::Map::Heredoc`, which a heredoc's `loc` is.
+    HeredocMap,
     /// `Module.new`, by where that is.
     Made(Place),
 }
@@ -460,6 +478,7 @@ impl Class {
             "Range" => Class::Range,
             "NilClass" => Class::Nil,
             "Encoding::UTF_8" => Class::Utf8,
+            "Parser::Source::Map::Heredoc" => Class::HeredocMap,
             "RuboCop::AST::Node" | "AST::Node" | "Parser::AST::Node" => {
                 Class::Node(Kinds::of(Kind::ALL))
             }

@@ -113,6 +113,17 @@ impl<'r> Run<'r, '_, '_> {
             },
             Method::ShortName => slot(1),
             Method::Namespace => slot(0),
+            Method::ArgumentList if matches!(kind, Kind::Args | Kind::Block) => {
+                let list = match kind {
+                    Kind::Block => node.args(),
+                    _ => Some(node),
+                };
+                let all = list.into_iter().flat_map(Node::descendants);
+                Value::nodes(all.filter(|node| Kind::ARGUMENT.contains(&node.kind())))
+            }
+            Method::EachPair if kind == Kind::Hash => {
+                Value::Each(node.pairs().map(Value::Node).collect())
+            }
             Method::ConstName => node.const_name().map_or(Value::Nil, Value::string),
             Method::Identifier => Value::node(node.identifier()),
             Method::ParentClass => Value::node(node.parent_class()),
@@ -407,6 +418,13 @@ impl<'r> Run<'r, '_, '_> {
                 Some(path) => Value::str(path),
                 None => return Ok(None),
             },
+            (Value::Source, Method::RubyVersion, []) => match self.settings.target_ruby() {
+                Some(version) => Value::Float(version),
+                None => return Ok(None),
+            },
+            (Value::Source, Method::RawSource, []) if !source.text().contains('\r') => {
+                Value::str(source.text())
+            }
             (Value::Source, Method::Lines, []) => {
                 self.charge(source.line_count() as usize, x.call.at)?;
                 Value::Array(List::frozen(self.lines().map(Value::str).collect()))

@@ -174,11 +174,11 @@ fn nodes_answer_as_rubocops_do() {
 /// Where RuboCop has an answer for some node of a kind, and a cop that asks needs
 /// Ruby. More is no mistake, but it makes cops slower.
 const LEFT_TO_RUBY: &str = "\
+argument_list: itblock numblock
 body: case case_match ensure kwbegin
 children: complex int rational str
 conditions: and or
 each_key: hash
-each_pair: hash
 each_value: array hash
 loc.begin: and_asgn op_asgn or_asgn
 loc.dot: and_asgn op_asgn or_asgn

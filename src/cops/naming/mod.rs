@@ -1,6 +1,7 @@
 // Written by script/cops.py.
 
 mod ascii_identifiers;
+mod block_parameter_name;
 mod file_name;
 mod method_name;
 mod predicate_method;
@@ -11,6 +12,7 @@ use crate::plugin::CopDef;
 
 pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(ascii_identifiers::def());
+    cops.push(block_parameter_name::def());
     cops.push(file_name::def());
     cops.push(method_name::def());
     cops.push(predicate_method::def());

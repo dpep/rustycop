@@ -866,7 +866,16 @@ impl<'x, 'l> Lowerer<'x, 'l> {
                     Err(what) => Err(format!("`{name}`, made with {what}")),
                 }
             }
-            None => missing,
+            None => match name.trim_start_matches("::") {
+                "Float::INFINITY" => Ok(Const::Float(f64::INFINITY)),
+                "File::SEPARATOR" => Ok(Const::Str("/".into())),
+                _ => Err(()),
+            }
+            .map(|value| {
+                self.program.constants.push(value);
+                self.program.constants.len() - 1
+            })
+            .or(missing),
         };
         self.constants.insert(key, found.clone());
         found
@@ -963,7 +972,13 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             Kind::Int | Kind::Float | Kind::Str => match node.value() {
                 Some(Literal::Int(value)) => Expr::Int(value),
                 Some(Literal::Float(value)) => Expr::Float(value),
-                Some(Literal::Str(text)) => Expr::Str(text.into()),
+                Some(Literal::Str(text)) => {
+                    // `public_send` may get it.
+                    if text.ends_with('?') && !self.symbols.iter().any(|known| known == text) {
+                        self.symbols.push(text.to_owned());
+                    }
+                    Expr::Str(text.into())
+                }
                 _ => self.escape(node, "an unusual literal"),
             },
             Kind::Sym => match node.name() {
@@ -1141,6 +1156,12 @@ impl<'x, 'l> Lowerer<'x, 'l> {
                 Ok(_) => self.escape(node, "the arguments of `yield`"),
                 Err(escape) => escape,
             },
+            // What a method remembers as `nil` is only worked out again.
+            Kind::Defined if is_remembered(node) => {
+                let value = self.optional(node.first_child(), locals);
+                let is_nil = method_call(value, Method::IsNil, Vec::new(), at);
+                method_call(is_nil, Method::Not, Vec::new(), at)
+            }
             kind => self.escape(node, format!("`{}`", kind.name())),
         }
     }
@@ -1711,7 +1732,17 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             ("Hash", "new", 1) if given.is_none() => {
                 Expr::NewHash(Some(Box::new(args.remove(0))), None, at)
             }
+            ("Set", "new", 1) if given.is_some() => {
+                let mut all = method_call(args.remove(0), Method::Map, Vec::new(), at);
+                if let Expr::Call(call) = &mut all {
+                    call.given = given;
+                }
+                to_set(all)
+            }
             _ if given.is_some() => self.escape(node, format!("`{class}.{name}`")),
+            ("Regexp", "last_match", 0) if is_scanned(node) => {
+                Expr::Static(Static::LastMatch, args, at)
+            }
             ("Set", "[]", _) => {
                 let item = |arg| match arg {
                     Expr::Splat(list, _) => Item::All(*list),
@@ -1861,9 +1892,20 @@ impl<'x, 'l> Lowerer<'x, 'l> {
 
     /// One with at most one parameter, as more of them take an array apart in a
     /// block and not in a lambda.
+    fn anything(&mut self) -> usize {
+        self.program.constants.push(Const::Anything);
+        self.program.constants.len() - 1
+    }
+
     fn lambda(&mut self, node: Node<'l>, locals: &mut Locals<'l>) -> Expr {
         let jumps = |node: Node<'_>| matches!(node.kind(), Kind::Return | Kind::Break);
         let body = node.body();
+        if !locals.in_method
+            && body.is_some_and(|body| body.kind() == Kind::True)
+            && node.arguments().count() == 1
+        {
+            return Expr::Constant(self.anything());
+        }
         if !locals.in_method || body.is_some_and(|body| body.each_node().any(jumps)) {
             return self.escape(node, "`lambda`");
         }
@@ -1988,6 +2030,43 @@ fn method_call(receiver: Expr, method: Method, args: Vec<Expr>, at: Place) -> Ex
         safe: false,
         at,
     }))
+}
+
+/// Whether `Regexp.last_match` is what a `scan` has just found: it is in the block, and
+/// nothing else there matches.
+fn is_scanned(node: Node<'_>) -> bool {
+    const MATCHING: [&str; 9] = [
+        "=~", "match", "scan", "sub", "gsub", "split", "index", "===", "[]",
+    ];
+    let block = node.ancestors().find(|node| node.kind().is_any_block());
+    let matches = |node: Node<'_>| {
+        node.kind() == Kind::MatchWithLvasgn || MATCHING.iter().any(|name| node.is_method(name))
+    };
+    block.is_some_and(|block| {
+        block.send_node().is_some_and(|call| call.is_method("scan"))
+            && !block
+                .body()
+                .is_some_and(|body| body.each_node().any(matches))
+    })
+}
+
+/// `return @x if defined?(@x)` at the start of a method.
+fn is_remembered(node: Node<'_>) -> bool {
+    let same = |a: Option<Node<'_>>, b: Option<Node<'_>>| match (a, b) {
+        (Some(a), Some(b)) => a.kind() == Kind::Ivar && a.same_code(b),
+        _ => false,
+    };
+    let condition = node.parent().filter(|parent| parent.kind() == Kind::If);
+    condition.is_some_and(|condition| {
+        let result = condition.place(1).filter(|yes| yes.kind() == Kind::Return);
+        let first = condition.parent().and_then(Node::first_child);
+        let body = condition.parent().filter(|body| body.kind() == Kind::Begin);
+        same(result.and_then(Node::first_child), node.first_child())
+            && first.is_some_and(|first| first.is(condition))
+            && body
+                .and_then(Node::parent)
+                .is_some_and(|def| def.kind() == Kind::Def)
+    })
 }
 
 /// Ruby's own, in every object.

@@ -397,6 +397,7 @@ impl<'r> Run<'r, '_, '_> {
             (Method::Each | Method::Map | Method::Select | Method::FilterMap, []) => {
                 Value::Each(all().collect())
             }
+            (Method::Lazy, []) => Value::Each(all().collect()),
             (Method::EachWithIndex, []) => {
                 let pair = |(n, value)| Value::array([value, Value::Int(n as i64)]);
                 Value::Each(all().enumerate().map(pair).collect())
@@ -506,6 +507,27 @@ impl<'r> Run<'r, '_, '_> {
                 self.run_given(given, &[group], at, base)?;
             }
             return Ok(Some(whole));
+        }
+        if let (Method::ChunkWhile, []) = (method, x.args) {
+            let mut chunks: Vec<Vec<Value<'r>>> = Vec::new();
+            for value in (0..).map_while(get) {
+                let chunk = chunks.last_mut();
+                let last = chunk.as_ref().and_then(|chunk| chunk.last().cloned());
+                let goes_on = match last {
+                    Some(last) => {
+                        let answer = self.run_given(given, &[last, value.clone()], at, base)?;
+                        self.truthy(&answer, at)?
+                    }
+                    None => false,
+                };
+                match chunk.filter(|_| goes_on) {
+                    Some(chunk) => chunk.push(value),
+                    None => chunks.push(vec![value]),
+                }
+            }
+            return Ok(Some(Value::Each(
+                chunks.into_iter().map(Value::list).collect(),
+            )));
         }
         if let (Method::MapWithIndex, [] | [Value::Int(_)]) = (method, x.args) {
             let first = match x.args {

@@ -95,6 +95,7 @@ Lint/MixedCaseRange	2
 Lint/MixedRegexpCaptureTypes	1
 Lint/NameTypo	0
 Lint/NestedPercentLiteral	46
+Lint/NumberedParameterAssignment	153
 Lint/OrderedMagicComments	4
 Lint/OutOfRangeRegexpRef	4
 Lint/ParenthesesAsGroupedExpression	180
@@ -109,6 +110,7 @@ Lint/SafeNavigationConsistency	34
 Lint/ScriptPermission	4
 Lint/SelfAssignment	260
 Lint/ShadowedArgument	4
+Lint/ShadowedException	12
 Lint/ShadowingOuterLocalVariable	4
 Lint/SuperArgumentMismatch	0
 Lint/UnderscorePrefixedVariableName	4
@@ -131,6 +133,7 @@ Metrics/ParameterLists	207
 Metrics/PerceivedComplexity	114
 Migration/DepartmentName	4
 Naming/AsciiIdentifiers	4
+Naming/BlockParameterName	93
 Naming/FileName	4
 Naming/MethodName	158
 Naming/PredicateMethod	114

@@ -8,6 +8,7 @@ use super::ir::{
     Place, Program, Refusal, Signature, Supply, Target, Targets,
 };
 use super::nodes::has_no_loc;
+use super::regex::Match;
 use super::settings::Settings;
 use super::state::FileState;
 use super::value::{BlockRef, Const, Dict, Fallback, List, Object, RegexRef, Text, Value};
@@ -78,6 +79,8 @@ pub(super) struct Run<'r, 'c, 'a> {
     /// The local variables of every open method.
     stack: RefCell<Vec<Value<'r>>>,
     frames: RefCell<Vec<Frame<'r>>>,
+    /// `$~`, while the block of a `scan` runs.
+    pub(super) last_match: RefCell<Option<Rc<Match<'r>>>>,
     /// How many methods have been called.
     serial: Cell<u64>,
     /// Blocks that methods of the cop are running.
@@ -113,6 +116,7 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
             fixer: RefCell::new(None),
             stack: RefCell::new(Vec::with_capacity(16)),
             frames: RefCell::new(Vec::with_capacity(4)),
+            last_match: RefCell::new(None),
             serial: Cell::new(0),
             active: RefCell::new(Vec::new()),
             stopped: RefCell::new(None),

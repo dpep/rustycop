@@ -25,6 +25,12 @@ impl Settings {
         }
     }
 
+    /// `None` while constants are worked out.
+    pub(super) fn target_ruby(&self) -> Option<f64> {
+        let (major, minor) = self.config.as_ref()?.target_ruby();
+        format!("{major}.{minor}").parse().ok()
+    }
+
     /// RuboCop's `config.file_to_exclude?`, for a whole path.
     pub(super) fn excludes(&self, path: &str) -> bool {
         self.config

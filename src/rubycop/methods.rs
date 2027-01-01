@@ -22,6 +22,7 @@ macro_rules! methods {
                     "member?" => "include?",
                     "has_key?" => "key?",
                     "append" => "push",
+                    "intern" => "to_sym",
                     "with_object" => "each_with_object",
                     "instance_of?" => return None,
                     name => name,
@@ -64,12 +65,13 @@ methods! {
     Partition "partition" SortBy "sort_by" Sort "sort" Min "min" Max "max"
     // Hashes.
     Fetch "fetch" Dig "dig" HasKey "key?" SetAt "[]=" Delete "delete" Merge "merge" ToH "to_h"
+    ChunkWhile "chunk_while" Lazy "lazy"
     EachKey "each_key" EachValue "each_value" EachPair "each_pair"
     TransformValues "transform_values" TransformKeys "transform_keys" Invert "invert"
     HasValue "value?" FetchValues "fetch_values"
     // Nodes.
     Parent "parent" Receiver "receiver" CalledName "method_name" Arguments "arguments"
-    FirstArgument "first_argument" LastArgument "last_argument" Children "children"
+    ArgumentList "argument_list" FirstArgument "first_argument" LastArgument "last_argument" Children "children"
     ChildNodes "child_nodes" Body "body" Source "source" SourceRange "source_range" Loc "loc"
     Location "location" Type "type" Value "value" Name "name" ConstName "const_name"
     ShortName "short_name" Namespace "namespace" Identifier "identifier" ParentClass "parent_class"
@@ -90,7 +92,7 @@ methods! {
     Is "is?" SourceLine "source_line" Resize "resize" Intersect "intersect" Contains "contains?"
     Overlaps "overlaps?"
     // The file.
-    Path "path" FilePath "file_path" Buffer "buffer" SourceBuffer "source_buffer" Ast "ast"
+    RubyVersion "ruby_version" RawSource "raw_source" Path "path" FilePath "file_path" Buffer "buffer" SourceBuffer "source_buffer" Ast "ast"
     Lines "lines" SourceLines "source_lines" LineRange "line_range"
     // Comments.
     Comments "comments" EachComment "each_comment" FindComment "find_comment"
@@ -229,13 +231,21 @@ impl<'r> Run<'r, '_, '_> {
                     let groups = groups.map(|n| self.group(found, Some(n), call.at));
                     Some(Value::list(groups.collect::<Result<_, _>>()?))
                 }
+                (Method::Begin | Method::End, [Value::Int(0)]) => {
+                    let (from, to) = found.groups[0].expect("a match has a whole");
+                    let at = if method == Method::Begin { from } else { to };
+                    Some(Value::Int(found.text[..at].chars().count() as i64))
+                }
                 (Method::At, [Value::Int(group)]) => {
                     Some(self.group(found, usize::try_from(*group).ok(), call.at)?)
                 }
                 (Method::At, [Value::Sym(name) | Value::Str(name)]) => {
-                    let group = found.names.iter().find(|(known, _)| **known == **name);
-                    match group {
-                        Some((_, group)) => Some(self.group(found, Some(*group), call.at)?),
+                    // Of several with this name, the last one that matched.
+                    let named = found.names.iter().filter(|(known, _)| **known == **name);
+                    let groups: Vec<usize> = named.map(|(_, group)| *group).collect();
+                    let matched = groups.iter().rfind(|group| found.groups[**group].is_some());
+                    match matched.or(groups.last()) {
+                        Some(group) => Some(self.group(found, Some(*group), call.at)?),
                         None => None,
                     }
                 }
@@ -361,7 +371,7 @@ impl<'r> Run<'r, '_, '_> {
                     if name.ends_with("_type?")
                         || matches!(
                             &**name,
-                            "type" | "loc" | "line" | "method_name" | "children"
+                            "type" | "loc" | "line" | "method_name" | "children" | "heredoc?"
                         ) =>
                 {
                     Value::Bool(false)
@@ -498,6 +508,7 @@ impl<'r> Run<'r, '_, '_> {
             | (Value::Ints(..), Class::Range)
             | (Value::Nil, Class::Nil)
             | (Value::Hash(_), Class::Hash) => true,
+            (Value::Location(node), Class::HeredocMap) => node.is_heredoc(),
             (Value::Node(node), Class::Node(kinds)) => kinds.contains(node.kind()),
             (Value::Object(object), Class::Type(class)) => {
                 let types = &self.program.types;
@@ -619,6 +630,7 @@ impl<'r> Run<'r, '_, '_> {
                 self.truthy(&answer, at)
             }
             (Value::Class(class), value) => self.is_a(value, *class, at),
+            (Value::Anything, _) => Ok(true),
             (Value::Set(list), value) => {
                 for item in list.to_vec() {
                     if self.eql(&item, value, at)? {
@@ -701,6 +713,10 @@ impl<'r> Run<'r, '_, '_> {
                 None => return self.escape(at, "`inspect` of unusual characters"),
             },
             Value::Sym(name) if is_plain_symbol(name) => format!(":{}", &**name),
+            Value::Sym(name) if !name.starts_with('$') => match quoted(name) {
+                Some(name) => format!(":{name}"),
+                None => return self.escape(at, "`inspect` of unusual characters"),
+            },
             Value::Array(list) => {
                 let values = list.to_vec();
                 self.charge(values.len(), at)?;
@@ -823,6 +839,23 @@ impl<'r> Run<'r, '_, '_> {
                     let replaced = self.replace(text, pattern, all, &replace, at)?;
                     Ok(replaced.map(Value::string))
                 }
+                (Method::Scan, [pattern @ Value::Regex(regex)]) => {
+                    let run = |whole: &str, groups: &[Group]| {
+                        if groups.len() > 1 && !given.ignores_arguments() {
+                            return self.escape(at, "a block for the groups of a match");
+                        }
+                        self.last_match.replace(Some(Rc::new(Match {
+                            text: text.clone(),
+                            groups: groups.to_vec(),
+                            names: regex.names(),
+                        })));
+                        self.run_given(given, &[Value::string(whole)], at, x.base)?;
+                        self.last_match.replace(None);
+                        Ok(String::new())
+                    };
+                    self.replace(text, pattern, true, &run, at)?;
+                    Ok(Some(Value::Str(text.clone())))
+                }
                 _ => Ok(None),
             };
         }
@@ -899,6 +932,20 @@ impl<'r> Run<'r, '_, '_> {
                 self.allow_size(text.len() * 32, at)?;
                 let parts = text.split(space).filter(|part| !part.is_empty());
                 Value::array(parts.map(Value::string))
+            }
+            (Method::At, [Value::Regex(regex), rest @ ..]) => {
+                let group = match rest {
+                    [] => 0,
+                    [Value::Int(group @ 0..)] => *group as usize,
+                    _ => return Ok(None),
+                };
+                match self.groups(regex, text, 0, at)? {
+                    Some(groups) => match groups.get(group).copied().flatten() {
+                        Some((from, to)) => Value::string(&text[from..to]),
+                        None => Value::Nil,
+                    },
+                    None => Value::Nil,
+                }
             }
             (Method::Chars, []) => {
                 self.allow_size(text.len() * 32, at)?;
@@ -1211,9 +1258,19 @@ fn quoted(text: &str) -> Option<String> {
 
 /// Whether a symbol needs no quotes, for the plainest kind.
 fn is_plain_symbol(name: &str) -> bool {
-    let body = name.strip_suffix(['?', '!', '=']).unwrap_or(name);
-    body.starts_with(|c: char| c.is_ascii_alphabetic() || c == '_')
-        && body.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')
+    const OPERATORS: [&str; 28] = [
+        "[]", "[]=", "+", "-", "*", "/", "%", "**", "==", "!=", "===", "=~", "!~", "!", "<", "<=",
+        ">", ">=", "<=>", "<<", ">>", "&", "|", "^", "~", "+@", "-@", "`",
+    ];
+    let variable = ["@@", "@", "$"]
+        .iter()
+        .find_map(|sigil| name.strip_prefix(sigil));
+    let body = variable.unwrap_or_else(|| name.strip_suffix(['?', '!', '=']).unwrap_or(name));
+    body.starts_with(|c: char| c.is_alphabetic() || c == '_')
+        && body
+            .chars()
+            .all(|c| c.is_alphabetic() || c.is_ascii_alphanumeric() || c == '_')
+        || OPERATORS.contains(&name)
 }
 
 impl<'r> Value<'r> {

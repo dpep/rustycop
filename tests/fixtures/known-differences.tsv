@@ -28,3 +28,12 @@ Style/ParallelAssignment	style/parallel_assignment_spec.rb:572	before Ruby 2.7 t
 Style/ParallelAssignment	style/parallel_assignment_spec.rb:644	before Ruby 2.7 this `rescue` is around the assignment; such files are RuboCop's
 Style/ParallelAssignment	style/parallel_assignment_spec.rb:680	before Ruby 2.7 this `rescue` is around the assignment; such files are RuboCop's
 Style/ParallelAssignment	style/parallel_assignment_spec.rb:833	before Ruby 2.7 this `rescue` is around the assignment; such files are RuboCop's
+Lint/NumberedParameterAssignment	lint/numbered_parameter_assignment_spec.rb:7	`_1 = 1`: Prism rejects it, as Ruby does since 3.0, and RuboCop uses an older parser for targets below 3.3
+Lint/NumberedParameterAssignment	lint/numbered_parameter_assignment_spec.rb:7.2	`_2 = 1`: Prism rejects it, as Ruby does since 3.0, and RuboCop uses an older parser for targets below 3.3
+Lint/NumberedParameterAssignment	lint/numbered_parameter_assignment_spec.rb:7.3	`_3 = 1`: Prism rejects it, as Ruby does since 3.0, and RuboCop uses an older parser for targets below 3.3
+Lint/NumberedParameterAssignment	lint/numbered_parameter_assignment_spec.rb:7.4	`_4 = 1`: Prism rejects it, as Ruby does since 3.0, and RuboCop uses an older parser for targets below 3.3
+Lint/NumberedParameterAssignment	lint/numbered_parameter_assignment_spec.rb:7.5	`_5 = 1`: Prism rejects it, as Ruby does since 3.0, and RuboCop uses an older parser for targets below 3.3
+Lint/NumberedParameterAssignment	lint/numbered_parameter_assignment_spec.rb:7.6	`_6 = 1`: Prism rejects it, as Ruby does since 3.0, and RuboCop uses an older parser for targets below 3.3
+Lint/NumberedParameterAssignment	lint/numbered_parameter_assignment_spec.rb:7.7	`_7 = 1`: Prism rejects it, as Ruby does since 3.0, and RuboCop uses an older parser for targets below 3.3
+Lint/NumberedParameterAssignment	lint/numbered_parameter_assignment_spec.rb:7.8	`_8 = 1`: Prism rejects it, as Ruby does since 3.0, and RuboCop uses an older parser for targets below 3.3
+Lint/NumberedParameterAssignment	lint/numbered_parameter_assignment_spec.rb:7.9	`_9 = 1`: Prism rejects it, as Ruby does since 3.0, and RuboCop uses an older parser for targets below 3.3

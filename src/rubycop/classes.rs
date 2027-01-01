@@ -28,6 +28,10 @@ impl<'r> Run<'r, '_, '_> {
                     .starts_with(|c: char| !matches!(c, ' ' | '\t'..='\r' | '\0'));
                 Value::Bool(is_first && before.chars().all(|c| matches!(c, ' ' | '\t'..='\r')))
             }
+            (Static::LastMatch, []) => match &*self.last_match.borrow() {
+                Some(found) => Value::Match(Rc::clone(found)),
+                None => return self.escape(at, "`Regexp.last_match`"),
+            },
             (Static::ToArray, [Value::Nil]) => Value::list(Vec::new()),
             (Static::ToArray, [list @ Value::Array(_)]) => list.clone(),
             (Static::ToArray, [Value::Set(list)]) => Value::list(list.to_vec()),
