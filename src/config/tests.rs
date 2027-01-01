@@ -4,6 +4,7 @@
 use super::paths::{Env, join};
 use super::value::{Map, Value};
 use super::*;
+use crate::source::NO_FILE;
 use std::collections::BTreeMap;
 use std::fmt::Write;
 use std::path::Path;
@@ -466,4 +467,50 @@ fn built_in_cops_support_the_rubies_that_rubocops_do() {
         let limits = (cop.meta.min_ruby, cop.meta.max_ruby);
         assert_eq!(limits, (info.min_ruby, info.max_ruby), "{}", cop.name);
     }
+}
+
+/// Each pair of cop and file has one answer, however it is asked for.
+#[test]
+fn one_cop_is_asked_about_as_all_are() {
+    let yaml = r#"
+AllCops: {TargetRubyVersion: 3.0}
+Layout/LineLength: {Exclude: ["lib/**/gen/**/*", "**/*_old.rb"]}
+Style/Documentation: {Include: ["app/**/*.rb"], Exclude: ["app/models/**/*"]}
+Style/Next: {Enabled: false}
+Style/ItBlockParameter: {Enabled: true}
+"#;
+    let config = Config::from_yaml(yaml).unwrap();
+    let cops = CopSet::new(config.clone(), &Selection::default()).unwrap();
+    let paths = [
+        "a.rb",
+        "lib/a_old.rb",
+        "lib/x/gen/y/a.rb",
+        "app/a.rb",
+        "app/models/user.rb",
+        "Gemfile",
+        "a.gemspec",
+    ];
+    let paths = paths.map(|path| join(&config.base_dir, path));
+    let (mut on, mut off) = (0, 0);
+    for path in paths.iter().map(String::as_str).chain([NO_FILE]) {
+        let mask = cops.for_file(path, &[]);
+        for cop in 0..config.registry().names().count() {
+            let runs = cops.runs_on(cop, path);
+            let name = config.registry().name(cop);
+            assert_eq!(runs, mask.contains(cop), "{name} {path}");
+            *if runs { &mut on } else { &mut off } += 1;
+        }
+    }
+    assert!(on > 0 && off > 0);
+    let runs = |cop: &str, path: &str| {
+        let cop = config.registry().index(cop).unwrap();
+        cops.runs_on(cop, &join(&config.base_dir, path))
+    };
+    assert!(runs("Layout/LineLength", "a.rb"));
+    assert!(!runs("Layout/LineLength", "lib/x/gen/y/a.rb"));
+    assert!(!runs("Style/Documentation", "lib/a.rb"));
+    assert!(!runs("Style/Documentation", "app/models/user.rb"));
+    assert!(runs("Style/Documentation", "app/a.rb"));
+    assert!(!runs("Style/Next", "a.rb"));
+    assert!(!runs("Style/ItBlockParameter", "a.rb"));
 }

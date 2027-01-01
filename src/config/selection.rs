@@ -254,10 +254,7 @@ impl CopSet {
         let passes: Vec<bool> = self
             .lists
             .iter()
-            .map(|list| {
-                let found = self.position(list, &relative, path, &mut memo);
-                found.is_some() == list.include || path == NO_FILE
-            })
+            .map(|list| self.passes(list, &relative, path, &mut memo))
             .collect();
 
         let registry = self.config.registry();
@@ -271,6 +268,28 @@ impl CopSet {
             }
         }
         mask
+    }
+
+    /// Whether `for_file` has the cop, without opting in. Cheaper than asking about all.
+    pub(crate) fn runs_on(&self, cop: usize, path: &str) -> bool {
+        let is_on = [&self.available, &self.enabled, &self.supports_ruby]
+            .iter()
+            .all(|cops| cops.contains(cop));
+        let relative = relative(path, &self.config.base_dir);
+        let mut matches = |id: usize, _, text: &str| self.patterns[id].matches(text);
+        let mut lists = self.by_cop[cop].iter();
+        is_on && lists.all(|list| self.passes(&self.lists[*list], &relative, path, &mut matches))
+    }
+
+    fn passes(
+        &self,
+        list: &PathList,
+        relative: &str,
+        path: &str,
+        matches: &mut dyn FnMut(usize, usize, &str) -> bool,
+    ) -> bool {
+        let found = self.position(list, relative, path, matches);
+        found.is_some() == list.include || path == NO_FILE
     }
 
     /// Which of a list's patterns matches. `matches` takes a pattern, whether

@@ -173,7 +173,7 @@ fn switches_cops_on(bytes: &[u8]) -> bool {
 /// Whether the cop may have something to say about the file.
 pub(super) fn may_apply(target: &Target, cop: &str) -> bool {
     match target.cops.config.registry().index(cop) {
-        Some(id) => target.cops.for_file(&target.path, &[]).contains(id),
+        Some(id) => target.cops.runs_on(id, &target.path),
         None => true,
     }
 }
