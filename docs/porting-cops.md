@@ -66,6 +66,8 @@ Take `Style/NilLambda`, with RuboCop checked out at `v1.93.0`:
    `script/fallback/compare.py --record`. Set `TMPDIR` to a small directory for it: RuboCop looks for a gemspec in all
    directories above a project.
 
+   A note about examples that other RuboCops were not asked about is for the end of your branch: it names the command.
+
    For a cop with options, `script/fallback/compare.py --name generate` checks todo files against RuboCop's.
 
 ## A cop to copy

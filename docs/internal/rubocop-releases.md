@@ -49,9 +49,17 @@ script/versions.py --try 1.94.0
 
 ## Add a cop
 
-Nothing to do. The comparison covers all of RuboCop's cops, ported or not, so a port that is right for the reference is
-used on every version where the table has the cop. If you wrote examples in `tests/fixtures/ours`, step 5 above asks the
-other versions about them too, and only about them.
+The comparison covers all of RuboCop's cops, ported or not, so a port that is right for the reference is used on every
+version where the table has the cop. A port by itself changes nothing there. Examples that you wrote in
+`tests/fixtures/ours` can: a version that answers one differently must lose its claim for that cop. Before they get to
+main, ask the versions about them, which takes each a few seconds of CPU:
+
+```sh
+script/versions.py --examples
+```
+
+The gate prints a note with the cops whose examples were not asked about. It goes on, so that a branch can wait with
+this until its last commit. Commit the table with the cops. A claim can only be added by a full comparison.
 
 ## Add an older version
 

@@ -415,7 +415,7 @@ assumed of another version, and a project on one keeps that version's behavior.
   cops on, as they are and with lines changed at random. The older one answers with the parser gems of its day and with
   the reference's, as a project may have either.
   Our ports are held to the reference by the fixtures, so what holds for RuboCop's cop holds for the port, and new ports
-  need no step.
+  need no step. New examples of ours do: the table says which ones each version was asked, and the gate names the rest.
 - **The code is all that the cop runs** (`script/record/code.rb`): its file, and the methods and constants that it reaches
   in mixins, superclasses, correctors and helpers such as VariableForce, compared as syntax trees. Names decide what is
   reached, whoever they are called on, which finds too much rather than too little. Whole files would be simpler, but a

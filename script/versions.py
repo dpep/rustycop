@@ -3,12 +3,16 @@
 
 usage: script/versions.py VERSION... [--files LIST]   compare, report, and update src/versions.tsv
        script/versions.py --table                     write src/versions.tsv from what was compared
+       script/versions.py --examples                  ask the versions in the table about our own examples only
        script/versions.py --try VERSION...            run rustycop in small projects with that RuboCop
 
 Both versions answer the inputs of both versions' cop specs, and our own examples, under the defaults of VERSION. So
 this tells what a release changed whether we have the cop or not. The code that a cop runs must be the same as well, in
 mixins and other helpers too, because no set of inputs shows every change. Cops we have are marked with `*`: those that
 differ need work when VERSION becomes the reference. The table gets the cops and formats that are the same.
+
+--examples is for after a port, which usually brings examples to tests/fixtures/ours that the other versions were not
+asked about. A cop that answers one of them differently loses its claim. It can't add claims.
 
 --try checks the rest of a run on VERSION: that its RuboCop works as our child, and that output, exit status and cache
 are right. It takes a release build with VERSION in the table.
@@ -36,6 +40,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 WORK = pathlib.Path(os.environ.get("VERSIONS_WORK", ROOT / "target/versions")).resolve()
 RECORD = ROOT / "script/record"
 TABLE = ROOT / "src/versions.tsv"
+EXAMPLES = ROOT / "tests/fixtures/ours"
 REFERENCE = re.search(r'REFERENCE: &str = "([\d.]+)"', (ROOT / "src/versions.rs").read_text())[1]
 # Gems that decide what cops see of a file. A project may have a RuboCop with those of its day, or has updated them since,
 # so a version is asked with both.
@@ -59,8 +64,11 @@ def main():
     parser.add_argument("versions", nargs="*")
     parser.add_argument("--files", type=pathlib.Path)
     parser.add_argument("--table", action="store_true")
+    parser.add_argument("--examples", action="store_true")
     parser.add_argument("--try", action="store_true", dest="trial")
     args = parser.parse_args()
+    if args.examples:
+        return ask_examples()
     if not args.versions and not args.table:
         parser.error("name a version, as in 1.94.0")
     if args.trial:
@@ -198,12 +206,7 @@ def compare(version, reference, files):
     updated = Version(version.number, "reference").output(
         f"answers-updated.{REFERENCE}.jsonl", RECORD / "answers.rb", defaults, *inputs)
     compare_answers(updated, answers[1], differing, collections.Counter(), UPDATED)
-    examples = ROOT / "tests/fixtures/ours"
-    key = digest(examples / "index.tsv")
-    examples = reference.output(f"ours-{key}.jsonl", RECORD / "inputs.rb", examples)
-    answers = [side.output(f"ours-{key}.{other.number}.jsonl", RECORD / "answers.rb", defaults, examples)
-               for side, other in sides]
-    compare_answers(*answers, differing, asked, OURS)
+    compare_examples(version, reference, differing, asked)
     count = sum(1 for _ in files.open()) if files else 0
     corpus = RECORD / "corpus.rb"
     changed = f"mutated-{digest(RECORD / 'mutate.rb')}"
@@ -228,6 +231,7 @@ def compare(version, reference, files):
         "reference": REFERENCE,
         "inputs": sum(asked.values()),
         "files": count,
+        "examples": examples(),
         "gems": {gem: locked(version, gem) for gem in SHAPING},
         "asked": {cop: asked[cop] for cop in sorted(asked)},
         "differing": differing,
@@ -235,6 +239,14 @@ def compare(version, reference, files):
         "removed": sorted(ours.keys() - theirs.keys()),
         "added": sorted(theirs.keys() - ours.keys()),
     }
+
+
+def compare_examples(version, reference, differing, asked):
+    key = digest(EXAMPLES / "index.tsv")
+    inputs = reference.output(f"ours-{key}.jsonl", RECORD / "inputs.rb", EXAMPLES)
+    answers = [side.output(f"ours-{key}.{other.number}.jsonl", RECORD / "answers.rb", version.defaults(), inputs)
+               for side, other in [(version, reference), (reference, version)]]
+    compare_answers(*answers, differing, asked, OURS)
 
 
 def compare_answers(left, right, differing, asked, where=""):
@@ -367,9 +379,39 @@ def report(number, found, version, reference):
     print()
 
 
+def examples():
+    """The cops of tests/fixtures/ours, each with the hash of its examples."""
+    rows = [line.split("\t") for line in (EXAMPLES / "index.tsv").read_text().splitlines()]
+    return [f"{cop} {hash}" for cop, _, hash in rows]
+
+
+def ask_examples():
+    evidence, same = kept([])
+    reference = Version(REFERENCE, "reference")
+    for number in evidence:
+        version, differing = Version(number), collections.defaultdict(dict)
+        for side in (version, reference):
+            side.checkout()
+        compare_examples(version, reference, differing, collections.Counter())
+        for cop, kinds in sorted(differing.items()):
+            if number in same["cop", cop]:
+                same["cop", cop].remove(number)
+                print(f"{cop} isn't claimed for {number} any more, {', '.join(f'{k}: {v}' for k, v in kinds.items())}")
+        note_examples(same, number)
+    write_rows(evidence, same)
+
+
+def note_examples(same, number):
+    for name in examples():
+        if number not in same["examples", name]:
+            same["examples", name].append(number)
+
+
 def write_table():
     compared = {file.parent.name: json.loads(file.read_text()) for file in WORK.glob("*/found.json")}
-    compared = {number: found for number, found in compared.items() if found["reference"] == REFERENCE}
+    # The table may know more by now than a comparison with other examples.
+    compared = {number: found for number, found in compared.items()
+                if found["reference"] == REFERENCE and found.get("examples") == examples()}
     evidence, same = kept(compared.keys())
     for number, found in compared.items():
         # Nearly every command would be RuboCop's without its default format.
@@ -382,11 +424,16 @@ def write_table():
         others = LEFT_OUT.union(found["differing"], found["removed"], found["added"])
         for cop in found["asked"].keys() - others:
             same["cop", cop].append(number)
+        note_examples(same, number)
+    write_rows(evidence, same)
+
+
+def write_rows(evidence, same):
     newest_first = functools.partial(sorted, key=numeric, reverse=True)
     lines = ["# What is the same in other RuboCops as in the reference. Written by script/versions.py.",
              f"reference\t{REFERENCE}\t-"]
     lines += [f"version\t{number}\t{evidence[number]}" for number in newest_first(evidence)]
-    lines += [f"{kind}\t{name}\t{' '.join(newest_first(where))}" for (kind, name), where in sorted(same.items())]
+    lines += [f"{kind}\t{name}\t{' '.join(newest_first(where))}" for (kind, name), where in sorted(same.items()) if where]
     TABLE.write_text("\n".join(lines) + "\n")
     print(f"wrote {TABLE.relative_to(ROOT)}: {len(evidence)} versions")
 
@@ -398,7 +445,7 @@ def kept(compared):
     if ["reference", REFERENCE, "-"] in rows:
         evidence = {name: text for kind, name, text in rows if kind == "version" and name not in compared}
         for kind, name, where in rows:
-            if kind in ("cop", "format") and (numbers := [n for n in where.split() if n in evidence]):
+            if (kind in ("cop", "format") or kind == "examples" and name in examples()) and (numbers := [n for n in where.split() if n in evidence]):
                 same[kind, name] = numbers
     return evidence, same
 
