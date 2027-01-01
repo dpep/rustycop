@@ -3,7 +3,7 @@ use crate::cops::support::parser_tokens::{LineToken, line_tokens, token_at, toke
 use crate::cops::support::preceding_following_alignment::{
     AlignedEquals, aligned_with_preceding_equals_operator, assignments_in_group,
     is_aligned_with_something, is_assignment_to_align, is_comment_line, is_equal_sign,
-    is_equals_operator, last_line, relevant_lines,
+    is_equals_operator, relevant_lines,
 };
 use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Part, Span, Token, TokenKind, Value};
 use std::collections::{HashMap, HashSet};
@@ -330,7 +330,7 @@ impl<'a> Spacings<'a> {
         } else if in_column.len() > 1 {
             distinct_spacings(in_column).len() > 1
         } else {
-            let last = last_line(cx);
+            let last = cx.source().code_line_count();
             self.nearest_differs(placed, &mut (1..line).rev(), cx)
                 || self.nearest_differs(placed, &mut (line + 1..=last), cx)
         }
@@ -367,7 +367,7 @@ impl<'a> Spacings<'a> {
         if let Some(&group) = self.group_of.get(&line) {
             return group;
         }
-        let last = last_line(cx);
+        let last = cx.source().code_line_count();
         let tree = self.tree(cx);
         let is_boundary = |line| tree.boundaries.contains(&line);
         let mut lines: Vec<u32> = relevant_lines(cx, (1..=line).rev(), is_boundary)

@@ -1,6 +1,6 @@
 use crate::cops::support::configurable_enforced_style::EnforcedStyle;
 use crate::cops::support::parser_tokens::last_token_start;
-use crate::cops::support::range_help::offset_by;
+use crate::cops::support::range_help::offset_beyond;
 use crate::plugin::{Cop, CopDef, Cx, Interests, Span};
 
 #[derive(Clone, Copy, PartialEq)]
@@ -60,13 +60,12 @@ impl Cop for EndOfLine {
         // As many characters as the line has on disk, and so one of the next line.
         let length = String::from_utf8_lossy(text).chars().count() as u32;
         let start = source.line_span(line).start;
-        let end = offset_by(cx, start, length.into());
-        let beyond = length - source.chars(Span::new(start, end));
+        let end = offset_beyond(cx, start, length.into());
         let message = if self.wants_crlf {
             "Carriage return character missing."
         } else {
             "Carriage return character detected."
         };
-        cx.offense(Span::new(start, end + beyond), message);
+        cx.offense(Span::new(start, end), message);
     }
 }

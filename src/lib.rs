@@ -6,6 +6,7 @@
 pub mod cli;
 mod config;
 mod cop;
+#[warn(clippy::disallowed_methods)]
 mod cops;
 #[doc(hidden)]
 pub mod dev;

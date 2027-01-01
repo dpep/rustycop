@@ -11,3 +11,5 @@
 #--- {"config":{"EnforcedStyle":"crlf"},"others":{"Layout/TrailingEmptyLines":{"Enabled":false}},"source":"a\r\nb"}
 #--- {"config":{"EnforcedStyle":"crlf"},"others":{"Layout/TrailingEmptyLines":{"Enabled":true}},"source":"a\r\nb"}
 #--- {"config":{"EnforcedStyle":"crlf"},"others":{"Layout/TrailingEmptyLines":{"Enabled":true}},"source":"a\r\nb\n"}
+#--- {"why": "Without a token before it, `__END__` ends nothing.", "config": {"EnforcedStyle": "lf"}, "source": "__END__\nx=0\nx=0\r\n"}
+#--- {"why": "A carriage return left of `\\r\\r\\n` is not in the line, and counts for what comes after.", "config": {"EnforcedStyle": "lf"}, "source": "x=0\n\r\r\ny=0\n"}

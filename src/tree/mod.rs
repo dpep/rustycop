@@ -294,14 +294,16 @@ impl Ast {
             span: problem.span,
         };
         self.warnings.extend(parsed.warnings().map(keep));
-        let data = parsed.data_start();
         let result = if parsed.has_errors() {
             Err(ParseError::Syntax(parsed.errors().map(keep).collect()))
         } else {
             lower::lower(&parsed, &self.source, &mut self.tree)
         };
         drop(parsed);
-        self.source.set_data(data);
+        if self.source.has_end_marker() {
+            let last = Token::last_start(self.tokens(), &self.source);
+            self.source.set_data(last);
+        }
         result
     }
 

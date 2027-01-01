@@ -82,3 +82,6 @@ a
 # encoding: utf-8
 # warn_indent: true
 a
+#--- {"why": "A carriage return left of `\\r\\r\\n` is not in the line, and counts for what comes after.", "config": {"EnforcedStyle": "never"}, "source": "# frozen_string_literal: true\r\r\n\r\r\nputs 1\r\r\n"}
+#--- {"why": "A carriage return left of `\\r\\r\\n` is not in the line, and counts for what comes after.", "config": {"EnforcedStyle": "always_true"}, "source": "#!/usr/bin/ruby\r\r\n# frozen_string_literal: false\r\r\nputs 1\r\r\n"}
+#--- {"why": "Without a token before it, `__END__` ends nothing.", "config": {"EnforcedStyle": "always"}, "source": "# a\n\n__END__\nputs 1\n"}

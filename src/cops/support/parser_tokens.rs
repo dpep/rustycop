@@ -62,23 +62,9 @@ fn is_one_token(quote: &str, content: &str) -> bool {
     }
 }
 
-/// Where RuboCop's last token starts. A newline comes after the comments on the lines
-/// below it.
+/// Where RuboCop's last token starts.
 pub fn last_token_start(tokens: &[Token], cx: &Cx<'_>) -> Option<u32> {
-    let last = tokens.last()?;
-    let comments = tokens.iter().rev();
-    let comments = comments
-        .take_while(|token| token.kind == TokenKind::Comment)
-        .count();
-    let code = &tokens[..tokens.len() - comments];
-    match (code.last(), tokens.get(code.len())) {
-        (Some(newline), Some(comment))
-            if newline.kind == TokenKind::Newline && !cx.text(*comment).starts_with('=') =>
-        {
-            Some(newline.span.start)
-        }
-        _ => Some(last.span.start),
-    }
+    Token::last_start(tokens, cx.source())
 }
 
 /// A token that RuboCop has on a line.

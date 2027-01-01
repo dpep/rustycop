@@ -123,11 +123,6 @@ impl<'s> Parsed<'s> {
         }
     }
 
-    pub(in crate::tree) fn data_start(&self) -> Option<u32> {
-        // SAFETY: the parser is live, and returns a pointer into itself.
-        opt_span(unsafe { *pm_parser_data_loc(self.parser) }).map(|span| span.start)
-    }
-
     pub(in crate::tree) fn comments(&self) -> impl Iterator<Item = Span> {
         // SAFETY: each call gets a comment of the live parser; the list ends in null.
         let first = unsafe { pm_parser_comments_first(self.parser) };
@@ -319,8 +314,13 @@ pub(in crate::tree) fn tidy_tokens(source: &[u8], tokens: &mut Vec<Token>) {
                 continue;
             }
             block = next.kind == TokenKind::Comment && text.starts_with(b"=begin");
-            if !block && text.ends_with(b"\n") {
-                next.span.end -= 1;
+            if !block {
+                let mut line = text.strip_suffix(b"\n").unwrap_or(text);
+                if next.kind == TokenKind::Comment {
+                    // The comment itself keeps it.
+                    line = line.strip_suffix(b"\r").unwrap_or(line);
+                }
+                next.span.end = next.span.start + line.len() as u32;
             }
         }
         sorted &= kept == 0 || tokens[kept - 1].span.start <= next.span.start;

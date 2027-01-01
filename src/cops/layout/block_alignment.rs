@@ -1,5 +1,6 @@
 use crate::cops::support::alignment::Alignment;
 use crate::cops::support::configurable_enforced_style::EnforcedStyle;
+use crate::cops::support::source_lines::lines_of;
 use crate::cops::support::util::{begins_its_line, is_space, same_line};
 use crate::plugin::{Cop, CopDef, Cx, Fixer, Interests, Kind, Node, Part, Span, TokenKind};
 
@@ -184,6 +185,6 @@ fn code_of_line(at: Span, cx: &Cx<'_>) -> Span {
 
 /// Its first line, and where that is.
 fn describe(at: Span, cx: &Cx<'_>) -> String {
-    let code = cx.text(at).lines().next().unwrap_or_default();
+    let code = lines_of(cx.text(at)).next().unwrap_or_default();
     format!("`{code}` at {}, {}", cx.line(at.start), cx.column(at.start))
 }

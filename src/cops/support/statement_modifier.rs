@@ -2,6 +2,7 @@
 
 use super::configurable_enforced_style::EnforcedStyle;
 use super::line_length_help::LineLength;
+use super::source_lines::lines_of;
 use super::util::is_space;
 use crate::plugin::{ConfigError, CopConfig, Cx, Kind, Node, Part, RubyRegex, Span};
 
@@ -40,7 +41,7 @@ impl StatementModifier {
     pub fn is_eligible(&self, cx: &Cx<'_>, node: Node<'_>) -> bool {
         let is_code = |line: &&str| !line.chars().all(is_space);
         !node.is_modifier_form()
-            && node.source().lines().filter(is_code).count() <= 3
+            && lines_of(node.source()).filter(is_code).count() <= 3
             && cx.comment_on_line(node.last_line()).is_none()
             && !(self.comment(cx, node).is_some() && code_after(cx, node).is_some())
     }

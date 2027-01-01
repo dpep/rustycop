@@ -251,17 +251,11 @@ pub fn leading_comment_lines<'a>(cx: &Cx<'a>) -> impl Iterator<Item = &'a str> +
         .tokens()
         .iter()
         .find(|token| token.kind != TokenKind::Comment);
-    let text = cx.source().text();
-    let lines = match code {
-        Some(token) => &text[..token.span.start as usize],
-        None => &text[..cx.source().data_start().unwrap_or(text.len() as u32) as usize],
-    };
-    // What precedes the code on its own line is no line above it.
-    let end = match code {
-        Some(_) => lines.rfind('\n').map_or(0, |at| at + 1),
-        None => lines.len(),
-    };
-    lines[..end].lines()
+    let source = cx.source();
+    let count = code.map_or(source.code_line_count(), |token| {
+        source.line(token.span.start) - 1
+    });
+    (1..=count).map(|line| source.line_text(line))
 }
 
 #[cfg(test)]

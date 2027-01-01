@@ -35,6 +35,8 @@ unreachable_pub = "warn"
 [lints.clippy]
 undocumented_unsafe_blocks = "deny"
 dbg_macro = "deny"
+# Only cops warn of those in clippy.toml.
+disallowed_methods = "allow"
 
 [profile.release]
 lto = "thin"

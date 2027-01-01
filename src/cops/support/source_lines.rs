@@ -11,6 +11,12 @@ pub fn code_line<'a>(cx: &Cx<'a>, number: u32) -> Option<&'a str> {
         .then(|| cx.line_text(number))
 }
 
+/// `source.lines.map(&:chomp)`, for code that isn't a whole file.
+pub fn lines_of(code: &str) -> impl Iterator<Item = &str> {
+    let lines = code.split_terminator('\n');
+    lines.map(|line| line.strip_suffix('\r').unwrap_or(line))
+}
+
 /// `blank?` of a line. Ruby's `lstrip` takes null characters along.
 pub fn is_blank(line: &str) -> bool {
     line.chars().all(|c| is_space(c) || c == '\0')

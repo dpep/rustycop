@@ -178,6 +178,7 @@ A mixin is ported once, in the file of `src/cops/support/` that has its name. Th
 | `ConfigurableEnforcedStyle` with `EnforcedShorthandSyntax` | `hash_shorthand_syntax` |
 | `smart_path` | `config.smart_path` |
 | `node.right_sibling`, `sibling_index` | count with `node.slots()`, as names and `nil` count in Ruby |
+| `processed_source.lines`, `line.chomp` of other code | `cx.source().code_lines()`, `source_lines::lines_of` |
 | `processed_source.comment_at_line`, `cop_enabled_at_line?` | `cx.comment_on_line`, `!cx.is_disabled_at` |
 | `parse(source)`, `corrector.rewrite` | `cx.parse`, `cx.edited` |
 
@@ -249,6 +250,10 @@ Examples that a fixture can't hold are in `tests/fixtures/rubocop/omitted.tsv`.
   right only past an ASCII character.
 - `\s` in Ruby includes the vertical tab, and `is_ascii_whitespace` doesn't. Use `util::is_space`.
 - For anything beyond a literal prefix, compile the Ruby's own regexp with `RubyRegex`: it is the same engine.
+- `code_lines()` is the one way to take a file apart into lines. It knows that an `__END__` line ends nothing when no
+  token precedes it, and that RuboCop's lines have no `\r`, which counts for what comes after them all the same. Clippy
+  rejects `str::lines` in a cop.
+- A range may go past the end of the file: `offset_beyond`.
 - A newline token ends on the next line, so compare the lines where tokens start. `TokenKind::LeftArgParen` is the
   `(` of `a (b)`, which `left_parens?` doesn't match.
 

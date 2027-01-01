@@ -28,6 +28,12 @@
 "# -*- mode: ruby; coding: utf-8 -*-",
 "# é encoding: utf-8",
 ""],
-"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Unnecessary utf-8 encoding comment.","correctable":true,"safe":true,"edits":[[0,35,"# -*- mode: ruby -*-"]]}]}
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Unnecessary utf-8 encoding comment.","correctable":true,"safe":true,"edits":[[0,35,"# -*- mode: ruby -*-"]]}]},
+{"spec": "ours/Style/Encoding.rb:13", "ruby": "3.4",
+"source": [
+"# encoding: utf-8\r\r",
+"a",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Unnecessary utf-8 encoding comment.","correctable":true,"safe":true,"edits":[[0,19,""]]}]}
 ]
 }

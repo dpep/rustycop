@@ -1,0 +1,3 @@
+disallowed-methods = [
+  { path = "str::lines", reason = "RuboCop's lines differ: `source.code_lines()` for a file, `support::source_lines::lines_of` for other code" },
+]

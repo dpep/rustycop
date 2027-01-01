@@ -170,3 +170,11 @@ pub fn offset_by(cx: &Cx<'_>, at: u32, chars: i64) -> u32 {
     let size: usize = after.chars().take(count).map(char::len_utf8).sum();
     at + size as u32
 }
+
+/// Like `offset_by`, and past the end of the file one byte for each character, as a range
+/// of RuboCop's may go.
+pub fn offset_beyond(cx: &Cx<'_>, at: u32, chars: i64) -> u32 {
+    let offset = offset_by(cx, at, chars);
+    let there = cx.source().chars(Span::new(at.min(offset), at.max(offset)));
+    offset + (chars - i64::from(there)).max(0) as u32
+}

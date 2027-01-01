@@ -2,7 +2,7 @@ use crate::cops::support::check_line_breakable::LineBreakable;
 use crate::cops::support::endless_method_rewriter::{EndlessMethodRewriter, indent};
 use crate::cops::support::line_length_help::code_before_directive;
 use crate::cops::support::line_length_help::{LineLength as Lengths, Unbreakable};
-use crate::cops::support::range_help::offset_by;
+use crate::cops::support::range_help::{offset_beyond, offset_by};
 use crate::cops::support::util::is_space;
 use crate::plugin::{Cop, CopDef, Cx, Fixer, Interests, Kind, Node, Part, RubyRegex, Span};
 use crate::plugin::{TokenKind, Value};
@@ -70,12 +70,12 @@ impl Cop for LineLength {
         let source = cx.source();
         let text = source.text().as_bytes();
         // A character has at least one byte.
-        let may_be_long = (1..=source.code_line_count()).filter(|&line| {
-            let span = source.line_span(line);
+        let may_be_long = source.code_lines().filter(|&(_, span)| {
             i64::from(span.len()) > self.max || text.get(span.start as usize) == Some(&b'\t')
         });
         let long: Vec<u32> = may_be_long
-            .filter(|&line| self.is_long(cx.line_text(line)))
+            .filter(|&(_, span)| self.is_long(cx.text(span)))
+            .map(|(line, _)| line)
             .collect();
         if long.is_empty() {
             return;
@@ -187,11 +187,7 @@ impl LineLength {
         let start = cx.source().line_span(line).start;
         // The length counts more for a tab than the one character it is, so the end may
         // be on a later line, or past the last one.
-        let rest = cx
-            .source()
-            .chars(Span::new(start, cx.source().text().len() as u32));
-        let past_end = (length - i64::from(rest)).max(0) as u32;
-        let end = offset_by(cx, start, length) + past_end;
+        let end = offset_beyond(cx, start, length);
         let at = Span::new(offset_by(cx, start, from), end);
         let message = format!("Line is too long. [{length}/{}]", self.max);
         let needed = self.lengths.of(cx.line_text(line));

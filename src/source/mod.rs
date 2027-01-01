@@ -100,7 +100,7 @@ pub struct Source {
     lines: OnceLock<Lines>,
     /// What the lines up to each one hold, from none at all.
     tally: OnceLock<Vec<LineTally>>,
-    /// Where `__END__` starts.
+    /// Where the lines of code end: see `data_start`.
     data: Option<u32>,
 }
 
@@ -246,11 +246,40 @@ impl Source {
         self.binary
     }
 
-    pub(crate) fn set_data(&mut self, start: Option<u32>) {
-        self.data = start;
+    /// Whether there is a line that could start a data section.
+    pub(crate) fn has_end_marker(&self) -> bool {
+        self.end_markers(1).next().is_some()
     }
 
-    /// Where the `__END__` line starts, if the file has a data section.
+    /// Finds where the data section starts, for the start of the last token.
+    pub(crate) fn set_data(&mut self, last_token: Option<u32>) {
+        let line = last_token.map(|start| self.line(start) + 1);
+        // RuboCop then takes the whole file for code.
+        self.data = line.and_then(|line| self.end_markers(line).next());
+    }
+
+    /// Where the `__END__` lines start, from a line on.
+    fn end_markers(&self, line: u32) -> impl Iterator<Item = u32> {
+        let text = self.text.as_bytes();
+        let from = match line {
+            1 => Some(0),
+            _ => self.line_starts().get(line as usize - 1).copied(),
+        };
+        let from = from.map_or(text.len(), |start| start as usize);
+        let found = memchr::memmem::find_iter(&text[from..], b"__END__");
+        found.map(move |at| from + at).filter_map(move |at| {
+            let is_line = (at == 0 || text[at - 1] == b'\n')
+                && matches!(
+                    text[at + 7..],
+                    [] | [b'\n', ..] | [b'\r'] | [b'\r', b'\n', ..]
+                );
+            is_line.then_some(at as u32)
+        })
+    }
+
+    /// Where RuboCop's `processed_source.lines` end, at the first `__END__` line below
+    /// the last token. Without tokens, or where that line is in a comment or a string,
+    /// this isn't where the data section starts.
     pub fn data_start(&self) -> Option<u32> {
         self.data
     }
@@ -284,10 +313,30 @@ impl Source {
         self.line_starts().len() as u32
     }
 
-    /// How many lines come before an `__END__` section.
+    /// How many `code_lines` there are.
     pub fn code_line_count(&self) -> u32 {
-        self.data
-            .map_or(self.line_count(), |start| self.line(start) - 1)
+        match self.data {
+            Some(start) => self.line(start) - 1,
+            None if self.text.is_empty() => 0,
+            None => self.line_count(),
+        }
+    }
+
+    /// RuboCop's `processed_source.lines`, each with its 1-based number: up to an
+    /// `__END__` section (see `data_start`), and with the empty one after a final newline.
+    /// Any other way to take a file apart into lines gets one of these cases wrong.
+    pub fn code_lines(&self) -> impl DoubleEndedIterator<Item = (u32, Span)> {
+        (1..=self.code_line_count()).map(|line| (line, self.chomped(line)))
+    }
+
+    /// A line without what `chomp` takes off. Its `line_span` has the carriage return that
+    /// is left of `\r\r\n`.
+    fn chomped(&self, line: u32) -> Span {
+        let mut line = self.line_span(line);
+        if self.slice(line).ends_with('\r') {
+            line.end -= 1;
+        }
+        line
     }
 
     /// What these 1-based lines hold, those of an `__END__` section left out. Counted
@@ -333,19 +382,13 @@ impl Source {
         Span::new(start, end)
     }
 
-    /// A 1-based line without its newline, or `""` past either end.
+    /// A 1-based line without its newline, or `""` past either end. RuboCop has no
+    /// carriage return there either.
     pub fn line_text(&self, line: u32) -> &str {
         if line == 0 || line > self.line_count() {
             return "";
         }
-        self.slice(self.line_span(line))
-    }
-
-    /// The code lines: no `__END__` section, and no empty line after the
-    /// final newline.
-    pub fn lines(&self) -> std::str::Lines<'_> {
-        let end = self.data.map_or(self.text.len(), |start| start as usize);
-        self.text[..end].lines()
+        self.slice(self.chomped(line))
     }
 
     /// The 0-based column of an offset, in characters.
@@ -538,7 +581,7 @@ mod tests {
     fn lines_are_tallied_by_what_they_hold() {
         let text = "a\n\n \t# b\n\0 \0\n\0#\n  c # d\n__END__\ne\n";
         let mut source = Source::of("a.rb", text.into());
-        source.set_data(Some(text.find("__END__").unwrap() as u32));
+        source.set_data(text.find('d').map(|last| last as u32));
         let tally = |lines| {
             let LineTally { code, comments } = source.tally(lines);
             (code, comments)
@@ -562,6 +605,14 @@ mod tests {
             (1..=4).map(|l| src.line_text(l)).collect::<Vec<_>>(),
             ["ab", "", "cd", ""]
         );
+        // As `chomp` has it, which takes one.
+        let src = source("a\r\r\n\r\r\nb\r");
+        assert_eq!(
+            (1..=3).map(|l| src.line_text(l)).collect::<Vec<_>>(),
+            ["a", "", "b"]
+        );
+        let lines = src.code_lines().map(|(line, at)| (line, at.start, at.end));
+        assert_eq!(lines.collect::<Vec<_>>(), [(1, 0, 1), (2, 3, 3), (3, 5, 6)]);
     }
 
     #[test]

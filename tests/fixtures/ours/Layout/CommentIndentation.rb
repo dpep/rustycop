@@ -93,3 +93,5 @@ class A
 
   # é
 end
+#--- {"why": "Without a token before it, `__END__` ends nothing.", "source": " # a\n__END__\nputs 1\n"}
+#--- {"why": "A carriage return left of `\\r\\r\\n` is not in the line, and counts for what comes after.", "source": "  # a\r\r\n\r\r\nputs 1\n"}

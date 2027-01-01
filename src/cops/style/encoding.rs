@@ -17,7 +17,8 @@ impl Cop for Encoding {
     }
 
     fn on_start<'a>(&self, cx: &mut Cx<'a>) {
-        for (number, line) in (1..).zip(cx.source().lines()) {
+        for (number, line) in cx.source().code_lines() {
+            let line = cx.text(line);
             if line.starts_with("#!") {
                 continue;
             }

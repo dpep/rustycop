@@ -30,11 +30,9 @@ impl Cop for IndentationStyle {
             return;
         }
         let mut literals = None;
-        let mut start = 0;
-        for line in source.lines() {
-            let found = self.wrong_indentation(line);
-            let at = Span::new(start, start + found as u32);
-            start += line.len() as u32 + 1;
+        for (_, line) in source.code_lines() {
+            let found = self.wrong_indentation(cx.text(line));
+            let at = Span::new(line.start, line.start + found as u32);
             if found == 0 {
                 continue;
             }

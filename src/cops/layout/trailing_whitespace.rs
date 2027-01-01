@@ -22,17 +22,13 @@ impl Cop for TrailingWhitespace {
 
     fn on_start<'a>(&self, cx: &mut Cx<'a>) {
         let source = cx.source();
-        let text = source.text();
         let mut heredocs = None;
-        let ends = source.line_starts()[1..].iter().map(|next| next - 1);
-        let ends = ends.chain([text.len() as u32]);
-        for (line, end) in (1..=source.code_line_count()).zip(ends) {
+        for (line, at) in source.code_lines() {
             // A space that isn't ASCII ends in one of these bytes too.
-            let last = text.as_bytes()[..end as usize].last();
+            let last = cx.text(at).as_bytes().last();
             if !last.is_some_and(|&byte| matches!(byte, b' ' | b'\t' | 0x80..)) {
                 continue;
             }
-            let at = source.line_span(line);
             let code = cx.text(at).trim_end_matches(is_horizontal_space);
             let space = Span::new(at.start + code.len() as u32, at.end);
             if space.is_empty() {

@@ -7,3 +7,8 @@
 #--- {"source":"é = 1 \n__END__\nb \n"}
 #--- {"source":"é = 'a \n b' \n=begin \n é \n=end \n"}
 #--- {"source":"é = 1 "}
+#--- {"why": "Without a token before it, `__END__` ends nothing.", "source": "__END__\nx = 1 \n\ty\t\n"}
+#--- {"why": "A heredoc's newline is the last token, and the line in the heredoc ends the code.", "source": "x = <<A \n=begin  \n__END__\n=end\ny = 1 \nA\n"}
+#--- {"why": "A heredoc's newline is the last token, and the line in the heredoc ends the code.", "source": "f(<<A, <<B)\n#{<<C}\nc\nC\nA\nb \nB\n# c \n__END__\nd \n"}
+#--- {"why": "Comments go after the newline, and a block of them doesn't.", "source": "x = <<A\na \nA\n=begin\n__END__ \n__END__\nb \n=end\n"}
+#--- {"why": "A carriage return left of `\\r\\r\\n` is not in the line, and counts for what comes after.", "source": "x = 1 \r\r\ny = 2\t\r\r\n\r\r\nz = 3 \r"}

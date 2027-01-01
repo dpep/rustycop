@@ -1,0 +1,37 @@
+{
+"cop": "Layout/LineLength",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Max": 120,
+"AllowHeredoc": true,
+"AllowURI": true,
+"AllowQualifiedName": true,
+"URISchemes": ["http","https"],
+"AllowRBSInlineAnnotation": false,
+"AllowCopDirectives": true,
+"AllowedPatterns": [],
+"SplitStrings": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Layout/LineLength.rb:1", "ruby": "3.4", "config": {"Layout/LineLength":{"Max":20}},
+"source": [
+"__END__",
+"puts(1111111111111111111111111111)",
+""],
+"offenses": [{"at":[2,21,2,34,14],"severity":"convention","message":"Line is too long. [34/20]","correctable":false}],
+"allows": [["limit","Max","34"]]},
+{"spec": "ours/Layout/LineLength.rb:2", "ruby": "3.4", "config": {"Layout/LineLength":{"Max":20}},
+"source": [
+"a = 1\r\r",
+"  # aaaaaaaaaaaaaaaaaaaaaaaaaaa\r\r",
+"foo bar: '1000000000000', baz: '1000'\r"],
+"offenses": [
+{"at":[2,21,2,31,11],"severity":"convention","message":"Line is too long. [31/20]","correctable":false},
+{"at":[3,21,3,37,17],"severity":"convention","message":"Line is too long. [37/20]","correctable":true,"safe":true,"edits":[[66,66,"\n"]]}],
+"allows": [
+["limit","Max","31"],
+["limit","Max","37"]]}
+]
+}

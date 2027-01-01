@@ -46,7 +46,7 @@ pub fn aligned_with_preceding_equals_operator(cx: &mut Cx<'_>, at: Span) -> Alig
 
 pub fn aligned_with_subsequent_equals_operator(cx: &mut Cx<'_>, at: Span) -> AlignedEquals {
     let line = cx.line(at.start);
-    let last = last_line(cx);
+    let last = cx.source().code_line_count();
     aligned_with_equals_sign(cx, at, line..=last)
 }
 
@@ -56,7 +56,7 @@ pub fn assignments_in_group(cx: &mut Cx<'_>, at: Span) -> Vec<Token> {
     let (on, assigns) = (operators(cx), assignments(cx));
     let cx = &*cx;
     let line = cx.line(at.start);
-    let last = last_line(cx);
+    let last = cx.source().code_line_count();
     let above = assignment_lines(cx, &on, &assigns, (1..=line).rev());
     let below = assignment_lines(cx, &on, &assigns, line..=last);
     let mut lines: Vec<u32> = above.chain(below).collect();
@@ -78,18 +78,6 @@ pub fn is_comment_line(cx: &Cx<'_>, line: u32) -> bool {
         .is_some_and(|comment| comment.own_line)
 }
 
-/// How many lines of code there are: `processed_source.lines.size`.
-pub fn last_line(cx: &Cx<'_>) -> u32 {
-    let source = cx.source();
-    match source.data_start() {
-        Some(start) => source.line(start) - 1,
-        None if source.text().is_empty() || source.text().ends_with('\n') => {
-            source.line_count() - 1
-        }
-        None => source.line_count(),
-    }
-}
-
 /// The first operator on each line that others can be lined up with, by line less one.
 #[derive(Default)]
 struct Operators(Vec<Option<Token>>);
@@ -104,7 +92,7 @@ fn operators<'a>(cx: &mut Cx<'a>) -> Rc<Operators> {
     if let Some(known) = cx.state::<Option<Rc<Operators>>>() {
         return known.clone();
     }
-    let mut lines = vec![None; last_line(cx) as usize];
+    let mut lines = vec![None; cx.source().code_line_count() as usize];
     let tokens = cx.tokens();
     for kind in [TokenKind::Equal, TokenKind::OpAssign, TokenKind::Operator] {
         for place in cx.token_places(kind) {
@@ -176,7 +164,7 @@ fn is_aligned(cx: &mut Cx<'_>, at: Span, matches: impl Fn(&str) -> bool) -> bool
     let on = ends_as_operator.then(|| operators(cx));
     let cx = &*cx;
     let line = cx.line(at.start);
-    let last = last_line(cx);
+    let last = cx.source().code_line_count();
     let indentation = code_column(cx.line_text(line));
     let is_near = |lines: &mut dyn Iterator<Item = u32>, same_level: bool| {
         for line in lines {

@@ -3,6 +3,7 @@ use crate::cops::support::configurable_enforced_style::EnforcedStyle;
 use crate::cops::support::ignored_node::{ignore_node, is_part_of_ignored_node};
 use crate::cops::support::range_help::offset_by;
 use crate::cops::support::reparsed_equivalence::correction_parses;
+use crate::cops::support::source_lines::lines_of;
 use crate::cops::support::util::same_line;
 use crate::plugin::{Cop, CopDef, Cx, Fixer, Interests, Kind, Node, Part, RubyRegex, Slot};
 use crate::plugin::{Span, Value};
@@ -140,7 +141,7 @@ impl ConditionalAssignment {
             Some((start, end)) => line[..start].chars().count() + line[end..].chars().count(),
             None => line.chars().count(),
         };
-        let longest = cx.text(node).lines().map(length).max().unwrap_or(0);
+        let longest = lines_of(cx.text(node)).map(length).max().unwrap_or(0);
         (target.chars().count() + longest) as i64 > max
     }
 

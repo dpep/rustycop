@@ -10,3 +10,4 @@ x = 1
 #---
 # -*- mode: ruby; coding: utf-8 -*-
 # é encoding: utf-8
+#--- {"why": "A carriage return left of `\\r\\r\\n` is not in the line, but in the range.", "source": "# encoding: utf-8\r\r\na\n"}

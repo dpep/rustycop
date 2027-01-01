@@ -31,7 +31,13 @@ impl SingleLineSuitability {
             cx.source().line_span(lines.0).start,
             cx.source().line_span(lines.1).end,
         );
-        let joined = to_single_line(cx.text(code));
+        let code = cx.text(code);
+        let joined = if code.contains('\r') {
+            let lines: Vec<&str> = (lines.0..=lines.1).map(|line| cx.line_text(line)).collect();
+            to_single_line(&lines.join("\n"))
+        } else {
+            to_single_line(code)
+        };
         self.0.max.is_some_and(|max| self.0.of(&joined) > max)
     }
 

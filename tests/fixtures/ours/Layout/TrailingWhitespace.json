@@ -114,6 +114,67 @@
 {"at":[5,5,5,5,1],"severity":"convention","message":"Trailing whitespace detected.","correctable":true,"safe":true,"edits":[[29,30,""]]}]},
 {"spec": "ours/Layout/TrailingWhitespace.rb:9", "ruby": "3.4",
 "source": ["é = 1 "],
-"offenses": [{"at":[1,6,1,6,1],"severity":"convention","message":"Trailing whitespace detected.","correctable":true,"safe":true,"edits":[[5,6,""]]}]}
+"offenses": [{"at":[1,6,1,6,1],"severity":"convention","message":"Trailing whitespace detected.","correctable":true,"safe":true,"edits":[[5,6,""]]}]},
+{"spec": "ours/Layout/TrailingWhitespace.rb:10", "ruby": "3.4",
+"source": [
+"__END__",
+"x = 1 ",
+"\ty\t",
+""],
+"offenses": [
+{"at":[2,6,2,6,1],"severity":"convention","message":"Trailing whitespace detected.","correctable":true,"safe":true,"edits":[[13,14,""]]},
+{"at":[3,3,3,3,1],"severity":"convention","message":"Trailing whitespace detected.","correctable":true,"safe":true,"edits":[[17,18,""]]}]},
+{"spec": "ours/Layout/TrailingWhitespace.rb:11", "ruby": "3.4",
+"source": [
+"x = <<A ",
+"=begin  ",
+"__END__",
+"=end",
+"y = 1 ",
+"A",
+""],
+"offenses": [
+{"at":[1,8,1,8,1],"severity":"convention","message":"Trailing whitespace detected.","correctable":true,"safe":true,"edits":[[7,8,""]]},
+{"at":[2,7,2,8,2],"severity":"convention","message":"Trailing whitespace detected.","correctable":true,"safe":true,"edits":[[15,15,"#{'"],[17,17,"'}"]]}]},
+{"spec": "ours/Layout/TrailingWhitespace.rb:12", "ruby": "3.4",
+"source": [
+"f(<<A, <<B)",
+"#{<<C}",
+"c",
+"C",
+"A",
+"b ",
+"B",
+"# c ",
+"__END__",
+"d ",
+""],
+"offenses": [
+{"at":[6,2,6,2,1],"severity":"convention","message":"Trailing whitespace detected.","correctable":true,"safe":true,"edits":[[26,26,"#{'"],[27,27,"'}"]]},
+{"at":[8,4,8,4,1],"severity":"convention","message":"Trailing whitespace detected.","correctable":true,"safe":true,"edits":[[33,34,""]]}]},
+{"spec": "ours/Layout/TrailingWhitespace.rb:13", "ruby": "3.4",
+"source": [
+"x = <<A",
+"a ",
+"A",
+"=begin",
+"__END__ ",
+"__END__",
+"b ",
+"=end",
+""],
+"offenses": [
+{"at":[2,2,2,2,1],"severity":"convention","message":"Trailing whitespace detected.","correctable":true,"safe":true,"edits":[[9,9,"#{'"],[10,10,"'}"]]},
+{"at":[5,8,5,8,1],"severity":"convention","message":"Trailing whitespace detected.","correctable":true,"safe":true,"edits":[[27,28,""]]}]},
+{"spec": "ours/Layout/TrailingWhitespace.rb:14", "ruby": "3.4",
+"source": [
+"x = 1 \r\r",
+"y = 2\t\r\r",
+"\r\r",
+"z = 3 \r"],
+"offenses": [
+{"at":[1,6,1,6,1],"severity":"convention","message":"Trailing whitespace detected.","correctable":true,"safe":true,"edits":[[5,6,""]]},
+{"at":[2,6,2,6,1],"severity":"convention","message":"Trailing whitespace detected.","correctable":true,"safe":true,"edits":[[13,14,""]]},
+{"at":[4,6,4,6,1],"severity":"convention","message":"Trailing whitespace detected.","correctable":true,"safe":true,"edits":[[23,24,""]]}]}
 ]
 }

@@ -126,12 +126,9 @@ fn is_right_below(comment: Comment, above: Comment) -> bool {
 }
 
 fn code_below<'a>(comment: Comment, cx: &Cx<'a>) -> Option<&'a str> {
-    let source = cx.source();
-    let end = source
-        .data_start()
-        .map_or(source.text().len(), |at| at as usize);
-    let below = source.text()[comment.span.end as usize..end].split('\n');
-    below.skip(1).find(|line| !is_blank(line))
+    let lines = comment.line + 1..=cx.source().code_line_count();
+    let mut below = lines.map(|line| cx.line_text(line));
+    below.find(|line| !is_blank(line))
 }
 
 fn column(comment: Comment, cx: &Cx<'_>) -> i64 {
