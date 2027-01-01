@@ -23,16 +23,27 @@
 - Plugins can match RuboCop's NodePattern with `Pattern`, and ask for constants by name with `Interests::consts`.
 - Plugins can read a file's local variables with `cx.scopes()`.
 - A crate can add its own cops with `rustycop::cli::main_with`.
-- Native cops, each with its correction where RuboCop has one: `Layout/ArrayAlignment`,
-  `Layout/IndentationConsistency`, `Layout/IndentationWidth`, `Layout/LineLength`, `Layout/RedundantLineBreak`,
-  `Layout/SpaceAroundOperators`, `Layout/SpaceInsideParens`, `Lint/AmbiguousBlockAssociation`,
-  `Lint/AmbiguousOperator`, `Lint/AmbiguousRegexpLiteral`, `Lint/Debugger`, `Lint/DuplicateMethods`,
-  `Lint/DuplicateRequire`, `Lint/RequireParentheses`, `Lint/SafeNavigationChain`, `Lint/SelfAssignment`,
+- Native cops, each with its correction where RuboCop has one: `Layout/ArrayAlignment`, `Layout/EmptyComment`,
+  `Layout/EmptyLineBetweenDefs`, `Layout/EmptyLines`, `Layout/EmptyLinesAroundArguments`,
+  `Layout/EmptyLinesAroundBeginBody`, `Layout/EmptyLinesAroundBlockBody`, `Layout/EmptyLinesAroundClassBody`,
+  `Layout/EmptyLinesAroundExceptionHandlingKeywords`, `Layout/EmptyLinesAroundMethodBody`,
+  `Layout/EmptyLinesAroundModuleBody`, `Layout/EndOfLine`, `Layout/ExtraSpacing`, `Layout/IndentationConsistency`,
+  `Layout/IndentationStyle`, `Layout/IndentationWidth`, `Layout/InitialIndentation`, `Layout/LeadingEmptyLines`,
+  `Layout/LineLength`, `Layout/RedundantLineBreak`, `Layout/RescueEnsureAlignment`, `Layout/SpaceAfterComma`,
+  `Layout/SpaceAfterSemicolon`, `Layout/SpaceAroundKeyword`, `Layout/SpaceAroundMethodCallOperator`,
+  `Layout/SpaceAroundOperators`, `Layout/SpaceBeforeComma`, `Layout/SpaceBeforeComment`, `Layout/SpaceBeforeFirstArg`,
+  `Layout/SpaceBeforeSemicolon`, `Layout/SpaceInsideBlockBraces`, `Layout/SpaceInsideHashLiteralBraces`,
+  `Layout/SpaceInsideParens`, `Layout/TrailingEmptyLines`, `Lint/AmbiguousBlockAssociation`, `Lint/AmbiguousOperator`,
+  `Lint/AmbiguousRegexpLiteral`, `Lint/Debugger`, `Lint/DuplicateMethods`, `Lint/DuplicateRequire`,
+  `Lint/ParenthesesAsGroupedExpression`, `Lint/RequireParentheses`, `Lint/SafeNavigationChain`, `Lint/SelfAssignment`,
   `Lint/ShadowedArgument`, `Lint/ShadowingOuterLocalVariable`, `Lint/UnderscorePrefixedVariableName`,
   `Lint/UnreachableCode`, `Lint/UnusedBlockArgument`, `Lint/UnusedMethodArgument`, `Lint/UselessAccessModifier`,
   `Lint/UselessAssignment`, `Lint/Void`, `Metrics/AbcSize`, `Metrics/BlockLength`, `Metrics/BlockNesting`,
   `Metrics/ClassLength`, `Metrics/CyclomaticComplexity`, `Metrics/MethodLength`, `Metrics/ModuleLength`,
-  `Metrics/PerceivedComplexity`, `Style/FileNull`, `Style/GuardClause`, `Style/HashEachMethods`, `Style/HashSyntax`,
-  `Style/HashTransformKeys`, `Style/HashTransformValues`, `Style/InfiniteLoop`, `Style/NestedTernaryOperator`,
-  `Style/RedundantArgument`, `Style/RedundantParentheses`, `Style/RedundantSelf`, `Style/StringLiterals`,
-  `Style/TrailingCommaInArguments` and `Style/WhileUntilModifier`.
+  `Metrics/PerceivedComplexity`, `Style/CharacterLiteral`, `Style/FileNull`, `Style/FrozenStringLiteralComment`,
+  `Style/GuardClause`, `Style/HashEachMethods`, `Style/HashSyntax`, `Style/HashTransformKeys`,
+  `Style/HashTransformValues`, `Style/IfUnlessModifier`, `Style/InfiniteLoop`, `Style/LineEndConcatenation`,
+  `Style/NestedParenthesizedCalls`, `Style/NestedTernaryOperator`, `Style/PercentLiteralDelimiters`,
+  `Style/RedundantArgument`, `Style/RedundantParentheses`, `Style/RedundantSelf`, `Style/RedundantStringEscape`,
+  `Style/Semicolon`, `Style/StringLiterals`, `Style/StringLiteralsInInterpolation`, `Style/TrailingCommaInArguments`
+  and `Style/WhileUntilModifier`.
