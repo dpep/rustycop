@@ -1,7 +1,7 @@
 //! Comments that set something for the file: RuboCop's `MagicComment`.
 
 use super::util::is_space;
-use crate::plugin::{Cx, RubyRegex, TokenKind};
+use crate::plugin::{Cx, RubyRegex};
 use std::sync::LazyLock;
 
 /// What a magic comment can set.
@@ -244,18 +244,31 @@ fn vim_settings(text: &str) -> Option<&str> {
     text[start..].split('\n').next()
 }
 
-/// `leading_comment_lines`: the lines above the first code. The cop says `tokens()` in
-/// `interests`.
+/// `leading_comment_lines`: the lines above the first code.
 pub fn leading_comment_lines<'a>(cx: &Cx<'a>) -> impl Iterator<Item = &'a str> + use<'a> {
-    let code = cx
-        .tokens()
-        .iter()
-        .find(|token| token.kind != TokenKind::Comment);
     let source = cx.source();
-    let count = code.map_or(source.code_line_count(), |token| {
-        source.line(token.span.start) - 1
-    });
+    let count = first_code(cx).map_or(source.code_line_count(), |code| source.line(code) - 1);
     (1..=count).map(|line| source.line_text(line))
+}
+
+/// Where the first token that isn't a comment starts.
+fn first_code(cx: &Cx<'_>) -> Option<u32> {
+    let text = cx.source().text();
+    let mut comments = cx.comments().iter();
+    let mut at = if text.starts_with('\u{feff}') { 3 } else { 0 };
+    loop {
+        let rest = text[at..].trim_start_matches(is_space);
+        at = text.len() - rest.len();
+        match comments.next() {
+            Some(comment) if comment.span.start as usize == at => at = comment.span.end as usize,
+            _ => break,
+        }
+    }
+    let end = cx
+        .source()
+        .data_start()
+        .map_or(text.len(), |end| end as usize);
+    (at < end).then_some(at as u32)
 }
 
 #[cfg(test)]

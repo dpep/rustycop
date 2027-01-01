@@ -94,6 +94,16 @@ impl Alignment {
         }
     }
 
+    /// The same for code that isn't a node.
+    pub fn shift_span_levels(self, fixer: &mut Fixer, at: Span, by: i64, cx: &mut Cx<'_>) {
+        if self.uses_tabs {
+            let strings = strings_of_file(cx);
+            self.shift_with_tabs(fixer, at, by, &strings, cx);
+        } else {
+            self.shift_span(fixer, at, by, cx);
+        }
+    }
+
     /// Rewrites what each line starts with to whole tabs.
     fn shift_with_tabs(self, fixer: &mut Fixer, at: Span, by: i64, strings: &[Span], cx: &Cx<'_>) {
         if covers_block_comment(at, cx) || self.tab_width <= 0 {

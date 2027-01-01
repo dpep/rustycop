@@ -1,0 +1,56 @@
+{
+"cop": "Metrics/CollectionLiteralLength",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Max": 250,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Metrics/CollectionLiteralLength.rb:1", "ruby": "3.4", "config": {"Metrics/CollectionLiteralLength":{"Max":2}},
+"source": [
+"[a, b]",
+"[a]",
+"%w[a b]",
+"c(a => b, d => e)",
+"{ **a, b: 1 }",
+"Set[a, b]",
+"::Set[a, *b]",
+"A::Set[a, b]",
+"Set&.[](a, b)",
+"Set.[](a, b)",
+"case a",
+"in [b, c] then 1",
+"end",
+"a[1, 2]",
+"a, b = 1, 2",
+""],
+"offenses": [
+{"at":[1,1,1,6,6],"severity":"refactor","message":"Avoid hard coding large quantities of data in code. Prefer reading the data from an external source.","correctable":false},
+{"at":[3,1,3,7,7],"severity":"refactor","message":"Avoid hard coding large quantities of data in code. Prefer reading the data from an external source.","correctable":false},
+{"at":[4,3,4,16,14],"severity":"refactor","message":"Avoid hard coding large quantities of data in code. Prefer reading the data from an external source.","correctable":false},
+{"at":[5,1,5,13,13],"severity":"refactor","message":"Avoid hard coding large quantities of data in code. Prefer reading the data from an external source.","correctable":false},
+{"at":[6,1,6,9,9],"severity":"refactor","message":"Avoid hard coding large quantities of data in code. Prefer reading the data from an external source.","correctable":false},
+{"at":[7,1,7,12,12],"severity":"refactor","message":"Avoid hard coding large quantities of data in code. Prefer reading the data from an external source.","correctable":false},
+{"at":[10,1,10,12,12],"severity":"refactor","message":"Avoid hard coding large quantities of data in code. Prefer reading the data from an external source.","correctable":false},
+{"at":[15,8,15,11,4],"severity":"refactor","message":"Avoid hard coding large quantities of data in code. Prefer reading the data from an external source.","correctable":false}]},
+{"spec": "ours/Metrics/CollectionLiteralLength.rb:2", "ruby": "3.4", "config": {"Metrics/CollectionLiteralLength":{"Max":1.5}},
+"source": [
+"[a, b]",
+"[a]",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"refactor","message":"Avoid hard coding large quantities of data in code. Prefer reading the data from an external source.","correctable":false}]},
+{"spec": "ours/Metrics/CollectionLiteralLength.rb:3", "ruby": "3.4", "config": {"Metrics/CollectionLiteralLength":{"Max":0}},
+"source": [
+"[]",
+"{}",
+"Set[]",
+"a(b: 1)",
+""],
+"offenses": [
+{"at":[1,1,1,2,2],"severity":"refactor","message":"Avoid hard coding large quantities of data in code. Prefer reading the data from an external source.","correctable":false},
+{"at":[2,1,2,2,2],"severity":"refactor","message":"Avoid hard coding large quantities of data in code. Prefer reading the data from an external source.","correctable":false},
+{"at":[3,1,3,5,5],"severity":"refactor","message":"Avoid hard coding large quantities of data in code. Prefer reading the data from an external source.","correctable":false},
+{"at":[4,3,4,6,4],"severity":"refactor","message":"Avoid hard coding large quantities of data in code. Prefer reading the data from an external source.","correctable":false}]}
+]
+}

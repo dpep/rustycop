@@ -25,10 +25,13 @@ Layout/FirstArgumentIndentation	11	d1ff30bd94eda72a
 Layout/FirstArrayElementIndentation	7	bf44bf9e14f3a983
 Layout/FirstHashElementIndentation	10	9d4e671ed88945c8
 Layout/HashAlignment	17	9c7399e3f0318900
+Layout/HeredocIndentation	6	a0636cec49bfbf93
 Layout/IndentationStyle	3	be74e662770d10d6
 Layout/IndentationWidth	3	59746ca63a681973
 Layout/InitialIndentation	6	70a4de3ade6e8263
+Layout/LineContinuationLeadingSpace	3	21d4053d9e944c87
 Layout/LineContinuationSpacing	3	ae034b04337da812
+Layout/LineEndStringConcatenationIndentation	4	7cba18a30cd1c927
 Layout/LineLength	4	feccd826279d3e6e
 Layout/MultilineArrayBraceLayout	3	93b35b4839218775
 Layout/MultilineHashBraceLayout	3	c7516b5ee9784a8c
@@ -79,6 +82,7 @@ Lint/OutOfRangeRegexpRef	3	b208e694ee55e47c
 Lint/ParenthesesAsGroupedExpression	2	f1be73a7920d45b3
 Lint/RedundantCopEnableDirective	2	3d2509cb2b88c715
 Lint/RedundantRegexpQuantifiers	3	d7ead02639ee86d0
+Lint/RedundantTypeConversion	3	d00d7518848afc66
 Lint/RedundantWithIndex	1	5d2cc12ae2eb2da9
 Lint/RequireParentheses	5	1a0dbb437fce1f69
 Lint/SafeNavigationConsistency	3	5917017227216068
@@ -86,6 +90,7 @@ Lint/SelfAssignment	22	e5e1aecee89fe6da
 Lint/ShadowedArgument	10	21f76b7bcc0a3278
 Lint/ShadowedException	4	b8bef462e2e15c3e
 Lint/ShadowingOuterLocalVariable	19	1e2aaa059dc4fae2
+Lint/SymbolConversion	3	6995dd8e25dec996
 Lint/UnderscorePrefixedVariableName	2	348e854016d1d956
 Lint/UnescapedBracketInRegexp	2	5d6ce891c0c96c14
 Lint/UnreachableCode	10	3daefe498e19ced5
@@ -97,6 +102,7 @@ Metrics/AbcSize	9	21bc9eec4e1871ca
 Metrics/BlockLength	2	ee8ae1a82023755f
 Metrics/BlockNesting	7	b1e6d9bee261b96d
 Metrics/ClassLength	8	e42c431fa473d795
+Metrics/CollectionLiteralLength	3	3d1017796657071e
 Metrics/CyclomaticComplexity	3	0ebb5ade7d2d7173
 Metrics/MethodLength	8	12cb516b61aa4c7a
 Metrics/ModuleLength	2	ad15eb1fec203a69
@@ -109,10 +115,13 @@ Naming/MethodName	5	d6ed37fde919e983
 Naming/PredicateMethod	5	cfbea4341b4284ff
 Naming/VariableName	3	7bafe62e90644dd4
 Naming/VariableNumber	5	bcc27c3d189b3f88
+Style/AccessorGrouping	6	89c422b1b2be2ac7
+Style/ArgumentsForwarding	19	d81e8bb6aca95cce
 Style/BarePercentLiterals	2	ad177ceec268a289
 Style/BisectedAttrAccessor	2	ec83b4e587558ea9
 Style/BlockDelimiters	10	2fdc9ab1d18022cf
 Style/CharacterLiteral	1	35c6cee7af1973ee
+Style/ClassAndModuleChildren	10	91e72d9cf2819337
 Style/ColonMethodCall	5	3625449356384b68
 Style/CommentAnnotation	2	1967a4fe84dd59f2
 Style/CommentedKeyword	3	2a43d7bc6006bd4e
@@ -120,8 +129,10 @@ Style/ConditionalAssignment	9	8c7d433d160f76a1
 Style/DirectiveScope	12	1a9db9f89f1405fb
 Style/EmptyBlockParameter	1	e3b09992d07d06bd
 Style/Encoding	4	2a4850f3b06ff1d0
+Style/ExactRegexpMatch	2	2d2240b349d3ad7a
 Style/ExplicitBlockArgument	3	bf7074bb62a7b9ce
 Style/FileNull	4	376ff72b69fea59d
+Style/FormatStringToken	6	9bda44df348c01aa
 Style/FrozenStringLiteralComment	28	ea357fc8bc16ae3e
 Style/GlobalStdStream	1	d1b397f993f1e650
 Style/GuardClause	2	ee5e9bf73871b093
@@ -138,12 +149,15 @@ Style/MapIntoArray	8	dca7a6206fc99b3b
 Style/MethodCallWithoutArgsParentheses	6	2336a71a14df22e8
 Style/MethodDefParentheses	3	d37887c1ff9542e0
 Style/MultilineBlockChain	1	cde9a236afc34773
+Style/MutableConstant	16	da8808109fcddaeb
 Style/NestedParenthesizedCalls	1	b47c8a4db5ab15e6
 Style/NumericLiteralPrefix	2	789e2084a0f91c1e
 Style/NumericLiterals	2	11a3d6adcd3adf26
+Style/OneClassPerFile	2	e2f4bd77b888a160
 Style/PercentQLiterals	2	fd2b3acbd97143cc
 Style/RedundantArgument	3	7ebbdb8ad31b6a72
 Style/RedundantBegin	13	3371defffb44b016
+Style/RedundantInitialize	6	371c33fe07a66042
 Style/RedundantLineContinuation	6	bafef7503df6ab60
 Style/RedundantParentheses	6	480900f5931a8fbd
 Style/RedundantPercentQ	1	85174436022980ca
@@ -158,6 +172,7 @@ Style/SignalException	5	6b6abb1b650f8215
 Style/SoleNestedConditional	5	3ff6478581a58c25
 Style/SpecialGlobalVars	4	8d6391908325175a
 Style/StringLiterals	5	b1e5481e9269774c
+Style/SuperArguments	4	d8e178cd39f3bc4e
 Style/SwapValues	3	fda1e2a05a68b841
 Style/SymbolLiteral	1	587cee7c7863dbcd
 Style/SymbolProc	8	7679c1ad85d27e35

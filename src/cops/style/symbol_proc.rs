@@ -1,8 +1,9 @@
-//! Adapted from RuboCop's `style/symbol_proc.rb` and its `PatternMatchingHelp` and
-//! `CommentsHelp` (MIT, Copyright (c) Bozhidar Batsov).
+//! Adapted from RuboCop's `style/symbol_proc.rb` and its `PatternMatchingHelp` (MIT,
+//! Copyright (c) Bozhidar Batsov).
 
 use crate::cops::support::allowed_methods::AllowedMethods;
 use crate::cops::support::allowed_pattern::AllowedPatterns;
+use crate::cops::support::comments_help::{comments_contain_disables, contains_comments};
 use crate::cops::support::range_help::{
     Side, Space, with_surrounding_comma, with_surrounding_space,
 };
@@ -49,7 +50,9 @@ impl Cop for SymbolProc {
         if self.is_allowed(node, call, name)
             || is_unsafe(call, name)
             || is_in_pattern(node)
-            || self.allows_comments && has_comments(node, cx)
+            || self.allows_comments
+                && contains_comments(node, cx)
+                && !comments_contain_disables(node, NAME, cx)
         {
             return;
         }
@@ -139,28 +142,6 @@ fn is_in_pattern(node: Node<'_>) -> bool {
         }
     }
     false
-}
-
-/// Comments to keep: on a line of the block before its last, unless a directive turns this
-/// cop off for some of them. The offense only shows with `--ignore-disable-comments` then.
-fn has_comments(block: Node<'_>, cx: &Cx<'_>) -> bool {
-    let first = block.first_line();
-    let Some(end) = block.loc(Part::End).map(|end| cx.line(end.start)) else {
-        return false;
-    };
-    if !(first..end).any(|line| cx.comment_on_line(line).is_some()) {
-        return false;
-    }
-    let directives = cx.directives();
-    let mut disabled = directives
-        .disabled_lines()
-        .filter(|lines| lines.cop == NAME);
-    !disabled.any(|lines| {
-        let starts = lines.first.unwrap_or(0);
-        let covers = starts <= first && lines.last.is_none_or(|last| last + 1 >= end);
-        let is_inside = first <= starts && lines.last.is_some_and(|last| last < end);
-        covers || is_inside
-    })
 }
 
 fn correct<'a>(fixer: &mut Fixer, block: Node<'a>, call: Node<'a>, called: &str, cx: &Cx<'a>) {

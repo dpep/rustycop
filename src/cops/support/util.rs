@@ -193,6 +193,41 @@ pub fn inspect(text: &str) -> String {
     out
 }
 
+/// Ruby's `Symbol#inspect`.
+pub fn inspect_symbol(name: &str) -> String {
+    let quoted = inspect(name);
+    // What a symbol without quotes has in it must be printable.
+    match is_plain_symbol(name) && (name.is_ascii() || quoted[1..quoted.len() - 1] == *name) {
+        true => format!(":{name}"),
+        false => format!(":{quoted}"),
+    }
+}
+
+fn is_plain_symbol(name: &str) -> bool {
+    const OPERATORS: [&str; 28] = [
+        "!", "!=", "!~", "%", "&", "*", "**", "+", "+@", "-", "-@", "/", "<", "<<", "<=", "<=>",
+        "==", "===", "=~", ">", ">=", ">>", "[]", "[]=", "^", "`", "|", "~",
+    ];
+    let is_start = |c: char| c.is_ascii_alphabetic() || c == '_' || !c.is_ascii();
+    let is_word = |word: &str| {
+        word.starts_with(is_start) && word.chars().all(|c| is_start(c) || c.is_ascii_digit())
+    };
+    if let Some(global) = name.strip_prefix('$') {
+        let is_digits = !global.is_empty() && global.bytes().all(|byte| byte.is_ascii_digit());
+        let is_option = global.strip_prefix('-').is_some_and(|option| {
+            let mut chars = option.chars();
+            let is_letter = |c: char| is_start(c) || c.is_ascii_digit();
+            chars.next().is_some_and(is_letter) && chars.next().is_none()
+        });
+        let is_special = global.len() == 1 && "~*$?!@/\\;,.=:<>\"&`'+".contains(global);
+        return is_word(global) || is_digits || is_option || is_special;
+    }
+    if let Some(variable) = name.strip_prefix('@') {
+        return is_word(variable.strip_prefix('@').unwrap_or(variable));
+    }
+    OPERATORS.contains(&name) || is_word(name.strip_suffix(['?', '!', '=']).unwrap_or(name))
+}
+
 fn is_since_ruby_3_4(c: char) -> bool {
     let c = u32::from(c);
     SINCE_RUBY_3_4
@@ -235,6 +270,92 @@ mod tests {
             (r##"#{a} #$a #a \ ""##, r##""\#{a} \#$a #a \\ \"""##),
         ] {
             assert_eq!(inspect(text), expected);
+        }
+    }
+
+    /// Recorded from Ruby 3.4.
+    #[test]
+    #[rustfmt::skip]
+    fn inspects_symbols_as_ruby_does() {
+        for (name, expected) in [
+            ("a", ":a"),
+            ("aB1", ":aB1"),
+            ("é", ":é"),
+            ("日本", ":日本"),
+            ("a?", ":a?"),
+            ("a!", ":a!"),
+            ("a=", ":a="),
+            ("a?=", ":\"a?=\""),
+            ("a==", ":\"a==\""),
+            ("?", ":\"?\""),
+            ("=", ":\"=\""),
+            ("", ":\"\""),
+            ("1a", ":\"1a\""),
+            ("_", ":_"),
+            ("A=", ":A="),
+            ("é?", ":é?"),
+            ("a b", ":\"a b\""),
+            ("a-b", ":\"a-b\""),
+            ("@a", ":@a"),
+            ("@1", ":\"@1\""),
+            ("@", ":\"@\""),
+            ("@@a", ":@@a"),
+            ("@@", ":\"@@\""),
+            ("@a=", ":\"@a=\""),
+            ("@a?", ":\"@a?\""),
+            ("$a", ":$a"),
+            ("$a=", ":\"$a=\""),
+            ("$1", ":$1"),
+            ("$12", ":$12"),
+            ("$1a", ":\"$1a\""),
+            ("$-w", ":$-w"),
+            ("$-", ":\"$-\""),
+            ("$-ww", ":\"$-ww\""),
+            ("$~", ":$~"),
+            ("$;", ":$;"),
+            ("$%", ":\"$%\""),
+            ("$", ":\"$\""),
+            ("$é", ":$é"),
+            ("!", ":!"),
+            ("!=", ":!="),
+            ("!~", ":!~"),
+            ("!@", ":\"!@\""),
+            ("+@", ":+@"),
+            ("-@", ":-@"),
+            ("~@", ":\"~@\""),
+            ("+", ":+"),
+            ("**", ":**"),
+            ("***", ":\"***\""),
+            ("[]", ":[]"),
+            ("[]=", ":[]="),
+            ("[]?", ":\"[]?\""),
+            ("`", ":`"),
+            ("&&", ":\"&&\""),
+            ("=~", ":=~"),
+            ("=", ":\"=\""),
+            ("==", ":=="),
+            ("===", ":==="),
+            ("<=>", ":<=>"),
+            ("..", ":\"..\""),
+            ("nil", ":nil"),
+            ("class", ":class"),
+            ("a\nb", ":\"a\\nb\""),
+            ("#{a}", ":\"\\#{a}\""),
+            ("\u{2028}", ":\"\\u2028\""),
+            ("a\u{2028}", ":\"a\\u2028\""),
+            ("😀", ":😀"),
+            ("a\"b", ":\"a\\\"b\""),
+            ("a'b", ":\"a'b\""),
+            ("a\\b", ":\"a\\\\b\""),
+            ("::", ":\"::\""),
+            ("self", ":self"),
+            ("A", ":A"),
+            ("A?", ":A?"),
+            ("$_", ":$_"),
+            ("$\"", ":$\""),
+            ("$\\", ":$\\"),
+        ] {
+            assert_eq!(inspect_symbol(name), expected);
         }
     }
 

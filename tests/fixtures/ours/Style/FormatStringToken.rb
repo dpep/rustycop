@@ -1,0 +1,6 @@
+#--- {"source": "format('%s é %d %<a>s %{b}', c)\nprintf(\"%s %s\" 'é %{a}', 1)\na % b\n'%s %s' % [1, 2]\n'%{a}' % b\n'%{a}'\n'%<a>-5.2f %-5<a>.2f %*<a>d'.b\nformat('%s', '%s')\nformat(<<A, 1)\n%{é} %{b}\n  %{c}\nA\n`%{a}`\n/%{a}/\n%q(%{a})\n%w[%{a}]\n?%\n:'%{a}'\n"}
+#--- {"config": {"EnforcedStyle": "template", "MaxUnannotatedPlaceholdersAllowed": 0}, "source": "format('%<a>s %<b>05d %-5.2<c>s %s %d', a)\nformat(\"%#{a<b}{c} %<c>s\", 1)\nformat('%s')\n'%<a>s'\nformat(\"a#{b}%<c>s\", 1)\nformat(\"%<c>s#{'%<d>s'}\", 1)\na&.format('%<c>s')\n"}
+#--- {"config": {"EnforcedStyle": "unannotated"}, "source": "format('%<a>s %{b} %s', 1)\n'%{b} %% %%{c}'\n'%<a>d'\n"}
+#--- {"config": {"EnforcedStyle": "annotated", "MaxUnannotatedPlaceholdersAllowed": 1}, "source": "format('%s %s', 1)\nformat('%s', 1)\nformat('%d', 1)\nformat('%1$s %2$s', 1)\nformat('%+ -*d %.*f %.f')\nformat('%% %-<a>+5.1d')\n"}
+#--- {"config": {"EnforcedStyle": "annotated", "MaxUnannotatedPlaceholdersAllowed": 0, "Mode": "conservative"}, "source": "'%{a}'\nformat('%{a}')\nformat('%s')\n"}
+#--- {"config": {"AllowedMethods": ["a"], "AllowedPatterns": ["^b"]}, "source": "a('%{c}')\nd(a { '%{c}' })\nd.bc('%{c}')\na&.c('%{c}')\na(d('%{c}'))\n"}

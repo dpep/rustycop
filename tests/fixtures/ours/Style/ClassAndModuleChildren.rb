@@ -1,0 +1,10 @@
+#--- {"source": "class A::B < C\n  a\nend\n  module é::B::C; end\nclass ::A::B; end\nclass a::B; end\nclass ::A; end\nclass A; end\nclass A::B; end\nif a\n\tmodule A::B\n\t\ta\n\tend\nend\n"}
+#--- {"config": {"EnforcedStyle": "compact"}, "source": "class A\n  # é\n  class B < C # b\n    a\n\n    <<D\nb\nD\n  end\nend\nmodule A; class B; end; end\nmodule A\n  module B\n    class C\n      a\n    end\n  end\nend\nmodule ::A\n  class B\n  end\nend\nclass A < B\n  class C; end\nend\nmodule A::B\n  module ::C\n    a end\nend\n"}
+#--- {"config": {"EnforcedStyle": "compact"}, "others": {"Layout/IndentationStyle": {"Enabled": true, "EnforcedStyle": "tabs"}}, "source": "module A\n\tclass B\n\t\ta\n\t\t\tb\n\tend\nend\n"}
+#--- {"config": {"EnforcedStyle": "nested", "EnforcedStyleForClasses": "compact"}, "source": "class A\n  class B\n  end\nend\nclass A::B < C; end\nmodule A::B; end\nmodule A\n  class B\n  end\nend\n"}
+#--- {"config": {"EnforcedStyle": "nested", "EnforcedStyleForModules": "compact"}, "source": "class A::B; end\nmodule A\n  module B; end\nend\nmodule A\n  class B; end\nend\n"}
+#--- {"config": {"EnforcedStyle": "compact", "EnforcedStyleForClasses": "nested"}, "source": "class A::B < C; end\nmodule A\n  class B; end\nend\nclass A::B\n\n  a\nend\n"}
+#--- {"config": {"EnforcedStyle": "compact"}, "why": "RuboCop looks for the semicolon in the file on disk, at a place in its own text.", "source": "module A\r\nclass B;end\r\nend\r\n"}
+#--- {"config": {"EnforcedStyle": "compact"}, "why": "RuboCop looks for the semicolon in the file on disk, at a place in its own text.", "source": "module A\r\nclass B;   end\r\nend\r\n"}
+#--- {"config": {"EnforcedStyle": "compact"}, "why": "RuboCop looks for the semicolon in the file on disk, at a place in its own text.", "source": "module É\r\nclass B; ;end\r\nend\r\n"}
+#--- {"config": {"EnforcedStyle": "compact"}, "why": "RuboCop looks for the semicolon in the file on disk, at a place in its own text.", "source": "module É\nclass B;  end\nend\n"}
