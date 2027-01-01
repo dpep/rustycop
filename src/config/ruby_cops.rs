@@ -104,7 +104,7 @@ fn scan_file(path: &str, seen: &mut HashSet<String>, cops: &mut Vec<RubyCop>) {
             nesting.pop();
         }
         nesting.push((indent, name.trim_start_matches("::").into()));
-        let parent = parent.and_then(|parent| parent.split_whitespace().next());
+        let parent = parent.and_then(|parent| parent.trim_start().split([' ', ';']).next());
         let is_cop = parent.is_some_and(|parent| {
             let last = parent.rsplit("::").next().unwrap_or(parent);
             last.ends_with("Base") || last.ends_with("Cop") || parent.contains("RuboCop::Cop::")
@@ -151,7 +151,7 @@ mod tests {
         .unwrap();
         std::fs::write(
             dir.join("other.rb"),
-            "class RuboCop::Cop::Acme::Deep::One < ::RuboCop::Cop::Base\nend\n",
+            "class RuboCop::Cop::Acme::Deep::One < ::RuboCop::Cop::Base; end\n",
         )
         .unwrap();
         let found: Vec<_> = scan(main.to_str().unwrap())

@@ -50,7 +50,8 @@ pub(super) fn refuse_to_lose_cops(reason: &str, run: &Run<'_>) -> Result<(), Sto
     }
     let cops: Vec<String> = cops.into_iter().collect();
     Err(Stop::Message(format!(
-        "{}RuboCop lacks cops that {known}: {}.\nTo go without them, run `{}` itself.",
+        "{}RuboCop lacks cops that {known}: {}.\nGive each a Ruby class, as in \
+         docs/custom-cops.md, or go without them: `{} --ignore-unrecognized-cops`.",
         first_line_then(&format!("Error: {reason}"), ".", "\n"),
         cops.join(", "),
         Command::find(run.env).shown(),
