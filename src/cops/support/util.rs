@@ -1,6 +1,7 @@
 //! RuboCop's `Util`, and what Ruby's regexps mean by their letters.
 
-use crate::plugin::{Cx, Node, RubyRegex, Span};
+use super::range_help::{Side, Space, with_surrounding_space};
+use crate::plugin::{Cx, Fixer, Kind, Node, Part, RubyRegex, Span};
 use std::sync::LazyLock;
 
 /// What `\s` matches. Rust's `is_ascii_whitespace` leaves out the vertical tab.
@@ -29,6 +30,51 @@ pub fn same_line(cx: &Cx<'_>, a: impl Into<Span>, b: impl Into<Span>) -> bool {
     let (a, b) = (a.into().start, b.into().start);
     let line = cx.source().line_span(cx.line(a));
     line.start <= b && b <= line.end
+}
+
+/// Puts parentheses around what a node is given, or around the node if it isn't of a
+/// kind that is given anything.
+pub fn add_parentheses(fixer: &mut Fixer, node: Node<'_>, cx: &Cx<'_>) {
+    use Kind::*;
+    let kind = node.kind();
+    let takes_arguments = kind.is_call()
+        || kind.is_any_block()
+        || kind.is_any_def()
+        || matches!(
+            kind,
+            Super | Zsuper | Yield | Defined | Return | Break | Next
+        );
+    if kind == Args {
+        let left = Space {
+            side: Side::Left,
+            ..Space::default()
+        };
+        let space = with_surrounding_space(cx, node, left);
+        fixer.replace(Span::new(space.start, node.span().start), "(");
+        fixer.insert_after(node, ")");
+    } else if !takes_arguments {
+        fixer.wrap(node, "(", ")");
+    } else if !node.has_arguments() {
+        fixer.insert_after(node, "()");
+    } else if let Some(begin) = args_begin(node, cx) {
+        fixer.remove(begin);
+        fixer.insert_before(begin, "(");
+        fixer.insert_after(node.span().at_end(), ")");
+    }
+}
+
+/// The character after the method's name or the keyword.
+pub fn args_begin(node: Node<'_>, cx: &Cx<'_>) -> Option<Span> {
+    let name = match node.kind() {
+        kind if kind.is_any_def() => node.loc(Part::Name),
+        _ => node.selector(),
+    };
+    let start = name?.end;
+    let next = cx.source().text()[start as usize..].chars().next();
+    Some(Span::new(
+        start,
+        start + next.map_or(0, char::len_utf8) as u32,
+    ))
 }
 
 /// What `a` is in `a.b { }.c`. `None` if the first call has no receiver.
