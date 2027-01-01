@@ -5,6 +5,8 @@ mod argument_alignment;
 mod array_alignment;
 mod assignment_indentation;
 mod block_alignment;
+mod block_end_newline;
+mod closing_heredoc_indentation;
 mod closing_parenthesis_indentation;
 mod comment_indentation;
 mod condition_position;
@@ -85,6 +87,8 @@ pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(array_alignment::def());
     cops.push(assignment_indentation::def());
     cops.push(block_alignment::def());
+    cops.push(block_end_newline::def());
+    cops.push(closing_heredoc_indentation::def());
     cops.push(closing_parenthesis_indentation::def());
     cops.push(comment_indentation::def());
     cops.push(condition_position::def());

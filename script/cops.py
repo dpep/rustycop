@@ -16,6 +16,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 COPS = ROOT / "src/cops"
+KEYWORDS = {"for"}
 NOTE = "// Written by script/cops.py.\n\n"
 
 
@@ -39,6 +40,7 @@ def top(departments):
 
 
 def department(cops):
+    cops = [f"r#{name}" if name in KEYWORDS else name for name in cops]
     return (
         NOTE
         + "\n".join(f"mod {name};" for name in cops)

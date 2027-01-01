@@ -34,11 +34,11 @@ impl FrozenStringLiteral {
                 .any(|n| n.is_any(&[Begin, Ivar, Cvar, Gvar])),
             _ => false,
         };
-        may_be_frozen && self.freezes(cx)
+        may_be_frozen && self.is_enabled(cx)
     }
 
     /// `frozen_string_literals_enabled?`
-    fn freezes(self, cx: &mut Cx<'_>) -> bool {
+    pub fn is_enabled(self, cx: &mut Cx<'_>) -> bool {
         if cx.state::<Option<Comment>>().is_none() {
             let mut comments = leading_comment_lines(cx).map(MagicComment::parse);
             let comment = comments.find(|it| it.is_specified(Magic::FrozenStringLiteral));
