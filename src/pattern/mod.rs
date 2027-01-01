@@ -250,7 +250,7 @@ impl Pattern {
         &self.compiled().needs
     }
 
-    /// Why every cop that uses it is slow, if so.
+    /// Why [`Interests::patterns`](crate::plugin::Interests::patterns) turns it down, if so.
     pub fn is_broad(&self) -> Option<&'static str> {
         self.compiled().roots.complaint()
     }

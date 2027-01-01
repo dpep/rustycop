@@ -70,7 +70,7 @@ struct Called {
 
 impl Cop for Called {
     fn interests(&self) -> Interests {
-        Interests::patterns(&[&self.pattern])
+        Interests::of_any_patterns(&[&self.pattern])
     }
 
     fn on_node<'a>(&self, node: Node<'a>, _: &mut Cx<'a>) {

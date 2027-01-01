@@ -236,6 +236,18 @@ fn a_constant_may_come_from_a_modules_method() {
     assert!(message(body, "x").is_err());
 }
 
+/// `Interests::patterns` refuses these from a cop in Rust.
+#[test]
+fn a_pattern_may_match_every_call_or_every_node() {
+    for pattern in ["(send ...)", "(call _ /o/ ...)", "!int", "_"] {
+        let body = format!(
+            "def_node_matcher :it?, '{pattern}'\n\
+             def on_send(node)\n  add_offense(node, message: 'x') if it?(node)\nend"
+        );
+        assert_eq!(message(&body, "foo(1)"), Ok(Some("x".into())), "{pattern}");
+    }
+}
+
 #[test]
 fn a_pattern_may_ask_which_node_it_is() {
     let body = |pattern: &str| {

@@ -109,7 +109,8 @@ Interests::new().tokens()                    // the cop calls `cx.tokens()`
 
 - **A cop is built from its config**, so options and regexes are parsed once. `cfg.for_cop("Layout/LineLength")`
   reads another cop's options, as about 60 RuboCop files do.
-- **`kinds(&[Kind::Send])` panics** and points to `every_call()`.
+- **`kinds(&[Kind::Send])` panics** and points to `every_call()`. So does `patterns` with one that has to be tried on
+  every call or every node.
 - A `Plan` holds the dispatch tables and is shared across files.
 - Cops are immutable. Per-file state is `cx.state::<T>()` and holds `NodeId`s, not `Node`s.
 - **Facts that several cops need**, such as variable scopes, are computed once per file, on first use: a

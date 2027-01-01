@@ -221,7 +221,27 @@ fn union(mut names: Vec<String>, more: Vec<String>) -> Vec<String> {
 /// For cops made of patterns.
 impl Interests {
     /// The nodes that any of these patterns may match.
+    ///
+    /// # Panics
+    /// On a pattern that has to be tried on every call or every node: make it narrow, or say
+    /// `every_call` and `kinds`.
+    #[track_caller]
     pub fn patterns(patterns: &[&super::Pattern]) -> Self {
+        for pattern in patterns {
+            if let Some(complaint) = pattern.is_broad() {
+                panic!(
+                    "`{}`: {complaint}. A cop that needs them all says so, with every_call() and \
+                     kinds() instead of patterns()",
+                    pattern.text()
+                );
+            }
+        }
+        Self::of_any_patterns(patterns)
+    }
+
+    /// The same for patterns that someone else wrote, which may be broad.
+    #[doc(hidden)]
+    pub fn of_any_patterns(patterns: &[&super::Pattern]) -> Self {
         let roots = patterns
             .iter()
             .map(|pattern| pattern.compiled().roots.clone());

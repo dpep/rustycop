@@ -248,7 +248,7 @@ impl Search<'_> {
             return None;
         }
         if args[0] == About::Subject && !matcher.search {
-            let roots = Interests::patterns(&[&matcher.pattern]);
+            let roots = Interests::of_any_patterns(&[&matcher.pattern]);
             let is_call = self.kinds.iter().any(|kind| kind.is_call());
             let any = roots.every_call && is_call;
             if !any && !self.kinds.iter().any(|kind| roots.kinds.contains(kind)) {

@@ -2,7 +2,7 @@
 
 use super::harness::with_nodes;
 use rustycop::dev::Ast;
-use rustycop::plugin::{Arg, Function, Literal, Node, Pattern, Slot};
+use rustycop::plugin::{Arg, Function, Interests, Literal, Node, Pattern, Slot};
 
 /// What `run` returns for the first node of `text` that it returns something for.
 fn first<R>(text: &str, run: impl Fn(Node) -> Option<R>) -> Option<R> {
@@ -164,4 +164,12 @@ fn says_when_it_has_to_be_tried_everywhere() {
     for text in ["_", "!send", "(_ :foo)", "(send ...)", "(send _ /foo/)"] {
         assert!(broad(text).is_some(), "{text}");
     }
+}
+
+#[test]
+#[should_panic(expected = "`(send _ /foo/)`: this is tried on every method call")]
+fn a_cop_asks_for_every_call_by_name() {
+    let narrow = Pattern::parse("(send _ :foo)").unwrap();
+    let broad = Pattern::parse("(send _ /foo/)").unwrap();
+    Interests::patterns(&[&narrow, &broad]);
 }
