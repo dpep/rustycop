@@ -46,10 +46,10 @@ impl Cop for EndOfLine {
             None => source.code_line_count(),
         };
         let lines = raw.split_inclusive(|&byte| byte == b'\n');
-        let found = (1..=count).zip(lines).find(|&(line, text)| {
+        let found = (1..=count).zip(lines).find(|&(_, text)| {
             if self.wants_crlf {
-                let is_forgiven = self.forgives_last_line && line == count;
-                !text.ends_with(b"\r\n") && !(is_forgiven && !text.ends_with(b"\n"))
+                let is_forgiven = self.forgives_last_line && !text.ends_with(b"\n");
+                !text.ends_with(b"\r\n") && !is_forgiven
             } else {
                 text.ends_with(b"\r\n") || text.ends_with(b"\r")
             }

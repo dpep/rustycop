@@ -29,6 +29,8 @@ pub mod preceding_following_alignment;
 pub mod range_help;
 pub mod reparsed_equivalence;
 pub mod rescue_node;
+pub mod space_after_punctuation;
+pub mod space_before_punctuation;
 pub mod statement_modifier;
 pub mod string_literals_help;
 pub mod trailing_comma;

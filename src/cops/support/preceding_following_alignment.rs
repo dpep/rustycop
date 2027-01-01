@@ -1,7 +1,7 @@
 //! Extra space that lines code up with the lines around it: RuboCop's
 //! `PrecedingFollowingAlignment`. A cop that uses it says `tokens()` in `interests`.
 
-use super::util::{begins_its_line, is_space};
+use super::util::is_space;
 use crate::plugin::{Cx, Kind, Part, Span, Token, TokenKind};
 use std::rc::Rc;
 
@@ -46,71 +46,116 @@ pub fn aligned_with_preceding_equals_operator(cx: &mut Cx<'_>, at: Span) -> Alig
 
 pub fn aligned_with_subsequent_equals_operator(cx: &mut Cx<'_>, at: Span) -> AlignedEquals {
     let line = cx.line(at.start);
-    let last = operators(cx).lines.len() as u32;
+    let last = last_line(cx);
     aligned_with_equals_sign(cx, at, line..=last)
 }
 
-/// What a file has on its lines, by line less one.
-#[derive(Default)]
-struct Operators {
-    lines: Vec<OnLine>,
+/// The assignments in the group of this one, as `aligned_with_preceding_equals_operator`
+/// and the other see it, by line: `all_relevant_assignment_lines`.
+pub fn assignments_in_group(cx: &mut Cx<'_>, at: Span) -> Vec<Token> {
+    let (on, assigns) = (operators(cx), assignments(cx));
+    let cx = &*cx;
+    let line = cx.line(at.start);
+    let last = last_line(cx);
+    let above = assignment_lines(cx, &on, &assigns, (1..=line).rev());
+    let below = assignment_lines(cx, &on, &assigns, line..=last);
+    let mut lines: Vec<u32> = above.chain(below).collect();
+    lines.sort_unstable();
+    lines.dedup();
+    lines.into_iter().filter_map(|line| on.on(line)).collect()
 }
 
-#[derive(Clone, Copy, Default)]
-struct OnLine {
-    /// The first operator that others can be lined up with.
-    operator: Option<Token>,
-    /// It assigns, and not as a part of a method definition.
-    is_assignment: bool,
-    /// The line has nothing but a comment.
-    is_comment: bool,
+/// The sign is one that `assignments_in_group` may have.
+pub fn is_assignment_to_align(cx: &mut Cx<'_>, sign: Token) -> bool {
+    let (on, assigns) = (operators(cx), assignments(cx));
+    let line = cx.line(sign.span.start);
+    on.on(line) == Some(sign) && assigns.0[line as usize - 1]
+}
+
+/// The line has nothing but a comment.
+pub fn is_comment_line(cx: &Cx<'_>, line: u32) -> bool {
+    cx.comment_on_line(line)
+        .is_some_and(|comment| comment.own_line)
+}
+
+/// How many lines of code there are: `processed_source.lines.size`.
+pub fn last_line(cx: &Cx<'_>) -> u32 {
+    let source = cx.source();
+    match source.data_start() {
+        Some(start) => source.line(start) - 1,
+        None if source.text().is_empty() || source.text().ends_with('\n') => {
+            source.line_count() - 1
+        }
+        None => source.line_count(),
+    }
+}
+
+/// The first operator on each line that others can be lined up with, by line less one.
+#[derive(Default)]
+struct Operators(Vec<Option<Token>>);
+
+impl Operators {
+    fn on(&self, line: u32) -> Option<Token> {
+        self.0[line as usize - 1]
+    }
 }
 
 fn operators<'a>(cx: &mut Cx<'a>) -> Rc<Operators> {
     if let Some(known) = cx.state::<Option<Rc<Operators>>>() {
         return known.clone();
     }
-    let mut lines = vec![OnLine::default(); cx.source().lines().count()];
-    let mut after_colon = false;
-    for &token in cx.tokens() {
-        let is_symbol = std::mem::replace(&mut after_colon, token.kind == TokenKind::SymbolBegin);
-        if is_symbol || !is_equals_operator(token, cx) {
-            continue;
-        }
-        if let Some(line) = lines.get_mut(cx.line(token.span.start) as usize - 1)
-            && line.operator.is_none()
-        {
-            line.operator = Some(token);
-            line.is_assignment = is_equal_sign(token);
+    let mut lines = vec![None; last_line(cx) as usize];
+    let tokens = cx.tokens();
+    for kind in [TokenKind::Equal, TokenKind::OpAssign, TokenKind::Operator] {
+        for place in cx.token_places(kind) {
+            let token = tokens[place];
+            let is_symbol = place > 0 && tokens[place - 1].kind == TokenKind::SymbolBegin;
+            if is_symbol || !is_equals_operator(token, cx) {
+                continue;
+            }
+            if let Some(line) = lines.get_mut(cx.line(token.span.start) as usize - 1)
+                && line.is_none_or(|first: Token| token.span.start < first.span.start)
+            {
+                *line = Some(token);
+            }
         }
     }
+    let made = Rc::new(Operators(lines));
+    *cx.state() = Some(made.clone());
+    made
+}
+
+/// Whether the first operator of each line assigns, and not as a part of a method
+/// definition.
+struct Assignments(Vec<bool>);
+
+fn assignments<'a>(cx: &mut Cx<'a>) -> Rc<Assignments> {
+    if let Some(known) = cx.state::<Option<Rc<Assignments>>>() {
+        return known.clone();
+    }
+    let on = operators(cx);
+    let assigns = |operator: &Option<Token>| operator.is_some_and(is_equal_sign);
+    let mut lines: Vec<bool> = on.0.iter().map(assigns).collect();
     for node in cx.root().into_iter().flat_map(|root| root.each_node()) {
         let part = match node.kind() {
             Kind::Optarg => Part::Operator,
             Kind::Def => Part::Assignment,
             _ => continue,
         };
-        if let Some(sign) = node.loc(part)
-            && let Some(line) = lines.get_mut(cx.line(sign.start) as usize - 1)
-            && line.operator.is_some_and(|token| token.span == sign)
-        {
-            line.is_assignment = false;
+        if let Some(sign) = node.loc(part) {
+            let line = cx.line(sign.start);
+            if on.on(line).is_some_and(|token| token.span == sign) {
+                lines[line as usize - 1] = false;
+            }
         }
     }
-    for comment in cx.comments() {
-        if let Some(line) = lines.get_mut(comment.line as usize - 1)
-            && begins_its_line(cx, *comment)
-        {
-            line.is_comment = true;
-        }
-    }
-    let made = Rc::new(Operators { lines });
+    let made = Rc::new(Assignments(lines));
     *cx.state() = Some(made.clone());
     made
 }
 
 /// An operator that ends in `=`, or `<<`.
-fn is_equals_operator(token: Token, cx: &Cx<'_>) -> bool {
+pub fn is_equals_operator(token: Token, cx: &Cx<'_>) -> bool {
     match token.kind {
         TokenKind::Operator => {
             matches!(cx.text(token), "==" | "===" | "!=" | "<=" | ">=" | "<<")
@@ -119,17 +164,19 @@ fn is_equals_operator(token: Token, cx: &Cx<'_>) -> bool {
     }
 }
 
-fn is_equal_sign(token: Token) -> bool {
+pub fn is_equal_sign(token: Token) -> bool {
     matches!(token.kind, TokenKind::Equal | TokenKind::OpAssign)
 }
 
 /// Looks at the nearest line above and the nearest below, and then at the nearest ones
 /// with the same indentation.
 fn is_aligned(cx: &mut Cx<'_>, at: Span, matches: impl Fn(&str) -> bool) -> bool {
-    let on = operators(cx);
+    // Only these can end where an operator does.
+    let ends_as_operator = cx.text(at).ends_with('=') || cx.text(at) == "<<";
+    let on = ends_as_operator.then(|| operators(cx));
     let cx = &*cx;
     let line = cx.line(at.start);
-    let last = on.lines.len() as u32;
+    let last = last_line(cx);
     let indentation = code_column(cx.line_text(line));
     let is_near = |lines: &mut dyn Iterator<Item = u32>, same_level: bool| {
         for line in lines {
@@ -137,7 +184,7 @@ fn is_aligned(cx: &mut Cx<'_>, at: Span, matches: impl Fn(&str) -> bool) -> bool
             let Some(column) = code_column(text) else {
                 continue;
             };
-            if on.lines[line as usize - 1].is_comment {
+            if is_comment_line(cx, line) {
                 continue;
             }
             if same_level {
@@ -148,7 +195,8 @@ fn is_aligned(cx: &mut Cx<'_>, at: Span, matches: impl Fn(&str) -> bool) -> bool
                     std::cmp::Ordering::Equal => {}
                 }
             }
-            return matches(text) || ends_with_operator(cx, &on, at, line);
+            let ends_alike = |on: &Rc<Operators>| ends_with_operator(cx, on, at, line);
+            return matches(text) || on.as_ref().is_some_and(ends_alike);
         }
         false
     };
@@ -159,7 +207,7 @@ fn is_aligned(cx: &mut Cx<'_>, at: Span, matches: impl Fn(&str) -> bool) -> bool
 
 /// Both end in the same column.
 fn ends_with_operator(cx: &Cx<'_>, on: &Operators, at: Span, line: u32) -> bool {
-    let Some(other) = on.lines[line as usize - 1].operator else {
+    let Some(other) = on.on(line) else {
         return false;
     };
     let code = cx.text(at);
@@ -172,31 +220,55 @@ fn aligned_with_equals_sign(
     at: Span,
     lines: impl Iterator<Item = u32>,
 ) -> AlignedEquals {
-    let on = operators(cx);
+    let (on, assigns) = (operators(cx), assignments(cx));
     let cx = &*cx;
-    let start = cx.line(at.start);
+    let second = assignment_lines(cx, &on, &assigns, lines).nth(1);
+    match second {
+        None => AlignedEquals::Alone,
+        Some(line) if ends_with_operator(cx, &on, at, line) => AlignedEquals::Yes,
+        Some(_) => AlignedEquals::No,
+    }
+}
+
+/// `relevant_assignment_lines`
+fn assignment_lines(
+    cx: &Cx<'_>,
+    on: &Operators,
+    assigns: &Assignments,
+    lines: impl Iterator<Item = u32>,
+) -> impl Iterator<Item = u32> {
+    let is_assignment = move |line: u32| assigns.0[line as usize - 1];
+    let interrupts = move |line: u32| on.on(line).is_some() && !is_assignment(line);
+    relevant_lines(cx, lines, interrupts).filter(move |&line| is_assignment(line))
+}
+
+/// Those of the lines, which go up or down from one, that are in its group: at its
+/// indentation, up to a blank line, one that is less deep, or a boundary.
+pub fn relevant_lines(
+    cx: &Cx<'_>,
+    lines: impl Iterator<Item = u32>,
+    is_boundary: impl Fn(u32) -> bool,
+) -> impl Iterator<Item = u32> {
+    let mut lines = lines.peekable();
+    let start = lines.peek().copied().unwrap_or(1);
     let indentation = indentation_of(cx.line_text(start));
-    let mut in_group = lines
-        .scan(true, |was_at_level, line| {
+    lines
+        .scan(true, move |was_at_level, line| {
             let text = cx.line_text(line);
             let is_blank = text.trim().is_empty();
             let own = indentation_of(text);
-            let here = on.lines[line as usize - 1];
-            let interrupts = line != start && here.operator.is_some() && !here.is_assignment;
-            if interrupts || (own < indentation && !is_blank) || (*was_at_level && is_blank) {
+            if (line != start && is_boundary(line))
+                || (own < indentation && !is_blank)
+                || (*was_at_level && is_blank)
+            {
                 return None;
             }
             if !is_blank {
                 *was_at_level = own == indentation;
             }
-            Some((line, here.is_assignment && own == indentation))
+            Some((line, own == indentation))
         })
-        .filter_map(|(line, counts)| counts.then_some(line));
-    match in_group.nth(1) {
-        None => AlignedEquals::Alone,
-        Some(line) if ends_with_operator(cx, &on, at, line) => AlignedEquals::Yes,
-        Some(_) => AlignedEquals::No,
-    }
+        .filter_map(|(line, counts)| counts.then_some(line))
 }
 
 fn indentation_of(line: &str) -> usize {

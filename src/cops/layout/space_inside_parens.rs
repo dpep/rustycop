@@ -34,12 +34,18 @@ impl Cop for SpaceInsideParens {
     }
 
     fn on_start<'a>(&self, cx: &mut Cx<'a>) {
-        for pair in cx.tokens().windows(2) {
-            let (left, right) = (pair[0], pair[1]);
-            let (after_open, before_close) = (opens(left), closes(right));
-            if !after_open && !before_close {
+        let tokens = cx.tokens();
+        let after_open = cx.token_places(TokenKind::LeftParen);
+        let before_close = cx
+            .token_places(TokenKind::RightParen)
+            .filter_map(|close| close.checked_sub(1))
+            .filter(|&before| !opens(tokens[before]));
+        for place in after_open.chain(before_close) {
+            let Some(&right) = tokens.get(place + 1) else {
                 continue;
-            }
+            };
+            let left = tokens[place];
+            let (after_open, before_close) = (opens(left), closes(right));
             let between = Span::new(left.span.end, right.span.start);
             if self.style == Style::NoSpace {
                 // A comment after a parenthesis means a line break.
