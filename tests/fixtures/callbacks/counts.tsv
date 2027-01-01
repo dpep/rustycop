@@ -1,5 +1,13 @@
 # Written by: UPDATE=1 cargo test --test callbacks
+Layout/AccessModifierIndentation	6
+Layout/ArgumentAlignment	943
 Layout/ArrayAlignment	46
+Layout/AssignmentIndentation	262
+Layout/BlockAlignment	93
+Layout/ClosingParenthesisIndentation	1237
+Layout/DefEndAlignment	114
+Layout/DotPosition	943
+Layout/ElseAlignment	113
 Layout/EmptyComment	4
 Layout/EmptyLineBetweenDefs	122
 Layout/EmptyLines	4
@@ -10,14 +18,22 @@ Layout/EmptyLinesAroundClassBody	9
 Layout/EmptyLinesAroundExceptionHandlingKeywords	15
 Layout/EmptyLinesAroundMethodBody	114
 Layout/EmptyLinesAroundModuleBody	3
+Layout/EndAlignment	116
 Layout/EndOfLine	4
 Layout/ExtraSpacing	4
+Layout/FirstArgumentIndentation	944
+Layout/FirstArrayElementIndentation	46
+Layout/FirstHashElementIndentation	35
+Layout/HashAlignment	35
 Layout/IndentationConsistency	188
 Layout/IndentationStyle	4
 Layout/IndentationWidth	538
 Layout/InitialIndentation	4
 Layout/LeadingEmptyLines	4
 Layout/LineLength	4
+Layout/MultilineMethodCallBraceLayout	943
+Layout/MultilineMethodCallIndentation	943
+Layout/MultilineOperationIndentation	71
 Layout/RedundantLineBreak	1196
 Layout/RescueEnsureAlignment	15
 Layout/SpaceAfterComma	4
@@ -33,6 +49,7 @@ Layout/SpaceInsideBlockBraces	93
 Layout/SpaceInsideHashLiteralBraces	35
 Layout/SpaceInsideParens	4
 Layout/TrailingEmptyLines	4
+Lint/AmbiguousAssignment	266
 Lint/AmbiguousBlockAssociation	93
 Lint/AmbiguousOperator	4
 Lint/AmbiguousRegexpLiteral	4
@@ -67,6 +84,7 @@ Naming/MethodName	158
 Naming/PredicateMethod	114
 Naming/VariableName	940
 Naming/VariableNumber	649
+Style/BlockDelimiters	93
 Style/CharacterLiteral	340
 Style/CommentedKeyword	4
 Style/DirectiveScope	4

@@ -12,8 +12,8 @@ use unicode_width::UnicodeWidthStr;
 pub struct Alignment {
     /// `configured_indentation_width`
     pub width: i64,
-    /// What a tab stands for.
-    tab_width: i64,
+    /// The `Width` of `Layout/IndentationWidth`, which is what a tab stands for.
+    pub tab_width: i64,
     pub uses_tabs: bool,
 }
 
@@ -41,12 +41,7 @@ impl Alignment {
         cx: &mut Cx<'a>,
     ) {
         for (item, by) in bad_alignments(items, column, cx) {
-            let span = item.span();
-            // Two moves of the same lines would garble them. The next run finds
-            // what is left.
-            let reported: &mut Reported = cx.state();
-            let moves_already = reported.0.iter().any(|other| other.contains(span));
-            reported.0.push(span);
+            let moves_already = moves_already(item, cx);
             cx.offense_with_fix(item, Cow::Borrowed(message), |fixer, cx| {
                 if !moves_already {
                     self.shift(fixer, item, by, cx);
@@ -69,6 +64,22 @@ impl Alignment {
         if !self.uses_tabs {
             let strings = cx.root().map(strings).unwrap_or_default();
             shift_with_spaces(fixer, at, by, &strings, cx);
+        }
+    }
+
+    /// The same for whole lines.
+    pub fn shift_lines(
+        self,
+        fixer: &mut Fixer,
+        lines: impl IntoIterator<Item = u32>,
+        by: i64,
+        cx: &Cx<'_>,
+    ) {
+        if !self.uses_tabs {
+            let strings = cx.root().map(strings).unwrap_or_default();
+            for line in lines {
+                shift_with_spaces(fixer, cx.source().line_span(line), by, &strings, cx);
+            }
         }
     }
 
@@ -124,6 +135,16 @@ impl Alignment {
 #[derive(Default)]
 struct Reported(Vec<Span>);
 
+/// Whether an offense that this was asked about before covers the node. Two moves of
+/// the same lines would garble them, so RuboCop leaves the inner one to its next run.
+pub fn moves_already(node: Node<'_>, cx: &mut Cx<'_>) -> bool {
+    let span = node.span();
+    let reported: &mut Reported = cx.state();
+    let is_covered = reported.0.iter().any(|other| other.contains(span));
+    reported.0.push(span);
+    is_covered
+}
+
 /// `each_bad_alignment`: the items that start a line at another column, and how
 /// far to move each. Without a column it is the first one's.
 pub fn bad_alignments<'a>(
@@ -131,16 +152,24 @@ pub fn bad_alignments<'a>(
     column: Option<i64>,
     cx: &Cx<'a>,
 ) -> Vec<(Node<'a>, i64)> {
+    let mut items = items.into_iter().peekable();
+    let Some(&first) = items.peek() else {
+        return Vec::new();
+    };
     let mut column = column;
     let mut last = None;
     let mut bad = Vec::new();
     for item in items {
         let start = item.span().start;
-        let own = indentation(cx, start);
-        let column = *column.get_or_insert_with(|| own.unwrap_or_else(|| display_column(cx, item)));
         // What begins its line is on a later one than an item that starts before it.
-        if let Some(own) = own.filter(|&own| own != column && last < Some(start)) {
-            bad.push((item, column - own));
+        if last < Some(start)
+            && let Some(own) = indentation(cx, start)
+        {
+            // Most code is on one line, where the first one's column doesn't matter.
+            let column = *column.get_or_insert_with(|| display_column(cx, first));
+            if own != column {
+                bad.push((item, column - own));
+            }
         }
         last = Some(start);
     }
@@ -235,4 +264,37 @@ fn contents(string: Node<'_>) -> Option<Span> {
         return Some(body.join(end));
     }
     super::range_help::contents(string)
+}
+
+/// Whether `Layout/ArgumentAlignment` is on, and indents by a fixed width:
+/// `enforce_first_argument_with_fixed_indentation?`.
+pub fn arguments_have_fixed_indentation(config: &CopConfig) -> bool {
+    has_fixed_indentation(config, "Layout/ArgumentAlignment")
+}
+
+/// The same for `Layout/ArrayAlignment`.
+pub fn elements_have_fixed_indentation(config: &CopConfig) -> bool {
+    has_fixed_indentation(config, "Layout/ArrayAlignment")
+}
+
+fn has_fixed_indentation(config: &CopConfig, cop: &str) -> bool {
+    let options = config.for_cop(cop);
+    let style = options.get("EnforcedStyle").and_then(Value::as_str);
+    config.is_enabled(cop) && style == Some("with_fixed_indentation")
+}
+
+/// Whether `Layout/HashAlignment` is on, and aligns separators:
+/// `enforce_hash_argument_with_separator?`.
+pub fn aligns_separators(config: &CopConfig) -> bool {
+    let options = config.for_cop("Layout/HashAlignment");
+    let is_separator = |value: &Value| value.as_str().is_some_and(|s| s.contains("separator"));
+    let has_separator = |option| match options.get(option) {
+        Some(Value::List(styles)) => styles.iter().any(|s| s.as_str() == Some("separator")),
+        Some(style) => is_separator(style),
+        None => false,
+    };
+    config.is_enabled("Layout/HashAlignment")
+        && ["EnforcedColonStyle", "EnforcedHashRocketStyle"]
+            .into_iter()
+            .any(has_separator)
 }

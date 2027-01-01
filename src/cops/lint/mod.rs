@@ -1,5 +1,6 @@
 // Written by script/cops.py.
 
+mod ambiguous_assignment;
 mod ambiguous_block_association;
 mod ambiguous_operator;
 mod ambiguous_regexp_literal;
@@ -25,6 +26,7 @@ mod void;
 use crate::plugin::CopDef;
 
 pub(super) fn add_to(cops: &mut Vec<CopDef>) {
+    cops.push(ambiguous_assignment::def());
     cops.push(ambiguous_block_association::def());
     cops.push(ambiguous_operator::def());
     cops.push(ambiguous_regexp_literal::def());

@@ -1,5 +1,6 @@
 // Written by script/cops.py.
 
+mod block_delimiters;
 mod character_literal;
 mod commented_keyword;
 mod directive_scope;
@@ -29,6 +30,7 @@ mod while_until_modifier;
 use crate::plugin::CopDef;
 
 pub(super) fn add_to(cops: &mut Vec<CopDef>) {
+    cops.push(block_delimiters::def());
     cops.push(character_literal::def());
     cops.push(commented_keyword::def());
     cops.push(directive_scope::def());

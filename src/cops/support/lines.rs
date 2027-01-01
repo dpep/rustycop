@@ -46,3 +46,10 @@ pub fn character_at(cx: &Cx<'_>, offset: u32) -> Span {
     let size = rest.chars().next().map_or(1, char::len_utf8);
     Span::new(offset, offset + size as u32)
 }
+
+/// How many characters of whitespace a 1-based line starts with: `line_indentation`, and
+/// `line =~ /\S/` for a line with code.
+pub fn line_indentation(cx: &Cx<'_>, line: u32) -> i64 {
+    let text = cx.line_text(line);
+    (text.len() - text.trim_start_matches(is_space).len()) as i64
+}
