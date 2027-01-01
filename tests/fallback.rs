@@ -273,10 +273,9 @@ fn another_version_of_rubocop_runs_the_whole_command() {
     assert!(err.contains("Results may differ"), "{err}");
 }
 
-/// A project with that RuboCop in its bundle, whose gem has the defaults in
+/// Gives the project that RuboCop in its bundle, whose gem has the defaults in
 /// `src/config/data`.
-fn on_rubocop(name: &str, version: &str) -> Project {
-    let project = Project::new(name);
+fn on_rubocop(project: Project, version: &str) -> Project {
     let lock = format!(
         "GEM\n  remote: https://rubygems.org/\n  specs:\n    rubocop ({version})\n\n\
          DEPENDENCIES\n  rubocop\n"
@@ -295,8 +294,9 @@ fn on_rubocop(name: &str, version: &str) -> Project {
     std::fs::rename(command, bundle).unwrap();
     // As the shim of another version says it.
     let root = project.root.display();
+    let facts = std::fs::read_to_string(project.root.join("bin/facts")).unwrap_or_default();
     let facts = format!(
-        "finder\ntarget\t{root}/a.rb\t0\ntarget\t{root}/b.rb\t0\nnotice\tchatter on stdout\\n\n"
+        "{facts}finder\ntarget\t{root}/a.rb\t0\ntarget\t{root}/b.rb\t0\nnotice\tchatter on stdout\\n\n"
     );
     project.write("bin/facts", &facts);
     project
@@ -304,7 +304,7 @@ fn on_rubocop(name: &str, version: &str) -> Project {
 
 #[test]
 fn a_rubocop_with_evidence_gets_a_share_and_its_results_are_kept() {
-    let project = on_rubocop("claimed", "1.92.0");
+    let project = on_rubocop(Project::new("claimed"), "1.92.0");
     let json = |args: &[&str]| {
         let output = project.run("", &[args, &["-f", "json", "a.rb", "b.rb"]].concat());
         let err = String::from_utf8(output.stderr).unwrap();
@@ -324,7 +324,7 @@ fn a_rubocop_with_evidence_gets_a_share_and_its_results_are_kept() {
 
 #[test]
 fn another_rubocop_runs_what_may_not_be_the_same() {
-    let project = on_rubocop("unclaimed", "1.92.0");
+    let project = on_rubocop(Project::new("unclaimed"), "1.92.0");
     project.write("a.rb", "foo(1, 2,)\n");
     // It changed since, so a trailing comma is for RuboCop to find.
     assert_eq!(project.lint("", &[]).1, FOUND);
@@ -369,7 +369,7 @@ fn another_rubocop_runs_what_may_not_be_the_same() {
 /// RuboCop 1.89 reports the element, which our directives would hide.
 #[test]
 fn a_comment_on_the_last_line_of_an_offense_is_for_rubocop_to_judge() {
-    let project = on_rubocop("last_line", "1.89.0");
+    let project = on_rubocop(Project::new("last_line"), "1.89.0");
     project.write(
         "a.rb",
         "a = [1,\n  [2,\n   3]] # rubocop:disable Layout/ArrayAlignment\n",
@@ -380,7 +380,7 @@ fn a_comment_on_the_last_line_of_an_offense_is_for_rubocop_to_judge() {
 
 #[test]
 fn another_rubocop_gets_the_whole_command_when_in_doubt() {
-    let project = on_rubocop("doubt", "1.92.0");
+    let project = on_rubocop(Project::new("doubt"), "1.92.0");
     let is_handed_over = |args: &[&str]| {
         let (status, out, err) = project.lint("", args);
         let args = [&["-f", "emacs"], args, &["a.rb", "b.rb"]]
@@ -659,6 +659,22 @@ fn a_cop_that_agreed_with_rubocop_runs_here_and_rubocop_confirms_what_it_finds()
     project.write("a.rb", "foo(1) # rubocop:enable House\n");
     project.lint("", &[]);
     assert_eq!(project.log(), "start\nshare a.rb\n");
+}
+
+/// What the two agree on is how the reference calls a cop.
+#[test]
+fn nothing_is_interpreted_for_another_rubocop() {
+    for (name, callbacks) in [
+        ("foreign", ""),
+        ("foreign-idle", "callbacks\tHouse/Rule\ton_casgn\ttent\n"),
+    ] {
+        let project = on_rubocop(readable(name, callbacks), "1.92.0");
+        assert_eq!(project.lint_all(""), FOUND);
+        project.log();
+        project.write("a.rb", "foo(3)\n");
+        assert_eq!(project.lint("", &[]).1, FOUND);
+        assert_eq!(project.log(), "start\nshare a.rb\n");
+    }
 }
 
 #[test]
