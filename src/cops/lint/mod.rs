@@ -6,6 +6,7 @@ mod ambiguous_regexp_literal;
 mod debugger;
 mod duplicate_methods;
 mod duplicate_require;
+mod parentheses_as_grouped_expression;
 mod require_parentheses;
 mod safe_navigation_chain;
 mod self_assignment;
@@ -28,6 +29,7 @@ pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(debugger::def());
     cops.push(duplicate_methods::def());
     cops.push(duplicate_require::def());
+    cops.push(parentheses_as_grouped_expression::def());
     cops.push(require_parentheses::def());
     cops.push(safe_navigation_chain::def());
     cops.push(self_assignment::def());

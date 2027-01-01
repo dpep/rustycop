@@ -39,6 +39,7 @@ Lint/AmbiguousRegexpLiteral	4
 Lint/Debugger	6
 Lint/DuplicateMethods	129
 Lint/DuplicateRequire	9
+Lint/ParenthesesAsGroupedExpression	180
 Lint/RequireParentheses	135
 Lint/SafeNavigationChain	4
 Lint/SelfAssignment	260
@@ -59,6 +60,7 @@ Metrics/CyclomaticComplexity	114
 Metrics/MethodLength	114
 Metrics/ModuleLength	10
 Metrics/PerceivedComplexity	114
+Style/CharacterLiteral	340
 Style/FileNull	340
 Style/FrozenStringLiteralComment	4
 Style/GuardClause	215
@@ -66,12 +68,18 @@ Style/HashEachMethods	18
 Style/HashSyntax	35
 Style/HashTransformKeys	6
 Style/HashTransformValues	6
+Style/IfUnlessModifier	101
 Style/InfiniteLoop	3
+Style/LineEndConcatenation	4
+Style/NestedParenthesizedCalls	943
 Style/NestedTernaryOperator	101
+Style/PercentLiteralDelimiters	584
 Style/RedundantArgument	14
 Style/RedundantParentheses	184
 Style/RedundantSelf	13
+Style/RedundantStringEscape	340
 Style/Semicolon	184
 Style/StringLiterals	383
+Style/StringLiteralsInInterpolation	340
 Style/TrailingCommaInArguments	943
 Style/WhileUntilModifier	3
