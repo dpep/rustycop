@@ -23,9 +23,16 @@
 - Plugins can match RuboCop's NodePattern with `Pattern`, and ask for constants by name with `Interests::consts`.
 - Plugins can read a file's local variables with `cx.scopes()`.
 - A crate can add its own cops with `rustycop::cli::main_with`.
-- Native cops, each with its correction: `Layout/ArrayAlignment`, `Layout/IndentationConsistency`,
-  `Layout/IndentationWidth`, `Layout/LineLength`, `Layout/RedundantLineBreak`, `Layout/SpaceAroundOperators`,
-  `Layout/SpaceInsideParens`, `Lint/DuplicateMethods`, `Lint/SafeNavigationChain`, `Lint/UnusedBlockArgument`,
-  `Lint/UselessAssignment`, `Lint/Void`, `Style/GuardClause`, `Style/HashSyntax`, `Style/NestedTernaryOperator`,
-  `Style/RedundantParentheses`, `Style/RedundantSelf`, `Style/StringLiterals`, `Style/TrailingCommaInArguments` and
-  `Style/WhileUntilModifier`.
+- Native cops, each with its correction where RuboCop has one: `Layout/ArrayAlignment`,
+  `Layout/IndentationConsistency`, `Layout/IndentationWidth`, `Layout/LineLength`, `Layout/RedundantLineBreak`,
+  `Layout/SpaceAroundOperators`, `Layout/SpaceInsideParens`, `Lint/AmbiguousBlockAssociation`,
+  `Lint/AmbiguousOperator`, `Lint/AmbiguousRegexpLiteral`, `Lint/Debugger`, `Lint/DuplicateMethods`,
+  `Lint/DuplicateRequire`, `Lint/RequireParentheses`, `Lint/SafeNavigationChain`, `Lint/SelfAssignment`,
+  `Lint/ShadowedArgument`, `Lint/ShadowingOuterLocalVariable`, `Lint/UnderscorePrefixedVariableName`,
+  `Lint/UnreachableCode`, `Lint/UnusedBlockArgument`, `Lint/UnusedMethodArgument`, `Lint/UselessAccessModifier`,
+  `Lint/UselessAssignment`, `Lint/Void`, `Metrics/AbcSize`, `Metrics/BlockLength`, `Metrics/BlockNesting`,
+  `Metrics/ClassLength`, `Metrics/CyclomaticComplexity`, `Metrics/MethodLength`, `Metrics/ModuleLength`,
+  `Metrics/PerceivedComplexity`, `Style/FileNull`, `Style/GuardClause`, `Style/HashEachMethods`, `Style/HashSyntax`,
+  `Style/HashTransformKeys`, `Style/HashTransformValues`, `Style/InfiniteLoop`, `Style/NestedTernaryOperator`,
+  `Style/RedundantArgument`, `Style/RedundantParentheses`, `Style/RedundantSelf`, `Style/StringLiterals`,
+  `Style/TrailingCommaInArguments` and `Style/WhileUntilModifier`.
