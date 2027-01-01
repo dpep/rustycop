@@ -248,6 +248,18 @@ Cops in the RuboCop child take part in the same passes, so the child has to send
 A run rewrites people's code: it writes each file whole or not at all, and never writes one that no longer parses when
 the original did. Proof is whole corpora corrected by both tools, with identical files.
 
+From [rwr](https://github.com/dpep/rwr), which rewrites Ruby at scale (MIT, same author):
+
+- **Parsing is not proof.** An edit can detach a heredoc's body, or swallow the next line, and still leave valid Ruby.
+  rwr compares the trees before and after, and refuses when anything outside the edited places changed. We run that
+  comparison over the corpora and the recorded fixtures, as a test that finds bad fixes. It doesn't block a user's run,
+  because RuboCop makes such edits too, some of them on purpose.
+- **A heredoc occupies two stretches of the file.** A node's own range covers only its opening. Fix helpers that remove
+  or move a node take the body into account, and stop before the line break that ends the terminator.
+- **Say what wasn't applied.** A fix that gave way, or a file left alone, is reported and never dropped silently.
+
+Where RuboCop's own fix breaks a file, we leave the file alone, report the cop, and list the difference.
+
 ## Build order
 
 1. **Skeleton**: core types, module boundaries, gate.
