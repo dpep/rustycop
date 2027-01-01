@@ -35,10 +35,14 @@ def run_rubocop(offenses, args)
                 .annotate(offense['message'])
       status = offense['fix'] ? :uncorrected : :unsupported
       status = :disabled if offense['suppressed']
-      edits = (offense['fix'] || []).map { |e| RuboCop::Cop::Offense::Correction.new(*e) }
+      known = RuboCop::Cop::Offense.instance_method(:initialize).parameters.map(&:last)
+      more = { justification: offense['reason'], correction_safe: !offense['unsafe'] }
+      if known.include?(:corrections)
+        more[:corrections] = (offense['fix'] || []).map { |e| RuboCop::Cop::Offense::Correction.new(*e) }
+      end
       RuboCop::Cop::Offense.new(
         offense['severity'], at.empty? ? RuboCop::Cop::Offense::NO_LOCATION : range.(*at), message, cop,
-        status, justification: offense['reason'], corrections: edits, correction_safe: !offense['unsafe']
+        status, **more.slice(*known)
       )
     end
   end)

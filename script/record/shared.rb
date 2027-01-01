@@ -78,6 +78,9 @@ module Recording
       if (correction = hash[:correction])
         record["safe"] = correction[:safe] ? true : false
         record["edits"] = correction[:edits].map { |edit| edit.values_at(:begin_pos, :end_pos, :replacement) }
+      elsif !offense.respond_to?(:corrections) && offense.corrector
+        # RuboCop prints edits since 1.92, and had them all along.
+        record["edits"] = offense.corrector.as_replacements.map { |range, text| [range.begin_pos, range.end_pos, text] }
       end
       JSON.parse(JSON.generate(record))
     end

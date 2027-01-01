@@ -9,10 +9,18 @@ module Fixture
 
   module_function
 
+  # Another version's.
+  def defaults=(defaults)
+    @defaults = defaults
+    @borrowed = true
+  end
+
   def spec(entry) = "#{entry["spec"]}:#{entry["line"]}"
 
   # A cop's config in most examples: its defaults, switched on.
   def defaults(cop)
+    return @defaults[cop] if @borrowed
+
     @defaults ||= {}
     @defaults[cop] ||= begin
       config = RuboCop::ConfigLoader.default_configuration.for_cop(cop).to_h

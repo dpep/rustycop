@@ -25,6 +25,16 @@ class Replay
     [offenses, Rustycop::Allowed.take.values.flatten(1)]
   end
 
+  # Its config.
+  def self.project(sections)
+    RuboCop::Config.new(sections, "#{ROOT}/.rubocop.yml").tap do |config|
+      # Otherwise read from a lockfile, which the project does not have.
+      rails = config.for_all_cops["TargetRailsVersion"] || RuboCop::Config::DEFAULT_RAILS_VERSION
+      config.define_singleton_method(:gem_versions_in_target) { { "railties" => Gem::Version.new(rails) } }
+      config.define_singleton_method(:path_sourced_gems_in_target) { [] }
+    end
+  end
+
   def initialize(input, engine: :default, options: {})
     @input = input
     @engine = engine
@@ -70,12 +80,5 @@ class Replay
     RuboCop::Cop::Registry.new((classes << cop_class).compact.uniq)
   end
 
-  def config
-    @config ||= RuboCop::Config.new(Recording.decode(@input["config"]), "#{ROOT}/.rubocop.yml").tap do |config|
-      # Otherwise read from a lockfile, which the project does not have.
-      rails = config.for_all_cops["TargetRailsVersion"] || RuboCop::Config::DEFAULT_RAILS_VERSION
-      config.define_singleton_method(:gem_versions_in_target) { { "railties" => Gem::Version.new(rails) } }
-      config.define_singleton_method(:path_sourced_gems_in_target) { [] }
-    end
-  end
+  def config = @config ||= self.class.project(Recording.decode(@input["config"]))
 end

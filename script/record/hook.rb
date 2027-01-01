@@ -3,8 +3,12 @@
 # Loaded into RuboCop's own suite (`rspec -r`). Writes one JSON line per
 # investigation a spec runs: what went in, and what RuboCop answered.
 
+require "timeout"
 require "tmpdir"
 require_relative "shared"
+
+# Some specs allow a cop a second or so, which recording on a busy machine can exceed.
+def Timeout.timeout(*) = yield
 
 module Recorder
   OUT = File.open(ENV.fetch("RECORD_TO"), "w")
@@ -75,7 +79,9 @@ module Recorder
       input["pass"] = true if correcting
       input["options"] = Recording.encode(options) unless options.empty?
       if cop.respond_to?(:offenses_to_check)
-        input["prior"] = cop.offenses_to_check&.map { |o| [o.cop_name, o.line, o.location.last_line] }
+        # The specs before 1.89 fake a location that has no last line.
+        last = ->(o) { o.location.respond_to?(:last_line) ? o.location.last_line : o.line }
+        input["prior"] = cop.offenses_to_check&.map { |o| [o.cop_name, o.line, last.(o)] }
       end
       input
     end
