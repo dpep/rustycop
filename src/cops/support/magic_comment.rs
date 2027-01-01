@@ -259,6 +259,10 @@ fn first_code(cx: &Cx<'_>) -> Option<u32> {
     loop {
         let rest = text[at..].trim_start_matches(is_space);
         at = text.len() - rest.len();
+        if rest.starts_with("\\\n") {
+            at += 2;
+            continue;
+        }
         match comments.next() {
             Some(comment) if comment.span.start as usize == at => at = comment.span.end as usize,
             _ => break,

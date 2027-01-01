@@ -191,6 +191,12 @@
 "__END__",
 "puts 1",
 ""],
-"offenses": [{"at":[1,1,1,1,1],"severity":"convention","message":"Missing frozen string literal comment.","correctable":true,"safe":false,"edits":[[0,0,"# frozen_string_literal: true\n"]]}]}
+"offenses": [{"at":[1,1,1,1,1],"severity":"convention","message":"Missing frozen string literal comment.","correctable":true,"safe":false,"edits":[[0,0,"# frozen_string_literal: true\n"]]}]},
+{"spec": "ours/Style/FrozenStringLiteralComment.rb:88", "ruby": "3.4",
+"source": [
+"\\",
+"# frozen_string_literal: true",
+""],
+"offenses": []}
 ]
 }

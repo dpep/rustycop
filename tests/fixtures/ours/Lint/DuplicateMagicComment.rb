@@ -25,3 +25,7 @@ a
 #---
 # frozen_string_literal: true
 # frozen_string_literal: true
+#---
+# encoding: ascii
+\
+# encoding: ascii

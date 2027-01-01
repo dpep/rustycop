@@ -72,7 +72,7 @@ Lint/CopDirectiveSyntax	5	b333d42366728285
 Lint/Debugger	5	0fc0ae90073db1b5
 Lint/DeprecatedConstants	1	f3c37b4c8685ab61
 Lint/DuplicateHashKey	2	527a2dd5ad28c1c0
-Lint/DuplicateMagicComment	5	e939fad668d0090c
+Lint/DuplicateMagicComment	6	79e5b9ac995373c1
 Lint/DuplicateMethods	1	bfc9d104c3f58fc6
 Lint/DuplicateRegexpCharacterClassElement	2	9c4cde9a72281148
 Lint/DuplicateRequire	2	a6c5392cdcfec883
@@ -141,7 +141,7 @@ Style/ExactRegexpMatch	2	2d2240b349d3ad7a
 Style/ExplicitBlockArgument	3	bf7074bb62a7b9ce
 Style/FileNull	4	376ff72b69fea59d
 Style/FormatStringToken	6	9bda44df348c01aa
-Style/FrozenStringLiteralComment	28	ea357fc8bc16ae3e
+Style/FrozenStringLiteralComment	29	e7b2a8580e70d3b0
 Style/GlobalStdStream	1	d1b397f993f1e650
 Style/GuardClause	2	ee5e9bf73871b093
 Style/HashAsLastArrayItem	3	a13c2d8e2ca96210
