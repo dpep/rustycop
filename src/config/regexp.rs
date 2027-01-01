@@ -175,7 +175,11 @@ impl RubyRegex {
     pub(crate) fn names(&self) -> Vec<(String, usize)> {
         let mut names = Vec::new();
         self.regex.foreach_name(|name, groups| {
-            names.push((name.to_owned(), groups[0] as usize));
+            names.extend(
+                groups
+                    .iter()
+                    .map(|group| (name.to_owned(), *group as usize)),
+            );
             true
         });
         names

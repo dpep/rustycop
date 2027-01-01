@@ -233,3 +233,30 @@ def answer
   list = %w[a b]
   [list.map! { |word| word.upcase }, list, list.map! { |word| word }]
 end
+
+def answer
+  found = []
+  'a1é22'.scan(/(?<word>\p{L})(?<number>\d+)|(?<number>x)/) do
+    found << parts(Regexp.last_match)
+  end
+  found
+end
+def parts(match) = [match[:word], match[:number], match.begin(0), match.end(0)]
+
+def answer = [both('%{a} %<b>s'), both('%-5d')]
+def both(text)
+  found = []
+  text.scan(/%(?:\{(?<name>\w+)\}|<(?<name>\w+)>|(?<flags>-)?(?<width>\d+))/) { found << named(Regexp.last_match) }
+  found
+end
+def named(match) = match[:name]
+
+def answer = [remembered, remembered, nothing]
+def remembered
+  return @remembered if defined?(@remembered)
+  @remembered = [1]
+end
+def nothing
+  return @nothing if defined?(@nothing)
+  @nothing = nil
+end

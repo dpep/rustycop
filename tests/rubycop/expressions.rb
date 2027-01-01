@@ -344,3 +344,28 @@ nil.equal?(nil)
 "a".respond_to?(:loc)
 Regexp.new("b+").match?("abba")
 %w[a b].include?("b")
+"a1b2"[/([a-z])(\d)/, 2]
+"a1b2"[/([a-z])(x)?/, 2]
+"a1b2"[/z(\d)/, 1]
+"a\nb\n\nc".lines
+"".lines
+"foo".intern
+[1, 2, 4, 5, 7].chunk_while { |a, b| b == a + 1 }.to_a
+[].chunk_while { |a, b| a == b }.to_a
+[3, 1, 2].lazy.map { |one| one * 2 }.to_a
+[3, 1, 2].max
+[3, 1, 2].min
+[].max
+[:[], :[]=, :<=>, :=~, :!, :+@, :a?, :a!, :a=, :@a, :@@a].map(&:inspect)
+["a b", "a?=", "1a", "", "a-b", "é", "A", "@1"].map { |name| name.to_sym.inspect }
+/(?<n>a)|(?<n>b)/.match("b")[:n]
+/(?<n>a)|(?<n>b)/.match("a")[:n]
+/(?<n>a)(?<n>b)/.match("ab")[:n]
+/(?<n>a)?(?<m>b)/.match("b")[:n]
+/b+/.match("éabbc").begin(0)
+/b+/.match("éabbc").end(0)
+Float::INFINITY > 10
+Set.new(%w[a b]) { |name| :"to_#{name}" }.to_a
+[[1, 2], [3, 4]].map { |first,| first }
+[1, 2].map { |first,| first }
+:a.respond_to?(:heredoc?)

@@ -317,7 +317,9 @@ impl<'m> Reader<'m> {
                 groups.push(name);
                 groups.len() - 1
             });
-            numbers.push((number, in_regex));
+            if numbers.iter().all(|(known, _)| *known != number) {
+                numbers.push((number, in_regex));
+            }
         }
         Some(Regex {
             regex,
