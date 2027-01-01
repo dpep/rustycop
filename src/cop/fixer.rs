@@ -241,6 +241,12 @@ impl Action {
 
     /// Adds an action on another range, inside this one.
     fn place(&mut self, mut action: Action) -> Combined {
+        if self.children.is_empty() {
+            // Most fixes are one edit.
+            self.children.reserve_exact(1);
+            self.children.push(action);
+            return self.swallow();
+        }
         let at = action.at;
         let children = &self.children;
         // An empty range touches what ends or starts at it without being inside.

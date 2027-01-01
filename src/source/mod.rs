@@ -194,16 +194,11 @@ impl Source {
 
     /// The 1-based line holding this offset.
     pub fn line(&self, offset: u32) -> u32 {
-        let starts = self.line_starts();
         let last = self.last_line.get();
-        let is_in = |line: u32| {
-            starts[line as usize - 1] <= offset
-                && starts.get(line as usize).is_none_or(|&next| offset < next)
-        };
-        if last != 0 && is_in(last) {
+        if last != 0 && self.is_on_line(offset, last) {
             return last;
         }
-        let line = starts.partition_point(|&start| start <= offset) as u32;
+        let line = self.line_starts().partition_point(|&start| start <= offset) as u32;
         self.last_line.set(line);
         line
     }
@@ -244,9 +239,20 @@ impl Source {
 
     /// The 0-based column of an offset, in characters.
     pub fn column(&self, offset: u32) -> u32 {
+        self.position(offset).1
+    }
+
+    /// The line and the column.
+    pub(crate) fn position(&self, offset: u32) -> (u32, u32) {
+        let line = self.line(offset);
+        let start = self.line_starts()[line as usize - 1];
+        (line, self.chars(Span::new(start, offset)))
+    }
+
+    pub(crate) fn is_on_line(&self, offset: u32, line: u32) -> bool {
         let starts = self.line_starts();
-        let start = starts[self.line(offset) as usize - 1];
-        self.chars(Span::new(start, offset))
+        starts[line as usize - 1] <= offset
+            && starts.get(line as usize).is_none_or(|&next| offset < next)
     }
 
     /// An offset counted in characters from the start of the file.

@@ -18,11 +18,16 @@ impl Cop for TrailingCommaInArguments {
     }
 
     fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
+        // Most calls don't end with a bracket, which is cheaper to see.
+        let end = node.span().end;
+        let text = cx.source().text().as_bytes();
+        if !matches!(text[..end as usize], [.., b')' | b']']) {
+            return;
+        }
         let Some(last) = node.last_argument() else {
             return;
         };
-        let after = Span::new(last.span().end, node.span().end);
-        // Most calls end with their last argument, which is cheaper to see.
+        let after = Span::new(last.span().end, end);
         if !after.is_empty() && (node.is_parenthesized() || node.is_method("[]")) {
             self.comma.check(node, node.arguments(), last, after, cx);
         }

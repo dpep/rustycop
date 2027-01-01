@@ -137,6 +137,11 @@ fn is_since_ruby_3_4(c: char) -> bool {
 
 /// A literal for the string: in single quotes unless it needs double ones.
 pub fn to_string_literal(text: &str) -> String {
+    let is_plain =
+        |byte: u8| matches!(byte, b' '..=b'~') && !matches!(byte, b'"' | b'#' | b'\'' | b'\\');
+    if text.bytes().all(is_plain) {
+        return ["'", text, "'"].concat();
+    }
     let inspected = inspect(text);
     let inside = inspected[1..inspected.len() - 1].replace("\\\"", "\"");
     if double_quotes_required(&inside) {
@@ -165,6 +170,23 @@ mod tests {
             (r##"#{a} #$a #a \ ""##, r##""\#{a} \#$a #a \\ \"""##),
         ] {
             assert_eq!(inspect(text), expected);
+        }
+    }
+
+    /// Recorded from RuboCop's `to_string_literal`.
+    #[test]
+    fn literals_have_single_quotes_if_they_can() {
+        for (text, expected) in [
+            ("a b", "'a b'"),
+            ("", "''"),
+            ("it's", r#""it's""#),
+            ("a\nb", r#""a\nb""#),
+            (r#"a"b"#, r#"'a"b'"#),
+            ("#{a}", r##""\#{a}""##),
+            ("a#b", "'a#b'"),
+            (r"\", r"'\\'"),
+        ] {
+            assert_eq!(to_string_literal(text), expected);
         }
     }
 

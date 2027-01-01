@@ -73,13 +73,20 @@ impl Location {
     }
 
     fn new(source: &Source, chars: &mut CharCursor<'_>, at: Span) -> Self {
+        let (start_line, start_column) = source.position(at.start);
+        let (begin_pos, end_pos) = (chars.offset(at.start), chars.offset(at.end));
+        let (last_line, last_column) = if source.is_on_line(at.end, start_line) {
+            (start_line, start_column + end_pos - begin_pos)
+        } else {
+            source.position(at.end)
+        };
         Self {
-            start_line: source.line(at.start),
-            start_column: source.column(at.start) + 1,
-            last_line: source.line(at.end),
-            last_column: source.column(at.end).max(1),
-            begin_pos: chars.offset(at.start),
-            end_pos: chars.offset(at.end),
+            start_line,
+            start_column: start_column + 1,
+            last_line,
+            last_column: last_column.max(1),
+            begin_pos,
+            end_pos,
         }
     }
 }
