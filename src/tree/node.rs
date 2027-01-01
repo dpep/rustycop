@@ -137,7 +137,9 @@ impl<'a> Node<'a> {
     }
 
     pub fn is_single_line(self) -> bool {
-        self.first_line() == self.last_line()
+        self.ast
+            .source()
+            .is_on_line(self.span().end, self.first_line())
     }
 
     pub fn is_multiline(self) -> bool {

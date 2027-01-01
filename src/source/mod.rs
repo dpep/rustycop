@@ -7,7 +7,6 @@ pub(crate) use token::ByKind;
 pub use token::{Token, TokenKind};
 
 use std::sync::OnceLock;
-use std::sync::atomic::{AtomicU32, Ordering};
 
 /// The path of code that is in no file, as RuboCop has it.
 pub(crate) const NO_FILE: &str = "(string)";
@@ -98,13 +97,63 @@ pub struct Source {
     /// A column is its byte offset in the line.
     single_byte: bool,
     binary: bool,
-    lines: OnceLock<Vec<u32>>,
-    /// The line last asked for: the next is often the same.
-    last_line: AtomicU32,
+    lines: OnceLock<Lines>,
     /// What the lines up to each one hold, from none at all.
     tally: OnceLock<Vec<LineTally>>,
     /// Where `__END__` starts.
     data: Option<u32>,
+}
+
+/// Cops ask for the line of an offset more than for anything else, so there is a way in
+/// at every few lines.
+#[derive(Debug, Default)]
+struct Lines {
+    /// Where each line starts.
+    starts: Vec<u32>,
+    /// The 1-based line that the first byte of each block of text is on.
+    blocks: Vec<u32>,
+}
+
+/// About two lines of code.
+const BLOCK: u32 = 64;
+
+impl Lines {
+    fn of(text: &str) -> Self {
+        let mut lines = Self::default();
+        lines.add(0);
+        for newline in memchr::memchr_iter(b'\n', text.as_bytes()) {
+            lines.add(newline as u32 + 1);
+        }
+        // For the end of the text, where a node may end.
+        lines.add_blocks(text.len() as u32 + 1);
+        lines
+    }
+
+    fn add(&mut self, start: u32) {
+        self.add_blocks(start);
+        self.starts.push(start);
+    }
+
+    /// Those that start before an offset, up to which all lines are known.
+    fn add_blocks(&mut self, end: u32) {
+        let count = end.div_ceil(BLOCK) as usize;
+        self.blocks.resize(count, self.starts.len() as u32);
+    }
+
+    #[inline]
+    fn line(&self, offset: u32) -> u32 {
+        let block = (offset / BLOCK) as usize;
+        let known = self.blocks.get(block).or(self.blocks.last());
+        let mut line = known.copied().unwrap_or(1);
+        while self
+            .starts
+            .get(line as usize)
+            .is_some_and(|&next| next <= offset)
+        {
+            line += 1;
+        }
+        line
+    }
 }
 
 /// How many of some lines are not blank, by what they hold.
@@ -213,26 +262,21 @@ impl Source {
         &self.text[span.start as usize..span.end as usize]
     }
 
+    #[inline]
+    fn index(&self) -> &Lines {
+        self.lines.get_or_init(|| Lines::of(&self.text))
+    }
+
     /// Where each line starts, the empty one after a final newline included.
     #[inline]
     pub fn line_starts(&self) -> &[u32] {
-        self.lines.get_or_init(|| {
-            let newlines = memchr::memchr_iter(b'\n', self.text.as_bytes());
-            std::iter::once(0)
-                .chain(newlines.map(|i| i as u32 + 1))
-                .collect()
-        })
+        &self.index().starts
     }
 
     /// The 1-based line holding this offset.
+    #[inline]
     pub fn line(&self, offset: u32) -> u32 {
-        let last = self.last_line.load(Ordering::Relaxed);
-        if last != 0 && self.is_on_line(offset, last) {
-            return last;
-        }
-        let line = self.line_starts().partition_point(|&start| start <= offset) as u32;
-        self.last_line.store(line, Ordering::Relaxed);
-        line
+        self.index().line(offset)
     }
 
     /// How many lines there are, counting the empty one after a final newline.
@@ -472,6 +516,22 @@ mod tests {
         assert_eq!((src.line(b), src.column(b)), (2, 2));
         assert_eq!(src.char_offset(b), 8);
         assert_eq!(src.line_text(2), "\u{e9}\u{1f600}b = 2");
+    }
+
+    #[test]
+    fn a_line_is_found_from_any_offset() {
+        let gaps = [0, 0, 1, 62, 63, 64, 65, 0, 300, 1, 0];
+        for from in 0..gaps.len() {
+            let line = |gap: &usize| "a".repeat(*gap) + "\n";
+            let text: String = gaps[from..].iter().map(line).collect();
+            let source = Source::of("a.rb", text.clone());
+            let mut expected = 1;
+            for offset in 0..=text.len() {
+                assert_eq!(source.line(offset as u32), expected, "{from} {offset}");
+                expected += u32::from(text.as_bytes().get(offset) == Some(&b'\n'));
+            }
+        }
+        assert_eq!(Source::of("a.rb", String::new()).line(0), 1);
     }
 
     #[test]
