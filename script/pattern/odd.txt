@@ -1,0 +1,483 @@
+# Patterns that exercise corners of the language, one a line.
+_
+...
+(...)
+(... :foo)
+(send ... :foo _)
+(send _ _ ... str)
+(send _ _ $... str)
+(send _ _ $... $str)
+(send _ _ str* ...)
+(send _ _ $str* $...)
+(send _ _ $str+ $_?)
+(send _ _ int? str)
+(send _ _ $int? $str ?)
+(send _ _ (int $_)* (str $_)*)
+(send _ _ (int $_)+ $...)
+(array (pair $_ $_)*)
+(hash (pair $_ $_)*)
+(hash (pair (sym $_) $_)+)
+(hash (pair $_ !str)* $(pair _ str) ...)
+(array <int str>)
+(array <int str ...>)
+(array <$int $str $...>)
+(array $<int str ...>)
+(array $<int str>)
+(array <$_ int ...>)
+(array <_x _x>)
+(array <(int _x) (int _x) ...>)
+(hash <(pair (sym _x) _) (pair _ (send nil? _x)) ...>)
+(send _ _ <int _x> _x)
+(hash <(pair _k :never) (pair _k _) ...>)
+(send _ _ {int int | str})
+(send _ _ {int | str str | })
+(send _ _ {$int int | str $str} ...)
+(send _ _ {int* str | sym} ...)
+(send _ _ ... {int | str str})
+(send _ _ {<int str> | sym} ...)
+({send csend} _ :foo ...)
+(${send csend} $_ $_ $...)
+({send _ | array int} ...)
+({array int | hash} ...)
+({(:send _) | array} ...)
+(_type _ ...)
+(_type $_x ...)
+(!send ...)
+(![send csend] _ ...)
+([!send !csend !str] $_ ...)
+(:send _ :foo ...)
+({:lvar :ivar} $_)
+(/^[lic]var$/ $_)
+(^hash _key $_value)
+(^send ...)
+(`send ...)
+(`:foo ...)
+(nil? ...)
+(send !nil? _)
+(send nil? $!:foo ...)
+(send _ [!:foo !:bar $_] ...)
+(send _ {:foo /\Abar/ "x"} ...)
+(send $_ {:+ :-} $_)
+(send _x _ _x)
+(send _x _m (send _x _m ...) ...)
+(send {_x nil?} _ ...)
+(send {(lvar _x) (ivar _x)} _ {(lvar _x) (ivar _x)})
+(send {(lvar _x) (ivar $_x)} _ ...)
+(send {(lvar _x) | nil?} _ _x)
+{(lvar _x) | (int _)}
+{(lvar $_) (int $_) (sym $_)}
+{lvar | int}
+{}
+{ | }
+()
+[]
+(send _ _ [])
+<int str>
+(send int+ <int> str*)
+(send _ _ $int* $str* $sym*)
+(send _ _ !int* ...)
+(send _ _ !$int* ...)
+(send _ _ {int str}* ...)
+(send _ _ ({int str} $_)* ...)
+(send _ _ ({int str} $_)* ({int str} $_)* ...)
+(array _* _)
+(array _* $_ _)
+(array int* int)
+(array _+ _+)
+(array ... ...)
+(array int ... str ... sym)
+(array ... <int str> ...)
+(array {int str} ... {int str})
+(array {int | str ...} ...)
+(array $... int $...)
+(begin <$(send ...) ...>)
+(begin $_ $(send _ _) ...)
+(begin ... $_)
+`return
+`(send nil? $_)
+(def _ _ `return)
+(def _ _ $`{return next})
+`nil?
+`:foo
+`"foo"
+`$sym
+(def _name _ `(send _ _name ...))
+(def _name ... `(send nil? _name))
+!`send
+!^begin
+^^send
+^(send _ $_ ...)
+$^send
+[^_ !^[begin root?]]
+[send !nil? (_ _ :foo)]
+[(send ...) $(_ _ _ ...)]
+$$send
+$(send $_ $...)
+(int 1)
+(int 1.0)
+(int {1 2})
+(int {1.0 2})
+(int -1)
+(int {odd? zero?})
+(int positive?)
+(float 1.0)
+(float 1.5)
+(float {1 1.5})
+({int float} 1)
+(rational 1)
+(complex _)
+(str "foo")
+(str {"foo" "bar"})
+(str /o/)
+(str empty?)
+(str !empty?)
+(str start_with?("f"))
+(str end_with?("o", "r"))
+(str !:foo)
+(sym :foo)
+(sym "foo")
+(sym /^foo/i)
+(sym {:foo :bar})
+(sym start_with?("f"))
+(const nil? _)
+(const {nil? cbase} $_)
+(const (const _ $_) $_)
+(casgn _ _)
+(casgn _ _ _)
+(casgn ...)
+(lvasgn _)
+(lvasgn _ $_)
+(op_asgn $_ $_ $_)
+(op-asgn $_ $_ $_)
+(or-asgn (ivasgn $_) _)
+(restarg)
+(restarg $_)
+(restarg $...)
+(restarg _?)
+(kwrestarg $_?)
+(blockarg nil?)
+(blockarg $_)
+(regopt ...)
+(regopt $...)
+(regopt :i)
+(regopt <:i ...>)
+(regexp $(str _)* (regopt $...))
+(regexp ... $regopt)
+(numblock _ $_ ...)
+(itblock _ $_ _)
+(block $_ (args) $_)
+(block $_ (args $...) ...)
+(any_block $_ _ $_)
+(if _ nil? _)
+(if $_ $_ nil?)
+(case _ when+ $_)
+(case $_ $when+ nil?)
+(when $_+ $_)
+(when $... _)
+(rescue $_ resbody+ $_)
+(resbody nil? nil? $_)
+(return)
+(return $_)
+(return $...)
+(nil)
+nil
+(self)
+defined
+(defined ...)
+(defined? ...)
+(and $_ $_)
+(zsuper)
+(send nil :foo)
+(send (nil) :foo)
+(send _ :[] $_)
+(send _ :[]= $_ $_)
+(send _ :! )
+(send _ :!)
+{send|csend}
+(send nil? {:a|:b})
+(send nil? {:puts |:p} ...)
+# only a comment
+(send # the receiver
+(send nil? :foo) # trailing
+#foo?
+(send #foo? ...)
+(send _ #Foo.bar? ...)
+(send #foo?(1, :a, "b", nil?) ...)
+(send _ #foo?(_))
+(send _x _ #foo?(_x))
+(send _ _ #foo?(_x) _x)
+(send _ _ equal?(%0))
+(send %1 ...)
+(send % ...)
+(send %2 %1 ...)
+(send _ %name ...)
+(send _ %name #foo?(%name, %1))
+(send _ _ equal?(1) ...)
+%1
+%0
+(%1 ...)
+(send _ :foo
+(send _ :foo))
+(send _ 'foo')
+(send _ foo?bar)
+(int* send)
+(<send> ...)
+((send) ...)
+($(send ...) ...)
+(send _ :a | :b)
+(send _ ,)
+(send _ nil?(1))
+(send $ _)
+($... :foo)
+($...)
+($... $_)
+(send _ ${int int | str})
+(array $<int>)
+(send _ _ <int* str>)
+!{int int | str}
+(send _ _ (...)*)
+(send _ _ {})
+((...) ...)
+(nonsense ...)
+nonsense
+(send _ nonsense?)
+(indexasgn ...)
+(ident _)
+_x
+_X
+__x
+(pair (_ _k) (_ _k))
+(pair (_ $_k) (_ _k))
+(pair (sym _k) (send nil? _k))
+assignment?
+!assignment?
+basic_conditional?
+!basic_conditional?
+basic_literal?
+!basic_literal?
+conditional?
+!conditional?
+equals_asgn?
+!equals_asgn?
+falsey_literal?
+!falsey_literal?
+immutable_literal?
+!immutable_literal?
+literal?
+!literal?
+loop_keyword?
+!loop_keyword?
+mutable_literal?
+!mutable_literal?
+operator_keyword?
+!operator_keyword?
+post_condition_loop?
+!post_condition_loop?
+reference?
+!reference?
+shorthand_asgn?
+!shorthand_asgn?
+truthy_literal?
+!truthy_literal?
+variable?
+!variable?
+_type?
+!_type?
+absolute?
+!absolute?
+access_modifier?
+!access_modifier?
+argument?
+!argument?
+argument_forwarding?
+!argument_forwarding?
+arguments?
+!arguments?
+arithmetic_operation?
+!arithmetic_operation?
+assignment?
+!assignment?
+assignment_method?
+!assignment_method?
+assignment_or_similar?
+!assignment_or_similar?
+bang_method?
+!bang_method?
+bare_access_modifier?
+!bare_access_modifier?
+binary_operation?
+!binary_operation?
+block_argument?
+!block_argument?
+block_literal?
+!block_literal?
+braces?
+!braces?
+bracketed?
+!bracketed?
+camel_case_method?
+!camel_case_method?
+chained?
+!chained?
+character_literal?
+!character_literal?
+class_constructor?
+!class_constructor?
+class_name?
+!class_name?
+colon?
+!colon?
+command_call?
+!command_call?
+comparison_method?
+!comparison_method?
+const_receiver?
+!const_receiver?
+default?
+!default?
+do?
+!do?
+dot?
+!dot?
+double_colon?
+!double_colon?
+double_quoted?
+!double_quoted?
+else?
+!else?
+elsif?
+!elsif?
+elsif_conditional?
+!elsif_conditional?
+empty_source?
+!empty_source?
+endless?
+!endless?
+guard_clause?
+!guard_clause?
+hash_rocket?
+!hash_rocket?
+heredoc?
+!heredoc?
+if?
+!if?
+implicit_call?
+!implicit_call?
+interpolation?
+!interpolation?
+keywords?
+!keywords?
+lambda?
+!lambda?
+lambda_literal?
+!lambda_literal?
+lambda_or_proc?
+!lambda_or_proc?
+logical_operator?
+!logical_operator?
+macro?
+!macro?
+modifier_form?
+!modifier_form?
+module_name?
+!module_name?
+multiline?
+!multiline?
+negation_method?
+!negation_method?
+non_bare_access_modifier?
+!non_bare_access_modifier?
+operator_method?
+!operator_method?
+parent?
+!parent?
+parenthesized?
+!parenthesized?
+parenthesized_call?
+!parenthesized_call?
+percent_literal?
+!percent_literal?
+predicate_method?
+!predicate_method?
+prefix_bang?
+!prefix_bang?
+prefix_not?
+!prefix_not?
+proc?
+!proc?
+recursive_basic_literal?
+!recursive_basic_literal?
+recursive_literal?
+!recursive_literal?
+relative?
+!relative?
+rest_argument?
+!rest_argument?
+root?
+!root?
+safe_navigation?
+!safe_navigation?
+self_receiver?
+!self_receiver?
+semantic_operator?
+!semantic_operator?
+setter_method?
+!setter_method?
+sign?
+!sign?
+single_line?
+!single_line?
+single_quoted?
+!single_quoted?
+slash_literal?
+!slash_literal?
+special_modifier?
+!special_modifier?
+splat_argument?
+!splat_argument?
+square_brackets?
+!square_brackets?
+ternary?
+!ternary?
+then?
+!then?
+unary_operation?
+!unary_operation?
+unless?
+!unless?
+value_omission?
+!value_omission?
+value_used?
+!value_used?
+blank?
+({int float str sym rational complex const send} ... blank?)
+command?(:foo)
+({int float str sym rational complex const send} ... command?(:foo))
+empty?
+({int float str sym rational complex const send} ... empty?)
+end_with?("b", "c")
+({int float str sym rational complex const send} ... end_with?("b", "c"))
+equal?(%0)
+({int float str sym rational complex const send} ... equal?(%0))
+even?
+({int float str sym rational complex const send} ... even?)
+global_const?(:Foo)
+({int float str sym rational complex const send} ... global_const?(:Foo))
+include?("a")
+({int float str sym rational complex const send} ... include?("a"))
+match?(:foo)
+({int float str sym rational complex const send} ... match?(:foo))
+method?(:foo)
+({int float str sym rational complex const send} ... method?(:foo))
+negative?
+({int float str sym rational complex const send} ... negative?)
+odd?
+({int float str sym rational complex const send} ... odd?)
+positive?
+({int float str sym rational complex const send} ... positive?)
+present?
+({int float str sym rational complex const send} ... present?)
+start_with?("a")
+({int float str sym rational complex const send} ... start_with?("a"))
+zero?
+({int float str sym rational complex const send} ... zero?)

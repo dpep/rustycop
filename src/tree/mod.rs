@@ -10,7 +10,7 @@ mod views;
 
 pub use dump::dump;
 pub use kind::Kind;
-use kind::Shape;
+pub(crate) use kind::Shape;
 pub use node::{Children, Descendants, Literal, Node, Slot, Slots};
 
 use crate::source::{Comment, Source, Span, Token};
