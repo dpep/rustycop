@@ -108,20 +108,20 @@ impl Fixer {
         self.remove(Span::new(end - size, end));
     }
 
-    pub fn is_empty(&self) -> bool {
+    pub(crate) fn is_empty(&self) -> bool {
         self.root.is_empty()
     }
 
     /// The edits in the order RuboCop lists them: an insertion on either side
     /// of a replacement is an edit of its own.
-    pub fn into_edits(self) -> Vec<(Span, String)> {
+    pub(crate) fn into_edits(self) -> Vec<(Span, String)> {
         let mut edits = Vec::new();
         self.root.into_edits(&mut edits);
         edits
     }
 
     /// The source with the edits made.
-    pub fn apply(self, source: &str) -> String {
+    pub(crate) fn apply(self, source: &str) -> String {
         let mut out = String::with_capacity(source.len());
         let mut done = 0;
         for (at, text) in self.into_edits() {

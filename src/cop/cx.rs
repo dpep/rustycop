@@ -272,10 +272,15 @@ impl<'a> Cx<'a> {
         state.expect("states are stored by their type")
     }
 
+    /// Reports a node, token, comment or span, once: what this cop already reported is
+    /// left out.
     pub fn offense(&mut self, at: impl Into<Span>, message: impl Into<Cow<'static, str>>) {
         self.offense_with_fix(at, message, |_, _| {});
     }
 
+    /// `fix` runs at once, in every mode, unless this cop already reported the range or
+    /// a directive covers it: whether an offense is correctable is part of a plain lint
+    /// run's output. Without an edit it isn't.
     pub fn offense_with_fix(
         &mut self,
         at: impl Into<Span>,
@@ -290,10 +295,8 @@ impl<'a> Cx<'a> {
         self.report(offense, fix);
     }
 
-    /// Runs `fix` at once, in every mode, unless this cop already reported the
-    /// range or a directive covers it: whether an offense is correctable is
-    /// part of a plain lint run's output.
-    pub fn report(&mut self, offense: Offense, fix: impl FnOnce(&mut Fixer, &mut Self)) {
+    /// `offense_with_fix`, with a severity.
+    pub(crate) fn report(&mut self, offense: Offense, fix: impl FnOnce(&mut Fixer, &mut Self)) {
         let at = offense.at;
         if !self.scratch.reported.insert((self.cop, at)) {
             return;

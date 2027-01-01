@@ -85,11 +85,7 @@ flat. Children of `i` start at `i + 1`; `next` skips a subtree.
 ### D2. One linear scan, dispatched by kind and call name
 
 ```rust
-pub struct CopDef {
-    pub name: Cow<'static, str>,
-    pub meta: CopMeta,
-    pub new: Arc<dyn Fn(&CopConfig) -> Result<Box<dyn Cop>, ConfigError> + Send + Sync>,
-}
+CopDef::new("Style/Foo", |config: &CopConfig| Ok(Foo { max: config.limit("Max")? })).min_ruby(3, 1)
 
 pub trait Cop: Send + Sync {
     fn interests(&self) -> Interests;
@@ -125,7 +121,8 @@ Interests::new().tokens()                    // the cop calls `cx.tokens()`
 - A panic in a cop becomes a reported cop error for that file. Only the callback that panicked is lost.
 - A hook that a cop doesn't override is called once per plan, and then no more.
 - The engine has two halves, `Worker::parse` and `Worker::scan`, since the directives between them pick the
-  plan. `rustycop::testing::lint` runs one cop on a string through the same path.
+  plan. `rustycop::testing::lint` runs one cop on a string through the same path. `check` does that for a plugin's cop,
+  under a `.rubocop.yml`.
 
 ### D3. A cop computes its fix when it reports
 

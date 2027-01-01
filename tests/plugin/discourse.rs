@@ -8,12 +8,8 @@ use rustycop::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, NodeId, Part, Plu
 pub(crate) const COP: &str = "Discourse/Services/EmptyLinesAroundBlocks";
 
 pub(crate) fn plugin() -> Plugin {
-    Plugin {
-        name: "rubocop-discourse".into(),
-        version: "4.6.0".into(),
-        default_yml: include_str!("default.yml").into(),
-        cops: vec![CopDef::new(COP, |_| Ok(EmptyLinesAroundBlocks))],
-    }
+    Plugin::new("rubocop-discourse", "4.6.0", include_str!("default.yml"))
+        .cop(CopDef::new(COP, |_| Ok(EmptyLinesAroundBlocks)))
 }
 
 /// ```ruby

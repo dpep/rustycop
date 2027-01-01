@@ -35,12 +35,13 @@ pub trait Cop: Send + Sync {
 
 pub(crate) type NewCop = dyn Fn(&CopConfig) -> Result<Box<dyn Cop>, ConfigError> + Send + Sync;
 
+/// A cop's name, and how it is made.
 #[derive(Clone)]
+#[non_exhaustive]
 pub struct CopDef {
     pub name: Cow<'static, str>,
-    pub meta: CopMeta,
-    /// Called once per resolved config: parse options and regexes here.
-    pub new: Arc<NewCop>,
+    pub(crate) meta: CopMeta,
+    pub(crate) new: Arc<NewCop>,
 }
 
 impl CopDef {
@@ -71,28 +72,48 @@ impl CopDef {
 }
 
 #[derive(Clone, Debug, Default)]
-pub struct CopMeta {
-    pub min_ruby: Option<(u8, u8)>,
-    pub max_ruby: Option<(u8, u8)>,
+pub(crate) struct CopMeta {
+    pub(crate) min_ruby: Option<(u8, u8)>,
+    pub(crate) max_ruby: Option<(u8, u8)>,
 }
 
 impl CopMeta {
     /// Whether the cop has anything to say to code for this Ruby.
-    pub fn supports(&self, ruby: (u8, u8)) -> bool {
+    pub(crate) fn supports(&self, ruby: (u8, u8)) -> bool {
         self.min_ruby.is_none_or(|min| min <= ruby) && self.max_ruby.is_none_or(|max| ruby <= max)
     }
 }
 
 /// Cops and their `default.yml`, for `cli::main_with`.
 pub struct Plugin {
-    /// What config may list under `plugins`, such as `rubocop-discourse`.
-    pub name: Cow<'static, str>,
-    pub version: Cow<'static, str>,
-    pub default_yml: Cow<'static, str>,
-    pub cops: Vec<CopDef>,
+    pub(crate) name: Cow<'static, str>,
+    pub(crate) version: Cow<'static, str>,
+    pub(crate) default_yml: Cow<'static, str>,
+    pub(crate) cops: Vec<CopDef>,
 }
 
 impl Plugin {
+    /// `name` is what config may list under `plugins`, such as `rubocop-discourse`.
+    /// `default_yml` has a section for each cop, with the defaults of its options.
+    pub fn new(
+        name: impl Into<Cow<'static, str>>,
+        version: impl Into<Cow<'static, str>>,
+        default_yml: impl Into<Cow<'static, str>>,
+    ) -> Self {
+        Self {
+            name: name.into(),
+            version: version.into(),
+            default_yml: default_yml.into(),
+            cops: Vec::new(),
+        }
+    }
+
+    #[must_use]
+    pub fn cop(mut self, cop: CopDef) -> Self {
+        self.cops.push(cop);
+        self
+    }
+
     pub(crate) fn config(&self) -> PluginConfig {
         let info = |cop: &CopDef| CopInfo {
             corrects: None,
@@ -246,11 +267,11 @@ impl Severity {
 }
 
 #[derive(Clone, Debug)]
-pub struct Offense {
-    pub at: Span,
-    pub message: Cow<'static, str>,
+pub(crate) struct Offense {
+    pub(crate) at: Span,
+    pub(crate) message: Cow<'static, str>,
     /// `None` uses the configured or default severity.
-    pub severity: Option<Severity>,
+    pub(crate) severity: Option<Severity>,
 }
 
 #[cfg(test)]

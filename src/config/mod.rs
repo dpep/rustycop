@@ -139,17 +139,23 @@ impl Config {
         }
     }
 
-    /// RuboCop's defaults and a plugin's, for a project in `/project`.
-    pub(crate) fn of_plugin(plugin: PluginConfig) -> Result<Arc<Self>, LoadError> {
+    /// The config of a project in `/project` with this `.rubocop.yml`. What would be
+    /// a warning is an error.
+    pub(crate) fn of_plugin(plugin: PluginConfig, yaml: &str) -> Result<Arc<Self>, LoadError> {
         let env = Env {
             cwd: PROJECT.into(),
             ..Env::default()
         };
         let options = LoadOptions {
             plugins: [plugin].into(),
+            files: Arc::new([(format!("{PROJECT}/.rubocop.yml"), yaml.to_owned())].into()),
             ..LoadOptions::default()
         };
-        ConfigStore::new(env, options, None, true)?.for_cwd()
+        let mut store = ConfigStore::new(env, options, None, false)?;
+        match &*store.take_warnings() {
+            [] => store.for_cwd(),
+            warnings => Err(LoadError::Invalid(warnings.join("\n"))),
+        }
     }
 
     pub(crate) fn registry(&self) -> &Registry {

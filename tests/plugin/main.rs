@@ -1,14 +1,13 @@
 //! What a crate with its own cops can do through the public API.
 
+mod acme;
 mod discourse;
 
 use discourse::{COP, plugin};
-use rustycop::testing::{Report, default_config, lint};
+use rustycop::testing::{Report, check};
 
 fn report(source: &str) -> Report {
-    let plugin = plugin();
-    let config = default_config(&plugin, COP).unwrap();
-    lint(&plugin.cops[0], &config, None, source).unwrap()
+    check(&plugin(), COP, "", source).unwrap()
 }
 
 fn service(steps: &str) -> String {
@@ -46,4 +45,40 @@ fn other_code_is_left_alone() {
     assert_eq!(offenses(&service(spaced)), []);
     let crowded = "  model :a\n  params do\n    b\n  end\n  step :c\n";
     assert_eq!(offenses(&format!("class A\n{crowded}end\n")), []);
+}
+
+fn wrong(cop: &str, config: &str, source: &str) -> String {
+    check(&acme::plugin(), cop, config, source)
+        .unwrap_err()
+        .to_string()
+}
+
+#[test]
+fn a_test_has_the_projects_options() {
+    let lines = |config: &str| {
+        let report = check(
+            &acme::plugin(),
+            "Acme/NoSleep",
+            config,
+            "sleep 2\nsleep 9\n",
+        );
+        let offenses = report.unwrap().offenses.into_iter();
+        offenses
+            .map(|found| found.at.start_line)
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(lines(""), [1, 2]);
+    assert_eq!(lines("Acme/NoSleep: {Max: 5}"), [2]);
+}
+
+#[test]
+fn mistakes_in_a_test_are_errors() {
+    assert_eq!(
+        wrong("Acme/NoSlep", "", ""),
+        "rubocop-acme has no cop Acme/NoSlep; did you mean Acme/NoSleep?"
+    );
+    let error = wrong("Acme/NoSleep", "Acme/NoSleep: {Maxx: 5}", "");
+    assert!(error.contains("does not support Maxx parameter"), "{error}");
+    let error = wrong("Acme/NoSleep", "Acme/NoSleep: {Max: many}", "");
+    assert_eq!(error, "Acme/NoSleep: Max is not a number");
 }

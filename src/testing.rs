@@ -1,7 +1,7 @@
 //! Run one cop on one piece of source, in-process. For tests of cops.
 
 use crate::cli::lint::{File, Inspected, Native};
-use crate::config::{Config, ConfigError, CopConfig, CopSet, Selection, join};
+use crate::config::{Config, ConfigError, CopConfig, CopSet, Selection, join, similar};
 use crate::cop::{CopDef, Plugin};
 use crate::engine::{Failure, Plans, Worker};
 use crate::source::NO_FILE;
@@ -18,6 +18,8 @@ pub enum LintError {
     Config(ConfigError),
     /// The source doesn't parse: `Lint/Syntax`'s offenses, if we can tell.
     Source(Option<Report>),
+    /// The cop panicked.
+    Cop(CopError),
 }
 
 impl std::fmt::Display for LintError {
@@ -28,6 +30,9 @@ impl std::fmt::Display for LintError {
                 Some(offense) => f.write_str(&offense.message),
                 None => f.write_str("invalid source"),
             },
+            LintError::Cop(error) => {
+                write!(f, "{}: {} ({})", error.cop, error.message, error.thrown_at)
+            }
             LintError::Source(None) => f.write_str("source that only RuboCop can read"),
         }
     }
@@ -40,16 +45,50 @@ pub fn built_in_cops() -> Vec<CopDef> {
     crate::cops::all()
 }
 
-/// The config of a plugin's cop in a project that has none: RuboCop's defaults,
-/// with the plugin's.
+/// Lints `source` with one of a plugin's cops, in a project with this `.rubocop.yml`.
+/// The cop runs even if that is empty, or switches it off.
+///
+/// ```
+/// # use rustycop::plugin::{Cop, CopDef, Cx, Interests, Node, Plugin};
+/// # struct NoSleep(i64);
+/// # impl Cop for NoSleep {
+/// #     fn interests(&self) -> Interests { Interests::new().sends(&["sleep"]) }
+/// #     fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) { cx.offense(node, "No.") }
+/// # }
+/// # let defaults = "Acme/NoSleep: {Enabled: true, Max: 1}";
+/// # let plugin = Plugin::new("rubocop-acme", "1.0", defaults)
+/// #     .cop(CopDef::new("Acme/NoSleep", |config| Ok(NoSleep(config.limit("Max")?))));
+/// use rustycop::testing::check;
+///
+/// let report = check(&plugin, "Acme/NoSleep", "Acme/NoSleep: {Max: 5}", "sleep 9\n").unwrap();
+/// assert_eq!(report.offenses[0].at.start_line, 1);
+/// ```
 ///
 /// # Errors
-/// When the plugin's `default.yml` is invalid.
-pub fn default_config(plugin: &Plugin, cop: &str) -> Result<CopConfig, ConfigError> {
-    let config = Config::of_plugin(plugin.config());
-    Ok(config
-        .map_err(|error| ConfigError(error.to_string()))?
-        .cop(cop))
+/// When the plugin has no such cop, a config has a mistake or an option that the cop
+/// doesn't have, the source is invalid, or the cop panics.
+pub fn check(
+    plugin: &Plugin,
+    cop: &str,
+    config: &str,
+    source: impl Into<Vec<u8>>,
+) -> Result<Report, LintError> {
+    let rejected = |message| LintError::Config(ConfigError(message));
+    let Some(def) = plugin.cops.iter().find(|def| def.name == cop) else {
+        let names = plugin.cops.iter().map(|def| &*def.name);
+        let hint = match similar(cop, names).first() {
+            Some(name) => format!("; did you mean {name}?"),
+            None => String::new(),
+        };
+        return Err(rejected(format!("{} has no cop {cop}{hint}", plugin.name)));
+    };
+    let config = Config::of_plugin(plugin.config(), config);
+    let config = config.map_err(|error| rejected(error.to_string()))?;
+    let mut report = lint(def, &config.cop(cop), None, source)?;
+    match report.errors.is_empty() {
+        true => Ok(report),
+        false => Err(LintError::Cop(report.errors.remove(0))),
+    }
 }
 
 /// Lints `source` with one cop, as the command line does with `--only`. For directives,
