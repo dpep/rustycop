@@ -14,6 +14,7 @@ Take `Style/NilLambda`, with RuboCop checked out at `v1.93.0`:
 | Its specs | `spec/rubocop/cop/style/nil_lambda_spec.rb` |
 | What RuboCop answers to them | `tests/fixtures/rubocop/Style/NilLambda.json`, described in [the fixtures README](../tests/fixtures/README.md) |
 | Size, fix and mixins of every cop | [cop-inventory.tsv](internal/research/cop-inventory.tsv) |
+| What to port next, and which cops share helpers (`lane`) | [port-order.tsv](internal/research/port-order.tsv) |
 | Your port | `src/cops/style/nil_lambda.rs`; shared helpers in `src/cops/support/` |
 
 ## The loop
@@ -48,7 +49,10 @@ Take `Style/NilLambda`, with RuboCop checked out at `v1.93.0`:
 
    `tests/fallback/recorded.json` is RuboCop's side of runs in which it had the cops we lacked. If
    `recorded_projects_get_rubocops_report` then reports an offense of your cop twice, record it again with
-   `script/fallback/compare.py --record`.
+   `script/fallback/compare.py --record`. Set `TMPDIR` to a small directory for it: RuboCop looks for a gemspec in all
+   directories above a project.
+
+   For a cop with options, `script/fallback/compare.py --name generate` checks todo files against RuboCop's.
 
 ## A cop to copy
 

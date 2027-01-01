@@ -283,8 +283,12 @@ means with RuboCop.
 ### D9. Performance budget
 
 About 210 CPU ms per 1,000 files for 600 cops, five times read + parse + lower. That leaves about 0.24 ms per cop
-per 1,000 files. Cop bodies are unmeasured, so the ten costliest cops in rbcop are ported early to
-test it.
+per 1,000 files.
+
+The cops that cost RuboCop most cost more than that here, and the others less: 600 cops are expected to take four times
+read + parse + lower, and between two and a half and six times. What decides it is the kind of cop. One that looks at
+every call costs 3 to 8%, one that reads tokens 2 to 3%, and one that starts from a rare name or node below 0.5%.
+`docs/internal/research/port-order.tsv` ranks the cops left to port by their share of RuboCop's time.
 
 ### D10. Todo files are generated here
 
