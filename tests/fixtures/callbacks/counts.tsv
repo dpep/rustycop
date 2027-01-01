@@ -64,10 +64,13 @@ Lint/AmbiguousAssignment	266
 Lint/AmbiguousBlockAssociation	93
 Lint/AmbiguousOperator	4
 Lint/AmbiguousRegexpLiteral	4
+Lint/BooleanSymbol	155
 Lint/Debugger	6
+Lint/DuplicateHashKey	35
 Lint/DuplicateMagicComment	4
 Lint/DuplicateMethods	129
 Lint/DuplicateRequire	9
+Lint/InterpolationCheck	382
 Lint/OrderedMagicComments	4
 Lint/ParenthesesAsGroupedExpression	180
 Lint/RequireParentheses	135
@@ -95,6 +98,7 @@ Naming/MethodName	158
 Naming/PredicateMethod	114
 Naming/VariableName	940
 Naming/VariableNumber	649
+Style/BarePercentLiterals	382
 Style/BlockDelimiters	93
 Style/CharacterLiteral	340
 Style/CommentedKeyword	4
@@ -102,6 +106,7 @@ Style/ConditionalAssignment	101
 Style/DirectiveScope	4
 Style/FileNull	340
 Style/FrozenStringLiteralComment	4
+Style/GlobalStdStream	0
 Style/GuardClause	215
 Style/HashEachMethods	18
 Style/HashSyntax	35
@@ -113,12 +118,17 @@ Style/LineEndConcatenation	4
 Style/NestedParenthesizedCalls	943
 Style/NestedTernaryOperator	101
 Style/PercentLiteralDelimiters	584
+Style/PercentQLiterals	340
 Style/RedundantArgument	14
 Style/RedundantParentheses	184
+Style/RedundantPercentQ	382
 Style/RedundantSelf	13
 Style/RedundantStringEscape	340
 Style/Semicolon	184
 Style/StringLiterals	383
 Style/StringLiteralsInInterpolation	340
+Style/SymbolLiteral	155
 Style/TrailingCommaInArguments	943
+Style/TrailingCommaInArrayLiteral	46
+Style/TrailingCommaInHashLiteral	35
 Style/WhileUntilModifier	3

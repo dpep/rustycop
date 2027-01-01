@@ -1,0 +1,25 @@
+{
+"cop": "Style/SymbolLiteral",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/SymbolLiteral.rb:1", "ruby": "3.4",
+"source": [
+"[:\"é\", :\"a\", :'a_1', :\"A?\", :\"1a\", :\"_\", :\"a b\", :\"a#{é}\", :a, :\"\", :\"aé\", :\"a",
+"b\"]",
+"{ \"a\": 1, 'b': 2, :\"c\" => 3 }",
+"%i[\"a\" 'b']",
+"alias :\"a\" :'b'",
+""],
+"offenses": [
+{"at":[1,8,1,11,4],"severity":"convention","message":"Do not use strings for word-like symbol literals.","correctable":true,"safe":true,"edits":[[7,11,":a"]]},
+{"at":[1,14,1,19,6],"severity":"convention","message":"Do not use strings for word-like symbol literals.","correctable":true,"safe":true,"edits":[[13,19,":a_1"]]},
+{"at":[1,36,1,39,4],"severity":"convention","message":"Do not use strings for word-like symbol literals.","correctable":true,"safe":true,"edits":[[35,39,":_"]]},
+{"at":[3,19,3,22,4],"severity":"convention","message":"Do not use strings for word-like symbol literals.","correctable":true,"safe":true,"edits":[[101,105,":c"]]},
+{"at":[5,7,5,10,4],"severity":"convention","message":"Do not use strings for word-like symbol literals.","correctable":true,"safe":true,"edits":[[131,135,":a"]]},
+{"at":[5,12,5,15,4],"severity":"convention","message":"Do not use strings for word-like symbol literals.","correctable":true,"safe":true,"edits":[[136,140,":b"]]}]}
+]
+}

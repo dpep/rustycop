@@ -1,5 +1,6 @@
 // Written by script/cops.py.
 
+mod bare_percent_literals;
 mod block_delimiters;
 mod character_literal;
 mod commented_keyword;
@@ -7,6 +8,7 @@ mod conditional_assignment;
 mod directive_scope;
 mod file_null;
 mod frozen_string_literal_comment;
+mod global_std_stream;
 mod guard_clause;
 mod hash_each_methods;
 mod hash_syntax;
@@ -18,19 +20,25 @@ mod line_end_concatenation;
 mod nested_parenthesized_calls;
 mod nested_ternary_operator;
 mod percent_literal_delimiters;
+mod percent_q_literals;
 mod redundant_argument;
 mod redundant_parentheses;
+mod redundant_percent_q;
 mod redundant_self;
 mod redundant_string_escape;
 mod semicolon;
 mod string_literals;
 mod string_literals_in_interpolation;
+mod symbol_literal;
 mod trailing_comma_in_arguments;
+mod trailing_comma_in_array_literal;
+mod trailing_comma_in_hash_literal;
 mod while_until_modifier;
 
 use crate::plugin::CopDef;
 
 pub(super) fn add_to(cops: &mut Vec<CopDef>) {
+    cops.push(bare_percent_literals::def());
     cops.push(block_delimiters::def());
     cops.push(character_literal::def());
     cops.push(commented_keyword::def());
@@ -38,6 +46,7 @@ pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(directive_scope::def());
     cops.push(file_null::def());
     cops.push(frozen_string_literal_comment::def());
+    cops.push(global_std_stream::def());
     cops.push(guard_clause::def());
     cops.push(hash_each_methods::def());
     cops.push(hash_syntax::def());
@@ -49,13 +58,18 @@ pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(nested_parenthesized_calls::def());
     cops.push(nested_ternary_operator::def());
     cops.push(percent_literal_delimiters::def());
+    cops.push(percent_q_literals::def());
     cops.push(redundant_argument::def());
     cops.push(redundant_parentheses::def());
+    cops.push(redundant_percent_q::def());
     cops.push(redundant_self::def());
     cops.push(redundant_string_escape::def());
     cops.push(semicolon::def());
     cops.push(string_literals::def());
     cops.push(string_literals_in_interpolation::def());
+    cops.push(symbol_literal::def());
     cops.push(trailing_comma_in_arguments::def());
+    cops.push(trailing_comma_in_array_literal::def());
+    cops.push(trailing_comma_in_hash_literal::def());
     cops.push(while_until_modifier::def());
 }

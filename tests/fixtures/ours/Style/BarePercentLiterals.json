@@ -1,0 +1,39 @@
+{
+"cop": "Style/BarePercentLiterals",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "bare_percent",
+"SupportedStyles": ["percent_q","bare_percent"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/BarePercentLiterals.rb:1", "ruby": "3.4",
+"source": [
+"%Q(é) + %Q[#{é}] + %(é) + %q(é) + \"%Q\" + '%Q(é)'",
+"%w[%Q(a) %Q[b]]",
+"%Q%é%",
+"%Q|a",
+"é|",
+"<<~A",
+"  %Q(é)",
+"A",
+""],
+"offenses": [
+{"at":[1,1,1,3,3],"severity":"convention","message":"Use `%` instead of `%Q`.","correctable":true,"safe":true,"edits":[[0,3,"%("]]},
+{"at":[1,9,1,11,3],"severity":"convention","message":"Use `%` instead of `%Q`.","correctable":true,"safe":true,"edits":[[8,11,"%["]]},
+{"at":[3,1,3,3,3],"severity":"convention","message":"Use `%` instead of `%Q`.","correctable":true,"safe":true,"edits":[[65,68,"%%"]]},
+{"at":[4,1,4,3,3],"severity":"convention","message":"Use `%` instead of `%Q`.","correctable":true,"safe":true,"edits":[[71,74,"%|"]]}]},
+{"spec": "ours/Style/BarePercentLiterals.rb:10", "ruby": "3.4", "config": {"Style/BarePercentLiterals":{"EnforcedStyle":"percent_q"}},
+"source": [
+"%(é) + %[#{é}] + %Q(é) + %q(é) + \"%(é)\"",
+"%!é!",
+"%_é_",
+"%w[%(a) %[b]]",
+""],
+"offenses": [
+{"at":[1,1,1,2,2],"severity":"convention","message":"Use `%Q` instead of `%`.","correctable":true,"safe":true,"edits":[[0,2,"%Q("]]},
+{"at":[1,8,1,9,2],"severity":"convention","message":"Use `%Q` instead of `%`.","correctable":true,"safe":true,"edits":[[7,9,"%Q["]]},
+{"at":[2,1,2,2,2],"severity":"convention","message":"Use `%Q` instead of `%`.","correctable":true,"safe":true,"edits":[[40,42,"%Q!"]]}]}
+]
+}

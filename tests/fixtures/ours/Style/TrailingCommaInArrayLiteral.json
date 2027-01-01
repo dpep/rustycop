@@ -1,0 +1,81 @@
+{
+"cop": "Style/TrailingCommaInArrayLiteral",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyleForMultiline": "no_comma",
+"SupportedStylesForMultiline": ["comma","consistent_comma","diff_comma","no_comma"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/TrailingCommaInArrayLiteral.rb:1", "ruby": "3.4",
+"source": [
+"é = ['é', 'ü', ]",
+"é = %w[é, ü,]",
+"é, = 1, 2",
+"é[1,]",
+"é = [",
+"  <<~A,",
+"    ü,",
+"  A",
+"]",
+""],
+"offenses": [
+{"at":[1,14,1,14,1],"severity":"convention","message":"Avoid comma after the last item of an array.","correctable":true,"safe":true,"edits":[[13,14,""]]},
+{"at":[6,7,6,7,1],"severity":"convention","message":"Avoid comma after the last item of an array.","correctable":true,"safe":true,"edits":[[59,60,""]]}]},
+{"spec": "ours/Style/TrailingCommaInArrayLiteral.rb:11", "ruby": "3.4", "config": {"Style/TrailingCommaInArrayLiteral":{"EnforcedStyleForMultiline":"comma"}},
+"source": [
+"é = [",
+"  'é',",
+"  'ü'",
+"]",
+"é = [",
+"  'é', 'ü',",
+"]",
+"é = %w[",
+"  a",
+"  b",
+"]",
+"é = [",
+"  <<~A.b",
+"    ü",
+"  A",
+"]",
+"é = [",
+"  a: 1",
+"]",
+""],
+"offenses": [
+{"at":[3,3,3,5,3],"severity":"convention","message":"Put a comma after the last item of a multiline array.","correctable":true,"safe":true,"edits":[[18,18,","]]},
+{"at":[6,11,6,11,1],"severity":"convention","message":"Avoid comma after the last item of an array, unless each item is on its own line.","correctable":true,"safe":true,"edits":[[37,38,""]]},
+{"at":[13,3,13,8,6],"severity":"convention","message":"Put a comma after the last item of a multiline array.","correctable":true,"safe":true,"edits":[[73,73,","]]},
+{"at":[18,3,18,6,4],"severity":"convention","message":"Put a comma after the last item of a multiline array.","correctable":true,"safe":true,"edits":[[98,98,","]]}]},
+{"spec": "ours/Style/TrailingCommaInArrayLiteral.rb:31", "ruby": "3.4", "config": {"Style/TrailingCommaInArrayLiteral":{"EnforcedStyleForMultiline":"consistent_comma"}},
+"source": [
+"é = ['é',",
+"     'ü']",
+"é = [",
+"  'é', 'ü' # é,",
+"]",
+"é = [a {",
+"  1",
+"}]",
+""],
+"offenses": [
+{"at":[2,6,2,8,3],"severity":"convention","message":"Put a comma after the last item of a multiline array.","correctable":true,"safe":true,"edits":[[18,18,","]]},
+{"at":[4,8,4,10,3],"severity":"convention","message":"Put a comma after the last item of a multiline array.","correctable":true,"safe":true,"edits":[[36,36,","]]}]},
+{"spec": "ours/Style/TrailingCommaInArrayLiteral.rb:40", "ruby": "3.4", "config": {"Style/TrailingCommaInArrayLiteral":{"EnforcedStyleForMultiline":"diff_comma"}},
+"source": [
+"é = ['é',",
+"     'ü']",
+"é = [",
+"  'é', 'ü' # é,",
+"]",
+"é = ['é',",
+"     'ü',]",
+""],
+"offenses": [
+{"at":[4,8,4,10,3],"severity":"convention","message":"Put a comma after the last item of a multiline array.","correctable":true,"safe":true,"edits":[[36,36,","]]},
+{"at":[7,9,7,9,1],"severity":"convention","message":"Avoid comma after the last item of an array, unless that item immediately precedes a newline.","correctable":true,"safe":true,"edits":[[62,63,""]]}]}
+]
+}

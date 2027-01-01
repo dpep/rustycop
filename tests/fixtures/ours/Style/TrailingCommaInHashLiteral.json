@@ -1,0 +1,83 @@
+{
+"cop": "Style/TrailingCommaInHashLiteral",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyleForMultiline": "no_comma",
+"SupportedStylesForMultiline": ["comma","consistent_comma","diff_comma","no_comma"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/TrailingCommaInHashLiteral.rb:1", "ruby": "3.4",
+"source": [
+"é = { é: 'ü', }",
+"é = { é: 1, **b, } # é",
+"é(é: 1, b: 2,)",
+"é(1, { é: 1, })",
+"é = {",
+"  é: <<~A,",
+"    ü,",
+"  A",
+"}",
+""],
+"offenses": [
+{"at":[1,13,1,13,1],"severity":"convention","message":"Avoid comma after the last item of a hash.","correctable":true,"safe":true,"edits":[[12,13,""]]},
+{"at":[2,16,2,16,1],"severity":"convention","message":"Avoid comma after the last item of a hash.","correctable":true,"safe":true,"edits":[[31,32,""]]},
+{"at":[4,12,4,12,1],"severity":"convention","message":"Avoid comma after the last item of a hash.","correctable":true,"safe":true,"edits":[[65,66,""]]},
+{"at":[6,10,6,10,1],"severity":"convention","message":"Avoid comma after the last item of a hash.","correctable":true,"safe":true,"edits":[[85,86,""]]}]},
+{"spec": "ours/Style/TrailingCommaInHashLiteral.rb:11", "ruby": "3.4", "config": {"Style/TrailingCommaInHashLiteral":{"EnforcedStyleForMultiline":"comma"}},
+"source": [
+"é = {",
+"  é: 1,",
+"  ü: 'é'",
+"}",
+"é = {",
+"  é: 1, ü: 'é'",
+"}",
+"é = { é: 1,",
+"      ü: 'é', }",
+"é = {",
+"  é: [",
+"    'é'",
+"  ]",
+"}",
+"é = {",
+"  é: <<~A",
+"    ü",
+"  A",
+"}",
+""],
+"offenses": [
+{"at":[3,3,3,8,6],"severity":"convention","message":"Put a comma after the last item of a multiline hash.","correctable":true,"safe":true,"edits":[[22,22,","]]},
+{"at":[9,13,9,13,1],"severity":"convention","message":"Avoid comma after the last item of a hash, unless each item is on its own line.","correctable":true,"safe":true,"edits":[[72,73,""]]},
+{"at":[13,3,13,3,1],"severity":"convention","message":"Put a comma after the last item of a multiline hash.","correctable":true,"safe":true,"edits":[[100,100,","]]},
+{"at":[16,3,16,9,7],"severity":"convention","message":"Put a comma after the last item of a multiline hash.","correctable":true,"safe":true,"edits":[[118,118,","]]}]},
+{"spec": "ours/Style/TrailingCommaInHashLiteral.rb:31", "ruby": "3.4", "config": {"Style/TrailingCommaInHashLiteral":{"EnforcedStyleForMultiline":"consistent_comma"}},
+"source": [
+"é = { é: 1,",
+"      ü: 'é' }",
+"é = {",
+"  é: 1, ü: 'é' # é,",
+"}",
+"é = { é: [",
+"  1",
+"] }",
+""],
+"offenses": [
+{"at":[2,7,2,12,6],"severity":"convention","message":"Put a comma after the last item of a multiline hash.","correctable":true,"safe":true,"edits":[[24,24,","]]},
+{"at":[4,9,4,14,6],"severity":"convention","message":"Put a comma after the last item of a multiline hash.","correctable":true,"safe":true,"edits":[[47,47,","]]}]},
+{"spec": "ours/Style/TrailingCommaInHashLiteral.rb:40", "ruby": "3.4", "config": {"Style/TrailingCommaInHashLiteral":{"EnforcedStyleForMultiline":"diff_comma"}},
+"source": [
+"é = { é: 1,",
+"      ü: 'é' }",
+"é = {",
+"  é: 1, ü: 'é' # é,",
+"}",
+"é = { é: 1,",
+"      ü: 'é', }",
+""],
+"offenses": [
+{"at":[4,9,4,14,6],"severity":"convention","message":"Put a comma after the last item of a multiline hash.","correctable":true,"safe":true,"edits":[[47,47,","]]},
+{"at":[7,13,7,13,1],"severity":"convention","message":"Avoid comma after the last item of a hash, unless that item immediately precedes a newline.","correctable":true,"safe":true,"edits":[[79,80,""]]}]}
+]
+}
