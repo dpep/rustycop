@@ -879,6 +879,15 @@ impl<'x, 'l> Lowerer<'x, 'l> {
                 let before = std::mem::replace(&mut self.home, home);
                 let value = self.value(value);
                 self.home = before;
+                let of = name.rsplit("::").next().unwrap_or(name);
+                let path = format!("{}::{of}", self.modules[home].path);
+                let value = match value {
+                    Err(_) | Ok(Const::Partly(_)) => {
+                        let known = self.library.constants.get(&path).cloned();
+                        known.map_or(value, Ok)
+                    }
+                    value => value,
+                };
                 match value {
                     Ok(value) => {
                         self.program.constants.push(value);
@@ -890,7 +899,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             None => match name.trim_start_matches("::") {
                 "Float::INFINITY" => Ok(Const::Float(f64::INFINITY)),
                 "File::SEPARATOR" => Ok(Const::Str("/".into())),
-                _ => Err(()),
+                path => self.library.constants.get(path).cloned().ok_or(()),
             }
             .map(|value| {
                 self.program.constants.push(value);
@@ -1191,8 +1200,18 @@ impl<'x, 'l> Lowerer<'x, 'l> {
                 let is_nil = method_call(value, Method::IsNil, Vec::new(), at);
                 method_call(is_nil, Method::Not, Vec::new(), at)
             }
+            Kind::Defined if self.is_known_to_ruby(node) => Expr::Str("constant".into()),
             kind => self.escape(node, format!("`{}`", kind.name())),
         }
+    }
+
+    /// Whether this is `defined?` of a constant that Ruby has given the value of.
+    fn is_known_to_ruby(&self, node: Node<'l>) -> bool {
+        let name = node.first_child().and_then(constant_name);
+        name.is_some_and(|name| {
+            let constants = &self.library.constants;
+            constants.contains_key(name.trim_start_matches("::"))
+        })
     }
 
     /// A variable of the class body, in a constant or a pattern there.

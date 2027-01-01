@@ -35,7 +35,8 @@ $stdin.each_line(chomp: true) do |path|
       cop = cop.new(config)
       next unless cop.relevant_file?(path)
 
-      report = RuboCop::Cop::Commissioner.new([cop], [], raise_error: true).investigate(source)
+      forces = RuboCop::Cop::Team.forces_for([cop])
+      report = RuboCop::Cop::Commissioner.new([cop], forces, raise_error: true).investigate(source)
       line["offenses"] = Recording.offenses(report.offenses.sort)
       next if line["offenses"].empty?
     rescue StandardError => e

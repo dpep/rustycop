@@ -652,7 +652,8 @@ impl Project {
         let output = self.run("", &["--explain", "House/Rule"]);
         let text = String::from_utf8(output.stdout).unwrap();
         let line = text.lines().find(|line| line.contains("Run by:"));
-        let line = line.unwrap_or_else(|| panic!("{text}"));
+        let line =
+            line.unwrap_or_else(|| panic!("{text}{}", String::from_utf8_lossy(&output.stderr)));
         line.replace(self.root.to_str().unwrap(), "@")
     }
 }
@@ -680,8 +681,11 @@ fn a_cop_that_agreed_with_rubocop_runs_here_and_rubocop_confirms_what_it_finds()
     assert_eq!(project.log(), "", "nothing was found in a.rb");
     project.write("a.rb", "HOUSE = 2\n");
     let both = format!("{}{FOUND}", FOUND.replace("b.rb", "a.rb"));
-    assert_eq!(project.lint("", &[]).1, both);
+    let (_, out, err) = project.lint("", &["--profile"]);
+    assert_eq!(out, both);
     assert_eq!(project.log(), "start\nsome a.rb House/Rule\n");
+    let why = "House/Rule needed it for 1 file: to confirm what rustycop found";
+    assert!(err.contains(why), "{err}");
     // A directive may switch on more cops than we know of.
     project.write("a.rb", "foo(1) # rubocop:enable House\n");
     project.lint("", &[]);
@@ -773,6 +777,95 @@ fn rubocop_is_not_asked_about_cops_that_it_would_not_call() {
         project.lint("", &[]);
         assert_eq!(project.log(), log, "{code}");
     }
+}
+
+/// Ruby's version and the project's gems have a say in them.
+#[test]
+fn a_cop_gets_the_constants_that_only_ruby_knows() {
+    let table = "constant\tRack::Utils::SYMBOL_TO_STATUS_CODE\thash\t:ok\t200\n";
+    let names = "constant\tRuboCop::Cop::House::Rule::NAMES\tset\t:HOUSE\n";
+    for (name, facts, is_read) in [
+        ("constants", format!("{table}{names}"), true),
+        ("constants-less", table.into(), false),
+    ] {
+        let project = readable(name, &facts);
+        let code = INTERPRETED.replace(
+            "node.name == :HOUSE\n        end",
+            "defined?(::Rack::Utils::SYMBOL_TO_STATUS_CODE) && NAMES.include?(node.name) && \
+                 ::Rack::Utils::SYMBOL_TO_STATUS_CODE.key(200) == :ok\n        end; \
+                 NAMES = Enumerable.instance_methods.to_set",
+        );
+        project.write("cops/house.rb", &code);
+        assert_eq!(project.lint_all(""), FOUND);
+        let line = project.run_by();
+        let has_agreed = line.contains("agreed on 2 files, with 1 offense");
+        assert_eq!(has_agreed, is_read, "{line}");
+    }
+}
+
+#[test]
+fn a_syntax_error_needs_no_ruby_for_cops_that_only_see_valid_files() {
+    let broken = "foo(\n";
+    for (name, facts, log) in [
+        ("broken", "need_syntax\tHouse/Quiet\tHouse/Rule\n", ""),
+        (
+            "broken-other",
+            "need_syntax\tHouse/Quiet\n",
+            "start\nsome a.rb House/Rule\nwhole a.rb\n",
+        ),
+    ] {
+        let project = readable(name, facts);
+        let config = std::fs::read_to_string(project.root.join(".rubocop.yml")).unwrap();
+        let config = config.replace("{Exclude", "{TargetRubyVersion: 3.4, Exclude");
+        project.write(".rubocop.yml", &config);
+        assert_eq!(project.lint_all(""), FOUND);
+        project.log();
+        project.write("a.rb", broken);
+        let (_, out, _) = project.lint("", &[]);
+        assert_eq!(project.log(), log);
+        // The fake parses nothing, so its answer is that there is no error.
+        assert_eq!(out.contains("@/a.rb:1:5: F: Lint/Syntax:"), log.is_empty());
+    }
+}
+
+/// As the cops of rubocop-rails that look at the schema.
+#[test]
+fn a_verdict_rests_on_what_the_cop_reads_besides_the_file() {
+    let project = readable("external", "");
+    let facts = std::fs::read_to_string(project.root.join("bin/facts")).unwrap();
+    let root = project.root.display();
+    let schema = |checksum: &str| {
+        project.write("schema.txt", checksum);
+        let more = format!("external\tHouse/Rule\t{checksum}\ndepends\tread\t{root}/schema.txt\n");
+        project.write("bin/facts", &format!("{facts}{more}"));
+    };
+    schema("1");
+    assert_eq!(project.lint_all(""), FOUND);
+    project.log();
+    project.write("a.rb", "foo(2)\n");
+    assert_eq!(project.lint("", &[]).1, FOUND);
+    assert_eq!(project.log(), "", "it runs here like any other");
+
+    // What either side found before is stale, and for the other cop it isn't.
+    schema("2");
+    assert_eq!(project.lint("", &[]).1, FOUND);
+    assert_eq!(
+        project.log(),
+        "start\nsome a.rb House/Rule\nsome b.rb House/Rule\n"
+    );
+    project.write("a.rb", "foo(3)\n");
+    let (_, out, err) = project.lint("", &["--profile"]);
+    assert_eq!(out, FOUND);
+    assert_eq!(project.log(), "start\nsome a.rb House/Rule\n");
+    let why = "House/Rule needed it for 1 file: no full run has compared it yet";
+    assert!(err.contains(why), "{err}");
+
+    // The next full run has all of RuboCop's results, and compares them.
+    assert_eq!(project.lint_all(""), FOUND);
+    assert_eq!(project.log(), "");
+    project.write("a.rb", "foo(4)\n");
+    assert_eq!(project.lint("", &[]).1, FOUND);
+    assert_eq!(project.log(), "");
 }
 
 /// Ruby must not outlive us, whatever ends us.

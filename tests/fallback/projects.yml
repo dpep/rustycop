@@ -75,11 +75,12 @@ read_cops:
   # The first run finds that these cops do the same here, and the later ones go by that.
   files:
     .rubocop.yml: |
-      require: [./lib/cops/mixin.rb, ./lib/cops/no_sleep.rb, ./lib/cops/long_name.rb, ./lib/cops/listed.rb]
+      require: [./lib/cops/mixin.rb, ./lib/cops/no_sleep.rb, ./lib/cops/long_name.rb, ./lib/cops/listed.rb, ./lib/cops/unread.rb]
       AllCops: {DisabledByDefault: true, SuggestExtensions: false, TargetRubyVersion: 3.3}
       House/NoSleep: {Enabled: true, Names: [sleep, nap]}
       House/LongName: {Enabled: true, Exclude: [lib/**/*]}
       House/Listed: {Enabled: true}
+      House/Unread: {Enabled: true}
       Style/StringLiterals: {Enabled: true}
     lib/cops/shape.rb: |
       module RuboCop
@@ -148,6 +149,23 @@ read_cops:
           module House
             class Listed < Base
               def external_dependency_checksum = Digest::SHA1.hexdigest(File.read('.rubocop.yml'))
+              def on_int(node) = (add_offense(node, message: 'Listed.') if node.value == 42)
+            end
+          end
+        end
+      end
+    lib/cops/unread.rb: |
+      module RuboCop
+        module Cop
+          module House
+            class Unread < Base
+              def self.joining_forces = VariableForce
+
+              def after_leaving_scope(scope, _table)
+                scope.variables.each_value do |variable|
+                  add_offense(variable.declaration_node, message: 'Unread.') unless variable.used?
+                end
+              end
             end
           end
         end
@@ -159,11 +177,14 @@ read_cops:
     app/b.rb: |
       name :abc
       puts 'fine'
-  run_here: [House/NoSleep, House/LongName]
+      y = 42
+  run_here: [House/NoSleep, House/LongName, House/Listed, House/Unread]
   runs:
     - []
     - edit: {app/b.rb: "name :abc\nputs 'still fine'\n"}
     - edit: {app/b.rb: "x = 1\n"}
+    - edit: {app/b.rb: "x = 1; x\n"}
+    - edit: {app/b.rb: "foo(\n"}
     - edit: {app/b.rb: "name :abcdef\nnap\n", app/c.rb: "puts \"a\"\n"}
     - args: [-A]
       edit: {app/b.rb: "nap\n"}
@@ -185,12 +206,19 @@ older_rails:
       AllCops: {DisabledByDefault: true, SuggestExtensions: false, TargetRubyVersion: 3.3}
       Rails/Exit: {Enabled: true}
       Rails/ApplicationRecord: {Enabled: true}
+      Rails/HttpStatus: {Enabled: true}
+      Rails/UnusedRenderContent: {Enabled: true}
       Style/StringLiterals: {Enabled: true}
     app/models/a.rb: |
       class A < ActiveRecord::Base
         def leave = exit("now")
       end
-  run_here: [Rails/Exit]
+    app/controllers/a.rb: |
+      class AController
+        def a = head(200)
+        def b = render(json: {}, status: :no_content)
+      end
+  run_here: [Rails/Exit, Rails/HttpStatus, Rails/UnusedRenderContent]
   runs:
     - []
     - edit: {app/models/b.rb: "class B < ApplicationRecord\n  def leave = exit\nend\n"}

@@ -103,6 +103,12 @@ impl Record {
         (!stale.is_empty()).then_some(Part::Some(stale))
     }
 
+    /// Whether this cop's results are from another checksum than the one now.
+    pub(super) fn is_stale(&self, cop: &str, checksums: &BTreeMap<String, String>) -> bool {
+        let known = self.externals.get(cop);
+        known.is_some_and(|known| checksums.get(cop).is_some_and(|now| *now != known.checksum))
+    }
+
     /// Takes in what RuboCop says now of `part`.
     pub(super) fn update(
         &mut self,
@@ -131,7 +137,9 @@ impl Record {
             self.externals.insert(cop.clone(), external);
         }
         match (&mut self.base, part) {
-            (Some(base), Part::Some(_)) => {
+            (Some(base), Part::Some(cops)) => {
+                base.here.retain(|cop| !cops.contains(cop));
+                base.idle.retain(|cop| !cops.contains(cop));
                 base.errors.append(&mut rest.errors);
                 base.warnings.append(&mut rest.warnings);
             }

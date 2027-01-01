@@ -133,14 +133,13 @@ impl Shared {
     }
 
     /// RuboCop's cops that might run here as well.
-    pub(super) fn candidates(&self, view: &View, facts: &Facts) -> BTreeSet<String> {
+    pub(super) fn candidates(&self, facts: &Facts) -> BTreeSet<String> {
         if self.conflict.is_some() {
             return BTreeSet::new();
         }
         let names = self.theirs.values().map(|(name, _)| name);
-        let is_plain =
-            |cop: &&String| !view.externals.contains_key(*cop) && !facts.changed.contains_key(*cop);
-        names.filter(is_plain).cloned().collect()
+        let names = names.filter(|cop| !facts.changed.contains_key(*cop));
+        names.cloned().collect()
     }
 
     /// Notes the cops that RuboCop has for nothing but what they find here.

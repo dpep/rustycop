@@ -87,6 +87,14 @@ impl<'r> Run<'r, '_, '_> {
                 }
                 Value::Bool(false)
             }
+            (Method::Key, [wanted]) => {
+                for (key, value) in dict.to_vec() {
+                    if self.eq(&value, wanted, at)? {
+                        return Ok(Some(key));
+                    }
+                }
+                Value::Nil
+            }
             (Method::Invert, []) => {
                 let inverted = Dict::new(Vec::new());
                 for (key, value) in dict.to_vec() {

@@ -137,7 +137,13 @@ impl<'r> Run<'r, '_, '_> {
                 Value::Node(node)
             }
             Method::Value if kind == Kind::Pair => slot(1),
-            Method::Value if kind == Kind::Dstr => return Ok(None),
+            Method::Value if kind == Kind::Dstr => match dstr_value(node) {
+                Some(text) => {
+                    self.allow_size(text.len(), x.call.at)?;
+                    Value::string(text)
+                }
+                None => return Ok(None),
+            },
             Method::Key | Method::Value => slot(0),
             Method::StrContent if kind == Kind::Str => slot(0),
             Method::StrContent => Value::Nil,
@@ -600,4 +606,16 @@ fn part_named(name: &str) -> Option<Part> {
         "assignment" => Part::Assignment,
         _ => return None,
     })
+}
+
+/// RuboCop's text of a string in parts, with the source of what it interpolates.
+fn dstr_value(node: Node<'_>) -> Option<String> {
+    let has_value = super::facts::nodes_with("value");
+    let part = |child: Node<'_>| match child.kind() {
+        Kind::Str => child.str_value().map(str::to_owned),
+        Kind::Dstr => dstr_value(child),
+        kind if has_value.contains(kind) => None,
+        _ => Some(child.source().to_owned()),
+    };
+    node.children().map(part).collect()
 }

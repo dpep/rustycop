@@ -401,3 +401,4 @@ Set.new(%w[a b]) { |name| :"to_#{name}" }.to_a
 [(1..3).cover?(3), (1...3).cover?(3), (1..).cover?(0)]
 [%i[a b c].difference(%i[b x]), [1, 2].difference([])]
 ['abc'.sub(/a(b)/, '[\&]'), 'abc'.sub(/a(b)/, '[\1]')]
+[{ a: 1, b: 2, c: 2 }.key(2), { a: 1 }.key(3), { a: 1, b: 2 }.invert.fetch_values(2, 1)]

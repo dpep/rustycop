@@ -55,6 +55,8 @@ pub(super) struct Facts {
     pub(super) places: HashMap<String, Vec<String>>,
     pub(super) registry: HashSet<String>,
     pub(super) corrections: Corrections,
+    /// Cops that RuboCop does not call for a file with a syntax error.
+    pub(super) need_syntax: BTreeSet<String>,
     /// Digest of the code behind the results.
     pub(super) code: String,
     /// Lines that `stamp` looks at again.
@@ -105,6 +107,10 @@ impl Facts {
                         facts.places.insert(path.clone(), place.into());
                     }
                 }
+                ("need_syntax", cops) => facts.need_syntax.extend(cops.iter().cloned()),
+                ("constant", [_, _, ..]) => {
+                    code.add(line);
+                }
                 ("misread", [name]) => facts.misread.push(name.clone()),
                 ("notice", [text]) => facts.notice.clone_from(text),
                 ("registry", names) => facts.registry = names.iter().cloned().collect(),
@@ -139,7 +145,8 @@ impl Facts {
         for line in self.text.lines() {
             let mut fields = wire::fields(line).into_iter();
             let kind = fields.next().unwrap_or_default();
-            let is_code = CLASSES.contains(&&*kind) || matches!(&*kind, "code" | "fixed");
+            let is_code =
+                CLASSES.contains(&&*kind) || matches!(&*kind, "code" | "fixed" | "constant");
             if !is_code || kind == "callbacks" {
                 continue;
             }
@@ -153,6 +160,7 @@ impl Facts {
             };
             match &*kind {
                 "source" => loaded.sources.push(first),
+                "constant" => loaded.constants.push((first, fields.collect())),
                 "code" | "fixed" => loaded.files.push(first),
                 "class" => {
                     loaded.classes.insert(first, fields.next());

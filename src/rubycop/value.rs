@@ -3,6 +3,7 @@
 use super::facts::Kinds;
 use super::ir::{Class, Given};
 use super::regex::{Match, Regex};
+use super::variables::Part;
 use crate::source::{Comment, Span};
 use crate::tree::{Literal, Node, Slot};
 use std::cell::RefCell;
@@ -114,6 +115,8 @@ pub(super) enum Value<'r> {
     Magic(Text<'r>),
     /// An enumerator that hands over arrays, each as one value.
     Groups(Rc<[Value<'r>]>),
+    /// Of `VariableForce`.
+    Part(Rc<Part<'r>>),
     /// Something real that nothing here can be done with. It says what it is.
     Opaque(&'static str),
 }
@@ -389,6 +392,12 @@ impl<'r> Value<'r> {
             Value::Anything | Value::OfKind(_) => "a lambda",
             Value::Partly(_) => "a list that only Ruby has all of",
             Value::Lvar(_) => "a node that the cop makes",
+            Value::Part(part) => match **part {
+                Part::Scope(_) => "a scope",
+                Part::Variable(_) => "a variable",
+                Part::Assignment(_) => "an assignment",
+                Part::Reference(_) => "a reference",
+            },
             Value::Magic(_) => "a magic comment",
         }
     }

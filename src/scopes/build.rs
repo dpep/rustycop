@@ -398,6 +398,7 @@ impl<'a> Builder<'a> {
             branch,
             is_reassigned: false,
             references: Vec::new(),
+            is_repeated: false,
         });
     }
 

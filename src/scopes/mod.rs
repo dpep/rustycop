@@ -80,6 +80,8 @@ struct AssignmentRec {
     branch: Option<NodeId>,
     is_reassigned: bool,
     references: Vec<NodeId>,
+    /// RuboCop has one of them more than once.
+    is_repeated: bool,
 }
 
 impl Table {
@@ -103,7 +105,9 @@ impl AssignmentRec {
 
     fn refer(&mut self, node: NodeId) {
         // A loop can use it for several reasons at once.
-        if self.references.last() != Some(&node) {
+        if self.references.last() == Some(&node) {
+            self.is_repeated = true;
+        } else {
             self.references.push(node);
         }
     }
@@ -372,6 +376,11 @@ impl<'a> Assignment<'a> {
     pub fn references(self) -> impl DoubleEndedIterator<Item = Node<'a>> + ExactSizeIterator {
         let nodes = self.rec.references.iter();
         nodes.map(move |&id| self.variable.ast.node(id))
+    }
+
+    /// Whether RuboCop's list of them is longer, as it has a loop once per reason.
+    pub(crate) fn has_repeated_references(self) -> bool {
+        self.rec.is_repeated
     }
 
     // --- what kind of assignment ---

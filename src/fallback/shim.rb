@@ -393,6 +393,19 @@ module Rustycop
         theirs.flat_map { |name, mod| describe(name, mod) } + SHARED.flat_map { |mod| added(mod) }
     end
 
+    # What depends on the version of Ruby or of a gem: the constants of files that ask for it, and a
+    # table that methods ask directly.
+    def constants
+      found = ObjectSpace.each_object(Module).select { |mod| name(mod)&.start_with?('RuboCop::') }.flat_map do |mod|
+        names = mod.constants(false).reject { |name| mod.autoload?(name, false) }
+        names.select! { |name| varies?(@origins.foreign(mod.const_source_location(name, false))) }
+        names.map { |name| ["#{name(mod)}::#{name}", mod.const_get(name, false)] }
+      end
+      table = 'Rack::Utils::SYMBOL_TO_STATUS_CODE'
+      found << [table, Object.const_get(table)] if defined?(::Rack::Utils::SYMBOL_TO_STATUS_CODE)
+      found.filter_map { |name, value| ['constant', name, *plain(value)] if plain(value) }.sort
+    end
+
     # Each cop, with its class. One that no constant leads to has none.
     def of(cops)
       cops.map { |cop| ['class', cop.cop_name, *name(cop.class)] }
@@ -407,11 +420,48 @@ module Rustycop
         cop.class.joining_forces.nil? && GOVERNING.all? { |name| cop.method(name).owner == RuboCop::Cop::Base }
       end
       plain.map do |cop|
-        ['callbacks', cop.cop_name, cop.callbacks_needed.join(' '), *cop.class.send(:restrict_on_send)]
+        callbacks = cop.callbacks_needed.select { |name| callback?(name) }
+        ['callbacks', cop.cop_name, callbacks.join(' '), *cop.class.send(:restrict_on_send)]
       end
     end
 
+    # The cops that RuboCop only calls for a file without syntax errors.
+    def need_syntax(cops)
+      governing = GOVERNING - %i[callbacks_needed]
+      quiet = cops.select do |cop|
+        !cop.callbacks_needed.include?(:on_other_file) &&
+          governing.all? { |name| cop.method(name).owner == RuboCop::Cop::Base }
+      end
+      [['need_syntax', *quiet.map(&:cop_name)]]
+    end
+
     private
+
+    VARYING = /\b(?:Enumerable\.instance_methods|Rack::Utils::SYMBOL_TO_STATUS_CODE)\b/.freeze
+
+    def varies?(file)
+      @varying ||= Hash.new { |known, path| known[path] = @files.key?(path) && File.binread(path).match?(VARYING) }
+      !file.nil? && @varying[file]
+    end
+
+    # Its kind and elements, if it holds nothing but symbols and whole numbers.
+    def plain(value)
+      kinds = { Array => 'array', Set => 'set', Hash => 'hash' }
+      return unless kinds.key?(value.class) && !(value.is_a?(Hash) && (value.default || value.default_proc))
+
+      elements = value.to_a.flatten(1)
+      return unless elements.all? { |element| element.is_a?(Symbol) || element.instance_of?(Integer) }
+
+      [kinds[value.class], *elements.map { |element| element.is_a?(Symbol) ? ":#{element}" : element }]
+    end
+
+    FILE_CALLBACKS = %i[on_new_investigation on_investigation_end on_other_file].freeze
+
+    # Any method with such a name counts as a callback for RuboCop, whether it is ever called or not.
+    def callback?(name)
+      type = name[/\A(?:on|after)_(.+)/, 1]
+      FILE_CALLBACKS.include?(name) || RuboCop::Cop::Commissioner.method_defined?(:"on_#{type}")
+    end
 
     def name(mod)
       Rustycop.name_of(mod)
@@ -732,7 +782,8 @@ module Rustycop
       if READINGS.empty?
         classes = Classes.new(origins, code)
         cops = configs.flat_map { |config| inspector('share').cops_for(config) }.uniq(&:cop_name)
-        lines.concat(classes.of(cops), classes.callbacks(cops), classes.lines)
+        lines.concat(classes.of(cops), classes.callbacks(cops), classes.need_syntax(cops),
+                     classes.constants, classes.lines)
       else
         configs.zip(READINGS) { |config, reading| compare(config, reading, lines) }
         lines << ['notice', Rustycop.printed]

@@ -28,12 +28,36 @@ pub(crate) enum Verdict {
 
 /// By cop, for one config and the code that was loaded.
 #[derive(Clone, Debug, Default, PartialEq)]
-pub(crate) struct Verdicts(pub(crate) BTreeMap<String, Verdict>);
+pub(crate) struct Verdicts {
+    pub(super) by_cop: BTreeMap<String, Verdict>,
+    /// Of cops that depend on more than a file, the checksum that the verdict is for.
+    pub(super) checksums: BTreeMap<String, String>,
+}
 
 impl Verdicts {
     /// Whether the cop may run here.
     pub(super) fn allows(&self, cop: &str) -> bool {
-        matches!(self.0.get(cop), Some(Verdict::Same { files: 1.., .. }))
+        matches!(self.by_cop.get(cop), Some(Verdict::Same { files: 1.., .. }))
+    }
+
+    /// Drops what was found with other checksums than these.
+    pub(super) fn retain_fresh(&mut self, checksums: &BTreeMap<String, String>) {
+        let known = &self.checksums;
+        self.by_cop
+            .retain(|cop, _| known.get(cop) == checksums.get(cop));
+        let kept = &self.by_cop;
+        self.checksums.retain(|cop, _| kept.contains_key(cop));
+    }
+
+    /// Why RuboCop has to be asked about a cop that found nothing it could confirm.
+    pub(super) fn obstacle(&self, cop: &str) -> String {
+        match self.by_cop.get(cop) {
+            None => "no full run has compared it yet".into(),
+            Some(Verdict::Same { files: 0, .. }) => "the last full run had no file for it".into(),
+            Some(Verdict::Same { .. }) => "it runs here".into(),
+            Some(Verdict::Differs(at)) => format!("rustycop had another result at {at}"),
+            Some(Verdict::Refused(why)) => why.clone(),
+        }
     }
 
     /// Who runs the cop, for a reader.
@@ -42,7 +66,7 @@ impl Verdicts {
             1 => format!("1 {what}"),
             n => format!("{n} {what}s"),
         };
-        Some(match self.0.get(cop)? {
+        Some(match self.by_cop.get(cop)? {
             Verdict::Same { files: 0, .. } => {
                 "RuboCop, as the last full run had no file to compare rustycop's results on".into()
             }
@@ -68,7 +92,7 @@ impl Verdicts {
 
     pub(super) fn write(&self) -> String {
         let mut out = String::new();
-        for (cop, verdict) in &self.0 {
+        for (cop, verdict) in &self.by_cop {
             match verdict {
                 Verdict::Same { files, offenses } => {
                     let (files, offenses) = (files.to_string(), offenses.to_string());
@@ -78,14 +102,22 @@ impl Verdicts {
                 Verdict::Refused(why) => wire::line(&mut out, ["refused", cop, why]),
             }
         }
+        for (cop, checksum) in &self.checksums {
+            wire::line(&mut out, ["checksum", cop, checksum]);
+        }
         out
     }
 
     pub(super) fn read(text: &str) -> Option<Self> {
-        let verdict = |line: &str| {
+        let mut verdicts = Self::default();
+        for line in text.lines() {
             let fields = wire::fields(line);
             let fields: Vec<&str> = fields.iter().map(String::as_str).collect();
             let (cop, verdict) = match fields[..] {
+                ["checksum", cop, checksum] => {
+                    verdicts.checksums.insert(cop.into(), checksum.into());
+                    continue;
+                }
                 ["same", cop, files, offenses] => {
                     let (files, offenses) = (files.parse().ok()?, offenses.parse().ok()?);
                     (cop, Verdict::Same { files, offenses })
@@ -94,9 +126,9 @@ impl Verdicts {
                 ["refused", cop, why] => (cop, Verdict::Refused(why.into())),
                 _ => return None,
             };
-            Some((cop.to_string(), verdict))
-        };
-        text.lines().map(verdict).collect::<Option<_>>().map(Self)
+            verdicts.by_cop.insert(cop.into(), verdict);
+        }
+        Some(verdicts)
     }
 }
 
@@ -190,6 +222,16 @@ impl Findings {
     /// Whether the cop got to the end of the file.
     fn is_settled(&self, cop: &str) -> bool {
         !self.report.handed_over.iter().any(|left| *left.cop == *cop) && !self.report.crashed(cop)
+    }
+
+    /// Why RuboCop has to be asked about a cop that ran here.
+    pub(super) fn open_question(&self, cop: &str) -> String {
+        let mut left = self.report.handed_over.iter();
+        match left.find(|left| *left.cop == *cop) {
+            Some(left) => left.reason.clone(),
+            None if self.report.crashed(cop) => "it failed in rustycop".into(),
+            None => "to confirm what rustycop found".into(),
+        }
     }
 
     /// The cops of these that have nothing to report, as RuboCop would say so.
@@ -338,7 +380,10 @@ impl Check {
             (cop.clone(), verdict)
         };
         let all = candidates.iter();
-        let all = all.map(|cops| Verdicts(cops.iter().map(start).collect()));
+        let all = all.map(|cops| Verdicts {
+            by_cop: cops.iter().map(start).collect(),
+            ..Verdicts::default()
+        });
         let mut all: Vec<Verdicts> = all.collect();
         for (place, ours) in self.places.iter().zip(&findings) {
             let (Some(ours), Some(theirs)) = (ours, self.theirs.get(place)) else {
@@ -346,7 +391,7 @@ impl Check {
             };
             let (config, cops) = cops_of(*place);
             for cop in cops.iter().filter(|cop| !theirs.idle.contains(cop)) {
-                let verdict = all[config].0.get_mut(cop);
+                let verdict = all[config].by_cop.get_mut(cop);
                 let Some(verdict @ Verdict::Same { .. }) = verdict else {
                     continue;
                 };

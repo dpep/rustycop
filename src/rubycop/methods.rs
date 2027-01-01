@@ -116,6 +116,11 @@ methods! {
     IsLeftParens "left_parens?" IsRightParens "right_parens?" IsComma "comma?" IsDot "dot?"
     IsRegexpDots "regexp_dots?" IsRescueModifier "rescue_modifier?" IsEnd "end?"
     IsEqualSign "equal_sign?" IsNewLine "new_line?"
+    // A local variable.
+    ScopedNode "node" Variables "variables" DeclarationNode "declaration_node" Scope "scope"
+    Assignments "assignments" References "references" Variable "variable" IsReferenced "referenced?"
+    IsUsed "used?" IsCapturedByBlock "captured_by_block?" IsReassigned "reassigned?"
+    IsExplicit "explicit?"
     // A block.
     CallIt "call"
     // The corrector.
@@ -233,6 +238,7 @@ impl<'r> Run<'r, '_, '_> {
             },
             Value::Hash(dict) => self.hash(method, dict, &x)?,
             Value::Corrector => self.correct(method, &x)?,
+            Value::Part(part) => self.of_part(method, part, &x)?,
             Value::Str(text) => self.str(method, text, &x)?,
             Value::Sym(name) => self.sym(method, name, &x)?,
             Value::Int(value) => match args {
@@ -634,6 +640,7 @@ impl<'r> Run<'r, '_, '_> {
                 | Value::Truth(_)
                 | Value::OneOf(_)
                 | Value::Token(_)
+                | Value::Part(_)
                 | Value::Associated,
                 _,
             ) => {
@@ -739,7 +746,8 @@ impl<'r> Run<'r, '_, '_> {
                 | Value::Ints(..)
                 | Value::Location(_)
                 | Value::Regex(_)
-                | Value::Match(_),
+                | Value::Match(_)
+                | Value::Part(_),
                 _,
             ) if std::mem::discriminant(a) == std::mem::discriminant(b) => {
                 return self.escape(at, format!("comparing {} with another", a.class_name()));

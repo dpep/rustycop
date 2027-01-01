@@ -3,6 +3,7 @@
 use super::facts::{Owned, is_class_method, is_inherited, owned};
 use super::ir::{Place, Refusal, Requirement};
 use super::loaded::Lacks;
+use super::value::Const;
 use crate::cop::{CopMeta, Severity};
 use crate::tree::{Ast, Kind, Node, RubyVersion};
 use rustc_hash::{FxHashMap, FxHashSet};
@@ -44,6 +45,8 @@ pub(super) struct Library {
     /// code has put its own in place of.
     pub(super) core: usize,
     pub(super) replaced: FxHashSet<String>,
+    /// What Ruby says that these constants hold, by path.
+    pub(super) constants: FxHashMap<String, Const>,
 }
 
 /// The body of a `class` or `module`, and where it is.
@@ -100,6 +103,8 @@ pub(super) enum Named {
 #[derive(Default)]
 pub(super) struct Parts<'l> {
     pub(super) corrects: bool,
+    /// Whether it joins RuboCop's `VariableForce`.
+    pub(super) joins_variables: bool,
     /// Which versions of Ruby the cop is for.
     pub(super) meta: CopMeta,
     pub(super) requirements: Vec<Requirement>,
@@ -529,6 +534,18 @@ pub(super) fn parts<'l>(
     parts
 }
 
+/// `def self.joining_forces = VariableForce`
+fn joins_variables(node: Node<'_>) -> bool {
+    let force = node.body().and_then(constant_name);
+    node.is_method("joining_forces")
+        && force.is_some_and(|name| {
+            matches!(
+                name.trim_start_matches("::"),
+                "VariableForce" | "RuboCop::Cop::VariableForce"
+            )
+        })
+}
+
 /// Finds what an alias in a class is of, when that is something it inherits.
 fn resolve_aliases(members: &mut [Member<'_>]) {
     for index in 0..members.len() {
@@ -712,6 +729,7 @@ struct Reader<'x, 'l> {
     is_plain: bool,
     refusals: &'x mut Vec<Refusal>,
     corrects: bool,
+    joins_variables: bool,
     meta: CopMeta,
     requirements: Vec<Requirement>,
     members: Vec<Member<'l>>,
@@ -733,6 +751,7 @@ impl<'x, 'l> Reader<'x, 'l> {
             depth: 0,
             is_class: true,
             is_plain: false,
+            joins_variables: false,
             refusals,
             corrects: false,
             meta: CopMeta::default(),
@@ -775,6 +794,7 @@ impl<'x, 'l> Reader<'x, 'l> {
         self.home = class;
         self.is_class = true;
         self.corrects = inherited.corrects;
+        self.joins_variables = inherited.joins_variables;
         self.requirements.clone_from(&inherited.requirements);
         let (mixins, members) = self.module(class);
         let mut read = FxHashMap::default();
@@ -782,6 +802,7 @@ impl<'x, 'l> Reader<'x, 'l> {
         self.include(&mixins, &inherited.chain, &mut chain, &mut read);
         let mut parts = Parts {
             corrects: self.corrects,
+            joins_variables: self.joins_variables,
             meta: std::mem::take(&mut self.meta),
             requirements: std::mem::take(&mut self.requirements),
             chain,
@@ -871,6 +892,9 @@ impl<'x, 'l> Reader<'x, 'l> {
                         }
                     }
                 }
+                Kind::Defs if self.is_class && joins_variables(node) => {
+                    self.joins_variables = true;
+                }
                 Kind::Defs => {
                     let name = node.method_name().unwrap_or_default();
                     let is_harmless = self.is_plain
@@ -902,6 +926,8 @@ impl<'x, 'l> Reader<'x, 'l> {
                         self.add(at, name, MemberKind::Matcher(pattern, false), is_public);
                     }
                 }
+                // The module's own, which a cop's methods don't see.
+                Kind::Ivasgn if !self.is_class => {}
                 // Constants are looked up when something uses them.
                 Kind::Casgn | Kind::Lvasgn | Kind::Str | Kind::Class | Kind::Module => {}
                 kind => self.refuse(node, format!("`{}` in the class body", kind.name())),

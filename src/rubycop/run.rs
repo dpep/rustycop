@@ -146,8 +146,7 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
     }
 
     /// Runs a method of the cop from outside. `Err` is what only Ruby can do.
-    pub(super) fn callback(&self, method: usize, arg: Option<Value<'r>>) -> Result<(), Refusal> {
-        let args = arg.into_iter().collect();
+    pub(super) fn callback(&self, method: usize, args: Vec<Value<'r>>) -> Result<(), Refusal> {
         match self.method(method, args, &[], None, self.program.methods[method].at) {
             Ok(_) => {
                 self.stack.borrow_mut().clear();
@@ -723,7 +722,11 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
                 }
                 other => self.no_method(&other, call),
             },
-            Name::Asks(_, pattern, kinds) => match receiver {
+            Name::Asks(name, pattern, kinds) => match receiver {
+                Value::Part(part) if args.is_empty() => match part.ask(name) {
+                    Some(answer) => Ok(Value::Bool(answer)),
+                    None => self.no_method(&Value::Part(part), call),
+                },
                 Value::Node(node)
                     if args.is_empty() && kinds.contains(node.kind()) && !has_no_loc(node) =>
                 {

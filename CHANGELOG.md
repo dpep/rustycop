@@ -6,8 +6,9 @@
   the same report. Results are cached; an unchanged run doesn't start Ruby. Without RuboCop the run exits 2;
   `--no-fallback` skips those cops and lists them. Set `RUSTYCOP_RUBOCOP` to choose the command.
 - Custom cops and plugin cops written in Ruby run without Ruby, unchanged, once they have agreed with RuboCop on the
-  whole project. RuboCop confirms what they find. `--explain` says who runs a cop and why, and `--profile` lists the
-  cops that still needed RuboCop.
+  whole project. RuboCop confirms what they find. This includes cops that look at local variables, such as
+  `RSpec/LeakyLocalVariable`, and those that depend on `db/schema.rb`, which are compared again after it changes.
+  `--explain` says who runs a cop and why, and `--profile` which cops still needed RuboCop and why.
 - Files that a cop or the parser here can't judge go to RuboCop. `--no-fallback` lists them instead.
 - Projects on RuboCop 1.88.0 to 1.92.3 keep their version's behavior and get rustycop's cache: a repeated run doesn't
   start Ruby. Native cops run there only where they were seen to match that version. Releases that weren't compared, and

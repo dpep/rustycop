@@ -175,6 +175,7 @@ fn nodes_answer_as_rubocops_do() {
 /// Ruby. More is no mistake, but it makes cops slower.
 const LEFT_TO_RUBY: &str = "\
 argument_list: itblock numblock
+assignments: masgn mlhs
 body: case case_match ensure kwbegin
 children: complex int rational str
 conditions: and or
@@ -187,8 +188,9 @@ loc.end: and_asgn op_asgn or_asgn
 loc.operator: const int
 str_content: str
 to_a: complex int rational str
-value: complex dstr int rational str
+value: complex int rational str
 values: masgn
+variable: for
 ";
 
 /// The same on any files: `PROBE` names a list of them, and `RECORDED` what

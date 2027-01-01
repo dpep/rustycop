@@ -27,6 +27,7 @@ mod settings;
 mod state;
 mod tokens;
 mod value;
+mod variables;
 
 #[cfg(test)]
 mod tests;
@@ -170,6 +171,8 @@ struct Compiled {
     leave: Vec<Option<usize>>,
     on_start: Option<usize>,
     on_end: Option<usize>,
+    /// For each scope that ends.
+    on_scope: Option<usize>,
     initializer: Option<usize>,
     /// `RESTRICT_ON_SEND`, when there is one.
     restrict: Option<Vec<String>>,
@@ -227,6 +230,18 @@ fn compile<'l>(
     let on_start = special("on_new_investigation");
     let on_end = special("on_investigation_end");
     let message_method = special("message");
+    let is_hook = |names: &[&str]| {
+        let mut all = parts.members.iter();
+        parts.joins_variables && all.any(|m| m.is_public && names.contains(&&*m.name))
+    };
+    let on_scope = match is_hook(&[variables::HOOK]) {
+        true => special(variables::HOOK),
+        false => None,
+    };
+    if is_hook(&variables::OTHER_HOOKS) {
+        let at = library.place(modules[cop].file, modules[cop].node);
+        refusals.push(library.refusal(at, "a cop that looks at variables before their scope ends"));
+    }
     let initializer = lowerer.initializer().unwrap_or_else(|refusal| {
         refusals.push(refusal);
         None
@@ -271,6 +286,7 @@ fn compile<'l>(
         leave: none(),
         on_start,
         on_end,
+        on_scope,
         initializer,
         // An empty list restricts nothing.
         restrict: restrict.filter(|names| !names.is_empty()),
@@ -356,14 +372,21 @@ impl Compiled {
         let result = catch_unwind(AssertUnwindSafe(|| {
             let run = Run::new(&self.program, settings, Some(ast), Some(cx));
             if let Some(method) = self.initializer {
-                run.callback(method, None)?;
+                run.callback(method, Vec::new())?;
             }
-            for (method, node) in calls {
+            for (method, arg) in calls {
                 latest.set(*method);
-                let node = node.map(|id| ast.node(id));
+                let node = match arg {
+                    Arg::Node(id) => Some(ast.node(*id)),
+                    _ => None,
+                };
                 run.is_unsure
                     .set(node.is_some_and(|node| self.is_unlisted(node)));
-                run.callback(*method, node.map(Value::Node))?;
+                let args = match arg {
+                    Arg::Scope(n) => run.ended_scope(*n),
+                    _ => node.map(Value::Node).into_iter().collect(),
+                };
+                run.callback(*method, args)?;
             }
             run.finish();
             Ok::<(), Refusal>(())
@@ -394,8 +417,15 @@ impl Compiled {
     }
 }
 
-/// A method to call, and its node.
-type Later = (usize, Option<NodeId>);
+/// A method to call.
+type Later = (usize, Arg);
+
+enum Arg {
+    None,
+    Node(NodeId),
+    /// By its place among those that end.
+    Scope(usize),
+}
 
 /// What the engine asks of the cop is kept, and done at the end of the file. What
 /// the cop remembers from one call to the next can then borrow from the tree.
@@ -415,9 +445,19 @@ impl Cop for Running {
     }
 
     fn on_start<'a>(&self, cx: &mut Cx<'a>) {
-        match self.cop.on_start.filter(|_| self.is_wanted) {
-            Some(method) => cx.state::<Vec<Later>>().push((method, None)),
-            None => cx.not_overridden(crate::cop::Hook::Start),
+        // RuboCop goes through the variables before it walks the tree.
+        let on_start = self.cop.on_start.map(|method| (method, Arg::None));
+        let scopes = self.cop.on_scope.into_iter();
+        let scopes = scopes.flat_map(|method| {
+            let scopes = 0..crate::scopes::scopes(cx.ast).len();
+            scopes.map(move |n| (method, Arg::Scope(n)))
+        });
+        let is_called = self.cop.on_start.is_some() || self.cop.on_scope.is_some();
+        match self.is_wanted && is_called {
+            true => cx
+                .state::<Vec<Later>>()
+                .extend(on_start.into_iter().chain(scopes)),
+            false => cx.not_overridden(crate::cop::Hook::Start),
         }
     }
 
@@ -425,7 +465,8 @@ impl Cop for Running {
         if let Some(method) = self.cop.enter[node.kind() as usize]
             && !self.cop.is_restricted(node)
         {
-            cx.state::<Vec<Later>>().push((method, Some(node.id())));
+            cx.state::<Vec<Later>>()
+                .push((method, Arg::Node(node.id())));
         }
     }
 
@@ -433,7 +474,8 @@ impl Cop for Running {
         if let Some(method) = self.cop.leave[node.kind() as usize]
             && !self.cop.is_restricted(node)
         {
-            cx.state::<Vec<Later>>().push((method, Some(node.id())));
+            cx.state::<Vec<Later>>()
+                .push((method, Arg::Node(node.id())));
         }
     }
 
@@ -442,7 +484,7 @@ impl Cop for Running {
             return cx.not_overridden(crate::cop::Hook::End);
         }
         let mut calls = std::mem::take(cx.state::<Vec<Later>>());
-        calls.extend(self.cop.on_end.map(|method| (method, None)));
+        calls.extend(self.cop.on_end.map(|method| (method, Arg::None)));
         if !calls.is_empty() {
             self.cop.run(&calls, &self.settings, cx);
         }

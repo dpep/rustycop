@@ -3,14 +3,18 @@
 //! goes by the same: the cop's callbacks, and its `RESTRICT_ON_SEND`.
 
 use super::facts::Facts;
-use crate::engine::in_parallel;
+use crate::engine::{Failure, in_parallel};
 use crate::tree::{Ast, Kind};
-use std::collections::{BTreeMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::ops::ControlFlow;
 
-/// By cop. One that isn't here may be called for any file.
-#[derive(Debug, Default)]
-pub(super) struct Triggers(BTreeMap<String, Trigger>);
+#[derive(Debug)]
+pub(super) struct Triggers<'f> {
+    /// By cop. One that isn't here may be called for any file that parses.
+    by_cop: BTreeMap<String, Trigger>,
+    /// Cops that are not called for a file that doesn't.
+    need_syntax: &'f BTreeSet<String>,
+}
 
 #[derive(Debug)]
 struct Trigger {
@@ -33,8 +37,8 @@ struct Present {
     calls: HashSet<String>,
 }
 
-impl Triggers {
-    pub(super) fn new(facts: &Facts) -> Self {
+impl<'f> Triggers<'f> {
+    pub(super) fn new(facts: &'f Facts) -> Self {
         let trigger = |(cop, callbacks, names): (String, Vec<String>, Vec<String>)| {
             let kind = |callback: &String| {
                 let node = callback.strip_prefix("on_");
@@ -44,7 +48,10 @@ impl Triggers {
             let kinds = callbacks.iter().map(kind).collect::<Option<_>>()?;
             Some((cop, Trigger { kinds, names }))
         };
-        Self(facts.callbacks().filter_map(trigger).collect())
+        Self {
+            by_cop: facts.callbacks().filter_map(trigger).collect(),
+            need_syntax: &facts.need_syntax,
+        }
     }
 
     /// For each file, those of its cops that RuboCop wouldn't call.
@@ -61,13 +68,20 @@ impl Triggers {
                     ruby,
                     cops,
                 } = file;
-                let has_any = cops.iter().any(|cop| self.0.contains_key(cop));
-                if !has_any || worker.parse(path, bytes.clone(), *ruby, false).is_err() {
+                if cops.is_empty() {
                     return Vec::new();
+                }
+                match worker.parse(path, bytes.clone(), *ruby, false) {
+                    Ok(_) => {}
+                    Err(Failure::Syntax(_)) => {
+                        let idle = cops.iter().filter(|cop| self.need_syntax.contains(*cop));
+                        return idle.cloned().collect();
+                    }
+                    Err(_) => return Vec::new(),
                 }
                 let present = Present::new(worker.ast());
                 let idle = cops.iter().filter(|cop| {
-                    let trigger = self.0.get(*cop);
+                    let trigger = self.by_cop.get(*cop);
                     trigger.is_some_and(|trigger| !trigger.fires(&present))
                 });
                 idle.cloned().collect()

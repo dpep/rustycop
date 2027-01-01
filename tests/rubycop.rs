@@ -181,6 +181,65 @@ fn methods_and_blocks_do_what_ruby_does() {
     assert!(wrong.is_empty(), "{}", wrong.join("\n\n"));
 }
 
+/// See the cops for how their answers were recorded.
+#[test]
+fn variables_are_those_of_rubocop() {
+    let code = include_str!("rubycop/variables.rb");
+    let mut answers = BTreeMap::new();
+    for line in include_str!("rubycop/variables.jsonl").lines() {
+        let line: Json = serde_json::from_str(line).unwrap();
+        let text = |key: &str| line[key].as_str().unwrap().to_owned();
+        answers.insert((text("cop"), text("path")), line["offenses"].clone());
+    }
+    let mut left = Vec::new();
+    let count = answers.len();
+    for ((name, path), expected) in answers {
+        let cops = read(&[("variables.rb", code)], &[]);
+        let cop = cops.into_iter().find(|cop| cop.name == name).unwrap();
+        let source = std::fs::read_to_string(path.clone()).unwrap();
+        let all = Map::from_iter([("TargetRubyVersion".to_owned(), Value::Float(3.4))]);
+        let all = Map::from_iter([("AllCops".to_owned(), Value::Map(all))]);
+        let config = CopConfig::from_sections(&name, all);
+        let report = lint(&cop.cop.unwrap().def(), &config, None, source.as_str()).unwrap();
+        match report.handed_over.first() {
+            None => {
+                let actual: Vec<Json> = report.offenses.iter().map(as_json).collect();
+                assert_eq!(json!(actual), expected, "{name} {path}");
+            }
+            Some(other) => left.push(format!("{name} {path} {}", other.reason)),
+        }
+    }
+    // RuboCop lists a loop there once for each reason to take the variable as read.
+    let reason = "variables.rb:44: a loop that reads a variable in several ways";
+    let loops =
+        ["exceptions", "loops"].map(|file| format!("Test/Readers tests/scopes/{file}.rb {reason}"));
+    assert_eq!((count, left), (18, loops.to_vec()));
+}
+
+#[test]
+fn a_cop_of_another_force_or_hook_needs_ruby() {
+    let join = "def self.joining_forces = ";
+    for (body, reason) in [
+        ("TableForce", "the class method `joining_forces`"),
+        (
+            "VariableForce\ndef before_leaving_scope(scope, table) = nil",
+            "a cop that looks at variables before their scope ends",
+        ),
+        (
+            "VariableForce\ndef after_leaving_scope(scope, table) = table.scope_stack",
+            "",
+        ),
+    ] {
+        match cop(&format!("{join}{body}")).cop {
+            Err(refusals) => {
+                let what = refusals[0].to_string();
+                assert!(!reason.is_empty() && what.ends_with(reason), "{what}");
+            }
+            Ok(cop) => assert!(reason.is_empty() && run(&cop.def(), None, "a = 1").is_err()),
+        }
+    }
+}
+
 /// Ruby's `ancestors` for these are the class and then these three.
 #[test]
 fn mixins_come_in_rubys_order() {

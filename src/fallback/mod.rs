@@ -108,21 +108,36 @@ impl From<LoadError> for Failed {
     }
 }
 
-/// How many files each cop has to be asked about.
-fn asked(items: &[Item]) -> Option<BTreeMap<String, usize>> {
-    let mut asked: HashMap<&str, usize> = HashMap::new();
+/// The cops that RuboCop has to be asked about, and why, with the number of files.
+pub(crate) type Asked = BTreeMap<String, BTreeMap<String, usize>>;
+
+fn asked(items: &[Item]) -> Option<Asked> {
+    let mut asked = Asked::new();
+    let mut add = |cop: &String, reason: &str| {
+        let reasons = asked.entry(cop.clone()).or_default();
+        *reasons.entry(reason.into()).or_default() += 1;
+    };
     for item in items {
         let Work::Ask(ask) = &item.work else { continue };
-        let cops = match &ask.partly {
-            Some(partly) => &partly.left,
-            None => item.cops.as_ref()?,
-        };
-        for cop in cops {
-            *asked.entry(cop).or_default() += 1;
+        match (&ask.partly, &ask.part) {
+            (Some(partly), _) => {
+                for (cop, reason) in &partly.left {
+                    add(cop, reason);
+                }
+            }
+            (None, Part::Some(cops)) => {
+                for cop in cops {
+                    add(cop, "what it reads besides the file has changed");
+                }
+            }
+            (None, _) => {
+                for cop in item.cops.as_ref()? {
+                    add(cop, "");
+                }
+            }
         }
     }
-    let asked = asked.into_iter();
-    Some(asked.map(|(cop, files)| (cop.into(), files)).collect())
+    Some(asked)
 }
 
 /// What RuboCop did.
@@ -136,9 +151,8 @@ pub(crate) struct Summary {
     pub(crate) has_started: bool,
     /// Cops that are RuboCop's to run, with the reason.
     pub(crate) cops: BTreeMap<String, String>,
-    /// Those that RuboCop had to be asked about, with the number of files. `None`
-    /// if some files were RuboCop's alone.
-    pub(crate) asked: Option<BTreeMap<String, usize>>,
+    /// Those that RuboCop had to be asked about. `None` if some files were RuboCop's alone.
+    pub(crate) asked: Option<Asked>,
     /// Why some files were RuboCop's alone, with their number.
     pub(crate) whole: BTreeMap<String, usize>,
     /// What it printed.
@@ -199,8 +213,8 @@ struct Ask {
 struct Partly {
     /// The cops for RuboCop to run: all that are left for some file.
     team: Arc<[String]>,
-    /// Those of them that this file needs it for.
-    left: Vec<String>,
+    /// Those of them that this file needs it for, and why.
+    left: Vec<(String, String)>,
     /// For the file's other cops.
     block: Block,
     /// What ran here, with the results.
@@ -599,6 +613,11 @@ impl<'a> Fallback<'a> {
         let is_reference = self.settings.version.is_none();
         let known = keys.map(|key| Verdicts::read(&self.cache.get(&key).filter(|_| is_reference)?));
         self.verdicts = known.collect();
+        for (verdicts, view) in self.verdicts.iter_mut().zip(&facts.views) {
+            if let Some(verdicts) = verdicts {
+                verdicts.retain_fresh(&view.externals);
+            }
+        }
         let groups = self.groups.iter().zip(&facts.views).zip(&self.verdicts);
         groups
             .map(|((group, view), verdicts)| {
@@ -619,10 +638,12 @@ impl<'a> Fallback<'a> {
         }
         // For a comparison RuboCop has to run them all.
         let unchecked = self.unchecked(shared, facts);
+        let is_first =
+            |group: usize| self.verdicts[group].is_none() && !unchecked[group].is_empty();
         let is_ours = |item: &Item| {
             let is_share = matches!(&item.work, Work::Ask(ask) if ask.part == Part::Share);
             let group = item.group.filter(|_| is_share && item.cops.is_some());
-            group.is_some_and(|group| unchecked[group].is_empty())
+            group.is_some_and(|group| !is_first(group))
         };
         let places: Vec<usize> = (0..items.len()).filter(|i| is_ours(&items[*i])).collect();
         if places.is_empty() {
@@ -697,9 +718,19 @@ impl<'a> Fallback<'a> {
                 let block = self.keep(&items[job.place], &ask, block, facts);
                 items[job.place].work = Work::Known(block);
             } else {
+                let verdicts = self.verdicts[item.group.expect("as asked above")].as_ref();
+                let why = |cop: String| {
+                    let ran = job.findings.as_ref().filter(|_| job.may.contains(&cop));
+                    let reason = match (ran, verdicts) {
+                        (Some(findings), _) => findings.open_question(&cop),
+                        (None, Some(verdicts)) => verdicts.obstacle(&cop),
+                        (None, None) => Verdicts::default().obstacle(&cop),
+                    };
+                    (cop, reason)
+                };
                 ask.partly = Some(Partly {
                     team: team.clone(),
-                    left: job.left,
+                    left: job.left.into_iter().map(why).collect(),
                     block,
                     checked: job.may,
                     findings: job.findings.map(Arc::new),
@@ -721,11 +752,16 @@ impl<'a> Fallback<'a> {
             && request.stdin.is_none()
             && self.settings.version.is_none()
             && !options.iter().any(is_partial);
-        let groups = shared.iter().zip(&facts.views).zip(&self.verdicts);
+        let groups = shared.iter().zip(&self.verdicts);
         groups
-            .map(|((shared, view), verdicts)| match verdicts {
-                None if is_full && self.cache.is_on() => shared.candidates(view, facts),
-                _ => BTreeSet::new(),
+            .map(|(shared, verdicts)| {
+                if !is_full || !self.cache.is_on() {
+                    return BTreeSet::new();
+                }
+                let mut cops = shared.candidates(facts);
+                let known = verdicts.as_ref().map(|verdicts| &verdicts.by_cop);
+                cops.retain(|cop| known.is_none_or(|known| !known.contains_key(cop)));
+                cops
             })
             .collect()
     }
@@ -759,11 +795,18 @@ impl<'a> Fallback<'a> {
     }
 
     fn keep_verdicts(&mut self, found: Option<Vec<Verdicts>>, facts: &Facts) {
-        for (i, verdicts) in found.into_iter().flatten().enumerate() {
-            if self.verdicts[i].is_none() && !verdicts.0.is_empty() {
-                self.write_verdicts(i, &verdicts, facts);
-                self.verdicts[i] = Some(verdicts);
+        for (i, found) in found.into_iter().flatten().enumerate() {
+            if found.by_cop.is_empty() {
+                continue;
             }
+            let mut verdicts = self.verdicts[i].take().unwrap_or_default();
+            let externals = facts.views[i].externals.iter();
+            let externals = externals.filter(|(cop, _)| found.by_cop.contains_key(*cop));
+            let checksums = externals.map(|(cop, checksum)| (cop.clone(), checksum.clone()));
+            verdicts.checksums.extend(checksums);
+            verdicts.by_cop.extend(found.by_cop);
+            self.write_verdicts(i, &verdicts, facts);
+            self.verdicts[i] = Some(verdicts);
         }
     }
 
@@ -907,7 +950,14 @@ impl<'a> Fallback<'a> {
             return (Work::Nothing, None);
         }
         let work = self.look_up_bytes(item, Part::Share, facts, bytes);
-        let matters = matches!(work, Work::Ask(_)) || self.verdicts_on(item).is_none();
+        // Also for a comparison, which needs results of cops without a verdict.
+        let has_verdicts = |group: usize| {
+            self.verdicts[group].as_ref().is_some_and(|verdicts| {
+                let mut externals = facts.views[group].externals.keys();
+                externals.all(|cop| verdicts.by_cop.contains_key(cop))
+            })
+        };
+        let matters = matches!(work, Work::Ask(_)) || !item.group.is_some_and(has_verdicts);
         let cops = (is_reference && matters).then(|| shared.known_cops(&item.target, bytes));
         (work, cops.flatten())
     }
@@ -948,7 +998,10 @@ impl<'a> Fallback<'a> {
         let record = record.filter(|record| {
             let verdicts = self.verdicts_on(item);
             let mut here = record.here().iter();
-            here.all(|cop| verdicts.is_some_and(|verdicts| verdicts.allows(cop)))
+            here.all(|cop| {
+                record.is_stale(cop, externals)
+                    || verdicts.is_some_and(|verdicts| verdicts.allows(cop))
+            })
         });
         let record = record.unwrap_or_default();
         let applicable = externals.iter().filter(|(cop, _)| {
@@ -1048,7 +1101,7 @@ impl<'a> Fallback<'a> {
         let wrong: Vec<(String, Verdict)> = wrong.collect();
         if !wrong.is_empty() {
             let mut verdicts = verdicts.clone();
-            verdicts.0.extend(wrong);
+            verdicts.by_cop.extend(wrong);
             self.write_verdicts(group, &verdicts, facts);
             self.verdicts[group] = Some(verdicts);
         }

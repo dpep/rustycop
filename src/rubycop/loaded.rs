@@ -10,6 +10,7 @@ use super::read::{
     HARMLESS_MIXINS, Library, Modules, NodeClasses, constant_name, included, literal_name,
     statements,
 };
+use super::value::Const;
 use super::{Found, RubyCop, compile, each};
 use crate::tree::{Kind, Node};
 use rustc_hash::FxHashMap;
@@ -28,6 +29,9 @@ pub(crate) struct Loaded {
     pub(crate) classes: FxHashMap<String, Option<String>>,
     /// Classes and modules from `files`.
     pub(crate) modules: FxHashMap<String, Module>,
+    /// Values that depend on the version of Ruby or of a gem: a path, the kind of list, and what is
+    /// in it, as `:name` or `200`.
+    pub(crate) constants: Vec<(String, Vec<String>)>,
     /// Methods that Ruby's own classes got, as `String#blank?`, and from which file.
     pub(crate) added: Vec<(String, String)>,
 }
@@ -122,6 +126,9 @@ pub(crate) fn read_loaded(loaded: &Loaded, wanted: &[&str]) -> Result<Vec<Found>
         blank: !has("Object#blank?"),
         excludes: !has("Enumerable#exclude?") || !has("String#exclude?"),
     };
+    let constants = loaded.constants.iter();
+    let constants = constants.filter_map(|(path, value)| Some((path.clone(), constant(value)?)));
+    library.constants = constants.collect();
     let modules = library.modules();
     let mut everywhere = library.broken.clone();
     everywhere.extend(changes_to_ruby(loaded));
@@ -159,6 +166,25 @@ pub(crate) fn read_loaded(loaded: &Loaded, wanted: &[&str]) -> Result<Vec<Found>
             cop: cop_or_refusals,
         }
     }))
+}
+
+fn constant(value: &[String]) -> Option<Const> {
+    let (kind, elements) = value.split_first()?;
+    let element = |text: &String| match text.strip_prefix(':') {
+        Some(name) => Some(Const::Sym(name.into())),
+        None => text.parse().ok().map(Const::Int),
+    };
+    let elements: Vec<Const> = elements.iter().map(element).collect::<Option<_>>()?;
+    Some(match &**kind {
+        "array" => Const::Array(elements.into()),
+        "set" => Const::Set(elements.into()),
+        "hash" => {
+            let (pairs, _) = elements.as_chunks();
+            let pair = |[key, value]: &[Const; 2]| (key.clone(), value.clone());
+            Const::Hash(pairs.iter().map(pair).collect())
+        }
+        _ => return None,
+    })
 }
 
 /// Methods of Ruby's own classes that the project or a gem has changed, and that

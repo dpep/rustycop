@@ -154,13 +154,18 @@ pub(super) fn fallback(
         for (reason, cops) in reasons {
             writeln!(err, "  {} are RuboCop's: {reason}", count(cops, "cop"))?;
         }
-        let mut asked: Vec<_> = summary.asked.iter().flatten().collect();
-        asked.sort_by_key(|(_, files)| std::cmp::Reverse(**files));
-        for (cop, files) in asked.iter().take(10) {
-            writeln!(err, "  {cop} needed it for {}", count(**files, "file"))?;
+        let asked = summary.asked.iter().flatten();
+        let mut asked: Vec<_> = asked
+            .flat_map(|(cop, reasons)| reasons.iter().map(move |why| (cop, why)))
+            .collect();
+        asked.sort_by_key(|(_, (_, files))| std::cmp::Reverse(**files));
+        for (cop, (reason, files)) in asked.iter().take(10) {
+            let colon = if reason.is_empty() { "" } else { ": " };
+            let files = count(**files, "file");
+            writeln!(err, "  {cop} needed it for {files}{colon}{reason}")?;
         }
         if let Some(more @ 1..) = asked.len().checked_sub(10) {
-            writeln!(err, "  and {}", count(more, "more cop"))?;
+            writeln!(err, "  and {}", count(more, "more reason"))?;
         }
         for (reason, files) in &summary.whole {
             writeln!(

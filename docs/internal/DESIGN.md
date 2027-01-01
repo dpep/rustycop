@@ -184,6 +184,9 @@ from the tree, and a cop that stops anywhere leaves nothing behind in the report
 *RuboCop's own cops*, of an installed version, are read with `read_installed`. `script/rubycop/answer_again.rb` asks that
 version about the recorded examples, to compare.
 
+*Local variables*: a cop that joins RuboCop's `VariableForce` gets each scope as it ends, out of `src/scopes`, before the
+first node. Hooks that come earlier are refused, as all is known by then here.
+
 *Settings* come from our config loader and are turned into Ruby's objects once per resolved config. `tests/rubycop/project`
 has a todo file, a department's settings and a config in a subdirectory, and RuboCop's answers.
 
@@ -197,13 +200,16 @@ without `Object#blank?` are all noticed rather than guessed. D6 has how such a c
 
 Interests come from running each hook on a call whose name is none that it compares with. If that provably returns
 without having done anything, the cop sees only the names it compares with. When in doubt it sees every call.
-`Enumerable.instance_methods` in `RESTRICT_ON_SEND` is such a doubt, as a project's gems may add to it: the cop sees
-every call, and an offense for a name that isn't known to be on the list goes to RuboCop.
+
+*Some constants depend on the version of Ruby or of a gem*, as those made from `Enumerable.instance_methods` or Rack's
+table of statuses do. The child says what they hold. Without that, a cop restricted to such a list sees every call, and
+an offense for a name that isn't known to be on it goes to RuboCop.
 
 What the interpreter knows of RuboCop is recorded from RuboCop: which nodes have which methods (`facts.txt`), what these
-answer (`probe.txt`), the tokens of files and the comments that belong to nodes (`tokens.txt`), and what Ruby makes of
-plain expressions and methods (`expressions.txt`, `methods.txt`). RuboCop reads Ruby before 3.3 with the parser gem, whose
-tokens differ here and there, so a cop that asks for tokens leaves such files to RuboCop.
+answer (`probe.txt`), the tokens of files and the comments that belong to nodes (`tokens.txt`), what a cop hears of variables
+(`variables.jsonl`), and what Ruby makes of plain expressions and methods (`expressions.txt`, `methods.txt`). RuboCop
+reads Ruby before 3.3 with the parser gem, whose tokens differ here and there, so a cop that asks for tokens leaves such
+files to RuboCop.
 
 **Patterns in Rust cops** are NodePatterns, as in Ruby cops, so a port starts by pasting them. Most nodes that a pattern is
 tried on don't match, so a gate (`pattern/layout.rs`) refuses them by type, name, and the types of the first child and first
@@ -259,9 +265,13 @@ Its offenses merge into ours before directives are judged and formatters run.
   whole project. `--explain` has the evidence: on how many files the two agreed, and how many offenses there were.
 - **RuboCop isn't asked about cops that it wouldn't call** (`fallback/triggers.rs`). Ruby says which callbacks each cop has
   and its `RESTRICT_ON_SEND`. A file with none of those nodes and calls needs no Ruby for the cop, even if we can't read it.
-  Cops with forces of their own, or with their own way into an investigation, aren't judged like that.
-- Cops stay with RuboCop if they depend on more than the file, if the project changed them, and where a directive switches
-  cops on.
+  Cops with forces of their own, or with their own way into an investigation, aren't judged like that. A file with a syntax
+  error needs no Ruby for any cop without `on_other_file`.
+- **A verdict on a cop with an `external_dependency_checksum` rests on that checksum too.** When it changes, as with an
+  edited `db/schema.rb`, that cop alone goes back to RuboCop until a full run has compared it again, and its results are
+  stale.
+- Cops stay with RuboCop if the project changed them, and where a directive switches cops on.
+- `--profile` says for each cop why RuboCop was asked: to confirm an offense, or what couldn't be interpreted and where.
 - A file that a cop gives up on (`cx.hand_over`), native or interpreted, goes to RuboCop: whole for a native cop. So does
   one that we can't read, also when no cop is lacking. Cops of plugins can do that too: the guide says when.
 - A cop that exists only in Rust has nobody to stand in for it. What it says of a file goes beside RuboCop's report, and
