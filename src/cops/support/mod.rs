@@ -11,6 +11,7 @@ pub mod endless_method_rewriter;
 pub mod hash_shorthand_syntax;
 pub mod ignored_node;
 pub mod line_length_help;
+pub mod magic_comment;
 pub mod min_body_length;
 pub mod module_names;
 pub mod name_similarity;
