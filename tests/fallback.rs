@@ -366,6 +366,18 @@ fn another_rubocop_runs_what_may_not_be_the_same() {
     assert_eq!(project.log(), "start\nshare a.rb\nshare b.rb\n");
 }
 
+/// RuboCop 1.89 reports the element, which our directives would hide.
+#[test]
+fn a_comment_on_the_last_line_of_an_offense_is_for_rubocop_to_judge() {
+    let project = on_rubocop("last_line", "1.89.0");
+    project.write(
+        "a.rb",
+        "a = [1,\n  [2,\n   3]] # rubocop:disable Layout/ArrayAlignment\n",
+    );
+    project.lint("", &[]);
+    assert_eq!(project.log(), "start\nwhole a.rb\nshare b.rb\n");
+}
+
 #[test]
 fn another_rubocop_gets_the_whole_command_when_in_doubt() {
     let project = on_rubocop("doubt", "1.92.0");

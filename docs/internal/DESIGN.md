@@ -422,9 +422,11 @@ assumed of another version, and a project on one keeps that version's behavior.
 - **The child lists the files**, and says which config each has and which of our cops that config keeps from it. A file
   where we see it otherwise is RuboCop's alone.
 - **Files that mention `rubocop` are RuboCop's alone**, since directives have changed with most releases. They are
-  3.5 percent of mastodon, and about one or less of rails and discourse.
+  3.5 percent of mastodon, and about one or less of rails and discourse. Known work, should that be worth it: the
+  engine hides an offense if a comment covers any of its lines, as RuboCop does since 1.90, where older ones look at
+  the first line only.
 - **What RuboCop prints while it loads is passed on**, from the cache too: pending cops, obsolete settings.
-- **Options that are not in all these versions hand over**, as do autocorrect, todo files and `--stdin`. Until the first
+- **Options that are not in all these versions hand over**, as do autocorrect, writing todo files and `--stdin`. Until the first
   result is printed, so does any doubt.
 - **A linter for more versions has its place in `versions::Like`**: whatever runs a cop from that version's own source
   answers `has` there, with evidence of its own.
