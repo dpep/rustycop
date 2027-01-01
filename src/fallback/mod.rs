@@ -22,10 +22,12 @@ pub(crate) use facts::Corrections;
 pub(crate) use interpret::{Verdict, Verdicts};
 
 use crate::cli::RUBOCOP_VERSION;
-use crate::cli::lint::{FileReport, Linter, Request, SYNTAX, Target};
+use crate::cli::lint::{FileReport, Linter, Offense, Request, SYNTAX, Target};
 use crate::config::{
-    Config, ConfigFiles, CopSet, Env, LoadError, Map, Registry, Value, lockfile_path, yaml,
+    Config, ConfigFiles, CopSet, Env, LoadError, Map, Registry, Value, department_of,
+    lockfile_path, yaml,
 };
+use crate::directive::REDUNDANT_DISABLE;
 use crate::engine::in_parallel;
 use crate::source::Source;
 use crate::versions::Version;
@@ -1170,6 +1172,7 @@ enum Settled {
 /// What cops that exist only in Rust say of a file that is otherwise RuboCop's alone.
 #[derive(Default)]
 struct OnlyHere {
+    cops: Vec<String>,
     report: FileReport,
     /// Errors for the case that RuboCop can read the file, as we can't.
     unread: Vec<String>,
@@ -1197,6 +1200,7 @@ impl OnlyHere {
         let errors = std::mem::take(&mut report.errors).into_iter();
         let is_theirs = |error: &String| cops.iter().any(|cop| error.starts_with(&failure(cop)));
         Self {
+            cops: cops.to_vec(),
             report: FileReport {
                 offenses: report.offenses,
                 allowed: report.allowed,
@@ -1208,8 +1212,13 @@ impl OnlyHere {
         }
     }
 
-    fn beside(self, block: Block) -> FileReport {
-        let Self { mut report, unread } = self;
+    fn beside(self, mut block: Block) -> FileReport {
+        let Self {
+            cops,
+            mut report,
+            unread,
+        } = self;
+        accept_directives(&mut block, &cops, &report.offenses);
         if !block.offenses.iter().any(|offense| *offense.cop == *SYNTAX) {
             report.errors.extend(unread);
         }
@@ -1220,6 +1229,52 @@ impl OnlyHere {
         report.text = block.source.unwrap_or(report.text);
         report
     }
+}
+
+/// Takes back what RuboCop says of directives because it doesn't know `cops`, or what
+/// they `found`.
+fn accept_directives(block: &mut Block, cops: &[String], found: &[Offense]) {
+    let is_ours = |name: &str| {
+        let in_department = |cop: &String| department_of(cop) == Some(name);
+        cops.iter().any(|cop| cop == name || in_department(cop))
+    };
+    let covered = found.iter().filter(|offense| offense.suppressed.is_some());
+    let covered: Vec<&str> = covered.map(|offense| &*offense.cop).collect();
+    let is_needed = |described: &str| {
+        let name = described.split('`').nth(1);
+        if described == "all cops" {
+            return !covered.is_empty();
+        }
+        if described.ends_with("` department") {
+            return covered.iter().any(|cop| department_of(cop) == name);
+        }
+        name.is_some_and(is_ours)
+    };
+    let source = block.source.as_deref().unwrap_or_default();
+    block.offenses.retain_mut(|offense| match &*offense.cop {
+        "Lint/CopDirectiveSyntax" => {
+            let name = offense.message.strip_prefix("Unknown cop name `");
+            let name = name.and_then(|rest| rest.split('`').next());
+            !name.is_some_and(is_ours)
+        }
+        "Migration/DepartmentName" => {
+            let (at, length) = (offense.at.begin_pos, offense.at.length());
+            let name = source.chars().skip(at as usize).take(length as usize);
+            !is_ours(&name.collect::<String>())
+        }
+        REDUNDANT_DISABLE => {
+            const START: &str = "Unnecessary disabling of ";
+            let list = offense.message.strip_prefix(START);
+            let Some(list) = list.and_then(|list| list.strip_suffix('.')) else {
+                return true;
+            };
+            let left: Vec<&str> = list.split(", ").filter(|cop| !is_needed(cop)).collect();
+            let is_any_left = !left.is_empty();
+            offense.message = format!("{START}{}.", left.join(", "));
+            is_any_left
+        }
+        _ => true,
+    });
 }
 
 /// Nobody can take a file from a cop that RuboCop lacks, so the run fails.

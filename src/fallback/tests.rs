@@ -305,3 +305,56 @@ fn redundant_directives_are_judged_as_in_rubocops_specs() {
 fn list(json: &Json) -> impl Iterator<Item = &Json> {
     json.as_array().into_iter().flatten()
 }
+
+/// The messages are RuboCop's for these directives.
+#[test]
+fn directives_may_name_cops_that_rubocop_lacks() {
+    let said = |cop: &str, at: &str, message: &str| {
+        format!("offense\t{cop}\twarning\tfalse\tfalse\ttrue\t1\t1\t1\t1\t{at}\t{message}\n")
+    };
+    let redundant = |cops: &str| {
+        let message = format!("Unnecessary disabling of {cops}.");
+        said("Lint/RedundantCopDisableDirective", "0\t1", &message)
+    };
+    let unknown = |cop: &str| {
+        let message = format!("Unknown cop name {cop}.");
+        said("Lint/CopDirectiveSyntax", "0\t1", &message)
+    };
+    let missing = |at: &str| {
+        let message = "Department name is missing.";
+        said("Migration/DepartmentName", at, message)
+    };
+    let judged = |offenses: &[String], found: &str| {
+        let source = "source\t# \u{e9} rubocop:disable Acme, Send\n";
+        let text = format!("file\ta.rb\tinspected\n{}{source}end\n", offenses.concat());
+        let mut block = block(&text);
+        let cops = ["Acme/NoBad".into(), "Acme/Off".into(), "Style/Ours".into()];
+        let found = Block::read(&mut format!("file\ta.rb\tinspected\n{found}end\n").lines());
+        super::accept_directives(&mut block, &cops, &found.unwrap().offenses);
+        written(&block)
+    };
+    let after = |offenses: &[String]| judged(offenses, "");
+    let ours = [
+        unknown("`Acme/NoBad`"),
+        unknown("`Acme/Off` (did you mean `Style/Not`?)"),
+        unknown("`Acme`"),
+        redundant("`Acme/NoBad` (unknown cop)"),
+        redundant("`Acme/Off` (did you mean `Style/Not`?), `Acme` (unknown cop)"),
+        missing("20\t24"),
+    ];
+    assert_eq!(after(&ours), after(&[]));
+    let others = [
+        unknown("`Acme/Bad` (did you mean `Acme/NoBad`?)"),
+        redundant("`Style/Not`, `Acme/Bad` (unknown cop)"),
+        redundant("all cops"),
+        redundant("`Style` department"),
+        missing("26\t30"),
+    ];
+    let text = after(&others);
+    assert!(others.iter().all(|other| text.contains(&**other)), "{text}");
+    let mixed = redundant("`Acme/NoBad` (unknown cop), `Style/Not`");
+    assert_eq!(after(&[mixed]), after(&[redundant("`Style/Not`")]));
+    let covered = "offense\tStyle/Ours\twarning\tfalse\ttrue\ttrue\t1\t1\t1\t1\t0\t1\tm\n";
+    let wide = [redundant("all cops"), redundant("`Style` department")];
+    assert_eq!(judged(&wide, covered), after(&[]));
+}

@@ -264,7 +264,8 @@ Its offenses merge into ours before directives are judged and formatters run.
 - A file that a cop gives up on (`cx.hand_over`), native or interpreted, goes to RuboCop: whole for a native cop. So does
   one that we can't read, also when no cop is lacking. Cops of plugins can do that too: the guide says when.
 - A cop that exists only in Rust has nobody to stand in for it. What it says of a file goes beside RuboCop's report, and
-  if it couldn't judge the file, that is an error of the run.
+  if it couldn't judge the file, that is an error of the run. RuboCop calls directives for such a cop unknown or
+  redundant, which is left out. So nobody says of a file that is RuboCop's alone that one of these is redundant.
 - A cop that is known to find something else here in some version of RuboCop is refused there (`DIFFERENCES` in
   `rubycop/loaded.rs`), rather than left for the comparison to catch.
 - Native results are not cached: linting again costs about as much as checking a cache.
