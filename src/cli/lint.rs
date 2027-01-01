@@ -126,7 +126,9 @@ pub(crate) fn switched_off(
     cop: &str,
 ) -> (Vec<String>, Vec<SwitchedOff>) {
     let mut worker = Worker::default();
-    let failure = worker.parse(path, bytes, cops.config.target_ruby()).err();
+    let failure = worker
+        .parse(path, bytes, cops.config.target_ruby(), false)
+        .err();
     if matches!(
         failure,
         Some(Failure::Unsupported(_) | Failure::Unreadable(_))
@@ -259,7 +261,11 @@ impl Native {
     ) -> Result<Inspected, String> {
         let File { path, cops, .. } = file;
         let ruby = cops.config.target_ruby();
-        let failure = worker.parse(path, file.bytes, ruby).err();
+        let key = Arc::as_ptr(cops) as usize;
+        // A cop that rejects its config says so below, if the file parses.
+        let usual = plans.get(&key, &[], || self.build(cops, &[]));
+        let tokens = usual.is_ok_and(|plan| plan.wants_tokens);
+        let failure = worker.parse(path, file.bytes, ruby, tokens).err();
         let unreadable = matches!(
             failure,
             Some(Failure::Unsupported(_) | Failure::Unreadable(_))
@@ -289,7 +295,6 @@ impl Native {
                 .failed(failure, ruby, &suppresses)
                 .unwrap_or_default(),
             None => {
-                let key = Arc::as_ptr(cops) as usize;
                 let opted_in = directives.opted_in();
                 let plan = plans.get(&key, opted_in, || self.build(cops, opted_in))?;
                 worker.scan(&plan, &|id| mask.contains(id), &suppresses)

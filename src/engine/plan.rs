@@ -18,6 +18,7 @@ pub(crate) struct ActiveCop {
     name: Arc<str>,
     pub(crate) cop: Box<dyn Cop>,
     options: EngineOptions,
+    pub(crate) wants_tokens: bool,
     /// Cleared once the cop turns out not to override the hook.
     pub(crate) has_start: AtomicBool,
     pub(crate) has_end: AtomicBool,
@@ -79,6 +80,7 @@ impl ActiveCop {
             name: name.into(),
             cop,
             options,
+            wants_tokens: false,
             has_start: AtomicBool::new(true),
             has_end: AtomicBool::new(true),
         }
@@ -122,6 +124,7 @@ pub(crate) struct ByName {
 /// The cops of one config, arranged for the scan. Shared by all files.
 pub(crate) struct Plan {
     pub(crate) cops: Vec<ActiveCop>,
+    pub(crate) wants_tokens: bool,
     enter: [Vec<CopIndex>; Kind::ALL.len()],
     leave: [Vec<CopIndex>; Kind::ALL.len()],
     names: FxHashMap<String, u32>,
@@ -132,17 +135,21 @@ const NOT_LOOKED_UP: u32 = u32::MAX;
 const NO_COP: u32 = u32::MAX - 1;
 
 impl Plan {
-    pub(crate) fn new(cops: Vec<ActiveCop>) -> Self {
+    pub(crate) fn new(mut cops: Vec<ActiveCop>) -> Self {
         let mut plan = Self {
             cops: Vec::new(),
+            wants_tokens: false,
             enter: [const { Vec::new() }; Kind::ALL.len()],
             leave: [const { Vec::new() }; Kind::ALL.len()],
             names: FxHashMap::default(),
             by_name: Vec::new(),
         };
         assert!(cops.len() < usize::from(CopIndex::MAX));
-        for (index, cop) in cops.iter().enumerate() {
-            plan.add(index as CopIndex, &cop.cop.interests());
+        for (index, cop) in cops.iter_mut().enumerate() {
+            let interests = cop.cop.interests();
+            plan.add(index as CopIndex, &interests);
+            cop.wants_tokens = interests.tokens;
+            plan.wants_tokens |= interests.tokens;
         }
         plan.cops = cops;
         plan

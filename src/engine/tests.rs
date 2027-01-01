@@ -19,7 +19,7 @@ fn lint_with(
 ) -> (Report, Vec<u64>) {
     let plan = Plan::new(cops);
     let mut worker = Worker::default();
-    worker.parse("t.rb", source.into(), RUBY).unwrap();
+    worker.parse("t.rb", source.into(), RUBY, false).unwrap();
     let report = worker.scan(&plan, &|_| true, &suppresses);
     (report, worker.calls().to_vec())
 }
@@ -104,7 +104,7 @@ fn hooks_run_in_order_with_fresh_state_for_each_file() {
     let plan = Plan::new(vec![ActiveCop::plain("T/Hooks", Hooks)]);
     let mut worker = Worker::default();
     let mut run = |source: &str| {
-        worker.parse("t.rb", source.into(), RUBY).unwrap();
+        worker.parse("t.rb", source.into(), RUBY, false).unwrap();
         worker.scan(&plan, &|_| true, &|_, _, _| false)
     };
     let report = run("class A\n  def b = 1\n  2\nend\n");
@@ -242,7 +242,7 @@ struct Reader;
 
 impl Cop for Reader {
     fn interests(&self) -> Interests {
-        Interests::new().sends(&["foo"])
+        Interests::new().sends(&["foo"]).tokens()
     }
     fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
         let commas = cx
@@ -279,6 +279,24 @@ fn a_cop_can_read_the_whole_file() {
 }
 
 #[test]
+fn a_cop_has_to_say_that_it_reads_tokens() {
+    struct Forgets;
+    impl Cop for Forgets {
+        fn interests(&self) -> Interests {
+            Interests::new()
+        }
+        fn on_start<'a>(&self, cx: &mut Cx<'a>) {
+            cx.tokens();
+        }
+    }
+    let report = lint(vec![ActiveCop::plain("T/Forgets", Forgets)], "1\n");
+    let [error] = &report.errors[..] else {
+        panic!("{:?}", report.errors)
+    };
+    assert!(error.message.starts_with("say `tokens()` in `interests`"));
+}
+
+#[test]
 fn calls_are_counted_by_cop_and_only_where_it_applies() {
     let cops = || {
         vec![
@@ -294,7 +312,7 @@ fn calls_are_counted_by_cop_and_only_where_it_applies() {
     cops[1].id = 7;
     let plan = Plan::new(cops);
     let mut worker = Worker::default();
-    worker.parse("t.rb", "1".into(), RUBY).unwrap();
+    worker.parse("t.rb", "1".into(), RUBY, false).unwrap();
     worker.scan(&plan, &|id| id != 7, &|_, _, _| false);
     assert_eq!(worker.calls(), [1, 0]);
 }
@@ -310,7 +328,9 @@ fn files_in_parallel_keep_their_order_and_can_stop() {
             4,
             |file| file.len() as u64,
             |worker, file| {
-                worker.parse("t.rb", file.clone().into(), RUBY).unwrap();
+                worker
+                    .parse("t.rb", file.clone().into(), RUBY, false)
+                    .unwrap();
                 let report = worker.scan(&plan, &|_| true, &|_, _, _| false);
                 report.offenses.len() - 1
             },
@@ -342,7 +362,7 @@ fn syntax_errors_match_rubocop() {
         let mut lines = case.trim().lines();
         let source = lines.next().unwrap().replace("\\n", "\n");
         let failure = worker
-            .parse("t.rb", source.clone().into(), RUBY)
+            .parse("t.rb", source.clone().into(), RUBY, false)
             .err()
             .unwrap();
         let report = worker.failed(&failure, RUBY, &|_, _, _| false).unwrap();

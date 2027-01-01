@@ -172,13 +172,20 @@ impl<'a> Cx<'a> {
     }
 
     /// In source order, comments included.
+    ///
+    /// # Panics
+    /// Unless the cop's `interests` say `tokens()`.
     pub fn tokens(&self) -> &'a [Token] {
+        assert!(
+            self.cops[self.cop].wants_tokens,
+            "say `tokens()` in `interests`, so that the file's tokens are collected"
+        );
         self.ast.tokens()
     }
 
     /// The tokens that start inside a node or span.
     pub fn tokens_in(&self, at: impl Into<Span>) -> &'a [Token] {
-        within(self.ast.tokens(), at.into())
+        within(self.tokens(), at.into())
     }
 
     /// What the parser warns about, such as an ambiguous operator.

@@ -33,7 +33,8 @@ pub(crate) struct Worker {
 }
 
 impl Worker {
-    /// Reads one file. `path` is what cops and `__FILE__` see.
+    /// Reads one file. `path` is what cops and `__FILE__` see. `tokens` says
+    /// whether a cop is likely to want them: getting them later costs another parse.
     ///
     /// # Errors
     /// When there is nothing to scan. The comments are there for `Syntax`.
@@ -42,6 +43,7 @@ impl Worker {
         path: &str,
         bytes: Vec<u8>,
         ruby: (u8, u8),
+        tokens: bool,
     ) -> Result<&Ast, Failure> {
         let source = Source::new(path, bytes).map_err(|err| match err {
             SourceError::Invalid(message) => Failure::Unreadable(message),
@@ -50,7 +52,7 @@ impl Worker {
             }
             SourceError::TooLarge => Failure::Unsupported("the file is over 2 GB".into()),
         })?;
-        match self.ast.parse(source, RubyVersion(ruby.0, ruby.1), true) {
+        match self.ast.parse(source, RubyVersion(ruby.0, ruby.1), tokens) {
             Ok(()) => Ok(&self.ast),
             Err(ParseError::Syntax(errors)) => Err(Failure::Syntax(errors)),
             Err(ParseError::TooDeep) => {

@@ -123,6 +123,7 @@ pub struct Interests {
     pub(crate) blocks_of: Vec<String>,
     pub(crate) consts: Vec<String>,
     pub(crate) every_call: bool,
+    pub(crate) tokens: bool,
 }
 
 impl Interests {
@@ -174,6 +175,13 @@ impl Interests {
     /// Every method call. Calls are most of a tree, so this is the slow choice.
     pub fn every_call(mut self) -> Self {
         self.every_call = true;
+        self
+    }
+
+    /// The cop calls `Cx::tokens`. Collecting them costs a fifth of a parse, so a
+    /// run without such a cop leaves them out.
+    pub fn tokens(mut self) -> Self {
+        self.tokens = true;
         self
     }
 }

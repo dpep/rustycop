@@ -105,6 +105,7 @@ Interests::new().leave(&[Kind::Class])
 Interests::new().blocks_of(&["describe"])    // blocks whose call has this name
 Interests::new().consts(&["OpenStruct"])     // `OpenStruct`, `::OpenStruct` and `A::OpenStruct`
 Interests::new().every_call()                // allowed, and visible in review
+Interests::new().tokens()                    // the cop calls `cx.tokens()`
 ```
 
 - **A cop is built from its config**, so options and regexes are parsed once. `cfg.for_cop("Layout/LineLength")`
@@ -113,8 +114,8 @@ Interests::new().every_call()                // allowed, and visible in review
 - A `Plan` holds the dispatch tables and is shared across files.
 - Cops are immutable. Per-file state is `cx.state::<T>()` and holds `NodeId`s, not `Node`s.
 - **Facts that several cops need**, such as variable scopes, are computed once per file, on first use: a
-  `OnceCell` in `Ast` that `Ast::parse` empties, holding `NodeId`s, read through a method on `Cx`. Tokens and
-  comments are always there. `cx.scopes()` is the first such fact. It follows RuboCop's `VariableForce`, quirks
+  `OnceCell` in `Ast` that `Ast::parse` empties, holding `NodeId`s, read through a method on `Cx`. Comments are always there. Tokens are collected during the parse if a cop in the plan says `tokens()`;
+  `cx.tokens()` panics for one that doesn't. `cx.scopes()` is the first such fact. It follows RuboCop's `VariableForce`, quirks
   included, and costs about 15% of parse. `script/scopes/compare.sh` compares it with the original, and
   `tests/scopes/` keeps recorded answers.
 - Order between cops matters only when corrections are merged. Duplicate offenses never cross cops.

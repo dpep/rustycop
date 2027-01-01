@@ -3,7 +3,7 @@
 //! `rubycop/discourse` has rubocop-discourse 4.6.0's cops and RuboCop's answers to
 //! their specs (MIT, see its LICENSE), recorded by `script/rubycop/record.sh`.
 
-use rustycop::plugin::{CopConfig, CopDef, Map};
+use rustycop::plugin::{CopConfig, CopDef, Interests, Map};
 use rustycop::rubycop::{Found, read, read_rubocops_own};
 use rustycop::testing::{Reported, lint};
 use serde_json::{Value as Json, json};
@@ -361,13 +361,9 @@ fn a_cop_is_not_called_for_what_it_ignores() {
         let cop = cop(body).cop.unwrap();
         format!("{:?}", cop.interests())
     };
-    let calls = |names: &str| {
-        format!(
-            "Interests {{ kinds: [], leave: [], sends: [{names}], calls: [], blocks_of: [], consts: [], every_call: false }}"
-        )
-    };
+    let calls = format!("{:?}", Interests::new().sends(&["a", "b"]));
     let on_send = |body: &str| interests(&format!("def on_send(node)\n{body}\nend"));
-    let all = "Interests { kinds: [], leave: [], sends: [], calls: [], blocks_of: [], consts: [], every_call: true }";
+    let all = format!("{:?}", Interests::new().every_call());
     for guard in [
         "return unless node.method?(:a) || node.command?(:b)",
         "return unless %i[a b].include?(node.method_name)",
@@ -377,7 +373,7 @@ fn a_cop_is_not_called_for_what_it_ignores() {
         "name = node.method_name\nreturn if [name == :a, name == :b].none?",
     ] {
         let body = format!("{guard}\nadd_offense(node, message: 'x')");
-        assert_eq!(on_send(&body), calls("\"a\", \"b\""), "{guard}");
+        assert_eq!(on_send(&body), calls, "{guard}");
     }
     for guard in [
         // It may raise, or do something, before the name is looked at.

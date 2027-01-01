@@ -30,7 +30,7 @@ struct SpaceInsideParens {
 
 impl Cop for SpaceInsideParens {
     fn interests(&self) -> Interests {
-        Interests::new()
+        Interests::new().tokens()
     }
 
     fn on_start<'a>(&self, cx: &mut Cx<'a>) {

@@ -201,14 +201,17 @@ pub struct Ast {
     tree: Tree,
     comment_spans: Vec<Span>,
     comments: OnceCell<Vec<Comment>>,
-    tokens: Vec<Token>,
+    /// Collected during the parse, or else by another one on first use.
+    tokens: OnceCell<Vec<Token>>,
+    /// The last file's, for its memory.
+    old_tokens: Vec<Token>,
     warnings: Vec<Diagnostic>,
     scopes: OnceCell<crate::scopes::Table>,
 }
 
 impl Ast {
-    /// Parses a file, replacing what was here. Tokens are collected only when
-    /// asked for.
+    /// Parses a file, replacing what was here. Say whether its tokens will be
+    /// wanted: collecting them now is much cheaper than later.
     ///
     /// # Errors
     /// When the source is invalid, or nested too deeply. The source, comments
@@ -222,7 +225,7 @@ impl Ast {
         self.clear();
         self.source = source;
         self.version = version;
-        let result = self.read(version, tokens);
+        let result = self.read(tokens);
         if result.is_err() {
             self.tree.clear();
         }
@@ -232,7 +235,7 @@ impl Ast {
     /// Parses a piece of code. The path is what `__FILE__` is in it.
     pub(crate) fn of(path: &str, code: String, version: RubyVersion) -> Result<Self, ParseError> {
         let mut ast = Self::default();
-        ast.parse(Source::of(path, code), version, true)?;
+        ast.parse(Source::of(path, code), version, false)?;
         Ok(ast)
     }
 
@@ -249,7 +252,10 @@ impl Ast {
         self.tree.clear();
         self.comment_spans.clear();
         self.comments = OnceCell::new();
-        self.tokens.clear();
+        if let Some(mut tokens) = self.tokens.take() {
+            tokens.clear();
+            self.old_tokens = tokens;
+        }
         self.warnings.clear();
         self.scopes = OnceCell::new();
     }
@@ -259,15 +265,21 @@ impl Ast {
         self.scopes.get_or_init(|| crate::scopes::Table::of(self))
     }
 
-    fn read(&mut self, version: RubyVersion, tokens: bool) -> Result<(), ParseError> {
-        let options = prism::Options {
-            version: version.grammar(),
+    fn options(&self) -> prism::Options {
+        prism::Options {
+            version: self.version.grammar(),
             lock_encoding: !self.source.is_binary(),
-        };
+        }
+    }
+
+    fn read(&mut self, tokens: bool) -> Result<(), ParseError> {
+        let options = self.options();
         let bytes = self.source.text().as_bytes();
-        let parsed = prism::Parsed::new(bytes, &options, tokens.then_some(&mut self.tokens));
-        if tokens {
-            prism::tidy_tokens(bytes, &mut self.tokens);
+        let mut collected = tokens.then(|| std::mem::take(&mut self.old_tokens));
+        let parsed = prism::Parsed::new(bytes, &options, collected.as_mut());
+        if let Some(mut collected) = collected {
+            prism::tidy_tokens(bytes, &mut collected);
+            self.tokens = OnceCell::from(collected);
         }
         self.comment_spans.extend(parsed.comments());
         let keep = |problem: prism::Problem| Diagnostic {
@@ -339,9 +351,16 @@ impl Ast {
         })
     }
 
-    /// In source order, comments included. Empty unless asked for at the parse.
+    /// In source order, comments included.
     pub fn tokens(&self) -> &[Token] {
-        &self.tokens
+        self.tokens.get_or_init(|| {
+            let options = self.options();
+            let bytes = self.source.text().as_bytes();
+            let mut tokens = Vec::new();
+            drop(prism::Parsed::new(bytes, &options, Some(&mut tokens)));
+            prism::tidy_tokens(bytes, &mut tokens);
+            tokens
+        })
     }
 
     pub fn warnings(&self) -> &[Diagnostic] {

@@ -98,7 +98,8 @@ impl Cop for NestedTernaryOperator {
 }
 ```
 
-For an `EnforcedStyle`, see `Style/StringLiterals` and [todo files](#todo-files); for tokens instead of nodes, `Layout/SpaceInsideParens`. For another cop's
+For an `EnforcedStyle`, see `Style/StringLiterals` and [todo files](#todo-files); for tokens instead of nodes, `Layout/SpaceInsideParens`:
+a cop that reads tokens says `tokens()` in `interests`. For another cop's
 options, `Layout/IndentationWidth`. For a cop outside this crate, `tests/plugin/`.
 
 ## Todo files
