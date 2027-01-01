@@ -36,14 +36,19 @@ Take `Style/NilLambda`, with RuboCop checked out at `v1.93.0`:
    RUBOCOP="bundle exec rubocop" script/corpus.py path/to/project --only Style/NilLambda
    ```
 
-   Exit status 3 means RuboCop has no offense for the cop there: that run proves nothing, so try another project.
-   Real code rarely uses a style that isn't the default. `--config options.yml` compares one that isn't.
+   Build first: the script runs the release binary as it is. Exit status 3 means RuboCop has no offense for the cop
+   there: that run proves nothing, so try another project. Real code rarely uses a style that isn't the default.
+   `--config options.yml` compares one that isn't.
 5. Record how often it is called, and run the gate:
 
    ```sh
    UPDATE=1 cargo test --test callbacks
    ./script/check.sh
    ```
+
+   `tests/fallback/recorded.json` is RuboCop's side of runs in which it had the cops we lacked. If
+   `recorded_projects_get_rubocops_report` then reports an offense of your cop twice, record it again with
+   `script/fallback/compare.py --record`.
 
 ## A cop to copy
 
@@ -151,19 +156,30 @@ A mixin is ported once, in the file of `src/cops/support/` that has its name. Th
 | `ParenthesesCorrector` | `parentheses` |
 | `Util` | `util`; what asks only about a node is a method of `Node` |
 | `RangeHelp#range_between` | `Span::new` |
+| `defined_module`, `parent_module_name`, `Class.new` blocks | `module_names` |
+| `ConfigurableEnforcedStyle` with `EnforcedShorthandSyntax` | `hash_shorthand_syntax` |
+| `smart_path` | `config.smart_path` |
+| `node.right_sibling`, `sibling_index` | count with `node.slots()`, as names and `nil` count in Ruby |
 | `processed_source.comment_at_line`, `cop_enabled_at_line?` | `cx.comment_on_line`, `!cx.is_disabled_at` |
 | `parse(source)`, `corrector.rewrite` | `cx.parse`, `cx.edited` |
 
 ## Cost
 
-`cargo run --release --example bench -- --built-in < PATHS` measures each cop alone. The budget for an average cop is
-0.67% of reading and parsing.
+`cargo run --release --example bench -- --built-in < PATHS` measures each cop alone, and `--only Style/NilLambda` just
+yours. The budget for an average cop is 0.67% of reading and parsing. With `BENCH_RUNS=1000`, a profiler has time to
+look.
 
 - A callback costs about 35 instructions before your code runs, and calls are a third of all nodes. So name the
   methods. `every_call` is for cops whose Ruby has no `RESTRICT_ON_SEND`, and even then look at what its first lines
-  rule out: `setters()` is for those that go on with `setter_method?`.
+  rule out: `setters()` is for those that go on with `setter_method?`, and `kinds(&[Kind::Csend])` for those that
+  only want `a&.b`.
 - Start from the rare node. A cop about heredocs as arguments asks for strings and looks up, not for calls and down.
-- Parse again only once everything else says there is an offense.
+- Parse again only once everything else says there is an offense, and then once for a file: `verified_by_reparse` takes
+  all nodes. `Layout/RedundantLineBreak` collects them and asks in `on_end`.
+- Do the expensive part only for what can still be an offense. `Lint/DuplicateMethods` works out a method's class only
+  if its name occurs twice, and `Layout/LineLength` looks at the tree only if a line is too long.
+- Ask for the line of an offset late: it is a search. Whether two nodes share a line, or one starts a line, can be
+  seen from the text between.
 
 ## Done means
 
@@ -219,6 +235,7 @@ Examples that a fixture can't hold are in `tests/fixtures/rubocop/omitted.tsv`.
 
 - `on_send` does not see `a&.b`; look for `alias on_csend on_send`. Likewise `on_numblock` and `on_itblock`.
 - `==` on nodes in Ruby compares structure, not identity and not text: `same_code`. `equal?` is `is`.
+- A setter in `files[:a], b.c = x` is a call named `[]=` without its value.
 - Nearly all examples target Ruby 2.7, where RuboCop uses the old parser. That seldom matters: of 31,168 examples
   below 3.3, RuboCop itself answers 18 differently with Prism, 16 of them in `Lint/AmbiguousRegexpLiteral`, and
   another 35 are not valid Ruby 3.3.
