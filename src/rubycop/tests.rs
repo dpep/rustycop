@@ -404,7 +404,7 @@ fn tokens_are_those_of_rubocop() {
     let root = env!("CARGO_MANIFEST_DIR");
     let read = |path: &str| read_ast(&format!("{root}/{path}"), RubyVersion(3, 4));
     // Texts with an escape or a changed indentation, and numbers.
-    assert_eq!(compare_tokens(recorded, read), (0, 40));
+    assert_eq!(compare_tokens(recorded, read), (0, 42));
 }
 
 /// The same for any files, with `RECORDED` from `script/rubycop/tokens.rb`.

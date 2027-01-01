@@ -1793,6 +1793,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
             && args.is_empty()
             && self.is_from("RuboCop::Cop::FrozenStringLiteral", name)
         {
+            self.program.wants_tokens = true;
             return Expr::Static(Static::LeadingLines, args, at);
         }
         if name == "begins_its_line?" && args.len() == 1 && self.is_from("RuboCop::Cop::Util", name)
