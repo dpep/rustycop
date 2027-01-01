@@ -1,0 +1,54 @@
+{
+"cop": "Style/ExpandPathArguments",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/ExpandPathArguments.rb:1", "ruby": "3.4",
+"source": [
+"File.expand_path('..', __FILE__)",
+"File.expand_path('../é/b', __FILE__)",
+"::File.expand_path(\"../../a\", __FILE__)",
+"File.expand_path('.', __FILE__)",
+"File.expand_path('', __FILE__)",
+"File.expand_path('a', __FILE__)",
+"File.expand_path('./../a/./b/../', __FILE__)",
+"File.expand_path('/a', __FILE__)",
+"File.expand_path(\"../#{a}\", __FILE__)",
+"File.expand_path(a, __FILE__)",
+"File.expand_path __FILE__, __FILE__",
+"File.expand_path('../..', __FILE__, 1)",
+"A::File.expand_path('..', __FILE__)",
+"File.expand_path('..', __dir__)",
+""],
+"offenses": [
+{"at":[1,6,1,16,11],"severity":"convention","message":"Use `expand_path(__dir__)` instead of `expand_path('..', __FILE__)`.","correctable":true,"safe":true,"edits":[[17,31,"__dir__"]]},
+{"at":[2,6,2,16,11],"severity":"convention","message":"Use `expand_path('é/b', __dir__)` instead of `expand_path('../é/b', __FILE__)`.","correctable":true,"safe":true,"edits":[[50,58,"'é/b'"],[60,68,"__dir__"]]},
+{"at":[3,8,3,18,11],"severity":"convention","message":"Use `expand_path('../a', __dir__)` instead of `expand_path('../../a', __FILE__)`.","correctable":true,"safe":true,"edits":[[89,98,"'../a'"],[100,108,"__dir__"]]},
+{"at":[4,6,4,16,11],"severity":"convention","message":"Use `expand_path(__FILE__)` instead of `expand_path('.', __FILE__)`.","correctable":true,"safe":true,"edits":[[127,140,"__FILE__"]]},
+{"at":[5,6,5,16,11],"severity":"convention","message":"Use `expand_path(__FILE__)` instead of `expand_path('', __FILE__)`.","correctable":true,"safe":true,"edits":[[159,171,"__FILE__"]]},
+{"at":[6,6,6,16,11],"severity":"convention","message":"Use `expand_path('a', __dir__)` instead of `expand_path('a', __FILE__)`.","correctable":true,"safe":true,"edits":[[190,203,"__dir__"]]},
+{"at":[7,6,7,16,11],"severity":"convention","message":"Use `expand_path('a/b/..', __dir__)` instead of `expand_path('./../a/./b/../', __FILE__)`.","correctable":true,"safe":true,"edits":[[222,238,"'a/b/..'"],[240,248,"__dir__"]]},
+{"at":[8,6,8,16,11],"severity":"convention","message":"Use `expand_path('/a', __dir__)` instead of `expand_path('/a', __FILE__)`.","correctable":true,"safe":true,"edits":[[267,271,"'/a'"],[273,281,"__dir__"]]},
+{"at":[11,6,11,16,11],"severity":"convention","message":"Use `expand_path('_FILE_', __dir__)` instead of `expand_path('_FILE_', __FILE__)`.","correctable":true,"safe":true,"edits":[[368,386,"__dir__"]]}]},
+{"spec": "ours/Style/ExpandPathArguments.rb:2", "ruby": "3.4",
+"source": [
+"Pathname(__FILE__).parent.expand_path",
+"Pathname.new(__FILE__)",
+"  .parent",
+"  .expand_path",
+"::Pathname.new(__FILE__).parent.expand_path",
+"Pathname(a).parent.expand_path",
+"Pathname(__FILE__).parent(1).expand_path",
+"Pathname(__FILE__)&.parent.expand_path",
+"Pathname(__FILE__).parent.expand_path(1)",
+"self.Pathname(__FILE__).parent.expand_path",
+""],
+"offenses": [
+{"at":[1,1,1,37,37],"severity":"convention","message":"Use `Pathname(__dir__).expand_path` instead of `Pathname(__FILE__).parent.expand_path`.","correctable":true,"safe":true,"edits":[[9,17,"__dir__"],[18,19,""],[19,25,""]]},
+{"at":[2,1,4,14,47],"severity":"convention","message":"Use `Pathname.new(__dir__).expand_path` instead of `Pathname.new(__FILE__).parent.expand_path`.","correctable":true,"safe":true,"edits":[[51,59,"__dir__"],[63,64,""],[64,70,""]]},
+{"at":[5,1,5,43,43],"severity":"convention","message":"Use `Pathname.new(__dir__).expand_path` instead of `Pathname.new(__FILE__).parent.expand_path`.","correctable":true,"safe":true,"edits":[[101,109,"__dir__"],[110,111,""],[111,117,""]]}]}
+]
+}

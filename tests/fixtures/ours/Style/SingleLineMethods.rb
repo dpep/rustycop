@@ -1,0 +1,8 @@
+#--- {"source": "def a; b; end\ndef a() b(1) end\ndef self.a; b 1 end\ndef a(b) c b, 1 end\ndef a b; c; end\ndef é.a; b[1] end\ndef a; b.c 1 end\ndef a; end\ndef a=(b) c end\ndef a; b == 1 end\ndef a; b + 1 end\ndef a; b&.c 1 end\n"}
+#--- {"source": "def a; b; c end # é\n  private def a; (b; c) end # d\ndef a; begin b end end\ndef a; return 1 end\ndef a; b if c end\ndef a; b ? c : d end\ndef a; if b then c end end\ndef a; b and c end\ndef a; b && c end\ndef a; b rescue c end\ndef a; <<~A end\n  b\nA\n"}
+#--- {"source": "def a() b end.c\ndef a() b end if c\n(def a() b end)\nx def a() b end\nx def a() b 1 end\nx(def a() b 1 end)\nx def a() b { c } end\nx def a() b do c end end\ndef a() b end || c\ndef a() b end or c\nx = def a() b end\nx def a() b end, 1\ndef a() b end rescue c\ndef a() b end..1\n"}
+#--- {"source": "def a; b = 1 end\ndef a; b = 1, 2 end\ndef a; b = c 1 end\ndef a; b = [1] end\ndef a; b, c = d end\ndef a; b.c = 1 end\ndef a; b c: end\ndef a(*) b(*) end\ndef a(&) b(&) end\ndef a(&) b &; end\ndef a; !b c end\ndef a; !b end\ndef a; b do c 1 end end\ndef a; b c do d end end\ndef a; super b end\ndef a; yield b end\ndef a; yield end\ndef a; b in c end\ndef a; b => c end\ndef a; def c; d end end\ndef a; while b; c; end end\ndef a; c while b end\ndef a; -> do b end end\ndef a; b += 1 end\n"}
+#--- {"source": "def a; b; end\ndef a; end\ndef é; end # c\n", "config": {"AllowIfMethodIsEmpty": false}, "others": {"Style/EndlessMethod": {"Enabled": false}}}
+#--- {"source": "def a; b; end\n", "config": {"IndentationWidth": 4}, "others": {"Style/EndlessMethod": {"EnforcedStyle": "disallow"}}}
+#--- {"source": "def a; b; end\ndef a; end\ndef a() b(1) end\n", "ruby": "2.7"}
+#--- {"source": "x def a() b 1 end\nx y, def a() b 1 end\n", "ruby": "4.0"}

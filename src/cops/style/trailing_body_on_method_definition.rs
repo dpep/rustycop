@@ -1,7 +1,7 @@
 //! Adapted from RuboCop's `style/trailing_body_on_method_definition.rb` (MIT, Copyright (c) Bozhidar Batsov).
 
 use crate::cops::support::alignment::Alignment;
-use crate::cops::support::trailing_body::{correct_trailing_body, trailing_body};
+use crate::cops::support::line_break::{correct_trailing_body, trailing_body};
 use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node};
 
 pub(crate) fn def() -> CopDef {

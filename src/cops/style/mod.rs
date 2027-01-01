@@ -1,10 +1,12 @@
 // Written by script/cops.py.
 
 mod accessor_grouping;
+mod alias;
 mod arguments_forwarding;
 mod bare_percent_literals;
 mod bisected_attr_accessor;
 mod block_delimiters;
+mod case_equality;
 mod character_literal;
 mod class_and_module_children;
 mod class_check;
@@ -23,6 +25,7 @@ mod empty_literal;
 mod empty_method;
 mod encoding;
 mod exact_regexp_match;
+mod expand_path_arguments;
 mod explicit_block_argument;
 mod file_null;
 mod r#for;
@@ -46,6 +49,7 @@ mod map_into_array;
 mod method_call_without_args_parentheses;
 mod method_def_parentheses;
 mod multiline_block_chain;
+mod multiple_comparison;
 mod mutable_constant;
 mod negated_if;
 mod negated_unless;
@@ -85,8 +89,10 @@ mod safe_navigation;
 mod self_assignment;
 mod semicolon;
 mod signal_exception;
+mod single_line_methods;
 mod sole_nested_conditional;
 mod special_global_vars;
+mod stderr_puts;
 mod string_concatenation;
 mod string_literals;
 mod string_literals_in_interpolation;
@@ -108,10 +114,12 @@ use crate::plugin::CopDef;
 
 pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(accessor_grouping::def());
+    cops.push(alias::def());
     cops.push(arguments_forwarding::def());
     cops.push(bare_percent_literals::def());
     cops.push(bisected_attr_accessor::def());
     cops.push(block_delimiters::def());
+    cops.push(case_equality::def());
     cops.push(character_literal::def());
     cops.push(class_and_module_children::def());
     cops.push(class_check::def());
@@ -130,6 +138,7 @@ pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(empty_method::def());
     cops.push(encoding::def());
     cops.push(exact_regexp_match::def());
+    cops.push(expand_path_arguments::def());
     cops.push(explicit_block_argument::def());
     cops.push(file_null::def());
     cops.push(r#for::def());
@@ -153,6 +162,7 @@ pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(method_call_without_args_parentheses::def());
     cops.push(method_def_parentheses::def());
     cops.push(multiline_block_chain::def());
+    cops.push(multiple_comparison::def());
     cops.push(mutable_constant::def());
     cops.push(negated_if::def());
     cops.push(negated_unless::def());
@@ -192,8 +202,10 @@ pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(self_assignment::def());
     cops.push(semicolon::def());
     cops.push(signal_exception::def());
+    cops.push(single_line_methods::def());
     cops.push(sole_nested_conditional::def());
     cops.push(special_global_vars::def());
+    cops.push(stderr_puts::def());
     cops.push(string_concatenation::def());
     cops.push(string_literals::def());
     cops.push(string_literals_in_interpolation::def());

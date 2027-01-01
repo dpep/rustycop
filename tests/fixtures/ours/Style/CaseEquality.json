@@ -1,0 +1,63 @@
+{
+"cop": "Style/CaseEquality",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AllowOnConstant": false,
+"AllowOnSelfClass": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/CaseEquality.rb:1", "ruby": "3.4",
+"source": [
+"A === b",
+"A::B === b + 1",
+"A === -b",
+"A === !b",
+"A === b.c",
+"A === b[1]",
+"A === (b = 1)",
+"AB === c",
+"ÀÉ === c",
+"Àé === c",
+"A_1 === c",
+"/a/ === b",
+"a === b",
+"a.===(b)",
+"A.===(b, c)",
+"A&.===(b)",
+"(1..2) === b",
+"(1..) === b",
+"('a'..'b') === é",
+"(a; 1..2) === b",
+"[1] === b",
+"self.class === b",
+"self.class === (b ? c : d)",
+"self.class(1) === b",
+""],
+"offenses": [
+{"at":[10,4,10,6,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":true,"safe":true,"edits":[[94,102,"c.is_a?(Àé)"]]},
+{"at":[13,3,13,5,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":false},
+{"at":[14,3,14,5,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":false},
+{"at":[17,8,17,10,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":true,"safe":true,"edits":[[162,174,"(1..2).include?(b)"]]},
+{"at":[18,7,18,9,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":true,"safe":true,"edits":[[175,186,"(1..).include?(b)"]]},
+{"at":[19,12,19,14,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":true,"safe":true,"edits":[[187,203,"('a'..'b').cover?(é)"]]},
+{"at":[20,11,20,13,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":false},
+{"at":[21,5,21,7,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":false},
+{"at":[22,12,22,14,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":true,"safe":true,"edits":[[230,246,"b.is_a?(self.class)"]]},
+{"at":[23,12,23,14,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":true,"safe":true,"edits":[[247,273,"(b ? c : d).is_a?(self.class)"]]},
+{"at":[24,15,24,17,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":false}]},
+{"spec": "ours/Style/CaseEquality.rb:2", "ruby": "3.4", "config": {"Style/CaseEquality":{"AllowOnConstant":true,"AllowOnSelfClass":true}},
+"source": [
+"A === b",
+"self.class === b",
+"a === b",
+""],
+"offenses": [{"at":[3,3,3,5,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":false}]},
+{"spec": "ours/Style/CaseEquality.rb:3", "ruby": "2.7",
+"source": [
+"('a'..'b') === c",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"convention","message":"Avoid the use of the case equality operator `===`.","correctable":true,"safe":true,"edits":[[0,16,"('a'..'b').cover?(c)"]]}]}
+]
+}

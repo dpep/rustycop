@@ -1,0 +1,30 @@
+{
+"cop": "Style/StderrPuts",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/StderrPuts.rb:1", "ruby": "3.4",
+"source": [
+"$stderr.puts 1",
+"STDERR.puts('é')",
+"::STDERR",
+"  .puts(*a)",
+"$stderr.puts",
+"$stdout.puts 1",
+"A::STDERR.puts 1",
+"$stderr&.puts 1",
+"$stderr.puts { a }",
+"$stderr::puts 1",
+"$stderr.puts(&a)",
+""],
+"offenses": [
+{"at":[1,1,1,12,12],"severity":"convention","message":"Use `warn` instead of `$stderr.puts` to allow such output to be disabled.","correctable":true,"safe":true,"edits":[[0,12,"warn"]]},
+{"at":[2,1,2,11,11],"severity":"convention","message":"Use `warn` instead of `STDERR.puts` to allow such output to be disabled.","correctable":true,"safe":true,"edits":[[15,26,"warn"]]},
+{"at":[3,1,4,7,16],"severity":"convention","message":"Use `warn` instead of `::STDERR.puts` to allow such output to be disabled.","correctable":true,"safe":true,"edits":[[32,48,"warn"]]},
+{"at":[10,1,10,13,13],"severity":"convention","message":"Use `warn` instead of `$stderr.puts` to allow such output to be disabled.","correctable":true,"safe":true,"edits":[[133,146,"warn"]]},
+{"at":[11,1,11,12,12],"severity":"convention","message":"Use `warn` instead of `$stderr.puts` to allow such output to be disabled.","correctable":true,"safe":true,"edits":[[149,161,"warn"]]}]}
+]
+}

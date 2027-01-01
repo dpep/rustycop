@@ -3,6 +3,7 @@ Layout/ArgumentAlignment	6	700cd0cfd7556a66
 Layout/AssignmentIndentation	2	b52313c956ed3a60
 Layout/BlockAlignment	7	ee2318774432a8cd
 Layout/BlockEndNewline	6	8f86bfa13a51c063
+Layout/CaseIndentation	5	adc4daf19e3634d5
 Layout/ClosingHeredocIndentation	7	b46f8743b049390e
 Layout/ClosingParenthesisIndentation	3	bd409e81458a927b
 Layout/CommentIndentation	12	a9c6b86e7a16c063
@@ -105,6 +106,7 @@ Lint/ShadowedArgument	10	21f76b7bcc0a3278
 Lint/ShadowedException	8	26515be1555e5a84
 Lint/ShadowingOuterLocalVariable	19	1e2aaa059dc4fae2
 Lint/SymbolConversion	3	6995dd8e25dec996
+Lint/TopLevelReturnWithArgument	1	7b995c1ac3ff5200
 Lint/UnderscorePrefixedVariableName	2	348e854016d1d956
 Lint/UnescapedBracketInRegexp	2	5d6ce891c0c96c14
 Lint/UnifiedInteger	1	e37fa509844f3126
@@ -131,13 +133,16 @@ Naming/MethodName	5	d6ed37fde919e983
 Naming/MethodParameterName	3	5164eb39c83bfec1
 Naming/PredicateMethod	5	cfbea4341b4284ff
 Naming/PredicatePrefix	4	bb421f15f8b85b2d
+Naming/RescuedExceptionsVariableName	9	be7c8d44136c8179
 Naming/VariableName	3	7bafe62e90644dd4
 Naming/VariableNumber	5	bcc27c3d189b3f88
 Style/AccessorGrouping	6	89c422b1b2be2ac7
+Style/Alias	3	4da25a1bdef054b9
 Style/ArgumentsForwarding	19	d81e8bb6aca95cce
 Style/BarePercentLiterals	2	ad177ceec268a289
 Style/BisectedAttrAccessor	2	ec83b4e587558ea9
 Style/BlockDelimiters	10	2fdc9ab1d18022cf
+Style/CaseEquality	3	5706c7ada6e42441
 Style/CharacterLiteral	1	35c6cee7af1973ee
 Style/ClassAndModuleChildren	10	91e72d9cf2819337
 Style/ClassCheck	2	233d85979b981432
@@ -155,6 +160,7 @@ Style/EmptyLiteral	9	71fe100c3273dd8a
 Style/EmptyMethod	3	a9cde3bec9a924be
 Style/Encoding	4	2a4850f3b06ff1d0
 Style/ExactRegexpMatch	2	2d2240b349d3ad7a
+Style/ExpandPathArguments	2	0d6bc5367a395890
 Style/ExplicitBlockArgument	3	bf7074bb62a7b9ce
 Style/FileNull	4	376ff72b69fea59d
 Style/For	13	2123d6fe4bef0d3b
@@ -177,6 +183,7 @@ Style/MapIntoArray	8	dca7a6206fc99b3b
 Style/MethodCallWithoutArgsParentheses	6	2336a71a14df22e8
 Style/MethodDefParentheses	3	d37887c1ff9542e0
 Style/MultilineBlockChain	1	cde9a236afc34773
+Style/MultipleComparison	5	627e2a7ccacfe9f4
 Style/MutableConstant	16	da8808109fcddaeb
 Style/NegatedIf	3	3ac3cf3ce6f615f5
 Style/NegatedUnless	3	9204e5a64e262763
@@ -209,8 +216,10 @@ Style/RescueModifier	3	6783e076933b1214
 Style/SafeNavigation	9	229c46fc2aa0e7bc
 Style/Semicolon	9	6517a3c8c2de6a89
 Style/SignalException	5	6b6abb1b650f8215
+Style/SingleLineMethods	8	c8870b9fa3299998
 Style/SoleNestedConditional	5	3ff6478581a58c25
 Style/SpecialGlobalVars	4	8d6391908325175a
+Style/StderrPuts	1	6e6cd0992dc97de6
 Style/StringConcatenation	7	48d2ab1840e17592
 Style/StringLiterals	5	b1e5481e9269774c
 Style/SuperArguments	4	d8e178cd39f3bc4e

@@ -53,6 +53,7 @@ mod shadowed_exception;
 mod shadowing_outer_local_variable;
 mod super_argument_mismatch;
 mod symbol_conversion;
+mod top_level_return_with_argument;
 mod underscore_prefixed_variable_name;
 mod unescaped_bracket_in_regexp;
 mod unified_integer;
@@ -121,6 +122,7 @@ pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(shadowing_outer_local_variable::def());
     cops.push(super_argument_mismatch::def());
     cops.push(symbol_conversion::def());
+    cops.push(top_level_return_with_argument::def());
     cops.push(underscore_prefixed_variable_name::def());
     cops.push(unescaped_bracket_in_regexp::def());
     cops.push(unified_integer::def());
