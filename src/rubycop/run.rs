@@ -631,6 +631,9 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
         keywords: &'r [(String, Expr)],
         base: usize,
     ) -> Flow<'r, Vec<(&'r str, Value<'r>)>> {
+        if keywords.is_empty() {
+            return Ok(Vec::new());
+        }
         let one = |(name, expr): &'r (String, Expr)| Ok((&**name, self.eval(expr, base)?));
         keywords.iter().map(one).collect()
     }
