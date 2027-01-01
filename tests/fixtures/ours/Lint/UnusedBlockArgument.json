@@ -41,6 +41,12 @@
 {"at":[5,22,5,22,1],"severity":"warning","message":"Unused block argument - `b`. If it's necessary, use `_` or `_b` as an argument name to indicate that it won't be used.","correctable":true,"safe":true,"edits":[[58,59,"_b"]]},
 {"at":[5,26,5,26,1],"severity":"warning","message":"Unused block argument - `c`. If it's necessary, use `_` or `_c` as an argument name to indicate that it won't be used.","correctable":true,"safe":true,"edits":[[62,63,"_c"]]},
 {"at":[6,10,6,10,1],"severity":"warning","message":"Unused block argument - `c`. If it's necessary, use `_` or `_c` as an argument name to indicate that it won't be used.","correctable":true,"safe":true,"edits":[[78,79,"_c"]]},
-{"at":[7,9,7,9,1],"severity":"warning","message":"Unused block local variable - `c`.","correctable":true,"safe":true,"edits":[[94,95,"_c"]]}]}
+{"at":[7,9,7,9,1],"severity":"warning","message":"Unused block local variable - `c`.","correctable":true,"safe":true,"edits":[[94,95,"_c"]]}]},
+{"spec": "ours/Lint/UnusedBlockArgument.rb:14", "ruby": "3.4",
+"source": [
+"a { |b, *",
+"  c| b }",
+""],
+"offenses": [{"at":[2,3,2,3,1],"severity":"warning","message":"Unused block argument - `c`. If it's necessary, use `_` or `_c` as an argument name to indicate that it won't be used.","correctable":true,"safe":true,"edits":[[12,13,"_\n  c"]]}]}
 ]
 }

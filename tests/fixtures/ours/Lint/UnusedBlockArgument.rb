@@ -11,3 +11,6 @@ end
 define_method(:a) { |b, *c| 1 }
 a { |(b, c)| b }
 a { |b; c| b }
+#---
+a { |b, *
+  c| b }

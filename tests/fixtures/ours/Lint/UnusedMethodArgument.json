@@ -185,6 +185,13 @@
 ""],
 "offenses": [
 {"at":[9,7,9,7,1],"severity":"warning","message":"Unused method argument - `b`. If it's necessary, use `_` or `_b` as an argument name to indicate that it won't be used. If it's unnecessary, remove it. You can also write as `a(*)` if you want the method to accept any arguments but don't care about them.","correctable":true,"safe":true,"edits":[[57,58,"_b"]]},
-{"at":[13,7,13,7,1],"severity":"warning","message":"Unused method argument - `b`. If it's necessary, use `_` or `_b` as an argument name to indicate that it won't be used. If it's unnecessary, remove it. You can also write as `a(*)` if you want the method to accept any arguments but don't care about them.","correctable":true,"safe":true,"edits":[[99,100,"_b"]]}]}
+{"at":[13,7,13,7,1],"severity":"warning","message":"Unused method argument - `b`. If it's necessary, use `_` or `_b` as an argument name to indicate that it won't be used. If it's unnecessary, remove it. You can also write as `a(*)` if you want the method to accept any arguments but don't care about them.","correctable":true,"safe":true,"edits":[[99,100,"_b"]]}]},
+{"spec": "ours/Lint/UnusedMethodArgument.rb:127", "ruby": "3.4",
+"source": [
+"def a(* others)",
+"  1",
+"end",
+""],
+"offenses": [{"at":[1,9,1,14,6],"severity":"warning","message":"Unused method argument - `others`. If it's necessary, use `_` or `_others` as an argument name to indicate that it won't be used. If it's unnecessary, remove it. You can also write as `a(*)` if you want the method to accept any arguments but don't care about them.","correctable":true,"safe":true,"edits":[[8,14,"_ others"]]}]}
 ]
 }

@@ -124,3 +124,7 @@ end
 def a(b)
   raise B
 end
+#---
+def a(* others)
+  1
+end

@@ -16,7 +16,12 @@ pub fn fix(variable: Variable<'_>, fixer: &mut Fixer, cx: &Cx<'_>) {
     if argument.kind() == Kind::Blockarg {
         fixer.remove(with_comma_and_space_before(argument, cx));
     } else if !variable.is_keyword_argument() {
-        fixer.replace(variable.name_span(), format!("_{}", variable.name()));
+        // What is between `*` and the name comes along.
+        let after_star = match argument.kind() {
+            Kind::Optarg => variable.name(),
+            _ => argument.source().trim_start_matches('*'),
+        };
+        fixer.replace(variable.name_span(), format!("_{after_star}"));
     }
 }
 
