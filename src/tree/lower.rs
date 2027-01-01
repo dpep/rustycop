@@ -2571,6 +2571,16 @@ impl<'t> Lower<'t> {
         (id, body, end)
     }
 
+    /// Whether the line before has nothing but a backslash.
+    fn follows_escaped_newline(&self, at: u32) -> bool {
+        let line = self.source[..at as usize].strip_suffix(b"\\\n");
+        line.is_some_and(|line| {
+            let blanks = line.iter().rev();
+            let mut before = blanks.skip_while(|byte| matches!(byte, b' ' | b'\t'));
+            before.next() == Some(&b'\n')
+        })
+    }
+
     fn close_heredoc(
         &mut self,
         id: Id,
@@ -2585,6 +2595,9 @@ impl<'t> Lower<'t> {
             span.start = from;
         }
         self.tree.parts[body].span = span;
+        if self.version.is_before_prism() && self.follows_escaped_newline(span.start) {
+            self.since(PRISM, "a heredoc that starts with an escaped newline");
+        }
         self.close(id, begin);
         if from.is_none()
             && let Some(single) = Self::collapsed(self.tree.nodes[id as usize].kind)

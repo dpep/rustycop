@@ -70,7 +70,10 @@ class Comparison
   end
 
   def yaml(sample, cop)
-    config = Recording.decode(sample.config)
+    # Specs write styles as symbols, which a file of options can't.
+    config = Recording.decode(sample.config).transform_values do |options|
+      options.transform_values { |value| value.is_a?(Symbol) ? value.to_s : value }
+    end
     config["AllCops"] = { "TargetRubyVersion" => sample.ruby.to_f, "SuggestExtensions" => false, "NewCops" => "disable",
                           **config.fetch("AllCops", {}) }
     config[cop] = { "Enabled" => true, **config.fetch(cop, {}) }
