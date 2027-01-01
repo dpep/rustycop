@@ -12,7 +12,7 @@ dir = ARGV.fetch(0)
 HEAD = /^#---(.*)\n/
 
 def examples(cop, text)
-  before, *parts = text.split(HEAD)
+  before, *parts = text.split(HEAD, -1)
   abort "#{cop}.rb: starts with #---" unless before.empty?
 
   line = 1
@@ -22,8 +22,9 @@ def examples(cop, text)
     options = head.strip.empty? ? {} : JSON.parse(head)
     fixture = { "spec" => spec, "ruby" => options.fetch("ruby", "3.4") }
     fixture["file"] = options["file"] if options["file"]
-    fixture["config"] = { cop => options["config"] } if options["config"]
-    fixture["source"] = Recording.encode_source(source)
+    config = { cop => options["config"], **options.fetch("others", {}) }.compact
+    fixture["config"] = config unless config.empty?
+    fixture["source"] = Recording.encode_source(options.fetch("source", source))
     fixture.merge(answer(cop, fixture))
   end
 end

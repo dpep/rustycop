@@ -1,0 +1,48 @@
+{
+"cop": "Style/CharacterLiteral",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/CharacterLiteral.rb:1", "ruby": "3.4",
+"source": [
+"a = ?b",
+"a = ?'",
+"a = ?\"",
+"a = ?\\n",
+"a = ?\\\\",
+"a = ?#",
+"a = ?\\s",
+"a = ?\\C-a",
+"a = ?é",
+"/#{?a}/",
+"/a#{\"#{?b}\"}/x",
+"foo(?a, ?b)",
+"\"#{?a}\"",
+"`#{?a}`",
+"?a + ?b",
+"a ? ?b : ?c",
+"foo { ?a }",
+""],
+"offenses": [
+{"at":[1,5,1,6,2],"severity":"convention","message":"Do not use the character literal - use string literal instead.","correctable":true,"safe":true,"edits":[[4,6,"'b'"]]},
+{"at":[2,5,2,6,2],"severity":"convention","message":"Do not use the character literal - use string literal instead.","correctable":true,"safe":true,"edits":[[11,13,"\"'\""]]},
+{"at":[3,5,3,6,2],"severity":"convention","message":"Do not use the character literal - use string literal instead.","correctable":true,"safe":true,"edits":[[18,20,"'\"'"]]},
+{"at":[4,5,4,7,3],"severity":"convention","message":"Do not use the character literal - use string literal instead.","correctable":true,"safe":true,"edits":[[25,28,"\"\\n\""]]},
+{"at":[5,5,5,7,3],"severity":"convention","message":"Do not use the character literal - use string literal instead.","correctable":true,"safe":true,"edits":[[33,36,"\"\\\\\""]]},
+{"at":[6,5,6,6,2],"severity":"convention","message":"Do not use the character literal - use string literal instead.","correctable":true,"safe":true,"edits":[[41,43,"'#'"]]},
+{"at":[7,5,7,7,3],"severity":"convention","message":"Do not use the character literal - use string literal instead.","correctable":true,"safe":true,"edits":[[48,51,"\"\\s\""]]},
+{"at":[9,5,9,6,2],"severity":"convention","message":"Do not use the character literal - use string literal instead.","correctable":true,"safe":true,"edits":[[66,68,"'é'"]]},
+{"at":[12,5,12,6,2],"severity":"convention","message":"Do not use the character literal - use string literal instead.","correctable":true,"safe":true,"edits":[[96,98,"'a'"]]},
+{"at":[12,9,12,10,2],"severity":"convention","message":"Do not use the character literal - use string literal instead.","correctable":true,"safe":true,"edits":[[100,102,"'b'"]]},
+{"at":[13,4,13,5,2],"severity":"convention","message":"Do not use the character literal - use string literal instead.","correctable":true,"safe":true,"edits":[[107,109,"'a'"]]},
+{"at":[14,4,14,5,2],"severity":"convention","message":"Do not use the character literal - use string literal instead.","correctable":true,"safe":true,"edits":[[115,117,"'a'"]]},
+{"at":[15,1,15,2,2],"severity":"convention","message":"Do not use the character literal - use string literal instead.","correctable":true,"safe":true,"edits":[[120,122,"'a'"]]},
+{"at":[15,6,15,7,2],"severity":"convention","message":"Do not use the character literal - use string literal instead.","correctable":true,"safe":true,"edits":[[125,127,"'b'"]]},
+{"at":[16,5,16,6,2],"severity":"convention","message":"Do not use the character literal - use string literal instead.","correctable":true,"safe":true,"edits":[[132,134,"'b'"]]},
+{"at":[16,10,16,11,2],"severity":"convention","message":"Do not use the character literal - use string literal instead.","correctable":true,"safe":true,"edits":[[137,139,"'c'"]]},
+{"at":[17,7,17,8,2],"severity":"convention","message":"Do not use the character literal - use string literal instead.","correctable":true,"safe":true,"edits":[[146,148,"'a'"]]}]}
+]
+}

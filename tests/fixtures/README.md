@@ -43,7 +43,9 @@ An option a cop reads that is in neither `config` nor `defaults` was absent for 
 More examples, for what RuboCop's specs leave out: break the cop on purpose, and if no example notices, add one that
 does. We write `COP.rb`, and `script/record.sh <rubocop checkout> --ours` has RuboCop answer into `COP.json`, in the
 format above, whose `spec` is the line in `COP.rb`. Each example follows a line that starts with `#---`, which may
-set what isn't the default: `#--- {"ruby": "2.7", "config": {"Max": 3}, "file": "lib/a.rb"}`.
+set what isn't the default: `#--- {"ruby": "2.7", "config": {"Max": 3}, "file": "lib/a.rb"}`. `others` has the config of
+other cops, by name, `source` is for code that an editor or git might change, as `"a\r\nb"`, and `why` says what the
+example is for.
 
 ## todo.json
 

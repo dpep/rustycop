@@ -1,0 +1,53 @@
+{
+"cop": "Layout/SpaceBeforeComma",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Layout/SpaceBeforeComma.rb:1", "ruby": "3.4",
+"source": [
+"foo(1 \\",
+"  , 2)",
+"foo(<<~A , 1)",
+"  b , c",
+"A",
+"foo(1 , 2)",
+"a { |b , c| d }",
+"a {|(b , c) , d| e }",
+"a , b = 1 , 2",
+"foo(\"a\" , %w[a] , :\"a\" , `a`\\",
+"  , 1)",
+"foo(\"",
+"\" , 1)",
+""],
+"offenses": [
+{"at":[3,9,3,9,1],"severity":"convention","message":"Space found before comma.","correctable":true,"safe":true,"edits":[[23,24,""]]},
+{"at":[6,6,6,6,1],"severity":"convention","message":"Space found before comma.","correctable":true,"safe":true,"edits":[[44,45,""]]},
+{"at":[7,7,7,7,1],"severity":"convention","message":"Space found before comma.","correctable":true,"safe":true,"edits":[[56,57,""]]},
+{"at":[8,7,8,7,1],"severity":"convention","message":"Space found before comma.","correctable":true,"safe":true,"edits":[[72,73,""]]},
+{"at":[8,12,8,12,1],"severity":"convention","message":"Space found before comma.","correctable":true,"safe":true,"edits":[[77,78,""]]},
+{"at":[9,2,9,2,1],"severity":"convention","message":"Space found before comma.","correctable":true,"safe":true,"edits":[[88,89,""]]},
+{"at":[9,10,9,10,1],"severity":"convention","message":"Space found before comma.","correctable":true,"safe":true,"edits":[[96,97,""]]},
+{"at":[10,8,10,8,1],"severity":"convention","message":"Space found before comma.","correctable":true,"safe":true,"edits":[[108,109,""]]},
+{"at":[10,16,10,16,1],"severity":"convention","message":"Space found before comma.","correctable":true,"safe":true,"edits":[[116,117,""]]},
+{"at":[10,23,10,23,1],"severity":"convention","message":"Space found before comma.","correctable":true,"safe":true,"edits":[[123,124,""]]},
+{"at":[13,2,13,2,1],"severity":"convention","message":"Space found before comma.","correctable":true,"safe":true,"edits":[[145,146,""]]}]},
+{"spec": "ours/Layout/SpaceBeforeComma.rb:15", "ruby": "3.4",
+"source": [
+"foo(<<~A , <<~B , 2)",
+"  b",
+"A",
+"  c",
+"B",
+"foo(<<~A, 1",
+"  b",
+"A",
+"  )",
+""],
+"offenses": [
+{"at":[1,9,1,9,1],"severity":"convention","message":"Space found before comma.","correctable":true,"safe":true,"edits":[[8,9,""]]},
+{"at":[1,16,1,16,1],"severity":"convention","message":"Space found before comma.","correctable":true,"safe":true,"edits":[[15,16,""]]}]}
+]
+}

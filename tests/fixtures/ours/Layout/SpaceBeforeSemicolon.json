@@ -1,0 +1,51 @@
+{
+"cop": "Layout/SpaceBeforeSemicolon",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Layout/SpaceBeforeSemicolon.rb:1", "ruby": "3.4",
+"source": [
+"a ; b",
+"a { ; b }",
+"( ; b)",
+"\"#{ ; b}\"",
+"f <<~A ; c",
+"  b ; c",
+"A",
+"def a ; end",
+" ;",
+""],
+"offenses": [
+{"at":[1,2,1,2,1],"severity":"convention","message":"Space found before semicolon.","correctable":true,"safe":true,"edits":[[1,2,""]]},
+{"at":[3,2,3,2,1],"severity":"convention","message":"Space found before semicolon.","correctable":true,"safe":true,"edits":[[17,18,""]]},
+{"at":[4,4,4,4,1],"severity":"convention","message":"Space found before semicolon.","correctable":true,"safe":true,"edits":[[26,27,""]]},
+{"at":[5,7,5,7,1],"severity":"convention","message":"Space found before semicolon.","correctable":true,"safe":true,"edits":[[39,40,""]]},
+{"at":[8,6,8,6,1],"severity":"convention","message":"Space found before semicolon.","correctable":true,"safe":true,"edits":[[59,60,""]]}]},
+{"spec": "ours/Layout/SpaceBeforeSemicolon.rb:11", "ruby": "3.4", "config": {"Layout/SpaceInsideParens":{"Enabled":true,"EnforcedStyle":"space"}},
+"source": [
+"( ; b)",
+"a { ; b }",
+""],
+"offenses": []},
+{"spec": "ours/Layout/SpaceBeforeSemicolon.rb:14", "ruby": "3.4", "config": {"Layout/SpaceInsideParens":{"Enabled":true,"EnforcedStyle":"compact"},"Layout/SpaceInsideBlockBraces":{"Enabled":true,"EnforcedStyle":"no_space"}},
+"source": [
+"( ; b)",
+"a { ; b }",
+""],
+"offenses": [{"at":[2,4,2,4,1],"severity":"convention","message":"Space found before semicolon.","correctable":true,"safe":true,"edits":[[10,11,""]]}]},
+{"spec": "ours/Layout/SpaceBeforeSemicolon.rb:17", "ruby": "3.4", "config": {"Layout/SpaceInsideParens":{"Enabled":false,"EnforcedStyle":"space"},"Layout/SpaceInsideBlockBraces":{"Enabled":true,"EnforcedStyle":"space"}},
+"source": [
+"( ; b)",
+"a { ; b }",
+""],
+"offenses": [{"at":[1,2,1,2,1],"severity":"convention","message":"Space found before semicolon.","correctable":true,"safe":true,"edits":[[1,2,""]]}]},
+{"spec": "ours/Layout/SpaceBeforeSemicolon.rb:20", "ruby": "3.4", "config": {"Layout/SpaceInsideParens":{"Enabled":true,"EnforcedStyle":"no_space"}},
+"source": [
+"( ; b)",
+""],
+"offenses": [{"at":[1,2,1,2,1],"severity":"convention","message":"Space found before semicolon.","correctable":true,"safe":true,"edits":[[1,2,""]]}]}
+]
+}

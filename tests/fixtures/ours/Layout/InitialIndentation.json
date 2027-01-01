@@ -1,0 +1,46 @@
+{
+"cop": "Layout/InitialIndentation",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Layout/InitialIndentation.rb:1", "ruby": "3.4",
+"source": [
+"  ",
+"  a",
+""],
+"offenses": [{"at":[2,3,2,3,1],"severity":"convention","message":"Indentation of first line in file detected.","correctable":true,"safe":true,"edits":[[3,5,""]]}]},
+{"spec": "ours/Layout/InitialIndentation.rb:2", "ruby": "3.4",
+"source": [
+"",
+"\t a",
+""],
+"offenses": [{"at":[2,3,2,3,1],"severity":"convention","message":"Indentation of first line in file detected.","correctable":true,"safe":true,"edits":[[1,3,""]]}]},
+{"spec": "ours/Layout/InitialIndentation.rb:5", "ruby": "3.4",
+"source": [
+"  # a",
+" b",
+""],
+"offenses": [{"at":[2,2,2,2,1],"severity":"convention","message":"Indentation of first line in file detected.","correctable":true,"safe":true,"edits":[[6,7,""]]}]},
+{"spec": "ours/Layout/InitialIndentation.rb:8", "ruby": "3.4",
+"source": [
+"  ",
+"",
+"  a  ",
+"  b",
+""],
+"offenses": [{"at":[3,3,3,3,1],"severity":"convention","message":"Indentation of first line in file detected.","correctable":true,"safe":true,"edits":[[4,6,""]]}]},
+{"spec": "ours/Layout/InitialIndentation.rb:9", "ruby": "3.4",
+"source": ["  a"],
+"offenses": [{"at":[1,3,1,3,1],"severity":"convention","message":"Indentation of first line in file detected.","correctable":true,"safe":true,"edits":[[0,2,""]]}]},
+{"spec": "ours/Layout/InitialIndentation.rb:10", "ruby": "3.4",
+"source": [
+"  <<A",
+"b",
+"A",
+""],
+"offenses": [{"at":[1,3,1,5,3],"severity":"convention","message":"Indentation of first line in file detected.","correctable":true,"safe":true,"edits":[[0,2,""]]}]}
+]
+}

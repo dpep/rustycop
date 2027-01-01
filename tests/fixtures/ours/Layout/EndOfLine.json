@@ -1,0 +1,89 @@
+{
+"cop": "Layout/EndOfLine",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "native",
+"SupportedStyles": ["native","lf","crlf"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Layout/EndOfLine.rb:1", "ruby": "3.4", "config": {"Layout/EndOfLine":{"EnforcedStyle":"lf"}},
+"source": [
+"a\r",
+"b\r",
+""],
+"offenses": [{"at":[1,1,2,1,3],"severity":"convention","message":"Carriage return character detected.","correctable":false}]},
+{"spec": "ours/Layout/EndOfLine.rb:2", "ruby": "3.4", "config": {"Layout/EndOfLine":{"EnforcedStyle":"lf"}},
+"source": [
+"a",
+"b\r"],
+"offenses": [{"at":[2,1,2,2,2],"severity":"convention","message":"Carriage return character detected.","correctable":false}]},
+{"spec": "ours/Layout/EndOfLine.rb:3", "ruby": "3.4", "config": {"Layout/EndOfLine":{"EnforcedStyle":"lf"}},
+"source": [
+"a",
+"b\r",
+"c",
+""],
+"offenses": [{"at":[2,1,3,1,3],"severity":"convention","message":"Carriage return character detected.","correctable":false}]},
+{"spec": "ours/Layout/EndOfLine.rb:4", "ruby": "3.4", "config": {"Layout/EndOfLine":{"EnforcedStyle":"lf"}},
+"source": [
+"a",
+"__END__",
+"b\r",
+""],
+"offenses": []},
+{"spec": "ours/Layout/EndOfLine.rb:5", "ruby": "3.4", "config": {"Layout/EndOfLine":{"EnforcedStyle":"lf"}},
+"source": [
+"a",
+"\r",
+"",
+""],
+"offenses": []},
+{"spec": "ours/Layout/EndOfLine.rb:6", "ruby": "3.4", "config": {"Layout/EndOfLine":{"EnforcedStyle":"crlf"}},
+"source": [
+"a\r",
+"b"],
+"offenses": []},
+{"spec": "ours/Layout/EndOfLine.rb:7", "ruby": "3.4", "config": {"Layout/EndOfLine":{"EnforcedStyle":"crlf"}},
+"source": [
+"a\r",
+"b",
+"c\r",
+""],
+"offenses": [{"at":[2,1,3,1,2],"severity":"convention","message":"Carriage return character missing.","correctable":false}]},
+{"spec": "ours/Layout/EndOfLine.rb:8", "ruby": "3.4", "config": {"Layout/EndOfLine":{"EnforcedStyle":"crlf"}},
+"source": [
+"a\r",
+"b\r",
+""],
+"offenses": []},
+{"spec": "ours/Layout/EndOfLine.rb:9", "ruby": "3.4", "config": {"Layout/EndOfLine":{"EnforcedStyle":"crlf"}},
+"source": [
+"a",
+"b"],
+"offenses": [{"at":[1,1,2,1,2],"severity":"convention","message":"Carriage return character missing.","correctable":false}]},
+{"spec": "ours/Layout/EndOfLine.rb:10", "ruby": "3.4", "config": {"Layout/EndOfLine":{"EnforcedStyle":"crlf"}},
+"source": [
+"a\r",
+"__END__",
+"b"],
+"offenses": []},
+{"spec": "ours/Layout/EndOfLine.rb:11", "ruby": "3.4", "config": {"Layout/EndOfLine":{"EnforcedStyle":"crlf"},"Layout/TrailingEmptyLines":{"Enabled":false}},
+"source": [
+"a\r",
+"b"],
+"offenses": []},
+{"spec": "ours/Layout/EndOfLine.rb:12", "ruby": "3.4", "config": {"Layout/EndOfLine":{"EnforcedStyle":"crlf"},"Layout/TrailingEmptyLines":{"Enabled":true}},
+"source": [
+"a\r",
+"b"],
+"offenses": []},
+{"spec": "ours/Layout/EndOfLine.rb:13", "ruby": "3.4", "config": {"Layout/EndOfLine":{"EnforcedStyle":"crlf"},"Layout/TrailingEmptyLines":{"Enabled":true}},
+"source": [
+"a\r",
+"b",
+""],
+"offenses": [{"at":[2,1,3,1,2],"severity":"convention","message":"Carriage return character missing.","correctable":false}]}
+]
+}
