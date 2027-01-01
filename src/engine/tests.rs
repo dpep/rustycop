@@ -72,6 +72,8 @@ fn what_older_parsers_read_differently_is_left_to_rubocop() {
         ((3, 3), "a b &&\n  c do\nend"),
         ((3, 3), "a do\n  def b\n    _1\n  end\nend"),
         ((3, 3), "<<~A.b\\\n + 1\nA"),
+        ((3, 3), "a(<<~A, \u{e9}\\\n b\nA\n  )"),
+        ((3, 3), "a(<<~A, B::c\\\n b\nA\n  )"),
         ((3, 3), "a\n \\\n"),
         ((3, 3), "a\n\\\n__END__"),
         ((3, 3), "-\\\n1"),
@@ -103,6 +105,9 @@ fn what_older_parsers_read_differently_is_left_to_rubocop() {
         "a.\n  c do\nend",
         "a(<<~A) \\\n b\nA\n  .c",
         "a(<<~A, 1\\\n b\nA\n  )",
+        "a(<<~A, @b\\\n b\nA\n  )",
+        "a(<<~A, :b\\\n b\nA\n  )",
+        "a(<<~A, nil\\\n b\nA\n  )",
     ] {
         assert!(!left((3, 2), same), "{same}");
     }

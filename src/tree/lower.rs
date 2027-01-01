@@ -171,15 +171,23 @@ fn has_bare_backslash(source: &[u8]) -> bool {
     })
 }
 
-/// It may be a call, which can have arguments on the next line.
+/// Ends in what may be a call, for the parser gem to look for its arguments on the next
+/// line. The `i` of `/a/i` counts too.
 fn ends_in_name(code: &[u8]) -> bool {
     let code = code.trim_ascii_end();
     let is_word = |byte: &u8| byte.is_ascii_alphanumeric() || b"_?!".contains(byte) || *byte > 127;
     let start = code.iter().rposition(|byte| !is_word(byte));
-    let word = &code[start.map_or(0, |at| at + 1)..];
-    let before = start.map(|at| code[at]);
-    word.first().is_some_and(|first| !first.is_ascii_digit())
-        && !matches!(before, Some(b'@' | b'$'))
+    let (before, word) = code.split_at(start.map_or(0, |at| at + 1));
+    let is_name = word
+        .first()
+        .is_some_and(|first| !first.is_ascii_digit() && !b"?!".contains(first));
+    let is_method = before.ends_with(b".") || before.ends_with(b"::");
+    let is_other = before.ends_with(b"@") || before.ends_with(b"$") || before.ends_with(b":");
+    let is_value = matches!(
+        word,
+        b"nil" | b"self" | b"true" | b"false" | b"__FILE__" | b"__LINE__" | b"__ENCODING__"
+    );
+    is_name && (is_method || !is_other && !is_value)
 }
 
 /// `- 1`, which the parser gem takes for a literal.
@@ -2712,18 +2720,6 @@ impl<'t> Lower<'t> {
             let mut lines = body.split(|&byte| byte == b'\n').skip(1);
             if lines.any(|line| line.trim_ascii() == text) {
                 self.since(PRISM, "an indented line like the end of its heredoc");
-            }
-        }
-        if self.version.is_before_prism() {
-            let rest = self.slice(Span::new(begin.end, closing.start));
-            let line = rest.split(|&byte| byte == b'\n').next();
-            let code = line.and_then(|line| line.strip_suffix(b"\\"));
-            let last = code.and_then(|code| code.trim_ascii_end().last());
-            if last.is_some_and(|last| last.is_ascii_alphanumeric() || b"_?!".contains(last)) {
-                self.since(
-                    PRISM,
-                    "a continued line with a heredoc and a name at its end",
-                );
             }
         }
         let end = Span::new(closing.start, closing.start + text.len() as u32);
