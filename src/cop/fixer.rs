@@ -112,6 +112,15 @@ impl Fixer {
         self.root.is_empty()
     }
 
+    /// Adds another fix of the same source, keeping what each insertion was made
+    /// for.
+    ///
+    /// # Errors
+    /// When the two conflict, in words. What is left of this one is then useless.
+    pub(crate) fn absorb(&mut self, other: Self) -> Result<(), String> {
+        self.root.combine(other.root)
+    }
+
     /// The edits in the order RuboCop lists them: an insertion on either side
     /// of a replacement is an edit of its own.
     pub(crate) fn into_edits(self) -> Vec<(Span, String)> {
@@ -218,10 +227,13 @@ impl Action {
         self.after.push_str(&action.after);
         self.replacement = action.replacement.or(self.replacement.take());
         self.swallow()?;
-        action
-            .children
+        self.place_all(action.children)
+    }
+
+    fn place_all(&mut self, actions: Vec<Action>) -> Combined {
+        actions
             .into_iter()
-            .try_for_each(|child| self.place(child))
+            .try_for_each(|action| self.place(action))
     }
 
     /// Replacing a range takes the deletions inside it along.
@@ -272,8 +284,9 @@ impl Action {
         let mut inside: Vec<Action> = self.children.drain(left..right).collect();
         let crosses = |child: &Action| !at.contains(child.at);
         if !crosses(&inside[0]) && !inside.last().is_some_and(crosses) {
-            action.children = inside;
+            let own = std::mem::replace(&mut action.children, inside);
             action.swallow()?;
+            action.place_all(own)?;
             self.children.insert(left, action);
             return self.swallow();
         }
@@ -292,6 +305,7 @@ impl Action {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use serde_json::{Value, json};
 
     fn fix(source: &str, edit: impl FnOnce(&mut Fixer)) -> String {
         let mut fixer = Fixer::new(source.len() as u32);
@@ -301,6 +315,55 @@ mod tests {
 
     fn at(start: u32, end: u32) -> Span {
         Span::new(start, end)
+    }
+
+    /// Random edits, and what RuboCop's corrector made of them: see
+    /// `script/correct/merges.rb`. `MERGES` names a longer recording.
+    #[test]
+    fn fixes_combine_as_in_rubocop() {
+        let recorded = match std::env::var("MERGES") {
+            Ok(path) => std::fs::read_to_string(path).unwrap(),
+            Err(_) => include_str!("../../tests/correct/merges.jsonl").into(),
+        };
+        let span = |edit: &Value| {
+            let offset = |i: usize| edit[i].as_u64().unwrap() as u32;
+            at(offset(0), offset(1))
+        };
+        for line in recorded.lines() {
+            let case: Value = serde_json::from_str(line).unwrap();
+            let source = case["source"].as_str().unwrap();
+            let mut all = Fixer::new(source.len() as u32);
+            let (mut sound, mut merged) = (Vec::new(), Vec::new());
+            for edits in case["fixes"].as_array().unwrap() {
+                let mut fixer = Fixer::new(source.len() as u32);
+                fixer.is_trial = true;
+                for edit in edits.as_array().unwrap() {
+                    match edit[3].as_str() {
+                        Some(text) => fixer.replace(span(edit), text),
+                        None => {
+                            let text = |i: usize| edit[i].as_str().unwrap();
+                            fixer.wrap(span(edit), text(2), text(4));
+                        }
+                    }
+                }
+                sound.push(!fixer.conflict);
+                let mut with = all.clone();
+                let fits = !fixer.conflict && with.absorb(fixer).is_ok();
+                if fits {
+                    all = with;
+                }
+                merged.push(fits);
+            }
+            assert_eq!(json!(sound), case["sound"], "{line}");
+            assert_eq!(json!(merged), case["merged"], "{line}");
+            let edits = all.clone().into_edits();
+            let edits: Vec<Value> = edits
+                .into_iter()
+                .map(|(at, text)| json!([at.start, at.end, text]))
+                .collect();
+            assert_eq!(json!(edits), case["edits"], "{line}");
+            assert_eq!(all.apply(source), case["result"], "{line}");
+        }
     }
 
     #[test]
