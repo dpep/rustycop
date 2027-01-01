@@ -55,6 +55,8 @@ struct Lower<'t> {
     matches: u32,
     index: u32,
     index_assign: u32,
+    /// The constant `it` if there is one, so that equal names have one index.
+    it: u32,
     /// The method has an anonymous `*` or `**` to pass on.
     forwards_rest: bool,
     forwards_keywords: bool,
@@ -153,6 +155,7 @@ impl<'t> Lower<'t> {
             matches: NONE,
             index: NONE,
             index_assign: NONE,
+            it: count + IT as u32,
             forwards_rest: false,
             forwards_keywords: false,
             in_destructure: false,
@@ -166,6 +169,7 @@ impl<'t> Lower<'t> {
                 b"=~" => lower.matches = text,
                 b"[]" => lower.index = text,
                 b"[]=" => lower.index_assign = text,
+                b"it" => lower.it = text,
                 _ => {}
             }
         }
@@ -280,6 +284,15 @@ impl<'t> Lower<'t> {
 
     fn name(&self, constant: u32) -> u32 {
         constant - 1
+    }
+
+    /// The name that a target or parameter gives a local variable.
+    fn variable_name(&mut self, node: Syn<'_>) -> u32 {
+        match node.any() {
+            Any::LocalVariableTarget(n) => self.name(n.name()),
+            Any::RequiredParameter(n) => self.name(n.name()),
+            _ => self.text_at(node.span()),
+        }
     }
 
     fn fixed(&self, name: usize) -> u32 {
@@ -543,7 +556,7 @@ impl<'t> Lower<'t> {
             Any::InstanceVariableRead(n) => self.variable(Kind::Ivar, self.name(n.name()), at),
             Any::GlobalVariableRead(n) => self.variable(Kind::Gvar, self.name(n.name()), at),
             Any::LocalVariableRead(n) => self.variable(Kind::Lvar, self.name(n.name()), at),
-            Any::ItLocalVariableRead(_) => self.variable(Kind::Lvar, self.fixed(IT), at),
+            Any::ItLocalVariableRead(_) => self.variable(Kind::Lvar, self.it, at),
             Any::ClassVariableWrite(n) => write!(Cvasgn, n),
             Any::InstanceVariableWrite(n) => write!(Ivasgn, n),
             Any::GlobalVariableWrite(n) => write!(Gvasgn, n),
@@ -1341,7 +1354,7 @@ impl<'t> Lower<'t> {
     fn open_block(&mut self, parameters: Option<Syn<'_>>, begin: Span, end: Span) -> Id {
         let (kind, data) = match parameters.map(Syn::any) {
             Some(Any::NumberedParameters(n)) => (Kind::Numblock, u32::from(n.maximum())),
-            Some(Any::ItParameters(_)) => (Kind::Itblock, self.fixed(IT)),
+            Some(Any::ItParameters(_)) => (Kind::Itblock, self.it),
             _ => (Kind::Block, 0),
         };
         let id = self.open(kind, data);
@@ -1492,7 +1505,7 @@ impl<'t> Lower<'t> {
         }
         if self.in_destructure {
             let at = value.map(Syn::span);
-            let name = at.map(|at| self.text_at(at));
+            let name = value.map(|value| self.variable_name(value));
             return self.prefixed_name(Kind::Restarg, operator, name, at);
         }
         if self.in_pattern {
@@ -1515,10 +1528,11 @@ impl<'t> Lower<'t> {
     fn match_rest(&mut self, operator: Span, name: Option<Syn<'_>>) -> Id {
         let id = self.open(Kind::MatchRest, 0);
         self.part(Part::Operator, operator);
-        let Some(at) = name.map(Syn::span) else {
+        let Some(target) = name else {
             return self.close(id, operator);
         };
-        let name = self.text_at(at);
+        let at = target.span();
+        let name = self.variable_name(target);
         self.variable(Kind::MatchVar, name, at);
         self.close(id, operator.join(at))
     }
@@ -2094,7 +2108,7 @@ impl<'t> Lower<'t> {
     /// `{ foo: }`, as a value or as a pattern.
     fn implicit_assoc(&mut self, key: Syn<'_>, value: Syn<'_>) -> Id {
         if self.in_pattern {
-            return self.match_hash_var(key);
+            return self.match_hash_var(key, value);
         }
         let Any::Symbol(key) = key.any() else {
             unreachable!("only a plain label can omit its value");
@@ -2113,27 +2127,24 @@ impl<'t> Lower<'t> {
             Any::LocalVariableRead(local) => {
                 lower.variable(Kind::Lvar, lower.name(local.name()), at)
             }
-            _ => lower.variable(Kind::Lvar, lower.fixed(IT), at),
+            _ => lower.variable(Kind::Lvar, lower.it, at),
         })
     }
 
-    fn match_hash_var(&mut self, key: Syn<'_>) -> Id {
+    fn match_hash_var(&mut self, key: Syn<'_>, target: Syn<'_>) -> Id {
         let at = key.span();
-        let (unescaped, name_at) = match key.any() {
-            Any::Symbol(key) => {
-                let name_at = match key.opening_loc() {
-                    Some(_) => key.content_loc(),
-                    None => before_colon(at),
-                };
-                (key.unescaped(), name_at)
-            }
+        let name_at = match key.any() {
+            Any::Symbol(key) => match key.opening_loc() {
+                Some(_) => key.content_loc(),
+                None => before_colon(at),
+            },
             Any::InterpolatedSymbol(key) => match key.parts().first().map(Syn::any) {
-                Some(Any::String(part)) => (part.unescaped(), part.content_loc()),
-                _ => (&b""[..], at),
+                Some(Any::String(part)) => part.content_loc(),
+                _ => at,
             },
             _ => unreachable!("a pattern key is a symbol"),
         };
-        let name = self.text(unescaped);
+        let name = self.variable_name(target);
         let id = self.open(Kind::MatchVar, name);
         self.part(Part::Name, name_at);
         self.close(id, at)
