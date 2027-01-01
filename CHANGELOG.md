@@ -2,9 +2,13 @@
 
 ## Unreleased
 
-- Reads RuboCop's config, directives and command line, and prints its formats. Cops that aren't ported yet are
-  listed on stderr and not run. Options that apply corrections run RuboCop.
+- Cops that rustycop lacks, including your own and those from gems, run in your project's RuboCop 1.93.0 and appear in
+  the same report. Results are cached; an unchanged run doesn't start Ruby. Without RuboCop the run exits 2;
+  `--no-fallback` skips those cops and lists them. Set `RUSTYCOP_RUBOCOP` to choose the command.
+- Reads RuboCop's config, todo files, directives and command line, and prints its formats. Options that apply
+  corrections or write a todo file run RuboCop.
 - Parses Ruby into RuboCop's own tree, and runs cops written on a plugin API over it in parallel.
+- Plugins can match RuboCop's NodePattern with `Pattern`, and ask for constants by name with `Interests::consts`.
 - Plugins can read a file's local variables with `cx.scopes()`.
 - A crate can add its own cops with `rustycop::cli::main_with`.
 - Native cops, each with its correction: `Layout/ArrayAlignment`, `Layout/IndentationWidth`,
