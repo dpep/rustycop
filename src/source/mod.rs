@@ -133,9 +133,9 @@ impl Source {
     }
 
     /// Code that is in no file.
-    pub(crate) fn of(code: String) -> Self {
+    pub(crate) fn of(path: &str, code: String) -> Self {
         Self {
-            path: NO_FILE.into(),
+            path: path.into(),
             single_byte: code.is_ascii(),
             text: code,
             ..Self::default()

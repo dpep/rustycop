@@ -134,6 +134,20 @@ impl<'a> Cx<'a> {
         comments.get(at).filter(|comment| comment.line == line)
     }
 
+    /// The `# rubocop:disable` or other directive in a comment, without what
+    /// follows ` -- `.
+    pub fn directive(&self, comment: &Comment) -> Option<Span> {
+        let (start, end) = crate::directive::find(self.text(*comment))?;
+        let offset = |at: usize| comment.span.start + at as u32;
+        Some(Span::new(offset(start), offset(end)))
+    }
+
+    /// Whether directives turn a cop off at a line: the opposite of
+    /// `cop_enabled_at_line?`.
+    pub fn is_disabled_at(&self, cop: &str, line: u32) -> bool {
+        (self.suppresses)(cop, line, line)
+    }
+
     /// In source order, comments included.
     pub fn tokens(&self) -> &'a [Token] {
         self.ast.tokens()
@@ -149,9 +163,16 @@ impl<'a> Cx<'a> {
         self.ast.warnings()
     }
 
-    /// Parses another piece of code for the same Ruby. `None` if it is invalid.
+    /// Parses another piece of code as if it were in this file. `None` if it is
+    /// invalid.
     pub fn parse(&self, code: impl Into<String>) -> Option<Ast> {
-        Ast::of(code.into(), self.ast.version()).ok()
+        Ast::of(self.path(), code.into(), self.ast.version()).ok()
+    }
+
+    /// The source with a fix made, to parse and compare. `None` if its edits
+    /// conflict.
+    pub fn edited(&self, fix: impl FnOnce(&mut Fixer)) -> Option<String> {
+        Fixer::trial(self.source().text(), fix)
     }
 }
 

@@ -48,16 +48,25 @@ impl RubyRegex {
 
     /// The byte range of the first match.
     pub fn find(&self, text: &str) -> Option<(usize, usize)> {
-        self.captures(text)?[0]
+        self.find_from(text, 0)
+    }
+
+    /// The same for matches that start at `from` or later.
+    pub fn find_from(&self, text: &str, from: usize) -> Option<(usize, usize)> {
+        self.captures_from(text, from)?[0]
     }
 
     /// The byte ranges of the first match and its groups.
     pub fn captures(&self, text: &str) -> Option<Vec<Option<(usize, usize)>>> {
+        self.captures_from(text, 0)
+    }
+
+    fn captures_from(&self, text: &str, from: usize) -> Option<Vec<Option<(usize, usize)>>> {
         let mut region = onig::Region::new();
         self.0
             .search_with_param(
                 text,
-                0,
+                from,
                 text.len(),
                 onig::SearchOptions::SEARCH_OPTION_NONE,
                 Some(&mut region),

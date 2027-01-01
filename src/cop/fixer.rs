@@ -11,6 +11,9 @@ use crate::source::Span;
 #[derive(Clone, Debug)]
 pub struct Fixer {
     source_len: u32,
+    /// Remembers a conflict instead of panicking.
+    is_trial: bool,
+    conflict: bool,
     /// Wider than any source, so that no edit is an edit of the root itself.
     root: Action,
 }
@@ -33,8 +36,18 @@ impl Fixer {
     pub(crate) fn new(source_len: u32) -> Self {
         Self {
             source_len,
+            is_trial: false,
+            conflict: false,
             root: Action::new(Span::new(0, u32::MAX)),
         }
+    }
+
+    /// The edited source, or `None` if the edits conflict.
+    pub(crate) fn trial(source: &str, edit: impl FnOnce(&mut Self)) -> Option<String> {
+        let mut fixer = Self::new(source.len() as u32);
+        fixer.is_trial = true;
+        edit(&mut fixer);
+        (!fixer.conflict).then(|| fixer.apply(source))
     }
 
     #[track_caller]
@@ -127,9 +140,18 @@ impl Fixer {
             at.start <= at.end && at.end <= self.source_len,
             "an edit at {at:?} is outside the source"
         );
-        self.root.combine(action);
+        if self.conflict {
+            return;
+        }
+        if let Err(conflict) = self.root.combine(action) {
+            assert!(self.is_trial, "{conflict}");
+            self.conflict = true;
+        }
     }
 }
+
+/// Why an edit can't be combined with those before it.
+type Combined = Result<(), String>;
 
 impl Action {
     fn new(at: Span) -> Self {
@@ -172,51 +194,53 @@ impl Action {
         }
     }
 
-    #[track_caller]
-    fn combine(&mut self, action: Action) {
+    fn combine(&mut self, action: Action) -> Combined {
         if action.is_empty() {
-            return;
+            return Ok(());
         }
         if action.at == self.at {
-            self.merge(action);
+            self.merge(action)
         } else {
-            self.place(action);
+            self.place(action)
         }
     }
 
-    #[track_caller]
-    fn merge(&mut self, action: Action) {
-        if let (Some(ours), Some(theirs)) = (&self.replacement, &action.replacement) {
-            assert!(
-                ours == theirs,
-                "{:?} is replaced with both {ours:?} and {theirs:?}",
-                self.at
-            );
+    fn merge(&mut self, action: Action) -> Combined {
+        if let (Some(ours), Some(theirs)) = (&self.replacement, &action.replacement)
+            && ours != theirs
+        {
+            let at = self.at;
+            return Err(format!(
+                "{at:?} is replaced with both {ours:?} and {theirs:?}"
+            ));
         }
         self.before.insert_str(0, &action.before);
         self.after.push_str(&action.after);
         self.replacement = action.replacement.or(self.replacement.take());
-        self.swallow();
-        for child in action.children {
-            self.place(child);
-        }
+        self.swallow()?;
+        action
+            .children
+            .into_iter()
+            .try_for_each(|child| self.place(child))
     }
 
     /// Replacing a range takes the deletions inside it along.
-    #[track_caller]
-    fn swallow(&mut self) {
+    fn swallow(&mut self) -> Combined {
         if self.replacement.is_none() {
-            return;
+            return Ok(());
         }
         if let Some(child) = self.children.iter().find(|child| child.inserts()) {
-            panic!("an edit at {:?} is lost in one at {:?}", child.at, self.at);
+            return Err(format!(
+                "an edit at {:?} is lost in one at {:?}",
+                child.at, self.at
+            ));
         }
         self.children.clear();
+        Ok(())
     }
 
     /// Adds an action on another range, inside this one.
-    #[track_caller]
-    fn place(&mut self, mut action: Action) {
+    fn place(&mut self, mut action: Action) -> Combined {
         let at = action.at;
         let children = &self.children;
         // An empty range touches what ends or starts at it without being inside.
@@ -226,43 +250,36 @@ impl Action {
 
         if right < left {
             // An insertion point in the middle of one child.
-            self.children[left - 1].combine(action);
-            self.swallow();
-            return;
+            self.children[left - 1].combine(action)?;
+            return self.swallow();
         }
         if right == left {
             self.children.insert(left, action);
-            self.swallow();
-            return;
+            return self.swallow();
         }
         let (first, last) = (children[left].at, children[right - 1].at);
         if right - left == 1 && first.contains(at) {
-            self.children[left].combine(action);
-            self.swallow();
-            return;
+            self.children[left].combine(action)?;
+            return self.swallow();
         }
 
         let mut inside: Vec<Action> = self.children.drain(left..right).collect();
         let crosses = |child: &Action| !at.contains(child.at);
         if !crosses(&inside[0]) && !inside.last().is_some_and(crosses) {
             action.children = inside;
-            action.swallow();
+            action.swallow()?;
             self.children.insert(left, action);
-            self.swallow();
-            return;
+            return self.swallow();
         }
         // Deletions that overlap become one.
-        for child in inside.iter().filter(|child| crosses(child)) {
-            assert!(
-                !action.inserts() && !child.inserts(),
-                "edits at {:?} and {at:?} overlap",
-                child.at
-            );
+        let mut crossing = inside.iter().filter(|child| crosses(child));
+        if let Some(child) = crossing.find(|child| action.inserts() || child.inserts()) {
+            return Err(format!("edits at {:?} and {at:?} overlap", child.at));
         }
         inside.retain(|child| !crosses(child));
         self.children.splice(left..left, inside);
         action.at = at.join(first).join(last);
-        self.combine(action);
+        self.combine(action)
     }
 }
 
@@ -335,6 +352,16 @@ mod tests {
             fixer.replace(at(0, 1), "x");
             fixer.replace(at(0, 1), "y");
         });
+    }
+
+    #[test]
+    fn a_trial_reports_a_conflict() {
+        let edited = Fixer::trial("abc", |fixer| {
+            fixer.replace(at(0, 1), "x");
+            fixer.replace(at(0, 1), "y");
+            fixer.remove(at(2, 3));
+        });
+        assert_eq!(edited, None);
     }
 
     #[test]

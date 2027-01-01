@@ -41,6 +41,12 @@ pub(crate) enum Mode {
     Next,
 }
 
+/// The directive in a comment's text, without a reason.
+pub(crate) fn find(text: &str) -> Option<(usize, usize)> {
+    let at = DIRECTIVE.find(text)?;
+    (!COMMENTED_OUT.is_match(&text[..at.0])).then_some(at)
+}
+
 /// One directive comment.
 #[derive(Clone, Debug)]
 pub(crate) struct Directive {

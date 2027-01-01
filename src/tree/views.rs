@@ -138,7 +138,7 @@ impl Kind {
 impl<'a> Node<'a> {
     /// The node in the `n`th place of the shape, for kinds whose shape has no
     /// `Rest` before it. Names and counts take no place.
-    fn place(self, n: usize) -> Option<Node<'a>> {
+    pub fn place(self, n: usize) -> Option<Node<'a>> {
         let mut children = self.children();
         let mut optional = 0;
         let mut place = 0;
@@ -454,6 +454,23 @@ impl<'a> Node<'a> {
 
     pub fn is_literal(self) -> bool {
         self.kind().is_literal()
+    }
+
+    /// RuboCop's `keyword?`: it is written with a keyword, such as `self`, `and`
+    /// but not `&&`, or `__FILE__`.
+    pub fn is_keyword(self) -> bool {
+        use Kind::*;
+        match self.kind() {
+            Alias | Break | Case | Class | Def | Defs | Defined | Kwbegin | Ensure | For | If
+            | Module | Next | Postexe | Redo | Rescue | Retry | Return | SelfRef | Super
+            | Zsuper | Undef | Until | When | While | Yield => true,
+            And | Or => self.is_semantic_operator(),
+            Send => self.is_prefix_not(),
+            Str | Sym | Int | Const => {
+                matches!(self.source(), "__FILE__" | "__LINE__" | "__ENCODING__")
+            }
+            _ => false,
+        }
     }
 
     /// `raise`, `fail`, `return`, `break` or `next` on one line, alone or

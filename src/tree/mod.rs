@@ -214,10 +214,10 @@ impl Ast {
         result
     }
 
-    /// Parses a piece of code that is in no file.
-    pub(crate) fn of(code: String, version: RubyVersion) -> Result<Self, ParseError> {
+    /// Parses a piece of code. The path is what `__FILE__` is in it.
+    pub(crate) fn of(path: &str, code: String, version: RubyVersion) -> Result<Self, ParseError> {
         let mut ast = Self::default();
-        ast.parse(Source::of(code), version, true)?;
+        ast.parse(Source::of(path, code), version, true)?;
         Ok(ast)
     }
 
