@@ -29,6 +29,7 @@
 - Parses Ruby into RuboCop's own tree, and runs cops written on a plugin API over it in parallel.
 - Plugins can match RuboCop's NodePattern with `Pattern`, and ask for constants by name with `Interests::consts`.
 - Plugins can read a file's local variables with `cx.scopes()`.
+- Plugins can leave a file to the project's RuboCop with `cx.hand_over(reason)`, where a cop can't be sure.
 - Plugins can read a file's RuboCop directives with `cx.directives()`.
 - A crate can add its own cops with `rustycop::cli::main_with`.
 - Native cops, each with its correction where RuboCop has one: `Layout/AccessModifierIndentation`,

@@ -224,8 +224,9 @@ checks in Rust. A rule's path is asked before its pattern, once per file. Rules 
 passing and failing examples, run by `rustycop --test-rules`.
 
 **Rust plugins** use the `Cop` trait and register a department, its cops and a `default.yml`. The API is marked
-unstable until the proof cops and one porting batch have used it. A test holds `src/cops/` to the public API: it
-may import only `rustycop::plugin` and `cops::support`.
+unstable until the proof cops and one porting batch have used it. `src/cops/` is held to the public API: a test
+allows imports of `rustycop::plugin` and `cops::support` only, and clippy compiles the cops a second time as another
+crate's (`tests/plugin/cops.rs`), where nothing private can be called.
 
 No scripting tier: the census found too few cops that need one.
 
@@ -275,7 +276,7 @@ Its offenses merge into ours before directives are judged and formatters run.
 - Cops stay with RuboCop if they depend on more than the file, if the project changed them, and where a directive switches
   cops on.
 - A file that a cop gives up on (`cx.hand_over`), native or interpreted, goes to RuboCop: whole for a native cop. So does
-  one that we can't read, also when no cop is lacking.
+  one that we can't read, also when no cop is lacking. Cops of plugins can do that too: the guide says when.
 - A cop that is known to find something else here in some version of RuboCop is refused there (`DIFFERENCES` in
   `rubycop/loaded.rs`), rather than left for the comparison to catch.
 - Native results are not cached: linting again costs about as much as checking a cache.

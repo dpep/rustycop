@@ -199,6 +199,23 @@ A mixin is ported once, in the file of `src/cops/support/` that has its name. Th
 | `processed_source.comment_at_line`, `cop_enabled_at_line?` | `cx.comment_on_line`, `!cx.is_disabled_at` |
 | `parse(source)`, `corrector.rewrite` | `cx.parse`, `cx.edited` |
 
+## Code that only RuboCop can judge
+
+A cop that can't tell what RuboCop would say of a file calls `cx.hand_over("why")` and returns. What it reported there
+is dropped, and RuboCop inspects the file. Guessing would be a wrong answer, and returning without a word a missing one.
+
+- Use it where an answer depends on what we don't have: the gems that RuboCop loaded, who runs it, or a parser for an
+  old Ruby. Code that is only hard to port is for the port.
+- Keep it rare. One such file starts Ruby, and RuboCop runs all its cops on the file. `Style/RescueModifier` asks only
+  for `a, b = c rescue d` with a target below Ruby 2.7.
+- Hand over only where there may be an offense, so after the tests that rule out most nodes.
+- The project's RuboCop must have the cop. One that exists only in Rust has nobody to hand over to, and the
+  file would go unchecked by it.
+- The reason is read by people who run the cop: `--profile` prints `Style/RescueModifier left them to RuboCop: ` before
+  it.
+- With `--no-fallback` nobody checks the file for that cop. A note on stderr names the cop, the file and the reason;
+  the exit status and the JSON don't show it.
+
 ## Cost
 
 `cargo run --release --example bench -- --built-in < PATHS` measures each cop alone, and `--only Style/NilLambda` just

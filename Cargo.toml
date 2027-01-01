@@ -29,6 +29,13 @@ serde_json = "1"
 name = "conformance"
 harness = false
 
+# Only compiled, by clippy: the built-in cops with no more than a plugin's cops have.
+[[bench]]
+name = "cops_as_a_plugin"
+path = "tests/plugin/cops.rs"
+harness = false
+test = false
+
 [lints.rust]
 unreachable_pub = "warn"
 

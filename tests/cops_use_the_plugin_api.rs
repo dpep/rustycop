@@ -1,6 +1,7 @@
 //! Built-in cops have nothing that a plugin's cops lack: they import from
 //! `crate::plugin` and `crate::cops::support` only, and the
-//! plugin API includes `support`.
+//! plugin API includes `support`. That they call nothing private is for the
+//! compiler to say, see `plugin/cops.rs`.
 
 use std::path::{Path, PathBuf};
 

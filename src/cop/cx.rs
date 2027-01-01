@@ -310,9 +310,16 @@ impl<'a> Cx<'a> {
         self.push(None, message.into(), None, suppressed, None);
     }
 
-    /// Leaves this file to RuboCop, for this cop: what it reported is dropped, and
-    /// it isn't called again. `reason` is for the cop's author.
-    pub(crate) fn hand_over(&mut self, reason: impl Into<String>) {
+    /// Leaves this file to RuboCop, because the cop can't tell what RuboCop would
+    /// say of it: what it reported there is dropped, and it isn't called again.
+    /// For rare code only, as RuboCop then inspects all of the file, and only for
+    /// a cop that the project's RuboCop has too.
+    ///
+    /// `reason` is for the people who run the cop: `--profile` shows it. With
+    /// `--no-fallback` nobody checks the file for this cop, the exit status
+    /// doesn't show that, and a note on stderr names the cop, the file and the
+    /// reason.
+    pub fn hand_over(&mut self, reason: impl Into<String>) {
         if !self.scratch.is_handed_over(self.cop) {
             self.scratch.handed_over.push((self.cop, reason.into()));
         }

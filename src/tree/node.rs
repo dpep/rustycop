@@ -64,7 +64,7 @@ impl<'a> Node<'a> {
     }
 
     /// Another node of the same file.
-    pub(crate) fn other(self, id: NodeId) -> Node<'a> {
+    pub fn other(self, id: NodeId) -> Node<'a> {
         self.ast.node(id)
     }
 
