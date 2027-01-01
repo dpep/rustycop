@@ -225,6 +225,18 @@ About 210 CPU ms per 1,000 files for 600 cops, five times read + parse + lower. 
 per 1,000 files. Cop bodies are unmeasured, so the ten costliest cops in rbcop are ported early to
 test it.
 
+### D10. Todo files are generated here
+
+`--auto-gen-config` and `--regenerate-todo` write the file that RuboCop would write, byte for byte apart from the
+timestamp, from one merged report of native cops and the RuboCop child. RuboCop starts each of these runs with an empty
+cache, and inspects every file twice when `Layout/LineLength` has its default `Max`; native cops make both passes cheap.
+
+The file holds more than offenses. A cop also says which setting would have allowed what it found: the largest value
+seen for a limit such as `Max`, or the one style that all the code follows. So this is part of the cop API, and a cop
+isn't ported until it reports this as RuboCop's does. It is recorded on every run, because a cached result has to
+carry it too. The child sends the same facts for its cops. When either side can't supply them, RuboCop generates the
+whole file.
+
 ## Build order
 
 1. **Skeleton**: core types, module boundaries, gate.
@@ -235,5 +247,7 @@ test it.
    The trait may change here, and only here.
 4. **Fallback**, which makes the tool usable on real projects.
 5. **NodePattern and YAML rules.**
-6. **Port in batches** grouped by shared helper.
-7. Applying fixes (`-a`), then the plugin gems.
+6. **Todo files**: the cop API for settings that would allow an offense, then the generator. Before batch porting, so that
+   no cop has to be revisited.
+7. **Port in batches** grouped by shared helper.
+8. Applying fixes (`-a`), then the plugin gems.
