@@ -807,3 +807,69 @@ fn rubocop_answers_for_files_that_a_native_cop_leaves_to_it() {
         assert!(err.contains(notice), "{err}");
     }
 }
+
+/// RuboCop can't run a cop that exists only in Rust, so a file that is RuboCop's alone
+/// keeps what the cop found, and the run fails if the cop couldn't say.
+#[test]
+fn a_cop_that_rubocop_lacks_is_heard_on_files_that_are_rubocops_alone() {
+    let unsure = |name: &'static str| CopDef::new(name, |_| Ok(Unsure));
+    let defaults = "Acme/NoBad: {Enabled: true}\nAcme/Unsure: {Enabled: false}\n";
+    let plugin = Plugin::new("rubocop-acme", "1.0", defaults)
+        .cop(no_bad("Acme/NoBad"))
+        .cop(unsure("Acme/Unsure"))
+        .cop(unsure("Style/Send"));
+    let linter = Native::with_plugins(vec![plugin]);
+    let core = Registry::core();
+    let names: Vec<&str> = core.names().collect();
+    let too_deep = format!("{}1{}\nbad\n", "[".repeat(2_000), "]".repeat(2_000));
+    let boom = "An error occurred while Acme/NoBad cop was inspecting @/a.rb:1:0.\nboom";
+    let patched = "patched\tRuboCop::Cop::Base\t/cops/base.rb\n";
+    let bad = "@/a.rb:1:1: C: [Correctable] Acme/NoBad: Use `good`.\n";
+    let left = "RuboCop lacks the cop, which left the file to it: who knows";
+    let unread = "Acme/NoBad cop was inspecting @/a.rb.\nonly RuboCop can read it: ";
+    for (name, on, source, out, err) in [
+        ("left", "Style/Send", "bad; unsure\n", bad, ""),
+        ("patched", "Style/Copyright", "bad\n", bad, ""),
+        (
+            "disabled",
+            "Style/Send",
+            "bad # rubocop:disable all\nunsure\n",
+            "",
+            "",
+        ),
+        ("crashed", "Style/Send", "boom; unsure\n", "", boom),
+        ("unread", "Style/Send", &*too_deep, "", unread),
+        ("unsure", "Acme/Unsure", "unsure\n", "", left),
+    ] {
+        let facts = if name == "patched" { patched } else { "" };
+        let (enabled, asked) = match name {
+            "unsure" => ("Lint/Syntax".to_string(), ""),
+            _ => (format!("Lint/Syntax\t{on}"), "whole a.rb\n"),
+        };
+        let config = format!(
+            "AllCops: {{DisabledByDefault: true, SuggestExtensions: false}}\n\
+             Acme/NoBad: {{Enabled: true}}\n{on}: {{Enabled: true}}\n"
+        );
+        let files = [
+            (".rubocop.yml", config),
+            ("a.rb", source.to_string()),
+            (
+                "bin/rubocop",
+                include_str!("../../tests/fallback/rubocop.sh").into(),
+            ),
+            ("bin/registry", names.join("\t")),
+            ("bin/enabled", enabled),
+            ("bin/facts", facts.into()),
+        ];
+        let project = Project::new(&format!("only-rust-{name}"), files);
+        let rubocop = format!("sh {}/bin/rubocop", project.root);
+        let vars = [("RUSTYCOP_RUBOCOP".into(), rubocop)];
+        let args = format!("-f e --cache-root {}/cache a.rb", project.root);
+        let (status, found, said) = project.run_with(vars, &args, "", &linter);
+        let log = std::fs::read_to_string(format!("{}/bin/log", project.root));
+        let log = log.unwrap_or_default().replace("start\n", "");
+        assert_eq!((&*found, &*log), (out, asked), "{name}: {said}");
+        assert!(said.contains(err), "{name}: {said}");
+        assert_eq!(status, u8::from(name != "disabled"), "{name}: {said}");
+    }
+}

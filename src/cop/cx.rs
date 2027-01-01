@@ -325,7 +325,7 @@ impl<'a> Cx<'a> {
     /// Leaves this file to RuboCop, because the cop can't tell what RuboCop would
     /// say of it: what it reported there is dropped, and it isn't called again.
     /// For rare code only, as RuboCop then inspects all of the file, and only for
-    /// a cop that the project's RuboCop has too.
+    /// a cop that the project's RuboCop has too: for another, the run fails.
     ///
     /// `reason` is for the people who run the cop: `--profile` shows it. With
     /// `--no-fallback` nobody checks the file for this cop, the exit status

@@ -146,6 +146,8 @@ Positions are bytes. `cx.column` counts characters, as RuboCop does.
 - A cop that needs no pattern names its calls: `Interests::new().calls(&["sleep"])` is also for `a&.sleep`, and
   `sends` is not. `kinds(&[Kind::Def])` asks for a type of node.
 - Two fixes of one offense that undo each other panic. A panic loses the offense, and is reported with the line of the cop.
+- RuboCop doesn't have the cop, so its offenses count also for files that RuboCop inspects alone. Where only RuboCop can
+  read a file, or the cop calls `cx.hand_over`, the run fails and names the cop. That call is for cops that RuboCop has too.
 - `plugin::support` has the helpers of the built-in cops. They may change in any release, and the rest of `plugin` only
   with the version number.
 - [Porting a cop](porting-cops.md) has the traps, and what RuboCop's methods are called here.

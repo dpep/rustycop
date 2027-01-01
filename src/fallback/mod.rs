@@ -432,9 +432,9 @@ impl<'a> Fallback<'a> {
         self.summary.asked = asked(&items);
         started(items.len(), &facts.corrections)?;
 
-        // In the items' order. `None` for a file that turned out to be
-        // RuboCop's alone, and those after it have to wait.
-        let mut waiting: Vec<Option<FileReport>> = Vec::new();
+        // In the items' order. Those after a file that turned out to be RuboCop's
+        // alone have to wait.
+        let mut waiting: Vec<Settled> = Vec::new();
         let mut again: Vec<usize> = Vec::new();
         let mut answers = self.ask(&items)?;
         let candidates = self.unchecked(&shared, &facts);
@@ -448,17 +448,17 @@ impl<'a> Fallback<'a> {
             if let (Some(check), Some(block)) = (&mut check, &block) {
                 check.hear(i, block);
             }
-            let report = self.settle(item, block, &shared, &facts, &mut reports)?;
-            if report.is_none() {
+            let settled = self.settle(item, block, &shared, &facts, &mut reports)?;
+            if matches!(settled, Settled::Again(_)) {
                 again.push(i);
             }
-            match report {
-                Some(report) if waiting.is_empty() => {
+            match settled {
+                Settled::Done(report) if waiting.is_empty() => {
                     if each(&item.target, report).is_break() {
                         return Ok(());
                     }
                 }
-                report => waiting.push(report),
+                settled => waiting.push(settled),
             }
         }
         self.round_is_over(&answers)?;
@@ -486,14 +486,14 @@ impl<'a> Fallback<'a> {
         }
         let mut answers = self.ask(left)?;
         let first = items.len() - waiting.len();
-        for (item, report) in items[first..].iter().zip(waiting) {
-            let report = match (report, &item.work) {
-                (Some(report), _) => report,
-                (None, Work::Known(block)) => whole(block.clone(), Vec::new()),
-                (None, Work::Ask(ask)) => {
-                    whole(self.answer(&mut answers, item, ask, &facts)?, Vec::new())
+        for (item, settled) in items[first..].iter().zip(waiting) {
+            let report = match (settled, &item.work) {
+                (Settled::Done(report), _) => report,
+                (Settled::Again(ours), Work::Known(block)) => ours.beside(block.clone()),
+                (Settled::Again(ours), Work::Ask(ask)) => {
+                    ours.beside(self.answer(&mut answers, item, ask, &facts)?)
                 }
-                (None, Work::Nothing) => unreachable!("looked up above"),
+                (Settled::Again(_), Work::Nothing) => unreachable!("looked up above"),
             };
             if each(&item.target, report).is_break() {
                 return Ok(());
@@ -1081,8 +1081,7 @@ impl<'a> Fallback<'a> {
         }
     }
 
-    /// One report of both sides' results, or `None` if they don't add up and
-    /// RuboCop has to inspect all of the file.
+    /// One report of both sides' results, if they add up.
     fn settle(
         &mut self,
         item: &Item,
@@ -1090,18 +1089,22 @@ impl<'a> Fallback<'a> {
         shared: &[Shared],
         facts: &Facts,
         reports: &mut Reports,
-    ) -> Result<Option<FileReport>, Failed> {
+    ) -> Result<Settled, Failed> {
         let Some(native) = item.native else {
-            return Ok(Some(whole(block.unwrap_or_default(), Vec::new())));
+            let report = OnlyHere::default().beside(block.unwrap_or_default());
+            return Ok(Settled::Done(report));
         };
         let mut report = reports.take(native)?;
         let shared = &shared[item.group.expect("our linter's files have one")];
+        let only_here = self.only_here(facts);
         if item.whole.is_some() {
             let warnings = match self.settings.version {
                 Some(_) => Vec::new(),
-                None => report.warnings,
+                None => std::mem::take(&mut report.warnings),
             };
-            return Ok(Some(whole(block.unwrap_or_default(), warnings)));
+            let mut ours = OnlyHere::of(report, &only_here, item);
+            ours.report.warnings = warnings;
+            return Ok(Settled::Done(ours.beside(block.unwrap_or_default())));
         }
         let parsed = block.as_ref().filter(|block| block.is_parsed);
         let rubocop_rejects =
@@ -1115,15 +1118,18 @@ impl<'a> Fallback<'a> {
         } else if report.unjudged.is_some() && !shared.same_registry {
             Some("their directives may name cops that only RuboCop knows".into())
         } else {
+            let is_answered = |cop: &str| {
+                facts.changed.contains_key(cop) || only_here.iter().any(|known| known == cop)
+            };
             let mut left = report.handed_over.iter();
-            left.find(|left| !facts.changed.contains_key(&*left.cop))
+            left.find(|left| !is_answered(&left.cop))
                 .map(|left| format!("{} left them to RuboCop: {}", left.cop, left.reason))
         };
-        report.handed_over.clear();
         if let Some(reason) = reason {
             *self.summary.whole.entry(reason).or_default() += 1;
-            return Ok(None);
+            return Ok(Settled::Again(OnlyHere::of(report, &only_here, item)));
         }
+        fail_for_handing_over(&mut report, &only_here, item);
 
         let is_dropped = |cop: &str| {
             facts.changed.contains_key(cop) || (rubocop_rejects.is_some() && cop == SYNTAX)
@@ -1141,20 +1147,105 @@ impl<'a> Fallback<'a> {
             report.text = source.map_or(String::new(), |source| source.text().into());
         }
         report.judge_directives(&|_| true, false);
-        Ok(Some(report))
+        Ok(Settled::Done(report))
+    }
+
+    /// The cops that exist only in Rust, which RuboCop can't stand in for.
+    fn only_here(&self, facts: &Facts) -> Vec<String> {
+        let plugins = self.linter.plugins();
+        let cops = plugins.iter().flat_map(|plugin| &plugin.cops);
+        cops.map(|(cop, _)| cop)
+            .filter(|cop| !facts.registry.contains(*cop))
+            .cloned()
+            .collect()
     }
 }
 
-/// The report for a file that was RuboCop's alone.
-fn whole(block: Block, warnings: Vec<String>) -> FileReport {
-    FileReport {
-        offenses: block.offenses,
-        allowed: block.allowed,
-        text: block.source.unwrap_or_default(),
-        errors: block.errors,
-        warnings: warnings.into_iter().chain(block.warnings).collect(),
-        ..FileReport::default()
+enum Settled {
+    Done(FileReport),
+    /// RuboCop has to inspect all of the file, and this is to go beside it.
+    Again(OnlyHere),
+}
+
+/// What cops that exist only in Rust say of a file that is otherwise RuboCop's alone.
+#[derive(Default)]
+struct OnlyHere {
+    report: FileReport,
+    /// Errors for the case that RuboCop can read the file, as we can't.
+    unread: Vec<String>,
+}
+
+impl OnlyHere {
+    fn of(mut report: FileReport, cops: &[String], item: &Item) -> Self {
+        let reason = match &report.unsupported {
+            Some(reason) => Some(reason.as_str()),
+            None => report
+                .has_syntax_error()
+                .then_some("it has a syntax error here"),
+        };
+        let unread = reason.map_or_else(Vec::new, |reason| {
+            let why = format!("only RuboCop can read it: {reason}");
+            let cops = cops
+                .iter()
+                .filter(|cop| route::may_apply(&item.target, cop));
+            cops.map(|cop| failed(cop, item, &why)).collect()
+        });
+        fail_for_handing_over(&mut report, cops, item);
+        let is_kept = |cop: &str| cops.iter().any(|known| known == cop);
+        report.offenses.retain(|offense| is_kept(&offense.cop));
+        report.allowed.retain(|(cop, _)| is_kept(cop));
+        let errors = std::mem::take(&mut report.errors).into_iter();
+        let is_theirs = |error: &String| cops.iter().any(|cop| error.starts_with(&failure(cop)));
+        Self {
+            report: FileReport {
+                offenses: report.offenses,
+                allowed: report.allowed,
+                text: report.text,
+                errors: errors.filter(is_theirs).collect(),
+                ..FileReport::default()
+            },
+            unread,
+        }
     }
+
+    fn beside(self, block: Block) -> FileReport {
+        let Self { mut report, unread } = self;
+        if !block.offenses.iter().any(|offense| *offense.cop == *SYNTAX) {
+            report.errors.extend(unread);
+        }
+        report.offenses.extend(block.offenses);
+        report.allowed.extend(block.allowed);
+        report.errors.extend(block.errors);
+        report.warnings.extend(block.warnings);
+        report.text = block.source.unwrap_or(report.text);
+        report
+    }
+}
+
+/// Nobody can take a file from a cop that RuboCop lacks, so the run fails.
+fn fail_for_handing_over(report: &mut FileReport, only_here: &[String], item: &Item) {
+    for left in std::mem::take(&mut report.handed_over) {
+        if only_here.iter().any(|cop| **cop == *left.cop) {
+            let why = format!(
+                "RuboCop lacks the cop, which left the file to it: {}",
+                left.reason
+            );
+            report.errors.push(failed(&left.cop, item, &why));
+        }
+    }
+}
+
+/// How an error about a cop starts, as in RuboCop.
+fn failure(cop: &str) -> String {
+    format!("An error occurred while {cop} cop ")
+}
+
+fn failed(cop: &str, item: &Item, why: &str) -> String {
+    format!(
+        "{}was inspecting {}.\n{why}",
+        failure(cop),
+        item.target.path
+    )
 }
 
 /// What `Verdicts` hold for.
