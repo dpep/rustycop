@@ -117,6 +117,15 @@ class CorpusTest(unittest.TestCase):
         self.ours(lambda _, r: r["files"][1].update(errors=["Style/Not panicked"]))
         self.assert_result(1, "1 errors from rustycop, such as b.rb: Style/Not panicked")
 
+    def test_options_reach_both_linters_and_need_named_cops(self):
+        options = self.work / "options.yml"
+        options.write_text(f"{COP}:\n  EnforcedStyle: odd\n")
+        self.assert_result(2, "--config needs --only", "--config", str(options))
+        self.compare()
+        self.assert_result(0, "1 cops match", "--config", str(options), "--only", COP)
+        self.assertEqual(len(self.calls("rubocop")), 2, "another config is another report")
+        self.assertIn(f"--only {COP}", self.calls("rubocop")[1])
+
     def test_a_silent_cop_is_not_a_match(self):
         self.ours(lambda _, r: r["files"][0].update(offenses=[]))
         self.assert_result(3, "unexercised here, so not shown to match: Style/NilLambda", "--only", "Style/NilLambda")

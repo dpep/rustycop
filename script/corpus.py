@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Compare rustycop with RuboCop 1.93.0 on a directory, offense by offense.
 
-usage: script/corpus.py DIR [--only COP[,COP]] [--binary PATH] [--ruby 3.4] [--examples 3]
+usage: script/corpus.py DIR [--only COP[,COP]] [--config YAML] [--binary PATH] [--ruby 3.4] [--examples 3]
 
 Runs every core cop we have (those with a file under src/cops), or those named
 by --only, with every cop enabled and default options. DIR's own .rubocop.yml
 is not used; its directives are. Corrections are compared, but never applied.
+
+--config names a file with options for the cops in --only, to compare styles
+that are not the default. RuboCop then runs only those cops.
 
 RuboCop is the command in $RUBOCOP (default `rubocop`), which may hold
 arguments. Its report is kept under target/corpus, keyed on the content of DIR,
@@ -42,6 +45,7 @@ def main(argv):
     )
     parser.add_argument("dir", type=pathlib.Path)
     parser.add_argument("--only", default="", metavar="COP[,COP]")
+    parser.add_argument("--config", type=pathlib.Path, metavar="YAML", help="options for the cops in --only")
     parser.add_argument("--binary", default=ROOT / "target/release/rustycop", type=pathlib.Path)
     parser.add_argument("--ruby", default="3.4", help="TargetRubyVersion")
     parser.add_argument("--examples", default=3, type=int, help="differences to show per cop")
@@ -62,10 +66,16 @@ def compare(args):
     cops = selected(args.only)
 
     config = f"AllCops:\n  EnabledByDefault: true\n  SuggestExtensions: false\n  TargetRubyVersion: {args.ruby}\n"
+    narrow = []
+    if args.config:
+        if not args.only:
+            raise Broken("--config needs --only")
+        narrow = ["--only", ",".join(cops)]
+        config += args.config.read_text()
     with tempfile.TemporaryDirectory() as work:
         config_file = pathlib.Path(work, "rubocop.yml")
         config_file.write_text(config)
-        reference = rubocop_report(args, config, config_file, work)
+        reference = rubocop_report(args, config, config_file, work, narrow)
         # Offenses from the fallback would be RuboCop compared with itself.
         command = [args.binary.resolve(), "--no-fallback", "--only", ",".join(cops)]
         ours = report(command, args.dir, config_file, "rustycop")
@@ -91,13 +101,13 @@ def selected(only):
     return cops
 
 
-def rubocop_report(args, config, config_file, work):
-    key = digest(args.dir, config)
+def rubocop_report(args, config, config_file, work, narrow):
+    key = digest(args.dir, config + "\0".join(narrow))
     cached = args.cache / f"{key}.json"
     if cached.exists():
         return json.loads(cached.read_text())
     # A cold cache of its own: without a cache RuboCop does not run in parallel.
-    command = [*shlex.split(os.environ.get("RUBOCOP", "rubocop")), "--parallel", "--cache-root", f"{work}/cache"]
+    command = [*shlex.split(os.environ.get("RUBOCOP", "rubocop")), "--parallel", "--cache-root", f"{work}/cache", *narrow]
     result = report(command, args.dir, config_file, "RuboCop")
     version = result.get("metadata", {}).get("rubocop_version")
     if version != REFERENCE:
