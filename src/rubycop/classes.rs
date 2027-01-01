@@ -113,6 +113,20 @@ impl<'r> Run<'r, '_, '_> {
                     Err(what) => return self.escape(at, what),
                 }
             }
+            (Static::JoinRegexp, [Value::Str(flags), parts @ ..]) => {
+                let mut source = String::new();
+                for part in parts {
+                    match part {
+                        Value::Regex(regex) => source.push_str(&regex.to_s()),
+                        part => source.push_str(&self.to_s(part, at)?),
+                    }
+                }
+                self.charge(source.len() * 16, at)?;
+                match Regex::new(&source, flags) {
+                    Ok(regex) => Value::Regex(RegexRef::Own(Rc::new(regex))),
+                    Err(what) => return self.escape(at, what),
+                }
+            }
             (Static::FullPath, [Value::Str(path)])
                 if path.starts_with('/')
                     && !path

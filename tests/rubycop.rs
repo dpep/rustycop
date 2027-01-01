@@ -202,6 +202,26 @@ fn mixins_come_in_rubys_order() {
     }
 }
 
+#[test]
+fn a_mixin_gives_each_class_its_matchers() {
+    let body = |more: &str| {
+        format!(
+            "module Mixin\n  \
+             def self.included(base)\n    \
+             base.def_node_matcher :named?, \"(int #{{base::WANTED}})\"\n{more}  end\nend\n\
+             WANTED = 7\ninclude Mixin\n\
+             def on_int(node)\n  add_offense(node, message: 'x') if named?(node)\nend"
+        )
+    };
+    assert_eq!(message(&body(""), "7"), Ok(Some("x".into())));
+    assert_eq!(message(&body(""), "8"), Ok(None));
+    let refused = message(&body("    base.include Other\n"), "7");
+    assert_eq!(
+        refused,
+        Err("probe.rb:6: the class method `included`".into())
+    );
+}
+
 /// What `read` makes of cop files, by name and with all that keeps one from
 /// running.
 fn refusals(files: &[(&str, &str)], others: &[(&str, &str)]) -> Vec<String> {

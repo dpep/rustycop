@@ -40,6 +40,10 @@ pub(super) struct Library {
     /// RuboCop's own cops are read, and not what a project adds.
     pub(super) is_rubocop: bool,
     pub(super) lacks: Lacks,
+    /// How many of the files are RuboCop's own, and the modules in them that other
+    /// code has put its own in place of.
+    pub(super) core: usize,
+    pub(super) replaced: FxHashSet<String>,
 }
 
 /// The body of a `class` or `module`, and where it is.
@@ -202,6 +206,9 @@ impl Library {
                 collect(root, file as u16, &[], &mut modules);
             }
         }
+        modules.retain(|module: &Module<'_>| {
+            usize::from(module.file) >= self.core || !self.replaced.contains(&module.path)
+        });
         let mut by_path: FxHashMap<String, Vec<usize>> = FxHashMap::default();
         for (index, module) in modules.iter().enumerate() {
             match by_path.get_mut(&module.path) {
@@ -248,6 +255,29 @@ impl Library {
     fn is_cop_file(&self, file: u16) -> bool {
         usize::from(file) < self.cops
     }
+}
+
+/// A mixin's `included` that gives each class matchers and nothing else, with
+/// its name for the class.
+pub(super) fn included<'l>(hook: Node<'l>) -> Option<(&'l str, Vec<Node<'l>>)> {
+    let mut params = hook.args()?.children();
+    let (Some(param), None) = (params.next(), params.next()) else {
+        return None;
+    };
+    let class = param.name().filter(|_| param.kind() == Kind::Arg)?;
+    let matchers = statements(hook.body());
+    let is_matcher = |node: &Node<'l>| {
+        let receiver = node.receiver();
+        let is_class = receiver.is_some_and(|r| r.kind() == Kind::Lvar && r.name() == Some(class));
+        let mut args = node.arguments();
+        is_class
+            && (node.is_method("def_node_matcher") || node.is_method("def_node_search"))
+            && args.next().is_some_and(|name| literal_name(name).is_some())
+            && args.next().is_some()
+            && args.next().is_none()
+    };
+    let is_plain = hook.is_method("included") && matchers.iter().all(is_matcher);
+    is_plain.then_some((class, matchers))
 }
 
 fn is_definer(node: Node<'_>) -> bool {
@@ -819,6 +849,20 @@ impl<'x, 'l> Reader<'x, 'l> {
                     let names = node.children().map(Node::name);
                     if let [Some(new), Some(old)] = names.collect::<Vec<_>>()[..] {
                         self.alias(node, new, old);
+                    }
+                }
+                Kind::Defs
+                    if !self.is_class
+                        && let Some((_, matchers)) = included(node) =>
+                {
+                    for matcher in matchers {
+                        let args: Vec<_> = matcher.arguments().collect();
+                        if let [name, pattern] = args[..]
+                            && let Some(name) = literal_name(name)
+                        {
+                            let search = matcher.is_method("def_node_search");
+                            self.add(matcher, name, MemberKind::Matcher(pattern, search), true);
+                        }
                     }
                 }
                 Kind::Defs => {

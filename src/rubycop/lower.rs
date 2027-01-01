@@ -108,6 +108,13 @@ impl<'l> Locals<'l> {
     }
 }
 
+/// What the `included` hook around it calls the class.
+fn including<'l>(node: Node<'l>) -> Option<&'l str> {
+    let mut above = node.ancestors();
+    let hook = above.find(|node| node.kind() == Kind::Defs)?;
+    super::read::included(hook).map(|(class, _)| class)
+}
+
 impl<'x, 'l> Lowerer<'x, 'l> {
     pub(super) fn new(
         library: &'l Library,
@@ -973,7 +980,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
                 let text = Expr::Join(self.all(node.children(), locals), at);
                 method_call(text, Method::ToSym, Vec::new(), at)
             }
-            Kind::Regexp => self.regexp(node),
+            Kind::Regexp => self.regexp(node, locals),
             Kind::Array => {
                 let mut items = Vec::new();
                 for child in node.children() {
@@ -999,6 +1006,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
                     let name = node.name().unwrap_or_default();
                     let found = match scope {
                         "self" | "self.class" => self.inherited(name),
+                        scope if including(node) == Some(scope) => self.inherited(name),
                         _ => None,
                     };
                     return match found {
@@ -1158,7 +1166,22 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         }
     }
 
-    fn regexp(&mut self, node: Node<'l>) -> Expr {
+    /// One that differs from one time to the next.
+    fn worked_out_regexp(&mut self, node: Node<'l>, flags: &str, locals: &mut Locals<'l>) -> Expr {
+        // Its first value stays.
+        if flags.contains('o') {
+            return self.escape(node, "a regexp with the flag `o`");
+        }
+        let mut args = vec![Expr::Str(flags.into())];
+        for part in node.children() {
+            if part.kind() != Kind::Regopt {
+                args.push(self.expr(part, locals));
+            }
+        }
+        Expr::Static(Static::JoinRegexp, args, self.place(node))
+    }
+
+    fn regexp(&mut self, node: Node<'l>, locals: &mut Locals<'l>) -> Expr {
         let flags = node.regopt().map_or("", |regopt| regopt.source());
         // The pieces are kept as written, and that is what the engine reads.
         let mut source = String::new();
@@ -1171,7 +1194,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
                     match text {
                         Some(Ok(Const::Str(text))) => source.push_str(&text),
                         Some(Ok(Const::Regex(regex))) => source.push_str(&regex.to_s()),
-                        _ => return self.escape(node, "a regexp with a part that is worked out"),
+                        _ => return self.worked_out_regexp(node, flags, locals),
                     }
                 }
                 _ => return self.escape(node, "an unusual regexp"),
@@ -1561,22 +1584,9 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         }))
     }
 
-    /// What is asked of `config`, as far as it is known beforehand.
-    fn setting(
-        &mut self,
-        node: Node<'l>,
-        receiver: Node<'l>,
-        locals: &mut Locals<'l>,
-    ) -> Option<Expr> {
-        let is_config = receiver.is_command("config") && !receiver.has_arguments()
-            || receiver.kind() == Kind::Ivar && receiver.name() == Some("@config");
-        if self.class != 0 || !is_config || !self.has_ivars(locals) {
-            return None;
-        }
-        let mut args = node.arguments();
-        let (arg, rest) = (args.next(), args.next());
-        // A cop's name can be worked out before it runs.
-        let name = arg.and_then(|arg| match arg.source() {
+    /// A cop's name, which can be worked out before it runs.
+    fn cop_named(&mut self, arg: Node<'l>) -> Option<String> {
+        match arg.source() {
             "self.class.badge"
             | "self.class.cop_name"
             | "self.class"
@@ -1587,7 +1597,37 @@ impl<'x, 'l> Lowerer<'x, 'l> {
                 Ok(Const::Str(name)) => Some(name.into()),
                 _ => None,
             },
-        });
+        }
+    }
+
+    /// What is asked of `config`, as far as it is known beforehand.
+    fn setting(
+        &mut self,
+        node: Node<'l>,
+        receiver: Node<'l>,
+        locals: &mut Locals<'l>,
+    ) -> Option<Expr> {
+        let is_default = receiver.is_method("default_configuration")
+            && receiver
+                .receiver()
+                .and_then(constant_name)
+                .is_some_and(|name| {
+                    let path = format!("RuboCop::{}", name.trim_start_matches("RuboCop::"));
+                    path == "RuboCop::ConfigLoader" && !matches!(self.find(&name), Named::Here(_))
+                });
+        if is_default && self.class == 0 && node.is_method("[]") {
+            let arg = node.arguments().next()?;
+            let name = self.cop_named(arg)?;
+            return Some(self.section(Section::Default(name)));
+        }
+        let is_config = receiver.is_command("config") && !receiver.has_arguments()
+            || receiver.kind() == Kind::Ivar && receiver.name() == Some("@config");
+        if self.class != 0 || !is_config || !self.has_ivars(locals) {
+            return None;
+        }
+        let mut args = node.arguments();
+        let (arg, rest) = (args.next(), args.next());
+        let name = arg.and_then(|arg| self.cop_named(arg));
         let section = match (node.method_name().unwrap_or_default(), name, rest) {
             ("for_badge", Some(_), None) if arg?.source() == "self.class.badge" => Section::Own,
             ("for_cop", Some(name), None) => Section::Cop(name),

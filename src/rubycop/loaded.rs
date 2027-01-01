@@ -68,6 +68,7 @@ pub(crate) fn read_loaded(loaded: &Loaded, wanted: &[&str]) -> Result<Vec<Found>
             .map_err(|error| format!("{dir}: {error}"))?;
         files.extend(cops.into_iter().chain(others));
     }
+    let core = files.len();
     for path in loaded.files.iter().filter(|path| path.ends_with(".rb")) {
         let code = std::fs::read_to_string(path).map_err(|error| format!("{path}: {error}"))?;
         files.push((path.clone(), code));
@@ -75,6 +76,8 @@ pub(crate) fn read_loaded(loaded: &Loaded, wanted: &[&str]) -> Result<Vec<Found>
     let files: Vec<(&str, &str)> = files.iter().map(|(a, b)| (&**a, &**b)).collect();
     let mut library = Library::read(&files, &[]);
     library.is_rubocop = true;
+    library.core = core;
+    library.replaced = loaded.modules.keys().cloned().collect();
     let has = |name: &str| loaded.added.iter().any(|(method, _)| method == name);
     library.lacks = Lacks {
         blank: !has("Object#blank?"),

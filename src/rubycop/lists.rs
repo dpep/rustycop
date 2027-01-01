@@ -20,7 +20,15 @@ impl<'r> Run<'r, '_, '_> {
                 else {
                     return Ok(None);
                 };
-                *self.change(list, x)? = mapped.to_vec();
+                let (old, new) = (list.to_vec(), mapped.to_vec());
+                let mut is_same = old.len() == new.len();
+                for (old, new) in old.iter().zip(&new) {
+                    is_same = is_same && self.eql(old, new, at)?;
+                }
+                // So may a constant.
+                if !is_same {
+                    *self.change(list, x)? = new;
+                }
                 return Ok(Some(whole));
             }
             if method == Method::ReverseEach {
@@ -481,6 +489,14 @@ impl<'r> Run<'r, '_, '_> {
                 n += 1;
             }
             return Ok(Some(object.clone()));
+        }
+        if let (Method::Inject | Method::Reduce, [] | [_]) = (method, x.args) {
+            let mut all = x.args.iter().cloned().chain((0..).map_while(get));
+            let mut sum = all.next().unwrap_or(Value::Nil);
+            for value in all {
+                sum = self.run_given(given, &[sum, value], at, base)?;
+            }
+            return Ok(Some(sum));
         }
         if let (Method::EachSlice | Method::EachCons, [size]) = (method, x.args) {
             let Some(groups) = groups(method, (0..).map_while(get).collect(), size) else {

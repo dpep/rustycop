@@ -60,7 +60,7 @@ methods! {
     MapInPlace "map!" GrepV "grep_v" ValuesAt "values_at"
     Pop "pop" Shift "shift" PushAll "push" Unshift "unshift" Concat "concat" Dup "dup"
     ReverseEach "reverse_each" Grep "grep" EachSlice "each_slice" EachCons "each_cons" Zip "zip"
-    DropWhile "drop_while" MinBy "min_by" MaxBy "max_by" GroupBy "group_by" Tally "tally"
+    DropWhile "drop_while" MinBy "min_by" MaxBy "max_by" GroupBy "group_by" Inject "inject" Reduce "reduce" Tally "tally"
     Partition "partition" SortBy "sort_by" Sort "sort" Min "min" Max "max"
     // Hashes.
     Fetch "fetch" Dig "dig" HasKey "key?" SetAt "[]=" Delete "delete" Merge "merge" ToH "to_h"

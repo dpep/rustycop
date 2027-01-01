@@ -192,6 +192,8 @@ pub(super) enum Section {
     Cop(String),
     /// `config["Style/Foo"]`, as it is written.
     Raw(String),
+    /// `ConfigLoader.default_configuration["Style/Foo"]`
+    Default(String),
     IsEnabled(String),
     /// `config.for_enabled_cop("Style/Foo")`
     Enabled(String),
@@ -413,6 +415,8 @@ pub(super) enum Static {
     EscapeRegexp,
     /// `Regexp.new`
     NewRegexp,
+    /// A literal with parts that are worked out, after its flags.
+    JoinRegexp,
     /// `File.expand_path`
     FullPath,
     /// `config.file_to_exclude?`

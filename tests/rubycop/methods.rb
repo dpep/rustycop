@@ -219,3 +219,17 @@ def answer = [Square.new(2).name, Shape.new.name, Square.new(1).is_a?(Shape), Sh
 def answer = %i[one two].map { |name| public_send(name) }
 def one = 1
 def two = 2
+
+def answer = [[1, 2, 3].inject { |a, b| a * 10 + b }, [].inject { |a, b| a + b }, [1].reduce(5) { |a, b| a - b }]
+
+def answer = [{ a: 1 }, { b: 2 }, { a: 3 }].inject(&:merge).to_a
+
+WORDS = %w[a b].freeze
+def answer = [starts('a+b'), starts('ab'), made(/x/i).source, made('y').source]
+def starts(word) = /^#{Regexp.escape(word)}\b/i.match?('A+b c')
+def made(part) = /(#{part})-#{WORDS.first}/m
+
+def answer
+  list = %w[a b]
+  [list.map! { |word| word.upcase }, list, list.map! { |word| word }]
+end
