@@ -122,3 +122,12 @@ a\
 # rubocop:disable Style/For
 a
 # rubocop:enable Style/For
+#---
+# rubocop:disable Metrics/AbcSize
+\
+# rubocop:enable Metrics/AbcSize
+#---
+# rubocop:disable Metrics/AbcSize
+\
+a
+# rubocop:enable Metrics/AbcSize

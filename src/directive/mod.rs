@@ -590,6 +590,12 @@ impl<'a> Lines<'a> {
             if text.trim().is_empty() || text.trim_end() == "__END__" {
                 return None;
             }
+            // No token is on this line, so it counts as one of comments.
+            if text.trim() == "\\" {
+                line += 1;
+                at = end;
+                continue;
+            }
             let on_this_line = following.next_if(|c| (c.span.start as usize) < end);
             match on_this_line {
                 Some(comment) if comment.alone => {
