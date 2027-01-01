@@ -212,8 +212,9 @@ impl Source {
         &self.text[span.start as usize..span.end as usize]
     }
 
+    /// Where each line starts, the empty one after a final newline included.
     #[inline]
-    fn line_starts(&self) -> &[u32] {
+    pub fn line_starts(&self) -> &[u32] {
         self.lines.get_or_init(|| {
             let newlines = memchr::memchr_iter(b'\n', self.text.as_bytes());
             std::iter::once(0)
