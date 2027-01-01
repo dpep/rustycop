@@ -189,14 +189,6 @@ impl std::fmt::Display for PatternError {
 
 impl std::error::Error for PatternError {}
 
-/// Something in a pattern that is valid but can't be meant.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Warning {
-    pub message: String,
-    /// The bytes of the pattern it is about.
-    pub at: Range<usize>,
-}
-
 impl Pattern {
     /// # Panics
     /// On first use, if the pattern is invalid.
@@ -254,11 +246,6 @@ impl Pattern {
     /// The names that [`Pattern::with`] has to supply.
     pub fn needs(&self) -> &[String] {
         &self.compiled().needs
-    }
-
-    /// What is probably wrong with it, though it is valid.
-    pub fn warnings(&self) -> &[Warning] {
-        &self.compiled().warnings
     }
 
     /// Why every cop that uses it is slow, if so.

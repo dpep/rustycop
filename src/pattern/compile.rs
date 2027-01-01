@@ -9,9 +9,8 @@ use super::layout::{Gate, Layout};
 use super::parse::{Arity, Literal, Syntax, Term, total_arity};
 use super::predicates::{self, Predicate};
 use super::roots::Roots;
-use super::{Function, Pattern, PatternError, Warning};
+use super::{Function, Pattern, PatternError};
 use crate::config::{RubyRegex, similar};
-use crate::tree::{Kind, Shape};
 use std::ops::Range;
 use std::sync::Arc;
 
@@ -133,7 +132,6 @@ pub(crate) struct Compiled {
     /// What the caller has to supply.
     pub(super) needs: Vec<String>,
     pub(super) roots: Roots,
-    pub(super) warnings: Vec<Warning>,
 }
 
 /// Finds the functions a pattern may call.
@@ -153,7 +151,6 @@ pub(super) fn compile(
         in_arguments: false,
         in_attempt: false,
         needs: Vec::new(),
-        warnings: Vec::new(),
     };
     let root = compiler.test(term)?;
     Ok(Compiled {
@@ -162,7 +159,6 @@ pub(super) fn compile(
         root,
         captures: compiler.captures,
         needs: compiler.needs,
-        warnings: compiler.warnings,
         names: compiler.names,
     })
 }
@@ -187,7 +183,6 @@ struct Compiler<'c> {
     /// has set shows in what follows, so attempts have to go in Ruby's order.
     in_attempt: bool,
     needs: Vec<String>,
-    warnings: Vec<Warning>,
 }
 
 type Compiles<T> = Result<T, PatternError>;
@@ -195,13 +190,6 @@ type Compiles<T> = Result<T, PatternError>;
 impl Compiler<'_> {
     fn error(&self, at: &Range<usize>, message: impl Into<String>) -> PatternError {
         PatternError::new(self.text, at.clone(), message)
-    }
-
-    fn warn(&mut self, at: &Range<usize>, message: impl Into<String>) {
-        self.warnings.push(Warning {
-            at: at.clone(),
-            message: message.into(),
-        });
     }
 
     fn need(&mut self, name: &str) -> String {
@@ -266,7 +254,7 @@ impl Compiler<'_> {
                     }
                 }
             }
-            Syntax::Sequence(terms) => self.sequence(terms, at)?,
+            Syntax::Sequence(terms) => self.sequence(terms)?,
             Syntax::Intersection(terms) => Test::All(self.tests(terms)?),
             Syntax::Union(branches) => self.union(branches, at)?,
             Syntax::Negation(child) => Test::Not(self.attempt(|c| c.boxed(child))?),
@@ -319,9 +307,6 @@ impl Compiler<'_> {
             };
             return Err(self.error(at, format!("there is no node type `{name}`{hint}")));
         };
-        if kinds.is_empty() {
-            self.warn(at, format!("RuboCop's trees never contain `{name}` nodes"));
-        }
         Ok(Test::Kinds(kinds))
     }
 
@@ -439,7 +424,7 @@ impl Compiler<'_> {
         Ok(compiled)
     }
 
-    fn sequence(&mut self, terms: &[Term], at: &Range<usize>) -> Compiles<Test> {
+    fn sequence(&mut self, terms: &[Term]) -> Compiles<Test> {
         let (first, others) = terms.split_first().expect("the parser wants one");
         let wildcard = Term {
             syntax: Syntax::Wildcard,
@@ -485,7 +470,6 @@ impl Compiler<'_> {
             }
             _ => self.headed(first, others)?,
         };
-        self.check_children(&sequence, others, first, at);
         Ok(Test::Sequence(Box::new(sequence)))
     }
 
@@ -598,59 +582,6 @@ impl Compiler<'_> {
             capture,
         })
     }
-
-    /// Warns of children that no node of the type has.
-    fn check_children(
-        &mut self,
-        sequence: &Sequence,
-        terms: &[Term],
-        head: &Term,
-        at: &Range<usize>,
-    ) {
-        let Some(Test::Kinds(kinds)) = &sequence.head else {
-            return;
-        };
-        let fits = |kind: &Kind| {
-            let has = children_of(*kind);
-            let wants = total_arity(terms);
-            has.max.is_none_or(|max| wants.min <= max) && wants.max.is_none_or(|max| has.min <= max)
-        };
-        let fitting: Vec<Kind> = kinds.iter().filter(fits).collect();
-        let Some(&first) = fitting.first() else {
-            if let Some(kind) = kinds.iter().next() {
-                let name = &self.text[head.at.clone()];
-                let has = count(children_of(kind));
-                let wants = count(total_arity(terms));
-                let noun = if has == "1" { "child" } else { "children" };
-                let message =
-                    format!("never matches: `{name}` nodes have {has} {noun}, not {wants}");
-                self.warn(at, message);
-            }
-            return;
-        };
-        for (i, term) in terms.iter().enumerate() {
-            if term.arity() != Arity::ONE {
-                break;
-            }
-            let Some(Step::One(test)) = sequence.items.items.get(i).map(|item| &item.step) else {
-                break;
-            };
-            let places: Option<Vec<Shape>> = fitting.iter().map(|kind| place(*kind, i)).collect();
-            let Some(places) = places else { break };
-            if !places.iter().any(|shape| test.can_be(*shape)) {
-                let what = match place(first, i) {
-                    Some(Shape::One | Shape::Rest) => "a node",
-                    Some(Shape::Opt) => "a node or nil",
-                    Some(Shape::Name | Shape::Letters) => "a symbol",
-                    Some(Shape::NameOrNil | Shape::NameIfAny) => "a symbol or nil",
-                    _ => "a value",
-                };
-                let name = &self.text[head.at.clone()];
-                let message = format!("never matches: child {} of `{name}` is {what}", i + 1);
-                self.warn(&term.at, message);
-            }
-        }
-    }
 }
 
 fn merge(a: &[State], b: &[State]) -> Vec<State> {
@@ -670,46 +601,6 @@ fn literals(terms: &[&Term]) -> Option<Vec<Literal>> {
         _ => None,
     };
     terms.iter().map(literal).collect()
-}
-
-fn children_of(kind: Kind) -> Arity {
-    let arities = kind.shape().iter().map(|shape| match shape {
-        Shape::Rest | Shape::Letters => Arity::ANY,
-        Shape::NameIfAny => Arity {
-            min: 0,
-            max: Some(1),
-        },
-        _ => Arity::ONE,
-    });
-    arities.fold(Arity::exactly(0), Arity::plus)
-}
-
-/// What is in the `n`th place of a kind, if the kind alone says.
-fn place(kind: Kind, n: usize) -> Option<Shape> {
-    for (i, &shape) in kind.shape().iter().enumerate() {
-        if matches!(shape, Shape::Rest | Shape::NameIfAny | Shape::Letters) {
-            // Something may follow it, and then this could be either.
-            return (i + 1 == kind.shape().len()).then_some(shape);
-        }
-        if i == n {
-            return Some(shape);
-        }
-    }
-    None
-}
-
-fn count(arity: Arity) -> String {
-    match arity {
-        Arity { min, max: None } => format!("{min} or more"),
-        Arity {
-            min,
-            max: Some(max),
-        } if min == max => min.to_string(),
-        Arity {
-            min,
-            max: Some(max),
-        } => format!("{min} to {max}"),
-    }
 }
 
 /// `; did you mean …?` with the closest name, if one is close.
@@ -746,36 +637,6 @@ impl Test {
             }
             _ => false,
         }
-    }
-
-    /// Whether something in a place of this shape can match.
-    fn can_be(&self, shape: Shape) -> bool {
-        let is_name = matches!(
-            shape,
-            Shape::Name | Shape::NameOrNil | Shape::NameIfAny | Shape::Letters
-        );
-        let is_node = matches!(shape, Shape::One | Shape::Opt | Shape::Rest);
-        match self {
-            Test::Kinds(_) | Test::Node(_) | Test::Sequence(_) | Test::Parent(_) => is_node,
-            // A string's contents have the same shape as a number.
-            Test::Literal(literal) => literal_can_be(literal, is_name, is_node),
-            Test::OneOf(literals) => {
-                let fits = |literal| literal_can_be(literal, is_name, is_node);
-                literals.iter().any(fits)
-            }
-            Test::Nil => matches!(shape, Shape::Opt | Shape::NameOrNil | Shape::Rest),
-            Test::Capture(_, test) => test.can_be(shape),
-            Test::Any(tests) => tests.iter().any(|test| test.can_be(shape)),
-            Test::All(tests) => tests.iter().all(|test| test.can_be(shape)),
-            _ => true,
-        }
-    }
-}
-
-fn literal_can_be(literal: &Literal, is_name: bool, is_node: bool) -> bool {
-    match literal {
-        Literal::Symbol(_) => is_name,
-        _ => !is_name && !is_node,
     }
 }
 

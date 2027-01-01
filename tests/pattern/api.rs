@@ -151,34 +151,6 @@ fn mistakes_say_what_and_where() {
 }
 
 #[test]
-fn warns_of_what_cannot_match() {
-    let warnings = |text: &str| -> Vec<String> {
-        let pattern = Pattern::parse(text).unwrap();
-        pattern
-            .warnings()
-            .iter()
-            .map(|w| format!("{}: {}", &text[w.at.clone()], w.message))
-            .collect()
-    };
-    assert_eq!(warnings("(send nil? :foo (int 1))"), [""; 0]);
-    let texts = [
-        "(send :foo)",
-        "(send (sym :a) str)",
-        "(int :a)",
-        "(ident _)",
-    ];
-    let expected = [
-        "(send :foo): never matches: `send` nodes have 2 or more children, not 1",
-        "str: never matches: child 2 of `send` is a symbol",
-        ":a: never matches: child 1 of `int` is a value",
-        "ident: RuboCop's trees never contain `ident` nodes",
-    ];
-    for (text, expected) in texts.iter().zip(expected) {
-        assert_eq!(warnings(text), [expected]);
-    }
-}
-
-#[test]
 fn says_when_it_has_to_be_tried_everywhere() {
     let broad = |text: &str| Pattern::parse(text).unwrap().is_broad();
     for text in [
