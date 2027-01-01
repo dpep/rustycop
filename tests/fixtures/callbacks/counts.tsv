@@ -31,8 +31,11 @@ Layout/IndentationWidth	538
 Layout/InitialIndentation	4
 Layout/LeadingEmptyLines	4
 Layout/LineLength	4
+Layout/MultilineArrayBraceLayout	46
+Layout/MultilineHashBraceLayout	35
 Layout/MultilineMethodCallBraceLayout	943
 Layout/MultilineMethodCallIndentation	943
+Layout/MultilineMethodDefinitionBraceLayout	114
 Layout/MultilineOperationIndentation	71
 Layout/RedundantLineBreak	1196
 Layout/RescueEnsureAlignment	15
@@ -87,6 +90,7 @@ Naming/VariableNumber	649
 Style/BlockDelimiters	93
 Style/CharacterLiteral	340
 Style/CommentedKeyword	4
+Style/ConditionalAssignment	101
 Style/DirectiveScope	4
 Style/FileNull	340
 Style/FrozenStringLiteralComment	4

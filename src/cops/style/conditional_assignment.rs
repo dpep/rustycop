@@ -382,7 +382,7 @@ fn target(node: Node<'_>) -> String {
         }
         Kind::Casgn => match node.namespace() {
             None => format!("{name} = "),
-            Some(scope) if scope.kind() == Kind::Cbase => format!("::{name} = "),
+            // `::A` has no name before the colons.
             Some(scope) => format!("{}::{name} = ", scope.const_name().unwrap_or_default()),
         },
         Kind::Lvasgn | Kind::Ivasgn | Kind::Gvasgn | Kind::Cvasgn => format!("{name} = "),

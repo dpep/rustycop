@@ -263,3 +263,41 @@ a = b ? 1 : 2
       else
         2
   end
+#--- {"why":"Lists, with and without brackets."}
+if a
+  b = 1, 2
+else
+  b = 3
+end
+if a
+  b = 1
+else
+  b = [2, 3]
+end
+#--- {"others":{"Layout/LineLength":{"Enabled":true,"Max":22}}}
+if 日本日本日 then b = 1
+else b = 2
+end
+if 日本日本日本日本 then b = 1
+else b = 2
+end
+if 日本日本日本日本日 then b = 1
+else b = 2
+end
+#--- {"why":"Keywords to the left of the assignment, and a block without parameters.","config":{"EnforcedStyle":"assign_inside_condition"}}
+    a = if b
+          1
+  else
+          2
+  end
+    a = case b
+  when 1
+          1
+    else
+          2
+    end
+a = if b
+      foo { 1 }
+    else
+      foo() { |日| }
+    end
