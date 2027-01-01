@@ -1,7 +1,7 @@
 //! Letting the parser say whether some syntax is redundant: make the correction,
 //! parse, and compare. RuboCop's `ReparsedEquivalence`.
 
-use crate::plugin::{Cx, Fixer, Kind, Node};
+use crate::plugin::{Cx, Fixer, Kind, Node, Part};
 use std::borrow::Cow;
 
 /// Files with more code in one scope than this come from generators.
@@ -18,6 +18,12 @@ pub enum Oversized {
 /// The corrections to verify, and how to compare.
 pub trait Reparsed {
     fn correct<'a>(&self, fixer: &mut Fixer, node: Node<'a>, cx: &Cx<'a>);
+
+    /// The corrected node, if the correction leaves its first and last tokens as they
+    /// are, so that what is around it can't tell. Parsing just that is often enough.
+    fn alone(&self, _node: Node<'_>) -> Option<String> {
+        None
+    }
 
     /// Changes both sides before they are parsed: `preprocess_reparsed_source`.
     fn preprocess<'t>(&self, code: &'t str) -> Cow<'t, str> {
@@ -63,10 +69,63 @@ pub fn verified_by_reparse<'a>(
         if oversized == Oversized::Report && size > MAX_SIZE {
             verified.extend(group);
         } else {
-            verify(cx, scope, &group, reparsed, &mut verified);
+            let parses = scope.is_none_or(parses_alone);
+            let is_same = |node: &Node<'a>| parses && is_same_alone(cx, *node, reparsed);
+            let (same, unsure): (Vec<_>, Vec<_>) = group.into_iter().partition(is_same);
+            verified.extend(same);
+            if !unsure.is_empty() {
+                verify(cx, scope, &unsure, reparsed, &mut verified);
+            }
         }
     }
     verified
+}
+
+/// Whether a scope taken out of its file means the same as in it. In `def a.b`, `a` may
+/// be a variable from outside, and a heredoc may end after the code it is in.
+fn parses_alone(scope: Node<'_>) -> bool {
+    let body = scope.body().map(Node::id);
+    let around_body = scope.children().filter(|child| Some(child.id()) != body);
+    let is_from_outside = |node: Node<'_>| match node.kind() {
+        Kind::Lvar => true,
+        // Those are its own.
+        Kind::Args => false,
+        _ => node.descendants().any(|inside| inside.kind() == Kind::Lvar),
+    };
+    let ends_inside = |heredoc: Node<'_>| {
+        let end = heredoc.loc(Part::HeredocEnd);
+        end.is_some_and(|end| end.end <= scope.span().end)
+    };
+    !around_body.clone().any(is_from_outside) && scope.heredocs().all(ends_inside)
+}
+
+/// Whether the corrected node parses to the same without what is around it, but for the
+/// local variables it uses. Then it does so in its place as well.
+fn is_same_alone(cx: &Cx<'_>, node: Node<'_>, reparsed: &impl Reparsed) -> bool {
+    let corrected = reparsed.alone(node);
+    let Some(corrected) = corrected.filter(|_| !node.source().contains("__LINE__")) else {
+        return false;
+    };
+    let mut variables: Vec<&str> = Vec::new();
+    for variable in node.each_node().filter(|n| n.kind() == Kind::Lvar) {
+        variables.extend(variable.name().filter(|name| !variables.contains(name)));
+    }
+    let mut code = String::with_capacity(corrected.len() + 16 * variables.len());
+    for name in &variables {
+        code.extend([name, "="]);
+    }
+    if !variables.is_empty() {
+        code.push_str("nil;");
+    }
+    code.push_str(&corrected);
+    let Some(alone) = cx.parse(code) else {
+        return false;
+    };
+    let same = match variables.is_empty() {
+        true => alone.root(),
+        false => alone.root().and_then(|all| all.children().last()),
+    };
+    reparsed.is_same(Some(node), same)
 }
 
 /// `correction_parses?`: whether the code is valid after a correction inside the node,

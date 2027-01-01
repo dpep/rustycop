@@ -6,7 +6,8 @@ pub use crate::tree::{Ast, ParseError, RubyVersion, dump};
 
 use crate::cli::lint::{File, Inspected, Native};
 use crate::config::{
-    Config, ConfigError, ConfigStore, CopSet, Env, FindOptions, LoadOptions, Selection, find_files,
+    Config, ConfigError, ConfigStore, CopSet, Env, FindOptions, LoadOptions, Selection, Value,
+    find_files,
 };
 use crate::cop::{Cop, CopDef};
 use crate::directive::Directives;
@@ -36,6 +37,24 @@ pub fn built_in_scans(yaml: &str) -> Result<Vec<(String, Scan)>, ConfigError> {
         Ok((name, scan))
     };
     crate::cops::all().into_iter().map(scan).collect()
+}
+
+/// One scan for the built-in cops, with RuboCop's defaults and this YAML: all of them, or
+/// those that aren't off.
+///
+/// # Errors
+/// When the config is invalid.
+pub fn built_in_scan(yaml: &str, all: bool) -> Result<Scan, ConfigError> {
+    let config = Config::from_yaml(yaml)?;
+    let cops = CopSet::new(config.clone(), &Selection::default());
+    let cops = Arc::new(cops.map_err(|error| ConfigError(error.to_string()))?);
+    let is_on = |def: &CopDef| config.cop(&def.name).get("Enabled") != Some(&Value::Bool(false));
+    let defs = crate::cops::all().into_iter();
+    let defs = defs.filter(|def| all || is_on(def)).enumerate();
+    let active = defs.map(|(id, def)| ActiveCop::new(id, &def, &config.cop(&def.name)));
+    let mut scan = Scan::of(active.collect::<Result<_, _>>()?);
+    scan.names = Some(cops);
+    Ok(scan)
 }
 
 /// Runs cops over trees that are already built.

@@ -13,6 +13,11 @@
 //! in memory first. Variable scopes are worked out once per tree, and count for
 //! no cop.
 //!
+//!     cargo run --release --example bench -- --together [YAML] < PATHS
+//!
+//! measures them as a run has them: in one scan, over trees that nobody has looked at
+//! yet, so that what cops share counts once. "again" leaves out the first look.
+//!
 //! `BENCH_RUNS=1000` repeats each scan, for a profiler to look at.
 //!
 //!     cargo run --release --example bench -- --patterns < PATHS
@@ -22,7 +27,7 @@
 //!
 //! Compare instructions: they repeat to about 0.1%, and time does not.
 
-use rustycop::dev::{Ast, RubyVersion, Scan, Source, built_in_scans, parse_only};
+use rustycop::dev::{Ast, RubyVersion, Scan, Source, built_in_scan, built_in_scans, parse_only};
 use rustycop::plugin::{Cop, CopConfig, Cx, Interests, Kind, Map, Node, Pattern, RuleFile};
 use std::hint::black_box;
 use std::io::BufRead;
@@ -115,11 +120,13 @@ fn main() {
         ["--rules", path] => read_rules(path),
         ["--built-in"] => return built_in("", None),
         ["--built-in", "--only", cop] => return built_in("", Some(cop)),
+        ["--together"] => return together(""),
+        ["--together", path] => return together(&read(path)),
         ["--patterns"] => return patterns(),
         ["--built-in", "--only", cop, path] => return built_in(&read(path), Some(cop)),
         ["--built-in", path] => return built_in(&read(path), None),
         _ => panic!(
-            "usage: bench [--cops FILE | --rules FILE | --built-in [--only COP] [YAML] | --patterns] < PATHS"
+            "usage: bench [--cops FILE | --rules FILE | --built-in [--only COP] [YAML] | --together [YAML] | --patterns] < PATHS"
         ),
     };
     let paths = std::io::stdin().lock().lines().map(Result::unwrap);
@@ -233,6 +240,52 @@ fn built_in(yaml: &str, only: Option<&str>) {
         println!(
             "{name:<40} {cost:>6.2} {:>10} {offenses:>10}",
             calls / *RUNS
+        );
+    }
+}
+
+fn together(yaml: &str) {
+    let paths = std::io::stdin().lock().lines().map(Result::unwrap);
+    let files: Vec<(String, Vec<u8>)> = paths
+        .map(|path| (path.clone(), std::fs::read(path).unwrap()))
+        .collect();
+    let mut ast = Ast::default();
+    let base = cheapest(3, || {
+        for (path, bytes) in &files {
+            if let Ok(source) = Source::new(path, bytes.clone()) {
+                black_box(ast.parse(source, RUBY, false)).ok();
+            }
+        }
+    });
+    println!("{} files. % of read + parse + lower", files.len());
+    println!(
+        "{:<12} {:>7} {:>11} {:>10} {:>9} {:>8} {:>8}",
+        "",
+        "cops",
+        "callbacks",
+        "offenses",
+        format!("G{UNIT}"),
+        "cost",
+        "again"
+    );
+    for (name, all) in [("all", true), ("not off", false)] {
+        let (mut first, mut again) = (f64::INFINITY, f64::INFINITY);
+        let (mut cops, mut calls, mut offenses) = (0, 0, 0);
+        for _ in 0..3 {
+            let fresh = trees(&files);
+            // A scan keeps directives by tree, so each round needs its own.
+            let mut scan = built_in_scan(yaml, all).unwrap();
+            let mut run = || fresh.iter().map(|tree| scan.run(tree)).sum();
+            first = first.min(cheapest(1, || offenses = run()));
+            again = again.min(cheapest(*RUNS, || offenses = run()));
+            cops = scan.calls().count();
+            calls = scan.calls().map(|(_, calls)| calls).sum::<u64>() / (*RUNS + 1);
+        }
+        println!(
+            "{name:<12} {cops:>7} {calls:>11} {offenses:>10} {:>9.3} {:>7.1}% {:>7.1}%",
+            first / 1e9,
+            100.0 * first / base,
+            100.0 * again / base
         );
     }
 }

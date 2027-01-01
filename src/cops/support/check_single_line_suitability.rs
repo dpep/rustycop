@@ -53,14 +53,19 @@ impl SingleLineSuitability {
 
 /// The code with its lines joined, and strings that a backslash continues made into one.
 pub fn to_single_line(code: &str) -> String {
-    // The first three are about a backslash, which is rare.
-    static STEPS: LazyLock<[(RubyRegex, &str); 5]> = LazyLock::new(|| {
+    if code.contains("\\\n") {
+        return join_lines(&join_strings(code));
+    }
+    join_lines(code)
+}
+
+/// The first three steps are about a backslash, which is rare.
+fn join_strings(code: &str) -> String {
+    static STEPS: LazyLock<[(RubyRegex, &str); 3]> = LazyLock::new(|| {
         [
             (r#"" *\\\n\s*'"#, r#"" + '"#),
             (r#"' *\\\n\s*""#, r#"' + ""#),
             (r#"(["']) *\\\n\s*\1"#, ""),
-            (r"\n\s*(?=(&)?\.\w)", ""),
-            (r"\s*\\?\n\s*", " "),
         ]
         .map(|(pattern, text)| {
             let pattern = RubyRegex::new(pattern);
@@ -68,8 +73,7 @@ pub fn to_single_line(code: &str) -> String {
         })
     });
     let mut code = code.to_owned();
-    let needed = if code.contains("\\\n") { 0 } else { 3 };
-    for (pattern, replacement) in &STEPS[needed..] {
+    for (pattern, replacement) in &*STEPS {
         let mut out = String::with_capacity(code.len());
         let mut done = 0;
         while let Some((start, end)) = pattern.find_from(&code, done) {
@@ -81,6 +85,50 @@ pub fn to_single_line(code: &str) -> String {
         code = out;
     }
     code
+}
+
+/// Ruby's `gsub(/\n\s*(?=(&)?\.\w)/, '').gsub(/\s*\\?\n\s*/, ' ')`, by hand because it
+/// runs for most code that spans lines.
+fn join_lines(code: &str) -> String {
+    let bytes = code.as_bytes();
+    let spaces = |from: usize| {
+        let spaces = bytes[from..].iter().take_while(|&&b| is_space(b.into()));
+        from + spaces.count()
+    };
+    let mut out = String::with_capacity(code.len());
+    let mut done = 0;
+    while let Some(at) = memchr::memchr(b'\n', &bytes[done..]) {
+        let newline = done + at;
+        let mut before = &code[done..newline];
+        let mut next = spaces(newline);
+        if continues_chain(&bytes[next..]) {
+            out.push_str(before);
+            done = next;
+            continue;
+        }
+        match before.strip_suffix('\\') {
+            Some(code) => before = code,
+            // The `\\?` may find its backslash after a newline that `\s*` took.
+            None if bytes[next..].starts_with(b"\\\n") => {
+                let after = spaces(next + 1);
+                if !continues_chain(&bytes[after..]) {
+                    next = after;
+                }
+            }
+            None => {}
+        }
+        out.push_str(before.trim_end_matches(is_space));
+        out.push(' ');
+        done = next;
+    }
+    out.push_str(&code[done..]);
+    out
+}
+
+/// A `.` or `&.` and a word character.
+fn continues_chain(code: &[u8]) -> bool {
+    let code = code.strip_prefix(b"&").unwrap_or(code);
+    matches!(code, [b'.', next, ..] if next.is_ascii_alphanumeric() || *next == b'_')
 }
 
 fn has_comment((first, last): (u32, u32), cx: &Cx<'_>) -> bool {
@@ -108,4 +156,34 @@ fn can_be_joined(node: Node<'_>) -> bool {
         Kind::Begin | Kind::Sym => inside.is_single_line(),
         _ => true,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// RuboCop's two regexps are the judge, on every short text of what they look at.
+    #[test]
+    fn lines_are_joined_as_rubocop_joins_them() {
+        let gsub = |code: &str, pattern: &RubyRegex, text: &str| {
+            let (mut out, mut done) = (String::new(), 0);
+            while let Some((start, end)) = pattern.find_from(code, done) {
+                out.push_str(&code[done..start]);
+                out.push_str(text);
+                done = end;
+            }
+            out + &code[done..]
+        };
+        let chain = RubyRegex::new(r"\n\s*(?=(&)?\.\w)").unwrap();
+        let newline = RubyRegex::new(r"\s*\\?\n\s*").unwrap();
+        let letters = ['\n', ' ', '\\', '.', 'a', '&'];
+        for length in 0..=6 {
+            for number in 0..letters.len().pow(length) {
+                let digit = |place| number / letters.len().pow(place) % letters.len();
+                let code: String = (0..length).map(|place| letters[digit(place)]).collect();
+                let expected = gsub(&gsub(&code, &chain, ""), &newline, " ");
+                assert_eq!(join_lines(&code), expected, "{code:?}");
+            }
+        }
+    }
 }

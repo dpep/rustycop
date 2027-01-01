@@ -177,12 +177,21 @@ fn whole_expression(mut node: Node<'_>) -> Node<'_> {
     node
 }
 
+fn on_one_line(node: Node<'_>) -> String {
+    let code = to_single_line(node.source());
+    code.trim_matches(is_space).to_owned()
+}
+
 struct OnOneLine;
 
 impl Reparsed for OnOneLine {
     fn correct<'a>(&self, fixer: &mut Fixer, node: Node<'a>, _: &Cx<'a>) {
-        let code = to_single_line(node.source());
-        fixer.replace(node, code.trim_matches(is_space));
+        fixer.replace(node, on_one_line(node));
+    }
+
+    /// Line breaks inside an expression are nothing to the code around it.
+    fn alone(&self, node: Node<'_>) -> Option<String> {
+        Some(on_one_line(node))
     }
 
     /// Line numbers change, and that is fine.
