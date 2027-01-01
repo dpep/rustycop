@@ -207,3 +207,5 @@ rescue
         else
   d
 end
+#--- {"source":"\ufeff->do\nrescue\nelse\nend\n","why":"the line starts left of its first column"}
+#--- {"source":"\ufeffa.map do\nrescue\n  else\nend\n"}

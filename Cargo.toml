@@ -40,6 +40,8 @@ disallowed_methods = "allow"
 
 [profile.release]
 lto = "thin"
+# A column below zero would become gigabytes of padding. So it stops the cop, and is reported.
+overflow-checks = true
 
 # The tests compute a lot, and a rebuild takes no longer with it.
 [profile.dev]

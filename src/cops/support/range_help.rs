@@ -145,16 +145,17 @@ pub fn arguments(node: Node<'_>) -> Option<Span> {
     Some(first.span().join(last.span()))
 }
 
-/// The column where an editor shows it: a byte order mark is not counted.
-pub fn effective_column(cx: &Cx<'_>, at: impl Into<Span>) -> u32 {
+/// The column where an editor shows it: a byte order mark is not counted, so the mark
+/// itself, where the first line starts, is at -1.
+pub fn effective_column(cx: &Cx<'_>, at: impl Into<Span>) -> i64 {
     let start = at.into().start;
     let has_mark = cx.source().text().starts_with('\u{feff}') && cx.line(start) == 1;
-    cx.column(start) - u32::from(has_mark)
+    i64::from(cx.column(start)) - i64::from(has_mark)
 }
 
 /// How far `base` is to the right of `at`.
 pub fn column_offset_between(cx: &Cx<'_>, base: impl Into<Span>, at: impl Into<Span>) -> i64 {
-    i64::from(effective_column(cx, base)) - i64::from(effective_column(cx, at))
+    effective_column(cx, base) - effective_column(cx, at)
 }
 
 /// Moves an offset by characters, as far as the file goes.
