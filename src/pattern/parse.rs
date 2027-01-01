@@ -84,10 +84,6 @@ impl Arity {
         }
     }
 
-    pub(super) fn is_fixed(self) -> bool {
-        self.max == Some(self.min)
-    }
-
     pub(super) fn contains(self, n: u32) -> bool {
         self.min <= n && self.max.is_none_or(|max| n <= max)
     }

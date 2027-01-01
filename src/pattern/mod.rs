@@ -25,7 +25,7 @@ use compile::{Compiled, MAX_NAMES, Resolve, Test};
 use run::{NO_NAMES, Run, Supplied};
 use std::borrow::Cow;
 use std::ops::Range;
-use std::sync::{Arc, OnceLock};
+use std::sync::OnceLock;
 
 /// A NodePattern. Keep it in a `static`, as Ruby cops have `def_node_matcher`:
 ///
@@ -62,7 +62,6 @@ pub enum Function {
     Rust(RustFunction),
     /// Another pattern, whose `%1` is the first argument.
     Pattern(&'static Pattern),
-    Shared(Arc<Pattern>),
 }
 
 /// Gets what stands in the function's place, and its arguments. It may be called
@@ -226,7 +225,7 @@ impl Pattern {
     /// When it is not.
     pub fn parse(text: impl Into<String>) -> Result<Self, PatternError> {
         let text = text.into();
-        let compiled = compile(&text, None, &|_| None)?;
+        let compiled = compile(&text, &|_| None)?;
         Ok(Self::of(text, compiled))
     }
 
@@ -244,7 +243,7 @@ impl Pattern {
                 let function = self.functions.iter().find(|(known, _)| *known == name);
                 function.map(|(_, function)| function.clone())
             };
-            compile(&self.text, None, &find).unwrap_or_else(|err| panic!("{err}"))
+            compile(&self.text, &find).unwrap_or_else(|err| panic!("{err}"))
         })
     }
 
@@ -317,12 +316,8 @@ impl std::fmt::Debug for Pattern {
     }
 }
 
-fn compile(
-    text: &str,
-    earlier: Option<&Compiled>,
-    resolve: Resolve<'_>,
-) -> Result<Compiled, PatternError> {
-    compile::compile(text, &parse::parse(text)?, earlier, resolve)
+fn compile(text: &str, resolve: Resolve<'_>) -> Result<Compiled, PatternError> {
+    compile::compile(text, &parse::parse(text)?, resolve)
 }
 
 /// A pattern with what it leaves open. See [`Pattern::with`].

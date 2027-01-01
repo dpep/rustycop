@@ -520,7 +520,6 @@ fn call<'a>(
             };
         }
         Callee::Pattern(pattern) => pattern,
-        Callee::Shared(pattern) => &**pattern,
     };
     const NUMBERS: [&str; MAX_ARGUMENTS] = ["1", "2", "3", "4"];
     let mut given = [("", Arg::Slot(Slot::Nil)); MAX_ARGUMENTS];

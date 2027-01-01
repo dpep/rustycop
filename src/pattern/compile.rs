@@ -55,7 +55,6 @@ pub(super) type AskSlot = for<'a> fn(crate::tree::Slot<'a>, &[super::Arg<'_, 'a>
 pub(super) enum Callee {
     Rust(super::RustFunction),
     Pattern(&'static Pattern),
-    Shared(Arc<Pattern>),
     /// Supplied by the caller.
     Param(String),
 }
@@ -130,9 +129,6 @@ pub(crate) struct Compiled {
     pub(super) gate: Option<Gate>,
     /// The `_name`s, by number.
     pub(super) names: Vec<String>,
-    scope: Vec<State>,
-    /// Whether it refers to a name that was set before it.
-    pub(super) uses_known: bool,
     pub(super) captures: usize,
     /// What the caller has to supply.
     pub(super) needs: Vec<String>,
@@ -140,33 +136,19 @@ pub(crate) struct Compiled {
     pub(super) warnings: Vec<Warning>,
 }
 
-impl Compiled {
-    /// The number of a name that every match sets.
-    pub(super) fn name(&self, name: &str) -> Option<usize> {
-        let number = self.names.iter().position(|known| known == name)?;
-        (self.scope[number] == State::Set).then_some(number)
-    }
-}
-
 /// Finds the functions a pattern may call.
 pub(super) type Resolve<'r> = &'r dyn Fn(&str) -> Option<Function>;
 
-/// Compiles a pattern. Its matches start with the names that one of `earlier`
-/// set, if there is one.
 pub(super) fn compile(
     text: &str,
     term: &Term,
-    earlier: Option<&Compiled>,
     resolve: Resolve<'_>,
 ) -> Result<Compiled, PatternError> {
-    let known = earlier.map_or(&[][..], |earlier| &earlier.names);
     let mut compiler = Compiler {
         text,
         resolve,
-        names: known.to_vec(),
-        scope: earlier.map_or_else(Vec::new, |earlier| earlier.scope.clone()),
-        known: known.len(),
-        uses_known: false,
+        names: Vec::new(),
+        scope: Vec::new(),
         captures: 0,
         in_arguments: false,
         in_attempt: false,
@@ -182,8 +164,6 @@ pub(super) fn compile(
         needs: compiler.needs,
         warnings: compiler.warnings,
         names: compiler.names,
-        scope: compiler.scope,
-        uses_known: compiler.uses_known,
     })
 }
 
@@ -201,9 +181,6 @@ struct Compiler<'c> {
     names: Vec<String>,
     /// By name, as far as compiling has got.
     scope: Vec<State>,
-    /// How many names were set before this pattern.
-    known: usize,
-    uses_known: bool,
     captures: usize,
     in_arguments: bool,
     /// Inside something that goes on after a failed attempt. A name which that
@@ -245,7 +222,6 @@ impl Compiler<'_> {
     /// A name's number.
     fn number(&mut self, name: &str, at: &Range<usize>) -> Compiles<usize> {
         if let Some(number) = self.names.iter().position(|known| known == name) {
-            self.uses_known |= number < self.known;
             return Ok(number);
         }
         if self.names.len() == MAX_NAMES {
@@ -390,17 +366,6 @@ impl Compiler<'_> {
         let callee = match (self.resolve)(name) {
             Some(Function::Rust(function)) => Callee::Rust(function),
             Some(Function::Pattern(pattern)) => Callee::Pattern(pattern),
-            Some(Function::Shared(pattern)) => {
-                let is_missing = |need: &&String| {
-                    need.parse::<usize>()
-                        .is_ok_and(|number| number > arguments.len())
-                };
-                if let Some(need) = pattern.needs().iter().find(is_missing) {
-                    let message = format!("`#{name}` needs an argument for its `%{need}`");
-                    return Err(self.error(at, message));
-                }
-                Callee::Shared(pattern)
-            }
             None => Callee::Param(self.need(name)),
         };
         Ok(Test::Call(callee, self.arguments(arguments)?))
