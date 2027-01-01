@@ -32,6 +32,7 @@ pub mod plugin {
     pub use crate::config::{ConfigError, CopConfig, Map, RubyRegex, Value};
     pub use crate::cop::{Cop, CopDef, CopMeta, Cx, Fixer, Interests, Offense, Plugin, Severity};
     pub use crate::cops::support;
+    pub use crate::directive::{Directive, DisabledLines, FileDirectives, Mode, WrittenDirective};
     pub use crate::pattern::{
         Arg, Capture, FromCapture, FromCaptures, Function, Pattern, PatternError, RuleDef,
         RuleFailure, RuleFile, RuleProblem, RustFunction, Supplying, Warning,

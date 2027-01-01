@@ -19,6 +19,7 @@ pub(crate) struct ActiveCop {
     pub(crate) cop: Box<dyn Cop>,
     options: EngineOptions,
     pub(crate) wants_tokens: bool,
+    pub(crate) wants_directives: bool,
     /// Cleared once the cop turns out not to override the hook.
     pub(crate) has_start: AtomicBool,
     pub(crate) has_end: AtomicBool,
@@ -90,6 +91,7 @@ impl ActiveCop {
             cop,
             options,
             wants_tokens: false,
+            wants_directives: false,
             has_start: AtomicBool::new(true),
             has_end: AtomicBool::new(true),
         }
@@ -156,6 +158,7 @@ impl Plan {
             let interests = cop.cop.interests();
             plan.add(index as CopIndex, &interests);
             cop.wants_tokens = interests.tokens;
+            cop.wants_directives = interests.directives;
             plan.wants_tokens |= interests.tokens;
         }
         let setters = plan.by_name[SETTER as usize].sends.clone();

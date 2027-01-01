@@ -1,6 +1,7 @@
 //! What a cop sees of the file, and how it reports.
 
 use super::{Allowed, Fixer, Offense, Severity};
+use crate::directive::{FileDirectives, WithNames};
 use crate::engine::ActiveCop;
 use crate::scopes::Scope;
 use crate::source::{Comment, Source, Span, Token, TokenKind};
@@ -99,6 +100,7 @@ pub struct Cx<'a> {
     pub(crate) cop: usize,
     pub(crate) scratch: &'a mut Scratch,
     pub(crate) suppresses: Suppresses<'a>,
+    pub(crate) directives: Option<WithNames<'a>>,
 }
 
 /// The file.
@@ -169,6 +171,21 @@ impl<'a> Cx<'a> {
     /// `cop_enabled_at_line?`.
     pub fn is_disabled_at(&self, cop: &str, line: u32) -> bool {
         (self.suppresses)(cop, line, line)
+    }
+
+    /// The file's `# rubocop:` comments.
+    ///
+    /// # Panics
+    /// Unless the cop's `interests` say `directives()`.
+    pub fn directives(&self) -> FileDirectives<'a> {
+        assert!(
+            self.cops[self.cop].wants_directives,
+            "say `directives()` in `interests`"
+        );
+        FileDirectives {
+            with_names: self.directives.expect("only tests scan without directives"),
+            ast: self.ast,
+        }
     }
 
     /// In source order, comments included.

@@ -3,6 +3,7 @@
 use super::plan::{ActiveCop, CopIndex, Names, Plan};
 use super::report::{CopError, HandedOver, Report, location, reported};
 use crate::cop::{Cop, Cx, Hook, Problem, Scratch, Suppresses};
+use crate::directive::WithNames;
 use crate::tree::{Ast, NodeId};
 use std::cell::{Cell, RefCell};
 use std::panic::{AssertUnwindSafe, catch_unwind};
@@ -29,6 +30,7 @@ impl Scanner {
         plan: &Plan,
         applies: &dyn Fn(usize) -> bool,
         suppresses: Suppresses<'_>,
+        directives: Option<WithNames<'_>>,
     ) -> Report {
         self.active.clear();
         self.active
@@ -49,6 +51,7 @@ impl Scanner {
                 cop: 0,
                 scratch: &mut self.scratch,
                 suppresses,
+                directives,
             },
         };
         run.hook(Hook::Start);

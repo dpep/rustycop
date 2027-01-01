@@ -9,6 +9,7 @@ use crate::config::{
     Config, ConfigError, ConfigStore, CopSet, Env, FindOptions, LoadOptions, Selection, find_files,
 };
 use crate::cop::{Cop, CopDef};
+use crate::directive::Directives;
 use crate::engine::{ActiveCop, Plan, Plans, Report, Scanner, in_parallel};
 use std::collections::HashMap;
 use std::ops::ControlFlow;
@@ -25,10 +26,14 @@ pub fn parse_only(source: &Source, version: RubyVersion) -> u32 {
 /// When the config is invalid.
 pub fn built_in_scans(yaml: &str) -> Result<Vec<(String, Scan)>, ConfigError> {
     let config = Config::from_yaml(yaml)?;
+    let cops = CopSet::new(config.clone(), &Selection::default());
+    let cops = Arc::new(cops.map_err(|error| ConfigError(error.to_string()))?);
     let scan = |def: CopDef| {
         let name = def.name.to_string();
         let cop = ActiveCop::new(0, &def, &config.cop(&name))?;
-        Ok((name, Scan::of(vec![cop])))
+        let mut scan = Scan::of(vec![cop]);
+        scan.names = Some(cops.clone());
+        Ok((name, scan))
     };
     crate::cops::all().into_iter().map(scan).collect()
 }
@@ -38,6 +43,10 @@ pub struct Scan {
     plan: Plan,
     scanner: Scanner,
     calls: Vec<u64>,
+    /// For cops that read directives.
+    names: Option<Arc<CopSet>>,
+    /// By the tree's address: the engine has them before the scan.
+    directives: HashMap<usize, Directives>,
 }
 
 impl Scan {
@@ -54,14 +63,26 @@ impl Scan {
             calls: vec![0; cops.len()],
             plan: Plan::new(cops),
             scanner: Scanner::default(),
+            names: None,
+            directives: HashMap::new(),
         }
     }
 
     /// Returns the number of offenses.
     pub fn run(&mut self, ast: &Ast) -> usize {
+        let directives = self.names.as_ref().map(|cops| {
+            let directives = self.directives.entry(std::ptr::from_ref(ast) as usize);
+            let directives = directives.or_insert_with(|| {
+                let source = ast.source();
+                Directives::new(source.text(), ast.comments(), source.path(), cops, &|_| {
+                    None
+                })
+            });
+            directives.with_names(cops, |_, _| None)
+        });
         let report = self
             .scanner
-            .scan(ast, &self.plan, &|_| true, &|_, _, _| false);
+            .scan(ast, &self.plan, &|_| true, &|_, _, _| false, directives);
         for (total, calls) in self.calls.iter_mut().zip(&self.scanner.calls) {
             *total += calls;
         }

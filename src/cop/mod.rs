@@ -125,6 +125,7 @@ pub struct Interests {
     pub(crate) setters: bool,
     pub(crate) every_call: bool,
     pub(crate) tokens: bool,
+    pub(crate) directives: bool,
 }
 
 impl Interests {
@@ -192,6 +193,13 @@ impl Interests {
     /// run without such a cop leaves them out.
     pub fn tokens(mut self) -> Self {
         self.tokens = true;
+        self
+    }
+
+    /// The cop calls `Cx::directives`, so what it says depends on which cops there are
+    /// and which of them config switches on.
+    pub fn directives(mut self) -> Self {
+        self.directives = true;
         self
     }
 }

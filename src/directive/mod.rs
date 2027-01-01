@@ -1,10 +1,13 @@
 //! `# rubocop:disable` and friends. Follows `DirectiveComment` and
 //! `CommentConfig`. Adapted from RuboCop; see NOTICE.md.
 
+mod file;
 mod redundant;
 #[cfg(test)]
 mod tests;
 
+pub use file::{DisabledLines, FileDirectives};
+pub(crate) use file::{StatementEndOf, WithNames};
 pub(crate) use redundant::{Found, Judge, redundant};
 
 use crate::config::{CopSet, Registry, RubyRegex};
@@ -30,8 +33,9 @@ static DIRECTIVE: LazyLock<RubyRegex> = LazyLock::new(|| {
 static COMMENTED_OUT: LazyLock<RubyRegex> =
     LazyLock::new(|| RubyRegex::new(r"\A#\s*\z").expect("the pattern is fixed"));
 
+/// What a directive does. `todo` is another word for `disable`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(crate) enum Mode {
+pub enum Mode {
     Disable,
     Enable,
     Push,
@@ -39,6 +43,50 @@ pub(crate) enum Mode {
     DisableNext,
     EnableNext,
     Next,
+}
+
+/// A piece of text that reads as a directive, wherever it is.
+#[derive(Clone, Copy, Debug)]
+pub struct WrittenDirective<'a> {
+    /// In the text, in bytes.
+    pub at: (usize, usize),
+    /// Such as `disable-next`.
+    pub word: &'a str,
+    /// `all`, or names with commas between them.
+    pub cops: Option<&'a str>,
+    /// Names with a `+` or `-`.
+    pub signed: Option<&'a str>,
+}
+
+impl<'a> WrittenDirective<'a> {
+    /// All in a text, in order.
+    pub fn each(text: &'a str) -> impl Iterator<Item = Self> + use<'a> {
+        let mut from = 0;
+        std::iter::from_fn(move || {
+            let groups = DIRECTIVE.try_captures_from(text, from).ok()??;
+            let group = |i: usize| groups[i].map(|(start, end)| &text[start..end]);
+            let found = Self {
+                at: groups[0]?,
+                word: group(1)?,
+                cops: group(2),
+                signed: group(3),
+            };
+            from = found.at.1;
+            Some(found)
+        })
+    }
+
+    pub fn mode(&self) -> Mode {
+        match self.word {
+            "disable" | "todo" => Mode::Disable,
+            "enable" => Mode::Enable,
+            "push" => Mode::Push,
+            "pop" => Mode::Pop,
+            "disable-next" | "todo-next" => Mode::DisableNext,
+            "enable-next" => Mode::EnableNext,
+            _ => Mode::Next,
+        }
+    }
 }
 
 /// The directive in a comment's text, without a reason.
@@ -49,9 +97,11 @@ pub(crate) fn find(text: &str) -> Option<(usize, usize)> {
 
 /// One directive comment.
 #[derive(Clone, Debug)]
-pub(crate) struct Directive {
-    pub(crate) comment: Comment,
-    pub(crate) mode: Mode,
+pub struct Directive {
+    pub comment: Comment,
+    pub mode: Mode,
+    /// The mode as written, such as `todo`.
+    pub word: String,
     /// What follows the mode, as written.
     cops: String,
     /// The directive in the comment's text, without a reason.
@@ -59,31 +109,22 @@ pub(crate) struct Directive {
     /// Nothing precedes it in its comment.
     leads: bool,
     /// What follows ` -- `.
-    pub(crate) reason: Option<String>,
+    pub reason: Option<String>,
 }
 
 impl Directive {
     fn parse(comment: &Comment, text: &str) -> Option<Self> {
-        let groups = DIRECTIVE.captures(text)?;
-        let at = groups[0]?;
+        let written = WrittenDirective::each(text).next()?;
+        let at = written.at;
         if COMMENTED_OUT.is_match(&text[..at.0]) {
             return None;
         }
-        let group = |i: usize| groups[i].map(|(start, end)| &text[start..end]);
-        let mode = match group(1)? {
-            "disable" | "todo" => Mode::Disable,
-            "enable" => Mode::Enable,
-            "push" => Mode::Push,
-            "pop" => Mode::Pop,
-            "disable-next" | "todo-next" => Mode::DisableNext,
-            "enable-next" => Mode::EnableNext,
-            _ => Mode::Next,
-        };
         let reason = text[at.1..].trim_start().strip_prefix("--").map(str::trim);
         Some(Self {
             comment: *comment,
-            mode,
-            cops: group(2).or(group(3)).unwrap_or_default().into(),
+            mode: written.mode(),
+            word: written.word.into(),
+            cops: written.cops.or(written.signed).unwrap_or_default().into(),
             at,
             leads: at.0 == 0,
             reason: reason.filter(|r| !r.is_empty()).map(str::to_string),
@@ -100,7 +141,12 @@ impl Directive {
         matches!(self.mode, Mode::Disable | Mode::DisableNext)
     }
 
-    fn is_for_all(&self) -> bool {
+    /// What follows the mode, as written.
+    pub fn cops(&self) -> &str {
+        &self.cops
+    }
+
+    pub fn is_for_all(&self) -> bool {
         self.cops == "all"
     }
 
@@ -108,8 +154,8 @@ impl Directive {
         matches!(self.mode, Mode::Push | Mode::Next)
     }
 
-    /// The names as written.
-    fn raw_names(&self) -> Vec<&str> {
+    /// The names as written: `raw_cop_names`.
+    pub fn raw_names(&self) -> Vec<&str> {
         if self.cops.is_empty() {
             return Vec::new();
         }
@@ -120,8 +166,9 @@ impl Directive {
         names
     }
 
-    /// `+A -B` as `('+', "A"), ('-', "B")`, grouped by sign in order of use.
-    fn signed_names(&self) -> Vec<(char, &str)> {
+    /// `+A -B` as `('+', "A"), ('-', "B")`, grouped by sign in order of use:
+    /// `signed_args`.
+    pub fn signed_names(&self) -> Vec<(char, &str)> {
         if !self.is_signed() {
             return Vec::new();
         }
@@ -213,6 +260,19 @@ pub(crate) struct Directives {
 }
 
 impl Directives {
+    /// For the scan.
+    pub(crate) fn with_names<'a>(
+        &'a self,
+        cops: &'a CopSet,
+        statement_end: StatementEndOf,
+    ) -> WithNames<'a> {
+        WithNames {
+            directives: self,
+            cops,
+            statement_end,
+        }
+    }
+
     /// `path` is for messages only. `comments` are in source order.
     pub(crate) fn new(
         text: &str,

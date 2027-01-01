@@ -118,6 +118,11 @@ impl Config {
         };
         let target_ruby = target::configured_ruby(hash.section("AllCops"), &place)
             .unwrap_or_else(target::default_ruby);
+        let list = |key: &str| {
+            let list = hash.section("AllCops").and_then(|all| all.get(key));
+            list.map(Value::to_list).unwrap_or_default()
+        };
+        let files = discovery::FileRules::new(list, |value| selection::compile(value, &env));
         Self {
             hash,
             path: format!("{PROJECT}/.rubocop.yml"),
@@ -128,7 +133,7 @@ impl Config {
             target_ruby,
             target_rails: OnceLock::new(),
             lockfile: OnceLock::new(),
-            files: discovery::FileRules::default(),
+            files: files.unwrap_or_default(),
             parents: BTreeMap::new(),
             load: LoadOptions::default(),
         }
@@ -493,6 +498,17 @@ impl CopConfig {
     /// A file's path for a message: relative to the working directory.
     pub fn smart_path(&self, path: &str) -> String {
         self.config.env.smart(path)
+    }
+
+    /// `file_to_exclude?`, for an absolute path. Such a file is linted if the command
+    /// line names it.
+    pub fn excludes_file(&self, path: &str) -> bool {
+        self.config.excludes_file(path)
+    }
+
+    /// `allowed_camel_case_file?`, for an absolute path.
+    pub fn allows_camel_case_file(&self, path: &str) -> bool {
+        self.config.allows_camel_case_file(path)
     }
 
     /// What paths in config are relative to.

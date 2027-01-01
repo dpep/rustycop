@@ -22,10 +22,13 @@ pub(crate) struct FindOptions {
     pub(crate) newest_first: bool,
 }
 
+/// An `Include` pattern, and whether a capital letter is written in it.
+type Included = (PathPattern, bool);
+
 /// `AllCops` Include and Exclude.
 #[derive(Debug, Default)]
 pub(super) struct FileRules {
-    include: Vec<PathPattern>,
+    include: Vec<Included>,
     exclude: Vec<PathPattern>,
     may_include_hidden: bool,
 }
@@ -35,14 +38,25 @@ impl FileRules {
         list: impl Fn(&str) -> Vec<Value>,
         compile: impl Fn(&Value) -> Result<PathPattern, LoadError>,
     ) -> Result<Self, LoadError> {
-        let compile_all = |key| -> Result<Vec<PathPattern>, LoadError> {
-            list(key).iter().map(&compile).collect()
+        let include = |value: &Value| {
+            let written = match value {
+                Value::Str(pattern) | Value::Regexp(pattern) => pattern.as_str(),
+                _ => "",
+            };
+            let has_capital = written.bytes().any(|byte| byte.is_ascii_uppercase());
+            Ok((compile(value)?, has_capital))
         };
-        let include = compile_all("Include")?;
+        let include: Vec<Included> = list("Include")
+            .iter()
+            .map(include)
+            .collect::<Result<_, LoadError>>()?;
         Ok(Self {
-            may_include_hidden: include.iter().any(PathPattern::may_be_hidden),
+            may_include_hidden: include.iter().any(|(pattern, _)| pattern.may_be_hidden()),
             include,
-            exclude: compile_all("Exclude")?,
+            exclude: list("Exclude")
+                .iter()
+                .map(&compile)
+                .collect::<Result<_, _>>()?,
         })
     }
 
@@ -59,14 +73,24 @@ impl Config {
     }
 
     pub(crate) fn includes_file(&self, path: &str) -> bool {
+        self.includes_by(path, |_| true)
+    }
+
+    /// `allowed_camel_case_file?`
+    pub(crate) fn allows_camel_case_file(&self, path: &str) -> bool {
+        extname(path) == ".gemspec" || self.includes_by(path, |has_capital| has_capital)
+    }
+
+    fn includes_by(&self, path: &str, counts: impl Fn(bool) -> bool) -> bool {
         let relative = relative(path, &self.base_dir);
         let outside = relative.starts_with("..");
         if relative.starts_with('.') && !outside && !self.files.may_include_hidden {
             return false;
         }
-        self.files.include.iter().any(|pattern| {
+        let mut patterns = self.files.include.iter();
+        patterns.any(|(pattern, has_capital)| {
             let absolute = outside || pattern.is_anchored();
-            pattern.matches(if absolute { path } else { &relative })
+            counts(*has_capital) && pattern.matches(if absolute { path } else { &relative })
         })
     }
 }

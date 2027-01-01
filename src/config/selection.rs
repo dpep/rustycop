@@ -75,6 +75,8 @@ pub(crate) struct CopSet {
     /// Cops a directive may switch on.
     available: CopMask,
     enabled: CopMask,
+    /// Those and the ones that the command line left out.
+    switched_on: CopMask,
     supports_ruby: CopMask,
     patterns: Vec<PathPattern>,
     /// Distinct lists, as indices into `patterns`.
@@ -95,6 +97,7 @@ impl CopSet {
         let mut set = Self {
             available: CopMask::default(),
             enabled: CopMask::default(),
+            switched_on: CopMask::default(),
             supports_ruby: CopMask::default(),
             patterns: Vec::new(),
             lists: Vec::new(),
@@ -120,11 +123,15 @@ impl CopSet {
                 }
             };
             set.by_cop.push(Vec::new());
+            let is_on = is_enabled(&config, selection, name);
+            if is_on {
+                set.switched_on.insert(index);
+            }
             if !wanted || missing() || names_cop(&selection.except, name) {
                 continue;
             }
             set.available.insert(index);
-            if is_enabled(&config, selection, name) {
+            if is_on {
                 set.enabled.insert(index);
             }
             if info.min_ruby.is_none_or(|min| target >= min)
@@ -172,6 +179,12 @@ impl CopSet {
     pub(crate) fn is_enabled(&self, name: &str) -> bool {
         let index = self.config.registry().index(name);
         index.is_some_and(|index| self.enabled.contains(index))
+    }
+
+    /// RuboCop's `Registry#enabled?`, which doesn't ask what `--only` selects.
+    pub(crate) fn is_switched_on(&self, name: &str) -> bool {
+        let index = self.config.registry().index(name);
+        index.is_some_and(|index| self.switched_on.contains(index))
     }
 
     /// Cops that run on some file, for this Ruby.

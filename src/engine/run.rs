@@ -5,6 +5,7 @@ use super::report::Report;
 use super::scan::Scanner;
 use super::syntax;
 use crate::cop::Suppresses;
+use crate::directive::WithNames;
 use crate::source::{Source, SourceError};
 use crate::tree::{Ast, Diagnostic, ParseError, RubyVersion};
 use std::ops::ControlFlow;
@@ -73,7 +74,20 @@ impl Worker {
         applies: &dyn Fn(usize) -> bool,
         suppresses: Suppresses<'_>,
     ) -> Report {
-        self.scanner.scan(&self.ast, plan, applies, suppresses)
+        self.scanner
+            .scan(&self.ast, plan, applies, suppresses, None)
+    }
+
+    /// The same with the file's directives, for cops that read them.
+    pub(crate) fn scan_with(
+        &mut self,
+        plan: &Plan,
+        applies: &dyn Fn(usize) -> bool,
+        suppresses: Suppresses<'_>,
+        directives: WithNames<'_>,
+    ) -> Report {
+        self.scanner
+            .scan(&self.ast, plan, applies, suppresses, Some(directives))
     }
 
     /// What `Lint/Syntax` says of a file that `parse` failed on. `None` for an

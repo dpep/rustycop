@@ -303,7 +303,12 @@ impl Native {
             None => {
                 let opted_in = directives.opted_in();
                 let plan = plans.get(&key, opted_in, || self.build(cops, opted_in))?;
-                worker.scan(&plan, &|id| mask.contains(id), &suppresses)
+                worker.scan_with(
+                    &plan,
+                    &|id| mask.contains(id),
+                    &suppresses,
+                    directives.with_names(cops, self::statement_end),
+                )
             }
         };
         Ok(Inspected {
