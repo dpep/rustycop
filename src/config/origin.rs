@@ -174,6 +174,49 @@ impl<'a> Origins<'a> {
         self.files.iter().find(has)?.place(section, key)
     }
 
+    /// Where a file of the project's has `value`, or an item of the list there.
+    /// Otherwise the gem whose default it is, if it isn't RuboCop's.
+    pub(crate) fn item(
+        &self,
+        section: &str,
+        key: &str,
+        value: &Value,
+    ) -> Result<Place, Option<&str>> {
+        let mut names = vec![section];
+        names.extend(self.config.defaults.obsoletions.old_names(section));
+        names.extend(department_of(section));
+        let of = |layer: &Layer| {
+            names.iter().find_map(|name| {
+                let set = layer.get(name, key)?;
+                let at = layer.place(name, key)?;
+                if set == value {
+                    return Some(at);
+                }
+                let written = set
+                    .to_list()
+                    .into_iter()
+                    .find(|item| is_from(value, item))?;
+                let written = match &written {
+                    Value::Str(text) => text.clone(),
+                    other => other.inspect(),
+                };
+                let text = read(&layer.path);
+                let mut lines = text.lines().skip(at.line.saturating_sub(1) as usize);
+                let below = lines.position(|line| line.contains(&written));
+                let line = at.line + below.unwrap_or(0) as u64;
+                Some(Place { line, ..at })
+            })
+        };
+        if let Some(place) = self.files.iter().find_map(of) {
+            return Ok(place);
+        }
+        let gem = self.gems.iter().find(|(_, layer)| {
+            let set = names.iter().find_map(|name| layer.get(name, key));
+            set.is_some_and(|set| set == value || set.to_list().iter().any(|i| is_from(value, i)))
+        });
+        Err(gem.map(|(name, _)| name.as_str()))
+    }
+
     /// Where the main config file has the cop's section.
     pub(crate) fn section(&self, cop: &str) -> Option<Place> {
         let main = self.files.first().filter(|_| self.has_file())?;
@@ -411,6 +454,16 @@ impl<'a> Origins<'a> {
         Some(format!(
             "it is for {needs}, and this project targets {major}.{minor}, from {source}"
         ))
+    }
+}
+
+/// Whether a pattern is this one. The loader makes those of `Exclude` absolute.
+fn is_from(pattern: &Value, written: &Value) -> bool {
+    match (pattern, written) {
+        (Value::Str(pattern), Value::Str(written)) => pattern
+            .strip_suffix(written.trim_start_matches("./"))
+            .is_some_and(|dir| dir.is_empty() || dir.ends_with('/')),
+        _ => pattern == written,
     }
 }
 

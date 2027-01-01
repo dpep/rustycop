@@ -22,7 +22,7 @@ mod validate;
 mod value;
 pub(crate) mod yaml;
 
-pub(crate) use discovery::{FindOptions, find_files, listing};
+pub(crate) use discovery::{FindOptions, NotFound, find_files, listing, why_not_found};
 pub(crate) use gems::{locked_gems, lockfile_path};
 pub(crate) use loader::{Extension, LoadError, LoadOptions, PluginConfig};
 #[cfg(test)]
@@ -166,6 +166,13 @@ impl Config {
     /// What relative paths in it are relative to.
     pub(crate) fn base_dir(&self) -> &str {
         &self.base_dir
+    }
+
+    /// The `AllCops/Exclude` pattern that keeps `path` from being found.
+    fn excluding(&self, path: &str) -> Option<Value> {
+        let position = self.files.exclude_position(path)?;
+        let patterns = self.all_cops("Exclude")?.to_list();
+        patterns.into_iter().nth(position)
     }
 
     /// What became of a cop that RuboCop or a plugin once had.

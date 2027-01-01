@@ -121,6 +121,7 @@ projects:
       - --show-docs-url
       - --show-docs-url Acme/NoSleep,Style/For,Style/Copyrigth
       - --explain
+      - --explain Style/For a.rb gone.rb
   pending:
     config: |
       AllCops:

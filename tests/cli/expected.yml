@@ -528,6 +528,79 @@ explained:
   err: |
     missing argument: --explain
     For usage information, use --help
+- args: "--explain Style/For a.rb gone.rb"
+  status: 0
+  out: |
+    Style/For
+
+      Checks use of for or each in multiline loops.
+
+    Properties
+
+      Enabled:     true
+      Safe:        true
+      Autocorrect: disabled
+      Added:       0.13
+      Changed:     1.26
+
+    Details
+
+      Looks for uses of the `for` keyword or `each` method. The
+      preferred alternative is set in the EnforcedStyle configuration
+      parameter. An `each` call with a block on a single line is always
+      allowed.
+
+      NOTE: `each` is preferred in idiomatic Ruby because `for` leaks
+      its loop variable into the surrounding scope.
+
+    Example: EnforcedStyle: each (default)
+
+        # bad
+        def foo
+          for n in [1, 2, 3] do
+            puts n
+          end
+        end
+
+        # good
+        def foo
+          [1, 2, 3].each do |n|
+            puts n
+          end
+        end
+
+    Example: EnforcedStyle: for
+
+        # bad
+        def foo
+          [1, 2, 3].each do |n|
+            puts n
+          end
+        end
+
+        # good
+        def foo
+          for n in [1, 2, 3] do
+            puts n
+          end
+        end
+
+    Safety
+
+        This cop's autocorrection is unsafe because the scope of
+        variables is different between `each` and `for`.
+
+    Configuration
+
+      EnforcedStyle: each
+      SupportedStyles: each, for
+
+    References
+
+      https://rubystyle.guide#no-for-loops
+      https://example.com/for
+      https://docs.rubocop.org/rubocop/cops_style.html#stylefor
+  err: ''
 pending:
 - args: ''
   status: 0

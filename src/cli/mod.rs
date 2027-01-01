@@ -23,7 +23,7 @@ use format::{Context, Format, Formatter, Totals};
 use lint::{FileReport, Linter, Native, Request, Target};
 use report::Reporter;
 use std::cell::RefCell;
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::io::{self, BufWriter, IsTerminal, Read, Write};
 use std::ops::ControlFlow;
 use std::process::ExitCode;
@@ -471,6 +471,7 @@ impl Run {
         let outputs = self.outputs(env, config, io)?;
         let mut reporter = Reporter::new(options, config);
         let mut passes = true;
+        let mut by_cop: BTreeMap<String, usize> = BTreeMap::new();
         let mut inspected = 0;
         let (mut errors, mut warnings) = (Vec::new(), Vec::new());
         let mut unsupported = Vec::new();
@@ -495,6 +496,9 @@ impl Run {
                 }
                 let (file, file_passes) = reporter.file(&target.path, &target.cops, report);
                 passes &= file_passes;
+                for offense in file.offenses.iter().filter(|o| o.suppressed.is_none()) {
+                    *by_cop.entry(offense.cop.to_string()).or_default() += 1;
+                }
                 written = print(&|f| f.file(&file));
                 errors.extend(file.errors);
                 match written.is_err() || (options.fail_fast && !file_passes) {
@@ -520,6 +524,10 @@ impl Run {
         }
         notices::errors(&errors, self.style, io.err)?;
         notices::unsupported(&unsupported, self.style, io.err)?;
+        let is_quiet = ["q", "quiet"].contains(&options.last_format().unwrap_or_default());
+        if io.err_is_terminal && env.var("CI").is_none() && !is_quiet {
+            notices::how_to_learn_more(&by_cop, io.err)?;
+        }
         Ok(passes && errors.is_empty() && unsupported.is_empty())
     }
 

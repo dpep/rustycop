@@ -219,13 +219,8 @@ impl CopSet {
             .lists
             .iter()
             .map(|list| {
-                let found = list.patterns.iter().any(|id| memo(*id, 0, &relative))
-                    || list.patterns.iter().any(|id| {
-                        let anchored = self.patterns[*id].is_anchored();
-                        let relevant = !list.include || relative.starts_with("..") || anchored;
-                        relevant && memo(*id, 1, path)
-                    });
-                found == list.include || path == NO_FILE
+                let found = self.position(list, &relative, path, &mut memo);
+                found.is_some() == list.include || path == NO_FILE
             })
             .collect();
 
@@ -240,6 +235,46 @@ impl CopSet {
             }
         }
         mask
+    }
+
+    /// Which of a list's patterns matches. `matches` takes a pattern, whether
+    /// the text is absolute, and the text.
+    fn position(
+        &self,
+        list: &PathList,
+        relative: &str,
+        path: &str,
+        matches: &mut dyn FnMut(usize, usize, &str) -> bool,
+    ) -> Option<usize> {
+        let mut ids = list.patterns.iter();
+        ids.position(|id| matches(*id, 0, relative)).or_else(|| {
+            list.patterns.iter().position(|id| {
+                let anchored = self.patterns[*id].is_anchored();
+                let relevant = !list.include || relative.starts_with("..") || anchored;
+                relevant && matches(*id, 1, path)
+            })
+        })
+    }
+
+    /// The setting of the cop's that leaves `path` out: all of `Include`, or
+    /// one pattern of `Exclude`.
+    pub(crate) fn path_rule(&self, cop: &str, path: &str) -> Option<(&'static str, Value)> {
+        let index = self.config.registry().index(cop)?;
+        let relative = relative(path, &self.config.base_dir);
+        let options = self.config.options(cop);
+        let mut matches = |id: usize, _, text: &str| self.patterns[id].matches(text);
+        self.by_cop[index].iter().find_map(|list| {
+            let list = &self.lists[*list];
+            let found = self.position(list, &relative, path, &mut matches);
+            match (list.include, found) {
+                (true, None) => Some(("Include", options.get("Include")?.clone())),
+                (false, Some(at)) => {
+                    let pattern = options.get("Exclude")?.to_list().into_iter().nth(at)?;
+                    Some(("Exclude", pattern))
+                }
+                _ => None,
+            }
+        })
     }
 
     pub(crate) fn names<'a>(&'a self, mask: &'a CopMask) -> impl Iterator<Item = &'a str> {

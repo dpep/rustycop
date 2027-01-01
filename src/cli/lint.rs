@@ -104,6 +104,53 @@ impl FileReport {
     }
 }
 
+/// Lines where a comment switches a cop off, both ends included.
+#[derive(Debug, PartialEq)]
+pub(crate) struct SwitchedOff {
+    pub(crate) first: u32,
+    /// `None` for the end of the file.
+    pub(crate) last: Option<u32>,
+    pub(crate) by: String,
+    /// The comment's.
+    pub(crate) line: u32,
+}
+
+/// The cops that a file's comments switch on, and where they switch `cop` off.
+/// Nothing if the file can't be read.
+pub(crate) fn switched_off(
+    path: &str,
+    bytes: Vec<u8>,
+    cops: &CopSet,
+    cop: &str,
+) -> (Vec<String>, Vec<SwitchedOff>) {
+    let mut worker = Worker::default();
+    let failure = worker.parse(path, bytes, cops.config.target_ruby()).err();
+    if matches!(
+        failure,
+        Some(Failure::Unsupported(_) | Failure::Unreadable(_))
+    ) {
+        return Default::default();
+    }
+    let ast = worker.ast();
+    let statement_end = |line| {
+        failure
+            .is_none()
+            .then(|| statement_end(ast, line))
+            .flatten()
+    };
+    let text = ast.source().text();
+    let directives = Directives::new(text, ast.comments(), path, cops, &statement_end);
+    let off = directives
+        .switching_off(cop)
+        .map(|(first, last, directive)| SwitchedOff {
+            first,
+            last,
+            by: directive.written(text).into(),
+            line: directive.comment.line,
+        });
+    (directives.opted_in().to_vec(), off.collect())
+}
+
 /// What it takes to judge a file's directives once the offenses are known.
 #[derive(Debug)]
 pub(crate) struct Unjudged {

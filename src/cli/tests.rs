@@ -214,7 +214,7 @@ fn without_our_sections(out: &str) -> String {
     let mut is_ours = false;
     let mut kept = Vec::new();
     for line in out.split('\n') {
-        if ["In this project", "What to type"].contains(&line) {
+        if line.starts_with("In ") || line == "What to type" {
             if !std::mem::replace(&mut is_ours, true) {
                 kept.pop();
             }
@@ -538,4 +538,146 @@ fn config_problems_come_with_their_line() {
         let (_, _, err) = explained(&project, "--list-target-files");
         assert!(err.contains(expected), "{config}{err}");
     }
+}
+
+#[test]
+fn explain_answers_although_config_is_broken() {
+    let config = "Style/For:\n  EnforcedStyle: nope\n".to_string();
+    let project = Project::new("explain-broken", [(".rubocop.yml", config)]);
+    let (status, out, err) = explained(&project, "--explain GuardClause");
+    assert!(out.starts_with("Style/GuardClause\n\n"), "{out}");
+    let problem = "In this project
+
+  Runs:        not known; above are RuboCop's defaults
+  Because:     invalid EnforcedStyle 'nope' for Style/For found in .rubocop.yml
+               Valid choices are: each, for
+               .rubocop.yml:2
+";
+    assert!(out.contains(problem), "{out}");
+    assert_eq!((status, err.as_str()), (2, ""));
+
+    let (status, _, err) = explained(&project, "--explain House/Cop");
+    assert!(err.contains("Unrecognized cop: House/Cop."), "{err}");
+    assert!(err.contains("It may come from config, which can't be read: invalid"));
+    assert_eq!(status, 2);
+
+    let (status, out, err) = explained(&project, "--show-docs-url Style/For");
+    assert!(out.contains("#stylefor") && err.contains("invalid EnforcedStyle"));
+    assert_eq!(status, 2);
+}
+
+#[test]
+fn explain_says_whether_a_file_is_covered() {
+    let files = [
+        (
+            ".rubocop.yml",
+            "inherit_from: .rubocop_todo.yml\nAllCops:\n  NewCops: disable\n  Exclude:\n    - vendor/**/*\n\
+             Style/Not: {Enabled: false}\nStyle/For: {Include: ['lib/**/*']}\n",
+        ),
+        (
+            ".rubocop_todo.yml",
+            "Style/StringLiterals:\n  Exclude:\n    - 'x.rb'\n    - 'app/a.rb'\n",
+        ),
+        (
+            "sub/.rubocop.yml",
+            "Style/StringLiterals:\n  Enabled: false\n",
+        ),
+        ("sub/a.rb", "a\n"),
+        ("app/a.rb", "a\n"),
+        ("vendor/a.rb", "a\n"),
+        ("notes.txt", "a\n"),
+        (
+            "app/b.rb",
+            "# rubocop:enable Style/Not\na # rubocop:disable Style/StringLiterals\n\
+             # rubocop:disable all -- old\na\n",
+        ),
+    ];
+    let project = Project::new(
+        "explain-file",
+        files.map(|(path, text)| (path, text.into())),
+    );
+    for (args, expected) in [
+        (
+            "StringLiterals app/a.rb",
+            "In app/a.rb\n\n  Applies:     no, `Exclude: app/a.rb`, .rubocop_todo.yml:4\n\nWhat to type\n",
+        ),
+        (
+            "StringLiterals vendor/a.rb",
+            "  Applies:     no, `AllCops: Exclude: vendor/**/*`, .rubocop.yml:5\n               \
+             (`rustycop vendor/a.rb` still inspects it, as it is named)\n",
+        ),
+        (
+            "StringLiterals notes.txt",
+            "  Applies:     no, it doesn't look like Ruby",
+        ),
+        (
+            "StringLiterals sub/a.rb",
+            "  Applies:     no, `Enabled: false`, sub/.rubocop.yml:2\n  \
+             Config:      sub/.rubocop.yml, which is nearer than the one above\n",
+        ),
+        (
+            "Style/For app/a.rb",
+            "  Applies:     no, it isn't in `Include: lib/**/*`, .rubocop.yml:7\n",
+        ),
+        (
+            "StringLiterals app/b.rb",
+            "  Applies:     yes, except where a comment switches it off\n  \
+             Comments:    `# rubocop:disable Style/StringLiterals` on line 2: off for line 2\n               \
+             `# rubocop:disable all` on line 3: off for line 3 to the end\n",
+        ),
+        (
+            "Style/Not app/b.rb",
+            "  Applies:     yes, where a comment in it switches the cop on\n",
+        ),
+        (
+            "Style/Not vendor/a.rb",
+            "  Applies:     no, `Enabled: false`, .rubocop.yml:6\n",
+        ),
+        (
+            "Style/Not Style/For",
+            "there is no such file. To explain both cops: --explain Style/Not,Style/For\n",
+        ),
+        (
+            "Style/Not app",
+            "  Applies:     it is a directory. Name a file in it.\n",
+        ),
+    ] {
+        let (status, out, err) = explained(&project, &format!("--explain {args}"));
+        assert!(out.contains(expected), "{args}: {out}");
+        assert_eq!((status, err.as_str()), (0, ""), "{args}");
+    }
+}
+
+#[test]
+fn a_terminal_gets_a_hint_about_the_most_frequent_cop() {
+    let files = [
+        ("a.rb", "bad\n".to_string()),
+        (".rubocop.yml", String::new()),
+    ];
+    let project = Project::new("hint", files);
+    let hint = "rustycop --explain Style/StringLiterals\n";
+    let run_with = |args: &str, err_is_terminal: bool, ci: bool| {
+        let args = super::args::shell_split(args).ok().unwrap();
+        let vars = ci.then(|| ("CI".to_string(), "true".to_string()));
+        let env = Env {
+            cwd: project.root.clone(),
+            vars: vars.into_iter().collect(),
+        };
+        let (mut out, mut err) = (Vec::new(), Vec::new());
+        let mut io = Io {
+            input: &mut &b""[..],
+            out: &mut out,
+            err: &mut err,
+            out_is_terminal: false,
+            err_is_terminal,
+        };
+        run(&args, env, &mut io, &native("Style/StringLiterals"));
+        assert!(!String::from_utf8(out).unwrap().contains("--explain"));
+        String::from_utf8(err).unwrap().matches(hint).count()
+    };
+    let args = "--no-fallback --only Style/StringLiterals";
+    assert_eq!(run_with(args, true, false), 1);
+    assert_eq!(run_with(args, false, false), 0);
+    assert_eq!(run_with(args, true, true), 0);
+    assert_eq!(run_with(&format!("{args} -f quiet"), true, false), 0);
 }

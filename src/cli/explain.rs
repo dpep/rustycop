@@ -2,10 +2,12 @@
 //! words and layout (`CopExplanation`, `CopDocumentation`); what this project
 //! makes of it comes after.
 
+mod file;
+
 use super::args::Options;
 use super::lint::Linter;
 use super::report::links;
-use super::{Io, RUBOCOP_VERSION, SUCCESS, Stop, warn_all, with_hint};
+use super::{ERROR, Io, RUBOCOP_VERSION, SUCCESS, Stop, warn_all, with_hint};
 use crate::config::{
     Config, ConfigStore, Env, LoadError, LoadOptions, Map, Origins, POINTER, Place, Registry,
     Setting, Value, department_of, find_ruby_cop, regexp_to_s, similar,
@@ -46,9 +48,10 @@ pub(super) fn explain(
     io: &mut Io<'_>,
     linter: &dyn Linter,
 ) -> Result<u8, Stop> {
-    let project = Project::load(options, env, io, linter)?;
+    let (project, mut store) = Project::load(options, env, io, linter)?;
     let links = Links::new(env, io.out_is_terminal);
     let (cops, unknown) = project.find(names)?;
+    let mut is_broken = project.is_broken;
     for (i, cop) in cops.iter().enumerate() {
         if i > 0 {
             writeln!(io.out)?;
@@ -57,11 +60,28 @@ pub(super) fn explain(
         for (at, (title, body)) in cop.rubocop_sections().iter().enumerate() {
             write_section(title, body, at > 0, io.out, &links)?;
         }
-        for (title, body) in cop.project_sections(options, linter, &links) {
+        let [here, next] = cop.project_sections(options, linter, &links);
+        let mut sections = vec![here];
+        // Without the project's config there is nothing to say about a file.
+        let files = options.paths.iter().filter(|_| project.unread.is_none());
+        for file in files {
+            let config = &project.config;
+            let (section, file_is_broken) =
+                file::section(cop.name, file, config, &mut store, options, &links);
+            is_broken |= file_is_broken;
+            sections.push(section);
+        }
+        sections.push(next);
+        for (title, body) in sections {
             write_section(&title, &body, true, io.out, &links)?;
         }
     }
-    finish(unknown)
+    warn_all(&mut store, &mut Vec::new(), io.err)?;
+    match finish(unknown)? {
+        // As from RuboCop, which stops at the config. The answer shows why.
+        SUCCESS if is_broken => Ok(ERROR),
+        status => Ok(status),
+    }
 }
 
 pub(super) fn show_docs_url(
@@ -71,9 +91,9 @@ pub(super) fn show_docs_url(
     io: &mut Io<'_>,
     linter: &dyn Linter,
 ) -> Result<u8, Stop> {
-    let project = Project::load(options, env, io, linter)?;
+    let (project, _) = Project::load(options, env, io, linter)?;
     let links = Links::new(env, io.out_is_terminal);
-    let (cops, unknown) = project.find(names)?;
+    let (cops, mut unknown) = project.find(names)?;
     if names.is_empty() {
         writeln!(io.out, "{}", links.url(DOCS_URL))?;
     }
@@ -83,6 +103,9 @@ pub(super) fn show_docs_url(
         }
     }
     writeln!(io.out)?;
+    if project.is_broken {
+        unknown.extend(project.unread);
+    }
     finish(unknown)
 }
 
@@ -100,6 +123,8 @@ struct Project {
     env: Env,
     /// Why `config` is RuboCop's defaults instead of the project's.
     unread: Option<String>,
+    /// RuboCop can't read it either.
+    is_broken: bool,
     /// The project's RuboCop, if its version isn't the one we follow.
     other_version: Option<String>,
 }
@@ -110,7 +135,7 @@ impl Project {
         env: &Env,
         io: &mut Io<'_>,
         linter: &dyn Linter,
-    ) -> Result<Self, Stop> {
+    ) -> Result<(Self, ConfigStore), Stop> {
         let load = |force_default| {
             let load = LoadOptions {
                 plugins: linter.plugins(),
@@ -122,25 +147,29 @@ impl Project {
             Ok::<_, LoadError>((store, config))
         };
         let mut unread = None;
-        let (mut store, config) = match load(options.force_default_config) {
-            Err(LoadError::NeedsRuby(why)) => {
-                unread = Some(format!("{why}, which takes Ruby to read"));
+        let mut is_broken = false;
+        let loaded = load(options.force_default_config);
+        let (mut store, config) = match loaded {
+            Ok(loaded) => loaded,
+            // What RuboCop's own cops do doesn't depend on config.
+            Err(error) => {
+                is_broken = !matches!(error, LoadError::NeedsRuby(_));
+                unread = Some(match error {
+                    LoadError::NeedsRuby(why) => format!("{why}, which takes Ruby to read"),
+                    error => error.to_string().trim_start_matches("Error: ").into(),
+                });
                 load(true)?
             }
-            Err(LoadError::CannotLoad(why)) => {
-                let why = why.trim_start_matches("Error: ");
-                unread = Some(why.into());
-                load(true)?
-            }
-            loaded => loaded?,
         };
         warn_all(&mut store, &mut Vec::new(), io.err)?;
-        Ok(Self {
+        let project = Self {
             config,
             env: env.clone(),
             unread,
+            is_broken,
             other_version: Command::find(env).other_version().map(str::to_string),
-        })
+        };
+        Ok((project, store))
     }
 
     /// The cops that `names` mean, and what to say about the others.
@@ -149,6 +178,10 @@ impl Project {
         for name in names {
             match find_cop(name, &self.config) {
                 Ok(cop) => cops.push(cop),
+                Err(message) if self.is_broken => unknown.push(format!(
+                    "{message}{POINTER}It may come from config, which can't be read: {}",
+                    self.unread.as_deref().unwrap_or_default()
+                )),
                 // RuboCop can read the config, and has the cop if it exists.
                 Err(_) if self.unread.is_some() => {
                     let why = self.unread.clone().unwrap_or_default();
@@ -415,12 +448,13 @@ impl<'a> Cop<'a> {
         options: &Options,
         linter: &dyn Linter,
         links: &Links,
-    ) -> Vec<Section> {
+    ) -> [Section; 2] {
         let Project {
             config,
             env,
             unread,
             other_version,
+            ..
         } = self.project;
         let at = |place: &Place| links.place(place, env);
         let mut here = Vec::new();
@@ -428,10 +462,7 @@ impl<'a> Cop<'a> {
         let origins = Origins::of(config);
         if let Some(why) = unread {
             here.push("Runs:        not known; above are RuboCop's defaults".into());
-            for (i, line) in why.split(POINTER).enumerate() {
-                let label = if i == 0 { "Because:" } else { "" };
-                here.push(format!("{label:<12} {line}"));
-            }
+            here.extend(because(why));
         } else {
             let decision = origins.decision(self.name, &options.selection);
             let wrong_ruby = origins.wrong_ruby(self.name).filter(|_| decision.on);
@@ -471,7 +502,7 @@ impl<'a> Cop<'a> {
                 here.push("Settings:    the defaults".into());
             }
         }
-        vec![
+        [
             ("In this project".into(), here),
             ("What to type".into(), next),
         ]
@@ -485,6 +516,7 @@ impl<'a> Cop<'a> {
             return format!("{name}: {} entries", items.len());
         }
         let value = match &setting.value {
+            Value::List(_) if items.is_empty() => "none".into(),
             Value::List(_) => items.join(", "),
             value => value.to_string(),
         };
@@ -540,6 +572,28 @@ impl<'a> Cop<'a> {
         ));
         steps.push(format!("Switch off:  {in_config}"));
         steps
+    }
+}
+
+/// The lines of a problem with config.
+fn because(why: &str) -> impl Iterator<Item = String> {
+    let lines = why.lines().filter(|line| !line.is_empty()).enumerate();
+    lines.map(|(i, line)| {
+        let label = if i == 0 { "Because:" } else { "" };
+        format!("{label:<12} {}", line.trim_start_matches(&POINTER[1..]))
+    })
+}
+
+/// Who set a pattern: the place in config, or whose default it is.
+fn who_set(
+    (section, key, value): (&str, &str, &Value),
+    origins: &Origins<'_>,
+    links: &Links,
+    env: &Env,
+) -> String {
+    match origins.item(section, key, value) {
+        Ok(place) => links.place(&place, env),
+        Err(gem) => format!("the default of {}", gem.unwrap_or("RuboCop")),
     }
 }
 

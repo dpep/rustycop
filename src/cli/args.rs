@@ -99,7 +99,7 @@ const FLAGS: &[Flag] = &[
     either("color", None, Yes, "Force color on or off"),
     flag("list-target-files", Some('L'), Nothing, Yes, "List the files that would be inspected"),
     flag("show-cops", None, Maybe, Yes, "COP,...  Print cops and their config"),
-    flag("explain", None, Value, Yes, "COP,...  Say what these cops do, and why they are on or off here"),
+    flag("explain", None, Value, Yes, "COP,...  Say what these cops do, and why they are on or off here, or in the files named"),
     flag("show-docs-url", None, Maybe, Yes, "COP,...  Print the address of their documentation"),
     either("parallel", Some('P'), Yes, "Accepted; files are always inspected in parallel"),
     flag("cache", Some('C'), Value, Yes, "FLAG  Whether to keep RuboCop's results for the next run: true or false"),

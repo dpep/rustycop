@@ -90,6 +90,12 @@ impl Directive {
         })
     }
 
+    /// As written in the file's `text`, without what is around it.
+    pub(crate) fn written<'a>(&self, text: &'a str) -> &'a str {
+        let start = self.comment.span.start as usize;
+        &text[start + self.at.0..start + self.at.1]
+    }
+
     fn disables(&self) -> bool {
         matches!(self.mode, Mode::Disable | Mode::DisableNext)
     }
@@ -288,6 +294,19 @@ impl Directives {
 
     fn ranges_of(&self, cop: &str) -> &[LineRange] {
         self.by_cop.get(cop).map_or(&[], |i| &self.ranges[*i].1)
+    }
+
+    /// Lines where a directive switches the cop off, both ends included, and
+    /// that directive. No last line means the end of the file.
+    pub(crate) fn switching_off(
+        &self,
+        cop: &str,
+    ) -> impl Iterator<Item = (u32, Option<u32>, &Directive)> {
+        self.ranges_of(cop).iter().filter_map(|range| {
+            let directive = &self.directives[range.directive?];
+            let first = u32::try_from(range.first).ok()?;
+            Some((first, u32::try_from(range.last).ok(), directive))
+        })
     }
 
     /// Cops that this file switches on whatever the config says, sorted. Names

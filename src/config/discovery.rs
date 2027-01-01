@@ -45,12 +45,17 @@ impl FileRules {
             exclude: compile_all("Exclude")?,
         })
     }
+
+    /// Which of the `Exclude` patterns matches.
+    pub(super) fn exclude_position(&self, path: &str) -> Option<usize> {
+        self.exclude.iter().position(|p| p.matches(path))
+    }
 }
 
 impl Config {
     /// `path` is absolute here and below.
     pub(crate) fn excludes_file(&self, path: &str) -> bool {
-        self.files.exclude.iter().any(|p| p.matches(path))
+        self.files.exclude_position(path).is_some()
     }
 
     pub(crate) fn includes_file(&self, path: &str) -> bool {
@@ -90,6 +95,28 @@ pub(crate) fn find_files(
     let mut seen = HashSet::new();
     files.retain(|file| seen.insert(file.clone()));
     Ok(files)
+}
+
+/// Why a run without paths doesn't inspect a file.
+#[derive(Debug, PartialEq)]
+pub(crate) enum NotFound {
+    /// By this `AllCops/Exclude` pattern.
+    Excluded(Value),
+    NotRuby,
+}
+
+/// Why a run without paths leaves `path` out. Nothing is known about files
+/// outside of the working directory.
+pub(crate) fn why_not_found(
+    store: &mut ConfigStore,
+    path: &str,
+) -> Result<Option<NotFound>, LoadError> {
+    let base = store.env().cwd.clone();
+    if !path.starts_with(&format!("{}/", base.trim_end_matches('/'))) {
+        return Ok(None);
+    }
+    let config = store.for_dir(&base)?;
+    Finder::new(store, &FindOptions::default())?.why_not(&config, &base, path)
 }
 
 /// Every file in the directories that `find_files` looks through, targets or
@@ -149,21 +176,9 @@ impl<'a> Finder<'a> {
             files: Vec::new(),
         };
         walk.dir(base);
-        let name = basename(base);
-        let in_hidden_dir = name.starts_with('.') && name != "." && name != "..";
-        let prefix = format!("{}/", base.trim_end_matches('/'));
         let mut files = Vec::new();
         for file in walk.files {
-            let wanted = if in_hidden_dir {
-                self.is_ruby(&file)?
-            } else if config.excludes_file(&file) {
-                false
-            } else {
-                let inside = file.strip_prefix(&prefix).unwrap_or(&file);
-                let hidden = inside.starts_with('.') || inside.contains("/.");
-                (!hidden && self.is_ruby(&file)?) || config.includes_file(&file)
-            };
-            if wanted {
+            if self.why_not(&config, base, &file)?.is_none() {
                 files.push(file);
             }
         }
@@ -180,6 +195,30 @@ impl<'a> Finder<'a> {
             files.sort_unstable();
         }
         Ok(files)
+    }
+
+    /// Why looking through `base` doesn't give the file.
+    fn why_not(
+        &mut self,
+        config: &Config,
+        base: &str,
+        file: &str,
+    ) -> Result<Option<NotFound>, LoadError> {
+        let name = basename(base);
+        let in_hidden_dir = name.starts_with('.') && name != "." && name != "..";
+        let wanted = if in_hidden_dir {
+            self.is_ruby(file)?
+        } else if config.excludes_file(file) {
+            return Ok(Some(NotFound::Excluded(
+                config.excluding(file).unwrap_or(Value::Null),
+            )));
+        } else {
+            let prefix = base.trim_end_matches('/');
+            let inside = file.strip_prefix(prefix).unwrap_or(file);
+            let hidden = inside.contains("/.");
+            (!hidden && self.is_ruby(file)?) || config.includes_file(file)
+        };
+        Ok((!wanted).then_some(NotFound::NotRuby))
     }
 
     /// A path that isn't a directory. It counts as Ruby whatever its name.

@@ -172,6 +172,22 @@ pub(super) fn errors(errors: &[String], style: Style, err: &mut dyn Write) -> io
     writeln!(err, "{}", style.yellow(&report))
 }
 
+/// One line about the cop with the most offenses.
+pub(super) fn how_to_learn_more(
+    offenses: &BTreeMap<String, usize>,
+    err: &mut dyn Write,
+) -> io::Result<()> {
+    // Syntax errors need no explanation, and can't be switched off.
+    let cops = offenses.iter().filter(|(cop, _)| *cop != "Lint/Syntax");
+    match cops.rev().max_by_key(|(_, count)| **count) {
+        Some((cop, _)) => writeln!(
+            err,
+            "\nFor why, and how to allow it or switch it off: rustycop --explain {cop}"
+        ),
+        None => Ok(()),
+    }
+}
+
 /// Files that no cop has seen. The run fails, as it can't vouch for them.
 pub(super) fn unsupported(files: &[String], style: Style, err: &mut dyn Write) -> io::Result<()> {
     if files.is_empty() {
