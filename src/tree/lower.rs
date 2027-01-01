@@ -2420,6 +2420,7 @@ impl<'t> Lower<'t> {
         let text = self.slice(closing).trim_ascii_end();
         let end = Span::new(closing.start, closing.start + text.len() as u32);
         let id = self.open(kind, 0);
+        self.tree.heredocs.push(super::NodeId(id));
         let body = self.tree.parts.len();
         self.part(Part::HeredocBody, begin);
         self.part(Part::HeredocEnd, end);

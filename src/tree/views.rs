@@ -659,14 +659,27 @@ impl<'a> Node<'a> {
 
     // --- by the method's name ---
 
+    /// Most names start with a letter, and no operator does.
+    #[inline]
+    fn may_be_operator(self) -> bool {
+        match self.kind() {
+            Kind::Send | Kind::Csend | Kind::Def | Kind::Defs => !self.starts_with_letter(),
+            kind => kind.is_any_block(),
+        }
+    }
+
     pub fn is_operator_method(self) -> bool {
-        self.method_name()
-            .is_some_and(|name| !starts_with_letter(name) && OPERATOR_METHODS.contains(&name))
+        self.may_be_operator()
+            && self
+                .method_name()
+                .is_some_and(|n| OPERATOR_METHODS.contains(&n))
     }
 
     pub fn is_comparison_method(self) -> bool {
-        self.method_name()
-            .is_some_and(|name| !starts_with_letter(name) && COMPARISON_METHODS.contains(&name))
+        self.may_be_operator()
+            && self
+                .method_name()
+                .is_some_and(|n| COMPARISON_METHODS.contains(&n))
     }
 
     /// Ends with `=` but doesn't compare.
@@ -686,12 +699,6 @@ impl<'a> Node<'a> {
         self.method_name()
             .is_some_and(|name| name.starts_with(|c: char| c.is_ascii_uppercase()))
     }
-}
-
-/// As most names do, and no operator.
-#[inline]
-fn starts_with_letter(name: &str) -> bool {
-    name.as_bytes().first().is_some_and(u8::is_ascii_alphabetic)
 }
 
 /// Blocks, and the calls that take them.

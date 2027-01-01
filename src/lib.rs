@@ -37,7 +37,7 @@ pub mod plugin {
         RuleFailure, RuleFile, RuleProblem, RustFunction, Supplying, Warning,
     };
     pub use crate::scopes::{Assignment, Reference, Scope, Variable};
-    pub use crate::source::{Comment, Source, Span, Token, TokenKind};
+    pub use crate::source::{Comment, LineTally, Source, Span, Token, TokenKind};
     pub use crate::tree::{
         Ast, Children, Descendants, Diagnostic, Kind, Literal, Node, NodeId, Part, Slot, Slots,
     };

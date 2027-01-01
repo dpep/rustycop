@@ -100,8 +100,37 @@ pub struct Source {
     lines: OnceLock<Vec<u32>>,
     /// The line last asked for: the next is often the same.
     last_line: AtomicU32,
+    /// What the lines up to each one hold, from none at all.
+    tally: OnceLock<Vec<LineTally>>,
     /// Where `__END__` starts.
     data: Option<u32>,
+}
+
+/// How many of some lines are not blank, by what they hold.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct LineTally {
+    pub code: u32,
+    /// Nothing but a comment, or what looks like one in a string.
+    pub comments: u32,
+}
+
+impl LineTally {
+    /// Adds a line. RuboCop calls one of null bytes blank as well.
+    pub fn add(&mut self, line: &str) {
+        self.add_bytes(line.as_bytes());
+    }
+
+    #[inline]
+    fn add_bytes(&mut self, line: &[u8]) {
+        let is_space = |byte: &u8| matches!(byte, b' ' | b'\t'..=b'\r');
+        let mut rest = line.iter().skip_while(|byte| is_space(byte));
+        match rest.next() {
+            None => {}
+            Some(b'#') => self.comments += 1,
+            Some(0) if rest.all(|byte| *byte == 0 || is_space(byte)) => {}
+            Some(_) => self.code += 1,
+        }
+    }
 }
 
 impl Source {
@@ -213,6 +242,35 @@ impl Source {
     pub fn code_line_count(&self) -> u32 {
         self.data
             .map_or(self.line_count(), |start| self.line(start) - 1)
+    }
+
+    /// What these 1-based lines hold, those of an `__END__` section left out. Counted
+    /// once per file.
+    pub fn tally(&self, lines: std::ops::RangeInclusive<u32>) -> LineTally {
+        let up_to_each = self.tally.get_or_init(|| {
+            let (bytes, starts) = (self.text.as_bytes(), self.line_starts());
+            let count = self.code_line_count() as usize;
+            let mut up_to_each = Vec::with_capacity(count + 1);
+            let mut tally = LineTally::default();
+            up_to_each.push(tally);
+            for (line, &start) in starts[..count].iter().enumerate() {
+                let end = starts
+                    .get(line + 1)
+                    .map_or(bytes.len(), |&next| next as usize);
+                tally.add_bytes(&bytes[start as usize..end]);
+                up_to_each.push(tally);
+            }
+            up_to_each
+        });
+        let up_to = |line: u32| up_to_each[(line as usize).min(up_to_each.len() - 1)];
+        if lines.is_empty() {
+            return LineTally::default();
+        }
+        let (before, last) = (up_to(lines.start().saturating_sub(1)), up_to(*lines.end()));
+        LineTally {
+            code: last.code - before.code,
+            comments: last.comments - before.comments,
+        }
     }
 
     /// A 1-based line without its newline.
@@ -412,6 +470,24 @@ mod tests {
         assert_eq!((src.line(b), src.column(b)), (2, 2));
         assert_eq!(src.char_offset(b), 8);
         assert_eq!(src.line_text(2), "\u{e9}\u{1f600}b = 2");
+    }
+
+    #[test]
+    fn lines_are_tallied_by_what_they_hold() {
+        let text = "a\n\n \t# b\n\0 \0\n\0#\n  c # d\n__END__\ne\n";
+        let mut source = Source::of("a.rb", text.into());
+        source.set_data(Some(text.find("__END__").unwrap() as u32));
+        let tally = |lines| {
+            let LineTally { code, comments } = source.tally(lines);
+            (code, comments)
+        };
+        assert_eq!(tally(1..=6), (3, 1));
+        assert_eq!(tally(1..=100), (3, 1));
+        assert_eq!(tally(2..=4), (0, 1));
+        assert_eq!(tally(5..=5), (1, 0));
+        #[expect(clippy::reversed_empty_ranges)]
+        let none = tally(5..=4);
+        assert_eq!(none, (0, 0));
     }
 
     #[test]

@@ -148,6 +148,8 @@ struct Tree {
     /// one's end.
     part_starts: Vec<u32>,
     parts: Vec<PartRec>,
+    /// The nodes that are heredocs, in order.
+    heredocs: Vec<NodeId>,
     texts: Vec<Text>,
     /// How many of `texts` are names, which come first. The rest are literals.
     name_count: u32,
@@ -161,6 +163,7 @@ impl Tree {
         self.nodes.clear();
         self.part_starts.clear();
         self.parts.clear();
+        self.heredocs.clear();
         self.texts.clear();
         self.strings.clear();
         self.bytes.clear();
@@ -385,6 +388,16 @@ impl Ast {
                 &held[span.start as usize..span.end as usize],
                 text.as_bytes(),
             )
+    }
+
+    #[inline]
+    fn first_byte(&self, index: u32) -> Option<u8> {
+        let (bytes, span) = match self.tree.texts[index as usize] {
+            Text::Source(span) => (self.source.text().as_bytes(), span),
+            Text::Made(span) => (self.tree.strings.as_bytes(), span),
+            Text::Bytes(span) => (&self.tree.bytes[..], span),
+        };
+        (!span.is_empty()).then(|| bytes[span.start as usize])
     }
 
     /// The text, or its bytes when they are not UTF-8.

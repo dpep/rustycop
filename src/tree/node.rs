@@ -198,6 +198,14 @@ impl<'a> Node<'a> {
         }
     }
 
+    /// The heredocs below this one. Most files have few, so this is cheap to ask.
+    pub fn heredocs(self) -> impl Iterator<Item = Node<'a>> {
+        let all = &self.ast.tree.heredocs;
+        let first = all.partition_point(|&id| id <= self.id);
+        let nodes = all[first..].iter().map(move |&id| self.other(id));
+        nodes.take_while(move |&node| self.contains(node))
+    }
+
     pub fn contains(self, other: Node<'_>) -> bool {
         self.id < other.id && other.id.0 < self.rec().next
     }
@@ -356,6 +364,13 @@ impl<'a> Node<'a> {
     #[inline]
     pub(crate) fn is_named(self, name: &str) -> bool {
         self.ast.text_is(self.rec().data, name)
+    }
+
+    /// Whether the name of a node that always has one does.
+    #[inline]
+    pub(super) fn starts_with_letter(self) -> bool {
+        let first = self.ast.first_byte(self.rec().data);
+        first.is_some_and(|byte| byte.is_ascii_alphabetic())
     }
 
     /// Its name or value, as the one slot that is no node.
