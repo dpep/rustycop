@@ -1,0 +1,21 @@
+{
+"cop": "Layout/IndentationWidth",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Width": 2,
+"EnforcedStyleAlignWith": "start_of_line",
+"SupportedStylesAlignWith": ["start_of_line","relative_to_receiver"],
+"AllowedPatterns": [],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Layout/IndentationWidth.rb:1", "ruby": "3.4", "config": {"Layout/IndentationWidth":{"EnforcedStyleAlignWith":"start_of_line"},"Layout/EndAlignment":{"Enabled":true,"EnforcedStyleAlignWith":"keyword"},"Layout/DefEndAlignment":{"Enabled":true,"EnforcedStyleAlignWith":"start_of_line"}},
+"source": [
+"    var = while a",
+"  b",
+"end",
+""],
+"offenses": [{"at":[2,3,4,2,8],"severity":"convention","message":"Use 2 (not -8) spaces for indentation.","correctable":true,"safe":true,"edits":[[20,20,"          "]]}]}
+]
+}

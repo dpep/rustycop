@@ -26,6 +26,7 @@ Layout/FirstArrayElementIndentation	6	12ad23de22140663
 Layout/FirstHashElementIndentation	9	c3d388df387e93f1
 Layout/HashAlignment	17	9c7399e3f0318900
 Layout/IndentationStyle	3	be74e662770d10d6
+Layout/IndentationWidth	1	59b43c5266641674
 Layout/InitialIndentation	6	70a4de3ade6e8263
 Layout/LineContinuationSpacing	3	ae034b04337da812
 Layout/LineLength	2	a8c56c2cdecb0b40

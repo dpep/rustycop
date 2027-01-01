@@ -1,7 +1,7 @@
 use crate::cops::support::alignment::Alignment;
 use crate::cops::support::allowed_pattern::AllowedPatterns;
 use crate::cops::support::configurable_enforced_style::EnforcedStyle;
-use crate::cops::support::range_help::{column_offset_between, offset_by};
+use crate::cops::support::range_help::{column_offset_between, offset_beyond};
 use crate::cops::support::util::{begins_its_line, is_space, same_line};
 use crate::plugin::{Cop, CopConfig, CopDef, Cx, Interests, Kind, Node, Part, Span, Value};
 
@@ -275,7 +275,7 @@ impl IndentationWidth {
         let from = if uses_tabs {
             before(first.span(), cx).start
         } else {
-            offset_by(cx, start, -indentation)
+            offset_beyond(cx, start, -indentation)
         };
         let at = Span::new(from.min(start), from.max(start));
 
