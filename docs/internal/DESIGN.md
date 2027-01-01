@@ -184,15 +184,19 @@ loaded cops, and so re-lints everything on each discourse run.
 ### D7. Command line
 
 RuboCop's flags and meanings win wherever they exist, including `-f json` and exit codes 0, 1 and 2. House
-conventions fill the gaps: diagnostics on stderr, `--profile`, `--completions`, `--version`. Where a house
+conventions fill the gaps: diagnostics on stderr, `--profile`, `--version`. Where a house
 short flag clashes with a RuboCop one, RuboCop's meaning stands.
+
+A flag we don't support says so and exits 2; it is never ignored. If enabled cops can't run, because there is no
+RuboCop to fall back to, the run exits 2 unless `--no-fallback` says that is acceptable: a green run must mean what it
+means with RuboCop.
 
 ### D8. Proof
 
 - **Fixtures recorded by running RuboCop's own specs** at v1.93.0: source, config, full expected offenses.
   Committed with RuboCop's MIT notice, so `cargo test` needs no Ruby.
 - **Corpus runs** against real RuboCop on pinned public repositories, with all cops on.
-- **`known-differences`** fails on unlisted differences and on stale entries.
+- **`tests/fixtures/known-differences.tsv`** fails on unlisted differences and on stale entries.
 - A cop that never fired counts as unexercised, not as passing. The harness has tests that it can fail.
 - The comparison includes each offense's correction, in characters.
 - **Performance gate:** exact callback counts per cop. Instruction counts can follow.
