@@ -331,11 +331,11 @@ impl Native {
         each: &mut dyn FnMut(usize, Result<FileReport, String>) -> ControlFlow<()>,
     ) {
         let plans = Plans::new();
-        let size = |target: &Target| std::fs::metadata(&target.path).map_or(0, |meta| meta.len());
         in_parallel(
             targets,
             self.threads,
-            size,
+            // Asking for sizes takes longer than a large file at the end.
+            |_| 0,
             |worker, target| self.file(worker, &plans, target, request),
             each,
         );
