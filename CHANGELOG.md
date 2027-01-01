@@ -14,8 +14,11 @@
   and `-f quiet` leave it out.
 - Most config errors name the file and line, suggest the nearest cop, parameter or style, and say when a missing gem is
   probably due to the wrong Ruby. These lines start with `  --> `, after RuboCop's own words.
+- `--auto-gen-config` and `--regenerate-todo`, with their options, write the same `.rubocop_todo.yml` as RuboCop. A
+  repeated run doesn't start Ruby. When something is missing to do it here, RuboCop writes the file and the reason is
+  printed.
 - Reads RuboCop's config, todo files, directives and command line, and prints its formats. Options that apply
-  corrections or write a todo file run RuboCop.
+  corrections run RuboCop.
 - Parses Ruby into RuboCop's own tree, and runs cops written on a plugin API over it in parallel.
 - Plugins can match RuboCop's NodePattern with `Pattern`, and ask for constants by name with `Interests::consts`.
 - Plugins can read a file's local variables with `cx.scopes()`.
