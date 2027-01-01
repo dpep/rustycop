@@ -113,15 +113,16 @@ impl Shared {
     }
 
     /// Whether RuboCop has cops to run on the file. Directives may switch on
-    /// any, and RuboCop looks into that itself.
-    pub(super) fn has_work(&self, target: &Target, bytes: &[u8]) -> bool {
+    /// any but those left out by `--only`, which may all be `ours`, and RuboCop
+    /// looks into that itself.
+    pub(super) fn has_work(&self, target: &Target, bytes: &[u8], ours: bool) -> bool {
         if !self.strangers.is_empty() {
             return true;
         }
         let has = |word: &str| memmem::find(bytes, word.as_bytes()).is_some();
         let mask = || target.cops.for_file(&target.path, &[]);
         (!self.theirs.is_empty() && mask().iter().any(|cop| self.theirs.contains_key(&cop)))
-            || (has("rubocop") && ["enable", "push", "next"].into_iter().any(has))
+            || (!ours && has("rubocop") && ["enable", "push", "next"].into_iter().any(has))
     }
 }
 

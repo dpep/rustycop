@@ -98,6 +98,8 @@ pub(crate) struct Summary {
     pub(crate) targets: usize,
     /// Files that RuboCop inspected now, rather than in an earlier run.
     pub(crate) inspected: usize,
+    /// Whether it was started.
+    pub(crate) has_started: bool,
     /// Cops that are RuboCop's to run, with the reason.
     pub(crate) cops: BTreeMap<String, String>,
     /// Why some files were RuboCop's alone, with their number.
@@ -179,6 +181,8 @@ pub(crate) struct Fallback<'a> {
     job: String,
     /// What all records depend on.
     context: String,
+    /// `--only` names nothing but our linter's cops.
+    only_ours: bool,
     child: Option<Child>,
     summary: Summary,
 }
@@ -207,6 +211,10 @@ impl<'a> Fallback<'a> {
         let (core, ported): (BTreeSet<&str>, BTreeSet<&str>) = names
             .filter(|cop| linter.has(cop))
             .partition(|cop| core.index(cop).is_some());
+        let mut only = settings.options.iter().filter(|o| o[1] == "only");
+        let only_ours = only
+            .next()
+            .is_some_and(|only| only[2..].iter().all(|cop| linter.has(cop)));
         let mut options = String::new();
         wire::line(&mut options, ["native"].into_iter().chain(core));
         // Their Ruby class comes from a gem or the project, as it should.
@@ -251,6 +259,7 @@ impl<'a> Fallback<'a> {
             groups,
             job,
             context: context.text(),
+            only_ours,
             child: None,
             summary: Summary::default(),
             settings,
@@ -454,6 +463,7 @@ impl<'a> Fallback<'a> {
             self.cache.put(key, &format!("{stamp}\n{}", facts.text));
         }
         self.child = Some(child);
+        self.summary.has_started = true;
         Ok(facts)
     }
 
@@ -553,7 +563,7 @@ impl<'a> Fallback<'a> {
 
     fn look_up_share(&self, item: &Item, shared: &Shared, facts: &Facts) -> Work {
         let bytes = self.bytes(item);
-        if !shared.has_work(&item.target, &bytes) {
+        if !shared.has_work(&item.target, &bytes, self.only_ours) {
             return Work::Nothing;
         }
         self.look_up_bytes(item, Part::Share, facts, &bytes)

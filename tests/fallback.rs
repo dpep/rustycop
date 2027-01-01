@@ -138,6 +138,23 @@ fn a_second_run_starts_no_ruby_and_a_changed_file_goes_alone() {
 }
 
 #[test]
+fn ruby_inspects_nothing_when_only_our_cops_were_asked_for() {
+    let project = Project::new("only");
+    project.write(
+        "a.rb",
+        "# rubocop:enable Style/TrailingCommaInArguments\nfoo(1)\n",
+    );
+    project.write("bin/enabled", "Lint/Syntax\tStyle/TrailingCommaInArguments");
+    let (status, out, err) = project.lint("", &["--only", "Style/TrailingCommaInArguments"]);
+    assert_eq!((status, out.as_str()), (0, ""), "{err}");
+    assert!(err.contains("RuboCop loaded the project's"), "{err}");
+    assert_eq!(project.log(), "start\n");
+    // A directive can turn on the rest of a department.
+    project.lint("", &["--only", "Style"]);
+    assert_eq!(project.log(), "start\nshare a.rb\n");
+}
+
+#[test]
 fn every_way_to_fail_is_loud() {
     let project = Project::new("drills");
     // What the fake does, whether results come first, and words for stderr.

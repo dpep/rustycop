@@ -124,10 +124,17 @@ pub(super) fn fallback(
             writeln!(err, "{line}")?;
         }
     }
-    if summary.inspected > 0 {
+    let files = count(summary.inspected, "file");
+    if summary.inspected > 0 && summary.cops.is_empty() {
+        writeln!(err, "rustycop: RuboCop read the directives in {files}.")?;
+    } else if summary.inspected > 0 {
         let cops = count(summary.cops.len(), "cop");
-        let files = count(summary.inspected, "file");
         writeln!(err, "rustycop: RuboCop ran {cops} on {files}.")?;
+    } else if summary.has_started {
+        writeln!(
+            err,
+            "rustycop: RuboCop loaded the project's Ruby code, for the cops and files it may add."
+        )?;
     }
     if explain {
         writeln!(
