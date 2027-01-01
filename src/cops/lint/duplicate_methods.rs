@@ -313,28 +313,44 @@ fn instance_method<'a>(node: Node<'a>, name: &str) -> Option<(String, Option<Nod
 /// `A.` for `A::#<Class:A>` and for `#<Class:A>`, and `A#` for `A`.
 fn humanized(scope: &str) -> String {
     const OPEN: &str = "#<Class:";
-    let mut scope = scope.to_owned();
-    if let Some(open) = scope.find(OPEN) {
-        let inside = open + OPEN.len();
-        let before = scope[..open].strip_suffix("::");
-        let repeated = before.and_then(|before| {
-            let mut starts = before.char_indices().map(|(at, _)| at);
-            let repeats = |&at: &usize| {
-                let rest = scope[inside..].strip_prefix(&before[at..]);
-                rest.is_some_and(|rest| rest.starts_with('>'))
-            };
-            starts.find(repeats).map(|at| &before[at..])
-        });
-        if let Some(name) = repeated {
-            let end = inside + name.len() + 1;
-            scope.replace_range(open - 2..end, ".");
-        } else if let Some(close) = scope.rfind('>').filter(|&close| close >= inside) {
-            let name = scope[inside..close].to_owned();
-            let after = &scope[close + 1..];
-            let end = scope.len() - after.strip_prefix("::").unwrap_or(after).len();
-            scope.replace_range(open..end, &format!("{name}."));
-        }
-    }
+    // RuboCop's regular expression, which takes the first place where either of its parts
+    // fits, and the longest name there.
+    let opens_from = |at: usize| {
+        scope[at..]
+            .rmatch_indices(OPEN)
+            .map(move |(open, _)| at + open)
+    };
+    let after_same_name = |at: usize| {
+        let repeats = |&open: &usize| {
+            let name = scope[at..open].strip_suffix("::");
+            let inside = &scope[open + OPEN.len()..];
+            name.and_then(|name| inside.strip_prefix(name))
+                .is_some_and(|rest| rest.starts_with('>'))
+        };
+        let open = opens_from(at).find(repeats)?;
+        let end = open + OPEN.len() + (open - 2 - at) + 1;
+        Some((&scope[at..open - 2], end))
+    };
+    let in_brackets = |at: usize| {
+        let inside = scope[at..].strip_prefix(OPEN)?;
+        let close = inside.rfind('>')?;
+        let after = at + OPEN.len() + close + 1;
+        let separator = if scope[after..].starts_with("::") {
+            2
+        } else {
+            0
+        };
+        Some((&inside[..close], after + separator))
+    };
+    let mut places = scope.char_indices().map(|(at, _)| at);
+    let found = places.find_map(|at| {
+        let (name, end) = after_same_name(at).or_else(|| in_brackets(at))?;
+        Some((at, name, end))
+    });
+    let mut scope = match found {
+        Some((at, name, end)) => format!("{}{name}.{}", &scope[..at], &scope[end..]),
+        None => scope.to_owned(),
+    };
     if !scope.ends_with('.') {
         scope.push('#');
     }

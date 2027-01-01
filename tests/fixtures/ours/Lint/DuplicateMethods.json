@@ -1,0 +1,25 @@
+{
+"cop": "Lint/DuplicateMethods",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"DelegatingMethods": ["delegate"],
+"AllowedCrossFilePaths": [],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/DuplicateMethods.rb:1", "ruby": "3.4", "file": "test.rb",
+"source": [
+"class << self",
+"  class << self",
+"    def foo",
+"    end",
+"",
+"    def foo",
+"    end",
+"  end",
+"end",
+""],
+"offenses": [{"at":[6,5,6,11,7],"severity":"warning","message":"Method `#<Class:Object>.foo` is defined at both test.rb:3 and test.rb:6.","correctable":false}]}
+]
+}

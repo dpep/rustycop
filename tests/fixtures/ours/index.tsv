@@ -66,6 +66,7 @@ Lint/Debugger	5	0fc0ae90073db1b5
 Lint/DeprecatedConstants	1	f3c37b4c8685ab61
 Lint/DuplicateHashKey	2	527a2dd5ad28c1c0
 Lint/DuplicateMagicComment	5	e939fad668d0090c
+Lint/DuplicateMethods	1	bfc9d104c3f58fc6
 Lint/DuplicateRegexpCharacterClassElement	2	9c4cde9a72281148
 Lint/DuplicateRequire	2	a6c5392cdcfec883
 Lint/InheritException	1	5b5c509d7e3ff570
