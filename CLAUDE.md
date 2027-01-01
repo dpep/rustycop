@@ -28,3 +28,9 @@ anything structural; keep it in step with the code, in the same commit.
 - Fixtures come from running RuboCop, never from our own output or by hand.
 - This repo is public. No private paths, names or code. Nothing copied from nitrocop (no licence) or from
   AGPL projects' cops. Code adapted from MIT projects carries attribution.
+
+## Improving how we work
+
+From time to time, and whenever something feels slow or comes up twice, stop and look at the process itself: what do we
+wait for, redo, or find out too late? Measure before changing anything, as the cause is rarely the obvious one. Fix it
+for everyone, in the gate, a script or a doc, and not with a workaround of your own.
