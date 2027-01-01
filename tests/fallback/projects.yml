@@ -283,6 +283,7 @@ markdown:
       foo(1,)
       sleep( 1 )
       ```
+  stdin: README.md
 
 migrations:
   # rubocop-rails silences every cop in applied migrations.

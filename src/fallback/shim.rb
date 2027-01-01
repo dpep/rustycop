@@ -775,8 +775,6 @@ module Rustycop
 
     def find_targets(lines, configs)
       lines << ['finder']
-      return if @options[:stdin]
-
       mode = @options[:only_recognized_file_types] ? :only_recognized_file_types : :all_file_types
       paths = Rustycop.job('path').flatten
       files = RuboCop::TargetFinder.new(@store, @options).find(paths, mode)

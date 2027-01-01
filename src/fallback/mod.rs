@@ -507,6 +507,8 @@ impl<'a> Fallback<'a> {
         let env = self.settings.env;
         let mut digest = Digest::default();
         digest.add(&self.context).add(&env.cwd);
+        // RuboCop takes any file from stdin for Ruby.
+        digest.add(self.settings.request.stdin.is_some().to_string());
         for word in &self.settings.command.words {
             digest.add(word);
         }
