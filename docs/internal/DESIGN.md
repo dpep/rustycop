@@ -207,8 +207,9 @@ tokens differ here and there, so a cop that asks for tokens leaves such files to
 tried on don't match, so a gate (`pattern/layout.rs`) refuses them by type, name, and the types of the first child and first
 argument before the matcher starts. `bench --patterns` compares that with the same checks in Rust.
 
-**Rust plugins** use the `Cop` trait and register a department, its cops and a `default.yml`. The API is marked
-unstable until the proof cops and one porting batch have used it. `src/cops/` is held to the public API: a test
+**Rust plugins** use the `Cop` trait and register a department, its cops and a `default.yml`.
+`plugin::support`, the helpers of built-in cops, may change in any release; the rest of `plugin` breaks only with the
+version number, so what may grow is `#[non_exhaustive]` or behind a constructor. `src/cops/` is held to the public API: a test
 allows imports of `rustycop::plugin` and `cops::support` only, and clippy compiles the cops a second time as another
 crate's (`tests/plugin/cops.rs`), where nothing private can be called.
 

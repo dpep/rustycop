@@ -27,12 +27,23 @@ mod versions;
 #[doc = include_str!("../docs/porting-cops.md")]
 struct PortingCops;
 
-/// Everything a cop may use. Built-in cops import from here too.
-///
-/// Unstable until the first batch of built-in cops has been ported on it.
 pub mod plugin {
+    //! Everything a cop may use, and all that the built-in cops use.
+    //!
+    //! A [`Cop`] says in its [`Interests`] which nodes it is called for, and reports to [`Cx`].
+    //! [`Pattern`] and the methods of [`Node`] tell nodes apart. [`CopDef`] names a cop and reads
+    //! its options from [`CopConfig`], and a [`Plugin`] has the cops for
+    //! [`cli::main_with`](crate::cli::main_with). [`testing::check`](crate::testing::check) runs
+    //! one in a test.
+    //!
+    //! The guide is `docs/custom-cops.md`.
+
     pub use crate::config::{ConfigError, CopConfig, Map, RubyRegex, Value};
     pub use crate::cop::{Cop, CopDef, Cx, Fixer, Interests, Plugin};
+    /// What built-in cops share, in files named after RuboCop's mixins.
+    ///
+    /// **Unstable:** it follows the built-in cops, so any release may change it. The rest of
+    /// `plugin` only breaks with the version number.
     pub use crate::cops::support;
     pub use crate::directive::{Directive, DisabledLines, FileDirectives, Mode, WrittenDirective};
     pub use crate::pattern::{

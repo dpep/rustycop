@@ -40,39 +40,68 @@ A pattern matches here exactly when it does in rubocop-ast 1.54.
 ## Cops in Rust
 
 For a cop that has to be as fast as the built-in ones. It is compiled into a program of your own, which is `rustycop` with
-one more plugin: see [examples/with_plugin.rs](../examples/with_plugin.rs).
-
-A cop in Rust uses the same patterns. One is compiled on first use, and `captures` gives what it captured as the types asked
-for:
+one more plugin.
 
 ```rust
-use rustycop::plugin::{Cop, Cx, Interests, Node, Pattern};
+use rustycop::plugin::{Cop, CopDef, Cx, Interests, Node, Pattern, Plugin};
+use rustycop::testing::check;
 
-static SPLIT: Pattern = Pattern::new("(send $!nil? :split (str $_))");
+static SLEEP: Pattern = Pattern::new("(send {nil? (const nil? :Kernel)} :sleep $(int $_))");
 
-struct SplitChars;
+// Options only. Threads share it, so what a cop learns about a file goes in `cx.state()`.
+struct NoSleep {
+    max: i64,
+}
 
-impl Cop for SplitChars {
+impl Cop for NoSleep {
+    // Which nodes to call it for. Narrow is fast.
     fn interests(&self) -> Interests {
-        Interests::patterns(&[&SPLIT])
+        Interests::patterns(&[&SLEEP])
     }
 
     fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
-        let Some((text, separator)) = SPLIT.captures::<(Node, &str)>(node) else {
+        let Some((time, seconds)) = SLEEP.captures::<(Node, i64)>(node) else {
             return;
         };
-        if separator.is_empty() {
-            cx.offense_with_fix(node, "Use `chars`.", |fixer, _| {
-                fixer.replace(node, format!("{}.chars", text.source()));
+        if seconds > self.max {
+            cx.offense_with_fix(node, "Wait for what you need.", |fixer, _| {
+                fixer.replace(node, format!("wait_for({})", time.source()));
             });
         }
     }
 }
+
+const DEFAULTS: &str = "
+Acme/NoSleep:
+  Description: Wait for what you need, and not for time to pass.
+  Enabled: true
+  Max: 1
+";
+
+fn plugin() -> Plugin {
+    Plugin::new("rubocop-acme", "1.0", DEFAULTS).cop(CopDef::new("Acme/NoSleep", |config| {
+        let max = config.limit("Max")?;
+        Ok(NoSleep { max })
+    }))
+}
+
+// The cop's test, with what `.rubocop.yml` would say.
+let report = check(&plugin(), "Acme/NoSleep", "", "sleep 5\n").unwrap();
+let fix = report.offenses[0].correction.as_ref().unwrap();
+assert_eq!(fix.edits[0].replacement, "wait_for(5)");
+
+let report = check(&plugin(), "Acme/NoSleep", "Acme/NoSleep: {Max: 9}", "sleep 5\n").unwrap();
+assert!(report.offenses.is_empty());
 ```
 
-Ask for an `Option` where the pattern lets an absent child through, and a `Vec` for `$...`. `SPLIT.matches(node)` is
-without captures. `#helper?` is a function or pattern given to `Pattern::with_functions`, and `%name` a value given to
-`with`:
+The program's `main` is `rustycop::cli::main_with(vec![plugin()])`, as in
+[examples/with_plugin.rs](../examples/with_plugin.rs).
+
+### Patterns
+
+A pattern is compiled on first use, and `captures` gives what it captured as the types asked for. Ask for an `Option`
+where the pattern lets an absent child through, and a `Vec` for `$...`. `SLEEP.matches(node)` is without captures.
+`#helper?` is a function or pattern given to `Pattern::with_functions`, and `%name` a value given to `with`:
 
 ```rust
 use rustycop::plugin::{Arg, Node, Pattern};
@@ -83,3 +112,40 @@ fn is_banned(node: Node, banned: &[&str]) -> bool {
     CALL.with(&[("banned", Arg::Names(banned))]).matches(node)
 }
 ```
+
+### Lines, comments and tokens
+
+A cop about text has no nodes to ask for. It looks at the file in `on_start`:
+
+```rust
+use rustycop::plugin::{Cop, Cx, Interests, Span, TokenKind};
+
+struct SpaceBeforeSemicolon;
+
+impl Cop for SpaceBeforeSemicolon {
+    // `cx.comments()` and `cx.source().code_lines()` are always there. Tokens have to be asked for.
+    fn interests(&self) -> Interests {
+        Interests::new().tokens()
+    }
+
+    fn on_start<'a>(&self, cx: &mut Cx<'a>) {
+        for pair in cx.tokens().windows(2) {
+            let gap = Span::new(pair[0].span.end, pair[1].span.start);
+            if pair[1].kind == TokenKind::Semicolon && !gap.is_empty() {
+                cx.offense_with_fix(gap, "Space before a semicolon.", |fixer, _| fixer.remove(gap));
+            }
+        }
+    }
+}
+```
+
+Positions are bytes. `cx.column` counts characters, as RuboCop does.
+
+### Good to know
+
+- A cop that needs no pattern names its calls: `Interests::new().calls(&["sleep"])` is also for `a&.sleep`, and
+  `sends` is not. `kinds(&[Kind::Def])` asks for a type of node.
+- Two fixes of one offense that undo each other panic. A panic loses the offense, and is reported with the line of the cop.
+- `plugin::support` has the helpers of the built-in cops. They may change in any release, and the rest of `plugin` only
+  with the version number.
+- [Porting a cop](porting-cops.md) has the traps, and what RuboCop's methods are called here.

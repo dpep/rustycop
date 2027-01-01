@@ -32,7 +32,7 @@
 - Plugins can read a file's local variables with `cx.scopes()`.
 - Plugins can leave a file to the project's RuboCop with `cx.hand_over(reason)`, where a cop can't be sure.
 - Plugins can read a file's RuboCop directives with `cx.directives()`.
-- A crate can add its own cops with `rustycop::cli::main_with`.
+- A crate can add its own cops with `rustycop::cli::main_with`, and test them with `rustycop::testing::check`.
 - Native cops, each with its correction where RuboCop has one: `Layout/AccessModifierIndentation`,
   `Layout/ArgumentAlignment`, `Layout/ArrayAlignment`, `Layout/AssignmentIndentation`, `Layout/BlockAlignment`,
   `Layout/ClosingParenthesisIndentation`, `Layout/CommentIndentation`, `Layout/ConditionPosition`,
