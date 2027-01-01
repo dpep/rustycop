@@ -272,6 +272,8 @@ Its offenses merge into ours before directives are judged and formatters run.
   Cops with forces of their own, or with their own way into an investigation, aren't judged like that.
 - Cops stay with RuboCop if they depend on more than the file, if the project changed them, and where a directive switches
   cops on.
+- A cop that is known to find something else here in some version of RuboCop is refused there (`DIFFERENCES` in
+  `rubycop/loaded.rs`), rather than left for the comparison to catch.
 - Native results are not cached: linting again costs about as much as checking a cache.
 - `--no-fallback` skips those cops and lists them, in the JSON as well.
 
