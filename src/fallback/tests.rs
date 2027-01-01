@@ -19,6 +19,9 @@ edit\t1\t2\t3\t4\t5\t6\t
 edit\t1\t2\t3\t4\t5\t6\tx
 offense\tC/D\tconvention\tfalse\ttrue\ttrue\t1\t1\t1\t1\t0\t0\tm\tbecause
 offense\tC/E\tconvention\tfalse\ttrue\ttrue\t1\t1\t1\t1\t0\t0\tm
+allows\tA/B\tlimit\tMax\t12
+allows\tC/D\tstyle\tEnforcedStyle\ta\t
+allows\tC/E\tnone
 end
 ";
 
@@ -35,6 +38,11 @@ fn written(block: &Block) -> String {
 fn cops(record: Record) -> Vec<String> {
     let offenses = record.into_block().unwrap().offenses;
     offenses.iter().map(|o| o.cop.to_string()).collect()
+}
+
+fn allowing(record: Record) -> Vec<String> {
+    let allowed = record.into_block().unwrap().allowed;
+    allowed.iter().map(|(cop, _)| cop.to_string()).collect()
 }
 
 #[test]
@@ -56,6 +64,7 @@ fn results_that_make_no_sense_are_refused() {
         RESULTS.replace("warning", "bad"),
         RESULTS.replace("\t5\t6\tline", "\t5\tline"),
         RESULTS.replace("offense\tC/D", "surprise\tC/D"),
+        RESULTS.replace("Max\t12", "Max\tmany"),
     ] {
         assert!(Block::read(&mut broken.lines()).is_none(), "{broken}");
     }
@@ -68,6 +77,7 @@ fn a_cop_with_outside_input_goes_stale_alone() {
     record.update(&Part::Share, block(RESULTS), &checksums("old"));
     let record = Record::read(&record.write().unwrap()).unwrap();
     assert_eq!(cops(record.clone()), ["C/D", "C/E", "A/B"]);
+    assert_eq!(allowing(record.clone()), ["C/D", "C/E", "A/B"]);
 
     let missing = |checksum| {
         let checksums = checksums(checksum);
@@ -84,7 +94,8 @@ fn a_cop_with_outside_input_goes_stale_alone() {
         &checksums("new"),
     );
     assert_eq!(record.missing(&Part::Share, checksums("new").iter()), None);
-    assert_eq!(cops(record), ["C/D", "C/E"]);
+    assert_eq!(cops(record.clone()), ["C/D", "C/E"]);
+    assert_eq!(allowing(record), ["C/D", "C/E"]);
 }
 
 #[test]
@@ -137,7 +148,7 @@ fn a_damaged_or_foreign_record_is_a_miss_and_gets_replaced() {
     for broken in [
         String::new(),
         whole[..whole.len() - 2].into(),
-        whole.replace("rustycop 1", "rustycop 2"),
+        whole.replace("rustycop 2", "rustycop 1"),
     ] {
         std::fs::write(path, broken).unwrap();
         assert_eq!(cache.get("abcd"), None);

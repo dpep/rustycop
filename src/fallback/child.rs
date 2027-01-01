@@ -12,6 +12,8 @@ use std::process::{ChildStdin, ExitStatus, Stdio};
 use std::time::{Duration, Instant};
 
 pub(super) const SHIM: &str = include_str!("shim.rb");
+/// Loaded by it.
+pub(super) const ALLOWED: &str = include_str!("allowed.rb");
 
 /// How long it may go without finishing a file, and what changes that.
 const PATIENCE: Duration = Duration::from_secs(300);
@@ -62,6 +64,7 @@ impl Child {
     ) -> Result<Self, String> {
         let prepare = || {
             std::fs::write(dir.join("shim.rb"), SHIM)?;
+            std::fs::write(dir.join("allowed.rb"), ALLOWED)?;
             std::fs::write(dir.join("version"), RUBOCOP_VERSION)?;
             std::fs::write(dir.join("job"), job)?;
             if let Some(source) = stdin {

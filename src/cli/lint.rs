@@ -1,7 +1,7 @@
 //! Between the command line and the engine: one file in, its offenses out.
 
 use crate::config::{CopMask, CopSet, PluginConfig, Value};
-use crate::cop::{CopDef, Plugin, Severity};
+use crate::cop::{Allowed, CopDef, Plugin, Severity};
 use crate::directive::{Directives, Found, Judge, REDUNDANT_DISABLE, redundant};
 use crate::engine::{
     ActiveCop, CopError, Correction, Edit, Failure, Location, Plans, Report, Worker, in_parallel,
@@ -65,6 +65,8 @@ pub(crate) trait Linter: Sync {
 pub(crate) struct FileReport {
     /// Suppressed ones included, in any order.
     pub(crate) offenses: Vec<Offense>,
+    /// What cops noted of settings that would have allowed the file, once per cop.
+    pub(crate) allowed: Vec<(Arc<str>, Allowed)>,
     /// The source that positions refer to. Empty without offenses.
     pub(crate) text: String,
     /// Cops that failed, in words.
@@ -481,7 +483,14 @@ fn finish(
         correctable: found.correctable,
         correction: found.correction,
     };
+    let mut allowed = report.allowed;
+    for left in report.handed_over {
+        let mut unknown = Allowed::default();
+        unknown.unknown();
+        allowed.push((left.cop, unknown));
+    }
     FileReport {
+        allowed,
         offenses: report.offenses.into_iter().map(offense).collect(),
         text: text.into(),
         errors: report.errors.iter().map(|e| cop_error(path, e)).collect(),

@@ -10,7 +10,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, SystemTime};
 
 /// Changes with the format of records, so that versions don't meet.
-const FORMAT: &str = "rustycop 1";
+const FORMAT: &str = "rustycop 2";
 
 /// A record in use is touched this often, for `prune` to keep it.
 const TOUCHED: Duration = Duration::from_secs(24 * 60 * 60);

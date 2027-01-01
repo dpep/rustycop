@@ -2,8 +2,9 @@
 //! cache keeps: a line per fact, with tabs between fields.
 
 use crate::cli::lint::Offense;
-use crate::cop::Severity;
+use crate::cop::{Allowed, Severity};
 use crate::engine::{Correction, Edit, Location};
+use std::sync::Arc;
 
 /// Adds a line.
 pub(super) fn line<'a>(out: &mut String, fields: impl IntoIterator<Item = &'a str>) {
@@ -53,6 +54,8 @@ pub(super) struct Block {
     /// Whether RuboCop parsed the file. It doesn't if no cop wants it.
     pub(super) is_parsed: bool,
     pub(super) offenses: Vec<Offense>,
+    /// What cops noted of settings that would have allowed the file.
+    pub(super) allowed: Vec<(Arc<str>, Allowed)>,
     pub(super) errors: Vec<String>,
     pub(super) warnings: Vec<String>,
     /// The source that positions refer to, if every cop ran there.
@@ -69,6 +72,9 @@ impl Block {
         line(out, ["file", &self.path, state]);
         for offense in &self.offenses {
             write_offense(out, offense);
+        }
+        for (cop, allowed) in &self.allowed {
+            write_allowed(out, cop, allowed);
         }
         if let Some(source) = &self.source {
             line(out, ["source", source]);
@@ -103,10 +109,30 @@ impl Block {
                 ("source", [source]) => block.source = Some(source.clone()),
                 ("error", [error]) => block.errors.push(error.clone()),
                 ("warning", [warning]) => block.warnings.push(warning.clone()),
+                ("allows", [cop, note @ ..]) => read_allowed(cop, note, &mut block.allowed)?,
                 (kind, rest) => read_offense(kind, rest, &mut block.offenses)?,
             }
         }
     }
+}
+
+pub(super) fn write_allowed(out: &mut String, cop: &str, allowed: &Allowed) {
+    for note in allowed.lines() {
+        let fields = ["allows", cop].into_iter();
+        line(out, fields.chain(note.iter().map(String::as_str)));
+    }
+}
+
+/// Reads an `allows` line. A cop's lines follow each other.
+pub(super) fn read_allowed(
+    cop: &str,
+    note: &[String],
+    all: &mut Vec<(Arc<str>, Allowed)>,
+) -> Option<()> {
+    if all.last().is_none_or(|(last, _)| **last != *cop) {
+        all.push((cop.into(), Allowed::default()));
+    }
+    all.last_mut()?.1.read(note)
 }
 
 pub(super) fn write_offense(out: &mut String, offense: &Offense) {

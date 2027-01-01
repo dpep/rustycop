@@ -12,6 +12,7 @@
 #
 # It relies on RuboCop's internals, which is safe because it runs in one version only.
 require 'fileutils'
+require_relative 'allowed'
 
 module Rustycop
   DIR = __dir__
@@ -352,9 +353,11 @@ module Rustycop
     def block(file)
       return Wire.line('file', file, 'skipped') + Wire.line('end') unless needed?(file)
 
+      Allowed.start
       offenses, (errors, warnings) = collect_problems { process_file(file) }
       lines = [Wire.line('file', file, 'inspected')]
       offenses.each { |offense| add(lines, offense) }
+      Allowed.take(@fragments).each { |cop, notes| notes.each { |note| lines << Wire.line('allows', cop, *note) } }
       lines << Wire.line('source', source_of(offenses)) if @cops.nil?
       plain_messages(errors).each { |error| lines << Wire.line('error', error) }
       plain_messages(warnings).each { |warning| lines << Wire.line('warning', warning) }
@@ -414,6 +417,10 @@ module Rustycop
       cops = mobilized_cop_classes(config)
       cops = cops.filter_by_badge(@options) { |badge| @cops.call(badge.to_s) } if @cops
       RuboCop::Cop::Team.mobilize(cops, config, @options)
+    end
+
+    def extract_ruby_sources(source)
+      super.tap { |fragments| @fragments = fragments.size }
     end
 
     def check_for_redundant_disables?(source)
@@ -494,6 +501,7 @@ module Rustycop
       end
       lines << ['patched', 'RuboCop::Runner.ruby_extractors', ''] if custom
       find_targets(lines) if patches.finder?
+      Allowed.install
       configs.each { |config| describe(config, origins, lines) }
       lines << ['registry', *RuboCop::Cop::Registry.global.names]
       Wire.write('hello', lines.map { |fields| Wire.line(*fields) }.join)

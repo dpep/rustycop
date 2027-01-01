@@ -24,7 +24,7 @@ use crate::config::{Config, CopSet, Env, LoadError, Registry, Value, lockfile_pa
 use crate::engine::in_parallel;
 use crate::source::Source;
 use cache::{Cache, Digest};
-use child::{Child, SHIM};
+use child::{ALLOWED, Child, SHIM};
 use facts::Facts;
 use record::{Part, Record};
 use route::Shared;
@@ -219,6 +219,7 @@ impl<'a> Fallback<'a> {
             .add(env!("CARGO_PKG_VERSION"))
             .add(RUBOCOP_VERSION)
             .add(SHIM)
+            .add(ALLOWED)
             .add(options);
         Self {
             linter,
@@ -691,8 +692,10 @@ impl<'a> Fallback<'a> {
             facts.changed.contains_key(cop) || (rubocop_rejects.is_some() && cop == SYNTAX)
         };
         report.offenses.retain(|offense| !is_dropped(&offense.cop));
+        report.allowed.retain(|(cop, _)| !is_dropped(cop));
         if let Some(block) = block {
             report.offenses.extend(block.offenses);
+            report.allowed.extend(block.allowed);
             report.errors.extend(block.errors);
             report.warnings.extend(block.warnings);
         }
@@ -709,6 +712,7 @@ impl<'a> Fallback<'a> {
 fn whole(block: Block, warnings: Vec<String>) -> FileReport {
     FileReport {
         offenses: block.offenses,
+        allowed: block.allowed,
         text: block.source.unwrap_or_default(),
         errors: block.errors,
         warnings: warnings.into_iter().chain(block.warnings).collect(),

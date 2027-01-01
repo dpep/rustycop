@@ -55,7 +55,7 @@ impl Allowed {
         }
     }
 
-    fn unknown(&mut self) {
+    pub(crate) fn unknown(&mut self) {
         self.notes = vec![Note::Unknown];
     }
 
@@ -66,12 +66,19 @@ impl Allowed {
     }
 
     /// Whether the cop noted this very style, and no other, and so adds nothing.
-    /// Cops say this of every piece of code in the right style.
+    /// Cops say this of every piece of code in the right style. It compares
+    /// addresses, so it may miss one that `styles` then finds.
     #[inline]
-    pub(crate) fn is_just(&self, style: &'static str) -> bool {
+    pub(crate) fn is_just(&self, option: &str, style: &str) -> bool {
         match &self.notes[..] {
-            [Note::Styles { styles, .. }] => {
-                matches!(styles[..], [Cow::Borrowed(known)] if std::ptr::eq(known, style))
+            [
+                Note::Styles {
+                    option: known,
+                    styles,
+                },
+            ] => {
+                std::ptr::eq(&**known, option)
+                    && matches!(&styles[..], [known] if std::ptr::eq(&**known, style))
             }
             _ => false,
         }

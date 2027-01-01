@@ -2,7 +2,9 @@
 
 use super::wire::{self, Block};
 use crate::cli::lint::Offense;
+use crate::cop::Allowed;
 use std::collections::BTreeMap;
+use std::sync::Arc;
 
 /// RuboCop's part of a file.
 #[derive(Clone, Debug, PartialEq)]
@@ -20,22 +22,38 @@ pub(super) enum Part {
 #[derive(Clone, Debug, Default)]
 pub(super) struct Record {
     base: Option<Block>,
-    /// Checksum and offenses.
-    externals: BTreeMap<String, (String, Vec<Offense>)>,
+    externals: BTreeMap<String, External>,
+}
+
+#[derive(Clone, Debug, Default)]
+struct External {
+    checksum: String,
+    offenses: Vec<Offense>,
+    /// Of this cop only.
+    allowed: Vec<(Arc<str>, Allowed)>,
 }
 
 impl Record {
     pub(super) fn read(text: &str) -> Option<Self> {
         let mut lines = text.lines();
         let base = Some(Block::read(&mut lines)?);
-        let mut externals: Vec<(String, (String, Vec<Offense>))> = Vec::new();
+        let mut externals: Vec<(String, External)> = Vec::new();
         for line in lines {
             let fields = wire::fields(line);
             match (fields[0].as_str(), &fields[1..]) {
                 ("external", [cop, checksum]) => {
-                    externals.push((cop.clone(), (checksum.clone(), Vec::new())));
+                    let external = External {
+                        checksum: checksum.clone(),
+                        ..External::default()
+                    };
+                    externals.push((cop.clone(), external));
                 }
-                (kind, rest) => wire::read_offense(kind, rest, &mut externals.last_mut()?.1.1)?,
+                ("allows", [cop, note @ ..]) => {
+                    wire::read_allowed(cop, note, &mut externals.last_mut()?.1.allowed)?;
+                }
+                (kind, rest) => {
+                    wire::read_offense(kind, rest, &mut externals.last_mut()?.1.offenses)?;
+                }
             }
         }
         Some(Self {
@@ -52,10 +70,13 @@ impl Record {
         }
         let mut out = String::new();
         base.write(&mut out);
-        for (cop, (checksum, offenses)) in &self.externals {
-            wire::line(&mut out, ["external", cop, checksum]);
-            for offense in offenses {
+        for (cop, external) in &self.externals {
+            wire::line(&mut out, ["external", cop, &external.checksum]);
+            for offense in &external.offenses {
                 wire::write_offense(&mut out, offense);
+            }
+            for (cop, allowed) in &external.allowed {
+                wire::write_allowed(&mut out, cop, allowed);
             }
         }
         Some(out)
@@ -73,7 +94,7 @@ impl Record {
         let stale = |(cop, checksum): &(&String, &String)| {
             self.externals
                 .get(*cop)
-                .is_none_or(|(known, _)| known != *checksum)
+                .is_none_or(|known| known.checksum != **checksum)
         };
         let stale: Vec<String> = externals
             .filter(stale)
@@ -99,8 +120,15 @@ impl Record {
             let offenses = std::mem::take(&mut rest.offenses);
             let (its, others) = offenses.into_iter().partition(|o| *o.cop == **cop);
             rest.offenses = others;
-            let checksum = checksums.get(cop).cloned().unwrap_or_default();
-            self.externals.insert(cop.clone(), (checksum, its));
+            let allowed = std::mem::take(&mut rest.allowed);
+            let (allowed, others) = allowed.into_iter().partition(|(of, _)| **of == **cop);
+            rest.allowed = others;
+            let external = External {
+                checksum: checksums.get(cop).cloned().unwrap_or_default(),
+                offenses: its,
+                allowed,
+            };
+            self.externals.insert(cop.clone(), external);
         }
         match (&mut self.base, part) {
             (Some(base), Part::Some(_)) => {
@@ -113,8 +141,9 @@ impl Record {
 
     pub(super) fn into_block(self) -> Option<Block> {
         let mut block = self.base?;
-        for (_, (_, offenses)) in self.externals {
-            block.offenses.extend(offenses);
+        for external in self.externals.into_values() {
+            block.offenses.extend(external.offenses);
+            block.allowed.extend(external.allowed);
         }
         Some(block)
     }

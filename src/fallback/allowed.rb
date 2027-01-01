@@ -39,8 +39,10 @@ module Rustycop
       state.each(&:clear)
     end
 
-    # The notes since `start`, by cop.
-    def take
+    # The notes since `start`, by cop. Each fragment of Ruby in a file gets a cop of its own, which
+    # matters to those that compare arrays.
+    def take(fragments = 1)
+      @notes.each { |cop, notes| note(cop, 'unknown') if notes.any? { |kind,| kind == 'array' } } if fragments > 1
       # A cop that went around the methods below.
       state.flat_map(&:keys).each { |cop| note(cop, 'unknown') }
       @notes

@@ -341,13 +341,17 @@ impl Cx<'_> {
     /// Where the Ruby gives a String instead of a Symbol, RuboCop notes `nil`:
     /// say `""`.
     #[inline]
-    pub fn style_detected(&mut self, option: &'static str, styles: &[&'static str]) {
+    pub fn style_detected<S: Into<Cow<'static, str>> + AsRef<str> + Clone>(
+        &mut self,
+        option: impl Into<Cow<'static, str>> + AsRef<str>,
+        styles: &[S],
+    ) {
         if let [style] = styles
-            && self.scratch.allowed[self.cop].is_just(style)
+            && self.scratch.allowed[self.cop].is_just(option.as_ref(), style.as_ref())
         {
             return;
         }
-        self.allowed().styles(option, styles.iter().copied());
+        self.allowed().styles(option, styles.iter().cloned());
     }
 
     /// `array_style_detected`, for an array in percent syntax or in brackets.
@@ -357,7 +361,7 @@ impl Cx<'_> {
 
     /// What `Layout/SpaceBeforeBlockBraces` notes of empty braces: their style, and
     /// whether it is the one that config asks for.
-    pub fn empty_braces_detected(&mut self, used: &'static str, enforced: bool) {
+    pub fn empty_braces_detected(&mut self, used: impl Into<Cow<'static, str>>, enforced: bool) {
         self.allowed().empty_braces(used, enforced);
     }
 }
