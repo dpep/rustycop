@@ -182,6 +182,14 @@
 "source": [
 "b",
 ""],
+"offenses": []},
+{"spec": "ours/Naming/FileName.rb:84", "ruby": "3.4", "file": "lib/a/b.rb", "config": {"Naming/FileName":{"ExpectMatchingDefinition":true}},
+"source": [
+"module begin",
+"  A",
+"end::B",
+"end",
+""],
 "offenses": []}
 ]
 }

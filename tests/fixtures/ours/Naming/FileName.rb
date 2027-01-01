@@ -81,3 +81,8 @@ end
 b
 #--- {"file": "lib/a.b", "config": {"Regex": "^a$"}}
 b
+#--- {"file":"lib/a/b.rb","config":{"ExpectMatchingDefinition":true}}
+module begin
+  A
+end::B
+end

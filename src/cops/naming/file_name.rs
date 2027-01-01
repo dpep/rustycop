@@ -171,7 +171,8 @@ impl FileName {
             let (around, name) = match node.kind() {
                 Kind::Const => (node.namespace(), node.name()),
                 Kind::Send => (node.receiver(), node.method_name()),
-                _ => return,
+                // Ruby takes any node apart like a constant here.
+                _ => (node.first_child(), None),
             };
             if let Some(name) = name {
                 self.take(name, expected);
