@@ -490,6 +490,11 @@ impl CopConfig {
         self.config.all_cops(key)
     }
 
+    /// A file's path for a message: relative to the working directory.
+    pub fn smart_path(&self, path: &str) -> String {
+        self.config.env.smart(path)
+    }
+
     /// What paths in config are relative to.
     pub(crate) fn project(&self) -> (&str, &Env) {
         (&self.config.base_dir, &self.config.env)
