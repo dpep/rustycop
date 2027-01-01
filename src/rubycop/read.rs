@@ -5,7 +5,6 @@ use super::ir::{Place, Refusal, Requirement};
 use crate::cop::{CopMeta, Severity};
 use crate::tree::{Ast, Kind, Node, RubyVersion};
 use rustc_hash::{FxHashMap, FxHashSet};
-use std::rc::Rc;
 use std::sync::Arc;
 
 /// Mixins of RuboCop that add methods and nothing else. Without their source,
@@ -134,8 +133,12 @@ pub(super) enum MemberKind<'l> {
 impl Library {
     pub(super) fn read(cops: &[(&str, &str)], others: &[(&str, &str)]) -> Self {
         let mut library = Self::default();
-        for (n, (path, code)) in cops.iter().chain(others).enumerate() {
-            match Ast::of(path, (*code).to_owned(), RubyVersion(3, 4)) {
+        let files: Vec<_> = cops.iter().chain(others).collect();
+        let trees = super::each(&files, |(path, code)| {
+            Ast::of(path, (*code).to_owned(), RubyVersion(3, 4))
+        });
+        for (n, ((path, _), tree)) in files.into_iter().zip(trees).enumerate() {
+            match tree {
                 Ok(ast) => {
                     library.cops += usize::from(n < cops.len());
                     library.files.push(File {
@@ -548,7 +551,7 @@ pub(super) fn plain_class<'l>(
 pub(super) struct NodeClasses<'l> {
     /// By the type of node.
     pub(super) of: Vec<Option<usize>>,
-    pub(super) parts: Vec<Rc<Parts<'l>>>,
+    pub(super) parts: Vec<Arc<Parts<'l>>>,
 }
 
 impl<'l> NodeClasses<'l> {
@@ -589,7 +592,7 @@ impl<'l> NodeClasses<'l> {
                 reader.is_plain = true;
                 let mut parts = reader.class(class);
                 resolve_aliases(&mut parts.members);
-                classes.parts.push(Rc::new(parts));
+                classes.parts.push(Arc::new(parts));
                 known.push(path);
                 Some(known.len() - 1)
             });

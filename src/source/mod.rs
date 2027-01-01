@@ -5,7 +5,8 @@ mod token;
 
 pub use token::{Token, TokenKind};
 
-use std::cell::{Cell, OnceCell};
+use std::sync::OnceLock;
+use std::sync::atomic::{AtomicU32, Ordering};
 
 /// The path of code that is in no file, as RuboCop has it.
 pub(crate) const NO_FILE: &str = "(string)";
@@ -96,9 +97,9 @@ pub struct Source {
     /// A column is its byte offset in the line.
     single_byte: bool,
     binary: bool,
-    lines: OnceCell<Vec<u32>>,
+    lines: OnceLock<Vec<u32>>,
     /// The line last asked for: the next is often the same.
-    last_line: Cell<u32>,
+    last_line: AtomicU32,
     /// Where `__END__` starts.
     data: Option<u32>,
 }
@@ -194,12 +195,12 @@ impl Source {
 
     /// The 1-based line holding this offset.
     pub fn line(&self, offset: u32) -> u32 {
-        let last = self.last_line.get();
+        let last = self.last_line.load(Ordering::Relaxed);
         if last != 0 && self.is_on_line(offset, last) {
             return last;
         }
         let line = self.line_starts().partition_point(|&start| start <= offset) as u32;
-        self.last_line.set(line);
+        self.last_line.store(line, Ordering::Relaxed);
         line
     }
 

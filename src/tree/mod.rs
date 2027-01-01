@@ -14,7 +14,7 @@ pub(crate) use kind::Shape;
 pub use node::{Children, Descendants, Literal, Node, Slot, Slots};
 
 use crate::source::{Comment, Source, Span, Token};
-use std::cell::OnceCell;
+use std::sync::OnceLock;
 
 /// A node's place in its file. Per-file state keeps these, not `Node`s.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -200,13 +200,13 @@ pub struct Ast {
     version: RubyVersion,
     tree: Tree,
     comment_spans: Vec<Span>,
-    comments: OnceCell<Vec<Comment>>,
+    comments: OnceLock<Vec<Comment>>,
     /// Collected during the parse, or else by another one on first use.
-    tokens: OnceCell<Vec<Token>>,
+    tokens: OnceLock<Vec<Token>>,
     /// The last file's, for its memory.
     old_tokens: Vec<Token>,
     warnings: Vec<Diagnostic>,
-    scopes: OnceCell<crate::scopes::Table>,
+    scopes: OnceLock<crate::scopes::Table>,
 }
 
 impl Ast {
@@ -251,13 +251,13 @@ impl Ast {
     fn clear(&mut self) {
         self.tree.clear();
         self.comment_spans.clear();
-        self.comments = OnceCell::new();
+        self.comments = OnceLock::new();
         if let Some(mut tokens) = self.tokens.take() {
             tokens.clear();
             self.old_tokens = tokens;
         }
         self.warnings.clear();
-        self.scopes = OnceCell::new();
+        self.scopes = OnceLock::new();
     }
 
     /// The file's variables, worked out on first use.
@@ -279,7 +279,7 @@ impl Ast {
         let parsed = prism::Parsed::new(bytes, &options, collected.as_mut());
         if let Some(mut collected) = collected {
             prism::tidy_tokens(bytes, &mut collected);
-            self.tokens = OnceCell::from(collected);
+            self.tokens = OnceLock::from(collected);
         }
         self.comment_spans.extend(parsed.comments());
         let keep = |problem: prism::Problem| Diagnostic {

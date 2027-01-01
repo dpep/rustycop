@@ -32,14 +32,15 @@ pub use ir::Refusal;
 
 use crate::config::ConfigError;
 use crate::cop::{Cop, CopDef, CopMeta, Cx, Interests};
+use crate::engine::in_parallel;
 use crate::tree::{Kind, Node, NodeId};
 use ir::{Callee, Program};
 use read::{Library, NodeClasses};
 use run::Run;
 use settings::Settings;
 use std::cell::Cell;
+use std::ops::ControlFlow;
 use std::panic::{AssertUnwindSafe, catch_unwind};
-use std::rc::Rc;
 use std::sync::Arc;
 use value::{Const, Value};
 
@@ -85,15 +86,34 @@ fn found(library: &Library) -> Vec<Found> {
     everywhere.extend(read::changes_rubocop(library, &modules));
     everywhere.extend(read::unnamed_cops(library));
     let nodes = NodeClasses::read(library, &modules);
-    let cops = read::cops(library, &modules).into_iter();
-    cops.map(|cop| Found {
+    let cops = read::cops(library, &modules);
+    each(&cops, |&cop| Found {
         name: read::cop_name(&modules[cop].path),
         cop: match everywhere.is_empty() {
             true => compile(library, &modules, &nodes, cop),
             false => Err(everywhere.clone()),
         },
     })
-    .collect()
+}
+
+/// Does this for all of them on several threads, and keeps their order.
+fn each<T: Sync, R: Send>(items: &[T], work: impl Fn(&T) -> R + Sync) -> Vec<R> {
+    // More threads add to the CPU time and hardly shorten the wait.
+    let threads = std::thread::available_parallelism()
+        .map_or(1, usize::from)
+        .min(4);
+    let mut done = Vec::with_capacity(items.len());
+    in_parallel(
+        items,
+        threads,
+        |_| 0,
+        |_, item| work(item),
+        |_, result| {
+            done.push(result);
+            ControlFlow::Continue(())
+        },
+    );
+    done
 }
 
 impl RubyCop {
@@ -161,7 +181,7 @@ fn compile<'l>(
     if !refusals.is_empty() {
         return Err(refusals);
     }
-    let parts = Rc::new(parts);
+    let parts = Arc::new(parts);
     let mut lowerer = lower::Lowerer::new(library, modules, nodes, parts.clone());
     let mut method = |name: &str| match lowerer.callee(name) {
         Some(Ok(Callee::Method(index))) => Ok(Some(index)),

@@ -16,7 +16,7 @@ use super::value::Const;
 use crate::pattern::{Pattern, is_predicate};
 use crate::tree::{Kind, Literal, Node};
 use rustc_hash::FxHashMap;
-use std::rc::Rc;
+use std::sync::Arc;
 
 /// A constant found: its index, or why it has no value.
 type Constant = Result<usize, String>;
@@ -36,7 +36,7 @@ pub(super) struct Lowerer<'x, 'l> {
     modules: &'x Modules<'l>,
     nodes: &'x NodeClasses<'l>,
     /// By their place in `Program::types`.
-    parts: Vec<Rc<Parts<'l>>>,
+    parts: Vec<Arc<Parts<'l>>>,
     /// Which of them is being read.
     class: usize,
     /// The classes of `parts` by their place in `modules`, and those of `nodes`.
@@ -113,7 +113,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         library: &'l Library,
         modules: &'x Modules<'l>,
         nodes: &'x NodeClasses<'l>,
-        parts: Rc<Parts<'l>>,
+        parts: Arc<Parts<'l>>,
     ) -> Self {
         let program = Program {
             files: library.files.iter().map(|file| file.path.clone()).collect(),
@@ -157,7 +157,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
 
     // --- members ---
 
-    fn parts(&self) -> &Rc<Parts<'l>> {
+    fn parts(&self) -> &Arc<Parts<'l>> {
         &self.parts[self.class]
     }
 
@@ -495,7 +495,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         }
     }
 
-    fn add(&mut self, parts: Rc<Parts<'l>>) {
+    fn add(&mut self, parts: Arc<Parts<'l>>) {
         let paths = parts.chain.iter();
         self.program.types.push(Type {
             paths: paths.map(|home| self.modules[*home].path.clone()).collect(),
@@ -512,7 +512,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         let class = self.parts.len();
         let found = match plain_class(self.library, self.modules, module) {
             Ok(parts) => {
-                self.add(Rc::new(parts));
+                self.add(Arc::new(parts));
                 Ok(class)
             }
             Err(refusal) => Err(refusal),
