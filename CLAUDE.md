@@ -31,6 +31,6 @@ anything structural; keep it in step with the code, in the same commit.
 
 ## Improving how we work
 
-From time to time, and whenever something feels slow or comes up twice, stop and look at the process itself: what do we
-wait for, redo, or find out too late? Measure before changing anything, as the cause is rarely the obvious one. Fix it
-for everyone, in the gate, a script or a doc, and not with a workaround of your own.
+At milestones, and whenever something is slow or comes up twice, look at the process itself: what do we wait for, redo,
+or find out too late? Measure before changing anything; the cause is often not the obvious one. Fix it where everyone
+benefits (the gate, a script, a doc), not with a private workaround.
