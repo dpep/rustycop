@@ -2492,9 +2492,71 @@ impl<'t> Lower<'t> {
     }
 
     fn interpolated_regexp(&mut self, begin: Span, parts: List<'_>, closing: Span) -> Id {
+        if self.is_invalid_regexp(parts, closing) {
+            self.differs.get_or_insert("an invalid regexp");
+        }
         let (id, end) = self.open_regexp(begin, closing);
         self.parts(parts, self.slice(begin));
         self.close_regexp(id, begin, end, closing)
+    }
+
+    /// RuboCop compiles a regexp of which it knows all the text, and takes a mistake in it
+    /// for one of syntax. Ruby finds that only when it runs.
+    fn is_invalid_regexp(&self, parts: List<'_>, closing: Span) -> bool {
+        let mut text = Vec::new();
+        if !parts
+            .iter()
+            .all(|part| self.add_static_text(part, &mut text))
+        {
+            return false;
+        }
+        let mut code = vec![b'/'];
+        let mut is_escaped = false;
+        for (at, &byte) in text.iter().enumerate() {
+            let is_special = match byte {
+                b'/' => true,
+                b'#' => matches!(text.get(at + 1), Some(b'{' | b'@' | b'$')),
+                _ => false,
+            };
+            if is_special && !is_escaped {
+                code.push(b'\\');
+            }
+            is_escaped = byte == b'\\' && !is_escaped;
+            code.push(byte);
+        }
+        code.push(b'/');
+        code.extend(&self.source[closing.start as usize + 1..closing.end as usize]);
+        let options = prism::Options {
+            version: self.version.grammar(),
+            lock_encoding: true,
+        };
+        prism::Parsed::new(&code, &options, None)
+            .errors()
+            .next()
+            .is_some()
+    }
+
+    /// `static_string` of the parser gem's builder. `false` if only Ruby knows the text.
+    fn add_static_text(&self, part: Syn<'_>, text: &mut Vec<u8>) -> bool {
+        let inside = match part.any() {
+            Any::String(n) => {
+                text.extend(n.unescaped());
+                return true;
+            }
+            Any::SourceFile(_) => {
+                text.extend(self.path.as_bytes());
+                return true;
+            }
+            Any::EmbeddedStatements(n) => n.statements(),
+            Any::Parentheses(n) => match n.body().map(Syn::any) {
+                Some(Any::Statements(body)) => Some(body),
+                Some(_) => return false,
+                None => None,
+            },
+            _ => return false,
+        };
+        let mut inside = inside.into_iter().flat_map(|body| body.body().iter());
+        inside.all(|part| self.add_static_text(part, text))
     }
 
     fn open_regexp(&mut self, begin: Span, closing: Span) -> (Id, Span) {

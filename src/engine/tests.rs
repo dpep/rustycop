@@ -93,6 +93,21 @@ fn what_older_parsers_read_differently_is_left_to_rubocop() {
     ] {
         assert!(!left((3, 2), same), "{same}");
     }
+    for (regexp, is_valid) in [
+        ("/#{})/", false),
+        ("/[#{}]/", false),
+        ("/#{\"(\"}#{\"a\"; \"b\"}/", false),
+        ("%r{[z#{(\"-a\")}]}", false),
+        ("/#{a})/", true),
+        ("/#{:a})/", true),
+        ("/#{}\\//i", true),
+        ("%r{/#{\"#\"}[{]a}", true),
+        ("/#{\"(\"})/x", true),
+    ] {
+        for ruby in [(2, 7), (3, 4)] {
+            assert_eq!(left(ruby, regexp), !is_valid, "{regexp}");
+        }
+    }
 }
 
 #[test]
