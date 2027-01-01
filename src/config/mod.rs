@@ -1,13 +1,40 @@
 //! `.rubocop.yml`, read the way RuboCop reads it.
+#![allow(unused_imports)]
 
-mod glob;
-mod paths;
+mod gems;
+pub(crate) mod glob;
+mod loader;
+mod merge;
+mod obsoletion;
+pub(crate) mod paths;
 mod regexp;
+mod registry;
+mod ruby_cops;
+mod selection;
+mod similar;
+mod store;
+mod target;
+#[cfg(test)]
+mod tests;
+mod validate;
 mod value;
-mod yaml;
+pub(crate) mod yaml;
+
+pub(crate) use gems::Lockfile;
+pub(crate) use loader::{Extension, LoadError, LoadOptions};
+pub(crate) use registry::{Registry, RubyVersion, department_of};
+pub(crate) use selection::{CopMask, CopSet, Selection};
+pub(crate) use similar::similar;
+pub(crate) use store::ConfigStore;
 
 pub use regexp::RubyRegex;
 pub use value::{Map, Value};
+
+use crate::cop::Severity;
+use loader::Defaults;
+use paths::Env;
+use std::sync::{Arc, OnceLock};
+use target::{Place, TargetRuby};
 
 #[derive(Debug)]
 pub struct ConfigError(pub String);
@@ -20,20 +47,254 @@ impl std::fmt::Display for ConfigError {
 
 impl std::error::Error for ConfigError {}
 
-/// One cop's options, with a way to read the others'.
-#[derive(Clone, Debug)]
-pub struct CopConfig {}
+/// The settings for the files under one config file, defaults included.
+#[derive(Debug)]
+pub(crate) struct Config {
+    hash: Map,
+    path: String,
+    base_dir: String,
+    project_root: Option<String>,
+    env: Env,
+    defaults: Arc<Defaults>,
+    target_ruby: TargetRuby,
+    target_rails: OnceLock<f64>,
+}
 
-impl CopConfig {
-    pub fn get(&self, _key: &str) -> Option<&Value> {
-        unimplemented!()
+impl Config {
+    /// RuboCop's defaults with `yaml` on top, as if it were `.rubocop.yml` in
+    /// the working directory. For tests of the engine and of cops.
+    pub(crate) fn from_yaml(yaml: &str) -> Result<Arc<Self>, ConfigError> {
+        store::from_yaml(yaml).map_err(|e| ConfigError(e.to_string()))
     }
 
-    pub fn for_cop(&self, _name: &str) -> CopConfig {
-        unimplemented!()
+    pub(crate) fn registry(&self) -> &Registry {
+        &self.defaults.registry
+    }
+
+    /// Plugins and required Ruby code.
+    pub(crate) fn extensions(&self) -> &[Extension] {
+        &self.defaults.extensions
+    }
+
+    pub(crate) fn path(&self) -> &str {
+        &self.path
+    }
+
+    /// The raw section, without its department's settings.
+    pub(crate) fn section(&self, name: &str) -> Option<&Map> {
+        self.hash.section(name)
+    }
+
+    pub(crate) fn all_cops(&self, key: &str) -> Option<&Value> {
+        self.hash.section("AllCops")?.get(key)
+    }
+
+    pub(crate) fn is_set(&self, key: &str) -> bool {
+        self.all_cops(key).is_some_and(Value::is_truthy)
+    }
+
+    /// The target as `(3, 4)`.
+    pub(crate) fn target_ruby(&self) -> RubyVersion {
+        let text = format!("{:?}", self.target_ruby.version);
+        registry::ruby_version(&text).unwrap_or((2, 7))
+    }
+
+    /// Fails for a parser engine that can't read the target version.
+    pub(crate) fn check_parser_engine(&self) -> Result<(), LoadError> {
+        let engine = self.all_cops("ParserEngine").map(Value::to_string);
+        let engine = engine.unwrap_or_default();
+        target::check_parser_engine(&engine, &self.target_ruby).map_err(LoadError::Invalid)
+    }
+
+    pub(crate) fn target_rails(&self) -> f64 {
+        *self.target_rails.get_or_init(|| {
+            let place = Place {
+                env: &self.env,
+                path: Some(&self.path),
+                base_dir: &self.base_dir,
+                project_root: self.project_root.as_deref(),
+            };
+            target::target_rails(self.hash.section("AllCops"), &place)
+        })
+    }
+
+    /// `Config#for_cop`: the cop's section with `Enabled` worked out.
+    pub(crate) fn for_cop(&self, name: &str) -> Map {
+        let mut options = self.hash.section(name).cloned().unwrap_or_default();
+        options.insert("Enabled", self.enabled_setting(name));
+        for old in self.defaults.obsoletions.old_names(name) {
+            for (key, value) in self.hash.section(old).into_iter().flat_map(Map::iter) {
+                options.insert(key, value.clone());
+            }
+        }
+        options
+    }
+
+    /// `true`, `false`, `pending` or `preview`.
+    fn enabled_setting(&self, name: &str) -> Value {
+        let set = self.hash.section(name).and_then(|o| o.get("Enabled"));
+        if set == Some(&Value::Bool(true)) || name == "Lint/Syntax" {
+            return Value::Bool(true);
+        }
+        let enabled = match set {
+            Some(value) => value.clone(),
+            None => Value::Bool(!self.is_set("DisabledByDefault")),
+        };
+        if enabled.as_str() == Some("override_department") {
+            return Value::Bool(true);
+        }
+        if department_of(name).is_some_and(|dept| merge::is_disabled(&self.hash, dept)) {
+            return Value::Bool(false);
+        }
+        enabled
+    }
+
+    /// `Config#for_badge`: the cop's settings over its department's.
+    pub(crate) fn options(&self, name: &str) -> Map {
+        let cop = self.for_cop(name);
+        let Some(department) = department_of(name).and_then(|d| self.hash.section(d)) else {
+            return cop;
+        };
+        let mut merged = department.clone();
+        for (key, value) in cop {
+            let value = match (key.as_str(), department.get("Exclude")) {
+                ("Exclude", Some(ours)) if ours.is_truthy() && value.is_truthy() => {
+                    merge::union(ours, &value)
+                }
+                _ => value,
+            };
+            merged.insert(key, value);
+        }
+        merged
+    }
+
+    /// The severity a cop's offenses get when the cop doesn't say.
+    pub(crate) fn default_severity(name: &str) -> Severity {
+        match name {
+            "Lint/Syntax" => Severity::Fatal,
+            _ if department_of(name) == Some("Lint") => Severity::Warning,
+            _ => Severity::Convention,
+        }
+    }
+
+    /// The cop's `Severity` setting, which beats what the cop asks for.
+    pub(crate) fn severity(&self, name: &str) -> Option<Severity> {
+        parse_severity(&self.options(name).get("Severity")?.to_string())
+    }
+
+    /// The config's path for messages.
+    pub(crate) fn smart_path(&self) -> String {
+        self.env.smart(&self.path)
+    }
+
+    /// Cops that are pending and not decided on.
+    pub(crate) fn undecided_cops(&self) -> Vec<(&str, String)> {
+        let is_undecided = |name: &str, options: &Map| {
+            options.get("Enabled").and_then(Value::as_str) == Some("pending")
+                && !department_of(name).is_some_and(|dept| merge::is_disabled(&self.hash, dept))
+                && match self.new_cops_setting(name).as_str() {
+                    "enable" | "disable" => false,
+                    "" | "pending" => true,
+                    version => !self.added_by(name, version),
+                }
+                && self.registry().index(name).is_some()
+        };
+        self.hash
+            .iter()
+            .filter_map(|(name, options)| Some((name, options.as_map()?)))
+            .filter(|(name, options)| is_undecided(name, options))
+            .map(|(name, options)| {
+                let added = options.get("VersionAdded").filter(|v| v.is_truthy());
+                (name, added.map_or("N/A".into(), Value::to_string))
+            })
+            .collect()
+    }
+
+    /// `NewCops` for a cop's department, or for all.
+    fn new_cops_setting(&self, name: &str) -> String {
+        department_of(name)
+            .and_then(|dept| self.hash.section(dept)?.get("NewCops"))
+            .filter(|value| value.is_truthy())
+            .or_else(|| self.all_cops("NewCops"))
+            .map(Value::to_string)
+            .unwrap_or_default()
+    }
+
+    fn enables_new_cop(&self, name: &str) -> bool {
+        match self.new_cops_setting(name).as_str() {
+            "enable" => true,
+            "" | "pending" | "disable" => false,
+            version => self.added_by(name, version),
+        }
+    }
+
+    /// Whether the cop existed in `version`.
+    fn added_by(&self, name: &str, version: &str) -> bool {
+        let added = self.hash.section(name).and_then(|o| o.get("VersionAdded"));
+        let parse = |text: &str| {
+            let numeric = text.starts_with(|c: char| c.is_ascii_digit());
+            numeric.then(|| gems::GemVersion::parse(text)).flatten()
+        };
+        match (added.and_then(|a| parse(&a.to_string())), parse(version)) {
+            (Some(added), Some(version)) => added <= version,
+            _ => false,
+        }
+    }
+
+    /// One cop's settings, as cops read them.
+    pub(crate) fn cop(self: &Arc<Self>, name: &str) -> CopConfig {
+        CopConfig {
+            options: Arc::new(self.options(name)),
+            config: self.clone(),
+        }
+    }
+}
+
+pub(crate) fn parse_severity(name: &str) -> Option<Severity> {
+    Some(match name {
+        "info" => Severity::Info,
+        "refactor" => Severity::Refactor,
+        "convention" => Severity::Convention,
+        "warning" => Severity::Warning,
+        "error" => Severity::Error,
+        "fatal" => Severity::Fatal,
+        _ => return None,
+    })
+}
+
+/// One cop's options, with a way to read the others'.
+#[derive(Clone, Debug)]
+pub struct CopConfig {
+    options: Arc<Map>,
+    config: Arc<Config>,
+}
+
+impl CopConfig {
+    /// The option, from the cop's section or its department's.
+    pub fn get(&self, key: &str) -> Option<&Value> {
+        self.options.get(key)
+    }
+
+    pub fn for_cop(&self, name: &str) -> CopConfig {
+        self.config.cop(name)
+    }
+
+    /// Whether `name` is switched on, as RuboCop's `config.cop_enabled?`. A
+    /// pending cop counts.
+    pub fn is_enabled(&self, name: &str) -> bool {
+        self.config.enabled_setting(name).is_truthy()
+    }
+
+    /// An `AllCops` setting.
+    pub fn all_cops(&self, key: &str) -> Option<&Value> {
+        self.config.all_cops(key)
     }
 
     pub fn target_ruby(&self) -> (u8, u8) {
-        unimplemented!()
+        self.config.target_ruby()
+    }
+
+    pub fn target_rails(&self) -> f64 {
+        self.config.target_rails()
     }
 }

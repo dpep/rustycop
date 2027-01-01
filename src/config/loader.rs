@@ -1,0 +1,772 @@
+//! Loading and inheriting config files. Follows `ConfigLoader`,
+//! `ConfigLoaderResolver` and the plugin `ConfigurationIntegrator`.
+
+use super::gems::{Gems, InstalledGem};
+use super::glob::{dir_glob, is_glob};
+use super::merge::{
+    MergeOptions, apply_preview, merge, override_department_setting_for_cops,
+    override_enabled_for_disabled_departments, union, with_preview_exclude,
+};
+use super::obsoletion::Obsoletions;
+use super::paths::{
+    Env, basename, dirname, exists, expand_from, find_last_upwards, find_upwards, is_absolute,
+    is_remote, join, relative,
+};
+use super::registry::{CopInfo, Registry};
+use super::ruby_cops;
+use super::target::{self, Place, TargetRuby};
+use super::validate;
+use super::value::{Map, Value};
+use super::yaml;
+use std::collections::HashMap;
+use std::sync::Arc;
+
+pub(crate) const DOTFILE: &str = ".rubocop.yml";
+/// Stands for RuboCop's own `config/default.yml`.
+pub(crate) const DEFAULT_FILE: &str = "config/default.yml";
+const DEFAULT_YML: &str = include_str!("data/default.yml");
+
+/// Why a config can't be used. RuboCop prints most of these after `Error: `.
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) enum LoadError {
+    Invalid(String),
+    /// Printed bare.
+    NotFound(String),
+}
+
+impl std::fmt::Display for LoadError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Invalid(message) => write!(f, "Error: {message}"),
+            Self::NotFound(message) => f.write_str(message),
+        }
+    }
+}
+
+pub(crate) fn invalid<T>(message: impl Into<String>) -> Result<T, LoadError> {
+    Err(LoadError::Invalid(message.into()))
+}
+
+fn cannot_load<T>(feature: &str) -> Result<T, LoadError> {
+    Err(LoadError::NotFound(format!(
+        "cannot load such file -- {feature}"
+    )))
+}
+
+/// Command line switches that change how config is read.
+#[derive(Clone, Debug, Default)]
+pub(crate) struct LoadOptions {
+    pub(crate) enable_all_cops: bool,
+    pub(crate) disable_all_cops: bool,
+    pub(crate) ignore_parent_exclusion: bool,
+    pub(crate) ignore_unrecognized_cops: bool,
+    pub(crate) preview: Option<bool>,
+}
+
+/// An extension: a plugin, or Ruby code named by `require`.
+#[derive(Clone, Debug, PartialEq)]
+pub(crate) struct Extension {
+    pub(crate) name: String,
+    /// `None` for Ruby code outside a gem.
+    pub(crate) version: Option<String>,
+}
+
+/// RuboCop's defaults, with those of every loaded extension.
+#[derive(Clone, Debug)]
+pub(crate) struct Defaults {
+    pub(crate) hash: Map,
+    pub(crate) registry: Registry,
+    pub(crate) obsoletions: Obsoletions,
+    pub(crate) extensions: Vec<Extension>,
+    /// Ruby code we can't run was loaded, so an unknown cop may be real.
+    pub(crate) opaque: bool,
+}
+
+/// A loaded file before RuboCop's defaults are added.
+#[derive(Clone, Debug)]
+pub(crate) struct Layer {
+    pub(crate) hash: Map,
+    pub(crate) path: String,
+}
+
+pub(crate) struct Loader {
+    pub(crate) env: Env,
+    pub(crate) options: LoadOptions,
+    pub(crate) defaults: Arc<Defaults>,
+    /// For stderr, in RuboCop's words.
+    pub(crate) warnings: Vec<String>,
+    project_root: Option<Option<String>>,
+    gems: Option<Gems>,
+    /// `AllCops` keys set by the plugins of one list: the first one wins.
+    plugin_all_cops: Vec<String>,
+    /// The target that files around the config give, when config has none.
+    found_rubies: HashMap<String, TargetRuby>,
+}
+
+impl Loader {
+    pub(crate) fn new(env: Env, options: LoadOptions) -> Result<Self, LoadError> {
+        let Value::Map(mut hash) = yaml::parse(DEFAULT_YML).map_err(LoadError::Invalid)?.root
+        else {
+            return invalid("malformed defaults");
+        };
+        absolute_excludes(&mut hash, &env.cwd)?;
+        Ok(Self {
+            env,
+            options,
+            defaults: Arc::new(Defaults {
+                hash,
+                registry: Registry::core(),
+                obsoletions: Obsoletions::core(),
+                extensions: Vec::new(),
+                opaque: false,
+            }),
+            warnings: Vec::new(),
+            project_root: None,
+            gems: None,
+            plugin_all_cops: Vec::new(),
+            found_rubies: HashMap::new(),
+        })
+    }
+
+    /// The directory of the topmost Gemfile above the working directory.
+    pub(crate) fn project_root(&mut self) -> Option<String> {
+        let cwd = &self.env.cwd;
+        self.project_root
+            .get_or_insert_with(|| {
+                find_last_upwards("Gemfile", cwd, None)
+                    .or_else(|| find_last_upwards("gems.rb", cwd, None))
+                    .map(|path| dirname(&path).to_string())
+            })
+            .clone()
+    }
+
+    /// The config file for files in `dir`.
+    pub(crate) fn find_config(&mut self, dir: &str) -> String {
+        let root = self.project_root();
+        if let Some(path) = find_upwards(DOTFILE, dir, root.as_deref()) {
+            return path;
+        }
+        let env = &self.env;
+        let mut candidates = Vec::new();
+        if let Some(root) = &root {
+            candidates.push(join(root, ".config/.rubocop.yml"));
+            candidates.push(join(root, ".config/rubocop/config.yml"));
+        }
+        if let Some(home) = env.home() {
+            candidates.push(join(home, DOTFILE));
+        }
+        let xdg = env.expand(env.var("XDG_CONFIG_HOME").unwrap_or("~/.config"));
+        candidates.push(join(&xdg, "rubocop/config.yml"));
+        candidates
+            .into_iter()
+            .find(|path| exists(path))
+            .unwrap_or_else(|| DEFAULT_FILE.into())
+    }
+
+    pub(crate) fn base_dir(&self, path: &str) -> String {
+        base_dir(path, &self.env)
+    }
+
+    pub(crate) fn target_ruby(&mut self, hash: &Map, path: Option<&str>) -> TargetRuby {
+        let root = self.project_root();
+        let base = path.map_or_else(|| self.env.cwd.clone(), |path| self.base_dir(path));
+        let place = Place {
+            env: &self.env,
+            path,
+            base_dir: &base,
+            project_root: root.as_deref(),
+        };
+        target::configured_ruby(hash.section("AllCops"), &place).unwrap_or_else(|| {
+            let find = || target::discovered_ruby(&place);
+            self.found_rubies
+                .entry(base.clone())
+                .or_insert_with(find)
+                .clone()
+        })
+    }
+
+    /// `ConfigLoader.load_file`: one file and everything it inherits.
+    pub(crate) fn load_file(&mut self, path: &str, check: bool) -> Result<Layer, LoadError> {
+        let mut hash = self.read(path)?;
+
+        let plugins = hash.remove("plugins").map(|v| v.to_list());
+        self.load_plugins(&plugins.unwrap_or_default(), path)?;
+        let required = hash.remove("require").map(|v| v.to_list());
+        self.load_required(&required.unwrap_or_default(), path)?;
+
+        self.add_gem_parents(&mut hash)?;
+        self.inherit(&mut hash, path)?;
+        hash.remove("inherit_from");
+        self.qualify_keys(&mut hash, path)?;
+
+        if check {
+            self.check(&mut hash, path)?;
+        }
+        Ok(Layer {
+            hash,
+            path: path.into(),
+        })
+    }
+
+    fn read(&mut self, path: &str) -> Result<Map, LoadError> {
+        let Ok(bytes) = std::fs::read(path) else {
+            return Err(LoadError::NotFound(format!(
+                "Configuration file not found: {path}"
+            )));
+        };
+        let text = String::from_utf8_lossy(&bytes);
+        let smart = self.env.smart(path);
+        let text = without_erb(&text).ok_or_else(|| {
+            LoadError::Invalid(format!(
+                "{smart} contains ERB (`<% %>`), which needs Ruby to evaluate. rustycop can't read \
+                 it; write the values out, or run `rubocop`."
+            ))
+        })?;
+        let document =
+            yaml::parse(&text).map_err(|e| LoadError::Invalid(format!("({path}): {e}")))?;
+        for (key, first, second) in document.duplicates {
+            self.warnings.push(format!(
+                "{smart}:{first}: `{key}` is concealed by line {second}"
+            ));
+        }
+        match document.root {
+            Value::Map(map) => Ok(map),
+            value if !value.is_truthy() => Ok(Map::new()),
+            _ => invalid(format!("Malformed configuration in {path}")),
+        }
+    }
+
+    fn load_plugins(&mut self, plugins: &[Value], path: &str) -> Result<(), LoadError> {
+        self.plugin_all_cops.clear();
+        for plugin in plugins {
+            let (name, options) = match plugin {
+                Value::Str(name) => (name.clone(), None),
+                Value::Map(map) => {
+                    let Some((name, options)) = map.iter().next() else {
+                        continue;
+                    };
+                    (name.to_string(), options.as_map())
+                }
+                other => {
+                    return invalid(format!("unexpected plugin {} in {path}", other.inspect()));
+                }
+            };
+            let option = |key| options.and_then(|options| options.get(key));
+            if option("enabled").is_some_and(|enabled| !enabled.is_truthy()) {
+                continue;
+            }
+            let file = option("require_path")
+                .and_then(Value::as_str)
+                .unwrap_or(&name);
+            self.load_extension(&name, file, path, true)?;
+        }
+        Ok(())
+    }
+
+    fn load_required(&mut self, features: &[Value], path: &str) -> Result<(), LoadError> {
+        for feature in features {
+            let Some(feature) = feature.as_str() else {
+                return invalid(format!(
+                    "unexpected `require` {} in {path}",
+                    feature.inspect()
+                ));
+            };
+            self.load_extension(feature, feature, path, false)?;
+        }
+        Ok(())
+    }
+
+    /// A gem contributes its config. Other Ruby code can't be run here: its
+    /// cops are found by reading it, and they go to RuboCop.
+    fn load_extension(
+        &mut self,
+        name: &str,
+        file: &str,
+        config: &str,
+        as_plugin: bool,
+    ) -> Result<(), LoadError> {
+        if self.defaults.extensions.iter().any(|e| e.name == name) {
+            return Ok(());
+        }
+        let gem = if file.contains('/') {
+            None
+        } else {
+            self.find_gem(name)?
+        };
+        if let Some(gem) = gem {
+            if gem.is_plugin && !as_plugin {
+                self.warnings.push(format!(
+                    "{name} extension supports plugin, specify `plugins: {name}` instead of \
+                     `require: {name}` in {config}.\nFor more information, see \
+                     https://docs.rubocop.org/rubocop/plugin_migration_guide.html."
+                ));
+            }
+            return self.integrate_gem(&gem);
+        }
+        if as_plugin && !file.contains('/') {
+            return cannot_load(name);
+        }
+
+        let dir = if as_plugin {
+            &self.env.cwd
+        } else {
+            dirname(config)
+        };
+        let source = expand_from(file, dir);
+        let source = if exists(&source) && source.ends_with(".rb") {
+            source
+        } else {
+            format!("{source}.rb")
+        };
+        if file.starts_with(['.', '/']) && !exists(&source) {
+            return cannot_load(&join(dir, file));
+        }
+        let defaults = Arc::make_mut(&mut self.defaults);
+        for cop in ruby_cops::scan(&source) {
+            defaults.registry.add(
+                &cop.name,
+                CopInfo {
+                    corrects: Some(cop.corrects),
+                    min_ruby: None,
+                    max_ruby: None,
+                    origin: Some(source.clone()),
+                },
+            );
+        }
+        defaults.opaque = true;
+        defaults.extensions.push(Extension {
+            name: name.into(),
+            version: None,
+        });
+        Ok(())
+    }
+
+    pub(crate) fn find_gem(&mut self, name: &str) -> Result<Option<InstalledGem>, LoadError> {
+        let env = &self.env;
+        let gems = self.gems.get_or_insert_with(|| Gems::new(env));
+        gems.find(name, env).map_err(LoadError::Invalid)
+    }
+
+    fn integrate_gem(&mut self, gem: &InstalledGem) -> Result<(), LoadError> {
+        let file = join(&gem.dir, "config/default.yml");
+        let extension = Extension {
+            name: gem.name.clone(),
+            version: Some(gem.version.clone()),
+        };
+        if !exists(&file) {
+            let defaults = Arc::make_mut(&mut self.defaults);
+            defaults.opaque = true;
+            defaults.extensions.push(extension);
+            return Ok(());
+        }
+        // Registered first, so its own names are not taken for misplaced ones.
+        let names = self.read(&file)?;
+        let is_department = |key: &str| {
+            let prefix = format!("{key}/");
+            names.keys().any(|other| other.starts_with(&prefix))
+        };
+        let known = names
+            .keys()
+            .filter(|key| key.contains('/') && !is_department(key));
+        let known: Vec<&str> = known.collect();
+        let defaults = Arc::make_mut(&mut self.defaults);
+        let info = |corrects| CopInfo {
+            corrects,
+            min_ruby: None,
+            max_ruby: None,
+            origin: Some(gem.dir.clone()),
+        };
+        for cop in &known {
+            defaults.registry.add(cop, info(None));
+        }
+        for cop in ruby_cops::scan_gem(&gem.dir, &known) {
+            defaults.registry.add(&cop.name, info(Some(cop.corrects)));
+        }
+        // `inject_defaults!`, the older way, reads the file without inheritance.
+        let mut config = if gem.is_plugin {
+            self.load_file(&file, false)?.hash
+        } else {
+            names
+        };
+        let all_cops = self
+            .defaults
+            .hash
+            .section("AllCops")
+            .cloned()
+            .unwrap_or_default();
+        if gem.is_plugin {
+            let added = config.section("AllCops").cloned();
+            let merged = merge_all_cops(all_cops, added.as_ref(), &mut self.plugin_all_cops);
+            config.insert("AllCops", Value::Map(merged));
+        }
+        absolute_excludes(&mut config, &self.env.cwd)?;
+
+        let merged = self.merge_with_defaults(config, !gem.is_plugin, false);
+        let obsoletion = std::fs::read_to_string(join(&gem.dir, "config/obsoletion.yml"));
+
+        let defaults = Arc::make_mut(&mut self.defaults);
+        defaults.hash = if gem.is_plugin {
+            merge_plugin_config(&defaults.hash, merged)
+        } else {
+            merged
+        };
+        if let Ok(text) = obsoletion {
+            defaults
+                .obsoletions
+                .add(&text)
+                .map_err(LoadError::Invalid)?;
+        }
+        defaults.extensions.push(extension);
+        Ok(())
+    }
+
+    /// Turns `inherit_gem` into the first entries of `inherit_from`.
+    fn add_gem_parents(&mut self, hash: &mut Map) -> Result<(), LoadError> {
+        let Some(Value::Map(gems)) = hash.remove("inherit_gem") else {
+            return Ok(());
+        };
+        let mut parents = hash
+            .get("inherit_from")
+            .map(Value::to_list)
+            .unwrap_or_default();
+        for (name, paths) in gems {
+            if name == "rubocop" {
+                return invalid("can't inherit configuration from the rubocop gem");
+            }
+            let Some(gem) = self.find_gem(&name)? else {
+                return invalid(format!("Unable to find gem {name}; is the gem installed?"));
+            };
+            let paths = paths.to_list();
+            let paths = paths.iter().filter_map(Value::as_str);
+            let paths: Vec<Value> = paths.map(|path| Value::Str(join(&gem.dir, path))).collect();
+            parents.splice(0..0, paths);
+        }
+        hash.insert("inherit_from", Value::List(parents));
+        Ok(())
+    }
+
+    fn inherit(&mut self, hash: &mut Map, path: &str) -> Result<(), LoadError> {
+        let parents = hash
+            .get("inherit_from")
+            .map(Value::to_list)
+            .unwrap_or_default();
+        let mut bases = Vec::new();
+        for parent in &parents {
+            let Some(parent) = parent.as_str() else {
+                continue;
+            };
+            if is_remote(parent) {
+                return invalid(format!(
+                    "{} inherits from {parent}. rustycop does not fetch remote configuration; \
+                     save the file in the project and inherit from that.",
+                    self.env.smart(path)
+                ));
+            }
+            // Globs are relative to the working directory, and what they find
+            // is then read relative to this file.
+            let files = if is_glob(parent) {
+                dir_glob(parent, &self.env.cwd)
+            } else {
+                vec![parent.into()]
+            };
+            for file in files {
+                bases.push(self.load_file(&expand_from(&file, dirname(path)), true)?);
+            }
+        }
+        let preview = self.inherited_preview(hash, &bases);
+        for base in bases.iter().rev() {
+            override_department_setting_for_cops(&base.hash, hash);
+            override_enabled_for_disabled_departments(&base.hash, hash);
+            for (key, value) in base.hash.iter() {
+                let Value::Map(section) = value else {
+                    continue;
+                };
+                let old = hash.get(key);
+                let only_base_includes = section.contains_key("Include")
+                    && !old
+                        .and_then(Value::as_map)
+                        .and_then(|old| old.get("Include"))
+                        .is_some_and(Value::is_truthy);
+                let mut merged = match old {
+                    None => section.clone(),
+                    Some(Value::Map(old)) => {
+                        let mode = old.section("inherit_mode");
+                        let mode = mode.or_else(|| hash.section("inherit_mode"));
+                        let mode =
+                            with_preview_exclude(&mode.cloned().unwrap_or_default(), preview);
+                        let options = MergeOptions {
+                            inherit_mode: Some(&mode),
+                            unset_nil: false,
+                        };
+                        merge(section, old, options)
+                    }
+                    Some(other) => {
+                        let path = self.env.smart(path);
+                        return Err(validate::bad_section(key, other, &path));
+                    }
+                };
+                if only_base_includes {
+                    rebase_includes(&mut merged, &base.path, path);
+                }
+                hash.insert(key, Value::Map(merged));
+            }
+        }
+        Ok(())
+    }
+
+    fn inherited_preview(&self, hash: &Map, bases: &[Layer]) -> bool {
+        self.options.preview.unwrap_or_else(|| {
+            std::iter::once(hash)
+                .chain(bases.iter().rev().map(|base| &base.hash))
+                .find_map(|hash| hash.section("AllCops")?.get("Preview"))
+                == Some(&Value::Bool(true))
+        })
+    }
+
+    /// Gives bare cop names their department.
+    fn qualify_keys(&mut self, hash: &mut Map, path: &str) -> Result<(), LoadError> {
+        let keys: Vec<String> = hash.keys().map(str::to_string).collect();
+        let smart = self.env.smart(path);
+        for key in keys {
+            if self.defaults.obsoletions.names_cop(&key) {
+                continue;
+            }
+            let qualified = self.defaults.registry.qualify(&key, &smart, true);
+            let qualified = qualified.map_err(LoadError::Invalid)?;
+            self.warnings.extend(qualified.warnings);
+            if qualified.name != key
+                && let Some(value) = hash.remove(&key)
+            {
+                hash.insert(qualified.name, value);
+            }
+        }
+        Ok(())
+    }
+
+    /// `Config#check`
+    fn check(&mut self, hash: &mut Map, path: &str) -> Result<(), LoadError> {
+        if let Some(Value::Map(all_cops)) = hash.get_mut("AllCops") {
+            for key in ["Exclude", "Include"] {
+                let plural = format!("{key}s");
+                if let Some(value) = all_cops.remove(&plural) {
+                    all_cops.insert(key, value);
+                    self.warnings.push(format!(
+                        "{path} - AllCops/{plural} was renamed to AllCops/{key}"
+                    ));
+                }
+            }
+        }
+        validate::validate(self, hash, path)?;
+        absolute_excludes(hash, &self.base_dir(path))
+    }
+
+    /// `ConfigLoader.merge_with_default`
+    pub(crate) fn merge_with_defaults(
+        &self,
+        mut config: Map,
+        unset_nil: bool,
+        resolve_preview: bool,
+    ) -> Map {
+        let all_cops = config.section("AllCops");
+        let setting = |key| {
+            all_cops
+                .and_then(|a| a.get(key))
+                .is_some_and(Value::is_truthy)
+        };
+        let preview = resolve_preview
+            && self.options.preview.unwrap_or_else(|| {
+                all_cops.and_then(|a| a.get("Preview")) == Some(&Value::Bool(true))
+            });
+        let (disable, enable) = if self.options.disable_all_cops || self.options.enable_all_cops {
+            (self.options.disable_all_cops, self.options.enable_all_cops)
+        } else {
+            (setting("DisabledByDefault"), setting("EnabledByDefault"))
+        };
+
+        let mut defaults = self.defaults.hash.clone();
+        if resolve_preview {
+            apply_preview(&mut defaults, preview);
+        }
+        if disable || enable {
+            set_all_enabled(&mut defaults, !disable);
+        }
+        if disable {
+            self.handle_disabled_by_default(&mut config, &mut defaults);
+        }
+        override_enabled_for_disabled_departments(&defaults, &mut config);
+
+        let mode = config.section("inherit_mode").cloned().unwrap_or_default();
+        let mode = with_preview_exclude(&mode, preview);
+        let options = MergeOptions {
+            inherit_mode: Some(&mode),
+            unset_nil,
+        };
+        merge(&defaults, &config, options)
+    }
+
+    /// Only what the config names stays on. A department that is switched on
+    /// gets its real defaults back.
+    fn handle_disabled_by_default(&self, config: &mut Map, defaults: &mut Map) {
+        let departments = config.iter().filter(|(key, section)| {
+            let enabled = section.as_map().and_then(|section| section.get("Enabled"));
+            !key.contains('/') && enabled.is_some_and(Value::is_truthy)
+        });
+        for (department, _) in departments {
+            for (cop, options) in defaults.iter_mut() {
+                let inside = cop
+                    .strip_prefix(department)
+                    .is_some_and(|rest| rest.starts_with('/'));
+                let real = self
+                    .defaults
+                    .hash
+                    .section(cop)
+                    .and_then(|o| o.get("Enabled"));
+                if let (true, Value::Map(options), Some(real)) = (inside, options, real) {
+                    options.insert("Enabled", real.clone());
+                }
+            }
+        }
+        for (_, section) in config.iter_mut() {
+            if let Value::Map(section) = section
+                && !section.contains_key("Enabled")
+            {
+                section.insert("Enabled", Value::Bool(true));
+            }
+        }
+    }
+
+    /// The defaults on their own, for a project without config.
+    pub(crate) fn plain_defaults(&self) -> Map {
+        let mut hash = self.defaults.hash.clone();
+        apply_preview(&mut hash, self.options.preview == Some(true));
+        if self.options.disable_all_cops || self.options.enable_all_cops {
+            set_all_enabled(&mut hash, !self.options.disable_all_cops);
+        }
+        hash
+    }
+
+    /// The topmost config's `AllCops/Exclude` also applies below it.
+    pub(crate) fn add_parent_excludes(&mut self, layer: &mut Layer) -> Result<(), LoadError> {
+        let root = self.project_root();
+        let Some(top) = find_last_upwards(DOTFILE, &layer.path, root.as_deref()) else {
+            return Ok(());
+        };
+        if top == layer.path {
+            return Ok(());
+        }
+        let top = self.load_file(&top, true)?;
+        let excludes = top.hash.section("AllCops").and_then(|a| a.get("Exclude"));
+        let Some(Value::List(excludes)) = excludes.cloned() else {
+            return Ok(());
+        };
+        if layer.hash.section("AllCops").is_none() {
+            layer.hash.insert("AllCops", Value::Map(Map::new()));
+        }
+        if let Some(Value::Map(all_cops)) = layer.hash.get_mut("AllCops") {
+            let own = all_cops.get("Exclude").cloned().unwrap_or(Value::Null);
+            all_cops.insert("Exclude", union(&own, &Value::List(excludes)));
+        }
+        Ok(())
+    }
+}
+
+/// Paths in a `.rubocop*` file are relative to it. In any other file, and in
+/// the user's own `~/.rubocop.yml`, they are relative to the working directory.
+pub(crate) fn base_dir(path: &str, env: &Env) -> String {
+    let is_user_file = env.home().is_some_and(|home| path == join(home, DOTFILE));
+    if basename(path).starts_with(".rubocop") && !is_user_file {
+        dirname(path).into()
+    } else {
+        env.cwd.clone()
+    }
+}
+
+fn absolute_excludes(hash: &mut Map, base: &str) -> Result<(), LoadError> {
+    for (key, section) in hash.iter_mut() {
+        let Value::Map(section) = section else {
+            continue;
+        };
+        match section.get_mut("Exclude") {
+            None | Some(Value::Null) => {}
+            Some(Value::List(list)) => {
+                for entry in list {
+                    if let Value::Str(path) = entry
+                        && !is_absolute(path)
+                    {
+                        *path = expand_from(path, base);
+                    }
+                }
+            }
+            Some(other) => {
+                return invalid(format!(
+                    "`Exclude` of {key} must be a list, but is {}.",
+                    other.inspect()
+                ));
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Keeps an inherited `Include` pointing at the same files.
+fn rebase_includes(section: &mut Map, base_path: &str, path: &str) {
+    if !basename(base_path).starts_with(".rubocop") {
+        return;
+    }
+    if let Some(Value::List(includes)) = section.get_mut("Include") {
+        for include in includes {
+            if let Value::Str(pattern) = include {
+                *pattern = relative(&join(dirname(base_path), pattern), dirname(path));
+            }
+        }
+    }
+}
+
+fn set_all_enabled(hash: &mut Map, enabled: bool) {
+    for (_, section) in hash.iter_mut() {
+        if let Value::Map(section) = section {
+            section.insert("Enabled", Value::Bool(enabled));
+        }
+    }
+}
+
+/// A plugin adds to `AllCops` lists and sets other keys.
+fn merge_all_cops(mut all_cops: Map, added: Option<&Map>, set: &mut Vec<String>) -> Map {
+    for (key, value) in added.into_iter().flat_map(Map::iter) {
+        let merged = match (all_cops.get(key), value) {
+            (Some(old @ Value::List(_)), Value::List(_)) => union(old, value),
+            _ if set.iter().any(|k| k == key) => continue,
+            _ => value.clone(),
+        };
+        set.push(key.into());
+        all_cops.insert(key, merged);
+    }
+    all_cops
+}
+
+fn merge_plugin_config(defaults: &Map, plugin: Map) -> Map {
+    let mut result = defaults.clone();
+    for (key, value) in plugin {
+        let merged = match (key.as_str(), result.get(&key), value) {
+            ("AllCops", Some(Value::Map(old)), Value::Map(new)) => {
+                let mut all_cops = old.clone();
+                for (key, value) in new {
+                    all_cops.insert(key, value);
+                }
+                Value::Map(all_cops)
+            }
+            (_, Some(Value::Map(old)), Value::Map(new)) => {
+                Value::Map(merge(old, &new, MergeOptions::default()))
+            }
+            (_, _, value) => value,
+        };
+        result.insert(key, merged);
+    }
+    result
+}
+
+/// The text if it has no ERB to evaluate. `<%%` is an escaped `<%`.
+fn without_erb(text: &str) -> Option<String> {
+    let literal = text.replace("<%%", "\0");
+    (!literal.contains("<%")).then(|| literal.replace('\0', "<%"))
+}

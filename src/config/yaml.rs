@@ -159,7 +159,10 @@ impl Reader<'_, '_> {
             {
                 duplicates.push((text, first, key.line));
             }
-            let name = key.value.to_string();
+            let name = match key.value {
+                Value::Symbol(name) => format!(":{name}"),
+                other => other.to_string(),
+            };
             match (name.as_str(), node.value) {
                 ("<<", Value::Map(base)) if node.kind == NodeKind::Collection => {
                     for (key, value) in base {
@@ -364,17 +367,23 @@ pub(crate) fn emit(map: &Map) -> String {
     body.trim_start_matches([' ', '\n']).into()
 }
 
+fn plain(text: &str) -> Event {
+    Event::scalar(None, None, text, true, false, ScalarStyle::Any)
+}
+
 fn emit_map(map: &Map, events: &mut Vec<Event>) {
     events.push(Event::mapping_start(None, None, true, MappingStyle::Block));
     for (key, value) in map.iter() {
-        emit_str(key, events);
+        match key.strip_prefix(':') {
+            Some(_) => events.push(plain(key)),
+            None => emit_str(key, events),
+        }
         emit_value(value, events);
     }
     events.push(Event::mapping_end());
 }
 
 fn emit_value(value: &Value, events: &mut Vec<Event>) {
-    let plain = |text: &str| Event::scalar(None, None, text, true, false, ScalarStyle::Any);
     match value {
         Value::Null => events.push(plain("")),
         Value::Bool(b) => events.push(plain(&b.to_string())),
@@ -446,7 +455,7 @@ mod tests {
         parse(text).unwrap().root
     }
 
-    /// Types recorded from Psych by `tests/config/record.rb`.
+    /// Types recorded from Psych by `tests/config/scalars.rb`.
     #[test]
     fn scalars_get_psychs_types() {
         for line in include_str!("../../tests/config/scalars.tsv").lines() {

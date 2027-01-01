@@ -1,0 +1,15 @@
+Style/Linelength	Style/SingleLineMethods
+Style/StringLiteral	Style/StringLiterals, Style/SymbolLiteral
+Style/Foo	Style/Not, Style/For, Style/Proc, Style/Dir
+Lint/Dbugger	Lint/Debugger
+Metrics/MethodLenght	Metrics/MethodLength
+Layout/Foo	Layout/DotPosition
+X	
+Styl	
+Naming/Filename	Naming/FileName
+Lint/UselessAssigment	Lint/UselessAssignment, Lint/UselessTimes, Lint/SelfAssignment
+Style/FrozenString	Style/FormatString
+Layout/SpaceAround	Layout/SpaceAroundKeyword
+Security/Evl	Security/Eval
+abc	
+Rails/Output	

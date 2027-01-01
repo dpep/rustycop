@@ -15,8 +15,8 @@ pub enum Value {
     Map(Map),
 }
 
-/// A mapping in the order it was written, as a Ruby hash keeps it. Keys that
-/// are not strings in the YAML are converted with Ruby's `to_s`.
+/// A mapping in the order it was written, as a Ruby hash keeps it. A symbol
+/// key keeps its colon, as in `:any?`; other keys are converted with `to_s`.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Map(IndexMap<String, Value>);
 
@@ -160,7 +160,7 @@ impl Value {
         match self {
             Value::Null => "nil".into(),
             Value::Str(s) => inspect_str(s),
-            Value::Symbol(s) if s.chars().all(|c| c.is_alphanumeric() || c == '_') => {
+            Value::Symbol(s) if is_plain_symbol(s) => {
                 format!(":{s}")
             }
             Value::Symbol(s) => format!(":{}", inspect_str(s)),
@@ -172,7 +172,11 @@ impl Value {
             Value::Map(map) => {
                 let items: Vec<_> = map
                     .iter()
-                    .map(|(k, v)| format!("{} => {}", inspect_str(k), v.inspect()))
+                    .map(|(k, v)| match k.strip_prefix(':') {
+                        Some(name) if is_plain_symbol(name) => format!("{name}: {}", v.inspect()),
+                        Some(name) => format!("{}: {}", inspect_str(name), v.inspect()),
+                        None => format!("{} => {}", inspect_str(k), v.inspect()),
+                    })
                     .collect();
                 format!("{{{}}}", items.join(", "))
             }
@@ -215,8 +219,10 @@ pub(crate) fn float_to_s(x: f64) -> String {
 fn inspect_str(s: &str) -> String {
     let mut out = String::with_capacity(s.len() + 2);
     out.push('"');
-    for c in s.chars() {
+    let mut chars = s.chars().peekable();
+    while let Some(c) = chars.next() {
         match c {
+            '#' if chars.peek().is_some_and(|next| "{$@".contains(*next)) => out.push_str("\\#"),
             '"' => out.push_str("\\\""),
             '\\' => out.push_str("\\\\"),
             '\n' => out.push_str("\\n"),
@@ -242,4 +248,11 @@ fn leading_float(s: &str) -> f64 {
         end = i + 1;
     }
     s[..end].trim_end_matches('.').parse().unwrap_or(0.0)
+}
+/// Whether Ruby prints the symbol without quotes. Operators aren't covered.
+fn is_plain_symbol(name: &str) -> bool {
+    let word = name.strip_suffix(['?', '!', '=']).unwrap_or(name);
+    !word.is_empty()
+        && !word.starts_with(|c: char| c.is_ascii_digit())
+        && word.chars().all(|c| c.is_alphanumeric() || c == '_')
 }

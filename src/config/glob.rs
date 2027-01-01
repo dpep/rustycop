@@ -424,9 +424,10 @@ fn glob_into(cwd: &str, base: &str, parts: &[&str], found: &mut Vec<String>) {
         return;
     }
     let names = if is_glob(part) || part.contains('\\') {
-        let mut names = entries(&on_disk(base));
-        names.retain(|name| fnmatch_plain(part, name));
-        names
+        let tail = literal_tail(part);
+        entries_where(&on_disk(base), |name| {
+            name.ends_with(tail) && fnmatch_plain(part, name)
+        })
     } else {
         vec![part.to_string()]
     };
@@ -443,13 +444,28 @@ fn glob_into(cwd: &str, base: &str, parts: &[&str], found: &mut Vec<String>) {
     }
 }
 
+/// What every match must end with.
+fn literal_tail(pattern: &str) -> &str {
+    let end = pattern.rfind(['*', '?', ']', '}', '\\']);
+    match end {
+        Some(at) if pattern.as_bytes()[at] == b'\\' => "",
+        Some(at) => &pattern[at + 1..],
+        None => "",
+    }
+}
+
 /// Names in a directory, sorted, without `.` and `..`.
 pub(crate) fn entries(dir: &str) -> Vec<String> {
+    entries_where(dir, |_| true)
+}
+
+fn entries_where(dir: &str, keep: impl Fn(&str) -> bool) -> Vec<String> {
     let Ok(read) = std::fs::read_dir(dir) else {
         return Vec::new();
     };
     let mut names: Vec<String> = read
         .filter_map(|entry| entry.ok()?.file_name().into_string().ok())
+        .filter(|name| keep(name))
         .collect();
     names.sort_unstable();
     names
@@ -459,7 +475,7 @@ pub(crate) fn entries(dir: &str) -> Vec<String> {
 mod tests {
     use super::*;
 
-    /// Answers recorded from Ruby by `tests/config/record.rb`.
+    /// Answers recorded by `tests/config/fnmatch.rb`.
     #[test]
     fn fnmatch_agrees_with_ruby() {
         let recorded = include_str!("../../tests/config/fnmatch.tsv");

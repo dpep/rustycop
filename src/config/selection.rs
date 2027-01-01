@@ -1,0 +1,227 @@
+//! Which cops run on a file: config, command line, paths and directives.
+
+use super::glob::PathPattern;
+use super::loader::LoadError;
+use super::paths::{Env, relative};
+use super::value::Value;
+use super::{Config, department_of};
+use std::collections::HashMap;
+use std::sync::Arc;
+
+/// A set of cops, by their index in the config's registry.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Hash)]
+pub(crate) struct CopMask(Vec<u64>);
+
+impl CopMask {
+    pub(crate) fn insert(&mut self, cop: usize) {
+        if self.0.len() <= cop / 64 {
+            self.0.resize(cop / 64 + 1, 0);
+        }
+        self.0[cop / 64] |= 1 << (cop % 64);
+    }
+
+    pub(crate) fn contains(&self, cop: usize) -> bool {
+        self.0
+            .get(cop / 64)
+            .is_some_and(|word| word & (1 << (cop % 64)) != 0)
+    }
+
+    pub(crate) fn iter(&self) -> impl Iterator<Item = usize> {
+        self.0.iter().enumerate().flat_map(|(i, word)| {
+            let mut word = *word;
+            std::iter::from_fn(move || {
+                let bit = (word != 0).then(|| word.trailing_zeros() as usize)?;
+                word &= word - 1;
+                Some(i * 64 + bit)
+            })
+        })
+    }
+}
+
+/// The command line's say in which cops run.
+#[derive(Clone, Debug, Default)]
+pub(crate) struct Selection {
+    /// Qualified cop names and departments. `Some` switches the named cops on.
+    pub(crate) only: Option<Vec<String>>,
+    pub(crate) except: Vec<String>,
+    pub(crate) safe: bool,
+    pub(crate) only_guide_cops: bool,
+    pub(crate) enable_pending: bool,
+    pub(crate) disable_pending: bool,
+    pub(crate) preview: Option<bool>,
+}
+
+fn names_cop(names: &[String], cop: &str) -> bool {
+    names
+        .iter()
+        .any(|name| name == cop || Some(name.as_str()) == department_of(cop))
+}
+
+/// A config's cops for one command line, ready to answer for each file.
+#[derive(Debug)]
+pub(crate) struct CopSet {
+    pub(crate) config: Arc<Config>,
+    /// Cops a directive may switch on.
+    available: CopMask,
+    enabled: CopMask,
+    supports_ruby: CopMask,
+    patterns: Vec<PathPattern>,
+    /// Distinct lists, as indices into `patterns`.
+    lists: Vec<PathList>,
+    /// Each list a cop must pass.
+    by_cop: Vec<Vec<usize>>,
+}
+
+#[derive(Debug)]
+struct PathList {
+    include: bool,
+    patterns: Vec<usize>,
+}
+
+impl CopSet {
+    pub(crate) fn new(config: Arc<Config>, selection: &Selection) -> Result<Self, LoadError> {
+        let mut set = Self {
+            available: CopMask::default(),
+            enabled: CopMask::default(),
+            supports_ruby: CopMask::default(),
+            patterns: Vec::new(),
+            lists: Vec::new(),
+            by_cop: Vec::new(),
+            config: config.clone(),
+        };
+        let mut pattern_ids = HashMap::new();
+        let mut list_ids = HashMap::new();
+        let target = config.target_ruby();
+        let guide_only = selection.only_guide_cops || config.is_set("StyleGuideCopsOnly");
+        for (index, (name, info)) in config.registry().iter().enumerate() {
+            let missing =
+                config.section(name).is_none() && config.defaults.hash.section(name).is_some();
+            let wanted = match &selection.only {
+                Some(only) => names_cop(only, name),
+                None => {
+                    !guide_only
+                        || config
+                            .section(name)
+                            .and_then(|options| options.get("StyleGuide"))
+                            .is_some_and(Value::is_truthy)
+                }
+            };
+            set.by_cop.push(Vec::new());
+            if missing || !wanted || names_cop(&selection.except, name) {
+                continue;
+            }
+            set.available.insert(index);
+            if is_enabled(&config, selection, name) {
+                set.enabled.insert(index);
+            }
+            if info.min_ruby.is_none_or(|min| target >= min)
+                && info.max_ruby.is_none_or(|max| target <= max)
+            {
+                set.supports_ruby.insert(index);
+            }
+            let options = config.options(name);
+            for (key, include) in [("Include", true), ("Exclude", false)] {
+                let Some(list) = options.get(key).filter(|list| list.is_truthy()) else {
+                    continue;
+                };
+                let mut ids = Vec::new();
+                for value in list.to_list() {
+                    let id = match pattern_ids.get(&value.inspect()) {
+                        Some(id) => *id,
+                        None => {
+                            set.patterns.push(compile(&value, &config.env)?);
+                            let id = set.patterns.len() - 1;
+                            pattern_ids.insert(value.inspect(), id);
+                            id
+                        }
+                    };
+                    ids.push(id);
+                }
+                let id = *list_ids.entry((include, ids.clone())).or_insert_with(|| {
+                    set.lists.push(PathList {
+                        include,
+                        patterns: ids,
+                    });
+                    set.lists.len() - 1
+                });
+                set.by_cop[index].push(id);
+            }
+        }
+        Ok(set)
+    }
+
+    pub(crate) fn is_available(&self, name: &str) -> bool {
+        let index = self.config.registry().index(name);
+        index.is_some_and(|index| self.available.contains(index))
+    }
+
+    /// Whether config and command line switch the cop on, files aside.
+    pub(crate) fn is_enabled(&self, name: &str) -> bool {
+        let index = self.config.registry().index(name);
+        index.is_some_and(|index| self.enabled.contains(index))
+    }
+
+    /// The cops to run on `path`, an absolute path. `opted_in` are the cops its
+    /// directives enable, which beats config and version but not paths.
+    pub(crate) fn for_file(&self, path: &str, opted_in: &[String]) -> CopMask {
+        let relative = relative(path, &self.config.base_dir);
+        let mut matched: Vec<Option<bool>> = vec![None; self.patterns.len() * 2];
+        let mut memo = |id: usize, side: usize, text: &str| {
+            *matched[id * 2 + side].get_or_insert_with(|| self.patterns[id].matches(text))
+        };
+        let passes: Vec<bool> = self
+            .lists
+            .iter()
+            .map(|list| {
+                let found = list.patterns.iter().any(|id| memo(*id, 0, &relative))
+                    || list.patterns.iter().any(|id| {
+                        let anchored = self.patterns[*id].is_anchored();
+                        let relevant = !list.include || relative.starts_with("..") || anchored;
+                        relevant && memo(*id, 1, path)
+                    });
+                found == list.include
+            })
+            .collect();
+
+        let registry = self.config.registry();
+        let opted_in: Vec<usize> = opted_in.iter().filter_map(|n| registry.index(n)).collect();
+        let mut mask = CopMask::default();
+        for cop in self.available.iter() {
+            let on = opted_in.contains(&cop)
+                || (self.enabled.contains(cop) && self.supports_ruby.contains(cop));
+            if on && self.by_cop[cop].iter().all(|list| passes[*list]) {
+                mask.insert(cop);
+            }
+        }
+        mask
+    }
+
+    pub(crate) fn names<'a>(&'a self, mask: &'a CopMask) -> impl Iterator<Item = &'a str> {
+        mask.iter().map(|index| self.config.registry().name(index))
+    }
+}
+
+/// `Registry#enabled?`
+fn is_enabled(config: &Config, selection: &Selection, name: &str) -> bool {
+    if let Some(only) = &selection.only
+        && only.iter().any(|cop| cop == name)
+    {
+        return true;
+    }
+    let options = config.for_cop(name);
+    let on = match options.get("Enabled") {
+        Some(Value::Bool(on)) => *on,
+        Some(Value::Str(state)) if state == "pending" => {
+            !selection.disable_pending && (selection.enable_pending || config.enables_new_cop(name))
+        }
+        Some(Value::Str(state)) if state == "preview" => selection
+            .preview
+            .unwrap_or_else(|| config.all_cops("Preview") == Some(&Value::Bool(true))),
+        _ => false,
+    };
+    on && (!selection.safe || options.get("Safe").is_none_or(Value::is_truthy))
+}
+
+pub(crate) fn compile(value: &Value, env: &Env) -> Result<PathPattern, LoadError> {
+    PathPattern::new(value, env).map_err(LoadError::Invalid)
+}

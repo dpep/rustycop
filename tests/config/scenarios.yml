@@ -1,0 +1,642 @@
+# Small projects that each show one rule of config. `files` are written under a
+# temporary directory; `cwd`, `env`, `options` and `config` say how RuboCop is
+# started there. `show` lists files whose config is recorded, with the cops that
+# run on them. `@` stands for that directory. Recorded by record.rb.
+
+no_config:
+  show: [a.rb, .irbrc]
+
+nearest_config_wins:
+  files:
+    .rubocop.yml: "Style/For: {Enabled: false}"
+    lib/.rubocop.yml: "Style/Not: {Enabled: false}"
+    lib/deep/x.rb: ""
+  show: [a.rb, lib/deep/x.rb]
+
+parent_exclude_still_applies:
+  files:
+    .rubocop.yml: "AllCops: {Exclude: [generated/**/*, lib/old.rb]}"
+    lib/.rubocop.yml: "AllCops: {Exclude: [own.rb]}"
+  show: [lib/x.rb]
+
+ignore_parent_exclusion:
+  options: {ignore_parent_exclusion: true}
+  files:
+    .rubocop.yml: "AllCops: {Exclude: [generated/**/*]}"
+    lib/.rubocop.yml: "AllCops: {Exclude: [own.rb]}"
+  show: [lib/x.rb]
+
+search_stops_at_the_gemfile:
+  cwd: app
+  files:
+    .rubocop.yml: "Style/For: {Enabled: false}"
+    app/Gemfile: ""
+  show: [app/x.rb]
+
+dot_config_directory:
+  files:
+    Gemfile: ""
+    .config/rubocop/config.yml: "Style/For: {Exclude: [a/b.rb]}"
+  show: [x.rb, a/b.rb]
+
+user_config:
+  files:
+    home/.rubocop.yml: "Style/For: {Exclude: [a/b.rb]}"
+    work/x.rb: ""
+  cwd: work
+  show: [work/x.rb, work/a/b.rb]
+
+xdg_config:
+  env: {XDG_CONFIG_HOME: "@/xdg"}
+  files:
+    xdg/rubocop/config.yml: "Style/For: {Enabled: false}"
+  show: [x.rb]
+
+inherit_from_order:
+  files:
+    .rubocop.yml: |
+      inherit_from: [one.yml, two.yml]
+      Layout/LineLength: {Max: 3}
+    one.yml: |
+      Layout/LineLength: {Max: 1, AllowURI: false}
+      Metrics/MethodLength: {Max: 1}
+      Style/For: {Enabled: false}
+    two.yml: |
+      inherit_from: three.yml
+      Metrics/MethodLength: {Max: 2}
+    three.yml: |
+      Metrics/MethodLength: {Max: 9, CountComments: true}
+  show: [x.rb]
+
+inherit_from_glob:
+  files:
+    .rubocop.yml: "inherit_from: '.rubocop_*.yml'"
+    .rubocop_a.yml: "Layout/LineLength: {Max: 1}"
+    .rubocop_b.yml: "Layout/LineLength: {Max: 2}"
+  show: [x.rb]
+
+inherit_from_glob_is_relative_to_cwd:
+  files:
+    .rubocop_a.yml: "Layout/LineLength: {Max: 1}"
+    lib/.rubocop.yml: "inherit_from: '.rubocop_*.yml'"
+  show: [lib/x.rb]
+
+path_bases:
+  files:
+    .rubocop.yml: |
+      inherit_from: [config/shared.yml, sub/.rubocop_sub.yml]
+      Style/For: {Include: [lib/**/*.rb], Exclude: [lib/x.rb]}
+    config/shared.yml: |
+      Style/Not: {Include: [lib/**/*.rb], Exclude: [lib/x.rb]}
+    sub/.rubocop_sub.yml: |
+      Style/Dir: {Include: [lib/**/*.rb], Exclude: [lib/x.rb]}
+  show: [lib/a.rb, lib/x.rb, sub/lib/a.rb, sub/lib/x.rb]
+
+include_from_a_parent_directory:
+  files:
+    .rubocop.yml: "Style/Not: {Include: [lib/**/*.rb]}"
+    lib/.rubocop.yml: "inherit_from: ../.rubocop.yml"
+  show: [lib/a.rb, lib/deep/a.rb]
+
+other_config_name_uses_cwd:
+  config: conf/lint.yml
+  files:
+    conf/lint.yml: |
+      AllCops: {Exclude: [old/**/*]}
+      Style/For: {Include: [lib/*.rb], Exclude: [lib/x.rb]}
+  show: [lib/a.rb, lib/x.rb, conf/lib/a.rb]
+
+config_option_ignores_nested_config:
+  config: .rubocop_ci.yml
+  files:
+    .rubocop_ci.yml: "Style/For: {Enabled: false}"
+    lib/.rubocop.yml: "Style/Not: {Enabled: false}"
+  show: [lib/x.rb]
+
+force_default_config:
+  options: {force_default_config: true}
+  files:
+    .rubocop.yml: "Style/For: {Enabled: false}"
+  show: [x.rb]
+
+arrays_replace:
+  files:
+    .rubocop.yml: |
+      inherit_from: base.yml
+      AllCops: {Exclude: [b]}
+      Style/SymbolArray: {Exclude: [b]}
+      Naming/MethodParameterName: {AllowedNames: [zz]}
+    base.yml: |
+      AllCops: {Exclude: [a]}
+      Style/SymbolArray: {Exclude: [a]}
+  show: [x.rb]
+
+inherit_mode_merge:
+  files:
+    .rubocop.yml: |
+      inherit_from: base.yml
+      inherit_mode: {merge: [Exclude, AllowedNames]}
+      AllCops: {Exclude: [b]}
+      Style/SymbolArray: {Exclude: [b]}
+      Naming/MethodParameterName: {AllowedNames: [zz]}
+    base.yml: |
+      AllCops: {Exclude: [a]}
+      Style/SymbolArray: {Exclude: [a]}
+  show: [x.rb]
+
+inherit_mode_per_cop:
+  files:
+    .rubocop.yml: |
+      inherit_from: base.yml
+      inherit_mode: {merge: [Exclude]}
+      Style/For: {inherit_mode: {override: [Exclude]}, Exclude: [b]}
+      Style/Not: {Exclude: [b]}
+      Naming/MethodParameterName: {inherit_mode: {merge: [AllowedNames]}, AllowedNames: [zz]}
+    base.yml: |
+      inherit_mode: {merge: [AllowedNames]}
+      Style/For: {Exclude: [a]}
+      Style/Not: {Exclude: [a]}
+  show: [x.rb]
+
+nil_unsets_a_default:
+  files:
+    .rubocop.yml: |
+      inherit_from: base.yml
+      Lint/Debugger: {DebuggerMethods: {Kernel: ~, Mine: [stop]}}
+      Layout/LineLength: {Max: ~}
+    base.yml: |
+      Lint/Debugger: {DebuggerMethods: {Byebug: ~}}
+  show: [x.rb]
+
+department_settings:
+  files:
+    .rubocop.yml: |
+      Style: {Exclude: [a.rb], Severity: error}
+      Style/For: {Exclude: [b.rb]}
+      Metrics: {Enabled: false}
+      Metrics/AbcSize: {Max: 3}
+      Metrics/MethodLength: {Enabled: true}
+      Lint: {Include: [lib/*.rb]}
+  show: [a.rb, b.rb, lib/c.rb]
+
+department_disabled_in_base:
+  files:
+    .rubocop.yml: |
+      inherit_from: base.yml
+      Style/For: {Enabled: true}
+      Style/Not: {AutoCorrect: false}
+    base.yml: |
+      Style: {Enabled: false}
+  show: [x.rb]
+
+department_disabled_over_base:
+  files:
+    .rubocop.yml: |
+      inherit_from: base.yml
+      Style: {Enabled: false}
+    base.yml: |
+      Style/For: {Enabled: true}
+      Style/Send: {Enabled: true}
+  show: [x.rb]
+
+department_enabled_over_disabled_base:
+  files:
+    .rubocop.yml: |
+      inherit_from: base.yml
+      Metrics: {Enabled: true}
+    base.yml: |
+      Metrics: {Enabled: false}
+  show: [x.rb]
+
+pending_with_new_cops_enabled:
+  files:
+    .rubocop.yml: |
+      AllCops: {NewCops: enable}
+      Lint/AmbiguousAssignment: {Enabled: false}
+      Style/Send: {Enabled: pending}
+  show: [x.rb]
+
+pending_with_new_cops_disabled:
+  files:
+    .rubocop.yml: "AllCops: {NewCops: disable}"
+  show: [x.rb]
+
+pending_by_department_and_version:
+  files:
+    .rubocop.yml: |
+      Style: {NewCops: enable}
+      Lint: {NewCops: '1.10'}
+      Layout: {NewCops: 1.7}
+  show: [x.rb]
+
+enable_pending_option:
+  options: {enable_pending_cops: true}
+  show: [x.rb]
+
+disable_pending_option:
+  options: {disable_pending_cops: true}
+  files:
+    .rubocop.yml: "AllCops: {NewCops: enable}"
+  show: [x.rb]
+
+disabled_by_default:
+  files:
+    .rubocop.yml: |
+      inherit_from: base.yml
+      AllCops: {DisabledByDefault: true}
+      Style/For: {EnforcedStyle: for}
+      Layout/LineLength: {Enabled: false}
+      Security: {Enabled: true}
+    base.yml: |
+      Style/Not: {AutoCorrect: false}
+  show: [x.rb]
+
+enabled_by_default:
+  files:
+    .rubocop.yml: |
+      AllCops: {EnabledByDefault: true}
+      Style/For: {Enabled: false}
+  show: [x.rb]
+
+disable_all_option:
+  options: {disable_all_cops: true}
+  files:
+    .rubocop.yml: |
+      AllCops: {EnabledByDefault: true}
+      Style/For: {EnforcedStyle: for}
+  show: [x.rb]
+
+enable_all_option:
+  options: {enable_all_cops: true}
+  show: [x.rb]
+
+preview_config:
+  files:
+    .rubocop.yml: |
+      inherit_from: base.yml
+      AllCops: {Preview: true, Exclude: [b]}
+    base.yml: |
+      AllCops: {Exclude: [a]}
+  show: [x.rb]
+
+preview_option:
+  options: {preview: true}
+  show: [x.rb]
+
+only_and_except:
+  options: {only: [Style/Send, Layout], except: [Layout/LineLength]}
+  files:
+    .rubocop.yml: "Style/Send: {Exclude: [x.rb]}"
+  show: [x.rb, y.rb]
+
+safe_option:
+  options: {safe: true}
+  show: [x.rb]
+
+only_guide_cops:
+  options: {only_guide_cops: true}
+  show: [x.rb]
+
+bare_and_misplaced_names:
+  files:
+    .rubocop.yml: |
+      LineLength: {Max: 7}
+      Lint/For: {Enabled: false}
+  show: [x.rb]
+
+ambiguous_name:
+  files:
+    .rubocop.yml: "SafeNavigation: {Enabled: false}"
+  show: [x.rb]
+
+renamed_cop_is_an_error:
+  files:
+    .rubocop.yml: |
+      Metrics/LineLength: {Max: 7}
+      Style/TrailingComma: {Enabled: false}
+      Style/MethodMissing: {Enabled: false}
+      Lint/UselessComparison: {Enabled: false}
+      Style/BracesAroundHashParameters: {Enabled: false}
+  show: [x.rb]
+
+renamed_cop_with_a_warning:
+  files:
+    .rubocop.yml: |
+      Naming/PredicateName: {AllowedMethods: [is_x]}
+  show: [x.rb]
+
+extracted_cop:
+  files:
+    .rubocop.yml: |
+      Rails: {Enabled: true}
+      Performance/Count: {Enabled: true}
+      Performance/Detect: {Enabled: true}
+  show: [x.rb]
+
+obsolete_parameters:
+  files:
+    .rubocop.yml: |
+      Style/Encoding: {EnforcedStyle: never}
+      Layout/CaseIndentation: {IndentWhenRelativeTo: end}
+      Layout/IndentationConsistency: {EnforcedStyle: rails}
+  show: [x.rb]
+
+obsolete_parameters_that_only_warn:
+  files:
+    .rubocop.yml: |
+      AllCops: {TargetRubyVersion: 3.1}
+      Metrics/BlockLength: {ExcludedMethods: [refine]}
+      Style/ArgumentsForwarding: {AllowOnlyRestArgument: true}
+      Style/EmptyClassDefinition: {EnforcedStyle: class_definition}
+  show: [x.rb]
+
+unknown_cop:
+  files:
+    .rubocop.yml: |
+      Style/Foo: {Enabled: true}
+      Lint/Dbugger: {Enabled: true}
+      Whatever: {Enabled: true}
+  show: [x.rb]
+
+unknown_cop_ignored:
+  options: {ignore_unrecognized_cops: true}
+  files:
+    .rubocop.yml: "Style/Foo: {Enabled: true}"
+  show: [x.rb]
+
+unknown_parameter:
+  files:
+    .rubocop.yml: "Style/For: {Foo: 1}"
+  show: [x.rb]
+
+invalid_style:
+  files:
+    .rubocop.yml: "Style/For: {EnforcedStyle: loud}"
+  show: [x.rb]
+
+invalid_enabled:
+  files:
+    .rubocop.yml: "Style/For: {Enabled: maybe}"
+  show: [x.rb]
+
+invalid_autocorrect:
+  files:
+    .rubocop.yml: "Style/For: {AutoCorrect: maybe}"
+  show: [x.rb]
+
+invalid_new_cops:
+  files:
+    .rubocop.yml: "AllCops: {NewCops: maybe}"
+  show: [x.rb]
+
+invalid_department_new_cops:
+  files:
+    .rubocop.yml: "Style: {NewCops: maybe}"
+  show: [x.rb]
+
+invalid_fail_level:
+  files:
+    .rubocop.yml: "AllCops: {FailLevel: loud}"
+  show: [x.rb]
+
+empty_section:
+  files:
+    .rubocop.yml: "Style/For:"
+  show: [x.rb]
+
+section_is_not_a_hash:
+  files:
+    .rubocop.yml: "Style/For: [1, a]"
+  show: [x.rb]
+
+syntax_cop_cannot_change:
+  files:
+    .rubocop.yml: "Lint/Syntax: {Enabled: false}"
+  show: [x.rb]
+
+unsafe_cop_with_safe_correction:
+  files:
+    .rubocop.yml: "Style/For: {Safe: false, SafeAutoCorrect: true}"
+  show: [x.rb]
+
+both_by_default:
+  files:
+    .rubocop.yml: "AllCops: {EnabledByDefault: true, DisabledByDefault: true}"
+  show: [x.rb]
+
+malformed:
+  files:
+    .rubocop.yml: "- a"
+  show: [x.rb]
+
+missing_parent:
+  files:
+    .rubocop.yml: "inherit_from: nope.yml"
+  show: [x.rb]
+
+duplicate_keys:
+  files:
+    .rubocop.yml: |
+      Style/For: {Enabled: false}
+      Style/Not:
+        Enabled: false
+        Enabled: true
+      Style/For: {Enabled: true}
+  show: [x.rb]
+
+excludes_plural:
+  files:
+    .rubocop.yml: "AllCops: {Excludes: [a], Includes: [b]}"
+  show: [x.rb]
+
+empty_file:
+  files:
+    .rubocop.yml: "# nothing here"
+  show: [x.rb]
+
+yaml_11_values:
+  files:
+    .rubocop.yml: |
+      Style/For: {Enabled: no}
+      Style/Send: {Enabled: yes}
+      Layout/LineLength: {Max: 1_00, AllowURI: off}
+      Style/NumericLiterals: {MinDigits: 0o7, Strict: on}
+  show: [x.rb]
+
+regexps:
+  files:
+    .rubocop.yml: |
+      AllCops: {Exclude: [!ruby/regexp /old\.rb$/]}
+      Style/For: {Exclude: [!ruby/regexp '/(?<!not_)skip/i']}
+      Style/Not: {Include: [!ruby/regexp /lib/]}
+  show: [x.rb, a/SKIP.rb, a/not_skip.rb, lib/a.rb]
+
+include_forms:
+  files:
+    lib/.rubocop.yml: |
+      Style/For: {Include: [../other/*.rb, "a*.rb"]}
+      Style/Not: {Include: ["**/.hidden.rb"]}
+      Style/Dir: {Exclude: ["**/*"]}
+      Style/Proc: {Exclude: [dir]}
+      Style/Lambda: {Include: ["{a,b}.rb"]}
+  show: [lib/a.rb, lib/b.rb, lib/.hidden.rb, lib/.dir/a.rb, lib/dir/a.rb]
+
+target_ruby_from_config:
+  files:
+    .rubocop.yml: "AllCops: {TargetRubyVersion: 3.4}"
+    .ruby-version: "3.1.2"
+  show: [x.rb]
+
+target_ruby_from_env:
+  env: {RUBOCOP_TARGET_RUBY_VERSION: "3.2"}
+  files:
+    .rubocop.yml: "AllCops: {TargetRubyVersion: 3.4}"
+  show: [x.rb]
+
+target_ruby_from_gemspec:
+  files:
+    a.gemspec: |
+      Gem::Specification.new do |s|
+        s.required_ruby_version = ['>= 3.0', '< 4']
+      end
+    .ruby-version: "3.3.0"
+  show: [x.rb]
+
+target_ruby_from_gemspec_requirement:
+  files:
+    a.gemspec: |
+      Gem::Specification.new do |s|
+        s.required_ruby_version = Gem::Requirement.new("~> 3.1".freeze)
+      end
+    lib/.rubocop.yml: ""
+  show: [lib/x.rb]
+
+target_ruby_with_two_gemspecs:
+  files:
+    a.gemspec: "Gem::Specification.new { |s| s.required_ruby_version = '>= 3.0' }"
+    b.gemspec: "Gem::Specification.new { |s| s.required_ruby_version = '>= 3.0' }"
+    .ruby-version: "ruby-3.3.0"
+  show: [x.rb]
+
+target_ruby_from_computed_gemspec:
+  files:
+    a.gemspec: "Gem::Specification.new { |s| s.required_ruby_version = MIN }"
+    mise.toml: "ruby = '3.2'"
+    .tool-versions: "ruby 3.3.1"
+  show: [x.rb]
+
+target_ruby_from_tool_versions:
+  files:
+    .tool-versions: "nodejs 20\nruby 3.3.1\n"
+  show: [x.rb]
+
+target_ruby_from_lockfile:
+  files:
+    Gemfile: ""
+    Gemfile.lock: |
+      GEM
+        specs:
+          railties (7.1.2)
+            rack
+
+      DEPENDENCIES
+        railties
+
+      RUBY VERSION
+         ruby 3.2.2p53
+  show: [x.rb]
+
+target_ruby_unsupported:
+  files:
+    .rubocop.yml: "AllCops: {TargetRubyVersion: 1.9}"
+  show: [x.rb]
+
+target_ruby_unknown:
+  files:
+    .ruby-version: "9.9"
+    .rubocop.yml: ""
+  show: [x.rb]
+
+target_rails_from_config:
+  files:
+    .rubocop.yml: |
+      plugins: rubocop-rails
+      AllCops: {TargetRailsVersion: 6.1}
+  show: [x.rb]
+
+plugins:
+  files:
+    .rubocop.yml: |
+      plugins: [rubocop-rails, rubocop-performance]
+      Rails: {Exclude: [db/**/*]}
+      Rails/Output: {Enabled: false}
+      Performance/Detect: {Max: 1}
+  show: [x.rb, app/models/a.rb, db/migrate/a.rb]
+
+plugin_by_require:
+  files:
+    .rubocop.yml: |
+      require: rubocop-performance
+  show: [x.rb]
+
+plugin_disabled_by_default:
+  files:
+    .rubocop.yml: |
+      plugins: [rubocop-rspec, rubocop-capybara]
+      AllCops: {DisabledByDefault: true}
+      RSpec/Focus: {Enabled: true}
+  show: [spec/a_spec.rb]
+
+plugin_hash_form:
+  files:
+    .rubocop.yml: |
+      plugins:
+        - rubocop-performance: {enabled: false}
+        - rubocop-factory_bot: {require_path: rubocop-factory_bot}
+  show: [spec/factories/a.rb]
+
+plugin_not_installed:
+  files:
+    .rubocop.yml: "plugins: rubocop-nonsense"
+  show: [x.rb]
+
+plugin_order:
+  files:
+    .rubocop.yml: |
+      plugins: [rubocop-i18n, rubocop-rspec_rails, rubocop-rspec]
+      AllCops: {NewCops: enable}
+  show: [spec/a_spec.rb]
+
+inherit_gem:
+  files:
+    .rubocop.yml: |
+      inherit_gem: {rubocop-discourse: stree-compat.yml}
+      inherit_from: base.yml
+      Style/For: {Enabled: true}
+    base.yml: |
+      Lint/Debugger: {Exclude: [a.rb]}
+  show: [x.rb, a.rb]
+
+require_project_cop:
+  files:
+    .rubocop.yml: |
+      require: ./lint/no_sleep
+      Acme/NoSleep: {Severity: error}
+    lint/no_sleep.rb: |
+      module RuboCop
+        module Cop
+          module Acme
+            class NoSleep < Base
+            end
+
+            class Unconfigured < Base
+            end
+          end
+        end
+      end
+  show: [x.rb]
+
+require_missing_file:
+  files:
+    .rubocop.yml: "require: ./lint/nope"
+  show: [x.rb]
