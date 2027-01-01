@@ -5,6 +5,7 @@ use super::paths::{Env, basename, dirname};
 use super::regexp::RubyRegex;
 use super::value::Value;
 use memchr::memmem;
+use std::fs::DirEntry;
 
 /// `FNM_PATHNAME | FNM_EXTGLOB`, with `FNM_DOTMATCH` if `dots`.
 pub(crate) fn fnmatch(pattern: &str, path: &str, dots: bool) -> bool {
@@ -438,13 +439,13 @@ fn glob_into(cwd: &str, base: &str, parts: &[&str], found: &mut Vec<String>) {
     };
     if part == "**" && !rest.is_empty() {
         glob_into(cwd, base, rest, found);
-        for name in entries(&on_disk(base)) {
-            let path = format!("{base}{name}");
-            let is_real_dir =
-                std::fs::symlink_metadata(on_disk(&path)).is_ok_and(|meta| meta.is_dir());
-            if !name.starts_with('.') && is_real_dir {
-                glob_into(cwd, &format!("{path}/"), parts, found);
-            }
+        let is_entered = |entry: &DirEntry| {
+            let name = entry.file_name();
+            let is_real_dir = entry.file_type().is_ok_and(|kind| kind.is_dir());
+            is_real_dir && !name.as_encoded_bytes().starts_with(b".")
+        };
+        for name in entries_where(&on_disk(base), is_entered) {
+            glob_into(cwd, &format!("{base}{name}/"), parts, found);
         }
         return;
     }
@@ -459,9 +460,9 @@ fn glob_into(cwd: &str, base: &str, parts: &[&str], found: &mut Vec<String>) {
     }
     let names = if is_glob(part) || part.contains('\\') {
         let tail = literal_tail(part);
-        entries_where(&on_disk(base), |name| {
-            name.ends_with(tail) && fnmatch_plain(part, name)
-        })
+        let mut names = entries(&on_disk(base));
+        names.retain(|name| name.ends_with(tail) && fnmatch_plain(part, name));
+        names
     } else {
         vec![part.to_string()]
     };
@@ -493,13 +494,12 @@ pub(crate) fn entries(dir: &str) -> Vec<String> {
     entries_where(dir, |_| true)
 }
 
-fn entries_where(dir: &str, keep: impl Fn(&str) -> bool) -> Vec<String> {
+fn entries_where(dir: &str, keep: impl Fn(&DirEntry) -> bool) -> Vec<String> {
     let Ok(read) = std::fs::read_dir(dir) else {
         return Vec::new();
     };
     let mut names: Vec<String> = read
-        .filter_map(|entry| entry.ok()?.file_name().into_string().ok())
-        .filter(|name| keep(name))
+        .filter_map(|entry| entry.ok().filter(&keep)?.file_name().into_string().ok())
         .collect();
     names.sort_unstable();
     names

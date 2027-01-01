@@ -1,6 +1,7 @@
 //! Loading and inheriting config files. Follows `ConfigLoader`,
 //! `ConfigLoaderResolver` and the plugin `ConfigurationIntegrator`.
 
+use super::compact;
 use super::gems::{self, Gems, InstalledGem};
 use super::glob::{dir_glob, fnmatch, is_glob};
 use super::merge::{
@@ -19,14 +20,14 @@ use super::target::{self, Place, TargetRuby};
 use super::validate;
 use super::value::{Map, Value};
 use super::yaml;
-use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::sync::Arc;
 
 pub(crate) const DOTFILE: &str = ".rubocop.yml";
 /// Stands for RuboCop's own `config/default.yml`.
 pub(crate) const DEFAULT_FILE: &str = "config/default.yml";
-pub(crate) const DEFAULT_YML: &str = include_str!("data/default.yml");
+/// Its content. See `compact`.
+pub(super) const DEFAULTS: &str = include_str!("data/default.txt");
 
 /// Why a config can't be used. RuboCop prints most of these after `Error: `.
 #[derive(Debug, Clone, PartialEq)]
@@ -157,15 +158,16 @@ impl Loader {
             let text = std::fs::read_to_string(&path);
             text.map_err(|error| LoadError::CannotLoad(format!("{path}: {error}")))
         };
-        let (yml, obsoletions) = match &options.rubocop {
-            None => (DEFAULT_YML.into(), Obsoletions::core()),
+        let (defaults, obsoletions) = match &options.rubocop {
+            None => (compact::read(DEFAULTS), Obsoletions::core()),
             Some(gem) => {
                 let rules = of_gem(gem, "config/obsoletion.yml")?;
                 let rules = Obsoletions::from_text(&rules).map_err(LoadError::Invalid)?;
-                (Cow::Owned(of_gem(gem, DEFAULT_FILE)?), rules)
+                let defaults = yaml::parse(&of_gem(gem, DEFAULT_FILE)?);
+                (defaults.map_err(LoadError::Invalid)?.root, rules)
             }
         };
-        let Value::Map(mut hash) = yaml::parse(&yml).map_err(LoadError::Invalid)?.root else {
+        let Value::Map(mut hash) = defaults else {
             return invalid("malformed defaults");
         };
         let registry = match &options.rubocop {
@@ -349,8 +351,12 @@ impl Loader {
 
     /// `ConfigLoader.load_file`: one file and everything it inherits.
     pub(crate) fn load_file(&mut self, path: &str, check: bool) -> Result<Layer, LoadError> {
-        let mut hash = self.read(path)?;
+        let hash = self.read(path)?;
+        self.load_content(hash, path, check)
+    }
 
+    /// `load_file`, given what is in the file.
+    fn load_content(&mut self, mut hash: Map, path: &str, check: bool) -> Result<Layer, LoadError> {
         let plugins = hash.remove("plugins").map(|v| v.to_list());
         self.load_plugins(&plugins.unwrap_or_default(), path)?;
         let required = hash.remove("require").map(|v| v.to_list());
@@ -589,8 +595,8 @@ impl Loader {
             return Ok(());
         }
         // Registered first, so its own names are not taken for misplaced ones.
-        let names = self.read(&file)?;
-        let known: Vec<&str> = cops_in(&names).collect();
+        let mut config = self.read(&file)?;
+        let known: Vec<&str> = cops_in(&config).collect();
         let defaults = Arc::make_mut(&mut self.defaults);
         let info = |corrects| info_in(gem, corrects);
         for cop in &known {
@@ -600,11 +606,10 @@ impl Loader {
             defaults.registry.add(&cop.name, info(Some(cop.corrects)));
         }
         if gem.is_plugin {
-            let config = self.load_file(&file, false)?.hash;
+            let config = self.load_content(config, &file, false)?.hash;
             self.add_plugin_defaults(config)?;
         } else {
             // `inject_defaults!`, the older way, reads the file without inheritance.
-            let mut config = names;
             absolute_excludes(&mut config, &self.env.cwd)?;
             let merged = self.merge_with_defaults(config, true, false);
             Arc::make_mut(&mut self.defaults).hash = merged;
@@ -1008,6 +1013,12 @@ fn merge_plugin_config(defaults: &Map, plugin: Map) -> Map {
                 }
                 Value::Map(all_cops)
             }
+            // Most are the defaults that the plugin's config was merged with.
+            (_, Some(Value::Map(old)), Value::Map(new))
+                if old.shares_with(&new) && !has_inherit_mode(old) =>
+            {
+                continue;
+            }
             (_, Some(Value::Map(old)), Value::Map(new)) => {
                 Value::Map(merge(old, &new, MergeOptions::default()))
             }
@@ -1016,6 +1027,13 @@ fn merge_plugin_config(defaults: &Map, plugin: Map) -> Map {
         result.insert(key, merged);
     }
     result
+}
+
+/// At any level. With it, merging equal lists may change them.
+fn has_inherit_mode(map: &Map) -> bool {
+    let inside = |value: &Value| value.as_map().is_some_and(has_inherit_mode);
+    map.iter()
+        .any(|(key, value)| key == "inherit_mode" || inside(value))
 }
 
 /// The text if it has no ERB to evaluate. `<%%` is an escaped `<%`.

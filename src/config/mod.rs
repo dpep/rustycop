@@ -1,6 +1,7 @@
 //! `.rubocop.yml`, read the way RuboCop reads it. Adapted from RuboCop; see
 //! NOTICE.md.
 
+mod compact;
 mod discovery;
 mod gems;
 pub(crate) mod glob;

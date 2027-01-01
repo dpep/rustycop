@@ -1,4 +1,6 @@
 use indexmap::IndexMap;
+use rustc_hash::FxBuildHasher;
+use std::sync::Arc;
 
 /// A config value with the type Psych gives it.
 #[derive(Clone, Debug, PartialEq)]
@@ -18,8 +20,10 @@ pub enum Value {
 
 /// A mapping in the order it was written, as a Ruby hash keeps it. A symbol
 /// key keeps its colon, as in `:any?`; other keys are converted with `to_s`.
+///
+/// A clone is cheap: both share the entries until one of them changes.
 #[derive(Clone, Debug, Default, PartialEq)]
-pub struct Map(IndexMap<String, Value>);
+pub struct Map(Arc<IndexMap<String, Value, FxBuildHasher>>);
 
 impl Map {
     pub fn new() -> Self {
@@ -32,7 +36,7 @@ impl Map {
 
     /// Replacing a value keeps the key's place.
     pub fn insert(&mut self, key: impl Into<String>, value: Value) -> Option<Value> {
-        self.0.insert(key.into(), value)
+        Arc::make_mut(&mut self.0).insert(key.into(), value)
     }
 
     pub fn contains_key(&self, key: &str) -> bool {
@@ -56,15 +60,27 @@ impl Map {
     }
 
     pub(crate) fn get_mut(&mut self, key: &str) -> Option<&mut Value> {
-        self.0.get_mut(key)
+        if !self.contains_key(key) {
+            return None;
+        }
+        Arc::make_mut(&mut self.0).get_mut(key)
     }
 
     pub(crate) fn iter_mut(&mut self) -> impl Iterator<Item = (&str, &mut Value)> {
-        self.0.iter_mut().map(|(key, value)| (key.as_str(), value))
+        let entries = Arc::make_mut(&mut self.0).iter_mut();
+        entries.map(|(key, value)| (key.as_str(), value))
     }
 
     pub(crate) fn remove(&mut self, key: &str) -> Option<Value> {
-        self.0.shift_remove(key)
+        if !self.contains_key(key) {
+            return None;
+        }
+        Arc::make_mut(&mut self.0).shift_remove(key)
+    }
+
+    /// Whether this is a clone of the other, and neither has changed since.
+    pub(crate) fn shares_with(&self, other: &Self) -> bool {
+        Arc::ptr_eq(&self.0, &other.0)
     }
 
     /// The value at `key` if it is a mapping.
@@ -75,7 +91,8 @@ impl Map {
 
 impl<K: Into<String>> FromIterator<(K, Value)> for Map {
     fn from_iter<I: IntoIterator<Item = (K, Value)>>(iter: I) -> Self {
-        Self(iter.into_iter().map(|(k, v)| (k.into(), v)).collect())
+        let entries = iter.into_iter().map(|(k, v)| (k.into(), v));
+        Self(Arc::new(entries.collect()))
     }
 }
 
@@ -84,7 +101,7 @@ impl IntoIterator for Map {
     type IntoIter = indexmap::map::IntoIter<String, Value>;
 
     fn into_iter(self) -> Self::IntoIter {
-        self.0.into_iter()
+        Arc::unwrap_or_clone(self.0).into_iter()
     }
 }
 

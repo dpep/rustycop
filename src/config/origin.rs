@@ -1,6 +1,7 @@
 //! Which file and line decides a setting. Files are read again for it, so that
 //! a run that doesn't ask pays nothing.
 
+use super::compact;
 use super::loader::{self, ConfigFiles};
 use super::paths::Env;
 use super::selection::{Selection, is_enabled};
@@ -367,8 +368,7 @@ impl<'a> Origins<'a> {
     pub(crate) fn settings(&self, cop: &str) -> Vec<Setting> {
         let config = self.config;
         let options = config.options(cop);
-        let defaults = yaml::parse(super::loader::DEFAULT_YML);
-        let defaults = defaults.map_or(Value::Null, |document| document.root);
+        let defaults = compact::read(loader::DEFAULTS);
         let default = |key: &str| defaults.as_map()?.section(cop)?.get(key).cloned();
         let mut names = vec![cop];
         names.extend(config.defaults.obsoletions.old_names(cop));
