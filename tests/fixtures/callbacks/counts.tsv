@@ -3,7 +3,7 @@ Layout/ArrayAlignment	46
 Layout/IndentationConsistency	188
 Layout/IndentationWidth	538
 Layout/LineLength	4
-Layout/RedundantLineBreak	1192
+Layout/RedundantLineBreak	1196
 Layout/SpaceAroundOperators	597
 Layout/SpaceInsideParens	4
 Lint/DuplicateMethods	129

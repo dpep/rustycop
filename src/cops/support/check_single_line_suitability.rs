@@ -53,6 +53,7 @@ impl SingleLineSuitability {
 
 /// The code with its lines joined, and strings that a backslash continues made into one.
 pub fn to_single_line(code: &str) -> String {
+    // The first three are about a backslash, which is rare.
     static STEPS: LazyLock<[(RubyRegex, &str); 5]> = LazyLock::new(|| {
         [
             (r#"" *\\\n\s*'"#, r#"" + '"#),
@@ -67,7 +68,8 @@ pub fn to_single_line(code: &str) -> String {
         })
     });
     let mut code = code.to_owned();
-    for (pattern, replacement) in &*STEPS {
+    let needed = if code.contains("\\\n") { 0 } else { 3 };
+    for (pattern, replacement) in &STEPS[needed..] {
         let mut out = String::with_capacity(code.len());
         let mut done = 0;
         while let Some((start, end)) = pattern.find_from(&code, done) {

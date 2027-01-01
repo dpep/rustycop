@@ -1,11 +1,10 @@
 use crate::cops::support::check_single_line_suitability::{SingleLineSuitability, to_single_line};
-use crate::cops::support::ignored_node::{ignore_node, is_part_of_ignored_node};
 use crate::cops::support::reparsed_equivalence::{Oversized, Reparsed, verified_by_reparse};
 use crate::cops::support::util::is_space;
 use crate::plugin::{Cop, CopDef, Cx, Fixer, Interests, Kind, Literal, Node, NodeId, Part, Slot};
 use crate::plugin::{RubyRegex, Value};
 use std::borrow::Cow;
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::sync::LazyLock;
 
 const MESSAGE: &str = "Redundant line break detected.";
@@ -27,13 +26,13 @@ struct RedundantLineBreak {
     breaks_block_chains: bool,
 }
 
-/// The whole expressions that were looked at.
 #[derive(Default)]
-struct Seen(HashSet<NodeId>);
-
-/// The first and last lines of each group that fixes would join.
-#[derive(Default)]
-struct Joined(Vec<(u32, u32)>);
+struct Found {
+    /// The whole expressions that were looked at.
+    seen: HashSet<NodeId>,
+    /// What could be on one line.
+    candidates: Vec<NodeId>,
+}
 
 impl Cop for RedundantLineBreak {
     fn interests(&self) -> Interests {
@@ -57,40 +56,77 @@ impl Cop for RedundantLineBreak {
             return;
         }
         let whole = whole_expression(node);
-        if is_multiline(whole) && cx.state::<Seen>().0.insert(whole.id()) {
+        if is_multiline(whole) && cx.state::<Found>().seen.insert(whole.id()) {
             self.check(whole, cx);
+        }
+    }
+
+    /// Whether a fix changes the meaning takes parsing the file again, so that is asked
+    /// about all of them at once. RuboCop asks one by one, which decides what the next
+    /// ones are, so each answer that is no starts a new round.
+    fn on_end<'a>(&self, cx: &mut Cx<'a>) {
+        let found = std::mem::take(&mut cx.state::<Found>().candidates);
+        let candidates: Vec<Node<'a>> = found.into_iter().map(|id| cx.node(id)).collect();
+        let mut answers: HashMap<NodeId, bool> = HashMap::new();
+        let chosen = loop {
+            let is_same = |node: Node<'_>| *answers.get(&node.id()).unwrap_or(&true);
+            let chosen = self.choose(&candidates, cx, is_same);
+            let new = chosen.iter().copied();
+            let new: Vec<_> = new.filter(|n| !answers.contains_key(&n.id())).collect();
+            if new.is_empty() {
+                break chosen;
+            }
+            answers.extend(new.iter().map(|node| (node.id(), false)));
+            let same = verified_by_reparse(cx, &new, Oversized::Verify, &OnOneLine);
+            answers.extend(same.iter().map(|node| (node.id(), true)));
+        };
+        for node in chosen {
+            cx.offense_with_fix(node, MESSAGE, |fixer, cx| {
+                OnOneLine.correct(fixer, node, cx);
+            });
         }
     }
 }
 
 impl RedundantLineBreak {
     fn check<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
-        if !is_multiline(node)
-            || !self.single_line.is_suitable(node, cx)
-            || !self.is_inspected(node, cx)
-            || is_part_of_ignored_node(cx, node)
+        if is_multiline(node)
+            && self.single_line.is_suitable(node, cx)
+            && self.is_inspected(node, cx)
         {
-            return;
+            cx.state::<Found>().candidates.push(node.id());
         }
-        let mut lines = (node.first_line(), node.last_line());
-        let inside = lines;
-        for &(first, last) in &cx.state::<Joined>().0 {
-            if first <= inside.1 && inside.0 <= last {
-                lines = (lines.0.min(first), lines.1.max(last));
+    }
+
+    /// Those of the candidates to report, if `is_same` is right about which can change.
+    fn choose<'a>(
+        &self,
+        candidates: &[Node<'a>],
+        cx: &Cx<'a>,
+        is_same: impl Fn(Node<'a>) -> bool,
+    ) -> Vec<Node<'a>> {
+        let mut chosen: Vec<Node<'a>> = Vec::new();
+        // The first and last lines of each group that fixes would join.
+        let mut joined: Vec<(u32, u32)> = Vec::new();
+        for &node in candidates {
+            let is_inside = |outer: &Node<'_>| outer.span().contains(node.span());
+            if chosen.iter().any(is_inside) {
+                continue;
+            }
+            let (first, last) = (node.first_line(), node.last_line());
+            let mut lines = (first, last);
+            for &(from, to) in &joined {
+                if from <= last && first <= to {
+                    lines = (lines.0.min(from), lines.1.max(to));
+                }
+            }
+            if !self.single_line.is_too_long(lines, cx) && is_same(node) {
+                joined.retain(|&(from, to)| from < lines.0 || to > lines.1);
+                joined.push(lines);
+                chosen.push(node);
             }
         }
-        if self.single_line.is_too_long(lines, cx)
-            || verified_by_reparse(cx, &[node], Oversized::Verify, &OnOneLine).is_empty()
-        {
-            return;
-        }
-        cx.offense_with_fix(node, MESSAGE, |fixer, cx| {
-            OnOneLine.correct(fixer, node, cx);
-        });
-        ignore_node(cx, node);
-        let joined = &mut cx.state::<Joined>().0;
-        joined.retain(|&(first, last)| first < lines.0 || last > lines.1);
-        joined.push(lines);
+        chosen
     }
 
     fn is_inspected<'a>(&self, node: Node<'a>, cx: &Cx<'a>) -> bool {

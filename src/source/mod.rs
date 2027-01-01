@@ -208,6 +208,12 @@ impl Source {
         self.line_starts().len() as u32
     }
 
+    /// How many lines come before an `__END__` section.
+    pub fn code_line_count(&self) -> u32 {
+        self.data
+            .map_or(self.line_count(), |start| self.line(start) - 1)
+    }
+
     /// A 1-based line without its newline.
     ///
     /// # Panics

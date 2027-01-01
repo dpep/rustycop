@@ -67,13 +67,16 @@ impl Cop for LineLength {
     /// The Ruby looks for a place to break at every node. Here nothing happens before a
     /// line is too long.
     fn on_end<'a>(&self, cx: &mut Cx<'a>) {
-        let lines = cx.source().lines().enumerate();
+        let source = cx.source();
+        let text = source.text().as_bytes();
         // A character has at least one byte.
-        let may_be_long = lines.filter(|(_, line)| {
-            line.len() as i64 > self.max || line.starts_with('\t') && self.is_long(line)
+        let may_be_long = (1..=source.code_line_count()).filter(|&line| {
+            let span = source.line_span(line);
+            i64::from(span.len()) > self.max || text.get(span.start as usize) == Some(&b'\t')
         });
-        let long = may_be_long.filter(|(_, line)| self.is_long(line));
-        let long: Vec<u32> = long.map(|(index, _)| index as u32 + 1).collect();
+        let long: Vec<u32> = may_be_long
+            .filter(|&line| self.is_long(cx.line_text(line)))
+            .collect();
         if long.is_empty() {
             return;
         }
@@ -223,15 +226,28 @@ impl LineLength {
         let Some(root) = cx.root() else {
             return breaks;
         };
-        let heredocs = root.each_node().filter(|node| node.is_heredoc());
-        breaks.heredocs = heredocs.collect();
-        let is_long = |line: u32| long.binary_search(&line).is_ok();
-        for token in cx.tokens().iter().rev() {
+        let text = cx.source().text();
+        if text.contains("<<") {
+            let strings = root
+                .each_node()
+                .filter(|n| matches!(n.kind(), Kind::Str | Kind::Dstr | Kind::Xstr));
+            breaks.heredocs = strings.filter(|node| node.is_heredoc()).collect();
+        }
+        let spans: Vec<Span> = long.iter().map(|&n| cx.source().line_span(n)).collect();
+        // Without working out the line of every node.
+        let is_long = |at: u32| {
+            let line = spans.partition_point(|line| line.end < at);
+            spans.get(line).is_some_and(|line| line.start <= at)
+        };
+        let has_semicolon = spans.iter().any(|&line| cx.text(line).contains(';'));
+        let tokens = if has_semicolon { cx.tokens() } else { &[] };
+        for token in tokens.iter().rev() {
+            if token.kind != TokenKind::Semicolon || !is_long(token.span.start) {
+                continue;
+            }
             let (line, at) = (cx.line(token.span.start), token.span.end);
-            let next = cx.source().text()[at as usize..].chars().next();
-            if token.kind == TokenKind::Semicolon
-                && is_long(line)
-                && !matches!(next, Some('\r' | '\n' | ';'))
+            let next = text[at as usize..].chars().next();
+            if !matches!(next, Some('\r' | '\n' | ';'))
                 && !is_after_heredoc(at, &breaks.heredocs, cx)
             {
                 breaks.lines.insert(line, Break::new(at));
@@ -244,7 +260,7 @@ impl LineLength {
                 || kind.is_any_def()
                 || kind.is_call()
                 || matches!(kind, Kind::Str | Kind::Dstr | Kind::Array | Kind::Hash);
-            if !may_break || !is_long(node.first_line()) {
+            if !may_break || !is_long(node.span().start) {
                 continue;
             }
             let line = node.first_line();
