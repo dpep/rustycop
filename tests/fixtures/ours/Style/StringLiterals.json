@@ -42,6 +42,14 @@
 "offenses": [{"at":[4,1,4,3,3],"severity":"convention","message":"Prefer single-quoted strings when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[52,55,"'b'"]]}],
 "allows": [
 ["style","EnforcedStyle","single_quotes"],
-["style","EnforcedStyle","double_quotes"]]}
+["style","EnforcedStyle","double_quotes"]]},
+{"spec": "ours/Style/StringLiterals.rb:12", "ruby": "3.4",
+"source": [
+"#",
+"﻿# rubocop:disable Style/StringLiterals",
+"\"b\"",
+""],
+"offenses": [{"at":[3,1,3,3,3],"severity":"convention","message":"Prefer single-quoted strings when you don't need string interpolation or special symbols.","correctable":true,"safe":true,"edits":[[42,45,"'b'"]]}],
+"allows": [["style","EnforcedStyle","double_quotes"]]}
 ]
 }

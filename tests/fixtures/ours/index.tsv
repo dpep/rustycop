@@ -157,7 +157,7 @@ Style/Semicolon	8	785f5c040dafe574
 Style/SignalException	5	6b6abb1b650f8215
 Style/SoleNestedConditional	5	3ff6478581a58c25
 Style/SpecialGlobalVars	4	8d6391908325175a
-Style/StringLiterals	4	85ae33b886eeeff3
+Style/StringLiterals	5	b1e5481e9269774c
 Style/SwapValues	3	fda1e2a05a68b841
 Style/SymbolLiteral	1	587cee7c7863dbcd
 Style/SymbolProc	8	7679c1ad85d27e35

@@ -9,3 +9,4 @@ x = ["a\
 " # rubocop:disable Style/StringLiterals
 ]
 "b"
+#--- {"source":"#\n\ufeff# rubocop:disable Style/StringLiterals\n\"b\"\n"}

@@ -403,7 +403,11 @@ impl Ast {
                     alone: match may_share_newline {
                         // The newline that ends `a \` can be the one after the comment.
                         true => !self.has_token_on(line),
-                        false => before.trim_start_matches('\u{feff}').trim().is_empty(),
+                        false if line == 1 => {
+                            let code = before.strip_prefix('\u{feff}').unwrap_or(before);
+                            code.trim().is_empty()
+                        }
+                        false => before.trim().is_empty(),
                     },
                 }
             };
