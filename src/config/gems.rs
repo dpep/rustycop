@@ -393,10 +393,19 @@ fn wrong_ruby(name: &str, version: Option<&str>, env: &Env) -> Option<String> {
     let gem = format!("{name}-{}", version.unwrap_or_default());
     let current = ruby_prefixes(env).into_iter().next();
     let is_current = |prefix: &String| Some(prefix) == current.as_ref();
-    let other = other_rubies(env).into_iter().rev().find(|prefix| {
+    let wanted = wanted_ruby(env);
+    let is_wanted = |prefix: &str| {
+        let wanted = wanted.as_ref();
+        wanted.is_none_or(|(version, _)| is_ruby(prefix, version))
+    };
+    let mut others = other_rubies(env);
+    others.retain(|prefix| {
         let pattern = format!("{prefix}/lib/ruby/gems/*/gems/{gem}*");
-        !is_current(prefix) && !dir_glob(&pattern, "/").is_empty()
+        !is_current(prefix) && is_wanted(prefix) && !dir_glob(&pattern, "/").is_empty()
     });
+    // Of several that would do, the very version asked for.
+    let exact = |prefix: &&String| wanted.as_ref().is_some_and(|(v, _)| basename(prefix) == v);
+    let other = others.iter().find(exact).or(others.last());
     let ruby = match &current {
         Some(prefix) => format!("`ruby` is {}", join(prefix, "bin/ruby")),
         None => "there is no `ruby` in PATH".into(),
@@ -407,7 +416,7 @@ fn wrong_ruby(name: &str, version: Option<&str>, env: &Env) -> Option<String> {
              Switch to that one, or put {other}/bin first in PATH."
         ));
     }
-    let (wanted, file) = wanted_ruby(env)?;
+    let (wanted, file) = wanted?;
     if current.is_some_and(|at| is_ruby(&at, &wanted)) {
         return None;
     }
@@ -665,6 +674,10 @@ mod tests {
 
         write(
             "home/.rbenv/versions/3.4.1/lib/ruby/gems/3.4.0/gems/cops-1.2/x",
+            "",
+        );
+        write(
+            "home/.rbenv/versions/4.0.1/lib/ruby/gems/4.0.0/gems/cops-1.2/x",
             "",
         );
         let found = complaint();
