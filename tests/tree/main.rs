@@ -129,8 +129,8 @@ fn views(ast: &Ast, node: Node<'_>) -> String {
         ("has_braces", node.has_braces().show(ast)),
         ("has_keywords", node.has_keywords().show(ast)),
         (
-            "is_single_line_block",
-            node.is_single_line_block().show(ast),
+            "is_multiline",
+            (node.has_span() && node.is_multiline()).show(ast),
         ),
         ("is_lambda", node.is_lambda().show(ast)),
         ("is_lambda_literal", node.is_lambda_literal().show(ast)),

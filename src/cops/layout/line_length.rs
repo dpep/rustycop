@@ -266,7 +266,7 @@ impl LineLength {
             let line = node.first_line();
             if kind.is_any_block() {
                 let in_string = breaks.lines.get(&line).is_some_and(|b| b.quote.is_some());
-                let at = block_break(node).filter(|_| node.is_single_line_block() && !in_string);
+                let at = block_break(node).filter(|_| node.is_single_line() && !in_string);
                 if let Some(at) = at.filter(|&at| !is_after_heredoc(at, &breaks.heredocs, cx)) {
                     breaks.lines.insert(line, Break::new(at));
                 }
@@ -412,7 +412,7 @@ fn is_breakable_block(block: Node<'_>) -> bool {
     let has_heredoc = |on: Node<'_>| on.each_node().any(Node::is_heredoc);
     block.kind().is_any_block()
         && block.has_braces()
-        && block.is_single_line_block()
+        && block.is_single_line()
         && block.body().is_some()
         && !block.receiver().is_some_and(has_heredoc)
 }

@@ -1,36 +1,36 @@
-0 begin first_line=1 last_line=138
+0 begin is_multiline first_line=1 last_line=138
 1 if body=3 condition=2 has_then branches=[3] is_if if_branch=3 sibling_index=0 is_conditional first_line=1 last_line=1
 2 send method_name=a selector=3-4 is_value_used sibling_index=0 first_line=1 last_line=1
 3 send method_name=b selector=10-11 is_macro sibling_index=1 first_line=1 last_line=1
 4 if body=6 condition=5 branches=[6] is_if if_branch=6 sibling_index=1 is_conditional first_line=2 last_line=2
 5 send method_name=a selector=19-20 is_value_used sibling_index=0 first_line=2 last_line=2
 6 send method_name=b selector=22-23 is_macro sibling_index=1 first_line=2 last_line=2
-7 if body=9 condition=8 has_else branches=[9,12,15,16] else_branch=10 is_if if_branch=9 is_elsif_conditional sibling_index=2 is_conditional first_line=3 last_line=10
+7 if body=9 condition=8 has_else branches=[9,12,15,16] else_branch=10 is_multiline is_if if_branch=9 is_elsif_conditional sibling_index=2 is_conditional first_line=3 last_line=10
 8 send method_name=a selector=31-32 is_value_used sibling_index=0 first_line=3 last_line=3
 9 send method_name=b selector=35-36 is_macro sibling_index=1 first_line=4 last_line=4
-10 if body=12 condition=11 has_then has_else branches=[12,15,16] else_branch=13 is_elsif if_branch=12 is_elsif_conditional sibling_index=2 is_conditional first_line=5 last_line=9
+10 if body=12 condition=11 has_then has_else branches=[12,15,16] else_branch=13 is_multiline is_elsif if_branch=12 is_elsif_conditional sibling_index=2 is_conditional first_line=5 last_line=9
 11 send method_name=c selector=43-44 is_value_used sibling_index=0 first_line=5 last_line=5
 12 send method_name=d selector=50-51 is_macro sibling_index=1 first_line=5 last_line=5
-13 if body=15 condition=14 has_then has_else branches=[15,16] else_branch=16 is_elsif if_branch=15 sibling_index=2 is_conditional first_line=6 last_line=9
+13 if body=15 condition=14 has_then has_else branches=[15,16] else_branch=16 is_multiline is_elsif if_branch=15 sibling_index=2 is_conditional first_line=6 last_line=9
 14 send method_name=e selector=58-59 is_value_used sibling_index=0 first_line=6 last_line=6
 15 send method_name=f selector=62-63 is_macro sibling_index=1 first_line=7 last_line=7
 16 send method_name=g selector=71-72 is_macro sibling_index=2 first_line=9 last_line=9
-17 if condition=18 branches=[nil] is_if sibling_index=3 is_conditional first_line=11 last_line=12
+17 if condition=18 branches=[nil] is_multiline is_if sibling_index=3 is_conditional first_line=11 last_line=12
 18 send method_name=a selector=80-81 is_value_used sibling_index=0 first_line=11 last_line=11
-19 if condition=20 has_else branches=[nil,nil] is_if sibling_index=4 is_conditional first_line=13 last_line=15
+19 if condition=20 has_else branches=[nil,nil] is_multiline is_if sibling_index=4 is_conditional first_line=13 last_line=15
 20 send method_name=a selector=89-90 is_value_used sibling_index=0 first_line=13 last_line=13
-21 if body=23 condition=22 has_else branches=[23,26] else_branch=26 is_if if_branch=23 sibling_index=5 is_conditional first_line=16 last_line=22
+21 if body=23 condition=22 has_else branches=[23,26] else_branch=26 is_multiline is_if if_branch=23 sibling_index=5 is_conditional first_line=16 last_line=22
 22 send method_name=a selector=103-104 is_value_used sibling_index=0 first_line=16 last_line=16
-23 begin sibling_index=1 first_line=17 last_line=18
+23 begin is_multiline sibling_index=1 first_line=17 last_line=18
 24 int sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=17 last_line=17
 25 int sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=18 last_line=18
-26 begin sibling_index=2 first_line=20 last_line=21
+26 begin is_multiline sibling_index=2 first_line=20 last_line=21
 27 int sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=20 last_line=20
 28 int sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=21 last_line=21
 29 if body=31 condition=30 has_then branches=[31] is_unless if_branch=31 sibling_index=6 is_conditional first_line=23 last_line=23
 30 send method_name=a selector=137-138 is_value_used sibling_index=0 first_line=23 last_line=23
 31 send method_name=b selector=144-145 is_macro sibling_index=2 first_line=23 last_line=23
-32 if body=35 condition=33 has_else branches=[35,34] else_branch=34 is_unless if_branch=35 sibling_index=7 is_conditional first_line=24 last_line=28
+32 if body=35 condition=33 has_else branches=[35,34] else_branch=34 is_multiline is_unless if_branch=35 sibling_index=7 is_conditional first_line=24 last_line=28
 33 send method_name=a selector=157-158 is_value_used sibling_index=0 first_line=24 last_line=24
 34 send method_name=c selector=170-171 is_macro sibling_index=1 first_line=27 last_line=27
 35 send method_name=b selector=161-162 is_macro sibling_index=2 first_line=25 last_line=25
@@ -77,11 +77,11 @@
 76 while body=78 condition=77 sibling_index=18 is_conditional first_line=39 last_line=39
 77 send method_name=a selector=306-307 is_value_used sibling_index=0 first_line=39 last_line=39
 78 send method_name=b selector=309-310 sibling_index=1 first_line=39 last_line=39
-79 while condition=80 sibling_index=19 is_conditional first_line=40 last_line=41
+79 while condition=80 is_multiline sibling_index=19 is_conditional first_line=40 last_line=41
 80 send method_name=a selector=321-322 is_value_used sibling_index=0 first_line=40 last_line=40
-81 until body=83 condition=82 sibling_index=20 is_conditional first_line=42 last_line=45
+81 until body=83 condition=82 is_multiline sibling_index=20 is_conditional first_line=42 last_line=45
 82 send method_name=a selector=333-334 is_value_used sibling_index=0 first_line=42 last_line=42
-83 begin sibling_index=1 first_line=43 last_line=44
+83 begin is_multiline sibling_index=1 first_line=43 last_line=44
 84 send method_name=b selector=337-338 sibling_index=0 first_line=43 last_line=43
 85 send method_name=c selector=341-342 sibling_index=1 first_line=44 last_line=44
 86 while body=88 condition=87 is_modifier_form sibling_index=21 is_conditional first_line=46 last_line=46
@@ -214,7 +214,7 @@
 213 when body=215 has_then conditions=[214] sibling_index=1 first_line=66 last_line=66
 214 int sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=66 last_line=66
 215 int sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=66 last_line=66
-216 case condition=217 has_else branches=[223,226,229,nil,234] else_branch=234 when_branches=[218,224,227,232] sibling_index=42 is_conditional first_line=67 last_line=76
+216 case condition=217 has_else branches=[223,226,229,nil,234] else_branch=234 is_multiline when_branches=[218,224,227,232] sibling_index=42 is_conditional first_line=67 last_line=76
 217 send method_name=a selector=780-781 is_value_used sibling_index=0 first_line=67 last_line=67
 218 when body=223 has_then conditions=[219,220,221] sibling_index=1 first_line=68 last_line=68
 219 int sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=68 last_line=68
@@ -225,24 +225,24 @@
 224 when body=226 conditions=[225] sibling_index=2 first_line=69 last_line=69
 225 const const_name=Integer sibling_index=0 first_line=69 last_line=69
 226 int sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=69 last_line=69
-227 when body=229 conditions=[228] sibling_index=3 first_line=70 last_line=72
+227 when body=229 is_multiline conditions=[228] sibling_index=3 first_line=70 last_line=72
 228 int sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=70 last_line=70
-229 begin sibling_index=1 first_line=71 last_line=72
+229 begin is_multiline sibling_index=1 first_line=71 last_line=72
 230 int sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=71 last_line=71
 231 int sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=72 last_line=72
 232 when conditions=[233] sibling_index=4 first_line=73 last_line=73
 233 int sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=73 last_line=73
 234 int sibling_index=5 is_literal is_basic_literal is_truthy_literal first_line=75 last_line=75
-235 case has_else branches=[238,nil] when_branches=[236] sibling_index=43 is_conditional first_line=77 last_line=80
+235 case has_else branches=[238,nil] is_multiline when_branches=[236] sibling_index=43 is_conditional first_line=77 last_line=80
 236 when body=238 has_then conditions=[237] sibling_index=1 first_line=78 last_line=78
 237 send method_name=a selector=864-865 sibling_index=0 first_line=78 last_line=78
 238 send method_name=b selector=871-872 sibling_index=1 first_line=78 last_line=78
-239 case_match condition=240 has_else branches=[243,250,253,nil,nil,nil,271,277,nil,286,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,413,nil,nil] else_branch=421 in_pattern_branches=[241,244,251,254,259,264,268,272,278,284,287,298,302,312,315,321,327,332,336,340,347,353,356,359,365,375,379,391,399,403,407,414] sibling_index=44 is_conditional first_line=81 last_line=116
+239 case_match condition=240 has_else branches=[243,250,253,nil,nil,nil,271,277,nil,286,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil,413,nil,nil] else_branch=421 is_multiline in_pattern_branches=[241,244,251,254,259,264,268,272,278,284,287,298,302,312,315,321,327,332,336,340,347,353,356,359,365,375,379,391,399,403,407,414] sibling_index=44 is_conditional first_line=81 last_line=116
 240 send method_name=a selector=887-888 is_value_used sibling_index=0 first_line=81 last_line=81
 241 in_pattern body=243 has_then is_value_used pattern=242 sibling_index=1 first_line=82 last_line=82
 242 int is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=82 last_line=82
 243 int is_value_used sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=82 last_line=82
-244 in_pattern body=250 is_value_used pattern=245 sibling_index=2 first_line=83 last_line=84
+244 in_pattern body=250 is_value_used is_multiline pattern=245 sibling_index=2 first_line=83 last_line=84
 245 match_as is_value_used sibling_index=0 first_line=83 last_line=83
 246 match_alt is_value_used sibling_index=0 first_line=83 last_line=83
 247 const is_value_used const_name=Integer sibling_index=0 first_line=83 last_line=83
@@ -390,8 +390,8 @@
 389 str is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=109 last_line=109
 390 str is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=109 last_line=109
 391 in_pattern is_value_used pattern=392 sibling_index=28 first_line=110 last_line=110
-392 block method_name=lambda arguments=[395] first_argument=395 last_argument=395 body=396 is_value_used send_node=393 has_braces is_single_line_block is_lambda sibling_index=0 first_line=110 last_line=110
-393 send method_name=lambda selector=1304-1306 is_value_used block_node=392 is_lambda_literal sibling_index=0 first_line=110 last_line=110
+392 block method_name=lambda arguments=[395] first_argument=395 last_argument=395 body=396 is_value_used send_node=393 has_braces is_lambda sibling_index=0 first_line=110 last_line=110
+393 send method_name=lambda selector=1304-1306 is_value_used block_node=392 is_lambda is_lambda_literal sibling_index=0 first_line=110 last_line=110
 394 args is_value_used sibling_index=1 first_line=110 last_line=110
 395 arg is_value_used sibling_index=0 first_line=110 last_line=110
 396 send receiver=397 method_name=> selector=1314-1315 arguments=[398] first_argument=398 last_argument=398 is_value_used is_binary_operation is_operator_method is_comparison_method sibling_index=2 first_line=110 last_line=110
@@ -420,9 +420,9 @@
 419 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=114 last_line=114
 420 match_var is_value_used sibling_index=1 first_line=114 last_line=114
 421 empty_else is_value_used sibling_index=33 first_line=115 last_line=115
-422 case_match condition=423 has_else branches=[426,427] else_branch=427 in_pattern_branches=[424] sibling_index=45 is_conditional first_line=117 last_line=122
+422 case_match condition=423 has_else branches=[426,427] else_branch=427 is_multiline in_pattern_branches=[424] sibling_index=45 is_conditional first_line=117 last_line=122
 423 lvar is_value_used sibling_index=0 first_line=117 last_line=117
-424 in_pattern body=426 is_value_used pattern=425 sibling_index=1 first_line=118 last_line=119
+424 in_pattern body=426 is_value_used is_multiline pattern=425 sibling_index=1 first_line=118 last_line=119
 425 int is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=118 last_line=118
 426 int is_value_used sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=119 last_line=119
 427 int is_value_used sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=121 last_line=121
@@ -466,7 +466,7 @@
 465 begin sibling_index=55 first_line=132 last_line=132
 466 erange range_begin=467 sibling_index=0 is_literal is_truthy_literal is_mutable_literal first_line=132 last_line=132
 467 int sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=132 last_line=132
-468 block receiver=470 method_name=each send_node=469 has_braces is_single_line_block sibling_index=56 first_line=133 last_line=133
+468 block receiver=470 method_name=each send_node=469 has_braces sibling_index=56 first_line=133 last_line=133
 469 send receiver=470 method_name=each selector=1518-1522 is_value_used block_node=468 is_dot sibling_index=0 first_line=133 last_line=133
 470 begin is_value_used is_chained sibling_index=0 first_line=133 last_line=133
 471 irange is_value_used range_begin=472 range_end=473 sibling_index=0 is_literal is_truthy_literal is_mutable_literal first_line=133 last_line=133

@@ -115,3 +115,19 @@ a = {
   "日本" => 1,
   cccccccc => 2
 }
+#--- {"why":"The key is a block, which is on a single line if its braces are.","others":{"Layout/HashAlignment":{"Enabled":true,"EnforcedHashRocketStyle":"separator","EnforcedColonStyle":"separator"}}}
+a = {
+  foo(1,
+      2) { 3 } => 1,
+  bb => 2
+}
+a = {
+  b => 2,
+  foo(1,
+      2) { 3 } => 1
+}
+a = {
+  foo(1,
+      2) { 3 } => 1,
+  foooooooooooooooooooooooooooooooooooooo => 1
+}

@@ -95,7 +95,7 @@ impl EmptyLineBetweenDefs {
         if (self.min..=self.max).contains(&count) || has_several_groups(&blank) {
             return;
         }
-        if self.allows_adjacent_one_liners && is_one_liner(previous) && is_one_liner(node) {
+        if self.allows_adjacent_one_liners && previous.is_single_line() && node.is_single_line() {
             return;
         }
         let message = self.message(node, count);
@@ -135,14 +135,6 @@ fn heading(node: Node<'_>) -> Span {
     match (node.loc(Part::Keyword), node.loc(Part::Name)) {
         (Some(keyword), Some(name)) => keyword.to(name),
         _ => node.span(),
-    }
-}
-
-fn is_one_liner(node: Node<'_>) -> bool {
-    if node.kind().is_any_block() {
-        node.is_single_line_block()
-    } else {
-        node.is_single_line()
     }
 }
 

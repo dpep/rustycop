@@ -180,3 +180,32 @@ a = { b => 1, c => [
       ddd => 3 }
 a = { b: 1,
       ccc: 2, d: 3 }
+#--- {"why":"The key is a block, which is on a single line if its braces are.","config":{"EnforcedHashRocketStyle":"table"}}
+a = {
+  foo(1,
+      2) { 3 } => 1,
+  bb => 2
+}
+#--- {"config":{"EnforcedHashRocketStyle":"separator"}}
+a = {
+  foo(1,
+      2) { 3 } => 1,
+  bb => 2
+}
+a = {
+  foo {
+    1
+  } => 1,
+  bb => 2
+}
+a = {
+  bb => 2,
+  foo(1,
+      2) { 3 } => 1
+}
+#--- {"config":{"EnforcedHashRocketStyle":"table"}}
+a = {
+  bb => 2,
+    foo(1,
+      2) { 3 } => 1
+}

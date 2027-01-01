@@ -332,9 +332,7 @@ fn first_dot_base(call: Node<'_>, first: Node<'_>, name: Span, cx: &Cx<'_>) -> O
     if !starts_with_dot(name, cx) || first.is(call) {
         return None;
     }
-    let block = first
-        .block_node()
-        .filter(|block| !block.is_single_line_block());
+    let block = first.block_node().filter(|block| block.is_multiline());
     let after_block = block.and_then(Node::parent).filter(|after| {
         after.kind().is_call() && after.loc(Part::Dot).is_some() && !after.is(call)
     });
@@ -407,12 +405,12 @@ fn block_chain_call<'a>(
     receiver: Node<'a>,
     cx: &Cx<'a>,
 ) -> Result<Option<Node<'a>>, Crash> {
-    if receiver.is_single_line_block() {
+    if receiver.kind().is_any_block() && receiver.is_single_line() {
         return leftmost_call_on_line(receiver, cx).map(Some);
     }
     let Some(block) = call.block_node() else {
         let inner = call.descendants().find(|node| node.kind().is_any_block());
-        let inner = inner.filter(|block| !block.is_single_line_block());
+        let inner = inner.filter(|block| block.is_multiline());
         return Ok(inner.and_then(|block| {
             let is_call = receiver.kind().is_call();
             if is_call {
@@ -426,7 +424,7 @@ fn block_chain_call<'a>(
     let Some((dot, before)) = parts.filter(|_| receiver.kind().is_call()) else {
         return Ok(None);
     };
-    let continues = before.kind() == Kind::Begin && block.is_single_line_block()
+    let continues = before.kind() == Kind::Begin && block.is_single_line()
         || cx.line(dot.start) > before.last_line();
     Ok(continues.then_some(receiver))
 }

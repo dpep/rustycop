@@ -18,6 +18,8 @@ anything structural; keep it in step with the code, in the same commit.
 - Fixes run on plain lint runs, because the correctable flag depends on them.
 - `ruby-prism` is pinned to the version of the prism gem that the reference RuboCop loads. Move both together.
 - Only `src/tree` may name Prism.
+- rubocop-ast redefines methods of `Node` in its subclasses: `a.b = 1` is an `assignment?`, and `multiline?` asks a block only
+  about its braces. `Node::is_assignment` and `Node::is_multiline` follow it. `Kind::ASSIGNMENTS` and `Interests::multiline()` don't.
 
 ## Working here
 

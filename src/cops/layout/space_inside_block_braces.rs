@@ -43,7 +43,7 @@ impl Cop for SpaceInsideBlockBraces {
         let (Some(left), Some(right)) = (node.loc(Part::Begin), node.loc(Part::End)) else {
             return;
         };
-        if node.body().is_none() && !node.is_single_line_block() {
+        if node.body().is_none() && node.is_multiline() {
             return;
         }
         let between = Span::new(left.end, right.start);

@@ -356,7 +356,7 @@ fn assigned_value(node: Node<'_>) -> Option<Node<'_>> {
 /// `assignment_type?`
 fn is_assignment_type(node: Node<'_>) -> bool {
     let is_operator = |name: &str| name.ends_with('=') || OPERATORS.contains(&name);
-    node.kind().is_assignment()
+    node.is_any(Kind::ASSIGNMENTS)
         || node.kind() == Kind::Send && node.method_name().is_some_and(is_operator)
 }
 

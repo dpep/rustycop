@@ -170,7 +170,7 @@ impl RedundantParentheses {
         {
             return Some(BLOCK_BODY);
         }
-        if inner.kind().is_assignment() && parent.is_none_or(|parent| parent.kind() == Begin) {
+        if inner.is_assignment() && parent.is_none_or(|parent| parent.kind() == Begin) {
             return Some("an assignment");
         }
         let is_arrow = inner.send_node().is_some_and(Node::is_lambda_literal);
@@ -255,7 +255,7 @@ fn is_lambda_or_proc(node: Node<'_>) -> bool {
 }
 
 fn is_one_line_pattern(node: Node<'_>, inner: Node<'_>) -> bool {
-    let is_value = |parent: Node<'_>| parent.is_endless() || parent.kind().is_assignment();
+    let is_value = |parent: Node<'_>| parent.is_endless() || parent.is_assignment();
     inner.is_any(Kind::ANY_MATCH_PATTERN)
         && !node.parent().is_some_and(is_value)
         && inner

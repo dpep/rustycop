@@ -71,7 +71,7 @@ fn is_step(block: Node<'_>) -> bool {
         call.kind() == Kind::Send && call.receiver().is_none() && !call.has_arguments()
     };
     block.send_node().is_some_and(is_bare)
-        && !block.is_single_line_block()
+        && block.is_multiline()
         && block
             .parent()
             .is_some_and(|parent| parent.kind() == Kind::Begin)

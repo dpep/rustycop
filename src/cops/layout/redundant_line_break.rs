@@ -56,7 +56,7 @@ impl Cop for RedundantLineBreak {
             return;
         }
         let whole = whole_expression(node);
-        if is_multiline(whole) && cx.state::<Found>().seen.insert(whole.id()) {
+        if whole.is_multiline() && cx.state::<Found>().seen.insert(whole.id()) {
             self.check(whole, cx);
         }
     }
@@ -90,7 +90,7 @@ impl Cop for RedundantLineBreak {
 
 impl RedundantLineBreak {
     fn check<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
-        if is_multiline(node)
+        if node.is_multiline()
             && self.single_line.is_suitable(node, cx)
             && self.is_inspected(node, cx)
         {
@@ -141,21 +141,13 @@ impl RedundantLineBreak {
         let blocks = || node.descendants().filter(|n| n.kind().is_any_block());
         let is_chained = |block: Node<'_>| {
             let call = block.parent().filter(|parent| parent.kind().is_call());
-            call.is_some_and(|call| call.loc(Part::Dot).is_some()) && block.is_single_line_block()
+            call.is_some_and(|call| call.loc(Part::Dot).is_some()) && block.is_single_line()
         };
         if self.breaks_block_chains && blocks().any(is_chained) {
             return false;
         }
         self.inspects_blocks
-            || !node.kind().is_any_block() && !blocks().any(|block| !block.is_single_line_block())
-    }
-}
-
-/// A block leaves out its call, as in RuboCop.
-fn is_multiline(node: Node<'_>) -> bool {
-    match node.kind().is_any_block() {
-        true => !node.is_single_line_block(),
-        false => node.is_multiline(),
+            || !node.kind().is_any_block() && !blocks().any(|block| block.is_multiline())
     }
 }
 

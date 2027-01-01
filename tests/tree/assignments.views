@@ -1,4 +1,4 @@
-0 begin first_line=1 last_line=50
+0 begin is_multiline first_line=1 last_line=50
 1 lvasgn rhs=2 sibling_index=0 is_assignment first_line=1 last_line=1
 2 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=1 last_line=1
 3 ivasgn rhs=4 sibling_index=1 is_assignment first_line=2 last_line=2
@@ -202,7 +202,7 @@
 201 begin sibling_index=2 first_line=45 last_line=45
 202 int sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=45 last_line=45
 203 int sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=45 last_line=45
-204 for sibling_index=45 first_line=46 last_line=47
+204 for is_multiline sibling_index=45 first_line=46 last_line=47
 205 lvasgn is_value_used sibling_index=0 is_assignment first_line=46 last_line=46
 206 lvar is_value_used sibling_index=1 first_line=46 last_line=46
 207 for has_do sibling_index=46 first_line=48 last_line=48

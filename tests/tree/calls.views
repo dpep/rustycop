@@ -1,4 +1,4 @@
-0 begin first_line=1 last_line=99
+0 begin is_multiline first_line=1 last_line=104
 1 send method_name=puts selector=0-4 is_macro sibling_index=0 first_line=1 last_line=1
 2 send method_name=puts selector=5-9 arguments=[3,4,6,12] first_argument=3 last_argument=12 has_splat_argument has_block_argument is_macro is_command_call sibling_index=1 first_line=2 last_line=2
 3 int is_value_used is_argument sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=2 last_line=2
@@ -185,39 +185,39 @@
 184 send method_name=b selector=633-634 is_value_used is_argument sibling_index=2 first_line=55 last_line=55
 185 send receiver=186 method_name=! selector=638-639 is_dot is_binary_operation is_prefix_bang is_operator_method is_bang_method sibling_index=55 first_line=56 last_line=56
 186 send method_name=a selector=636-637 is_value_used is_chained sibling_index=0 first_line=56 last_line=56
-187 block receiver=189 method_name=each arguments=[191] first_argument=191 last_argument=191 body=192 send_node=188 has_braces is_single_line_block sibling_index=56 first_line=57 last_line=57
+187 block receiver=189 method_name=each arguments=[191] first_argument=191 last_argument=191 body=192 send_node=188 has_braces sibling_index=56 first_line=57 last_line=57
 188 send receiver=189 method_name=each selector=645-649 is_value_used block_node=187 is_dot sibling_index=0 first_line=57 last_line=57
 189 send method_name=list selector=640-644 is_value_used is_chained sibling_index=0 first_line=57 last_line=57
 190 args is_value_used sibling_index=1 first_line=57 last_line=57
 191 arg is_value_used sibling_index=0 first_line=57 last_line=57
 192 lvar is_value_used sibling_index=2 first_line=57 last_line=57
-193 block receiver=195 method_name=each arguments=[197] first_argument=197 last_argument=197 body=198 send_node=194 has_keywords is_single_line_block sibling_index=57 first_line=58 last_line=58
+193 block receiver=195 method_name=each arguments=[197] first_argument=197 last_argument=197 body=198 send_node=194 has_keywords sibling_index=57 first_line=58 last_line=58
 194 send receiver=195 method_name=each selector=671-675 is_value_used block_node=193 is_dot sibling_index=0 first_line=58 last_line=58
 195 send method_name=list selector=666-670 is_value_used is_chained sibling_index=0 first_line=58 last_line=58
 196 args is_value_used sibling_index=1 first_line=58 last_line=58
 197 arg is_value_used sibling_index=0 first_line=58 last_line=58
 198 lvar is_value_used sibling_index=2 first_line=58 last_line=58
-199 block receiver=201 method_name=each arguments=[203] first_argument=203 last_argument=203 body=204 send_node=200 has_braces is_single_line_block sibling_index=58 first_line=59 last_line=59
+199 block receiver=201 method_name=each arguments=[203] first_argument=203 last_argument=203 body=204 send_node=200 has_braces sibling_index=58 first_line=59 last_line=59
 200 csend receiver=201 method_name=each selector=701-705 is_value_used block_node=199 is_safe_navigation sibling_index=0 first_line=59 last_line=59
 201 send method_name=list selector=695-699 is_value_used is_chained sibling_index=0 first_line=59 last_line=59
 202 args is_value_used sibling_index=1 first_line=59 last_line=59
 203 arg is_value_used sibling_index=0 first_line=59 last_line=59
 204 lvar is_value_used sibling_index=2 first_line=59 last_line=59
-205 block receiver=207 method_name=each send_node=206 has_braces is_single_line_block sibling_index=59 first_line=60 last_line=60
+205 block receiver=207 method_name=each send_node=206 has_braces sibling_index=59 first_line=60 last_line=60
 206 send receiver=207 method_name=each selector=727-731 is_value_used block_node=205 is_dot sibling_index=0 first_line=60 last_line=60
 207 send method_name=list selector=722-726 is_value_used is_chained sibling_index=0 first_line=60 last_line=60
 208 args is_value_used sibling_index=1
-209 block receiver=211 method_name=each send_node=210 has_braces is_single_line_block sibling_index=60 first_line=61 last_line=61
+209 block receiver=211 method_name=each send_node=210 has_braces sibling_index=60 first_line=61 last_line=61
 210 send receiver=211 method_name=each selector=741-745 is_value_used block_node=209 is_dot sibling_index=0 first_line=61 last_line=61
 211 send method_name=list selector=736-740 is_value_used is_chained sibling_index=0 first_line=61 last_line=61
 212 args is_value_used sibling_index=1 first_line=61 last_line=61
-213 block receiver=215 method_name=each arguments=[217] first_argument=217 last_argument=217 body=218 send_node=214 has_braces is_single_line_block sibling_index=61 first_line=62 last_line=62
+213 block receiver=215 method_name=each arguments=[217] first_argument=217 last_argument=217 body=218 send_node=214 has_braces sibling_index=61 first_line=62 last_line=62
 214 send receiver=215 method_name=each selector=758-762 is_value_used block_node=213 is_dot sibling_index=0 first_line=62 last_line=62
 215 send method_name=list selector=753-757 is_value_used is_chained sibling_index=0 first_line=62 last_line=62
 216 args is_value_used sibling_index=1 first_line=62 last_line=62
 217 arg is_value_used sibling_index=0 first_line=62 last_line=62
 218 lvar is_value_used sibling_index=2 first_line=62 last_line=62
-219 block receiver=221 method_name=each arguments=[223,224,227,228,230,231,232] first_argument=223 last_argument=232 send_node=220 has_braces is_single_line_block sibling_index=62 first_line=63 last_line=63
+219 block receiver=221 method_name=each arguments=[223,224,227,228,230,231,232] first_argument=223 last_argument=232 send_node=220 has_braces sibling_index=62 first_line=63 last_line=63
 220 send receiver=221 method_name=each selector=780-784 is_value_used block_node=219 is_dot sibling_index=0 first_line=63 last_line=63
 221 send method_name=list selector=775-779 is_value_used is_chained sibling_index=0 first_line=63 last_line=63
 222 args is_value_used sibling_index=1 first_line=63 last_line=63
@@ -231,36 +231,36 @@
 230 kwarg is_value_used sibling_index=4 first_line=63 last_line=63
 231 kwrestarg is_value_used sibling_index=5 first_line=63 last_line=63
 232 blockarg is_value_used sibling_index=6 first_line=63 last_line=63
-233 block receiver=235 method_name=each arguments=[237,238,239] first_argument=237 last_argument=239 send_node=234 has_braces is_single_line_block sibling_index=63 first_line=64 last_line=64
+233 block receiver=235 method_name=each arguments=[237,238,239] first_argument=237 last_argument=239 send_node=234 has_braces sibling_index=63 first_line=64 last_line=64
 234 send receiver=235 method_name=each selector=829-833 is_value_used block_node=233 is_dot sibling_index=0 first_line=64 last_line=64
 235 send method_name=list selector=824-828 is_value_used is_chained sibling_index=0 first_line=64 last_line=64
 236 args is_value_used sibling_index=1 first_line=64 last_line=64
 237 arg is_value_used sibling_index=0 first_line=64 last_line=64
 238 shadowarg is_value_used sibling_index=1 first_line=64 last_line=64
 239 shadowarg is_value_used sibling_index=2 first_line=64 last_line=64
-240 block receiver=242 method_name=each arguments=[244] first_argument=244 last_argument=244 send_node=241 has_braces is_single_line_block sibling_index=64 first_line=65 last_line=65
+240 block receiver=242 method_name=each arguments=[244] first_argument=244 last_argument=244 send_node=241 has_braces sibling_index=64 first_line=65 last_line=65
 241 send receiver=242 method_name=each selector=853-857 is_value_used block_node=240 is_dot sibling_index=0 first_line=65 last_line=65
 242 send method_name=list selector=848-852 is_value_used is_chained sibling_index=0 first_line=65 last_line=65
 243 args is_value_used sibling_index=1 first_line=65 last_line=65
 244 restarg is_value_used sibling_index=0 first_line=65 last_line=65
-245 block receiver=247 method_name=each arguments=[249] first_argument=249 last_argument=249 send_node=246 has_braces is_single_line_block sibling_index=65 first_line=66 last_line=66
+245 block receiver=247 method_name=each arguments=[249] first_argument=249 last_argument=249 send_node=246 has_braces sibling_index=65 first_line=66 last_line=66
 246 send receiver=247 method_name=each selector=871-875 is_value_used block_node=245 is_dot sibling_index=0 first_line=66 last_line=66
 247 send method_name=list selector=866-870 is_value_used is_chained sibling_index=0 first_line=66 last_line=66
 248 args is_value_used sibling_index=1 first_line=66 last_line=66
 249 kwnilarg is_value_used sibling_index=0 first_line=66 last_line=66
-250 numblock receiver=252 method_name=each body=253 send_node=251 has_braces is_single_line_block sibling_index=66 first_line=67 last_line=67
+250 numblock receiver=252 method_name=each body=253 send_node=251 has_braces sibling_index=66 first_line=67 last_line=67
 251 send receiver=252 method_name=each selector=893-897 is_value_used block_node=250 is_dot sibling_index=0 first_line=67 last_line=67
 252 send method_name=list selector=888-892 is_value_used is_chained sibling_index=0 first_line=67 last_line=67
 253 send receiver=254 method_name=+ selector=903-904 arguments=[255] first_argument=255 last_argument=255 is_value_used is_binary_operation is_arithmetic_operation is_operator_method sibling_index=2 first_line=67 last_line=67
 254 lvar is_value_used is_chained sibling_index=0 first_line=67 last_line=67
 255 lvar is_value_used is_argument sibling_index=2 first_line=67 last_line=67
-256 itblock receiver=258 method_name=each body=259 send_node=257 has_braces is_single_line_block sibling_index=67 first_line=68 last_line=68
+256 itblock receiver=258 method_name=each body=259 send_node=257 has_braces sibling_index=67 first_line=68 last_line=68
 257 send receiver=258 method_name=each selector=915-919 is_value_used block_node=256 is_dot sibling_index=0 first_line=68 last_line=68
 258 send method_name=list selector=910-914 is_value_used is_chained sibling_index=0 first_line=68 last_line=68
 259 send receiver=260 method_name=+ selector=925-926 arguments=[261] first_argument=261 last_argument=261 is_value_used is_binary_operation is_arithmetic_operation is_operator_method sibling_index=2 first_line=68 last_line=68
 260 lvar is_value_used is_chained sibling_index=0 first_line=68 last_line=68
 261 int is_value_used is_argument sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=68 last_line=68
-262 block receiver=264 method_name=[] body=267 is_operator_method send_node=263 has_braces is_single_line_block sibling_index=68 first_line=69 last_line=69
+262 block receiver=264 method_name=[] body=267 is_operator_method send_node=263 has_braces sibling_index=68 first_line=69 last_line=69
 263 send receiver=264 method_name=[] selector=935-938 arguments=[265] first_argument=265 last_argument=265 is_value_used block_node=262 is_binary_operation is_operator_method sibling_index=0 first_line=69 last_line=69
 264 send method_name=list selector=931-935 is_value_used is_chained sibling_index=0 first_line=69 last_line=69
 265 int is_value_used is_argument sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=69 last_line=69
@@ -270,7 +270,7 @@
 269 send method_name=list selector=945-949 is_value_used is_chained sibling_index=0 first_line=70 last_line=70
 270 block_pass is_value_used is_argument sibling_index=2 first_line=70 last_line=70
 271 sym is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=70 last_line=70
-272 block receiver=274 method_name=each_with_object arguments=[277,278] first_argument=277 last_argument=278 body=279 send_node=273 has_braces is_single_line_block sibling_index=70 first_line=71 last_line=71
+272 block receiver=274 method_name=each_with_object arguments=[277,278] first_argument=277 last_argument=278 body=279 send_node=273 has_braces sibling_index=70 first_line=71 last_line=71
 273 send receiver=274 method_name=each_with_object selector=967-983 arguments=[275] first_argument=275 last_argument=275 is_parenthesized is_value_used block_node=272 is_dot sibling_index=0 first_line=71 last_line=71
 274 send method_name=list selector=962-966 is_value_used is_chained sibling_index=0 first_line=71 last_line=71
 275 array is_value_used is_argument has_square_brackets is_bracketed sibling_index=2 is_literal is_truthy_literal is_mutable_literal first_line=71 last_line=71
@@ -282,7 +282,7 @@
 281 lvar is_value_used is_chained sibling_index=0 first_line=71 last_line=71
 282 lvar is_value_used is_argument sibling_index=2 first_line=71 last_line=71
 283 lvar is_value_used sibling_index=1 first_line=71 last_line=71
-284 block method_name=puts arguments=[291] first_argument=291 last_argument=291 body=292 send_node=285 has_keywords is_single_line_block sibling_index=71 first_line=72 last_line=72
+284 block method_name=puts arguments=[291] first_argument=291 last_argument=291 body=292 send_node=285 has_keywords sibling_index=71 first_line=72 last_line=72
 285 send method_name=puts selector=1015-1019 arguments=[286] first_argument=286 last_argument=286 is_value_used block_node=284 is_macro is_command_call sibling_index=0 first_line=72 last_line=72
 286 send receiver=287 method_name=map selector=1027-1030 is_value_used is_dot is_argument sibling_index=2 first_line=72 last_line=72
 287 array is_value_used is_chained has_square_brackets is_bracketed sibling_index=0 is_literal is_truthy_literal is_mutable_literal first_line=72 last_line=72
@@ -292,72 +292,72 @@
 291 arg is_value_used sibling_index=0 first_line=72 last_line=72
 292 lvar is_value_used sibling_index=2 first_line=72 last_line=72
 293 return arguments=[294] first_argument=294 last_argument=294 is_guard_clause sibling_index=72 first_line=73 last_line=73
-294 block method_name=foo body=298 is_value_used send_node=295 has_keywords is_single_line_block sibling_index=0 first_line=73 last_line=73
+294 block method_name=foo body=298 is_value_used send_node=295 has_keywords sibling_index=0 first_line=73 last_line=73
 295 send method_name=foo selector=1051-1054 arguments=[296] first_argument=296 last_argument=296 is_value_used block_node=294 is_command_call sibling_index=0 first_line=73 last_line=73
 296 int is_value_used is_argument sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=73 last_line=73
 297 args is_value_used sibling_index=1
 298 int is_value_used sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=73 last_line=73
-299 block method_name=lambda send_node=300 has_braces is_single_line_block is_lambda sibling_index=73 first_line=74 last_line=74
-300 send method_name=lambda selector=1066-1068 is_value_used block_node=299 is_macro is_lambda_literal sibling_index=0 first_line=74 last_line=74
+299 block method_name=lambda send_node=300 has_braces is_lambda sibling_index=73 first_line=74 last_line=74
+300 send method_name=lambda selector=1066-1068 is_value_used block_node=299 is_macro is_lambda is_lambda_literal sibling_index=0 first_line=74 last_line=74
 301 args is_value_used sibling_index=1
-302 block method_name=lambda arguments=[305,306] first_argument=305 last_argument=306 body=307 send_node=303 has_braces is_single_line_block is_lambda sibling_index=74 first_line=75 last_line=75
-303 send method_name=lambda selector=1073-1075 is_value_used block_node=302 is_macro is_lambda_literal sibling_index=0 first_line=75 last_line=75
+302 block method_name=lambda arguments=[305,306] first_argument=305 last_argument=306 body=307 send_node=303 has_braces is_lambda sibling_index=74 first_line=75 last_line=75
+303 send method_name=lambda selector=1073-1075 is_value_used block_node=302 is_macro is_lambda is_lambda_literal sibling_index=0 first_line=75 last_line=75
 304 args is_value_used sibling_index=1 first_line=75 last_line=75
 305 arg is_value_used sibling_index=0 first_line=75 last_line=75
 306 arg is_value_used sibling_index=1 first_line=75 last_line=75
 307 lvar is_value_used sibling_index=2 first_line=75 last_line=75
-308 block method_name=lambda arguments=[311,312] first_argument=311 last_argument=312 body=313 send_node=309 has_braces is_single_line_block is_lambda sibling_index=75 first_line=76 last_line=76
-309 send method_name=lambda selector=1087-1089 is_value_used block_node=308 is_macro is_lambda_literal sibling_index=0 first_line=76 last_line=76
+308 block method_name=lambda arguments=[311,312] first_argument=311 last_argument=312 body=313 send_node=309 has_braces is_lambda sibling_index=75 first_line=76 last_line=76
+309 send method_name=lambda selector=1087-1089 is_value_used block_node=308 is_macro is_lambda is_lambda_literal sibling_index=0 first_line=76 last_line=76
 310 args is_value_used sibling_index=1 first_line=76 last_line=76
 311 arg is_value_used sibling_index=0 first_line=76 last_line=76
 312 shadowarg is_value_used sibling_index=1 first_line=76 last_line=76
 313 begin is_value_used sibling_index=2 first_line=76 last_line=76
 314 lvar sibling_index=0 first_line=76 last_line=76
 315 lvar is_value_used sibling_index=1 first_line=76 last_line=76
-316 block method_name=lambda body=319 send_node=317 has_keywords is_single_line_block is_lambda sibling_index=76 first_line=77 last_line=77
-317 send method_name=lambda selector=1105-1107 is_value_used block_node=316 is_macro is_lambda_literal sibling_index=0 first_line=77 last_line=77
+316 block method_name=lambda body=319 send_node=317 has_keywords is_lambda sibling_index=76 first_line=77 last_line=77
+317 send method_name=lambda selector=1105-1107 is_value_used block_node=316 is_macro is_lambda is_lambda_literal sibling_index=0 first_line=77 last_line=77
 318 args is_value_used sibling_index=1
 319 int is_value_used sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=77 last_line=77
-320 numblock method_name=lambda body=322 send_node=321 has_braces is_single_line_block is_lambda sibling_index=77 first_line=78 last_line=78
-321 send method_name=lambda selector=1117-1119 is_value_used block_node=320 is_macro is_lambda_literal sibling_index=0 first_line=78 last_line=78
+320 numblock method_name=lambda body=322 send_node=321 has_braces is_lambda sibling_index=77 first_line=78 last_line=78
+321 send method_name=lambda selector=1117-1119 is_value_used block_node=320 is_macro is_lambda is_lambda_literal sibling_index=0 first_line=78 last_line=78
 322 lvar is_value_used sibling_index=2 first_line=78 last_line=78
-323 itblock method_name=lambda body=325 send_node=324 has_braces is_single_line_block is_lambda sibling_index=78 first_line=79 last_line=79
-324 send method_name=lambda selector=1127-1129 is_value_used block_node=323 is_macro is_lambda_literal sibling_index=0 first_line=79 last_line=79
+323 itblock method_name=lambda body=325 send_node=324 has_braces is_lambda sibling_index=78 first_line=79 last_line=79
+324 send method_name=lambda selector=1127-1129 is_value_used block_node=323 is_macro is_lambda is_lambda_literal sibling_index=0 first_line=79 last_line=79
 325 lvar is_value_used sibling_index=2 first_line=79 last_line=79
-326 block method_name=lambda arguments=[329] first_argument=329 last_argument=329 body=330 send_node=327 has_braces is_single_line_block is_lambda sibling_index=79 first_line=80 last_line=80
-327 send method_name=lambda selector=1137-1143 is_value_used block_node=326 is_macro sibling_index=0 first_line=80 last_line=80
+326 block method_name=lambda arguments=[329] first_argument=329 last_argument=329 body=330 send_node=327 has_braces is_lambda sibling_index=79 first_line=80 last_line=80
+327 send method_name=lambda selector=1137-1143 is_value_used block_node=326 is_macro is_lambda sibling_index=0 first_line=80 last_line=80
 328 args is_value_used sibling_index=1 first_line=80 last_line=80
 329 arg is_value_used sibling_index=0 first_line=80 last_line=80
 330 lvar is_value_used sibling_index=2 first_line=80 last_line=80
 331 send receiver=332 method_name=call selector=1163-1167 is_dot sibling_index=80 first_line=81 last_line=81
-332 block method_name=lambda body=335 is_value_used is_chained send_node=333 has_braces is_single_line_block is_lambda sibling_index=0 first_line=81 last_line=81
-333 send method_name=lambda selector=1154-1156 is_value_used block_node=332 is_lambda_literal sibling_index=0 first_line=81 last_line=81
+332 block method_name=lambda body=335 is_value_used is_chained send_node=333 has_braces is_lambda sibling_index=0 first_line=81 last_line=81
+333 send method_name=lambda selector=1154-1156 is_value_used block_node=332 is_lambda is_lambda_literal sibling_index=0 first_line=81 last_line=81
 334 args is_value_used sibling_index=1
 335 int is_value_used sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=81 last_line=81
-336 block method_name=loop body=339 send_node=337 has_braces is_single_line_block sibling_index=81 first_line=82 last_line=82
+336 block method_name=loop body=339 send_node=337 has_braces sibling_index=81 first_line=82 last_line=82
 337 send method_name=loop selector=1168-1172 is_value_used block_node=336 is_macro sibling_index=0 first_line=82 last_line=82
 338 args is_value_used sibling_index=1
 339 break is_value_used is_guard_clause sibling_index=2 first_line=82 last_line=82
-340 block method_name=loop body=343 send_node=341 has_braces is_single_line_block sibling_index=82 first_line=83 last_line=83
+340 block method_name=loop body=343 send_node=341 has_braces sibling_index=82 first_line=83 last_line=83
 341 send method_name=loop selector=1183-1187 is_value_used block_node=340 is_macro sibling_index=0 first_line=83 last_line=83
 342 args is_value_used sibling_index=1
 343 break arguments=[344,345] first_argument=344 last_argument=345 is_value_used is_guard_clause sibling_index=2 first_line=83 last_line=83
 344 int is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=83 last_line=83
 345 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=83 last_line=83
-346 block method_name=loop body=349 send_node=347 has_braces is_single_line_block sibling_index=83 first_line=84 last_line=84
+346 block method_name=loop body=349 send_node=347 has_braces sibling_index=83 first_line=84 last_line=84
 347 send method_name=loop selector=1203-1207 is_value_used block_node=346 is_macro sibling_index=0 first_line=84 last_line=84
 348 args is_value_used sibling_index=1
 349 next arguments=[350] first_argument=350 last_argument=350 is_value_used is_guard_clause sibling_index=2 first_line=84 last_line=84
 350 int is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal first_line=84 last_line=84
-351 block method_name=loop body=354 send_node=352 has_braces is_single_line_block sibling_index=84 first_line=85 last_line=85
+351 block method_name=loop body=354 send_node=352 has_braces sibling_index=84 first_line=85 last_line=85
 352 send method_name=loop selector=1219-1223 is_value_used block_node=351 is_macro sibling_index=0 first_line=85 last_line=85
 353 args is_value_used sibling_index=1
 354 redo is_value_used sibling_index=2 first_line=85 last_line=85
 355 lvasgn rhs=356 sibling_index=85 is_assignment first_line=86 last_line=86
 356 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=86 last_line=86
-357 send receiver=358 method_name=quux selector=1281-1285 is_dot sibling_index=86 first_line=87 last_line=89
-358 block receiver=360 method_name=qux body=365 is_value_used is_chained send_node=359 has_braces is_single_line_block sibling_index=0 first_line=87 last_line=88
-359 send receiver=360 method_name=qux selector=1268-1271 is_value_used block_node=358 is_dot sibling_index=0 first_line=87 last_line=88
+357 send receiver=358 method_name=quux selector=1281-1285 is_dot is_multiline sibling_index=86 first_line=87 last_line=89
+358 block receiver=360 method_name=qux body=365 is_value_used is_chained send_node=359 has_braces sibling_index=0 first_line=87 last_line=88
+359 send receiver=360 method_name=qux selector=1268-1271 is_value_used block_node=358 is_dot is_multiline sibling_index=0 first_line=87 last_line=88
 360 send receiver=361 method_name=baz selector=1258-1261 arguments=[363] first_argument=363 last_argument=363 is_parenthesized is_value_used is_dot is_chained sibling_index=0 first_line=87 last_line=87
 361 send receiver=362 method_name=bar selector=1254-1257 is_value_used is_dot is_chained sibling_index=0 first_line=87 last_line=87
 362 send method_name=foo selector=1250-1253 is_value_used is_chained sibling_index=0 first_line=87 last_line=87
@@ -379,7 +379,7 @@
 378 defined? method_name=defined? selector=1337-1345 arguments=[379] first_argument=379 last_argument=379 is_macro is_command_call is_predicate_method sibling_index=91 first_line=94 last_line=94
 379 begin sibling_index=0 first_line=94 last_line=94
 380 send method_name=a selector=1347-1348 sibling_index=0 first_line=94 last_line=94
-381 defined? method_name=defined? selector=1350-1358 arguments=[382] first_argument=382 last_argument=382 is_macro is_command_call is_predicate_method sibling_index=92 first_line=95 last_line=96
+381 defined? method_name=defined? selector=1350-1358 arguments=[382] first_argument=382 last_argument=382 is_macro is_command_call is_predicate_method is_multiline sibling_index=92 first_line=95 last_line=96
 382 begin sibling_index=0 first_line=96 last_line=96
 383 send method_name=a selector=1360-1361 sibling_index=0 first_line=96 last_line=96
 384 send method_name=__method__ selector=1363-1373 is_macro sibling_index=93 first_line=97 last_line=97
@@ -389,3 +389,17 @@
 388 int is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal first_line=98 last_line=98
 389 send method_name=p selector=1384-1385 arguments=[390] first_argument=390 last_argument=390 is_parenthesized is_macro sibling_index=95 first_line=99 last_line=99
 390 begin is_value_used is_argument sibling_index=2 first_line=99 last_line=99
+391 block receiver=393 method_name=bar body=397 send_node=392 has_braces sibling_index=96 first_line=100 last_line=101
+392 send receiver=393 method_name=bar selector=1394-1397 arguments=[394,395] first_argument=394 last_argument=395 is_parenthesized is_value_used block_node=391 is_dot is_multiline sibling_index=0 first_line=100 last_line=101
+393 send method_name=foo selector=1390-1393 is_value_used is_chained sibling_index=0 first_line=100 last_line=100
+394 int is_value_used is_argument sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=100 last_line=100
+395 int is_value_used is_argument sibling_index=3 is_literal is_basic_literal is_truthy_literal first_line=101 last_line=101
+396 args is_value_used sibling_index=1
+397 send method_name=baz selector=1408-1411 is_value_used is_macro sibling_index=2 first_line=101 last_line=101
+398 block receiver=400 method_name=lambda body=404 send_node=399 has_braces is_multiline is_lambda sibling_index=97 first_line=102 last_line=104
+399 send receiver=400 method_name=lambda selector=1418-1424 arguments=[401,402] first_argument=401 last_argument=402 is_parenthesized is_value_used block_node=398 is_dot is_multiline sibling_index=0 first_line=102 last_line=103
+400 send method_name=foo selector=1414-1417 is_value_used is_chained sibling_index=0 first_line=102 last_line=102
+401 int is_value_used is_argument sibling_index=2 is_literal is_basic_literal is_truthy_literal first_line=102 last_line=102
+402 int is_value_used is_argument sibling_index=3 is_literal is_basic_literal is_truthy_literal first_line=103 last_line=103
+403 args is_value_used sibling_index=1
+404 send method_name=baz selector=1435-1438 is_value_used is_macro sibling_index=2 first_line=103 last_line=103

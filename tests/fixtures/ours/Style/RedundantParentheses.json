@@ -1,0 +1,25 @@
+{
+"cop": "Style/RedundantParentheses",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/RedundantParentheses.rb:1", "ruby": "3.4",
+"source": [
+"(@é.a = 1 || b)",
+"((é.a.b = 1 || c))",
+"(a[0] = 1)",
+"(a&.b = 1)",
+"c((a.b = 1))",
+"a.b = (c in d)",
+"a[0] = (c in [d])",
+""],
+"offenses": [
+{"at":[1,1,1,15,15],"severity":"convention","message":"Don't use parentheses around an assignment.","correctable":true,"safe":true,"edits":[[0,1,""],[14,15,""]]},
+{"at":[2,2,2,17,16],"severity":"convention","message":"Don't use parentheses around an assignment.","correctable":true,"safe":true,"edits":[[17,18,""],[32,33,""]]},
+{"at":[3,1,3,10,10],"severity":"convention","message":"Don't use parentheses around an assignment.","correctable":true,"safe":true,"edits":[[35,36,""],[44,45,""]]},
+{"at":[4,1,4,10,10],"severity":"convention","message":"Don't use parentheses around an assignment.","correctable":true,"safe":true,"edits":[[46,47,""],[55,56,""]]}]}
+]
+}

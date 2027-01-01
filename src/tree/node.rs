@@ -136,12 +136,21 @@ impl<'a> Node<'a> {
         self.ast.source().line(self.span().end)
     }
 
+    /// RuboCop's `single_line?`. It asks a block only about its braces: what it is given to
+    /// may be on other lines.
     pub fn is_single_line(self) -> bool {
+        if self.kind().is_any_block() {
+            let braces = self.loc(Part::Begin).zip(self.loc(Part::End));
+            let source = self.ast.source();
+            return braces
+                .is_some_and(|(begin, end)| source.line(begin.start) == source.line(end.start));
+        }
         self.ast
             .source()
             .is_on_line(self.span().end, self.first_line())
     }
 
+    /// RuboCop's `multiline?`: the opposite of `is_single_line`, for a block too.
     pub fn is_multiline(self) -> bool {
         !self.is_single_line()
     }

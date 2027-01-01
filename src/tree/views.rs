@@ -50,6 +50,18 @@ impl Kind {
         Kind::Masgn,
     ];
     pub const SHORTHAND_ASGN: &'static [Kind] = &[Kind::OpAsgn, Kind::OrAsgn, Kind::AndAsgn];
+    /// For RuboCop's `assignment?`, ask the node: `a.b = 1` is a call.
+    pub const ASSIGNMENTS: &'static [Kind] = &[
+        Kind::Lvasgn,
+        Kind::Ivasgn,
+        Kind::Cvasgn,
+        Kind::Gvasgn,
+        Kind::Casgn,
+        Kind::Masgn,
+        Kind::OpAsgn,
+        Kind::OrAsgn,
+        Kind::AndAsgn,
+    ];
     pub const LOOP: &'static [Kind] = &[
         Kind::WhilePost,
         Kind::UntilPost,
@@ -74,10 +86,6 @@ impl Kind {
 
     pub fn is_any_def(self) -> bool {
         Self::ANY_DEF.contains(&self)
-    }
-
-    pub fn is_assignment(self) -> bool {
-        Self::EQUALS_ASGN.contains(&self) || Self::SHORTHAND_ASGN.contains(&self)
     }
 
     pub fn is_conditional(self) -> bool {
@@ -440,7 +448,7 @@ impl<'a> Node<'a> {
 
     /// RuboCop's `assignment?`, which counts `a.b = 1` and `a[0] = 1`.
     pub fn is_assignment(self) -> bool {
-        self.kind().is_assignment() || self.is_setter_method()
+        self.is_any(Kind::ASSIGNMENTS) || self.is_setter_method()
     }
 
     /// Whether something uses what this evaluates to, as far as the code
@@ -724,22 +732,13 @@ impl<'a> Node<'a> {
         self.kind().is_any_block() && self.loc_is(Part::End, "end")
     }
 
-    /// RuboCop's `single_line?` of a block, which leaves out its call.
-    pub fn is_single_line_block(self) -> bool {
-        match (self.loc(Part::Begin), self.loc(Part::End)) {
-            (Some(begin), Some(end)) if self.kind().is_any_block() => {
-                let source = self.ast.source();
-                source.line(begin.start) == source.line(end.start)
-            }
-            _ => false,
-        }
-    }
-
-    /// A block given to `lambda` or `->`. Like RuboCop's, it doesn't ask for
-    /// the receiver.
+    /// A block given to `lambda` or `->`, or the call that is given it. Like RuboCop's, it
+    /// doesn't ask the block for the receiver.
     pub fn is_lambda(self) -> bool {
-        self.send_node()
-            .is_some_and(|call| call.is_method("lambda"))
+        match self.send_node() {
+            Some(call) => call.is_method("lambda"),
+            None => self.is_command("lambda") && self.has_block(),
+        }
     }
 
     /// The `->` itself, which is the call of its block.

@@ -97,3 +97,8 @@ defined?
 __method__
 p((1; 2))
 p(())
+foo.bar(1,
+  2) { baz }
+foo.lambda(1,
+  2) { baz
+}

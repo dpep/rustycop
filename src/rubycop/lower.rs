@@ -1150,7 +1150,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         let all = self.modules[self.home].node.body();
         let all = all.into_iter().flat_map(Node::each_node);
         let mut written = all.filter(|other| {
-            other.kind().is_assignment() && other.name() == node.name()
+            other.is_any(Kind::ASSIGNMENTS) && other.name() == node.name()
                 || other.kind() == Kind::Arg && other.name() == node.name()
         });
         let value = match (written.next(), written.next()) {

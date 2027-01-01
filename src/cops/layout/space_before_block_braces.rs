@@ -48,9 +48,7 @@ impl Cop for SpaceBeforeBlockBraces {
         let (Some(left), Some(right)) = (node.loc(Part::Begin), node.loc(Part::End)) else {
             return;
         };
-        if byte_at(cx, left.start) != Some(b'{')
-            || self.leaves_multiline && !node.is_single_line_block()
-        {
+        if byte_at(cx, left.start) != Some(b'{') || self.leaves_multiline && node.is_multiline() {
             return;
         }
         let before = byte_at(cx, left.start.saturating_sub(1));

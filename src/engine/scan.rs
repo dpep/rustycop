@@ -144,7 +144,7 @@ struct Line {
 }
 
 impl Line {
-    /// `Node::is_multiline`, for a node with this span.
+    /// Whether the span, which starts in this line, ends in another.
     #[inline]
     fn goes_past(&mut self, span: Span, source: &Source) -> bool {
         if !(self.start..self.end).contains(&span.start) {

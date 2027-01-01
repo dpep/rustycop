@@ -16,7 +16,7 @@ pub fn extract_rhs(node: Node<'_>) -> Option<Node<'_>> {
     if node.kind().is_call() {
         node.last_argument()
     } else {
-        node.rhs().filter(|_| node.kind().is_assignment())
+        node.rhs().filter(|_| node.is_any(Kind::ASSIGNMENTS))
     }
 }
 

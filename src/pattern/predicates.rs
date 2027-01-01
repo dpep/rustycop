@@ -62,7 +62,7 @@ const NODE: &[OfNode] = &[
     ("assignment?", |node| node.is_assignment()),
     ("assignment_method?", |node| node.is_assignment_method()),
     ("assignment_or_similar?", |node| {
-        node.kind().is_assignment() || node.is_assignment() || is_shovel(node)
+        node.is_assignment() || is_shovel(node)
     }),
     ("bang_method?", |node| node.is_bang_method()),
     ("bare_access_modifier?", |node| {
@@ -105,20 +105,14 @@ const NODE: &[OfNode] = &[
         node.kind() == Kind::Regexp && node.has_interpolation()
     }),
     ("keywords?", |node| node.has_keywords()),
-    ("lambda?", |node| {
-        node.is_lambda() || (node.is_command("lambda") && node.has_block())
-    }),
+    ("lambda?", |node| node.is_lambda()),
     ("lambda_literal?", |node| node.is_lambda_literal()),
-    ("lambda_or_proc?", |node| {
-        node.is_proc() || node.is_lambda() || (node.is_command("lambda") && node.has_block())
-    }),
+    ("lambda_or_proc?", |node| node.is_proc() || node.is_lambda()),
     ("logical_operator?", |node| node.is_logical_operator()),
     ("macro?", |node| node.is_macro()),
     ("modifier_form?", |node| node.is_modifier_form()),
     ("module_name?", |node| !is_screaming(node)),
-    ("multiline?", |node| {
-        node.has_span() && !is_single_line(node)
-    }),
+    ("multiline?", |node| node.has_span() && node.is_multiline()),
     ("negation_method?", |node| node.is_negation_method()),
     ("non_bare_access_modifier?", |node| {
         node.is_non_bare_access_modifier()
@@ -152,7 +146,9 @@ const NODE: &[OfNode] = &[
     ("sign?", |node| {
         Kind::NUMERIC.contains(&node.kind()) && node.source().starts_with(['+', '-'])
     }),
-    ("single_line?", |node| is_single_line(node)),
+    ("single_line?", |node| {
+        node.has_span() && node.is_single_line()
+    }),
     ("single_quoted?", |node| {
         is_string(node) && node.loc_is(Part::Begin, "'")
     }),
@@ -368,15 +364,6 @@ fn receiver_is(node: Node<'_>, kind: Kind) -> bool {
 fn is_screaming(node: Node<'_>) -> bool {
     let lower = |name: &str| name.contains(char::is_lowercase);
     !matches!(node.kind(), Kind::Const | Kind::Casgn) || !node.name().is_some_and(lower)
-}
-
-/// A block is on one line when its delimiters are.
-fn is_single_line(node: Node<'_>) -> bool {
-    if node.kind().is_any_block() {
-        node.is_single_line_block()
-    } else {
-        node.has_span() && node.is_single_line()
-    }
 }
 
 /// Whether a constant starts with `::`. `None` if it isn't one.

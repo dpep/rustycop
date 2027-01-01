@@ -212,7 +212,7 @@ impl IndentationWidth {
                 || kind.is_any_block() && is_value(parent.send_node());
             if !is_chained {
                 let is_assigned = kind.is_call() && is_value(parent.last_argument())
-                    || kind.is_assignment() && is_value(parent.rhs());
+                    || Kind::ASSIGNMENTS.contains(&kind) && is_value(parent.rhs());
                 if is_assigned && node.first_line() == parent.first_line() {
                     return parent.span();
                 }

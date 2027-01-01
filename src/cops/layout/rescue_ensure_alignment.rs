@@ -138,7 +138,7 @@ fn end_of_beginning(node: Node<'_>) -> Option<Span> {
         Kind::Block | Kind::Numblock | Kind::Itblock | Kind::Kwbegin => node.loc(Part::Begin),
         Kind::Sclass => node.identifier().map(Node::span),
         Kind::Masgn | Kind::OpAsgn | Kind::OrAsgn | Kind::AndAsgn => node.lhs().map(Node::span),
-        kind if kind.is_any_def() || kind.is_assignment() => node.loc(Part::Name),
+        kind if kind.is_any_def() || Kind::ASSIGNMENTS.contains(&kind) => node.loc(Part::Name),
         _ => match node.receiver() {
             Some(receiver) => Some(receiver.span()),
             None => node.first_child()?.loc(Part::Name),

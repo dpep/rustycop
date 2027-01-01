@@ -1,41 +1,41 @@
-0 begin first_line=1 last_line=73
+0 begin is_multiline first_line=1 last_line=73
 1 lvasgn rhs=2 sibling_index=0 is_assignment first_line=1 last_line=1
 2 dstr is_value_used is_heredoc sibling_index=1 is_literal is_truthy_literal is_mutable_literal first_line=1 last_line=1
-3 str is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=2 last_line=3
-4 str is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=3 last_line=4
+3 str is_value_used is_multiline sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=2 last_line=3
+4 str is_value_used is_multiline sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=3 last_line=4
 5 dstr is_heredoc sibling_index=1 is_literal is_truthy_literal is_mutable_literal first_line=5 last_line=5
-6 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=6 last_line=7
+6 str is_multiline sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=6 last_line=7
 7 str sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=7 last_line=7
 8 begin sibling_index=2 first_line=7 last_line=7
 9 send method_name=b selector=39-40 sibling_index=0 first_line=7 last_line=7
-10 str sibling_index=3 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=7 last_line=8
-11 str sibling_index=4 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=8 last_line=9
-12 str sibling_index=5 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=9 last_line=10
+10 str is_multiline sibling_index=3 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=7 last_line=8
+11 str is_multiline sibling_index=4 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=8 last_line=9
+12 str is_multiline sibling_index=5 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=9 last_line=10
 13 dstr is_heredoc sibling_index=2 is_literal is_truthy_literal is_mutable_literal first_line=11 last_line=11
 14 begin sibling_index=0 first_line=12 last_line=12
 15 lvar sibling_index=0 first_line=12 last_line=12
-16 str sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=12 last_line=13
-17 str sibling_index=2 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=13 last_line=14
+16 str is_multiline sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=12 last_line=13
+17 str is_multiline sibling_index=2 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=13 last_line=14
 18 dstr is_heredoc sibling_index=3 is_literal is_truthy_literal is_mutable_literal first_line=15 last_line=15
 19 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=16 last_line=16
 20 begin sibling_index=1 first_line=16 last_line=16
 21 lvar sibling_index=0 first_line=16 last_line=16
-22 str sibling_index=2 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=16 last_line=17
+22 str is_multiline sibling_index=2 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=16 last_line=17
 23 begin sibling_index=3 first_line=17 last_line=17
 24 send method_name=b selector=100-101 sibling_index=0 first_line=17 last_line=17
-25 str sibling_index=4 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=17 last_line=18
+25 str is_multiline sibling_index=4 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=17 last_line=18
 26 dstr is_heredoc sibling_index=4 is_literal is_truthy_literal is_mutable_literal first_line=19 last_line=19
 27 dstr is_heredoc sibling_index=5 is_literal is_truthy_literal is_mutable_literal first_line=21 last_line=21
 28 dstr is_heredoc sibling_index=6 is_literal is_truthy_literal is_mutable_literal first_line=23 last_line=23
-29 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=24 last_line=25
-30 str sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=25 last_line=26
+29 str is_multiline sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=24 last_line=25
+30 str is_multiline sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=25 last_line=26
 31 dstr is_heredoc sibling_index=7 is_literal is_truthy_literal is_mutable_literal first_line=27 last_line=27
-32 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=28 last_line=29
-33 str sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=29 last_line=30
-34 str sibling_index=2 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=30 last_line=31
+32 str is_multiline sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=28 last_line=29
+33 str is_multiline sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=29 last_line=30
+34 str is_multiline sibling_index=2 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=30 last_line=31
 35 dstr is_heredoc sibling_index=8 is_literal is_truthy_literal is_mutable_literal first_line=32 last_line=32
-36 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=33 last_line=35
-37 str sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=35 last_line=36
+36 str is_multiline sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=33 last_line=35
+37 str is_multiline sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=35 last_line=36
 38 send receiver=39 method_name=strip selector=208-213 is_dot sibling_index=9 first_line=37 last_line=37
 39 str is_value_used is_chained is_heredoc sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=37 last_line=37
 40 send method_name=foo selector=224-227 arguments=[41,42,48] first_argument=41 last_argument=48 is_parenthesized is_macro sibling_index=10 first_line=40 last_line=40
@@ -44,23 +44,23 @@
 43 str is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=43 last_line=43
 44 begin is_value_used sibling_index=1 first_line=43 last_line=43
 45 send method_name=c selector=255-256 is_value_used sibling_index=0 first_line=43 last_line=43
-46 str is_value_used sibling_index=2 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=43 last_line=44
-47 str is_value_used sibling_index=3 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=44 last_line=45
+46 str is_value_used is_multiline sibling_index=2 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=43 last_line=44
+47 str is_value_used is_multiline sibling_index=3 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=44 last_line=45
 48 int is_value_used is_argument sibling_index=4 is_literal is_basic_literal is_truthy_literal first_line=40 last_line=40
 49 xstr is_heredoc sibling_index=11 is_literal is_truthy_literal is_mutable_literal first_line=46 last_line=46
-50 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=47 last_line=48
+50 str is_multiline sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=47 last_line=48
 51 str is_heredoc sibling_index=12 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=49 last_line=49
 52 str is_heredoc sibling_index=13 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=52 last_line=52
-53 block receiver=55 method_name=map arguments=[60] first_argument=60 last_argument=60 body=61 send_node=54 has_braces is_single_line_block sibling_index=14 first_line=55 last_line=55
+53 block receiver=55 method_name=map arguments=[60] first_argument=60 last_argument=60 body=61 send_node=54 has_braces sibling_index=14 first_line=55 last_line=55
 54 send receiver=55 method_name=map selector=320-323 is_value_used block_node=53 is_dot sibling_index=0 first_line=55 last_line=55
 55 send receiver=56 method_name=lines selector=314-319 is_value_used is_dot is_chained sibling_index=0 first_line=55 last_line=55
 56 dstr is_value_used is_chained is_heredoc sibling_index=0 is_literal is_truthy_literal is_mutable_literal first_line=55 last_line=55
-57 str is_value_used sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=56 last_line=57
-58 str is_value_used sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=57 last_line=58
+57 str is_value_used is_multiline sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=56 last_line=57
+58 str is_value_used is_multiline sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=57 last_line=58
 59 args is_value_used sibling_index=1 first_line=55 last_line=55
 60 arg is_value_used sibling_index=0 first_line=55 last_line=55
 61 lvar is_value_used sibling_index=2 first_line=55 last_line=55
-62 block method_name=foo arguments=[66] first_argument=66 last_argument=66 body=67 send_node=63 has_keywords sibling_index=15 first_line=59 last_line=63
+62 block method_name=foo arguments=[66] first_argument=66 last_argument=66 body=67 send_node=63 has_keywords is_multiline sibling_index=15 first_line=59 last_line=63
 63 send method_name=foo selector=353-356 arguments=[64] first_argument=64 last_argument=64 is_value_used block_node=62 is_macro is_command_call sibling_index=0 first_line=59 last_line=59
 64 str is_value_used is_argument is_heredoc sibling_index=2 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=59 last_line=59
 65 args is_value_used sibling_index=1 first_line=59 last_line=59
@@ -69,12 +69,12 @@
 68 dstr is_heredoc sibling_index=16 is_literal is_truthy_literal is_mutable_literal first_line=64 last_line=64
 69 begin sibling_index=0 first_line=65 last_line=65
 70 str is_heredoc sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=65 last_line=65
-71 str sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=65 last_line=66
-72 str sibling_index=2 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=68 last_line=69
+71 str is_multiline sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=65 last_line=66
+72 str is_multiline sibling_index=2 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=68 last_line=69
 73 dstr is_heredoc sibling_index=17 is_literal is_truthy_literal is_mutable_literal first_line=70 last_line=70
 74 begin sibling_index=0 first_line=71 last_line=71
 75 lvar sibling_index=0 first_line=71 last_line=71
-76 str sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=71 last_line=72
+76 str is_multiline sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=71 last_line=72
 77 dstr is_heredoc sibling_index=18 is_literal is_truthy_literal is_mutable_literal first_line=73 last_line=73
-78 str sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=74 last_line=75
-79 str sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=75 last_line=76
+78 str is_multiline sibling_index=0 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=74 last_line=75
+79 str is_multiline sibling_index=1 is_literal is_basic_literal is_truthy_literal is_mutable_literal first_line=75 last_line=76

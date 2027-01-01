@@ -81,7 +81,7 @@ impl Cop for BlockDelimiters {
 impl BlockDelimiters {
     fn is_right(&self, block: Node<'_>) -> bool {
         let has_braces = block.has_braces();
-        let is_multiline = !block.is_single_line_block();
+        let is_multiline = block.is_multiline();
         if !has_braces && !is_multiline && needs_do_end(block) || is_looped_over(block) {
             return true;
         }
@@ -111,7 +111,7 @@ impl BlockDelimiters {
         if self.with_braces.contains(name) {
             return format!("Brace delimiters `{{...}}` required for '{name}' method.").into();
         }
-        let is_multiline = !block.is_single_line_block();
+        let is_multiline = block.is_multiline();
         let message = match self.style {
             Style::LineCount if is_multiline => "Avoid using `{...}` for multi-line blocks.",
             Style::BracesForChaining if is_multiline && block.is_chained() => {
@@ -273,7 +273,7 @@ fn replace_do_end<'a>(fixer: &mut Fixer, block: Node<'a>, begin: Span, end: Span
     let has_clauses = |child: Node<'_>| matches!(child.kind(), Kind::Rescue | Kind::Ensure);
     if let Some(body) = block.body()
         && block.children().any(has_clauses)
-        && !block.is_single_line_block()
+        && block.is_multiline()
     {
         let heredocs = body
             .each_node()
