@@ -1026,8 +1026,11 @@ impl<'a> Fallback<'a> {
         } else if report.unjudged.is_some() && !shared.same_registry {
             Some("their directives may name cops that only RuboCop knows".into())
         } else {
-            None
+            let mut left = report.handed_over.iter();
+            left.find(|left| !facts.changed.contains_key(&*left.cop))
+                .map(|left| format!("{} left them to RuboCop: {}", left.cop, left.reason))
         };
+        report.handed_over.clear();
         if let Some(reason) = reason {
             *self.summary.whole.entry(reason).or_default() += 1;
             return Ok(None);

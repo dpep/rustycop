@@ -3,11 +3,13 @@
 use super::Io;
 use super::args::Options;
 use super::format::{RUBOCOP_VERSION, count};
+use super::lint::FileReport;
 use super::style::Style;
 use crate::config::{Config, Env, department_of, locked_gems};
 use crate::fallback::Summary;
 use std::collections::{BTreeMap, BTreeSet};
 use std::io::{self, Write};
+use std::sync::Arc;
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 
@@ -125,7 +127,9 @@ pub(super) fn fallback(
         }
     }
     let files = count(summary.inspected, "file");
-    if summary.inspected > 0 && summary.cops.is_empty() {
+    if summary.inspected > 0 && summary.cops.is_empty() && !summary.whole.is_empty() {
+        writeln!(err, "rustycop: RuboCop inspected {files}.")?;
+    } else if summary.inspected > 0 && summary.cops.is_empty() {
         writeln!(err, "rustycop: RuboCop read the directives in {files}.")?;
     } else if summary.inspected > 0 {
         let asked = summary.asked.as_ref().map(BTreeMap::len);
@@ -202,6 +206,37 @@ pub(super) fn how_to_learn_more(
         ),
         None => Ok(()),
     }
+}
+
+/// What a file needs RuboCop for, if a cop or the parser left it to RuboCop.
+pub(super) fn left_to_rubocop(report: &FileReport, path: &str) -> Option<String> {
+    if report.unsupported.is_some() {
+        return Some(format!("only RuboCop can read {path}"));
+    }
+    let left = report.handed_over.first()?;
+    Some(format!("{} needs RuboCop for {path}", left.cop))
+}
+
+/// Files that cops left to RuboCop, by cop, with the reasons.
+pub(super) fn handed_over(
+    cops: &BTreeMap<Arc<str>, Vec<String>>,
+    err: &mut dyn Write,
+) -> io::Result<()> {
+    for (cop, files) in cops {
+        let were = if files.len() == 1 { "was" } else { "were" };
+        let files_were = format!("{} {were}", count(files.len(), "file"));
+        writeln!(
+            err,
+            "\n{files_were} not checked by {cop}, which needs RuboCop there:"
+        )?;
+        for file in files {
+            writeln!(err, "  {file}")?;
+        }
+    }
+    if cops.is_empty() {
+        return Ok(());
+    }
+    writeln!(err, "Leave out --no-fallback to have RuboCop inspect them.")
 }
 
 /// Files that no cop has seen. The run fails, as it can't vouch for them.

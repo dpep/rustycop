@@ -3,7 +3,7 @@
 
 use super::lint::{FileReport, Linter, Native, Offense, Request, Target};
 use super::{Io, run};
-use crate::config::{Env, Map, Value, without_pointers, yaml};
+use crate::config::{Env, Map, Registry, Value, without_pointers, yaml};
 use crate::cop::{Cop, CopDef, CopMeta, Cx, Interests, Plugin, Severity};
 use crate::engine::{Correction, Edit, Location};
 use crate::source::{Source, Span};
@@ -35,10 +35,20 @@ impl Project {
     }
 
     fn run(&self, args: &str, stdin: &str, linter: &dyn Linter) -> (u8, String, String) {
+        self.run_with([], args, stdin, linter)
+    }
+
+    fn run_with<const N: usize>(
+        &self,
+        vars: [(String, String); N],
+        args: &str,
+        stdin: &str,
+        linter: &dyn Linter,
+    ) -> (u8, String, String) {
         let args = super::args::shell_split(args).ok().unwrap();
         let env = Env {
             cwd: self.root.clone(),
-            ..Env::default()
+            vars: vars.into(),
         };
         let (mut out, mut err) = (Vec::new(), Vec::new());
         let mut io = Io {
@@ -380,7 +390,11 @@ fn a_failing_cop_and_an_unreadable_file_fail_the_run() {
     assert!(err.contains(error), "{err}");
     assert_eq!(status, 1);
 
-    let (status, out, err) = project.run("-f quiet --only Style/Send koi8.rb", "", &linter);
+    let (status, out, err) = project.run(
+        "--no-fallback -f quiet --only Style/Send koi8.rb",
+        "",
+        &linter,
+    );
     assert_eq!((status, out.as_str()), (1, ""));
     assert!(
         err.contains("could not be inspected without RuboCop:\n  koi8.rb"),
@@ -705,5 +719,91 @@ fn docs_takes_the_names_that_explain_takes() {
         let (status, out, err) = explained(&project, args);
         assert_eq!((status, out.as_str()), (expected.0, expected.1), "{args}");
         assert!(err.contains(expected.2), "{args}: {err}");
+    }
+}
+
+/// Leaves calls of `unsure` to RuboCop, after an offense that then doesn't count.
+struct Unsure;
+
+impl Cop for Unsure {
+    fn interests(&self) -> Interests {
+        Interests::new().calls(&["unsure", "bad"])
+    }
+
+    fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
+        cx.offense(node, "Ours.");
+        if node.is_method("unsure") {
+            cx.hand_over("who knows");
+        }
+    }
+}
+
+#[test]
+fn rubocop_answers_for_files_that_a_native_cop_leaves_to_it() {
+    let linter = || {
+        Native::new([
+            CopDef {
+                name: "Style/Send".into(),
+                meta: CopMeta::default(),
+                new: Arc::new(|_| Ok(Box::new(Unsure))),
+            },
+            no_bad("Style/StringLiterals"),
+        ])
+    };
+    // It finds `HOUSE`.
+    let fake = include_str!("../../tests/fallback/rubocop.sh").replace("House/Rule", "Style/Send");
+    let core = Registry::core();
+    let names: Vec<&str> = core.names().collect();
+    let config = "AllCops: {DisabledByDefault: true, SuggestExtensions: false}\n\
+                  Style/Send: {Enabled: true}\n";
+    let files = |config: String, enabled: &str| {
+        [
+            (".rubocop.yml", config),
+            ("a.rb", "bad\n".into()),
+            ("b.rb", "unsure\nHOUSE = 1\n".into()),
+            ("bin/rubocop", fake.clone()),
+            ("bin/registry", names.join("\t")),
+            ("bin/enabled", enabled.into()),
+        ]
+    };
+    let found = "@/a.rb:1:1: C: Style/Send: Ours.\n@/b.rb:2:1: C: Style/Send: No houses.\n";
+    // With nothing else to ask RuboCop for, and with a cop that we lack.
+    for (name, more, enabled, asked) in [
+        ("left", "", "Lint/Syntax\tStyle/Send", "start\nwhole b.rb\n"),
+        (
+            "left-and-lacking",
+            "Style/Copyright: {Enabled: true, Notice: x}\n",
+            "Lint/Syntax\tStyle/Send\tStyle/Copyright",
+            "start\nshare a.rb\nshare b.rb\nwhole b.rb\n",
+        ),
+    ] {
+        let project = Project::new(name, files(format!("{config}{more}"), enabled));
+        let run = |args: &str| {
+            let rubocop = format!("sh {}/bin/rubocop", project.root);
+            let vars = [("RUSTYCOP_RUBOCOP".into(), rubocop)];
+            let args = format!("-f e --cache-root {}/cache {args} a.rb b.rb", project.root);
+            let result = project.run_with(vars, &args, "", &linter());
+            let log = format!("{}/bin/log", project.root);
+            let text = std::fs::read_to_string(&log).unwrap_or_default();
+            let _ = std::fs::remove_file(log);
+            (result, text)
+        };
+        let ((status, out, err), log) = run("");
+        assert_eq!((status, &*out, &*log), (1, found, asked), "{name}: {err}");
+        if more.is_empty() {
+            assert!(err.contains("RuboCop inspected 1 file."), "{err}");
+        }
+        let ((status, out, err), log) = run("");
+        assert_eq!(
+            (status, &*out, &*log),
+            (1, found, ""),
+            "{name}, again: {err}"
+        );
+
+        let ((_, out, err), log) = run("--no-fallback");
+        assert_eq!((&*out, &*log), ("@/a.rb:1:1: C: Style/Send: Ours.\n", ""));
+        let notice = "\n1 file was not checked by Style/Send, which needs RuboCop there:\n  \
+                      b.rb: who knows\nLeave out --no-fallback to have RuboCop inspect them.\n";
+        assert!(err.contains(notice), "{err}");
     }
 }

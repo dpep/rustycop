@@ -272,6 +272,8 @@ Its offenses merge into ours before directives are judged and formatters run.
   Cops with forces of their own, or with their own way into an investigation, aren't judged like that.
 - Cops stay with RuboCop if they depend on more than the file, if the project changed them, and where a directive switches
   cops on.
+- A file that a cop gives up on (`cx.hand_over`), native or interpreted, goes to RuboCop: whole for a native cop. So does
+  one that we can't read, also when no cop is lacking.
 - A cop that is known to find something else here in some version of RuboCop is refused there (`DIFFERENCES` in
   `rubycop/loaded.rs`), rather than left for the comparison to catch.
 - Native results are not cached: linting again costs about as much as checking a cache.

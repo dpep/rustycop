@@ -457,12 +457,29 @@ impl Run<'_> {
         };
         let facts = todo.as_mut().map(|(_, facts)| &mut **facts);
         let mut summary = None;
-        let passes = if !options.no_fallback && (needs_ruby || !lacking.is_empty()) {
+        let mut purpose = (needs_ruby || !lacking.is_empty()).then(|| notices::purpose(&lacking));
+        // Kept until it is known that we can do without RuboCop: another version of
+        // it may take over the whole run, which has to be before any output.
+        let mut reports = Vec::new();
+        let mut linted = Ok(());
+        if purpose.is_none() && !options.no_fallback {
+            linted = linter.lint(&targets, &request, &mut |index, report| {
+                purpose = notices::left_to_rubocop(&report, &env.smart(&targets[index].path));
+                reports.push((index, report));
+                match purpose {
+                    Some(_) => ControlFlow::Break(()),
+                    None => ControlFlow::Continue(()),
+                }
+            });
+        }
+        let passes = if !options.no_fallback
+            && let Some(purpose) = purpose
+        {
             let settings = Settings {
                 env,
                 config: &config,
                 command: Command::find(env),
-                purpose: notices::purpose(&lacking),
+                purpose,
                 options: options.for_rubocop(),
                 paths,
                 cache: options.cache,
@@ -488,7 +505,13 @@ impl Run<'_> {
                     report.judge_directives(&|cop| linter.has(cop), may_lack_cops);
                     (listener.each)(target, report)
                 };
-                let result = linter.lint(&targets, &request, &mut each);
+                let result = if options.no_fallback {
+                    linter.lint(&targets, &request, &mut each)
+                } else {
+                    let mut reports = reports.into_iter();
+                    let end = reports.try_for_each(|(index, report)| each(index, report));
+                    if end.is_break() { Ok(()) } else { linted }
+                };
                 result.map_err(|message| Stop::Message(format!("Error: {message}")))
             };
             self.inspect(&config, io, said, &lacking, facts, lint)?
@@ -553,6 +576,7 @@ impl Run<'_> {
         let mut inspected = 0;
         let (mut errors, mut warnings) = (Vec::new(), Vec::new());
         let mut unsupported = Vec::new();
+        let mut handed_over: BTreeMap<Arc<str>, Vec<String>> = BTreeMap::new();
         let mut has_started = false;
         let mut written: io::Result<()> = Ok(());
         let printer = RefCell::new((outputs, self.stream(io)));
@@ -576,6 +600,10 @@ impl Run<'_> {
                 let reason = report.unsupported.take();
                 if let Some(reason) = &reason {
                     unsupported.push(format!("{}: {reason}", env.smart(&target.path)));
+                }
+                for left in std::mem::take(&mut report.handed_over) {
+                    let file = format!("{}: {}", env.smart(&target.path), left.reason);
+                    handed_over.entry(left.cop).or_default().push(file);
                 }
                 let allowed = std::mem::take(&mut report.allowed);
                 let (file, file_passes) = reporter.file(&target.path, &target.cops, report);
@@ -617,6 +645,7 @@ impl Run<'_> {
         }
         notices::errors(&errors, self.style, io.err)?;
         notices::unsupported(&unsupported, self.style, io.err)?;
+        notices::handed_over(&handed_over, io.err)?;
         let is_quiet = ["q", "quiet"].contains(&options.last_format().unwrap_or_default());
         let is_for_reading = !is_quiet && !options.auto_gen_config;
         if io.err_is_terminal && env.var("CI").is_none() && is_for_reading {
