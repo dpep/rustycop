@@ -1,0 +1,57 @@
+{
+"cop": "Lint/UnderscorePrefixedVariableName",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AllowKeywordBlockArguments": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/UnderscorePrefixedVariableName.rb:1", "ruby": "3.4",
+"source": [
+"def a(_b, *_d, _c: 1, &_e)",
+"  _b + _c + _d + _e",
+"end",
+"",
+"def a(_b)",
+"  1",
+"end",
+"",
+"def a(_b)",
+"  super",
+"end",
+"",
+"def a(_b)",
+"  binding",
+"end",
+"",
+"a { |_b, _c: 1| _b + _c }",
+"_f = 1",
+"_f",
+"_g = 1",
+"_ = 1",
+"_",
+"h = 1",
+"h",
+""],
+"offenses": [
+{"at":[1,7,1,8,2],"severity":"warning","message":"Do not use prefix `_` for a variable that is used.","correctable":false},
+{"at":[1,12,1,13,2],"severity":"warning","message":"Do not use prefix `_` for a variable that is used.","correctable":false},
+{"at":[1,16,1,17,2],"severity":"warning","message":"Do not use prefix `_` for a variable that is used.","correctable":false},
+{"at":[1,24,1,25,2],"severity":"warning","message":"Do not use prefix `_` for a variable that is used.","correctable":false},
+{"at":[17,6,17,7,2],"severity":"warning","message":"Do not use prefix `_` for a variable that is used.","correctable":false},
+{"at":[17,10,17,11,2],"severity":"warning","message":"Do not use prefix `_` for a variable that is used.","correctable":false},
+{"at":[18,1,18,2,2],"severity":"warning","message":"Do not use prefix `_` for a variable that is used.","correctable":false},
+{"at":[21,1,21,1,1],"severity":"warning","message":"Do not use prefix `_` for a variable that is used.","correctable":false}]},
+{"spec": "ours/Lint/UnderscorePrefixedVariableName.rb:26", "ruby": "3.4", "config": {"Lint/UnderscorePrefixedVariableName":{"AllowKeywordBlockArguments":true}},
+"source": [
+"def a(_c: 1)",
+"  _c",
+"end",
+"a { |_b, _c: 1, _d:| _b + _c + _d }",
+""],
+"offenses": [
+{"at":[1,7,1,8,2],"severity":"warning","message":"Do not use prefix `_` for a variable that is used.","correctable":false},
+{"at":[4,6,4,7,2],"severity":"warning","message":"Do not use prefix `_` for a variable that is used.","correctable":false}]}
+]
+}

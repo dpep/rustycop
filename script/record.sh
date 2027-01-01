@@ -1,14 +1,17 @@
 #!/usr/bin/env bash
-# Records RuboCop's answers to its own cop specs into tests/fixtures/rubocop,
-# and the planning table beside the research.
+# Records RuboCop's answers to its own cop specs into tests/fixtures/rubocop and
+# to our examples in tests/fixtures/ours, and the planning table beside the
+# research.
 #
-# usage: script/record.sh <rubocop checkout at v1.93.0>
+# usage: script/record.sh <rubocop checkout at v1.93.0> [--ours]
+#
+# --ours records only our examples, which takes seconds.
 #
 # Needs Ruby 3.4 and, the first time, rubygems.org. Gems go to BUNDLE_PATH, by
 # default target/record/gems. Running it twice gives identical files; CI can
 # re-record and fail on a diff.
 set -euo pipefail
-export RUBOCOP_SRC=${1:?usage: script/record.sh <rubocop checkout at v1.93.0>}
+export RUBOCOP_SRC=${1:?usage: script/record.sh <rubocop checkout at v1.93.0> [--ours]}
 RUBOCOP_SRC=$(cd "$RUBOCOP_SRC" && pwd)
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 work=$root/target/record
@@ -27,6 +30,11 @@ if [[ $(git -C "$RUBOCOP_SRC" describe --tags --exact-match 2>/dev/null) != v1.9
 fi
 bundle check >/dev/null || bundle install --quiet
 
+if [[ ${2-} == --ours ]]; then
+  cd "$RUBOCOP_SRC"
+  exec bundle exec ruby -I lib "$root/script/record/ours.rb" "$root/tests/fixtures/ours"
+fi
+
 # The suite must pass: a failing example would be recorded half way.
 cd "$RUBOCOP_SRC"
 if ! bundle exec rspec -r "$root/script/record/hook.rb" spec/rubocop/cop \
@@ -40,4 +48,5 @@ fi
 cp "$RUBOCOP_SRC/LICENSE.txt" "$root/tests/fixtures/rubocop/LICENSE.txt"
 bundle exec ruby -I lib "$root/script/record/build.rb" "$RECORD_TO" "$root/tests/fixtures/rubocop" \
   "$root/docs/internal/research/cop-inventory.tsv"
+bundle exec ruby -I lib "$root/script/record/ours.rb" "$root/tests/fixtures/ours"
 exec bundle exec ruby -I lib "$root/script/record/todo.rb" "$root/tests/fixtures/rubocop" "$root/tests/fixtures/todo.json"

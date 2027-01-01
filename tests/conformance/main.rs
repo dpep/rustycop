@@ -53,6 +53,11 @@ fn conformance(args: &[String]) -> Result<bool, String> {
     }
 
     let mut cops = fixture::load(&root.join("tests/fixtures/rubocop"))?;
+    for ours in fixture::load(&root.join("tests/fixtures/ours"))? {
+        let recorded = cops.iter_mut().find(|recorded| recorded.cop == ours.cop);
+        let recorded = recorded.ok_or(format!("ours: there is no cop {}", ours.cop))?;
+        recorded.cases.extend(ours.cases);
+    }
     let known = root.join("tests/fixtures/known-differences.tsv");
     let known = std::fs::read_to_string(&known).map_err(|e| format!("{}: {e}", known.display()))?;
     let known = Known::parse(&known).map_err(|e| format!("known-differences.tsv: {e}"))?;

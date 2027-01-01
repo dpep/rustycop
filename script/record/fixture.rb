@@ -82,4 +82,13 @@ module Fixture
   end
 
   def json(value) = JSON.generate(value)
+
+  # FNV-1a. The runner checks every file against the index, so that an
+  # expectation cannot be edited by hand unnoticed.
+  def checksum(text)
+    sum = text.each_byte.reduce(0xcbf29ce484222325) do |hash, byte|
+      ((hash ^ byte) * 0x100000001b3) & 0xffffffffffffffff
+    end
+    format("%016x", sum)
+  end
 end

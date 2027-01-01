@@ -105,7 +105,7 @@ fn load_cop(dir: &Path, row: &str) -> Result<CopCases, String> {
     let text = read(&dir.join(format!("{cop}.json")))?;
     if format!("{:016x}", fnv1a(&text)) != hash {
         return Err(format!(
-            "{cop}.json is not what script/record.sh wrote. Fixtures come from RuboCop; \
+            "{cop}.json is not what script/record.sh wrote. Expectations come from RuboCop; \
              a difference we accept belongs in known-differences.tsv"
         ));
     }

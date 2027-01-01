@@ -1,0 +1,46 @@
+{
+"cop": "Lint/UnusedBlockArgument",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always",
+"IgnoreEmptyBlocks": true,
+"AllowUnusedKeywordArguments": false
+},
+"examples": [
+{"spec": "ours/Lint/UnusedBlockArgument.rb:1", "ruby": "3.4",
+"source": [
+"# Corrections of each kind.",
+"a { |b, c = 1, *d, e:, f: 2, **g, &h| 1 }",
+"a { |b,",
+"     &h| b }",
+""],
+"offenses": [
+{"at":[2,6,2,6,1],"severity":"warning","message":"Unused block argument - `b`. You can omit all the arguments if you don't care about them.","correctable":true,"safe":true,"edits":[[33,34,"_b"]]},
+{"at":[2,9,2,9,1],"severity":"warning","message":"Unused block argument - `c`. You can omit all the arguments if you don't care about them.","correctable":true,"safe":true,"edits":[[36,37,"_c"]]},
+{"at":[2,17,2,17,1],"severity":"warning","message":"Unused block argument - `d`. You can omit all the arguments if you don't care about them.","correctable":true,"safe":true,"edits":[[44,45,"_d"]]},
+{"at":[2,20,2,20,1],"severity":"warning","message":"Unused block argument - `e`. You can omit all the arguments if you don't care about them.","correctable":false},
+{"at":[2,24,2,24,1],"severity":"warning","message":"Unused block argument - `f`. You can omit all the arguments if you don't care about them.","correctable":false},
+{"at":[2,32,2,32,1],"severity":"warning","message":"Unused block argument - `g`. You can omit all the arguments if you don't care about them.","correctable":true,"safe":true,"edits":[[59,60,"_g"]]},
+{"at":[2,36,2,36,1],"severity":"warning","message":"Unused block argument - `h`. You can omit all the arguments if you don't care about them.","correctable":true,"safe":true,"edits":[[60,64,""]]},
+{"at":[4,7,4,7,1],"severity":"warning","message":"Unused block argument - `h`. If it's necessary, use `_` or `_h` as an argument name to indicate that it won't be used.","correctable":true,"safe":true,"edits":[[76,85,""]]}]},
+{"spec": "ours/Lint/UnusedBlockArgument.rb:6", "ruby": "3.4",
+"source": [
+"a do |b, c|",
+"  c",
+"end",
+"-> (b, &c) { 1 }",
+"define_method(:a) { |b, *c| 1 }",
+"a { |(b, c)| b }",
+"a { |b; c| b }",
+""],
+"offenses": [
+{"at":[1,7,1,7,1],"severity":"warning","message":"Unused block argument - `b`. If it's necessary, use `_` or `_b` as an argument name to indicate that it won't be used.","correctable":true,"safe":true,"edits":[[6,7,"_b"]]},
+{"at":[4,5,4,5,1],"severity":"warning","message":"Unused block argument - `b`. If it's necessary, use `_` or `_b` as an argument name to indicate that it won't be used. Also consider using a proc without arguments instead of a lambda if you want it to accept any arguments but don't care about them.","correctable":true,"safe":true,"edits":[[24,25,"_b"]]},
+{"at":[4,9,4,9,1],"severity":"warning","message":"Unused block argument - `c`. If it's necessary, use `_` or `_c` as an argument name to indicate that it won't be used. Also consider using a proc without arguments instead of a lambda if you want it to accept any arguments but don't care about them.","correctable":true,"safe":true,"edits":[[25,29,""]]},
+{"at":[5,22,5,22,1],"severity":"warning","message":"Unused block argument - `b`. If it's necessary, use `_` or `_b` as an argument name to indicate that it won't be used.","correctable":true,"safe":true,"edits":[[58,59,"_b"]]},
+{"at":[5,26,5,26,1],"severity":"warning","message":"Unused block argument - `c`. If it's necessary, use `_` or `_c` as an argument name to indicate that it won't be used.","correctable":true,"safe":true,"edits":[[62,63,"_c"]]},
+{"at":[6,10,6,10,1],"severity":"warning","message":"Unused block argument - `c`. If it's necessary, use `_` or `_c` as an argument name to indicate that it won't be used.","correctable":true,"safe":true,"edits":[[78,79,"_c"]]},
+{"at":[7,9,7,9,1],"severity":"warning","message":"Unused block local variable - `c`.","correctable":true,"safe":true,"edits":[[94,95,"_c"]]}]}
+]
+}

@@ -38,6 +38,13 @@ Examples that RuboCop skips without the `rubydex` gem (its project index) are no
 An option a cop reads that is in neither `config` nor `defaults` was absent for RuboCop too. In config values,
 `{"$symbol": "x"}` is `:x`, `{"$regexp": "/x/i"}` is a regexp, and a key `:x` is a symbol.
 
+## ours/
+
+More examples, for what RuboCop's specs leave out: break the cop on purpose, and if no example notices, add one that
+does. We write `COP.rb`, and `script/record.sh <rubocop checkout> --ours` has RuboCop answer into `COP.json`, in the
+format above, whose `spec` is the line in `COP.rb`. Each example follows a line that starts with `#---`, which may
+set what isn't the default: `#--- {"ruby": "2.7", "config": {"Max": 3}, "file": "lib/a.rb"}`.
+
 ## todo.json
 
 What RuboCop makes of several files in a row, by its own sums: a cop, the numbers of a few of its examples, and then the

@@ -24,12 +24,6 @@ ensure
   $stderr = stderr
 end
 
-# The runner checks every file against the index, so that an expectation cannot
-# be edited by hand unnoticed.
-def fnv1a(text)
-  text.each_byte.reduce(0xcbf29ce484222325) { |hash, byte| ((hash ^ byte) * 0x100000001b3) & 0xffffffffffffffff }
-end
-
 core = RuboCop::ConfigLoader.default_configuration.keys.grep(%r{/}).sort
 entries = File.foreach(raw).map { |line| JSON.parse(line) }
 core_entries, = entries.partition { |entry| !entry["cop"] || core.include?(entry["cop"]) }
@@ -102,7 +96,7 @@ index = by_cop.sort.map do |cop, list|
   leak = local.find { |dir| text.include?(dir) } and abort "#{cop}: a fixture names this machine's #{leak}"
   FileUtils.mkdir_p(File.dirname(path))
   File.write(path, text)
-  [cop, list.size, format("%016x", fnv1a(text))]
+  [cop, list.size, Fixture.checksum(text)]
 end
 File.write("#{out}/index.tsv", index.map { |row| row.join("\t") }.join("\n") + "\n")
 tally = omitted.tally.sort_by { |(cop, spec, _), _| [cop, spec] }

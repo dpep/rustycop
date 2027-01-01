@@ -1,0 +1,54 @@
+{
+"cop": "Style/FileNull",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/FileNull.rb:1", "ruby": "3.4",
+"source": [
+"\"/dev/null\"",
+"'/DEV/NULL'",
+"\"/dev/nul\"",
+"\"/dev/null/a\"",
+"\"nul:\"",
+"\"NUL:\"",
+"\"NULL\"",
+"\"nul\"",
+"foo(\"/dev/null\")",
+"[\"/dev/null\"]",
+"{a: \"/dev/null\"}",
+"foo(a: \"/dev/null\")",
+"\"/dev/null#{a}\"",
+"\"/dev/null\" \"b\"",
+"foo = \"NUL\"",
+""],
+"offenses": [
+{"at":[1,1,1,11,11],"severity":"convention","message":"Use `File::NULL` instead of `/dev/null`.","correctable":true,"safe":false,"edits":[[0,11,"File::NULL"]]},
+{"at":[2,1,2,11,11],"severity":"convention","message":"Use `File::NULL` instead of `/DEV/NULL`.","correctable":true,"safe":false,"edits":[[12,23,"File::NULL"]]},
+{"at":[5,1,5,6,6],"severity":"convention","message":"Use `File::NULL` instead of `nul:`.","correctable":true,"safe":false,"edits":[[49,55,"File::NULL"]]},
+{"at":[6,1,6,6,6],"severity":"convention","message":"Use `File::NULL` instead of `NUL:`.","correctable":true,"safe":false,"edits":[[56,62,"File::NULL"]]},
+{"at":[8,1,8,5,5],"severity":"convention","message":"Use `File::NULL` instead of `nul`.","correctable":true,"safe":false,"edits":[[70,75,"File::NULL"]]},
+{"at":[9,5,9,15,11],"severity":"convention","message":"Use `File::NULL` instead of `/dev/null`.","correctable":true,"safe":false,"edits":[[80,91,"File::NULL"]]},
+{"at":[15,7,15,11,5],"severity":"convention","message":"Use `File::NULL` instead of `NUL`.","correctable":true,"safe":false,"edits":[[182,187,"File::NULL"]]}]},
+{"spec": "ours/Style/FileNull.rb:17", "ruby": "3.4",
+"source": [
+"foo(\"nul\")",
+"foo(\"NUL:\")",
+"foo(\"\")",
+""],
+"offenses": [{"at":[2,5,2,10,6],"severity":"convention","message":"Use `File::NULL` instead of `NUL:`.","correctable":true,"safe":false,"edits":[[15,21,"File::NULL"]]}]},
+{"spec": "ours/Style/FileNull.rb:21", "ruby": "3.4",
+"source": [
+"\"nul\"",
+""],
+"offenses": []},
+{"spec": "ours/Style/FileNull.rb:23", "ruby": "3.4",
+"source": [
+"\"/dev/null\"",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Use `File::NULL` instead of `/dev/null`.","correctable":true,"safe":false,"edits":[[0,11,"File::NULL"]]}]}
+]
+}
