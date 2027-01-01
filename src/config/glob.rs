@@ -4,6 +4,7 @@
 use super::paths::{Env, basename, dirname};
 use super::regexp::RubyRegex;
 use super::value::Value;
+use memchr::memmem;
 
 /// `FNM_PATHNAME | FNM_EXTGLOB`, with `FNM_DOTMATCH` if `dots`.
 pub(crate) fn fnmatch(pattern: &str, path: &str, dots: bool) -> bool {
@@ -287,10 +288,39 @@ pub(crate) enum PathPattern {
 pub(crate) struct Glob {
     /// As written, which decides what it is matched against.
     written: String,
-    alternatives: Vec<String>,
+    alternatives: Vec<Alternative>,
     /// What every match must start and end with: most paths fail here.
     head: String,
     tail: String,
+}
+
+/// A glob without braces.
+#[derive(Debug)]
+struct Alternative {
+    pattern: String,
+    /// The longest text that it has between two wildcards, and every match too.
+    inner: memmem::Finder<'static>,
+}
+
+impl Alternative {
+    fn new(pattern: String) -> Self {
+        let is_plain = !pattern.contains(['[', '\\']);
+        let mut parts = if is_plain { pattern.as_str() } else { "" }.split(['*', '?']);
+        // The pattern's head and tail are compared first.
+        parts.next();
+        parts.next_back();
+        // `**/` also matches nothing, slash included.
+        let parts = parts.map(|part| part.trim_start_matches('/'));
+        let inner = parts.max_by_key(|part| part.len()).unwrap_or("");
+        Self {
+            inner: memmem::Finder::new(inner).into_owned(),
+            pattern,
+        }
+    }
+
+    fn matches(&self, path: &str, dots: bool) -> bool {
+        match_pathname(self.pattern.as_bytes(), path.as_bytes(), dots)
+    }
 }
 
 impl PathPattern {
@@ -308,7 +338,10 @@ impl PathPattern {
                 let tail = pattern.rfind(special).map_or(0, |i| i + 1);
                 Self::Glob(Glob {
                     written: s.clone(),
-                    alternatives: expand_braces(&pattern),
+                    alternatives: expand_braces(&pattern)
+                        .into_iter()
+                        .map(Alternative::new)
+                        .collect(),
                     head: pattern[..head].into(),
                     // `**/` also matches nothing, slash included.
                     tail: pattern[tail..].trim_start_matches('/').into(),
@@ -359,12 +392,13 @@ impl Glob {
         if !path.starts_with(&self.head) || !path.ends_with(&self.tail) {
             return false;
         }
-        let any = |dots| {
-            self.alternatives
-                .iter()
-                .any(|p| match_pathname(p.as_bytes(), path.as_bytes(), dots))
-        };
-        any(false) || (is_hidden_in_visible_dir(path) && any(true))
+        let mut left = self
+            .alternatives
+            .iter()
+            .filter(|alternative| alternative.inner.find(path.as_bytes()).is_some())
+            .peekable();
+        let as_visible = left.peek().is_some() && is_hidden_in_visible_dir(path);
+        left.any(|one| one.matches(path, false) || (as_visible && one.matches(path, true)))
     }
 }
 
@@ -491,7 +525,21 @@ mod tests {
         assert!(count > 1000, "only {count} cases");
     }
 
-    /// The head and tail shortcut must never change an answer.
+    #[test]
+    fn a_match_has_the_longest_text_between_wildcards() {
+        let inner = |pattern: &str| {
+            let alternative = Alternative::new(pattern.into());
+            String::from_utf8(alternative.inner.needle().to_vec()).unwrap()
+        };
+        assert_eq!(inner("/project/**/spec/models/**/*.rb"), "spec/models/");
+        assert_eq!(inner("**/a/**/long/*.rb"), "long/");
+        assert_eq!(inner("**/*_spec.rb"), "");
+        assert_eq!(inner("lib/**/*"), "");
+        assert_eq!(inner("*x[abc]long*"), "");
+        assert_eq!(inner(r"*x\*long*"), "");
+    }
+
+    /// The shortcuts must never change an answer.
     #[test]
     fn shortcut_is_sound() {
         let env = Env::default();
@@ -509,5 +557,39 @@ mod tests {
                 .matches(path);
             assert_eq!(fast, slow, "{pattern} {path}");
         }
+        let parts = [
+            "**/", "a/", "ab/", "*b/", ".a/", "a", "*a", "*", "**", "?a*", "{a,*b/a}", "a*b.*",
+        ];
+        let names = ["a", "ab", ".a", "b.a", "aab.b"];
+        let mut paths: Vec<String> = names.map(str::to_owned).to_vec();
+        for depth in 0..2 {
+            let longer = paths
+                .iter()
+                .flat_map(|path| names.map(|n| format!("{n}/{path}")));
+            let longer: Vec<String> = longer.collect();
+            paths.extend(
+                longer
+                    .into_iter()
+                    .filter(|path| path.matches('/').count() > depth),
+            );
+        }
+        let mut matched = 0;
+        for (a, b, c) in parts.iter().flat_map(|a| {
+            let pairs = parts.iter().flat_map(|b| parts.iter().map(move |c| (b, c)));
+            pairs.map(move |(b, c)| (a, b, c))
+        }) {
+            let pattern = format!("{a}{b}{c}");
+            let fast = PathPattern::new(&Value::Str(pattern.clone()), &env).unwrap();
+            for path in &paths {
+                let slow = pattern == *path
+                    || fnmatch(&pattern, path, false) && is_glob(&pattern)
+                    || (is_glob(&pattern)
+                        && is_hidden_in_visible_dir(path)
+                        && fnmatch(&pattern, path, true));
+                assert_eq!(fast.matches(path), slow, "{pattern} {path}");
+                matched += usize::from(slow);
+            }
+        }
+        assert!(matched > 1000, "{matched}");
     }
 }
