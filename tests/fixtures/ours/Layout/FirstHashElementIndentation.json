@@ -237,6 +237,14 @@
 {"at":[12,3,13,19,26],"severity":"convention","message":"Use 2 spaces for indentation in a hash, relative to the start of the line where the left curly brace is.","correctable":true,"safe":true,"edits":[[101,101,"                  "]]}],
 "allows": [
 ["style","EnforcedStyle","consistent","special_inside_parentheses"],
-["style","EnforcedStyle"]]}
+["style","EnforcedStyle"]]},
+{"spec": "ours/Layout/FirstHashElementIndentation.rb:134", "ruby": "3.4",
+"source": [
+"not({",
+"  a: 1",
+"})",
+""],
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]}
 ]
 }

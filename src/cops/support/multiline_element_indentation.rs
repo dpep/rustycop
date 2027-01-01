@@ -141,9 +141,12 @@ fn call_parenthesis(literal: Node<'_>, bracket: Span, cx: &Cx<'_>) -> Option<Spa
     let mut outermost = None;
     let mut argument = literal;
     while let Some(parent) = argument.parent() {
+        // `not(a)` is a call on `a`.
+        let is_receiver = || parent.receiver().is_some_and(|on| on.is(argument));
         if parent.kind().is_call()
             && let Some(parenthesis) = parent.loc(Part::Begin)
             && same_line(cx, bracket, parenthesis)
+            && !is_receiver()
         {
             outermost = Some(parenthesis);
         }

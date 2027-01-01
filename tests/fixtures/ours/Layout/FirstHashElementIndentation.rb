@@ -131,3 +131,7 @@ a = {
       2) { 3 } => 1,
   foooooooooooooooooooooooooooooooooooooo => 1
 }
+#---
+not({
+  a: 1
+})

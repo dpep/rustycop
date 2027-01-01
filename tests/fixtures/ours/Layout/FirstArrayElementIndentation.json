@@ -132,6 +132,14 @@
 "offenses": [
 {"at":[2,7,2,7,1],"severity":"convention","message":"Use 2 spaces for indentation in an array, relative to the start of the line where the left square bracket is.","correctable":true,"safe":true,"edits":[[8,12,""]]},
 {"at":[3,5,3,5,1],"severity":"convention","message":"Indent the right bracket the same as the start of the line where the left bracket is.","correctable":true,"safe":true,"edits":[[14,18,""]]}],
-"allows": [["style","EnforcedStyle","special_inside_parentheses","align_brackets"]]}
+"allows": [["style","EnforcedStyle","special_inside_parentheses","align_brackets"]]},
+{"spec": "ours/Layout/FirstArrayElementIndentation.rb:70", "ruby": "3.4",
+"source": [
+"not([",
+"  1",
+"])",
+""],
+"offenses": [],
+"allows": [["style","EnforcedStyle","consistent","special_inside_parentheses"]]}
 ]
 }
