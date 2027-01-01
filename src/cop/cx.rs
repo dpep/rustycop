@@ -243,8 +243,7 @@ impl<'a> Cx<'a> {
         } else {
             let mut fixer = Fixer::new(self.source().text().len() as u32);
             fix(&mut fixer, self);
-            let edits = fixer.edits().into_iter();
-            (!fixer.is_empty()).then(|| edits.map(|(at, text)| (at, text.to_owned())).collect())
+            (!fixer.is_empty()).then(|| fixer.into_edits())
         };
         self.push(Some(at), offense.message, offense.severity, suppressed, fix);
     }

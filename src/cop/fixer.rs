@@ -114,19 +114,19 @@ impl Fixer {
 
     /// The edits in the order RuboCop lists them: an insertion on either side
     /// of a replacement is an edit of its own.
-    pub fn edits(&self) -> Vec<(Span, &str)> {
+    pub fn into_edits(self) -> Vec<(Span, String)> {
         let mut edits = Vec::new();
-        self.root.edits(&mut edits);
+        self.root.into_edits(&mut edits);
         edits
     }
 
     /// The source with the edits made.
-    pub fn apply(&self, source: &str) -> String {
+    pub fn apply(self, source: &str) -> String {
         let mut out = String::with_capacity(source.len());
         let mut done = 0;
-        for (at, text) in self.edits() {
+        for (at, text) in self.into_edits() {
             out.push_str(&source[done..at.start as usize]);
-            out.push_str(text);
+            out.push_str(&text);
             done = at.end as usize;
         }
         out.push_str(&source[done..]);
@@ -179,18 +179,18 @@ impl Action {
         !self.before.is_empty() || !self.after.is_empty() || replaces
     }
 
-    fn edits<'a>(&'a self, edits: &mut Vec<(Span, &'a str)>) {
+    fn into_edits(self, edits: &mut Vec<(Span, String)>) {
         if !self.before.is_empty() {
-            edits.push((self.at.at_start(), &self.before));
+            edits.push((self.at.at_start(), self.before));
         }
-        if let Some(text) = &self.replacement {
+        if let Some(text) = self.replacement {
             edits.push((self.at, text));
         }
-        for child in &self.children {
-            child.edits(edits);
+        for child in self.children {
+            child.into_edits(edits);
         }
         if !self.after.is_empty() {
-            edits.push((self.at.at_end(), &self.after));
+            edits.push((self.at.at_end(), self.after));
         }
     }
 
@@ -333,7 +333,7 @@ mod tests {
         fixer.remove(at(0, 3));
         fixer.remove(at(4, 5));
         fixer.remove(at(2, 5));
-        assert_eq!(fixer.edits(), [(at(0, 5), "")]);
+        assert_eq!(fixer.into_edits(), [(at(0, 5), String::new())]);
     }
 
     #[test]
