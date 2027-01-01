@@ -40,6 +40,9 @@ pub(super) fn lower(
     let mut lower = Lower::new(parsed, source, version, tree);
     lower.opt(Some(parsed.root().statements().into()));
     lower.tree.part_starts.push(lower.tree.parts.len() as u32);
+    if version.is_before_prism() && has_bare_backslash(lower.source) {
+        lower.since(PRISM, "a line with only a backslash");
+    }
     if lower.too_deep {
         return Err(ParseError::TooDeep);
     }
@@ -155,18 +158,40 @@ const PRISM: RubyVersion = RubyVersion(3, 3);
 /// A difference only in where a node starts.
 pub(super) const INDENTED_RANGE: &str = "a beginless range at the start of a statement";
 
+/// Whether the newline of the statement above is a token on a line with only a backslash.
+/// `last_token_start` knows it between code and a comment.
+fn has_bare_backslash(source: &[u8]) -> bool {
+    memchr::memmem::find_iter(source, b"\\\n").any(|at| {
+        let mut lines = source[..at].rsplit(|&byte| byte == b'\n');
+        let line = lines.next().unwrap_or_default();
+        let above = lines.next().unwrap_or_default();
+        let below = source[at + 2..].trim_ascii_start();
+        let is_known = below.starts_with(b"#") && !above.trim_ascii_start().starts_with(b"#");
+        line.trim_ascii().is_empty() && !above.ends_with(b"\\") && !is_known
+    })
+}
+
+/// It may be a call, which can have arguments on the next line.
+fn ends_in_name(code: &[u8]) -> bool {
+    let code = code.trim_ascii_end();
+    let is_word = |byte: &u8| byte.is_ascii_alphanumeric() || b"_?!".contains(byte) || *byte > 127;
+    let start = code.iter().rposition(|byte| !is_word(byte));
+    let word = &code[start.map_or(0, |at| at + 1)..];
+    let before = start.map(|at| code[at]);
+    word.first().is_some_and(|first| !first.is_ascii_digit())
+        && !matches!(before, Some(b'@' | b'$'))
+}
+
 /// `- 1`, which the parser gem takes for a literal.
 fn is_signed_number(call: prism::Call<'_>, source: &[u8]) -> bool {
     // Binary operators are after their receiver.
     let (Some(sign), Some(on)) = (call.message_loc(), call.receiver()) else {
         return false;
     };
-    let after = &source[sign.end as usize..];
-    let number = after.trim_ascii_start();
-    sign.end <= on.span().start
+    let number = on.span().start;
+    sign.end < number
         && matches!(&source[sign.start as usize..sign.end as usize], b"-" | b"+")
-        && number.len() < after.len()
-        && number.first().is_some_and(u8::is_ascii_digit)
+        && source[number as usize].is_ascii_digit()
 }
 
 /// Perhaps a literal's text starts after it.
@@ -1331,9 +1356,20 @@ impl<'t> Lower<'t> {
         })
     }
 
+    fn is_in_block(&self) -> bool {
+        let parent = |id: Id| (id != NONE).then_some(id);
+        let mut around = std::iter::successors(parent(self.parent), |&id| {
+            parent(self.tree.nodes[id as usize].parent)
+        });
+        around.any(|id| self.tree.nodes[id as usize].kind.is_any_block())
+    }
+
     fn bare_call(&mut self, node: prism::Call<'_>, pass: Option<Syn<'_>>, has_block: bool) -> Id {
         let name = self.name(node.name());
         let selector = node.message_loc();
+        if matches!(self.slice(node.span()), [b'_', b'1'..=b'9']) && self.is_in_block() {
+            self.since(PRISM, "`_1` outside the block that has it");
+        }
         if node.call_operator_loc().is_none() {
             if name == self.not {
                 return self.not(node);
@@ -1468,7 +1504,27 @@ impl<'t> Lower<'t> {
         let end = block.closing_loc();
         let id = self.open_block(block.parameters(), block.opening_loc(), end);
         let call = call(self);
+        if self.version.is_before_prism() && self.is_block_of_operand(call, block.opening_loc()) {
+            self.since(PRISM, "a block after an operand on a line of its own");
+        }
         self.block_rest(id, call, block.parameters(), block.body(), end)
+    }
+
+    /// In `foo a &&` with `b do` below, the parser gem takes the block for one of `b`.
+    fn is_block_of_operand(&self, call: Id, begin: Span) -> bool {
+        let before = &self.source[..begin.start as usize];
+        let start = memchr::memrchr(b'\n', before).map_or(0, |newline| newline + 1);
+        let (above, line) = before.split_at(start);
+        let (above, name) = (above.trim_ascii_end(), line.trim_ascii());
+        self.slice(begin) == b"do"
+            && start > self.span(call).start as usize
+            && name
+                .first()
+                .is_some_and(|c| matches!(c, b'a'..=b'z' | b'_'))
+            && name.iter().all(|c| c.is_ascii_alphanumeric() || *c == b'_')
+            && name != b"end"
+            && !matches!(above.last(), None | Some(b',' | b'.' | b'\\'))
+            && !above.ends_with(b"::")
     }
 
     fn open_block(&mut self, parameters: Option<Syn<'_>>, begin: Span, end: Span) -> Id {
@@ -1865,6 +1921,10 @@ impl<'t> Lower<'t> {
         }
         if left.is_none() {
             self.since(RubyVersion(2, 7), "a beginless range");
+            if self.is_below_directive(operator) {
+                self.differs
+                    .get_or_insert("a directive above a beginless range");
+            }
             if self.version.is_before_prism() && self.starts_indented_statement(operator) {
                 self.since(PRISM, INDENTED_RANGE);
             }
@@ -2483,6 +2543,17 @@ impl<'t> Lower<'t> {
         self.close(id, at)
     }
 
+    /// RuboCop has the newline of the statement above on the directive's line, which it
+    /// then takes for one with code.
+    fn is_below_directive(&self, operator: Span) -> bool {
+        let mut lines = self.source[..operator.start as usize].rsplit(|&byte| byte == b'\n');
+        let starts_line = lines
+            .next()
+            .is_some_and(|line| line.trim_ascii().is_empty());
+        let above = lines.next().unwrap_or_default().trim_ascii_start();
+        starts_line && above.starts_with(b"#") && memchr::memmem::find(above, b"rubocop:").is_some()
+    }
+
     fn regexp(&mut self, begin: Span, value: &[u8], at: Span, closing: Span) -> Id {
         let (id, end) = self.open_regexp(begin, closing);
         if !at.is_empty() {
@@ -2620,6 +2691,16 @@ impl<'t> Lower<'t> {
 
     fn open_heredoc(&mut self, kind: Kind, begin: Span, closing: Span) -> (Id, usize, Span) {
         let text = self.slice(closing).trim_ascii_end();
+        let rest = &self.source[begin.end as usize..];
+        let line = rest.split(|&byte| byte == b'\n').next();
+        let continued = line.and_then(|line| line.strip_suffix(b"\\"));
+        if continued.is_some_and(ends_in_name) {
+            // The parser gem takes the heredoc's text for code as well.
+            self.since(
+                PRISM,
+                "a name that ends a continued line above a heredoc's text",
+            );
+        }
         if self.version.is_before_prism() && !matches!(self.slice(begin).get(2), Some(b'-' | b'~'))
         {
             // The parser gem ends the heredoc there.

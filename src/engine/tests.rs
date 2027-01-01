@@ -69,6 +69,12 @@ fn what_older_parsers_read_differently_is_left_to_rubocop() {
         ((3, 3), " __END__\r\nb"),
         ((3, 3), "\"\\\n#{a}b\""),
         ((3, 3), "\"#$+\""),
+        ((3, 3), "a b &&\n  c do\nend"),
+        ((3, 3), "a do\n  def b\n    _1\n  end\nend"),
+        ((3, 3), "<<~A.b\\\n + 1\nA"),
+        ((3, 3), "a\n \\\n"),
+        ((3, 3), "a\n\\\n__END__"),
+        ((3, 3), "-\\\n1"),
     ];
     for (ruby, source) in since {
         let before = match ruby {
@@ -90,6 +96,12 @@ fn what_older_parsers_read_differently_is_left_to_rubocop() {
         "# __END__",
         "a(<<A) \\\na\nA\n.b",
         "<<A + <<B\na \\\nA\nb\nB\n",
+        "a b,\n  c do\nend",
+        "a b\nc do\nend",
+        "a b: -> do\n  c\nend do\nend",
+        "a.\n  c do\nend",
+        "a(<<~A) \\\n b\nA\n  .c",
+        "a(<<~A, 1\\\n b\nA\n  )",
     ] {
         assert!(!left((3, 2), same), "{same}");
     }

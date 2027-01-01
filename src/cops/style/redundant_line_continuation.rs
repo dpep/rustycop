@@ -9,12 +9,16 @@ use crate::plugin::{Cop, CopDef, Cx, Interests, Span, TokenKind};
 const MESSAGE: &str = "Redundant line continuation.";
 
 pub(crate) fn def() -> CopDef {
-    CopDef::new("Style/RedundantLineContinuation", |_| {
-        Ok(RedundantLineContinuation)
+    CopDef::new("Style/RedundantLineContinuation", |config| {
+        Ok(RedundantLineContinuation {
+            old_parser: config.target_ruby() < (3, 3),
+        })
     })
 }
 
-struct RedundantLineContinuation;
+struct RedundantLineContinuation {
+    old_parser: bool,
+}
 
 impl Cop for RedundantLineContinuation {
     fn interests(&self) -> Interests {
@@ -26,6 +30,9 @@ impl Cop for RedundantLineContinuation {
         let code = root.span();
         let found = memchr::memmem::find_iter(root.source().as_bytes(), b"\\\n");
         let found = found.map(|at| Span::new(code.start + at as u32, code.start + at as u32 + 2));
+        if self.old_parser && found.clone().any(|at| is_above_space_in_chain(at, cx)) {
+            return cx.hand_over("a chain across a line of spaces");
+        }
         let found: Vec<Span> = found.filter(|at| may_be_redundant(*at, cx)).collect();
         for at in verified_places(cx, &found, |fixer, at| fixer.remove_leading(at, 1)) {
             cx.offense_with_fix(at, MESSAGE, |fixer, _| fixer.remove_leading(at, 1));
@@ -85,6 +92,14 @@ fn is_between_strings(at: Span, cx: &Cx<'_>) -> bool {
         matches!(after.kind, StringBegin | HeredocBegin) && cx.line(after.span.start) == line + 1
     });
     ends_one && starts_one
+}
+
+/// The older parser allows a chain to go on below this, unlike one below an empty line.
+fn is_above_space_in_chain(at: Span, cx: &Cx<'_>) -> bool {
+    let text = cx.source().text();
+    let code = text[at.end as usize..].trim_start_matches(is_space);
+    let space = &text[at.end as usize..text.len() - code.len()];
+    space.contains('\n') && (code.starts_with('.') || code.starts_with("&."))
 }
 
 /// A chain goes on below a blank line, which takes the backslash.
