@@ -1,7 +1,7 @@
 //! Runs an installed RuboCop's own cops, read from their source, over the
 //! recorded examples of `tests/fixtures/rubocop`.
 //!
-//!     cargo run --release --example rubocops_cops -- GEM/lib/rubocop/cop [COP...]
+//!     cargo run --release --example rubocops_cops -- RUBOCOP_GEM [COP...]
 //!
 //! For each cop: `equal`, `wrong` or `refused`, and how many of its examples
 //! went to Ruby. Naming cops shows what differs, and why others go to Ruby.
@@ -18,62 +18,18 @@ mod runner;
 use fixture::Case;
 use runner::{Known, Outcome, Status};
 use rustycop::plugin::{CopConfig, CopDef};
+use rustycop::rubycop::read_installed;
 use rustycop::testing::{self, LintError};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::sync::Mutex;
-
-fn ruby_files(dir: &Path, into: &mut Vec<PathBuf>) {
-    for entry in std::fs::read_dir(dir).unwrap() {
-        let path = entry.unwrap().path();
-        if path.is_dir() {
-            ruby_files(&path, into);
-        } else if path.extension().is_some_and(|extension| extension == "rb") {
-            into.push(path);
-        }
-    }
-}
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    let (dir, wanted) = args.split_first().expect("the directory of RuboCop's cops");
-    let mut paths = Vec::new();
-    ruby_files(Path::new(dir), &mut paths);
-    paths.sort();
-    let files: Vec<(String, String)> = paths
-        .iter()
-        .map(|path| {
-            let short = path.strip_prefix(dir).unwrap().to_str().unwrap().to_owned();
-            (short, std::fs::read_to_string(path).unwrap())
-        })
-        .collect();
-    const DEPARTMENTS: [&str; 9] = [
-        "bundler",
-        "gemspec",
-        "layout",
-        "lint",
-        "metrics",
-        "migration",
-        "naming",
-        "security",
-        "style",
-    ];
-    const SHARED: [&str; 4] = ["mixin", "correctors", "utils", "variable_force"];
-    let (mut cops, mut others) = (Vec::new(), Vec::new());
-    for (path, code) in &files {
-        let parts: Vec<&str> = path.split('/').collect();
-        match parts[..] {
-            [department, _] if DEPARTMENTS.contains(&department) => cops.push((&**path, &**code)),
-            [shared, ..] if SHARED.contains(&shared) || DEPARTMENTS.contains(&shared) => {
-                others.push((&**path, &**code));
-            }
-            ["util.rb" | "exclude_limit.rb" | "base.rb"] => others.push((&**path, &**code)),
-            _ => {}
-        }
-    }
+    let (gem, wanted) = args.split_first().expect("the directory of RuboCop's gem");
     let mut defs: HashMap<String, CopDef> = HashMap::new();
     let mut refused = BTreeMap::new();
-    for found in rustycop::rubycop::read_rubocops_own(&cops, &others) {
+    for found in read_installed(Path::new(gem), &[]).unwrap() {
         match found.cop {
             Ok(cop) => drop(defs.insert(found.name, cop.def())),
             Err(why) => drop(refused.insert(found.name, why)),

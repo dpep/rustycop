@@ -4,9 +4,15 @@ pub use crate::scopes::dump as dump_scopes;
 pub use crate::source::Source;
 pub use crate::tree::{Ast, ParseError, RubyVersion, dump};
 
-use crate::config::{Config, ConfigError};
+use crate::cli::lint::{File, Inspected, Native};
+use crate::config::{
+    Config, ConfigError, ConfigStore, CopSet, Env, FindOptions, LoadOptions, Selection, find_files,
+};
 use crate::cop::{Cop, CopDef};
-use crate::engine::{ActiveCop, Plan, Scanner};
+use crate::engine::{ActiveCop, Plan, Plans, Report, Scanner, in_parallel};
+use std::collections::HashMap;
+use std::ops::ControlFlow;
+use std::sync::Arc;
 
 /// Parses without building a tree, to measure the parse alone.
 pub fn parse_only(source: &Source, version: RubyVersion) -> u32 {
@@ -67,4 +73,81 @@ impl Scan {
         let names = self.plan.cops.iter().map(|cop| &**cop.name());
         names.zip(self.calls.iter().copied())
     }
+}
+
+/// Lints a project with its own config, as the command line does, but with these
+/// cops alone. `each` gets a file, the cops that its config selects, whether we
+/// have them or not, and what ours said.
+///
+/// # Errors
+/// When the config is invalid, in words.
+pub fn lint_project(
+    cops: Vec<CopDef>,
+    dir: &str,
+    config: Option<&str>,
+    threads: usize,
+    mut each: impl FnMut(&str, Vec<&str>, Report),
+) -> Result<(), String> {
+    let mut env = Env::current().map_err(|error| error.to_string())?;
+    env.cwd = dir.to_owned();
+    let words = |error: crate::config::LoadError| error.to_string();
+    let store = ConfigStore::new(
+        env,
+        LoadOptions::default(),
+        config.filter(|path| !path.is_empty()),
+        config == Some(""),
+    );
+    let mut store = store.map_err(words)?;
+    let options = FindOptions {
+        force_exclusion: false,
+        only_recognized: false,
+        stdin: false,
+        newest_first: false,
+    };
+    let mut sets: HashMap<*const Config, Arc<CopSet>> = HashMap::new();
+    let mut targets = Vec::new();
+    for path in find_files(&mut store, &[], &options).map_err(words)? {
+        let config = store.for_file(&path).map_err(words)?;
+        let set = match sets.get(&Arc::as_ptr(&config)) {
+            Some(set) => set.clone(),
+            None => {
+                let set = CopSet::new(config.clone(), &Selection::default()).map_err(words)?;
+                sets.entry(Arc::as_ptr(&config))
+                    .or_insert(Arc::new(set))
+                    .clone()
+            }
+        };
+        targets.push((path, set));
+    }
+    let native = Native::new(cops);
+    let plans = Plans::new();
+    let size = |(path, _): &(String, _)| std::fs::metadata(path).map_or(0, |file| file.len());
+    let mut failed = Ok(());
+    in_parallel(
+        &targets,
+        threads,
+        size,
+        |worker, (path, cops)| {
+            let file = File {
+                path,
+                cops,
+                bytes: std::fs::read(path).map_err(|error| error.to_string())?,
+                ignore_directives: false,
+            };
+            native.inspect(worker, &plans, file)
+        },
+        |index, result: Result<Inspected, String>| match result {
+            Ok(inspected) => {
+                let (path, cops) = &targets[index];
+                let mask = cops.for_file(path, &[]);
+                each(path, cops.names(&mask).collect(), inspected.report);
+                ControlFlow::Continue(())
+            }
+            Err(error) => {
+                failed = Err(error);
+                ControlFlow::Break(())
+            }
+        },
+    );
+    failed
 }

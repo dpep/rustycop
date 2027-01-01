@@ -10,6 +10,7 @@ mod classes;
 mod comments;
 mod facts;
 mod hashes;
+mod installed;
 mod ir;
 mod lists;
 mod lower;
@@ -26,6 +27,7 @@ mod value;
 #[cfg(test)]
 mod tests;
 
+pub use installed::read_installed;
 pub use ir::Refusal;
 
 use crate::cop::{Cop, CopDef, CopMeta, Cx, Interests};
