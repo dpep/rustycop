@@ -42,8 +42,6 @@ pub(super) struct Kept {
     steps: u64,
     ivars: Vec<Stored>,
     ignored: Vec<NodeId>,
-    /// Ruby has to do this file, so there is no point in going on.
-    pub(super) is_handed_over: bool,
 }
 
 enum Stored {
@@ -62,13 +60,6 @@ enum Stored {
 }
 
 impl Kept {
-    pub(super) fn handed_over() -> Self {
-        Self {
-            is_handed_over: true,
-            ..Self::default()
-        }
-    }
-
     /// Whether this is the first callback in the file.
     pub(super) fn start(&mut self) -> bool {
         !std::mem::replace(&mut self.started, true)

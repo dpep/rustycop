@@ -52,8 +52,8 @@ fn main() {
                 Err(err) => panic!("{err}"),
             };
             let mut line = json!({ "cop": cop.name, "path": path });
-            if let Some(error) = report.errors.first() {
-                line["ruby"] = error.message.clone().into();
+            if let Some(left) = report.handed_over.first() {
+                line["ruby"] = left.reason.clone().into();
             } else {
                 let seen = report.offenses.iter().filter(|o| !o.suppressed);
                 let offenses: Vec<Json> = seen.map(offense).collect();

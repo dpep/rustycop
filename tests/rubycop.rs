@@ -40,8 +40,8 @@ fn discourse() -> (Vec<Found>, Vec<Json>) {
 fn run(cop: &CopDef, path: Option<&str>, source: &str) -> Result<Vec<Json>, String> {
     let config = CopConfig::from_sections(&cop.name, Map::new());
     let report = lint(cop, &config, path, source).unwrap();
-    match report.errors.first() {
-        Some(error) => Err(error.message.clone()),
+    match report.handed_over.first() {
+        Some(left) => Err(left.reason.clone()),
         None => {
             let seen = report.offenses.iter().filter(|offense| !offense.suppressed);
             Ok(seen.map(as_json).collect())
@@ -167,7 +167,7 @@ fn expressions_are_what_ruby_says() {
 #[test]
 fn a_cop_that_asks_for_too_much_is_handed_over() {
     let on_send = |body: &str| message(&format!("def on_send(node)\n{body}\nend"), "foo(1)");
-    let says = |what: &str| Err(format!("only Ruby can do this: probe.rb:{what}"));
+    let says = |what: &str| Err(format!("probe.rb:{what}"));
     assert_eq!(
         on_send("1 while true"),
         says("1: more work than a file is worth")
@@ -193,6 +193,18 @@ fn a_cop_that_asks_for_too_much_is_handed_over() {
     assert_eq!(
         on_send("add_offense(node, message: 'a') { |fix| fix.remove(node) }"),
         says("6: a fix by a cop that doesn't extend `AutoCorrector`")
+    );
+    assert_eq!(
+        message(
+            "extend AutoCorrector\ndef on_send(node)\nadd_offense(node, message: 'a') { |fix| fix.replace(node, 'a'); fix.replace(node, 'b') }\nend",
+            "foo",
+        )
+        .map_err(|why| why.contains("is replaced with both")),
+        Err(true)
+    );
+    assert_eq!(
+        on_send("if /^(a|aa)+$/.match?('a' * 40 + '!') then 1 end"),
+        says("6: a regexp that backtracks too much")
     );
     // In Ruby the offense is never added.
     assert_eq!(
@@ -224,10 +236,7 @@ fn a_cop_that_reports_settings_for_a_todo_file_needs_ruby() {
         "correct_style_detected",
     ] {
         let refusal = refusal(&format!("def on_send(node)\n{call}\nend"));
-        assert!(
-            refusal.starts_with("only Ruby can do this: probe.rb:6: `"),
-            "{refusal}"
-        );
+        assert!(refusal.starts_with("probe.rb:6: `"), "{refusal}");
     }
     let config = "def on_send(node)\nself.config_to_allow_offenses = {}\nend";
     assert!(refusal(config).contains("probe.rb:6: `config_to_allow_offenses=`"));
@@ -274,10 +283,7 @@ fn a_cop_is_not_called_for_what_it_ignores() {
 fn a_disabled_offense_is_not_fixed() {
     let body = "extend AutoCorrector\ndef on_send(node)\nadd_offense(node, message: 'x') { |fix| fix.exotic }\nend";
     let run = |source: &str| message(body, source);
-    assert_eq!(
-        run("foo"),
-        Err("only Ruby can do this: probe.rb:7: `fix.exotic`".into())
-    );
+    assert_eq!(run("foo"), Err("probe.rb:7: `fix.exotic`".into()));
     assert_eq!(run("foo # rubocop:disable Test/Probe"), Ok(None));
     assert_eq!(run("foo # rubocop:todo Test"), Ok(None));
 }

@@ -29,7 +29,8 @@ use crate::tree::{Kind, Node};
 use ir::{Callee, Program};
 use read::Library;
 use run::Run;
-use state::{FileState, Kept};
+use state::Kept;
+use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::Arc;
 use value::{Const, Value};
 
@@ -242,25 +243,31 @@ impl Compiled {
 
     /// Runs one of the cop's methods, and keeps what it changed.
     fn call<'a>(&self, method: usize, node: Option<Node<'a>>, cx: &mut Cx<'a>) {
-        // Left behind if the callback doesn't come to its end.
-        let mut kept = std::mem::replace(cx.state::<Kept>(), Kept::handed_over());
-        if kept.is_handed_over {
-            return;
-        }
-        let state: FileState<'_> = kept.restore(cx, self.program.ivars.len());
-        let (source, root) = (cx.source(), cx.root());
-        let run = Run::new(&self.program, Some(source), root, Some(cx), state);
-        let initialized = match self.initializer {
-            Some(method) if kept.start() => run.callback(method, None),
-            _ => Ok(()),
-        };
-        let result = initialized.and_then(|()| run.callback(method, node.map(Value::Node)));
-        match result {
-            Ok(()) => {
-                kept.keep(run.finish());
-                *cx.state::<Kept>() = kept;
+        let mut kept = std::mem::take(cx.state::<Kept>());
+        // A panic is an edit that RuboCop would raise for.
+        let result = catch_unwind(AssertUnwindSafe(|| {
+            let state = kept.restore(cx, self.program.ivars.len());
+            let (source, root) = (cx.source(), cx.root());
+            let run = Run::new(&self.program, Some(source), root, Some(cx), state);
+            if let Some(method) = self.initializer
+                && kept.start()
+            {
+                run.callback(method, None)?;
             }
-            Err(refusal) => hand_over(&refusal),
+            run.callback(method, node.map(Value::Node))?;
+            kept.keep(run.finish());
+            Ok::<(), Refusal>(())
+        }));
+        match result {
+            Ok(Ok(())) => *cx.state::<Kept>() = kept,
+            Ok(Err(refusal)) => cx.hand_over(refusal.to_string()),
+            Err(panic) => {
+                let message = panic.downcast_ref::<String>().map(String::as_str);
+                let message = message.or(panic.downcast_ref::<&str>().copied());
+                let at = self.program.methods[method].at;
+                let refusal = self.program.refusal(at, message.unwrap_or("a failure"));
+                cx.hand_over(refusal.to_string());
+            }
         }
     }
 
@@ -271,12 +278,6 @@ impl Compiled {
                 !names.iter().any(|known| known == name)
             })
     }
-}
-
-/// Gives up on a file, so that Ruby does it. The engine reports the panic as an
-/// error of the cop, and that is how the caller learns of it.
-fn hand_over(refusal: &Refusal) -> ! {
-    panic!("only Ruby can do this: {refusal}")
 }
 
 struct Running(Arc<Compiled>);
