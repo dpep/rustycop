@@ -5,3 +5,5 @@
 .release.conf
 .claude/worktrees/
 CLAUDE.local.md
+/libexec
+*.gem

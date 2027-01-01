@@ -1,7 +1,66 @@
 # rustycop
 
-A very fast [RuboCop](https://github.com/rubocop/rubocop) replacement in Rust, with a plugin API for custom cops.
+A fast [RuboCop](https://github.com/rubocop/rubocop) replacement in Rust. It reads your existing config and works with your existing cops.
 
-**Status: early development. It does not lint anything yet.** The design is in [docs/internal/DESIGN.md](docs/internal/DESIGN.md).
+**This is an early preview.** Try it and compare it with RuboCop, but don't put it in a merge gate yet.
 
-Not affiliated with RuboCop.
+## Install
+
+As a gem:
+
+```sh
+gem install rustycop
+```
+
+Or in a Gemfile:
+
+```ruby
+gem "rustycop", group: :development, require: false
+```
+
+As a crate:
+
+```sh
+cargo install rustycop --locked
+```
+
+Both compile the program on your machine, so you need a recent [Rust toolchain](https://rustup.rs) and a C compiler. Ready-built gems are planned.
+
+## Use
+
+Run `rustycop` where you would run `rubocop`:
+
+```sh
+rustycop
+rustycop app/models --only Style/StringLiterals
+rustycop --format json
+rustycop --explain GuardClause    # what a cop does, and why it is on or off here
+```
+
+It reads the same `.rubocop.yml`, todo files, cops from gems and `rubocop:disable` comments. It prints the same output and has the same exit codes. If it doesn't support an option, it says so and exits with 2. `rustycop --help` lists what it supports.
+
+## How it works
+
+- **234 cops run natively.** Each file is parsed once, all native cops share one pass over it, and files run in parallel. The [changelog](https://github.com/dpep/rustycop/blob/main/CHANGELOG.md) lists the cops.
+- **RuboCop runs the rest**, your custom cops included. The results are cached, so a repeated run with no changes doesn't start Ruby.
+- **Your project needs RuboCop in its bundle.** The first run has to wait for it, so don't expect that one to be much faster.
+- **RuboCop 1.93.0 is the reference.** 1.88.0 to 1.92.3 are supported too, with fewer native cops. With any other version, RuboCop runs the whole command.
+- **RuboCop does the autocorrecting for now.** `-a` and `-A` work, at RuboCop's speed.
+
+## Custom cops
+
+Write them in Ruby, as you would for RuboCop. The ones you have need no changes. On RuboCop 1.93.0, `rustycop` can also run such a cop itself, once the two have agreed on your whole project. RuboCop still confirms what it finds.
+
+There is also a plugin API for cops in Rust. It's unstable, so expect it to change. The [custom cops guide](https://github.com/dpep/rustycop/blob/main/docs/custom-cops.md) covers both.
+
+## When the output differs
+
+If `rustycop` and RuboCop disagree, that's a bug. Please [open an issue](https://github.com/dpep/rustycop/issues) with:
+
+- the smallest piece of Ruby that shows it, and the config for that cop
+- what each tool printed
+- the output of `rustycop -V` and `rubocop -V`
+
+## License
+
+[MIT](https://github.com/dpep/rustycop/blob/main/LICENSE.txt). Not affiliated with RuboCop.

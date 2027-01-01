@@ -1,0 +1,12 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative "../lib/rustycop"
+
+begin
+  exec Rustycop::EXECUTABLE, *ARGV
+rescue Errno::ENOENT
+  # 2 is an error, as in RuboCop: 1 would say that there are offenses.
+  warn "rustycop: #{Rustycop::EXECUTABLE} is missing. Run `gem pristine rustycop` to build it again."
+  exit 2
+end

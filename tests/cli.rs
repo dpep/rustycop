@@ -80,3 +80,11 @@ fn an_unknown_option_is_an_error() {
     assert!(text(&run.stderr).contains("does not support `--lsp`"));
     std::fs::remove_dir_all(root).unwrap();
 }
+
+/// Installing the gem builds the crate of the gem's version.
+#[test]
+fn the_gem_has_the_version_of_the_crate() {
+    let ruby = include_str!("../lib/rustycop/version.rb");
+    let version = format!("VERSION = \"{}\"\n", env!("CARGO_PKG_VERSION"));
+    assert!(ruby.contains(&version), "{ruby}");
+}
