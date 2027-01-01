@@ -183,3 +183,65 @@ foo
 if foo
   .bar
 end
+#--- {"why":"Chains in pairs, and dots above.","others":{"Layout/IndentationWidth":{"Enabled":true,"Width":2}}}
+a
+      .[](1)
+x = a::
+      b(1)
+{ a: b ? c.d
+  .e : 1 }
+foo
+  .bar(a: { b: 1 }.c
+    .d)
+foo.x
+  .bar(a: b.c
+    .d)
+foo(a: b.c { 1 }
+  .d)
+foo(a: b.c {
+  1
+}
+  .d)
+foo(a: b.c {
+  1
+}.d
+  .e)
+foo a: b
+     .c
+  .d
+{ a: b.c
+      .d
+    .e }
+foo(a: { b: 1 }
+  .c
+  .d)
+foo
+  .bar { baz
+  .qux }
+foo
+  .bar { baz
+   .qux }
+foo
+  .bar { baz +
+         x
+  .qux }
+foo
+  .bar { x = baz.y
+           .qux }
+#--- {"why":"Colons, and dots above in a call without parentheses.","others":{"Layout/IndentationWidth":{"Enabled":true,"Width":2}}}
+x = foo(1) \
+      ::bar(2)
+foo
+  .bar baz.x
+  .qux
+foo
+  .bar baz.x
+   .qux
+foo
+  .bar baz.x(1,
+             2)
+  .qux
+foo
+  .bar(1) ? (a.b
+  .c) : a.b
+  .c

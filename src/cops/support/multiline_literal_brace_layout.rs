@@ -109,9 +109,7 @@ impl BraceLayout {
         };
         // `<<~A.b` with more of the call below the heredoc's body.
         let has_call_below = |heredoc: Node<'_>| {
-            let call = heredoc
-                .parent()
-                .filter(|_| !heredoc.is(last) && heredoc.is_chained());
+            let call = heredoc.parent().filter(|_| heredoc.is_chained());
             call.zip(end_of(heredoc))
                 .is_some_and(|(call, end)| end.end < call.span().end)
         };

@@ -212,6 +212,67 @@
 {"at":[7,5,7,8,4],"severity":"convention","message":"Align the keys of a hash literal if they span more than one line.","correctable":true,"safe":true,"edits":[[54,56,""]]},
 {"at":[10,5,10,8,4],"severity":"convention","message":"Align the keys of a hash literal if they span more than one line.","correctable":true,"safe":true,"edits":[[79,81,""]]},
 {"at":[12,3,12,6,4],"severity":"convention","message":"Align the keys of a hash literal if they span more than one line.","correctable":true,"safe":true,"edits":[[101,101,"    "]]},
-{"at":[15,5,15,8,4],"severity":"convention","message":"Align the keys of a hash literal if they span more than one line.","correctable":true,"safe":true,"edits":[[125,127,""]]}]}
+{"at":[15,5,15,8,4],"severity":"convention","message":"Align the keys of a hash literal if they span more than one line.","correctable":true,"safe":true,"edits":[[125,127,""]]}]},
+{"spec": "ours/Layout/HashAlignment.rb:144", "ruby": "3.4",
+"source": [
+"a = { b: 1,",
+"  c: 2,",
+"    c: 2 }",
+""],
+"offenses": [
+{"at":[2,3,2,6,4],"severity":"convention","message":"Align the keys of a hash literal if they span more than one line.","correctable":true,"safe":true,"edits":[[14,14,"  "]]},
+{"at":[3,5,3,8,4],"severity":"convention","message":"Align the keys of a hash literal if they span more than one line.","correctable":true,"safe":true,"edits":[[24,24,"  "]]}]},
+{"spec": "ours/Layout/HashAlignment.rb:148", "ruby": "3.4", "config": {"Layout/ArgumentAlignment":{"Enabled":true,"EnforcedStyle":"with_fixed_indentation"}},
+"source": [
+"foo(",
+"  **a, b: 1,",
+"    c: 2)",
+"foo(**a,",
+"  b: 1,",
+"    c: 2)",
+"foo",
+"  .bar(a: 1,",
+"    b: 2)",
+"foo(",
+"  1).bar(a: 1,",
+"    b: 2)",
+""],
+"offenses": [{"at":[6,5,6,8,4],"severity":"convention","message":"Align the keys of a hash literal if they span more than one line.","correctable":true,"safe":true,"edits":[[47,49,""]]}]},
+{"spec": "ours/Layout/HashAlignment.rb:161", "ruby": "3.4", "config": {"Layout/HashAlignment":{"EnforcedHashRocketStyle":"table","EnforcedColonStyle":"table"}},
+"source": [
+"a = { **a, b: 1,",
+"      ccc: 2 }",
+"a = { b: [",
+"  1], c: 1,",
+"      ddd: 2 }",
+""],
+"offenses": [
+{"at":[1,12,1,15,4],"severity":"convention","message":"Align the keys and values of a hash literal if they span more than one line.","correctable":true,"safe":true,"edits":[[14,14,"  "]]},
+{"at":[2,7,2,12,6],"severity":"convention","message":"Align the keys and values of a hash literal if they span more than one line.","correctable":true,"safe":true,"edits":[[23,23,"     "]]}]},
+{"spec": "ours/Layout/HashAlignment.rb:167", "ruby": "3.4", "config": {"Layout/HashAlignment":{"EnforcedHashRocketStyle":["separator","key","table"],"EnforcedColonStyle":["table","separator","key"]}},
+"source": [
+"a = { b => 1, cc => 2,",
+"      ddd   => 3 }",
+"a = { b => 1,",
+"  ccc: 2,",
+"      dd   =>   3 }",
+"a = { b => 1, cc   =>   2 }",
+"a = { \"b",
+"  c\" => 1,",
+"   d => 2 }",
+""],
+"offenses": [
+{"at":[2,7,2,16,10],"severity":"convention","message":"Align the separators of a hash literal if they span more than one line.","correctable":true,"safe":true,"edits":[[27,29,""],[33,35,""]]},
+{"at":[4,3,4,8,6],"severity":"convention","message":"Align the separators of a hash literal if they span more than one line.","correctable":true,"safe":true,"edits":[[58,58,"    "],[63,63,"  "]]},
+{"at":[5,7,5,17,11],"severity":"convention","message":"Align the separators of a hash literal if they span more than one line.","correctable":true,"safe":true,"edits":[[71,72,""],[75,77,""],[80,82,""]]}]},
+{"spec": "ours/Layout/HashAlignment.rb:177", "ruby": "3.4", "config": {"Layout/HashAlignment":{"EnforcedHashRocketStyle":"table","EnforcedColonStyle":"separator"}},
+"source": [
+"a = { b => 1, c => [",
+"  2],",
+"      ddd => 3 }",
+"a = { b: 1,",
+"      ccc: 2, d: 3 }",
+""],
+"offenses": []}
 ]
 }

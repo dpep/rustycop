@@ -42,7 +42,7 @@ impl Cop for MultilineOperationIndentation {
 
     fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
         let (lhs, rhs) = if node.kind() == Kind::Send {
-            if node.loc(Part::Dot).is_some() || node.is_unary_operation() {
+            if node.loc(Part::Dot).is_some() {
                 return;
             }
             (node.receiver(), node.first_argument())

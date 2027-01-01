@@ -184,3 +184,55 @@ foo {
   1
 }
 bar.foo do 1 end
+#--- {"why":"Arguments of arguments, and comments after more code."}
+foo super(bar {
+  1
+})
+foo yield(bar {
+  1
+})
+foo 1, { a: bar {
+  1
+} }
+foo 1, a: bar {
+  1
+}
+a + bar {
+  _1
+}
+a + bar {
+  1
+}
+a.+ b {
+  1
+}, 2
+foo do 1; rescue; 2; rescue; 3 end
+foo {
+  1
+}.bar { 2 }.baz # é
+foo {
+  1
+}.bar { 2
+}.baz # é
+foo {
+  1
+}; x = 1 # é
+x = [foo {
+  1
+}, 2] # é
+foo {
+  1
+}.bar(1, # é
+      2)
+foo {
+  1
+}.日本.b # é
+#--- {"config":{"EnforcedStyle":"semantic"}}
+foo { 1 }
+foo { 1 }
+for a in foo { 1 } do foo { 1 } end
+def a
+  foo { 1 }
+  bar
+  foo { 1 }
+end

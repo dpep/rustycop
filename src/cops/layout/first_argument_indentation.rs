@@ -155,7 +155,6 @@ impl FirstArgumentIndentation {
             .is_some_and(|outer| outer.kind() == Kind::Send && outer.is_parenthesized());
         self.style == Style::InnerCallInParentheses
             && is_inner
-            && by < 0
             && display_column(cx, call) < -by
             && (!chain.is(call)
                 || chain

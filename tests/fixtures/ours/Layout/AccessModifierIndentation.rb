@@ -77,3 +77,11 @@ module A
   private
   a
 end
+#--- {"why":"Parentheses that aren't a body."}
+class A < (private
+B)
+end
+foo((private
+b)) do
+  c
+end

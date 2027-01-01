@@ -103,3 +103,14 @@ foo("e\u0301é👍", bar(
   1))
 foo("	­", bar(
   1))
+#--- {"why":"A call in an argument of a call on something."}
+foo(x.bar(baz(
+                          1
+  )))
+#--- {"why":"A chain that starts to the left ends at a call that has it as an argument."}
+foo(x.bar(baz(
+                          1
+).qux))
+foo(x.bar(y(
+                          1
+)).qux(2))

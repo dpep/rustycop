@@ -143,7 +143,6 @@ fn call_parenthesis(literal: Node<'_>, bracket: Span, cx: &Cx<'_>) -> Option<Spa
     while let Some(parent) = argument.parent() {
         if parent.kind().is_call()
             && let Some(parenthesis) = parent.loc(Part::Begin)
-            && !parent.receiver().is_some_and(|r| r.is(argument))
             && same_line(cx, bracket, parenthesis)
         {
             outermost = Some(parenthesis);

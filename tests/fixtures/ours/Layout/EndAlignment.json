@@ -201,6 +201,27 @@
 "      end",
 ""],
 "offenses": [{"at":[2,7,2,9,3],"severity":"warning","message":"`end` at 2, 6 is not aligned with `a = if b` at 1, 2.","correctable":true,"safe":true,"edits":[[11,17,"  "]]}],
-"allows": [["style","EnforcedStyleAlignWith","keyword"]]}
+"allows": [["style","EnforcedStyleAlignWith","keyword"]]},
+{"spec": "ours/Layout/EndAlignment.rb:115", "ruby": "3.4", "config": {"Layout/EndAlignment":{"EnforcedStyleAlignWith":"variable"}},
+"source": [
+"日本(case a",
+"   when b",
+"   end, 1)",
+"foo(1, case a",
+"  when b",
+"end, 2)",
+"foo(if a",
+"    end, 1)",
+"a = foo(case b",
+"  in c",
+"  end, 1)",
+""],
+"offenses": [
+{"at":[3,4,3,6,3],"severity":"warning","message":"`end` at 3, 3 is not aligned with `日本(case` at 1, 0.","correctable":true,"safe":true,"edits":[[20,23,""]]},
+{"at":[11,3,11,5,3],"severity":"warning","message":"`end` at 11, 2 is not aligned with `foo(case` at 9, 4.","correctable":true,"safe":true,"edits":[[105,107,"    "]]}],
+"allows": [
+["style","EnforcedStyleAlignWith","keyword"],
+["style","EnforcedStyleAlignWith","variable"],
+["style","EnforcedStyleAlignWith"]]}
 ]
 }

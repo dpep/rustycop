@@ -134,3 +134,50 @@ end
 	end
 foo 1, bar {
 	}
+#--- {"why":"What is called on the block, and brackets before the line of the do."}
+  a = foo do
+      end[1]
+  a = foo do
+      end&.bar
+  a = foo do
+      end.bar
+foo a[1],
+  b do |x|
+  end
+foo a[1,
+  2] do
+  end
+foo (1 +
+  2) do
+  end
+foo(a[1], [2,
+  3]) do
+  end
+#--- {"why":"Brackets before the line of the do.","config":{"EnforcedStyleAlignWith":"start_of_block"}}
+foo a[1],
+  b do |x|
+  end
+foo a[1],
+  b do |x|
+end
+foo a[1,
+  2] do
+  end
+foo a[1,
+  2] do
+end
+foo (1 +
+  2) do
+  end
+foo (1 +
+  2) do
+end
+foo(a[1], [2,
+  3]) do
+  end
+foo(a[1], [2,
+  3]) do
+end
+foo(1,
+  2) do
+end

@@ -107,3 +107,65 @@ foo(1, <<~A
   a
 A
 ).bar
+#--- {"others":{"Lint/HeredocMethodCallPosition":{"Enabled":true}}}
+foo(<<~A
+  a
+A
+  .strip, 1
+)
+foo(1, <<~A
+  a
+A
+  .strip
+)
+#--- {"why":"A bracket that the fix would put in front of a comment."}
+foo(1, bar(2 # é
+)
+)
+foo(1, bar(2, # é
+           3
+)
+)
+foo(1, [2 # é
+]
+)
+#--- {"why":"Calls in pairs, whose own brackets the fix would move."}
+foo(1, a: bar(2 # é
+)
+)
+foo(1, a: bar(2, # é
+              3)
+)
+foo(1, a: b&.bar(2 # é
+)
+)
+foo(1, a: bar(2 # é
+), b: [3
+])
+foo(1, a: bar(2 # é
+), b: 3
+)
+foo(1,
+    2 \
+)
+foo(1,
+    2 ,
+)
+foo(<<~A, 1
+  日
+A
+).bar(2)
+foo(<<~A, 1
+  #{b}
+A
+).bar(2)
+foo(<<~A, b,
+  日
+A
+  1
+).bar(2)
+foo(<<~A, b,
+  #{b}
+A
+  1
+).bar(2)

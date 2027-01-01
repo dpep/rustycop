@@ -173,8 +173,7 @@ impl HashAlignment {
                     true => key_delta(first, element, cx),
                     false => 0,
                 };
-                let is_possible = key >= -i64::from(cx.column(element.span().start));
-                if key != 0 && is_possible {
+                if key != 0 {
                     let deltas = Deltas {
                         key,
                         ..Deltas::default()

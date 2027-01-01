@@ -118,6 +118,17 @@
 "end",
 ""],
 "offenses": [{"at":[2,3,2,9,7],"severity":"convention","message":"Indent access modifiers like `private`.","correctable":true,"safe":true,"edits":[[11,11,"  "]]}],
-"allows": [["none"]]}
+"allows": [["none"]]},
+{"spec": "ours/Layout/AccessModifierIndentation.rb:80", "ruby": "3.4",
+"source": [
+"class A < (private",
+"B)",
+"end",
+"foo((private",
+"b)) do",
+"  c",
+"end",
+""],
+"offenses": []}
 ]
 }

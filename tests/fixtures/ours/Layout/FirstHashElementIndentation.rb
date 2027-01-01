@@ -110,3 +110,8 @@ foo({
 foo({
   a: 1
 })
+#--- {"others":{"Layout/HashAlignment":{"Enabled":true,"EnforcedColonStyle":"separator","EnforcedHashRocketStyle":"separator"}}}
+a = {
+  "日本" => 1,
+  cccccccc => 2
+}

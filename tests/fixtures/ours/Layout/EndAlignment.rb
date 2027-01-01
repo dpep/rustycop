@@ -112,3 +112,15 @@ a = if b
 #--- {"config":{"EnforcedStyleAlignWith":"start_of_line"}}
   a = if b
       end
+#--- {"why":"A case that isn't the last argument.","config":{"EnforcedStyleAlignWith":"variable"}}
+日本(case a
+   when b
+   end, 1)
+foo(1, case a
+  when b
+end, 2)
+foo(if a
+    end, 1)
+a = foo(case b
+  in c
+  end, 1)

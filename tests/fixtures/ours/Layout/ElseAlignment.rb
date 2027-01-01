@@ -184,3 +184,26 @@ else
 else
   c
 end
+#--- {"why":"An elsif on the line of the if, and names before tabs and dots.","others":{"Layout/EndAlignment":{"Enabled":true,"EnforcedStyleAlignWith":"variable"}}}
+if a then b elsif c
+  d
+  else
+  e
+end
+a = if b then c elsif d
+  e
+  else
+  f
+end
+日本	= if a
+  b
+  else
+  c
+end
+foo.private def a
+  b
+rescue
+  c
+        else
+  d
+end

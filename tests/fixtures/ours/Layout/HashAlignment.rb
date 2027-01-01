@@ -141,3 +141,42 @@ yield a: 1,
 foo(1, {
   a: 1,
     b: 2 })
+#--- {"why":"The last of equal pairs decides."}
+a = { b: 1,
+  c: 2,
+    c: 2 }
+#--- {"others":{"Layout/ArgumentAlignment":{"Enabled":true,"EnforcedStyle":"with_fixed_indentation"}}}
+foo(
+  **a, b: 1,
+    c: 2)
+foo(**a,
+  b: 1,
+    c: 2)
+foo
+  .bar(a: 1,
+    b: 2)
+foo(
+  1).bar(a: 1,
+    b: 2)
+#--- {"config":{"EnforcedHashRocketStyle":"table","EnforcedColonStyle":"table"}}
+a = { **a, b: 1,
+      ccc: 2 }
+a = { b: [
+  1], c: 1,
+      ddd: 2 }
+#--- {"why":"Styles that a hash can't have, tried because another one fits.","config":{"EnforcedHashRocketStyle":["separator","key","table"],"EnforcedColonStyle":["table","separator","key"]}}
+a = { b => 1, cc => 2,
+      ddd   => 3 }
+a = { b => 1,
+  ccc: 2,
+      dd   =>   3 }
+a = { b => 1, cc   =>   2 }
+a = { "b
+  c" => 1,
+   d => 2 }
+#--- {"config":{"EnforcedHashRocketStyle":"table","EnforcedColonStyle":"separator"}}
+a = { b => 1, c => [
+  2],
+      ddd => 3 }
+a = { b: 1,
+      ccc: 2, d: 3 }

@@ -127,3 +127,29 @@ a = b +
   c
 return a +
   b
+#--- {"why":"Blocks without parameters of their own, and indices.","others":{"Layout/IndentationWidth":{"Enabled":true,"Width":2}}}
+foo a, bar { _1 +
+  b }
+foo a, bar { it +
+       b }
+foo a, bar { c +
+  b }
+a = foo { _1 +
+  b }
+a = foo { b +
+  c }
+a = begin
+  b +
+    c
+end
+x&.foo a +
+  b
+a[b +
+  c] += d
+#--- {"config":{"EnforcedStyle":"indented"},"others":{"Layout/IndentationWidth":{"Enabled":true,"Width":2}}}
+x&.foo(a +
+b)
+a[b +
+c] += d
+a = [b +
+c]

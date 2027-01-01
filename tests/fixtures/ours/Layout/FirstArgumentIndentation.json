@@ -165,6 +165,25 @@
 {"at":[4,3,4,3,1],"severity":"convention","message":"Indent the first argument one step more than `bar(`.","correctable":true,"safe":true,"edits":[[41,41,"             "]]},
 {"at":[6,3,6,3,1],"severity":"convention","message":"Indent the first argument one step more than `bar(`.","correctable":true,"safe":true,"edits":[[65,65,"             "]]},
 {"at":[8,3,8,3,1],"severity":"convention","message":"Indent the first argument one step more than `bar(`.","correctable":true,"safe":true,"edits":[[93,93,"                  "]]},
-{"at":[10,3,10,3,1],"severity":"convention","message":"Indent the first argument one step more than `bar(`.","correctable":true,"safe":true,"edits":[[114,114,"          "]]}]}
+{"at":[10,3,10,3,1],"severity":"convention","message":"Indent the first argument one step more than `bar(`.","correctable":true,"safe":true,"edits":[[114,114,"          "]]}]},
+{"spec": "ours/Layout/FirstArgumentIndentation.rb:106", "ruby": "3.4",
+"source": [
+"foo(x.bar(baz(",
+"                          1",
+"  )))",
+""],
+"offenses": [{"at":[2,27,2,27,1],"severity":"convention","message":"Indent the first argument one step more than `baz(`.","correctable":true,"safe":true,"edits":[[15,29,""]]}]},
+{"spec": "ours/Layout/FirstArgumentIndentation.rb:110", "ruby": "3.4",
+"source": [
+"foo(x.bar(baz(",
+"                          1",
+").qux))",
+"foo(x.bar(y(",
+"                          1",
+")).qux(2))",
+""],
+"offenses": [
+{"at":[2,27,2,27,1],"severity":"convention","message":"Indent the first argument one step more than the start of the previous line.","correctable":true,"safe":true,"edits":[[15,39,""]]},
+{"at":[5,27,5,27,1],"severity":"convention","message":"Indent the first argument one step more than `y(`.","correctable":true,"safe":true,"edits":[[64,78,""]]}]}
 ]
 }
