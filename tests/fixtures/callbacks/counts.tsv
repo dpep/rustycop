@@ -82,6 +82,7 @@ Lint/DeprecatedReference	0
 Lint/DuplicateHashKey	35
 Lint/DuplicateMagicComment	4
 Lint/DuplicateMethods	129
+Lint/DuplicateRegexpCharacterClassElement	1
 Lint/DuplicateRequire	9
 Lint/EmptyInterpolation	43
 Lint/FloatOutOfRange	0
@@ -90,14 +91,18 @@ Lint/InterpolationCheck	382
 Lint/NextWithoutAccumulator	0
 Lint/MisplacedMagicComment	4
 Lint/MissingCopEnableDirective	4
+Lint/MixedCaseRange	2
+Lint/MixedRegexpCaptureTypes	1
 Lint/NameTypo	0
 Lint/NestedPercentLiteral	46
 Lint/OrderedMagicComments	4
+Lint/OutOfRangeRegexpRef	4
 Lint/ParenthesesAsGroupedExpression	180
 Lint/RedundantWithIndex	1
 Lint/PercentStringArray	46
 Lint/RaiseException	10
 Lint/RedundantCopEnableDirective	4
+Lint/RedundantRegexpQuantifiers	1
 Lint/RequireParentheses	135
 Lint/SafeNavigationChain	4
 Lint/SafeNavigationConsistency	34
@@ -107,6 +112,7 @@ Lint/ShadowedArgument	4
 Lint/ShadowingOuterLocalVariable	4
 Lint/SuperArgumentMismatch	0
 Lint/UnderscorePrefixedVariableName	4
+Lint/UnescapedBracketInRegexp	34
 Lint/UnreachableCode	62
 Lint/UnreachableLoop	96
 Lint/UnusedBlockArgument	4
@@ -177,6 +183,8 @@ Style/RedundantBegin	8
 Style/RedundantLineContinuation	4
 Style/RedundantParentheses	184
 Style/RedundantPercentQ	382
+Style/RedundantRegexpCharacterClass	1
+Style/RedundantRegexpEscape	1
 Style/RedundantSelf	13
 Style/RedundantSelfAssignment	223
 Style/RedundantStringEscape	340

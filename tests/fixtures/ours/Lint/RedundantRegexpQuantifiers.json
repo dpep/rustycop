@@ -1,0 +1,28 @@
+{
+"cop": "Lint/RedundantRegexpQuantifiers",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/RedundantRegexpQuantifiers.rb:1", "ruby": "3.4",
+"source": [
+"/(?:(?:a+)?)*/",
+""],
+"offenses": [
+{"at":[1,11,1,13,3],"severity":"warning","message":"Replace redundant quantifiers `?` and `*` with a single `*`.","correctable":true,"safe":true,"edits":[[10,11,"*"],[12,13,""]]},
+{"at":[1,9,1,13,5],"severity":"warning","message":"Replace redundant quantifiers `+` and `*` with a single `*`.","correctable":true,"safe":true,"edits":[[8,9,"*"],[12,13,""]]}]},
+{"spec": "ours/Lint/RedundantRegexpQuantifiers.rb:3", "ruby": "3.4",
+"source": [
+"/a{1}?/",
+"/(?:a?){0,1}/",
+""],
+"offenses": [{"at":[2,6,2,12,7],"severity":"warning","message":"Replace redundant quantifiers `?` and `{0,1}` with a single `?`.","correctable":true,"safe":true,"edits":[[13,14,"?"],[15,20,""]]}]},
+{"spec": "ours/Lint/RedundantRegexpQuantifiers.rb:6", "ruby": "3.4",
+"source": [
+"/(?:[a]* )+/x",
+""],
+"offenses": [{"at":[1,8,1,11,4],"severity":"warning","message":"Replace redundant quantifiers `*` and `+` with a single `*`.","correctable":true,"safe":true,"edits":[[7,8,"*"],[10,11,""]]}]}
+]
+}

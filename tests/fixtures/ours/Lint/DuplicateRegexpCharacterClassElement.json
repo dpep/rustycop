@@ -1,0 +1,22 @@
+{
+"cop": "Lint/DuplicateRegexpCharacterClassElement",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/DuplicateRegexpCharacterClassElement.rb:1", "ruby": "3.4",
+"source": [
+"/[#{a}#{a}bb]/",
+""],
+"offenses": [{"at":[1,12,1,12,1],"severity":"warning","message":"Duplicate element inside regexp character class","correctable":true,"safe":true,"edits":[[11,12,""]]}]},
+{"spec": "ours/Lint/DuplicateRegexpCharacterClassElement.rb:3", "ruby": "3.4",
+"source": [
+"/[a-aa-z[bb]a-z&&cc]/",
+""],
+"offenses": [
+{"at":[1,5,1,5,1],"severity":"warning","message":"Duplicate element inside regexp character class","correctable":true,"safe":true,"edits":[[4,5,""]]},
+{"at":[1,11,1,11,1],"severity":"warning","message":"Duplicate element inside regexp character class","correctable":true,"safe":true,"edits":[[10,11,""]]}]}
+]
+}

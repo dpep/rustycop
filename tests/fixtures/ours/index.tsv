@@ -61,6 +61,7 @@ Lint/Debugger	5	0fc0ae90073db1b5
 Lint/DeprecatedConstants	1	f3c37b4c8685ab61
 Lint/DuplicateHashKey	2	527a2dd5ad28c1c0
 Lint/DuplicateMagicComment	5	e939fad668d0090c
+Lint/DuplicateRegexpCharacterClassElement	2	9c4cde9a72281148
 Lint/DuplicateRequire	2	a6c5392cdcfec883
 Lint/InheritException	1	5b5c509d7e3ff570
 Lint/InterpolationCheck	1	3c2534af81216f3e
@@ -68,8 +69,10 @@ Lint/MisplacedMagicComment	3	9c54b0f10266eed3
 Lint/MissingCopEnableDirective	13	d91ba435bf934158
 Lint/NextWithoutAccumulator	1	2aa607d329588246
 Lint/OrderedMagicComments	6	224a9b7255aa9e35
+Lint/OutOfRangeRegexpRef	3	b208e694ee55e47c
 Lint/ParenthesesAsGroupedExpression	1	56bfa1317b7171fc
 Lint/RedundantCopEnableDirective	2	3d2509cb2b88c715
+Lint/RedundantRegexpQuantifiers	3	d7ead02639ee86d0
 Lint/RedundantWithIndex	1	5d2cc12ae2eb2da9
 Lint/RequireParentheses	5	1a0dbb437fce1f69
 Lint/SafeNavigationConsistency	3	5917017227216068
@@ -77,6 +80,7 @@ Lint/SelfAssignment	22	e5e1aecee89fe6da
 Lint/ShadowedArgument	10	21f76b7bcc0a3278
 Lint/ShadowingOuterLocalVariable	19	1e2aaa059dc4fae2
 Lint/UnderscorePrefixedVariableName	2	348e854016d1d956
+Lint/UnescapedBracketInRegexp	2	5d6ce891c0c96c14
 Lint/UnreachableCode	7	7cce97680e72802a
 Lint/UnreachableLoop	4	13bc681bfb46ec6e
 Lint/UnusedBlockArgument	2	862b25c61fcafa0f
@@ -135,6 +139,8 @@ Style/RedundantBegin	13	3371defffb44b016
 Style/RedundantLineContinuation	6	bafef7503df6ab60
 Style/RedundantParentheses	1	f15c9d0f649056b5
 Style/RedundantPercentQ	1	85174436022980ca
+Style/RedundantRegexpCharacterClass	3	0884aaff564fd6fe
+Style/RedundantRegexpEscape	4	a0a725b36dc71ba6
 Style/RedundantSelfAssignment	3	7ad76f4cc5d1035c
 Style/RedundantStringEscape	2	7aa4a89209d005ba
 Style/RescueModifier	3	6783e076933b1214

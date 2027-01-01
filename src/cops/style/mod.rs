@@ -44,6 +44,8 @@ mod redundant_begin;
 mod redundant_line_continuation;
 mod redundant_parentheses;
 mod redundant_percent_q;
+mod redundant_regexp_character_class;
+mod redundant_regexp_escape;
 mod redundant_self;
 mod redundant_self_assignment;
 mod redundant_string_escape;
@@ -116,6 +118,8 @@ pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(redundant_line_continuation::def());
     cops.push(redundant_parentheses::def());
     cops.push(redundant_percent_q::def());
+    cops.push(redundant_regexp_character_class::def());
+    cops.push(redundant_regexp_escape::def());
     cops.push(redundant_self::def());
     cops.push(redundant_self_assignment::def());
     cops.push(redundant_string_escape::def());

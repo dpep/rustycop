@@ -1,0 +1,32 @@
+{
+"cop": "Style/RedundantRegexpCharacterClass",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/RedundantRegexpCharacterClass.rb:1", "ruby": "3.4",
+"source": [
+"/[a]+#{b}[c]/",
+""],
+"offenses": [
+{"at":[1,2,1,4,3],"severity":"convention","message":"Redundant single-element character class, `[a]` can be replaced with `a`.","correctable":true,"safe":true,"edits":[[1,4,"a"]]},
+{"at":[1,10,1,12,3],"severity":"convention","message":"Redundant single-element character class, `[c]` can be replaced with `c`.","correctable":true,"safe":true,"edits":[[9,12,"c"]]}]},
+{"spec": "ours/Style/RedundantRegexpCharacterClass.rb:3", "ruby": "3.4",
+"source": [
+"/[a] +[ ][\\u{41 42}][\\u{41}]/x",
+""],
+"offenses": [
+{"at":[1,2,1,5,4],"severity":"convention","message":"Redundant single-element character class, `[a] ` can be replaced with `a]`.","correctable":true,"safe":true,"edits":[[1,5,"a]"]]},
+{"at":[1,21,1,28,8],"severity":"convention","message":"Redundant single-element character class, `[\\u{41}]` can be replaced with `\\u{41}`.","correctable":true,"safe":true,"edits":[[20,28,"\\u{41}"]]}]},
+{"spec": "ours/Style/RedundantRegexpCharacterClass.rb:5", "ruby": "3.4",
+"source": [
+"/[a]\\g[^b][[:alpha:]][\\1][#][.][\\.]/",
+""],
+"offenses": [
+{"at":[1,2,1,4,3],"severity":"convention","message":"Redundant single-element character class, `[a]` can be replaced with `a`.","correctable":true,"safe":true,"edits":[[1,4,"a"]]},
+{"at":[1,26,1,28,3],"severity":"convention","message":"Redundant single-element character class, `[#]` can be replaced with `\\#`.","correctable":true,"safe":true,"edits":[[25,28,"\\#"]]},
+{"at":[1,32,1,35,4],"severity":"convention","message":"Redundant single-element character class, `[\\.]` can be replaced with `\\.`.","correctable":true,"safe":true,"edits":[[31,35,"\\."]]}]}
+]
+}

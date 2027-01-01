@@ -40,6 +40,7 @@ pub mod preceding_following_alignment;
 pub mod preferred_delimiters;
 pub mod project_index_help;
 pub mod range_help;
+pub mod regexp_tree;
 pub mod reparsed_equivalence;
 pub mod rescue_node;
 pub mod source_lines;
