@@ -32,6 +32,7 @@ pub(crate) use store::ConfigStore;
 pub(crate) use validate::SEVERITIES;
 
 pub use regexp::RubyRegex;
+pub(crate) use regexp::{GaveUp, Group, take_gave_up};
 pub use value::{Map, Value};
 
 use crate::cop::Severity;

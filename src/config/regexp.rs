@@ -2,11 +2,30 @@
 //! `\h`, `\A`, `^` at every line.
 
 use onig::{Regex, RegexOptions, Syntax};
+use std::cell::Cell;
 
 /// In Ruby `\w`, `\d` and `\s` are ASCII, and `[[:alpha:]]` is not. These are
 /// Oniguruma's WORD_IS_ASCII, DIGIT_IS_ASCII and SPACE_IS_ASCII, which the crate
 /// does not name.
 const ASCII_CLASSES: RegexOptions = RegexOptions::from_bits_retain(0x10000 | 0x20000 | 0x40000);
+
+/// The byte range of a group, if it matched.
+pub(crate) type Group = Option<(usize, usize)>;
+
+/// A match took more backtracking than the limit. Ruby has none, so the answer
+/// is unknown.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) struct GaveUp;
+
+thread_local! {
+    static GAVE_UP: Cell<bool> = const { Cell::new(false) };
+}
+
+/// Whether any match on this thread gave up since this was last asked. For those
+/// who can't see the matches themselves, as in a node pattern.
+pub(crate) fn take_gave_up() -> bool {
+    GAVE_UP.replace(false)
+}
 
 /// A Ruby regular expression, run by Oniguruma, which Ruby's own engine is a
 /// fork of. Its backtracking limit counts the steps of one match, so a result
@@ -22,6 +41,11 @@ impl RubyRegex {
     /// A literal as written, `/foo/i`.
     pub fn from_literal(literal: &str) -> Result<Self, String> {
         let (source, flags) = split_literal(literal).ok_or("not a regexp literal")?;
+        Self::with_flags(source, flags)
+    }
+
+    /// What follows the literal's last slash is `flags`. Unknown ones don't count.
+    pub(crate) fn with_flags(source: &str, flags: &str) -> Result<Self, String> {
         let mut options = RegexOptions::REGEX_OPTION_NONE;
         for flag in flags.chars() {
             options |= match flag {
@@ -53,10 +77,19 @@ impl RubyRegex {
     /// Whether it matches anywhere in `text`. A match that exceeds the
     /// backtracking limit counts as no match.
     pub fn is_match(&self, text: &str) -> bool {
+        self.try_is_match(text).unwrap_or(false)
+    }
+
+    pub(crate) fn try_is_match(&self, text: &str) -> Result<bool, GaveUp> {
         self.search(text, 0, None)
     }
 
-    fn search(&self, text: &str, from: usize, region: Option<&mut onig::Region>) -> bool {
+    fn search(
+        &self,
+        text: &str,
+        from: usize,
+        region: Option<&mut onig::Region>,
+    ) -> Result<bool, GaveUp> {
         let found = self.0.search_with_param(
             text,
             from,
@@ -65,7 +98,13 @@ impl RubyRegex {
             region,
             onig::MatchParam::default(),
         );
-        matches!(found, Ok(Some(_)))
+        match found {
+            Ok(found) => Ok(found.is_some()),
+            Err(_) => {
+                GAVE_UP.set(true);
+                Err(GaveUp)
+            }
+        }
     }
 
     /// The byte range of the first match.
@@ -84,11 +123,19 @@ impl RubyRegex {
     }
 
     fn captures_from(&self, text: &str, from: usize) -> Option<Vec<Option<(usize, usize)>>> {
+        self.try_captures_from(text, from).unwrap_or(None)
+    }
+
+    /// The byte ranges of the first match from `from` on, and of its groups.
+    pub(crate) fn try_captures_from(
+        &self,
+        text: &str,
+        from: usize,
+    ) -> Result<Option<Vec<Group>>, GaveUp> {
         let mut region = onig::Region::new();
-        if !self.search(text, from, Some(&mut region)) {
-            return None;
-        }
-        Some((0..region.len()).map(|group| region.pos(group)).collect())
+        let found = self.search(text, from, Some(&mut region))?;
+        let groups = 0..region.len();
+        Ok(found.then(|| groups.map(|group| region.pos(group)).collect()))
     }
 }
 
@@ -136,5 +183,14 @@ mod tests {
         let first = re.is_match(&text);
         assert_eq!(re.is_match(&text), first);
         assert!(re.is_match("aab"));
+
+        let re = RubyRegex::new(r"^(a|aa)+$").unwrap();
+        let text = text + "!";
+        take_gave_up();
+        assert_eq!(re.try_is_match("aa"), Ok(true));
+        assert!(!take_gave_up());
+        assert_eq!(re.try_is_match(&text), Err(GaveUp));
+        assert_eq!(re.try_captures_from(&text, 0), Err(GaveUp));
+        assert!(!re.is_match(&text) && take_gave_up() && !take_gave_up());
     }
 }

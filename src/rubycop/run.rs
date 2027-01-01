@@ -10,6 +10,7 @@ use super::ir::{
 use super::nodes::has_no_loc;
 use super::state::FileState;
 use super::value::{Const, List, RegexRef, Text, Value};
+use crate::config::take_gave_up;
 use crate::cop::{Cx, Fixer, Offense, Severity};
 use crate::pattern::{Arg, Capture};
 use crate::source::{Source, Span};
@@ -586,7 +587,9 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
     ) -> Flow<'r, Option<Vec<Value<'r>>>> {
         let subject = self.slot(subject, at)?;
         if matcher.supplies.is_empty() {
+            take_gave_up();
             let captures = matcher.pattern.with(&[]).capture_list(subject);
+            self.check_regexes(at)?;
             return Ok(captures.map(|all| all.into_iter().map(value_of).collect()));
         }
         // Each is compared as Ruby does it: `param === child`.
@@ -639,11 +642,21 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
             .zip(&tests)
             .map(|((name, _), test)| (&**name, Arg::Call(&**test)))
             .collect();
+        take_gave_up();
         let captures = matcher.pattern.with(&supplied).capture_list(subject);
+        self.check_regexes(at)?;
         if let Some(stop) = self.stopped.take() {
             return Err(stop);
         }
         Ok(captures.map(|all| all.into_iter().map(value_of).collect()))
+    }
+
+    /// A pattern takes a regexp that gave up for one that doesn't match.
+    fn check_regexes(&self, at: Place) -> Flow<'r, ()> {
+        match take_gave_up() {
+            true => self.escape(at, "a regexp that backtracks too much"),
+            false => Ok(()),
+        }
     }
 
     /// Runs something in the middle of a match, which can't be stopped: what it
