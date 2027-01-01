@@ -1,0 +1,81 @@
+{
+"cop": "Lint/IneffectiveAccessModifier",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/IneffectiveAccessModifier.rb:1", "ruby": "3.4",
+"source": [
+"class A",
+"  private",
+"  def self.a; end",
+"  protected",
+"  def self.é; end",
+"  public",
+"  def self.c; end",
+"  module_function",
+"  def self.d; end",
+"end",
+""],
+"offenses": [
+{"at":[3,3,3,5,3],"severity":"warning","message":"`private` (on line 2) does not make singleton methods private. Use `private_class_method` or `private` inside a `class << self` block instead.","correctable":false},
+{"at":[5,3,5,5,3],"severity":"warning","message":"`protected` (on line 4) does not make singleton methods protected. Use `protected` inside a `class << self` block instead.","correctable":false}]},
+{"spec": "ours/Lint/IneffectiveAccessModifier.rb:2", "ruby": "3.4",
+"source": [
+"module A",
+"  private",
+"  def self.a; end",
+"  def self.b; end",
+"  def self.c; end",
+"  def self.d; end",
+"  private_class_method :a, 'b', [:c]",
+"  x { private_class_method :d }",
+"end",
+""],
+"offenses": [
+{"at":[4,3,4,5,3],"severity":"warning","message":"`private` (on line 2) does not make singleton methods private. Use `private_class_method` or `private` inside a `class << self` block instead.","correctable":false},
+{"at":[5,3,5,5,3],"severity":"warning","message":"`private` (on line 2) does not make singleton methods private. Use `private_class_method` or `private` inside a `class << self` block instead.","correctable":false}]},
+{"spec": "ours/Lint/IneffectiveAccessModifier.rb:3", "ruby": "3.4",
+"source": [
+"class A",
+"  private",
+"  begin",
+"    def self.a; end",
+"    public",
+"    def self.b; end",
+"  end",
+"  def self.c; end",
+"  foo { def self.d; end }",
+"end",
+""],
+"offenses": [
+{"at":[4,5,4,7,3],"severity":"warning","message":"`private` (on line 2) does not make singleton methods private. Use `private_class_method` or `private` inside a `class << self` block instead.","correctable":false},
+{"at":[8,3,8,5,3],"severity":"warning","message":"`private` (on line 2) does not make singleton methods private. Use `private_class_method` or `private` inside a `class << self` block instead.","correctable":false}]},
+{"spec": "ours/Lint/IneffectiveAccessModifier.rb:4", "ruby": "3.4",
+"source": [
+"class A",
+"  private :a",
+"  def self.b; end",
+"  private",
+"  self.private_class_method :c",
+"  def self.c; end",
+"end",
+"class B",
+"  def self.b; end",
+"end",
+"class << self",
+"  private",
+"  def self.b; end",
+"end",
+"class C",
+"  private()",
+"  def x.y; end",
+"end",
+""],
+"offenses": [
+{"at":[6,3,6,5,3],"severity":"warning","message":"`private` (on line 4) does not make singleton methods private. Use `private_class_method` or `private` inside a `class << self` block instead.","correctable":false},
+{"at":[17,3,17,5,3],"severity":"warning","message":"`private` (on line 16) does not make singleton methods private. Use `private_class_method` or `private` inside a `class << self` block instead.","correctable":false}]}
+]
+}

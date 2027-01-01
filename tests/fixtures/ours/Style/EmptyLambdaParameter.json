@@ -1,0 +1,26 @@
+{
+"cop": "Style/EmptyLambdaParameter",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/EmptyLambdaParameter.rb:1", "ruby": "3.4",
+"source": [
+"-> () { a }",
+"->() do a end",
+"->(){ }",
+"->(;a) {}",
+"-> { a }",
+"lambda { || a }",
+"-> (  ) { é }",
+"->(a) {}",
+""],
+"offenses": [
+{"at":[1,4,1,5,2],"severity":"convention","message":"Omit parentheses for the empty lambda parameters.","correctable":true,"safe":true,"edits":[[2,5,""]]},
+{"at":[2,3,2,4,2],"severity":"convention","message":"Omit parentheses for the empty lambda parameters.","correctable":true,"safe":true,"edits":[[14,16,""]]},
+{"at":[3,3,3,4,2],"severity":"convention","message":"Omit parentheses for the empty lambda parameters.","correctable":true,"safe":true,"edits":[[28,30,""]]},
+{"at":[7,4,7,7,4],"severity":"convention","message":"Omit parentheses for the empty lambda parameters.","correctable":true,"safe":true,"edits":[[71,76,""]]}]}
+]
+}

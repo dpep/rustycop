@@ -1,0 +1,34 @@
+{
+"cop": "Lint/RedundantWithObject",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/RedundantWithObject.rb:1", "ruby": "3.4",
+"source": [
+"a.each_with_object([]) { |b| c }",
+"a&.each_with_object [] do |b| c end",
+"a.each.with_object([]) { |b| c }",
+"a&.b&.with_object([]) { _1 }",
+"a.each_with_object([]) { _1 + _2 }",
+"a.each_with_object([]) { it }",
+"a.each_with_object { |b| c }",
+"a.each_with_object([]) { |b,| c }",
+"a.each_with_object([]) { |b; c| c }",
+"a.each_with_object([]) { |*b| c }",
+"a.each_with_object([]) { c }",
+"each_with_object(é) { |b| c }",
+""],
+"offenses": [
+{"at":[1,3,1,22,20],"severity":"warning","message":"Use `each` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[2,22,"each"]]},
+{"at":[2,4,2,22,19],"severity":"warning","message":"Use `each` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[36,55,"each"]]},
+{"at":[3,8,3,22,15],"severity":"warning","message":"Remove redundant `with_object`.","correctable":true,"safe":false,"edits":[[75,76,""],[76,91,""]]},
+{"at":[4,7,4,21,15],"severity":"warning","message":"Remove redundant `with_object`.","correctable":true,"safe":false,"edits":[[106,108,""],[108,123,""]]},
+{"at":[6,3,6,22,20],"severity":"warning","message":"Use `each` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[168,188,"each"]]},
+{"at":[8,3,8,22,20],"severity":"warning","message":"Use `each` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[227,247,"each"]]},
+{"at":[12,1,12,19,19],"severity":"warning","message":"Use `each` instead of `each_with_object`.","correctable":true,"safe":false,"edits":[[358,377,"each"]]}]}
+]
+}

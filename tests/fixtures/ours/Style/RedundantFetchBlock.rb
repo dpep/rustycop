@@ -1,0 +1,3 @@
+#--- {"source": "a.fetch(:b) { 1 }\na&.fetch :b do nil end\na.fetch(:b) {}\nfetch(é) { true }\na.fetch(:b) { 'c' }\na.fetch(:b) { C }\na.fetch(:b) { [] }\na.fetch(:b, 1) { 1 }\na.fetch { 1 }\na.fetch(:b) { |c| 1 }\na.fetch(*b) { 1 }\na.fetch(b: 1) { 1 }\na.fetch({ b: 1 }) { 1 }\nRails.cache.fetch(:b) { 1 }\n::Rails.cache.fetch(:b) { 1 }\nRails&.cache.fetch(:b) { 1 }\nRails.cache(1).fetch(:b) { 1 }\na.fetch(:b) do\n  # d\n  1\nend\na.fetch(**b) { 1 }\n"}
+#--- {"source": "# frozen_string_literal: true\na.fetch(:b) { 'c' }\na.fetch(:b) { \"c#{d}\" }\na.fetch(:b) { <<~A }\n  c\nA\ndef a(*) = b.fetch(*) { 1 }\n"}
+#--- {"source": "a.fetch(:b) { C }\na.fetch(:b) { ::C::D }\n", "config": {"SafeForConstants": true}}

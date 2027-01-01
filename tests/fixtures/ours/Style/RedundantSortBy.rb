@@ -1,0 +1,1 @@
+#--- {"source": "a.sort_by { |b| b }\na&.sort_by do |b|\n  b\nend\na.sort_by { _1 }\na.sort_by { it }\nsort_by { |é| é }\na.sort_by(1) { |b| b }\na.sort_by { |b, c| b }\na.sort_by { |b,| b }\na.sort_by { |(b)| b }\na.sort_by { |b = 1| b }\na.sort_by { _2 }\na.sort_by() { |b| b }\na.sort_by { |b| (b) }\n"}

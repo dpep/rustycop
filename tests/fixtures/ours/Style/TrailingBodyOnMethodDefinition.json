@@ -1,0 +1,64 @@
+{
+"cop": "Style/TrailingBodyOnMethodDefinition",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/TrailingBodyOnMethodDefinition.rb:1", "ruby": "3.4",
+"source": [
+"def a; b",
+"end",
+"def a(b = (1;2)); c",
+"end",
+"  private def a; b; c # é",
+"  end",
+"def self.a() b",
+"end",
+"def a; (b; c)",
+"end",
+"def a; b rescue c",
+"end",
+"def a; b",
+"rescue",
+"end",
+""],
+"offenses": [
+{"at":[1,8,1,8,1],"severity":"convention","message":"Place the first line of a multi-line method definition's body on its own line.","correctable":true,"safe":true,"edits":[[5,6,""],[7,7,"\n  "]]},
+{"at":[3,19,3,19,1],"severity":"convention","message":"Place the first line of a multi-line method definition's body on its own line.","correctable":true,"safe":true,"edits":[[25,26,""],[31,31,"\n  "]]},
+{"at":[5,18,5,18,1],"severity":"convention","message":"Place the first line of a multi-line method definition's body on its own line.","correctable":true,"safe":true,"edits":[[47,47,"# é\n          "],[52,53,""],[54,54,"\n            "],[59,62,""]]},
+{"at":[7,14,7,14,1],"severity":"convention","message":"Place the first line of a multi-line method definition's body on its own line.","correctable":true,"safe":true,"edits":[[82,82,"\n  "]]},
+{"at":[9,9,9,9,1],"severity":"convention","message":"Place the first line of a multi-line method definition's body on its own line.","correctable":true,"safe":true,"edits":[[93,94,""],[96,96,"\n  "]]},
+{"at":[11,8,11,17,10],"severity":"convention","message":"Place the first line of a multi-line method definition's body on its own line.","correctable":true,"safe":true,"edits":[[111,112,""],[113,113,"\n  "]]},
+{"at":[13,8,14,6,8],"severity":"convention","message":"Place the first line of a multi-line method definition's body on its own line.","correctable":true,"safe":true,"edits":[[133,134,""],[135,135,"\n  "]]}]},
+{"spec": "ours/Style/TrailingBodyOnMethodDefinition.rb:2", "ruby": "3.4",
+"source": [
+"def a = b(",
+"  c)",
+"def é(c); [",
+"  1] end",
+"def a; <<~A",
+"  b",
+"  A",
+"end",
+""],
+"offenses": [
+{"at":[3,11,4,4,6],"severity":"convention","message":"Place the first line of a multi-line method definition's body on its own line.","correctable":true,"safe":true,"edits":[[24,25,""],[26,26,"\n  "]]},
+{"at":[5,8,5,11,4],"severity":"convention","message":"Place the first line of a multi-line method definition's body on its own line.","correctable":true,"safe":true,"edits":[[42,43,""],[44,44,"\n  "]]}]},
+{"spec": "ours/Style/TrailingBodyOnMethodDefinition.rb:3", "ruby": "3.4",
+"source": [
+"def a",
+"  b; end",
+"def a; end",
+"def a; b; end",
+""],
+"offenses": []},
+{"spec": "ours/Style/TrailingBodyOnMethodDefinition.rb:4", "ruby": "3.4", "config": {"Style/TrailingBodyOnMethodDefinition":{"IndentationWidth":4}},
+"source": [
+"def a; b",
+"end",
+""],
+"offenses": [{"at":[1,8,1,8,1],"severity":"convention","message":"Place the first line of a multi-line method definition's body on its own line.","correctable":true,"safe":true,"edits":[[5,6,""],[7,7,"\n    "]]}]}
+]
+}

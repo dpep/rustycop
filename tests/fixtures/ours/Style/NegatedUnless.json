@@ -1,0 +1,45 @@
+{
+"cop": "Style/NegatedUnless",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "both",
+"SupportedStyles": ["both","prefix","postfix"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/NegatedUnless.rb:1", "ruby": "3.4",
+"source": [
+"a unless !b",
+"a unless not b",
+"a unless !!b",
+"a unless (c; (!b))",
+"unless !a then b else c end",
+"unless !é",
+"  b",
+"end",
+"a if !b",
+""],
+"offenses": [
+{"at":[1,1,1,11,11],"severity":"convention","message":"Favor `if` over `unless` for negative conditions.","correctable":true,"safe":true,"edits":[[2,8,"if"],[9,11,"b"]]},
+{"at":[2,1,2,14,14],"severity":"convention","message":"Favor `if` over `unless` for negative conditions.","correctable":true,"safe":true,"edits":[[14,20,"if"],[21,26,"b"]]},
+{"at":[4,1,4,18,18],"severity":"convention","message":"Favor `if` over `unless` for negative conditions.","correctable":true,"safe":true,"edits":[[42,48,"if"],[54,56,"b"]]},
+{"at":[6,1,8,3,17],"severity":"convention","message":"Favor `if` over `unless` for negative conditions.","correctable":true,"safe":true,"edits":[[87,93,"if"],[94,96,"é"]]}]},
+{"spec": "ours/Style/NegatedUnless.rb:2", "ruby": "3.4", "config": {"Style/NegatedUnless":{"EnforcedStyle":"prefix"}},
+"source": [
+"unless !a",
+"  b",
+"end",
+"b unless !a",
+""],
+"offenses": [{"at":[1,1,3,3,17],"severity":"convention","message":"Favor `if` over `unless` for negative conditions.","correctable":true,"safe":true,"edits":[[0,6,"if"],[7,9,"a"]]}]},
+{"spec": "ours/Style/NegatedUnless.rb:3", "ruby": "3.4", "config": {"Style/NegatedUnless":{"EnforcedStyle":"postfix"}},
+"source": [
+"unless !a",
+"  b",
+"end",
+"b unless !a",
+""],
+"offenses": [{"at":[4,1,4,11,11],"severity":"convention","message":"Favor `if` over `unless` for negative conditions.","correctable":true,"safe":true,"edits":[[20,26,"if"],[27,29,"a"]]}]}
+]
+}

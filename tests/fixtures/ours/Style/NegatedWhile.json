@@ -1,0 +1,28 @@
+{
+"cop": "Style/NegatedWhile",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/NegatedWhile.rb:1", "ruby": "3.4",
+"source": [
+"a while !b",
+"a until !b",
+"while not(b)",
+"  a",
+"end",
+"until (!b) do a end",
+"begin; a; end while !b",
+"begin; a; end until !b",
+"a while !!b",
+"a while ()",
+""],
+"offenses": [
+{"at":[1,1,1,10,10],"severity":"convention","message":"Favor `until` over `while` for negative conditions.","correctable":true,"safe":true,"edits":[[2,7,"until"],[8,10,"b"]]},
+{"at":[2,1,2,10,10],"severity":"convention","message":"Favor `while` over `until` for negative conditions.","correctable":true,"safe":true,"edits":[[13,18,"while"],[19,21,"b"]]},
+{"at":[3,1,5,3,20],"severity":"convention","message":"Favor `until` over `while` for negative conditions.","correctable":true,"safe":true,"edits":[[22,27,"until"],[28,34,"b"]]},
+{"at":[6,1,6,19,19],"severity":"convention","message":"Favor `while` over `until` for negative conditions.","correctable":true,"safe":true,"edits":[[43,48,"while"],[50,52,"b"]]}]}
+]
+}

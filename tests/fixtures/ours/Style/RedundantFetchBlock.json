@@ -1,0 +1,67 @@
+{
+"cop": "Style/RedundantFetchBlock",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"SafeForConstants": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/RedundantFetchBlock.rb:1", "ruby": "3.4",
+"source": [
+"a.fetch(:b) { 1 }",
+"a&.fetch :b do nil end",
+"a.fetch(:b) {}",
+"fetch(é) { true }",
+"a.fetch(:b) { 'c' }",
+"a.fetch(:b) { C }",
+"a.fetch(:b) { [] }",
+"a.fetch(:b, 1) { 1 }",
+"a.fetch { 1 }",
+"a.fetch(:b) { |c| 1 }",
+"a.fetch(*b) { 1 }",
+"a.fetch(b: 1) { 1 }",
+"a.fetch({ b: 1 }) { 1 }",
+"Rails.cache.fetch(:b) { 1 }",
+"::Rails.cache.fetch(:b) { 1 }",
+"Rails&.cache.fetch(:b) { 1 }",
+"Rails.cache(1).fetch(:b) { 1 }",
+"a.fetch(:b) do",
+"  # d",
+"  1",
+"end",
+"a.fetch(**b) { 1 }",
+""],
+"offenses": [
+{"at":[1,3,1,17,15],"severity":"convention","message":"Use `fetch(:b, 1)` instead of `fetch(:b) { 1 }`.","correctable":true,"safe":false,"edits":[[2,17,"fetch(:b, 1)"]]},
+{"at":[2,4,2,22,19],"severity":"convention","message":"Use `fetch(:b, nil)` instead of `fetch(:b) { nil }`.","correctable":true,"safe":false,"edits":[[21,40,"fetch(:b, nil)"]]},
+{"at":[3,3,3,14,12],"severity":"convention","message":"Use `fetch(:b, nil)` instead of `fetch(:b) {}`.","correctable":true,"safe":false,"edits":[[43,55,"fetch(:b, nil)"]]},
+{"at":[4,1,4,17,17],"severity":"convention","message":"Use `fetch(é, true)` instead of `fetch(é) { true }`.","correctable":true,"safe":false,"edits":[[56,73,"fetch(é, true)"]]},
+{"at":[13,3,13,23,21],"severity":"convention","message":"Use `fetch({ b: 1 }, 1)` instead of `fetch({ b: 1 }) { 1 }`.","correctable":true,"safe":false,"edits":[[228,249,"fetch({ b: 1 }, 1)"]]},
+{"at":[16,14,16,28,15],"severity":"convention","message":"Use `fetch(:b, 1)` instead of `fetch(:b) { 1 }`.","correctable":true,"safe":false,"edits":[[321,336,"fetch(:b, 1)"]]},
+{"at":[17,16,17,30,15],"severity":"convention","message":"Use `fetch(:b, 1)` instead of `fetch(:b) { 1 }`.","correctable":true,"safe":false,"edits":[[352,367,"fetch(:b, 1)"]]},
+{"at":[18,3,21,3,26],"severity":"convention","message":"Use `fetch(:b, 1)` instead of `fetch(:b) { 1 }`.","correctable":true,"safe":false,"edits":[[370,396,"fetch(:b, 1)"]]}]},
+{"spec": "ours/Style/RedundantFetchBlock.rb:2", "ruby": "3.4",
+"source": [
+"# frozen_string_literal: true",
+"a.fetch(:b) { 'c' }",
+"a.fetch(:b) { \"c#{d}\" }",
+"a.fetch(:b) { <<~A }",
+"  c",
+"A",
+"def a(*) = b.fetch(*) { 1 }",
+""],
+"offenses": [
+{"at":[2,3,2,19,17],"severity":"convention","message":"Use `fetch(:b, 'c')` instead of `fetch(:b) { 'c' }`.","correctable":true,"safe":false,"edits":[[32,49,"fetch(:b, 'c')"]]},
+{"at":[4,3,4,20,18],"severity":"convention","message":"Use `fetch(:b, <<~A)` instead of `fetch(:b) { <<~A }`.","correctable":true,"safe":false,"edits":[[76,94,"fetch(:b, <<~A)"]]}]},
+{"spec": "ours/Style/RedundantFetchBlock.rb:3", "ruby": "3.4", "config": {"Style/RedundantFetchBlock":{"SafeForConstants":true}},
+"source": [
+"a.fetch(:b) { C }",
+"a.fetch(:b) { ::C::D }",
+""],
+"offenses": [
+{"at":[1,3,1,17,15],"severity":"convention","message":"Use `fetch(:b, C)` instead of `fetch(:b) { C }`.","correctable":true,"safe":false,"edits":[[2,17,"fetch(:b, C)"]]},
+{"at":[2,3,2,22,20],"severity":"convention","message":"Use `fetch(:b, ::C::D)` instead of `fetch(:b) { ::C::D }`.","correctable":true,"safe":false,"edits":[[20,40,"fetch(:b, ::C::D)"]]}]}
+]
+}

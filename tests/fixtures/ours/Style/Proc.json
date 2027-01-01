@@ -1,0 +1,26 @@
+{
+"cop": "Style/Proc",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/Proc.rb:1", "ruby": "3.4",
+"source": [
+"Proc.new { a }",
+"::Proc.new { _1 }",
+"Proc.new { it }",
+"Proc&.new { a }",
+"Proc.new(1) { a }",
+"A::Proc.new { a }",
+"Proc.new do |é| é end",
+"Proc.new(&a)",
+""],
+"offenses": [
+{"at":[1,1,1,8,8],"severity":"convention","message":"Use `proc` instead of `Proc.new`.","correctable":true,"safe":true,"edits":[[0,8,"proc"]]},
+{"at":[2,1,2,10,10],"severity":"convention","message":"Use `proc` instead of `Proc.new`.","correctable":true,"safe":true,"edits":[[15,25,"proc"]]},
+{"at":[3,1,3,8,8],"severity":"convention","message":"Use `proc` instead of `Proc.new`.","correctable":true,"safe":true,"edits":[[33,41,"proc"]]},
+{"at":[7,1,7,8,8],"severity":"convention","message":"Use `proc` instead of `Proc.new`.","correctable":true,"safe":true,"edits":[[101,109,"proc"]]}]}
+]
+}

@@ -1,0 +1,3 @@
+#--- {"source": "a = a ? a : b\n@a = @a ? @a : b\n@@a = @@a ? @@a : b\n$a = $a ? $a : b\na = a ? b : a\na = a ? a : (b ? c : d)\na = a ? a : b ? c : d\n@a = a ? a : b\n"}
+#--- {"source": "a = if a then a else b end\na = if a\n  a\nelse\n  é\n  c\nend\na = if a then a end\na = unless a then b else a end\na = (a ? a : b)\na ||= a ? a : b\nx.a = a ? a : b\nA = a ? a : b\n"}
+#--- {"source": "a = 1 unless a\nunless a\n  a = b\nend\nif a\nelse\n  a = b\nend\na = 1 if a\na ||= 1 unless a\na, b = 1 unless a\nb = 1 unless a\nunless a\n  a = 1\nelse\n  b\nend\n@a = [1,\n  2] unless @a\nunless a then a = 1; b end\n"}
