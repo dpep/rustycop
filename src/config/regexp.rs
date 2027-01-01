@@ -27,6 +27,15 @@ pub(crate) fn take_gave_up() -> bool {
     GAVE_UP.replace(false)
 }
 
+/// Ruby's `Regexp#to_s` for a literal: `/foo/i` is `(?i-mx:foo)`.
+pub(crate) fn regexp_to_s(literal: &str) -> String {
+    let (source, flags) = split_literal(literal).unwrap_or((literal, ""));
+    let (on, off): (Vec<char>, Vec<char>) = "mix".chars().partition(|flag| flags.contains(*flag));
+    let (on, off): (String, String) = (on.iter().collect(), off.iter().collect());
+    let minus = if off.is_empty() { "" } else { "-" };
+    format!("(?{on}{minus}{off}:{source})")
+}
+
 /// A Ruby regular expression, run by Oniguruma, which Ruby's own engine is a
 /// fork of. Its backtracking limit counts the steps of one match, so a result
 /// never depends on load or on what else ran.

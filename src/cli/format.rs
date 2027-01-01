@@ -4,7 +4,7 @@ use super::lint::Offense;
 use super::report::FileResult;
 use super::similar_to;
 use super::style::{Style, severity_code};
-use crate::config::{Config, Env};
+use crate::config::{Config, Env, POINTER};
 use crate::cop::Severity;
 use crate::engine::Location;
 use crate::fallback::Corrections;
@@ -50,6 +50,11 @@ const FORMATS: &[(&str, &str, Option<Format>)] = &[
     ("w", "worst", None),
 ];
 
+fn supported() -> String {
+    let ours = FORMATS.iter().filter(|f| f.2.is_some()).map(|f| f.1);
+    ours.collect::<Vec<_>>().join(", ")
+}
+
 impl Format {
     pub(crate) fn from_name(name: &str) -> Result<Self, String> {
         let found = FORMATS
@@ -61,16 +66,16 @@ impl Format {
                 let names: Vec<String> = FORMATS.iter().map(|f| f.1.to_string()).collect();
                 let hint = similar_to(name, &names).map(|n| format!(" Did you mean? \"{n}\""));
                 let hint = hint.unwrap_or_default();
-                Err(format!("Formatter \"{name}\" not found.{hint}"))
-            }
-            _ => {
-                let ours = FORMATS.iter().filter(|f| f.2.is_some()).map(|f| f.1);
+                let ours = supported();
                 Err(format!(
-                    "rustycop does not support the formatter \"{name}\". It has: {}. Run `rubocop` \
-                     for others.",
-                    ours.collect::<Vec<_>>().join(", ")
+                    "Formatter \"{name}\" not found.{hint}{POINTER}rustycop has: {ours}"
                 ))
             }
+            _ => Err(format!(
+                "rustycop does not support the formatter \"{name}\". It has: {}. Run `rubocop` \
+                     for others.",
+                supported()
+            )),
         }
     }
 }

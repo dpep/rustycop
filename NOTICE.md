@@ -60,6 +60,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## RuboCop
 
+Cops are ported from it, and `src/config/data` has its `default.yml`, its `obsoletion.yml` and, in `docs.txt`, the
+comments that describe its cops.
+
 ```text
 Copyright (c) 2012-26 Bozhidar Batsov
 

@@ -1,6 +1,7 @@
 //! `--show-cops`
 
-use super::{Stop, with_hint};
+use super::Stop;
+use super::explain::with_advice;
 use crate::config::glob::fnmatch;
 use crate::config::{Config, yaml};
 use std::io::Write;
@@ -65,8 +66,5 @@ fn unknown_cop(config: &Config, name: &str) -> String {
             "{name} is a department, not a cop. Name one of its cops, such as {example}."
         );
     }
-    with_hint(
-        format!("Unrecognized cop: {name}."),
-        &registry.similar(name),
-    )
+    with_advice(format!("Unrecognized cop: {name}."), name, config)
 }

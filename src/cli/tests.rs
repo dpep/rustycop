@@ -190,6 +190,7 @@ fn prints_what_rubocop_prints() {
                 out.truncate(at);
                 out.push_str("Finished in N seconds\n");
             }
+            let out = without_our_sections(&out);
             for (what, ours) in [
                 ("status", status.to_string()),
                 ("out", out),
@@ -206,6 +207,29 @@ fn prints_what_rubocop_prints() {
         }
     }
     assert!(differences.is_empty(), "\n{differences}");
+}
+
+/// RuboCop's part of what `--explain` prints.
+fn without_our_sections(out: &str) -> String {
+    let mut is_ours = false;
+    let mut kept = Vec::new();
+    for line in out.split('\n') {
+        if ["In this project", "What to type"].contains(&line) {
+            if !std::mem::replace(&mut is_ours, true) {
+                kept.pop();
+            }
+        } else if !is_ours {
+            kept.push(line);
+        } else if !line.is_empty() && !line.starts_with("  ") {
+            // Another cop, after an empty line.
+            is_ours = false;
+            kept.extend(["", line]);
+        }
+    }
+    if is_ours {
+        kept.push("");
+    }
+    kept.join("\n")
 }
 
 /// Dislikes calls of `bad`, and panics at `panic!`'s namesake.
@@ -312,7 +336,8 @@ good # rubocop:disable Style/Copyright
     );
     assert_eq!(
         err,
-        "\n1 cop was not run, because rustycop lacks them:\n  Style: Copyright\n"
+        "\n1 cop was not run, because only RuboCop has it:\n  Style: Copyright\n\
+         Leave out --no-fallback to have RuboCop run it.\n"
     );
     assert_eq!(status, 1);
 
@@ -362,6 +387,128 @@ fn a_failing_cop_and_an_unreadable_file_fail_the_run() {
 
 fn explained(project: &Project, args: &str) -> (u8, String, String) {
     project.run(args, "", &native("Style/StringLiterals"))
+}
+
+#[test]
+fn explain_says_which_line_decides() {
+    let files = [
+        (
+            ".rubocop.yml",
+            "inherit_from: [base.yml, todo.yml]\nAllCops: {NewCops: disable}\nStyle/StringLiterals:\n  \
+             Exclude: [b.rb]\n  inherit_mode: {merge: [Exclude]}\n",
+        ),
+        (
+            "base.yml",
+            "LineLength:\n  Enabled: false\n  Max: 99\nMetrics: {Enabled: false}\n",
+        ),
+        (
+            "todo.yml",
+            "Layout/LineLength:\n  Max: 150\nStyle/StringLiterals:\n  Exclude: [a.rb]\n",
+        ),
+    ];
+    let files = files.map(|(path, text)| (path, text.to_string()));
+    let project = Project::new("explain", files);
+    for (cop, expected) in [
+        (
+            "LineLength",
+            "\
+In this project
+
+  Runs:        no, `Enabled: false`, base.yml:2
+  Run by:      RuboCop, which rustycop starts for it
+  Settings:    Max: 150 (default: 120), todo.yml:2
+
+What to type
+
+  Try it:      rustycop --only Layout/LineLength
+  Switch on:   add to .rubocop.yml:  Layout/LineLength: {Enabled: true}
+",
+        ),
+        (
+            "string_literals",
+            "\
+In this project
+
+  Runs:        yes, RuboCop's default
+  Run by:      rustycop
+  Settings:    Exclude: a.rb, b.rb, .rubocop.yml:4 and todo.yml:4
+
+What to type
+
+  Correct:     rustycop -a --only Style/StringLiterals
+  Allow once:  # rubocop:disable Style/StringLiterals  (at the end of the line)
+  Switch off:  set `Enabled: false` under .rubocop.yml:3
+",
+        ),
+        (
+            "Metrics/AbcSize",
+            "  Runs:        no, its department is off, with `Metrics: Enabled: false`, base.yml:4\n",
+        ),
+        (
+            "Style/ItAssignment",
+            "  Runs:        no, new in 1.70, and `AllCops: NewCops: disable`, .rubocop.yml:2\n",
+        ),
+        (
+            "Lint/Syntax",
+            "  Runs:        yes, it can't be switched off\n",
+        ),
+    ] {
+        let (status, out, err) = explained(&project, &format!("--explain {cop}"));
+        assert!(out.contains(expected), "{cop}: {out}");
+        assert_eq!(status, 0);
+        assert!(err.contains("no department given for LineLength"), "{err}");
+    }
+}
+
+#[test]
+fn explain_answers_although_config_takes_ruby_to_read() {
+    let erb = (
+        ".rubocop.yml",
+        "Style/For: {Enabled: <%= 1 %>}\n".to_string(),
+    );
+    let project = Project::new("explain-erb", [erb]);
+    let (status, out, _) = explained(&project, "--explain Style/For");
+    assert!(out.starts_with("Style/For\n\n  Checks use of"), "{out}");
+    assert!(
+        out.contains("Runs:        not known") && out.contains(".rubocop.yml contains ERB"),
+        "{out}"
+    );
+    assert_eq!(status, 0);
+
+    let (status, _, err) = explained(&project, "--explain House/Cop --no-fallback");
+    assert!(
+        err.contains("House/Cop isn't one of RuboCop's own cops"),
+        "{err}"
+    );
+    assert_eq!(status, 2);
+}
+
+#[test]
+fn unknown_names_lead_to_known_ones() {
+    let project = Project::new("names", [(".rubocop.yml", String::new())]);
+    for (name, expected) in [
+        ("GuardClose", "Did you mean Style/GuardClause?"),
+        ("Style/LineLength", "  --> Layout/LineLength has that name."),
+        (
+            "Layout/AlignHash",
+            "has been renamed to `Layout/HashAlignment`.",
+        ),
+        (
+            "Rails/Present",
+            "`Rails/Present` is in the `rubocop-rails` gem. Install it and list it under `plugins`",
+        ),
+        ("heredocs", "  --> Cops about that: "),
+        ("Qqq/Zzz", "`rustycop --show-cops` lists them all."),
+    ] {
+        for option in ["--explain", "--show-cops"] {
+            let (status, _, err) = explained(&project, &format!("{option} {name}"));
+            assert!(err.contains(expected), "{option} {name}: {err}");
+            assert_eq!(status, 2);
+        }
+    }
+    // `Bundler/GemVersion` and `Gemspec/...` would be a guess.
+    let (status, _, err) = explained(&project, "--explain EmptyLines,Layout");
+    assert_eq!(status, 2, "{err}");
 }
 
 #[test]

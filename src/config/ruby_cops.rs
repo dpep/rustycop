@@ -8,6 +8,9 @@ use std::collections::HashSet;
 pub(crate) struct RubyCop {
     pub(crate) name: String,
     pub(crate) corrects: bool,
+    /// Where its class is defined.
+    pub(crate) file: String,
+    pub(crate) line: usize,
 }
 
 /// Cops in `path` and the files it loads with `require_relative`.
@@ -36,6 +39,24 @@ pub(crate) fn scan_gem(dir: &str, known: &[&str]) -> Vec<RubyCop> {
     cops
 }
 
+/// The cop `name` of `origin`, a file or a gem's directory.
+pub(crate) fn find(origin: &str, name: &str) -> Option<RubyCop> {
+    let pick = |cops: Vec<RubyCop>| cops.into_iter().find(|cop| cop.name == name);
+    if origin.ends_with(".rb") {
+        return pick(scan(origin));
+    }
+    let stem = |name: &str| name.replace('_', "").to_lowercase();
+    let base = stem(name.rsplit('/').next().unwrap_or(name));
+    let mut files = dir_glob(&format!("{origin}/lib/**/*.rb"), "/");
+    // The file named after it is nearly always the one.
+    files.sort_by_key(|path| stem(basename(path).trim_end_matches(".rb")) != base);
+    files.iter().find_map(|path| {
+        let mut cops = Vec::new();
+        scan_file(path, &mut HashSet::new(), &mut cops);
+        pick(cops)
+    })
+}
+
 fn scan_file(path: &str, seen: &mut HashSet<String>, cops: &mut Vec<RubyCop>) {
     if !seen.insert(path.into()) {
         return;
@@ -46,7 +67,7 @@ fn scan_file(path: &str, seen: &mut HashSet<String>, cops: &mut Vec<RubyCop>) {
     let text = String::from_utf8_lossy(&bytes);
     // Open modules and classes, by the indentation they were opened at.
     let mut nesting: Vec<(usize, String)> = Vec::new();
-    for line in text.lines() {
+    for (number, line) in text.lines().enumerate() {
         let body = line.trim_start();
         let indent = line.len() - body.len();
         if let Some(target) = body.strip_prefix("require_relative") {
@@ -92,6 +113,8 @@ fn scan_file(path: &str, seen: &mut HashSet<String>, cops: &mut Vec<RubyCop>) {
             cops.push(RubyCop {
                 name,
                 corrects: false,
+                file: path.into(),
+                line: number + 1,
             });
         }
     }

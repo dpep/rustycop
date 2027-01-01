@@ -99,6 +99,8 @@ const FLAGS: &[Flag] = &[
     either("color", None, Yes, "Force color on or off"),
     flag("list-target-files", Some('L'), Nothing, Yes, "List the files that would be inspected"),
     flag("show-cops", None, Maybe, Yes, "COP,...  Print cops and their config"),
+    flag("explain", None, Value, Yes, "COP,...  Say what these cops do, and why they are on or off here"),
+    flag("show-docs-url", None, Maybe, Yes, "COP,...  Print the address of their documentation"),
     either("parallel", Some('P'), Yes, "Accepted; files are always inspected in parallel"),
     flag("cache", Some('C'), Value, Yes, "FLAG  Whether to keep RuboCop's results for the next run: true or false"),
     flag("cache-root", None, Value, Yes, "DIR  Keep them in rustycop_cache in this directory"),
@@ -111,8 +113,6 @@ const FLAGS: &[Flag] = &[
     flag("display-only-safe-correctable", None, Nothing, No, ""),
     flag("max-offenses-per-cop", None, Value, No, ""),
     flag("list-enabled-cops-for", None, Value, No, ""),
-    flag("show-docs-url", None, Maybe, No, ""),
-    flag("explain", None, Value, No, ""),
     flag("init", None, Nothing, No, ""),
     flag("debug", Some('d'), Nothing, No, ""),
     flag("memory", None, Nothing, No, ""),
@@ -190,6 +190,8 @@ pub(crate) struct Options {
     pub(crate) color: Option<bool>,
     pub(crate) list_target_files: bool,
     pub(crate) show_cops: Option<Vec<String>>,
+    pub(crate) show_docs_url: Option<Vec<String>>,
+    pub(crate) explain: Option<Vec<String>>,
     pub(crate) parallel: bool,
     pub(crate) cache: Option<bool>,
     pub(crate) cache_root: Option<String>,
@@ -402,6 +404,8 @@ impl Options {
             "color" => self.color = Some(on),
             "list-target-files" => self.list_target_files = true,
             "show-cops" => self.show_cops = Some(names(&text())),
+            "show-docs-url" => self.show_docs_url = Some(names(&text())),
+            "explain" => self.explain = Some(names(&text())),
             "parallel" => self.parallel = on,
             "cache" => {
                 if !matches!(text().as_str(), "true" | "false") {
@@ -427,7 +431,7 @@ impl Options {
         if let Some(flag) = &self.needs_rubocop {
             if self.no_fallback {
                 return semantic(format!(
-                    "`{flag}` needs RuboCop, which --no-fallback keeps from running."
+                    "`{flag}` needs RuboCop: leave out --no-fallback to run it."
                 ));
             }
             // RuboCop checks the rest itself.
@@ -457,6 +461,8 @@ impl Options {
             (self.version, ":version"),
             (self.verbose_version, ":verbose_version"),
             (self.show_cops.is_some(), ":show_cops"),
+            (self.show_docs_url.is_some(), ":show_docs_url"),
+            (self.explain.is_some(), ":explain"),
         ];
         let exiting = exiting.iter().filter(|(given, _)| *given);
         let exiting: Vec<&str> = exiting.map(|(_, name)| *name).collect();

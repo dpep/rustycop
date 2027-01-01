@@ -87,6 +87,28 @@ impl Obsoletions {
             .map(|(old, _)| old)
     }
 
+    /// What became of a cop that has moved on. `loaded` is as in `Subject`.
+    pub(crate) fn advice(&self, name: &str, loaded: &dyn Fn(&str) -> bool) -> Option<String> {
+        let config = Map::from_iter([(name, Value::Map(Map::new()))]);
+        let subject = Subject {
+            config: &config,
+            path: "",
+            target_ruby: &|| 0.0,
+            loaded,
+            at: &|_, _| String::new(),
+        };
+        self.cop_rules().find_map(|(kind, old, rule)| {
+            let message = check_cop(kind, old, rule, &subject)?;
+            Some(match rule.as_str().filter(|_| kind == "extracted") {
+                Some(gem) => format!(
+                    "`{name}` is in the `{gem}` gem. Install it and list it under `plugins` in \
+                     .rubocop.yml."
+                ),
+                None => message,
+            })
+        })
+    }
+
     pub(crate) fn check(&self, subject: &Subject<'_>) -> Findings {
         let mut findings = Findings::default();
         let mut report = |rule: &Value, message: String| {

@@ -53,7 +53,7 @@ pub(crate) struct Selection {
 }
 
 impl Selection {
-    fn previews(&self, config: &Config) -> bool {
+    pub(super) fn previews(&self, config: &Config) -> bool {
         let configured = || config.all_cops("Preview") == Some(&Value::Bool(true));
         self.preview.unwrap_or_else(configured)
     }
@@ -248,7 +248,7 @@ impl CopSet {
 }
 
 /// `Registry#enabled?`
-fn is_enabled(config: &Config, selection: &Selection, name: &str) -> bool {
+pub(super) fn is_enabled(config: &Config, selection: &Selection, name: &str) -> bool {
     if let Some(only) = &selection.only
         && only.iter().any(|cop| cop == name)
     {

@@ -27,12 +27,16 @@ pub(crate) use gems::{locked_gems, lockfile_path};
 pub(crate) use loader::{Extension, LoadError, LoadOptions, PluginConfig};
 #[cfg(test)]
 pub(crate) use origin::without_pointers;
+pub(crate) use origin::{Origins, POINTER, Place, Setting};
 pub(crate) use paths::{Env, join, relative};
 pub(crate) use registry::{CopInfo, Registry, RubyVersion, department_of};
+pub(crate) use ruby_cops::find as find_ruby_cop;
 pub(crate) use selection::{CopMask, CopSet, Selection};
 pub(crate) use similar::similar;
 pub(crate) use store::ConfigStore;
 pub(crate) use validate::SEVERITIES;
+
+pub(crate) use regexp::regexp_to_s;
 
 pub use regexp::RubyRegex;
 pub(crate) use regexp::{GaveUp, Group, take_gave_up};
@@ -41,8 +45,9 @@ pub use value::{Map, Value};
 use crate::cop::Severity;
 use glob::PathPattern;
 use loader::Defaults;
+use std::collections::BTreeMap;
 use std::sync::{Arc, LazyLock, OnceLock};
-use target::{Place, TargetRuby};
+use target::{Place as Around, TargetRuby};
 
 /// Where a config that is in no file applies. Nothing needs to be there.
 const PROJECT: &str = "/project";
@@ -70,6 +75,9 @@ pub(crate) struct Config {
     target_ruby: TargetRuby,
     target_rails: OnceLock<f64>,
     files: discovery::FileRules,
+    /// See `Loader::parents`.
+    parents: BTreeMap<String, Vec<String>>,
+    load: LoadOptions,
 }
 
 impl Config {
@@ -88,6 +96,7 @@ impl Config {
                 obsoletions: obsoletion::Obsoletions::core(),
                 extensions: Vec::new(),
                 opaque: false,
+                sources: Vec::new(),
             })
         });
         let mut defaults = BARE.clone();
@@ -100,7 +109,7 @@ impl Config {
             cwd: PROJECT.into(),
             ..Env::default()
         };
-        let place = Place {
+        let place = Around {
             env: &env,
             path: None,
             base_dir: PROJECT,
@@ -118,6 +127,8 @@ impl Config {
             target_ruby,
             target_rails: OnceLock::new(),
             files: discovery::FileRules::default(),
+            parents: BTreeMap::new(),
+            load: LoadOptions::default(),
         }
     }
 
@@ -155,6 +166,12 @@ impl Config {
     /// What relative paths in it are relative to.
     pub(crate) fn base_dir(&self) -> &str {
         &self.base_dir
+    }
+
+    /// What became of a cop that RuboCop or a plugin once had.
+    pub(crate) fn advice_on_old_name(&self, name: &str) -> Option<String> {
+        let is_loaded = |gem: &str| self.extensions().iter().any(|e| e.name == gem);
+        self.defaults.obsoletions.advice(name, &is_loaded)
     }
 
     /// Ruby code that only RuboCop can run may define cops we don't know of.
@@ -197,7 +214,7 @@ impl Config {
 
     pub(crate) fn target_rails(&self) -> f64 {
         *self.target_rails.get_or_init(|| {
-            let place = Place {
+            let place = Around {
                 env: &self.env,
                 path: Some(&self.path),
                 base_dir: &self.base_dir,

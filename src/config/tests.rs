@@ -242,6 +242,58 @@ fn scenarios_resolve_as_in_rubocop() {
     assert!(failures.is_empty(), "- RuboCop, + ours\n{failures}");
 }
 
+/// The reason that `--explain` gives can't say the opposite of what happens.
+#[test]
+fn reasons_agree_with_what_runs() {
+    let Value::Map(scenarios) = yaml::parse(SCENARIOS).unwrap().root else {
+        panic!("not a map");
+    };
+    let (mut checked, mut wrong) = (0, String::new());
+    for (name, scenario) in scenarios.iter() {
+        let scenario = scenario.as_map().unwrap();
+        let project = Project::new(&format!("reasons-{name}"), scenario);
+        let config = scenario.get("config").map(Value::to_string);
+        let store = ConfigStore::new(
+            project.env.clone(),
+            LoadOptions::default(),
+            config.as_deref(),
+            false,
+        );
+        let Ok(config) = store.and_then(|mut store| store.for_cwd()) else {
+            continue;
+        };
+        let origins = Origins::of(&config);
+        for cop in config.registry().names() {
+            let decision = origins.decision(cop, &Selection::default());
+            let says = |words: &[&str]| words.iter().any(|word| decision.why.contains(word));
+            let defaults = config.defaults.hash.section(cop);
+            let default = defaults.and_then(|options| options.get("Enabled"));
+            let on = if says(&["is on", "leaves on", "EnabledByDefault", "can't"]) {
+                true
+            } else if says(&["is off", "DisabledByDefault", "decide", "NewCops: disable"]) {
+                false
+            } else if says(&["`Enabled: true`", "NewCops: enable"]) {
+                true
+            } else if says(&["`Enabled: false`"]) {
+                false
+            } else if says(&["in preview"]) {
+                let preview = defaults.and_then(|options| options.section("Preview"));
+                preview.and_then(|p| p.get("Enabled")) == Some(&Value::Bool(true))
+            } else if says(&["default"]) {
+                default.is_none_or(|default| *default == Value::Bool(true))
+            } else {
+                continue;
+            };
+            checked += 1;
+            if on != decision.on {
+                writeln!(wrong, "{name}: {cop}: {decision:?}").unwrap();
+            }
+        }
+    }
+    assert!(wrong.is_empty(), "{}", &wrong[..wrong.len().min(2000)]);
+    assert!(checked > 10_000, "{checked}");
+}
+
 /// Checks a whole project, for comparisons the repository can't hold:
 ///
 ///     bundle exec ruby tests/config/record.rb project DIR FILE... > RECORDING

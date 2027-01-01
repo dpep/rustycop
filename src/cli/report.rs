@@ -3,7 +3,7 @@
 
 use super::args::{FailLevel, Options};
 use super::lint::{FileReport, Offense};
-use crate::config::{Config, CopSet, Value, department_of};
+use crate::config::{Config, CopSet, Map, Value, department_of};
 use crate::cop::Severity;
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -113,41 +113,46 @@ fn notes(options: &Options, config: &Config, cop: &str) -> (String, String) {
     };
 
     let settings = config.options(cop);
-    let text = |key: &str| {
-        let value = settings.get(key).filter(|value| value.is_truthy());
-        value.map(Value::to_string).filter(|text| !text.is_empty())
-    };
     let mut after = String::new();
     if (options.extra_details || config.is_set("ExtraDetails"))
-        && let Some(details) = text("Details")
+        && let Some(details) = truthy(settings.get("Details"))
     {
         after = format!(" {details}");
     }
     if options.display_style_guide || config.is_set("DisplayStyleGuide") {
-        let department = department_of(cop).and_then(|name| config.section(name));
-        let base = department
-            .and_then(|options| options.get("StyleGuideBaseURL"))
-            .filter(|url| url.is_truthy())
-            .or_else(|| config.all_cops("StyleGuideBaseURL"))
-            .map(Value::to_string)
-            .unwrap_or_default();
-        let mut links: Vec<String> = text("StyleGuide")
-            .map(|url| join_url(&base, &url))
-            .into_iter()
-            .collect();
-        for key in ["References", "Reference"] {
-            let urls = settings.get(key).map(Value::to_list).unwrap_or_default();
-            links.extend(
-                urls.iter()
-                    .map(Value::to_string)
-                    .filter(|url| !url.is_empty()),
-            );
-        }
+        let links = links(config, cop, &settings);
         if !links.is_empty() {
             after.push_str(&format!(" ({})", links.join(", ")));
         }
     }
     (before, after)
+}
+
+/// A setting's text, unless it is off or empty.
+pub(super) fn truthy(value: Option<&Value>) -> Option<String> {
+    let value = value.filter(|value| value.is_truthy());
+    value.map(Value::to_string).filter(|text| !text.is_empty())
+}
+
+/// `MessageAnnotator#urls`: the style guide, and the cop's references.
+pub(super) fn links(config: &Config, cop: &str, settings: &Map) -> Vec<String> {
+    let department = department_of(cop).and_then(|name| config.section(name));
+    let base = department
+        .and_then(|options| options.get("StyleGuideBaseURL"))
+        .filter(|url| url.is_truthy())
+        .or_else(|| config.all_cops("StyleGuideBaseURL"))
+        .map(Value::to_string)
+        .unwrap_or_default();
+    let mut links: Vec<String> = truthy(settings.get("StyleGuide"))
+        .map(|url| join_url(&base, &url))
+        .into_iter()
+        .collect();
+    for key in ["References", "Reference"] {
+        let urls = settings.get(key).map(Value::to_list).unwrap_or_default();
+        let urls = urls.iter().map(Value::to_string);
+        links.extend(urls.filter(|url| !url.is_empty()));
+    }
+    links
 }
 
 /// `URI.join`, for the forms that style guide links take.

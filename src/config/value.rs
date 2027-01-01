@@ -173,7 +173,7 @@ impl Value {
                 let items: Vec<_> = map
                     .iter()
                     .map(|(k, v)| match k.strip_prefix(':') {
-                        Some(name) if is_plain_symbol(name) => format!("{name}: {}", v.inspect()),
+                        Some(name) if is_word_symbol(name) => format!("{name}: {}", v.inspect()),
                         Some(name) => format!("{}: {}", inspect_str(name), v.inspect()),
                         None => format!("{} => {}", inspect_str(k), v.inspect()),
                     })
@@ -249,8 +249,20 @@ fn leading_float(s: &str) -> f64 {
     }
     s[..end].trim_end_matches('.').parse().unwrap_or(0.0)
 }
-/// Whether Ruby prints the symbol without quotes. Operators aren't covered.
+/// Whether Ruby prints the symbol without quotes.
 fn is_plain_symbol(name: &str) -> bool {
+    const OPERATORS: [&str; 28] = [
+        "!", "!=", "!~", "%", "&", "*", "**", "+", "+@", "-", "-@", "/", "<", "<<", "<=", "<=>",
+        "==", "===", "=~", ">", ">=", ">>", "[]", "[]=", "^", "`", "|", "~",
+    ];
+    if OPERATORS.contains(&name) {
+        return true;
+    }
+    is_word_symbol(name)
+}
+
+/// As a key before a colon, an operator does get quotes.
+fn is_word_symbol(name: &str) -> bool {
     let word = name.strip_suffix(['?', '!', '=']).unwrap_or(name);
     !word.is_empty()
         && !word.starts_with(|c: char| c.is_ascii_digit())

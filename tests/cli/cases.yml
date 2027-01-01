@@ -80,6 +80,47 @@ projects:
       - --show-cops Style/Copyright,Lint/V*
       - --show-cops Style
       - --show-cops Style/Copyrigth
+  explained:
+    config: |
+      require: ./no_sleep.rb
+      AllCops: {NewCops: disable}
+      Acme: {DocumentationBaseURL: https://example.com/docs, DocumentationExtension: ''}
+      Acme/NoSleep: {Description: "Checks for naps.", StyleGuide: '#naps', Max: 3, Include: [a.rb]}
+      Style/StringLiterals:
+        EnforcedStyle: double_quotes
+        Exclude: [a b.rb, !ruby/regexp /x/i]
+      Layout/LineLength: {AutoCorrect: contextual, SafeAutoCorrect: false}
+      Style/For: {AutoCorrect: false, References: [https://example.com/for]}
+    files:
+      no_sleep.rb: |
+        module RuboCop
+          module Cop
+            module Acme
+              # Checks for naps.
+              #
+              # They take long.
+              #
+              # @safety
+              #   Unsafe at any speed.
+              #
+              # @example Max: 3
+              #   # bad
+              #   sleep 4
+              #
+              class NoSleep < Base
+                extend AutoCorrector
+              end
+            end
+          end
+        end
+    offenses: {}
+    runs:
+      - --explain Acme/NoSleep,Style/StringLiterals
+      - --explain Layout/LineLength,style/for,Lint/UnreachableLoop,Style/InverseMethods,Style/Copyright
+      - --explain Style/Copyrigth,Style/GuardClause,Style
+      - --show-docs-url
+      - --show-docs-url Acme/NoSleep,Style/For,Style/Copyrigth
+      - --explain
   pending:
     config: |
       AllCops:

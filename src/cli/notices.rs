@@ -70,13 +70,19 @@ pub(super) fn not_run(cops: &BTreeSet<String>, err: &mut dyn Write) -> io::Resul
         let department = department_of(cop).unwrap_or_default();
         departments.entry(department).or_default().push(name);
     }
-    let were = if cops.len() == 1 { "was" } else { "were" };
+    let (were, them) = match cops.len() {
+        1 => ("was", "it"),
+        _ => ("were", "them"),
+    };
     let cops = count(cops.len(), "cop");
-    writeln!(err, "\n{cops} {were} not run, because rustycop lacks them:")?;
+    writeln!(
+        err,
+        "\n{cops} {were} not run, because only RuboCop has {them}:"
+    )?;
     for (department, names) in departments {
         writeln!(err, "  {department}: {}", names.join(", "))?;
     }
-    Ok(())
+    writeln!(err, "Leave out --no-fallback to have RuboCop run {them}.")
 }
 
 /// What we need RuboCop for.
@@ -97,7 +103,8 @@ pub(super) fn not_loaded(config: &Config, err: &mut dyn Write) -> io::Result<()>
         .collect();
     writeln!(
         err,
-        "\nRuby code was not loaded, which may add cops and files: {}",
+        "\nNot loaded, as --no-fallback keeps Ruby from running: {}. Cops and files that only this \
+         code knows of are missing above.",
         names.join(", ")
     )
 }
@@ -157,8 +164,9 @@ pub(super) fn errors(errors: &[String], style: Style, err: &mut dyn Write) -> io
         writeln!(err, "{}", style.red(error))?;
     }
     let report = format!(
-        "These are bugs in the cops. If a cop is rustycop's own, please report it to {}/issues \
-         with the version, {VERSION}.",
+        "These are bugs in the cops, not in your code. To get results without a cop, pass --except \
+         and its name. If it is rustycop's own, please report it to {}/issues with the version, \
+         {VERSION}.",
         env!("CARGO_PKG_REPOSITORY")
     );
     writeln!(err, "{}", style.yellow(&report))
@@ -177,7 +185,7 @@ pub(super) fn unsupported(files: &[String], style: Style, err: &mut dyn Write) -
     for file in files {
         writeln!(err, "  {file}")?;
     }
-    Ok(())
+    writeln!(err, "Leave out --no-fallback to have RuboCop inspect them.")
 }
 
 /// RuboCop's tip about extensions for the gems in the bundle.

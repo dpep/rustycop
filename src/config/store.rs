@@ -131,6 +131,8 @@ impl ConfigStore {
             defaults: self.loader.defaults.clone(),
             target_rails: OnceLock::new(),
             target_ruby,
+            parents: self.loader.parents.clone(),
+            load: self.loader.options.clone(),
             hash,
             path,
         }))

@@ -310,12 +310,16 @@ Where RuboCop's own fix breaks a file, we leave the file alone, report the cop, 
   here: whether the cop is on, which file decided that, its settings, and whether it corrects. The text for RuboCop's
   own cops is built in, generated from their comments and `default.yml` at the version we follow (MIT, in NOTICE.md).
   A custom cop's text is the comment in its Ruby source. A short name such as `GuardClause` works when one cop has it.
+  RuboCop's part stays equal to RuboCop's; ours are the sections "In this project" and "What to type". There is no
+  JSON, as RuboCop ignores `-f` here too. If config can't be read without Ruby, its own cops are still explained.
+- **Which line decided** is found by reading the config files again, and only for an answer or an error that shows it,
+  so that a normal run doesn't keep the lines (`src/config/origin.rs`).
 - **Links**: `--show-docs-url` as in RuboCop, with the `DocumentationBaseURL` that plugins set, and the style guide.
   Clickable where the terminal can do it.
 - **A format that teaches**, chosen with `-f`: the code, the fix, and how to learn more. The default output stays
   RuboCop's.
 - **Errors** say what happened, where, and what to do next. A misspelled cop, option or setting names the nearest real
-  one, and never passes quietly.
+  one, and never passes quietly. RuboCop's words stay, and our lines come after them, starting with `  --> `.
 
 ## Build order
 

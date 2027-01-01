@@ -290,6 +290,244 @@ mixed:
   err: |
     Unrecognized cop: Style/Copyrigth.
     Did you mean? Style/Copyright
+explained:
+- args: "--explain Acme/NoSleep,Style/StringLiterals"
+  status: 0
+  out: |
+    Acme/NoSleep
+
+      Checks for naps.
+
+    Properties
+
+      Enabled:     true
+      Safe:        true
+      Autocorrect: safe, applied by -a
+      Applies to:  a.rb
+
+    Details
+
+      They take long.
+
+    Safety
+
+        Unsafe at any speed.
+
+    Example: Max: 3
+
+        # bad
+        sleep 4
+
+    Configuration
+
+      Max: 3
+
+    References
+
+      https://rubystyle.guide#naps
+      https://example.com/docs/cops_acme#acmenosleep
+
+    Style/StringLiterals
+
+      Checks if uses of quotes match the configured preference.
+
+    Properties
+
+      Enabled:     true
+      Safe:        true
+      Autocorrect: safe, applied by -a
+      Added:       0.9
+      Changed:     0.36
+      Excludes:    a b.rb, /x/i
+
+    Example: EnforcedStyle: single_quotes (default)
+
+        # bad
+        "No special symbols"
+        "No string interpolation"
+        "Just text"
+
+        # good
+        'No special symbols'
+        'No string interpolation'
+        'Just text'
+        "Wait! What's #{this}!"
+
+    Example: EnforcedStyle: double_quotes
+
+        # bad
+        'Just some text'
+        'No special chars or interpolation'
+
+        # good
+        "Just some text"
+        "No special chars or interpolation"
+        "Every string in #{project} uses double_quotes"
+
+    Configuration
+
+      ConsistentQuotesInMultiline: false
+      EnforcedStyle: double_quotes
+      SupportedStyles: single_quotes, double_quotes
+
+    References
+
+      https://rubystyle.guide#consistent-string-literals
+      https://docs.rubocop.org/rubocop/cops_style.html#stylestringliterals
+  err: ''
+- args: "--explain Layout/LineLength,style/for,Lint/UnreachableLoop,Style/InverseMethods,Style/Copyright"
+  status: 0
+  out: "Layout/LineLength\n\n  Checks that line length does not exceed the configured limit.\n\nProperties\n\n  Enabled:     true\n  Safe:        true\n  Autocorrect: unsafe, applied by -A only, but through LSP or MCP only on request\n  Added:       0.25\n  Changed:     1.82\n\nDetails\n\n  Checks the length of lines in the source code.\n  The maximum length is configurable.\n  The tab size is configured in the `IndentationWidth`\n  of the `Layout/IndentationStyle` cop.\n  It also ignores a shebang line by default.\n\n  This cop has some autocorrection capabilities.\n  It can programmatically shorten certain long lines by\n  inserting line breaks into expressions that can be safely\n  split across lines. These include arrays, hashes, and\n  method calls with argument lists.\n\n  If autocorrection is enabled, the following cops\n  are recommended to further format the broken lines.\n  (Many of these are enabled by default.)\n\n  * `Layout/ArgumentAlignment`\n  * `Layout/ArrayAlignment`\n  * `Layout/BlockAlignment`\n  * `Layout/BlockEndNewline`\n  * `Layout/ClosingParenthesisIndentation`\n  * `Layout/FirstArgumentIndentation`\n  * `Layout/FirstArrayElementIndentation`\n  * `Layout/FirstHashElementIndentation`\n  * `Layout/FirstParameterIndentation`\n  * `Layout/HashAlignment`\n  * `Layout/IndentationWidth`\n  * `Layout/MultilineArrayLineBreaks`\n  * `Layout/MultilineBlockLayout`\n  * `Layout/MultilineHashBraceLayout`\n  * `Layout/MultilineHashKeyLineBreaks`\n  * `Layout/MultilineMethodArgumentLineBreaks`\n  * `Layout/MultilineMethodParameterLineBreaks`\n  * `Layout/ParameterAlignment`\n  * `Style/BlockDelimiters`\n\n  Together, these cops will pretty print hashes, arrays,\n  method calls, etc. For example, let's say the max columns\n  is 25:\n\nExample\n\n    # bad\n    {foo: \"0000000000\", bar: \"0000000000\", baz: \"0000000000\"}\n\n    # good\n    {foo: \"0000000000\",\n    bar: \"0000000000\", baz: \"0000000000\"}\n\n    # good (with recommended cops enabled)\n    {\n      foo: \"0000000000\",\n      bar: \"0000000000\",\n      baz: \"0000000000\",\n    }\n\nConfiguration\n\n  AllowCopDirectives: true\n  AllowHeredoc: true\n  AllowQualifiedName: true\n  AllowRBSInlineAnnotation: false\n  AllowURI: true\n  AllowedPatterns: \n  Max: 120\n  SplitStrings: false\n  URISchemes: http, https\n\nReferences\n\n  https://rubystyle.guide#max-line-length\n  https://docs.rubocop.org/rubocop/cops_layout.html#layoutlinelength\n\nStyle/For\n\n  Checks use of for or each in multiline loops.\n\nProperties\n\n  Enabled:     true\n  Safe:        true\n  Autocorrect: disabled\n  Added:       0.13\n  Changed:     1.26\n\nDetails\n\n  Looks for uses of the `for` keyword or `each` method. The\n  preferred alternative is set in the EnforcedStyle configuration\n  parameter. An `each` call with a block on a single line is always\n  allowed.\n\n  NOTE: `each` is preferred in idiomatic Ruby because `for` leaks\n  its loop variable into the surrounding scope.\n\nExample: EnforcedStyle: each (default)\n\n    # bad\n    def foo\n      for n in [1, 2, 3] do\n        puts n\n      end\n    end\n\n    # good\n    def foo\n      [1, 2, 3].each do |n|\n        puts n\n      end\n    end\n\nExample: EnforcedStyle: for\n\n    # bad\n    def foo\n      [1, 2, 3].each do |n|\n        puts n\n      end\n    end\n\n    # good\n    def foo\n      for n in [1, 2, 3] do\n        puts n\n      end\n    end\n\nSafety\n\n    This cop's autocorrection is unsafe because the scope of\n    variables is different between `each` and `for`.\n\nConfiguration\n\n  EnforcedStyle: each\n  SupportedStyles: each, for\n\nReferences\n\n  https://rubystyle.guide#no-for-loops\n  https://example.com/for\n  https://docs.rubocop.org/rubocop/cops_style.html#stylefor\n\nLint/UnreachableLoop\n\n  Checks for loops that will have at most one iteration.\n\nProperties\n\n  Enabled:     true\n  Safe:        true\n  Autocorrect: not supported\n  Added:       0.89\n  Changed:     1.7\n\nDetails\n\n  A loop that can never reach the second iteration is a possible error in the code.\n  In rare cases where only one iteration (or at most one iteration) is intended behavior,\n  the code should be refactored to use `if` conditionals.\n\n  NOTE: Block methods that are used with ``Enumerable``s are considered to be loops.\n\n  `AllowedPatterns` can be used to match against the block receiver in order to allow\n  code that would otherwise be registered as an offense (eg. `times` used not in an\n  `Enumerable` context).\n\nExample\n\n    # bad\n    while node\n      do_something(node)\n      node = node.parent\n      break\n    end\n\n    # good\n    while node\n      do_something(node)\n      node = node.parent\n    end\n\n    # bad\n    def verify_list(head)\n      item = head\n      begin\n        if verify(item)\n          return true\n        else\n          return false\n        end\n      end while(item)\n    end\n\n    # good\n    def verify_list(head)\n      item = head\n      begin\n        if verify(item)\n          item = item.next\n        else\n          return false\n        end\n      end while(item)\n\n      true\n    end\n\n    # bad\n    def find_something(items)\n      items.each do |item|\n        if something?(item)\n          return item\n        else\n          raise NotFoundError\n        end\n      end\n    end\n\n    # good\n    def find_something(items)\n      items.each do |item|\n        if something?(item)\n          return item\n        end\n      end\n      raise NotFoundError\n    end\n\n    # bad\n    2.times { raise ArgumentError }\n\nExample: AllowedPatterns: ['(exactly|at_least|at_most)\\(\\d+\\)\\.times'] (default)\n\n    # good\n    exactly(2).times { raise StandardError }\n\nConfiguration\n\n  AllowedPatterns: (?-mix:(exactly|at_least|at_most)\\(\\d+\\)\\.times)\n\nReferences\n\n  https://docs.rubocop.org/rubocop/cops_lint.html#lintunreachableloop\n\nStyle/InverseMethods\n\n  Use the inverse method instead of `!.method` if an inverse method is defined.\n\nProperties\n\n  Enabled:     true\n  Safe:        false\n  Autocorrect: unsafe, applied by -A only\n  Added:       0.48\n\nDetails\n\n  Checks for usages of not (`not` or `!`) called on a method\n  when an inverse of that method can be used instead.\n\n  Methods that can be inverted by a not (`not` or `!`) should be defined\n  in `InverseMethods`.\n\n  Methods that are inverted by inverting the return\n  of the block that is passed to the method should be defined in\n  `InverseBlocks`.\n\nSafety\n\n    This cop is unsafe because it cannot be guaranteed that the method\n    and its inverse method are both defined on receiver, and also are\n    actually inverse of each other.\n\nExample\n\n    # bad\n    !foo.none?\n    !foo.any? { |f| f.even? }\n    !foo.blank?\n    !(foo == bar)\n    foo.select { |f| !f.even? }\n    foo.reject { |f| f != 7 }\n\n    # good\n    foo.none?\n    foo.blank?\n    foo.any? { |f| f.even? }\n    foo != bar\n    foo == bar\n    !!('foo' =~ /^\\w+$/)\n    !(foo.class < Numeric) # Checking class hierarchy is allowed\n    # Blocks with guard clauses are ignored:\n    foo.select do |f|\n      next if f.zero?\n      f != 1\n    end\n\nConfiguration\n\n  InverseBlocks: {select: :reject, select!: :reject!}\n  InverseMethods: {any?: :none?, even?: :odd?, \"==\": :!=, \"=~\": :!~, \"<\": :>=, \">\": :<=}\n\nReferences\n\n  https://docs.rubocop.org/rubocop/cops_style.html#styleinversemethods\n\nStyle/Copyright\n\n  Include a copyright notice in each file before any code.\n\nProperties\n\n  Enabled:     false\n  Safe:        true\n  Autocorrect: safe, applied by -a\n  Added:       0.30\n\nDetails\n\n  Checks that a copyright notice was given in each source file.\n\n  The default regexp for an acceptable copyright notice can be found in\n  config/default.yml. The default can be changed as follows:\n\n  [source,yaml]\n  ----\n  Style/Copyright:\n    Notice: '^Copyright (\\(c\\) )?2\\d{3} Acme Inc'\n  ----\n\n  This regex string is treated as an unanchored regex. For each file\n  that RuboCop scans, a comment that matches this regex must be found or\n  an offense is reported.\n\nConfiguration\n\n  AutocorrectNotice: \n  Notice: ^Copyright (\\(c\\) )?2[0-9]{3} .+\n\nReferences\n\n  https://docs.rubocop.org/rubocop/cops_style.html#stylecopyright\n"
+  err: ''
+- args: "--explain Style/Copyrigth,Style/GuardClause,Style"
+  status: 2
+  out: |
+    Style/GuardClause
+
+      Checks for conditionals that can be replaced with guard clauses.
+
+    Properties
+
+      Enabled:     true
+      Safe:        true
+      Autocorrect: safe, applied by -a
+      Added:       0.20
+      Changed:     1.31
+
+    Details
+
+      Use a guard clause instead of wrapping the code inside a conditional
+      expression
+
+      A condition with an `elsif` or `else` branch is allowed unless
+      one of `return`, `break`, `next`, `raise`, or `fail` is used
+      in the body of the conditional expression.
+
+      NOTE: Autocorrect works in most cases except with if-else statements
+        that contain logical operators such as `foo || raise('exception')`
+
+    Example
+
+        # bad
+        def test
+          if something
+            work
+          end
+        end
+
+        # good
+        def test
+          return unless something
+
+          work
+        end
+
+        # also good
+        def test
+          work if something
+        end
+
+        # bad
+        if something
+          raise 'exception'
+        else
+          ok
+        end
+
+        # good
+        raise 'exception' if something
+        ok
+
+        # bad
+        define_method(:test) do
+          if something
+            work
+          end
+        end
+
+        # good
+        define_method(:test) do
+          return unless something
+
+          work
+        end
+
+        # also good
+        define_method(:test) do
+          work if something
+        end
+
+    Example: AllowConsecutiveConditionals: false (default)
+
+        # bad
+        def test
+          if foo?
+            work
+          end
+
+          if bar?  # <- reports an offense
+            work
+          end
+        end
+
+    Example: AllowConsecutiveConditionals: true
+
+        # good
+        def test
+          if foo?
+            work
+          end
+
+          if bar?
+            work
+          end
+        end
+
+        # bad
+        def test
+          if foo?
+            work
+          end
+
+          do_something
+
+          if bar?  # <- reports an offense
+            work
+          end
+        end
+
+    Configuration
+
+      AllowConsecutiveConditionals: false
+      MinBodyLength: 1
+
+    References
+
+      https://rubystyle.guide#no-nested-conditionals
+      https://docs.rubocop.org/rubocop/cops_style.html#styleguardclause
+  err: |
+    Unrecognized cop: Style/Copyrigth.
+    Did you mean? Style/Copyright
+    Style is a department, not a cop. Name one of its cops, such as Style/AccessModifierDeclarations.
+- args: "--show-docs-url"
+  status: 0
+  out: "https://docs.rubocop.org/rubocop\n\n"
+  err: ''
+- args: "--show-docs-url Acme/NoSleep,Style/For,Style/Copyrigth"
+  status: 2
+  out: |+
+    https://example.com/docs/cops_acme#acmenosleep
+    https://docs.rubocop.org/rubocop/cops_style.html#stylefor
+
+  err: |
+    Unrecognized cop: Style/Copyrigth.
+    Did you mean? Style/Copyright
+- args: "--explain"
+  status: 2
+  out: ''
+  err: |
+    missing argument: --explain
+    For usage information, use --help
 pending:
 - args: ''
   status: 0

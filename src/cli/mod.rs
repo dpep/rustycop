@@ -1,6 +1,7 @@
 //! The command line: options, which files and cops, formatters and exit codes.
 
 mod args;
+mod explain;
 mod format;
 pub(crate) mod lint;
 mod notices;
@@ -60,7 +61,10 @@ pub fn main_with(plugins: Vec<Plugin>) -> ExitCode {
     let env = match Env::current() {
         Ok(env) => env,
         Err(error) => {
-            eprintln!("rustycop: no working directory: {error}");
+            eprintln!(
+                "rustycop: cannot read the working directory: {error}. It may have been deleted: `cd` \
+                 to another."
+            );
             return ERROR.into();
         }
     };
@@ -90,7 +94,9 @@ enum Stop {
 impl From<LoadError> for Stop {
     fn from(error: LoadError) -> Self {
         match &error {
-            LoadError::NeedsRuby(what) => Stop::HandOver(what.clone()),
+            LoadError::NeedsRuby(what) => {
+                Stop::HandOver(format!("{what}, which takes Ruby to read"))
+            }
             LoadError::CannotLoad(message) => {
                 let message = message.strip_prefix("Error: ").unwrap_or(message);
                 Stop::HandOver(message.into())
@@ -190,8 +196,9 @@ fn configured_args(env: &Env) -> Result<Vec<String>, Stop> {
     let mut args = Vec::new();
     let file = env.expand(".rubocop");
     if std::path::Path::new(&file).is_file() {
-        let text = std::fs::read_to_string(&file)
-            .map_err(|error| Stop::Message(format!("Error: {file}: {error}")))?;
+        let text = std::fs::read_to_string(&file).map_err(|error| {
+            Stop::Message(format!("Error: cannot read the options in {file}: {error}"))
+        })?;
         args = args::shell_split(&text)?;
     }
     args.extend(args::shell_split(
@@ -255,6 +262,12 @@ impl Run {
         if options.version {
             notices::version(io.out)?;
             return Ok(SUCCESS);
+        }
+        if let Some(names) = &options.explain {
+            return explain::explain(names, options, env, io, linter);
+        }
+        if let Some(names) = &options.show_docs_url {
+            return explain::show_docs_url(names, options, env, io, linter);
         }
         let command = Command::find(env);
         if let Some(version) = command.other_version() {
@@ -438,7 +451,7 @@ impl Run {
                 || config.may_have_unknown_cops();
             if !is_known {
                 let message = format!("Unrecognized cop or department: {name}.");
-                return Err(Stop::Message(with_hint(message, &registry.similar(name))));
+                return Err(Stop::Message(explain::with_advice(message, name, config)));
             }
         }
         Ok(())
@@ -591,7 +604,11 @@ fn create(path: &str) -> Result<std::fs::File, Stop> {
     parent
         .map_or(Ok(()), std::fs::create_dir_all)
         .and_then(|()| std::fs::File::create(path))
-        .map_err(|error| Stop::Message(format!("Error: {path}: {error}")))
+        .map_err(|error| {
+            Stop::Message(format!(
+                "Error: cannot write to {path}, which --out names: {error}"
+            ))
+        })
 }
 
 /// Prints what loading config brought up, and adds it to `said`.

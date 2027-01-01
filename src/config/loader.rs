@@ -25,7 +25,7 @@ use std::sync::Arc;
 pub(crate) const DOTFILE: &str = ".rubocop.yml";
 /// Stands for RuboCop's own `config/default.yml`.
 pub(crate) const DEFAULT_FILE: &str = "config/default.yml";
-const DEFAULT_YML: &str = include_str!("data/default.yml");
+pub(crate) const DEFAULT_YML: &str = include_str!("data/default.yml");
 
 /// Why a config can't be used. RuboCop prints most of these after `Error: `.
 #[derive(Debug, Clone, PartialEq)]
@@ -101,6 +101,9 @@ pub(crate) struct Defaults {
     pub(crate) extensions: Vec<Extension>,
     /// Ruby code we can't run was loaded, so an unknown cop may be real.
     pub(crate) opaque: bool,
+    /// Gems and plugins with defaults of their own, and where these are
+    /// written: a file, or nowhere for a plugin in this program.
+    pub(crate) sources: Vec<(String, Option<String>)>,
 }
 
 /// A loaded file before RuboCop's defaults are added.
@@ -121,7 +124,7 @@ pub(crate) struct Loader {
     /// `AllCops` keys set by the plugins of one list: the first one wins.
     plugin_all_cops: Vec<String>,
     /// The files that each file inherits from, in order.
-    parents: BTreeMap<String, Vec<String>>,
+    pub(crate) parents: BTreeMap<String, Vec<String>>,
     /// The target that files around the config give, when config has none.
     found_rubies: HashMap<String, TargetRuby>,
 }
@@ -143,6 +146,7 @@ impl Loader {
                 obsoletions: Obsoletions::core(),
                 extensions: Vec::new(),
                 opaque: false,
+                sources: Vec::new(),
             }),
             warnings: Vec::new(),
             project_root: None,
@@ -176,7 +180,9 @@ impl Loader {
             version: Some(plugin.version.clone()),
         };
         self.add_plugin_defaults(config)?;
-        Arc::make_mut(&mut self.defaults).extensions.push(extension);
+        let defaults = Arc::make_mut(&mut self.defaults);
+        defaults.extensions.push(extension);
+        defaults.sources.push((name.clone(), None));
         Ok(())
     }
 
@@ -475,6 +481,7 @@ impl Loader {
                 .map_err(LoadError::Invalid)?;
         }
         defaults.extensions.push(extension);
+        defaults.sources.push((gem.name.clone(), Some(file)));
         Ok(())
     }
 
