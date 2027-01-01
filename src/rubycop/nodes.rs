@@ -3,6 +3,7 @@
 
 use super::facts::{Kinds, locations_with, nodes_of_type, nodes_with};
 use super::methods::{Args, Method};
+use super::offsets::Offsets;
 use super::run::{Flow, Run, in_order};
 use super::value::{List, Value};
 use crate::source::Span;
@@ -315,8 +316,8 @@ impl<'r> Run<'r, '_, '_> {
             (Method::LastLine, [], []) => int(source.line(span.end)),
             (Method::Column, [], []) => int(source.column(span.start)),
             (Method::LastColumn, [], []) => int(source.column(span.end)),
-            (Method::BeginPos, [], []) => int(source.char_offset(span.start)),
-            (Method::EndPos, [], []) => int(source.char_offset(span.end)),
+            (Method::BeginPos, [], []) => int(self.char_at(span.start)),
+            (Method::EndPos, [], []) => int(self.char_at(span.end)),
             (Method::Size | Method::Length, [], []) => int(source.chars(span)),
             (Method::IsEmpty, [], []) => Value::Bool(span.is_empty()),
             (Method::Begin, [], []) => Value::Range(span.at_start()),
@@ -324,7 +325,7 @@ impl<'r> Run<'r, '_, '_> {
             (Method::SourceLine, [], []) => Value::str(source.line_text(source.line(span.start))),
             (Method::SourceBuffer, [], []) => Value::Buffer,
             (Method::Resize, [Value::Int(size)], []) => {
-                let end = i64::from(source.char_offset(span.start)).checked_add(*size);
+                let end = i64::from(self.char_at(span.start)).checked_add(*size);
                 let end = end.and_then(|end| self.byte_at(end));
                 match end.and_then(|end| in_order(span.start, end)) {
                     Some(span) => Value::Range(span),
@@ -375,7 +376,7 @@ impl<'r> Run<'r, '_, '_> {
                     };
                     let at = match method {
                         Method::With => Some(*value),
-                        _ => value.checked_add(i64::from(source.char_offset(*side))),
+                        _ => value.checked_add(i64::from(self.char_at(*side))),
                     };
                     match at.and_then(|at| self.byte_at(at)) {
                         Some(at) => *side = at,
@@ -391,16 +392,16 @@ impl<'r> Run<'r, '_, '_> {
         }))
     }
 
-    /// Where a character is, or `None` if it is past the end.
+    fn offsets(&self) -> &Offsets<'r> {
+        self.offsets.get_or_init(|| Offsets::of(self.source()))
+    }
+
+    pub(super) fn char_at(&self, byte: u32) -> u32 {
+        self.offsets().char_at(byte)
+    }
+
     pub(super) fn byte_at(&self, char: i64) -> Option<u32> {
-        let text = self.source().text();
-        let char = usize::try_from(char).ok()?;
-        if text.len() == self.source().chars(Span::new(0, text.len() as u32)) as usize {
-            return (char <= text.len()).then_some(char as u32);
-        }
-        let mut starts = text.char_indices().map(|(at, _)| at as u32);
-        let last = std::iter::once(text.len() as u32);
-        starts.by_ref().chain(last).nth(char)
+        self.offsets().byte_at(char)
     }
 
     /// A method of `processed_source` or its buffer.
@@ -496,8 +497,7 @@ impl<'r> Run<'r, '_, '_> {
         };
         let source = self.source();
         // A count of characters from one end.
-        let part =
-            |from: u32, chars: i64| self.byte_at(i64::from(source.char_offset(from)) + chars);
+        let part = |from: u32, chars: i64| self.byte_at(i64::from(self.char_at(from)) + chars);
         let mut fixer = self.fixer.borrow_mut();
         let Some(fixer) = fixer.as_mut() else {
             return self.escape(x.call.at, "an edit outside of its offense's block");

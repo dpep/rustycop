@@ -9,6 +9,7 @@ use super::ir::{
 };
 use super::nodes::has_no_loc;
 use super::regex::Match;
+use super::offsets::Offsets;
 use super::settings::Settings;
 use super::state::FileState;
 use super::value::{ADDED, BlockRef, Const, Dict, Fallback, List, Object, RegexRef, Text, Value};
@@ -17,7 +18,7 @@ use crate::cop::{Cx, Fixer, Offense, Severity};
 use crate::pattern::{Arg, Capture};
 use crate::source::{Comment, Source, Span};
 use crate::tree::{Ast, Kind, Literal, Node, Slot};
-use std::cell::{Cell, RefCell};
+use std::cell::{Cell, OnceCell, RefCell};
 use std::collections::BTreeSet;
 use std::rc::Rc;
 use std::sync::{Mutex, PoisonError};
@@ -71,6 +72,7 @@ pub(super) struct Run<'r, 'c, 'a> {
     /// Empty unless the cop asks for them.
     pub(super) comments: &'r [Comment],
     pub(super) settings: &'r Settings,
+    pub(super) offsets: OnceCell<Offsets<'r>>,
     cx: Option<RefCell<&'c mut Cx<'a>>>,
     pub(super) state: RefCell<FileState<'r>>,
     /// What would allow the offenses.
@@ -111,6 +113,7 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
             root: ast.and_then(Ast::root),
             comments,
             settings,
+            offsets: OnceCell::new(),
             cx: cx.map(RefCell::new),
             steps: Cell::new(0),
             state: RefCell::new(FileState::new(&program.ivars)),
