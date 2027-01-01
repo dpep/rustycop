@@ -255,6 +255,7 @@ impl Pattern {
 
     /// # Panics
     /// When the pattern has a `%param` or an unknown `#function`: see `with`.
+    #[track_caller]
     pub fn matches(&self, node: Node<'_>) -> bool {
         self.with(&[]).matches(node)
     }
@@ -275,6 +276,7 @@ impl Pattern {
     /// When the type asks for another number of captures than the pattern has, or
     /// for another kind than was found: ask for an `Option` where the pattern
     /// lets `nil` through. Also when `matches` panics.
+    #[track_caller]
     pub fn captures<'a, T: FromCaptures<'a>>(&self, node: Node<'a>) -> Option<T> {
         self.with(&[]).captures(node)
     }
@@ -317,6 +319,7 @@ pub struct Supplying<'p, 'a> {
 impl<'a> Supplying<'_, 'a> {
     /// # Panics
     /// When something the pattern needs is not supplied.
+    #[track_caller]
     pub fn matches(self, node: Node<'a>) -> bool {
         self.matches_slot(Slot::Node(node))
     }
@@ -325,6 +328,7 @@ impl<'a> Supplying<'_, 'a> {
     ///
     /// # Panics
     /// As `Pattern::captures`, or when something is not supplied.
+    #[track_caller]
     pub fn captures<T: FromCaptures<'a>>(self, node: Node<'a>) -> Option<T> {
         let compiled = self.pattern.compiled();
         assert!(
@@ -335,7 +339,10 @@ impl<'a> Supplying<'_, 'a> {
             T::COUNT
         );
         let found = self.capture_list(Slot::Node(node))?;
-        T::from_captures(found).map_or_else(|err| panic!("{err}, in {:?}", self.pattern), Some)
+        match T::from_captures(found) {
+            Ok(captures) => Some(captures),
+            Err(error) => panic!("{error}, in {:?}", self.pattern),
+        }
     }
 
     /// Whether the pattern may match, without asking for what it needs.
@@ -343,6 +350,7 @@ impl<'a> Supplying<'_, 'a> {
         self.pattern.compiled().admits(slot)
     }
 
+    #[track_caller]
     pub(crate) fn matches_slot(self, slot: Slot<'a>) -> bool {
         let compiled = self.pattern.compiled();
         compiled.check_supplied(self.supplied);
@@ -363,6 +371,7 @@ impl<'a> Supplying<'_, 'a> {
     ///
     /// # Panics
     /// When something is not supplied.
+    #[track_caller]
     pub fn capture_list(self, slot: Slot<'a>) -> Option<Vec<Capture<'a>>> {
         let compiled = self.pattern.compiled();
         compiled.check_supplied(self.supplied);
@@ -374,6 +383,7 @@ impl<'a> Supplying<'_, 'a> {
 }
 
 impl Compiled {
+    #[track_caller]
     fn check_supplied(&self, supplied: Supplied<'_, '_>) {
         for need in &self.needs {
             assert!(

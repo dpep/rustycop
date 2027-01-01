@@ -82,3 +82,22 @@ fn mistakes_in_a_test_are_errors() {
     let error = wrong("Acme/NoSleep", "Acme/NoSleep: {Max: many}", "");
     assert_eq!(error, "Acme/NoSleep: Max is not a number");
 }
+
+/// It names the line of the cop, and not one in this crate.
+#[test]
+fn a_panic_is_an_error_with_its_place() {
+    for (source, expected) in [
+        ("conflict\n", "is replaced with both"),
+        ("tokens\n", "say `tokens()` in `interests`"),
+        ("captures\n", "captures 1 things, not 2"),
+        ("capture\n", "capture 1 is the symbol `capture`, not a Node"),
+        (
+            "supplied\n",
+            "the pattern needs `name`, which was not supplied",
+        ),
+    ] {
+        let error = wrong("Acme/Broken", "", source);
+        assert!(error.contains(expected), "{error}");
+        assert!(error.contains("acme.rs"), "{error}");
+    }
+}

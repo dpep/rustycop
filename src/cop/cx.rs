@@ -177,6 +177,7 @@ impl<'a> Cx<'a> {
     ///
     /// # Panics
     /// Unless the cop's `interests` say `directives()`.
+    #[track_caller]
     pub fn directives(&self) -> FileDirectives<'a> {
         assert!(
             self.cops[self.cop].wants_directives,
@@ -192,6 +193,7 @@ impl<'a> Cx<'a> {
     ///
     /// # Panics
     /// Unless the cop's `interests` say `tokens()`.
+    #[track_caller]
     pub fn tokens(&self) -> &'a [Token] {
         assert!(
             self.cops[self.cop].wants_tokens,
@@ -206,6 +208,7 @@ impl<'a> Cx<'a> {
     }
 
     /// The tokens that start inside a node or span.
+    #[track_caller]
     pub fn tokens_in(&self, at: impl Into<Span>) -> &'a [Token] {
         within(self.tokens(), at.into())
     }
@@ -215,6 +218,7 @@ impl<'a> Cx<'a> {
     ///
     /// # Panics
     /// As `tokens` does.
+    #[track_caller]
     pub fn token_places(&self, kind: TokenKind) -> impl Iterator<Item = usize> + use<'a> {
         self.tokens();
         self.ast.token_places(kind)
