@@ -1,4 +1,5 @@
 //! Ruby's `DidYouMean::SpellChecker`, for "Did you mean" messages.
+//! Adapted from the did_you_mean gem; see NOTICE.md.
 
 /// Names from `dictionary` close to `input`, best first.
 pub(crate) fn similar<'a>(

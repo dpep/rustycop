@@ -1,4 +1,5 @@
-//! `.rubocop.yml`, read the way RuboCop reads it.
+//! `.rubocop.yml`, read the way RuboCop reads it. Adapted from RuboCop; see
+//! NOTICE.md.
 #![allow(unused_imports)]
 
 mod discovery;
@@ -25,10 +26,12 @@ pub(crate) mod yaml;
 pub(crate) use discovery::{FindOptions, find_files};
 pub(crate) use gems::Lockfile;
 pub(crate) use loader::{Extension, LoadError, LoadOptions};
+pub(crate) use paths::Env;
 pub(crate) use registry::{Registry, RubyVersion, department_of};
 pub(crate) use selection::{CopMask, CopSet, Selection};
 pub(crate) use similar::similar;
 pub(crate) use store::ConfigStore;
+pub(crate) use validate::SEVERITIES;
 
 pub use regexp::RubyRegex;
 pub use value::{Map, Value};
@@ -36,8 +39,7 @@ pub use value::{Map, Value};
 use crate::cop::Severity;
 use glob::PathPattern;
 use loader::Defaults;
-use paths::Env;
-use std::sync::{Arc, OnceLock};
+use std::sync::{Arc, LazyLock, OnceLock};
 use target::{Place, TargetRuby};
 
 #[derive(Debug)]
@@ -70,6 +72,39 @@ impl Config {
     /// the working directory. For tests of the engine and of cops.
     pub(crate) fn from_yaml(yaml: &str) -> Result<Arc<Self>, ConfigError> {
         store::from_yaml(yaml).map_err(|e| ConfigError(e.to_string()))
+    }
+
+    /// See [`CopConfig::from_sections`].
+    fn of_sections(hash: Map) -> Self {
+        static BARE: LazyLock<Arc<Defaults>> = LazyLock::new(|| {
+            Arc::new(Defaults {
+                hash: Map::new(),
+                registry: Registry::core(),
+                obsoletions: obsoletion::Obsoletions::core(),
+                extensions: Vec::new(),
+                opaque: false,
+            })
+        });
+        let env = Env::default();
+        let place = Place {
+            env: &env,
+            path: None,
+            base_dir: "",
+            project_root: None,
+        };
+        let target_ruby = target::configured_ruby(hash.section("AllCops"), &place)
+            .unwrap_or_else(target::default_ruby);
+        Self {
+            hash,
+            path: String::new(),
+            base_dir: String::new(),
+            project_root: None,
+            env,
+            defaults: BARE.clone(),
+            target_ruby,
+            target_rails: OnceLock::new(),
+            files: discovery::FileRules::default(),
+        }
     }
 
     pub(crate) fn registry(&self) -> &Registry {
@@ -199,6 +234,16 @@ impl Config {
         parse_severity(&self.options(name).get("Severity")?.to_string())
     }
 
+    /// Whether the cop's corrections are safe, or `None` if it has none.
+    pub(crate) fn correction_safety(&self, name: &str) -> Option<bool> {
+        if self.registry().info(name)?.corrects != Some(true) {
+            return None;
+        }
+        let options = self.options(name);
+        let on = |key| options.get(key).is_none_or(Value::is_truthy);
+        Some(on("Safe") && on("SafeAutoCorrect"))
+    }
+
     /// The config's path for messages.
     pub(crate) fn smart_path(&self) -> String {
         self.env.smart(&self.path)
@@ -287,6 +332,13 @@ pub struct CopConfig {
 }
 
 impl CopConfig {
+    /// A config made of `sections` and nothing else: cop names and `AllCops`,
+    /// with their options. RuboCop's defaults are not added, and a target that
+    /// `AllCops` doesn't give is RuboCop's own default.
+    pub fn from_sections(cop: &str, sections: Map) -> Self {
+        Arc::new(Config::of_sections(sections)).cop(cop)
+    }
+
     /// The option, from the cop's section or its department's.
     pub fn get(&self, key: &str) -> Option<&Value> {
         self.options.get(key)

@@ -76,6 +76,13 @@ pub(crate) fn configured_ruby(all_cops: Option<&Map>, place: &Place<'_>) -> Opti
     from_env().or_else(from_config)
 }
 
+pub(crate) fn default_ruby() -> TargetRuby {
+    TargetRuby {
+        version: DEFAULT_RUBY,
+        source: "default".into(),
+    }
+}
+
 /// The target that the project's files imply.
 pub(crate) fn discovered_ruby(place: &Place<'_>) -> TargetRuby {
     let from_gemspec = || {
@@ -132,10 +139,7 @@ pub(crate) fn discovered_ruby(place: &Place<'_>) -> TargetRuby {
             })
         })
         .or_else(from_lockfile)
-        .unwrap_or(TargetRuby {
-            version: DEFAULT_RUBY,
-            source: "default".into(),
-        })
+        .unwrap_or_else(default_ruby)
 }
 
 /// RuboCop's complaint about a version it can't analyze.

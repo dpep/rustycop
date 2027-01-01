@@ -1,5 +1,5 @@
 //! `# rubocop:disable` and friends. Follows `DirectiveComment` and
-//! `CommentConfig`.
+//! `CommentConfig`. Adapted from RuboCop; see NOTICE.md.
 
 mod redundant;
 #[cfg(test)]

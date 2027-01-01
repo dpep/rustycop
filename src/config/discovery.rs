@@ -16,12 +16,14 @@ pub(crate) struct FindOptions {
     pub(crate) force_exclusion: bool,
     /// `--only-recognized-file-types`
     pub(crate) only_recognized: bool,
+    /// The source comes from stdin, so it is Ruby whatever its path.
+    pub(crate) stdin: bool,
     /// Newest first, for `--fail-fast`.
     pub(crate) newest_first: bool,
 }
 
 /// `AllCops` Include and Exclude.
-#[derive(Debug)]
+#[derive(Debug, Default)]
 pub(super) struct FileRules {
     include: Vec<PathPattern>,
     exclude: Vec<PathPattern>,
@@ -194,7 +196,8 @@ impl<'a> Finder<'a> {
     fn is_ruby(&mut self, path: &str) -> Result<bool, LoadError> {
         let extension = extname(path);
         let name = basename(path);
-        if self.extensions.iter().any(|known| known == extension)
+        if self.options.stdin
+            || self.extensions.iter().any(|known| known == extension)
             || self.names.iter().any(|known| known == name)
         {
             return Ok(true);

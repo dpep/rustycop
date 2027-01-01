@@ -1,6 +1,6 @@
 //! YAML 1.1 as Psych reads and writes it. `libyaml-safer` is a port of the C
 //! library Psych uses, so scanning, folding and quoting are the same; typing
-//! plain scalars is Psych's own, ported here from `ScalarScanner`.
+//! plain scalars is Psych's own, ported here from `ScalarScanner`; see NOTICE.md.
 
 use super::regexp::{RubyRegex, split_literal};
 use super::value::{Map, Value, float_to_s};

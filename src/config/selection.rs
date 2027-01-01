@@ -170,6 +170,15 @@ impl CopSet {
         index.is_some_and(|index| self.enabled.contains(index))
     }
 
+    /// Cops that run on some file, for this Ruby.
+    pub(crate) fn running(&self) -> impl Iterator<Item = &str> {
+        let on = self
+            .enabled
+            .iter()
+            .filter(|i| self.supports_ruby.contains(*i));
+        on.map(|index| self.config.registry().name(index))
+    }
+
     /// Cops that would run if config did not switch them off.
     pub(crate) fn disabled_names(&self) -> impl Iterator<Item = &str> {
         let off = self.available.iter().filter(|i| !self.enabled.contains(*i));

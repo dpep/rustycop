@@ -296,6 +296,7 @@ fn files_are_found_as_in_rubocop() {
                 force_exclusion: has("--force-exclusion"),
                 only_recognized: has("--only-recognized-file-types"),
                 newest_first: false,
+                stdin: false,
             };
             let mut store = ConfigStore::new(project.env.clone(), load, None, false).unwrap();
             let found = find_files(&mut store, &paths, &options).unwrap();
@@ -316,4 +317,23 @@ fn files_are_found_as_in_rubocop() {
         }
     }
     assert!(failures.is_empty(), "- RuboCop, + ours\n{failures}");
+}
+
+#[test]
+fn ready_made_sections_get_no_defaults() {
+    let options = |pairs: &[(&str, Value)]| Value::Map(pairs.iter().cloned().collect());
+    let sections = [
+        ("Layout/LineLength", options(&[("Max", Value::Int(80))])),
+        (
+            "AllCops",
+            options(&[("TargetRubyVersion", Value::Float(3.3))]),
+        ),
+    ];
+    let config = CopConfig::from_sections("Layout/LineLength", sections.into_iter().collect());
+    assert_eq!(config.get("Max"), Some(&Value::Int(80)));
+    assert_eq!(config.get("AllowURI"), None);
+    assert_eq!(config.target_ruby(), (3, 3));
+    assert_eq!(config.for_cop("Style/Next").get("MinBodyLength"), None);
+    let bare = CopConfig::from_sections("Style/Next", Map::new());
+    assert_eq!(bare.target_ruby(), (2, 7));
 }

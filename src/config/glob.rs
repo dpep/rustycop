@@ -1,5 +1,5 @@
 //! Ruby's `File.fnmatch?` and `Dir.glob`, following `dir.c`, and RuboCop's
-//! `PathUtil.match_path?` on top.
+//! `PathUtil.match_path?` on top. Adapted from Ruby; see NOTICE.md.
 
 use super::paths::{Env, basename, dirname};
 use super::regexp::RubyRegex;
