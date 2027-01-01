@@ -1,0 +1,22 @@
+{
+"cop": "Lint/RaiseException",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AllowedImplicitNamespaces": ["Gem"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/RaiseException.rb:1", "ruby": "3.4",
+"source": [
+"raise Exception.new, a",
+"raise Exception.new(\"b\"), cause: c",
+"raise Exception.new(\"b\")",
+"raise Exception, a",
+""],
+"offenses": [
+{"at":[3,7,3,15,9],"severity":"warning","message":"Use `StandardError` over `Exception`.","correctable":true,"safe":false,"edits":[[64,73,"StandardError"]]},
+{"at":[4,7,4,15,9],"severity":"warning","message":"Use `StandardError` over `Exception`.","correctable":true,"safe":false,"edits":[[89,98,"StandardError"]]}]}
+]
+}

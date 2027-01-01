@@ -27,6 +27,7 @@ impl Cop for RaiseException {
             return;
         };
         let class = match raised.kind() == Kind::Send && raised.is_method("new") {
+            true if node.arguments().nth(1).is_some() => return,
             true => raised.receiver(),
             false => Some(raised),
         };
