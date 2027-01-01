@@ -146,10 +146,10 @@ which loses the offense, as it does in RuboCop.
 
 `correctable` is true when the fix produced an edit and the cop's `AutoCorrect` is not disabled. No cop declares
 it: 13 of 351 cops that fired on our corpora give mixed answers. RuboCop's JSON prints the edits, and some fixes change
-what the cop reports next. So **a cop is ported together with its fix**. What comes later is *applying* fixes.
+what the cop reports next. So **a cop is ported together with its fix**.
 
-Until then, `-a` and `-A` hand the whole command to RuboCop and say so. If a cop is on that exists only in Rust, a
-command that would be handed over ends with exit code 2 instead, and names it.
+D11 has how fixes are applied. If a cop is on that exists only in Rust, a command that would be handed over to RuboCop
+ends with exit code 2 instead, and names it.
 
 ### D4. Custom cops: Ruby as they are, or Rust
 
@@ -365,26 +365,61 @@ Their files may so be listed for cops that they have a limit for, and we do the 
 
 ### D11. Autocorrect runs here
 
-`-a` applies safe corrections and `-A` all of them, natively, and the files end up as RuboCop would leave them. Cops
-already compute their fixes (D3), so what remains is applying them as RuboCop does: which fixes give way when two
-overlap, which cops may not correct in the same pass, `Safe`, `SafeAutoCorrect` and `AutoCorrect` settings, and
-inspecting again until nothing changes, with its protection against loops. `-x` and `--disable-uncorrectable` follow.
+`-a` applies safe corrections, `-A` all of them, and `-x` all of the Layout department's. Files and report end up as
+RuboCop would leave them, byte for byte. Where we can't be sure of that, RuboCop corrects the file.
 
-Cops in the RuboCop child take part in the same passes, so the child has to send its edits and not only its offenses.
-A run rewrites people's code: it writes each file whole or not at all, and never writes one that no longer parses when
-the original did. Proof is whole corpora corrected by both tools, with identical files.
+**Rounds** (`cli/lint.rs`). A file is linted, corrected in memory and linted again until nothing changes, and then
+written once. What was corrected is reported as of its own round, the rest as of the last one.
+
+**Merging** (`cop/fixer.rs`, `engine/correct.rs`). RuboCop merges the fixes of a cop's offenses, then the cops' in
+registry order, and leaves out a cop whose fixes conflict with those before it, until the next round. An insertion
+remembers the range that it was made for, which decides what nests in what. So fixes stay trees until the text is made.
+`tests/correct/merges.jsonl` has random ones, with what RuboCop's corrector makes of them. Cops that are
+`autocorrect_incompatible_with` each other don't correct in one round: `engine/incompatible.tsv`, from RuboCop. Gems add
+to these lists, always with a cop of their own, and a file that such a cop corrects is RuboCop's.
+
+**Which cops correct** follows `AutocorrectLogic`: not with `AutoCorrect: false` or `disabled`, and under `-a` not with
+`Safe` or `SafeAutoCorrect` off. `contextual` holds back in editors only, so it is like `always`. A cop that does
+something else while it corrects asks `cx.applies_fixes()`.
+
+**Cops that run in Ruby** take part in every round too. So native cops correct a file first, with the result held in
+memory. Then each version of its text, the original included, is looked at for the cops that we lack, as in D6 but
+without Ruby: the cache knows the text, or RuboCop wouldn't call them, or they run here and find nothing. If none of
+them has a correction on any version, RuboCop's rounds would have been the same: the order of cops and the incompatible
+ones matter only between cops that correct. Offenses they report on the last version go into the report. On a first run
+most cops haven't proved themselves yet, and RuboCop corrects more files. One pass of the child over all versions would
+answer the same question, and can follow if the numbers ask for it.
+
+**Which files are RuboCop's**, whole and from the original text:
+
+- a cop that we lack has something to correct on some version, or fails, or only Ruby could tell;
+- a directive turns out to be redundant, as `Lint/RedundantCopDisableDirective` corrects last and starts the rounds again;
+- a cop's own fixes conflict, a cop fails or hands over, a directive switches a cop on, or `Lint/ScriptPermission`
+  reports, whose correction is a `chmod`;
+- the text comes back to what it was, or changes more than 200 times: the error is then RuboCop's to word;
+- a correction makes the code invalid, so that such a file is never one of ours;
+- the text isn't the file's bytes: `\r\n`, or an encoding other than UTF-8.
+
+The child corrects them in memory and sends the new bytes. `--profile` has the reasons. It could send its fixes as trees
+instead, for us to merge, at the price of a round trip per round. That waits until such files turn out to be many.
+
+**Writing.** Beside the file, then renamed, with signals held back in between; links stay links, and the mode stays. A file that has changed since it was read
+is left alone, with an error. RuboCop's own results are written the same way. Files are written in the order of the
+report, so `--fail-fast` stops where RuboCop does.
+
+**With other options.** `--only`, `--except` and todo files choose cops as in a lint run. `--stdin` prints the text after
+the report. The result cache holds what cops found in a text, whatever the mode, so a lint run also serves `-a`.
+`--disable-uncorrectable`, `--diff`, `--auto-gen-config` and other versions of RuboCop hand over the whole command.
+`--no-fallback` refuses to correct. A cop that exists only in Rust can't correct a file that is RuboCop's: that file is
+left alone, with an error.
+
+**Proof.** `script/correct/compare.py` corrects copies of a directory with both tools and compares bytes and reports.
 
 From [rwr](https://github.com/dpep/rwr), which rewrites Ruby at scale (MIT, same author):
 
 - **Parsing is not proof.** An edit can detach a heredoc's body, or swallow the next line, and still leave valid Ruby.
-  rwr compares the trees before and after, and refuses when anything outside the edited places changed. We run that
-  comparison over the corpora and the recorded fixtures, as a test that finds bad fixes. It doesn't block a user's run,
-  because RuboCop makes such edits too, some of them on purpose.
 - **A heredoc occupies two stretches of the file.** A node's own range covers only its opening. Fix helpers that remove
   or move a node take the body into account, and stop before the line break that ends the terminator.
-- **Say what wasn't applied.** A fix that gave way, or a file left alone, is reported and never dropped silently.
-
-Where RuboCop's own fix breaks a file, we leave the file alone, report the cop, and list the difference.
 
 ### D12. Nobody should have to search the web for a cop
 
