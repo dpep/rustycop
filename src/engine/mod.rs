@@ -9,7 +9,7 @@ mod syntax;
 mod tests;
 
 pub(crate) use plan::{ActiveCop, Plan};
-pub use report::{CopError, Correction, Edit, Location, Report, Reported};
+pub use report::{CopError, Correction, Edit, HandedOver, Location, Report, Reported};
 pub(crate) use run::Worker;
 pub(crate) use scan::Scanner;
 

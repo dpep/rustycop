@@ -41,7 +41,7 @@ pub(crate) fn errors(
     sort(&mut offenses);
     Report {
         offenses,
-        errors: Vec::new(),
+        ..Report::default()
     }
 }
 
@@ -49,7 +49,7 @@ pub(crate) fn errors(
 pub(crate) fn unreadable(message: String) -> Report {
     Report {
         offenses: vec![offense(message, Location::FILE, false)],
-        errors: Vec::new(),
+        ..Report::default()
     }
 }
 

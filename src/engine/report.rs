@@ -13,6 +13,8 @@ pub struct Report {
     pub offenses: Vec<Reported>,
     /// Cops that panicked. Their other offenses still count.
     pub errors: Vec<CopError>,
+    /// Cops that have to run in Ruby on this file. Nothing of theirs is above.
+    pub handed_over: Vec<HandedOver>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -78,6 +80,13 @@ impl Location {
             end_pos: chars.offset(at.end),
         }
     }
+}
+
+/// A cop that couldn't do a file, which RuboCop has to do for it.
+#[derive(Clone, Debug, PartialEq)]
+pub struct HandedOver {
+    pub cop: Arc<str>,
+    pub reason: String,
 }
 
 /// A cop that failed on a file. RuboCop has these too, on stderr.

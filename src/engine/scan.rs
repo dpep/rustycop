@@ -1,7 +1,7 @@
 //! One pass over a file's nodes, calling cops.
 
 use super::plan::{ActiveCop, CopIndex, Names, Plan};
-use super::report::{CopError, Report, location, reported};
+use super::report::{CopError, HandedOver, Report, location, reported};
 use crate::cop::{Cop, Cx, Hook, Problem, Scratch, Suppresses};
 use crate::tree::{Ast, NodeId};
 use std::cell::{Cell, RefCell};
@@ -91,9 +91,20 @@ impl Scanner {
                     .map(|id| location(source, &mut chars, Some(ast.node(id).span()))),
             })
             .collect();
+        let handed_over = std::mem::take(&mut self.scratch.handed_over);
+        let is_ours = |cop: usize| !handed_over.iter().any(|(other, _)| *other == cop);
+        let found = self.scratch.found.drain(..);
+        let found = found.filter(|found| is_ours(found.cop));
         Report {
-            offenses: reported(source, &plan.cops, self.scratch.found.drain(..)),
+            offenses: reported(source, &plan.cops, found),
             errors,
+            handed_over: handed_over
+                .iter()
+                .map(|(cop, reason)| HandedOver {
+                    cop: plan.cops[*cop].name().clone(),
+                    reason: reason.clone(),
+                })
+                .collect(),
         }
     }
 }
@@ -142,6 +153,9 @@ impl<'a> Run<'a> {
     #[inline]
     fn call(&mut self, index: usize, node: Option<NodeId>, call: &impl Fn(&dyn Cop, &mut Cx<'a>)) {
         self.cx.cop = index;
+        if !self.cx.scratch.handed_over.is_empty() && self.cx.scratch.is_handed_over(index) {
+            return;
+        }
         let cop = &*self.cx.cops[index].cop;
         let cx = &mut self.cx;
         // What a panic can leave half done is this cop's own state.

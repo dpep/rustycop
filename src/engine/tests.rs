@@ -203,6 +203,38 @@ fn a_panic_is_reported_and_costs_only_that_callback() {
     assert!(error.thrown_at.contains("tests.rs"), "{}", error.thrown_at);
 }
 
+/// Reports two offenses, then gives up.
+struct GivesUp;
+
+impl Cop for GivesUp {
+    fn interests(&self) -> Interests {
+        Interests::new().kinds(&[Kind::Int])
+    }
+    fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
+        cx.offense(node, "lost");
+        if cx.text(node) == "2" {
+            cx.hand_over("too hard");
+        }
+        assert_ne!(cx.text(node), "3", "not called again");
+    }
+}
+
+#[test]
+fn a_cop_that_hands_a_file_over_reports_nothing_in_it() {
+    let echo = Echo(Interests::new().kinds(&[Kind::Int]));
+    let cops = vec![
+        ActiveCop::plain("T/GivesUp", GivesUp),
+        ActiveCop::plain("T/Echo", echo),
+    ];
+    let report = lint(cops, "1\n2\n3\n");
+    assert_eq!(messages(&report), ["1", "2", "3"]);
+    assert_eq!(report.errors, []);
+    let [left] = &report.handed_over[..] else {
+        panic!("{:?}", report.handed_over)
+    };
+    assert_eq!((&*left.cop, &*left.reason), ("T/GivesUp", "too hard"));
+}
+
 /// Uses the rest of what `Cx` offers.
 struct Reader;
 

@@ -52,6 +52,8 @@ pub(crate) struct Scratch {
     reported: FxHashSet<(usize, Span)>,
     pub(crate) found: Vec<Found>,
     pub(crate) problems: Vec<Problem>,
+    /// Cops that left the file to RuboCop, and why.
+    pub(crate) handed_over: Vec<(usize, String)>,
     /// Set by a hook that the cop doesn't override.
     pub(crate) not_overridden: Option<Hook>,
 }
@@ -66,6 +68,13 @@ impl Scratch {
         self.reported.clear();
         self.found.clear();
         self.problems.clear();
+        self.handed_over.clear();
+    }
+}
+
+impl Scratch {
+    pub(crate) fn is_handed_over(&self, cop: usize) -> bool {
+        self.handed_over.iter().any(|(known, _)| *known == cop)
     }
 }
 
@@ -252,6 +261,14 @@ impl<'a> Cx<'a> {
     pub fn global_offense(&mut self, message: impl Into<Cow<'static, str>>) {
         let suppressed = self.is_suppressed(1, 1);
         self.push(None, message.into(), None, suppressed, None);
+    }
+
+    /// Leaves this file to RuboCop, for this cop: what it reported is dropped, and
+    /// it isn't called again. `reason` is for the cop's author.
+    pub(crate) fn hand_over(&mut self, reason: impl Into<String>) {
+        if !self.scratch.is_handed_over(self.cop) {
+            self.scratch.handed_over.push((self.cop, reason.into()));
+        }
     }
 
     fn is_suppressed(&self, first_line: u32, last_line: u32) -> bool {
