@@ -20,7 +20,7 @@ use super::validate;
 use super::value::{Map, Value};
 use super::yaml;
 use std::borrow::Cow;
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::sync::Arc;
 
 pub(crate) const DOTFILE: &str = ".rubocop.yml";
@@ -140,6 +140,8 @@ pub(crate) struct Loader {
     pub(crate) warnings: Vec<String>,
     project_root: Option<Option<String>>,
     gems: Option<Gems>,
+    /// RuboCop's own defaults, if this program has plugins.
+    core: Option<Map>,
     /// `AllCops` keys set by the plugins of one list: the first one wins.
     plugin_all_cops: Vec<String>,
     /// The files that each file inherits from, in order.
@@ -186,10 +188,14 @@ impl Loader {
             warnings: Vec::new(),
             project_root: None,
             gems: None,
+            core: None,
             plugin_all_cops: Vec::new(),
             parents: BTreeMap::new(),
             found_rubies: HashMap::new(),
         };
+        if !plugins.is_empty() {
+            loader.core = Some(loader.defaults.hash.clone());
+        }
         for plugin in &*plugins {
             loader.integrate_plugin(plugin)?;
         }
@@ -438,7 +444,7 @@ impl Loader {
         as_plugin: bool,
     ) -> Result<(), LoadError> {
         if self.defaults.extensions.iter().any(|e| e.name == name) {
-            return Ok(());
+            return self.integrate_twin(name);
         }
         let gem = if file.contains('/') {
             None
@@ -497,6 +503,72 @@ impl Loader {
         Ok(())
     }
 
+    /// For a plugin of this program that is a gem as well: RuboCop reads the gem's
+    /// defaults, so these count. It runs the gem's other cops.
+    fn integrate_twin(&mut self, name: &str) -> Result<(), LoadError> {
+        let plugins = self.options.plugins.clone();
+        let plugin = plugins.iter().find(|plugin| plugin.name == name);
+        let mut sources = self.defaults.sources.iter();
+        let is_done = !sources.any(|(source, file)| source == name && file.is_none());
+        let (Some(plugin), Some(core), false) = (plugin, self.core.clone(), is_done) else {
+            return Ok(());
+        };
+        let Some(gem) = self.find_gem(name)? else {
+            return Ok(());
+        };
+        let theirs: BTreeSet<String> = gem_cops(&gem).into_iter().map(|cop| cop.name).collect();
+        let file = join(&gem.dir, "config/default.yml");
+        let has_defaults = exists(&file);
+        let listed = match has_defaults {
+            true => self.read(&file)?,
+            false => Map::new(),
+        };
+        let is_theirs = |cop: &str| theirs.contains(cop) || listed.section(cop).is_some();
+        let ours = plugin.cops.iter().map(|(cop, _)| cop.as_str());
+        let missing: Vec<&str> = ours.filter(|cop| !is_theirs(cop)).collect();
+        if !missing.is_empty() {
+            self.warnings.push(format!(
+                "{name}: this program has {}, and the gem {} doesn't, so RuboCop lacks {}.",
+                missing.join(", "),
+                gem.version,
+                if missing.len() == 1 { "it" } else { "them" },
+            ));
+        }
+        if !has_defaults {
+            let defaults = Arc::make_mut(&mut self.defaults);
+            for cop in gem_cops(&gem) {
+                defaults
+                    .registry
+                    .add(&cop.name, info_in(&gem, Some(cop.corrects)));
+            }
+            return Ok(());
+        }
+        let defaults = Arc::make_mut(&mut self.defaults);
+        defaults
+            .extensions
+            .retain(|extension| extension.name != name);
+        defaults.sources.retain(|(source, _)| source != name);
+        let Value::Map(own) = yaml::parse(&plugin.default_yml)
+            .map_err(LoadError::Invalid)?
+            .root
+        else {
+            return Ok(());
+        };
+        // A cop that the gem lacks has no other defaults.
+        let is_replaced = |section: &&str| *section != "AllCops" && !missing.contains(section);
+        for section in own.keys().filter(is_replaced) {
+            restore(&mut defaults.hash, &core, section);
+        }
+        if let (Some(Value::Map(all)), Some(core), Some(settings)) = (
+            defaults.hash.get_mut("AllCops"),
+            core.section("AllCops"),
+            own.section("AllCops"),
+        ) {
+            settings.keys().for_each(|key| restore(all, core, key));
+        }
+        self.integrate_gem(&gem)
+    }
+
     pub(crate) fn find_gem(&mut self, name: &str) -> Result<Option<InstalledGem>, LoadError> {
         let env = &self.env;
         let gems = self.gems.get_or_insert_with(|| Gems::new(env));
@@ -520,12 +592,7 @@ impl Loader {
         let names = self.read(&file)?;
         let known: Vec<&str> = cops_in(&names).collect();
         let defaults = Arc::make_mut(&mut self.defaults);
-        let info = |corrects| CopInfo {
-            corrects,
-            min_ruby: None,
-            max_ruby: None,
-            origin: Some(gem.dir.clone()),
-        };
+        let info = |corrects| info_in(gem, corrects);
         for cop in &known {
             defaults.registry.add(cop, info(None));
         }
@@ -906,6 +973,28 @@ fn merge_all_cops(mut all_cops: Map, added: Option<&Map>, set: &mut Vec<String>)
         all_cops.insert(key, merged);
     }
     all_cops
+}
+
+/// Every cop that the gem's code defines.
+fn gem_cops(gem: &InstalledGem) -> Vec<ruby_cops::RubyCop> {
+    ruby_cops::scan_gem(&gem.dir, &[])
+}
+
+fn info_in(gem: &InstalledGem, corrects: Option<bool>) -> CopInfo {
+    CopInfo {
+        corrects,
+        min_ruby: None,
+        max_ruby: None,
+        origin: Some(gem.dir.clone()),
+    }
+}
+
+/// Gives `key` the value that it has in `from`, which may be none.
+fn restore(map: &mut Map, from: &Map, key: &str) {
+    match from.get(key) {
+        Some(value) => map.insert(key, value.clone()),
+        None => map.remove(key),
+    };
 }
 
 fn merge_plugin_config(defaults: &Map, plugin: Map) -> Map {

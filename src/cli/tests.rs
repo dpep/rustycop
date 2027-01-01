@@ -874,6 +874,66 @@ fn a_cop_that_rubocop_lacks_is_heard_on_files_that_are_rubocops_alone() {
     }
 }
 
+/// The gem has the same cop in Ruby, and settings that differ.
+#[test]
+fn a_gems_defaults_beat_those_of_the_plugin_of_its_name() {
+    let defaults = "AllCops: {StyleGuideBaseURL: https://here}\n\
+                    Acme/NoBad: {Enabled: true, Severity: error, StyleGuide: '#x'}\n\
+                    Acme/Off: {Enabled: false}\n";
+    let plugin = Plugin::new("rubocop-acme", "1.0", defaults)
+        .cop(no_bad("Acme/NoBad"))
+        .cop(no_bad("Acme/Off"));
+    let linter = Native::with_plugins(vec![plugin]);
+    let missing = "rubocop-acme: this program has Acme/Off, and the gem 2.0 doesn't";
+    let class = "module RuboCop\n  module Cop\n    module Acme\n      class NAME < Base\n      \
+                 end\n    end\n  end\nend\n";
+    for (name, theirs, offense, warning) in [
+        ("none", None, "E: [Correctable] Acme/NoBad", ""),
+        ("unset", Some(""), "E: [Correctable] Acme/NoBad", missing),
+        (
+            "gem",
+            Some("Acme/NoBad: {Enabled: true}\n"),
+            "C: [Correctable] Acme/NoBad",
+            missing,
+        ),
+        (
+            "both",
+            Some("Acme/NoBad: {Enabled: false}\nAcme/Off: {Enabled: true, Severity: fatal}\n"),
+            "F: [Correctable] Acme/Off",
+            "",
+        ),
+    ] {
+        let mut files = vec![
+            (".rubocop.yml", "plugins: rubocop-acme\n".to_string()),
+            ("a.rb", "bad\n".into()),
+        ];
+        if let Some(yaml) = theirs {
+            let spec = "s.metadata = { 'default_lint_roller_plugin' => 'Acme::Plugin' }\n";
+            files.push(("home/specifications/rubocop-acme-2.0.gemspec", spec.into()));
+            for cop in ["NoBad", "RubyOnly"] {
+                let path = match cop {
+                    "NoBad" => "home/gems/rubocop-acme-2.0/lib/rubocop/cop/acme/no_bad.rb",
+                    _ => "home/gems/rubocop-acme-2.0/lib/rubocop/cop/acme/ruby_only.rb",
+                };
+                files.push((path, class.replace("NAME", cop)));
+            }
+            if !yaml.is_empty() {
+                let path = "home/gems/rubocop-acme-2.0/config/default.yml";
+                files.push((path, yaml.into()));
+            }
+        }
+        let project = Project::new(&format!("twins-{name}"), files);
+        let vars = [("GEM_HOME".into(), format!("{}/home", project.root))];
+        let (_, out, err) = project.run_with(vars, "-f e --no-fallback a.rb", "", &linter);
+        let acme: Vec<&str> = out.lines().filter(|line| line.contains("Acme/")).collect();
+        let offense = format!("@/a.rb:1:1: {offense}: Use `good`.");
+        assert_eq!(acme, [offense], "{name}: {err}");
+        assert_eq!(warning.is_empty(), !err.contains(missing), "{name}: {err}");
+        // A cop that only Ruby has is missed.
+        assert_eq!(theirs.is_some(), err.contains("RubyOnly"), "{name}: {err}");
+    }
+}
+
 #[test]
 fn a_command_that_rubocop_would_run_without_cops_of_ours_is_refused() {
     let defaults = "Acme/NoBad: {Enabled: true}\nAcme/Off: {Enabled: false}\n";
