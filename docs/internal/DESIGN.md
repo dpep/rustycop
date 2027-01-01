@@ -27,7 +27,7 @@ discover files -> resolve config -> [ per file, in parallel:
 ```
 
 One crate, `rustycop`, with a library and a binary. A project with Rust cops builds its own small binary
-that registers a plugin and calls `rustycop::cli::main()`.
+that hands its plugins to `rustycop::cli::main_with`, as [examples/with_plugin.rs](../../examples/with_plugin.rs) does.
 
 ```text
 src/
@@ -200,7 +200,8 @@ means with RuboCop.
 - **`tests/fixtures/known-differences.tsv`** fails on unlisted differences and on stale entries.
 - A cop that never fired counts as unexercised, not as passing. The harness has tests that it can fail.
 - The comparison includes each offense's correction, in characters.
-- **Performance gate:** exact callback counts per cop. Instruction counts can follow.
+- **Performance gate:** exact callback counts per cop, in `tests/callbacks.rs`. `examples/bench.rs --built-in`
+  counts each cop's instructions, for a person to read.
 
 ### D9. Performance budget
 

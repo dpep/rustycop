@@ -15,6 +15,11 @@ mod source;
 pub mod testing;
 mod tree;
 
+/// Compiles the cop in the guide.
+#[cfg(doctest)]
+#[doc = include_str!("../docs/porting-cops.md")]
+struct PortingCops;
+
 /// Everything a cop may use. Built-in cops import from here too.
 ///
 /// Unstable until the first batch of built-in cops has been ported on it.

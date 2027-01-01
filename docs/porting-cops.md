@@ -1,7 +1,7 @@
 # Porting a cop
 
 RuboCop 1.93.0 is the reference. A port is right when its offenses are RuboCop's: same positions, message,
-severity, correctable flag and correction. Parts marked **(engine)** depend on an API that is still settling.
+severity, correctable flag and correction.
 
 ## Where things are
 
@@ -38,7 +38,92 @@ Take `Style/NilLambda`, with RuboCop checked out at `v1.93.0`:
 
    Exit status 3 means RuboCop has no offense for the cop there: that run proves nothing, so try another project.
    Real code rarely uses a style that isn't the default. `--config options.yml` compares one that isn't.
-5. Run `./script/check.sh`.
+5. Record how often it is called, and run the gate:
+
+   ```sh
+   UPDATE=1 cargo test --test callbacks
+   ./script/check.sh
+   ```
+
+## A cop to copy
+
+`Style/NestedTernaryOperator`, shortened. Built-in cops write `crate::` for `rustycop::`, and name their constructor
+`pub(crate) fn def`.
+
+```rust
+use rustycop::plugin::support::ignored_node::{ignore_node, is_part_of_ignored_node};
+use rustycop::plugin::support::range_help::{Space, with_surrounding_space};
+use rustycop::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Part};
+
+const MESSAGE: &str =
+    "Ternary operators must not be nested. Prefer `if` or `else` constructs instead.";
+
+// Runs once per config. Read options here, and compile regexps, never in `on_node`.
+pub fn def() -> CopDef {
+    CopDef::new("Style/NestedTernaryOperator", |_config| Ok(NestedTernaryOperator))
+}
+
+// Options only. Threads share it, so what a cop learns about a file goes in `cx.state()`.
+struct NestedTernaryOperator;
+
+impl Cop for NestedTernaryOperator {
+    // The Ruby's `on_if`. `on_send` with `RESTRICT_ON_SEND` is `sends(&["a"])`, and with
+    // `alias on_csend on_send` it is `calls(&["a"])`.
+    fn interests(&self) -> Interests {
+        Interests::new().kinds(&[Kind::If])
+    }
+
+    fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
+        // The cheapest test that rules out the most nodes comes first.
+        if !node.is_ternary() {
+            return;
+        }
+        for nested in node.descendants().filter(|nested| nested.is_ternary()) {
+            // The closure is the block of `add_offense`, early returns included.
+            cx.offense_with_fix(nested, MESSAGE, |fixer, cx| {
+                if is_part_of_ignored_node(cx, node) {
+                    return;
+                }
+                let space = Space { whitespace: true, ..Space::default() };
+                for (part, text) in [(Part::Question, "\n"), (Part::Colon, "\nelse\n")] {
+                    if let Some(at) = node.loc(part) {
+                        fixer.replace(with_surrounding_space(cx, at, space), text);
+                    }
+                }
+                fixer.wrap(node, "if ", "\nend");
+                ignore_node(cx, node);
+            });
+        }
+    }
+}
+```
+
+For an `EnforcedStyle`, see `Layout/SpaceInsideParens`; for tokens instead of nodes, the same. For another cop's
+options, `Layout/IndentationWidth`. For a cop outside this crate, `tests/plugin/`.
+
+## Helpers
+
+A mixin is ported once, in the file of `src/cops/support/` that has its name. Those that don't:
+
+| RuboCop | Here |
+|---|---|
+| `AlignmentCorrector` | `alignment` |
+| `StringLiteralCorrector`, `StringHelp` | `string_literals_help` |
+| `ParenthesesCorrector` | `parentheses` |
+| `Util` | `util`; what asks only about a node is a method of `Node` |
+| `RangeHelp#range_between` | `Span::new` |
+| `processed_source.comment_at_line`, `cop_enabled_at_line?` | `cx.comment_on_line`, `!cx.is_disabled_at` |
+| `parse(source)`, `corrector.rewrite` | `cx.parse`, `cx.edited` |
+
+## Cost
+
+`cargo run --release --example bench -- --built-in < PATHS` measures each cop alone. The budget for an average cop is
+0.67% of reading and parsing.
+
+- A callback costs about 35 instructions before your code runs, and calls are a third of all nodes. So name the
+  methods. `every_call` is for cops whose Ruby has no `RESTRICT_ON_SEND`.
+- Start from the rare node. A cop about heredocs as arguments asks for strings and looks up, not for calls and down.
+- Parse again only once everything else says there is an offense.
 
 ## Done means
 
@@ -74,12 +159,26 @@ Examples that a fixture can't hold are in `tests/fixtures/rubocop/omitted.tsv`.
 - The fix runs when the offense is reported. Cops that ignore a node once it is fixed (`ignore_node`) then report
   less, in a plain lint run as well.
 - Edits are compared as RuboCop prints them: in source order, whatever order the Ruby makes them in. `wrap` is two
-  insertions, and an insertion at the edge of a replaced range stays an edit of its own **(engine)**.
+  insertions, and an insertion at the edge of a replaced range stays an edit of its own.
+- Edits that undo each other panic, as RuboCop's `ClobberingError` does. `cx.edited` tries a fix without that.
+- `autocorrect?` is false in a lint run, so leave out what the Ruby does only when it holds. The edits of offenses
+  inside one another are all printed.
+
+**Text**
+
+- Spans are bytes and RuboCop counts characters. `cx.column` and `source.chars` count characters; `+ 1` on a span is
+  right only past an ASCII character.
+- `\s` in Ruby includes the vertical tab, and `is_ascii_whitespace` doesn't. Use `util::is_space`.
+- For anything beyond a literal prefix, compile the Ruby's own regexp with `RubyRegex`: it is the same engine.
+- A newline token ends on the next line, so compare the lines where tokens start. `TokenKind::LeftArgParen` is the
+  `(` of `a (b)`, which `left_parens?` doesn't match.
 
 **Tree**
 
+- `node.place(n)` is `children[n]`, and `None` when it is `nil`. `first_child` and `child(n)` skip what is missing.
+
 - `on_send` does not see `a&.b`; look for `alias on_csend on_send`. Likewise `on_numblock` and `on_itblock`.
-- `==` on nodes in Ruby compares structure, not identity and not text.
+- `==` on nodes in Ruby compares structure, not identity and not text: `same_code`. `equal?` is `is`.
 - Nearly all examples target Ruby 2.7, where RuboCop uses the old parser. That seldom matters: of 31,168 examples
   below 3.3, RuboCop itself answers 18 differently with Prism, 16 of them in `Lint/AmbiguousRegexpLiteral`, and
   another 35 are not valid Ruby 3.3.
