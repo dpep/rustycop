@@ -1,0 +1,292 @@
+# Ruby sources whose directives are recorded by directives.rb. `config` is added
+# to a config that targets Ruby 3.4.
+
+trailing_comment:
+  source: |
+    x = { :a => 1 } # rubocop:disable Style/HashSyntax
+    y = { :a => 1 }
+    foo(x, y)
+
+block_and_enable:
+  source: |
+    # rubocop:disable Style/HashSyntax
+    x = { :a => 1 }
+    # rubocop:enable Style/HashSyntax
+    y = { :a => 1 }
+    foo(x, y)
+
+never_enabled:
+  source: |
+    foo
+
+    # rubocop:disable Style/HashSyntax, Style/Not
+    x = { :a => 1 }
+    foo(x)
+
+spacing_and_case:
+  source: |
+    #rubocop:disable Style/Not
+    foo
+    #  rubocop : enable   Style/Not
+    foo # rubocop:todo Style/Not , Style/For
+    foo # Rubocop:disable Style/Not
+    foo # rubocop:disable
+    foo # rubocop:disabled Style/Not
+    foo # rubocop:disable Style/Not because I say so
+    foo # rubocop:disable Style/Not -- I say so
+    foo # see # rubocop:disable Style/Not
+    # # rubocop:disable Style/Not
+    foo
+
+all_cops:
+  source: |
+    # rubocop:disable all
+    x = { :a => 1 }
+    # rubocop:enable all
+    foo(x) # rubocop:disable all
+    # rubocop:disable all
+    foo
+
+department:
+  source: |
+    # rubocop:disable Style
+    x = { :a => 1 }
+    # rubocop:enable Style
+    foo x # rubocop:disable Layout, Style
+    # rubocop:disable Lint
+    foo
+    # rubocop:enable Lint
+    # rubocop:disable Metrics, Metrics/AbcSize
+    foo
+
+department_and_cop:
+  source: |
+    # rubocop:disable Style, Style/HashSyntax
+    foo
+    # rubocop:enable Style/HashSyntax
+    foo
+
+syntax_cop:
+  source: |
+    foo # rubocop:disable Lint/Syntax
+    foo # rubocop:disable Lint/Syntax, Style/Not
+
+bare_and_wrong_names:
+  source: |
+    foo # rubocop:disable HashSyntax
+    foo # rubocop:disable Lint/HashSyntax
+    foo # rubocop:disable Style/HashSintax
+    foo # rubocop:disable Nope
+    foo # rubocop:disable style/not
+    foo # rubocop:disable Style/Not, Nope/Nope
+
+repeated:
+  source: |
+    # rubocop:disable Style/HashSyntax
+    foo
+    # rubocop:disable Style/HashSyntax
+    x = { :a => 1 }
+    # rubocop:enable Style/HashSyntax
+    foo(x)
+    # rubocop:disable Style/Not
+    foo # rubocop:disable Style/Not
+    # rubocop:disable all
+    foo
+
+opt_in:
+  source: |
+    # rubocop:enable Style/Send
+    a.send(:b)
+    # rubocop:disable Style/Send
+    a.send(:c)
+
+opt_in_trailing:
+  source: |
+    a.send(:b) # rubocop:enable Style/Send
+    a.send(:c)
+
+opt_in_department:
+  source: |
+    # rubocop:enable Style
+    a.send(:b)
+
+push_pop:
+  source: |
+    # rubocop:push -Style/HashSyntax +Style/Send
+    x = { :a => 1 }
+    a.send(:b)
+    # rubocop:pop
+    y = { :a => 1 }
+    a.send(x, y)
+
+push_pop_nested:
+  source: |
+    # rubocop:disable Style/HashSyntax
+    # rubocop:push
+    # rubocop:enable Style/HashSyntax
+    x = { :a => 1 }
+    # rubocop:push -Style/HashSyntax -Layout
+    y = { :a => 1 }
+    # rubocop:pop
+    z = { :a => 1 }
+    # rubocop:pop
+    w = { :a => 1 }
+    # rubocop:pop
+    foo(x, y, z, w)
+    # rubocop:push +Style/HashSyntax
+    v = { :a => 1 }
+    foo(v)
+
+disable_next:
+  source: |
+    # rubocop:disable-next Style/HashSyntax
+    x = {
+      :a => 1,
+      :b => 2
+    }
+    y = { :a => 1 }
+    # rubocop:disable-next Style/HashSyntax -- a heredoc
+    # and another comment
+    foo(x, y, { :a => <<~TEXT })
+      text
+    TEXT
+    bar({ :a => 1 })
+    # rubocop:todo-next Style/Not, Style/HashSyntax
+    def foo(a)
+      a = { :b => a }
+      a
+    end
+
+detached_next:
+  source: |
+    # rubocop:disable-next Style/HashSyntax, Style/Not
+
+    x = { :a => 1 }
+    foo(x) # rubocop:disable-next Style/Not
+    # rubocop:next -Style/Not +Style/Send
+
+    foo
+    # rubocop:disable-next Style/Not
+
+enable_next:
+  source: |
+    # rubocop:disable Style/HashSyntax
+    x = { :a => 1 }
+    # rubocop:enable-next Style/HashSyntax
+    y = { :a => 1 }
+    z = { :a => 1 }
+    # rubocop:enable-next Style/Send
+    a.send(x, y, z)
+    a.send(:b)
+
+next_signed:
+  source: |
+    # rubocop:next -Style/HashSyntax +Style/Send
+    x = a.send(:b, { :a => 1 })
+    a.send(:b, { :a => x })
+    # rubocop:next -Metrics
+    foo
+
+after_code_lines:
+  source: |
+    foo(
+      # rubocop:disable Style/HashSyntax
+      { :a => 1 }
+      # rubocop:enable Style/HashSyntax
+    )
+    text = <<~TEXT
+      # rubocop:disable Style/HashSyntax
+    TEXT
+    bar({ :a => text })
+
+block_comment:
+  source: |
+    =begin
+    # rubocop:disable Style/HashSyntax
+    =end
+    x = { :a => 1 }
+    foo(x)
+    # rubocop:disable-next Style/HashSyntax
+    =begin
+    text
+
+    more
+    =end
+    y = { :a => 1 }
+    foo(y)
+
+partly_redundant_lists:
+  source: |
+    x = { :a => 1 } # rubocop:disable Style/HashSyntax, Style/Not
+    y = { :a => 1 } # rubocop:disable Style/Not, Style/HashSyntax
+    z = { :a => 1 } # rubocop:disable Style/Not, Style/HashSyntax, Style/For
+    w = { :a => 1 } # rubocop:disable Style/HashSyntax, Style/Not, Style/For -- why
+    foo(x, y, z, w)
+
+removal_forms:
+  source: |
+    foo # rubocop:disable Style/Not
+
+    # rubocop:disable Style/Not
+
+    foo
+      # rubocop:disable Style/For
+    foo
+    # some words # rubocop:disable Style/Not
+    foo # rubocop:disable Style/Not and more words
+    foo # words # rubocop:disable Style/Not
+
+removal_on_the_first_line:
+  source: |
+    # rubocop:disable Style/Not
+
+    foo
+
+removal_without_final_newline:
+  source: "# rubocop:disable Style/Not\nfoo"
+
+wide_characters:
+  source: |
+    x = "é€😀" # rubocop:disable Style/Not
+    y = { :é => "é€😀" } # rubocop:disable Style/Not, Style/HashSyntax
+    foo(x, y)
+
+redundancy_cop_disabled:
+  source: |
+    # rubocop:disable Lint/RedundantCopDisableDirective
+    foo # rubocop:disable Style/Not
+    # rubocop:enable Lint/RedundantCopDisableDirective
+    foo # rubocop:disable Style/Not
+
+config_disabled_cop:
+  config: "Style/Not: {Enabled: false}\nMetrics: {Enabled: false}"
+  source: |
+    foo # rubocop:disable Style/Not
+    # rubocop:disable Style/Not
+    foo
+    # rubocop:enable Style/Not
+    foo
+    # rubocop:disable Style/Not, Metrics/AbcSize
+    foo
+
+pending_cop:
+  source: |
+    foo # rubocop:disable Style/RedundantFormat
+
+directive_cop_cannot_be_disabled:
+  config: "Style/DisableCopsWithinSourceCodeDirective: {Enabled: true}"
+  source: |
+    foo # rubocop:disable Style/Not
+    foo # rubocop:disable Style/DisableCopsWithinSourceCodeDirective
+    # rubocop:disable all
+    foo
+
+crlf:
+  source: "x = { :a => 1 } # rubocop:disable Style/HashSyntax\r\n# rubocop:disable-next Style/Not\r\nfoo(x)\r\n"
+
+end_marker:
+  source: |
+    foo
+    # rubocop:disable-next Style/Not
+    __END__
+    # rubocop:disable Style/For

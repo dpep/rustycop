@@ -1,0 +1,4010 @@
+# Recorded by directives.rb
+---
+trailing_comment:
+  comments:
+  - 16 50 1 false
+  ends: {}
+  ranges:
+  - Style/HashSyntax 1..1
+  opted_in: []
+  warnings: []
+  others:
+  - Style/FrozenStringLiteralComment 1 1
+  - Style/HashSyntax 1 1 off
+  - Style/HashSyntax 2 2
+  redundant: []
+block_and_enable:
+  comments:
+  - 0 34 1 true
+  - 51 84 3 true
+  ends: {}
+  ranges:
+  - Style/HashSyntax 1..3
+  opted_in:
+  - Style/HashSyntax
+  warnings: []
+  others:
+  - Style/FrozenStringLiteralComment 1 1
+  - Style/HashSyntax 2 2 off
+  - Style/HashSyntax 4 4
+  redundant: []
+never_enabled:
+  comments:
+  - 5 50 3 true
+  ends: {}
+  ranges:
+  - Style/HashSyntax 3..end
+  - Style/Not 3..end
+  opted_in: []
+  warnings: []
+  others:
+  - Style/FrozenStringLiteralComment 1 1
+  - Lint/MissingCopEnableDirective 3 3
+  - Style/HashSyntax 4 4 off
+  redundant:
+  - - 3:37+9
+    - Unnecessary disabling of `Style/Not`.
+    - 39
+    - 50
+    - ''
+spacing_and_case:
+  comments:
+  - 0 26 1 true
+  - 31 62 3 true
+  - 67 103 4 false
+  - 108 135 5 false
+  - 140 157 6 false
+  - 162 190 7 false
+  - 195 239 8 false
+  - 244 283 9 false
+  - 288 321 10 false
+  - 322 351 11 true
+  ends: {}
+  ranges:
+  - Style/Not 1..3 4..4 8..8 9..9 10..10
+  - Style/For 4..4
+  opted_in:
+  - Style/Not
+  warnings: []
+  others:
+  - Layout/LeadingCommentSpace 1 1
+  - Style/FrozenStringLiteralComment 1 1
+  - Lint/CopDirectiveSyntax 4 4
+  - Lint/CopDirectiveSyntax 5 5
+  - Lint/CopDirectiveSyntax 6 6
+  - Lint/CopDirectiveSyntax 7 7
+  - Lint/CopDirectiveSyntax 8 8
+  redundant:
+  - - 1:1+26
+    - Unnecessary disabling of `Style/Not`.
+    - 0
+    - 27
+    - ''
+  - - 4:5+36
+    - Unnecessary disabling of `Style/For`, `Style/Not`.
+    - 66
+    - 103
+    - ''
+  - - 8:5+27
+    - Unnecessary disabling of `Style/Not`.
+    - 194
+    - 223
+    - " # "
+  - - 9:5+27
+    - Unnecessary disabling of `Style/Not`.
+    - 243
+    - 283
+    - ''
+  - - 10:11+27
+    - Unnecessary disabling of `Style/Not`.
+    - 293
+    - 321
+    - ''
+all_cops:
+  comments:
+  - 0 21 1 true
+  - 38 58 3 true
+  - 66 87 4 false
+  - 88 109 5 true
+  ends: {}
+  ranges:
+  - Bundler/GemComment config..1 1..3 4..4 5..end
+  - Bundler/GemVersion config..1 1..3 4..4 5..end
+  - Gemspec/AddRuntimeDependency config..1 1..3 4..4 5..end
+  - Gemspec/AttributeAssignment config..1 1..3 4..4 5..end
+  - Gemspec/DependencyVersion config..1 1..3 4..4 5..end
+  - Gemspec/DeprecatedAttributeAssignment config..1 1..3 4..4 5..end
+  - Gemspec/DevelopmentDependencies config..1 1..3 4..4 5..end
+  - Gemspec/RequireMFA config..1 1..3 4..4 5..end
+  - Layout/ClassStructure config..1 1..3 4..4 5..end
+  - Layout/EmptyLineAfterMultilineCondition config..1 1..3 4..4 5..end
+  - Layout/EmptyLinesAfterModuleInclusion config..1 1..3 4..4 5..end
+  - Layout/FirstArrayElementLineBreak config..1 1..3 4..4 5..end
+  - Layout/FirstHashElementLineBreak config..1 1..3 4..4 5..end
+  - Layout/FirstMethodArgumentLineBreak config..1 1..3 4..4 5..end
+  - Layout/FirstMethodParameterLineBreak config..1 1..3 4..4 5..end
+  - Layout/HeredocArgumentClosingParenthesis config..1 1..3 4..4 5..end
+  - Layout/LineContinuationLeadingSpace config..1 1..3 4..4 5..end
+  - Layout/LineContinuationSpacing config..1 1..3 4..4 5..end
+  - Layout/LineEndStringConcatenationIndentation config..1 1..3 4..4 5..end
+  - Layout/MultilineArrayLineBreaks config..1 1..3 4..4 5..end
+  - Layout/MultilineAssignmentLayout config..1 1..3 4..4 5..end
+  - Layout/MultilineHashKeyLineBreaks config..1 1..3 4..4 5..end
+  - Layout/MultilineMethodArgumentLineBreaks config..1 1..3 4..4 5..end
+  - Layout/MultilineMethodParameterLineBreaks config..1 1..3 4..4 5..end
+  - Layout/RedundantLineBreak config..1 1..3 4..4 5..end
+  - Layout/SingleLineBlockChain config..1 1..3 4..4 5..end
+  - Layout/SpaceBeforeBrackets config..1 1..3 4..4 5..end
+  - Lint/AmbiguousAssignment config..1 1..3 4..4 5..end
+  - Lint/AmbiguousOperatorPrecedence config..1 1..3 4..4 5..end
+  - Lint/AmbiguousRange config..1 1..3 4..4 5..end
+  - Lint/ArgumentMismatch config..1 1..3 4..4 5..end
+  - Lint/ArrayLiteralInRegexp config..1 1..3 4..4 5..end
+  - Lint/ConstantOverwrittenInRescue config..1 1..3 4..4 5..end
+  - Lint/ConstantReassignment config..1 1..3 4..4 5..end
+  - Lint/ConstantResolution config..1 1..3 4..4 5..end
+  - Lint/DataDefineOverride config..1 1..3 4..4 5..end
+  - Lint/DeprecatedConstants config..1 1..3 4..4 5..end
+  - Lint/DeprecatedReference config..1 1..3 4..4 5..end
+  - Lint/DuplicateBranch config..1 1..3 4..4 5..end
+  - Lint/DuplicateMagicComment config..1 1..3 4..4 5..end
+  - Lint/DuplicateMatchPattern config..1 1..3 4..4 5..end
+  - Lint/DuplicateRegexpCharacterClassElement config..1 1..3 4..4 5..end
+  - Lint/DuplicateSetElement config..1 1..3 4..4 5..end
+  - Lint/EmptyBlock config..1 1..3 4..4 5..end
+  - Lint/EmptyClass config..1 1..3 4..4 5..end
+  - Lint/EmptyInPattern config..1 1..3 4..4 5..end
+  - Lint/SharedMutableDefault config..1 1..3 4..4 5..end
+  - Lint/HashNewWithKeywordArgumentsAsDefault config..1 1..3 4..4 5..end
+  - Lint/HeredocMethodCallPosition config..1 1..3 4..4 5..end
+  - Lint/IncompatibleIoSelectWithFiberScheduler config..1 1..3 4..4 5..end
+  - Lint/ItWithoutArgumentsInBlock config..1 1..3 4..4 5..end
+  - Lint/LambdaWithoutLiteralBlock config..1 1..3 4..4 5..end
+  - Lint/LiteralAssignmentInCondition config..1 1..3 4..4 5..end
+  - Lint/MisplacedMagicComment config..1 1..3 4..4 5..end
+  - Lint/MixedCaseRange config..1 1..3 4..4 5..end
+  - Lint/NameTypo config..1 1..3 4..4 5..end
+  - Lint/NoReturnInBeginEndBlocks config..1 1..3 4..4 5..end
+  - Lint/NonAtomicFileOperation config..1 1..3 4..4 5..end
+  - Lint/NumberConversion config..1 1..3 4..4 5..end
+  - Lint/NumberedParameterAssignment config..1 1..3 4..4 5..end
+  - Lint/NumericOperationWithConstantResult config..1 1..3 4..4 5..end
+  - Lint/OrAssignmentToConstant config..1 1..3 4..4 5..end
+  - Lint/RedundantDirGlobSort config..1 1..3 4..4 5..end
+  - Lint/RedundantRegexpQuantifiers config..1 1..3 4..4 5..end
+  - Lint/RedundantTypeConversion config..1 1..3 4..4 5..end
+  - Lint/RefinementImportMethods config..1 1..3 4..4 5..end
+  - Lint/RequireRangeParentheses config..1 1..3 4..4 5..end
+  - Lint/RequireRelativeSelfPath config..1 1..3 4..4 5..end
+  - Lint/ShadowingOuterLocalVariable config..1 1..3 4..4 5..end
+  - Lint/SuperArgumentMismatch config..1 1..3 4..4 5..end
+  - Lint/SuppressedExceptionInNumberConversion config..1 1..3 4..4 5..end
+  - Lint/SymbolConversion config..1 1..3 4..4 5..end
+  - Lint/ToEnumArguments config..1 1..3 4..4 5..end
+  - Lint/TripleQuotes config..1 1..3 4..4 5..end
+  - Lint/UnescapedBracketInRegexp config..1 1..3 4..4 5..end
+  - Lint/UnexpectedBlockArity config..1 1..3 4..4 5..end
+  - Lint/UnmodifiedReduceAccumulator config..1 1..3 4..4 5..end
+  - Lint/UnreachablePatternBranch config..1 1..3 4..4 5..end
+  - Lint/UnusedPrivateMethod config..1 1..3 4..4 5..end
+  - Lint/UselessConstantScoping config..1 1..3 4..4 5..end
+  - Lint/UselessDefaultValueArgument config..1 1..3 4..4 5..end
+  - Lint/UselessDefined config..1 1..3 4..4 5..end
+  - Lint/UselessNumericOperation config..1 1..3 4..4 5..end
+  - Lint/UselessOr config..1 1..3 4..4 5..end
+  - Lint/UselessRescue config..1 1..3 4..4 5..end
+  - Lint/UselessRuby2Keywords config..1 1..3 4..4 5..end
+  - Metrics/CollectionLiteralLength config..1 1..3 4..4 5..end
+  - Naming/BlockForwarding config..1 1..3 4..4 5..end
+  - Naming/InclusiveLanguage config..1 1..3 4..4 5..end
+  - Naming/PredicateMethod config..1 1..3 4..4 5..end
+  - Security/CompoundHash config..1 1..3 4..4 5..end
+  - Security/IoMethods config..1 1..3 4..4 5..end
+  - Style/AmbiguousEndlessMethodDefinition config..1 1..3 4..4 5..end
+  - Style/ArgumentsForwarding config..1 1..3 4..4 5..end
+  - Style/ArrayCoercion config..1 1..3 4..4 5..end
+  - Style/ArrayFirstLast config..1 1..3 4..4 5..end
+  - Style/ArrayIntersect config..1 1..3 4..4 5..end
+  - Style/ArrayIntersectWithSingleElement config..1 1..3 4..4 5..end
+  - Style/AsciiComments config..1 1..3 4..4 5..end
+  - Style/AutoResourceCleanup config..1 1..3 4..4 5..end
+  - Style/BitwisePredicate config..1 1..3 4..4 5..end
+  - Style/ClassMethodsDefinitions config..1 1..3 4..4 5..end
+  - Style/CollectionCompact config..1 1..3 4..4 5..end
+  - Style/CollectionMethods config..1 1..3 4..4 5..end
+  - Style/CollectionQuerying config..1 1..3 4..4 5..end
+  - Style/CombinableDefined config..1 1..3 4..4 5..end
+  - Style/ComparableBetween config..1 1..3 4..4 5..end
+  - Style/ComparableClamp config..1 1..3 4..4 5..end
+  - Style/ConcatArrayLiterals config..1 1..3 4..4 5..end
+  - Style/ConstantVisibility config..1 1..3 4..4 5..end
+  - Style/Copyright config..1 1..3 4..4 5..end
+  - Style/DataInheritance config..1 1..3 4..4 5..end
+  - Style/DateTime config..1 1..3 4..4 5..end
+  - Style/DigChain config..1 1..3 4..4 5..end
+  - Style/DirEmpty config..1 1..3 4..4 5..end
+  - Style/DirectiveScope config..1 1..3 4..4 5..end
+  - Style/DisableCopsWithinSourceCodeDirective config..1 1..3 4..4 5..end
+  - Style/DocumentationMethod config..1 1..3 4..4 5..end
+  - Style/DocumentDynamicEvalDefinition config..1 1..3 4..4 5..end
+  - Style/EmptyClassDefinition config..1 1..3 4..4 5..end
+  - Style/EmptyHeredoc config..1 1..3 4..4 5..end
+  - Style/EmptyStringInsideInterpolation config..1 1..3 4..4 5..end
+  - Style/EndlessMethod config..1 1..3 4..4 5..end
+  - Style/EnvHome config..1 1..3 4..4 5..end
+  - Style/ExactRegexpMatch config..1 1..3 4..4 5..end
+  - Style/FetchEnvVar config..1 1..3 4..4 5..end
+  - Style/FileEmpty config..1 1..3 4..4 5..end
+  - Style/FileNull config..1 1..3 4..4 5..end
+  - Style/FileOpen config..1 1..3 4..4 5..end
+  - Style/FileRead config..1 1..3 4..4 5..end
+  - Style/FileTouch config..1 1..3 4..4 5..end
+  - Style/FileWrite config..1 1..3 4..4 5..end
+  - Style/HashConversion config..1 1..3 4..4 5..end
+  - Style/HashExcept config..1 1..3 4..4 5..end
+  - Style/HashFetchChain config..1 1..3 4..4 5..end
+  - Style/HashLookupMethod config..1 1..3 4..4 5..end
+  - Style/HashSlice config..1 1..3 4..4 5..end
+  - Style/IfWithBooleanLiteralBranches config..1 1..3 4..4 5..end
+  - Style/ImplicitRuntimeError config..1 1..3 4..4 5..end
+  - Style/InPatternThen config..1 1..3 4..4 5..end
+  - Style/ReduceToHash config..1 1..3 4..4 5..end
+  - Style/InlineComment config..1 1..3 4..4 5..end
+  - Style/InvertibleUnlessCondition config..1 1..3 4..4 5..end
+  - Style/IpAddresses config..1 1..3 4..4 5..end
+  - Style/ItAssignment config..1 1..3 4..4 5..end
+  - Style/ItBlockParameter config..1 1..3 4..4 5..end
+  - Style/KeywordArgumentsMerging config..1 1..3 4..4 5..end
+  - Style/MagicCommentFormat config..1 1..3 4..4 5..end
+  - Style/MapIntoArray config..1 1..3 4..4 5..end
+  - Style/MapJoin config..1 1..3 4..4 5..end
+  - Style/MapToHash config..1 1..3 4..4 5..end
+  - Style/MapToSet config..1 1..3 4..4 5..end
+  - Style/MethodCallWithArgsParentheses config..1 1..3 4..4 5..end
+  - Style/MinMaxComparison config..1 1..3 4..4 5..end
+  - Style/ModuleMemberExistenceCheck config..1 1..3 4..4 5..end
+  - Style/MultilineInPatternThen config..1 1..3 4..4 5..end
+  - Style/NumberedParameters config..1 1..3 4..4 5..end
+  - Style/OneClassPerFile config..1 1..3 4..4 5..end
+  - Style/OpenStructUse config..1 1..3 4..4 5..end
+  - Style/OperatorMethodCall config..1 1..3 4..4 5..end
+  - Style/PartitionInsteadOfDoubleSelect config..1 1..3 4..4 5..end
+  - Style/RedundantArrayConstructor config..1 1..3 4..4 5..end
+  - Style/RedundantArrayFlatten config..1 1..3 4..4 5..end
+  - Style/RedundantConstantBase config..1 1..3 4..4 5..end
+  - Style/RedundantCurrentDirectoryInPath config..1 1..3 4..4 5..end
+  - Style/RedundantDoubleSplatHashBraces config..1 1..3 4..4 5..end
+  - Style/RedundantEach config..1 1..3 4..4 5..end
+  - Style/RedundantFilterChain config..1 1..3 4..4 5..end
+  - Style/RedundantFormat config..1 1..3 4..4 5..end
+  - Style/RedundantHeredocDelimiterQuotes config..1 1..3 4..4 5..end
+  - Style/RedundantInitialize config..1 1..3 4..4 5..end
+  - Style/RedundantInterpolationUnfreeze config..1 1..3 4..4 5..end
+  - Style/RedundantLineContinuation config..1 1..3 4..4 5..end
+  - Style/RedundantMinMaxBy config..1 1..3 4..4 5..end
+  - Style/RedundantRegexpArgument config..1 1..3 4..4 5..end
+  - Style/RedundantRegexpConstructor config..1 1..3 4..4 5..end
+  - Style/RedundantSelfAssignmentBranch config..1 1..3 4..4 5..end
+  - Style/RedundantStructKeywordInit config..1 1..3 4..4 5..end
+  - Style/RequireOrder config..1 1..3 4..4 5..end
+  - Style/ReverseFind config..1 1..3 4..4 5..end
+  - Style/SafeNavigationChainLength config..1 1..3 4..4 5..end
+  - Style/SingleLineDoEndBlock config..1 1..3 4..4 5..end
+  - Style/StaticClass config..1 1..3 4..4 5..end
+  - Style/MapCompactWithConditionalBlock config..1 1..3 4..4 5..end
+  - Style/MethodCalledOnDoEndBlock config..1 1..3 4..4 5..end
+  - Style/MissingElse config..1 1..3 4..4 5..end
+  - Style/MultilineMethodSignature config..1 1..3 4..4 5..end
+  - Style/NegatedIfElseCondition config..1 1..3 4..4 5..end
+  - Style/NegativeArrayIndex config..1 1..3 4..4 5..end
+  - Style/NestedFileDirname config..1 1..3 4..4 5..end
+  - Style/NilLambda config..1 1..3 4..4 5..end
+  - Style/NumberedParametersLimit config..1 1..3 4..4 5..end
+  - Style/ObjectThen config..1 1..3 4..4 5..end
+  - Style/OptionHash config..1 1..3 4..4 5..end
+  - Style/PredicateWithKind config..1 1..3 4..4 5..end
+  - Style/QuotedSymbols config..1 1..3 4..4 5..end
+  - Style/RedundantArgument config..1 1..3 4..4 5..end
+  - Style/RedundantStringEscape config..1 1..3 4..4 5..end
+  - Style/ReturnNil config..1 1..3 4..4 5..end
+  - Style/ReturnNilInPredicateMethodDefinition config..1 1..3 4..4 5..end
+  - Style/SelectByKind config..1 1..3 4..4 5..end
+  - Style/SelectByRange config..1 1..3 4..4 5..end
+  - Style/SelectByRegexp config..1 1..3 4..4 5..end
+  - Style/Send config..1 1..3 4..4 5..end
+  - Style/SendWithLiteralMethodName config..1 1..3 4..4 5..end
+  - Style/SingleLineBlockParams config..1 1..3 4..4 5..end
+  - Style/StringChars config..1 1..3 4..4 5..end
+  - Style/StringHashKeys config..1 1..3 4..4 5..end
+  - Style/StringMethods config..1 1..3 4..4 5..end
+  - Style/SuperArguments config..1 1..3 4..4 5..end
+  - Style/SuperWithArgsParentheses config..1 1..3 4..4 5..end
+  - Style/SwapValues config..1 1..3 4..4 5..end
+  - Style/TallyMethod config..1 1..3 4..4 5..end
+  - Style/TimeNow config..1 1..3 4..4 5..end
+  - Style/TopLevelMethodDefinition config..1 1..3 4..4 5..end
+  - Style/TrailingCommaInBlockArgs config..1 1..3 4..4 5..end
+  - Style/UnlessLogicalOperators config..1 1..3 4..4 5..end
+  - Style/YAMLFileRead config..1 1..3 4..4 5..end
+  - Style/YodaExpression config..1 1..3 4..4 5..end
+  - Bundler/DuplicatedGem 1..3 4..4 5..end
+  - Bundler/DuplicatedGroup 1..3 4..4 5..end
+  - Bundler/GemFilename 1..3 4..4 5..end
+  - Bundler/InsecureProtocolSource 1..3 4..4 5..end
+  - Bundler/OrderedGems 1..3 4..4 5..end
+  - Gemspec/DuplicatedAssignment 1..3 4..4 5..end
+  - Gemspec/OrderedDependencies 1..3 4..4 5..end
+  - Gemspec/RequiredRubyVersion 1..3 4..4 5..end
+  - Gemspec/RubyVersionGlobalsUsage 1..3 4..4 5..end
+  - Layout/AccessModifierIndentation 1..3 4..4 5..end
+  - Layout/ArgumentAlignment 1..3 4..4 5..end
+  - Layout/ArrayAlignment 1..3 4..4 5..end
+  - Layout/AssignmentIndentation 1..3 4..4 5..end
+  - Layout/BeginEndAlignment 1..3 4..4 5..end
+  - Layout/BlockAlignment 1..3 4..4 5..end
+  - Layout/BlockEndNewline 1..3 4..4 5..end
+  - Layout/CaseIndentation 1..3 4..4 5..end
+  - Layout/ClosingHeredocIndentation 1..3 4..4 5..end
+  - Layout/ClosingParenthesisIndentation 1..3 4..4 5..end
+  - Layout/CommentIndentation 1..3 4..4 5..end
+  - Layout/ConditionPosition 1..3 4..4 5..end
+  - Layout/DefEndAlignment 1..3 4..4 5..end
+  - Layout/DotPosition 1..3 4..4 5..end
+  - Layout/ElseAlignment 1..3 4..4 5..end
+  - Layout/EmptyComment 1..3 4..4 5..end
+  - Layout/EmptyLineAfterGuardClause 1..3 4..4 5..end
+  - Layout/EmptyLineAfterMagicComment 1..3 4..4 5..end
+  - Layout/EmptyLineBetweenDefs 1..3 4..4 5..end
+  - Layout/EmptyLinesAroundAccessModifier 1..3 4..4 5..end
+  - Layout/EmptyLinesAroundArguments 1..3 4..4 5..end
+  - Layout/EmptyLinesAroundAttributeAccessor 1..3 4..4 5..end
+  - Layout/EmptyLinesAroundBeginBody 1..3 4..4 5..end
+  - Layout/EmptyLinesAroundBlockBody 1..3 4..4 5..end
+  - Layout/EmptyLinesAroundClassBody 1..3 4..4 5..end
+  - Layout/EmptyLinesAroundExceptionHandlingKeywords 1..3 4..4 5..end
+  - Layout/EmptyLinesAroundMethodBody 1..3 4..4 5..end
+  - Layout/EmptyLinesAroundModuleBody 1..3 4..4 5..end
+  - Layout/EmptyLines 1..3 4..4 5..end
+  - Layout/EndAlignment 1..3 4..4 5..end
+  - Layout/EndOfLine 1..3 4..4 5..end
+  - Layout/ExtraSpacing 1..3 4..4 5..end
+  - Layout/FirstArgumentIndentation 1..3 4..4 5..end
+  - Layout/FirstArrayElementIndentation 1..3 4..4 5..end
+  - Layout/FirstHashElementIndentation 1..3 4..4 5..end
+  - Layout/FirstParameterIndentation 1..3 4..4 5..end
+  - Layout/HashAlignment 1..3 4..4 5..end
+  - Layout/HeredocIndentation 1..3 4..4 5..end
+  - Layout/IndentationConsistency 1..3 4..4 5..end
+  - Layout/IndentationStyle 1..3 4..4 5..end
+  - Layout/IndentationWidth 1..3 4..4 5..end
+  - Layout/InitialIndentation 1..3 4..4 5..end
+  - Layout/LeadingCommentSpace 1..3 4..4 5..end
+  - Layout/LeadingEmptyLines 1..3 4..4 5..end
+  - Layout/LineLength 1..3 4..4 5..end
+  - Layout/MultilineArrayBraceLayout 1..3 4..4 5..end
+  - Layout/MultilineBlockLayout 1..3 4..4 5..end
+  - Layout/MultilineHashBraceLayout 1..3 4..4 5..end
+  - Layout/MultilineMethodCallBraceLayout 1..3 4..4 5..end
+  - Layout/MultilineMethodCallIndentation 1..3 4..4 5..end
+  - Layout/MultilineMethodDefinitionBraceLayout 1..3 4..4 5..end
+  - Layout/MultilineOperationIndentation 1..3 4..4 5..end
+  - Layout/ParameterAlignment 1..3 4..4 5..end
+  - Layout/RescueEnsureAlignment 1..3 4..4 5..end
+  - Layout/SpaceAfterColon 1..3 4..4 5..end
+  - Layout/SpaceAfterComma 1..3 4..4 5..end
+  - Layout/SpaceAfterMethodName 1..3 4..4 5..end
+  - Layout/SpaceAfterNot 1..3 4..4 5..end
+  - Layout/SpaceAfterSemicolon 1..3 4..4 5..end
+  - Layout/SpaceAroundBlockParameters 1..3 4..4 5..end
+  - Layout/SpaceAroundEqualsInParameterDefault 1..3 4..4 5..end
+  - Layout/SpaceAroundKeyword 1..3 4..4 5..end
+  - Layout/SpaceAroundMethodCallOperator 1..3 4..4 5..end
+  - Layout/SpaceAroundOperators 1..3 4..4 5..end
+  - Layout/SpaceBeforeBlockBraces 1..3 4..4 5..end
+  - Layout/SpaceBeforeComma 1..3 4..4 5..end
+  - Layout/SpaceBeforeComment 1..3 4..4 5..end
+  - Layout/SpaceBeforeFirstArg 1..3 4..4 5..end
+  - Layout/SpaceBeforeSemicolon 1..3 4..4 5..end
+  - Layout/SpaceInLambdaLiteral 1..3 4..4 5..end
+  - Layout/SpaceInsideArrayPercentLiteral 1..3 4..4 5..end
+  - Layout/SpaceInsideArrayLiteralBrackets 1..3 4..4 5..end
+  - Layout/SpaceInsideBlockBraces 1..3 4..4 5..end
+  - Layout/SpaceInsideHashLiteralBraces 1..3 4..4 5..end
+  - Layout/SpaceInsideParens 1..3 4..4 5..end
+  - Layout/SpaceInsidePercentLiteralDelimiters 1..3 4..4 5..end
+  - Layout/SpaceInsideRangeLiteral 1..3 4..4 5..end
+  - Layout/SpaceInsideReferenceBrackets 1..3 4..4 5..end
+  - Layout/SpaceInsideStringInterpolation 1..3 4..4 5..end
+  - Layout/TrailingEmptyLines 1..3 4..4 5..end
+  - Layout/TrailingWhitespace 1..3 4..4 5..end
+  - Lint/AmbiguousBlockAssociation 1..3 4..4 5..end
+  - Lint/AmbiguousOperator 1..3 4..4 5..end
+  - Lint/AmbiguousRegexpLiteral 1..3 4..4 5..end
+  - Lint/AssignmentInCondition 1..3 4..4 5..end
+  - Lint/BigDecimalNew 1..3 4..4 5..end
+  - Lint/BinaryOperatorWithIdenticalOperands 1..3 4..4 5..end
+  - Lint/BooleanSymbol 1..3 4..4 5..end
+  - Lint/CircularArgumentReference 1..3 4..4 5..end
+  - Lint/ConstantDefinitionInBlock 1..3 4..4 5..end
+  - Lint/CopDirectiveSyntax 1..3 4..4 5..end
+  - Lint/Debugger 1..3 4..4 5..end
+  - Lint/DeprecatedClassMethods 1..3 4..4 5..end
+  - Lint/DeprecatedOpenSSLConstant 1..3 4..4 5..end
+  - Lint/DisjunctiveAssignmentInConstructor 1..3 4..4 5..end
+  - Lint/DuplicateCaseCondition 1..3 4..4 5..end
+  - Lint/DuplicateElsifCondition 1..3 4..4 5..end
+  - Lint/DuplicateHashKey 1..3 4..4 5..end
+  - Lint/DuplicateMethods 1..3 4..4 5..end
+  - Lint/DuplicateRequire 1..3 4..4 5..end
+  - Lint/DuplicateRescueException 1..3 4..4 5..end
+  - Lint/EachWithObjectArgument 1..3 4..4 5..end
+  - Lint/ElseLayout 1..3 4..4 5..end
+  - Lint/EmptyConditionalBody 1..3 4..4 5..end
+  - Lint/EmptyEnsure 1..3 4..4 5..end
+  - Lint/EmptyExpression 1..3 4..4 5..end
+  - Lint/EmptyFile 1..3 4..4 5..end
+  - Lint/EmptyInterpolation 1..3 4..4 5..end
+  - Lint/EmptyWhen 1..3 4..4 5..end
+  - Lint/EnsureReturn 1..3 4..4 5..end
+  - Lint/ErbNewArguments 1..3 4..4 5..end
+  - Lint/FlipFlop 1..3 4..4 5..end
+  - Lint/FloatComparison 1..3 4..4 5..end
+  - Lint/FloatOutOfRange 1..3 4..4 5..end
+  - Lint/FormatParameterMismatch 1..3 4..4 5..end
+  - Lint/HashCompareByIdentity 1..3 4..4 5..end
+  - Lint/IdentityComparison 1..3 4..4 5..end
+  - Lint/ImplicitStringConcatenation 1..3 4..4 5..end
+  - Lint/IneffectiveAccessModifier 1..3 4..4 5..end
+  - Lint/InheritException 1..3 4..4 5..end
+  - Lint/InterpolationCheck 1..3 4..4 5..end
+  - Lint/LiteralAsCondition 1..3 4..4 5..end
+  - Lint/LiteralInInterpolation 1..3 4..4 5..end
+  - Lint/Loop 1..3 4..4 5..end
+  - Lint/MissingCopEnableDirective 1..3 4..4 5..end
+  - Lint/MissingSuper 1..3 4..4 5..end
+  - Lint/MixedRegexpCaptureTypes 1..3 4..4 5..end
+  - Lint/MultipleComparison 1..3 4..4 5..end
+  - Lint/NestedMethodDefinition 1..3 4..4 5..end
+  - Lint/NestedPercentLiteral 1..3 4..4 5..end
+  - Lint/NextWithoutAccumulator 1..3 4..4 5..end
+  - Lint/NonDeterministicRequireOrder 1..3 4..4 5..end
+  - Lint/NonLocalExitFromIterator 1..3 4..4 5..end
+  - Lint/OrderedMagicComments 1..3 4..4 5..end
+  - Lint/OutOfRangeRegexpRef 1..3 4..4 5..end
+  - Lint/ParenthesesAsGroupedExpression 1..3 4..4 5..end
+  - Lint/PercentStringArray 1..3 4..4 5..end
+  - Lint/PercentSymbolArray 1..3 4..4 5..end
+  - Lint/RaiseException 1..3 4..4 5..end
+  - Lint/RandOne 1..3 4..4 5..end
+  - Lint/RedundantCopEnableDirective 1..3 4..4 5..end
+  - Lint/RedundantRequireStatement 1..3 4..4 5..end
+  - Lint/RedundantSafeNavigation 1..3 4..4 5..end
+  - Lint/RedundantSplatExpansion 1..3 4..4 5..end
+  - Lint/RedundantStringCoercion 1..3 4..4 5..end
+  - Lint/RedundantWithIndex 1..3 4..4 5..end
+  - Lint/RedundantWithObject 1..3 4..4 5..end
+  - Lint/RegexpAsCondition 1..3 4..4 5..end
+  - Lint/RequireParentheses 1..3 4..4 5..end
+  - Lint/RescueException 1..3 4..4 5..end
+  - Lint/RescueType 1..3 4..4 5..end
+  - Lint/ReturnInVoidContext 1..3 4..4 5..end
+  - Lint/SafeNavigationConsistency 1..3 4..4 5..end
+  - Lint/SafeNavigationChain 1..3 4..4 5..end
+  - Lint/SafeNavigationWithEmpty 1..3 4..4 5..end
+  - Lint/ScriptPermission 1..3 4..4 5..end
+  - Lint/SelfAssignment 1..3 4..4 5..end
+  - Lint/SendWithMixinArgument 1..3 4..4 5..end
+  - Lint/ShadowedArgument 1..3 4..4 5..end
+  - Lint/ShadowedException 1..3 4..4 5..end
+  - Lint/StructNewOverride 1..3 4..4 5..end
+  - Lint/SuppressedException 1..3 4..4 5..end
+  - Lint/ToJSON 1..3 4..4 5..end
+  - Lint/TopLevelReturnWithArgument 1..3 4..4 5..end
+  - Lint/TrailingCommaInAttributeDeclaration 1..3 4..4 5..end
+  - Lint/UnderscorePrefixedVariableName 1..3 4..4 5..end
+  - Lint/UnifiedInteger 1..3 4..4 5..end
+  - Lint/UnreachableCode 1..3 4..4 5..end
+  - Lint/UnreachableLoop 1..3 4..4 5..end
+  - Lint/UnusedBlockArgument 1..3 4..4 5..end
+  - Lint/UnusedMethodArgument 1..3 4..4 5..end
+  - Lint/UriEscapeUnescape 1..3 4..4 5..end
+  - Lint/UriRegexp 1..3 4..4 5..end
+  - Lint/UselessAccessModifier 1..3 4..4 5..end
+  - Lint/UselessAssignment 1..3 4..4 5..end
+  - Lint/UselessElseWithoutRescue 1..3 4..4 5..end
+  - Lint/UselessMethodDefinition 1..3 4..4 5..end
+  - Lint/UselessSetterCall 1..3 4..4 5..end
+  - Lint/UselessTimes 1..3 4..4 5..end
+  - Lint/Void 1..3 4..4 5..end
+  - Metrics/CyclomaticComplexity 1..3 4..4 5..end
+  - Metrics/AbcSize 1..3 4..4 5..end
+  - Metrics/BlockLength 1..3 4..4 5..end
+  - Metrics/BlockNesting 1..3 4..4 5..end
+  - Metrics/ClassLength 1..3 4..4 5..end
+  - Metrics/MethodLength 1..3 4..4 5..end
+  - Metrics/ModuleLength 1..3 4..4 5..end
+  - Metrics/ParameterLists 1..3 4..4 5..end
+  - Metrics/PerceivedComplexity 1..3 4..4 5..end
+  - Migration/DepartmentName 1..3 4..4 5..end
+  - Naming/AccessorMethodName 1..3 4..4 5..end
+  - Naming/AsciiIdentifiers 1..3 4..4 5..end
+  - Naming/BlockParameterName 1..3 4..4 5..end
+  - Naming/ClassAndModuleCamelCase 1..3 4..4 5..end
+  - Naming/ConstantName 1..3 4..4 5..end
+  - Naming/FileName 1..3 4..4 5..end
+  - Naming/HeredocDelimiterCase 1..3 4..4 5..end
+  - Naming/HeredocDelimiterNaming 1..3 4..4 5..end
+  - Naming/MemoizedInstanceVariableName 1..3 4..4 5..end
+  - Naming/MethodName 1..3 4..4 5..end
+  - Naming/MethodParameterName 1..3 4..4 5..end
+  - Naming/BinaryOperatorParameterName 1..3 4..4 5..end
+  - Naming/PredicatePrefix 1..3 4..4 5..end
+  - Naming/RescuedExceptionsVariableName 1..3 4..4 5..end
+  - Naming/VariableName 1..3 4..4 5..end
+  - Naming/VariableNumber 1..3 4..4 5..end
+  - Security/Eval 1..3 4..4 5..end
+  - Security/JSONLoad 1..3 4..4 5..end
+  - Security/MarshalLoad 1..3 4..4 5..end
+  - Security/Open 1..3 4..4 5..end
+  - Security/YAMLLoad 1..3 4..4 5..end
+  - Style/AccessModifierDeclarations 1..3 4..4 5..end
+  - Style/AccessorGrouping 1..3 4..4 5..end
+  - Style/Alias 1..3 4..4 5..end
+  - Style/AndOr 1..3 4..4 5..end
+  - Style/ArrayJoin 1..3 4..4 5..end
+  - Style/Attr 1..3 4..4 5..end
+  - Style/BarePercentLiterals 1..3 4..4 5..end
+  - Style/BeginBlock 1..3 4..4 5..end
+  - Style/BisectedAttrAccessor 1..3 4..4 5..end
+  - Style/BlockComments 1..3 4..4 5..end
+  - Style/BlockDelimiters 1..3 4..4 5..end
+  - Style/CaseEquality 1..3 4..4 5..end
+  - Style/CaseLikeIf 1..3 4..4 5..end
+  - Style/CharacterLiteral 1..3 4..4 5..end
+  - Style/ClassAndModuleChildren 1..3 4..4 5..end
+  - Style/ClassCheck 1..3 4..4 5..end
+  - Style/ClassEqualityComparison 1..3 4..4 5..end
+  - Style/ClassMethods 1..3 4..4 5..end
+  - Style/ClassVars 1..3 4..4 5..end
+  - Style/ColonMethodCall 1..3 4..4 5..end
+  - Style/ColonMethodDefinition 1..3 4..4 5..end
+  - Style/CombinableLoops 1..3 4..4 5..end
+  - Style/CommandLiteral 1..3 4..4 5..end
+  - Style/CommentAnnotation 1..3 4..4 5..end
+  - Style/CommentedKeyword 1..3 4..4 5..end
+  - Style/ConditionalAssignment 1..3 4..4 5..end
+  - Style/DefWithParentheses 1..3 4..4 5..end
+  - Style/Dir 1..3 4..4 5..end
+  - Style/Documentation 1..3 4..4 5..end
+  - Style/DoubleNegation 1..3 4..4 5..end
+  - Style/EachForSimpleLoop 1..3 4..4 5..end
+  - Style/EachWithObject 1..3 4..4 5..end
+  - Style/EmptyBlockParameter 1..3 4..4 5..end
+  - Style/EmptyCaseCondition 1..3 4..4 5..end
+  - Style/EmptyElse 1..3 4..4 5..end
+  - Style/EmptyLambdaParameter 1..3 4..4 5..end
+  - Style/EmptyLiteral 1..3 4..4 5..end
+  - Style/EmptyMethod 1..3 4..4 5..end
+  - Style/Encoding 1..3 4..4 5..end
+  - Style/EndBlock 1..3 4..4 5..end
+  - Style/EvalWithLocation 1..3 4..4 5..end
+  - Style/EvenOdd 1..3 4..4 5..end
+  - Style/ExpandPathArguments 1..3 4..4 5..end
+  - Style/ExplicitBlockArgument 1..3 4..4 5..end
+  - Style/ExponentialNotation 1..3 4..4 5..end
+  - Style/FloatDivision 1..3 4..4 5..end
+  - Style/For 1..3 4..4 5..end
+  - Style/FormatString 1..3 4..4 5..end
+  - Style/FormatStringToken 1..3 4..4 5..end
+  - Style/FrozenStringLiteralComment 1..3 4..4 5..end
+  - Style/GlobalStdStream 1..3 4..4 5..end
+  - Style/GlobalVars 1..3 4..4 5..end
+  - Style/GuardClause 1..3 4..4 5..end
+  - Style/HashAsLastArrayItem 1..3 4..4 5..end
+  - Style/HashEachMethods 1..3 4..4 5..end
+  - Style/HashLikeCase 1..3 4..4 5..end
+  - Style/HashSyntax 1..3 4..4 5..end
+  - Style/HashTransformKeys 1..3 4..4 5..end
+  - Style/HashTransformValues 1..3 4..4 5..end
+  - Style/IdenticalConditionalBranches 1..3 4..4 5..end
+  - Style/IfInsideElse 1..3 4..4 5..end
+  - Style/IfUnlessModifier 1..3 4..4 5..end
+  - Style/IfUnlessModifierOfIfUnless 1..3 4..4 5..end
+  - Style/IfWithSemicolon 1..3 4..4 5..end
+  - Style/InfiniteLoop 1..3 4..4 5..end
+  - Style/InverseMethods 1..3 4..4 5..end
+  - Style/KeywordParametersOrder 1..3 4..4 5..end
+  - Style/Lambda 1..3 4..4 5..end
+  - Style/LambdaCall 1..3 4..4 5..end
+  - Style/LineEndConcatenation 1..3 4..4 5..end
+  - Style/MethodCallWithoutArgsParentheses 1..3 4..4 5..end
+  - Style/RedundantAssignment 1..3 4..4 5..end
+  - Style/RedundantFetchBlock 1..3 4..4 5..end
+  - Style/RedundantFileExtensionInRequire 1..3 4..4 5..end
+  - Style/RedundantSelfAssignment 1..3 4..4 5..end
+  - Style/SoleNestedConditional 1..3 4..4 5..end
+  - Style/MethodDefParentheses 1..3 4..4 5..end
+  - Style/MinMax 1..3 4..4 5..end
+  - Style/MissingRespondToMissing 1..3 4..4 5..end
+  - Style/MixinGrouping 1..3 4..4 5..end
+  - Style/MixinUsage 1..3 4..4 5..end
+  - Style/ModuleFunction 1..3 4..4 5..end
+  - Style/MultilineBlockChain 1..3 4..4 5..end
+  - Style/MultilineIfThen 1..3 4..4 5..end
+  - Style/MultilineIfModifier 1..3 4..4 5..end
+  - Style/MultilineMemoization 1..3 4..4 5..end
+  - Style/MultilineTernaryOperator 1..3 4..4 5..end
+  - Style/MultilineWhenThen 1..3 4..4 5..end
+  - Style/MultipleComparison 1..3 4..4 5..end
+  - Style/MutableConstant 1..3 4..4 5..end
+  - Style/NegatedIf 1..3 4..4 5..end
+  - Style/NegatedUnless 1..3 4..4 5..end
+  - Style/NegatedWhile 1..3 4..4 5..end
+  - Style/NestedModifier 1..3 4..4 5..end
+  - Style/NestedParenthesizedCalls 1..3 4..4 5..end
+  - Style/NestedTernaryOperator 1..3 4..4 5..end
+  - Style/Next 1..3 4..4 5..end
+  - Style/NilComparison 1..3 4..4 5..end
+  - Style/NonNilCheck 1..3 4..4 5..end
+  - Style/Not 1..3 4..4 5..end
+  - Style/NumericLiterals 1..3 4..4 5..end
+  - Style/NumericLiteralPrefix 1..3 4..4 5..end
+  - Style/NumericPredicate 1..3 4..4 5..end
+  - Style/OneLineConditional 1..3 4..4 5..end
+  - Style/OrAssignment 1..3 4..4 5..end
+  - Style/OptionalArguments 1..3 4..4 5..end
+  - Style/OptionalBooleanParameter 1..3 4..4 5..end
+  - Style/ParallelAssignment 1..3 4..4 5..end
+  - Style/ParenthesesAroundCondition 1..3 4..4 5..end
+  - Style/PercentLiteralDelimiters 1..3 4..4 5..end
+  - Style/PercentQLiterals 1..3 4..4 5..end
+  - Style/PerlBackrefs 1..3 4..4 5..end
+  - Style/PreferredHashMethods 1..3 4..4 5..end
+  - Style/Proc 1..3 4..4 5..end
+  - Style/RaiseArgs 1..3 4..4 5..end
+  - Style/RandomWithOffset 1..3 4..4 5..end
+  - Style/RedundantBegin 1..3 4..4 5..end
+  - Style/RedundantCapitalW 1..3 4..4 5..end
+  - Style/RedundantCondition 1..3 4..4 5..end
+  - Style/RedundantConditional 1..3 4..4 5..end
+  - Style/RedundantException 1..3 4..4 5..end
+  - Style/RedundantFreeze 1..3 4..4 5..end
+  - Style/RedundantInterpolation 1..3 4..4 5..end
+  - Style/RedundantParentheses 1..3 4..4 5..end
+  - Style/RedundantPercentQ 1..3 4..4 5..end
+  - Style/RedundantRegexpCharacterClass 1..3 4..4 5..end
+  - Style/RedundantRegexpEscape 1..3 4..4 5..end
+  - Style/RedundantReturn 1..3 4..4 5..end
+  - Style/RedundantSelf 1..3 4..4 5..end
+  - Style/RedundantSort 1..3 4..4 5..end
+  - Style/RedundantSortBy 1..3 4..4 5..end
+  - Style/RegexpLiteral 1..3 4..4 5..end
+  - Style/RescueModifier 1..3 4..4 5..end
+  - Style/RescueStandardError 1..3 4..4 5..end
+  - Style/SafeNavigation 1..3 4..4 5..end
+  - Style/Sample 1..3 4..4 5..end
+  - Style/SelfAssignment 1..3 4..4 5..end
+  - Style/Semicolon 1..3 4..4 5..end
+  - Style/SignalException 1..3 4..4 5..end
+  - Style/SingleArgumentDig 1..3 4..4 5..end
+  - Style/SingleLineMethods 1..3 4..4 5..end
+  - Style/SlicingWithRange 1..3 4..4 5..end
+  - Style/SpecialGlobalVars 1..3 4..4 5..end
+  - Style/StabbyLambdaParentheses 1..3 4..4 5..end
+  - Style/StderrPuts 1..3 4..4 5..end
+  - Style/StringConcatenation 1..3 4..4 5..end
+  - Style/StringLiterals 1..3 4..4 5..end
+  - Style/StringLiteralsInInterpolation 1..3 4..4 5..end
+  - Style/Strip 1..3 4..4 5..end
+  - Style/StructInheritance 1..3 4..4 5..end
+  - Style/SymbolArray 1..3 4..4 5..end
+  - Style/SymbolLiteral 1..3 4..4 5..end
+  - Style/SymbolProc 1..3 4..4 5..end
+  - Style/TernaryParentheses 1..3 4..4 5..end
+  - Style/TrailingBodyOnClass 1..3 4..4 5..end
+  - Style/TrailingBodyOnMethodDefinition 1..3 4..4 5..end
+  - Style/TrailingBodyOnModule 1..3 4..4 5..end
+  - Style/TrailingCommaInArguments 1..3 4..4 5..end
+  - Style/TrailingCommaInArrayLiteral 1..3 4..4 5..end
+  - Style/TrailingCommaInHashLiteral 1..3 4..4 5..end
+  - Style/TrailingMethodEndStatement 1..3 4..4 5..end
+  - Style/TrailingUnderscoreVariable 1..3 4..4 5..end
+  - Style/TrivialAccessors 1..3 4..4 5..end
+  - Style/UnlessElse 1..3 4..4 5..end
+  - Style/UnpackFirst 1..3 4..4 5..end
+  - Style/VariableInterpolation 1..3 4..4 5..end
+  - Style/WhenThen 1..3 4..4 5..end
+  - Style/WhileUntilDo 1..3 4..4 5..end
+  - Style/WhileUntilModifier 1..3 4..4 5..end
+  - Style/WordArray 1..3 4..4 5..end
+  - Style/YodaCondition 1..3 4..4 5..end
+  - Style/ZeroLengthPredicate 1..3 4..4 5..end
+  opted_in: []
+  warnings: []
+  others:
+  - Style/FrozenStringLiteralComment 1 1 off
+  - Style/HashSyntax 2 2 off
+  - Lint/MissingCopEnableDirective 5 5 off
+  redundant:
+  - - 4:8+21
+    - Unnecessary disabling of all cops.
+    - 65
+    - 87
+    - ''
+department:
+  comments:
+  - 0 23 1 true
+  - 40 62 3 true
+  - 69 100 4 false
+  - 101 123 5 true
+  - 128 149 7 true
+  - 150 192 8 true
+  ends: {}
+  ranges:
+  - Layout/ClassStructure 4..4 config..end
+  - Layout/EmptyLineAfterMultilineCondition 4..4 config..end
+  - Layout/EmptyLinesAfterModuleInclusion 4..4 config..end
+  - Layout/FirstArrayElementLineBreak 4..4 config..end
+  - Layout/FirstHashElementLineBreak 4..4 config..end
+  - Layout/FirstMethodArgumentLineBreak 4..4 config..end
+  - Layout/FirstMethodParameterLineBreak 4..4 config..end
+  - Layout/HeredocArgumentClosingParenthesis 4..4 config..end
+  - Layout/LineContinuationLeadingSpace 4..4 config..end
+  - Layout/LineContinuationSpacing 4..4 config..end
+  - Layout/LineEndStringConcatenationIndentation 4..4 config..end
+  - Layout/MultilineArrayLineBreaks 4..4 config..end
+  - Layout/MultilineAssignmentLayout 4..4 config..end
+  - Layout/MultilineHashKeyLineBreaks 4..4 config..end
+  - Layout/MultilineMethodArgumentLineBreaks 4..4 config..end
+  - Layout/MultilineMethodParameterLineBreaks 4..4 config..end
+  - Layout/RedundantLineBreak 4..4 config..end
+  - Layout/SingleLineBlockChain 4..4 config..end
+  - Layout/SpaceBeforeBrackets 4..4 config..end
+  - Lint/AmbiguousAssignment config..5 5..7
+  - Lint/AmbiguousOperatorPrecedence config..5 5..7
+  - Lint/AmbiguousRange config..5 5..7
+  - Lint/ArgumentMismatch config..5 5..7
+  - Lint/ArrayLiteralInRegexp config..5 5..7
+  - Lint/ConstantOverwrittenInRescue config..5 5..7
+  - Lint/ConstantReassignment config..5 5..7
+  - Lint/ConstantResolution config..5 5..7
+  - Lint/DataDefineOverride config..5 5..7
+  - Lint/DeprecatedConstants config..5 5..7
+  - Lint/DeprecatedReference config..5 5..7
+  - Lint/DuplicateBranch config..5 5..7
+  - Lint/DuplicateMagicComment config..5 5..7
+  - Lint/DuplicateMatchPattern config..5 5..7
+  - Lint/DuplicateRegexpCharacterClassElement config..5 5..7
+  - Lint/DuplicateSetElement config..5 5..7
+  - Lint/EmptyBlock config..5 5..7
+  - Lint/EmptyClass config..5 5..7
+  - Lint/EmptyInPattern config..5 5..7
+  - Lint/SharedMutableDefault config..5 5..7
+  - Lint/HashNewWithKeywordArgumentsAsDefault config..5 5..7
+  - Lint/HeredocMethodCallPosition config..5 5..7
+  - Lint/IncompatibleIoSelectWithFiberScheduler config..5 5..7
+  - Lint/ItWithoutArgumentsInBlock config..5 5..7
+  - Lint/LambdaWithoutLiteralBlock config..5 5..7
+  - Lint/LiteralAssignmentInCondition config..5 5..7
+  - Lint/MisplacedMagicComment config..5 5..7
+  - Lint/MixedCaseRange config..5 5..7
+  - Lint/NameTypo config..5 5..7
+  - Lint/NoReturnInBeginEndBlocks config..5 5..7
+  - Lint/NonAtomicFileOperation config..5 5..7
+  - Lint/NumberConversion config..5 5..7
+  - Lint/NumberedParameterAssignment config..5 5..7
+  - Lint/NumericOperationWithConstantResult config..5 5..7
+  - Lint/OrAssignmentToConstant config..5 5..7
+  - Lint/RedundantDirGlobSort config..5 5..7
+  - Lint/RedundantRegexpQuantifiers config..5 5..7
+  - Lint/RedundantTypeConversion config..5 5..7
+  - Lint/RefinementImportMethods config..5 5..7
+  - Lint/RequireRangeParentheses config..5 5..7
+  - Lint/RequireRelativeSelfPath config..5 5..7
+  - Lint/ShadowingOuterLocalVariable config..5 5..7
+  - Lint/SuperArgumentMismatch config..5 5..7
+  - Lint/SuppressedExceptionInNumberConversion config..5 5..7
+  - Lint/SymbolConversion config..5 5..7
+  - Lint/ToEnumArguments config..5 5..7
+  - Lint/TripleQuotes config..5 5..7
+  - Lint/UnescapedBracketInRegexp config..5 5..7
+  - Lint/UnexpectedBlockArity config..5 5..7
+  - Lint/UnmodifiedReduceAccumulator config..5 5..7
+  - Lint/UnreachablePatternBranch config..5 5..7
+  - Lint/UnusedPrivateMethod config..5 5..7
+  - Lint/UselessConstantScoping config..5 5..7
+  - Lint/UselessDefaultValueArgument config..5 5..7
+  - Lint/UselessDefined config..5 5..7
+  - Lint/UselessNumericOperation config..5 5..7
+  - Lint/UselessOr config..5 5..7
+  - Lint/UselessRescue config..5 5..7
+  - Lint/UselessRuby2Keywords config..5 5..7
+  - Metrics/CollectionLiteralLength config..8 8..end
+  - Style/AmbiguousEndlessMethodDefinition config..1 1..3 4..4
+  - Style/ArgumentsForwarding config..1 1..3 4..4
+  - Style/ArrayCoercion config..1 1..3 4..4
+  - Style/ArrayFirstLast config..1 1..3 4..4
+  - Style/ArrayIntersect config..1 1..3 4..4
+  - Style/ArrayIntersectWithSingleElement config..1 1..3 4..4
+  - Style/AsciiComments config..1 1..3 4..4
+  - Style/AutoResourceCleanup config..1 1..3 4..4
+  - Style/BitwisePredicate config..1 1..3 4..4
+  - Style/ClassMethodsDefinitions config..1 1..3 4..4
+  - Style/CollectionCompact config..1 1..3 4..4
+  - Style/CollectionMethods config..1 1..3 4..4
+  - Style/CollectionQuerying config..1 1..3 4..4
+  - Style/CombinableDefined config..1 1..3 4..4
+  - Style/ComparableBetween config..1 1..3 4..4
+  - Style/ComparableClamp config..1 1..3 4..4
+  - Style/ConcatArrayLiterals config..1 1..3 4..4
+  - Style/ConstantVisibility config..1 1..3 4..4
+  - Style/Copyright config..1 1..3 4..4
+  - Style/DataInheritance config..1 1..3 4..4
+  - Style/DateTime config..1 1..3 4..4
+  - Style/DigChain config..1 1..3 4..4
+  - Style/DirEmpty config..1 1..3 4..4
+  - Style/DirectiveScope config..1 1..3 4..4
+  - Style/DisableCopsWithinSourceCodeDirective config..1 1..3 4..4
+  - Style/DocumentationMethod config..1 1..3 4..4
+  - Style/DocumentDynamicEvalDefinition config..1 1..3 4..4
+  - Style/EmptyClassDefinition config..1 1..3 4..4
+  - Style/EmptyHeredoc config..1 1..3 4..4
+  - Style/EmptyStringInsideInterpolation config..1 1..3 4..4
+  - Style/EndlessMethod config..1 1..3 4..4
+  - Style/EnvHome config..1 1..3 4..4
+  - Style/ExactRegexpMatch config..1 1..3 4..4
+  - Style/FetchEnvVar config..1 1..3 4..4
+  - Style/FileEmpty config..1 1..3 4..4
+  - Style/FileNull config..1 1..3 4..4
+  - Style/FileOpen config..1 1..3 4..4
+  - Style/FileRead config..1 1..3 4..4
+  - Style/FileTouch config..1 1..3 4..4
+  - Style/FileWrite config..1 1..3 4..4
+  - Style/HashConversion config..1 1..3 4..4
+  - Style/HashExcept config..1 1..3 4..4
+  - Style/HashFetchChain config..1 1..3 4..4
+  - Style/HashLookupMethod config..1 1..3 4..4
+  - Style/HashSlice config..1 1..3 4..4
+  - Style/IfWithBooleanLiteralBranches config..1 1..3 4..4
+  - Style/ImplicitRuntimeError config..1 1..3 4..4
+  - Style/InPatternThen config..1 1..3 4..4
+  - Style/ReduceToHash config..1 1..3 4..4
+  - Style/InlineComment config..1 1..3 4..4
+  - Style/InvertibleUnlessCondition config..1 1..3 4..4
+  - Style/IpAddresses config..1 1..3 4..4
+  - Style/ItAssignment config..1 1..3 4..4
+  - Style/ItBlockParameter config..1 1..3 4..4
+  - Style/KeywordArgumentsMerging config..1 1..3 4..4
+  - Style/MagicCommentFormat config..1 1..3 4..4
+  - Style/MapIntoArray config..1 1..3 4..4
+  - Style/MapJoin config..1 1..3 4..4
+  - Style/MapToHash config..1 1..3 4..4
+  - Style/MapToSet config..1 1..3 4..4
+  - Style/MethodCallWithArgsParentheses config..1 1..3 4..4
+  - Style/MinMaxComparison config..1 1..3 4..4
+  - Style/ModuleMemberExistenceCheck config..1 1..3 4..4
+  - Style/MultilineInPatternThen config..1 1..3 4..4
+  - Style/NumberedParameters config..1 1..3 4..4
+  - Style/OneClassPerFile config..1 1..3 4..4
+  - Style/OpenStructUse config..1 1..3 4..4
+  - Style/OperatorMethodCall config..1 1..3 4..4
+  - Style/PartitionInsteadOfDoubleSelect config..1 1..3 4..4
+  - Style/RedundantArrayConstructor config..1 1..3 4..4
+  - Style/RedundantArrayFlatten config..1 1..3 4..4
+  - Style/RedundantConstantBase config..1 1..3 4..4
+  - Style/RedundantCurrentDirectoryInPath config..1 1..3 4..4
+  - Style/RedundantDoubleSplatHashBraces config..1 1..3 4..4
+  - Style/RedundantEach config..1 1..3 4..4
+  - Style/RedundantFilterChain config..1 1..3 4..4
+  - Style/RedundantFormat config..1 1..3 4..4
+  - Style/RedundantHeredocDelimiterQuotes config..1 1..3 4..4
+  - Style/RedundantInitialize config..1 1..3 4..4
+  - Style/RedundantInterpolationUnfreeze config..1 1..3 4..4
+  - Style/RedundantLineContinuation config..1 1..3 4..4
+  - Style/RedundantMinMaxBy config..1 1..3 4..4
+  - Style/RedundantRegexpArgument config..1 1..3 4..4
+  - Style/RedundantRegexpConstructor config..1 1..3 4..4
+  - Style/RedundantSelfAssignmentBranch config..1 1..3 4..4
+  - Style/RedundantStructKeywordInit config..1 1..3 4..4
+  - Style/RequireOrder config..1 1..3 4..4
+  - Style/ReverseFind config..1 1..3 4..4
+  - Style/SafeNavigationChainLength config..1 1..3 4..4
+  - Style/SingleLineDoEndBlock config..1 1..3 4..4
+  - Style/StaticClass config..1 1..3 4..4
+  - Style/MapCompactWithConditionalBlock config..1 1..3 4..4
+  - Style/MethodCalledOnDoEndBlock config..1 1..3 4..4
+  - Style/MissingElse config..1 1..3 4..4
+  - Style/MultilineMethodSignature config..1 1..3 4..4
+  - Style/NegatedIfElseCondition config..1 1..3 4..4
+  - Style/NegativeArrayIndex config..1 1..3 4..4
+  - Style/NestedFileDirname config..1 1..3 4..4
+  - Style/NilLambda config..1 1..3 4..4
+  - Style/NumberedParametersLimit config..1 1..3 4..4
+  - Style/ObjectThen config..1 1..3 4..4
+  - Style/OptionHash config..1 1..3 4..4
+  - Style/PredicateWithKind config..1 1..3 4..4
+  - Style/QuotedSymbols config..1 1..3 4..4
+  - Style/RedundantArgument config..1 1..3 4..4
+  - Style/RedundantStringEscape config..1 1..3 4..4
+  - Style/ReturnNil config..1 1..3 4..4
+  - Style/ReturnNilInPredicateMethodDefinition config..1 1..3 4..4
+  - Style/SelectByKind config..1 1..3 4..4
+  - Style/SelectByRange config..1 1..3 4..4
+  - Style/SelectByRegexp config..1 1..3 4..4
+  - Style/Send config..1 1..3 4..4
+  - Style/SendWithLiteralMethodName config..1 1..3 4..4
+  - Style/SingleLineBlockParams config..1 1..3 4..4
+  - Style/StringChars config..1 1..3 4..4
+  - Style/StringHashKeys config..1 1..3 4..4
+  - Style/StringMethods config..1 1..3 4..4
+  - Style/SuperArguments config..1 1..3 4..4
+  - Style/SuperWithArgsParentheses config..1 1..3 4..4
+  - Style/SwapValues config..1 1..3 4..4
+  - Style/TallyMethod config..1 1..3 4..4
+  - Style/TimeNow config..1 1..3 4..4
+  - Style/TopLevelMethodDefinition config..1 1..3 4..4
+  - Style/TrailingCommaInBlockArgs config..1 1..3 4..4
+  - Style/UnlessLogicalOperators config..1 1..3 4..4
+  - Style/YAMLFileRead config..1 1..3 4..4
+  - Style/YodaExpression config..1 1..3 4..4
+  - Style/AccessModifierDeclarations 1..3 4..4
+  - Style/AccessorGrouping 1..3 4..4
+  - Style/Alias 1..3 4..4
+  - Style/AndOr 1..3 4..4
+  - Style/ArrayJoin 1..3 4..4
+  - Style/Attr 1..3 4..4
+  - Style/BarePercentLiterals 1..3 4..4
+  - Style/BeginBlock 1..3 4..4
+  - Style/BisectedAttrAccessor 1..3 4..4
+  - Style/BlockComments 1..3 4..4
+  - Style/BlockDelimiters 1..3 4..4
+  - Style/CaseEquality 1..3 4..4
+  - Style/CaseLikeIf 1..3 4..4
+  - Style/CharacterLiteral 1..3 4..4
+  - Style/ClassAndModuleChildren 1..3 4..4
+  - Style/ClassCheck 1..3 4..4
+  - Style/ClassEqualityComparison 1..3 4..4
+  - Style/ClassMethods 1..3 4..4
+  - Style/ClassVars 1..3 4..4
+  - Style/ColonMethodCall 1..3 4..4
+  - Style/ColonMethodDefinition 1..3 4..4
+  - Style/CombinableLoops 1..3 4..4
+  - Style/CommandLiteral 1..3 4..4
+  - Style/CommentAnnotation 1..3 4..4
+  - Style/CommentedKeyword 1..3 4..4
+  - Style/ConditionalAssignment 1..3 4..4
+  - Style/DefWithParentheses 1..3 4..4
+  - Style/Dir 1..3 4..4
+  - Style/Documentation 1..3 4..4
+  - Style/DoubleNegation 1..3 4..4
+  - Style/EachForSimpleLoop 1..3 4..4
+  - Style/EachWithObject 1..3 4..4
+  - Style/EmptyBlockParameter 1..3 4..4
+  - Style/EmptyCaseCondition 1..3 4..4
+  - Style/EmptyElse 1..3 4..4
+  - Style/EmptyLambdaParameter 1..3 4..4
+  - Style/EmptyLiteral 1..3 4..4
+  - Style/EmptyMethod 1..3 4..4
+  - Style/Encoding 1..3 4..4
+  - Style/EndBlock 1..3 4..4
+  - Style/EvalWithLocation 1..3 4..4
+  - Style/EvenOdd 1..3 4..4
+  - Style/ExpandPathArguments 1..3 4..4
+  - Style/ExplicitBlockArgument 1..3 4..4
+  - Style/ExponentialNotation 1..3 4..4
+  - Style/FloatDivision 1..3 4..4
+  - Style/For 1..3 4..4
+  - Style/FormatString 1..3 4..4
+  - Style/FormatStringToken 1..3 4..4
+  - Style/FrozenStringLiteralComment 1..3 4..4
+  - Style/GlobalStdStream 1..3 4..4
+  - Style/GlobalVars 1..3 4..4
+  - Style/GuardClause 1..3 4..4
+  - Style/HashAsLastArrayItem 1..3 4..4
+  - Style/HashEachMethods 1..3 4..4
+  - Style/HashLikeCase 1..3 4..4
+  - Style/HashSyntax 1..3 4..4
+  - Style/HashTransformKeys 1..3 4..4
+  - Style/HashTransformValues 1..3 4..4
+  - Style/IdenticalConditionalBranches 1..3 4..4
+  - Style/IfInsideElse 1..3 4..4
+  - Style/IfUnlessModifier 1..3 4..4
+  - Style/IfUnlessModifierOfIfUnless 1..3 4..4
+  - Style/IfWithSemicolon 1..3 4..4
+  - Style/InfiniteLoop 1..3 4..4
+  - Style/InverseMethods 1..3 4..4
+  - Style/KeywordParametersOrder 1..3 4..4
+  - Style/Lambda 1..3 4..4
+  - Style/LambdaCall 1..3 4..4
+  - Style/LineEndConcatenation 1..3 4..4
+  - Style/MethodCallWithoutArgsParentheses 1..3 4..4
+  - Style/RedundantAssignment 1..3 4..4
+  - Style/RedundantFetchBlock 1..3 4..4
+  - Style/RedundantFileExtensionInRequire 1..3 4..4
+  - Style/RedundantSelfAssignment 1..3 4..4
+  - Style/SoleNestedConditional 1..3 4..4
+  - Style/MethodDefParentheses 1..3 4..4
+  - Style/MinMax 1..3 4..4
+  - Style/MissingRespondToMissing 1..3 4..4
+  - Style/MixinGrouping 1..3 4..4
+  - Style/MixinUsage 1..3 4..4
+  - Style/ModuleFunction 1..3 4..4
+  - Style/MultilineBlockChain 1..3 4..4
+  - Style/MultilineIfThen 1..3 4..4
+  - Style/MultilineIfModifier 1..3 4..4
+  - Style/MultilineMemoization 1..3 4..4
+  - Style/MultilineTernaryOperator 1..3 4..4
+  - Style/MultilineWhenThen 1..3 4..4
+  - Style/MultipleComparison 1..3 4..4
+  - Style/MutableConstant 1..3 4..4
+  - Style/NegatedIf 1..3 4..4
+  - Style/NegatedUnless 1..3 4..4
+  - Style/NegatedWhile 1..3 4..4
+  - Style/NestedModifier 1..3 4..4
+  - Style/NestedParenthesizedCalls 1..3 4..4
+  - Style/NestedTernaryOperator 1..3 4..4
+  - Style/Next 1..3 4..4
+  - Style/NilComparison 1..3 4..4
+  - Style/NonNilCheck 1..3 4..4
+  - Style/Not 1..3 4..4
+  - Style/NumericLiterals 1..3 4..4
+  - Style/NumericLiteralPrefix 1..3 4..4
+  - Style/NumericPredicate 1..3 4..4
+  - Style/OneLineConditional 1..3 4..4
+  - Style/OrAssignment 1..3 4..4
+  - Style/OptionalArguments 1..3 4..4
+  - Style/OptionalBooleanParameter 1..3 4..4
+  - Style/ParallelAssignment 1..3 4..4
+  - Style/ParenthesesAroundCondition 1..3 4..4
+  - Style/PercentLiteralDelimiters 1..3 4..4
+  - Style/PercentQLiterals 1..3 4..4
+  - Style/PerlBackrefs 1..3 4..4
+  - Style/PreferredHashMethods 1..3 4..4
+  - Style/Proc 1..3 4..4
+  - Style/RaiseArgs 1..3 4..4
+  - Style/RandomWithOffset 1..3 4..4
+  - Style/RedundantBegin 1..3 4..4
+  - Style/RedundantCapitalW 1..3 4..4
+  - Style/RedundantCondition 1..3 4..4
+  - Style/RedundantConditional 1..3 4..4
+  - Style/RedundantException 1..3 4..4
+  - Style/RedundantFreeze 1..3 4..4
+  - Style/RedundantInterpolation 1..3 4..4
+  - Style/RedundantParentheses 1..3 4..4
+  - Style/RedundantPercentQ 1..3 4..4
+  - Style/RedundantRegexpCharacterClass 1..3 4..4
+  - Style/RedundantRegexpEscape 1..3 4..4
+  - Style/RedundantReturn 1..3 4..4
+  - Style/RedundantSelf 1..3 4..4
+  - Style/RedundantSort 1..3 4..4
+  - Style/RedundantSortBy 1..3 4..4
+  - Style/RegexpLiteral 1..3 4..4
+  - Style/RescueModifier 1..3 4..4
+  - Style/RescueStandardError 1..3 4..4
+  - Style/SafeNavigation 1..3 4..4
+  - Style/Sample 1..3 4..4
+  - Style/SelfAssignment 1..3 4..4
+  - Style/Semicolon 1..3 4..4
+  - Style/SignalException 1..3 4..4
+  - Style/SingleArgumentDig 1..3 4..4
+  - Style/SingleLineMethods 1..3 4..4
+  - Style/SlicingWithRange 1..3 4..4
+  - Style/SpecialGlobalVars 1..3 4..4
+  - Style/StabbyLambdaParentheses 1..3 4..4
+  - Style/StderrPuts 1..3 4..4
+  - Style/StringConcatenation 1..3 4..4
+  - Style/StringLiterals 1..3 4..4
+  - Style/StringLiteralsInInterpolation 1..3 4..4
+  - Style/Strip 1..3 4..4
+  - Style/StructInheritance 1..3 4..4
+  - Style/SymbolArray 1..3 4..4
+  - Style/SymbolLiteral 1..3 4..4
+  - Style/SymbolProc 1..3 4..4
+  - Style/TernaryParentheses 1..3 4..4
+  - Style/TrailingBodyOnClass 1..3 4..4
+  - Style/TrailingBodyOnMethodDefinition 1..3 4..4
+  - Style/TrailingBodyOnModule 1..3 4..4
+  - Style/TrailingCommaInArguments 1..3 4..4
+  - Style/TrailingCommaInArrayLiteral 1..3 4..4
+  - Style/TrailingCommaInHashLiteral 1..3 4..4
+  - Style/TrailingMethodEndStatement 1..3 4..4
+  - Style/TrailingUnderscoreVariable 1..3 4..4
+  - Style/TrivialAccessors 1..3 4..4
+  - Style/UnlessElse 1..3 4..4
+  - Style/UnpackFirst 1..3 4..4
+  - Style/VariableInterpolation 1..3 4..4
+  - Style/WhenThen 1..3 4..4
+  - Style/WhileUntilDo 1..3 4..4
+  - Style/WhileUntilModifier 1..3 4..4
+  - Style/WordArray 1..3 4..4
+  - Style/YodaCondition 1..3 4..4
+  - Style/ZeroLengthPredicate 1..3 4..4
+  - Layout/AccessModifierIndentation 4..4
+  - Layout/ArgumentAlignment 4..4
+  - Layout/ArrayAlignment 4..4
+  - Layout/AssignmentIndentation 4..4
+  - Layout/BeginEndAlignment 4..4
+  - Layout/BlockAlignment 4..4
+  - Layout/BlockEndNewline 4..4
+  - Layout/CaseIndentation 4..4
+  - Layout/ClosingHeredocIndentation 4..4
+  - Layout/ClosingParenthesisIndentation 4..4
+  - Layout/CommentIndentation 4..4
+  - Layout/ConditionPosition 4..4
+  - Layout/DefEndAlignment 4..4
+  - Layout/DotPosition 4..4
+  - Layout/ElseAlignment 4..4
+  - Layout/EmptyComment 4..4
+  - Layout/EmptyLineAfterGuardClause 4..4
+  - Layout/EmptyLineAfterMagicComment 4..4
+  - Layout/EmptyLineBetweenDefs 4..4
+  - Layout/EmptyLinesAroundAccessModifier 4..4
+  - Layout/EmptyLinesAroundArguments 4..4
+  - Layout/EmptyLinesAroundAttributeAccessor 4..4
+  - Layout/EmptyLinesAroundBeginBody 4..4
+  - Layout/EmptyLinesAroundBlockBody 4..4
+  - Layout/EmptyLinesAroundClassBody 4..4
+  - Layout/EmptyLinesAroundExceptionHandlingKeywords 4..4
+  - Layout/EmptyLinesAroundMethodBody 4..4
+  - Layout/EmptyLinesAroundModuleBody 4..4
+  - Layout/EmptyLines 4..4
+  - Layout/EndAlignment 4..4
+  - Layout/EndOfLine 4..4
+  - Layout/ExtraSpacing 4..4
+  - Layout/FirstArgumentIndentation 4..4
+  - Layout/FirstArrayElementIndentation 4..4
+  - Layout/FirstHashElementIndentation 4..4
+  - Layout/FirstParameterIndentation 4..4
+  - Layout/HashAlignment 4..4
+  - Layout/HeredocIndentation 4..4
+  - Layout/IndentationConsistency 4..4
+  - Layout/IndentationStyle 4..4
+  - Layout/IndentationWidth 4..4
+  - Layout/InitialIndentation 4..4
+  - Layout/LeadingCommentSpace 4..4
+  - Layout/LeadingEmptyLines 4..4
+  - Layout/LineLength 4..4
+  - Layout/MultilineArrayBraceLayout 4..4
+  - Layout/MultilineBlockLayout 4..4
+  - Layout/MultilineHashBraceLayout 4..4
+  - Layout/MultilineMethodCallBraceLayout 4..4
+  - Layout/MultilineMethodCallIndentation 4..4
+  - Layout/MultilineMethodDefinitionBraceLayout 4..4
+  - Layout/MultilineOperationIndentation 4..4
+  - Layout/ParameterAlignment 4..4
+  - Layout/RescueEnsureAlignment 4..4
+  - Layout/SpaceAfterColon 4..4
+  - Layout/SpaceAfterComma 4..4
+  - Layout/SpaceAfterMethodName 4..4
+  - Layout/SpaceAfterNot 4..4
+  - Layout/SpaceAfterSemicolon 4..4
+  - Layout/SpaceAroundBlockParameters 4..4
+  - Layout/SpaceAroundEqualsInParameterDefault 4..4
+  - Layout/SpaceAroundKeyword 4..4
+  - Layout/SpaceAroundMethodCallOperator 4..4
+  - Layout/SpaceAroundOperators 4..4
+  - Layout/SpaceBeforeBlockBraces 4..4
+  - Layout/SpaceBeforeComma 4..4
+  - Layout/SpaceBeforeComment 4..4
+  - Layout/SpaceBeforeFirstArg 4..4
+  - Layout/SpaceBeforeSemicolon 4..4
+  - Layout/SpaceInLambdaLiteral 4..4
+  - Layout/SpaceInsideArrayPercentLiteral 4..4
+  - Layout/SpaceInsideArrayLiteralBrackets 4..4
+  - Layout/SpaceInsideBlockBraces 4..4
+  - Layout/SpaceInsideHashLiteralBraces 4..4
+  - Layout/SpaceInsideParens 4..4
+  - Layout/SpaceInsidePercentLiteralDelimiters 4..4
+  - Layout/SpaceInsideRangeLiteral 4..4
+  - Layout/SpaceInsideReferenceBrackets 4..4
+  - Layout/SpaceInsideStringInterpolation 4..4
+  - Layout/TrailingEmptyLines 4..4
+  - Layout/TrailingWhitespace 4..4
+  - Lint/AmbiguousBlockAssociation 5..7
+  - Lint/AmbiguousOperator 5..7
+  - Lint/AmbiguousRegexpLiteral 5..7
+  - Lint/AssignmentInCondition 5..7
+  - Lint/BigDecimalNew 5..7
+  - Lint/BinaryOperatorWithIdenticalOperands 5..7
+  - Lint/BooleanSymbol 5..7
+  - Lint/CircularArgumentReference 5..7
+  - Lint/ConstantDefinitionInBlock 5..7
+  - Lint/CopDirectiveSyntax 5..7
+  - Lint/Debugger 5..7
+  - Lint/DeprecatedClassMethods 5..7
+  - Lint/DeprecatedOpenSSLConstant 5..7
+  - Lint/DisjunctiveAssignmentInConstructor 5..7
+  - Lint/DuplicateCaseCondition 5..7
+  - Lint/DuplicateElsifCondition 5..7
+  - Lint/DuplicateHashKey 5..7
+  - Lint/DuplicateMethods 5..7
+  - Lint/DuplicateRequire 5..7
+  - Lint/DuplicateRescueException 5..7
+  - Lint/EachWithObjectArgument 5..7
+  - Lint/ElseLayout 5..7
+  - Lint/EmptyConditionalBody 5..7
+  - Lint/EmptyEnsure 5..7
+  - Lint/EmptyExpression 5..7
+  - Lint/EmptyFile 5..7
+  - Lint/EmptyInterpolation 5..7
+  - Lint/EmptyWhen 5..7
+  - Lint/EnsureReturn 5..7
+  - Lint/ErbNewArguments 5..7
+  - Lint/FlipFlop 5..7
+  - Lint/FloatComparison 5..7
+  - Lint/FloatOutOfRange 5..7
+  - Lint/FormatParameterMismatch 5..7
+  - Lint/HashCompareByIdentity 5..7
+  - Lint/IdentityComparison 5..7
+  - Lint/ImplicitStringConcatenation 5..7
+  - Lint/IneffectiveAccessModifier 5..7
+  - Lint/InheritException 5..7
+  - Lint/InterpolationCheck 5..7
+  - Lint/LiteralAsCondition 5..7
+  - Lint/LiteralInInterpolation 5..7
+  - Lint/Loop 5..7
+  - Lint/MissingCopEnableDirective 5..7
+  - Lint/MissingSuper 5..7
+  - Lint/MixedRegexpCaptureTypes 5..7
+  - Lint/MultipleComparison 5..7
+  - Lint/NestedMethodDefinition 5..7
+  - Lint/NestedPercentLiteral 5..7
+  - Lint/NextWithoutAccumulator 5..7
+  - Lint/NonDeterministicRequireOrder 5..7
+  - Lint/NonLocalExitFromIterator 5..7
+  - Lint/OrderedMagicComments 5..7
+  - Lint/OutOfRangeRegexpRef 5..7
+  - Lint/ParenthesesAsGroupedExpression 5..7
+  - Lint/PercentStringArray 5..7
+  - Lint/PercentSymbolArray 5..7
+  - Lint/RaiseException 5..7
+  - Lint/RandOne 5..7
+  - Lint/RedundantCopEnableDirective 5..7
+  - Lint/RedundantRequireStatement 5..7
+  - Lint/RedundantSafeNavigation 5..7
+  - Lint/RedundantSplatExpansion 5..7
+  - Lint/RedundantStringCoercion 5..7
+  - Lint/RedundantWithIndex 5..7
+  - Lint/RedundantWithObject 5..7
+  - Lint/RegexpAsCondition 5..7
+  - Lint/RequireParentheses 5..7
+  - Lint/RescueException 5..7
+  - Lint/RescueType 5..7
+  - Lint/ReturnInVoidContext 5..7
+  - Lint/SafeNavigationConsistency 5..7
+  - Lint/SafeNavigationChain 5..7
+  - Lint/SafeNavigationWithEmpty 5..7
+  - Lint/ScriptPermission 5..7
+  - Lint/SelfAssignment 5..7
+  - Lint/SendWithMixinArgument 5..7
+  - Lint/ShadowedArgument 5..7
+  - Lint/ShadowedException 5..7
+  - Lint/StructNewOverride 5..7
+  - Lint/SuppressedException 5..7
+  - Lint/ToJSON 5..7
+  - Lint/TopLevelReturnWithArgument 5..7
+  - Lint/TrailingCommaInAttributeDeclaration 5..7
+  - Lint/UnderscorePrefixedVariableName 5..7
+  - Lint/UnifiedInteger 5..7
+  - Lint/UnreachableCode 5..7
+  - Lint/UnreachableLoop 5..7
+  - Lint/UnusedBlockArgument 5..7
+  - Lint/UnusedMethodArgument 5..7
+  - Lint/UriEscapeUnescape 5..7
+  - Lint/UriRegexp 5..7
+  - Lint/UselessAccessModifier 5..7
+  - Lint/UselessAssignment 5..7
+  - Lint/UselessElseWithoutRescue 5..7
+  - Lint/UselessMethodDefinition 5..7
+  - Lint/UselessSetterCall 5..7
+  - Lint/UselessTimes 5..7
+  - Lint/Void 5..7
+  - Metrics/CyclomaticComplexity 8..end
+  - Metrics/AbcSize 8..8 8..end
+  - Metrics/BlockLength 8..end
+  - Metrics/BlockNesting 8..end
+  - Metrics/ClassLength 8..end
+  - Metrics/MethodLength 8..end
+  - Metrics/ModuleLength 8..end
+  - Metrics/ParameterLists 8..end
+  - Metrics/PerceivedComplexity 8..end
+  opted_in:
+  - Lint
+  - Style
+  warnings: []
+  others:
+  - Style/FrozenStringLiteralComment 1 1 off
+  - Style/HashSyntax 2 2 off
+  - Lint/MissingCopEnableDirective 8 8
+  redundant:
+  - - 4:7+31
+    - Unnecessary disabling of `Layout` department, `Style` department.
+    - 68
+    - 100
+    - ''
+  - - 5:1+22
+    - Unnecessary disabling of `Lint` department.
+    - 100
+    - 123
+    - ''
+  - - 8:1+42
+    - Unnecessary disabling of `Metrics` department, `Metrics/AbcSize`.
+    - 149
+    - 192
+    - ''
+department_and_cop:
+  comments:
+  - 0 41 1 true
+  - 46 79 3 true
+  ends: {}
+  ranges:
+  - Style/AmbiguousEndlessMethodDefinition config..1 1..end
+  - Style/ArgumentsForwarding config..1 1..end
+  - Style/ArrayCoercion config..1 1..end
+  - Style/ArrayFirstLast config..1 1..end
+  - Style/ArrayIntersect config..1 1..end
+  - Style/ArrayIntersectWithSingleElement config..1 1..end
+  - Style/AsciiComments config..1 1..end
+  - Style/AutoResourceCleanup config..1 1..end
+  - Style/BitwisePredicate config..1 1..end
+  - Style/ClassMethodsDefinitions config..1 1..end
+  - Style/CollectionCompact config..1 1..end
+  - Style/CollectionMethods config..1 1..end
+  - Style/CollectionQuerying config..1 1..end
+  - Style/CombinableDefined config..1 1..end
+  - Style/ComparableBetween config..1 1..end
+  - Style/ComparableClamp config..1 1..end
+  - Style/ConcatArrayLiterals config..1 1..end
+  - Style/ConstantVisibility config..1 1..end
+  - Style/Copyright config..1 1..end
+  - Style/DataInheritance config..1 1..end
+  - Style/DateTime config..1 1..end
+  - Style/DigChain config..1 1..end
+  - Style/DirEmpty config..1 1..end
+  - Style/DirectiveScope config..1 1..end
+  - Style/DisableCopsWithinSourceCodeDirective config..1 1..end
+  - Style/DocumentationMethod config..1 1..end
+  - Style/DocumentDynamicEvalDefinition config..1 1..end
+  - Style/EmptyClassDefinition config..1 1..end
+  - Style/EmptyHeredoc config..1 1..end
+  - Style/EmptyStringInsideInterpolation config..1 1..end
+  - Style/EndlessMethod config..1 1..end
+  - Style/EnvHome config..1 1..end
+  - Style/ExactRegexpMatch config..1 1..end
+  - Style/FetchEnvVar config..1 1..end
+  - Style/FileEmpty config..1 1..end
+  - Style/FileNull config..1 1..end
+  - Style/FileOpen config..1 1..end
+  - Style/FileRead config..1 1..end
+  - Style/FileTouch config..1 1..end
+  - Style/FileWrite config..1 1..end
+  - Style/HashConversion config..1 1..end
+  - Style/HashExcept config..1 1..end
+  - Style/HashFetchChain config..1 1..end
+  - Style/HashLookupMethod config..1 1..end
+  - Style/HashSlice config..1 1..end
+  - Style/IfWithBooleanLiteralBranches config..1 1..end
+  - Style/ImplicitRuntimeError config..1 1..end
+  - Style/InPatternThen config..1 1..end
+  - Style/ReduceToHash config..1 1..end
+  - Style/InlineComment config..1 1..end
+  - Style/InvertibleUnlessCondition config..1 1..end
+  - Style/IpAddresses config..1 1..end
+  - Style/ItAssignment config..1 1..end
+  - Style/ItBlockParameter config..1 1..end
+  - Style/KeywordArgumentsMerging config..1 1..end
+  - Style/MagicCommentFormat config..1 1..end
+  - Style/MapIntoArray config..1 1..end
+  - Style/MapJoin config..1 1..end
+  - Style/MapToHash config..1 1..end
+  - Style/MapToSet config..1 1..end
+  - Style/MethodCallWithArgsParentheses config..1 1..end
+  - Style/MinMaxComparison config..1 1..end
+  - Style/ModuleMemberExistenceCheck config..1 1..end
+  - Style/MultilineInPatternThen config..1 1..end
+  - Style/NumberedParameters config..1 1..end
+  - Style/OneClassPerFile config..1 1..end
+  - Style/OpenStructUse config..1 1..end
+  - Style/OperatorMethodCall config..1 1..end
+  - Style/PartitionInsteadOfDoubleSelect config..1 1..end
+  - Style/RedundantArrayConstructor config..1 1..end
+  - Style/RedundantArrayFlatten config..1 1..end
+  - Style/RedundantConstantBase config..1 1..end
+  - Style/RedundantCurrentDirectoryInPath config..1 1..end
+  - Style/RedundantDoubleSplatHashBraces config..1 1..end
+  - Style/RedundantEach config..1 1..end
+  - Style/RedundantFilterChain config..1 1..end
+  - Style/RedundantFormat config..1 1..end
+  - Style/RedundantHeredocDelimiterQuotes config..1 1..end
+  - Style/RedundantInitialize config..1 1..end
+  - Style/RedundantInterpolationUnfreeze config..1 1..end
+  - Style/RedundantLineContinuation config..1 1..end
+  - Style/RedundantMinMaxBy config..1 1..end
+  - Style/RedundantRegexpArgument config..1 1..end
+  - Style/RedundantRegexpConstructor config..1 1..end
+  - Style/RedundantSelfAssignmentBranch config..1 1..end
+  - Style/RedundantStructKeywordInit config..1 1..end
+  - Style/RequireOrder config..1 1..end
+  - Style/ReverseFind config..1 1..end
+  - Style/SafeNavigationChainLength config..1 1..end
+  - Style/SingleLineDoEndBlock config..1 1..end
+  - Style/StaticClass config..1 1..end
+  - Style/MapCompactWithConditionalBlock config..1 1..end
+  - Style/MethodCalledOnDoEndBlock config..1 1..end
+  - Style/MissingElse config..1 1..end
+  - Style/MultilineMethodSignature config..1 1..end
+  - Style/NegatedIfElseCondition config..1 1..end
+  - Style/NegativeArrayIndex config..1 1..end
+  - Style/NestedFileDirname config..1 1..end
+  - Style/NilLambda config..1 1..end
+  - Style/NumberedParametersLimit config..1 1..end
+  - Style/ObjectThen config..1 1..end
+  - Style/OptionHash config..1 1..end
+  - Style/PredicateWithKind config..1 1..end
+  - Style/QuotedSymbols config..1 1..end
+  - Style/RedundantArgument config..1 1..end
+  - Style/RedundantStringEscape config..1 1..end
+  - Style/ReturnNil config..1 1..end
+  - Style/ReturnNilInPredicateMethodDefinition config..1 1..end
+  - Style/SelectByKind config..1 1..end
+  - Style/SelectByRange config..1 1..end
+  - Style/SelectByRegexp config..1 1..end
+  - Style/Send config..1 1..end
+  - Style/SendWithLiteralMethodName config..1 1..end
+  - Style/SingleLineBlockParams config..1 1..end
+  - Style/StringChars config..1 1..end
+  - Style/StringHashKeys config..1 1..end
+  - Style/StringMethods config..1 1..end
+  - Style/SuperArguments config..1 1..end
+  - Style/SuperWithArgsParentheses config..1 1..end
+  - Style/SwapValues config..1 1..end
+  - Style/TallyMethod config..1 1..end
+  - Style/TimeNow config..1 1..end
+  - Style/TopLevelMethodDefinition config..1 1..end
+  - Style/TrailingCommaInBlockArgs config..1 1..end
+  - Style/UnlessLogicalOperators config..1 1..end
+  - Style/YAMLFileRead config..1 1..end
+  - Style/YodaExpression config..1 1..end
+  - Style/AccessModifierDeclarations 1..end
+  - Style/AccessorGrouping 1..end
+  - Style/Alias 1..end
+  - Style/AndOr 1..end
+  - Style/ArrayJoin 1..end
+  - Style/Attr 1..end
+  - Style/BarePercentLiterals 1..end
+  - Style/BeginBlock 1..end
+  - Style/BisectedAttrAccessor 1..end
+  - Style/BlockComments 1..end
+  - Style/BlockDelimiters 1..end
+  - Style/CaseEquality 1..end
+  - Style/CaseLikeIf 1..end
+  - Style/CharacterLiteral 1..end
+  - Style/ClassAndModuleChildren 1..end
+  - Style/ClassCheck 1..end
+  - Style/ClassEqualityComparison 1..end
+  - Style/ClassMethods 1..end
+  - Style/ClassVars 1..end
+  - Style/ColonMethodCall 1..end
+  - Style/ColonMethodDefinition 1..end
+  - Style/CombinableLoops 1..end
+  - Style/CommandLiteral 1..end
+  - Style/CommentAnnotation 1..end
+  - Style/CommentedKeyword 1..end
+  - Style/ConditionalAssignment 1..end
+  - Style/DefWithParentheses 1..end
+  - Style/Dir 1..end
+  - Style/Documentation 1..end
+  - Style/DoubleNegation 1..end
+  - Style/EachForSimpleLoop 1..end
+  - Style/EachWithObject 1..end
+  - Style/EmptyBlockParameter 1..end
+  - Style/EmptyCaseCondition 1..end
+  - Style/EmptyElse 1..end
+  - Style/EmptyLambdaParameter 1..end
+  - Style/EmptyLiteral 1..end
+  - Style/EmptyMethod 1..end
+  - Style/Encoding 1..end
+  - Style/EndBlock 1..end
+  - Style/EvalWithLocation 1..end
+  - Style/EvenOdd 1..end
+  - Style/ExpandPathArguments 1..end
+  - Style/ExplicitBlockArgument 1..end
+  - Style/ExponentialNotation 1..end
+  - Style/FloatDivision 1..end
+  - Style/For 1..end
+  - Style/FormatString 1..end
+  - Style/FormatStringToken 1..end
+  - Style/FrozenStringLiteralComment 1..end
+  - Style/GlobalStdStream 1..end
+  - Style/GlobalVars 1..end
+  - Style/GuardClause 1..end
+  - Style/HashAsLastArrayItem 1..end
+  - Style/HashEachMethods 1..end
+  - Style/HashLikeCase 1..end
+  - Style/HashSyntax 1..1 1..3
+  - Style/HashTransformKeys 1..end
+  - Style/HashTransformValues 1..end
+  - Style/IdenticalConditionalBranches 1..end
+  - Style/IfInsideElse 1..end
+  - Style/IfUnlessModifier 1..end
+  - Style/IfUnlessModifierOfIfUnless 1..end
+  - Style/IfWithSemicolon 1..end
+  - Style/InfiniteLoop 1..end
+  - Style/InverseMethods 1..end
+  - Style/KeywordParametersOrder 1..end
+  - Style/Lambda 1..end
+  - Style/LambdaCall 1..end
+  - Style/LineEndConcatenation 1..end
+  - Style/MethodCallWithoutArgsParentheses 1..end
+  - Style/RedundantAssignment 1..end
+  - Style/RedundantFetchBlock 1..end
+  - Style/RedundantFileExtensionInRequire 1..end
+  - Style/RedundantSelfAssignment 1..end
+  - Style/SoleNestedConditional 1..end
+  - Style/MethodDefParentheses 1..end
+  - Style/MinMax 1..end
+  - Style/MissingRespondToMissing 1..end
+  - Style/MixinGrouping 1..end
+  - Style/MixinUsage 1..end
+  - Style/ModuleFunction 1..end
+  - Style/MultilineBlockChain 1..end
+  - Style/MultilineIfThen 1..end
+  - Style/MultilineIfModifier 1..end
+  - Style/MultilineMemoization 1..end
+  - Style/MultilineTernaryOperator 1..end
+  - Style/MultilineWhenThen 1..end
+  - Style/MultipleComparison 1..end
+  - Style/MutableConstant 1..end
+  - Style/NegatedIf 1..end
+  - Style/NegatedUnless 1..end
+  - Style/NegatedWhile 1..end
+  - Style/NestedModifier 1..end
+  - Style/NestedParenthesizedCalls 1..end
+  - Style/NestedTernaryOperator 1..end
+  - Style/Next 1..end
+  - Style/NilComparison 1..end
+  - Style/NonNilCheck 1..end
+  - Style/Not 1..end
+  - Style/NumericLiterals 1..end
+  - Style/NumericLiteralPrefix 1..end
+  - Style/NumericPredicate 1..end
+  - Style/OneLineConditional 1..end
+  - Style/OrAssignment 1..end
+  - Style/OptionalArguments 1..end
+  - Style/OptionalBooleanParameter 1..end
+  - Style/ParallelAssignment 1..end
+  - Style/ParenthesesAroundCondition 1..end
+  - Style/PercentLiteralDelimiters 1..end
+  - Style/PercentQLiterals 1..end
+  - Style/PerlBackrefs 1..end
+  - Style/PreferredHashMethods 1..end
+  - Style/Proc 1..end
+  - Style/RaiseArgs 1..end
+  - Style/RandomWithOffset 1..end
+  - Style/RedundantBegin 1..end
+  - Style/RedundantCapitalW 1..end
+  - Style/RedundantCondition 1..end
+  - Style/RedundantConditional 1..end
+  - Style/RedundantException 1..end
+  - Style/RedundantFreeze 1..end
+  - Style/RedundantInterpolation 1..end
+  - Style/RedundantParentheses 1..end
+  - Style/RedundantPercentQ 1..end
+  - Style/RedundantRegexpCharacterClass 1..end
+  - Style/RedundantRegexpEscape 1..end
+  - Style/RedundantReturn 1..end
+  - Style/RedundantSelf 1..end
+  - Style/RedundantSort 1..end
+  - Style/RedundantSortBy 1..end
+  - Style/RegexpLiteral 1..end
+  - Style/RescueModifier 1..end
+  - Style/RescueStandardError 1..end
+  - Style/SafeNavigation 1..end
+  - Style/Sample 1..end
+  - Style/SelfAssignment 1..end
+  - Style/Semicolon 1..end
+  - Style/SignalException 1..end
+  - Style/SingleArgumentDig 1..end
+  - Style/SingleLineMethods 1..end
+  - Style/SlicingWithRange 1..end
+  - Style/SpecialGlobalVars 1..end
+  - Style/StabbyLambdaParentheses 1..end
+  - Style/StderrPuts 1..end
+  - Style/StringConcatenation 1..end
+  - Style/StringLiterals 1..end
+  - Style/StringLiteralsInInterpolation 1..end
+  - Style/Strip 1..end
+  - Style/StructInheritance 1..end
+  - Style/SymbolArray 1..end
+  - Style/SymbolLiteral 1..end
+  - Style/SymbolProc 1..end
+  - Style/TernaryParentheses 1..end
+  - Style/TrailingBodyOnClass 1..end
+  - Style/TrailingBodyOnMethodDefinition 1..end
+  - Style/TrailingBodyOnModule 1..end
+  - Style/TrailingCommaInArguments 1..end
+  - Style/TrailingCommaInArrayLiteral 1..end
+  - Style/TrailingCommaInHashLiteral 1..end
+  - Style/TrailingMethodEndStatement 1..end
+  - Style/TrailingUnderscoreVariable 1..end
+  - Style/TrivialAccessors 1..end
+  - Style/UnlessElse 1..end
+  - Style/UnpackFirst 1..end
+  - Style/VariableInterpolation 1..end
+  - Style/WhenThen 1..end
+  - Style/WhileUntilDo 1..end
+  - Style/WhileUntilModifier 1..end
+  - Style/WordArray 1..end
+  - Style/YodaCondition 1..end
+  - Style/ZeroLengthPredicate 1..end
+  opted_in:
+  - Style/HashSyntax
+  warnings: []
+  others:
+  - Lint/MissingCopEnableDirective 1 1
+  - Style/FrozenStringLiteralComment 1 1 off
+  redundant:
+  - - 1:26+16
+    - Unnecessary disabling of `Style/HashSyntax`.
+    - 23
+    - 41
+    - ''
+syntax_cop:
+  comments:
+  - 4 33 1 false
+  - 38 78 2 false
+  ends: {}
+  ranges:
+  - Style/Not 2..2
+  opted_in: []
+  warnings: []
+  others:
+  - Style/FrozenStringLiteralComment 1 1
+  redundant:
+  - - 2:36+9
+    - Unnecessary disabling of `Style/Not`.
+    - 67
+    - 78
+    - ''
+bare_and_wrong_names:
+  comments:
+  - 4 32 1 false
+  - 37 70 2 false
+  - 75 109 3 false
+  - 114 136 4 false
+  - 141 168 5 false
+  - 173 211 6 false
+  ends: {}
+  ranges:
+  - Style/HashSyntax 1..1
+  - Lint/HashSyntax 2..2
+  - Style/HashSintax 3..3
+  - Nope 4..4
+  - style/not 5..5
+  - Style/Not 6..6
+  - Nope/Nope 6..6
+  opted_in: []
+  warnings:
+  - 'x.rb: Warning: no department given for HashSyntax. Run `rubocop -a --only Migration/DepartmentName` to fix.'
+  others:
+  - Style/FrozenStringLiteralComment 1 1
+  - Migration/DepartmentName 1 1
+  - Lint/CopDirectiveSyntax 3 3
+  - Lint/CopDirectiveSyntax 4 4
+  - Migration/DepartmentName 4 4
+  - Lint/CopDirectiveSyntax 5 5
+  - Lint/CopDirectiveSyntax 6 6
+  redundant:
+  - - 1:5+28
+    - Unnecessary disabling of `Style/HashSyntax`.
+    - 3
+    - 32
+    - ''
+  - - 2:5+33
+    - Unnecessary disabling of `Lint/HashSyntax` (did you mean `Style/HashSyntax`?).
+  - - 3:5+34
+    - Unnecessary disabling of `Style/HashSintax` (did you mean `Style/HashSyntax`?).
+  - - 4:5+22
+    - Unnecessary disabling of `Nope` (unknown cop).
+  - - 5:5+27
+    - Unnecessary disabling of `style/not` (did you mean `Style/Not`?).
+  - - 6:5+38
+    - Unnecessary disabling of `Nope/Nope` (unknown cop), `Style/Not`.
+repeated:
+  comments:
+  - 0 34 1 true
+  - 39 73 3 true
+  - 90 123 5 true
+  - 131 158 7 true
+  - 163 190 8 false
+  - 191 212 9 true
+  ends: {}
+  ranges:
+  - Bundler/GemComment config..9 9..end
+  - Bundler/GemVersion config..9 9..end
+  - Gemspec/AddRuntimeDependency config..9 9..end
+  - Gemspec/AttributeAssignment config..9 9..end
+  - Gemspec/DependencyVersion config..9 9..end
+  - Gemspec/DeprecatedAttributeAssignment config..9 9..end
+  - Gemspec/DevelopmentDependencies config..9 9..end
+  - Gemspec/RequireMFA config..9 9..end
+  - Layout/ClassStructure config..9 9..end
+  - Layout/EmptyLineAfterMultilineCondition config..9 9..end
+  - Layout/EmptyLinesAfterModuleInclusion config..9 9..end
+  - Layout/FirstArrayElementLineBreak config..9 9..end
+  - Layout/FirstHashElementLineBreak config..9 9..end
+  - Layout/FirstMethodArgumentLineBreak config..9 9..end
+  - Layout/FirstMethodParameterLineBreak config..9 9..end
+  - Layout/HeredocArgumentClosingParenthesis config..9 9..end
+  - Layout/LineContinuationLeadingSpace config..9 9..end
+  - Layout/LineContinuationSpacing config..9 9..end
+  - Layout/LineEndStringConcatenationIndentation config..9 9..end
+  - Layout/MultilineArrayLineBreaks config..9 9..end
+  - Layout/MultilineAssignmentLayout config..9 9..end
+  - Layout/MultilineHashKeyLineBreaks config..9 9..end
+  - Layout/MultilineMethodArgumentLineBreaks config..9 9..end
+  - Layout/MultilineMethodParameterLineBreaks config..9 9..end
+  - Layout/RedundantLineBreak config..9 9..end
+  - Layout/SingleLineBlockChain config..9 9..end
+  - Layout/SpaceBeforeBrackets config..9 9..end
+  - Lint/AmbiguousAssignment config..9 9..end
+  - Lint/AmbiguousOperatorPrecedence config..9 9..end
+  - Lint/AmbiguousRange config..9 9..end
+  - Lint/ArgumentMismatch config..9 9..end
+  - Lint/ArrayLiteralInRegexp config..9 9..end
+  - Lint/ConstantOverwrittenInRescue config..9 9..end
+  - Lint/ConstantReassignment config..9 9..end
+  - Lint/ConstantResolution config..9 9..end
+  - Lint/DataDefineOverride config..9 9..end
+  - Lint/DeprecatedConstants config..9 9..end
+  - Lint/DeprecatedReference config..9 9..end
+  - Lint/DuplicateBranch config..9 9..end
+  - Lint/DuplicateMagicComment config..9 9..end
+  - Lint/DuplicateMatchPattern config..9 9..end
+  - Lint/DuplicateRegexpCharacterClassElement config..9 9..end
+  - Lint/DuplicateSetElement config..9 9..end
+  - Lint/EmptyBlock config..9 9..end
+  - Lint/EmptyClass config..9 9..end
+  - Lint/EmptyInPattern config..9 9..end
+  - Lint/SharedMutableDefault config..9 9..end
+  - Lint/HashNewWithKeywordArgumentsAsDefault config..9 9..end
+  - Lint/HeredocMethodCallPosition config..9 9..end
+  - Lint/IncompatibleIoSelectWithFiberScheduler config..9 9..end
+  - Lint/ItWithoutArgumentsInBlock config..9 9..end
+  - Lint/LambdaWithoutLiteralBlock config..9 9..end
+  - Lint/LiteralAssignmentInCondition config..9 9..end
+  - Lint/MisplacedMagicComment config..9 9..end
+  - Lint/MixedCaseRange config..9 9..end
+  - Lint/NameTypo config..9 9..end
+  - Lint/NoReturnInBeginEndBlocks config..9 9..end
+  - Lint/NonAtomicFileOperation config..9 9..end
+  - Lint/NumberConversion config..9 9..end
+  - Lint/NumberedParameterAssignment config..9 9..end
+  - Lint/NumericOperationWithConstantResult config..9 9..end
+  - Lint/OrAssignmentToConstant config..9 9..end
+  - Lint/RedundantDirGlobSort config..9 9..end
+  - Lint/RedundantRegexpQuantifiers config..9 9..end
+  - Lint/RedundantTypeConversion config..9 9..end
+  - Lint/RefinementImportMethods config..9 9..end
+  - Lint/RequireRangeParentheses config..9 9..end
+  - Lint/RequireRelativeSelfPath config..9 9..end
+  - Lint/ShadowingOuterLocalVariable config..9 9..end
+  - Lint/SuperArgumentMismatch config..9 9..end
+  - Lint/SuppressedExceptionInNumberConversion config..9 9..end
+  - Lint/SymbolConversion config..9 9..end
+  - Lint/ToEnumArguments config..9 9..end
+  - Lint/TripleQuotes config..9 9..end
+  - Lint/UnescapedBracketInRegexp config..9 9..end
+  - Lint/UnexpectedBlockArity config..9 9..end
+  - Lint/UnmodifiedReduceAccumulator config..9 9..end
+  - Lint/UnreachablePatternBranch config..9 9..end
+  - Lint/UnusedPrivateMethod config..9 9..end
+  - Lint/UselessConstantScoping config..9 9..end
+  - Lint/UselessDefaultValueArgument config..9 9..end
+  - Lint/UselessDefined config..9 9..end
+  - Lint/UselessNumericOperation config..9 9..end
+  - Lint/UselessOr config..9 9..end
+  - Lint/UselessRescue config..9 9..end
+  - Lint/UselessRuby2Keywords config..9 9..end
+  - Metrics/CollectionLiteralLength config..9 9..end
+  - Naming/BlockForwarding config..9 9..end
+  - Naming/InclusiveLanguage config..9 9..end
+  - Naming/PredicateMethod config..9 9..end
+  - Security/CompoundHash config..9 9..end
+  - Security/IoMethods config..9 9..end
+  - Style/AmbiguousEndlessMethodDefinition config..9 9..end
+  - Style/ArgumentsForwarding config..9 9..end
+  - Style/ArrayCoercion config..9 9..end
+  - Style/ArrayFirstLast config..9 9..end
+  - Style/ArrayIntersect config..9 9..end
+  - Style/ArrayIntersectWithSingleElement config..9 9..end
+  - Style/AsciiComments config..9 9..end
+  - Style/AutoResourceCleanup config..9 9..end
+  - Style/BitwisePredicate config..9 9..end
+  - Style/ClassMethodsDefinitions config..9 9..end
+  - Style/CollectionCompact config..9 9..end
+  - Style/CollectionMethods config..9 9..end
+  - Style/CollectionQuerying config..9 9..end
+  - Style/CombinableDefined config..9 9..end
+  - Style/ComparableBetween config..9 9..end
+  - Style/ComparableClamp config..9 9..end
+  - Style/ConcatArrayLiterals config..9 9..end
+  - Style/ConstantVisibility config..9 9..end
+  - Style/Copyright config..9 9..end
+  - Style/DataInheritance config..9 9..end
+  - Style/DateTime config..9 9..end
+  - Style/DigChain config..9 9..end
+  - Style/DirEmpty config..9 9..end
+  - Style/DirectiveScope config..9 9..end
+  - Style/DisableCopsWithinSourceCodeDirective config..9 9..end
+  - Style/DocumentationMethod config..9 9..end
+  - Style/DocumentDynamicEvalDefinition config..9 9..end
+  - Style/EmptyClassDefinition config..9 9..end
+  - Style/EmptyHeredoc config..9 9..end
+  - Style/EmptyStringInsideInterpolation config..9 9..end
+  - Style/EndlessMethod config..9 9..end
+  - Style/EnvHome config..9 9..end
+  - Style/ExactRegexpMatch config..9 9..end
+  - Style/FetchEnvVar config..9 9..end
+  - Style/FileEmpty config..9 9..end
+  - Style/FileNull config..9 9..end
+  - Style/FileOpen config..9 9..end
+  - Style/FileRead config..9 9..end
+  - Style/FileTouch config..9 9..end
+  - Style/FileWrite config..9 9..end
+  - Style/HashConversion config..9 9..end
+  - Style/HashExcept config..9 9..end
+  - Style/HashFetchChain config..9 9..end
+  - Style/HashLookupMethod config..9 9..end
+  - Style/HashSlice config..9 9..end
+  - Style/IfWithBooleanLiteralBranches config..9 9..end
+  - Style/ImplicitRuntimeError config..9 9..end
+  - Style/InPatternThen config..9 9..end
+  - Style/ReduceToHash config..9 9..end
+  - Style/InlineComment config..9 9..end
+  - Style/InvertibleUnlessCondition config..9 9..end
+  - Style/IpAddresses config..9 9..end
+  - Style/ItAssignment config..9 9..end
+  - Style/ItBlockParameter config..9 9..end
+  - Style/KeywordArgumentsMerging config..9 9..end
+  - Style/MagicCommentFormat config..9 9..end
+  - Style/MapIntoArray config..9 9..end
+  - Style/MapJoin config..9 9..end
+  - Style/MapToHash config..9 9..end
+  - Style/MapToSet config..9 9..end
+  - Style/MethodCallWithArgsParentheses config..9 9..end
+  - Style/MinMaxComparison config..9 9..end
+  - Style/ModuleMemberExistenceCheck config..9 9..end
+  - Style/MultilineInPatternThen config..9 9..end
+  - Style/NumberedParameters config..9 9..end
+  - Style/OneClassPerFile config..9 9..end
+  - Style/OpenStructUse config..9 9..end
+  - Style/OperatorMethodCall config..9 9..end
+  - Style/PartitionInsteadOfDoubleSelect config..9 9..end
+  - Style/RedundantArrayConstructor config..9 9..end
+  - Style/RedundantArrayFlatten config..9 9..end
+  - Style/RedundantConstantBase config..9 9..end
+  - Style/RedundantCurrentDirectoryInPath config..9 9..end
+  - Style/RedundantDoubleSplatHashBraces config..9 9..end
+  - Style/RedundantEach config..9 9..end
+  - Style/RedundantFilterChain config..9 9..end
+  - Style/RedundantFormat config..9 9..end
+  - Style/RedundantHeredocDelimiterQuotes config..9 9..end
+  - Style/RedundantInitialize config..9 9..end
+  - Style/RedundantInterpolationUnfreeze config..9 9..end
+  - Style/RedundantLineContinuation config..9 9..end
+  - Style/RedundantMinMaxBy config..9 9..end
+  - Style/RedundantRegexpArgument config..9 9..end
+  - Style/RedundantRegexpConstructor config..9 9..end
+  - Style/RedundantSelfAssignmentBranch config..9 9..end
+  - Style/RedundantStructKeywordInit config..9 9..end
+  - Style/RequireOrder config..9 9..end
+  - Style/ReverseFind config..9 9..end
+  - Style/SafeNavigationChainLength config..9 9..end
+  - Style/SingleLineDoEndBlock config..9 9..end
+  - Style/StaticClass config..9 9..end
+  - Style/MapCompactWithConditionalBlock config..9 9..end
+  - Style/MethodCalledOnDoEndBlock config..9 9..end
+  - Style/MissingElse config..9 9..end
+  - Style/MultilineMethodSignature config..9 9..end
+  - Style/NegatedIfElseCondition config..9 9..end
+  - Style/NegativeArrayIndex config..9 9..end
+  - Style/NestedFileDirname config..9 9..end
+  - Style/NilLambda config..9 9..end
+  - Style/NumberedParametersLimit config..9 9..end
+  - Style/ObjectThen config..9 9..end
+  - Style/OptionHash config..9 9..end
+  - Style/PredicateWithKind config..9 9..end
+  - Style/QuotedSymbols config..9 9..end
+  - Style/RedundantArgument config..9 9..end
+  - Style/RedundantStringEscape config..9 9..end
+  - Style/ReturnNil config..9 9..end
+  - Style/ReturnNilInPredicateMethodDefinition config..9 9..end
+  - Style/SelectByKind config..9 9..end
+  - Style/SelectByRange config..9 9..end
+  - Style/SelectByRegexp config..9 9..end
+  - Style/Send config..9 9..end
+  - Style/SendWithLiteralMethodName config..9 9..end
+  - Style/SingleLineBlockParams config..9 9..end
+  - Style/StringChars config..9 9..end
+  - Style/StringHashKeys config..9 9..end
+  - Style/StringMethods config..9 9..end
+  - Style/SuperArguments config..9 9..end
+  - Style/SuperWithArgsParentheses config..9 9..end
+  - Style/SwapValues config..9 9..end
+  - Style/TallyMethod config..9 9..end
+  - Style/TimeNow config..9 9..end
+  - Style/TopLevelMethodDefinition config..9 9..end
+  - Style/TrailingCommaInBlockArgs config..9 9..end
+  - Style/UnlessLogicalOperators config..9 9..end
+  - Style/YAMLFileRead config..9 9..end
+  - Style/YodaExpression config..9 9..end
+  - Style/HashSyntax 1..3 3..5 9..end
+  - Style/Not 8..8 7..9 9..end
+  - Bundler/DuplicatedGem 9..end
+  - Bundler/DuplicatedGroup 9..end
+  - Bundler/GemFilename 9..end
+  - Bundler/InsecureProtocolSource 9..end
+  - Bundler/OrderedGems 9..end
+  - Gemspec/DuplicatedAssignment 9..end
+  - Gemspec/OrderedDependencies 9..end
+  - Gemspec/RequiredRubyVersion 9..end
+  - Gemspec/RubyVersionGlobalsUsage 9..end
+  - Layout/AccessModifierIndentation 9..end
+  - Layout/ArgumentAlignment 9..end
+  - Layout/ArrayAlignment 9..end
+  - Layout/AssignmentIndentation 9..end
+  - Layout/BeginEndAlignment 9..end
+  - Layout/BlockAlignment 9..end
+  - Layout/BlockEndNewline 9..end
+  - Layout/CaseIndentation 9..end
+  - Layout/ClosingHeredocIndentation 9..end
+  - Layout/ClosingParenthesisIndentation 9..end
+  - Layout/CommentIndentation 9..end
+  - Layout/ConditionPosition 9..end
+  - Layout/DefEndAlignment 9..end
+  - Layout/DotPosition 9..end
+  - Layout/ElseAlignment 9..end
+  - Layout/EmptyComment 9..end
+  - Layout/EmptyLineAfterGuardClause 9..end
+  - Layout/EmptyLineAfterMagicComment 9..end
+  - Layout/EmptyLineBetweenDefs 9..end
+  - Layout/EmptyLinesAroundAccessModifier 9..end
+  - Layout/EmptyLinesAroundArguments 9..end
+  - Layout/EmptyLinesAroundAttributeAccessor 9..end
+  - Layout/EmptyLinesAroundBeginBody 9..end
+  - Layout/EmptyLinesAroundBlockBody 9..end
+  - Layout/EmptyLinesAroundClassBody 9..end
+  - Layout/EmptyLinesAroundExceptionHandlingKeywords 9..end
+  - Layout/EmptyLinesAroundMethodBody 9..end
+  - Layout/EmptyLinesAroundModuleBody 9..end
+  - Layout/EmptyLines 9..end
+  - Layout/EndAlignment 9..end
+  - Layout/EndOfLine 9..end
+  - Layout/ExtraSpacing 9..end
+  - Layout/FirstArgumentIndentation 9..end
+  - Layout/FirstArrayElementIndentation 9..end
+  - Layout/FirstHashElementIndentation 9..end
+  - Layout/FirstParameterIndentation 9..end
+  - Layout/HashAlignment 9..end
+  - Layout/HeredocIndentation 9..end
+  - Layout/IndentationConsistency 9..end
+  - Layout/IndentationStyle 9..end
+  - Layout/IndentationWidth 9..end
+  - Layout/InitialIndentation 9..end
+  - Layout/LeadingCommentSpace 9..end
+  - Layout/LeadingEmptyLines 9..end
+  - Layout/LineLength 9..end
+  - Layout/MultilineArrayBraceLayout 9..end
+  - Layout/MultilineBlockLayout 9..end
+  - Layout/MultilineHashBraceLayout 9..end
+  - Layout/MultilineMethodCallBraceLayout 9..end
+  - Layout/MultilineMethodCallIndentation 9..end
+  - Layout/MultilineMethodDefinitionBraceLayout 9..end
+  - Layout/MultilineOperationIndentation 9..end
+  - Layout/ParameterAlignment 9..end
+  - Layout/RescueEnsureAlignment 9..end
+  - Layout/SpaceAfterColon 9..end
+  - Layout/SpaceAfterComma 9..end
+  - Layout/SpaceAfterMethodName 9..end
+  - Layout/SpaceAfterNot 9..end
+  - Layout/SpaceAfterSemicolon 9..end
+  - Layout/SpaceAroundBlockParameters 9..end
+  - Layout/SpaceAroundEqualsInParameterDefault 9..end
+  - Layout/SpaceAroundKeyword 9..end
+  - Layout/SpaceAroundMethodCallOperator 9..end
+  - Layout/SpaceAroundOperators 9..end
+  - Layout/SpaceBeforeBlockBraces 9..end
+  - Layout/SpaceBeforeComma 9..end
+  - Layout/SpaceBeforeComment 9..end
+  - Layout/SpaceBeforeFirstArg 9..end
+  - Layout/SpaceBeforeSemicolon 9..end
+  - Layout/SpaceInLambdaLiteral 9..end
+  - Layout/SpaceInsideArrayPercentLiteral 9..end
+  - Layout/SpaceInsideArrayLiteralBrackets 9..end
+  - Layout/SpaceInsideBlockBraces 9..end
+  - Layout/SpaceInsideHashLiteralBraces 9..end
+  - Layout/SpaceInsideParens 9..end
+  - Layout/SpaceInsidePercentLiteralDelimiters 9..end
+  - Layout/SpaceInsideRangeLiteral 9..end
+  - Layout/SpaceInsideReferenceBrackets 9..end
+  - Layout/SpaceInsideStringInterpolation 9..end
+  - Layout/TrailingEmptyLines 9..end
+  - Layout/TrailingWhitespace 9..end
+  - Lint/AmbiguousBlockAssociation 9..end
+  - Lint/AmbiguousOperator 9..end
+  - Lint/AmbiguousRegexpLiteral 9..end
+  - Lint/AssignmentInCondition 9..end
+  - Lint/BigDecimalNew 9..end
+  - Lint/BinaryOperatorWithIdenticalOperands 9..end
+  - Lint/BooleanSymbol 9..end
+  - Lint/CircularArgumentReference 9..end
+  - Lint/ConstantDefinitionInBlock 9..end
+  - Lint/CopDirectiveSyntax 9..end
+  - Lint/Debugger 9..end
+  - Lint/DeprecatedClassMethods 9..end
+  - Lint/DeprecatedOpenSSLConstant 9..end
+  - Lint/DisjunctiveAssignmentInConstructor 9..end
+  - Lint/DuplicateCaseCondition 9..end
+  - Lint/DuplicateElsifCondition 9..end
+  - Lint/DuplicateHashKey 9..end
+  - Lint/DuplicateMethods 9..end
+  - Lint/DuplicateRequire 9..end
+  - Lint/DuplicateRescueException 9..end
+  - Lint/EachWithObjectArgument 9..end
+  - Lint/ElseLayout 9..end
+  - Lint/EmptyConditionalBody 9..end
+  - Lint/EmptyEnsure 9..end
+  - Lint/EmptyExpression 9..end
+  - Lint/EmptyFile 9..end
+  - Lint/EmptyInterpolation 9..end
+  - Lint/EmptyWhen 9..end
+  - Lint/EnsureReturn 9..end
+  - Lint/ErbNewArguments 9..end
+  - Lint/FlipFlop 9..end
+  - Lint/FloatComparison 9..end
+  - Lint/FloatOutOfRange 9..end
+  - Lint/FormatParameterMismatch 9..end
+  - Lint/HashCompareByIdentity 9..end
+  - Lint/IdentityComparison 9..end
+  - Lint/ImplicitStringConcatenation 9..end
+  - Lint/IneffectiveAccessModifier 9..end
+  - Lint/InheritException 9..end
+  - Lint/InterpolationCheck 9..end
+  - Lint/LiteralAsCondition 9..end
+  - Lint/LiteralInInterpolation 9..end
+  - Lint/Loop 9..end
+  - Lint/MissingCopEnableDirective 9..end
+  - Lint/MissingSuper 9..end
+  - Lint/MixedRegexpCaptureTypes 9..end
+  - Lint/MultipleComparison 9..end
+  - Lint/NestedMethodDefinition 9..end
+  - Lint/NestedPercentLiteral 9..end
+  - Lint/NextWithoutAccumulator 9..end
+  - Lint/NonDeterministicRequireOrder 9..end
+  - Lint/NonLocalExitFromIterator 9..end
+  - Lint/OrderedMagicComments 9..end
+  - Lint/OutOfRangeRegexpRef 9..end
+  - Lint/ParenthesesAsGroupedExpression 9..end
+  - Lint/PercentStringArray 9..end
+  - Lint/PercentSymbolArray 9..end
+  - Lint/RaiseException 9..end
+  - Lint/RandOne 9..end
+  - Lint/RedundantCopEnableDirective 9..end
+  - Lint/RedundantRequireStatement 9..end
+  - Lint/RedundantSafeNavigation 9..end
+  - Lint/RedundantSplatExpansion 9..end
+  - Lint/RedundantStringCoercion 9..end
+  - Lint/RedundantWithIndex 9..end
+  - Lint/RedundantWithObject 9..end
+  - Lint/RegexpAsCondition 9..end
+  - Lint/RequireParentheses 9..end
+  - Lint/RescueException 9..end
+  - Lint/RescueType 9..end
+  - Lint/ReturnInVoidContext 9..end
+  - Lint/SafeNavigationConsistency 9..end
+  - Lint/SafeNavigationChain 9..end
+  - Lint/SafeNavigationWithEmpty 9..end
+  - Lint/ScriptPermission 9..end
+  - Lint/SelfAssignment 9..end
+  - Lint/SendWithMixinArgument 9..end
+  - Lint/ShadowedArgument 9..end
+  - Lint/ShadowedException 9..end
+  - Lint/StructNewOverride 9..end
+  - Lint/SuppressedException 9..end
+  - Lint/ToJSON 9..end
+  - Lint/TopLevelReturnWithArgument 9..end
+  - Lint/TrailingCommaInAttributeDeclaration 9..end
+  - Lint/UnderscorePrefixedVariableName 9..end
+  - Lint/UnifiedInteger 9..end
+  - Lint/UnreachableCode 9..end
+  - Lint/UnreachableLoop 9..end
+  - Lint/UnusedBlockArgument 9..end
+  - Lint/UnusedMethodArgument 9..end
+  - Lint/UriEscapeUnescape 9..end
+  - Lint/UriRegexp 9..end
+  - Lint/UselessAccessModifier 9..end
+  - Lint/UselessAssignment 9..end
+  - Lint/UselessElseWithoutRescue 9..end
+  - Lint/UselessMethodDefinition 9..end
+  - Lint/UselessSetterCall 9..end
+  - Lint/UselessTimes 9..end
+  - Lint/Void 9..end
+  - Metrics/CyclomaticComplexity 9..end
+  - Metrics/AbcSize 9..end
+  - Metrics/BlockLength 9..end
+  - Metrics/BlockNesting 9..end
+  - Metrics/ClassLength 9..end
+  - Metrics/MethodLength 9..end
+  - Metrics/ModuleLength 9..end
+  - Metrics/ParameterLists 9..end
+  - Metrics/PerceivedComplexity 9..end
+  - Migration/DepartmentName 9..end
+  - Naming/AccessorMethodName 9..end
+  - Naming/AsciiIdentifiers 9..end
+  - Naming/BlockParameterName 9..end
+  - Naming/ClassAndModuleCamelCase 9..end
+  - Naming/ConstantName 9..end
+  - Naming/FileName 9..end
+  - Naming/HeredocDelimiterCase 9..end
+  - Naming/HeredocDelimiterNaming 9..end
+  - Naming/MemoizedInstanceVariableName 9..end
+  - Naming/MethodName 9..end
+  - Naming/MethodParameterName 9..end
+  - Naming/BinaryOperatorParameterName 9..end
+  - Naming/PredicatePrefix 9..end
+  - Naming/RescuedExceptionsVariableName 9..end
+  - Naming/VariableName 9..end
+  - Naming/VariableNumber 9..end
+  - Security/Eval 9..end
+  - Security/JSONLoad 9..end
+  - Security/MarshalLoad 9..end
+  - Security/Open 9..end
+  - Security/YAMLLoad 9..end
+  - Style/AccessModifierDeclarations 9..end
+  - Style/AccessorGrouping 9..end
+  - Style/Alias 9..end
+  - Style/AndOr 9..end
+  - Style/ArrayJoin 9..end
+  - Style/Attr 9..end
+  - Style/BarePercentLiterals 9..end
+  - Style/BeginBlock 9..end
+  - Style/BisectedAttrAccessor 9..end
+  - Style/BlockComments 9..end
+  - Style/BlockDelimiters 9..end
+  - Style/CaseEquality 9..end
+  - Style/CaseLikeIf 9..end
+  - Style/CharacterLiteral 9..end
+  - Style/ClassAndModuleChildren 9..end
+  - Style/ClassCheck 9..end
+  - Style/ClassEqualityComparison 9..end
+  - Style/ClassMethods 9..end
+  - Style/ClassVars 9..end
+  - Style/ColonMethodCall 9..end
+  - Style/ColonMethodDefinition 9..end
+  - Style/CombinableLoops 9..end
+  - Style/CommandLiteral 9..end
+  - Style/CommentAnnotation 9..end
+  - Style/CommentedKeyword 9..end
+  - Style/ConditionalAssignment 9..end
+  - Style/DefWithParentheses 9..end
+  - Style/Dir 9..end
+  - Style/Documentation 9..end
+  - Style/DoubleNegation 9..end
+  - Style/EachForSimpleLoop 9..end
+  - Style/EachWithObject 9..end
+  - Style/EmptyBlockParameter 9..end
+  - Style/EmptyCaseCondition 9..end
+  - Style/EmptyElse 9..end
+  - Style/EmptyLambdaParameter 9..end
+  - Style/EmptyLiteral 9..end
+  - Style/EmptyMethod 9..end
+  - Style/Encoding 9..end
+  - Style/EndBlock 9..end
+  - Style/EvalWithLocation 9..end
+  - Style/EvenOdd 9..end
+  - Style/ExpandPathArguments 9..end
+  - Style/ExplicitBlockArgument 9..end
+  - Style/ExponentialNotation 9..end
+  - Style/FloatDivision 9..end
+  - Style/For 9..end
+  - Style/FormatString 9..end
+  - Style/FormatStringToken 9..end
+  - Style/FrozenStringLiteralComment 9..end
+  - Style/GlobalStdStream 9..end
+  - Style/GlobalVars 9..end
+  - Style/GuardClause 9..end
+  - Style/HashAsLastArrayItem 9..end
+  - Style/HashEachMethods 9..end
+  - Style/HashLikeCase 9..end
+  - Style/HashTransformKeys 9..end
+  - Style/HashTransformValues 9..end
+  - Style/IdenticalConditionalBranches 9..end
+  - Style/IfInsideElse 9..end
+  - Style/IfUnlessModifier 9..end
+  - Style/IfUnlessModifierOfIfUnless 9..end
+  - Style/IfWithSemicolon 9..end
+  - Style/InfiniteLoop 9..end
+  - Style/InverseMethods 9..end
+  - Style/KeywordParametersOrder 9..end
+  - Style/Lambda 9..end
+  - Style/LambdaCall 9..end
+  - Style/LineEndConcatenation 9..end
+  - Style/MethodCallWithoutArgsParentheses 9..end
+  - Style/RedundantAssignment 9..end
+  - Style/RedundantFetchBlock 9..end
+  - Style/RedundantFileExtensionInRequire 9..end
+  - Style/RedundantSelfAssignment 9..end
+  - Style/SoleNestedConditional 9..end
+  - Style/MethodDefParentheses 9..end
+  - Style/MinMax 9..end
+  - Style/MissingRespondToMissing 9..end
+  - Style/MixinGrouping 9..end
+  - Style/MixinUsage 9..end
+  - Style/ModuleFunction 9..end
+  - Style/MultilineBlockChain 9..end
+  - Style/MultilineIfThen 9..end
+  - Style/MultilineIfModifier 9..end
+  - Style/MultilineMemoization 9..end
+  - Style/MultilineTernaryOperator 9..end
+  - Style/MultilineWhenThen 9..end
+  - Style/MultipleComparison 9..end
+  - Style/MutableConstant 9..end
+  - Style/NegatedIf 9..end
+  - Style/NegatedUnless 9..end
+  - Style/NegatedWhile 9..end
+  - Style/NestedModifier 9..end
+  - Style/NestedParenthesizedCalls 9..end
+  - Style/NestedTernaryOperator 9..end
+  - Style/Next 9..end
+  - Style/NilComparison 9..end
+  - Style/NonNilCheck 9..end
+  - Style/NumericLiterals 9..end
+  - Style/NumericLiteralPrefix 9..end
+  - Style/NumericPredicate 9..end
+  - Style/OneLineConditional 9..end
+  - Style/OrAssignment 9..end
+  - Style/OptionalArguments 9..end
+  - Style/OptionalBooleanParameter 9..end
+  - Style/ParallelAssignment 9..end
+  - Style/ParenthesesAroundCondition 9..end
+  - Style/PercentLiteralDelimiters 9..end
+  - Style/PercentQLiterals 9..end
+  - Style/PerlBackrefs 9..end
+  - Style/PreferredHashMethods 9..end
+  - Style/Proc 9..end
+  - Style/RaiseArgs 9..end
+  - Style/RandomWithOffset 9..end
+  - Style/RedundantBegin 9..end
+  - Style/RedundantCapitalW 9..end
+  - Style/RedundantCondition 9..end
+  - Style/RedundantConditional 9..end
+  - Style/RedundantException 9..end
+  - Style/RedundantFreeze 9..end
+  - Style/RedundantInterpolation 9..end
+  - Style/RedundantParentheses 9..end
+  - Style/RedundantPercentQ 9..end
+  - Style/RedundantRegexpCharacterClass 9..end
+  - Style/RedundantRegexpEscape 9..end
+  - Style/RedundantReturn 9..end
+  - Style/RedundantSelf 9..end
+  - Style/RedundantSort 9..end
+  - Style/RedundantSortBy 9..end
+  - Style/RegexpLiteral 9..end
+  - Style/RescueModifier 9..end
+  - Style/RescueStandardError 9..end
+  - Style/SafeNavigation 9..end
+  - Style/Sample 9..end
+  - Style/SelfAssignment 9..end
+  - Style/Semicolon 9..end
+  - Style/SignalException 9..end
+  - Style/SingleArgumentDig 9..end
+  - Style/SingleLineMethods 9..end
+  - Style/SlicingWithRange 9..end
+  - Style/SpecialGlobalVars 9..end
+  - Style/StabbyLambdaParentheses 9..end
+  - Style/StderrPuts 9..end
+  - Style/StringConcatenation 9..end
+  - Style/StringLiterals 9..end
+  - Style/StringLiteralsInInterpolation 9..end
+  - Style/Strip 9..end
+  - Style/StructInheritance 9..end
+  - Style/SymbolArray 9..end
+  - Style/SymbolLiteral 9..end
+  - Style/SymbolProc 9..end
+  - Style/TernaryParentheses 9..end
+  - Style/TrailingBodyOnClass 9..end
+  - Style/TrailingBodyOnMethodDefinition 9..end
+  - Style/TrailingBodyOnModule 9..end
+  - Style/TrailingCommaInArguments 9..end
+  - Style/TrailingCommaInArrayLiteral 9..end
+  - Style/TrailingCommaInHashLiteral 9..end
+  - Style/TrailingMethodEndStatement 9..end
+  - Style/TrailingUnderscoreVariable 9..end
+  - Style/TrivialAccessors 9..end
+  - Style/UnlessElse 9..end
+  - Style/UnpackFirst 9..end
+  - Style/VariableInterpolation 9..end
+  - Style/WhenThen 9..end
+  - Style/WhileUntilDo 9..end
+  - Style/WhileUntilModifier 9..end
+  - Style/WordArray 9..end
+  - Style/YodaCondition 9..end
+  - Style/ZeroLengthPredicate 9..end
+  opted_in:
+  - Style/HashSyntax
+  warnings: []
+  others:
+  - Style/FrozenStringLiteralComment 1 1
+  - Style/HashSyntax 4 4 off
+  - Lint/MissingCopEnableDirective 9 9 off
+  redundant:
+  - - 3:1+34
+    - Unnecessary disabling of `Style/HashSyntax`.
+    - 38
+    - 73
+    - ''
+  - - 7:1+27
+    - Unnecessary disabling of `Style/Not`.
+    - 130
+    - 158
+    - ''
+  - - 8:5+27
+    - Unnecessary disabling of `Style/Not`.
+    - 162
+    - 190
+    - ''
+opt_in:
+  comments:
+  - 0 27 1 true
+  - 39 67 3 true
+  ends: {}
+  ranges:
+  - Style/Send config..1 3..end
+  opted_in:
+  - Style/Send
+  warnings: []
+  others:
+  - Style/FrozenStringLiteralComment 1 1
+  - Style/Send 2 2
+  - Style/Send 4 4 off
+  redundant: []
+opt_in_trailing:
+  comments:
+  - 11 38 1 false
+  ends: {}
+  ranges: []
+  opted_in:
+  - Style/Send
+  warnings: []
+  others:
+  - Style/FrozenStringLiteralComment 1 1
+  - Style/Send 1 1 off
+  - Style/Send 2 2 off
+  redundant: []
+opt_in_department:
+  comments:
+  - 0 22 1 true
+  ends: {}
+  ranges: []
+  opted_in:
+  - Style
+  warnings: []
+  others:
+  - Style/FrozenStringLiteralComment 1 1
+  - Lint/RedundantCopEnableDirective 1 1
+  redundant: []
+push_pop:
+  comments:
+  - 0 44 1 true
+  - 72 85 4 true
+  ends: {}
+  ranges:
+  - Bundler/GemComment config..3 4..end
+  - Bundler/GemVersion config..3 4..end
+  - Gemspec/AddRuntimeDependency config..3 4..end
+  - Gemspec/AttributeAssignment config..3 4..end
+  - Gemspec/DependencyVersion config..3 4..end
+  - Gemspec/DeprecatedAttributeAssignment config..3 4..end
+  - Gemspec/DevelopmentDependencies config..3 4..end
+  - Gemspec/RequireMFA config..3 4..end
+  - Layout/ClassStructure config..3 4..end
+  - Layout/EmptyLineAfterMultilineCondition config..3 4..end
+  - Layout/EmptyLinesAfterModuleInclusion config..3 4..end
+  - Layout/FirstArrayElementLineBreak config..3 4..end
+  - Layout/FirstHashElementLineBreak config..3 4..end
+  - Layout/FirstMethodArgumentLineBreak config..3 4..end
+  - Layout/FirstMethodParameterLineBreak config..3 4..end
+  - Layout/HeredocArgumentClosingParenthesis config..3 4..end
+  - Layout/LineContinuationLeadingSpace config..3 4..end
+  - Layout/LineContinuationSpacing config..3 4..end
+  - Layout/LineEndStringConcatenationIndentation config..3 4..end
+  - Layout/MultilineArrayLineBreaks config..3 4..end
+  - Layout/MultilineAssignmentLayout config..3 4..end
+  - Layout/MultilineHashKeyLineBreaks config..3 4..end
+  - Layout/MultilineMethodArgumentLineBreaks config..3 4..end
+  - Layout/MultilineMethodParameterLineBreaks config..3 4..end
+  - Layout/RedundantLineBreak config..3 4..end
+  - Layout/SingleLineBlockChain config..3 4..end
+  - Layout/SpaceBeforeBrackets config..3 4..end
+  - Lint/AmbiguousAssignment config..3 4..end
+  - Lint/AmbiguousOperatorPrecedence config..3 4..end
+  - Lint/AmbiguousRange config..3 4..end
+  - Lint/ArgumentMismatch config..3 4..end
+  - Lint/ArrayLiteralInRegexp config..3 4..end
+  - Lint/ConstantOverwrittenInRescue config..3 4..end
+  - Lint/ConstantReassignment config..3 4..end
+  - Lint/ConstantResolution config..3 4..end
+  - Lint/DataDefineOverride config..3 4..end
+  - Lint/DeprecatedConstants config..3 4..end
+  - Lint/DeprecatedReference config..3 4..end
+  - Lint/DuplicateBranch config..3 4..end
+  - Lint/DuplicateMagicComment config..3 4..end
+  - Lint/DuplicateMatchPattern config..3 4..end
+  - Lint/DuplicateRegexpCharacterClassElement config..3 4..end
+  - Lint/DuplicateSetElement config..3 4..end
+  - Lint/EmptyBlock config..3 4..end
+  - Lint/EmptyClass config..3 4..end
+  - Lint/EmptyInPattern config..3 4..end
+  - Lint/SharedMutableDefault config..3 4..end
+  - Lint/HashNewWithKeywordArgumentsAsDefault config..3 4..end
+  - Lint/HeredocMethodCallPosition config..3 4..end
+  - Lint/IncompatibleIoSelectWithFiberScheduler config..3 4..end
+  - Lint/ItWithoutArgumentsInBlock config..3 4..end
+  - Lint/LambdaWithoutLiteralBlock config..3 4..end
+  - Lint/LiteralAssignmentInCondition config..3 4..end
+  - Lint/MisplacedMagicComment config..3 4..end
+  - Lint/MixedCaseRange config..3 4..end
+  - Lint/NameTypo config..3 4..end
+  - Lint/NoReturnInBeginEndBlocks config..3 4..end
+  - Lint/NonAtomicFileOperation config..3 4..end
+  - Lint/NumberConversion config..3 4..end
+  - Lint/NumberedParameterAssignment config..3 4..end
+  - Lint/NumericOperationWithConstantResult config..3 4..end
+  - Lint/OrAssignmentToConstant config..3 4..end
+  - Lint/RedundantDirGlobSort config..3 4..end
+  - Lint/RedundantRegexpQuantifiers config..3 4..end
+  - Lint/RedundantTypeConversion config..3 4..end
+  - Lint/RefinementImportMethods config..3 4..end
+  - Lint/RequireRangeParentheses config..3 4..end
+  - Lint/RequireRelativeSelfPath config..3 4..end
+  - Lint/ShadowingOuterLocalVariable config..3 4..end
+  - Lint/SuperArgumentMismatch config..3 4..end
+  - Lint/SuppressedExceptionInNumberConversion config..3 4..end
+  - Lint/SymbolConversion config..3 4..end
+  - Lint/ToEnumArguments config..3 4..end
+  - Lint/TripleQuotes config..3 4..end
+  - Lint/UnescapedBracketInRegexp config..3 4..end
+  - Lint/UnexpectedBlockArity config..3 4..end
+  - Lint/UnmodifiedReduceAccumulator config..3 4..end
+  - Lint/UnreachablePatternBranch config..3 4..end
+  - Lint/UnusedPrivateMethod config..3 4..end
+  - Lint/UselessConstantScoping config..3 4..end
+  - Lint/UselessDefaultValueArgument config..3 4..end
+  - Lint/UselessDefined config..3 4..end
+  - Lint/UselessNumericOperation config..3 4..end
+  - Lint/UselessOr config..3 4..end
+  - Lint/UselessRescue config..3 4..end
+  - Lint/UselessRuby2Keywords config..3 4..end
+  - Metrics/CollectionLiteralLength config..3 4..end
+  - Naming/BlockForwarding config..3 4..end
+  - Naming/InclusiveLanguage config..3 4..end
+  - Naming/PredicateMethod config..3 4..end
+  - Security/CompoundHash config..3 4..end
+  - Security/IoMethods config..3 4..end
+  - Style/AmbiguousEndlessMethodDefinition config..3 4..end
+  - Style/ArgumentsForwarding config..3 4..end
+  - Style/ArrayCoercion config..3 4..end
+  - Style/ArrayFirstLast config..3 4..end
+  - Style/ArrayIntersect config..3 4..end
+  - Style/ArrayIntersectWithSingleElement config..3 4..end
+  - Style/AsciiComments config..3 4..end
+  - Style/AutoResourceCleanup config..3 4..end
+  - Style/BitwisePredicate config..3 4..end
+  - Style/ClassMethodsDefinitions config..3 4..end
+  - Style/CollectionCompact config..3 4..end
+  - Style/CollectionMethods config..3 4..end
+  - Style/CollectionQuerying config..3 4..end
+  - Style/CombinableDefined config..3 4..end
+  - Style/ComparableBetween config..3 4..end
+  - Style/ComparableClamp config..3 4..end
+  - Style/ConcatArrayLiterals config..3 4..end
+  - Style/ConstantVisibility config..3 4..end
+  - Style/Copyright config..3 4..end
+  - Style/DataInheritance config..3 4..end
+  - Style/DateTime config..3 4..end
+  - Style/DigChain config..3 4..end
+  - Style/DirEmpty config..3 4..end
+  - Style/DirectiveScope config..3 4..end
+  - Style/DisableCopsWithinSourceCodeDirective config..3 4..end
+  - Style/DocumentationMethod config..3 4..end
+  - Style/DocumentDynamicEvalDefinition config..3 4..end
+  - Style/EmptyClassDefinition config..3 4..end
+  - Style/EmptyHeredoc config..3 4..end
+  - Style/EmptyStringInsideInterpolation config..3 4..end
+  - Style/EndlessMethod config..3 4..end
+  - Style/EnvHome config..3 4..end
+  - Style/ExactRegexpMatch config..3 4..end
+  - Style/FetchEnvVar config..3 4..end
+  - Style/FileEmpty config..3 4..end
+  - Style/FileNull config..3 4..end
+  - Style/FileOpen config..3 4..end
+  - Style/FileRead config..3 4..end
+  - Style/FileTouch config..3 4..end
+  - Style/FileWrite config..3 4..end
+  - Style/HashConversion config..3 4..end
+  - Style/HashExcept config..3 4..end
+  - Style/HashFetchChain config..3 4..end
+  - Style/HashLookupMethod config..3 4..end
+  - Style/HashSlice config..3 4..end
+  - Style/IfWithBooleanLiteralBranches config..3 4..end
+  - Style/ImplicitRuntimeError config..3 4..end
+  - Style/InPatternThen config..3 4..end
+  - Style/ReduceToHash config..3 4..end
+  - Style/InlineComment config..3 4..end
+  - Style/InvertibleUnlessCondition config..3 4..end
+  - Style/IpAddresses config..3 4..end
+  - Style/ItAssignment config..3 4..end
+  - Style/ItBlockParameter config..3 4..end
+  - Style/KeywordArgumentsMerging config..3 4..end
+  - Style/MagicCommentFormat config..3 4..end
+  - Style/MapIntoArray config..3 4..end
+  - Style/MapJoin config..3 4..end
+  - Style/MapToHash config..3 4..end
+  - Style/MapToSet config..3 4..end
+  - Style/MethodCallWithArgsParentheses config..3 4..end
+  - Style/MinMaxComparison config..3 4..end
+  - Style/ModuleMemberExistenceCheck config..3 4..end
+  - Style/MultilineInPatternThen config..3 4..end
+  - Style/NumberedParameters config..3 4..end
+  - Style/OneClassPerFile config..3 4..end
+  - Style/OpenStructUse config..3 4..end
+  - Style/OperatorMethodCall config..3 4..end
+  - Style/PartitionInsteadOfDoubleSelect config..3 4..end
+  - Style/RedundantArrayConstructor config..3 4..end
+  - Style/RedundantArrayFlatten config..3 4..end
+  - Style/RedundantConstantBase config..3 4..end
+  - Style/RedundantCurrentDirectoryInPath config..3 4..end
+  - Style/RedundantDoubleSplatHashBraces config..3 4..end
+  - Style/RedundantEach config..3 4..end
+  - Style/RedundantFilterChain config..3 4..end
+  - Style/RedundantFormat config..3 4..end
+  - Style/RedundantHeredocDelimiterQuotes config..3 4..end
+  - Style/RedundantInitialize config..3 4..end
+  - Style/RedundantInterpolationUnfreeze config..3 4..end
+  - Style/RedundantLineContinuation config..3 4..end
+  - Style/RedundantMinMaxBy config..3 4..end
+  - Style/RedundantRegexpArgument config..3 4..end
+  - Style/RedundantRegexpConstructor config..3 4..end
+  - Style/RedundantSelfAssignmentBranch config..3 4..end
+  - Style/RedundantStructKeywordInit config..3 4..end
+  - Style/RequireOrder config..3 4..end
+  - Style/ReverseFind config..3 4..end
+  - Style/SafeNavigationChainLength config..3 4..end
+  - Style/SingleLineDoEndBlock config..3 4..end
+  - Style/StaticClass config..3 4..end
+  - Style/MapCompactWithConditionalBlock config..3 4..end
+  - Style/MethodCalledOnDoEndBlock config..3 4..end
+  - Style/MissingElse config..3 4..end
+  - Style/MultilineMethodSignature config..3 4..end
+  - Style/NegatedIfElseCondition config..3 4..end
+  - Style/NegativeArrayIndex config..3 4..end
+  - Style/NestedFileDirname config..3 4..end
+  - Style/NilLambda config..3 4..end
+  - Style/NumberedParametersLimit config..3 4..end
+  - Style/ObjectThen config..3 4..end
+  - Style/OptionHash config..3 4..end
+  - Style/PredicateWithKind config..3 4..end
+  - Style/QuotedSymbols config..3 4..end
+  - Style/RedundantArgument config..3 4..end
+  - Style/RedundantStringEscape config..3 4..end
+  - Style/ReturnNil config..3 4..end
+  - Style/ReturnNilInPredicateMethodDefinition config..3 4..end
+  - Style/SelectByKind config..3 4..end
+  - Style/SelectByRange config..3 4..end
+  - Style/SelectByRegexp config..3 4..end
+  - Style/Send config..1 4..end
+  - Style/SendWithLiteralMethodName config..3 4..end
+  - Style/SingleLineBlockParams config..3 4..end
+  - Style/StringChars config..3 4..end
+  - Style/StringHashKeys config..3 4..end
+  - Style/StringMethods config..3 4..end
+  - Style/SuperArguments config..3 4..end
+  - Style/SuperWithArgsParentheses config..3 4..end
+  - Style/SwapValues config..3 4..end
+  - Style/TallyMethod config..3 4..end
+  - Style/TimeNow config..3 4..end
+  - Style/TopLevelMethodDefinition config..3 4..end
+  - Style/TrailingCommaInBlockArgs config..3 4..end
+  - Style/UnlessLogicalOperators config..3 4..end
+  - Style/YAMLFileRead config..3 4..end
+  - Style/YodaExpression config..3 4..end
+  - Style/HashSyntax 1..3
+  opted_in:
+  - Style/Send
+  warnings: []
+  others:
+  - Style/FrozenStringLiteralComment 1 1
+  - Style/HashSyntax 2 2 off
+  - Style/Send 3 3
+  - Style/HashSyntax 5 5
+  - Style/Send 6 6 off
+  redundant: []
+push_pop_nested:
+  comments:
+  - 0 34 1 true
+  - 35 49 2 true
+  - 50 83 3 true
+  - 100 140 5 true
+  - 157 170 7 true
+  - 187 200 9 true
+  - 217 230 11 true
+  - 247 279 13 true
+  ends: {}
+  ranges:
+  - Bundler/GemComment config..6 7..8 9..end
+  - Bundler/GemVersion config..6 7..8 9..end
+  - Gemspec/AddRuntimeDependency config..6 7..8 9..end
+  - Gemspec/AttributeAssignment config..6 7..8 9..end
+  - Gemspec/DependencyVersion config..6 7..8 9..end
+  - Gemspec/DeprecatedAttributeAssignment config..6 7..8 9..end
+  - Gemspec/DevelopmentDependencies config..6 7..8 9..end
+  - Gemspec/RequireMFA config..6 7..8 9..end
+  - Layout/ClassStructure config..6 7..8 9..end
+  - Layout/EmptyLineAfterMultilineCondition config..6 7..8 9..end
+  - Layout/EmptyLinesAfterModuleInclusion config..6 7..8 9..end
+  - Layout/FirstArrayElementLineBreak config..6 7..8 9..end
+  - Layout/FirstHashElementLineBreak config..6 7..8 9..end
+  - Layout/FirstMethodArgumentLineBreak config..6 7..8 9..end
+  - Layout/FirstMethodParameterLineBreak config..6 7..8 9..end
+  - Layout/HeredocArgumentClosingParenthesis config..6 7..8 9..end
+  - Layout/LineContinuationLeadingSpace config..6 7..8 9..end
+  - Layout/LineContinuationSpacing config..6 7..8 9..end
+  - Layout/LineEndStringConcatenationIndentation config..6 7..8 9..end
+  - Layout/MultilineArrayLineBreaks config..6 7..8 9..end
+  - Layout/MultilineAssignmentLayout config..6 7..8 9..end
+  - Layout/MultilineHashKeyLineBreaks config..6 7..8 9..end
+  - Layout/MultilineMethodArgumentLineBreaks config..6 7..8 9..end
+  - Layout/MultilineMethodParameterLineBreaks config..6 7..8 9..end
+  - Layout/RedundantLineBreak config..6 7..8 9..end
+  - Layout/SingleLineBlockChain config..6 7..8 9..end
+  - Layout/SpaceBeforeBrackets config..6 7..8 9..end
+  - Lint/AmbiguousAssignment config..6 7..8 9..end
+  - Lint/AmbiguousOperatorPrecedence config..6 7..8 9..end
+  - Lint/AmbiguousRange config..6 7..8 9..end
+  - Lint/ArgumentMismatch config..6 7..8 9..end
+  - Lint/ArrayLiteralInRegexp config..6 7..8 9..end
+  - Lint/ConstantOverwrittenInRescue config..6 7..8 9..end
+  - Lint/ConstantReassignment config..6 7..8 9..end
+  - Lint/ConstantResolution config..6 7..8 9..end
+  - Lint/DataDefineOverride config..6 7..8 9..end
+  - Lint/DeprecatedConstants config..6 7..8 9..end
+  - Lint/DeprecatedReference config..6 7..8 9..end
+  - Lint/DuplicateBranch config..6 7..8 9..end
+  - Lint/DuplicateMagicComment config..6 7..8 9..end
+  - Lint/DuplicateMatchPattern config..6 7..8 9..end
+  - Lint/DuplicateRegexpCharacterClassElement config..6 7..8 9..end
+  - Lint/DuplicateSetElement config..6 7..8 9..end
+  - Lint/EmptyBlock config..6 7..8 9..end
+  - Lint/EmptyClass config..6 7..8 9..end
+  - Lint/EmptyInPattern config..6 7..8 9..end
+  - Lint/SharedMutableDefault config..6 7..8 9..end
+  - Lint/HashNewWithKeywordArgumentsAsDefault config..6 7..8 9..end
+  - Lint/HeredocMethodCallPosition config..6 7..8 9..end
+  - Lint/IncompatibleIoSelectWithFiberScheduler config..6 7..8 9..end
+  - Lint/ItWithoutArgumentsInBlock config..6 7..8 9..end
+  - Lint/LambdaWithoutLiteralBlock config..6 7..8 9..end
+  - Lint/LiteralAssignmentInCondition config..6 7..8 9..end
+  - Lint/MisplacedMagicComment config..6 7..8 9..end
+  - Lint/MixedCaseRange config..6 7..8 9..end
+  - Lint/NameTypo config..6 7..8 9..end
+  - Lint/NoReturnInBeginEndBlocks config..6 7..8 9..end
+  - Lint/NonAtomicFileOperation config..6 7..8 9..end
+  - Lint/NumberConversion config..6 7..8 9..end
+  - Lint/NumberedParameterAssignment config..6 7..8 9..end
+  - Lint/NumericOperationWithConstantResult config..6 7..8 9..end
+  - Lint/OrAssignmentToConstant config..6 7..8 9..end
+  - Lint/RedundantDirGlobSort config..6 7..8 9..end
+  - Lint/RedundantRegexpQuantifiers config..6 7..8 9..end
+  - Lint/RedundantTypeConversion config..6 7..8 9..end
+  - Lint/RefinementImportMethods config..6 7..8 9..end
+  - Lint/RequireRangeParentheses config..6 7..8 9..end
+  - Lint/RequireRelativeSelfPath config..6 7..8 9..end
+  - Lint/ShadowingOuterLocalVariable config..6 7..8 9..end
+  - Lint/SuperArgumentMismatch config..6 7..8 9..end
+  - Lint/SuppressedExceptionInNumberConversion config..6 7..8 9..end
+  - Lint/SymbolConversion config..6 7..8 9..end
+  - Lint/ToEnumArguments config..6 7..8 9..end
+  - Lint/TripleQuotes config..6 7..8 9..end
+  - Lint/UnescapedBracketInRegexp config..6 7..8 9..end
+  - Lint/UnexpectedBlockArity config..6 7..8 9..end
+  - Lint/UnmodifiedReduceAccumulator config..6 7..8 9..end
+  - Lint/UnreachablePatternBranch config..6 7..8 9..end
+  - Lint/UnusedPrivateMethod config..6 7..8 9..end
+  - Lint/UselessConstantScoping config..6 7..8 9..end
+  - Lint/UselessDefaultValueArgument config..6 7..8 9..end
+  - Lint/UselessDefined config..6 7..8 9..end
+  - Lint/UselessNumericOperation config..6 7..8 9..end
+  - Lint/UselessOr config..6 7..8 9..end
+  - Lint/UselessRescue config..6 7..8 9..end
+  - Lint/UselessRuby2Keywords config..6 7..8 9..end
+  - Metrics/CollectionLiteralLength config..6 7..8 9..end
+  - Naming/BlockForwarding config..6 7..8 9..end
+  - Naming/InclusiveLanguage config..6 7..8 9..end
+  - Naming/PredicateMethod config..6 7..8 9..end
+  - Security/CompoundHash config..6 7..8 9..end
+  - Security/IoMethods config..6 7..8 9..end
+  - Style/AmbiguousEndlessMethodDefinition config..6 7..8 9..end
+  - Style/ArgumentsForwarding config..6 7..8 9..end
+  - Style/ArrayCoercion config..6 7..8 9..end
+  - Style/ArrayFirstLast config..6 7..8 9..end
+  - Style/ArrayIntersect config..6 7..8 9..end
+  - Style/ArrayIntersectWithSingleElement config..6 7..8 9..end
+  - Style/AsciiComments config..6 7..8 9..end
+  - Style/AutoResourceCleanup config..6 7..8 9..end
+  - Style/BitwisePredicate config..6 7..8 9..end
+  - Style/ClassMethodsDefinitions config..6 7..8 9..end
+  - Style/CollectionCompact config..6 7..8 9..end
+  - Style/CollectionMethods config..6 7..8 9..end
+  - Style/CollectionQuerying config..6 7..8 9..end
+  - Style/CombinableDefined config..6 7..8 9..end
+  - Style/ComparableBetween config..6 7..8 9..end
+  - Style/ComparableClamp config..6 7..8 9..end
+  - Style/ConcatArrayLiterals config..6 7..8 9..end
+  - Style/ConstantVisibility config..6 7..8 9..end
+  - Style/Copyright config..6 7..8 9..end
+  - Style/DataInheritance config..6 7..8 9..end
+  - Style/DateTime config..6 7..8 9..end
+  - Style/DigChain config..6 7..8 9..end
+  - Style/DirEmpty config..6 7..8 9..end
+  - Style/DirectiveScope config..6 7..8 9..end
+  - Style/DisableCopsWithinSourceCodeDirective config..6 7..8 9..end
+  - Style/DocumentationMethod config..6 7..8 9..end
+  - Style/DocumentDynamicEvalDefinition config..6 7..8 9..end
+  - Style/EmptyClassDefinition config..6 7..8 9..end
+  - Style/EmptyHeredoc config..6 7..8 9..end
+  - Style/EmptyStringInsideInterpolation config..6 7..8 9..end
+  - Style/EndlessMethod config..6 7..8 9..end
+  - Style/EnvHome config..6 7..8 9..end
+  - Style/ExactRegexpMatch config..6 7..8 9..end
+  - Style/FetchEnvVar config..6 7..8 9..end
+  - Style/FileEmpty config..6 7..8 9..end
+  - Style/FileNull config..6 7..8 9..end
+  - Style/FileOpen config..6 7..8 9..end
+  - Style/FileRead config..6 7..8 9..end
+  - Style/FileTouch config..6 7..8 9..end
+  - Style/FileWrite config..6 7..8 9..end
+  - Style/HashConversion config..6 7..8 9..end
+  - Style/HashExcept config..6 7..8 9..end
+  - Style/HashFetchChain config..6 7..8 9..end
+  - Style/HashLookupMethod config..6 7..8 9..end
+  - Style/HashSlice config..6 7..8 9..end
+  - Style/IfWithBooleanLiteralBranches config..6 7..8 9..end
+  - Style/ImplicitRuntimeError config..6 7..8 9..end
+  - Style/InPatternThen config..6 7..8 9..end
+  - Style/ReduceToHash config..6 7..8 9..end
+  - Style/InlineComment config..6 7..8 9..end
+  - Style/InvertibleUnlessCondition config..6 7..8 9..end
+  - Style/IpAddresses config..6 7..8 9..end
+  - Style/ItAssignment config..6 7..8 9..end
+  - Style/ItBlockParameter config..6 7..8 9..end
+  - Style/KeywordArgumentsMerging config..6 7..8 9..end
+  - Style/MagicCommentFormat config..6 7..8 9..end
+  - Style/MapIntoArray config..6 7..8 9..end
+  - Style/MapJoin config..6 7..8 9..end
+  - Style/MapToHash config..6 7..8 9..end
+  - Style/MapToSet config..6 7..8 9..end
+  - Style/MethodCallWithArgsParentheses config..6 7..8 9..end
+  - Style/MinMaxComparison config..6 7..8 9..end
+  - Style/ModuleMemberExistenceCheck config..6 7..8 9..end
+  - Style/MultilineInPatternThen config..6 7..8 9..end
+  - Style/NumberedParameters config..6 7..8 9..end
+  - Style/OneClassPerFile config..6 7..8 9..end
+  - Style/OpenStructUse config..6 7..8 9..end
+  - Style/OperatorMethodCall config..6 7..8 9..end
+  - Style/PartitionInsteadOfDoubleSelect config..6 7..8 9..end
+  - Style/RedundantArrayConstructor config..6 7..8 9..end
+  - Style/RedundantArrayFlatten config..6 7..8 9..end
+  - Style/RedundantConstantBase config..6 7..8 9..end
+  - Style/RedundantCurrentDirectoryInPath config..6 7..8 9..end
+  - Style/RedundantDoubleSplatHashBraces config..6 7..8 9..end
+  - Style/RedundantEach config..6 7..8 9..end
+  - Style/RedundantFilterChain config..6 7..8 9..end
+  - Style/RedundantFormat config..6 7..8 9..end
+  - Style/RedundantHeredocDelimiterQuotes config..6 7..8 9..end
+  - Style/RedundantInitialize config..6 7..8 9..end
+  - Style/RedundantInterpolationUnfreeze config..6 7..8 9..end
+  - Style/RedundantLineContinuation config..6 7..8 9..end
+  - Style/RedundantMinMaxBy config..6 7..8 9..end
+  - Style/RedundantRegexpArgument config..6 7..8 9..end
+  - Style/RedundantRegexpConstructor config..6 7..8 9..end
+  - Style/RedundantSelfAssignmentBranch config..6 7..8 9..end
+  - Style/RedundantStructKeywordInit config..6 7..8 9..end
+  - Style/RequireOrder config..6 7..8 9..end
+  - Style/ReverseFind config..6 7..8 9..end
+  - Style/SafeNavigationChainLength config..6 7..8 9..end
+  - Style/SingleLineDoEndBlock config..6 7..8 9..end
+  - Style/StaticClass config..6 7..8 9..end
+  - Style/MapCompactWithConditionalBlock config..6 7..8 9..end
+  - Style/MethodCalledOnDoEndBlock config..6 7..8 9..end
+  - Style/MissingElse config..6 7..8 9..end
+  - Style/MultilineMethodSignature config..6 7..8 9..end
+  - Style/NegatedIfElseCondition config..6 7..8 9..end
+  - Style/NegativeArrayIndex config..6 7..8 9..end
+  - Style/NestedFileDirname config..6 7..8 9..end
+  - Style/NilLambda config..6 7..8 9..end
+  - Style/NumberedParametersLimit config..6 7..8 9..end
+  - Style/ObjectThen config..6 7..8 9..end
+  - Style/OptionHash config..6 7..8 9..end
+  - Style/PredicateWithKind config..6 7..8 9..end
+  - Style/QuotedSymbols config..6 7..8 9..end
+  - Style/RedundantArgument config..6 7..8 9..end
+  - Style/RedundantStringEscape config..6 7..8 9..end
+  - Style/ReturnNil config..6 7..8 9..end
+  - Style/ReturnNilInPredicateMethodDefinition config..6 7..8 9..end
+  - Style/SelectByKind config..6 7..8 9..end
+  - Style/SelectByRange config..6 7..8 9..end
+  - Style/SelectByRegexp config..6 7..8 9..end
+  - Style/Send config..6 7..8 9..end
+  - Style/SendWithLiteralMethodName config..6 7..8 9..end
+  - Style/SingleLineBlockParams config..6 7..8 9..end
+  - Style/StringChars config..6 7..8 9..end
+  - Style/StringHashKeys config..6 7..8 9..end
+  - Style/StringMethods config..6 7..8 9..end
+  - Style/SuperArguments config..6 7..8 9..end
+  - Style/SuperWithArgsParentheses config..6 7..8 9..end
+  - Style/SwapValues config..6 7..8 9..end
+  - Style/TallyMethod config..6 7..8 9..end
+  - Style/TimeNow config..6 7..8 9..end
+  - Style/TopLevelMethodDefinition config..6 7..8 9..end
+  - Style/TrailingCommaInBlockArgs config..6 7..8 9..end
+  - Style/UnlessLogicalOperators config..6 7..8 9..end
+  - Style/YAMLFileRead config..6 7..8 9..end
+  - Style/YodaExpression config..6 7..8 9..end
+  - Style/HashSyntax 1..3 5..6 9..13
+  - Layout/AccessModifierIndentation 5..6
+  - Layout/ArgumentAlignment 5..6
+  - Layout/ArrayAlignment 5..6
+  - Layout/AssignmentIndentation 5..6
+  - Layout/BeginEndAlignment 5..6
+  - Layout/BlockAlignment 5..6
+  - Layout/BlockEndNewline 5..6
+  - Layout/CaseIndentation 5..6
+  - Layout/ClosingHeredocIndentation 5..6
+  - Layout/ClosingParenthesisIndentation 5..6
+  - Layout/CommentIndentation 5..6
+  - Layout/ConditionPosition 5..6
+  - Layout/DefEndAlignment 5..6
+  - Layout/DotPosition 5..6
+  - Layout/ElseAlignment 5..6
+  - Layout/EmptyComment 5..6
+  - Layout/EmptyLineAfterGuardClause 5..6
+  - Layout/EmptyLineAfterMagicComment 5..6
+  - Layout/EmptyLineBetweenDefs 5..6
+  - Layout/EmptyLinesAroundAccessModifier 5..6
+  - Layout/EmptyLinesAroundArguments 5..6
+  - Layout/EmptyLinesAroundAttributeAccessor 5..6
+  - Layout/EmptyLinesAroundBeginBody 5..6
+  - Layout/EmptyLinesAroundBlockBody 5..6
+  - Layout/EmptyLinesAroundClassBody 5..6
+  - Layout/EmptyLinesAroundExceptionHandlingKeywords 5..6
+  - Layout/EmptyLinesAroundMethodBody 5..6
+  - Layout/EmptyLinesAroundModuleBody 5..6
+  - Layout/EmptyLines 5..6
+  - Layout/EndAlignment 5..6
+  - Layout/EndOfLine 5..6
+  - Layout/ExtraSpacing 5..6
+  - Layout/FirstArgumentIndentation 5..6
+  - Layout/FirstArrayElementIndentation 5..6
+  - Layout/FirstHashElementIndentation 5..6
+  - Layout/FirstParameterIndentation 5..6
+  - Layout/HashAlignment 5..6
+  - Layout/HeredocIndentation 5..6
+  - Layout/IndentationConsistency 5..6
+  - Layout/IndentationStyle 5..6
+  - Layout/IndentationWidth 5..6
+  - Layout/InitialIndentation 5..6
+  - Layout/LeadingCommentSpace 5..6
+  - Layout/LeadingEmptyLines 5..6
+  - Layout/LineLength 5..6
+  - Layout/MultilineArrayBraceLayout 5..6
+  - Layout/MultilineBlockLayout 5..6
+  - Layout/MultilineHashBraceLayout 5..6
+  - Layout/MultilineMethodCallBraceLayout 5..6
+  - Layout/MultilineMethodCallIndentation 5..6
+  - Layout/MultilineMethodDefinitionBraceLayout 5..6
+  - Layout/MultilineOperationIndentation 5..6
+  - Layout/ParameterAlignment 5..6
+  - Layout/RescueEnsureAlignment 5..6
+  - Layout/SpaceAfterColon 5..6
+  - Layout/SpaceAfterComma 5..6
+  - Layout/SpaceAfterMethodName 5..6
+  - Layout/SpaceAfterNot 5..6
+  - Layout/SpaceAfterSemicolon 5..6
+  - Layout/SpaceAroundBlockParameters 5..6
+  - Layout/SpaceAroundEqualsInParameterDefault 5..6
+  - Layout/SpaceAroundKeyword 5..6
+  - Layout/SpaceAroundMethodCallOperator 5..6
+  - Layout/SpaceAroundOperators 5..6
+  - Layout/SpaceBeforeBlockBraces 5..6
+  - Layout/SpaceBeforeComma 5..6
+  - Layout/SpaceBeforeComment 5..6
+  - Layout/SpaceBeforeFirstArg 5..6
+  - Layout/SpaceBeforeSemicolon 5..6
+  - Layout/SpaceInLambdaLiteral 5..6
+  - Layout/SpaceInsideArrayPercentLiteral 5..6
+  - Layout/SpaceInsideArrayLiteralBrackets 5..6
+  - Layout/SpaceInsideBlockBraces 5..6
+  - Layout/SpaceInsideHashLiteralBraces 5..6
+  - Layout/SpaceInsideParens 5..6
+  - Layout/SpaceInsidePercentLiteralDelimiters 5..6
+  - Layout/SpaceInsideRangeLiteral 5..6
+  - Layout/SpaceInsideReferenceBrackets 5..6
+  - Layout/SpaceInsideStringInterpolation 5..6
+  - Layout/TrailingEmptyLines 5..6
+  - Layout/TrailingWhitespace 5..6
+  opted_in:
+  - Style/HashSyntax
+  warnings: []
+  others:
+  - Style/FrozenStringLiteralComment 1 1
+  - Style/HashSyntax 4 4
+  - Style/HashSyntax 6 6 off
+  - Style/HashSyntax 8 8
+  - Style/HashSyntax 10 10 off
+  - Lint/RedundantCopEnableDirective 11 11
+  - Style/HashSyntax 14 14
+  redundant:
+  - - 1:1+34
+    - Unnecessary disabling of `Style/HashSyntax`.
+    - 0
+    - 35
+    - ''
+disable_next:
+  comments:
+  - 0 39 1 true
+  - 85 137 7 true
+  - 138 159 8 true
+  - 218 265 13 true
+  ends:
+    2: 5
+    9: 11
+    14: 17
+  ranges:
+  - Style/HashSyntax 2..5 9..11 14..17
+  - Style/Not 14..17
+  opted_in: []
+  warnings: []
+  others:
+  - Style/FrozenStringLiteralComment 1 1
+  - Style/HashSyntax 3 3 off
+  - Style/HashSyntax 4 4 off
+  - Style/HashSyntax 6 6
+  - Style/HashSyntax 9 9 off
+  - Style/HashSyntax 12 12
+  - Naming/MethodParameterName 14 14
+  - Style/RedundantAssignment 15 15
+  - Style/HashSyntax 15 15 off
+  redundant:
+  - - 13:21+9
+    - Unnecessary disabling of `Style/Not`.
+    - 238
+    - 249
+    - ''
+detached_next:
+  comments:
+  - 0 50 1 true
+  - 75 107 4 false
+  - 108 145 5 true
+  - 151 183 8 true
+  ends: {}
+  ranges: []
+  opted_in:
+  - Style/Send
+  warnings: []
+  others:
+  - Style/FrozenStringLiteralComment 1 1
+  - Style/HashSyntax 3 3
+  - Lint/CopDirectiveSyntax 4 4
+  redundant:
+  - - 1:1+50
+    - Unnecessary disabling of `Style/HashSyntax`, `Style/Not`.
+    - 0
+    - 52
+    - ''
+  - - 4:8+32
+    - Unnecessary disabling of `Style/Not`.
+  - - 5:1+37
+    - Unnecessary disabling of `Style/Not`, `Style/Send`.
+    - 107
+    - 145
+    - ''
+  - - 8:1+32
+    - Unnecessary disabling of `Style/Not`.
+    - 150
+    - 183
+    - ''
+enable_next:
+  comments:
+  - 0 34 1 true
+  - 51 89 3 true
+  - 122 154 6 true
+  ends: {}
+  ranges:
+  - Style/Send config..6 8..end
+  - Style/HashSyntax 1..3 5..end
+  opted_in:
+  - Style/HashSyntax
+  - Style/Send
+  warnings: []
+  others:
+  - Lint/MissingCopEnableDirective 1 1
+  - Style/FrozenStringLiteralComment 1 1
+  - Style/HashSyntax 2 2 off
+  - Style/HashSyntax 4 4
+  - Style/HashSyntax 5 5 off
+  - Style/Send 7 7
+  - Style/Send 8 8 off
+  redundant: []
+next_signed:
+  comments:
+  - 0 44 1 true
+  - 97 120 4 true
+  ends: {}
+  ranges:
+  - Metrics/CollectionLiteralLength 5..5 config..end
+  - Style/Send config..1 3..end
+  - Style/HashSyntax 2..2
+  - Metrics/CyclomaticComplexity 5..5
+  - Metrics/AbcSize 5..5
+  - Metrics/BlockLength 5..5
+  - Metrics/BlockNesting 5..5
+  - Metrics/ClassLength 5..5
+  - Metrics/MethodLength 5..5
+  - Metrics/ModuleLength 5..5
+  - Metrics/ParameterLists 5..5
+  - Metrics/PerceivedComplexity 5..5
+  opted_in:
+  - Style/Send
+  warnings: []
+  others:
+  - Style/FrozenStringLiteralComment 1 1
+  - Style/Send 2 2
+  - Style/HashSyntax 2 2 off
+  - Style/Send 3 3 off
+  - Style/HashSyntax 3 3
+  redundant: []
+after_code_lines:
+  comments:
+  - 7 41 2 true
+  - 58 91 4 true
+  ends:
+    1: 5
+    6: 8
+  ranges:
+  - Style/HashSyntax 2..4
+  opted_in:
+  - Style/HashSyntax
+  warnings: []
+  others:
+  - Style/FrozenStringLiteralComment 1 1
+  - Style/HashSyntax 3 3 off
+  - Style/HashSyntax 9 9
+  redundant: []
+block_comment:
+  comments:
+  - 0 47 1 true
+  - 70 109 6 true
+  - 110 133 7 true
+  ends: {}
+  ranges:
+  - Style/HashSyntax 1..1
+  opted_in: []
+  warnings: []
+  others:
+  - Style/BlockComments 1 4
+  - Style/FrozenStringLiteralComment 1 1
+  - Style/HashSyntax 4 4
+  - Style/BlockComments 7 12
+  - Style/HashSyntax 12 12
+  redundant:
+  - - 2:1+34
+    - Unnecessary disabling of `Style/HashSyntax`.
+    - 6
+    - 41
+    - " # "
+  - - 6:1+39
+    - Unnecessary disabling of `Style/HashSyntax`.
+    - 69
+    - 109
+    - ''
+partly_redundant_lists:
+  comments:
+  - 16 61 1 false
+  - 78 123 2 false
+  - 140 196 3 false
+  - 213 276 4 false
+  ends: {}
+  ranges:
+  - Style/HashSyntax 1..1 2..2 3..3 4..4
+  - Style/Not 1..1 2..2 3..3 4..4
+  - Style/For 3..3 4..4
+  opted_in: []
+  warnings: []
+  others:
+  - Style/FrozenStringLiteralComment 1 1
+  - Style/HashSyntax 1 1 off
+  - Style/HashSyntax 2 2 off
+  - Style/HashSyntax 3 3 off
+  - Style/HashSyntax 4 4 off
+  redundant:
+  - - 1:53+9
+    - Unnecessary disabling of `Style/Not`.
+    - 50
+    - 61
+    - ''
+  - - 2:35+9
+    - Unnecessary disabling of `Style/Not`.
+    - 96
+    - 107
+    - ''
+  - - 3:35+9
+    - Unnecessary disabling of `Style/Not`.
+    - 158
+    - 169
+    - ''
+  - - 3:64+9
+    - Unnecessary disabling of `Style/For`.
+    - 185
+    - 196
+    - ''
+  - - 4:53+9
+    - Unnecessary disabling of `Style/Not`.
+    - 249
+    - 260
+    - ''
+  - - 4:64+9
+    - Unnecessary disabling of `Style/For`.
+    - 260
+    - 270
+    - ''
+removal_forms:
+  comments:
+  - 4 31 1 false
+  - 33 60 3 true
+  - 68 95 6 true
+  - 100 140 8 true
+  - 145 187 9 false
+  - 192 227 10 false
+  ends: {}
+  ranges:
+  - Style/Not 1..1 8..8 9..9 10..10 3..end
+  - Style/For 6..end
+  opted_in: []
+  warnings: []
+  others:
+  - Style/FrozenStringLiteralComment 1 1
+  - Lint/MissingCopEnableDirective 3 3
+  - Layout/CommentIndentation 6 6
+  - Lint/MissingCopEnableDirective 6 6
+  - Lint/CopDirectiveSyntax 9 9
+  redundant:
+  - - 1:5+27
+    - Unnecessary disabling of `Style/Not`.
+    - 3
+    - 31
+    - ''
+  - - 3:1+27
+    - Unnecessary disabling of `Style/Not`.
+    - 33
+    - 62
+    - ''
+  - - 6:3+27
+    - Unnecessary disabling of `Style/For`.
+    - 65
+    - 95
+    - ''
+  - - 8:14+27
+    - Unnecessary disabling of `Style/Not`.
+    - 112
+    - 140
+    - ''
+  - - 9:5+27
+    - Unnecessary disabling of `Style/Not`.
+    - 144
+    - 173
+    - " # "
+  - - 10:13+27
+    - Unnecessary disabling of `Style/Not`.
+    - 199
+    - 227
+    - ''
+removal_on_the_first_line:
+  comments:
+  - 0 27 1 true
+  ends: {}
+  ranges:
+  - Style/Not 1..end
+  opted_in: []
+  warnings: []
+  others:
+  - Lint/MissingCopEnableDirective 1 1
+  - Style/FrozenStringLiteralComment 1 1
+  redundant:
+  - - 1:1+27
+    - Unnecessary disabling of `Style/Not`.
+    - 0
+    - 29
+    - ''
+removal_without_final_newline:
+  comments:
+  - 0 27 1 true
+  ends: {}
+  ranges:
+  - Style/Not 1..end
+  opted_in: []
+  warnings: []
+  others:
+  - Lint/MissingCopEnableDirective 1 1
+  - Style/FrozenStringLiteralComment 1 1
+  - Layout/TrailingEmptyLines 2 2
+  redundant:
+  - - 1:1+27
+    - Unnecessary disabling of `Style/Not`.
+    - 0
+    - 28
+    - ''
+wide_characters:
+  comments:
+  - 16 43 1 false
+  - 71 116 2 false
+  ends: {}
+  ranges:
+  - Style/Not 1..1 2..2
+  - Style/HashSyntax 2..2
+  opted_in: []
+  warnings: []
+  others:
+  - Style/FrozenStringLiteralComment 1 1
+  - Style/StringLiterals 1 1
+  - Style/StringLiterals 2 2
+  redundant:
+  - - 1:11+27
+    - Unnecessary disabling of `Style/Not`.
+    - 15
+    - 43
+    - ''
+  - - 2:21+45
+    - Unnecessary disabling of `Style/HashSyntax`, `Style/Not`.
+    - 70
+    - 116
+    - ''
+redundancy_cop_disabled:
+  comments:
+  - 0 51 1 true
+  - 56 83 2 false
+  - 84 134 3 true
+  - 139 166 4 false
+  ends: {}
+  ranges:
+  - Lint/RedundantCopDisableDirective 1..3
+  - Style/Not 2..2 4..4
+  opted_in:
+  - Lint/RedundantCopDisableDirective
+  warnings: []
+  others:
+  - Style/FrozenStringLiteralComment 1 1
+  redundant:
+  - - 4:5+27
+    - Unnecessary disabling of `Style/Not`.
+    - 138
+    - 166
+    - ''
+config_disabled_cop:
+  comments:
+  - 4 31 1 false
+  - 32 59 2 true
+  - 64 90 4 true
+  - 95 139 6 true
+  ends: {}
+  ranges:
+  - Metrics/AbcSize config..6 6..end
+  - Style/Not 1..1 config..2 2..4 6..end
+  opted_in:
+  - Style/Not
+  warnings: []
+  others:
+  - Style/FrozenStringLiteralComment 1 1
+  redundant:
+  - - 1:5+27
+    - Unnecessary disabling of `Style/Not`.
+    - 3
+    - 31
+    - ''
+  - - 2:1+27
+    - Unnecessary disabling of `Style/Not`.
+    - 31
+    - 59
+    - ''
+  - - 6:30+15
+    - Unnecessary disabling of `Metrics/AbcSize`.
+    - 122
+    - 139
+    - ''
+pending_cop:
+  comments:
+  - 4 43 1 false
+  ends: {}
+  ranges:
+  - Style/RedundantFormat 1..1 config..end
+  opted_in: []
+  warnings: []
+  others:
+  - Style/FrozenStringLiteralComment 1 1
+  redundant: []
+directive_cop_cannot_be_disabled:
+  comments:
+  - 4 31 1 false
+  - 36 96 2 false
+  - 97 118 3 true
+  ends: {}
+  ranges:
+  - Bundler/GemComment config..3 3..end
+  - Bundler/GemVersion config..3 3..end
+  - Gemspec/AddRuntimeDependency config..3 3..end
+  - Gemspec/AttributeAssignment config..3 3..end
+  - Gemspec/DependencyVersion config..3 3..end
+  - Gemspec/DeprecatedAttributeAssignment config..3 3..end
+  - Gemspec/DevelopmentDependencies config..3 3..end
+  - Gemspec/RequireMFA config..3 3..end
+  - Layout/ClassStructure config..3 3..end
+  - Layout/EmptyLineAfterMultilineCondition config..3 3..end
+  - Layout/EmptyLinesAfterModuleInclusion config..3 3..end
+  - Layout/FirstArrayElementLineBreak config..3 3..end
+  - Layout/FirstHashElementLineBreak config..3 3..end
+  - Layout/FirstMethodArgumentLineBreak config..3 3..end
+  - Layout/FirstMethodParameterLineBreak config..3 3..end
+  - Layout/HeredocArgumentClosingParenthesis config..3 3..end
+  - Layout/LineContinuationLeadingSpace config..3 3..end
+  - Layout/LineContinuationSpacing config..3 3..end
+  - Layout/LineEndStringConcatenationIndentation config..3 3..end
+  - Layout/MultilineArrayLineBreaks config..3 3..end
+  - Layout/MultilineAssignmentLayout config..3 3..end
+  - Layout/MultilineHashKeyLineBreaks config..3 3..end
+  - Layout/MultilineMethodArgumentLineBreaks config..3 3..end
+  - Layout/MultilineMethodParameterLineBreaks config..3 3..end
+  - Layout/RedundantLineBreak config..3 3..end
+  - Layout/SingleLineBlockChain config..3 3..end
+  - Layout/SpaceBeforeBrackets config..3 3..end
+  - Lint/AmbiguousAssignment config..3 3..end
+  - Lint/AmbiguousOperatorPrecedence config..3 3..end
+  - Lint/AmbiguousRange config..3 3..end
+  - Lint/ArgumentMismatch config..3 3..end
+  - Lint/ArrayLiteralInRegexp config..3 3..end
+  - Lint/ConstantOverwrittenInRescue config..3 3..end
+  - Lint/ConstantReassignment config..3 3..end
+  - Lint/ConstantResolution config..3 3..end
+  - Lint/DataDefineOverride config..3 3..end
+  - Lint/DeprecatedConstants config..3 3..end
+  - Lint/DeprecatedReference config..3 3..end
+  - Lint/DuplicateBranch config..3 3..end
+  - Lint/DuplicateMagicComment config..3 3..end
+  - Lint/DuplicateMatchPattern config..3 3..end
+  - Lint/DuplicateRegexpCharacterClassElement config..3 3..end
+  - Lint/DuplicateSetElement config..3 3..end
+  - Lint/EmptyBlock config..3 3..end
+  - Lint/EmptyClass config..3 3..end
+  - Lint/EmptyInPattern config..3 3..end
+  - Lint/SharedMutableDefault config..3 3..end
+  - Lint/HashNewWithKeywordArgumentsAsDefault config..3 3..end
+  - Lint/HeredocMethodCallPosition config..3 3..end
+  - Lint/IncompatibleIoSelectWithFiberScheduler config..3 3..end
+  - Lint/ItWithoutArgumentsInBlock config..3 3..end
+  - Lint/LambdaWithoutLiteralBlock config..3 3..end
+  - Lint/LiteralAssignmentInCondition config..3 3..end
+  - Lint/MisplacedMagicComment config..3 3..end
+  - Lint/MixedCaseRange config..3 3..end
+  - Lint/NameTypo config..3 3..end
+  - Lint/NoReturnInBeginEndBlocks config..3 3..end
+  - Lint/NonAtomicFileOperation config..3 3..end
+  - Lint/NumberConversion config..3 3..end
+  - Lint/NumberedParameterAssignment config..3 3..end
+  - Lint/NumericOperationWithConstantResult config..3 3..end
+  - Lint/OrAssignmentToConstant config..3 3..end
+  - Lint/RedundantDirGlobSort config..3 3..end
+  - Lint/RedundantRegexpQuantifiers config..3 3..end
+  - Lint/RedundantTypeConversion config..3 3..end
+  - Lint/RefinementImportMethods config..3 3..end
+  - Lint/RequireRangeParentheses config..3 3..end
+  - Lint/RequireRelativeSelfPath config..3 3..end
+  - Lint/ShadowingOuterLocalVariable config..3 3..end
+  - Lint/SuperArgumentMismatch config..3 3..end
+  - Lint/SuppressedExceptionInNumberConversion config..3 3..end
+  - Lint/SymbolConversion config..3 3..end
+  - Lint/ToEnumArguments config..3 3..end
+  - Lint/TripleQuotes config..3 3..end
+  - Lint/UnescapedBracketInRegexp config..3 3..end
+  - Lint/UnexpectedBlockArity config..3 3..end
+  - Lint/UnmodifiedReduceAccumulator config..3 3..end
+  - Lint/UnreachablePatternBranch config..3 3..end
+  - Lint/UnusedPrivateMethod config..3 3..end
+  - Lint/UselessConstantScoping config..3 3..end
+  - Lint/UselessDefaultValueArgument config..3 3..end
+  - Lint/UselessDefined config..3 3..end
+  - Lint/UselessNumericOperation config..3 3..end
+  - Lint/UselessOr config..3 3..end
+  - Lint/UselessRescue config..3 3..end
+  - Lint/UselessRuby2Keywords config..3 3..end
+  - Metrics/CollectionLiteralLength config..3 3..end
+  - Naming/BlockForwarding config..3 3..end
+  - Naming/InclusiveLanguage config..3 3..end
+  - Naming/PredicateMethod config..3 3..end
+  - Security/CompoundHash config..3 3..end
+  - Security/IoMethods config..3 3..end
+  - Style/AmbiguousEndlessMethodDefinition config..3 3..end
+  - Style/ArgumentsForwarding config..3 3..end
+  - Style/ArrayCoercion config..3 3..end
+  - Style/ArrayFirstLast config..3 3..end
+  - Style/ArrayIntersect config..3 3..end
+  - Style/ArrayIntersectWithSingleElement config..3 3..end
+  - Style/AsciiComments config..3 3..end
+  - Style/AutoResourceCleanup config..3 3..end
+  - Style/BitwisePredicate config..3 3..end
+  - Style/ClassMethodsDefinitions config..3 3..end
+  - Style/CollectionCompact config..3 3..end
+  - Style/CollectionMethods config..3 3..end
+  - Style/CollectionQuerying config..3 3..end
+  - Style/CombinableDefined config..3 3..end
+  - Style/ComparableBetween config..3 3..end
+  - Style/ComparableClamp config..3 3..end
+  - Style/ConcatArrayLiterals config..3 3..end
+  - Style/ConstantVisibility config..3 3..end
+  - Style/Copyright config..3 3..end
+  - Style/DataInheritance config..3 3..end
+  - Style/DateTime config..3 3..end
+  - Style/DigChain config..3 3..end
+  - Style/DirEmpty config..3 3..end
+  - Style/DirectiveScope config..3 3..end
+  - Style/DocumentationMethod config..3 3..end
+  - Style/DocumentDynamicEvalDefinition config..3 3..end
+  - Style/EmptyClassDefinition config..3 3..end
+  - Style/EmptyHeredoc config..3 3..end
+  - Style/EmptyStringInsideInterpolation config..3 3..end
+  - Style/EndlessMethod config..3 3..end
+  - Style/EnvHome config..3 3..end
+  - Style/ExactRegexpMatch config..3 3..end
+  - Style/FetchEnvVar config..3 3..end
+  - Style/FileEmpty config..3 3..end
+  - Style/FileNull config..3 3..end
+  - Style/FileOpen config..3 3..end
+  - Style/FileRead config..3 3..end
+  - Style/FileTouch config..3 3..end
+  - Style/FileWrite config..3 3..end
+  - Style/HashConversion config..3 3..end
+  - Style/HashExcept config..3 3..end
+  - Style/HashFetchChain config..3 3..end
+  - Style/HashLookupMethod config..3 3..end
+  - Style/HashSlice config..3 3..end
+  - Style/IfWithBooleanLiteralBranches config..3 3..end
+  - Style/ImplicitRuntimeError config..3 3..end
+  - Style/InPatternThen config..3 3..end
+  - Style/ReduceToHash config..3 3..end
+  - Style/InlineComment config..3 3..end
+  - Style/InvertibleUnlessCondition config..3 3..end
+  - Style/IpAddresses config..3 3..end
+  - Style/ItAssignment config..3 3..end
+  - Style/ItBlockParameter config..3 3..end
+  - Style/KeywordArgumentsMerging config..3 3..end
+  - Style/MagicCommentFormat config..3 3..end
+  - Style/MapIntoArray config..3 3..end
+  - Style/MapJoin config..3 3..end
+  - Style/MapToHash config..3 3..end
+  - Style/MapToSet config..3 3..end
+  - Style/MethodCallWithArgsParentheses config..3 3..end
+  - Style/MinMaxComparison config..3 3..end
+  - Style/ModuleMemberExistenceCheck config..3 3..end
+  - Style/MultilineInPatternThen config..3 3..end
+  - Style/NumberedParameters config..3 3..end
+  - Style/OneClassPerFile config..3 3..end
+  - Style/OpenStructUse config..3 3..end
+  - Style/OperatorMethodCall config..3 3..end
+  - Style/PartitionInsteadOfDoubleSelect config..3 3..end
+  - Style/RedundantArrayConstructor config..3 3..end
+  - Style/RedundantArrayFlatten config..3 3..end
+  - Style/RedundantConstantBase config..3 3..end
+  - Style/RedundantCurrentDirectoryInPath config..3 3..end
+  - Style/RedundantDoubleSplatHashBraces config..3 3..end
+  - Style/RedundantEach config..3 3..end
+  - Style/RedundantFilterChain config..3 3..end
+  - Style/RedundantFormat config..3 3..end
+  - Style/RedundantHeredocDelimiterQuotes config..3 3..end
+  - Style/RedundantInitialize config..3 3..end
+  - Style/RedundantInterpolationUnfreeze config..3 3..end
+  - Style/RedundantLineContinuation config..3 3..end
+  - Style/RedundantMinMaxBy config..3 3..end
+  - Style/RedundantRegexpArgument config..3 3..end
+  - Style/RedundantRegexpConstructor config..3 3..end
+  - Style/RedundantSelfAssignmentBranch config..3 3..end
+  - Style/RedundantStructKeywordInit config..3 3..end
+  - Style/RequireOrder config..3 3..end
+  - Style/ReverseFind config..3 3..end
+  - Style/SafeNavigationChainLength config..3 3..end
+  - Style/SingleLineDoEndBlock config..3 3..end
+  - Style/StaticClass config..3 3..end
+  - Style/MapCompactWithConditionalBlock config..3 3..end
+  - Style/MethodCalledOnDoEndBlock config..3 3..end
+  - Style/MissingElse config..3 3..end
+  - Style/MultilineMethodSignature config..3 3..end
+  - Style/NegatedIfElseCondition config..3 3..end
+  - Style/NegativeArrayIndex config..3 3..end
+  - Style/NestedFileDirname config..3 3..end
+  - Style/NilLambda config..3 3..end
+  - Style/NumberedParametersLimit config..3 3..end
+  - Style/ObjectThen config..3 3..end
+  - Style/OptionHash config..3 3..end
+  - Style/PredicateWithKind config..3 3..end
+  - Style/QuotedSymbols config..3 3..end
+  - Style/RedundantArgument config..3 3..end
+  - Style/RedundantStringEscape config..3 3..end
+  - Style/ReturnNil config..3 3..end
+  - Style/ReturnNilInPredicateMethodDefinition config..3 3..end
+  - Style/SelectByKind config..3 3..end
+  - Style/SelectByRange config..3 3..end
+  - Style/SelectByRegexp config..3 3..end
+  - Style/Send config..3 3..end
+  - Style/SendWithLiteralMethodName config..3 3..end
+  - Style/SingleLineBlockParams config..3 3..end
+  - Style/StringChars config..3 3..end
+  - Style/StringHashKeys config..3 3..end
+  - Style/StringMethods config..3 3..end
+  - Style/SuperArguments config..3 3..end
+  - Style/SuperWithArgsParentheses config..3 3..end
+  - Style/SwapValues config..3 3..end
+  - Style/TallyMethod config..3 3..end
+  - Style/TimeNow config..3 3..end
+  - Style/TopLevelMethodDefinition config..3 3..end
+  - Style/TrailingCommaInBlockArgs config..3 3..end
+  - Style/UnlessLogicalOperators config..3 3..end
+  - Style/YAMLFileRead config..3 3..end
+  - Style/YodaExpression config..3 3..end
+  - Style/Not 1..1 3..end
+  - Bundler/DuplicatedGem 3..end
+  - Bundler/DuplicatedGroup 3..end
+  - Bundler/GemFilename 3..end
+  - Bundler/InsecureProtocolSource 3..end
+  - Bundler/OrderedGems 3..end
+  - Gemspec/DuplicatedAssignment 3..end
+  - Gemspec/OrderedDependencies 3..end
+  - Gemspec/RequiredRubyVersion 3..end
+  - Gemspec/RubyVersionGlobalsUsage 3..end
+  - Layout/AccessModifierIndentation 3..end
+  - Layout/ArgumentAlignment 3..end
+  - Layout/ArrayAlignment 3..end
+  - Layout/AssignmentIndentation 3..end
+  - Layout/BeginEndAlignment 3..end
+  - Layout/BlockAlignment 3..end
+  - Layout/BlockEndNewline 3..end
+  - Layout/CaseIndentation 3..end
+  - Layout/ClosingHeredocIndentation 3..end
+  - Layout/ClosingParenthesisIndentation 3..end
+  - Layout/CommentIndentation 3..end
+  - Layout/ConditionPosition 3..end
+  - Layout/DefEndAlignment 3..end
+  - Layout/DotPosition 3..end
+  - Layout/ElseAlignment 3..end
+  - Layout/EmptyComment 3..end
+  - Layout/EmptyLineAfterGuardClause 3..end
+  - Layout/EmptyLineAfterMagicComment 3..end
+  - Layout/EmptyLineBetweenDefs 3..end
+  - Layout/EmptyLinesAroundAccessModifier 3..end
+  - Layout/EmptyLinesAroundArguments 3..end
+  - Layout/EmptyLinesAroundAttributeAccessor 3..end
+  - Layout/EmptyLinesAroundBeginBody 3..end
+  - Layout/EmptyLinesAroundBlockBody 3..end
+  - Layout/EmptyLinesAroundClassBody 3..end
+  - Layout/EmptyLinesAroundExceptionHandlingKeywords 3..end
+  - Layout/EmptyLinesAroundMethodBody 3..end
+  - Layout/EmptyLinesAroundModuleBody 3..end
+  - Layout/EmptyLines 3..end
+  - Layout/EndAlignment 3..end
+  - Layout/EndOfLine 3..end
+  - Layout/ExtraSpacing 3..end
+  - Layout/FirstArgumentIndentation 3..end
+  - Layout/FirstArrayElementIndentation 3..end
+  - Layout/FirstHashElementIndentation 3..end
+  - Layout/FirstParameterIndentation 3..end
+  - Layout/HashAlignment 3..end
+  - Layout/HeredocIndentation 3..end
+  - Layout/IndentationConsistency 3..end
+  - Layout/IndentationStyle 3..end
+  - Layout/IndentationWidth 3..end
+  - Layout/InitialIndentation 3..end
+  - Layout/LeadingCommentSpace 3..end
+  - Layout/LeadingEmptyLines 3..end
+  - Layout/LineLength 3..end
+  - Layout/MultilineArrayBraceLayout 3..end
+  - Layout/MultilineBlockLayout 3..end
+  - Layout/MultilineHashBraceLayout 3..end
+  - Layout/MultilineMethodCallBraceLayout 3..end
+  - Layout/MultilineMethodCallIndentation 3..end
+  - Layout/MultilineMethodDefinitionBraceLayout 3..end
+  - Layout/MultilineOperationIndentation 3..end
+  - Layout/ParameterAlignment 3..end
+  - Layout/RescueEnsureAlignment 3..end
+  - Layout/SpaceAfterColon 3..end
+  - Layout/SpaceAfterComma 3..end
+  - Layout/SpaceAfterMethodName 3..end
+  - Layout/SpaceAfterNot 3..end
+  - Layout/SpaceAfterSemicolon 3..end
+  - Layout/SpaceAroundBlockParameters 3..end
+  - Layout/SpaceAroundEqualsInParameterDefault 3..end
+  - Layout/SpaceAroundKeyword 3..end
+  - Layout/SpaceAroundMethodCallOperator 3..end
+  - Layout/SpaceAroundOperators 3..end
+  - Layout/SpaceBeforeBlockBraces 3..end
+  - Layout/SpaceBeforeComma 3..end
+  - Layout/SpaceBeforeComment 3..end
+  - Layout/SpaceBeforeFirstArg 3..end
+  - Layout/SpaceBeforeSemicolon 3..end
+  - Layout/SpaceInLambdaLiteral 3..end
+  - Layout/SpaceInsideArrayPercentLiteral 3..end
+  - Layout/SpaceInsideArrayLiteralBrackets 3..end
+  - Layout/SpaceInsideBlockBraces 3..end
+  - Layout/SpaceInsideHashLiteralBraces 3..end
+  - Layout/SpaceInsideParens 3..end
+  - Layout/SpaceInsidePercentLiteralDelimiters 3..end
+  - Layout/SpaceInsideRangeLiteral 3..end
+  - Layout/SpaceInsideReferenceBrackets 3..end
+  - Layout/SpaceInsideStringInterpolation 3..end
+  - Layout/TrailingEmptyLines 3..end
+  - Layout/TrailingWhitespace 3..end
+  - Lint/AmbiguousBlockAssociation 3..end
+  - Lint/AmbiguousOperator 3..end
+  - Lint/AmbiguousRegexpLiteral 3..end
+  - Lint/AssignmentInCondition 3..end
+  - Lint/BigDecimalNew 3..end
+  - Lint/BinaryOperatorWithIdenticalOperands 3..end
+  - Lint/BooleanSymbol 3..end
+  - Lint/CircularArgumentReference 3..end
+  - Lint/ConstantDefinitionInBlock 3..end
+  - Lint/CopDirectiveSyntax 3..end
+  - Lint/Debugger 3..end
+  - Lint/DeprecatedClassMethods 3..end
+  - Lint/DeprecatedOpenSSLConstant 3..end
+  - Lint/DisjunctiveAssignmentInConstructor 3..end
+  - Lint/DuplicateCaseCondition 3..end
+  - Lint/DuplicateElsifCondition 3..end
+  - Lint/DuplicateHashKey 3..end
+  - Lint/DuplicateMethods 3..end
+  - Lint/DuplicateRequire 3..end
+  - Lint/DuplicateRescueException 3..end
+  - Lint/EachWithObjectArgument 3..end
+  - Lint/ElseLayout 3..end
+  - Lint/EmptyConditionalBody 3..end
+  - Lint/EmptyEnsure 3..end
+  - Lint/EmptyExpression 3..end
+  - Lint/EmptyFile 3..end
+  - Lint/EmptyInterpolation 3..end
+  - Lint/EmptyWhen 3..end
+  - Lint/EnsureReturn 3..end
+  - Lint/ErbNewArguments 3..end
+  - Lint/FlipFlop 3..end
+  - Lint/FloatComparison 3..end
+  - Lint/FloatOutOfRange 3..end
+  - Lint/FormatParameterMismatch 3..end
+  - Lint/HashCompareByIdentity 3..end
+  - Lint/IdentityComparison 3..end
+  - Lint/ImplicitStringConcatenation 3..end
+  - Lint/IneffectiveAccessModifier 3..end
+  - Lint/InheritException 3..end
+  - Lint/InterpolationCheck 3..end
+  - Lint/LiteralAsCondition 3..end
+  - Lint/LiteralInInterpolation 3..end
+  - Lint/Loop 3..end
+  - Lint/MissingCopEnableDirective 3..end
+  - Lint/MissingSuper 3..end
+  - Lint/MixedRegexpCaptureTypes 3..end
+  - Lint/MultipleComparison 3..end
+  - Lint/NestedMethodDefinition 3..end
+  - Lint/NestedPercentLiteral 3..end
+  - Lint/NextWithoutAccumulator 3..end
+  - Lint/NonDeterministicRequireOrder 3..end
+  - Lint/NonLocalExitFromIterator 3..end
+  - Lint/OrderedMagicComments 3..end
+  - Lint/OutOfRangeRegexpRef 3..end
+  - Lint/ParenthesesAsGroupedExpression 3..end
+  - Lint/PercentStringArray 3..end
+  - Lint/PercentSymbolArray 3..end
+  - Lint/RaiseException 3..end
+  - Lint/RandOne 3..end
+  - Lint/RedundantCopEnableDirective 3..end
+  - Lint/RedundantRequireStatement 3..end
+  - Lint/RedundantSafeNavigation 3..end
+  - Lint/RedundantSplatExpansion 3..end
+  - Lint/RedundantStringCoercion 3..end
+  - Lint/RedundantWithIndex 3..end
+  - Lint/RedundantWithObject 3..end
+  - Lint/RegexpAsCondition 3..end
+  - Lint/RequireParentheses 3..end
+  - Lint/RescueException 3..end
+  - Lint/RescueType 3..end
+  - Lint/ReturnInVoidContext 3..end
+  - Lint/SafeNavigationConsistency 3..end
+  - Lint/SafeNavigationChain 3..end
+  - Lint/SafeNavigationWithEmpty 3..end
+  - Lint/ScriptPermission 3..end
+  - Lint/SelfAssignment 3..end
+  - Lint/SendWithMixinArgument 3..end
+  - Lint/ShadowedArgument 3..end
+  - Lint/ShadowedException 3..end
+  - Lint/StructNewOverride 3..end
+  - Lint/SuppressedException 3..end
+  - Lint/ToJSON 3..end
+  - Lint/TopLevelReturnWithArgument 3..end
+  - Lint/TrailingCommaInAttributeDeclaration 3..end
+  - Lint/UnderscorePrefixedVariableName 3..end
+  - Lint/UnifiedInteger 3..end
+  - Lint/UnreachableCode 3..end
+  - Lint/UnreachableLoop 3..end
+  - Lint/UnusedBlockArgument 3..end
+  - Lint/UnusedMethodArgument 3..end
+  - Lint/UriEscapeUnescape 3..end
+  - Lint/UriRegexp 3..end
+  - Lint/UselessAccessModifier 3..end
+  - Lint/UselessAssignment 3..end
+  - Lint/UselessElseWithoutRescue 3..end
+  - Lint/UselessMethodDefinition 3..end
+  - Lint/UselessSetterCall 3..end
+  - Lint/UselessTimes 3..end
+  - Lint/Void 3..end
+  - Metrics/CyclomaticComplexity 3..end
+  - Metrics/AbcSize 3..end
+  - Metrics/BlockLength 3..end
+  - Metrics/BlockNesting 3..end
+  - Metrics/ClassLength 3..end
+  - Metrics/MethodLength 3..end
+  - Metrics/ModuleLength 3..end
+  - Metrics/ParameterLists 3..end
+  - Metrics/PerceivedComplexity 3..end
+  - Migration/DepartmentName 3..end
+  - Naming/AccessorMethodName 3..end
+  - Naming/AsciiIdentifiers 3..end
+  - Naming/BlockParameterName 3..end
+  - Naming/ClassAndModuleCamelCase 3..end
+  - Naming/ConstantName 3..end
+  - Naming/FileName 3..end
+  - Naming/HeredocDelimiterCase 3..end
+  - Naming/HeredocDelimiterNaming 3..end
+  - Naming/MemoizedInstanceVariableName 3..end
+  - Naming/MethodName 3..end
+  - Naming/MethodParameterName 3..end
+  - Naming/BinaryOperatorParameterName 3..end
+  - Naming/PredicatePrefix 3..end
+  - Naming/RescuedExceptionsVariableName 3..end
+  - Naming/VariableName 3..end
+  - Naming/VariableNumber 3..end
+  - Security/Eval 3..end
+  - Security/JSONLoad 3..end
+  - Security/MarshalLoad 3..end
+  - Security/Open 3..end
+  - Security/YAMLLoad 3..end
+  - Style/AccessModifierDeclarations 3..end
+  - Style/AccessorGrouping 3..end
+  - Style/Alias 3..end
+  - Style/AndOr 3..end
+  - Style/ArrayJoin 3..end
+  - Style/Attr 3..end
+  - Style/BarePercentLiterals 3..end
+  - Style/BeginBlock 3..end
+  - Style/BisectedAttrAccessor 3..end
+  - Style/BlockComments 3..end
+  - Style/BlockDelimiters 3..end
+  - Style/CaseEquality 3..end
+  - Style/CaseLikeIf 3..end
+  - Style/CharacterLiteral 3..end
+  - Style/ClassAndModuleChildren 3..end
+  - Style/ClassCheck 3..end
+  - Style/ClassEqualityComparison 3..end
+  - Style/ClassMethods 3..end
+  - Style/ClassVars 3..end
+  - Style/ColonMethodCall 3..end
+  - Style/ColonMethodDefinition 3..end
+  - Style/CombinableLoops 3..end
+  - Style/CommandLiteral 3..end
+  - Style/CommentAnnotation 3..end
+  - Style/CommentedKeyword 3..end
+  - Style/ConditionalAssignment 3..end
+  - Style/DefWithParentheses 3..end
+  - Style/Dir 3..end
+  - Style/Documentation 3..end
+  - Style/DoubleNegation 3..end
+  - Style/EachForSimpleLoop 3..end
+  - Style/EachWithObject 3..end
+  - Style/EmptyBlockParameter 3..end
+  - Style/EmptyCaseCondition 3..end
+  - Style/EmptyElse 3..end
+  - Style/EmptyLambdaParameter 3..end
+  - Style/EmptyLiteral 3..end
+  - Style/EmptyMethod 3..end
+  - Style/Encoding 3..end
+  - Style/EndBlock 3..end
+  - Style/EvalWithLocation 3..end
+  - Style/EvenOdd 3..end
+  - Style/ExpandPathArguments 3..end
+  - Style/ExplicitBlockArgument 3..end
+  - Style/ExponentialNotation 3..end
+  - Style/FloatDivision 3..end
+  - Style/For 3..end
+  - Style/FormatString 3..end
+  - Style/FormatStringToken 3..end
+  - Style/FrozenStringLiteralComment 3..end
+  - Style/GlobalStdStream 3..end
+  - Style/GlobalVars 3..end
+  - Style/GuardClause 3..end
+  - Style/HashAsLastArrayItem 3..end
+  - Style/HashEachMethods 3..end
+  - Style/HashLikeCase 3..end
+  - Style/HashSyntax 3..end
+  - Style/HashTransformKeys 3..end
+  - Style/HashTransformValues 3..end
+  - Style/IdenticalConditionalBranches 3..end
+  - Style/IfInsideElse 3..end
+  - Style/IfUnlessModifier 3..end
+  - Style/IfUnlessModifierOfIfUnless 3..end
+  - Style/IfWithSemicolon 3..end
+  - Style/InfiniteLoop 3..end
+  - Style/InverseMethods 3..end
+  - Style/KeywordParametersOrder 3..end
+  - Style/Lambda 3..end
+  - Style/LambdaCall 3..end
+  - Style/LineEndConcatenation 3..end
+  - Style/MethodCallWithoutArgsParentheses 3..end
+  - Style/RedundantAssignment 3..end
+  - Style/RedundantFetchBlock 3..end
+  - Style/RedundantFileExtensionInRequire 3..end
+  - Style/RedundantSelfAssignment 3..end
+  - Style/SoleNestedConditional 3..end
+  - Style/MethodDefParentheses 3..end
+  - Style/MinMax 3..end
+  - Style/MissingRespondToMissing 3..end
+  - Style/MixinGrouping 3..end
+  - Style/MixinUsage 3..end
+  - Style/ModuleFunction 3..end
+  - Style/MultilineBlockChain 3..end
+  - Style/MultilineIfThen 3..end
+  - Style/MultilineIfModifier 3..end
+  - Style/MultilineMemoization 3..end
+  - Style/MultilineTernaryOperator 3..end
+  - Style/MultilineWhenThen 3..end
+  - Style/MultipleComparison 3..end
+  - Style/MutableConstant 3..end
+  - Style/NegatedIf 3..end
+  - Style/NegatedUnless 3..end
+  - Style/NegatedWhile 3..end
+  - Style/NestedModifier 3..end
+  - Style/NestedParenthesizedCalls 3..end
+  - Style/NestedTernaryOperator 3..end
+  - Style/Next 3..end
+  - Style/NilComparison 3..end
+  - Style/NonNilCheck 3..end
+  - Style/NumericLiterals 3..end
+  - Style/NumericLiteralPrefix 3..end
+  - Style/NumericPredicate 3..end
+  - Style/OneLineConditional 3..end
+  - Style/OrAssignment 3..end
+  - Style/OptionalArguments 3..end
+  - Style/OptionalBooleanParameter 3..end
+  - Style/ParallelAssignment 3..end
+  - Style/ParenthesesAroundCondition 3..end
+  - Style/PercentLiteralDelimiters 3..end
+  - Style/PercentQLiterals 3..end
+  - Style/PerlBackrefs 3..end
+  - Style/PreferredHashMethods 3..end
+  - Style/Proc 3..end
+  - Style/RaiseArgs 3..end
+  - Style/RandomWithOffset 3..end
+  - Style/RedundantBegin 3..end
+  - Style/RedundantCapitalW 3..end
+  - Style/RedundantCondition 3..end
+  - Style/RedundantConditional 3..end
+  - Style/RedundantException 3..end
+  - Style/RedundantFreeze 3..end
+  - Style/RedundantInterpolation 3..end
+  - Style/RedundantParentheses 3..end
+  - Style/RedundantPercentQ 3..end
+  - Style/RedundantRegexpCharacterClass 3..end
+  - Style/RedundantRegexpEscape 3..end
+  - Style/RedundantReturn 3..end
+  - Style/RedundantSelf 3..end
+  - Style/RedundantSort 3..end
+  - Style/RedundantSortBy 3..end
+  - Style/RegexpLiteral 3..end
+  - Style/RescueModifier 3..end
+  - Style/RescueStandardError 3..end
+  - Style/SafeNavigation 3..end
+  - Style/Sample 3..end
+  - Style/SelfAssignment 3..end
+  - Style/Semicolon 3..end
+  - Style/SignalException 3..end
+  - Style/SingleArgumentDig 3..end
+  - Style/SingleLineMethods 3..end
+  - Style/SlicingWithRange 3..end
+  - Style/SpecialGlobalVars 3..end
+  - Style/StabbyLambdaParentheses 3..end
+  - Style/StderrPuts 3..end
+  - Style/StringConcatenation 3..end
+  - Style/StringLiterals 3..end
+  - Style/StringLiteralsInInterpolation 3..end
+  - Style/Strip 3..end
+  - Style/StructInheritance 3..end
+  - Style/SymbolArray 3..end
+  - Style/SymbolLiteral 3..end
+  - Style/SymbolProc 3..end
+  - Style/TernaryParentheses 3..end
+  - Style/TrailingBodyOnClass 3..end
+  - Style/TrailingBodyOnMethodDefinition 3..end
+  - Style/TrailingBodyOnModule 3..end
+  - Style/TrailingCommaInArguments 3..end
+  - Style/TrailingCommaInArrayLiteral 3..end
+  - Style/TrailingCommaInHashLiteral 3..end
+  - Style/TrailingMethodEndStatement 3..end
+  - Style/TrailingUnderscoreVariable 3..end
+  - Style/TrivialAccessors 3..end
+  - Style/UnlessElse 3..end
+  - Style/UnpackFirst 3..end
+  - Style/VariableInterpolation 3..end
+  - Style/WhenThen 3..end
+  - Style/WhileUntilDo 3..end
+  - Style/WhileUntilModifier 3..end
+  - Style/WordArray 3..end
+  - Style/YodaCondition 3..end
+  - Style/ZeroLengthPredicate 3..end
+  opted_in: []
+  warnings: []
+  others:
+  - Style/FrozenStringLiteralComment 1 1
+  - Style/DisableCopsWithinSourceCodeDirective 1 1
+  - Style/DisableCopsWithinSourceCodeDirective 2 2
+  - Lint/MissingCopEnableDirective 3 3 off
+  - Style/DisableCopsWithinSourceCodeDirective 3 3
+  redundant:
+  - - 1:5+27
+    - Unnecessary disabling of `Style/Not`.
+    - 3
+    - 31
+    - ''
+crlf:
+  comments:
+  - 16 50 1 false
+  - 51 83 2 true
+  ends: {}
+  ranges:
+  - Style/HashSyntax 1..1
+  - Style/Not 3..3
+  opted_in: []
+  warnings: []
+  others:
+  - Layout/EndOfLine 1 2
+  - Style/FrozenStringLiteralComment 1 1
+  - Style/HashSyntax 1 1 off
+  redundant:
+  - - 2:1+32
+    - Unnecessary disabling of `Style/Not`.
+    - 50
+    - 83
+    - ''
+end_marker:
+  comments:
+  - 4 36 2 true
+  ends: {}
+  ranges: []
+  opted_in: []
+  warnings: []
+  others:
+  - Style/FrozenStringLiteralComment 1 1
+  redundant:
+  - - 2:1+32
+    - Unnecessary disabling of `Style/Not`.
+    - 3
+    - 36
+    - ''

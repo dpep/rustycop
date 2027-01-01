@@ -3,6 +3,11 @@
 
 use onig::{Regex, RegexOptions, Syntax};
 
+/// In Ruby `\w`, `\d` and `\s` are ASCII, and `[[:alpha:]]` is not. These are
+/// Oniguruma's WORD_IS_ASCII, DIGIT_IS_ASCII and SPACE_IS_ASCII, which the crate
+/// does not name.
+const ASCII_CLASSES: RegexOptions = RegexOptions::from_bits_retain(0x10000 | 0x20000 | 0x40000);
+
 /// A Ruby regular expression, run by Oniguruma, which Ruby's own engine is a
 /// fork of. Its backtracking limit counts the steps of one match, so a result
 /// never depends on load or on what else ran.
@@ -30,7 +35,7 @@ impl RubyRegex {
     }
 
     fn with_options(source: &str, options: RegexOptions) -> Result<Self, String> {
-        Regex::with_options(source, options, Syntax::ruby())
+        Regex::with_options(source, options | ASCII_CLASSES, Syntax::ruby())
             .map(Self)
             .map_err(|e| format!("{}: /{source}/", e.description()))
     }
@@ -43,6 +48,11 @@ impl RubyRegex {
 
     /// The byte range of the first match.
     pub fn find(&self, text: &str) -> Option<(usize, usize)> {
+        self.captures(text)?[0]
+    }
+
+    /// The byte ranges of the first match and its groups.
+    pub fn captures(&self, text: &str) -> Option<Vec<Option<(usize, usize)>>> {
         let mut region = onig::Region::new();
         self.0
             .search_with_param(
@@ -55,7 +65,7 @@ impl RubyRegex {
             )
             .ok()
             .flatten()?;
-        region.pos(0)
+        Some((0..region.len()).map(|group| region.pos(group)).collect())
     }
 }
 
@@ -78,6 +88,8 @@ mod tests {
 
     #[test]
     fn speaks_ruby() {
+        assert!(!RubyRegex::new(r"\w|\d").unwrap().is_match("é١"));
+        assert!(RubyRegex::new(r"^[[:alpha:]]$|x").unwrap().is_match("é"));
         let re = |s| RubyRegex::new(s).unwrap();
         assert!(re(r"(?<!foo)bar").is_match("a bar"));
         assert!(!re(r"(?<!foo)bar").is_match("foobar"));

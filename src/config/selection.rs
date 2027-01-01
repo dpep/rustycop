@@ -51,6 +51,13 @@ pub(crate) struct Selection {
     pub(crate) preview: Option<bool>,
 }
 
+impl Selection {
+    fn previews(&self, config: &Config) -> bool {
+        let configured = || config.all_cops("Preview") == Some(&Value::Bool(true));
+        self.preview.unwrap_or_else(configured)
+    }
+}
+
 fn names_cop(names: &[String], cop: &str) -> bool {
     names
         .iter()
@@ -70,6 +77,7 @@ pub(crate) struct CopSet {
     lists: Vec<PathList>,
     /// Each list a cop must pass.
     by_cop: Vec<Vec<usize>>,
+    preview: bool,
 }
 
 #[derive(Debug)]
@@ -87,6 +95,7 @@ impl CopSet {
             patterns: Vec::new(),
             lists: Vec::new(),
             by_cop: Vec::new(),
+            preview: selection.previews(&config),
             config: config.clone(),
         };
         let mut pattern_ids = HashMap::new();
@@ -161,6 +170,28 @@ impl CopSet {
         index.is_some_and(|index| self.enabled.contains(index))
     }
 
+    /// Cops that would run if config did not switch them off.
+    pub(crate) fn disabled_names(&self) -> impl Iterator<Item = &str> {
+        let off = self.available.iter().filter(|i| !self.enabled.contains(*i));
+        off.map(|index| self.config.registry().name(index))
+    }
+
+    /// Pending, and nothing decides on it.
+    pub(crate) fn is_undecided(&self, name: &str) -> bool {
+        self.config.registry().index(name).is_some()
+            && !self.is_enabled(name)
+            && self.config.enabled_setting(name).as_str() == Some("pending")
+    }
+
+    /// Switched off by `Preview` rather than by the project.
+    pub(crate) fn is_left_to_preview(&self, name: &str) -> bool {
+        let defaults = self.config.defaults.hash.section(name);
+        let preview = defaults.and_then(|options| options.section("Preview"));
+        self.preview
+            && preview.and_then(|p| p.get("Enabled")) == Some(&Value::Bool(false))
+            && !self.config.enabled_setting(name).is_truthy()
+    }
+
     /// The cops to run on `path`, an absolute path. `opted_in` are the cops its
     /// directives enable, which beats config and version but not paths.
     pub(crate) fn for_file(&self, path: &str, opted_in: &[String]) -> CopMask {
@@ -214,9 +245,7 @@ fn is_enabled(config: &Config, selection: &Selection, name: &str) -> bool {
         Some(Value::Str(state)) if state == "pending" => {
             !selection.disable_pending && (selection.enable_pending || config.enables_new_cop(name))
         }
-        Some(Value::Str(state)) if state == "preview" => selection
-            .preview
-            .unwrap_or_else(|| config.all_cops("Preview") == Some(&Value::Bool(true))),
+        Some(Value::Str(state)) if state == "preview" => selection.previews(config),
         _ => false,
     };
     on && (!selection.safe || options.get("Safe").is_none_or(Value::is_truthy))

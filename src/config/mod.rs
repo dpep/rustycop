@@ -80,6 +80,18 @@ impl Config {
         &self.path
     }
 
+    /// Ruby code that only RuboCop can run may define cops we don't know of.
+    pub(crate) fn may_have_unknown_cops(&self) -> bool {
+        self.defaults.opaque
+    }
+
+    /// Whether config says `Enabled: true` for the cop itself.
+    pub(crate) fn is_switched_on(&self, name: &str) -> bool {
+        self.section(name)
+            .and_then(|options| options.get("Enabled"))
+            == Some(&Value::Bool(true))
+    }
+
     /// The raw section, without its department's settings.
     pub(crate) fn section(&self, name: &str) -> Option<&Map> {
         self.hash.section(name)
