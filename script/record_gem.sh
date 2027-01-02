@@ -44,7 +44,8 @@ if [[ ${3-} != --ours ]]; then
     echo "record: the specs of $RECORD_GEM failed, nothing recorded; see $work/rspec.log" >&2
     exit 1
   fi
-  cp MIT-LICENSE.md "$out/LICENSE.md"
+  cp ./*LICENSE* "$out/LICENSE.md"
+  cp config/default.yml "$out/"
   bundle exec ruby "$root/script/record/build.rb" "$RECORD_TO" "$out"
 fi
 exec bundle exec ruby "$root/script/record/ours.rb" "$ours"

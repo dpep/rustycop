@@ -27,7 +27,7 @@ SHARED = files_of("lib/rubocop/{#{%w[
   result_cache runner server server/* target_finder util version
   cop/autocorrect_logic cop/badge cop/base cop/commissioner cop/corrector cop/exclude_limit cop/force cop/ignored_node
   cop/lazy_loader cop/message_annotator cop/offense cop/registry cop/severity cop/team cop/util
-  cop/rspec/base rspec/plugin
+  cop/*/base */plugin
 ].join(',')}}.rb").values.flatten.freeze
 NAMESPACES = [%w[RuboCop], %w[RuboCop Cop]].freeze
 # Called by Ruby or the commissioner, without being named.

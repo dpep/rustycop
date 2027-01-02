@@ -54,8 +54,12 @@ fn conformance(args: &[String]) -> Result<bool, String> {
 
     let load = |set: &str| fixture::load(&root.join("tests/fixtures").join(set));
     let mut cops = load("rubocop")?;
-    cops.extend(load("rubocop-rspec")?);
-    for ours in [load("ours")?, load("ours-rubocop-rspec")?].concat() {
+    let mut ours = load("ours")?;
+    for gem in rustycop::dev::gems() {
+        cops.extend(load(gem)?);
+        ours.extend(load(&format!("ours-{gem}"))?);
+    }
+    for ours in ours {
         let recorded = cops.iter_mut().find(|recorded| recorded.cop == ours.cop);
         let recorded = recorded.ok_or(format!("ours: there is no cop {}", ours.cop))?;
         recorded.cases.extend(ours.cases);

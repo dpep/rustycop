@@ -8,7 +8,7 @@
 //! records the counts. Run it after adding a cop, or after merging branches that
 //! did, and read the diff: a count that rose needs a reason.
 
-use rustycop::dev::{Ast, RubyVersion, Source, built_in_scans};
+use rustycop::dev::{Ast, RubyVersion, Source, built_in_scans, gem_defaults};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
@@ -42,9 +42,8 @@ fn cops_are_called_as_often_as_recorded() {
     let directory = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/callbacks");
     let trees = sample(&directory);
     let mut counts = BTreeMap::new();
-    // RSpec's cops ask for the methods that config names.
-    let gems = include_str!("config/gems/gems/rubocop-rspec-3.11.0/config/default.yml");
-    for (cop, mut scan) in built_in_scans("", gems).unwrap() {
+    let gems = gem_defaults(directory.parent().unwrap());
+    for (cop, mut scan) in built_in_scans("", &gems).unwrap() {
         for tree in &trees {
             scan.run(tree);
         }

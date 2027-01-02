@@ -7,10 +7,10 @@ They are generated: `script/record.sh <rubocop checkout at v1.93.0>` runs the sp
 `docs/internal/research/cop-inventory.tsv`. Don't edit them; the runner checks each against the hash in
 `rubocop/index.tsv`. A difference from RuboCop that we accept goes in `known-differences.tsv`, with a reason.
 
-`rubocop-rspec/` has the same for the cops of that gem, in the version that `src/versions.rs` names, under [its
-licence](rubocop-rspec/LICENSE.md). `script/record_gem.sh rubocop-rspec <checkout at that version's tag>` writes it. Its
-`shared.json` has the sections of config that every example has, such as RSpec's `Language`. `config` has one of them
-only where it differs.
+Each gem of `GEMS` in `src/versions.rs` has a directory with the same for its cops, in the version named there, under
+the licence in it. `script/record_gem.sh GEM <checkout at that version's tag>` writes it. Its `default.yml` is the
+gem's. Its `shared.json` has the sections of config that every example has, such as RSpec's `Language`. `config` has one
+of them only where it differs.
 
 ## Where an expectation comes from
 
@@ -57,7 +57,7 @@ Each example follows a line that starts with `#---`, which may set what isn't th
 - `source`: code that an editor or git might change, as `"a\r\nb"`
 - `why`: what the example is for
 
-`ours-rubocop-rspec/` has those for its cops. `script/record_gem.sh` takes `--ours` too.
+`ours-GEM/` has those for a gem's cops. `script/record_gem.sh` takes `--ours` too.
 
 ## todo.json
 

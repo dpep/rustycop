@@ -3,6 +3,7 @@
 pub use crate::scopes::dump as dump_scopes;
 pub use crate::source::Source;
 pub use crate::tree::{Ast, ParseError, RubyVersion, dump};
+pub use crate::versions::gems;
 
 use crate::cli::lint::{File, Native};
 use crate::config::{
@@ -14,6 +15,7 @@ use crate::directive::Directives;
 use crate::engine::{ActiveCop, Plan, Plans, Report, Scanner, in_parallel};
 use std::collections::HashMap;
 use std::ops::ControlFlow;
+use std::path::Path;
 use std::sync::Arc;
 
 /// Parses without building a tree, to measure the parse alone.
@@ -21,25 +23,38 @@ pub fn parse_only(source: &Source, version: RubyVersion) -> u32 {
     Ast::parse_only(source, version)
 }
 
-/// The config of a project in the working directory with this `.rubocop.yml`, and with
-/// gems for our cops that aren't RuboCop's own.
-fn config(yaml: &str, gem_defaults: &str) -> Result<(Arc<Config>, Arc<CopSet>), ConfigError> {
+/// The `config/default.yml` of each of [`gems`], as recorded in `tests/fixtures`.
+///
+/// # Panics
+/// When one wasn't recorded.
+pub fn gem_defaults(fixtures: &Path) -> Vec<String> {
+    let read = |gem| {
+        let file = fixtures.join(gem).join("default.yml");
+        std::fs::read_to_string(&file).unwrap_or_else(|e| panic!("{}: {e}", file.display()))
+    };
+    gems().map(read).collect()
+}
+
+/// The config of a project in the working directory with this `.rubocop.yml`, and with these
+/// gems for our cops that aren't RuboCop's own, each by its `config/default.yml`.
+fn config(yaml: &str, gem_defaults: &[String]) -> Result<(Arc<Config>, Arc<CopSet>), ConfigError> {
     let env = Env::current().map_err(|error| ConfigError(error.to_string()))?;
     let file = (format!("{}/.rubocop.yml", env.cwd), yaml.to_owned());
     let core = Registry::core();
     let names = crate::cops::all().into_iter().map(|cop| cop.name);
     let others = names.filter(|name| core.index(name).is_none());
-    let gems = PluginConfig {
-        name: "gems".into(),
+    let mut cops: Vec<_> = others
+        .map(|name| (name.into(), CopInfo::default()))
+        .collect();
+    let gems = gem_defaults.iter().map(|default_yml| PluginConfig {
+        name: "gem".into(),
         version: String::new(),
-        default_yml: gem_defaults.into(),
-        cops: others
-            .map(|name| (name.into(), CopInfo::default()))
-            .collect(),
-    };
+        default_yml: default_yml.as_str().into(),
+        cops: std::mem::take(&mut cops),
+    });
     let options = LoadOptions {
         files: Arc::new([file].into()),
-        plugins: [gems].into(),
+        plugins: gems.collect(),
         ..LoadOptions::default()
     };
     let store = ConfigStore::new(env, options, None, false);
@@ -54,7 +69,10 @@ fn config(yaml: &str, gem_defaults: &str) -> Result<(Arc<Config>, Arc<CopSet>), 
 ///
 /// # Errors
 /// When the config is invalid.
-pub fn built_in_scans(yaml: &str, gem_defaults: &str) -> Result<Vec<(String, Scan)>, ConfigError> {
+pub fn built_in_scans(
+    yaml: &str,
+    gem_defaults: &[String],
+) -> Result<Vec<(String, Scan)>, ConfigError> {
     let (config, cops) = config(yaml, gem_defaults)?;
     let scan = |def: CopDef| {
         let name = def.name.to_string();
@@ -71,7 +89,7 @@ pub fn built_in_scans(yaml: &str, gem_defaults: &str) -> Result<Vec<(String, Sca
 ///
 /// # Errors
 /// When the config is invalid.
-pub fn built_in_scan(yaml: &str, gem_defaults: &str, all: bool) -> Result<Scan, ConfigError> {
+pub fn built_in_scan(yaml: &str, gem_defaults: &[String], all: bool) -> Result<Scan, ConfigError> {
     let (config, cops) = config(yaml, gem_defaults)?;
     let is_on = |def: &CopDef| config.cop(&def.name).get("Enabled") != Some(&Value::Bool(false));
     let defs = crate::cops::all().into_iter();

@@ -96,7 +96,7 @@ fn only_cops_of(linter: &dyn Linter, targets: &[Target]) -> Vec<Target> {
     targets.iter().map(fewer).collect()
 }
 
-/// A gem with cops of which we have some.
+/// A gem with cops of which we have some. The one list of them: tests ask it, and say what else a gem needs.
 struct Gem {
     name: &'static str,
     department: &'static str,
@@ -113,6 +113,11 @@ const GEMS: [Gem; 1] = [Gem {
     reference: "3.12.0",
     table: include_str!("versions/rubocop-rspec.tsv"),
 }];
+
+/// The gems' names, in order.
+pub fn gems() -> impl Iterator<Item = &'static str> {
+    GEMS.iter().map(|gem| gem.name)
+}
 
 /// Where the project has a cop from, for a cop of ours that is not RuboCop's own.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -324,6 +329,19 @@ format\temacs\t1.92.0
                 "{} would run whatever the project has",
                 cop.name
             );
+        }
+    }
+
+    /// The conformance test needs the fixtures.
+    #[test]
+    fn a_gem_is_fuzzed_at_its_reference_and_named_in_the_notice() {
+        let lock = include_str!("../script/fuzz/Gemfile.lock");
+        let notice = include_str!("../NOTICE.md");
+        for gem in &GEMS {
+            let locked = format!("\n    {} ({})\n", gem.name, gem.reference);
+            assert!(lock.contains(&locked), "script/fuzz/Gemfile: {locked}");
+            let heading = format!("\n## {}\n", gem.name);
+            assert!(notice.contains(&heading), "NOTICE.md: {heading}");
         }
     }
 

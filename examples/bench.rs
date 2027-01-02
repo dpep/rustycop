@@ -30,17 +30,21 @@
 //!
 //! Compare instructions: they repeat to about 0.1%, and time does not.
 
-use rustycop::dev::{Ast, RubyVersion, Scan, Source, built_in_scan, built_in_scans, parse_only};
+use rustycop::dev::{
+    Ast, RubyVersion, Scan, Source, built_in_scan, built_in_scans, gem_defaults, parse_only,
+};
 use rustycop::plugin::{Cop, Cx, Interests, Kind, Node, Pattern};
 use std::hint::black_box;
 use std::io::BufRead;
+use std::path::Path;
 use std::sync::LazyLock;
 use std::sync::atomic::{AtomicU64, Ordering};
 
 const RUBY: RubyVersion = RubyVersion(3, 4);
-/// What the cops of gems ask for by name.
-const GEMS: &str =
-    include_str!("../tests/config/gems/gems/rubocop-rspec-3.11.0/config/default.yml");
+
+fn gems() -> Vec<String> {
+    gem_defaults(&Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures"))
+}
 
 struct Idle(Interests);
 
@@ -225,7 +229,7 @@ fn built_in(yaml: &str, only: Option<&str>) {
         "{:<40} {:>6} {:>10} {:>10}",
         "cop", "cost", "callbacks", "offenses"
     );
-    let scans = built_in_scans(yaml, GEMS).unwrap().into_iter();
+    let scans = built_in_scans(yaml, &gems()).unwrap().into_iter();
     for (name, mut scan) in scans.filter(|(name, _)| only.is_none_or(|only| name == only)) {
         let (cost, offenses) = run(&mut scan, *RUNS);
         let cost = 100.0 * (cost - empty) / base;
@@ -267,7 +271,7 @@ fn together(yaml: &str) {
         for _ in 0..3 {
             let fresh = trees(&files);
             // A scan keeps directives by tree, so each round needs its own.
-            let mut scan = built_in_scan(yaml, GEMS, all).unwrap();
+            let mut scan = built_in_scan(yaml, &gems(), all).unwrap();
             let mut run = || fresh.iter().map(|tree| scan.run(tree)).sum();
             first = first.min(cheapest(1, || offenses = run()));
             again = again.min(cheapest(*RUNS, || offenses = run()));
