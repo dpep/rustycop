@@ -1,0 +1,6 @@
+#--- {"source": "require_relative 'a'\nrequire_relative \"a.rb\" # b\nrequire_relative './a'\nrequire_relative 'b'\nrequire_relative :a\nrequire_relative a\nrequire_relative\na.require_relative 'a'\nrequire_relative 'a' \\\n  ''\nrequire_relative \"#{a}\"\nrequire_relative('a'); b\n", "file": "a.rb"}
+#--- {"source": "if b\n  require_relative 'a'\nend\nrequire_relative 'a' if b\nif require_relative 'a'\nend\nb ? (require_relative 'a') : 1\ndef c\n  require_relative 'a'\nend\ndef c = require_relative('a')\ndef c =\n  require_relative('a')\nx = require_relative('a')\nx =\n  require_relative 'a'\n", "file": "a.rb"}
+#--- {"source": "case b\nwhen 1\n  require_relative 'a'\nelse\n  require_relative 'a'\nend\ncase b\nin 1\n  require_relative 'a'\nend\nbegin\n  require_relative 'a'\nrescue LoadError\n  require_relative 'a'\nensure\n  require_relative 'a'\nend\nb {\n  require_relative 'a'\n}\nwhile b\n  require_relative 'a'\nend\nbegin\n  require_relative 'a'\nend while b\nb rescue\n  require_relative 'a'\n[\n  require_relative('a')\n]\n(\n  require_relative 'a'\n)\n", "file": "a.rb"}
+#--- {"source": "class A\n  require_relative 'a'\n  b\nend\n(require_relative 'a'; b)\n(b; require_relative 'a')\n", "file": "a.rb"}
+#--- {"source": "require_relative 'a'\n", "file": "a.rake"}
+#--- {"source": "require_relative 'a'\n", "file": "b/a.rb"}

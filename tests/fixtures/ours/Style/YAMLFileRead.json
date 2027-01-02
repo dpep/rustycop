@@ -1,0 +1,36 @@
+{
+"cop": "Style/YAMLFileRead",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/YAMLFileRead.rb:1", "ruby": "3.4",
+"source": [
+"YAML.load(File.read(a))",
+"::YAML.safe_load(::File.read(a), b: 1)",
+"YAML.parse File.read(a), c",
+"YAML&.load(File.read(a))",
+"YAML.load(File.read(a, 1))",
+"YAML.load(File&.read(a))",
+"YAML.load(File.binread(a))",
+"A::YAML.load(File.read(a))",
+"YAML.load(A::File.read(a))",
+"YAML.dump(File.read(a))",
+"YAML.load(File.read(a).b)",
+"YAML.load",
+"YAML.load(b, File.read(a))",
+""],
+"offenses": [
+{"at":[1,6,1,23,18],"severity":"convention","message":"Use `load_file(a)` instead.","correctable":true,"safe":true,"edits":[[5,23,"load_file(a)"]]},
+{"at":[2,8,2,38,31],"severity":"convention","message":"Use `safe_load_file(a, b: 1)` instead.","correctable":true,"safe":true,"edits":[[31,62,"safe_load_file(a, b: 1)"]]},
+{"at":[3,6,3,26,21],"severity":"convention","message":"Use `parse_file(a, c)` instead.","correctable":true,"safe":true,"edits":[[68,89,"parse_file(a, c)"]]}]},
+{"spec": "ours/Style/YAMLFileRead.rb:2", "ruby": "2.7",
+"source": [
+"YAML.safe_load(File.read(a))",
+"YAML.load(File.read(a))",
+""],
+"offenses": [{"at":[2,6,2,23,18],"severity":"convention","message":"Use `load_file(a)` instead.","correctable":true,"safe":true,"edits":[[34,52,"load_file(a)"]]}]}
+]
+}

@@ -1,0 +1,79 @@
+{
+"cop": "Style/DigChain",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/DigChain.rb:1", "ruby": "3.4",
+"source": [
+"a.dig(1).dig(2)",
+"a&.dig(1)&.dig(2, 3).dig(4)",
+"dig(1).dig(2)",
+"a.dig(1).dig",
+"a.dig(1).dig(b: 1)",
+"a.dig(1).dig(&b)",
+"a.dig(1).b.dig(2)",
+"a.dig(*b).dig(2)",
+"a.dig(1)",
+"a.dig(a.dig(1).dig(2)).dig(3)",
+"a.dig 1",
+"def a(...) = b.dig(...).dig(1)",
+"def a(...) = b.dig(1).dig(...)",
+""],
+"offenses": [
+{"at":[1,3,1,15,13],"severity":"convention","message":"Use `dig(1, 2)` instead of chaining.","correctable":true,"safe":false,"edits":[[2,15,"dig(1, 2)"]]},
+{"at":[2,4,2,27,24],"severity":"convention","message":"Use `dig(1, 2, 3, 4)` instead of chaining.","correctable":true,"safe":false,"edits":[[19,43,"dig(1, 2, 3, 4)"]]},
+{"at":[3,1,3,13,13],"severity":"convention","message":"Use `dig(1, 2)` instead of chaining.","correctable":true,"safe":false,"edits":[[44,57,"dig(1, 2)"]]},
+{"at":[8,3,8,16,14],"severity":"convention","message":"Use `dig(*b, 2)` instead of chaining.","correctable":true,"safe":false,"edits":[[127,141,"dig(*b, 2)"]]},
+{"at":[10,3,10,29,27],"severity":"convention","message":"Use `dig(a.dig(1).dig(2), 3)` instead of chaining.","correctable":true,"safe":false,"edits":[[153,180,"dig(a.dig(1).dig(2), 3)"]]},
+{"at":[10,9,10,21,13],"severity":"convention","message":"Use `dig(1, 2)` instead of chaining.","correctable":true,"safe":false,"edits":[[159,172,"dig(1, 2)"]]},
+{"at":[13,16,13,30,15],"severity":"convention","message":"Use `dig(1, ...)` instead of chaining.","correctable":true,"safe":false,"edits":[[235,250,"dig(1, ...)"]]}]},
+{"spec": "ours/Style/DigChain.rb:2", "ruby": "3.4",
+"source": [
+"a.dig(1) # b",
+" .dig(2) # c",
+"a",
+"  .dig(1)",
+"  # d",
+"  .dig(2)",
+"  # e",
+"  .dig(3)",
+"b",
+""],
+"offenses": [
+{"at":[1,3,2,8,19],"severity":"convention","message":"Use `dig(1, 2)` instead of chaining.","correctable":true,"safe":false,"edits":[[0,0,"# b\n"],[2,21,"dig(1, 2)"]]},
+{"at":[4,4,8,9,38],"severity":"convention","message":"Use `dig(1, 2, 3)` instead of chaining.","correctable":true,"safe":false,"edits":[[26,26,"# d\n# e\n"],[31,69,"dig(1, 2, 3)"]]}]},
+{"spec": "ours/Style/DigChain.rb:3", "ruby": "3.4",
+"source": [
+"a.dig(<<~B).dig(1)",
+"  b",
+"B",
+"a.dig(<<~B)",
+"  b",
+"B",
+"  .dig(1)",
+"a.dig(b(<<~B) # c",
+"  b",
+"B",
+").dig(1)",
+""],
+"offenses": [
+{"at":[1,3,1,18,16],"severity":"convention","message":"Use `dig(<<~B, 1)` instead of chaining.","correctable":true,"safe":false,"edits":[[2,18,"dig(<<~B, 1)"]]},
+{"at":[4,3,7,9,25],"severity":"convention","message":"Use `dig(<<~B, 1)` instead of chaining.","correctable":false},
+{"at":[8,3,11,8,30],"severity":"convention","message":"Use `dig(b(<<~B), 1)` instead of chaining.","correctable":false}]},
+{"spec": "ours/Style/DigChain.rb:4", "ruby": "3.4",
+"source": [
+"a { b.dig(1) # c",
+" .dig(2) }",
+"[a.dig(1). # b",
+"  dig(2), # c",
+"  d]",
+""],
+"offenses": [
+{"at":[1,7,2,8,19],"severity":"convention","message":"Use `dig(1, 2)` instead of chaining.","correctable":true,"safe":false,"edits":[[4,4,"# c\n"],[6,25,"dig(1, 2)"]]},
+{"at":[3,4,4,8,20],"severity":"convention","message":"Use `dig(1, 2)` instead of chaining.","correctable":true,"safe":false,"edits":[[29,29,"# b\n"],[31,51,"dig(1, 2)"]]}]}
+]
+}

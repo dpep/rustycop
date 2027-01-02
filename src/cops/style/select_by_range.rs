@@ -1,7 +1,8 @@
 //! Adapted from RuboCop's `style/select_by_range.rb` (MIT, Copyright (c) Bozhidar Batsov).
 
+use crate::cops::support::select_by::{from_name, grep, is_on_hash};
 use crate::cops::support::util::only_parameter;
-use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Span};
+use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node};
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Style/SelectByRange", |_| Ok(SelectByRange))
@@ -19,19 +20,13 @@ impl Cop for SelectByRange {
         let Some((range, is_negated)) = range(node) else {
             return;
         };
-        let (Some(method), Some(name)) = (
-            node.method_name(),
-            node.send_node().and_then(Node::selector),
-        ) else {
+        let (Some(method), Some(at)) = (node.method_name(), from_name(node)) else {
             return;
         };
-        if node.receiver().is_some_and(is_hash) {
+        if is_on_hash(node) {
             return;
         }
-        let grep = match is_negated != (method == "reject") {
-            true => "grep_v",
-            false => "grep",
-        };
+        let grep = grep(node, is_negated);
         let first = match method {
             "find" | "detect" => ".first",
             _ => "",
@@ -43,27 +38,9 @@ impl Cop for SelectByRange {
         };
         let message = format!("Prefer `{prefer}` to `{method}` with a range check.");
         cx.offense_with_fix(node, message, |fixer, _| {
-            let at = Span::new(name.start, node.span().end);
             fixer.replace(at, format!("{grep}({range}){first}"));
         });
     }
-}
-
-/// `receiver_allowed?`
-fn is_hash(node: Node<'_>) -> bool {
-    let is_hash_class = |it: Node<'_>| it.kind() == Kind::Const && it.name() == Some("Hash");
-    let call = match node.kind() {
-        Kind::Hash => return true,
-        Kind::Const => return node.is_global_const("ENV"),
-        Kind::Block => node.send_node().filter(|it| it.is_method("new")),
-        _ => Some(node),
-    };
-    call.filter(|it| it.kind().is_call())
-        .is_some_and(|call| match call.method_name() {
-            Some("new" | "[]") => call.receiver().is_some_and(is_hash_class),
-            Some("to_h" | "to_hash") => true,
-            _ => false,
-        })
 }
 
 /// The range that the block compares its parameter with, and whether it takes those outside

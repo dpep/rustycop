@@ -1,0 +1,4 @@
+#--- {"source": "begin\n  a\nrescue => e\n  raise e\nend\nbegin\n  a\nrescue\n  raise $!\nend\nbegin\n  a\nrescue\n  raise $ERROR_INFO\nend\nbegin\n  a\nrescue\n  raise\nend\n"}
+#--- {"source": "begin\n  a\nrescue => e\n  raise e, 'b'\nend\nbegin\n  a\nrescue => e\n  raise b\nend\nbegin\n  a\nrescue\n  fail\nend\nbegin\n  a\nrescue\n  b.raise\nend\nbegin\n  a\nrescue\nend\n"}
+#--- {"source": "begin\n  a\nrescue => e\n  raise e\nensure\n  b(e)\nend\nbegin\n  a\nrescue => e\n  raise e\nensure\n  e\nend\nbegin\n  a\nrescue => e\n  raise\nensure\n  b\nend\nbegin\n  a\nrescue => e\n  raise\nensure\nend\n"}
+#--- {"source": "begin\n  a\nrescue A\n  raise\nrescue B\n  c\nend\nbegin\n  a\nrescue A\n  c\nrescue B\n  raise\nelse\n  d\nend\na rescue raise\nbegin\n  a\nrescue => @e\n  raise @e\nend\n"}

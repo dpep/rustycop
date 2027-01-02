@@ -1,0 +1,3 @@
+#--- {"source": "a.map(&:to_s).join\na&.collect(&:to_s)&.join(',')\nmap(&:to_s).join\nmap(&:to_s)\n  .join\na::map(&:to_s).join\na.map(&:to_sym).join\na.map(1, &:to_s).join\na.map(&:to_s).join { }\n"}
+#--- {"source": "a\n  .map(&:to_s)\n  .join\na.\n  map(&:to_s).\n  join\n[\n  1\n].map(&:to_s).join\n"}
+#--- {"source": "a.map { |x| x.to_s }.join\na.map { |x| x.to_s(2) }.join\na.map { |x| y.to_s }.join\na.map { |x, y| x.to_s }.join\na.map { |x,| x.to_s }.join\na.map { _1.to_s }.join\na.map { it.to_s }.join\na.map { |x| x&.to_s }.join\na.map(1) { |x| x.to_s }.join\nx = 1\na.map { x.to_s }.join\n"}

@@ -1,0 +1,50 @@
+{
+"cop": "Style/HashFetchChain",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/HashFetchChain.rb:1", "ruby": "3.4",
+"source": [
+"a.fetch(1, nil).fetch(2, nil)",
+"a.fetch(1, {}).fetch(2, nil)",
+"a&.fetch(1, Hash.new)&.fetch(2, nil)",
+"a.fetch(1, ::Hash.new).fetch(2, nil)",
+"a.fetch(1, Hash.new(1)).fetch(2, nil)",
+"a.fetch(1, {}).fetch(2, {})",
+"a.fetch(1, {}).fetch(2)",
+"a.fetch(1, nil)",
+"a.fetch(1, {}).fetch(2, {}).fetch(3, nil)",
+"a.fetch(1).fetch(2, {}).fetch(3, nil)",
+"fetch(1, {}).fetch(2, nil)",
+"a.fetch(1, { b: 1 }).fetch(2, nil)",
+"a.fetch(1, {}).fetch(2, nil).fetch(3, c)",
+"a.fetch(1, {}).fetch(2, nil, nil)",
+""],
+"offenses": [
+{"at":[1,3,1,29,27],"severity":"convention","message":"Use `dig(1, 2)` instead.","correctable":true,"safe":false,"edits":[[2,29,"dig(1, 2)"]]},
+{"at":[2,3,2,28,26],"severity":"convention","message":"Use `dig(1, 2)` instead.","correctable":true,"safe":false,"edits":[[32,58,"dig(1, 2)"]]},
+{"at":[3,4,3,36,33],"severity":"convention","message":"Use `dig(1, 2)` instead.","correctable":true,"safe":false,"edits":[[62,95,"dig(1, 2)"]]},
+{"at":[4,3,4,36,34],"severity":"convention","message":"Use `dig(1, 2)` instead.","correctable":true,"safe":false,"edits":[[98,132,"dig(1, 2)"]]},
+{"at":[9,3,9,41,39],"severity":"convention","message":"Use `dig(1, 2, 3)` instead.","correctable":true,"safe":false,"edits":[[241,280,"dig(1, 2, 3)"]]},
+{"at":[10,12,10,37,26],"severity":"convention","message":"Use `dig(2, 3)` instead.","correctable":true,"safe":false,"edits":[[292,318,"dig(2, 3)"]]},
+{"at":[11,1,11,26,26],"severity":"convention","message":"Use `dig(1, 2)` instead.","correctable":true,"safe":false,"edits":[[319,345,"dig(1, 2)"]]},
+{"at":[13,3,13,28,26],"severity":"convention","message":"Use `dig(1, 2)` instead.","correctable":true,"safe":false,"edits":[[383,409,"dig(1, 2)"]]}]},
+{"spec": "ours/Style/HashFetchChain.rb:2", "ruby": "3.4",
+"source": [
+"a",
+"  .fetch(1, {})",
+"  .fetch(2, nil)",
+"a.fetch(1, {}).b.fetch(2, nil)",
+"a.fetch(b.fetch(1, {}).fetch(2, nil), {}).fetch(3, nil)",
+"a.fetch(1, {}) { }.fetch(2, nil)",
+""],
+"offenses": [
+{"at":[2,4,3,16,29],"severity":"convention","message":"Use `dig(1, 2)` instead.","correctable":true,"safe":false,"edits":[[5,34,"dig(1, 2)"]]},
+{"at":[5,3,5,55,53],"severity":"convention","message":"Use `dig(b.fetch(1, {}).fetch(2, nil), 3)` instead.","correctable":true,"safe":false,"edits":[[68,121,"dig(b.fetch(1, {}).fetch(2, nil), 3)"]]},
+{"at":[5,11,5,36,26],"severity":"convention","message":"Use `dig(1, 2)` instead.","correctable":true,"safe":false,"edits":[[76,102,"dig(1, 2)"]]}]}
+]
+}

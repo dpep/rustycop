@@ -1,0 +1,45 @@
+{
+"cop": "Lint/UselessOr",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/UselessOr.rb:1", "ruby": "3.4",
+"source": [
+"a.to_s || b",
+"a.to_s or b || c",
+"to_i || b",
+"a&.to_s || b",
+"a.to_s(1) || b",
+""],
+"offenses": [
+{"at":[1,8,1,11,4],"severity":"warning","message":"`b` will never evaluate because `a.to_s` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,11,"a.to_s"]]},
+{"at":[2,8,2,16,9],"severity":"warning","message":"`b || c` will never evaluate because `a.to_s` always returns a truthy value.","correctable":true,"safe":false,"edits":[[12,28,"a.to_s"]]},
+{"at":[3,6,3,9,4],"severity":"warning","message":"`b` will never evaluate because `to_i` always returns a truthy value.","correctable":true,"safe":false,"edits":[[29,38,"to_i"]]}]},
+{"spec": "ours/Lint/UselessOr.rb:2", "ruby": "3.4",
+"source": [
+"a || b.to_s || c",
+"a || (b || c.to_s)",
+"(a || b.to_s) || c",
+"a || b.to_s",
+"((a || b.to_s)) || c",
+"a && b.to_s || c",
+""],
+"offenses": [
+{"at":[1,13,1,16,4],"severity":"warning","message":"`c` will never evaluate because `b.to_s` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,16,"a || b.to_s"]]},
+{"at":[2,3,2,18,16],"severity":"warning","message":"`(b || c.to_s)` will never evaluate because `c.to_s` always returns a truthy value.","correctable":true,"safe":false,"edits":[[17,35,"a"]]},
+{"at":[3,15,3,18,4],"severity":"warning","message":"`c` will never evaluate because `b.to_s` always returns a truthy value.","correctable":true,"safe":false,"edits":[[36,54,"(a || b.to_s)"]]}]},
+{"spec": "ours/Lint/UselessOr.rb:3", "ruby": "3.4",
+"source": [
+"a.to_s || b.to_s || c",
+"a.to_s ||",
+"  b",
+""],
+"offenses": [
+{"at":[1,8,1,16,9],"severity":"warning","message":"`b.to_s` will never evaluate because `a.to_s` always returns a truthy value.","correctable":true,"safe":false,"edits":[[0,16,"a.to_s"]]},
+{"at":[2,8,3,3,6],"severity":"warning","message":"`b` will never evaluate because `a.to_s` always returns a truthy value.","correctable":true,"safe":false,"edits":[[22,35,"a.to_s"]]}]}
+]
+}

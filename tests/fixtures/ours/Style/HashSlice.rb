@@ -1,0 +1,3 @@
+#--- {"source": "h.select { |k, v| k == :a }\nh.filter { |k, v| k == a }\nh.reject { |k, v| k != :a }\nh.select { |k, v| !(k != :a) }\nh.select { |k, v| !k.eql?(:a) }\nh.select { |k, v| k.eql?(a) }\nh.reject { |k, v| !k.eql?(a) }\nh.reject { |k, v| k == :a }\n"}
+#--- {"source": "h.select { |k, v| [:a, b].include?(k) }\nh.reject { |k, v| !a.include?(k) }\nh.select { |k, v| !a.include?(k) }\nh.select { |k, v| %w[a b].include?(k) }\n"}
+#--- {"source": "h.select { |k, v| k.in?(a) }\nh.select { |k, v| !a.exclude?(k) }\nh.reject { |k, v| a.exclude?(k) }\n", "others": {"AllCops": {"ActiveSupportExtensionsEnabled": true}}}

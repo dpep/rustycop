@@ -5,7 +5,14 @@ use crate::plugin::{Cx, Kind, Node, Part, Slot, Span};
 
 /// `contains_comments?`
 pub fn contains_comments(node: Node<'_>, cx: &Cx<'_>) -> bool {
-    (node.first_line()..end_line(node, cx)).any(|line| cx.comment_on_line(line).is_some())
+    comments_on_lines(node, cx).next().is_some()
+}
+
+/// `comments_in_range`, which leaves out the last line.
+pub fn comments_on_lines<'a>(node: Node<'_>, cx: &Cx<'a>) -> impl Iterator<Item = Span> + use<'a> {
+    let lines = node.first_line()..end_line(node, cx);
+    let comments = lines.filter_map(|line| cx.comment_on_line(line));
+    comments.map(|it| it.span).collect::<Vec<_>>().into_iter()
 }
 
 /// `comments_contain_disables?`: whether directives turn a cop off for some of these lines.

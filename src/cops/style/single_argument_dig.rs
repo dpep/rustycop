@@ -1,5 +1,6 @@
 //! Adapted from RuboCop's `style/single_argument_dig.rb` (MIT, Copyright (c) Bozhidar Batsov).
 
+use crate::cops::support::dig_help::is_dig;
 use crate::cops::support::heredoc::is_or_comment_in;
 use crate::cops::support::ignored_node::{ignore_node, is_part_of_ignored_node};
 use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Part, Span};
@@ -60,13 +61,3 @@ const OTHERS: [Kind; 5] = [
     Kind::ForwardedArgs,
     Kind::Hash,
 ];
-
-/// `dig?`
-fn is_dig(call: Node<'_>) -> bool {
-    call.kind().is_call()
-        && call.is_method("dig")
-        && call.has_arguments()
-        && !call
-            .arguments()
-            .any(|it| it.is_any(&[Kind::Hash, Kind::BlockPass]))
-}

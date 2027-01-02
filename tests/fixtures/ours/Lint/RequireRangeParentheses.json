@@ -1,0 +1,32 @@
+{
+"cop": "Lint/RequireRangeParentheses",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/RequireRangeParentheses.rb:1", "ruby": "3.4",
+"source": [
+"1..",
+"2",
+"(1..",
+"2)",
+"1..2",
+"a = 1...",
+"  b",
+"1..",
+"(1..",
+")",
+"a[1..",
+"2]",
+"[",
+"1].b..2",
+"1 \\",
+"..2",
+""],
+"offenses": [
+{"at":[6,5,7,3,8],"severity":"warning","message":"Wrap the range literal `1...` in parentheses to avoid confusion with an endless range.","correctable":false},
+{"at":[11,3,12,1,5],"severity":"warning","message":"Wrap the range literal `1..` in parentheses to avoid confusion with an endless range.","correctable":false}]}
+]
+}

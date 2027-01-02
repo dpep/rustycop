@@ -87,6 +87,7 @@ Lint/AmbiguousAssignment	1	68bc6b22bebdf218
 Lint/AmbiguousBlockAssociation	3	0815f038e56570e3
 Lint/AmbiguousOperator	4	54bcb7e0b9d73a1a
 Lint/AmbiguousOperatorPrecedence	6	3dfdc7137cc7e041
+Lint/AmbiguousRange	3	f88e95662b83238b
 Lint/AmbiguousRegexpLiteral	3	b7db1bcd7ed5d129
 Lint/ArrayLiteralInRegexp	8	a09bf88b225ed4d3
 Lint/AssignmentInCondition	4	561abd7f237ece7f
@@ -95,6 +96,7 @@ Lint/BinaryOperatorWithIdenticalOperands	1	0aac6edce68dcc7f
 Lint/BooleanSymbol	1	2fe955f8d385c11e
 Lint/CircularArgumentReference	2	cdf76a08a4b90f10
 Lint/ConstantDefinitionInBlock	2	2c80e6ae57145bc1
+Lint/ConstantOverwrittenInRescue	2	e005bd1a511aa862
 Lint/ConstantReassignment	4	5f6f97cdd3696031
 Lint/CopDirectiveSyntax	5	e5a3430e93ead206
 Lint/Debugger	5	0fc0ae90073db1b5
@@ -130,9 +132,11 @@ Lint/HashCompareByIdentity	1	8ce4a3a6b9ac91ab
 Lint/HashNewWithKeywordArgumentsAsDefault	3	c114c3cb0adc4a47
 Lint/IdentityComparison	2	303ebca1fec2f3e3
 Lint/ImplicitStringConcatenation	2	a60b59b7a58ec35b
+Lint/IncompatibleIoSelectWithFiberScheduler	2	86a74ca3aa5d598b
 Lint/IneffectiveAccessModifier	4	9eb67414cbe28cfa
 Lint/InheritException	1	5b5c509d7e3ff570
 Lint/InterpolationCheck	1	3c2534af81216f3e
+Lint/LambdaWithoutLiteralBlock	3	b9e4a3c49b55db30
 Lint/LiteralAsCondition	9	adc41980a4a534ec
 Lint/LiteralAssignmentInCondition	71	59ece1eb6e9fb83c
 Lint/LiteralInInterpolation	7	0d7befc7c9a1b392
@@ -144,8 +148,10 @@ Lint/MultipleComparison	1	488da678b5575997
 Lint/NestedMethodDefinition	3	91a6ac5eed6b7cce
 Lint/NextWithoutAccumulator	1	2aa607d329588246
 Lint/NoReturnInBeginEndBlocks	26	49ce01c648929d1c
+Lint/NonAtomicFileOperation	5	c48b4c3865fbdb39
 Lint/NonDeterministicRequireOrder	4	bdc70b76e6ed73d8
 Lint/NonLocalExitFromIterator	1	456eeb1cc8c4e36c
+Lint/NumericOperationWithConstantResult	2	025f3e9cbc62b9a0
 Lint/OrAssignmentToConstant	14	3f872fabf65444bc
 Lint/OrderedMagicComments	6	224a9b7255aa9e35
 Lint/OutOfRangeRegexpRef	3	b208e694ee55e47c
@@ -165,6 +171,8 @@ Lint/RedundantWithObject	1	4cd29c55c06ea539
 Lint/RefinementImportMethods	4	7e5c92816f985d7f
 Lint/RegexpAsCondition	2	8b155701ea81bc47
 Lint/RequireParentheses	5	1a0dbb437fce1f69
+Lint/RequireRangeParentheses	1	c13af9d565ace082
+Lint/RequireRelativeSelfPath	6	89d63e0891ba8eea
 Lint/RescueException	1	192edd19e0a11d29
 Lint/RescueType	1	9739f35ee8173107
 Lint/ReturnInVoidContext	2	07f2da364bafe8ca
@@ -178,6 +186,7 @@ Lint/ShadowingOuterLocalVariable	19	1e2aaa059dc4fae2
 Lint/SharedMutableDefault	2	169092f607cda005
 Lint/StructNewOverride	1	8a111e730f695462
 Lint/SuppressedException	3	d639d0475b95b4d6
+Lint/SuppressedExceptionInNumberConversion	6	d14ee87dfaa7e19f
 Lint/SymbolConversion	3	6995dd8e25dec996
 Lint/ToJSON	1	cb022d7b22864faf
 Lint/TopLevelReturnWithArgument	1	7b995c1ac3ff5200
@@ -200,6 +209,8 @@ Lint/UselessDefaultValueArgument	5	5c3266685b52eaba
 Lint/UselessElseWithoutRescue	1	ed86e34132fcf363
 Lint/UselessMethodDefinition	4	633a6c1885ceaffd
 Lint/UselessNumericOperation	4	f6d7bac88550c741
+Lint/UselessOr	3	69bfd7ab1a7f5597
+Lint/UselessRescue	4	6f1eb279e649d69a
 Lint/UselessSetterCall	3	4147d2f22e982c5d
 Lint/UselessTimes	5	d70d06595f89479b
 Metrics/AbcSize	9	21bc9eec4e1871ca
@@ -232,6 +243,7 @@ Naming/VariableName	3	7bafe62e90644dd4
 Naming/VariableNumber	5	bcc27c3d189b3f88
 Security/CompoundHash	41	8c70ee115efa5061
 Security/Eval	1	835ea0e1d8d3105f
+Security/IoMethods	1	378298abf9dab346
 Security/JSONLoad	1	d0e713f83a04aa5f
 Security/MarshalLoad	1	1847c0ffebbd6f0a
 Security/Open	1	c30100c4d9fa4663
@@ -249,6 +261,7 @@ Style/Attr	2	c1d129cc24f41907
 Style/BarePercentLiterals	2	ad177ceec268a289
 Style/BeginBlock	1	225af76692aedda6
 Style/BisectedAttrAccessor	2	ec83b4e587558ea9
+Style/BitwisePredicate	3	6f5c3280a12283bc
 Style/BlockComments	9	d28cf7b71866ed3d
 Style/BlockDelimiters	11	a5d81c467921f0ba
 Style/CaseEquality	3	5706c7ada6e42441
@@ -259,6 +272,7 @@ Style/ClassCheck	2	233d85979b981432
 Style/ClassEqualityComparison	4	2f314456e1cc95ad
 Style/ClassMethods	2	bc56ae91523f4b79
 Style/ClassVars	1	a155bd278620854e
+Style/CollectionCompact	6	ecac8e9afdf206d9
 Style/CollectionQuerying	6	a451d5213caade57
 Style/ColonMethodCall	5	3625449356384b68
 Style/ColonMethodDefinition	1	e039f1e068504e38
@@ -272,6 +286,7 @@ Style/ComparableClamp	46	06c79c5adc9964a3
 Style/ConditionalAssignment	9	8c7d433d160f76a1
 Style/DataInheritance	12	a535f638da826ea2
 Style/DefWithParentheses	1	132fc7a18bfc1ba1
+Style/DigChain	4	62fe46050f6a7730
 Style/Dir	1	2385ffde4a819945
 Style/DirEmpty	4	55efe6cd28b8aa0b
 Style/DirectiveScope	15	ab2a40ea9799629f
@@ -311,7 +326,10 @@ Style/GuardClause	2	ee5e9bf73871b093
 Style/HashAsLastArrayItem	3	a13c2d8e2ca96210
 Style/HashConversion	9	2707e9125c3ce59c
 Style/HashEachMethods	6	8b616c4dc55e7ab5
+Style/HashExcept	6	f643f0b9b427caca
+Style/HashFetchChain	2	b1c8caa3e1d0589c
 Style/HashLikeCase	4	fc2e676de4c942e8
+Style/HashSlice	3	98d686075b92720c
 Style/HashSyntax	2	7a172ec1ccc8c807
 Style/HashTransformKeys	10	fd5716b331816c4c
 Style/HashTransformValues	6	788eba958205fc61
@@ -329,7 +347,9 @@ Style/Lambda	4	c478d3953e05a507
 Style/LambdaCall	2	a7a8eef37950d22d
 Style/LineEndConcatenation	8	0780a7104be5bec6
 Style/MagicCommentFormat	1	07fbd49d23f685dc
+Style/MapCompactWithConditionalBlock	5	58382f52978057b4
 Style/MapIntoArray	8	dca7a6206fc99b3b
+Style/MapJoin	3	869e7f049aa3e6a5
 Style/MethodCallWithoutArgsParentheses	6	2336a71a14df22e8
 Style/MethodDefParentheses	3	d37887c1ff9542e0
 Style/MinMax	1	d920c86a4f7d752b
@@ -364,6 +384,7 @@ Style/ObjectThen	23	1b74cbaebb1709bc
 Style/OneClassPerFile	2	e2f4bd77b888a160
 Style/OneLineConditional	7	9438967b4aa3ca86
 Style/OpenStructUse	16	bf25ce4da58f3fb2
+Style/OperatorMethodCall	5	464bc588b124d5ef
 Style/OptionalArguments	1	bc7d35231c5c3c19
 Style/OptionalBooleanParameter	3	8e74e803bad24bd5
 Style/OrAssignment	3	17726e6d7dfba26c
@@ -372,6 +393,7 @@ Style/ParenthesesAroundCondition	3	4fb78c01fa6a21b8
 Style/PartitionInsteadOfDoubleSelect	55	89f39c2e382642e4
 Style/PercentQLiterals	2	fd2b3acbd97143cc
 Style/PerlBackrefs	1	c7a71c5bb37dfb7a
+Style/PredicateWithKind	1	6229217dff6a19c1
 Style/PreferredHashMethods	2	b3c70aafaf8673c2
 Style/Proc	1	000ea81d95ca203b
 Style/QuotedSymbols	52	2043da65cbd4d394
@@ -384,7 +406,9 @@ Style/RedundantBegin	13	3371defffb44b016
 Style/RedundantCapitalW	1	640944a5296e9f2f
 Style/RedundantCondition	10	5710e3cef903acd3
 Style/RedundantConditional	2	0b8aa79b3afdc02f
+Style/RedundantConstantBase	2	24e12b6d3c423887
 Style/RedundantDoubleSplatHashBraces	41	9572ccb8bf253481
+Style/RedundantEach	3	7e47633b81671c49
 Style/RedundantException	1	178a95e93b9d8ac5
 Style/RedundantFetchBlock	3	1d88b0e973ee97fd
 Style/RedundantFileExtensionInRequire	1	e2d9f1c8d4064d1b
@@ -398,6 +422,7 @@ Style/RedundantLineContinuation	6	bafef7503df6ab60
 Style/RedundantMinMaxBy	23	4a6e76b135416316
 Style/RedundantParentheses	7	1f0c3420697a9d92
 Style/RedundantPercentQ	1	85174436022980ca
+Style/RedundantRegexpArgument	5	dc7aecf117acd7fb
 Style/RedundantRegexpCharacterClass	3	0884aaff564fd6fe
 Style/RedundantRegexpConstructor	3	6949ffb26542983a
 Style/RedundantRegexpEscape	4	a0a725b36dc71ba6
@@ -409,9 +434,12 @@ Style/RedundantSortBy	1	dbf9b18ee5b3d21c
 Style/RedundantStringEscape	2	7aa4a89209d005ba
 Style/RescueModifier	3	6783e076933b1214
 Style/ReturnNilInPredicateMethodDefinition	38	5cc4075cbbf0d57d
+Style/ReverseFind	2	0a1700a62cc3e08f
 Style/SafeNavigation	9	229c46fc2aa0e7bc
 Style/Sample	3	fa5c60a425e3772b
+Style/SelectByKind	2	55142e3a04c7a177
 Style/SelectByRange	5	22a458ed5c9aefd0
+Style/SelectByRegexp	4	b1e302e765aaad1f
 Style/Semicolon	9	6517a3c8c2de6a89
 Style/SignalException	5	6b6abb1b650f8215
 Style/SingleArgumentDig	1	fb2aad0b21e4ec14
@@ -422,6 +450,7 @@ Style/SoleNestedConditional	5	3ff6478581a58c25
 Style/SpecialGlobalVars	4	8d6391908325175a
 Style/StabbyLambdaParentheses	3	d1bbe8e3acc6e9ea
 Style/StderrPuts	1	6e6cd0992dc97de6
+Style/StringChars	1	e9f71cdce3bbe5fa
 Style/StringConcatenation	7	48d2ab1840e17592
 Style/StringLiterals	5	765b80921c5b448c
 Style/Strip	1	761af4f16d56815b
@@ -447,5 +476,6 @@ Style/WhenThen	2	013978f93e567501
 Style/WhileUntilDo	1	0fb8be45186c0b0b
 Style/WhileUntilModifier	2	243b71d2c7791b4a
 Style/WordArray	1	7bcd738df1e4f4a3
+Style/YAMLFileRead	2	1f91d6eec0554b1e
 Style/YodaCondition	4	e8dd2be2fc7be277
 Style/ZeroLengthPredicate	1	56439b76253ee61a

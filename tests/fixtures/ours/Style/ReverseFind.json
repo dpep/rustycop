@@ -1,0 +1,39 @@
+{
+"cop": "Style/ReverseFind",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/ReverseFind.rb:1", "ruby": "4.0",
+"source": [
+"a.reverse.find { }",
+"a.reverse_each.detect { }",
+"a.reverse.find(&:b)",
+"a.reverse.find(&b)",
+"a.reverse.find(b)",
+"a.reverse(1).find { }",
+"a.reverse_each { }.find { }",
+"reverse&.find { }",
+"a",
+"  .reverse",
+"  .find { }",
+"a.reverse.find",
+"a.reverse.find(1, &:b)",
+""],
+"offenses": [
+{"at":[1,3,1,14,12],"severity":"convention","message":"Use `rfind` instead.","correctable":true,"safe":false,"edits":[[2,14,"rfind"]]},
+{"at":[2,3,2,21,19],"severity":"convention","message":"Use `rfind` instead.","correctable":true,"safe":false,"edits":[[21,40,"rfind"]]},
+{"at":[3,3,3,14,12],"severity":"convention","message":"Use `rfind` instead.","correctable":true,"safe":false,"edits":[[47,59,"rfind"]]},
+{"at":[8,1,8,13,13],"severity":"convention","message":"Use `rfind` instead.","correctable":true,"safe":false,"edits":[[152,165,"rfind"]]},
+{"at":[10,4,11,7,15],"severity":"convention","message":"Use `rfind` instead.","correctable":true,"safe":false,"edits":[[175,190,"rfind"]]},
+{"at":[12,3,12,14,12],"severity":"convention","message":"Use `rfind` instead.","correctable":true,"safe":false,"edits":[[197,209,"rfind"]]}]},
+{"spec": "ours/Style/ReverseFind.rb:2", "ruby": "3.4",
+"source": [
+"a.reverse.find { }",
+""],
+"offenses": []}
+]
+}

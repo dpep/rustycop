@@ -1,0 +1,5 @@
+#--- {"source": "a.gsub(/b/, c)\na&.split(/,/)\na.split(/ /)\na.split(/  /)\na.split(/b/i)\na.split(/b.c/)\na.split(/b\\.c/)\na.split(%r!b!)\na.split(%r{b})\na.split(//)\na.split(/\\//)\na.split(/b\\d/)\na.split(/\\n/)\na.split(/\\-\\*/)\na.split(c, /b/)\nsplit(/b/)\na.split(/é/)\na.split(/\\é/)\na.split(/b|c/)\na.split(/b c/)\n"}
+#--- {"source": "a.sub(/'/, b)\na.sub(/\"/, b)\na.sub(/\\'/, b)\na.sub(/\\\"/, b)\na.sub(/'\"/, b)\na.sub(/\\'\"/, b)\na.sub(/\\''/, b)\na.sub(/\\\\'/, b)\na.sub(/'\\\\/, b)\na.sub(/\\\\\\'/, b)\na.sub(/\\\\/, b)\na.sub(/\\t'/, b)\na.sub(/\\u0041/, b)\na.sub(/\\#\\{b}/, b)\na.sub(/\\#\\{\\n/, b)\na.sub(/#\\{\\n/, b)\na.sub(/#\\$\\n/, b)\n"}
+#--- {"source": "a.scan(/b\\\nc/)\na.scan(/b\nc/)\na.scan(/#a/)\na.scan(/#@a/)\na.scan(/a#{b}/)\na.start_with?(/b/, /c/)\na.byteindex(/b/)\na.match(/b/)\na.scan /b/\n"}
+#--- {"source": "a.sub(/b/, c)\na.sub(/#\\{/, c)\na.sub(/#@b/, c)\na.sub(/#/, c)\na.sub(/'/, c)\n", "others": {"Style/StringLiterals": {"EnforcedStyle": "double_quotes"}}}
+#--- {"source": "a.sub(/b/, c)\n", "others": {"Style/StringLiterals": {"EnforcedStyle": "double_quotes", "Enabled": false}}}

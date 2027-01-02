@@ -1,0 +1,38 @@
+{
+"cop": "Style/PredicateWithKind",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/PredicateWithKind.rb:1", "ruby": "3.4",
+"source": [
+"a.any? { |x| x.is_a?(A) }",
+"a&.all? { |x| x.kind_of?(A) }",
+"a.none? { |x| x.instance_of?(A) }",
+"a.one? { _1.is_a?(A) }",
+"a.one? { it.is_a?(A) }",
+"a.any? { |x| !x.is_a?(A) }",
+"a.any? { |x| x.is_a?(A, B) }",
+"a.any? { |x| y.is_a?(A) }",
+"a.any? { |x, y| x.is_a?(A) }",
+"a.any? do |x|",
+"  x.is_a? A",
+"end",
+"any? { |x| x.is_a?(A) }",
+"{}.any? { |x| x.is_a?(A) }",
+"a.any? { |x| (x.is_a?(A)) }",
+""],
+"offenses": [
+{"at":[1,1,1,25,25],"severity":"convention","message":"Prefer `any?(A)` to `any? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[2,25,"any?(A)"]]},
+{"at":[2,1,2,29,29],"severity":"convention","message":"Prefer `all?(A)` to `all? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[29,55,"all?(A)"]]},
+{"at":[3,1,3,33,33],"severity":"convention","message":"Prefer `none?(A)` to `none? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[58,89,"none?(A)"]]},
+{"at":[4,1,4,22,22],"severity":"convention","message":"Prefer `one?(A)` to `one? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[92,112,"one?(A)"]]},
+{"at":[5,1,5,22,22],"severity":"convention","message":"Prefer `one?(A)` to `one? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[115,135,"one?(A)"]]},
+{"at":[10,1,12,3,29],"severity":"convention","message":"Prefer `any?(A)` to `any? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[249,276,"any?(A)"]]},
+{"at":[13,1,13,23,23],"severity":"convention","message":"Prefer `any?(A)` to `any? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[277,300,"any?(A)"]]},
+{"at":[14,1,14,26,26],"severity":"convention","message":"Prefer `any?(A)` to `any? { ... }` with a kind check.","correctable":true,"safe":false,"edits":[[304,327,"any?(A)"]]}]}
+]
+}

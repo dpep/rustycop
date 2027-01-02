@@ -1,0 +1,64 @@
+{
+"cop": "Lint/LambdaWithoutLiteralBlock",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/LambdaWithoutLiteralBlock.rb:1", "ruby": "3.4",
+"source": [
+"lambda(&a)",
+"lambda(&proc {})",
+"lambda(&:a)",
+"lambda(a)",
+"a.lambda(&b)",
+"a.lambda(&:b)",
+"lambda { }",
+""],
+"offenses": [
+{"at":[1,1,1,10,10],"severity":"warning","message":"lambda without a literal block is deprecated; use the proc without lambda instead.","correctable":true,"safe":true,"edits":[[0,10,"a"]]},
+{"at":[2,1,2,16,16],"severity":"warning","message":"lambda without a literal block is deprecated; use the proc without lambda instead.","correctable":true,"safe":true,"edits":[[11,27,"proc {}"]]},
+{"at":[4,1,4,9,9],"severity":"warning","message":"lambda without a literal block is deprecated; use the proc without lambda instead.","correctable":true,"safe":true,"edits":[[40,49,"a"]]},
+{"at":[5,1,5,12,12],"severity":"warning","message":"lambda without a literal block is deprecated; use the proc without lambda instead.","correctable":true,"safe":true,"edits":[[50,62,"b"]]},
+{"at":[6,1,6,13,13],"severity":"warning","message":"lambda without a literal block is deprecated; use the proc without lambda instead.","correctable":true,"safe":true,"edits":[[63,76,":b"]]}]},
+{"spec": "ours/Lint/LambdaWithoutLiteralBlock.rb:2", "ruby": "3.4",
+"source": [
+"a { lambda(&b) }",
+"a { c; lambda(&b) }",
+"a { lambda(&_1) }",
+"lambda(&a).b",
+"lambda &a",
+"def a(&) = lambda(&)",
+"lambda(a, &b)",
+""],
+"offenses": [
+{"at":[2,8,2,17,10],"severity":"warning","message":"lambda without a literal block is deprecated; use the proc without lambda instead.","correctable":true,"safe":true,"edits":[[24,34,"b"]]},
+{"at":[3,5,3,15,11],"severity":"warning","message":"lambda without a literal block is deprecated; use the proc without lambda instead.","correctable":true,"safe":true,"edits":[[41,52,"_1"]]},
+{"at":[4,1,4,10,10],"severity":"warning","message":"lambda without a literal block is deprecated; use the proc without lambda instead.","correctable":true,"safe":true,"edits":[[55,65,"a"]]},
+{"at":[5,1,5,9,9],"severity":"warning","message":"lambda without a literal block is deprecated; use the proc without lambda instead.","correctable":true,"safe":true,"edits":[[68,77,"a"]]},
+{"at":[6,12,6,20,9],"severity":"warning","message":"lambda without a literal block is deprecated; use the proc without lambda instead.","correctable":true,"safe":true,"edits":[[89,98,""]]},
+{"at":[7,1,7,13,13],"severity":"warning","message":"lambda without a literal block is deprecated; use the proc without lambda instead.","correctable":true,"safe":true,"edits":[[99,112,"a"]]}]},
+{"spec": "ours/Lint/LambdaWithoutLiteralBlock.rb:3", "ruby": "3.4",
+"source": [
+"lambda(",
+"  &a",
+")",
+"lambda(",
+"  # b",
+"  &a",
+")",
+"lambda(&a(<<~B))",
+"  c",
+"B",
+"lambda(&a { # b",
+"  c",
+"})",
+""],
+"offenses": [
+{"at":[1,1,3,1,14],"severity":"warning","message":"lambda without a literal block is deprecated; use the proc without lambda instead.","correctable":true,"safe":true,"edits":[[0,14,"a"]]},
+{"at":[4,1,7,1,20],"severity":"warning","message":"lambda without a literal block is deprecated; use the proc without lambda instead.","correctable":false},
+{"at":[8,1,8,16,16],"severity":"warning","message":"lambda without a literal block is deprecated; use the proc without lambda instead.","correctable":true,"safe":true,"edits":[[36,52,"a(<<~B)"]]},
+{"at":[11,1,13,2,22],"severity":"warning","message":"lambda without a literal block is deprecated; use the proc without lambda instead.","correctable":true,"safe":true,"edits":[[59,81,"a { # b\n  c\n}"]]}]}
+]
+}

@@ -1,0 +1,41 @@
+{
+"cop": "Style/RedundantConstantBase",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/RedundantConstantBase.rb:1", "ruby": "3.4",
+"source": [
+"::A",
+"::A::B",
+"::A = 1",
+"class ::A < ::B",
+"  ::C",
+"end",
+"module A",
+"  ::B",
+"end",
+"class << ::A",
+"  ::B",
+"end",
+"class A < B[::C]",
+"  def a = ::D",
+"end",
+"class A < Struct.new(:a) { ::B }",
+"end",
+"module A",
+"  class B < ::C",
+"  end",
+"end",
+"a = ->{ ::B }",
+""],
+"offenses": []},
+{"spec": "ours/Style/RedundantConstantBase.rb:2", "ruby": "3.4", "config": {"Lint/ConstantResolution":{"Enabled":true}},
+"source": [
+"::A",
+""],
+"offenses": []}
+]
+}

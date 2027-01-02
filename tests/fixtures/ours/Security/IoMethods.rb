@@ -1,0 +1,1 @@
+#--- {"source": "IO.read(a)\n::IO.read(a)\nIO&.read(a)\nIO.read('| ls')\nIO.read(\" \\0|ls\")\nIO.read('ls |')\nIO.read(\"|#{a}\")\nIO.read(:'| a')\nIO.read\nIO.foreach(a) { }\nIO.readlines('a', b)\nIO.binwrite(a, b)\nIO.popen(a)\nFile.read(a)\n"}

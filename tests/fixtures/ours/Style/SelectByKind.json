@@ -1,0 +1,59 @@
+{
+"cop": "Style/SelectByKind",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/SelectByKind.rb:1", "ruby": "3.4",
+"source": [
+"a.select { |x| x.is_a?(A) }",
+"a&.filter { |x| x.kind_of?(A) }",
+"a.find_all { |x| !x.is_a?(A) }",
+"a.reject { |x| not x.is_a?(A) }",
+"a.reject { |x| x.is_a? A }",
+"a.select { |x| x.instance_of?(A) }",
+"a.select { |x| y.is_a?(A) }",
+"a.select { |x, y| x.is_a?(A) }",
+"a.select { |x| x.is_a?(A, B) }",
+"a.select { |x| x&.is_a?(A) }",
+"a.select { |x| (x.is_a?(A)) }",
+"a.select { |x| !(x.is_a?(A)) }",
+"select { |x| x.is_a?(A) }",
+"a.select(1) { |x| x.is_a?(A) }",
+""],
+"offenses": [
+{"at":[1,1,1,27,27],"severity":"convention","message":"Prefer `grep` to `select` with a kind check.","correctable":true,"safe":false,"edits":[[2,27,"grep(A)"]]},
+{"at":[2,1,2,31,31],"severity":"convention","message":"Prefer `grep` to `filter` with a kind check.","correctable":true,"safe":false,"edits":[[31,59,"grep(A)"]]},
+{"at":[3,1,3,30,30],"severity":"convention","message":"Prefer `grep_v` to `find_all` with a kind check.","correctable":true,"safe":false,"edits":[[62,90,"grep_v(A)"]]},
+{"at":[4,1,4,31,31],"severity":"convention","message":"Prefer `grep` to `reject` with a kind check.","correctable":true,"safe":false,"edits":[[93,122,"grep(A)"]]},
+{"at":[5,1,5,26,26],"severity":"convention","message":"Prefer `grep_v` to `reject` with a kind check.","correctable":true,"safe":false,"edits":[[125,149,"grep_v(A)"]]},
+{"at":[13,1,13,25,25],"severity":"convention","message":"Prefer `grep` to `select` with a kind check.","correctable":true,"safe":false,"edits":[[365,390,"grep(A)"]]},
+{"at":[14,1,14,30,30],"severity":"convention","message":"Prefer `grep` to `select` with a kind check.","correctable":true,"safe":false,"edits":[[393,421,"grep(A)"]]}]},
+{"spec": "ours/Style/SelectByKind.rb:2", "ruby": "3.4",
+"source": [
+"a.select { _1.is_a?(A) }",
+"a.select { _2.is_a?(A) }",
+"a.reject { !it.is_a?(A::B) }",
+"a.select do |x|",
+"  x.is_a?(A)",
+"end",
+"{}.select { |x| x.is_a?(A) }",
+"Hash.new.select { |x| x.is_a?(A) }",
+"A::Hash[1].select { |x| x.is_a?(A) }",
+"Hash.new { }.select { |x| x.is_a?(A) }",
+"a.to_h.select { |x| x.is_a?(A) }",
+"a.to_h { }.select { |x| x.is_a?(A) }",
+"ENV.select { |x| x.is_a?(A) }",
+"A::ENV.select { |x| x.is_a?(A) }",
+""],
+"offenses": [
+{"at":[1,1,1,24,24],"severity":"convention","message":"Prefer `grep` to `select` with a kind check.","correctable":true,"safe":false,"edits":[[2,24,"grep(A)"]]},
+{"at":[3,1,3,28,28],"severity":"convention","message":"Prefer `grep` to `reject` with a kind check.","correctable":true,"safe":false,"edits":[[52,78,"grep(A::B)"]]},
+{"at":[4,1,6,3,32],"severity":"convention","message":"Prefer `grep` to `select` with a kind check.","correctable":true,"safe":false,"edits":[[81,111,"grep(A)"]]},
+{"at":[12,1,12,36,36],"severity":"convention","message":"Prefer `grep` to `select` with a kind check.","correctable":true,"safe":false,"edits":[[296,321,"grep(A)"]]},
+{"at":[14,1,14,32,32],"severity":"convention","message":"Prefer `grep` to `select` with a kind check.","correctable":true,"safe":false,"edits":[[359,384,"grep(A)"]]}]}
+]
+}

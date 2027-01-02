@@ -1,0 +1,60 @@
+{
+"cop": "Style/BitwisePredicate",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/BitwisePredicate.rb:1", "ruby": "3.4",
+"source": [
+"(a & b).positive?",
+"(a & b) > 0",
+"(a & b) >= 1",
+"(a & b) != 0",
+"(a & b).zero?",
+"(a & b) == 0",
+"(a & b) == b",
+"(a & b) == a",
+"a & b == b",
+"(a & b) == c",
+"(a & 0) == 0",
+"(a & b) > 1",
+"(a & b).positive?(1)",
+"(a & b)&.zero?",
+"(a&.&(b)).zero?",
+"((a & b)).zero?",
+""],
+"offenses": [
+{"at":[1,1,1,17,17],"severity":"convention","message":"Replace with `a.anybits?(b)` for comparison with bit flags.","correctable":true,"safe":false,"edits":[[0,17,"a.anybits?(b)"]]},
+{"at":[2,1,2,11,11],"severity":"convention","message":"Replace with `a.anybits?(b)` for comparison with bit flags.","correctable":true,"safe":false,"edits":[[18,29,"a.anybits?(b)"]]},
+{"at":[3,1,3,12,12],"severity":"convention","message":"Replace with `a.anybits?(b)` for comparison with bit flags.","correctable":true,"safe":false,"edits":[[30,42,"a.anybits?(b)"]]},
+{"at":[4,1,4,12,12],"severity":"convention","message":"Replace with `a.anybits?(b)` for comparison with bit flags.","correctable":true,"safe":false,"edits":[[43,55,"a.anybits?(b)"]]},
+{"at":[5,1,5,13,13],"severity":"convention","message":"Replace with `a.nobits?(b)` for comparison with bit flags.","correctable":true,"safe":false,"edits":[[56,69,"a.nobits?(b)"]]},
+{"at":[6,1,6,12,12],"severity":"convention","message":"Replace with `a.nobits?(b)` for comparison with bit flags.","correctable":true,"safe":false,"edits":[[70,82,"a.nobits?(b)"]]},
+{"at":[7,1,7,12,12],"severity":"convention","message":"Replace with `a.allbits?(b)` for comparison with bit flags.","correctable":true,"safe":false,"edits":[[83,95,"a.allbits?(b)"]]},
+{"at":[8,1,8,12,12],"severity":"convention","message":"Replace with `b.allbits?(a)` for comparison with bit flags.","correctable":true,"safe":false,"edits":[[96,108,"b.allbits?(a)"]]},
+{"at":[11,1,11,12,12],"severity":"convention","message":"Replace with `a.allbits?(0)` for comparison with bit flags.","correctable":true,"safe":false,"edits":[[133,145,"a.allbits?(0)"]]}]},
+{"spec": "ours/Style/BitwisePredicate.rb:2", "ruby": "3.4",
+"source": [
+"a.&(b).zero?",
+"a.&(b) == b",
+"(a & b) == 0x0",
+"(a & b) != 0.0",
+"(a & b; c).zero?",
+"if (flags & A::B) == A::B",
+"end",
+"(a.b & c | d) == 0",
+""],
+"offenses": [
+{"at":[1,1,1,12,12],"severity":"convention","message":"Replace with `a.nobits?(b)` for comparison with bit flags.","correctable":true,"safe":false,"edits":[[0,12,"a.nobits?(b)"]]},
+{"at":[3,1,3,14,14],"severity":"convention","message":"Replace with `a.nobits?(b)` for comparison with bit flags.","correctable":true,"safe":false,"edits":[[25,39,"a.nobits?(b)"]]},
+{"at":[6,4,6,25,22],"severity":"convention","message":"Replace with `flags.allbits?(A::B)` for comparison with bit flags.","correctable":true,"safe":false,"edits":[[75,97,"flags.allbits?(A::B)"]]}]},
+{"spec": "ours/Style/BitwisePredicate.rb:3", "ruby": "2.4",
+"source": [
+"(a & b).zero?",
+""],
+"offenses": []}
+]
+}

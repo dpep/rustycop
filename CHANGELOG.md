@@ -4,24 +4,32 @@
 
 ### Native cops
 
-- 60 cops that `NewCops: enable` turns on, 96 of 163 so far: `Layout/EmptyLinesAfterModuleInclusion`,
-  `Layout/SpaceBeforeBrackets`, `Lint/AmbiguousOperatorPrecedence`, `Lint/ArrayLiteralInRegexp`,
-  `Lint/DuplicateSetElement`, `Lint/EmptyBlock`, `Lint/EmptyClass`, `Lint/HashNewWithKeywordArgumentsAsDefault`,
-  `Lint/LiteralAssignmentInCondition`, `Lint/NoReturnInBeginEndBlocks`, `Lint/OrAssignmentToConstant`,
-  `Lint/RefinementImportMethods`, `Lint/SharedMutableDefault`, `Lint/TripleQuotes`, `Lint/UnexpectedBlockArity`,
-  `Lint/UnmodifiedReduceAccumulator`, `Lint/UselessConstantScoping`, `Lint/UselessDefaultValueArgument`,
-  `Lint/UselessNumericOperation`, `Naming/BlockForwarding`, `Security/CompoundHash`,
-  `Style/AmbiguousEndlessMethodDefinition`, `Style/ArrayIntersect`, `Style/ArrayIntersectWithSingleElement`,
+- 90 cops that `NewCops: enable` turns on, 126 of 163 so far: `Layout/EmptyLinesAfterModuleInclusion`,
+  `Layout/SpaceBeforeBrackets`, `Lint/AmbiguousOperatorPrecedence`, `Lint/AmbiguousRange`, `Lint/ArrayLiteralInRegexp`,
+  `Lint/ConstantOverwrittenInRescue`, `Lint/DuplicateSetElement`, `Lint/EmptyBlock`, `Lint/EmptyClass`,
+  `Lint/HashNewWithKeywordArgumentsAsDefault`, `Lint/IncompatibleIoSelectWithFiberScheduler`,
+  `Lint/LambdaWithoutLiteralBlock`, `Lint/LiteralAssignmentInCondition`, `Lint/NoReturnInBeginEndBlocks`,
+  `Lint/NonAtomicFileOperation`, `Lint/NumericOperationWithConstantResult`, `Lint/OrAssignmentToConstant`,
+  `Lint/RefinementImportMethods`, `Lint/RequireRangeParentheses`, `Lint/RequireRelativeSelfPath`,
+  `Lint/SharedMutableDefault`, `Lint/SuppressedExceptionInNumberConversion`, `Lint/TripleQuotes`,
+  `Lint/UnexpectedBlockArity`, `Lint/UnmodifiedReduceAccumulator`, `Lint/UselessConstantScoping`,
+  `Lint/UselessDefaultValueArgument`, `Lint/UselessNumericOperation`, `Lint/UselessOr`, `Lint/UselessRescue`,
+  `Naming/BlockForwarding`, `Security/CompoundHash`, `Security/IoMethods`, `Style/AmbiguousEndlessMethodDefinition`,
+  `Style/ArrayIntersect`, `Style/ArrayIntersectWithSingleElement`, `Style/BitwisePredicate`, `Style/CollectionCompact`,
   `Style/CollectionQuerying`, `Style/CombinableDefined`, `Style/ComparableBetween`, `Style/ComparableClamp`,
-  `Style/DataInheritance`, `Style/DirEmpty`, `Style/EmptyClassDefinition`, `Style/EmptyHeredoc`,
+  `Style/DataInheritance`, `Style/DigChain`, `Style/DirEmpty`, `Style/EmptyClassDefinition`, `Style/EmptyHeredoc`,
   `Style/EmptyStringInsideInterpolation`, `Style/EndlessMethod`, `Style/EnvHome`, `Style/FetchEnvVar`,
-  `Style/FileEmpty`, `Style/HashConversion`, `Style/IfWithBooleanLiteralBranches`, `Style/ItAssignment`,
-  `Style/ItBlockParameter`, `Style/MinMaxComparison`, `Style/NegatedIfElseCondition`, `Style/NegativeArrayIndex`,
-  `Style/NilLambda`, `Style/ObjectThen`, `Style/OpenStructUse`, `Style/PartitionInsteadOfDoubleSelect`,
-  `Style/QuotedSymbols`, `Style/RedundantArrayConstructor`, `Style/RedundantDoubleSplatHashBraces`,
-  `Style/RedundantFilterChain`, `Style/RedundantInterpolationUnfreeze`, `Style/RedundantMinMaxBy`,
-  `Style/RedundantRegexpConstructor`, `Style/RedundantSelfAssignmentBranch`,
-  `Style/ReturnNilInPredicateMethodDefinition`, `Style/SelectByRange`, `Style/SingleLineDoEndBlock` and `Style/TimeNow`.
+  `Style/FileEmpty`, `Style/HashConversion`, `Style/HashExcept`, `Style/HashFetchChain`, `Style/HashSlice`,
+  `Style/IfWithBooleanLiteralBranches`, `Style/ItAssignment`, `Style/ItBlockParameter`,
+  `Style/MapCompactWithConditionalBlock`, `Style/MapJoin`, `Style/MinMaxComparison`, `Style/NegatedIfElseCondition`,
+  `Style/NegativeArrayIndex`, `Style/NilLambda`, `Style/ObjectThen`, `Style/OpenStructUse`, `Style/OperatorMethodCall`,
+  `Style/PartitionInsteadOfDoubleSelect`, `Style/PredicateWithKind`, `Style/QuotedSymbols`,
+  `Style/RedundantArrayConstructor`, `Style/RedundantConstantBase`, `Style/RedundantDoubleSplatHashBraces`,
+  `Style/RedundantEach`, `Style/RedundantFilterChain`, `Style/RedundantInterpolationUnfreeze`,
+  `Style/RedundantMinMaxBy`, `Style/RedundantRegexpArgument`, `Style/RedundantRegexpConstructor`,
+  `Style/RedundantSelfAssignmentBranch`, `Style/ReturnNilInPredicateMethodDefinition`, `Style/ReverseFind`,
+  `Style/SelectByKind`, `Style/SelectByRange`, `Style/SelectByRegexp`, `Style/SingleLineDoEndBlock`,
+  `Style/StringChars`, `Style/TimeNow` and `Style/YAMLFileRead`.
 
 ## 0.0.3 (2027-01-02)
 

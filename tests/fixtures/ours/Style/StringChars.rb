@@ -1,0 +1,1 @@
+#--- {"source": "a.split('')\na&.split(\"\")\na.split(//)\na.split //\nsplit('')\na.split('', 1)\na.split(%r{})\na.split(//i)\na.split\na.split(' ')\na.split(b: '')\na.split('') { }\na.split(\n  ''\n)\n"}

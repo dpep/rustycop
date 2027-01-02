@@ -99,6 +99,7 @@ Lint/AmbiguousAssignment	266
 Lint/AmbiguousBlockAssociation	93
 Lint/AmbiguousOperator	4
 Lint/AmbiguousOperatorPrecedence	39
+Lint/AmbiguousRange	1
 Lint/AmbiguousRegexpLiteral	4
 Lint/ArgumentMismatch	0
 Lint/ArrayLiteralInRegexp	1
@@ -108,6 +109,7 @@ Lint/BinaryOperatorWithIdenticalOperands	55
 Lint/BooleanSymbol	155
 Lint/CircularArgumentReference	12
 Lint/ConstantDefinitionInBlock	15
+Lint/ConstantOverwrittenInRescue	12
 Lint/ConstantReassignment	15
 Lint/CopDirectiveSyntax	4
 Lint/Debugger	6
@@ -146,9 +148,11 @@ Lint/HashCompareByIdentity	74
 Lint/HashNewWithKeywordArgumentsAsDefault	2
 Lint/IdentityComparison	10
 Lint/ImplicitStringConcatenation	42
+Lint/IncompatibleIoSelectWithFiberScheduler	1
 Lint/IneffectiveAccessModifier	8
 Lint/InheritException	38
 Lint/InterpolationCheck	382
+Lint/LambdaWithoutLiteralBlock	3
 Lint/LiteralAsCondition	152
 Lint/LiteralAssignmentInCondition	104
 Lint/LiteralInInterpolation	43
@@ -164,9 +168,11 @@ Lint/NestedMethodDefinition	114
 Lint/NestedPercentLiteral	46
 Lint/NextWithoutAccumulator	0
 Lint/NoReturnInBeginEndBlocks	40
+Lint/NonAtomicFileOperation	8
 Lint/NonDeterministicRequireOrder	18
 Lint/NonLocalExitFromIterator	40
 Lint/NumberedParameterAssignment	153
+Lint/NumericOperationWithConstantResult	7
 Lint/OrAssignmentToConstant	20
 Lint/OrderedMagicComments	4
 Lint/OutOfRangeRegexpRef	4
@@ -187,6 +193,8 @@ Lint/RedundantWithObject	0
 Lint/RefinementImportMethods	3
 Lint/RegexpAsCondition	0
 Lint/RequireParentheses	135
+Lint/RequireRangeParentheses	0
+Lint/RequireRelativeSelfPath	3
 Lint/RescueException	12
 Lint/RescueType	12
 Lint/ReturnInVoidContext	40
@@ -203,6 +211,7 @@ Lint/SharedMutableDefault	2
 Lint/StructNewOverride	33
 Lint/SuperArgumentMismatch	0
 Lint/SuppressedException	12
+Lint/SuppressedExceptionInNumberConversion	12
 Lint/SymbolConversion	155
 Lint/ToJSON	114
 Lint/TopLevelReturnWithArgument	40
@@ -226,6 +235,8 @@ Lint/UselessDefaultValueArgument	36
 Lint/UselessElseWithoutRescue	0
 Lint/UselessMethodDefinition	114
 Lint/UselessNumericOperation	11
+Lint/UselessOr	12
+Lint/UselessRescue	12
 Lint/UselessSetterCall	114
 Lint/UselessTimes	0
 Lint/Void	191
@@ -279,6 +290,7 @@ RSpec/SharedExamples	3
 RSpec/SubjectStub	12
 Security/CompoundHash	14
 Security/Eval	0
+Security/IoMethods	1
 Security/JSONLoad	1
 Security/MarshalLoad	1
 Security/Open	1
@@ -296,6 +308,7 @@ Style/Attr	0
 Style/BarePercentLiterals	382
 Style/BeginBlock	0
 Style/BisectedAttrAccessor	12
+Style/BitwisePredicate	15
 Style/BlockComments	4
 Style/BlockDelimiters	93
 Style/CaseEquality	0
@@ -306,6 +319,7 @@ Style/ClassCheck	0
 Style/ClassEqualityComparison	8
 Style/ClassMethods	8
 Style/ClassVars	0
+Style/CollectionCompact	12
 Style/CollectionQuerying	0
 Style/ColonMethodCall	4
 Style/ColonMethodDefinition	4
@@ -319,6 +333,7 @@ Style/ComparableClamp	102
 Style/ConditionalAssignment	101
 Style/DataInheritance	5
 Style/DefWithParentheses	114
+Style/DigChain	0
 Style/Dir	8
 Style/DirEmpty	6
 Style/DirectiveScope	4
@@ -359,7 +374,10 @@ Style/GuardClause	215
 Style/HashAsLastArrayItem	35
 Style/HashConversion	2
 Style/HashEachMethods	18
+Style/HashExcept	5
+Style/HashFetchChain	3
 Style/HashLikeCase	0
+Style/HashSlice	5
 Style/HashSyntax	35
 Style/HashTransformKeys	6
 Style/HashTransformValues	6
@@ -378,7 +396,9 @@ Style/Lambda	3
 Style/LambdaCall	3
 Style/LineEndConcatenation	4
 Style/MagicCommentFormat	4
+Style/MapCompactWithConditionalBlock	3
 Style/MapIntoArray	8
+Style/MapJoin	12
 Style/MethodCallWithoutArgsParentheses	947
 Style/MethodDefParentheses	114
 Style/MinMax	86
@@ -415,6 +435,7 @@ Style/ObjectThen	0
 Style/OneClassPerFile	8
 Style/OneLineConditional	101
 Style/OpenStructUse	0
+Style/OperatorMethodCall	33
 Style/OptionalArguments	6
 Style/OptionalBooleanParameter	114
 Style/OrAssignment	101
@@ -424,6 +445,7 @@ Style/PartitionInsteadOfDoubleSelect	15
 Style/PercentLiteralDelimiters	584
 Style/PercentQLiterals	340
 Style/PerlBackrefs	2
+Style/PredicateWithKind	1
 Style/PreferredHashMethods	1
 Style/Proc	0
 Style/QuotedSymbols	155
@@ -436,7 +458,9 @@ Style/RedundantBegin	8
 Style/RedundantCapitalW	46
 Style/RedundantCondition	101
 Style/RedundantConditional	101
+Style/RedundantConstantBase	3
 Style/RedundantDoubleSplatHashBraces	35
+Style/RedundantEach	11
 Style/RedundantException	10
 Style/RedundantFetchBlock	0
 Style/RedundantFileExtensionInRequire	9
@@ -450,6 +474,7 @@ Style/RedundantLineContinuation	4
 Style/RedundantMinMaxBy	0
 Style/RedundantParentheses	184
 Style/RedundantPercentQ	382
+Style/RedundantRegexpArgument	1
 Style/RedundantRegexpCharacterClass	1
 Style/RedundantRegexpConstructor	0
 Style/RedundantRegexpEscape	1
@@ -464,9 +489,12 @@ Style/RegexpLiteral	1
 Style/RescueModifier	12
 Style/RescueStandardError	12
 Style/ReturnNilInPredicateMethodDefinition	114
+Style/ReverseFind	3
 Style/SafeNavigation	123
 Style/Sample	68
+Style/SelectByKind	5
 Style/SelectByRange	6
+Style/SelectByRegexp	5
 Style/SelfAssignment	206
 Style/Semicolon	184
 Style/SignalException	0
@@ -478,6 +506,7 @@ Style/SoleNestedConditional	101
 Style/SpecialGlobalVars	2
 Style/StabbyLambdaParentheses	3
 Style/StderrPuts	9
+Style/StringChars	0
 Style/StringConcatenation	3
 Style/StringLiterals	383
 Style/StringLiteralsInInterpolation	340
@@ -506,5 +535,6 @@ Style/WhenThen	0
 Style/WhileUntilDo	3
 Style/WhileUntilModifier	3
 Style/WordArray	46
+Style/YAMLFileRead	3
 Style/YodaCondition	16
 Style/ZeroLengthPredicate	4

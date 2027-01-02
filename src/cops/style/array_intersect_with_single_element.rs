@@ -1,6 +1,6 @@
 //! Adapted from RuboCop's `style/array_intersect_with_single_element.rb` (MIT, Copyright (c) Bozhidar Batsov).
 
-use crate::cops::support::util::{inspect, inspect_symbol};
+use crate::cops::support::util::{inspect, inspect_symbol, interpolated_text};
 use crate::plugin::{Children, Cop, CopDef, Cx, Interests, Kind, Literal, Node, Span};
 
 pub(crate) fn def() -> CopDef {
@@ -42,15 +42,4 @@ impl Cop for ArrayIntersectWithSingleElement {
             fixer.replace(array, code);
         });
     }
-}
-
-/// `value` of a `dstr`, which has its interpolations as written.
-fn interpolated_text(element: Node<'_>) -> Option<String> {
-    let part = |it: Node<'_>| match it.kind() {
-        Kind::Str => it.str_value().map(str::to_owned),
-        _ => Some(it.source().to_owned()),
-    };
-    let parts = element.children().filter(|_| element.kind() == Kind::Dstr);
-    let parts: Vec<String> = parts.map(part).collect::<Option<_>>()?;
-    (!parts.is_empty()).then(|| parts.concat())
 }

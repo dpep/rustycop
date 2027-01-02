@@ -1,7 +1,7 @@
 //! RuboCop's `Util`, and what Ruby's regexps mean by their letters.
 
 use super::range_help::{Side, Space, with_surrounding_space};
-use crate::plugin::{Cx, Fixer, Kind, Literal, Node, Part, RubyRegex, Slot, Span};
+use crate::plugin::{Children, Cx, Fixer, Kind, Literal, Node, Part, RubyRegex, Slot, Span};
 use std::sync::LazyLock;
 
 /// What `\s` matches. Rust's `is_ascii_whitespace` leaves out the vertical tab.
@@ -295,6 +295,23 @@ pub fn only_parameter(block: Node<'_>) -> Option<&str> {
         }
         _ => Some("it"),
     }
+}
+
+/// The only one of these nodes
+pub fn only<'a>(mut nodes: Children<'a>) -> Option<Node<'a>> {
+    nodes.next().filter(|_| nodes.is_empty())
+}
+
+/// `value` of a `dstr`, which has its interpolations as written.
+pub fn interpolated_text(string: Node<'_>) -> Option<String> {
+    let part = |it: Node<'_>| match it.kind() {
+        Kind::Str => it.str_value().map(str::to_owned),
+        Kind::Dstr => interpolated_text(it),
+        _ => Some(it.source().to_owned()),
+    };
+    let parts = string.children().filter(|_| string.kind() == Kind::Dstr);
+    let parts: Vec<String> = parts.map(part).collect::<Option<_>>()?;
+    (!parts.is_empty()).then(|| parts.concat())
 }
 
 #[cfg(test)]

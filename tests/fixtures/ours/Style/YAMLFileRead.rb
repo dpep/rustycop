@@ -1,0 +1,2 @@
+#--- {"source": "YAML.load(File.read(a))\n::YAML.safe_load(::File.read(a), b: 1)\nYAML.parse File.read(a), c\nYAML&.load(File.read(a))\nYAML.load(File.read(a, 1))\nYAML.load(File&.read(a))\nYAML.load(File.binread(a))\nA::YAML.load(File.read(a))\nYAML.load(A::File.read(a))\nYAML.dump(File.read(a))\nYAML.load(File.read(a).b)\nYAML.load\nYAML.load(b, File.read(a))\n"}
+#--- {"source": "YAML.safe_load(File.read(a))\nYAML.load(File.read(a))\n", "ruby": "2.7"}

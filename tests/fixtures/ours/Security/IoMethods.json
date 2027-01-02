@@ -1,0 +1,37 @@
+{
+"cop": "Security/IoMethods",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Security/IoMethods.rb:1", "ruby": "3.4",
+"source": [
+"IO.read(a)",
+"::IO.read(a)",
+"IO&.read(a)",
+"IO.read('| ls')",
+"IO.read(\" \\0|ls\")",
+"IO.read('ls |')",
+"IO.read(\"|#{a}\")",
+"IO.read(:'| a')",
+"IO.read",
+"IO.foreach(a) { }",
+"IO.readlines('a', b)",
+"IO.binwrite(a, b)",
+"IO.popen(a)",
+"File.read(a)",
+""],
+"offenses": [
+{"at":[1,1,1,10,10],"severity":"warning","message":"`File.read` is safer than `IO.read`.","correctable":true,"safe":false,"edits":[[0,2,"File"]]},
+{"at":[6,1,6,15,15],"severity":"warning","message":"`File.read` is safer than `IO.read`.","correctable":true,"safe":false,"edits":[[70,72,"File"]]},
+{"at":[7,1,7,16,16],"severity":"warning","message":"`File.read` is safer than `IO.read`.","correctable":true,"safe":false,"edits":[[86,88,"File"]]},
+{"at":[8,1,8,15,15],"severity":"warning","message":"`File.read` is safer than `IO.read`.","correctable":true,"safe":false,"edits":[[103,105,"File"]]},
+{"at":[9,1,9,7,7],"severity":"warning","message":"`File.read` is safer than `IO.read`.","correctable":true,"safe":false,"edits":[[119,121,"File"]]},
+{"at":[10,1,10,13,13],"severity":"warning","message":"`File.foreach` is safer than `IO.foreach`.","correctable":true,"safe":false,"edits":[[127,129,"File"]]},
+{"at":[11,1,11,20,20],"severity":"warning","message":"`File.readlines` is safer than `IO.readlines`.","correctable":true,"safe":false,"edits":[[145,147,"File"]]},
+{"at":[12,1,12,17,17],"severity":"warning","message":"`File.binwrite` is safer than `IO.binwrite`.","correctable":true,"safe":false,"edits":[[166,168,"File"]]}]}
+]
+}
