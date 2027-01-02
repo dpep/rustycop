@@ -1,6 +1,6 @@
 [package]
 name = "rustycop"
-version = "0.0.2"
+version = "0.0.3"
 edition = "2024"
 description = "A very fast RuboCop replacement with a plugin API for custom cops"
 license = "MIT"

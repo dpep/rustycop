@@ -1,6 +1,6 @@
 {
   "name": "rustycop",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "Lints the Ruby that Claude writes, right after each edit and once more when it is done, with RustyCop, a fast RuboCop replacement.",
   "author": { "name": "Daniel Pepper" },
   "homepage": "https://github.com/dpep/rustycop/blob/main/docs/claude-code.md",
