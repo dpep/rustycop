@@ -144,7 +144,7 @@ const FLAGS: &[Flag] = &[
     either("auto-gen-only-exclude", None, Yes, "With --auto-gen-config, prefer Exclude to Max"),
     either("auto-gen-timestamp", None, Yes, "With --auto-gen-config, put the time in the file (default)"),
     either("auto-gen-enforced-style", None, Yes, "With --auto-gen-config, set a style that fits the code (default)"),
-    flag("no-fallback", None, Nothing, Yes, "Never start RuboCop; list the cops that were not run"),
+    flag("no-fallback", None, Nothing, Yes, "Never start RuboCop: use what is known from earlier runs, and list the cops that were not run"),
     flag("profile", None, Nothing, Yes, "Print timings to stderr"),
     flag("version", Some('v'), Nothing, Yes, "Print the version"),
     flag("verbose-version", Some('V'), Nothing, Yes, "Print the version and what it is analyzing"),

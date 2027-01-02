@@ -11,6 +11,7 @@ mod command;
 mod correct;
 mod facts;
 mod interpret;
+mod known;
 mod record;
 mod route;
 #[cfg(test)]
@@ -21,6 +22,7 @@ mod wire;
 pub(crate) use command::{Command, TakenOver, how_to_install};
 pub(crate) use facts::Corrections;
 pub(crate) use interpret::{Verdict, Verdicts};
+pub(crate) use known::Known;
 
 use crate::cli::RUBOCOP_VERSION;
 use crate::cli::lint::{FileReport, Linter, Offense, Request, SYNTAX, Target};
@@ -280,6 +282,8 @@ pub(crate) struct Fallback<'a> {
     /// From `meet`.
     facts: Option<Facts>,
     summary: Summary,
+    /// Results don't wait for RuboCop, so they may lack something and aren't kept.
+    without_ruby: bool,
 }
 
 impl<'a> Fallback<'a> {
@@ -363,6 +367,7 @@ impl<'a> Fallback<'a> {
             child: None,
             facts: None,
             summary: Summary::default(),
+            without_ruby: false,
             settings,
         }
     }
@@ -388,11 +393,23 @@ impl<'a> Fallback<'a> {
         project: &mut dyn Project,
         listener: Listener<'_>,
     ) -> Result<Summary, Failed> {
-        let (linter, request) = (self.linter, self.settings.request);
-        if let Some(mode) = request.correcting {
+        if let Some(mode) = self.settings.request.correcting {
             self.correct(targets, project, listener, mode)?;
             return Ok(self.finish());
         }
+        self.beside_ours(targets, |this, reports| {
+            this.merge(targets, project, listener, reports)
+        })?;
+        Ok(self.finish())
+    }
+
+    /// Runs our linter on a thread of its own, and `merge` on its reports.
+    fn beside_ours(
+        &mut self,
+        targets: &[Target],
+        merge: impl FnOnce(&mut Self, Reports) -> Result<(), Failed>,
+    ) -> Result<(), Failed> {
+        let (linter, request) = (self.linter, self.settings.request);
         let (send, receive) = mpsc::channel();
         std::thread::scope(|scope| {
             let native = scope.spawn(move || {
@@ -407,7 +424,7 @@ impl<'a> Fallback<'a> {
                 receive,
                 early: HashMap::new(),
             };
-            let merged = self.merge(targets, project, listener, reports);
+            let merged = merge(self, reports);
             let native = match native.join() {
                 Ok(native) => native,
                 Err(panic) => std::panic::resume_unwind(panic),
@@ -416,8 +433,7 @@ impl<'a> Fallback<'a> {
                 (Err(Failed::Native(_)), Err(message)) => Err(Failed::Native(message)),
                 (merged, _) => merged,
             }
-        })?;
-        Ok(self.finish())
+        })
     }
 
     fn finish(mut self) -> Summary {
@@ -442,6 +458,7 @@ impl<'a> Fallback<'a> {
             Some(facts) => facts,
             None => self.greet(&facts_key, project)?,
         };
+        self.point_at(&facts_key);
         let mut shared = self.share(&facts);
         let mut items = self.plan(targets, &facts, &shared, project)?;
         self.interpret(&mut items, &shared, &facts, true);
@@ -1141,6 +1158,7 @@ impl<'a> Fallback<'a> {
         // The cops may have read a later version of the file.
         let is_same = || Digest::default().add(self.bytes(item)).text() == ask.content;
         if self.cache.is_on()
+            && !self.without_ruby
             && let Some(text) = record.write()
             && is_same()
         {
@@ -1184,34 +1202,21 @@ impl<'a> Fallback<'a> {
             ours.report.warnings = warnings;
             return Settled::Done(ours.beside(block.unwrap_or_default()));
         }
-        let parsed = block.as_ref().filter(|block| block.is_parsed);
-        let rubocop_rejects =
-            parsed.map(|block| block.offenses.iter().any(|offense| *offense.cop == *SYNTAX));
-        let reason = if let Some(reason) = &report.unsupported {
-            Some(format!("rustycop can't read them: {reason}"))
-        } else if rubocop_rejects.is_some_and(|rejects| rejects != report.has_syntax_error()) {
-            Some("it and rustycop disagree on whether they parse".into())
-        } else if report.has_syntax_error() && parsed.is_none() && shared.has_other_parser {
-            Some("they have a syntax error, for a Ruby that another parser reads".into())
-        } else if report.unjudged.is_some() && !shared.same_registry {
-            Some("their directives may name cops that only RuboCop knows".into())
-        } else {
-            let is_answered = |cop: &str| {
-                facts.changed.contains_key(cop) || only_here.iter().any(|known| known == cop)
-            };
-            let mut left = report.handed_over.iter();
-            left.find(|left| !is_answered(&left.cop))
-                .map(|left| format!("{} left them to RuboCop: {}", left.cop, left.reason))
-        };
-        if let Some(reason) = reason {
+        if let Some(reason) = why_again(&report, block.as_ref(), shared, facts, &only_here) {
             *self.summary.whole.entry(reason).or_default() += 1;
             return Settled::Again(OnlyHere::of(report, &only_here, item));
         }
         fail_for_handing_over(&mut report, &only_here, item);
+        self.join(&mut report, item, block, facts);
+        report.judge_directives(&|_| true, false);
+        Settled::Done(report)
+    }
 
-        let is_dropped = |cop: &str| {
-            facts.changed.contains_key(cop) || (rubocop_rejects.is_some() && cop == SYNTAX)
-        };
+    /// Adds RuboCop's part of the file to ours.
+    fn join(&self, report: &mut FileReport, item: &Item, block: Option<Block>, facts: &Facts) {
+        let is_parsed = block.as_ref().is_some_and(|block| block.is_parsed);
+        let is_dropped =
+            |cop: &str| facts.changed.contains_key(cop) || (is_parsed && cop == SYNTAX);
         report.offenses.retain(|offense| !is_dropped(&offense.cop));
         report.allowed.retain(|(cop, _)| !is_dropped(cop));
         if let Some(block) = block {
@@ -1224,8 +1229,6 @@ impl<'a> Fallback<'a> {
             let source = Source::new(item.target.path.as_str(), self.bytes(item));
             report.text = source.map_or(String::new(), |source| source.text().into());
         }
-        report.judge_directives(&|_| true, false);
-        Settled::Done(report)
     }
 
     /// The cops that exist only in Rust, which RuboCop can't stand in for.
@@ -1243,6 +1246,35 @@ enum Settled {
     Done(FileReport),
     /// RuboCop has to inspect all of the file, and this is to go beside it.
     Again(OnlyHere),
+}
+
+/// Why RuboCop has to inspect all of the file, now that both sides have looked at it.
+fn why_again(
+    report: &FileReport,
+    block: Option<&Block>,
+    shared: &Shared,
+    facts: &Facts,
+    only_here: &[String],
+) -> Option<String> {
+    let parsed = block.filter(|block| block.is_parsed);
+    let rubocop_rejects =
+        parsed.map(|block| block.offenses.iter().any(|offense| *offense.cop == *SYNTAX));
+    if let Some(reason) = &report.unsupported {
+        Some(format!("rustycop can't read them: {reason}"))
+    } else if rubocop_rejects.is_some_and(|rejects| rejects != report.has_syntax_error()) {
+        Some("it and rustycop disagree on whether they parse".into())
+    } else if report.has_syntax_error() && parsed.is_none() && shared.has_other_parser {
+        Some("they have a syntax error, for a Ruby that another parser reads".into())
+    } else if report.unjudged.is_some() && !shared.same_registry {
+        Some("their directives may name cops that only RuboCop knows".into())
+    } else {
+        let is_answered = |cop: &str| {
+            facts.changed.contains_key(cop) || only_here.iter().any(|known| known == cop)
+        };
+        let mut left = report.handed_over.iter();
+        left.find(|left| !is_answered(&left.cop))
+            .map(|left| format!("{} left them to RuboCop: {}", left.cop, left.reason))
+    }
 }
 
 /// What cops that exist only in Rust say of a file that is otherwise RuboCop's alone.

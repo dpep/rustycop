@@ -789,6 +789,12 @@ fn rubocop_answers_for_files_that_a_native_cop_leaves_to_it() {
             let _ = std::fs::remove_file(log);
             (result, text)
         };
+        let ((_, out, err), log) = run("--no-fallback");
+        assert_eq!((&*out, &*log), ("@/a.rb:1:1: C: Style/Send: Ours.\n", ""));
+        let notice = "\n1 file was not checked by Style/Send, which needs RuboCop there:\n  \
+                      b.rb: who knows\nLeave out --no-fallback to have RuboCop inspect them.\n";
+        assert!(err.contains(notice), "{err}");
+
         let ((status, out, err), log) = run("");
         assert_eq!((status, &*out, &*log), (1, found, asked), "{name}: {err}");
         if more.is_empty() {
@@ -801,11 +807,9 @@ fn rubocop_answers_for_files_that_a_native_cop_leaves_to_it() {
             "{name}, again: {err}"
         );
 
+        // What it said of b.rb is known by now.
         let ((_, out, err), log) = run("--no-fallback");
-        assert_eq!((&*out, &*log), ("@/a.rb:1:1: C: Style/Send: Ours.\n", ""));
-        let notice = "\n1 file was not checked by Style/Send, which needs RuboCop there:\n  \
-                      b.rb: who knows\nLeave out --no-fallback to have RuboCop inspect them.\n";
-        assert!(err.contains(notice), "{err}");
+        assert_eq!((&*out, &*err, &*log), (found, "", ""), "{name}");
     }
 }
 

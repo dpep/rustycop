@@ -20,7 +20,9 @@ use crate::config::{
 };
 use crate::cop::Plugin;
 use crate::engine::Correcting;
-use crate::fallback::{self, Command, Corrections, Failed, Fallback, Listener, Project, Settings};
+use crate::fallback::{
+    self, Command, Corrections, Failed, Fallback, Known, Listener, Project, Settings,
+};
 use crate::versions::{Like, Version};
 use args::{Options, UsageError};
 use format::{Context, Format, Formatter, Totals};
@@ -632,22 +634,15 @@ impl Run<'_> {
                 }
             });
         }
+        // What nobody checks, and whether any of it is known without Ruby.
+        let open = RefCell::new((lacking.clone(), None));
         let passes = if !options.no_fallback
             && let Some(purpose) = purpose
         {
             let settings = Settings {
-                env,
-                config: &config,
-                command: Command::find(env),
                 purpose,
-                options: options.for_rubocop(),
-                paths,
-                cache: options.cache,
-                cache_root: options.cache_root.as_deref(),
-                request: &request,
                 states,
-                version: self.version,
-                colors: self.style.enabled,
+                ..self.settings(&config, &request)
             };
             let mut fallback = Fallback::new(settings, &targets, linter);
             if self.version.is_some() {
@@ -659,32 +654,37 @@ impl Run<'_> {
                 summary = Some(fallback.lint(&targets, &mut project, listener)?);
                 Ok(())
             };
-            self.inspect(&config, io, said, &BTreeSet::new(), facts, lint)?
+            open.borrow_mut().0.clear();
+            self.inspect(&config, io, said, &open, facts, lint)?
+        } else if options.no_fallback && options.correcting.is_none() && facts.is_none() {
+            let lint = |listener: Listener<'_>| {
+                let known = self.lint_known(&config, &targets, &request, &mut project, listener)?;
+                let unchecked = known.as_ref().map(|known| known.unchecked.clone());
+                *open.borrow_mut() = (unchecked.unwrap_or_else(|| lacking.clone()), known);
+                Ok(())
+            };
+            self.inspect(&config, io, said, &open, None, lint)?
         } else {
             if facts.is_some() && (needs_ruby || !lacking.is_empty()) {
                 return Err(Stop::HandOver(notices::purpose(&lacking)));
             }
             let lint = |listener: Listener<'_>| {
+                if options.no_fallback {
+                    return self.lint_natively(&targets, &request, listener);
+                }
                 (listener.started)(targets.len(), &Corrections::new())?;
-                let mut each = |index: usize, mut report: FileReport| {
-                    let target: &Target = &targets[index];
-                    let may_lack_cops = target.cops.config.may_have_unknown_cops();
-                    report.judge_directives(&|cop| linter.has(cop), may_lack_cops);
-                    if options.for_rubocop {
-                        fallback::fail_for_leaving(&mut report, &target.path);
-                    }
+                let mut reports = reports.into_iter();
+                let end = reports.try_for_each(|(index, mut report)| {
+                    let target = &targets[index];
+                    self.judge_directives(target, &mut report);
                     (listener.each)(target, report)
-                };
-                let result = if options.no_fallback {
-                    linter.lint(&targets, &request, &mut each)
-                } else {
-                    let mut reports = reports.into_iter();
-                    let end = reports.try_for_each(|(index, report)| each(index, report));
-                    if end.is_break() { Ok(()) } else { linted }
-                };
-                result.map_err(|message| Stop::Message(format!("Error: {message}")))
+                });
+                if end.is_break() {
+                    return Ok(());
+                }
+                linted.map_err(|message| Stop::Message(format!("Error: {message}")))
             };
-            self.inspect(&config, io, said, &lacking, facts, lint)?
+            self.inspect(&config, io, said, &open, facts, lint)?
         };
         profile.phase("lint and report");
         if options.correcting.is_some() {
@@ -696,13 +696,78 @@ impl Run<'_> {
                 notices::fallback(summary, said, tells, options.profile, io.err)?
             }
             None => {
-                notices::not_run(&lacking, io.err)?;
-                if needs_ruby {
-                    notices::not_loaded(&config, io.err)?;
+                let (unchecked, known) = open.into_inner();
+                notices::not_run(&unchecked, known.as_ref().map(|k| k.files), io.err)?;
+                match &known {
+                    Some(known) => notices::unconfirmed(&known.unconfirmed, io.err)?,
+                    None if needs_ruby => notices::not_loaded(&config, io.err)?,
+                    None => {}
                 }
             }
         }
         Ok(passes)
+    }
+
+    fn settings<'a>(&'a self, config: &'a Config, request: &'a Request) -> Settings<'a> {
+        Settings {
+            env: self.env,
+            config,
+            command: Command::find(self.env),
+            purpose: String::new(),
+            options: self.options.for_rubocop(),
+            paths: self.paths(),
+            cache: self.options.cache,
+            cache_root: self.options.cache_root.as_deref(),
+            request,
+            states: None,
+            version: self.version,
+            colors: self.style.enabled,
+        }
+    }
+
+    /// Lints without Ruby, with what is known of RuboCop's part. `None` if nothing is,
+    /// and our linter ran alone.
+    fn lint_known(
+        &self,
+        config: &Config,
+        targets: &[Target],
+        request: &Request,
+        project: &mut dyn Project,
+        listener: Listener<'_>,
+    ) -> Result<Option<Known>, Stop> {
+        let Listener { started, each } = listener;
+        let listener = Listener { started, each };
+        let fallback = Fallback::new(self.settings(config, request), targets, self.linter);
+        let known = fallback.lint_known(targets, project, listener)?;
+        if known.is_none() {
+            self.lint_natively(targets, request, Listener { started, each })?;
+        }
+        Ok(known)
+    }
+
+    fn lint_natively(
+        &self,
+        targets: &[Target],
+        request: &Request,
+        listener: Listener<'_>,
+    ) -> Result<(), Stop> {
+        (listener.started)(targets.len(), &Corrections::new())?;
+        let mut each = |index: usize, mut report: FileReport| {
+            let target = &targets[index];
+            self.judge_directives(target, &mut report);
+            if self.options.for_rubocop {
+                fallback::fail_for_leaving(&mut report, &target.path);
+            }
+            (listener.each)(target, report)
+        };
+        let result = self.linter.lint(targets, request, &mut each);
+        result.map_err(|message| Stop::Message(format!("Error: {message}")))
+    }
+
+    /// For a file that only our linter has seen.
+    fn judge_directives(&self, target: &Target, report: &mut FileReport) {
+        let may_lack_cops = target.cops.config.may_have_unknown_cops();
+        report.judge_directives(&|cop| self.linter.has(cop), may_lack_cops);
     }
 
     /// Replaces the names given to `--only` and `--except` with full ones.
@@ -740,7 +805,7 @@ impl Run<'_> {
         config: &Config,
         io: &mut Io<'_>,
         said: &mut Vec<String>,
-        not_run: &BTreeSet<String>,
+        open: &RefCell<(BTreeSet<String>, Option<Known>)>,
         facts: Option<&mut Facts>,
         lint: impl FnOnce(Listener<'_>) -> Result<(), Stop>,
     ) -> Result<bool, Stop> {
@@ -825,7 +890,7 @@ impl Run<'_> {
         if self.has_started.get() {
             let totals = Totals {
                 inspected: inspected - unsupported.len(),
-                not_run: not_run.iter().cloned().collect(),
+                not_run: open.borrow().0.iter().cloned().collect(),
             };
             print(&|f| f.finished(&totals))?;
         }

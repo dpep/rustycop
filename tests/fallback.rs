@@ -480,10 +480,12 @@ fn directives_are_judged_on_both_sides_work() {
     project.write("b.rb", text);
     let redundant = "@/b.rb:2:7: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary \
                      disabling of `House/Rule`.\n";
-    let (status, out, err) = project.lint("", &[]);
-    assert_eq!((status, out.as_str()), (1, redundant), "{err}");
     // Nobody can say so without the cop.
     assert_eq!(project.lint("", &["--no-fallback"]).1, "");
+    let (status, out, err) = project.lint("", &[]);
+    assert_eq!((status, out.as_str()), (1, redundant), "{err}");
+    // And then it is known.
+    assert_eq!(project.lint("", &["--no-fallback"]).1, redundant);
 }
 
 #[test]
@@ -690,6 +692,52 @@ fn a_cop_that_agreed_with_rubocop_runs_here_and_rubocop_confirms_what_it_finds()
     project.write("a.rb", "foo(1) # rubocop:enable House\n");
     project.lint("", &[]);
     assert_eq!(project.log(), "start\nshare a.rb\n");
+}
+
+#[test]
+fn without_ruby_the_report_has_what_is_known() {
+    let project = readable("known", "");
+    let lint = || project.lint("", &["--no-fallback"]);
+    let (_, out, err) = lint();
+    assert_eq!(out, "");
+    assert!(err.contains("2 cops were not run, because only"), "{err}");
+
+    project.lint("", &[]);
+    project.log();
+    assert_eq!(lint(), (1, FOUND.into(), String::new()));
+    project.write("b.rb", "HOUSE = 2\n");
+    let (status, out, err) = lint();
+    assert_eq!((status, out.as_str()), (0, ""));
+    let not_run = "2 cops were not run on 1 file, as that takes RuboCop:\n  House: Quiet, Rule\n";
+    assert!(err.contains(not_run), "{err}");
+
+    project.lint_all("");
+    project.log();
+    project.write("b.rb", "HOUSE = 3\n");
+    let (status, out, err) = lint();
+    assert_eq!((status, out.as_str()), (1, FOUND));
+    assert!(err.contains("Not confirmed by RuboCop") && err.contains("by House/Rule."));
+    assert!(!err.contains("not run"), "{err}");
+    let json = project.run("", &["--no-fallback", "-f", "json"]);
+    let json: Value = serde_json::from_slice(&json.stdout).unwrap();
+    assert_eq!(json["summary"]["cops_not_run"], Value::Null);
+
+    // Whatever else a directive switches on.
+    project.write(
+        "b.rb",
+        "HOUSE = 4 # rubocop:enable Style/Send, House/Quiet\n",
+    );
+    let (_, out, err) = lint();
+    assert_eq!(out, FOUND);
+    assert!(
+        err.contains("not run on 1 file") && err.contains("  Style: Send\n"),
+        "{err}"
+    );
+
+    // The cop may now be another.
+    project.write("cops/house.rb", &format!("{INTERPRETED}# changed\n"));
+    assert_eq!(lint().1, "");
+    assert_eq!(project.log(), "", "no run starts RuboCop");
 }
 
 /// What the two agree on is how the reference calls a cop.

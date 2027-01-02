@@ -81,7 +81,7 @@ def compare(args):
         config_file.write_text(config)
         reference = rubocop_report(args, config, config_file, work, narrow)
         # Offenses from the fallback would be RuboCop compared with itself.
-        command = [args.binary.resolve(), "--no-fallback", "--only", ",".join(cops)]
+        command = [args.binary.resolve(), "--no-fallback", "--cache", "false", "--only", ",".join(cops)]
         ours = report(command, args.dir, config_file, "rustycop")
 
     return show(reference, ours, set(cops), args.examples)

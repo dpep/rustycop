@@ -287,7 +287,9 @@ Its offenses merge into ours before directives are judged and formatters run.
 - A cop that is known to find something else here in some version of RuboCop is refused there (`DIFFERENCES` in
   `rubycop/loaded.rs`), rather than left for the comparison to catch.
 - Native results are not cached: linting again costs about as much as checking a cache.
-- `--no-fallback` skips those cops and lists them, in the JSON as well.
+- **`--no-fallback` never starts Ruby and uses what is known** (`fallback/known.rs`): results from the cache, and cops that
+  may run here. Nobody confirms what those find, so stderr names them. Cops that are left are listed, in the JSON as well.
+  Its results are not kept, as they may lack something. With `--cache false` nothing is known, and only native cops run.
 
 ### D7. Command line
 

@@ -221,7 +221,7 @@ impl Findings {
     }
 
     /// Whether the cop got to the end of the file.
-    fn is_settled(&self, cop: &str) -> bool {
+    pub(super) fn is_settled(&self, cop: &str) -> bool {
         !self.report.handed_over.iter().any(|left| *left.cop == *cop) && !self.report.crashed(cop)
     }
 
@@ -232,6 +232,18 @@ impl Findings {
             Some(left) => left.reason.clone(),
             None if self.report.crashed(cop) => "it failed in rustycop".into(),
             None => "to confirm what rustycop found".into(),
+        }
+    }
+
+    /// What these cops found, for when RuboCop isn't there to confirm it.
+    pub(super) fn unconfirmed(&self, cops: &[String]) -> Block {
+        let is_one = |cop: &str| cops.iter().any(|name| name == cop) && self.is_settled(cop);
+        let offenses = self.report.offenses.iter();
+        let allowed = self.report.allowed.iter();
+        Block {
+            offenses: offenses.filter(|o| is_one(&o.cop)).cloned().collect(),
+            allowed: allowed.filter(|(cop, _)| is_one(cop)).cloned().collect(),
+            ..Block::default()
         }
     }
 

@@ -63,8 +63,12 @@ pub(super) fn verbose_version(config: &Config, out: &mut dyn Write) -> io::Resul
     Ok(())
 }
 
-/// Cops that config asks for and nobody ran.
-pub(super) fn not_run(cops: &BTreeSet<String>, err: &mut dyn Write) -> io::Result<()> {
+/// Cops that config asks for and nobody ran, or not on so many `files`.
+pub(super) fn not_run(
+    cops: &BTreeSet<String>,
+    files: Option<usize>,
+    err: &mut dyn Write,
+) -> io::Result<()> {
     if cops.is_empty() {
         return Ok(());
     }
@@ -79,14 +83,37 @@ pub(super) fn not_run(cops: &BTreeSet<String>, err: &mut dyn Write) -> io::Resul
         _ => ("were", "them"),
     };
     let cops = count(cops.len(), "cop");
-    writeln!(
-        err,
-        "\n{cops} {were} not run, because only RuboCop has {them}:"
-    )?;
+    match files {
+        Some(files) => {
+            let up_to = if files > 1 { "up to " } else { "" };
+            let files = count(files, "file");
+            writeln!(
+                err,
+                "\n{cops} {were} not run on {up_to}{files}, as that takes RuboCop:"
+            )?
+        }
+        None => writeln!(
+            err,
+            "\n{cops} {were} not run, because only RuboCop has {them}:"
+        )?,
+    }
     for (department, names) in departments {
         writeln!(err, "  {department}: {}", names.join(", "))?;
     }
     writeln!(err, "Leave out --no-fallback to have RuboCop run {them}.")
+}
+
+/// Cops that we have read from their Ruby code, and that found something.
+pub(super) fn unconfirmed(cops: &BTreeSet<String>, err: &mut dyn Write) -> io::Result<()> {
+    if cops.is_empty() {
+        return Ok(());
+    }
+    let cops = cops.iter().map(String::as_str).collect::<Vec<_>>();
+    writeln!(
+        err,
+        "\nNot confirmed by RuboCop, as --no-fallback keeps it from running: what was found by {}.",
+        cops.join(", ")
+    )
 }
 
 /// What we need RuboCop for.

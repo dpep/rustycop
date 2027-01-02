@@ -123,13 +123,15 @@ impl Shared {
     /// RuboCop's cops for a file, unless a directive has a say in that. Those
     /// that our registry doesn't have may be for any file.
     pub(super) fn known_cops(&self, target: &Target, bytes: &[u8]) -> Option<Vec<String>> {
-        if switches_cops_on(bytes) {
-            return None;
-        }
+        (!switches_cops_on(bytes)).then(|| self.usual_cops(target))
+    }
+
+    /// RuboCop's cops for a file, whatever its directives say.
+    pub(super) fn usual_cops(&self, target: &Target) -> Vec<String> {
         let name = |cop: usize| self.theirs.get(&cop).map(|(name, _)| name.clone());
         let mask = target.cops.for_file(&target.path, &[]);
         let strangers = self.strangers.iter().cloned();
-        Some(mask.iter().filter_map(name).chain(strangers).collect())
+        mask.iter().filter_map(name).chain(strangers).collect()
     }
 
     /// RuboCop's cops that might run here as well.
