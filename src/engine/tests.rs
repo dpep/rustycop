@@ -241,6 +241,37 @@ fn nodes_are_dispatched_by_kind_and_name() {
 }
 
 #[test]
+fn calls_are_dispatched_by_how_their_names_start() {
+    let cops = [
+        ("T/A", Interests::new().calls_starting_with("a_")),
+        (
+            "T/AB",
+            Interests::new().calls_starting_with("a_b").setters(),
+        ),
+        ("T/Name", Interests::new().calls(&["a_c"])),
+        (
+            "T/Twice",
+            Interests::new()
+                .calls_starting_with("a_")
+                .kinds(&[Kind::Csend]),
+        ),
+    ];
+    let cops = cops.map(|(name, interests)| ActiveCop::plain(name, Echo(interests)));
+    let report = lint(
+        cops.into(),
+        "a_\na_b\n1&.a_bc\na_c\n1.a_d = 1\n1.b = 1\na\n",
+    );
+    let of = |cop: &str| {
+        let offenses = report.offenses.iter().filter(|o| &*o.cop == cop);
+        offenses.map(|o| &*o.message).collect::<Vec<_>>()
+    };
+    assert_eq!(of("T/A"), ["a_", "a_b", "1&.a_bc", "a_c", "1.a_d = 1"]);
+    assert_eq!(of("T/AB"), ["a_b", "1&.a_bc", "1.a_d = 1", "1.b = 1"]);
+    assert_eq!(of("T/Name"), ["a_c"]);
+    assert_eq!(of("T/Twice"), of("T/A"));
+}
+
+#[test]
 fn multiline_leaves_out_nodes_on_one_line() {
     let plain = || Interests::new().every_call().kinds(&[Kind::Array]);
     let source = "a(1)\nb(\n[2],\n[\n3])\nc(4); d(\n5)\n\"#{e(\n6)}\"\n";

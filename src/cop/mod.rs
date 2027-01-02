@@ -141,6 +141,7 @@ pub struct Interests {
     pub(crate) leave: Vec<Kind>,
     pub(crate) sends: Vec<String>,
     pub(crate) calls: Vec<String>,
+    pub(crate) call_prefixes: Vec<String>,
     pub(crate) blocks_of: Vec<String>,
     pub(crate) plain_blocks_of: Vec<String>,
     pub(crate) consts: Vec<String>,
@@ -183,6 +184,12 @@ impl Interests {
     /// `foo`, `a.foo` and `a&.foo`.
     pub fn calls<S: AsRef<str>>(mut self, names: &[S]) -> Self {
         self.calls.extend(names.iter().map(|n| n.as_ref().into()));
+        self
+    }
+
+    /// The `calls` of all methods whose name starts so, as `find_by_`.
+    pub fn calls_starting_with(mut self, prefix: &str) -> Self {
+        self.call_prefixes.push(prefix.into());
         self
     }
 

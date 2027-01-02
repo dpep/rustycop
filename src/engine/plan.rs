@@ -150,6 +150,9 @@ pub(crate) struct Plan {
     by_lines: [bool; Kind::ALL.len()],
     names: FxHashMap<String, u32>,
     by_name: Vec<ByName>,
+    /// The places in `by_name` for names that start so and that no cop names, the longest first.
+    /// Each has the place for setters after it.
+    prefixes: Vec<(String, u32)>,
 }
 
 const NOT_LOOKED_UP: u32 = u32::MAX;
@@ -167,23 +170,51 @@ impl Plan {
             by_lines: [false; Kind::ALL.len()],
             names: FxHashMap::default(),
             by_name: vec![ByName::default()],
+            prefixes: Vec::new(),
         };
         assert!(cops.len() < usize::from(CopIndex::MAX));
+        let mut prefixed = Vec::new();
         for (index, cop) in cops.iter_mut().enumerate() {
             let interests = cop.cop.interests();
             plan.add(index as CopIndex, &interests);
+            let prefixes = interests.call_prefixes.into_iter();
+            prefixed.extend(prefixes.map(|prefix| (prefix, index as CopIndex)));
             cop.wants_tokens = interests.tokens;
             cop.wants_directives = interests.directives;
             cop.multiline = interests.multiline;
             plan.wants_tokens |= interests.tokens;
         }
         let setters = plan.by_name[SETTER as usize].sends.clone();
-        for (_, &index) in plan.names.iter().filter(|(name, _)| is_setter(name)) {
-            let sends = &mut plan.by_name[index as usize].sends;
-            sends.extend(&setters);
-            sends.sort_unstable();
-            sends.dedup();
+        // Without the cops that are called for all of the kind.
+        let starting = |name: &str, kind: Kind| -> Vec<CopIndex> {
+            let cops = prefixed
+                .iter()
+                .filter(|(prefix, _)| name.starts_with(prefix));
+            let cops = cops.map(|(_, cop)| *cop);
+            cops.filter(|cop| !plan.enter[kind as usize].contains(cop))
+                .collect()
+        };
+        for (name, &index) in &plan.names {
+            let cops = &mut plan.by_name[index as usize];
+            merge(&mut cops.sends, &starting(name, Kind::Send));
+            merge(&mut cops.csends, &starting(name, Kind::Csend));
+            if is_setter(name) {
+                merge(&mut cops.sends, &setters);
+            }
         }
+        for (prefix, _) in &prefixed {
+            let index = plan.by_name.len() as u32;
+            plan.prefixes.push((prefix.clone(), index));
+            for others in [&[][..], &setters] {
+                let mut cops = ByName::default();
+                merge(&mut cops.csends, &starting(prefix, Kind::Csend));
+                merge(&mut cops.sends, &starting(prefix, Kind::Send));
+                merge(&mut cops.sends, others);
+                plan.by_name.push(cops);
+            }
+        }
+        let length = |(prefix, _): &(String, u32)| std::cmp::Reverse(prefix.len());
+        plan.prefixes.sort_by_key(length);
         plan.cops = cops;
         plan
     }
@@ -240,6 +271,20 @@ impl Plan {
         &mut self.by_name[index as usize]
     }
 
+    /// Where the cops for a name are in `by_name`.
+    fn place(&self, name: &str) -> u32 {
+        if let Some(&index) = self.names.get(name) {
+            return index;
+        }
+        let mut prefixes = self.prefixes.iter();
+        let prefix = prefixes.find(|(prefix, _)| name.starts_with(prefix));
+        match (prefix, is_setter(name)) {
+            (Some((_, index)), is_setter) => index + u32::from(is_setter),
+            (None, true) => SETTER,
+            (None, false) => NO_COP,
+        }
+    }
+
     pub(crate) fn enter(&self, kind: Kind) -> &[CopIndex] {
         &self.enter[kind as usize]
     }
@@ -281,6 +326,13 @@ fn is_setter(name: &str) -> bool {
     assigned.is_some_and(|last| last.is_alphanumeric() || matches!(last, '_' | ']'))
 }
 
+/// Keeps the order of the cops.
+fn merge(list: &mut Vec<CopIndex>, cops: &[CopIndex]) {
+    list.extend(cops);
+    list.sort_unstable();
+    list.dedup();
+}
+
 /// A cop that asks twice is called once.
 fn subscribe(list: &mut Vec<CopIndex>, cop: CopIndex) {
     if list.last() != Some(&cop) {
@@ -302,13 +354,7 @@ impl Names {
     fn look_up<'p>(&mut self, plan: &'p Plan, named: Node<'_>) -> Option<&'p ByName> {
         let entry = self.0.get_mut(named.name_index() as usize)?;
         if *entry == NOT_LOOKED_UP {
-            *entry = named
-                .name()
-                .map_or(NO_COP, |name| match plan.names.get(name) {
-                    Some(&index) => index,
-                    None if is_setter(name) => SETTER,
-                    None => NO_COP,
-                });
+            *entry = named.name().map_or(NO_COP, |name| plan.place(name));
         }
         plan.by_name.get(*entry as usize)
     }

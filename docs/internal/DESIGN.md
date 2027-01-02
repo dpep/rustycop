@@ -111,6 +111,7 @@ Interests::new().sends(&["puts", "p"])       // `puts`, not `a&.puts`, as RuboCo
 Interests::new().calls(&["puts", "p"])       // both
 Interests::new().kinds(&[Kind::Def])
 Interests::new().leave(&[Kind::Class])
+Interests::new().calls_starting_with("be_")  // `calls` of all such names
 Interests::new().blocks_of(&["describe"])    // blocks whose call has this name
 Interests::new().consts(&["OpenStruct"])     // `OpenStruct`, `::OpenStruct` and `A::OpenStruct`
 Interests::new().setters()                   // `a.b = 1` and `a[0] = 1`
