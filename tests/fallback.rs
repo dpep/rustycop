@@ -148,6 +148,43 @@ fn a_second_run_starts_no_ruby_and_a_changed_file_goes_alone() {
     assert_eq!(project.log(), "start\nshare a.rb\nshare b.rb\n");
 }
 
+/// As RuboCop decides it. A cop may remember earlier files, so that matters.
+#[test]
+fn files_go_one_by_one_where_rubocop_would_take_them_so() {
+    let project = Project::new("serial");
+    project.write(
+        "bin/facts",
+        "parallel_with\tformatters\tformat\textra_details\n",
+    );
+    let goes_serially = |args: &[&str]| {
+        project.write("b.rb", &format!("HOUSE = '{args:?}'\n"));
+        project.write("a.rb", &format!("foo('{args:?}')\n"));
+        project.lint("", args);
+        let log = project.log();
+        assert!(log.contains("share b.rb\n"), "{args:?}: {log}");
+        log.contains("start\nserial\nshare a.rb\n")
+    };
+    for args in [
+        &[][..],
+        &["--extra-details"],
+        &["--profile", "--cache-root", "c1", "--parallel"],
+    ] {
+        assert!(!goes_serially(args), "{args:?}");
+    }
+    for args in [
+        &["--cache", "false"][..],
+        &["--cache-root", "c2"],
+        &["--cache", "false", "--no-parallel"],
+    ] {
+        assert!(goes_serially(args), "{args:?}");
+    }
+    project.write(
+        ".rubocop.yml",
+        &format!("{CONFIG}AllCops: {{UseCache: false}}\n"),
+    );
+    assert!(goes_serially(&[]));
+}
+
 #[test]
 fn results_for_a_file_that_changed_meanwhile_are_not_kept() {
     let project = Project::new("late");

@@ -12,6 +12,7 @@ while :; do
   while [ ! -e "$dir/work$round" ]; do sleep 0.01; done
   [ -s "$dir/work$round" ] || exit 0
   while IFS='	' read -r part path _; do
+    [ "$part" = serial ] && continue
     cat "$here/$part $(echo "${path#"$root"/}" | tr / %)" || exit 1
   done < "$dir/work$round" >> "$dir/results"
   echo done >> "$dir/results"

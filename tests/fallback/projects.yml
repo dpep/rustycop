@@ -644,6 +644,159 @@ correct:
     - [-a, --fail-fast, app/clean.rb, app/unsafe.rb, app/rounds.rb]
   stdin: app/rounds.rb
 
+memory:
+  # Cops that remember earlier files, in all ways there are. `.rubocop` has an option with which RuboCop inspects one
+  # file after the other, as in the runs without a cache. Otherwise, what they find is a matter of luck.
+  files:
+    .rubocop: --cache true
+    .rubocop.yml: |
+      require: ./lib/cops/memory.rb
+      AllCops: {DisabledByDefault: true, SuggestExtensions: false, TargetRubyVersion: 3.3, Exclude: [lib/**/*]}
+      House/Seen: {Enabled: true}
+      House/Counted: {Enabled: true}
+      House/Listed: {Enabled: true}
+      House/Kept: {Enabled: true}
+      House/Renamed: {Enabled: true}
+      Style/StringLiterals: {Enabled: true}
+      Lint/RedundantCopDisableDirective: {Enabled: true}
+    lib/cops/memory.rb: |
+      # frozen_string_literal: true
+
+      module RuboCop
+        module Cop
+          module House
+            # In its class.
+            class Seen < Base
+              @seen = {}
+              class << self; attr_reader :seen; end
+
+              def on_class(node)
+                name = node.identifier.source
+                other = self.class.seen[name]
+                add_offense(node.identifier, message: "Also in #{File.basename(other)}.") if other
+                self.class.seen[name] = processed_source.file_path
+              end
+            end
+
+            # In a class variable, for each text that it sees.
+            class Counted < Base
+              @@count = 0
+
+              def on_new_investigation
+                @@count += 1
+                add_global_offense("Text #{@@count}.")
+              end
+            end
+
+            # In a constant.
+            class Listed < Base
+              NAMES = [] # rubocop:disable Style/MutableConstant
+
+              def on_def(node)
+                add_offense(node, message: 'Again.') if NAMES.include?(node.method_name)
+                NAMES << node.method_name
+              end
+            end
+
+            # In the cop itself, which then is the same for all files.
+            class Kept < Base
+              def self.support_multiple_source? = true
+
+              def on_module(node)
+                @count = (@count || 0) + 1
+                add_offense(node, message: "Module #{@count}.")
+              end
+            end
+
+            # Corrects what an earlier file has.
+            class Renamed < Base
+              extend AutoCorrector
+
+              def on_casgn(node)
+                $renamed ||= []
+                return $renamed << node.name unless $renamed.include?(node.name)
+
+                add_offense(node.loc.name, message: 'Taken.') { |c| c.replace(node.loc.name, "#{node.name}_2") }
+              end
+            end
+          end
+        end
+      end
+    app/a.rb: |
+      class A
+        LIMIT = "1"
+        def a = 1
+      end
+      module M; end
+    app/b.rb: |
+      # rubocop:disable Style/Not
+      class B
+        LIMIT = "2"
+      end
+      # rubocop:enable Style/Not
+    app/broken.rb: |
+      class A
+      module M; end
+    app/c.rb: |
+      class A
+        LIMIT = '3'
+        LIMIT_2 = '3'
+        def a = 2 # rubocop:disable House/Listed
+      end
+      module M; end
+    app/only_ours.rb: "x = \"1\"\n"
+    app/z.rb: |
+      # rubocop:disable House/Unknown
+      class B
+        def b = 1 # rubocop:disable House/Listed
+      end
+      module M; end
+  runs:
+    - []
+    - [--cache, "false"]
+    - [--cache, "false", --fail-fast]
+    - [--cache, "false", app/c.rb, app/a.rb]
+    - [--cache, "false", --only, House/Seen]
+    - [-a, --cache, "false"]
+    - [-A]
+
+memory_in_constant:
+  # Callbacks that don't all show that a cop has a memory, so it may be found to run here. After the edit RuboCop
+  # has to see every file again.
+  files:
+    .rubocop: --cache true
+    .rubocop.yml: |
+      require: ./lib/cops/taken.rb
+      AllCops: {DisabledByDefault: true, SuggestExtensions: false, TargetRubyVersion: 3.3, Exclude: [lib/**/*]}
+      House/Taken: {Enabled: true}
+    lib/cops/taken.rb: |
+      # frozen_string_literal: true
+
+      module RuboCop
+        module Cop
+          module House
+            # No module has the name of an earlier class.
+            class Taken < Base
+              NAMES = [] # rubocop:disable Style/MutableConstant
+
+              def on_class(node)
+                NAMES << node.identifier.source
+              end
+
+              def on_module(node)
+                add_offense(node.identifier, message: 'Taken.') if NAMES.include?(node.identifier.source)
+              end
+            end
+          end
+        end
+      end
+    app/a.rb: "class A; end\n"
+    app/b.rb: "module B; end\n"
+    app/c.rb: "module C; end\n"
+  runs:
+    - []
+    - edit: {app/a.rb: "class B; end\n", app/b.rb: "module B\nend\n", app/c.rb: "module A\nend\n"}
+
 generate:
   # Todo files with a limit, two limits, styles that do and don't fit, of our cops and of RuboCop's; excludes that merge
   # and that don't, a file with a syntax error, and a directory with config of its own, which inherits the todo file

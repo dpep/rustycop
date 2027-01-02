@@ -6,7 +6,8 @@
 #   job      rustycop, before the start: options, its own cops, one file per config
 #   known    rustycop, before the start: the hello of an earlier run, if it has one that should still hold
 #   hello    RuboCop, once the config is loaded: what it is, and what would change rustycop's part
-#   work1    rustycop: the files to inspect; work2 and so on may follow, and an empty one is the last
+#   work1    rustycop: the files to inspect; work2 and so on may follow, and an empty one is the last. `serial`
+#            on top asks for one after the other, in this process
 #   results  RuboCop: one block per file, and a line after each round
 #
 # Nothing else it writes matters: rustycop shows it to the user as it is.
@@ -664,6 +665,8 @@ module Rustycop
 
   # RuboCop's runner, for a part of the cops.
   class Inspector < RuboCop::Runner
+    KEPT = {} # rubocop:disable Style/MutableConstant
+
     # `cops` are the names to run; nil means every cop, as RuboCop alone.
     def initialize(options, store, cops)
       super(options, store)
@@ -774,7 +777,14 @@ module Rustycop
     def assemble_team(config)
       cops = mobilized_cop_classes(config)
       cops = part_of(cops) if @cops
-      RuboCop::Cop::Team.mobilize(cops, config, @options)
+      team = RuboCop::Cop::Team.mobilize(cops, config, @options)
+      # RuboCop has one cop of this kind for all files of a config, and here are more teams.
+      team.cops.map! do |cop|
+        next cop unless cop.class.support_multiple_source?
+
+        KEPT[[config.object_id, @options.object_id, cop.class]] ||= cop
+      end
+      team
     end
 
     def part_of(cops)
@@ -825,7 +835,9 @@ module Rustycop
     def work(round)
       name = "work#{round}"
       sleep(0.005) until File.exist?(File.join(DIR, name))
-      Wire.read(name).map do |mode, path, *cops|
+      lines = Wire.read(name)
+      @serial = lines.reject! { |line| line == ['serial'] }
+      lines.map do |mode, path, *cops|
         next [inspector(mode, cops), path] unless mode == 'version'
 
         file, text, mode, *cops = cops
@@ -852,7 +864,7 @@ module Rustycop
         results.write(block)
         results.flush
       end
-      serial = files.one? ? { in_processes: 0 } : {}
+      serial = @serial || files.one? ? { in_processes: 0 } : {}
       Parallel.each(files, finish: write, **serial) { |inspector, *file| inspector.block(*file) }
       results.write(Wire.line('done'))
       results.flush
@@ -898,6 +910,7 @@ module Rustycop
         configs.zip(READINGS) { |config, reading| compare(config, reading, lines) }
         lines << ['notice', Rustycop.printed]
       end
+      lines << ['parallel_with', *RuboCop::CLI::DEFAULT_PARALLEL_OPTIONS]
       lines << ['registry', *RuboCop::Cop::Registry.global.names]
       Wire.write('hello', lines.map { |fields| Wire.line(*fields) }.join)
     end

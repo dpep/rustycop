@@ -242,6 +242,22 @@ merge into ours before directives are judged and formatters run.
   - Where the two don't agree on a file, it is RuboCop's.
 - **Ruby is bounded.** The child is stopped after five minutes without progress, and it ends itself when we are gone.
 
+#### One file after the other
+
+Ruby cops may remember files that they saw before. With a cop that reports the second class of a name, RuboCop's answer
+depends on which files one process inspects, and in which order.
+
+- **The child inspects files in parallel unless RuboCop wouldn't.** That depends on the options and `UseCache`. The list
+  of options is the installed RuboCop's own, `DEFAULT_PARALLEL_OPTIONS`, as it changes between versions. `--cache`,
+  `--cache-root` and `--fail-fast` are not on it.
+- **A serial run asks about each file once, in RuboCop's order, and in one process.** So we wait for our own linter
+  before the first question, as it finds the files that are RuboCop's alone. With `-a`, RuboCop corrects each file that
+  it has cops for, as its cops see every text on the way.
+- **No cop is interpreted in a serial run over several files.** That a cop has a memory can't be seen in a file where it
+  only looks something up.
+- **Files left out are those for which RuboCop would call no cop, or that it has in its own cache too.**
+- **A parallel run isn't matched here.** What RuboCop finds then depends on how it split the files between workers.
+
 #### Who runs a cop
 
 `fallback/route.rs` decides, with a reason that `--profile` prints.

@@ -172,6 +172,9 @@ const LASTING: &[&str] = &[
     "profile",
 ];
 
+/// Options that RuboCop lacks, or that don't make it do what we do.
+const OURS: &[&str] = &["claude-hook", "for-rubocop", "no-fallback", "profile"];
+
 const STDIN_NEEDS_A_PATH: &str = "-s/--stdin requires exactly one path, relative to the root of the \
     project. RuboCop will use this path to determine which cops are enabled (via eg. \
     Include/Exclude), and so that certain cops like Naming/FileName can be checked.";
@@ -646,6 +649,12 @@ impl Options {
             out.push(fields);
         }
         out
+    }
+
+    /// The options that were given, by RuboCop's keys for them.
+    pub(crate) fn rubocops_keys(&self) -> Vec<String> {
+        let given = self.given.iter().filter(|name| !OURS.contains(name));
+        given.map(|name| name.replace('-', "_")).collect()
     }
 
     /// An option given that RuboCop has changed at some time, or lacked.

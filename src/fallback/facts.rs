@@ -59,6 +59,8 @@ pub(super) struct Facts {
     pub(super) moody: BTreeSet<String>,
     /// Cops that RuboCop does not call for a file with a syntax error.
     pub(super) need_syntax: BTreeSet<String>,
+    /// Options with which it still inspects files in parallel.
+    pub(super) parallel_with: Option<Vec<String>>,
     /// Digest of the code behind the results.
     pub(super) code: String,
     /// Lines that `stamp` looks at again.
@@ -116,6 +118,7 @@ impl Facts {
                 ("constant", [_, _, ..]) => {
                     code.add(line);
                 }
+                ("parallel_with", keys) => facts.parallel_with = Some(keys.into()),
                 ("misread", [name]) => facts.misread.push(name.clone()),
                 ("notice", [text]) => facts.notice.clone_from(text),
                 ("registry", names) => facts.registry = names.iter().cloned().collect(),

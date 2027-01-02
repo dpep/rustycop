@@ -761,6 +761,8 @@ impl Run<'_> {
             command: Command::find(self.env),
             purpose: String::new(),
             options: self.options.for_rubocop(),
+            given: self.options.rubocops_keys(),
+            parallel: self.options.parallel && !self.options.auto_gen_config,
             paths: self.paths(),
             changed: self.changed.as_ref(),
             cache: self.options.cache,

@@ -22,6 +22,15 @@ A cop keeps clear of Ruby more often if it
 - names the methods it is for in `RESTRICT_ON_SEND`;
 - describes code with `def_node_matcher`.
 
+## Cops that compare files
+
+A cop that remembers other files, as one that wants every class name to be unique, is only right if one process sees them
+all. RuboCop inspects files in parallel and caches results, and so does RustyCop. For such a cop, add `--cache false`:
+both then inspect one file after the other.
+
+Use that in a run of its own, with `--only Acme/UniqueClass`. Without the cache and parallel work, a run over all cops
+takes many times as long.
+
 ## Where patterns trip people up
 
 A pattern matches here exactly when it does in rubocop-ast 1.54.

@@ -148,7 +148,7 @@ def record(work):
                 blocks = {}
                 for n, round in enumerate(plain((start / "results").read_text()).split("done\n")[:-1], 1):
                     work_lines = plain((start / f"work{n}").read_text()).splitlines()
-                    part_of = {line.split("\t")[1]: line.split("\t")[0] for line in work_lines}
+                    part_of = {line.split("\t")[1]: line.split("\t")[0] for line in work_lines if line != "serial"}
                     for block in re.findall(r"file\t.*?\nend\n", round, re.DOTALL):
                         path = block.split("\t")[1]
                         blocks[f"{part_of[path]} {path}"] = block
@@ -227,7 +227,7 @@ def compare(dir, args, cache, source=None, edit=None):
     # Results of a file are not kept if a cop complained or failed there, as some do in some versions.
     complains = re.search(r"^[A-Z]\w+/\w+: .*config|^An error occurred while", theirs["err"], re.MULTILINE)
     # Nor are corrections.
-    if not handed_over and not complains and not corrects(args) and (inspected is None or inspected[1] != "0"):
+    if not handed_over and not complains and not corrects(args) and "false" not in args and (inspected is None or inspected[1] != "0"):
         problems.append(f"warm: {inspected and inspected[0]}")
     if other_ending := re.search("and here it ends with .*", cold["err"]):
         if theirs["status"] != 2:

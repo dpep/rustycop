@@ -34,7 +34,8 @@ while :; do
   while [ ! -e "$dir/work$round" ]; do sleep 0.01; done
   [ -s "$dir/work$round" ] || break
   while IFS='	' read -r part path cops; do
-    echo "$part ${path##*/}${cops:+ $cops}" >> "$log"
+    echo "$part${path:+ }${path##*/}${cops:+ $cops}" >> "$log"
+    [ "$part" = serial ] && continue
     [ "$FAKE" = garbage ] && printf 'what\tis this\nend\n'
     [ "$FAKE" = midway ] && [ "${path##*/}" = b.rb ] && { echo "boom: midway" >&2; exit 1; }
     printf 'file\t%s\tinspected\n' "$path"

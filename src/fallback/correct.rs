@@ -281,6 +281,8 @@ impl Fallback<'_> {
                         report.rewrite.as_ref()?;
                         objection(&work, mode)
                     });
+                    let changes = report.rewrite.is_some() || matches!(work, Work::Ask(_));
+                    let why = why.or_else(|| self.turn(item, facts).filter(|_| changes));
                     let original = Item {
                         work,
                         ..item.clone()
@@ -598,6 +600,9 @@ impl Fallback<'_> {
         if original == text.as_bytes() || versions.contains(&text) {
             return self.hand_over(item, "the corrections go round in circles", facts);
         }
+        if let Some(why) = self.turn(item, facts) {
+            return self.hand_over(item, &why, facts);
+        }
         versions.push(text);
         Step::Cleaned(Box::new(Cleaned {
             report,
@@ -615,6 +620,13 @@ impl Fallback<'_> {
             original: self.bytes(item),
             lint: Some(ask),
         }
+    }
+
+    /// Why RuboCop has to correct the file when its turn comes: in a serial run its cops
+    /// have to see every text of a file before they see the next file.
+    fn turn(&self, item: &Item, facts: &Facts) -> Option<String> {
+        let is_needed = self.is_serial && item.is_shared && self.lacks(item, facts).is_none();
+        is_needed.then(|| "RuboCop inspects files one by one with these options".into())
     }
 
     /// A cop for the file that RuboCop can't run.

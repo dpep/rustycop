@@ -72,6 +72,10 @@ pub(crate) struct Settings<'a> {
     pub(crate) purpose: String,
     /// `Options::for_rubocop`
     pub(crate) options: Vec<Vec<String>>,
+    /// The options of the command line, by RuboCop's keys.
+    pub(crate) given: Vec<String>,
+    /// Whether `--parallel` is on, and can be.
+    pub(crate) parallel: bool,
     pub(crate) paths: &'a [String],
     /// The only files to lint, if not all that are found.
     pub(crate) changed: Option<&'a HashSet<String>>,
@@ -203,6 +207,8 @@ struct Item {
     group: Option<usize>,
     /// Why RuboCop inspects all of the file, if that is known from the start.
     whole: Option<String>,
+    /// Whether RuboCop has cops to run on it.
+    is_shared: bool,
     /// The cops that are RuboCop's there, if that is clear and matters.
     cops: Option<Vec<String>>,
     text: Text,
@@ -295,16 +301,19 @@ struct Reports {
 
 impl Reports {
     fn take(&mut self, index: usize) -> Result<FileReport, Failed> {
-        loop {
-            if let Some(report) = self.early.remove(&index) {
-                return Ok(report);
-            }
+        self.peek(index)?;
+        Ok(self.early.remove(&index).expect("just seen"))
+    }
+
+    fn peek(&mut self, index: usize) -> Result<&FileReport, Failed> {
+        while !self.early.contains_key(&index) {
             match self.receive.recv() {
                 Ok((index, report)) => self.early.insert(index, report),
                 // `lint` has the message.
                 Err(_) => return Err(Failed::Native(String::new())),
             };
         }
+        Ok(&self.early[&index])
     }
 }
 
@@ -330,6 +339,7 @@ pub(crate) struct Fallback<'a> {
     /// From `meet`.
     facts: Option<Facts>,
     summary: Summary,
+    is_serial: bool,
     /// Results don't wait for RuboCop, so they may lack something and aren't kept.
     without_ruby: bool,
 }
@@ -431,6 +441,7 @@ impl<'a> Fallback<'a> {
             starting: None,
             facts: None,
             summary: Summary::default(),
+            is_serial: false,
             without_ruby: false,
             settings,
         }
@@ -554,6 +565,7 @@ impl<'a> Fallback<'a> {
         let mut shared = self.share(&facts);
         let mut items = self.plan(targets, &facts, &shared, project)?;
         self.interpret(&mut items, &shared, &facts, true);
+        let mut alone = self.find_alone(&mut items, &mut reports, &shared, &facts)?;
         let asks = |items: &[Item]| items.iter().any(|item| matches!(item.work, Work::Ask(_)));
         if self.child.is_none() && asks(&items) {
             let now = self.greet(&facts_key, Some(&facts), project)?;
@@ -562,6 +574,7 @@ impl<'a> Fallback<'a> {
                 shared = self.share(&facts);
                 items = self.plan(targets, &facts, &shared, project)?;
                 self.interpret(&mut items, &shared, &facts, true);
+                alone = self.find_alone(&mut items, &mut reports, &shared, &facts)?;
             }
         }
         for shared in &shared {
@@ -588,7 +601,13 @@ impl<'a> Fallback<'a> {
                 check.hear(i, block);
             }
             let report = item.native.map(|native| reports.take(native)).transpose()?;
-            let settled = self.settle(item, block, &shared, &facts, report);
+            let settled = match report {
+                Some(report) if alone.contains(&i) => {
+                    let ours = OnlyHere::of(report, &self.only_here(&facts), item);
+                    Settled::Done(ours.beside(block.unwrap_or_default()))
+                }
+                report => self.settle(item, block, &shared, &facts, report),
+            };
             if matches!(settled, Settled::Again(_)) {
                 again.push(i);
             }
@@ -640,6 +659,42 @@ impl<'a> Fallback<'a> {
             }
         }
         self.round_is_over(&answers)
+    }
+
+    /// For a serial run, the files that our reports show to be RuboCop's alone. Found out
+    /// later, it would see them twice, and after all others.
+    fn find_alone(
+        &mut self,
+        items: &mut [Item],
+        reports: &mut Reports,
+        shared: &[Shared],
+        facts: &Facts,
+    ) -> Result<HashSet<usize>, Failed> {
+        let mut alone = HashSet::new();
+        let asks = |item: &Item| matches!(item.work, Work::Ask(_));
+        if !self.is_serial || !items.iter().any(asks) {
+            return Ok(alone);
+        }
+        let only_here = self.only_here(facts);
+        for (i, item) in items.iter_mut().enumerate() {
+            let (Some(native), Some(group), None) = (item.native, item.group, &item.whole) else {
+                continue;
+            };
+            let report = reports.peek(native)?;
+            let is_sent = asks(item);
+            let reason = why_again(report, None, &shared[group], facts, &only_here);
+            let reason = reason.or_else(|| {
+                let may_differ = is_sent && report.has_syntax_error();
+                may_differ.then(|| "they have a syntax error".into())
+            });
+            if let Some(reason) = reason {
+                *self.summary.whole.entry(reason).or_default() += 1;
+                item.work = self.look_up(item, Part::Whole, facts);
+                item.cops = None;
+                alone.insert(i);
+            }
+        }
+        Ok(alone)
     }
 
     /// What tells this run from those over other files. What a record depends on is
@@ -757,6 +812,7 @@ impl<'a> Fallback<'a> {
     }
 
     fn share(&mut self, facts: &Facts) -> Vec<Shared> {
+        self.is_serial = is_serial(&self.settings, facts);
         let keys = self.groups.iter().map(|group| verdicts_key(group, facts));
         // Cops are interpreted as the reference would call them.
         let is_reference = self.settings.version.is_none();
@@ -796,6 +852,12 @@ impl<'a> Fallback<'a> {
             let group = item.group.filter(|_| is_share && item.cops.is_some());
             group.is_some_and(|group| !is_first(group))
         };
+        // A cop that remembers other files has to see them all, and none of it shows here.
+        let asked = items
+            .iter()
+            .filter(|item| matches!(item.work, Work::Ask(_)));
+        let may_remember =
+            self.is_serial && (asked.count() > 1 || self.settings.request.correcting.is_some());
         let places: Vec<usize> = (0..items.len()).filter(|i| is_ours(&items[*i])).collect();
         if places.is_empty() {
             return;
@@ -817,7 +879,9 @@ impl<'a> Fallback<'a> {
             let left: Vec<String> = left.filter(|cop| !idle.contains(cop)).cloned().collect();
             let verdicts = self.verdicts_on(item);
             let may = left.iter();
-            let may = may.filter(|cop| verdicts.is_some_and(|verdicts| verdicts.allows(cop)));
+            let may = may.filter(|cop| {
+                !may_remember && verdicts.is_some_and(|verdicts| verdicts.allows(cop))
+            });
             Job {
                 place,
                 may: may.cloned().collect(),
@@ -875,6 +939,9 @@ impl<'a> Fallback<'a> {
                     let ran = job.findings.as_ref().filter(|_| job.may.contains(&cop));
                     let reason = match (ran, verdicts) {
                         (Some(findings), _) => findings.open_question(&cop),
+                        (None, Some(verdicts)) if verdicts.allows(&cop) => {
+                            "it may remember other files, and has to see them in order".into()
+                        }
                         (None, Some(verdicts)) => verdicts.obstacle(&cop),
                         (None, None) => Verdicts::default().obstacle(&cop),
                     };
@@ -903,6 +970,7 @@ impl<'a> Fallback<'a> {
         let is_full = paths.iter().all(|path| path == ".")
             && self.settings.changed.is_none()
             && request.stdin.is_none()
+            && !(self.is_serial && request.correcting.is_some())
             && self.settings.version.is_none()
             && !options.iter().any(is_partial);
         let groups = shared.iter().zip(&self.verdicts);
@@ -988,6 +1056,7 @@ impl<'a> Fallback<'a> {
             native: Some(i),
             group: group_of(target),
             whole: None,
+            is_shared: false,
             cops: None,
             text: Text::Original,
             work: Work::Nothing,
@@ -1012,6 +1081,7 @@ impl<'a> Fallback<'a> {
                             native: None,
                             group: None,
                             whole: None,
+                            is_shared: true,
                             cops: None,
                             text: Text::Original,
                             work: Work::Nothing,
@@ -1049,6 +1119,7 @@ impl<'a> Fallback<'a> {
             if let Some(reason) = &whole {
                 *self.summary.whole.entry(reason.clone()).or_default() += 1;
             }
+            item.is_shared = !matches!(work, Work::Nothing);
             (item.whole, item.work, item.cops) = (whole, work, cops);
         }
         Ok(items)
@@ -1200,8 +1271,12 @@ impl<'a> Fallback<'a> {
         if text.is_empty() {
             return Ok(None);
         }
+        let is_serial = self.is_serial;
         let child = self.child.as_mut().expect("started for the work");
-        child.ask(text).map_err(Failed::RuboCop)?;
+        let order = if is_serial { "serial\n" } else { "" };
+        child
+            .ask(&format!("{order}{text}"))
+            .map_err(Failed::RuboCop)?;
         Ok(Some(HashMap::new()))
     }
 
@@ -1361,6 +1436,18 @@ enum Settled {
     Done(FileReport),
     /// RuboCop has to inspect all of the file, and this is to go beside it.
     Again(OnlyHere),
+}
+
+/// Whether RuboCop would inspect one file after the other, as its `parallel_by_default!`
+/// and `run_in_parallel?` say. Then its cops may remember earlier files, so they have to
+/// see the same ones in the same order.
+fn is_serial(settings: &Settings<'_>, facts: &Facts) -> bool {
+    let Some(harmless) = &facts.parallel_with else {
+        return false;
+    };
+    let is_default = settings.given.iter().all(|key| harmless.contains(key))
+        && settings.config.all_cops("UseCache") != Some(&Value::Bool(false));
+    !is_default && !settings.parallel
 }
 
 /// Why RuboCop has to inspect all of the file, now that both sides have looked at it.
