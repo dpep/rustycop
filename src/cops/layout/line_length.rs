@@ -219,19 +219,18 @@ impl LineLength {
 impl LineLength {
     fn breaks<'a>(&self, long: &[u32], cx: &Cx<'a>) -> Breaks<'a> {
         let mut breaks = Breaks::default();
-        let nodes = || cx.root().into_iter().flat_map(Node::each_node);
         let text = cx.source().text();
-        if text.contains("<<") {
-            let strings =
-                nodes().filter(|n| matches!(n.kind(), Kind::Str | Kind::Dstr | Kind::Xstr));
-            breaks.heredocs = strings.filter(|node| node.is_heredoc()).collect();
+        if let Some(root) = cx.root() {
+            let whole = root.is_heredoc().then_some(root);
+            breaks.heredocs = whole.into_iter().chain(root.heredocs()).collect();
         }
         let spans: Vec<Span> = long.iter().map(|&n| cx.source().line_span(n)).collect();
         // Without working out the line of every node.
-        let is_long = |at: u32| {
-            let line = spans.partition_point(|line| line.end < at);
-            spans.get(line).is_some_and(|line| line.start <= at)
+        let has_long = |at: Span| {
+            let line = spans.partition_point(|line| line.end < at.start);
+            spans.get(line).is_some_and(|line| line.start <= at.end)
         };
+        let is_long = |at: u32| has_long(Span::new(at, at));
         let has_semicolon = spans.iter().any(|&line| cx.text(line).contains(';'));
         let tokens = if has_semicolon { cx.tokens() } else { &[] };
         for token in tokens.iter().rev() {
@@ -247,7 +246,16 @@ impl LineLength {
             }
         }
         let mut collections = LineBreakable::default();
-        for node in nodes() {
+        let Some(root) = cx.root() else {
+            return breaks;
+        };
+        let mut nodes = root.each_node();
+        while let Some(node) = nodes.next() {
+            // Only the body of a heredoc is outside of the code around it.
+            if breaks.heredocs.is_empty() && node.has_span() && !has_long(node.span()) {
+                nodes.skip_children();
+                continue;
+            }
             let kind = node.kind();
             let may_break = kind.is_any_block()
                 || kind.is_any_def()

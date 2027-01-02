@@ -334,11 +334,9 @@ Offenses cost too: a config that fits the code makes `Style/StringLiterals` chea
 double quotes makes it one of the costliest.
 
 With RuboCop's defaults, the first 234 cops take about three times read + parse + lower, and those left to port are about
-a tenth of the time that RuboCop's cops take. Ported cops with as small a share cost 0.1% to 1.2% each, so all end at a
-little over four times, and at just under for the cops that RuboCop leaves on. So the total holds only if the cops
-above 5% come down to their row, which is worth 0.6 times. `Layout/RedundantLineBreak`, `Layout/LineLength` and
-`Style/MagicCommentFormat` go first. (`Lint/CopDirectiveSyntax` doesn't count: the bench has no plugins, and looks for
-names like each `Rails/...` in a directive.)
+a tenth of the time that RuboCop's cops take. Ported cops with as small a share cost 0.1% to 1.2% each, so all end at
+about four times. The costliest on mastodon are `Layout/LineLength` at 12% and `Layout/RedundantLineBreak`, which RuboCop
+leaves off, at 11%.
 `docs/internal/research/port-order.tsv` ranks the cops left to port by their share of RuboCop's time.
 
 ### D10. Todo files are generated here

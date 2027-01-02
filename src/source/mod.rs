@@ -359,7 +359,8 @@ impl Source {
     /// is left of `\r\r\n`.
     fn chomped(&self, line: u32) -> Span {
         let mut line = self.line_span(line);
-        if self.slice(line).ends_with('\r') {
+        let bytes = &self.text.as_bytes()[line.start as usize..line.end as usize];
+        if bytes.last() == Some(&b'\r') {
             line.end -= 1;
         }
         line

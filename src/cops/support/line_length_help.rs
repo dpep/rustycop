@@ -128,6 +128,19 @@ impl LineLength {
             RubyRegex::new(r"\b(?:[A-Z][A-Za-z0-9_]*::)+[A-Za-z_][A-Za-z0-9_]*\b")
                 .expect("the pattern is fixed")
         });
+        // Most lines have neither, and a regexp takes long to say so.
+        let has_scheme = |name: &String| {
+            let mut colons = line.match_indices(':');
+            colons.any(|(at, _)| line[..at].ends_with(name.as_str()))
+        };
+        let may_match = match (what, &self.schemes) {
+            (Unbreakable::QualifiedName, _) => line.contains("::"),
+            (Unbreakable::Uri, None) => line.contains(':'),
+            (Unbreakable::Uri, Some(schemes)) => schemes.iter().any(has_scheme),
+        };
+        if !may_match {
+            return None;
+        }
         let regex = match what {
             Unbreakable::Uri => self
                 .uris
