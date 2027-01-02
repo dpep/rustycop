@@ -560,5 +560,9 @@ When Claude is done (`Stop`), the files that it edited get the full check:
    cops by their share of RuboCop's time, those that are ported included.
 2. **Cops of plugin gems**: rubocop-rspec first, then rails and performance, each for the versions that were compared
    (D13).
-3. **A format that teaches**, chosen with `-f`: the code, the fix, and how to learn more. The default output stays
+3. **A first run without Ruby** where the project's Ruby can't matter: the lockfile has pairs of versions that were
+   compared, from rubygems.org; `plugins` names those gems alone; nothing has `require`, `inherit_gem`, ERB or `-r`; all
+   enabled cops are native; and each gem's default config can be read. A digest of the installed gem's code has to say
+   that nobody edited it, which Ruby says now.
+4. **A format that teaches**, chosen with `-f`: the code, the fix, and how to learn more. The default output stays
    RuboCop's.
