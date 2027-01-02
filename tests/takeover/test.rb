@@ -63,7 +63,8 @@ def same(dir, *args, times: 1, error: false, **options)
   ours[1] = theirs[1] if error && !ours[1].empty? && !theirs[1].empty?
   raise "#{args}: expected #{theirs}, not #{ours}" unless theirs == ours
 
-  equal([args, times], [args, starts(dir)])
+  raise "#{args}: the program ran #{starts(dir)} times, not #{times}, and both said #{ours}" unless starts(dir) == times
+
   File.delete("#{dir}/starts") if times.positive?
   ours
 end
@@ -161,8 +162,7 @@ shared = {
 { "shared/a.yml" => "a parent", "gem/b.yml" => "a gem's config" }.each do |asks, name|
   both = { "shared/a.yml" => "", "gem/b.yml" => "", asks => "require: [set, rustycop/takeover]\n" }
   test("from #{name}, among other files", shared.merge(both)) do |dir|
-    gemfile = "#{File.read(Bundler.default_gemfile)}\ngem 'ours', path: '#{dir}/gem'\n"
-    File.write("#{dir}/Gemfile", gemfile)
+    File.write("#{dir}/Gemfile", "eval_gemfile '#{Bundler.default_gemfile}'\ngem 'ours', path: '#{dir}/gem'\n")
     FileUtils.cp(Bundler.default_lockfile, "#{dir}/Gemfile.lock")
     out, = same(dir, "-f", "emacs", BUNDLE_GEMFILE: "#{dir}/Gemfile", BUNDLE_PATH: ENV.fetch("BUNDLE_PATH"), bundle: false)
     equal(true, out.include?("a.rb:1:1: W:"))
