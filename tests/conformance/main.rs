@@ -70,6 +70,12 @@ fn conformance(args: &[String]) -> Result<bool, String> {
     if let Some(cop) = runner::unknown_cops(&cops, &known).first() {
         return Err(format!("known-differences.tsv: there is no cop {cop}"));
     }
+    let sources = runner::cop_sources(&root.join("src/cops"));
+    let missing = runner::without_fixtures(&cops, &sources);
+    if !missing.is_empty() {
+        let missing = missing.join(", ");
+        return Err(format!("no fixtures are loaded for {missing}"));
+    }
     for name in &wanted {
         if !cops.iter().any(|c| matches(&c.cop, name)) {
             return Err(format!("there is no cop or department {name}"));
@@ -77,7 +83,6 @@ fn conformance(args: &[String]) -> Result<bool, String> {
     }
     cops.retain(|c| wanted.is_empty() || wanted.iter().any(|name| matches(&c.cop, name)));
 
-    let sources = runner::cop_sources(&root.join("src/cops"));
     let reports = runner::run(&adapter::lint, &cops, &known, &sources);
 
     let (text, ok) = runner::summary(&reports, &wanted, shown);

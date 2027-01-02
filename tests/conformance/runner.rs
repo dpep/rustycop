@@ -164,6 +164,12 @@ pub(crate) fn unknown_cops(cops: &[CopCases], known: &Known) -> Vec<String> {
     listed.difference(&names).map(|c| c.to_string()).collect()
 }
 
+/// Cops with a file and no fixtures, as `cop_sources` names them: nothing else would mention them.
+pub(crate) fn without_fixtures(cops: &[CopCases], sources: &BTreeSet<String>) -> Vec<String> {
+    let recorded: BTreeSet<String> = cops.iter().map(|c| source_key(&c.cop)).collect();
+    sources.difference(&recorded).cloned().collect()
+}
+
 fn run_cop(
     linter: &dyn Linter,
     cop: &CopCases,

@@ -48,6 +48,13 @@ fn exercised(cop: &CopCases) -> bool {
 }
 
 #[test]
+fn a_cop_without_fixtures_is_noticed() {
+    let sources = ["style/not", "performance/detect"].map(String::from).into();
+    let missing = runner::without_fixtures(&one("Style/Not"), &sources);
+    assert_eq!(missing, ["performance/detect"]);
+}
+
+#[test]
 fn rubocops_own_answers_pass_where_a_fixture_expects_an_offense() {
     let reports = run(&rubocop, recorded());
     assert_eq!(reports.len(), recorded().len());
