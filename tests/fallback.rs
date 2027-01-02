@@ -148,6 +148,25 @@ fn a_second_run_starts_no_ruby_and_a_changed_file_goes_alone() {
     assert_eq!(project.log(), "start\nshare a.rb\nshare b.rb\n");
 }
 
+#[test]
+fn a_cache_is_verified_only_if_it_had_something() {
+    let project = Project::new("verify");
+    let report = project.run(
+        "",
+        &["-f", "json", "--display-suppressed", "--cache", "false"],
+    );
+    std::fs::write(project.root.join("bin/report"), report.stdout).unwrap();
+    for cached in [
+        "which had nothing for this run",
+        "which had results for 2 files",
+    ] {
+        let output = project.run("", &["--verify", "a.rb", "b.rb"]);
+        let out = String::from_utf8(output.stdout).unwrap();
+        assert!(out.starts_with("The same as RuboCop.\n"), "{out}");
+        assert!(out.contains(cached), "{out}");
+    }
+}
+
 /// As RuboCop decides it. A cop may remember earlier files, so that matters.
 #[test]
 fn files_go_one_by_one_where_rubocop_would_take_them_so() {

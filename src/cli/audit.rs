@@ -142,6 +142,7 @@ impl Audit {
             changed: None,
             has_started: Cell::new(false),
             corrected: RefCell::default(),
+            cached: Cell::default(),
         };
         let states = ConfigStates {
             first: self.store.files(),

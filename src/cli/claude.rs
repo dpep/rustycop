@@ -343,6 +343,7 @@ fn in_project(
         changed: None,
         has_started: Cell::new(false),
         corrected: RefCell::default(),
+        cached: Cell::default(),
     };
     let load = LoadOptions {
         plugins: linter.plugins(),

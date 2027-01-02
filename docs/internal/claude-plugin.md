@@ -29,7 +29,16 @@ into the `plugins` of `.claude-plugin/marketplace.json` there, once that release
 }
 ```
 
-There is no `ref`, so the entry stays as it is from one release to the next.
+There is no `ref`, so the entry stays as it is from one release to the next. But then a new install gets the skill of
+`main`, also if the program is the last release. Until that is solved, the skill and the hooks may only name what is
+released, and what is waiting stands here:
+
+- *`--verify`*, for after `## When to run what` in SKILL.md: If an offense seems to be missing or wrong, and the user
+  wants to know whether RuboCop agrees, run `rustycop --verify FILE`. It starts RuboCop more than once, so don't run it
+  on the whole project unasked.
+
+The way out is a branch `released`, which the last job of `release.yml` moves to the tag, and `"ref": "released"` in the
+entry. A `ref` with the version would need a commit in the marketplace for each release, which is easy to forget.
 
 To try an entry, put it into a marketplace of your own, a directory with a `.claude-plugin/marketplace.json`. Point
 `url` to your checkout (`file://…`) and `ref` to your branch. With a `CLAUDE_CONFIG_DIR` of its own, nothing of yours

@@ -64,6 +64,8 @@ struct Said {
     files: BTreeMap<String, Vec<Json>>,
     /// Of cops that failed.
     errors: BTreeSet<String>,
+    /// Files whose results were in the cache, if RuboCop has a part in the run.
+    cached: Option<usize>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -134,9 +136,11 @@ pub(super) fn verify(
     let mut selection = None;
     let mut run = |cache| {
         let said = this.ours(&this.args, cache, &mut selection);
-        said.map(|ours| compare(&theirs, &ours))
+        said.map(|ours| (compare(&theirs, &ours), ours.cached))
     };
-    let (mut warm, cold) = (run(Cache::AsItIs), run(Cache::Off));
+    let (warm, cold) = (run(Cache::AsItIs), run(Cache::Off));
+    let cached = warm.as_ref().map_or(None, |(_, cached)| *cached);
+    let [mut warm, cold] = [warm, cold].map(|run| run.map(|(differences, _)| differences));
     let mut by_chance = BTreeSet::new();
     if let (Ok(warm), Ok([])) = (&mut warm, cold.as_deref()) {
         by_chance = this.leave_out_chance(&theirs, warm);
@@ -165,7 +169,7 @@ pub(super) fn verify(
         None => ("The same as RuboCop.".into(), SAME),
     };
     writeln!(io.out, "{verdict}")?;
-    this.print_runs(&theirs, &warm, &cold, io.out)?;
+    this.print_runs(&theirs, &warm, cached, &cold, io.out)?;
     for cop in &by_chance {
         writeln!(
             io.out,
@@ -300,6 +304,7 @@ impl Said {
             metadata: report["metadata"].clone(),
             files: files.collect(),
             errors: errors.map(str::to_string).collect(),
+            cached: None,
         })
     }
 
@@ -583,6 +588,7 @@ impl Verify<'_> {
             changed: None,
             has_started: Cell::new(false),
             corrected: RefCell::default(),
+            cached: Cell::default(),
         };
         let (mut out, mut err) = (Vec::new(), Vec::new());
         let result = run.start(&mut Io {
@@ -595,7 +601,9 @@ impl Verify<'_> {
         let code = result.map_err(|stop| in_words(&stop))?;
         *selection = Some(run.options.selection);
         let err = String::from_utf8_lossy(&err);
+        let cached = run.cached.get();
         Said::read(code, &String::from_utf8_lossy(&out), &err)
+            .map(|said| Said { cached, ..said })
             .ok_or_else(|| format!("RustyCop gave no result.{}", first_lines(&err)))
     }
 
@@ -621,6 +629,7 @@ impl Verify<'_> {
         &self,
         theirs: &Said,
         warm: &Compared,
+        cached: Option<usize>,
         cold: &Compared,
         out: &mut dyn Write,
     ) -> io::Result<()> {
@@ -637,7 +646,17 @@ impl Verify<'_> {
             plural(theirs.offenses(), "offense"),
             theirs.code,
         )?;
-        for (how, run) in [("with its cache as it is", warm), ("without a cache", cold)] {
+        let with_cache = match cached {
+            Some(0) => {
+                "with its cache, which had nothing for this run and so wasn't checked".into()
+            }
+            Some(cached) => {
+                let files = plural(cached, "file");
+                format!("with its cache as it is, which had results for {files}")
+            }
+            None => "with its cache as it is".into(),
+        };
+        for (how, run) in [(&*with_cache, warm), ("without a cache", cold)] {
             let what = match run {
                 Ok(differences) if differences.is_empty() => "the same".into(),
                 Ok(differences) => plural(differences.len(), "difference"),

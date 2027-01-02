@@ -102,6 +102,7 @@ fn lost_cops(run: &Run<'_>) -> Result<BTreeSet<String>, LoadError> {
         changed: None,
         has_started: Cell::new(false),
         corrected: RefCell::default(),
+        cached: Cell::default(),
     };
     // RuboCop complains of a name that is wrong.
     let _ = run.qualify_cops(&*ours.for_cwd()?, &mut Vec::new());

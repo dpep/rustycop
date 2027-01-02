@@ -119,6 +119,7 @@ too, with RuboCop 1.93.0.
   parallel, `--verify` names the cop and leaves it out.
 - **"The same" covers the cops that found something.** In a clean project most cops find nothing, and for those there was
   nothing to compare. It says how many, and `--verify-names` lists them.
+- **A cache counts only if it has something.** The first run on a machine has nothing to check there, and says so.
 - **No file of your project changes.** RustyCop's cache fills, as in any run.
 
 In CI, give it a job of its own that doesn't block merges. Every night is enough:

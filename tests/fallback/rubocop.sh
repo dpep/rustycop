@@ -10,6 +10,12 @@ hang) sleep 60 ;;
 silent) echo "no offenses here"; exit 0 ;;
 esac
 
+if [ "$1 $2" = "--cache false" ] && [ -e "${0%/*}/report" ]; then
+  # As `--verify` runs it, without us.
+  while [ "$1" != --out ]; do shift; done
+  cp "${0%/*}/report" "$2"
+  exit 1
+fi
 [ "$1 $2 $3" = "exec rubocop --require" ] && shift 2
 [ "$1" = --require ] || { echo "args: $*"; exit 7; }
 dir=${2%/*}

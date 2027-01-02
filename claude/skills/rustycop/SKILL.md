@@ -31,9 +31,6 @@ rustycop --explain Style/For         # what a cop wants, and why it is on or off
 A run can take some seconds, as cops that exist only in Ruby start RuboCop. The next run knows the results. Do without
 `--server`, which leaves the whole run to RuboCop.
 
-If an offense seems to be missing or wrong, and the user wants to know whether RuboCop agrees, run `rustycop --verify
-FILE`. It starts RuboCop more than once, so don't run it on the whole project unasked.
-
 ## Exit codes
 
 - **0**: no offenses, or none left after `-a`

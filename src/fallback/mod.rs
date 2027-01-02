@@ -129,6 +129,11 @@ impl From<LoadError> for Failed {
 /// The cops that RuboCop has to be asked about, and why, with the number of files.
 pub(crate) type Asked = BTreeMap<String, BTreeMap<String, usize>>;
 
+fn cached(items: &[Item]) -> usize {
+    let is_known = |item: &&Item| matches!(item.work, Work::Known(_));
+    items.iter().filter(is_known).count()
+}
+
 fn asked(items: &[Item]) -> Option<Asked> {
     let mut asked = Asked::new();
     let mut add = |cop: &String, reason: &str| {
@@ -165,6 +170,8 @@ pub(crate) struct Summary {
     pub(crate) targets: usize,
     /// Files that RuboCop inspected now, rather than in an earlier run.
     pub(crate) inspected: usize,
+    /// Files whose results were in the cache.
+    pub(crate) cached: usize,
     /// Those of them that it also corrects, each alone.
     pub(crate) correcting: usize,
     /// Whether it was started.
@@ -564,6 +571,7 @@ impl<'a> Fallback<'a> {
         self.point_at(&facts_key);
         let mut shared = self.share(&facts);
         let mut items = self.plan(targets, &facts, &shared, project)?;
+        self.summary.cached = cached(&items);
         self.interpret(&mut items, &shared, &facts, true);
         let mut alone = self.find_alone(&mut items, &mut reports, &shared, &facts)?;
         let asks = |items: &[Item]| items.iter().any(|item| matches!(item.work, Work::Ask(_)));
@@ -573,6 +581,7 @@ impl<'a> Fallback<'a> {
                 facts = now;
                 shared = self.share(&facts);
                 items = self.plan(targets, &facts, &shared, project)?;
+                self.summary.cached = cached(&items);
                 self.interpret(&mut items, &shared, &facts, true);
                 alone = self.find_alone(&mut items, &mut reports, &shared, &facts)?;
             }

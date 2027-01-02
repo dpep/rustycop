@@ -192,6 +192,7 @@ fn run(args: &[String], env: Env, io: &mut Io<'_>, linter: &dyn Linter) -> u8 {
             changed: None,
             has_started: Cell::new(false),
             corrected: RefCell::default(),
+            cached: Cell::default(),
         };
         match run.start(io) {
             Err(Stop::HandOver(reason)) if run.options.no_fallback => Err(Stop::Message(format!(
@@ -320,6 +321,8 @@ struct Run<'r> {
     has_started: Cell<bool>,
     /// What became of `stdin`, if it was corrected.
     corrected: RefCell<Option<Vec<u8>>>,
+    /// Files whose results were in the cache, if RuboCop has a part in the run.
+    cached: Cell<Option<usize>>,
 }
 
 impl Run<'_> {
@@ -490,9 +493,11 @@ impl Run<'_> {
             changed: None,
             has_started: Cell::new(false),
             corrected: RefCell::default(),
+            cached: Cell::default(),
         };
         let result = run.lint_with(version, io, &mut profile);
         self.stdin = run.stdin.take();
+        self.cached.set(run.cached.get());
         match result {
             Err(Stop::Message(message)) if !run.has_started.get() => {
                 let problem = message
@@ -742,6 +747,7 @@ impl Run<'_> {
         }
         match &summary {
             Some(summary) => {
+                self.cached.set(Some(summary.cached));
                 let tells = !notices::are_unwanted(env, io.err_is_terminal);
                 notices::fallback(summary, said, tells, options.profile, io.err)?
             }
