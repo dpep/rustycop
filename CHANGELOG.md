@@ -4,6 +4,8 @@
 
 - Every run starts faster, as config loads faster. With `--no-fallback`, one file takes about half the time. A duplicate
   key in a plugin's own config is reported once, as in RuboCop.
+- `rubocop` can hand its run to rustycop: put `-r rustycop/takeover` in `.rubocop`. See
+  [docs/keep-calling-rubocop.md](docs/keep-calling-rubocop.md).
 - Every option and format of RuboCop works: what rustycop doesn't have itself, such as `-f junit`, a formatter class or
   `--lsp`, runs your project's RuboCop.
 - RuboCop can run your cops in Rust: give each a class, `class NoSleep < Rustycop::Cop; end`, and it asks your program. It

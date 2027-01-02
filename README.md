@@ -39,6 +39,8 @@ rustycop --explain GuardClause    # what a cop does, and why it is on or off her
 
 It reads the same `.rubocop.yml`, todo files, cops from gems and `rubocop:disable` comments. It prints the same output and has the same exit codes. Options and formats that it doesn't have itself, such as `--lsp` or `-f junit`, run your project's RuboCop. `rustycop --help` lists what it has.
 
+To keep typing `rubocop`, or if other tools do, [let it hand over to `rustycop`](https://github.com/dpep/rustycop/blob/main/docs/keep-calling-rubocop.md).
+
 ## How it works
 
 - **234 cops run natively.** Each file is parsed once, all native cops share one pass over it, and files run in parallel. The [changelog](https://github.com/dpep/rustycop/blob/main/CHANGELOG.md) lists the cops.

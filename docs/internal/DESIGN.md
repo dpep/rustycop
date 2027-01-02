@@ -32,6 +32,10 @@ For plain RuboCop, `lib/rustycop/cop.rb` is the class that asks such a program, 
 start is given our own program (`RUSTYCOP_PROGRAM`), so both sides run the same cops. In a file that is RuboCop's alone,
 RuboCop reports them if it has the class, and otherwise we do. `examples/own_cops/test.rb` checks this against RuboCop.
 
+`lib/rustycop/takeover.rb` is for the other direction: `rubocop` loads it and becomes `rustycop` by `exec`. It says in
+`RUSTYCOP_TAKEN_OVER` which RuboCop that was, and that one runs what we lack, with `RUSTYCOP_TAKEOVER=off` against a loop.
+Nothing of ours is then on stderr, unless it is a terminal. `tests/takeover/test.rb` compares both.
+
 ```text
 src/
   source/    bytes, offsets to line and column, CRLF, BOM, __END__, tokens, comments

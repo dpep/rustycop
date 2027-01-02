@@ -153,6 +153,7 @@ fn run(args: &[String], env: Env, io: &mut Io<'_>, linter: &dyn Linter) -> u8 {
     };
     let options = configured.and_then(|mut all| {
         all.extend_from_slice(args);
+        without_takeover(&mut all);
         let options = args::parse(&all)?;
         match options.regenerate_todo && !options.help {
             true => Ok(args::parse(&todo::with_last_options(&all, &env)?)?),
@@ -183,7 +184,12 @@ fn run(args: &[String], env: Env, io: &mut Io<'_>, linter: &dyn Linter) -> u8 {
                     true => &todo::with_fresh_cache(&env),
                     false => &env,
                 };
-                rubocop::run_instead(&reason, args, env, run.stdin.as_deref(), io.err)
+                let mut nowhere = io::sink();
+                let err = match notices::are_unwanted(env, io.err_is_terminal) {
+                    true => &mut nowhere,
+                    false => &mut *io.err,
+                };
+                rubocop::run_instead(&reason, args, env, run.stdin.as_deref(), err)
             }
             result => result,
         }
@@ -230,6 +236,15 @@ fn configured_args(env: &Env) -> Result<Vec<String>, Stop> {
         env.var("RUBOCOP_OPTS").unwrap_or_default(),
     )?);
     Ok(args)
+}
+
+/// `-r rustycop/takeover` is for RuboCop, to start us.
+fn without_takeover(args: &mut Vec<String>) {
+    const FILE: &str = "rustycop/takeover";
+    while let Some(at) = args.iter().position(|arg| arg == FILE) {
+        args.drain(at.saturating_sub(1)..=at);
+    }
+    args.retain(|arg| *arg != format!("-r{FILE}") && *arg != format!("--require={FILE}"));
 }
 
 /// Phases for `--profile`.
@@ -655,7 +670,10 @@ impl Run<'_> {
         };
         profile.phase("lint and report");
         match &summary {
-            Some(summary) => notices::fallback(summary, said, options.profile, io.err)?,
+            Some(summary) => {
+                let tells = !notices::are_unwanted(env, io.err_is_terminal);
+                notices::fallback(summary, said, tells, options.profile, io.err)?
+            }
             None => {
                 notices::not_run(&lacking, io.err)?;
                 if needs_ruby {

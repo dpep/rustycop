@@ -6,7 +6,7 @@ use super::lint::FileReport;
 use super::style::Style;
 use super::{RUBOCOP_VERSION, format::count};
 use crate::config::{Config, Env, department_of, locked_gems};
-use crate::fallback::Summary;
+use crate::fallback::{Summary, TakenOver};
 use std::collections::{BTreeMap, BTreeSet};
 use std::io::{self, Write};
 use std::sync::Arc;
@@ -111,10 +111,18 @@ pub(super) fn not_loaded(config: &Config, err: &mut dyn Write) -> io::Result<()>
     )
 }
 
-/// What RuboCop did and said. `said` are the lines we have printed.
+/// Whether nobody expects lines of ours on stderr: overcommit, for one, takes them
+/// for errors of the `rubocop` that it has called.
+pub(super) fn are_unwanted(env: &Env, err_is_terminal: bool) -> bool {
+    !err_is_terminal && TakenOver::read(env).is_some()
+}
+
+/// What RuboCop said, and what it did if `tells`. `said` are the lines we have
+/// printed.
 pub(super) fn fallback(
     summary: &Summary,
     said: &[String],
+    tells: bool,
     explain: bool,
     err: &mut dyn Write,
 ) -> io::Result<()> {
@@ -125,6 +133,9 @@ pub(super) fn fallback(
         {
             writeln!(err, "{line}")?;
         }
+    }
+    if !tells {
+        return Ok(());
     }
     let files = count(summary.inspected, "file");
     if summary.inspected > 0 && summary.cops.is_empty() && !summary.whole.is_empty() {

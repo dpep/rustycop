@@ -161,4 +161,18 @@ format\temacs\t1.92.0
             }
         }
     }
+
+    /// `rubocop` hands over in the versions that we know.
+    #[test]
+    fn the_takeover_knows_the_same_versions() {
+        let ruby = include_str!("../lib/rustycop/takeover.rb");
+        let rows = TABLE.lines().filter(|line| line.starts_with("version\t"));
+        let oldest = rows.filter_map(|line| line.split('\t').nth(1)).next_back();
+        for (name, version) in [("OLDEST", oldest.unwrap()), ("REFERENCE", REFERENCE)] {
+            assert!(
+                ruby.contains(&format!("{name} = \"{version}\"\n")),
+                "{name}"
+            );
+        }
+    }
 }

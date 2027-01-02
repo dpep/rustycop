@@ -17,7 +17,7 @@ mod tests;
 mod triggers;
 mod wire;
 
-pub(crate) use command::{Command, how_to_install};
+pub(crate) use command::{Command, TakenOver, how_to_install};
 pub(crate) use facts::Corrections;
 pub(crate) use interpret::{Verdict, Verdicts};
 

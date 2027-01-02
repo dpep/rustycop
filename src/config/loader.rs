@@ -359,7 +359,11 @@ impl Loader {
     fn load_content(&mut self, mut hash: Map, path: &str, check: bool) -> Result<Layer, LoadError> {
         let plugins = hash.remove("plugins").map(|v| v.to_list());
         self.load_plugins(&plugins.unwrap_or_default(), path)?;
-        let required = hash.remove("require").map(|v| v.to_list());
+        let mut required = hash.remove("require").map(|v| v.to_list());
+        // For RuboCop, to start us.
+        if let Some(required) = &mut required {
+            required.retain(|name| name.as_str() != Some("rustycop/takeover"));
+        }
         self.load_required(&required.unwrap_or_default(), path)?;
 
         self.add_gem_parents(&mut hash, path)?;

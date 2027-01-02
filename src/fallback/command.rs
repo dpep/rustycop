@@ -9,19 +9,29 @@ const OVERRIDE: &str = "RUSTYCOP_RUBOCOP";
 #[derive(Clone, Debug, PartialEq)]
 pub(crate) struct Command {
     pub(crate) words: Vec<String>,
+    shown: String,
     /// The version in the lockfile, if that is where the command comes from.
     locked: Option<String>,
 }
 
 impl Command {
-    /// As `OVERRIDE` says, else from the bundle, else from `PATH`.
+    /// As `OVERRIDE` says, else the one that handed over to us, else from the
+    /// bundle, else from `PATH`.
     pub(crate) fn find(env: &Env) -> Self {
         let named = env.var(OVERRIDE).unwrap_or_default();
         let words: Vec<String> = named.split_whitespace().map(str::to_string).collect();
         if !words.is_empty() {
             return Self {
+                shown: words.join(" "),
                 words,
                 locked: None,
+            };
+        }
+        if let Some(from) = TakenOver::read(env) {
+            return Self {
+                words: vec![from.ruby.into(), from.rubocop.into()],
+                shown: "rubocop".into(),
+                locked: Some(from.version.into()),
             };
         }
         let rubocop = locked_gems(env).and_then(|lock| lock.gems.get("rubocop").cloned());
@@ -31,12 +41,13 @@ impl Command {
         };
         Self {
             words: words.iter().map(|word| word.to_string()).collect(),
+            shown: words.join(" "),
             locked: rubocop.map(|gem| gem.version),
         }
     }
 
     pub(crate) fn shown(&self) -> String {
-        self.words.join(" ")
+        self.shown.clone()
     }
 
     /// The locked version, if we don't behave like it.
@@ -53,11 +64,34 @@ impl Command {
         if let Ok(program) = std::env::current_exe() {
             process.env("RUSTYCOP_PROGRAM", program);
         }
+        // `lib/rustycop/takeover.rb` would start us again.
+        process.env("RUSTYCOP_TAKEOVER", "off");
         // What `env` lacks is still in our own environment.
         if env.var("RUBOCOP_CACHE_ROOT").is_none() {
             process.env_remove("RUBOCOP_CACHE_ROOT");
         }
         process
+    }
+}
+
+/// The RuboCop that `lib/rustycop/takeover.rb` ended to start us.
+pub(crate) struct TakenOver<'a> {
+    version: &'a str,
+    ruby: &'a str,
+    rubocop: &'a str,
+    /// What its JSON would say of Ruby: names and values.
+    pub(crate) metadata: Vec<(&'a str, &'a str)>,
+}
+
+impl<'a> TakenOver<'a> {
+    pub(crate) fn read(env: &'a Env) -> Option<Self> {
+        let mut lines = env.var("RUSTYCOP_TAKEN_OVER")?.lines();
+        Some(Self {
+            version: lines.next()?,
+            ruby: lines.next()?,
+            rubocop: lines.next()?,
+            metadata: lines.filter_map(|line| line.split_once('=')).collect(),
+        })
     }
 }
 

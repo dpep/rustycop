@@ -874,6 +874,31 @@ fn a_cop_that_rubocop_lacks_is_heard_on_files_that_are_rubocops_alone() {
     }
 }
 
+/// What `lib/rustycop/takeover.rb` relies on.
+#[test]
+fn a_run_that_rubocop_hands_over_is_not_handed_back() {
+    let config = "require: rustycop/takeover\n".to_string();
+    let project = Project::new(
+        "takeover",
+        [(".rubocop.yml", config), ("a.rb", "bad\n".into())],
+    );
+    let vars = [
+        (
+            "RUBOCOP_OPTS".into(),
+            "-r rustycop/takeover --disable-pending-cops --only Style/Send".into(),
+        ),
+        (
+            "RUSTYCOP_TAKEN_OVER".into(),
+            "1.93.0\nruby\nno such rubocop\nruby_engine=ruby\nruby_version=3.4.1".into(),
+        ),
+    ];
+    let (status, out, err) = project.run_with(vars, "-f json", "", &native("Style/Send"));
+    assert_eq!((status, &*err), (1, ""));
+    let metadata = "{\"metadata\":{\"rubocop_version\":\"1.93.0\",\"ruby_engine\":\"ruby\",\
+                    \"ruby_version\":\"3.4.1\",\"rustycop_version\"";
+    assert!(out.starts_with(metadata), "{out}");
+}
+
 /// What `lib/rustycop/cop.rb` relies on.
 #[test]
 fn a_rubocop_that_asks_hears_everything_and_nothing_of_its_own() {

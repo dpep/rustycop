@@ -7,7 +7,7 @@ use super::style::{Style, severity_code};
 use crate::config::{Config, Env, POINTER};
 use crate::cop::Severity;
 use crate::engine::Location;
-use crate::fallback::Corrections;
+use crate::fallback::{Corrections, TakenOver};
 use std::collections::BTreeMap;
 use std::fmt::Write;
 use unicode_width::UnicodeWidthStr;
@@ -411,14 +411,19 @@ impl<'a> Formatter<'a> {
         writeln!(self.out, "{total}  Total in {files}\n")
     }
 
-    /// RuboCop's metadata also describes the Ruby that ran it. There is none.
+    /// RuboCop's metadata also describes the Ruby that ran it. There is none,
+    /// unless RuboCop handed over to us.
     fn json_start(&mut self) -> std::fmt::Result {
+        let version = json(self.version);
+        write!(self.out, "{{\"metadata\":{{\"rubocop_version\":{version}")?;
+        let from = TakenOver::read(self.env);
+        for (name, value) in from.iter().flat_map(|from| &from.metadata) {
+            write!(self.out, ",{}:{}", json(name), json(value))?;
+        }
+        let version = env!("CARGO_PKG_VERSION");
         write!(
             self.out,
-            "{{\"metadata\":{{\"rubocop_version\":\"{}\",\
-             \"rustycop_version\":\"{}\"}},\"files\":[",
-            self.version,
-            env!("CARGO_PKG_VERSION")
+            ",\"rustycop_version\":\"{version}\"}},\"files\":["
         )
     }
 
