@@ -3,8 +3,8 @@
 `rubocop` can hand its run to `rustycop`. Your team, scripts, hooks and CI go on running `rubocop`, and get RuboCop's
 output and exit codes.
 
-**This is not in 0.0.1.** It comes with the next release. rustycop is an early preview, so leave it off where a run
-decides what gets merged: see [CI](#ci).
+It needs rustycop 0.0.2. rustycop is an early preview, so leave it off where a run decides what gets merged: see
+[CI](#ci).
 
 ## Set up
 
@@ -14,8 +14,8 @@ decides what gets merged: see [CI](#ci).
    gem "rustycop", require: false
    ```
 
-2. Run `bundle install`. For now this compiles the program, so each machine needs [Rust](https://rustup.rs) and a C
-   compiler.
+2. Run `bundle install`. On macOS and Linux that needs nothing else. Other systems compile the program, which takes
+   [Rust](https://rustup.rs) and a C compiler.
 3. Add this line to a file named `.rubocop`, next to `.rubocop.yml`. Options that are already in the file can stay.
 
    ```text

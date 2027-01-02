@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.0.2 (2027-01-01)
 
 - The gem installs without Rust on macOS and Linux, on ARM and x86-64. Elsewhere it compiles the program, as before. If
   your `Gemfile.lock` lists only one platform, add the others: `bundle lock --add-platform x86_64-linux-gnu`.

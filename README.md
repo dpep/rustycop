@@ -24,7 +24,9 @@ As a crate:
 cargo install rustycop --locked
 ```
 
-Both compile the program on your machine, so you need a recent [Rust toolchain](https://rustup.rs) and a C compiler. Ready-built gems are planned.
+The gem comes ready-built for macOS and Linux, on ARM and x86-64. Elsewhere, and as a crate, it compiles on your machine, which takes a recent [Rust toolchain](https://rustup.rs) and a C compiler.
+
+If your `Gemfile.lock` was written on a Mac and CI runs Linux, add its platform: `bundle lock --add-platform x86_64-linux-gnu`.
 
 ## Keep typing `rubocop`
 
@@ -33,7 +35,7 @@ You don't have to change a command to use it. There are two ways to run it:
 - **`rustycop`** is the fastest.
 - **`rubocop`, which hands its run to `rustycop`**, changes nothing for your team, scripts, hooks and CI.
 
-The second isn't in 0.0.1: it comes with the next release. It takes two lines. In the Gemfile, in the same group as `rubocop`:
+The second takes two lines. In the Gemfile, in the same group as `rubocop`:
 
 ```ruby
 gem "rustycop", require: false
@@ -69,7 +71,7 @@ It reads the same `.rubocop.yml`, todo files, cops from gems and `rubocop:disabl
 
 ## How it works
 
-- **234 cops run natively.** Each file is parsed once, all native cops share one pass over it, and files run in parallel. The [changelog](https://github.com/dpep/rustycop/blob/main/CHANGELOG.md) lists the cops.
+- **294 cops run natively**, among them about two thirds of those that are on by default. Each file is parsed once, all native cops share one pass over it, and files run in parallel. The [changelog](https://github.com/dpep/rustycop/blob/main/CHANGELOG.md) lists the cops.
 - **RuboCop runs the rest**, your custom cops included. The results are cached, so a repeated run with no changes doesn't start Ruby.
 - **Your project needs RuboCop in its bundle.** The first run has to wait for it, so don't expect that one to be much faster.
 - **RuboCop 1.93.0 is the reference.** 1.88.0 to 1.92.3 are supported too, with fewer native cops. With any other version, RuboCop runs the whole command.
