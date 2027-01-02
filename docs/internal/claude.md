@@ -24,6 +24,9 @@ Each is small, and needs a comparison with RuboCop like any other option. `--exp
 
 **Left out on purpose:**
 
+- *A command that shrinks the todo file.* `--report-unused-todo-entries` lists the stale entries, and never adds one. It is
+  RuboCop's for now; once `--changed` and the others are native, this is the next one for agents. It judges `Exclude` only, not
+  `Max`, `EnforcedStyle` or `Enabled: false`.
 - *A time budget, or a choice of cops.* What takes time is starting Ruby, not the number of cops. Without Ruby, everything
   that is known fits.
 - *A daemon, or an MCP server* as RuboCop has. Loading config takes 20 ms. It would be worth it if that grew.

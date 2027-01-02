@@ -1,6 +1,6 @@
 ---
 name: rustycop
-description: Lint and correct Ruby with the `rustycop` CLI, a fast RuboCop replacement that reads the same `.rubocop.yml`. Use to check the Ruby files you changed, to correct offenses, or to find out what a cop wants and why it is on here. Use it where you would run `rubocop`, in a project that has rustycop.
+description: Lint and correct Ruby with the `rustycop` CLI, a fast RuboCop replacement that reads the same `.rubocop.yml`. Use to check the Ruby files you changed, to correct offenses, to find out what a cop wants and why it is on here, to keep a line on purpose, or to change `.rubocop.yml` and `.rubocop_todo.yml`. Use it where you would run `rubocop`, in a project that has rustycop.
 ---
 
 # rustycop
@@ -45,8 +45,11 @@ only if some cops didn't run.
 ## Don't silence a cop to get rid of an offense
 
 - Fix the code. If the message is unclear, run `--explain`.
-- `.rubocop.yml` and `.rubocop_todo.yml` are the user's. Change or regenerate them only when asked. If you have fixed all of a
-  cop's offenses in a file that the todo file lists, say that the entry can go.
 - Where the code is right as it is, switch the cop off for that line only, with the reason after `--`, and tell the user:
   `# rubocop:disable Style/For -- twice as fast here`
-- `--display-suppressed` shows what directives hide.
+- Loosening `.rubocop.yml` or `.rubocop_todo.yml` is the user's decision. Don't regenerate the todo file on your own: it takes
+  in every new offense, your own included.
+- If you have fixed what a todo entry was for, take the entry out.
+
+**Before you write a directive for more than a line, change the config or touch the todo file, read
+[configuration.md](configuration.md).**
