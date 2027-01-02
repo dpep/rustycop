@@ -83,6 +83,8 @@ rubocop-rspec is the one so far. All of the above holds, with these in place of 
 | Generated code | `script/fuzz_gem.rb rubocop-rspec RSpec/Focus`, in the bundle of `script/fuzz/Gemfile` |
 | Other versions | `script/versions.py --gem rubocop-rspec --examples` |
 
+- `src/gems/GEM.tsv` has what each cop says of itself: the versions of Ruby and the gems that it is for, and the cops
+  that it doesn't correct with. A test compares the versions with yours.
 - Methods have the names that the project's config gives them, so ask `Language` for the names in `interests`.
 - Paste a NodePattern where the cop is called rarely or for few nodes, and write Rust where it is asked about every line
   of a spec, as in `RSpec/Focus`.

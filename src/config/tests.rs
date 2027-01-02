@@ -5,6 +5,7 @@ use super::paths::{Env, join};
 use super::value::{Map, Value};
 use super::*;
 use crate::source::NO_FILE;
+use crate::versions::gem_cops;
 use std::collections::BTreeMap;
 use std::fmt::Write;
 use std::path::Path;
@@ -470,16 +471,19 @@ fn ready_made_sections_get_no_defaults() {
     assert_eq!(bare.target_ruby(), (2, 7));
 }
 
-/// A cop that applies to other versions of Ruby than RuboCop's would be skipped,
-/// or run, where it shouldn't.
+/// A cop that applies to other versions of Ruby, or of Rails, than RuboCop's would be
+/// skipped, or run, where it shouldn't.
 #[test]
-fn built_in_cops_support_the_rubies_that_rubocops_do() {
+fn built_in_cops_are_for_the_versions_that_rubocops_are_for() {
     let registry = Registry::core();
     for cop in crate::cops::all() {
-        // None of those that we have from gems is for some versions only.
-        let info = registry.info(&cop.name).cloned().unwrap_or_default();
-        let limits = (cop.meta.min_ruby, cop.meta.max_ruby);
-        assert_eq!(limits, (info.min_ruby, info.max_ruby), "{}", cop.name);
+        let core = registry.info(&cop.name);
+        let core = core.map(|info| (info.min_ruby, info.max_ruby, ""));
+        let of_gem = || gem_cops().find(|of_gem| of_gem.name == &*cop.name);
+        let recorded = core.or_else(|| of_gem().map(|it| (it.min_ruby, it.max_ruby, it.needs)));
+        // `CopDef` has no way yet to ask for a gem.
+        let ours = (cop.meta.min_ruby, cop.meta.max_ruby, "");
+        assert_eq!(Some(ours), recorded, "{}", cop.name);
     }
 }
 
