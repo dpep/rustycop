@@ -178,4 +178,18 @@ mod tests {
             assert_eq!(names.most_like(name), *similar, "{name}");
         }
     }
+
+    /// What `DidYouMean::SpellChecker#correct` answers.
+    #[test]
+    fn has_all_that_are_mistyped_or_else_one_that_is_misspelled() {
+        let cases: &[(&str, &[&str], &[&str])] = &[
+            ("tesst", &["tesr", "production", "test"], &["test", "tesr"]),
+            ("developmint", &["deployment", "developed"], &["deployment"]),
+            ("foo", &["bar"], &[]),
+        ];
+        for (name, known, similar) in cases {
+            let names = KnownNames::new(known.iter().copied());
+            assert_eq!(names.like(name).collect::<Vec<_>>(), *similar, "{name}");
+        }
+    }
 }

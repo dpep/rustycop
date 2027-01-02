@@ -2,6 +2,7 @@
 
 use crate::cops::support::rspec::{Language, called, is_on_rspec};
 use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node};
+use std::collections::HashSet;
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("RSpec/OverwritingSetup", |config| {
@@ -25,7 +26,7 @@ impl Cop for OverwritingSetup {
         if !node.send_node().is_some_and(is_on_rspec) {
             return;
         }
-        let mut names: Vec<&str> = Vec::new();
+        let mut names = HashSet::new();
         for child in node.body().into_iter().flat_map(Node::children) {
             let Some(call) = self.setup(child) else {
                 continue;
@@ -43,10 +44,8 @@ impl Cop for OverwritingSetup {
             let Some(name) = name else {
                 return cx.hand_over("RuboCop fails on a name that isn't a symbol or a string");
             };
-            if names.contains(&name) {
+            if !names.insert(name) {
                 cx.offense(child, format!("`{name}` is already defined."));
-            } else {
-                names.push(name);
             }
         }
     }

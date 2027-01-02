@@ -44,14 +44,16 @@ impl Cop for EmptyLinesAfterModuleInclusion {
         if parent.is_any(&[If, Rescue, Ensure, And, Or]) {
             return;
         }
-        let index = node.sibling_index().unwrap_or_default();
-        match parent.slots().nth(index + 1) {
-            Some(Slot::Node(next)) if !is_inclusion(next) => {}
-            Some(Slot::Name(_)) => {
-                cx.hand_over("RuboCop fails on `&.` after a module inclusion");
+        match node.node_after() {
+            Some(next) if !is_inclusion(next) => {}
+            Some(_) => return,
+            None => {
+                let index = node.sibling_index().unwrap_or_default();
+                if let Some(Slot::Name(_)) = parent.slots().nth(index + 1) {
+                    cx.hand_over("RuboCop fails on `&.` after a module inclusion");
+                }
                 return;
             }
-            _ => return,
         }
         let message = "Add an empty line after module inclusion.";
         cx.offense_with_fix(node, message, |fixer, cx| {

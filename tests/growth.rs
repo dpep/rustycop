@@ -2,6 +2,7 @@
 //! something takes many times longer for the larger one, and with a generated file that is
 //! large enough, a run doesn't end.
 
+use rustycop::testing::built_in_cops;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
@@ -13,6 +14,8 @@ const TIMES: usize = 4;
 const LIMIT: f64 = 7.0;
 
 const CONFIG: &str = "\
+plugins: [rubocop-rails, rubocop-rspec]
+RSpec: {Include: ['**/*']}
 AllCops: {TargetRubyVersion: 3.4, NewCops: enable, SuggestExtensions: false}
 ";
 
@@ -70,6 +73,7 @@ impl Shape {
 
 /// "Did you mean" for each of them.
 const SIMILAR: &str = "RuboCop compares the name of an unused variable with all others";
+const HOOKS: &str = "RuboCop's message for each hook has the lines of all others";
 const BRANCHES: &str = "RuboCop goes through all assignments for each use";
 
 #[rustfmt::skip]
@@ -106,6 +110,20 @@ const SHAPES: &[Shape] = &[
     shape("in", "case x\n", "in [N, a]\n  foo(a)\n", "end\n"),
     shape("if and else", "", "if aN == N\n  b(N)\nelse\n  c\nend\n", ""),
     shape("rescue", "begin\n  a\n", "rescue EN\n  b\n", "end\n"),
+    shape("mixins", "class A\n", "  include BN\n", "end\n"),
+    shape("private constants", "class A\n  private\n\n", "  CN = N\n", "end\n"),
+    shape("declared constants", "class A\n  private\n\n", "  CN = N\n  private_constant :CN\n", "end\n"),
+    shape("negated conditions", "", "if !a\n  b(N)\nelse\n  c(N)\nend\n", ""),
+    shape("dynamic finders", "", "User.find_by_name(N)\n", ""),
+    shape("environments", "", "Rails.env.testN?\n", ""),
+    shape("blocks with it", "", "foo.map { |it| bar(it, N) }\n", ""),
+    // Specs
+    shape("examples", "RSpec.describe Foo do\n", "  it 'does N' do\n    expect(Foo.new.aN).to eq(N)\n  end\n\n", "end\n"),
+    shape("helpers", "RSpec.describe Foo do\n", "  let(:aN) { N }\n", "\n  it { a0 }\nend\n"),
+    shape("groups with helpers", "RSpec.describe Foo do\n", "  context 'when N' do\n    let(:aN) { N }\n\n    it { aN }\n  end\n\n", "end\n"),
+    shape("hooks", "RSpec.describe Foo do\n", "  before { foo(N) }\n", "\n  it { bar }\nend\n").grows(HOOKS),
+    shape("expectations", "RSpec.describe Foo do\n  it 'works' do\n", "    expect { subject }.to change { N }\n", "  end\nend\n"),
+    shape("expectations of spies", "RSpec.describe Foo do\n  it 'works' do\n", "    expect(foo).to have_received(:aN)\n", "  end\nend\n"),
     // Comments and directives
     shape("comments", "", "# comment N\n", "foo\n"),
     shape("comments after code", "", "foo(N) # comment N\n", ""),
@@ -140,6 +158,32 @@ impl Shape {
     }
 }
 
+/// A directory with our config, and with the gems in the version that our cops are written for.
+/// With another one, some of the cops would be left to RuboCop.
+fn project(name: &str) -> PathBuf {
+    let root = PathBuf::from(format!("/tmp/rustycop-{name}-{}", std::process::id()));
+    let ours = Path::new(env!("CARGO_MANIFEST_DIR"));
+    for gem in ["rubocop-rails", "rubocop-rspec"] {
+        let versions = ours.join("src/versions").join(gem).with_extension("tsv");
+        let versions = std::fs::read_to_string(versions).unwrap();
+        let reference = versions
+            .lines()
+            .find_map(|it| it.strip_prefix("reference\t"));
+        let (version, _) = reference.unwrap().split_once('+').unwrap();
+        let full_name = format!("{gem}-{version}");
+        let config = root.join("home/gems").join(&full_name).join("config");
+        std::fs::create_dir_all(&config).unwrap();
+        let defaults = ours.join("tests/fixtures").join(gem).join("default.yml");
+        std::fs::copy(defaults, config.join("default.yml")).unwrap();
+        let specs = root.join("home/specifications");
+        std::fs::create_dir_all(&specs).unwrap();
+        let spec = "\"default_lint_roller_plugin\" => \"Plugin\"";
+        std::fs::write(specs.join(full_name + ".gemspec"), spec).unwrap();
+    }
+    std::fs::write(root.join(".rubocop.yml"), CONFIG).unwrap();
+    root
+}
+
 /// How much more the larger file takes, with these arguments.
 fn growth(root: &Path, shape: &Shape, args: &[&str]) -> f64 {
     let cost = |code: String| {
@@ -160,6 +204,7 @@ fn command(root: &Path, args: &[&str]) -> Command {
         .args(args)
         .arg("x.rb")
         .current_dir(root);
+    command.env_clear().env("GEM_HOME", root.join("home"));
     command.stdout(Stdio::null()).stderr(Stdio::null());
     command
 }
@@ -204,10 +249,21 @@ fn spent(root: &Path, args: &[&str]) -> f64 {
 }
 
 #[test]
+fn all_cops_take_part() {
+    let root = project("growth-cops");
+    std::fs::write(root.join("x.rb"), "foo\n").unwrap();
+    let cops: Vec<_> = built_in_cops().into_iter().map(|cop| cop.name).collect();
+    let mut command = command(&root, &["--only", &cops.join(",")]);
+    let run = command.stderr(Stdio::piped()).output().unwrap();
+    std::fs::remove_dir_all(&root).unwrap();
+    let said = String::from_utf8(run.stderr).unwrap();
+    assert!(run.status.code().is_some_and(|code| code < 2), "{said}");
+    assert!(!said.contains("only RuboCop has"), "{said}");
+}
+
+#[test]
 fn work_grows_no_faster_than_the_code() {
-    let root = PathBuf::from(format!("/tmp/rustycop-growth-{}", std::process::id()));
-    std::fs::create_dir_all(&root).unwrap();
-    std::fs::write(root.join(".rubocop.yml"), CONFIG).unwrap();
+    let root = project("growth");
     let mut wrong = Vec::new();
     for shape in SHAPES {
         for args in [&[][..], &["-A"]] {

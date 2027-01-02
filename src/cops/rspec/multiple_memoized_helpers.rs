@@ -1,5 +1,6 @@
 //! Adapted from rubocop-rspec's `rspec/multiple_memoized_helpers.rb` (MIT, Copyright (c) 2014 Ian MacLeod).
 
+use crate::cops::support::duplication::repeated;
 use crate::cops::support::rspec::{Language, is_on_rspec};
 use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, NodeId};
 use rustc_hash::FxHashMap;
@@ -76,19 +77,12 @@ impl Cop for MultipleMemoizedHelpers {
             if all.len() as i64 <= self.max {
                 continue;
             }
-            let mut names: Vec<Option<Node<'a>>> = Vec::new();
-            for helper in all {
-                let name = self.name(cx.node(helper));
-                let is_same = |known: &Option<Node<'a>>| match (*known, name) {
-                    (Some(known), Some(name)) => known.same_code(name),
-                    (None, None) => true,
-                    _ => false,
-                };
-                if !names.iter().any(is_same) {
-                    names.push(name);
-                }
-            }
-            let (count, max) = (names.len() as i64, self.max);
+            let names = all.iter().map(|helper| self.name(cx.node(*helper)));
+            let (named, unnamed): (Vec<_>, Vec<_>) = names.partition(Option::is_some);
+            // Those without a name count as one together.
+            let different = named.len() - repeated(named.into_iter().flatten()).len();
+            let count = (different + unnamed.len().min(1)) as i64;
+            let max = self.max;
             if count > max {
                 cx.exclude_limit("Max", count);
                 let message =
@@ -100,7 +94,7 @@ impl Cop for MultipleMemoizedHelpers {
 }
 
 impl MultipleMemoizedHelpers {
-    /// `variable_name`: those without one count as one together.
+    /// `variable_name`
     fn name<'a>(&self, helper: Node<'a>) -> Option<Node<'a>> {
         let call = helper.send_node().unwrap_or(helper);
         let kinds = [Kind::Sym, Kind::Dsym, Kind::Str, Kind::Dstr];
