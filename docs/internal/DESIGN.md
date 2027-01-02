@@ -404,9 +404,10 @@ answer the same question, and can follow if the numbers ask for it.
 The child corrects them in memory and sends the new bytes. `--profile` has the reasons. It could send its fixes as trees
 instead, for us to merge, at the price of a round trip per round. That waits until such files turn out to be many.
 
-**Writing.** Beside the file, then renamed, with signals held back in between; links stay links, and the mode stays. A
-file that has changed since it was read is left alone, with an error. RuboCop's own results are written the same way.
-Files are written in the order of the report, so `--fail-fast` stops where RuboCop does.
+**Writing.** Beside the file, then renamed, with signals held back in between; links stay links, and owner, mode and
+extended attributes stay. Where a new file can't have them all, or the old one has several names, the text is written
+into the file itself. A file that has changed since it was read is left alone, with an error. RuboCop's own results are
+written the same way. Files are written in the order of the report, so `--fail-fast` stops where RuboCop does.
 
 **With other options.** `--only`, `--except` and todo files choose cops as in a lint run. `--stdin` prints the text after
 the report. The result cache holds what cops found in a text, whatever the mode, so a lint run also serves `-a`.
