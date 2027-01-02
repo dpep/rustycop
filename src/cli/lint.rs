@@ -1,5 +1,6 @@
 //! Between the command line and the engine: one file in, its offenses out.
 
+use super::format::Lines;
 use crate::config::{CopMask, CopSet, PluginConfig, Value};
 use crate::cop::{Allowed, CopDef, Fixer, Plugin, Severity};
 use crate::directive::{Directives, Found, Judge, REDUNDANT_DISABLE, redundant};
@@ -187,14 +188,11 @@ impl FileReport {
             self.offenses = others.into_iter().chain(removed).collect();
             return None;
         }
-        let line = |offense: &Offense| -> Arc<str> {
-            let index = offense.at.start_line as usize - 1;
-            self.text.split('\n').nth(index).unwrap_or_default().into()
-        };
+        let mut lines = Lines::new(&self.text);
         let removed: Vec<Offense> = removed
             .into_iter()
             .map(|offense| Offense {
-                corrected: Some(line(&offense)),
+                corrected: Some(lines.get(offense.at.start_line).into()),
                 ..offense
             })
             .collect();
@@ -873,11 +871,8 @@ fn finish(
     request: &Request,
 ) -> FileReport {
     let text = if report.offenses.is_empty() { "" } else { text };
-    let line = |number: u32| {
-        text.split('\n')
-            .nth(number as usize - 1)
-            .unwrap_or_default()
-    };
+    // They are in order.
+    let mut lines = Lines::new(text);
     let offense = |found: crate::engine::Reported| Offense {
         suppressed: found.suppressed.then(|| {
             suppression(&found.cop, found.at, directives, request.ignore_directives).flatten()
@@ -887,7 +882,9 @@ fn finish(
         severity: found.severity,
         at: found.at,
         correctable: found.correctable,
-        corrected: found.corrected.then(|| line(found.at.start_line).into()),
+        corrected: found
+            .corrected
+            .then(|| lines.get(found.at.start_line).into()),
         correction: found.correction,
     };
     let mut allowed = report.allowed;

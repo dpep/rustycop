@@ -674,14 +674,14 @@ pub(crate) fn json(text: &str) -> String {
 }
 
 /// Finds lines by number. Offenses come sorted, so it mostly moves forward.
-struct Lines<'t> {
+pub(crate) struct Lines<'t> {
     text: &'t str,
     line: u32,
     at: usize,
 }
 
 impl<'t> Lines<'t> {
-    fn new(text: &'t str) -> Self {
+    pub(crate) fn new(text: &'t str) -> Self {
         Self {
             text,
             line: 1,
@@ -689,7 +689,7 @@ impl<'t> Lines<'t> {
         }
     }
 
-    fn get(&mut self, line: u32) -> &'t str {
+    pub(crate) fn get(&mut self, line: u32) -> &'t str {
         if line < self.line {
             *self = Self::new(self.text);
         }
