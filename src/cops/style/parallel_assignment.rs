@@ -1,10 +1,12 @@
 //! Adapted from RuboCop's `style/parallel_assignment.rb` (MIT, Copyright (c) Bozhidar Batsov).
 
 use crate::cops::support::alignment::Alignment;
+use crate::cops::support::duplication::repeated;
 use crate::cops::support::ignored_node::{ignore_node, is_part_of_ignored_node};
 use crate::cops::support::rescue_node::is_rescue_modifier;
 use crate::cops::support::util::inspect;
 use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Part, Span};
+use std::collections::HashSet;
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Style/ParallelAssignment", |config| {
@@ -158,6 +160,9 @@ fn code_of(value: Node<'_>) -> Option<String> {
 /// `AssignmentSorter`: an order in which no assignment changes what a later one reads, if
 /// there is one. With `own_methods`, `foo` among the values reads what `self.foo =` sets.
 fn sorted<'a>(pairs: &[Pair<'a>], own_methods: bool) -> Option<Vec<Pair<'a>>> {
+    if are_independent(pairs) {
+        return Some(pairs.to_vec());
+    }
     let is_same = |a: &Pair<'_>, b: &Pair<'_>| a.0.same_code(b.0) && a.1.same_code(b.1);
     // RuboCop has them as keys of a hash.
     let mut left: Vec<Pair<'a>> = Vec::new();
@@ -176,6 +181,23 @@ fn sorted<'a>(pairs: &[Pair<'a>], own_methods: bool) -> Option<Vec<Pair<'a>>> {
         order.push(left.remove(next));
     }
     Some(order)
+}
+
+/// Whether no value has the name of any target, and no two pairs are the same.
+fn are_independent(pairs: &[Pair<'_>]) -> bool {
+    let names: Option<HashSet<&str>> = pairs.iter().map(|pair| name_set_by(pair.0)).collect();
+    let Some(targets) = names else { return false };
+    if targets.len() < pairs.len() && !repeated(pairs.iter().map(|pair| pair.1)).is_empty() {
+        return false;
+    }
+    let mut read = pairs.iter().flat_map(|(_, value)| value.each_node());
+    !read.any(|node| node.name().is_some_and(|name| targets.contains(name)))
+}
+
+/// `foo` for `foo = 1` and for `self.foo = 1`.
+fn name_set_by(target: Node<'_>) -> Option<&str> {
+    let name = target.method_name().or(target.name())?;
+    Some(name.strip_suffix('=').unwrap_or(name))
 }
 
 /// `dependency?`: the value reads what the target sets.

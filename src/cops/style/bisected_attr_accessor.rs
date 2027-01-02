@@ -2,6 +2,7 @@
 //! Batsov).
 
 use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node};
+use std::collections::HashSet;
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Style/BisectedAttrAccessor", |_| Ok(BisectedAttrAccessor))
@@ -29,14 +30,13 @@ impl Cop for BisectedAttrAccessor {
             return;
         };
         let attributes = attributes(body);
+        let all = attributes
+            .iter()
+            .map(|it| (it.node.source(), it.is_reader, it.visibility));
+        let all: HashSet<_> = all.collect();
         for attribute in &attributes {
             let name = attribute.node.source();
-            let is_bisected = attributes.iter().any(|other| {
-                other.is_reader != attribute.is_reader
-                    && other.visibility == attribute.visibility
-                    && other.node.source() == name
-            });
-            if is_bisected {
+            if all.contains(&(name, !attribute.is_reader, attribute.visibility)) {
                 let message = format!("Combine both accessors into `attr_accessor {name}`.");
                 cx.offense(attribute.node, message);
             }

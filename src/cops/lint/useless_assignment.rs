@@ -1,9 +1,12 @@
 //! Adapted from RuboCop's `lint/useless_assignment.rb` (MIT, Copyright (c) Bozhidar Batsov).
 
-use crate::cops::support::name_similarity::find_similar_name;
+use crate::cops::support::name_similarity::KnownNames;
 use crate::plugin::{
-    Assignment, Cop, CopDef, Cx, Fixer, Interests, Kind, Node, Part, Scope, Span, Variable,
+    Assignment, Cop, CopDef, Cx, Fixer, Interests, Kind, Node, NodeId, Part, Scope, Span, Variable,
 };
+use std::cell::LazyCell;
+use std::collections::HashSet;
+use std::ops::Deref;
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Lint/UselessAssignment", |_| Ok(UselessAssignment))
@@ -17,12 +20,13 @@ impl Cop for UselessAssignment {
     }
 
     fn on_start<'a>(&self, cx: &mut Cx<'a>) {
-        for variable in cx.scopes().flat_map(|scope| scope.variables()) {
-            if variable.should_be_unused() {
-                continue;
-            }
-            for assignment in variable.assignments().rev() {
-                check(assignment, cx);
+        for scope in cx.scopes() {
+            // Most scopes have nothing to report, so this stays lazy all the way.
+            let names = LazyCell::new(|| KnownNames::new(names_like_variables(scope)));
+            for variable in scope.variables().filter(|it| !it.should_be_unused()) {
+                for assignment in variable.assignments().rev() {
+                    check(assignment, &names, cx);
+                }
             }
         }
     }
@@ -31,19 +35,24 @@ impl Cop for UselessAssignment {
 /// The assignments reported so far whose value is a call or another assignment.
 /// Nothing within their source is reported until they are fixed.
 #[derive(Default)]
-struct Chains(Vec<Span>);
+struct Chains(HashSet<NodeId>);
 
 fn is_in_chain(node: Node<'_>, cx: &mut Cx<'_>) -> bool {
     let chains = &cx.state::<Chains>().0;
-    chains.iter().any(|chain| chain.contains(node.span()))
+    let mut around = std::iter::once(node).chain(node.ancestors());
+    !chains.is_empty() && around.any(|node| chains.contains(&node.id()))
 }
 
-fn check<'a>(assignment: Assignment<'a>, cx: &mut Cx<'a>) {
+fn check<'a>(
+    assignment: Assignment<'a>,
+    names: &impl Deref<Target = KnownNames<'a>>,
+    cx: &mut Cx<'a>,
+) {
     let node = assignment.node();
     if assignment.is_used() || is_in_chain(node, cx) || is_in_loop_condition(assignment) {
         return;
     }
-    let message = message(assignment, cx);
+    let message = message(assignment, names, cx);
     cx.offense_with_fix(assignment.name_span(), message, |fixer, cx| {
         if is_correctable(node) {
             fix(assignment, fixer, cx);
@@ -51,7 +60,7 @@ fn check<'a>(assignment: Assignment<'a>, cx: &mut Cx<'a>) {
     });
     let is_chained = |value: Node<'a>| matches!(value.kind(), Kind::Send | Kind::Lvasgn);
     if node.rhs().is_some_and(is_chained) {
-        cx.state::<Chains>().0.push(node.span());
+        cx.state::<Chains>().0.insert(node.id());
     }
 }
 
@@ -69,7 +78,11 @@ fn is_in_loop_condition(assignment: Assignment<'_>) -> bool {
 
 // --- the message ---
 
-fn message(assignment: Assignment<'_>, cx: &Cx<'_>) -> String {
+fn message<'a>(
+    assignment: Assignment<'_>,
+    names: &impl Deref<Target = KnownNames<'a>>,
+    cx: &Cx<'_>,
+) -> String {
     let variable = assignment.variable();
     let name = variable.name();
     let advice = if assignment.is_multiple_assignment() {
@@ -77,7 +90,7 @@ fn message(assignment: Assignment<'_>, cx: &Cx<'_>) -> String {
     } else if assignment.is_operator_assignment() {
         operator_advice(assignment, cx).unwrap_or_default()
     } else {
-        let similar = find_similar_name(name, &names_like_variables(variable.scope()));
+        let similar = names.most_like(name);
         similar.map_or(String::new(), |name| format!(" Did you mean `{name}`?"))
     };
     format!("Useless assignment to variable - `{name}`.{advice}")

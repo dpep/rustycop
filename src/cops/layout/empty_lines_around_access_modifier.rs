@@ -51,7 +51,10 @@ impl Cop for EmptyLinesAroundAccessModifier {
             return;
         }
         let (first, last) = (node.first_line(), node.last_line());
-        if next_in_place(node).is_some_and(|next| next.first_line() == first) {
+        if node
+            .node_after()
+            .is_some_and(|next| next.first_line() == first)
+        {
             return;
         }
         let modifier = Modifier::new(node, (first, last), cx);
@@ -115,7 +118,7 @@ impl EmptyLinesAroundAccessModifier {
 
     fn has_removable_line_after(&self, modifier: &Modifier<'_>, cx: &Cx<'_>) -> bool {
         let node = modifier.node;
-        let next = next_in_place(node);
+        let next = node.node_after();
         if next.is_some_and(Node::is_bare_access_modifier) {
             return false;
         }
@@ -244,15 +247,6 @@ fn follows_block_start(node: Node<'_>, line: u32, cx: &Cx<'_>) -> bool {
             return false;
         }
         current = parent;
-    }
-}
-
-/// `right_sibling`, which is `nil` too if the next child is missing.
-fn next_in_place(node: Node<'_>) -> Option<Node<'_>> {
-    let next = node.sibling_index()? + 1;
-    match node.parent()?.slots().nth(next) {
-        Some(Slot::Node(next)) => Some(next),
-        _ => None,
     }
 }
 

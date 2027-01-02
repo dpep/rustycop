@@ -4,6 +4,8 @@
 use super::{Directive, Directives, FROM_CONFIG, LineRange, Mode, REDUNDANT_DISABLE, TO_THE_END};
 use crate::config::{CopSet, department_of, similar};
 use crate::source::{Span, is_blank};
+use std::cell::{LazyCell, OnceCell};
+use std::collections::HashMap;
 
 /// An offense of another cop, suppressed or not.
 #[derive(Clone, Copy, Debug)]
@@ -68,20 +70,19 @@ pub(crate) fn redundant(
     judge: &Judge<'_>,
 ) -> Vec<Redundant> {
     let mut by_directive: Vec<(usize, Vec<Name>)> = Vec::new();
+    let mut places: HashMap<usize, usize> = HashMap::new();
     let mut add = |directive: usize, name: Name| {
-        let entry = match by_directive.iter_mut().find(|(d, _)| *d == directive) {
-            Some(entry) => entry,
-            None => {
-                by_directive.push((directive, Vec::new()));
-                by_directive.last_mut().expect("just pushed")
-            }
-        };
+        let index = *places.entry(directive).or_insert_with(|| {
+            by_directive.push((directive, Vec::new()));
+            by_directive.len() - 1
+        });
+        let names = &mut by_directive[index].1;
         let name = match name {
             Name::Cop(cop) if cop == "all" => Name::All,
             name => name,
         };
-        if !entry.1.contains(&name) {
-            entry.1.push(name);
+        if !names.contains(&name) {
+            names.push(name);
         }
     };
     for index in &directives.detached {
@@ -96,11 +97,7 @@ pub(crate) fn redundant(
             }
         }
     }
-    let finder = Finder {
-        directives,
-        offenses,
-        judge,
-    };
+    let finder = Finder::new(directives, offenses, judge);
     for (cop, ranges) in &directives.ranges {
         finder.check(cop, ranges, &mut add);
     }
@@ -128,11 +125,63 @@ pub(crate) fn redundant(
 
 struct Finder<'a> {
     directives: &'a Directives,
-    offenses: &'a [Found<'a>],
+    /// Where any cop has an offense, and each one.
+    offenses: Places,
+    by_cop: HashMap<&'a str, Places>,
     judge: &'a Judge<'a>,
+    all_are_settled: OnceCell<bool>,
 }
 
-impl Finder<'_> {
+/// Lines with offenses.
+struct Places(Vec<Place>);
+
+struct Place {
+    first: i64,
+    /// The last line of it and those before it.
+    last: i64,
+}
+
+impl Places {
+    fn new<'a>(offenses: impl Iterator<Item = &'a Found<'a>>) -> Self {
+        let places = offenses.map(|offense| Place {
+            first: offense.first_line.into(),
+            last: offense.last_line.into(),
+        });
+        let mut places: Vec<Place> = places.collect();
+        places.sort_by_key(|place| place.first);
+        let mut last = 0;
+        for place in &mut places {
+            last = last.max(place.last);
+            place.last = last;
+        }
+        Self(places)
+    }
+
+    /// Whether any of them is, in part, on these lines.
+    fn reach(&self, first: i64, last: i64) -> bool {
+        let before = self.0.partition_point(|place| place.first <= last);
+        before > 0 && self.0[before - 1].last >= first
+    }
+}
+
+impl<'a> Finder<'a> {
+    fn new(directives: &'a Directives, offenses: &'a [Found<'a>], judge: &'a Judge<'a>) -> Self {
+        let mut by_cop: HashMap<&str, Vec<&Found<'_>>> = HashMap::new();
+        for offense in offenses {
+            by_cop.entry(offense.cop).or_default().push(offense);
+        }
+        let by_cop = by_cop.into_iter();
+        Self {
+            directives,
+            offenses: Places::new(offenses.iter()),
+            by_cop: by_cop
+                .map(|(cop, offenses)| (cop, Places::new(offenses.into_iter())))
+                .collect(),
+            judge,
+            all_are_settled: OnceCell::new(),
+        }
+    }
+
     fn check(&self, cop: &str, ranges: &[LineRange], add: &mut impl FnMut(usize, Name)) {
         let cops = self.judge.cops;
         if cops.is_undecided(cop) || cops.is_left_to_preview(cop) || self.is_excepted(cop) {
@@ -157,6 +206,7 @@ impl Finder<'_> {
                 add(index, Name::Cop(cop.into()));
             }
         }
+        let ends = LazyCell::new(|| self.through_repeats(cop, ranges));
         for (i, range) in ranges.iter().enumerate() {
             let is_final = range.last == TO_THE_END
                 && cops.config.registry().index(cop).is_some()
@@ -167,16 +217,15 @@ impl Finder<'_> {
             let Some((index, directive)) = self.list_directive(range) else {
                 continue;
             };
-            let following = &ranges[i + 1..];
             let unused = if directive.disables() && directive.is_for_all() {
-                self.unused_all(range, following.first())
+                self.unused_all(range, ranges.get(i + 1))
             } else {
-                let last = self.through_repeats(cop, range, following);
+                let last = ends[i];
                 if self.is_by_department(directive, cop) {
                     self.unused_department(cop, range.first, last)
                 } else {
-                    let unused = self.is_settled(cop)
-                        && !self.has_offense(range.first, last, |name| name == cop);
+                    let unused =
+                        self.is_settled(cop) && !self.has_offense_of(cop, range.first, last);
                     unused.then(|| Name::Cop(cop.into()))
                 }
             };
@@ -241,29 +290,34 @@ impl Finder<'_> {
             && !names.contains(&cop)
     }
 
-    /// The last line that directives right after each other keep the cop off.
-    fn through_repeats(&self, cop: &str, range: &LineRange, following: &[LineRange]) -> i64 {
-        let mut last = range.last;
-        for next in following {
-            let repeats = self.list_directive(next).is_some_and(|(_, directive)| {
-                !(directive.disables() && directive.is_for_all())
-                    && !self.is_by_department(directive, cop)
-            });
-            if last != next.first || !repeats {
-                break;
+    /// For each range, the last line that directives right after each other keep the cop
+    /// off.
+    fn through_repeats(&self, cop: &str, ranges: &[LineRange]) -> Vec<i64> {
+        let mut ends: Vec<i64> = ranges.iter().map(|range| range.last).collect();
+        for i in (1..ranges.len()).rev() {
+            let repeats = || {
+                let directive = self.list_directive(&ranges[i]);
+                directive.is_some_and(|(_, directive)| {
+                    !(directive.disables() && directive.is_for_all())
+                        && !self.is_by_department(directive, cop)
+                })
+            };
+            if ranges[i - 1].last == ranges[i].first && repeats() {
+                ends[i - 1] = ends[i];
             }
-            last = next.last;
         }
-        last
+        ends
     }
 
     fn unused_all(&self, range: &LineRange, next: Option<&LineRange>) -> Option<Name> {
         let registry = self.judge.cops.config.registry();
         let unused = self.judge.except.is_empty()
             && next.is_none_or(|next| range.last != next.first)
-            && !self.has_offense(range.first, range.last, |_| true)
+            && !self.offenses.reach(range.first, range.last)
             && !self.judge.may_have_unknown_cops
-            && registry.names().all(self.judge.is_settled);
+            && *self
+                .all_are_settled
+                .get_or_init(|| registry.names().all(self.judge.is_settled));
         unused.then_some(Name::All)
     }
 
@@ -275,7 +329,7 @@ impl Finder<'_> {
         let unused = !except
             .iter()
             .any(|name| name == department || name.starts_with(&prefix))
-            && !self.has_offense(first, last, |name| name.starts_with(department))
+            && !self.has_offense_in(department, first, last)
             && !self.judge.may_have_unknown_cops
             && config
                 .registry()
@@ -285,12 +339,14 @@ impl Finder<'_> {
         unused.then(|| Name::Department(department.into()))
     }
 
-    fn has_offense(&self, first: i64, last: i64, wanted: impl Fn(&str) -> bool) -> bool {
-        self.offenses.iter().any(|offense| {
-            i64::from(offense.first_line) <= last
-                && i64::from(offense.last_line) >= first
-                && wanted(offense.cop)
-        })
+    fn has_offense_of(&self, cop: &str, first: i64, last: i64) -> bool {
+        let places = self.by_cop.get(cop);
+        places.is_some_and(|places| places.reach(first, last))
+    }
+
+    fn has_offense_in(&self, department: &str, first: i64, last: i64) -> bool {
+        let mut cops = self.by_cop.iter();
+        cops.any(|(cop, places)| cop.starts_with(department) && places.reach(first, last))
     }
 
     fn whole_comment(&self, directive: &Directive, mut names: Vec<Name>) -> Redundant {

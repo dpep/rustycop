@@ -9,7 +9,7 @@ use crate::engine::{
     Report, Round, Worker, guarded, in_parallel,
 };
 use crate::source::Source;
-use crate::tree::{Ast, Kind, Part};
+use crate::tree::{Ast, Part};
 use crate::versions::Release;
 use rustc_hash::FxHashMap;
 use std::collections::BTreeSet;
@@ -930,16 +930,8 @@ fn cop_error(path: &str, error: &CopError) -> String {
 
 /// The last line of the statement that starts on `line`, its heredocs included.
 fn statement_end(ast: &Ast, line: u32) -> Option<u32> {
-    let mut statement = None;
-    for node in ast.root()?.each_node() {
-        if node.has_span() && node.kind() != Kind::Begin && node.first_line() == line {
-            let last = node.last_line();
-            if statement.is_none_or(|(_, longest)| last > longest) {
-                statement = Some((node, last));
-            }
-        }
-    }
-    let ends = statement?.0.each_node().filter(|node| node.has_span());
+    let nodes = ast.statement_on(line)?.each_node();
+    let ends = nodes.filter(|node| node.has_span());
     ends.map(|node| match node.loc(Part::HeredocEnd) {
         Some(end) => ast.source().line(end.start),
         None => node.last_line(),

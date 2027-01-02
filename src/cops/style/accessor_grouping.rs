@@ -5,7 +5,8 @@ use crate::cops::support::ast_with_comments::comments_of;
 use crate::cops::support::configurable_enforced_style::EnforcedStyle;
 use crate::cops::support::range_help::{Side, Space, with_surrounding_space};
 use crate::cops::support::source_lines::{code_line, looks_like_comment};
-use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Slot};
+use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, NodeId};
+use std::collections::{HashMap, HashSet};
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Style/AccessorGrouping", |config| {
@@ -38,10 +39,10 @@ impl Cop for AccessorGrouping {
             Some(body) if body.kind() != Kind::Def => accessors(body.children(), cx),
             _ => return,
         };
-        for accessor in &accessors {
-            if self.groups {
-                group(accessor, &accessors, cx);
-            } else {
+        if self.groups {
+            group(&accessors, cx);
+        } else {
+            for accessor in &accessors {
                 separate(accessor, cx);
             }
         }
@@ -89,9 +90,7 @@ fn has_comment_above(node: Node<'_>, cx: &Cx<'_>) -> bool {
 
 /// `groupable_accessor?`: what is before it may be an annotation of it.
 fn is_groupable(node: Node<'_>, cx: &Cx<'_>) -> bool {
-    let index = node.sibling_index().and_then(|index| index.checked_sub(1));
-    let before = index.and_then(|index| node.parent()?.slots().nth(index));
-    let Some(Slot::Node(mut before)) = before else {
+    let Some(mut before) = node.node_before() else {
         return true;
     };
     // `sig { }`
@@ -112,35 +111,42 @@ fn is_groupable(node: Node<'_>, cx: &Cx<'_>) -> bool {
         || node.first_line().saturating_sub(before.last_line()) > 1
 }
 
-fn group<'a>(accessor: &Accessor<'a>, all: &[Accessor<'a>], cx: &mut Cx<'a>) {
-    let Accessor {
-        node,
-        name,
-        visibility,
-    } = accessor;
-    let same = all
-        .iter()
-        .filter(|other| other.name == *name && other.visibility == *visibility);
-    let same: Vec<Node<'a>> = same.map(|other| other.node).collect();
-    if same.len() < 2 {
-        return;
+fn group<'a>(accessors: &[Accessor<'a>], cx: &mut Cx<'a>) {
+    let mut groups: HashMap<(&str, &str), Vec<Node<'a>>> = HashMap::new();
+    for it in accessors {
+        let same = groups.entry((it.name, it.visibility)).or_default();
+        same.push(it.node);
     }
+    let all = accessors.first().and_then(|first| first.node.parent());
+    let constants = all.into_iter().flat_map(Node::children);
+    let constants = constants.filter(|node| node.kind() == Kind::Casgn);
+    let last_constant = constants.last().map(Node::id);
+    for accessor in accessors {
+        let same = &groups[&(accessor.name, accessor.visibility)];
+        if same.len() > 1 {
+            report(accessor, same, last_constant, cx);
+        }
+    }
+}
+
+fn report<'a>(
+    accessor: &Accessor<'a>,
+    same: &[Node<'a>],
+    last_constant: Option<NodeId>,
+    cx: &mut Cx<'a>,
+) {
+    let Accessor { node, name, .. } = accessor;
     // They go below the constants that they may use.
     let is_above_constants = |it: Node<'a>| {
-        let has_more_below = same
-            .last()
-            .is_some_and(|last| it.span().start < last.span().start);
-        has_more_below && it.right_siblings().any(|next| next.kind() == Kind::Casgn)
+        let has_more_below = same.last().is_some_and(|last| it.id() < last.id());
+        has_more_below && last_constant.is_some_and(|constant| it.id() < constant)
     };
     let message = format!("Group together all `{name}` attributes.");
     cx.offense_with_fix(*node, message, |fixer, cx| {
         if !is_above_constants(*node) && (node.is(same[0]) || is_above_constants(same[0])) {
-            let mut names: Vec<&str> = Vec::new();
-            for argument in same.iter().flat_map(|it| it.arguments()).map(Node::source) {
-                if !names.contains(&argument) {
-                    names.push(argument);
-                }
-            }
+            let mut known = HashSet::new();
+            let arguments = same.iter().flat_map(|it| it.arguments()).map(Node::source);
+            let names: Vec<&str> = arguments.filter(|name| known.insert(*name)).collect();
             fixer.replace(*node, format!("{name} {}", names.join(", ")));
         } else {
             let left = Space {

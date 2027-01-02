@@ -1,5 +1,6 @@
 //! Adapted from RuboCop's `lint/duplicate_branch.rb` (MIT, Copyright (c) Bozhidar Batsov).
 
+use crate::cops::support::duplication::repeated;
 use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Part, Span};
 
 pub(crate) fn def() -> CopDef {
@@ -40,11 +41,10 @@ impl Cop for DuplicateBranch {
             branches.pop();
         }
         branches.retain(|branch| !self.is_ignored(*branch));
-        for (place, branch) in branches.iter().enumerate() {
-            let is_same = |before: &Node<'_>| before.same_code(*branch);
-            if branches[..place].iter().any(is_same)
-                && let Some(at) = place_of(*branch)
-            {
+        let mut repeated = repeated(branches.into_iter());
+        repeated.sort_by_key(|branch| branch.id());
+        for branch in repeated {
+            if let Some(at) = place_of(branch) {
                 cx.offense(at, "Duplicate branch body detected.");
             }
         }

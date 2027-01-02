@@ -258,7 +258,7 @@ impl<'a> Node<'a> {
     }
 
     /// Its place among its parent's `slots`, as in RuboCop. This counts all that
-    /// are to the left: to know what is next to a node, ask for its siblings.
+    /// are to the left: to know what is next to a node, ask `node_before` and `node_after`.
     pub fn sibling_index(self) -> Option<usize> {
         let parent = self.parent()?;
         let mut before = parent.children().position(|node| node.id == self.id)?;
@@ -283,6 +283,32 @@ impl<'a> Node<'a> {
             }
         }
         None
+    }
+
+    /// The node in the place before it. `None` if a name, a value or nothing is there.
+    pub fn node_before(self) -> Option<Node<'a>> {
+        let parent = self.parent()?;
+        // All of its places hold nodes, and there can be many.
+        if parent.kind() == Kind::Begin {
+            return self.left_sibling();
+        }
+        parent.node_in(self.sibling_index()?.checked_sub(1)?)
+    }
+
+    /// The node in the place after it: RuboCop's `right_sibling`.
+    pub fn node_after(self) -> Option<Node<'a>> {
+        let parent = self.parent()?;
+        if parent.kind() == Kind::Begin {
+            return self.right_sibling();
+        }
+        parent.node_in(self.sibling_index()? + 1)
+    }
+
+    fn node_in(self, place: usize) -> Option<Node<'a>> {
+        match self.slots().nth(place)? {
+            Slot::Node(node) => Some(node),
+            _ => None,
+        }
     }
 
     // --- what the kind's shape says ---
@@ -489,6 +515,20 @@ impl<'a> Iterator for Children<'a> {
         let node = Node::new(self.ast, NodeId(self.next));
         self.next = node.rec().next;
         Some(node)
+    }
+
+    /// Climbs from the last record below, without a walk over the others.
+    fn last(self) -> Option<Node<'a>> {
+        if self.is_empty() {
+            return None;
+        }
+        let at = |id| Node::new(self.ast, id);
+        let parent = at(NodeId(self.next)).rec().parent;
+        let mut last = at(NodeId(self.end - 1));
+        while last.rec().parent != parent {
+            last = at(NodeId(last.rec().parent));
+        }
+        Some(last)
     }
 }
 

@@ -133,13 +133,9 @@ fn check_separators<'a>(node: Node<'a>, cx: &mut Cx<'a>) {
 
 /// A newline there would move the rest of the line into the heredoc's text.
 fn is_after_heredoc(semicolon: Span, cx: &Cx<'_>) -> bool {
-    let strings = [Kind::Str, Kind::Dstr, Kind::Xstr];
-    let mut nodes = cx.root().into_iter().flat_map(Node::descendants);
-    nodes.any(|node| {
-        strings.contains(&node.kind())
-            && node.is_heredoc()
-            && same_line(cx, node.span().at_start(), semicolon)
-            && node.span().end <= semicolon.start
+    let mut heredocs = cx.root().into_iter().flat_map(Node::heredocs);
+    heredocs.any(|node| {
+        same_line(cx, node.span().at_start(), semicolon) && node.span().end <= semicolon.start
     })
 }
 

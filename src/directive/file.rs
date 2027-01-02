@@ -1,6 +1,6 @@
 //! A file's directives as cops see them.
 
-use super::{Directive, Directives, FROM_CONFIG, Lines, TO_THE_END};
+use super::{Directive, Directives, FROM_CONFIG, LineRange, Lines, TO_THE_END};
 use crate::config::CopSet;
 use crate::source::Comment;
 use crate::tree::Ast;
@@ -43,16 +43,33 @@ impl<'a> FileDirectives<'a> {
 
     /// `disabled_line_ranges`, by cop.
     pub fn disabled_lines(&self) -> impl Iterator<Item = DisabledLines<'a>> + use<'a> {
-        let Directives {
-            ranges, directives, ..
-        } = self.with_names.directives;
-        ranges.iter().flat_map(move |(cop, ranges)| {
-            ranges.iter().map(move |range| DisabledLines {
-                cop,
-                first: (range.first != FROM_CONFIG).then_some(range.first as u32),
-                last: (range.last != TO_THE_END).then_some(range.last as u32),
-                directive: range.directive.map(|index| &directives[index]),
-            })
+        let this = *self;
+        let cops = this.with_names.directives.ranges.iter();
+        cops.flat_map(move |(cop, ranges)| this.lines(cop, ranges))
+    }
+
+    /// Those of one cop, given its full name.
+    pub fn disabled_lines_of(
+        &self,
+        cop: &str,
+    ) -> impl Iterator<Item = DisabledLines<'a>> + use<'a> {
+        let Directives { ranges, by_cop, .. } = self.with_names.directives;
+        let (this, found) = (*self, by_cop.get(cop).map(|index| &ranges[*index]));
+        let found = found.into_iter();
+        found.flat_map(move |(cop, ranges)| this.lines(cop, ranges))
+    }
+
+    fn lines(
+        self,
+        cop: &'a str,
+        ranges: &'a [LineRange],
+    ) -> impl Iterator<Item = DisabledLines<'a>> {
+        let directives = &self.with_names.directives.directives;
+        ranges.iter().map(move |range| DisabledLines {
+            cop,
+            first: (range.first != FROM_CONFIG).then_some(range.first as u32),
+            last: (range.last != TO_THE_END).then_some(range.last as u32),
+            directive: range.directive.map(|index| &directives[index]),
         })
     }
 

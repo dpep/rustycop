@@ -4,7 +4,7 @@ use crate::cops::support::allowed_methods::AllowedMethods;
 use crate::cops::support::directive_comment::enables;
 use crate::cops::support::range_help::by_whole_lines;
 use crate::cops::support::source_lines::{code_line, is_blank};
-use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Slot, Value};
+use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Value};
 
 const ACCESSORS: [&str; 4] = ["attr_reader", "attr_writer", "attr_accessor", "attr"];
 
@@ -41,10 +41,7 @@ impl Cop for EmptyLinesAroundAttributeAccessor {
         let Some(parent) = node.parent() else {
             return cx.hand_over("RuboCop raises on an accessor that is all the code");
         };
-        let next = node
-            .sibling_index()
-            .and_then(|index| parent.slots().nth(index + 1));
-        let Some(Slot::Node(next)) = next.filter(|_| parent.kind() != Kind::If) else {
+        let Some(next) = node.node_after().filter(|_| parent.kind() != Kind::If) else {
             return;
         };
         if !next.has_span() {

@@ -15,5 +15,9 @@ pub fn is_rescue_modifier(cx: &Cx<'_>, resbody: Node<'_>) -> bool {
         return false;
     };
     let between = cx.text(Span::new(body.span().end, keyword.start));
-    !between.replace("\\\n", "").contains(['\n', ';'])
+    let mut before = None;
+    !between.bytes().any(|byte| {
+        let before = before.replace(byte);
+        byte == b';' || byte == b'\n' && before != Some(b'\\')
+    })
 }

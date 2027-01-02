@@ -1,4 +1,5 @@
 use crate::cops::support::alignment::arguments_have_fixed_indentation;
+use crate::cops::support::duplication::ByCode;
 use crate::cops::support::hash_alignment_styles::{Deltas, HashLayout, HashStyle, key_delta};
 use crate::cops::support::range_help::offset_by;
 use crate::cops::support::util::begins_its_line;
@@ -79,17 +80,6 @@ impl<'a> Findings<'a> {
             self.offenses.push((pair, deltas));
         }
     }
-
-    /// RuboCop looks it up by the pair's code, so the last of equal pairs decides.
-    fn deltas(&self, pair: Node<'a>) -> Option<Deltas> {
-        deltas_of(&self.offenses, pair)
-    }
-}
-
-fn deltas_of(offenses: &[(Node<'_>, Deltas)], pair: Node<'_>) -> Option<Deltas> {
-    let mut known = offenses.iter().rev();
-    let found = known.find(|(other, _)| other.same_code(pair));
-    found.map(|(_, deltas)| *deltas)
 }
 
 impl Cop for HashAlignment {
@@ -198,9 +188,11 @@ impl HashAlignment {
                 findings.add(element, deltas, cx);
             }
         }
+        // RuboCop looks them up by code, so the last of equal elements decides.
+        let by_code: ByCode<'a, Deltas> = splats.iter().copied().collect();
         for &(splat, _) in &splats {
             cx.offense_with_fix(splat, SPLAT, |fixer, cx| {
-                if let Some(deltas) = deltas_of(&splats, splat) {
+                if let Some(deltas) = by_code.get(splat) {
                     shift(fixer, splat.span(), deltas.key, cx);
                 }
             });
@@ -214,13 +206,21 @@ impl HashAlignment {
         let Some(fewest) = fewest else {
             return;
         };
+        if fewest.offenses.is_empty() {
+            return;
+        }
+        let by_code = |findings: &Findings<'a>| {
+            let deltas: ByCode<'a, Deltas> = findings.offenses.iter().copied().collect();
+            (findings.style, deltas)
+        };
+        let by_code: Vec<_> = by_style.iter().map(by_code).collect();
         for &(pair, _) in &fewest.offenses {
             cx.offense_with_fix(pair, message(fewest.style), |fixer, cx| {
                 // The fix is always the first style's.
                 let style = self.styles_for(pair).first();
-                let findings = by_style.iter().find(|f| Some(&f.style) == style);
-                if let Some(deltas) = findings.and_then(|f| f.deltas(pair)) {
-                    correct(fixer, pair, deltas, cx);
+                let deltas = by_code.iter().find(|(known, _)| Some(known) == style);
+                if let Some(deltas) = deltas.and_then(|(_, deltas)| deltas.get(pair)) {
+                    correct(fixer, pair, *deltas, cx);
                 }
             });
         }

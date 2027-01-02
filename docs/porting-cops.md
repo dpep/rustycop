@@ -221,7 +221,7 @@ A mixin is ported once, in the file of `src/cops/support/` that has its name. Th
 | `defined_module`, `parent_module_name`, `Class.new` blocks | `module_names` |
 | `ConfigurableEnforcedStyle` with `EnforcedShorthandSyntax` | `hash_shorthand_syntax` |
 | `smart_path` | `config.smart_path` |
-| `node.right_sibling`, `sibling_index` | count with `node.slots()`, as names and `nil` count in Ruby |
+| `node.right_sibling`, `left_sibling` | `node.node_after()`, `node_before()`: names and `nil` take a place in Ruby |
 | `processed_source.lines`, `line.chomp` of other code | `cx.source().code_lines()`, `source_lines::lines_of` |
 | `processed_source.comment_at_line`, `cop_enabled_at_line?` | `cx.comment_on_line`, `!cx.is_disabled_at` |
 | `parse(source)`, `corrector.rewrite` | `cx.parse`, `cx.edited` |
@@ -262,6 +262,8 @@ look. A YAML file after the options stands for `.rubocop.yml`, and can name the 
   all nodes. `Layout/RedundantLineBreak` collects them and asks in `on_end`.
 - Do the expensive part only for what can still be an offense. `Lint/DuplicateMethods` works out a method's class only
   if its name occurs twice, and `Layout/LineLength` looks at the tree only if a line is too long.
+- Don't compare all nodes, or offenses, with all others: a generated file can have thousands. Collect them in a map, or
+  ask `support::duplication` which have the same code. Add a shape to `tests/growth.rs` if none has many of yours.
 - Ask for the line of an offset late: it is a search. Whether two nodes share a line, or one starts a line, can be
   seen from the text between.
 

@@ -1,7 +1,7 @@
 //! Adapted from RuboCop's `lint/cop_directive_syntax.rb` (MIT, Copyright (c) Bozhidar
 //! Batsov).
 
-use crate::cops::support::name_similarity::{find_similar_name, levenshtein};
+use crate::cops::support::name_similarity::{KnownNames, levenshtein};
 use crate::cops::support::util::is_space;
 use crate::plugin::{
     Comment, Cop, CopDef, Cx, Directive, FileDirectives, Interests, Mode, RubyRegex,
@@ -110,8 +110,8 @@ fn check<'a>(
             cx.hand_over("the cop may be one that only Ruby knows");
             return;
         }
-        let names: Vec<&str> = cx.directives().cop_names().collect();
-        let suggestion = match find_similar_name(name, &names) {
+        let names = KnownNames::new(cx.directives().cop_names());
+        let suggestion = match names.most_like(name) {
             Some(similar) => Cow::from(format!(" (did you mean `{similar}`?)")),
             None => "".into(),
         };

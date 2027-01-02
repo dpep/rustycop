@@ -223,15 +223,49 @@ struct LineRange {
     directive: Option<usize>,
 }
 
+/// What a cop's ranges up to one and from that one on can cover.
+#[derive(Clone, Copy, Debug)]
+struct Reach {
+    /// The furthest end of it and those before it.
+    end: i64,
+    /// The earliest start of it and those after it.
+    start: i64,
+}
+
+impl Reach {
+    fn of(ranges: &[LineRange]) -> Vec<Self> {
+        let mut end = FROM_CONFIG;
+        let ends = ranges.iter().map(|range| {
+            end = end.max(range.last);
+            Self {
+                end,
+                start: range.first,
+            }
+        });
+        let mut all: Vec<Self> = ends.collect();
+        let mut start = TO_THE_END;
+        for reach in all.iter_mut().rev() {
+            start = start.min(reach.start);
+            reach.start = start;
+        }
+        all
+    }
+}
+
+/// So many ranges are as fast to go through as to search.
+const FEW: usize = 16;
+
 const FROM_CONFIG: i64 = i64::MIN;
 const TO_THE_END: i64 = i64::MAX;
 
 #[derive(Clone, Debug, Default)]
 struct Analysis {
     ranges: Vec<LineRange>,
-    /// Where it was switched off and not yet on again.
-    open: Option<(i64, Option<usize>)>,
+    open: Option<Open>,
 }
+
+/// Where a cop was switched off and not yet on again, and the directive.
+type Open = (i64, Option<usize>);
 
 impl Analysis {
     fn close(&mut self, last: i64) {
@@ -258,6 +292,8 @@ pub(crate) struct Directives {
     /// By cop, in the order RuboCop meets them.
     ranges: Vec<(String, Vec<LineRange>)>,
     by_cop: HashMap<String, usize>,
+    /// For the cops in `ranges` that have many, so that a lookup is a search.
+    reaches: HashMap<usize, Vec<Reach>>,
     /// `-next` directives with no statement after them.
     detached: Vec<usize>,
     opted_in: Vec<String>,
@@ -317,6 +353,7 @@ impl Directives {
 
         let mut ranges = Vec::new();
         let mut by_cop = HashMap::new();
+        let mut reaches = HashMap::new();
         let always_runs = cops.config.is_switched_on(NO_DIRECTIVES);
         for (name, mut analysis) in analyzer.names.into_iter().zip(analyzer.analyses) {
             if *name == *NO_DIRECTIVES && always_runs {
@@ -324,11 +361,15 @@ impl Directives {
             }
             analysis.close(TO_THE_END);
             by_cop.insert(name.to_string(), ranges.len());
+            if analysis.ranges.len() > FEW {
+                reaches.insert(ranges.len(), Reach::of(&analysis.ranges));
+            }
             ranges.push((name.to_string(), analysis.ranges));
         }
         Self {
             ranges,
             by_cop,
+            reaches,
             detached: analyzer.detached,
             warnings: analyzer.warnings,
             opted_in,
@@ -352,9 +393,16 @@ impl Directives {
     }
 
     fn suppressing(&self, cop: &str, first: u32, last: u32) -> Option<&LineRange> {
-        self.ranges_of(cop)
-            .iter()
-            .find(|range| range.last >= i64::from(first) && range.first <= i64::from(last))
+        let index = *self.by_cop.get(cop)?;
+        let (first, last) = (i64::from(first), i64::from(last));
+        let mut ranges = &self.ranges[index].1[..];
+        if let Some(reaches) = self.reaches.get(&index) {
+            let from = reaches.partition_point(|reach| reach.end < first);
+            let size = reaches[from..].partition_point(|reach| reach.start <= last);
+            ranges = &ranges[from..from + size];
+        }
+        let mut ranges = ranges.iter();
+        ranges.find(|range| range.last >= first && range.first <= last)
     }
 
     fn ranges_of(&self, cop: &str) -> &[LineRange] {
@@ -395,7 +443,8 @@ struct Analyzer<'a> {
     names: Vec<Arc<str>>,
     by_cop: HashMap<Arc<str>, usize>,
     analyses: Vec<Analysis>,
-    stack: Vec<Vec<Analysis>>,
+    /// What was off at each `push`.
+    stack: Vec<Vec<Option<Open>>>,
     detached: Vec<usize>,
     warnings: Vec<String>,
 }
@@ -428,7 +477,8 @@ impl Analyzer<'_> {
                     }
                 }
                 Mode::Push => {
-                    self.stack.push(self.analyses.clone());
+                    let open = self.analyses.iter().map(|analysis| analysis.open);
+                    self.stack.push(open.collect());
                     for (sign, name) in self.signed(directive) {
                         let analysis = self.of(&name);
                         if sign == '+' && analysis.open.is_some() {
@@ -445,7 +495,7 @@ impl Analyzer<'_> {
                     };
                     for (i, analysis) in self.analyses.iter_mut().enumerate() {
                         analysis.close(line - 1);
-                        let open = before.get(i).and_then(|before| before.open);
+                        let open = before.get(i).copied().flatten();
                         analysis.open = open.map(|(_, directive)| (line, directive));
                     }
                 }

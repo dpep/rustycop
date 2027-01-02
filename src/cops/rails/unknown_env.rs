@@ -1,6 +1,6 @@
 //! Adapted from rubocop-rails' `rails/unknown_env.rb` (MIT, Copyright (c) 2012-26 Bozhidar Batsov).
 
-use crate::cops::support::name_similarity::similar_names;
+use crate::cops::support::name_similarity::KnownNames;
 use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Value};
 
 pub(crate) fn def() -> CopDef {
@@ -85,8 +85,8 @@ impl UnknownEnv {
     }
 
     fn message(&self, name: &str) -> String {
-        let known: Vec<&str> = self.environments.iter().map(String::as_str).collect();
-        let similar = similar_names(name, &known).join(", ");
+        let known = KnownNames::new(self.environments.iter().map(String::as_str));
+        let similar = known.like(name).collect::<Vec<_>>().join(", ");
         match similar.is_empty() {
             true => format!("Unknown environment `{name}`."),
             false => format!("Unknown environment `{name}`. Did you mean `{similar}`?"),

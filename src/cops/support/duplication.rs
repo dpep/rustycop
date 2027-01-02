@@ -3,6 +3,7 @@
 use crate::plugin::{Literal, Node};
 
 use rustc_hash::FxHasher;
+use std::collections::HashMap;
 use std::hash::{Hash, Hasher};
 
 /// Comparing so many nodes with each other is cheaper than sorting them.
@@ -51,6 +52,35 @@ fn by_digest<'a>(nodes: Vec<Node<'a>>, digest: &impl Fn(Node<'a>) -> u64) -> Vec
         .filter(|same| same.len() > 1);
     same.map(|same| same.iter().map(|(_, node)| *node).collect())
         .collect()
+}
+
+/// A hash with nodes as keys, where the same code is the same key.
+pub struct ByCode<'a, V>(HashMap<u64, Vec<(Node<'a>, V)>>);
+
+impl<'a, V> ByCode<'a, V> {
+    pub fn get(&self, node: Node<'_>) -> Option<&V> {
+        let mut known = self.0.get(&digest_of(node))?.iter();
+        known.find_map(|(key, value)| key.same_code(node).then_some(value))
+    }
+}
+
+/// Of equal keys, the last one's value counts.
+impl<'a, V> FromIterator<(Node<'a>, V)> for ByCode<'a, V> {
+    fn from_iter<I: IntoIterator<Item = (Node<'a>, V)>>(entries: I) -> Self {
+        let mut known: HashMap<u64, Vec<(Node<'a>, V)>> = HashMap::new();
+        for (node, value) in entries {
+            let same = known.entry(digest_of(node)).or_default();
+            match same.iter_mut().find(|(key, _)| key.same_code(node)) {
+                Some(entry) => entry.1 = value,
+                None => same.push((node, value)),
+            }
+        }
+        Self(known)
+    }
+}
+
+fn digest_of(node: Node<'_>) -> u64 {
+    digest(((), std::iter::once(node)), usize::MAX)
 }
 
 fn compare<'a, K: PartialEq, P: Iterator<Item = Node<'a>>>(

@@ -4,6 +4,7 @@ use crate::cops::support::range_help;
 use crate::plugin::{
     Comment, Cop, CopDef, Cx, Directive, FileDirectives, Fixer, Interests, Mode, RubyRegex,
 };
+use std::collections::HashMap;
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Style/DirectiveScope", |_| Ok(DirectiveScope))
@@ -18,10 +19,13 @@ impl Cop for DirectiveScope {
 
     fn on_start<'a>(&self, cx: &mut Cx<'a>) {
         let directives = cx.directives();
+        let (ends, pops) = (&last_lines(directives), &balancing_pops(directives));
         for directive in directives.iter().filter(|d| d.comment.alone) {
             let scope = Scope {
                 directive,
                 directives,
+                ends,
+                pops,
             };
             match directive.mode {
                 Mode::Disable => scope.check_disable(cx),
@@ -33,15 +37,55 @@ impl Cop for DirectiveScope {
     }
 }
 
-/// A directive that may open a scope of one statement.
-struct Scope<'a> {
-    directive: &'a Directive,
-    directives: FileDirectives<'a>,
+/// By where a directive's comment starts, the line where all that it switches off is on
+/// again, if there is one.
+type Ends = HashMap<u32, Option<u32>>;
+
+fn last_lines(directives: FileDirectives<'_>) -> Ends {
+    let mut ends = Ends::new();
+    for lines in directives.disabled_lines() {
+        if let Some(directive) = lines.directive {
+            let end = ends.entry(directive.comment.span.start);
+            let end = end.or_insert(lines.last);
+            if *end != lines.last {
+                *end = None;
+            }
+        }
+    }
+    ends
 }
 
-impl<'a> Scope<'a> {
+/// By where the comment of a `push` starts, the `pop` that belongs to it.
+type Pops<'a> = HashMap<u32, &'a Directive>;
+
+fn balancing_pops(directives: FileDirectives<'_>) -> Pops<'_> {
+    let (mut pops, mut open) = (Pops::new(), Vec::new());
+    for directive in directives.iter() {
+        match directive.mode {
+            Mode::Push => open.push(directive.comment.span.start),
+            Mode::Pop => pops.extend(open.pop().map(|push| (push, directive))),
+            _ => {}
+        }
+    }
+    pops
+}
+
+/// A directive that may open a scope of one statement.
+struct Scope<'a, 'e> {
+    directive: &'a Directive,
+    directives: FileDirectives<'a>,
+    ends: &'e Ends,
+    pops: &'e Pops<'a>,
+}
+
+impl<'a> Scope<'a, '_> {
     fn check_disable(&self, cx: &mut Cx<'a>) {
-        let Some(closing) = self.last_line().and_then(|line| self.closing_at(line)) else {
+        let end = self.ends.get(&self.directive.comment.span.start);
+        let Some(closing) = end
+            .copied()
+            .flatten()
+            .and_then(|line| self.closing_at(line))
+        else {
             return;
         };
         let enables = matches!(closing.mode, Mode::Enable | Mode::EnableNext);
@@ -58,7 +102,7 @@ impl<'a> Scope<'a> {
     }
 
     fn check_push(&self, cx: &mut Cx<'a>) {
-        let Some(pop) = self.balancing_pop() else {
+        let Some(pop) = self.pops.get(&self.directive.comment.span.start) else {
             return;
         };
         if !pop.comment.alone || self.closing_at(pop.comment.line).is_none() {
@@ -129,7 +173,11 @@ impl<'a> Scope<'a> {
     }
 
     fn at_line(&self, line: u32) -> Option<&'a Directive> {
-        self.directives.iter().find(|d| d.comment.line == line)
+        // They are in order.
+        let all = self.directives.iter().as_slice();
+        let at = all.partition_point(|directive| directive.comment.line < line);
+        all.get(at)
+            .filter(|directive| directive.comment.line == line)
     }
 
     /// The directive on this line, if the one statement between it and ours is all there
@@ -141,42 +189,14 @@ impl<'a> Scope<'a> {
         is_only.then_some(closing)
     }
 
-    /// The line where all that our directive switches off is on again.
-    fn last_line(&self) -> Option<u32> {
-        let lines = self.directives.disabled_lines();
-        let mut ends = lines
-            .filter(|lines| lines.directive.is_some_and(|d| self.is(d)))
-            .map(|lines| lines.last);
-        let end = ends.next()?;
-        end.filter(|_| ends.all(|other| other == end))
-    }
-
-    fn is(&self, other: &Directive) -> bool {
-        self.directive.comment == other.comment
-    }
-
-    fn balancing_pop(&self) -> Option<&'a Directive> {
-        let mut depth = 0;
-        let line = self.directive.comment.line;
-        for directive in self.directives.iter().filter(|d| d.comment.line > line) {
-            match directive.mode {
-                Mode::Push => depth += 1,
-                Mode::Pop if depth == 0 => return Some(directive),
-                Mode::Pop => depth -= 1,
-                _ => {}
-            }
-        }
-        None
-    }
-
     /// `closed_open_disables?`, for each cop that we name.
     fn interrupts_disabled_lines(&self, closing: &Directive) -> bool {
         let line = self.directive.comment.line;
         self.directives.cops_of(self.directive).iter().all(|name| {
             let name = self.directives.qualify(name.trim(), false);
             let lines = || {
-                let lines = self.directives.disabled_lines();
-                lines.filter(|lines| Some(lines.cop) == name.as_deref())
+                self.directives
+                    .disabled_lines_of(name.as_deref().unwrap_or_default())
             };
             let is_closing = |by: &Directive| by.comment == closing.comment;
             lines().any(|lines| lines.last == Some(line))

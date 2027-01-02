@@ -63,6 +63,8 @@
 - `--no-fallback` no longer calls a `rubocop:disable` comment unnecessary if it is for a cop that only RuboCop has, in
   projects with a version of rubocop-rspec or rubocop-rails that RustyCop matches in part.
 - If RustyCop has a bug that makes it leave a file to RuboCop, a run says so on stderr, with where to report it.
+- **Large generated files** take far less time, those with thousands of unused variables, accessors, directives, `when`
+  branches or corrections, and those with long lines, above all with characters that aren't ASCII.
 
 ## 0.0.3 (2027-01-02)
 

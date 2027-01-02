@@ -16,6 +16,7 @@ pub(crate) use kind::Shape;
 pub use node::{Children, Descendants, Literal, Node, Slot, Slots};
 
 use crate::source::{ByKind, Comment, Source, Span, Token, TokenKind, is_blank};
+use std::collections::HashMap;
 use std::sync::OnceLock;
 
 /// A node's place in its file. Per-file state keeps these, not `Node`s.
@@ -223,6 +224,7 @@ pub struct Ast {
     old_tokens: Vec<Token>,
     warnings: Vec<Diagnostic>,
     scopes: OnceLock<crate::scopes::Table>,
+    statements: OnceLock<HashMap<u32, (NodeId, u32)>>,
 }
 
 impl Ast {
@@ -286,11 +288,32 @@ impl Ast {
         }
         self.warnings.clear();
         self.scopes = OnceLock::new();
+        self.statements = OnceLock::new();
     }
 
     /// The file's variables, worked out on first use.
     pub(crate) fn scope_table(&self) -> &crate::scopes::Table {
         self.scopes.get_or_init(|| crate::scopes::Table::of(self))
+    }
+
+    /// Of the nodes that start on a line, the one that ends on the last line, without
+    /// heredocs. The outermost, if there are several.
+    pub(crate) fn statement_on(&self, line: u32) -> Option<Node<'_>> {
+        let statements = self.statements.get_or_init(|| {
+            let mut statements: HashMap<u32, (NodeId, u32)> = HashMap::new();
+            let nodes = self.root().into_iter().flat_map(Node::each_node);
+            for node in nodes.filter(|node| node.has_span() && node.kind() != Kind::Begin) {
+                let last = node.last_line();
+                let longest = statements.entry(node.first_line());
+                let longest = longest.or_insert((node.id(), last));
+                if last > longest.1 {
+                    *longest = (node.id(), last);
+                }
+            }
+            statements
+        });
+        let (id, _) = statements.get(&line)?;
+        Some(Node::new(self, *id))
     }
 
     fn options(&self) -> prism::Options {

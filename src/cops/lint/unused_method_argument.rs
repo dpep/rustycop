@@ -3,6 +3,7 @@
 
 use crate::cops::support::unused_argument;
 use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Value, Variable};
+use std::cell::LazyCell;
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Lint/UnusedMethodArgument", |config| {
@@ -45,16 +46,19 @@ impl Cop for UnusedMethodArgument {
             if !scope.node().kind().is_any_def() {
                 continue;
             }
-            for variable in scope.variables() {
-                if !variable.is_argument()
-                    || !unused_argument::is_unused(variable)
-                    || self.allows(variable)
-                {
+            let arguments = || scope.variables().filter(|variable| variable.is_argument());
+            let is_any_used = LazyCell::new(|| arguments().any(Variable::is_referenced));
+            for variable in arguments() {
+                if !unused_argument::is_unused(variable) || self.allows(variable) {
                     continue;
                 }
-                cx.offense_with_fix(variable.name_span(), message(variable), |fixer, cx| {
-                    unused_argument::fix(variable, fixer, cx);
-                });
+                cx.offense_with_fix(
+                    variable.name_span(),
+                    message(variable, *is_any_used),
+                    |fixer, cx| {
+                        unused_argument::fix(variable, fixer, cx);
+                    },
+                );
             }
         }
     }
@@ -87,7 +91,7 @@ impl UnusedMethodArgument {
     }
 }
 
-fn message(variable: Variable<'_>) -> String {
+fn message(variable: Variable<'_>, is_any_used: bool) -> String {
     let name = variable.name();
     let mut message = format!("Unused method argument - `{name}`.");
     if !variable.is_keyword_argument() {
@@ -96,13 +100,11 @@ fn message(variable: Variable<'_>) -> String {
              won't be used. If it's unnecessary, remove it."
         );
     }
-    let scope = variable.scope();
-    let mut arguments = scope.variables().filter(|variable| variable.is_argument());
-    if !arguments.any(Variable::is_referenced) {
+    if !is_any_used {
         message += &format!(
             " You can also write as `{}(*)` if you want the method to accept any arguments but \
              don't care about them.",
-            scope.node().method_name().unwrap_or_default()
+            variable.scope().node().method_name().unwrap_or_default()
         );
     }
     message

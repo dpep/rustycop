@@ -37,6 +37,7 @@ impl Cop for LineContinuationLeadingSpace {
             lines.take(node.line_count() as usize).collect::<Vec<_>>()
         });
         let mut returns = 0;
+        let mut parts = node.children().peekable();
         for line in first..node.last_line() {
             let with_newline = |line: u32| match &raw {
                 Some(lines) => lines[(line - first) as usize].as_ref(),
@@ -44,8 +45,9 @@ impl Cop for LineContinuationLeadingSpace {
             };
             let (one, two) = (with_newline(line), with_newline(line + 1));
             returns += i64::from(one.ends_with("\r\n"));
-            let is_inside = |part: Node<'_>| (part.first_line()..part.last_line()).contains(&line);
-            if !one.ends_with("\\\n") || node.children().any(is_inside) {
+            while parts.next_if(|part| part.last_line() <= line).is_some() {}
+            let is_inside = parts.peek().is_some_and(|part| part.first_line() <= line);
+            if !one.ends_with("\\\n") || is_inside {
                 continue;
             }
             let (ending, beginning) = (Ending::of(one), Beginning::of(two));

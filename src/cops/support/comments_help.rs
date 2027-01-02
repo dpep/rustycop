@@ -1,7 +1,7 @@
 //! Comments on a node's lines: RuboCop's `CommentsHelp`.
 
 use super::parentheses::has_parentheses;
-use crate::plugin::{Cx, Kind, Node, Part, Slot, Span};
+use crate::plugin::{Cx, Kind, Node, Part, Span};
 
 /// `contains_comments?`
 pub fn contains_comments(node: Node<'_>, cx: &Cx<'_>) -> bool {
@@ -40,20 +40,17 @@ fn end_line(node: Node<'_>, cx: &Cx<'_>) -> u32 {
     if node.kind() == Kind::If && !node.is_modifier_form() {
         return end_of_branch(node, cx).unwrap_or(node.last_line());
     }
-    let next = |parent: Node<'_>| {
-        let next = parent.slots().nth(node.sibling_index()? + 1)?;
-        match next {
-            Slot::Node(next) if next.has_span() => Some(next.first_line()),
-            _ => None,
-        }
-    };
     let Some(parent) = node.parent() else {
         return node.last_line();
     };
-    next(parent).unwrap_or_else(|| match parent.loc(Part::End) {
-        Some(end) => cx.line(end.start),
-        None => parent.first_line(),
-    })
+    let next = node.node_after().filter(|next| next.has_span());
+    next.map_or_else(
+        || match parent.loc(Part::End) {
+            Some(end) => cx.line(end.start),
+            None => parent.first_line(),
+        },
+        Node::first_line,
+    )
 }
 
 /// Where the first branch of an `if` ends.

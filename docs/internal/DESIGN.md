@@ -367,6 +367,8 @@ RuboCop's options, formats and exit codes keep their meaning. `--profile` is an 
 - **Corrections count:** the comparison includes each offense's edits, in characters.
 - **Performance gate:** exact callback counts per cop, in `tests/callbacks.rs`. `examples/bench.rs --built-in`
   counts each cop's instructions, for a person to read.
+- **Large files:** `tests/growth.rs` lints code that repeats one shape, at two sizes, and fails if the work grows much
+  faster than the code. Where RuboCop's own way has to, the shape's entry says why.
 
 ### D9. Performance budget
 
