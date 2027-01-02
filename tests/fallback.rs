@@ -153,7 +153,15 @@ fn a_cache_is_verified_only_if_it_had_something() {
     let project = Project::new("verify");
     let report = project.run(
         "",
-        &["-f", "json", "--display-suppressed", "--cache", "false"],
+        &[
+            "-f",
+            "json",
+            "--display-suppressed",
+            "--cache",
+            "false",
+            "a.rb",
+            "b.rb",
+        ],
     );
     std::fs::write(project.root.join("bin/report"), report.stdout).unwrap();
     for cached in [
