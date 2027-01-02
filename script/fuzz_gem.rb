@@ -16,6 +16,7 @@ module GemExamples
     @cop = cop
     files = [GEM, "ours-#{GEM}"].map { |set| File.join(Examples::FIXTURES, set, "#{cop}.json") }.select { |path| File.exist?(path) }
     @examples = files.flat_map { |path| JSON.parse(File.read(path))["examples"] }.filter_map { |example| sample(example) }
+    @names = []
   end
 
   private
