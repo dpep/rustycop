@@ -2,10 +2,42 @@
 
 ## Unreleased
 
+### New
+
+- `rubocop` hands its run to RustyCop with `require: rustycop/takeover` in `.rubocop.yml`, now with `--stdin` too. See
+  [docs/keep-calling-rubocop.md](docs/keep-calling-rubocop.md).
+- Claude Code can hear of the offenses in an edit right away, and of what is left when it is done, and knows how to
+  work with cops and config: [install the plugin](docs/claude-code.md).
+- `--changed`, `--max-offenses-per-cop`, `--display-only-safe-correctable` and `--report-unused-todo-entries` no longer
+  have RuboCop run the whole command.
+- `--no-fallback` also reports what is known of RuboCop's part from earlier runs, without starting it. With `--cache false`
+  it runs native cops only, as before.
+
+### Faster
+
+- Runs over a project that was linted before take about a quarter less CPU where RuboCop's cops count too. They need
+  memory for all source files at once.
+- RuboCop starts sooner after the first run, as when it confirms an offense in a file that you edited.
+- A run after the first takes about 0.1 s less where RuboCop's cops run natively from their Ruby code.
+- A first run with many plugin cops takes less CPU.
+
+### Closer to RuboCop
+
+- `Lint/RedundantCopDisableDirective` no longer calls a directive redundant that `Layout/LineContinuationLeadingSpace`
+  needs after a line that ends in `%q(…) \`, or `Layout/MultilineMethodCallBraceLayout` in `a(b(<<~C, d`.
+- `Style/BlockDelimiters` leaves a commented-out directive after a block's `}` where it is, and `Layout/LineLength`
+  measures a line of a `=begin` comment or with two directives as RuboCop does.
+- `-f offenses` and todo files say that a plugin's cop can correct even if Ruby didn't start.
+- Files that the parser gem can't read are left to RuboCop, which reports the syntax error: below Ruby 3.3 those with
+  `a (b; c)` or a `=begin` comment right before a method's name, below 3.1 those with `def a = b c` or `def a(&)`, and
+  on older targets those with syntax that is newer, such as `&.` below 2.3 or `rescue` in a block below 2.5.
+- Below Ruby 3.3, a comment that ends with two `\r` keeps the first, as in the parser gem.
+
+### Native cops
+
 - Cops of rubocop-rspec can be native, with its versions 3.10.0 to 3.12.0 and RuboCop 1.92.0 to 1.93.0. `RSpec/Focus` is
   the first. With any other version they run in Ruby, as they do for a project that takes the gem from a path or from
   git, or that changes its code.
-- `-f offenses` and todo files say that a plugin's cop can correct even if Ruby didn't start.
 - These 89 cops are native too: `Bundler/DuplicatedGem`, `Bundler/DuplicatedGroup`, `Bundler/GemFilename`,
   `Bundler/InsecureProtocolSource`, `Bundler/OrderedGems`, `Gemspec/DuplicatedAssignment`,
   `Gemspec/OrderedDependencies`, `Gemspec/RequiredRubyVersion`, `Gemspec/RubyVersionGlobalsUsage`,

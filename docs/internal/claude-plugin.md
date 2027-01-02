@@ -48,7 +48,7 @@ claude plugin details rustycop
   Claude deletes them. It judges `Exclude` only, not `Max`, `EnforcedStyle` or `Enabled: false`.
 - *A time budget, or a choice of cops.* What takes time is starting Ruby, not the number of cops. Without Ruby,
   everything that is known fits.
-- *A daemon, or an MCP server* as RuboCop has. Loading config takes 20 ms. It would be worth it if that grew.
+- *A daemon, or an MCP server* as RuboCop has. It would save loading the config, which is too fast to matter.
 - *`--display-only-failed`*, the one option on [RuboCop's page for
   agents](https://docs.rubocop.org/rubocop/latest/usage/ai_agents.html) that isn't native. It is for `-f junit` only,
   which is RuboCop's.

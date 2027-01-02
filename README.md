@@ -28,6 +28,19 @@ The gem comes ready-built for macOS and Linux, on ARM and x86-64. Elsewhere, and
 
 If your `Gemfile.lock` was written on a Mac and CI runs Linux, add its platform: `bundle lock --add-platform x86_64-linux-gnu`.
 
+## Use
+
+Run `rustycop` where you would run `rubocop`:
+
+```sh
+rustycop
+rustycop app/models --only Style/StringLiterals
+rustycop --format json
+rustycop --explain GuardClause    # what a cop does, and why it is on or off here
+```
+
+It reads the same `.rubocop.yml`, todo files, cops from gems and `rubocop:disable` comments. It prints the same output and has the same exit codes. Options and formats that it doesn't have itself, such as `--lsp` or `-f junit`, run your project's RuboCop. `rustycop --help` lists what it has.
+
 ## Keep typing `rubocop`
 
 You don't have to change a command to use it. There are two ways to run it:
@@ -52,26 +65,17 @@ require: rustycop/takeover
 - **RuboCop carries on** if the program is missing or can't run, and says why.
 - **`RUSTYCOP_TAKEOVER=off` turns it off**, for one run or for good.
 
-With nothing changed since the last run, checking discourse, an open-source Rails app, takes 5.2 seconds of CPU time instead of 14.6. That's a prototype on one machine. First runs are slow either way, and it gets faster as more cops are ported.
+With nothing changed since the last run, it took less than half of RuboCop's CPU time on two open-source Rails apps. First runs are slow either way: see [the measurements](https://github.com/dpep/rustycop/blob/main/docs/keep-calling-rubocop.md#speed).
 
 [Keep calling rubocop](https://github.com/dpep/rustycop/blob/main/docs/keep-calling-rubocop.md) has the setup in full, versions, CI and what stays with RuboCop.
 
-## Use
+## Claude Code
 
-Run `rustycop` where you would run `rubocop`:
-
-```sh
-rustycop
-rustycop app/models --only Style/StringLiterals
-rustycop --format json
-rustycop --explain GuardClause    # what a cop does, and why it is on or off here
-```
-
-It reads the same `.rubocop.yml`, todo files, cops from gems and `rubocop:disable` comments. It prints the same output and has the same exit codes. Options and formats that it doesn't have itself, such as `--lsp` or `-f junit`, run your project's RuboCop. `rustycop --help` lists what it has.
+A plugin for [Claude Code](https://code.claude.com/docs) lints what Claude edits, right after each edit and again when it is done. [Set it up](https://github.com/dpep/rustycop/blob/main/docs/claude-code.md).
 
 ## How it works
 
-- **294 cops run natively**, among them about two thirds of those that are on by default. Each file is parsed once, all native cops share one pass over it, and files run in parallel. The [changelog](https://github.com/dpep/rustycop/blob/main/CHANGELOG.md) lists the cops.
+- **Most of RuboCop's cops run natively.** Each file is parsed once, all native cops share one pass over it, and files run in parallel. `rustycop --explain COP` says who runs a cop.
 - **RuboCop runs the rest**, your custom cops included. The results are cached, so a repeated run with no changes doesn't start Ruby.
 - **Your project needs RuboCop in its bundle.** The first run has to wait for it, so don't expect that one to be much faster.
 - **RuboCop 1.93.0 is the reference.** 1.88.0 to 1.92.3 are supported too, with fewer native cops. With any other version, RuboCop runs the whole command.
