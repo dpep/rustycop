@@ -271,7 +271,7 @@ module Rustycop
 
   # Code outside RuboCop that changes RuboCop.
   class Patches
-    # Only read when corrections are applied.
+    # `paired` looks at what these say.
     HARMLESS = %i[autocorrect_incompatible_with].freeze
     # Goes in front of all cops, or of each. route.rs knows what it does.
     SKIPPABLE = %r{/lib/rubocop/rails/migration_file_skippable\.rb\z}.freeze
@@ -294,7 +294,7 @@ module Rustycop
 
         file = elsewhere || constant_in(cop) || method_in(cop) || class_method_in(cop)
         [badge.to_s, file] if file
-      end + RELEASED.flat_map { |gem, version, *cops| changed_in(gem, version, cops) }
+      end + RELEASED.flat_map { |gem, version, *cops| changed_in(gem, version, cops) } + paired(loaded)
     end
 
     # Changes to what all cops share, as `RuboCop::Cop::Base` in `file`.
@@ -321,6 +321,27 @@ module Rustycop
     end
 
     private
+
+    # Cops that outside code keeps from correcting in one round with others. That matters if rustycop
+    # has both: any correction of a cop that it lacks is for RuboCop, with the whole file.
+    def paired(loaded)
+      homes = RELEASED.filter_map { |gem, *| Gem.loaded_specs[gem] }.map { |gem| "#{@origins.real(gem.full_gem_path)}/" }
+      loaded.filter_map do |badge, cop|
+        next unless NATIVE[badge.to_s]
+
+        said = own = cop.method(:autocorrect_incompatible_with)
+        files = []
+        while own && (file = foreign(own.source_location))
+          files << file
+          own = own.super_method
+        end
+        # What a released gem says is in rustycop's own list.
+        next unless (file = files.find { |path| !path.start_with?(*homes) })
+
+        now, before = [said, own].map { |list| list&.call.to_a }
+        [badge.to_s, file] if ((now | before) - (now & before)).any? { |other| NATIVE[other.cop_name] }
+      end
+    end
 
     # Those of a gem's cops that are not as they were released. What its other modules do is for
     # all of them.

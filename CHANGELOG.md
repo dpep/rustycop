@@ -42,6 +42,11 @@
   `RSpec/VoidExpect`. `ExcessiveDocstringSpacing` and `ScatteredSetup` are for 3.12.0 alone. `MultipleExpectations`,
   `MultipleMemoizedHelpers`, `OverwritingSetup`, `RepeatedSubjectCall` and `VoidExpect` have 3.10.0 too.
 
+### Closer to RuboCop
+
+- `-a` and `-A` keep two cops from correcting in one round if a project's own code says so, by changing
+  `autocorrect_incompatible_with`.
+
 ## 0.0.3 (2027-01-02)
 
 ### New

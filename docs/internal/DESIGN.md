@@ -268,6 +268,8 @@ depends on which files one process inspects, and in which order.
 `fallback/route.rs` decides, with a reason that `--profile` prints.
 
 - A cop stays with RuboCop if the project changed it, and where a directive switches it on.
+- It also does if code of the project or of another gem keeps it from correcting in one round with another cop that
+  runs here.
 - **A cop can give up on a file** with `cx.hand_over`. If the cop is native, or the file can't be read here, RuboCop
   inspects the whole file.
 - **A cop that exists only in Rust has nobody to stand in for it.** Its offenses go beside RuboCop's report, and if it

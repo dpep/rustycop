@@ -1384,3 +1384,43 @@ rspec_unknown:
       gem 'rubocop', '1.93.0'
       gem 'rubocop-rspec', '3.7.0'
   runs: *rspec_runs
+
+incompatible:
+  # Cops that don't correct in the same round: RuboCop's own, as the project says, and a gem's, of which we have one.
+  # Once one of them has moved the other's offense, that is reported again where it is then.
+  files:
+    Gemfile: |
+      source 'https://rubygems.org'
+      gem 'rubocop', '1.93.0'
+      gem 'rubocop-rspec', '3.12.0'
+    .rubocop.yml: |
+      plugins: rubocop-rspec
+      require: ./lib/patch.rb
+      AllCops: {DisabledByDefault: true, SuggestExtensions: false}
+      Layout/EmptyLines: {Enabled: true}
+      Style/StringLiterals: {Enabled: true}
+      RSpec/HooksBeforeExamples: {Enabled: true}
+      RSpec/ScatteredSetup: {Enabled: true}
+    lib/patch.rb: |
+      module Apart
+        def autocorrect_incompatible_with = super + [RuboCop::Cop::Layout::EmptyLines]
+      end
+      RuboCop::Cop::Style::StringLiterals.singleton_class.prepend(Apart)
+    app/a.rb: |
+      a = 1
+
+
+      puts "a"
+    spec/a_spec.rb: |
+      describe A do
+        before { a }
+
+        it { expect(a).to be(b) }
+
+        before { b }
+      end
+  runs:
+    - []
+    - [-a]
+    - [-A]
+    - [-A, spec]
