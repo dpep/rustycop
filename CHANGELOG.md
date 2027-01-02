@@ -31,6 +31,12 @@
   `Style/SelectByKind`, `Style/SelectByRange`, `Style/SelectByRegexp`, `Style/SingleLineDoEndBlock`,
   `Style/StringChars`, `Style/TimeNow` and `Style/YAMLFileRead`.
 
+### Closer to RuboCop
+
+- RuboCop reports the syntax error in more files that only the parser gem rejects, for targets below Ruby 3.3: a name
+  that starts outside ASCII right after the `?` of a ternary, `(;)` after an operator on the line below its dot, and a
+  `=begin` comment right after a heredoc in a call.
+
 ## 0.0.3 (2027-01-02)
 
 ### New

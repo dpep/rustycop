@@ -314,6 +314,7 @@ fn follows_method_name(code: &[u8]) -> bool {
     let is_operator = |byte: &u8| b"=~<>!+-*/%&|^[]`".contains(byte);
     if let Some(start) = before.iter().rposition(|byte| !is_operator(byte)) {
         let (before, operator) = before.split_at(start + 1);
+        let before = before.trim_ascii_end();
         let is_after_dot = before.ends_with(b".") && !before.ends_with(b"..");
         if !operator.is_empty() && (is_after_dot || before.ends_with(b"::")) {
             return true;
@@ -326,7 +327,7 @@ fn follows_method_name(code: &[u8]) -> bool {
     let (before, name) = before.split_at(start.map_or(0, |at| at + 1));
     let is_keyword = |word: &&[u8]| KEYWORDS_BEFORE_A_VALUE.contains(word);
     name.first().is_some_and(|first| !first.is_ascii_digit())
-        && (has_mark || before.ends_with(b".") || !is_keyword(&name))
+        && (has_mark || before.trim_ascii_end().ends_with(b".") || !is_keyword(&name))
 }
 
 /// The keywords after which `(` starts a value, as it does after an operator.
@@ -2326,7 +2327,15 @@ impl<'t> Lower<'t> {
         let subsequent = node.subsequent();
         let id = self.open(Kind::If, 0);
         let Some(keyword) = node.if_keyword_loc() else {
-            self.part(Part::Question, node.then_keyword_loc());
+            let question = node.then_keyword_loc();
+            self.part(Part::Question, question);
+            let next = question.and_then(|it| self.source.get(it.end as usize));
+            if next.is_some_and(|it| !it.is_ascii()) {
+                self.since(
+                    PRISM,
+                    "a letter outside ASCII right after the `?` of a ternary",
+                );
+            }
             if let Some(Any::Else(e)) = subsequent.map(Syn::any) {
                 self.part(Part::Colon, e.else_keyword_loc());
             }
@@ -3096,6 +3105,9 @@ impl<'t> Lower<'t> {
             if lines.any(|line| line.trim_ascii() == text) {
                 self.since(PRISM, "an indented line like the end of its heredoc");
             }
+        }
+        if self.source[closing.end as usize..].starts_with(b"=begin") {
+            self.since(PRISM, "a `=begin` comment right after a heredoc");
         }
         let end = Span::new(closing.start, closing.start + text.len() as u32);
         let id = self.open(kind, 0);
