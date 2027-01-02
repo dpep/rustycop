@@ -16,7 +16,9 @@ It needs rustycop 0.0.2. rustycop is an early preview, so leave it off where a r
 
 2. Run `bundle install`. On macOS and Linux that needs nothing else. Other systems compile the program, which takes
    [Rust](https://rustup.rs) and a C compiler.
-3. Add this line to a file named `.rubocop`, next to `.rubocop.yml`. Options that are already in the file can stay.
+3. Add this line to [`.rubocop`](https://docs.rubocop.org/rubocop/latest/usage/cli_reference.html#command-line-flags),
+   next to [`.rubocop.yml`](https://docs.rubocop.org/rubocop/latest/configuration.html). RuboCop reads its default
+   command-line options from that file. Create it if you have none; options that are already there can stay.
 
    ```text
    -r rustycop/takeover

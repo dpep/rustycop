@@ -41,7 +41,7 @@ The second takes two lines. In the Gemfile, in the same group as `rubocop`:
 gem "rustycop", require: false
 ```
 
-And in a file named `.rubocop`, next to `.rubocop.yml`:
+And in [`.rubocop`](https://docs.rubocop.org/rubocop/latest/usage/cli_reference.html#command-line-flags), RuboCop's file for default command-line options, next to [`.rubocop.yml`](https://docs.rubocop.org/rubocop/latest/configuration.html):
 
 ```text
 -r rustycop/takeover
