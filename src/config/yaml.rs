@@ -26,6 +26,8 @@ pub(crate) fn parse(text: &str) -> Result<Document, String> {
         parser,
         anchors: HashMap::new(),
         duplicates: Vec::new(),
+        depth: 0,
+        aliased: 0,
     };
     let mut root = None;
     loop {
@@ -130,6 +132,23 @@ struct Reader<'r, 'b> {
     parser: Parser<&'r mut &'b [u8]>,
     anchors: HashMap<String, Value>,
     duplicates: Vec<(String, u64, u64)>,
+    depth: usize,
+    /// How many values aliases have stood for.
+    aliased: usize,
+}
+
+/// Far more than any config has. A few aliases of aliases can stand for more values than
+/// memory holds, and deep nesting overflows the stack.
+const MAX_ALIASED: usize = 1_000_000;
+const MAX_DEPTH: usize = 200;
+
+/// Of a value and all those in it.
+fn size(value: &Value) -> usize {
+    1 + match value {
+        Value::List(values) => values.iter().map(size).sum(),
+        Value::Map(map) => map.iter().map(|(_, value)| size(value)).sum(),
+        _ => 0,
+    }
 }
 
 struct Node {
@@ -161,6 +180,16 @@ impl Reader<'_, '_> {
     }
 
     fn value(&mut self, event: Event) -> Result<Node, String> {
+        self.depth += 1;
+        if self.depth > MAX_DEPTH {
+            return Err(format!("more than {MAX_DEPTH} levels of nesting"));
+        }
+        let node = self.value_here(event);
+        self.depth -= 1;
+        node
+    }
+
+    fn value_here(&mut self, event: Event) -> Result<Node, String> {
         let line = event.start_mark.line + 1;
         let collection = |value| Node {
             value,
@@ -170,9 +199,14 @@ impl Reader<'_, '_> {
         };
         match event.data {
             EventData::Alias { anchor } => {
-                let value = self.anchors.get(&anchor).cloned();
-                let value = value.ok_or(format!("An alias referenced an unknown anchor: {anchor}"));
-                Ok(collection(value?))
+                let value = self.anchors.get(&anchor);
+                let value =
+                    value.ok_or(format!("An alias referenced an unknown anchor: {anchor}"))?;
+                self.aliased += size(value);
+                if self.aliased > MAX_ALIASED {
+                    return Err(format!("aliases for more than {MAX_ALIASED} values"));
+                }
+                Ok(collection(value.clone()))
             }
             EventData::Scalar {
                 anchor,
@@ -563,6 +597,18 @@ mod tests {
         assert_eq!(root("# nothing\n"), Value::Null);
         assert!(parse("a: [1\nb: 2\n").is_err());
         assert!(parse("a: 1\n---\nb: [\n").is_err());
+    }
+
+    #[test]
+    fn a_small_text_cannot_use_up_memory_or_stack() {
+        let mut bomb = String::from("a0: &a0 [x, x]\n");
+        for i in 1..40 {
+            let of = i - 1;
+            bomb += &format!("a{i}: &a{i} [*a{of}, *a{of}]\n");
+        }
+        assert!(parse(&bomb).is_err_and(|error| error.contains("aliases")));
+        let deep = "[".repeat(100_000);
+        assert!(parse(&deep).is_err_and(|error| error.contains("nesting")));
     }
 
     /// Recorded from Psych.
