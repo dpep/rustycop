@@ -603,7 +603,7 @@ examples	Layout/MultilineMethodCallBraceLayout c863dbae4fee66e4	1.92.3 1.92.2 1.
 examples	Layout/MultilineMethodCallIndentation 13c902eacbd26e3e	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/MultilineMethodDefinitionBraceLayout 2b11ce270c0c19dc	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/MultilineOperationIndentation 819af772b7ceac7a	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-examples	Layout/RedundantLineBreak 384ffa712a3d934f	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+examples	Layout/RedundantLineBreak 830de148769f4ae4	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/RescueEnsureAlignment 20f39f4da4f254dc	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/SpaceAfterColon c3e4f063a7c65d89	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/SpaceAfterComma 66c49485575b4146	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
