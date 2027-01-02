@@ -175,6 +175,8 @@ fn files_go_one_by_one_where_rubocop_would_take_them_so() {
         &["--cache", "false"][..],
         &["--cache-root", "c2"],
         &["--cache", "false", "--no-parallel"],
+        &["--parallel", "--cache", "false"],
+        &["--parallel", "--fail-fast", "--fail-level", "fatal"],
     ] {
         assert!(goes_serially(args), "{args:?}");
     }

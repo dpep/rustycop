@@ -651,6 +651,11 @@ impl Options {
         out
     }
 
+    /// Whether `--parallel` is on, and not with an option for which RuboCop ignores it.
+    pub(crate) fn may_be_parallel(&self) -> bool {
+        self.parallel && !self.auto_gen_config && !self.fail_fast && self.cache != Some(false)
+    }
+
     /// The options that were given, by RuboCop's keys for them.
     pub(crate) fn rubocops_keys(&self) -> Vec<String> {
         let given = self.given.iter().filter(|name| !OURS.contains(name));

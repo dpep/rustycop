@@ -762,7 +762,7 @@ impl Run<'_> {
             purpose: String::new(),
             options: self.options.for_rubocop(),
             given: self.options.rubocops_keys(),
-            parallel: self.options.parallel && !self.options.auto_gen_config,
+            parallel: self.options.may_be_parallel(),
             paths: self.paths(),
             changed: self.changed.as_ref(),
             cache: self.options.cache,

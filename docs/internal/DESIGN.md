@@ -259,6 +259,8 @@ depends on which files one process inspects, and in which order.
 - **No cop is interpreted in a serial run over several files.** That a cop has a memory can't be seen in a file where it
   only looks something up.
 - **Files left out are those for which RuboCop would call no cop, or that it has in its own cache too.**
+- **A file where the two disagree on whether it parses is asked about twice,** the second time after all others, when
+  reports are out already. A cop that remembers files could see it late.
 - **A parallel run isn't matched here.** What RuboCop finds then depends on how it split the files between workers.
 
 #### Who runs a cop
