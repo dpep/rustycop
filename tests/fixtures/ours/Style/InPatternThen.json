@@ -1,0 +1,51 @@
+{
+"cop": "Style/InPatternThen",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/InPatternThen.rb:1", "ruby": "3.4",
+"source": [
+"case a",
+"in 1; b",
+"in 1 | 2 | 3; c",
+"in (1|2)|3; d",
+"in [4, 5]; e",
+"in 6 if f; g",
+"in 7;",
+"in 8 then h",
+"in 9;",
+"  i",
+"in 10 ; j",
+"in {k:}; l",
+"else; m",
+"end",
+""],
+"offenses": [
+{"at":[2,5,2,5,1],"severity":"convention","message":"Do not use `in 1;`. Use `in 1 then` instead.","correctable":true,"safe":true,"edits":[[11,12," then"]]},
+{"at":[3,13,3,13,1],"severity":"convention","message":"Do not use `in 1 | 2 | 3;`. Use `in 1 | 2 | 3 then` instead.","correctable":true,"safe":true,"edits":[[27,28," then"]]},
+{"at":[4,11,4,11,1],"severity":"convention","message":"Do not use `in (1|2) | 3;`. Use `in (1|2) | 3 then` instead.","correctable":true,"safe":true,"edits":[[41,42," then"]]},
+{"at":[5,10,5,10,1],"severity":"convention","message":"Do not use `in [4, 5];`. Use `in [4, 5] then` instead.","correctable":true,"safe":true,"edits":[[54,55," then"]]},
+{"at":[6,10,6,10,1],"severity":"convention","message":"Do not use `in 6;`. Use `in 6 then` instead.","correctable":true,"safe":true,"edits":[[67,68," then"]]},
+{"at":[11,7,11,7,1],"severity":"convention","message":"Do not use `in 10;`. Use `in 10 then` instead.","correctable":true,"safe":true,"edits":[[105,106," then"]]},
+{"at":[12,8,12,8,1],"severity":"convention","message":"Do not use `in {k:};`. Use `in {k:} then` instead.","correctable":true,"safe":true,"edits":[[116,117," then"]]}]},
+{"spec": "ours/Style/InPatternThen.rb:2", "ruby": "3.4",
+"source": [
+"case a",
+"in 1 |",
+"  2; b",
+"in 3; c; d",
+"end",
+""],
+"offenses": [{"at":[4,5,4,5,1],"severity":"convention","message":"Do not use `in 3;`. Use `in 3 then` instead.","correctable":true,"safe":true,"edits":[[25,26," then"]]}]},
+{"spec": "ours/Style/InPatternThen.rb:3", "ruby": "3.4",
+"source": [
+"case a",
+"in 1 then b; c",
+"end",
+""],
+"offenses": []}
+]
+}

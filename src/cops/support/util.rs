@@ -297,6 +297,21 @@ pub fn only_parameter(block: Node<'_>) -> Option<&str> {
     }
 }
 
+/// The names of a block's two parameters, if it has no other: `a, b` or `_1, _2`.
+pub fn two_parameters(block: Node<'_>) -> Option<(&str, &str)> {
+    if block.kind() == Kind::Numblock {
+        let is_two = |slot| matches!(slot, Slot::Value(Literal::Int(2)));
+        return block.slots().any(is_two).then_some(("_1", "_2"));
+    }
+    let args = block.args().filter(|_| block.kind() == Kind::Block)?;
+    let mut names = args.children().map(|it| match it.kind() {
+        Kind::Arg => it.name(),
+        _ => None,
+    });
+    let both = (names.next()??, names.next()??);
+    names.next().is_none().then_some(both)
+}
+
 /// The only one of these nodes
 pub fn only<'a>(mut nodes: Children<'a>) -> Option<Node<'a>> {
     nodes.next().filter(|_| nodes.is_empty())

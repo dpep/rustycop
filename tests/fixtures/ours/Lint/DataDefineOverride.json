@@ -1,0 +1,28 @@
+{
+"cop": "Lint/DataDefineOverride",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/DataDefineOverride.rb:1", "ruby": "3.4",
+"source": [
+"A = Data.define(:hash, :b, \"to_h\", :==, *c, :\"send\")",
+"::Data.define(:then) { }",
+"B::Data.define(:hash)",
+"Data&.define(:hash)",
+"Data.define",
+"Data.new(:hash)",
+"Data.define(\"class#{1}\", :\"nil?\")",
+"Data.define(d: :hash)",
+""],
+"offenses": [
+{"at":[1,17,1,21,5],"severity":"warning","message":"`:hash` member overrides `Data#hash` and it may be unexpected.","correctable":false},
+{"at":[1,28,1,33,6],"severity":"warning","message":"`\"to_h\"` member overrides `Data#to_h` and it may be unexpected.","correctable":false},
+{"at":[1,36,1,38,3],"severity":"warning","message":"`:==` member overrides `Data#==` and it may be unexpected.","correctable":false},
+{"at":[1,45,1,51,7],"severity":"warning","message":"`:send` member overrides `Data#send` and it may be unexpected.","correctable":false},
+{"at":[2,15,2,19,5],"severity":"warning","message":"`:then` member overrides `Data#then` and it may be unexpected.","correctable":false},
+{"at":[7,26,7,32,7],"severity":"warning","message":"`:nil?` member overrides `Data#nil?` and it may be unexpected.","correctable":false}]}
+]
+}

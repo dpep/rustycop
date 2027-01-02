@@ -1,0 +1,65 @@
+{
+"cop": "Style/KeywordArgumentsMerging",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/KeywordArgumentsMerging.rb:1", "ruby": "3.4",
+"source": [
+"a(**b.merge(c))",
+"a(**b.merge(c, d))",
+"a(**b.merge(c: 1))",
+"a(**b.merge({ c: 1, **d }))",
+"a(1, **b.merge(c), d: 1)",
+"a(d: 1, **b.merge(c))",
+"a(**b.merge)",
+"a(**b&.merge(c))",
+"a&.b(**c.merge(d))",
+"a(**b.merge(c, &d))",
+"a(**b.merge(c) { })",
+"a.b **c.merge(d)",
+"a({**b.merge(c)})",
+"[**b.merge(c)]",
+"a(**b.merge(*c))",
+""],
+"offenses": [
+{"at":[1,5,1,14,10],"severity":"convention","message":"Provide additional arguments directly rather than using `merge`.","correctable":true,"safe":true,"edits":[[2,14,"**b, **c"]]},
+{"at":[2,5,2,17,13],"severity":"convention","message":"Provide additional arguments directly rather than using `merge`.","correctable":true,"safe":true,"edits":[[18,33,"**b, **c, **d"]]},
+{"at":[3,5,3,17,13],"severity":"convention","message":"Provide additional arguments directly rather than using `merge`.","correctable":true,"safe":true,"edits":[[37,52,"**b, c: 1"]]},
+{"at":[4,5,4,26,22],"severity":"convention","message":"Provide additional arguments directly rather than using `merge`.","correctable":true,"safe":true,"edits":[[56,80,"**b,  c: 1, **d "]]},
+{"at":[5,8,5,17,10],"severity":"convention","message":"Provide additional arguments directly rather than using `merge`.","correctable":true,"safe":true,"edits":[[87,99,"**b, **c"]]},
+{"at":[7,5,7,11,7],"severity":"convention","message":"Provide additional arguments directly rather than using `merge`.","correctable":true,"safe":true,"edits":[[131,140,"**b, "]]},
+{"at":[12,7,12,16,10],"severity":"convention","message":"Provide additional arguments directly rather than using `merge`.","correctable":true,"safe":true,"edits":[[222,234,"**c, **d"]]},
+{"at":[13,6,13,15,10],"severity":"convention","message":"Provide additional arguments directly rather than using `merge`.","correctable":true,"safe":true,"edits":[[238,250,"**b, **c"]]},
+{"at":[15,5,15,15,11],"severity":"convention","message":"Provide additional arguments directly rather than using `merge`.","correctable":true,"safe":true,"edits":[[270,283,"**b, ***c"]]}]},
+{"spec": "ours/Style/KeywordArgumentsMerging.rb:2", "ruby": "3.4",
+"source": [
+"a(**b.merge(c), **d.merge(e))",
+"a({**x}, **b.merge(c))",
+"({**x}).y(**b.merge(c))",
+"super(**b.merge(c))",
+""],
+"offenses": [
+{"at":[1,5,1,14,10],"severity":"convention","message":"Provide additional arguments directly rather than using `merge`.","correctable":true,"safe":true,"edits":[[2,14,"**b, **c"]]},
+{"at":[2,12,2,21,10],"severity":"convention","message":"Provide additional arguments directly rather than using `merge`.","correctable":true,"safe":true,"edits":[[33,36,"**b, **c"]]},
+{"at":[3,13,3,22,10],"severity":"convention","message":"Provide additional arguments directly rather than using `merge`.","correctable":true,"safe":true,"edits":[[63,75,"**b, **c"]]}]},
+{"spec": "ours/Style/KeywordArgumentsMerging.rb:3", "ruby": "3.4",
+"source": [
+"a(**b.merge(",
+"  c: 1, # d",
+"  e: 2",
+"))",
+""],
+"offenses": [{"at":[1,5,4,1,29],"severity":"convention","message":"Provide additional arguments directly rather than using `merge`.","correctable":true,"safe":true,"edits":[[2,33,"**b, c: 1, # d\n  e: 2"]]}]},
+{"spec": "ours/Style/KeywordArgumentsMerging.rb:4", "ruby": "3.4",
+"source": [
+"a(**b.merge({}))",
+"a(**b.c.merge(d).merge(e))",
+""],
+"offenses": [
+{"at":[1,5,1,15,11],"severity":"convention","message":"Provide additional arguments directly rather than using `merge`.","correctable":true,"safe":true,"edits":[[2,15,"**b, "]]},
+{"at":[2,5,2,25,21],"severity":"convention","message":"Provide additional arguments directly rather than using `merge`.","correctable":true,"safe":true,"edits":[[19,42,"**b.c.merge(d), **e"]]}]}
+]
+}

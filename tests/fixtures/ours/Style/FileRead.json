@@ -1,0 +1,68 @@
+{
+"cop": "Style/FileRead",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/FileRead.rb:1", "ruby": "3.4",
+"source": [
+"File.open(a).read",
+"File.open(a, \"rb\").read",
+"::File.open(a, \"r+t\", &:read)",
+"File.open(a, &:read)",
+"File.open(a) { |f| f.read }",
+"File.open(a, \"r+b\") { _1.read }",
+"File.open(a) { it.read }",
+"File.open(a) do |f|",
+"  f.read",
+"end",
+""],
+"offenses": [
+{"at":[1,1,1,17,17],"severity":"convention","message":"Use `File.read`.","correctable":true,"safe":true,"edits":[[5,17,"read(a)"]]},
+{"at":[2,1,2,23,23],"severity":"convention","message":"Use `File.binread`.","correctable":true,"safe":true,"edits":[[23,41,"binread(a)"]]},
+{"at":[3,1,3,29,29],"severity":"convention","message":"Use `File.read`.","correctable":true,"safe":true,"edits":[[49,71,"read(a)"]]},
+{"at":[4,1,4,20,20],"severity":"convention","message":"Use `File.read`.","correctable":true,"safe":true,"edits":[[77,92,"read(a)"]]},
+{"at":[5,1,5,27,27],"severity":"convention","message":"Use `File.read`.","correctable":true,"safe":true,"edits":[[98,120,"read(a)"]]},
+{"at":[6,1,6,31,31],"severity":"convention","message":"Use `File.binread`.","correctable":true,"safe":true,"edits":[[126,152,"binread(a)"]]},
+{"at":[7,1,7,24,24],"severity":"convention","message":"Use `File.read`.","correctable":true,"safe":true,"edits":[[158,177,"read(a)"]]},
+{"at":[8,1,10,3,32],"severity":"convention","message":"Use `File.read`.","correctable":true,"safe":true,"edits":[[183,210,"read(a)"]]}]},
+{"spec": "ours/Style/FileRead.rb:2", "ruby": "3.4",
+"source": [
+"File.open(a, \"w\").read",
+"File.open(a).read(1)",
+"File.open(a) { |f| g.read }",
+"File.open(a) { |f, g| f.read }",
+"File.open(a, mode: \"r\").read",
+"File.open(a, \"r\", 1).read",
+"File.open.read",
+"File&.open(a).read",
+"File.open(a)&.read",
+"B::File.open(a).read",
+"File.open(a) { |f| f&.read }",
+"File.open(a) { }",
+"File.open(a, \"r\", &:write)",
+""],
+"offenses": []},
+{"spec": "ours/Style/FileRead.rb:3", "ruby": "3.4",
+"source": [
+"File.open(\"a\", \"r\")",
+"  .read",
+"  .b",
+""],
+"offenses": [{"at":[1,1,2,7,27],"severity":"convention","message":"Use `File.read`.","correctable":true,"safe":true,"edits":[[5,27,"read(\"a\")"]]}]},
+{"spec": "ours/Style/FileRead.rb:4", "ruby": "3.4",
+"source": [
+"File.open(&:read).read",
+"File.open(*a, \"r\").read",
+"File.open a, &:read",
+"b File.open(a).read",
+""],
+"offenses": [
+{"at":[1,1,1,22,22],"severity":"convention","message":"Use `File.read`.","correctable":true,"safe":true,"edits":[[5,22,"read(&:read)"]]},
+{"at":[2,1,2,23,23],"severity":"convention","message":"Use `File.read`.","correctable":true,"safe":true,"edits":[[28,46,"read(*a)"]]},
+{"at":[3,1,3,19,19],"severity":"convention","message":"Use `File.read`.","correctable":true,"safe":true,"edits":[[52,66,"read(a)"]]},
+{"at":[4,3,4,19,17],"severity":"convention","message":"Use `File.read`.","correctable":true,"safe":true,"edits":[[74,86,"read(a)"]]}]}
+]
+}

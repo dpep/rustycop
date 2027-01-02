@@ -1,0 +1,3 @@
+#--- {"source": "a.add_development_dependency \"b\"\na.add_development_dependency \"b\", \"1\", \"2\"\na.add_development_dependency \"b\", \"1\", \"2\", \"3\"\na.add_development_dependency b\na.add_development_dependency \"c\"\na&.add_development_dependency \"b\"\nadd_development_dependency(\"b\")\ngem \"b\"\na.add_development_dependency\na.add_development_dependency \"b#{1}\"\n", "config": {"AllowedGems": ["c"]}, "file": "a.gemspec"}
+#--- {"source": "gem \"b\"\ngem \"b\", \"1\"\ngem \"c\"\na.gem \"b\"\ngem b\na.add_development_dependency \"b\"\n", "config": {"EnforcedStyle": "gemspec", "AllowedGems": ["c"]}, "file": "Gemfile"}
+#--- {"source": "a.add_development_dependency \"b\"\n", "config": {"EnforcedStyle": "gems.rb"}, "file": "a.gemspec"}

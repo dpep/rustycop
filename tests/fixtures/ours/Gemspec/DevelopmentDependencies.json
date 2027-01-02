@@ -1,0 +1,48 @@
+{
+"cop": "Gemspec/DevelopmentDependencies",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "Gemfile",
+"SupportedStyles": ["Gemfile","gems.rb","gemspec"],
+"AllowedGems": [],
+"Include": ["**/*.gemspec","**/Gemfile","**/gems.rb"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Gemspec/DevelopmentDependencies.rb:1", "ruby": "3.4", "file": "a.gemspec", "config": {"Gemspec/DevelopmentDependencies":{"AllowedGems":["c"]}},
+"source": [
+"a.add_development_dependency \"b\"",
+"a.add_development_dependency \"b\", \"1\", \"2\"",
+"a.add_development_dependency \"b\", \"1\", \"2\", \"3\"",
+"a.add_development_dependency b",
+"a.add_development_dependency \"c\"",
+"a&.add_development_dependency \"b\"",
+"add_development_dependency(\"b\")",
+"gem \"b\"",
+"a.add_development_dependency",
+"a.add_development_dependency \"b#{1}\"",
+""],
+"offenses": [
+{"at":[1,1,1,32,32],"severity":"convention","message":"Specify development dependencies in Gemfile.","correctable":false},
+{"at":[2,1,2,42,42],"severity":"convention","message":"Specify development dependencies in Gemfile.","correctable":false},
+{"at":[7,1,7,31,31],"severity":"convention","message":"Specify development dependencies in Gemfile.","correctable":false}]},
+{"spec": "ours/Gemspec/DevelopmentDependencies.rb:2", "ruby": "3.4", "file": "Gemfile", "config": {"Gemspec/DevelopmentDependencies":{"EnforcedStyle":"gemspec","AllowedGems":["c"]}},
+"source": [
+"gem \"b\"",
+"gem \"b\", \"1\"",
+"gem \"c\"",
+"a.gem \"b\"",
+"gem b",
+"a.add_development_dependency \"b\"",
+""],
+"offenses": [
+{"at":[1,1,1,7,7],"severity":"convention","message":"Specify development dependencies in gemspec.","correctable":false},
+{"at":[4,1,4,9,9],"severity":"convention","message":"Specify development dependencies in gemspec.","correctable":false}]},
+{"spec": "ours/Gemspec/DevelopmentDependencies.rb:3", "ruby": "3.4", "file": "a.gemspec", "config": {"Gemspec/DevelopmentDependencies":{"EnforcedStyle":"gems.rb"}},
+"source": [
+"a.add_development_dependency \"b\"",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"convention","message":"Specify development dependencies in gems.rb.","correctable":false}]}
+]
+}

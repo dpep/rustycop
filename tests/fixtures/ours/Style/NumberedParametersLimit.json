@@ -1,0 +1,43 @@
+{
+"cop": "Style/NumberedParametersLimit",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Max": 1,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/NumberedParametersLimit.rb:1", "ruby": "3.4",
+"source": [
+"a { _1 + _2 }",
+"a { _1 }",
+"a { _2 }",
+"a { _1 + _1 + _3 }",
+"a { _1; d = 1; _a = d; _a }",
+"-> { _2; _1 }",
+""],
+"offenses": [
+{"at":[1,1,1,13,13],"severity":"convention","message":"Avoid using more than 1 numbered parameter; 2 detected.","correctable":false},
+{"at":[4,1,4,18,18],"severity":"convention","message":"Avoid using more than 1 numbered parameter; 2 detected.","correctable":false},
+{"at":[6,1,6,13,13],"severity":"convention","message":"Avoid using more than 1 numbered parameter; 2 detected.","correctable":false}],
+"allows": [["limit","Max","2"]]},
+{"spec": "ours/Style/NumberedParametersLimit.rb:2", "ruby": "3.4", "config": {"Style/NumberedParametersLimit":{"Max":2}},
+"source": [
+"a { _1 + _2 }",
+"a { _1 + _2 + _3 }",
+""],
+"offenses": [{"at":[2,1,2,18,18],"severity":"convention","message":"Avoid using more than 2 numbered parameters; 3 detected.","correctable":false}],
+"allows": [["limit","Max","3"]]},
+{"spec": "ours/Style/NumberedParametersLimit.rb:3", "ruby": "3.4", "config": {"Style/NumberedParametersLimit":{"Max":0}},
+"source": [
+"a { _1 }",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"convention","message":"Avoid using more than 0 numbered parameter; 1 detected.","correctable":false}],
+"allows": [["limit","Max","1"]]},
+{"spec": "ours/Style/NumberedParametersLimit.rb:4", "ruby": "3.4", "config": {"Style/NumberedParametersLimit":{"Max":12}},
+"source": [
+"a { [_1, _2, _3, _4, _5, _6, _7, _8, _9] }",
+""],
+"offenses": []}
+]
+}

@@ -1,0 +1,54 @@
+{
+"cop": "Lint/DuplicateMatchPattern",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/DuplicateMatchPattern.rb:1", "ruby": "3.4",
+"source": [
+"case a",
+"in b: 1, c: 2 then 1",
+"in c: 2, b: 1 then 2",
+"in 1 | 2 then 3",
+"in 2 | 1 then 4",
+"in 1 if d then 5",
+"in 1 if d then 6",
+"in 1 unless d then 7",
+"in 1 then 8",
+"in 1 then 9",
+"in [1, 2] then 10",
+"in 1|2 if d then 11",
+"in 2|1 if d then 12",
+"else 13",
+"end",
+""],
+"offenses": [
+{"at":[3,4,3,13,10],"severity":"warning","message":"Duplicate `in` pattern detected.","correctable":false},
+{"at":[5,4,5,8,5],"severity":"warning","message":"Duplicate `in` pattern detected.","correctable":false},
+{"at":[7,4,7,4,1],"severity":"warning","message":"Duplicate `in` pattern detected.","correctable":false},
+{"at":[10,4,10,4,1],"severity":"warning","message":"Duplicate `in` pattern detected.","correctable":false},
+{"at":[13,4,13,6,3],"severity":"warning","message":"Duplicate `in` pattern detected.","correctable":false}]},
+{"spec": "ours/Lint/DuplicateMatchPattern.rb:2", "ruby": "3.4",
+"source": [
+"case a",
+"in [\"x\", \"y\"] then 1",
+"in Foo | Bar then 2",
+"end",
+""],
+"offenses": []},
+{"spec": "ours/Lint/DuplicateMatchPattern.rb:3", "ruby": "3.4",
+"source": [
+"case a",
+"in 1|2|3",
+"in 3|1|2",
+"in A(b:, c:)",
+"in A(c:, b:)",
+"in {b:}",
+"in b:",
+"end",
+""],
+"offenses": [{"at":[7,4,7,5,2],"severity":"warning","message":"Duplicate `in` pattern detected.","correctable":false}]}
+]
+}

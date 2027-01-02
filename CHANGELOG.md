@@ -10,32 +10,43 @@
 
 ### Native cops
 
-- 90 cops that `NewCops: enable` turns on, 126 of 163 so far: `Layout/EmptyLinesAfterModuleInclusion`,
+- The 127 other cops that `NewCops: enable` turns on, so that all 163 of them run natively:
+  `Gemspec/AddRuntimeDependency`, `Gemspec/AttributeAssignment`, `Gemspec/DeprecatedAttributeAssignment`,
+  `Gemspec/DevelopmentDependencies`, `Gemspec/RequireMFA`, `Layout/EmptyLinesAfterModuleInclusion`,
   `Layout/SpaceBeforeBrackets`, `Lint/AmbiguousOperatorPrecedence`, `Lint/AmbiguousRange`, `Lint/ArrayLiteralInRegexp`,
-  `Lint/ConstantOverwrittenInRescue`, `Lint/DuplicateSetElement`, `Lint/EmptyBlock`, `Lint/EmptyClass`,
+  `Lint/ConstantOverwrittenInRescue`, `Lint/DataDefineOverride`, `Lint/DuplicateMatchPattern`,
+  `Lint/DuplicateSetElement`, `Lint/EmptyBlock`, `Lint/EmptyClass`, `Lint/EmptyInPattern`,
   `Lint/HashNewWithKeywordArgumentsAsDefault`, `Lint/IncompatibleIoSelectWithFiberScheduler`,
-  `Lint/LambdaWithoutLiteralBlock`, `Lint/LiteralAssignmentInCondition`, `Lint/NoReturnInBeginEndBlocks`,
-  `Lint/NonAtomicFileOperation`, `Lint/NumericOperationWithConstantResult`, `Lint/OrAssignmentToConstant`,
-  `Lint/RefinementImportMethods`, `Lint/RequireRangeParentheses`, `Lint/RequireRelativeSelfPath`,
-  `Lint/SharedMutableDefault`, `Lint/SuppressedExceptionInNumberConversion`, `Lint/TripleQuotes`,
-  `Lint/UnexpectedBlockArity`, `Lint/UnmodifiedReduceAccumulator`, `Lint/UselessConstantScoping`,
-  `Lint/UselessDefaultValueArgument`, `Lint/UselessNumericOperation`, `Lint/UselessOr`, `Lint/UselessRescue`,
+  `Lint/ItWithoutArgumentsInBlock`, `Lint/LambdaWithoutLiteralBlock`, `Lint/LiteralAssignmentInCondition`,
+  `Lint/NoReturnInBeginEndBlocks`, `Lint/NonAtomicFileOperation`, `Lint/NumericOperationWithConstantResult`,
+  `Lint/OrAssignmentToConstant`, `Lint/RedundantDirGlobSort`, `Lint/RefinementImportMethods`,
+  `Lint/RequireRangeParentheses`, `Lint/RequireRelativeSelfPath`, `Lint/SharedMutableDefault`,
+  `Lint/SuppressedExceptionInNumberConversion`, `Lint/ToEnumArguments`, `Lint/TripleQuotes`,
+  `Lint/UnexpectedBlockArity`, `Lint/UnmodifiedReduceAccumulator`, `Lint/UnreachablePatternBranch`,
+  `Lint/UselessConstantScoping`, `Lint/UselessDefaultValueArgument`, `Lint/UselessDefined`,
+  `Lint/UselessNumericOperation`, `Lint/UselessOr`, `Lint/UselessRescue`, `Lint/UselessRuby2Keywords`,
   `Naming/BlockForwarding`, `Security/CompoundHash`, `Security/IoMethods`, `Style/AmbiguousEndlessMethodDefinition`,
   `Style/ArrayIntersect`, `Style/ArrayIntersectWithSingleElement`, `Style/BitwisePredicate`, `Style/CollectionCompact`,
   `Style/CollectionQuerying`, `Style/CombinableDefined`, `Style/ComparableBetween`, `Style/ComparableClamp`,
-  `Style/DataInheritance`, `Style/DigChain`, `Style/DirEmpty`, `Style/EmptyClassDefinition`, `Style/EmptyHeredoc`,
+  `Style/ConcatArrayLiterals`, `Style/DataInheritance`, `Style/DigChain`, `Style/DirEmpty`,
+  `Style/DocumentDynamicEvalDefinition`, `Style/EmptyClassDefinition`, `Style/EmptyHeredoc`,
   `Style/EmptyStringInsideInterpolation`, `Style/EndlessMethod`, `Style/EnvHome`, `Style/FetchEnvVar`,
-  `Style/FileEmpty`, `Style/HashConversion`, `Style/HashExcept`, `Style/HashFetchChain`, `Style/HashSlice`,
-  `Style/IfWithBooleanLiteralBranches`, `Style/ItAssignment`, `Style/ItBlockParameter`,
-  `Style/MapCompactWithConditionalBlock`, `Style/MapJoin`, `Style/MinMaxComparison`, `Style/NegatedIfElseCondition`,
-  `Style/NegativeArrayIndex`, `Style/NilLambda`, `Style/ObjectThen`, `Style/OpenStructUse`, `Style/OperatorMethodCall`,
-  `Style/PartitionInsteadOfDoubleSelect`, `Style/PredicateWithKind`, `Style/QuotedSymbols`,
-  `Style/RedundantArrayConstructor`, `Style/RedundantConstantBase`, `Style/RedundantDoubleSplatHashBraces`,
-  `Style/RedundantEach`, `Style/RedundantFilterChain`, `Style/RedundantInterpolationUnfreeze`,
+  `Style/FileEmpty`, `Style/FileOpen`, `Style/FileRead`, `Style/FileTouch`, `Style/FileWrite`, `Style/HashConversion`,
+  `Style/HashExcept`, `Style/HashFetchChain`, `Style/HashSlice`, `Style/IfWithBooleanLiteralBranches`,
+  `Style/InPatternThen`, `Style/ItAssignment`, `Style/ItBlockParameter`, `Style/KeywordArgumentsMerging`,
+  `Style/MapCompactWithConditionalBlock`, `Style/MapJoin`, `Style/MapToHash`, `Style/MapToSet`,
+  `Style/MinMaxComparison`, `Style/ModuleMemberExistenceCheck`, `Style/MultilineInPatternThen`,
+  `Style/NegatedIfElseCondition`, `Style/NegativeArrayIndex`, `Style/NestedFileDirname`, `Style/NilLambda`,
+  `Style/NumberedParameters`, `Style/NumberedParametersLimit`, `Style/ObjectThen`, `Style/OpenStructUse`,
+  `Style/OperatorMethodCall`, `Style/PartitionInsteadOfDoubleSelect`, `Style/PredicateWithKind`, `Style/QuotedSymbols`,
+  `Style/ReduceToHash`, `Style/RedundantArrayConstructor`, `Style/RedundantArrayFlatten`, `Style/RedundantConstantBase`,
+  `Style/RedundantCurrentDirectoryInPath`, `Style/RedundantDoubleSplatHashBraces`, `Style/RedundantEach`,
+  `Style/RedundantFilterChain`, `Style/RedundantFormat`, `Style/RedundantInterpolationUnfreeze`,
   `Style/RedundantMinMaxBy`, `Style/RedundantRegexpArgument`, `Style/RedundantRegexpConstructor`,
   `Style/RedundantSelfAssignmentBranch`, `Style/ReturnNilInPredicateMethodDefinition`, `Style/ReverseFind`,
-  `Style/SelectByKind`, `Style/SelectByRange`, `Style/SelectByRegexp`, `Style/SingleLineDoEndBlock`,
-  `Style/StringChars`, `Style/TimeNow` and `Style/YAMLFileRead`.
+  `Style/SafeNavigationChainLength`, `Style/SelectByKind`, `Style/SelectByRange`, `Style/SelectByRegexp`,
+  `Style/SendWithLiteralMethodName`, `Style/SingleLineDoEndBlock`, `Style/StringChars`,
+  `Style/SuperWithArgsParentheses`, `Style/TallyMethod`, `Style/TimeNow` and `Style/YAMLFileRead`.
 - These 9 cops of rubocop-rspec, with its versions 3.11.0 and 3.12.0 and RuboCop 1.92.0 to 1.93.0:
   `RSpec/DescribedClass`, `RSpec/ExcessiveDocstringSpacing`, `RSpec/MessageSpies`, `RSpec/MultipleExpectations`,
   `RSpec/MultipleMemoizedHelpers`, `RSpec/OverwritingSetup`, `RSpec/RepeatedSubjectCall`, `RSpec/ScatteredSetup` and
@@ -44,6 +55,8 @@
 - These 5 cops of rubocop-rails: `Rails/ApplicationController`, `Rails/DeprecatedActiveModelErrorsMethods`,
   `Rails/DynamicFindBy`, `Rails/IndexBy` and `Rails/UnknownEnv`, with its versions 2.34.3 to 2.38.0 and RuboCop 1.93.0
   or, except for 2.35.0 to 2.35.4, 1.92.0 to 1.92.3. `UnknownEnv` runs in Ruby with 2.34.3.
+- Of those that are off unless a project turns them on: `Style/InvertibleUnlessCondition`, `Style/Send` and
+  `Style/UnlessLogicalOperators`.
 
 ### Closer to RuboCop
 
@@ -56,8 +69,9 @@
 - If RuboCop comes from another bundle than the project's, a change of the project's lockfile counts for cops that ask for
   a gem's version, such as `Rails/HttpStatusNameConsistency`.
 - The same for a symbol right after a name (`a = b:c`), `...` without parentheses, code after the `=end` of a comment,
-  a string between newlines after `%`, and a few patterns. Below Ruby 2.7, a `rescue` after `a, b = c` is for the whole
+  `__END__` after a string between newlines (`%`), and a few patterns. Below Ruby 2.7, a `rescue` after `a, b = c` is for the whole
   statement.
+- `Style/AccessorGrouping` counts the `attr_reader` in `class << attr_reader(:a)`.
 - `Style/SymbolArray` keeps what follows a continued line in `%I`, and `Layout/HeredocIndentation` has the whole text of
   a heredoc whose last line starts another, for targets below Ruby 3.3.
 - `--no-fallback` no longer calls a `rubocop:disable` comment unnecessary if it is for a cop that only RuboCop has, in

@@ -1,0 +1,48 @@
+{
+"cop": "Style/SuperWithArgsParentheses",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/SuperWithArgsParentheses.rb:1", "ruby": "3.4",
+"source": [
+"def a",
+"  super b, c",
+"  super   b",
+"  super *b, &c",
+"  super &b",
+"  super b do",
+"  end",
+"  super b: 1",
+"  super(b)",
+"  super()",
+"  super",
+"  super (b), c",
+"  super \\",
+"    b",
+"  super [b]",
+"end",
+""],
+"offenses": [
+{"at":[2,3,2,12,10],"severity":"convention","message":"Use parentheses for `super` with arguments.","correctable":true,"safe":true,"edits":[[13,14,"("],[18,18,")"]]},
+{"at":[3,3,3,11,9],"severity":"convention","message":"Use parentheses for `super` with arguments.","correctable":true,"safe":true,"edits":[[26,29,"("],[30,30,")"]]},
+{"at":[4,3,4,14,12],"severity":"convention","message":"Use parentheses for `super` with arguments.","correctable":true,"safe":true,"edits":[[38,39,"("],[45,45,")"]]},
+{"at":[5,3,5,10,8],"severity":"convention","message":"Use parentheses for `super` with arguments.","correctable":true,"safe":true,"edits":[[53,54,"("],[56,56,")"]]},
+{"at":[6,3,6,9,7],"severity":"convention","message":"Use parentheses for `super` with arguments.","correctable":true,"safe":true,"edits":[[64,65,"("],[66,66,")"]]},
+{"at":[8,3,8,12,10],"severity":"convention","message":"Use parentheses for `super` with arguments.","correctable":true,"safe":true,"edits":[[83,84,"("],[88,88,")"]]},
+{"at":[12,3,12,14,12],"severity":"convention","message":"Use parentheses for `super` with arguments.","correctable":true,"safe":true,"edits":[[125,126,"("],[132,132,")"]]},
+{"at":[13,3,14,5,13],"severity":"convention","message":"Use parentheses for `super` with arguments.","correctable":true,"safe":true,"edits":[[140,147,"("],[148,148,")"]]},
+{"at":[15,3,15,11,9],"severity":"convention","message":"Use parentheses for `super` with arguments.","correctable":true,"safe":true,"edits":[[156,157,"("],[160,160,")"]]}]},
+{"spec": "ours/Style/SuperWithArgsParentheses.rb:2", "ruby": "3.4",
+"source": [
+"def a",
+"  super <<~B, c",
+"    d",
+"  B",
+"end",
+""],
+"offenses": [{"at":[2,3,2,15,13],"severity":"convention","message":"Use parentheses for `super` with arguments.","correctable":true,"safe":true,"edits":[[13,14,"("],[21,21,")"]]}]}
+]
+}

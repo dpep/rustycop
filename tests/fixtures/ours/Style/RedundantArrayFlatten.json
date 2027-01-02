@@ -1,0 +1,41 @@
+{
+"cop": "Style/RedundantArrayFlatten",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/RedundantArrayFlatten.rb:1", "ruby": "3.4",
+"source": [
+"a.flatten.join",
+"a.flatten(1).join(nil)",
+"a&.flatten&.join",
+"a.flatten.join(\",\")",
+"flatten.join",
+"a.flatten(1, 2).join",
+"a.flatten { }.join",
+"a.flatten.b",
+"a.flatten",
+"a",
+"  .flatten",
+"  .join",
+"a::flatten.join",
+"a.flatten.join(nil, 1)",
+"a.b(c.flatten).join",
+"a.flatten.join { }",
+"a.flatten(&b).join",
+"a.flatten().join",
+""],
+"offenses": [
+{"at":[1,2,1,9,8],"severity":"convention","message":"Remove the redundant `flatten`.","correctable":true,"safe":false,"edits":[[1,9,""]]},
+{"at":[2,2,2,12,11],"severity":"convention","message":"Remove the redundant `flatten`.","correctable":true,"safe":false,"edits":[[16,27,""]]},
+{"at":[3,2,3,10,9],"severity":"convention","message":"Remove the redundant `flatten`.","correctable":true,"safe":false,"edits":[[39,48,""]]},
+{"at":[11,3,11,10,8],"severity":"convention","message":"Remove the redundant `flatten`.","correctable":true,"safe":false,"edits":[[154,162,""]]},
+{"at":[13,2,13,10,9],"severity":"convention","message":"Remove the redundant `flatten`.","correctable":true,"safe":false,"edits":[[172,181,""]]},
+{"at":[16,2,16,9,8],"severity":"convention","message":"Remove the redundant `flatten`.","correctable":true,"safe":false,"edits":[[231,239,""]]},
+{"at":[17,2,17,13,12],"severity":"convention","message":"Remove the redundant `flatten`.","correctable":true,"safe":false,"edits":[[250,262,""]]},
+{"at":[18,2,18,11,10],"severity":"convention","message":"Remove the redundant `flatten`.","correctable":true,"safe":false,"edits":[[269,279,""]]}]}
+]
+}

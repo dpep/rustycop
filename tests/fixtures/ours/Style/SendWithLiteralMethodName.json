@@ -1,0 +1,58 @@
+{
+"cop": "Style/SendWithLiteralMethodName",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AllowSend": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/SendWithLiteralMethodName.rb:1", "ruby": "3.4",
+"source": [
+"a.public_send(:b, *c, &d)",
+"a&.public_send(\"b\")",
+"public_send :b",
+"a.public_send(:b,",
+"  # c",
+"  d)",
+"a.public_send :b, c",
+""],
+"offenses": [
+{"at":[1,3,1,25,23],"severity":"convention","message":"Use `b` method call directly instead.","correctable":true,"safe":false,"edits":[[2,13,"b"],[14,18,""]]},
+{"at":[2,4,2,19,16],"severity":"convention","message":"Use `b` method call directly instead.","correctable":true,"safe":false,"edits":[[29,45,"b"]]},
+{"at":[3,1,3,14,14],"severity":"convention","message":"Use `b` method call directly instead.","correctable":true,"safe":false,"edits":[[46,60,"b"]]},
+{"at":[4,3,6,4,26],"severity":"convention","message":"Use `b` method call directly instead.","correctable":true,"safe":false,"edits":[[63,74,"b"],[75,87,""]]},
+{"at":[7,3,7,19,17],"severity":"convention","message":"Use `b` method call directly instead.","correctable":true,"safe":false,"edits":[[92,103,"b"],[104,108,""]]}]},
+{"spec": "ours/Style/SendWithLiteralMethodName.rb:2", "ruby": "3.4",
+"source": [
+"a.public_send(:b=, 1)",
+"a.public_send(:class)",
+"a.public_send(\"class\")",
+"a.public_send(\"b c\")",
+"a.public_send(:\"b#{c}\")",
+"a.public_send(:é)",
+"a.public_send(:b!)",
+"a.public_send(:b) { }",
+"a.public_send(:B, 1)",
+"a.public_send",
+""],
+"offenses": [
+{"at":[3,3,3,22,20],"severity":"convention","message":"Use `class` method call directly instead.","correctable":true,"safe":false,"edits":[[46,66,"class"]]},
+{"at":[7,3,7,18,16],"severity":"convention","message":"Use `b!` method call directly instead.","correctable":true,"safe":false,"edits":[[132,148,"b!"]]},
+{"at":[8,3,8,17,15],"severity":"convention","message":"Use `b` method call directly instead.","correctable":true,"safe":false,"edits":[[151,166,"b"]]},
+{"at":[9,3,9,20,18],"severity":"convention","message":"Use `B` method call directly instead.","correctable":true,"safe":false,"edits":[[173,184,"B"],[185,189,""]]}]},
+{"spec": "ours/Style/SendWithLiteralMethodName.rb:3", "ruby": "3.4", "config": {"Style/SendWithLiteralMethodName":{"AllowSend":false}},
+"source": [
+"a.send(:b)",
+"a.__send__(\"b\", 1)",
+"a.public_send :b",
+"send(:b?)",
+""],
+"offenses": [
+{"at":[1,3,1,10,8],"severity":"convention","message":"Use `b` method call directly instead.","correctable":true,"safe":false,"edits":[[2,10,"b"]]},
+{"at":[2,3,2,18,16],"severity":"convention","message":"Use `b` method call directly instead.","correctable":true,"safe":false,"edits":[[13,21,"b"],[22,27,""]]},
+{"at":[3,3,3,16,14],"severity":"convention","message":"Use `b` method call directly instead.","correctable":true,"safe":false,"edits":[[32,46,"b"]]},
+{"at":[4,1,4,9,9],"severity":"convention","message":"Use `b?` method call directly instead.","correctable":true,"safe":false,"edits":[[47,56,"b?"]]}]}
+]
+}

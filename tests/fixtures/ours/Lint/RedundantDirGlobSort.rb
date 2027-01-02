@@ -1,0 +1,3 @@
+#--- {"source": "Dir.glob(\"a\").sort\nDir[\"a\"].sort\n::Dir.glob(\"a\").sort\nA::Dir[\"a\"].sort\nDir.glob(\"a\", \"b\").sort\nDir.glob(*a).sort\nDir.glob(\"a\").sort { |b| c }\nDir.glob(\"a\").sort(&:b)\nDir[\"a\"].sort.b\na { Dir[\"a\"].sort }\na { b; Dir[\"a\"].sort }\nDir.glob.sort\nDir&.glob(\"a\").sort\nDir.glob(\"a\")&.sort\nDir.glob(\"a\") { |b| }.sort\nDir.glob(\"a\") { |b, c| }.sort\nDir.entries(\"a\").sort\nsort\nDir[\"a\"].sort(1)\n"}
+#--- {"source": "Dir.glob(\"a\")\n   .sort\n   .b\nDir.glob(\"a\") # b\n   .sort\nDir.glob(\"a\") # b\n   .sort.c\nDir.glob(\"a\"). # b\n   sort\n"}
+#--- {"source": "Dir.glob(\"a\")\n   .sort   \nDir.glob(\"a\")\n   # b\n   .sort\nDir[\"a\"] .sort\n"}

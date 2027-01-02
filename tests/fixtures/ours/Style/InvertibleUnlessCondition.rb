@@ -1,0 +1,4 @@
+#--- {"source": "a unless !b\na unless not b\na unless b != c\na unless b.zero?\na unless b.any? { }\na unless b > c && !d\na unless (b.even? || c.odd?) && d.none?\na unless b && c\na unless b < C\na unless b < CC\na unless b < 1\na unless b < D::E\na unless b !~ /c/\na unless b == c\nunless !b\n  a\nelse\n  c\nend\na unless any?\na unless b.any?(c)\na unless b.any? c, d\na unless b&.any?\na unless (!b; c)\na unless b.!=(c)\n"}
+#--- {"source": "a unless !b || !c && !d\na unless !b && !c || !d\na unless !b or (!c and !d)\na unless !(b && c)\na unless !!b\na unless (!b) || ((!c))\na unless ()\na unless !b and !c\n"}
+#--- {"source": "a unless b.none? &&\n  c.odd? # d\na if !b\na unless ! b\na unless b.zero?()\na unless b::zero?\na unless -b.zero?\n"}
+#--- {"source": "a unless b.foo? c\na unless b.baz?\na unless b != c\na unless b.qux?\n", "config": {"InverseMethods": {":foo?": ":bar?", ":qux?": ":quux?"}}}

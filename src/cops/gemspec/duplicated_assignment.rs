@@ -1,6 +1,6 @@
 //! Adapted from RuboCop's `gemspec/duplicated_assignment.rb` (MIT, Copyright (c) Bozhidar Batsov).
 
-use crate::cops::support::gemspec_help::gem_specification;
+use crate::cops::support::gemspec_help::{assigned_attribute, assigned_key, gem_specification};
 use crate::cops::support::range_help::columns_on_first_line;
 use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node};
 
@@ -25,42 +25,24 @@ impl Cop for DuplicatedAssignment {
         let mut methods: Vec<Assignment<'_>> = Vec::new();
         let mut keys: Vec<Assignment<'_>> = Vec::new();
         for node in root.each_node().filter(|it| it.kind() == Kind::Send) {
-            let (Some(receiver), Some(method)) = (node.receiver(), node.method_name()) else {
-                continue;
-            };
-            let is_specification = |it: Node<'_>| {
-                it.kind() == Kind::Lvar
-                    && (it.name() == specification || matches!(it.name(), Some("_1" | "it")))
-            };
-            if is_specification(receiver) && node.is_assignment_method() {
-                let name = method.to_owned();
-                check(
-                    &mut methods,
-                    Assignment {
-                        node,
-                        method,
-                        key: None,
-                    },
-                    name,
-                    cx,
-                );
+            if let Some(method) = assigned_attribute(node, specification) {
+                let assignment = Assignment {
+                    node,
+                    method,
+                    key: None,
+                };
+                check(&mut methods, assignment, method.to_owned(), cx);
             }
-            let is_attribute = receiver.kind() == Kind::Send
-                && !receiver.has_arguments()
-                && receiver.receiver().is_some_and(is_specification);
-            let key = node
-                .first_argument()
-                .filter(|key| method == "[]=" && node.arguments().count() == 2 && key.is_literal());
-            if let (true, Some(key), Some(method)) = (is_attribute, key, receiver.method_name()) {
-                let name = format!("{method}[{}]=", key.source());
+            if let Some((method, key)) = assigned_key(node, specification) {
+                let assignment = Assignment {
+                    node,
+                    method,
+                    key: Some(key),
+                };
                 check(
                     &mut keys,
-                    Assignment {
-                        node,
-                        method,
-                        key: Some(key),
-                    },
-                    name,
+                    assignment,
+                    format!("{method}[{}]=", key.source()),
                     cx,
                 );
             }

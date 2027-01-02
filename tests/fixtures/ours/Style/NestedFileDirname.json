@@ -1,0 +1,30 @@
+{
+"cop": "Style/NestedFileDirname",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/NestedFileDirname.rb:1", "ruby": "3.4",
+"source": [
+"File.dirname(File.dirname(a))",
+"::File.dirname(File.dirname(File.dirname a))",
+"b.dirname(File.dirname(a))",
+"File.dirname(a)",
+"File.dirname(b(File.dirname(a)))",
+"File.dirname(File.dirname(a, 2))",
+"File.dirname(File&.dirname(a))",
+"c(File.dirname(File.dirname(__FILE__)))",
+"File.dirname(a, File.dirname(File.dirname(b)))",
+"dirname File.dirname(a)",
+""],
+"offenses": [
+{"at":[1,6,1,29,24],"severity":"convention","message":"Use `dirname(a, 2)` instead.","correctable":true,"safe":true,"edits":[[5,29,"dirname(a, 2)"]]},
+{"at":[2,8,2,44,37],"severity":"convention","message":"Use `dirname(a, 3)` instead.","correctable":true,"safe":true,"edits":[[37,74,"dirname(a, 3)"]]},
+{"at":[3,3,3,26,24],"severity":"convention","message":"Use `dirname(a, 2)` instead.","correctable":true,"safe":true,"edits":[[77,101,"dirname(a, 2)"]]},
+{"at":[6,6,6,32,27],"severity":"convention","message":"Use `dirname(a, 2)` instead.","correctable":true,"safe":true,"edits":[[156,183,"dirname(a, 2)"]]},
+{"at":[8,8,8,38,31],"severity":"convention","message":"Use `dirname(__FILE__, 2)` instead.","correctable":true,"safe":true,"edits":[[222,253,"dirname(__FILE__, 2)"]]},
+{"at":[10,1,10,23,23],"severity":"convention","message":"Use `dirname(a, 2)` instead.","correctable":true,"safe":true,"edits":[[302,325,"dirname(a, 2)"]]}]}
+]
+}

@@ -1,0 +1,1 @@
+#--- {"source": "File.open(a, \"a\") { }\n::File.open(a, \"a+b\") do end\nFile.open(a, \"a\") { |f| }\nFile.open(a, \"a\") { b }\nFile.open(a, \"w\") { }\nFile.open(a, \"a\", 1) { }\nFile.open(a, \"a\")\nFile.open(*a, \"ab\") { }\nFile.open(a, \"a\") { # b\n}\nb = File.open(a, \"at\") { }\nFile.open(\"a\") { }\nb { File.open(a, \"a\") }\nFile&.open(a, \"a\") { }\n"}

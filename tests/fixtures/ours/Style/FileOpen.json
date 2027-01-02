@@ -1,0 +1,64 @@
+{
+"cop": "Style/FileOpen",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/FileOpen.rb:1", "ruby": "3.4",
+"source": [
+"File.open(a)",
+"b = File.open(a)",
+"@b = File.open(a)",
+"b(File.open(a))",
+"File.open(a).read",
+"File.open(a) { }",
+"File.open(a, &b)",
+"::File.open",
+"File.open(a).b(File.open(a))",
+"b ||= File.open(a)",
+"File.open(a).c = 1",
+"return File.open(a)",
+""],
+"offenses": [
+{"at":[1,1,1,12,12],"severity":"convention","message":"`File.open` without a block may leak a file descriptor; use the block form.","correctable":false},
+{"at":[2,5,2,16,12],"severity":"convention","message":"`File.open` without a block may leak a file descriptor; use the block form.","correctable":false},
+{"at":[5,1,5,12,12],"severity":"convention","message":"`File.open` without a block may leak a file descriptor; use the block form.","correctable":false},
+{"at":[8,1,8,11,11],"severity":"convention","message":"`File.open` without a block may leak a file descriptor; use the block form.","correctable":false},
+{"at":[9,1,9,12,12],"severity":"convention","message":"`File.open` without a block may leak a file descriptor; use the block form.","correctable":false},
+{"at":[9,16,9,27,12],"severity":"convention","message":"`File.open` without a block may leak a file descriptor; use the block form.","correctable":false},
+{"at":[11,1,11,12,12],"severity":"convention","message":"`File.open` without a block may leak a file descriptor; use the block form.","correctable":false}]},
+{"spec": "ours/Style/FileOpen.rb:2", "ruby": "3.4",
+"source": [
+"def a",
+"  File.open(b)",
+"end",
+"def c",
+"  File.open(b)",
+"  1",
+"end",
+"if File.open(a)",
+"  File.open(b)",
+"end",
+""],
+"offenses": [
+{"at":[5,3,5,14,12],"severity":"convention","message":"`File.open` without a block may leak a file descriptor; use the block form.","correctable":false},
+{"at":[9,3,9,14,12],"severity":"convention","message":"`File.open` without a block may leak a file descriptor; use the block form.","correctable":false}]},
+{"spec": "ours/Style/FileOpen.rb:3", "ruby": "3.4",
+"source": [
+"a { File.open(b) }",
+"[File.open(a)]",
+"b = c, File.open(a)",
+"{ a: File.open(b) }",
+"File.open(a)&.read",
+"File&.open(a)",
+"A::File.open(a)",
+""],
+"offenses": [
+{"at":[2,2,2,13,12],"severity":"convention","message":"`File.open` without a block may leak a file descriptor; use the block form.","correctable":false},
+{"at":[4,6,4,17,12],"severity":"convention","message":"`File.open` without a block may leak a file descriptor; use the block form.","correctable":false},
+{"at":[5,1,5,12,12],"severity":"convention","message":"`File.open` without a block may leak a file descriptor; use the block form.","correctable":false}]}
+]
+}

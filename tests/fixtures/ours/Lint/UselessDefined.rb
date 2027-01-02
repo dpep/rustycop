@@ -1,0 +1,1 @@
+#--- {"source": "defined?(\"a\")\ndefined? \"a#{b}\"\ndefined?(:a)\ndefined?(:\"a#{b}\")\ndefined?(a)\ndefined?(\"a\" \"b\")\ndefined?(__FILE__)\ndefined?((:a))\ndefined?(<<~A)\n  b\nA\ndefined?(?a)\ndefined?(:a && b)\n"}

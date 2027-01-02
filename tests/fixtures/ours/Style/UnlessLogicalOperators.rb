@@ -1,0 +1,2 @@
+#--- {"source": "a unless b && c\na unless b && c || d\na unless b and c && d\na unless b || c or d\na unless b || (c && d)\na unless (b && c) || d\na unless !(b && c || d)\na unless e(b && c, d || f)\na unless e(b && (c and d))\nunless b && (c || d)\n  a\nelse\n  g\nend\na if b && c || d\na unless b\na unless (b and c) && d\na unless b && e { c || d }\n"}
+#--- {"source": "a unless b && c\na unless b or c\na unless (b && c)\na unless b\na if b && c\nunless b || c\nend\na unless !b && c || d\n", "config": {"EnforcedStyle": "forbid_logical_operators"}}

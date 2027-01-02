@@ -1,0 +1,72 @@
+{
+"cop": "Gemspec/DeprecatedAttributeAssignment",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Severity": "warning",
+"Include": ["**/*.gemspec"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Gemspec/DeprecatedAttributeAssignment.rb:1", "ruby": "3.4", "file": "a.gemspec",
+"source": [
+"Gem::Specification.new do |s|",
+"  s.date = 1",
+"  s.test_files = 1",
+"end",
+""],
+"offenses": [{"at":[2,3,2,12,10],"severity":"warning","message":"Do not set `date` in gemspec.","correctable":true,"safe":true,"edits":[[30,43,""]]}]},
+{"spec": "ours/Gemspec/DeprecatedAttributeAssignment.rb:2", "ruby": "3.4", "file": "a.gemspec",
+"source": [
+"Gem::Specification.new do |s|",
+"  s.test_files += 1 # a",
+"end",
+""],
+"offenses": [{"at":[2,3,2,19,17],"severity":"warning","message":"Do not set `test_files` in gemspec.","correctable":true,"safe":true,"edits":[[30,54,""]]}]},
+{"spec": "ours/Gemspec/DeprecatedAttributeAssignment.rb:3", "ruby": "3.4", "file": "a.gemspec",
+"source": [
+"Gem::Specification.new do |s|",
+"  s.date += 1",
+"  s.date ||= 1",
+"  s.date",
+"  t.date = 1",
+"  a += 1",
+"end",
+""],
+"offenses": []},
+{"spec": "ours/Gemspec/DeprecatedAttributeAssignment.rb:4", "ruby": "3.4", "file": "a.gemspec",
+"source": [
+"Gem::Specification.new do |s| s.rubygems_version = 1 end",
+""],
+"offenses": [{"at":[1,31,1,52,22],"severity":"warning","message":"Do not set `rubygems_version` in gemspec.","correctable":true,"safe":true,"edits":[[0,57,""]]}]},
+{"spec": "ours/Gemspec/DeprecatedAttributeAssignment.rb:5", "ruby": "3.4", "file": "a.gemspec",
+"source": [
+"::Gem::Specification.new { |(a, b), c| a.date = 1 }",
+""],
+"offenses": []},
+{"spec": "ours/Gemspec/DeprecatedAttributeAssignment.rb:6", "ruby": "3.4", "file": "a.gemspec",
+"source": [
+"Gem::Specification.new do |s|",
+"  s.specification_version = [",
+"    1",
+"  ]",
+"end",
+"Gem::Specification.new(1) do |s|",
+"  s.date = 1",
+"end",
+"Gem::Specification.new do",
+"  _1.date = 1",
+"end",
+""],
+"offenses": [{"at":[2,3,4,3,37],"severity":"warning","message":"Do not set `specification_version` in gemspec.","correctable":true,"safe":true,"edits":[[30,70,""]]}]},
+{"spec": "ours/Gemspec/DeprecatedAttributeAssignment.rb:7", "ruby": "3.4", "file": "a.gemspec",
+"source": [
+"foo do",
+"  Gem::Specification.new do |s|",
+"    s.x = (s.date = 1)",
+"  end",
+"end",
+""],
+"offenses": [{"at":[3,12,3,21,10],"severity":"warning","message":"Do not set `date` in gemspec.","correctable":true,"safe":true,"edits":[[39,62,""]]}]}
+]
+}

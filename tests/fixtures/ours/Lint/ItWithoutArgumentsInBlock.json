@@ -1,0 +1,43 @@
+{
+"cop": "Lint/ItWithoutArgumentsInBlock",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/ItWithoutArgumentsInBlock.rb:1", "ruby": "3.3",
+"source": [
+"a { it }",
+"a { it() }",
+"a { it 1 }",
+"a { self.it }",
+"a { it { } }",
+"a { it(&b) }",
+"it",
+"a { |c| b { it } }",
+"a { it = 1; it }",
+"-> { it }",
+"a { def b; it; end }",
+"a { it.b + it }",
+"a { it do end }",
+""],
+"offenses": [
+{"at":[1,5,1,6,2],"severity":"warning","message":"`it` calls without arguments will refer to the first block param in Ruby 3.4; use `it()` or `self.it`.","correctable":false},
+{"at":[8,13,8,14,2],"severity":"warning","message":"`it` calls without arguments will refer to the first block param in Ruby 3.4; use `it()` or `self.it`.","correctable":false},
+{"at":[10,6,10,7,2],"severity":"warning","message":"`it` calls without arguments will refer to the first block param in Ruby 3.4; use `it()` or `self.it`.","correctable":false},
+{"at":[11,12,11,13,2],"severity":"warning","message":"`it` calls without arguments will refer to the first block param in Ruby 3.4; use `it()` or `self.it`.","correctable":false},
+{"at":[12,5,12,6,2],"severity":"warning","message":"`it` calls without arguments will refer to the first block param in Ruby 3.4; use `it()` or `self.it`.","correctable":false},
+{"at":[12,12,12,13,2],"severity":"warning","message":"`it` calls without arguments will refer to the first block param in Ruby 3.4; use `it()` or `self.it`.","correctable":false}]},
+{"spec": "ours/Lint/ItWithoutArgumentsInBlock.rb:2", "ruby": "3.4",
+"source": [
+"a { it }",
+""],
+"offenses": []},
+{"spec": "ours/Lint/ItWithoutArgumentsInBlock.rb:3", "ruby": "2.7",
+"source": [
+"a { it; c }",
+""],
+"offenses": [{"at":[1,5,1,6,2],"severity":"warning","message":"`it` calls without arguments will refer to the first block param in Ruby 3.4; use `it()` or `self.it`.","correctable":false}]}
+]
+}

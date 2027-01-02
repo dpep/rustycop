@@ -1,0 +1,47 @@
+{
+"cop": "Gemspec/AttributeAssignment",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Include": ["**/*.gemspec"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Gemspec/AttributeAssignment.rb:1", "ruby": "3.4", "file": "a.gemspec",
+"source": [
+"Gem::Specification.new do |s|",
+"  s.metadata = {}",
+"  s.metadata[\"a\"] = 1",
+"  s.metadata[b] = 1",
+"  s.a[:b] = 1",
+"  t.metadata[\"a\"] = 1",
+"  s.metadata[\"a\"] ||= 1",
+"  s.a == 1",
+"  s[:a] = 1",
+"  s[][:a] = 1",
+"  s&.a = 1",
+"end",
+""],
+"offenses": [
+{"at":[3,3,3,21,19],"severity":"convention","message":"Use consistent style for Gemspec attributes assignment.","correctable":false},
+{"at":[10,3,10,13,11],"severity":"convention","message":"Use consistent style for Gemspec attributes assignment.","correctable":false}]},
+{"spec": "ours/Gemspec/AttributeAssignment.rb:2", "ruby": "3.4", "file": "a.gemspec",
+"source": [
+"Gem::Specification.new do",
+"  _1.a = 1",
+"  _1.a[1] = 2",
+"end",
+""],
+"offenses": [{"at":[3,3,3,13,11],"severity":"convention","message":"Use consistent style for Gemspec attributes assignment.","correctable":false}]},
+{"spec": "ours/Gemspec/AttributeAssignment.rb:3", "ruby": "3.4", "file": "a.gemspec",
+"source": [
+"Gem::Specification.new do",
+"  it.a = 1",
+"  it.a[\"b\"] = 2",
+"end",
+"it = 1",
+"it.b = 1",
+""],
+"offenses": [{"at":[3,3,3,15,13],"severity":"convention","message":"Use consistent style for Gemspec attributes assignment.","correctable":false}]}
+]
+}

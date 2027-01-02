@@ -862,12 +862,12 @@ fn without_ruby_the_report_has_what_is_known() {
     // Whatever else a directive switches on.
     project.write(
         "b.rb",
-        "HOUSE = 4 # rubocop:enable Style/Send, House/Quiet\n",
+        "HOUSE = 4 # rubocop:enable Style/Copyright, House/Quiet\n",
     );
     let (_, out, err) = lint();
     assert_eq!(out, FOUND);
     assert!(
-        err.contains("not run on 1 file") && err.contains("  Style: Send\n"),
+        err.contains("not run on 1 file") && err.contains("  Style: Copyright\n"),
         "{err}"
     );
 

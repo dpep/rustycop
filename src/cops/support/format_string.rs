@@ -37,6 +37,17 @@ static SEQUENCE: LazyLock<RubyRegex> = LazyLock::new(|| {
     RubyRegex::new(&sequence).expect("the pattern is fixed")
 });
 
+/// How many sequences there are, with each `%%`.
+pub fn count_sequences(text: &str) -> usize {
+    let mut from = 0;
+    let sequences = std::iter::from_fn(|| {
+        let (_, end) = SEQUENCE.find_from(text, from)?;
+        from = end;
+        Some(())
+    });
+    sequences.count()
+}
+
 impl<'t> Token<'t> {
     pub fn all(text: &'t str) -> Vec<Self> {
         let mut tokens = Vec::new();

@@ -1,0 +1,58 @@
+{
+"cop": "Style/RedundantCurrentDirectoryInPath",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/RedundantCurrentDirectoryInPath.rb:1", "ruby": "3.4",
+"source": [
+"require_relative \"./#{a}/b\"",
+""],
+"offenses": [{"at":[1,19,1,20,2],"severity":"convention","message":"Remove the redundant current directory path.","correctable":true,"safe":true,"edits":[[18,20,""]]}]},
+{"spec": "ours/Style/RedundantCurrentDirectoryInPath.rb:2", "ruby": "3.4",
+"source": [
+"require_relative \".//./a\"",
+""],
+"offenses": [{"at":[1,19,1,21,3],"severity":"convention","message":"Remove the redundant current directory path.","correctable":true,"safe":true,"edits":[[18,21,""]]}]},
+{"spec": "ours/Style/RedundantCurrentDirectoryInPath.rb:3", "ruby": "3.4",
+"source": [
+"require_relative \"a/./b\"",
+""],
+"offenses": []},
+{"spec": "ours/Style/RedundantCurrentDirectoryInPath.rb:4", "ruby": "3.4",
+"source": [
+"require_relative \"#{a}./b\"",
+""],
+"offenses": []},
+{"spec": "ours/Style/RedundantCurrentDirectoryInPath.rb:5", "ruby": "3.4",
+"source": [
+"require_relative './a' './b'",
+""],
+"offenses": [{"at":[1,19,1,20,2],"severity":"convention","message":"Remove the redundant current directory path.","correctable":true,"safe":true,"edits":[[18,20,""]]}]},
+{"spec": "ours/Style/RedundantCurrentDirectoryInPath.rb:6", "ruby": "3.4",
+"source": [
+"require_relative(<<~A)",
+"  ./a",
+"A",
+""],
+"offenses": []},
+{"spec": "ours/Style/RedundantCurrentDirectoryInPath.rb:7", "ruby": "3.4",
+"source": [
+"require_relative \"\\x2e/./a\"",
+""],
+"offenses": [{"at":[1,24,1,25,2],"severity":"convention","message":"Remove the redundant current directory path.","correctable":true,"safe":true,"edits":[[23,25,""]]}]},
+{"spec": "ours/Style/RedundantCurrentDirectoryInPath.rb:8", "ruby": "3.4",
+"source": [
+"require_relative a(\"./b\")",
+""],
+"offenses": []},
+{"spec": "ours/Style/RedundantCurrentDirectoryInPath.rb:9", "ruby": "3.4",
+"source": [
+"a.require_relative(\"./b\", 1)",
+"require_relative",
+""],
+"offenses": [{"at":[1,21,1,22,2],"severity":"convention","message":"Remove the redundant current directory path.","correctable":true,"safe":true,"edits":[[20,22,""]]}]}
+]
+}

@@ -1,0 +1,128 @@
+{
+"cop": "Gemspec/RequireMFA",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Severity": "warning",
+"Include": ["**/*.gemspec"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Gemspec/RequireMFA.rb:1", "ruby": "3.4", "file": "a.gemspec",
+"source": [
+"Gem::Specification.new do |s|",
+"end",
+""],
+"offenses": [{"at":[1,1,2,3,33],"severity":"warning","message":"`metadata['rubygems_mfa_required']` must be set to `'true'`.","correctable":true,"safe":true,"edits":[[30,30,"s.metadata['rubygems_mfa_required'] = 'true'\n"]]}]},
+{"spec": "ours/Gemspec/RequireMFA.rb:2", "ruby": "3.4", "file": "a.gemspec",
+"source": [
+"Gem::Specification.new do |s|",
+"  s.metadata = {}",
+"  a",
+"end",
+""],
+"offenses": [{"at":[1,1,4,3,55],"severity":"warning","message":"`metadata['rubygems_mfa_required']` must be set to `'true'`.","correctable":true,"safe":true,"edits":[[46,46,"'rubygems_mfa_required' => 'true'"]]}]},
+{"spec": "ours/Gemspec/RequireMFA.rb:3", "ruby": "3.4", "file": "a.gemspec",
+"source": [
+"Gem::Specification.new do |s|",
+"  s.metadata = { \"a\" => 1, **b }",
+"end",
+""],
+"offenses": [{"at":[1,1,3,3,66],"severity":"warning","message":"`metadata['rubygems_mfa_required']` must be set to `'true'`.","correctable":true,"safe":true,"edits":[[55,55,",\n'rubygems_mfa_required' => 'true'"]]}]},
+{"spec": "ours/Gemspec/RequireMFA.rb:4", "ruby": "3.4", "file": "a.gemspec",
+"source": [
+"Gem::Specification.new do |s|",
+"  s.metadata = { a: { rubygems_mfa_required: \"false\" } }",
+"end",
+""],
+"offenses": [{"at":[2,46,2,52,7],"severity":"warning","message":"`metadata['rubygems_mfa_required']` must be set to `'true'`.","correctable":true,"safe":true,"edits":[[75,82,"'true'"]]}]},
+{"spec": "ours/Gemspec/RequireMFA.rb:5", "ruby": "3.4", "file": "a.gemspec",
+"source": [
+"Gem::Specification.new do |s|",
+"  s.metadata[\"a\"] = 1",
+"  s.metadata[:b] = 2",
+"  c",
+"end",
+""],
+"offenses": [{"at":[1,1,5,3,80],"severity":"warning","message":"`metadata['rubygems_mfa_required']` must be set to `'true'`.","correctable":true,"safe":true,"edits":[[72,72,"\ns.metadata['rubygems_mfa_required'] = 'true'"]]}]},
+{"spec": "ours/Gemspec/RequireMFA.rb:6", "ruby": "3.4", "file": "a.gemspec",
+"source": [
+"Gem::Specification.new do |s|",
+"  s.metadata[:rubygems_mfa_required] = true",
+"  s.metadata[\"rubygems_mfa_required\"] = \"true\"",
+"end",
+""],
+"offenses": [{"at":[1,1,4,3,124],"severity":"warning","message":"`metadata['rubygems_mfa_required']` must be set to `'true'`.","correctable":false}]},
+{"spec": "ours/Gemspec/RequireMFA.rb:7", "ruby": "3.4", "file": "a.gemspec",
+"source": [
+"Gem::Specification.new do |s|",
+"  s.metadata = a",
+"end",
+""],
+"offenses": [{"at":[1,1,3,3,50],"severity":"warning","message":"`metadata['rubygems_mfa_required']` must be set to `'true'`.","correctable":false}]},
+{"spec": "ours/Gemspec/RequireMFA.rb:8", "ruby": "3.4", "file": "a.gemspec",
+"source": [
+"Gem::Specification.new do |s|",
+"  s.metadata = \"a\"",
+"end",
+""],
+"offenses": [{"at":[2,16,2,18,3],"severity":"warning","message":"`metadata['rubygems_mfa_required']` must be set to `'true'`.","correctable":true,"safe":true,"edits":[[45,48,"'true'"]]}]},
+{"spec": "ours/Gemspec/RequireMFA.rb:9", "ruby": "3.4", "file": "a.gemspec",
+"source": [
+"foo do",
+"  Gem::Specification.new do |s|",
+"    s.a = 1",
+"  end",
+"end",
+""],
+"offenses": [
+{"at":[1,1,5,3,60],"severity":"warning","message":"`metadata['rubygems_mfa_required']` must be set to `'true'`.","correctable":true,"safe":true,"edits":[[57,57,"s.metadata['rubygems_mfa_required'] = 'true'\n"]]},
+{"at":[2,3,4,5,47],"severity":"warning","message":"`metadata['rubygems_mfa_required']` must be set to `'true'`.","correctable":true,"safe":true,"edits":[[53,53,"s.metadata['rubygems_mfa_required'] = 'true'\n"]]}]},
+{"spec": "ours/Gemspec/RequireMFA.rb:10", "ruby": "3.4", "file": "a.gemspec",
+"source": [
+"Gem::Specification.new do |s|",
+"  s.metadata[\"rubygems_mfa_required\"] = \"true\"",
+"end",
+"Gem::Specification.new { |t| }",
+""],
+"offenses": [{"at":[4,1,4,30,30],"severity":"warning","message":"`metadata['rubygems_mfa_required']` must be set to `'true'`.","correctable":true,"safe":true,"edits":[[110,110,"t.metadata['rubygems_mfa_required'] = 'true'\n"]]}]},
+{"spec": "ours/Gemspec/RequireMFA.rb:11", "ruby": "3.4", "file": "a.gemspec",
+"source": [
+"foo do",
+"  Gem::Specification.new { |s| }",
+"  Gem::Specification.new { |t| t.metadata[\"a\"] = 1 }",
+"end",
+""],
+"offenses": [
+{"at":[1,1,4,3,96],"severity":"warning","message":"`metadata['rubygems_mfa_required']` must be set to `'true'`.","correctable":true,"safe":true,"edits":[[90,90,"\ns.metadata['rubygems_mfa_required'] = 'true'"]]},
+{"at":[2,3,2,32,30],"severity":"warning","message":"`metadata['rubygems_mfa_required']` must be set to `'true'`.","correctable":true,"safe":true,"edits":[[38,38,"s.metadata['rubygems_mfa_required'] = 'true'\n"]]},
+{"at":[3,3,3,52,50],"severity":"warning","message":"`metadata['rubygems_mfa_required']` must be set to `'true'`.","correctable":true,"safe":true,"edits":[[90,90,"\nt.metadata['rubygems_mfa_required'] = 'true'"]]}]},
+{"spec": "ours/Gemspec/RequireMFA.rb:12", "ruby": "3.4", "file": "a.gemspec",
+"source": [
+"Gem::Specification.new do |s|",
+"  s.metadata = { **a }",
+"end",
+""],
+"offenses": [{"at":[1,1,3,3,56],"severity":"warning","message":"`metadata['rubygems_mfa_required']` must be set to `'true'`.","correctable":true,"safe":true,"edits":[[51,51,"'rubygems_mfa_required' => 'true'"]]}]},
+{"spec": "ours/Gemspec/RequireMFA.rb:13", "ruby": "3.4", "file": "a.gemspec",
+"source": [
+"Gem::Specification.new do |s|",
+"end.a() { }",
+""],
+"offenses": [
+{"at":[1,1,2,11,41],"severity":"warning","message":"`metadata['rubygems_mfa_required']` must be set to `'true'`.","correctable":true,"safe":true,"edits":[[40,40,"s.metadata['rubygems_mfa_required'] = 'true'\n"]]},
+{"at":[1,1,2,3,33],"severity":"warning","message":"`metadata['rubygems_mfa_required']` must be set to `'true'`.","correctable":true,"safe":true,"edits":[[30,30,"s.metadata['rubygems_mfa_required'] = 'true'\n"]]}]},
+{"spec": "ours/Gemspec/RequireMFA.rb:14", "ruby": "3.4", "file": "a.gemspec",
+"source": [
+"foo do",
+"Gem::Specification.new do |a|",
+"end",
+"end.new do",
+"end",
+""],
+"offenses": [
+{"at":[1,1,5,3,55],"severity":"warning","message":"`metadata['rubygems_mfa_required']` must be set to `'true'`.","correctable":true,"safe":true,"edits":[[52,52,"a.metadata['rubygems_mfa_required'] = 'true'\n"]]},
+{"at":[1,1,4,3,44],"severity":"warning","message":"`metadata['rubygems_mfa_required']` must be set to `'true'`.","correctable":true,"safe":true,"edits":[[41,41,"a.metadata['rubygems_mfa_required'] = 'true'\n"]]},
+{"at":[2,1,3,3,33],"severity":"warning","message":"`metadata['rubygems_mfa_required']` must be set to `'true'`.","correctable":true,"safe":true,"edits":[[37,37,"a.metadata['rubygems_mfa_required'] = 'true'\n"]]}]}
+]
+}

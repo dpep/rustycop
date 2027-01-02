@@ -1,0 +1,1 @@
+#--- {"source": "a.map { |b| b }.to_set\na&.collect(&:b)&.to_set\na.map { _1 }.to_set { |b| c }\na\n  .map do |(b, c)|\n    b\n  end\n  .to_set\na.map(&:b).to_set(1)\na.map(&b).to_set\nmap { it }.to_set.b\na.flat_map { }.to_set\n"}

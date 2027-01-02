@@ -1,0 +1,1 @@
+#--- {"source": "a.flatten.join\na.flatten(1).join(nil)\na&.flatten&.join\na.flatten.join(\",\")\nflatten.join\na.flatten(1, 2).join\na.flatten { }.join\na.flatten.b\na.flatten\na\n  .flatten\n  .join\na::flatten.join\na.flatten.join(nil, 1)\na.b(c.flatten).join\na.flatten.join { }\na.flatten(&b).join\na.flatten().join\n"}

@@ -1,0 +1,1 @@
+#--- {"source": "File.dirname(File.dirname(a))\n::File.dirname(File.dirname(File.dirname a))\nb.dirname(File.dirname(a))\nFile.dirname(a)\nFile.dirname(b(File.dirname(a)))\nFile.dirname(File.dirname(a, 2))\nFile.dirname(File&.dirname(a))\nc(File.dirname(File.dirname(__FILE__)))\nFile.dirname(a, File.dirname(File.dirname(b)))\ndirname File.dirname(a)\n"}

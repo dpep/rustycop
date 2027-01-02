@@ -46,6 +46,60 @@ Lint/PercentSymbolArray	lint/percent_symbol_array_spec.rb:49	the file is in BINA
 Lint/PercentSymbolArray	lint/percent_symbol_array_spec.rb:49/corrected	the file is in BINARY, which we leave to RuboCop
 Lint/PercentSymbolArray	lint/percent_symbol_array_spec.rb:64	the file is in BINARY, which we leave to RuboCop
 Lint/UselessElseWithoutRescue	lint/useless_else_without_rescue_spec.rb:5	`else` without `rescue`: Prism rejects it, as Ruby does since 2.6, and RuboCop uses an older parser for targets below 3.3
+Style/RedundantFormat	style/redundant_format_spec.rb:111.16	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.17	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.23	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.24	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.25	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.26	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.27	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.32	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.33	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.34	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.35	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.36	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.41	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.42	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.43	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.44	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.45	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.50	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.51	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.52	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.53	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.54	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:258	a width that is an argument, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:269	a width that is an argument, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:280	a width that is an argument, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:291	a width that is an argument, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:302	a width that is an argument, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.84	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.85	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.91	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.92	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.93	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.94	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.95	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.100	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.101	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.102	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.103	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.104	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.109	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.110	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.111	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.112	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.113	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.118	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.119	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.120	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.121	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:111.122	a rational or complex number, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:258.2	a width that is an argument, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:269.2	a width that is an argument, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:280.2	a width that is an argument, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:291.2	a width that is an argument, which we leave to RuboCop
+Style/RedundantFormat	style/redundant_format_spec.rb:302.2	a width that is an argument, which we leave to RuboCop
 # Not about a case, since RuboCop's cop raises there: these treat an option that is set to null as one that is not set.
 #   Naming/BlockParameterName, Naming/MethodParameterName: `AllowedNames`, `ForbiddenNames`
 #   Style/StringConcatenation: `Mode`

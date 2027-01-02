@@ -20,3 +20,30 @@ pub fn gem_specification<'a>(node: Node<'a>) -> Option<&'a str> {
         .then(|| parameter.name())
         .flatten()
 }
+
+/// What RuboCop takes for the specification, given the parameter of the file's first
+/// `gem_specification?`
+fn is_specification(node: Node<'_>, parameter: Option<&str>) -> bool {
+    node.kind() == Kind::Lvar
+        && (node.name() == parameter || matches!(node.name(), Some("_1" | "it")))
+}
+
+/// The name in `spec.name = value`, with its `=`
+pub fn assigned_attribute<'a>(node: Node<'a>, parameter: Option<&str>) -> Option<&'a str> {
+    let is_assignment = node.kind() == Kind::Send
+        && node.is_assignment_method()
+        && is_specification(node.receiver()?, parameter);
+    is_assignment.then(|| node.method_name()).flatten()
+}
+
+/// The name and the key in `spec.name[key] = value`, if the key is a literal
+pub fn assigned_key<'a>(node: Node<'a>, parameter: Option<&str>) -> Option<(&'a str, Node<'a>)> {
+    let attribute = node.receiver()?;
+    let is_attribute = attribute.kind() == Kind::Send
+        && !attribute.has_arguments()
+        && is_specification(attribute.receiver()?, parameter);
+    let is_assignment =
+        node.kind() == Kind::Send && node.is_method("[]=") && node.arguments().count() == 2;
+    let key = node.first_argument().filter(|it| it.is_literal())?;
+    (is_attribute && is_assignment).then_some((attribute.method_name()?, key))
+}

@@ -1,0 +1,1 @@
+#--- {"source": "A = Data.define(:hash, :b, \"to_h\", :==, *c, :\"send\")\n::Data.define(:then) { }\nB::Data.define(:hash)\nData&.define(:hash)\nData.define\nData.new(:hash)\nData.define(\"class#{1}\", :\"nil?\")\nData.define(d: :hash)\n"}
