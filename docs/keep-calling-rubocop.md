@@ -92,6 +92,85 @@ While RustyCop is a preview, set `RUSTYCOP_TAKEOVER=off` in the job that guards 
 itself. The gem still has to be installed there. If CI skips Gemfile groups, check that it doesn't skip the one with
 `rustycop`.
 
+Run RustyCop next to it, in a job that isn't a required check:
+
+```yaml
+name: RustyCop
+on:
+  push: {branches: [main]}
+  pull_request:
+  schedule: [{cron: "0 3 * * *"}]
+permissions: {contents: read}
+env:
+  RUBOCOP_CACHE_ROOT: ${{ github.workspace }}/tmp/rubocop_cache
+
+jobs:
+  lint:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with: {bundler-cache: true}
+      - uses: actions/cache/restore@v6
+        id: cache
+        with:
+          path: tmp/rubocop_cache
+          key: rustycop-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Gemfile.lock', '.rubocop*.yml', '.ruby-version') }}-${{ github.sha }}
+          restore-keys: rustycop-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Gemfile.lock', '.rubocop*.yml', '.ruby-version') }}-
+      - run: bundle exec rustycop
+      - uses: actions/cache/save@v6
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+        with:
+          path: tmp/rubocop_cache
+          key: ${{ steps.cache.outputs.cache-primary-key }}
+```
+
+Without `.ruby-version`, name the Ruby version in `ruby-version` of `setup-ruby`. Keep `tmp` out of git.
+
+### Keep the cache between jobs
+
+- **Only main writes it.** Pull requests restore it. The cache holds results, so whoever can write it can turn a red run
+  green. That is so with RuboCop's cache too.
+- **The key only decides how much is reused.** Results are looked up by the content of the files, config and gems, so an
+  old cache is safe. A new commit takes the last one of main.
+- **Keep the paths the same.** In another directory nothing is reused, and gems in another place start RuboCop once.
+  New file times don't matter.
+- It takes about 5 KB for each Ruby file.
+
+### What to lint
+
+- **Lint everything, not `--changed`.** That is for people and hooks. A change to one file can matter in others.
+- **Jobs that share the work** can split it by directory. But only a run of the whole project lets RustyCop take on cops
+  that are written in Ruby, so splitting can cost more than it saves.
+- **Exit code 2 must fail the job.** It means that the code wasn't checked, such as when RuboCop can't start.
+- **Cops that remember other files** need a run of their own, see [custom cops](custom-cops.md).
+
+To go back, set `RUSTYCOP_TAKEOVER=off` for the job, or for all of CI. That needs no commit, and RuboCop has its own
+results still if it used the same cache directory.
+
+### Compare every night
+
+[`--verify`](#check-it-on-your-own-code) compares the whole project with RuboCop. Add this to the same file:
+
+```yaml
+  verify:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with: {bundler-cache: true}
+      - uses: actions/cache/restore@v6
+        with:
+          path: tmp/rubocop_cache
+          key: rustycop-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Gemfile.lock', '.rubocop*.yml', '.ruby-version') }}-${{ github.sha }}
+          restore-keys: rustycop-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Gemfile.lock', '.rubocop*.yml', '.ruby-version') }}-
+      - run: bundle exec rustycop --verify
+```
+
+It restores the cache of the lint job, as that is part of what it checks. It never saves one.
+
 ## Other tools
 
 Tools that run the `rubocop` command get the handover too. Our tests cover the command lines of overcommit and
@@ -122,22 +201,7 @@ too, with RuboCop 1.93.0.
 - **A cache counts only if it has something.** The first run on a machine has nothing to check there, and says so.
 - **No file of your project changes.** RustyCop's cache fills, as in any run.
 
-In CI, give it a job of its own that doesn't block merges. Every night is enough:
-
-```yaml
-on:
-  schedule: [{cron: "0 3 * * *"}]
-jobs:
-  rustycop-verify:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ruby/setup-ruby@v1
-        with: {bundler-cache: true}
-      - run: bundle exec rustycop --verify
-```
-
-Restore the cache of your usual lint job first if it has one, as that cache is part of what `--verify` checks.
+In CI, give it [a job of its own](#compare-every-night) that doesn't block merges.
 
 ### If something differs
 

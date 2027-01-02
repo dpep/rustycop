@@ -1,8 +1,8 @@
 name: Nightly
 
-# Compares every native cop with RuboCop on generated code, new code each night.
-# To repeat a run: script/fuzz.rb with the seed that it prints. Also looks for panics in
-# damaged code, which tests/panics.rs says how to repeat.
+# Compares RustyCop with RuboCop, on Linux: generated code is new each night, the rest is the same. To repeat a run of
+# script/fuzz.rb or script/fuzz_gem.rb, use the seed that it prints. Also looks for panics in damaged code, which
+# tests/panics.rs says how to repeat. A release needs a green run, see docs/internal/releasing.md.
 
 on:
   schedule:
@@ -13,24 +13,79 @@ permissions:
   contents: read
 
 jobs:
-  fuzz:
-    name: Generator
+  build:
+    name: Build
     if: github.repository_owner == 'dpep'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
-    env:
-      BUNDLE_GEMFILE: ${{ github.workspace }}/script/fuzz/Gemfile
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release --bins --example own_cops
+      - uses: actions/upload-artifact@v7
+        with:
+          name: programs
+          path: |
+            target/release/rustycop
+            target/release/examples/own_cops
+          retention-days: 1
+
+  compare:
+    name: ${{ matrix.name }}
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Generated code
+            bundle: fuzz
+            run: |
+              bundle exec ruby script/fuzz/test.rb
+              bundle exec ruby script/fuzz.rb --allow-silent --count 1000 --seed "$(date -u +%Y%m%d)"
+          - name: Generated code, rubocop-rspec
+            bundle: fuzz
+            run: bundle exec ruby script/fuzz_gem.rb rubocop-rspec --allow-silent --count 1000 --seed "$(date -u +%Y%m%d)"
+          - name: Gem cops that are interpreted
+            bundle: fallback
+            run: bundle exec ruby script/rubycop/controls.rb --check
+          - name: Small projects
+            bundle: fallback
+            run: python3 script/fallback/compare.py
+          - name: Small projects, oldest RuboCop
+            bundle: fallback
+            run: |
+              python3 script/versions_test.py
+              python3 script/versions.py --try 1.88.0
+          - name: Takeover
+            bundle: fuzz
+            run: |
+              gem install --no-document rubocop:1.93.0 rubocop:1.91.0 rubocop:1.87.0
+              bundle exec ruby tests/takeover/test.rb target/release/rustycop
+          - name: Own cops
+            bundle: fuzz
+            run: bundle exec ruby examples/own_cops/test.rb target/release/examples/own_cops
+    env:
+      BUNDLE_GEMFILE: ${{ github.workspace }}/script/${{ matrix.bundle }}/Gemfile
+      # Where setup-ruby installs, for the projects that have a Gemfile of their own.
+      BUNDLE_PATH: ${{ github.workspace }}/vendor/bundle
+    steps:
+      - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.4"
           bundler-cache: true
-      - run: bundle exec ruby script/fuzz/test.rb
-      - run: cargo build --release
-      - run: bundle exec ruby script/fuzz.rb --allow-silent --count 2000 --seed "$(date -u +%Y%m%d)"
+      - uses: actions/download-artifact@v8
+        with:
+          name: programs
+          path: target/release
+      # Artifacts lose the mode, and script/fuzz.rb wants a program that is newer than the source.
+      - run: |
+          chmod +x target/release/rustycop target/release/examples/own_cops
+          touch target/release/rustycop
+      - run: ${{ matrix.run }}
 
   panics:
     name: Panics
