@@ -263,7 +263,7 @@ Security/MarshalLoad	1	1847c0ffebbd6f0a
 Security/Open	1	c30100c4d9fa4663
 Security/YAMLLoad	2	a6b91f929d9abe91
 Style/AccessModifierDeclarations	10	c4c6f4277ce1aeb6
-Style/AccessorGrouping	6	89c422b1b2be2ac7
+Style/AccessorGrouping	9	2954e7c4c038da2f
 Style/Alias	3	4da25a1bdef054b9
 Style/AmbiguousEndlessMethodDefinition	8	3d73e69f4880075f
 Style/AndOr	5	f94defac6d5684b1

@@ -34,15 +34,19 @@ impl Cop for AccessorGrouping {
     }
 
     fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
-        let accessors = match node.body() {
-            Some(body) if body.kind() == Kind::Send => accessors([body], cx),
-            Some(body) if body.kind() != Kind::Def => accessors(body.children(), cx),
-            _ => return,
+        let Some(body) = node.body() else {
+            return;
+        };
+        let accessors = match body.kind() {
+            Kind::Def => return,
+            // `class << attr_reader(:a)` counts as one that is before the body.
+            Kind::Send => accessors(node.children(), cx),
+            _ => accessors(body.children(), cx),
         };
         if self.groups {
-            group(&accessors, cx);
+            group(&accessors, body, cx);
         } else {
-            for accessor in &accessors {
+            for accessor in accessors.iter().filter(|it| is_in(it, body)) {
                 separate(accessor, cx);
             }
         }
@@ -111,7 +115,11 @@ fn is_groupable(node: Node<'_>, cx: &Cx<'_>) -> bool {
         || node.first_line().saturating_sub(before.last_line()) > 1
 }
 
-fn group<'a>(accessors: &[Accessor<'a>], cx: &mut Cx<'a>) {
+fn is_in(accessor: &Accessor<'_>, body: Node<'_>) -> bool {
+    accessor.node.span().start >= body.span().start
+}
+
+fn group<'a>(accessors: &[Accessor<'a>], body: Node<'a>, cx: &mut Cx<'a>) {
     let mut groups: HashMap<(&str, &str), Vec<Node<'a>>> = HashMap::new();
     for it in accessors {
         let same = groups.entry((it.name, it.visibility)).or_default();
@@ -121,7 +129,7 @@ fn group<'a>(accessors: &[Accessor<'a>], cx: &mut Cx<'a>) {
     let constants = all.into_iter().flat_map(Node::children);
     let constants = constants.filter(|node| node.kind() == Kind::Casgn);
     let last_constant = constants.last().map(Node::id);
-    for accessor in accessors {
+    for accessor in accessors.iter().filter(|it| is_in(it, body)) {
         let same = &groups[&(accessor.name, accessor.visibility)];
         if same.len() > 1 {
             report(accessor, same, last_constant, cx);

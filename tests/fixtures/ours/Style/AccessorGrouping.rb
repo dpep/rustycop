@@ -4,3 +4,6 @@
 #--- {"why": "Above the first line is the last one.", "source": "class A; attr_reader :b; attr_reader :c; end\n# a"}
 #--- {"source": "class A; attr_reader :b; attr_reader :c; end\n"}
 #--- {"config": {"EnforcedStyle": "separated"}, "source": "class A\n  attr_reader :b, :é # a\n  attr_reader :c,\n              # b\n              :d, # d\n              :e # e\n  attr_reader(:f, :f)\n  attr_reader :g\nend\nclass A\n  attr_accessor :b, *c\nend\nmodule A\n  def self.a = (attr :b, :c)\nend\nclass A\n  begin\n    attr :b, :c\n  end\nend\nclass A\n  def b; attr :b, :c; end\nend\n"}
+#--- {"source": "class << attr_reader :a\n  attr_reader :b\nend\n"}
+#--- {"source": "class A < attr_reader(:a)\n  attr_reader :b\nend\n"}
+#--- {"source": "class << attr_reader :a\n  attr_reader :b\n  attr_reader :c\nend\n"}
