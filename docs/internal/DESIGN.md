@@ -1,22 +1,22 @@
 # rustycop design
 
-Evidence is in [research/](research/), including the [design review](research/design-review.md).
+What RustyCop is made of, and why. The principles behind it are in
+[CLAUDE.md](../../CLAUDE.md#principles-in-the-order-they-win-arguments).
+
+| | |
+|---|---|
+| [Shape](#shape) | the pipeline, the directories of `src/`, and who starts whom |
+| **Cops** | D1 the tree, D2 the scan, D3 fixes, D4 cops in Ruby and in Rust |
+| **RuboCop** | D5 config and directives, D6 the cops that we lack, D13 other versions |
+| **Commands** | D7 options, D10 todo files, D11 autocorrect, D12 help, D15 Claude Code |
+| **The project** | D8 proof, D9 performance, D14 gems |
+| [What is next](#what-is-next) | |
 
 ## What we are building
 
 A drop-in RuboCop replacement: same config, command line, offenses and exit codes, at a small
 multiple of the cost of parsing. Custom cops in Ruby work as they are, and projects can write
 cops in Rust, on the API the built-in cops use.
-
-**Principles, in the order they win arguments**
-
-1. **Right before fast.** An offense that differs from RuboCop 1.93.0 is a bug, or is listed in
-   `known-differences` with a reason.
-2. **Never skip silently.** A cop we can't run goes to RuboCop or is named in the output.
-3. **One API.** Built-in cops get nothing that plugin authors don't. Two things that carry cop names are
-   engine stages instead: `Lint/Syntax`, and `Lint/RedundantCopDisableDirective`, which reads every cop's
-   offenses, the fallback's included.
-4. **Fast by default.** The easy way to write a cop is the fast way. Slow choices are spelled out.
 
 ## Shape
 
@@ -25,18 +25,6 @@ discover files -> resolve config -> [ per file, in parallel:
     read -> parse (Prism) -> lower (our tree) -> directives -> pick plan -> one scan, dispatching cops ]
   + RuboCop, at the same time, for cops we don't have -> merge -> redundant directives -> format -> exit code
 ```
-
-One crate, `rustycop`, with a library and a binary. A project with Rust cops builds its own small binary
-that hands its plugins to `rustycop::cli::main_with`, as [examples/own_cops](../../examples/own_cops) does.
-For plain RuboCop, `lib/rustycop/cop.rb` is the class that asks such a program, with `--for-rubocop`. A RuboCop that we
-start is given our own program (`RUSTYCOP_PROGRAM`), so both sides run the same cops. In a file that is RuboCop's alone,
-RuboCop reports them if it has the class, and otherwise we do. `examples/own_cops/test.rb` checks this against RuboCop.
-
-`lib/rustycop/takeover.rb` is for the other direction: `rubocop` loads it with `.rubocop.yml` and becomes `rustycop` by
-`exec`. RuboCop has read stdin by then, so its text goes along in an unlinked file. Once files are being linted it is
-too late, and config that is loaded then, as a subdirectory's, doesn't count. It says in `RUSTYCOP_TAKEN_OVER` which
-RuboCop that was, and that one runs what we lack, with `RUSTYCOP_TAKEOVER=off` against a loop. Nothing of ours is then
-on stderr, unless it is a terminal. `tests/takeover/test.rb` compares both.
 
 ```text
 src/
@@ -60,6 +48,23 @@ Directives come before the scan for two reasons: whether an offense is suppresse
 runs (D3), and `# rubocop:enable X` can switch on a disabled cop for one file. The plan is therefore picked by
 config plus the set of opted-in cops, and cached on that pair.
 
+Two things carry cop names and are stages of the engine, not cops: `Lint/Syntax`, and `Lint/RedundantCopDisableDirective`,
+which reads every cop's offenses, the fallback's included. A hook for the latter would show all offenses to all plugins.
+
+### Who starts whom
+
+One crate, `rustycop`, with a library and a binary. A project with Rust cops builds its own small binary
+that hands its plugins to `rustycop::cli::main_with`, as [examples/own_cops](../../examples/own_cops) does.
+For plain RuboCop, `lib/rustycop/cop.rb` is the class that asks such a program, with `--for-rubocop`. A RuboCop that we
+start is given our own program (`RUSTYCOP_PROGRAM`), so both sides run the same cops. In a file that is RuboCop's alone,
+RuboCop reports them if it has the class, and otherwise we do. `examples/own_cops/test.rb` checks this against RuboCop.
+
+`lib/rustycop/takeover.rb` is for the other direction: `rubocop` loads it with `.rubocop.yml` and becomes `rustycop` by
+`exec`. RuboCop has read stdin by then, so its text goes along in an unlinked file. Once files are being linted it is
+too late, and config that is loaded then, as a subdirectory's, doesn't count. It says in `RUSTYCOP_TAKEN_OVER` which
+RuboCop that was, and that one runs what we lack, with `RUSTYCOP_TAKEOVER=off` against a loop. Nothing of ours is then
+on stderr, unless it is a terminal. `tests/takeover/test.rb` compares both.
+
 ## Decisions
 
 ### D1. Cops see our tree, never Prism
@@ -69,7 +74,8 @@ in the parser gem's shape: a block is the parent of its call, single statements 
 flat. Children of `i` start at `i + 1`; `next` skips a subtree.
 
 - **Why:** RuboCop's cops and every custom NodePattern are written against that shape, and 286 cop files
-  look at parents. rbcop has several partial views and calls unifying them a rewrite.
+  look at parents. [rbcop](https://github.com/costajohnt/rbcop), another port, has several partial views and calls
+  unifying them a rewrite.
 - **Cost:** over a quarter of parse instructions, and a fifth for tokens, which come from the same parse.
   `examples/bench.rs` measures each stage.
 - **Lowering mirrors rubocop-ast's `prism_compiler.rb`**, which builds the tree RuboCop's cops see. It is
@@ -158,17 +164,17 @@ ends with exit code 2 instead, and names it.
 **Ruby is the main way to write a cop**, new ones included: it is what authors know, and RuboCop's documentation and
 specs apply. Rust is for cops where speed matters most. Effort goes in that order.
 
-**Existing Ruby cops run unchanged.** A team switches tools without porting anything; porting is an option for speed,
-never a condition. How a Ruby cop runs is our concern and not its author's:
+**Existing Ruby cops run unchanged**, and porting one is an option for speed, never a condition. How a Ruby cop
+runs is our concern and not its author's:
 
-1. *Read natively.* If we can understand the whole cop (its patterns, guards and message), it runs in our engine. We
-   refuse whenever we aren't certain, because a silent mismatch is worse than a slow cop.
+1. *Read natively.* Of 148 custom cops in seven projects, 114 are patterns with a few simple conditions. If we
+   can understand the whole cop (its patterns, guards and message), it runs in our engine. We refuse whenever we aren't
+   certain, because a silent mismatch is worse than a slow cop.
 2. *In Ruby, on as little as possible.* Otherwise it runs in the RuboCop child, given only the files it could report on.
 
-The output can say which cops took which route, and why.
+#### How a Ruby cop runs natively
 
-**How a Ruby cop runs natively** (`src/rubycop/`). Our own parser reads its source, and an interpreter runs its methods,
-which see the same nodes as any cop here. It does what Ruby does or it stops, at one of two levels:
+In `src/rubycop/`, our own parser reads its source, and an interpreter runs its methods, which see the same nodes as any cop here. It does what Ruby does or it stops, at one of two levels:
 
 - *The class* has something we can't judge, such as an unknown superclass or mixin: Ruby gets the cop.
 - *A method* gets to something only Ruby can do: Ruby gets that file. So do files where Ruby would raise, where the exact
@@ -220,17 +226,19 @@ answer (`probe.txt`), the tokens of files and the comments that belong to nodes 
 reads Ruby before 3.3 with the parser gem, whose tokens differ here and there, so a cop that asks for tokens leaves such
 files to RuboCop.
 
-**Patterns in Rust cops** are NodePatterns, as in Ruby cops, so a port starts by pasting them. Most nodes that a pattern is
+#### Cops in Rust
+
+**Patterns** are NodePatterns, as in Ruby cops, so a port starts by pasting them. Most nodes that a pattern is
 tried on don't match, so a gate (`pattern/layout.rs`) refuses them by type, name, and the types of the first child and first
 argument before the matcher starts. `bench --patterns` compares that with the same checks in Rust.
 
-**Rust plugins** use the `Cop` trait and register a department, its cops and a `default.yml`.
+**Plugins** use the `Cop` trait and register a department, its cops and a `default.yml`.
 `plugin::support`, the helpers of built-in cops, may change in any release; the rest of `plugin` breaks only with the
 version number, so what may grow is `#[non_exhaustive]` or behind a constructor. `src/cops/` is held to the public API: a test
 allows imports of `rustycop::plugin` and `cops::support` only, and clippy compiles the cops a second time as another
 crate's (`tests/plugin/cops.rs`), where nothing private can be called.
 
-No scripting tier and no rule files: whoever can write a pattern can write the Ruby around it, and that runs in both tools.
+**No scripting tier and no rule files:** whoever can write a pattern can write the Ruby around it, and that runs in both tools.
 
 ### D5. Config and directives follow RuboCop's code closely
 
@@ -247,6 +255,8 @@ called redundant.
 Cops we lack run in one RuboCop child, whoever wrote them: RuboCop, a plugin gem, or the project under `require:`.
 Its offenses merge into ours before directives are judged and formatters run.
 
+#### The child, and who runs a cop
+
 - **The child is the project's RuboCop with our `shim.rb` required.** It starts with our own run and talks through
   files in a private directory, so nothing that Ruby code or a wrapper prints can be taken for a result. The
   protocol is in `shim.rb`; each line of work names a file and its cops, and rounds can follow each other.
@@ -255,11 +265,23 @@ Its offenses merge into ours before directives are judged and formatters run.
   change to one of the modules that the gem's cops share, and all of them run there. It reports changes to what all cops share, such as `Cop::Base` or `AST::Node`; files under
   that config are then its alone, and it applies Include and Exclude itself. It reports the file list if a plugin has
   a say in that, and the registry, and the enabled cops. Where the two don't agree, the file is RuboCop's.
-- **`fallback/route.rs` decides who runs a cop**, with a reason that `--profile` prints.
+- **`fallback/route.rs` decides who runs a cop**, with a reason that `--profile` prints: to confirm an offense, or what
+  couldn't be interpreted and where, among others.
 - **The child is RuboCop 1.93.0, or a version with evidence** (D13). Any other version in the lockfile runs the whole
   command: the project chose its behavior, and ours is 1.93.0's. The same goes for what we can't read: ERB or remote
   config, gems we don't find.
 - **Ruby is bounded.** No progress for five minutes ends it, and it ends itself when we are gone.
+- **RuboCop is asked once for cops with the same `Include` and `Exclude`** whether they are for a file (`OnDuty` in
+  `shim.rb`). Left to itself it asks each cop about each file. Cops with their own way to tell are asked themselves.
+- Cops stay with RuboCop if the project changed them, and where a directive switches cops on.
+- A file that a cop gives up on (`cx.hand_over`), native or interpreted, goes to RuboCop: whole for a native cop. So does
+  one that we can't read, also when no cop is lacking. Cops of plugins can do that too: the guide says when.
+- A cop that exists only in Rust has nobody to stand in for it. What it says of a file goes beside RuboCop's report, and
+  if it couldn't judge the file, that is an error of the run. RuboCop calls directives for such a cop unknown or
+  redundant, which is left out. So nobody says of a file that is RuboCop's alone that one of these is redundant.
+
+#### The cache
+
 - **The cache holds a record per source file**, under a name made of its content, path, config, options, and the code that
   RuboCop loaded. A cop with an `external_dependency_checksum` has its own part, so that it goes stale alone. rbcop
   keys on loaded cops, and so re-lints everything on each discourse run.
@@ -270,37 +292,31 @@ Its offenses merge into ours before directives are judged and formatters run.
   so our linter and the lookup in the cache share what was read. The records that a run over more than a few files used
   are also kept in one file, for the next run over the same paths. Every source is still read in full: no file counts as
   unchanged by its time or size.
-- **RuboCop is asked once for cops with the same `Include` and `Exclude`** whether they are for a file (`OnDuty` in
-  `shim.rb`). Left to itself it asks each cop about each file. Cops with their own way to tell are asked themselves.
+- Native results are not cached (D9).
+
+#### Less work for Ruby
+
 - **Ruby cops that we can read run here once they have proved themselves** (`fallback/interpret.rs`). On the first run
   over the whole project RuboCop does its part as always, and we run the same cops on the same files beside it. A cop
   with the same offenses, corrections and notes on every file that it got through may run here from then on. The verdict
   counts for one config, the code that RuboCop loaded and our version; anything else starts over.
-- **Only the first run reads all of RuboCop's code for that.** It notes which files something was found in, and what only all
-  of the code can tell, such as whether any method has some name. The next run reads just those files: what was found is
-  there, and what wasn't is still missing, so each cop comes out the same (`Needed` in `rubycop/read.rs`). All lookups go
-  through `Modules`, which does the noting.
 - **RuboCop confirms every offense.** All that we take from such a cop is that it has nothing to report. A file where it
   finds something goes to RuboCop with the cops that are left, and a cop whose offense isn't confirmed loses its verdict,
   and all results that rested on it. So what can go wrong is an offense that is missed, by a cop that missed none on the
   whole project. `--explain` has the evidence: on how many files the two agreed, and how many offenses there were.
+- **Only the first run reads all of RuboCop's code for that.** It notes which files something was found in, and what only all
+  of the code can tell, such as whether any method has some name. The next run reads just those files: what was found is
+  there, and what wasn't is still missing, so each cop comes out the same (`Needed` in `rubycop/read.rs`). All lookups go
+  through `Modules`, which does the noting.
+- **A verdict on a cop with an `external_dependency_checksum` rests on that checksum too.** When it changes, as with an
+  edited `db/schema.rb`, that cop alone goes back to RuboCop until a full run has compared it again, and its results are
+  stale.
+- A cop that is known to find something else here in some version of RuboCop is refused there (`DIFFERENCES` in
+  `rubycop/loaded.rs`), rather than left for the comparison to catch.
 - **RuboCop isn't asked about cops that it wouldn't call** (`fallback/triggers.rs`). Ruby says which callbacks each cop has
   and its `RESTRICT_ON_SEND`. A file with none of those nodes and calls needs no Ruby for the cop, even if we can't read it.
   Cops with forces of their own, or with their own way into an investigation, aren't judged like that. A file with a syntax
   error needs no Ruby for any cop without `on_other_file`.
-- **A verdict on a cop with an `external_dependency_checksum` rests on that checksum too.** When it changes, as with an
-  edited `db/schema.rb`, that cop alone goes back to RuboCop until a full run has compared it again, and its results are
-  stale.
-- Cops stay with RuboCop if the project changed them, and where a directive switches cops on.
-- `--profile` says for each cop why RuboCop was asked: to confirm an offense, or what couldn't be interpreted and where.
-- A file that a cop gives up on (`cx.hand_over`), native or interpreted, goes to RuboCop: whole for a native cop. So does
-  one that we can't read, also when no cop is lacking. Cops of plugins can do that too: the guide says when.
-- A cop that exists only in Rust has nobody to stand in for it. What it says of a file goes beside RuboCop's report, and
-  if it couldn't judge the file, that is an error of the run. RuboCop calls directives for such a cop unknown or
-  redundant, which is left out. So nobody says of a file that is RuboCop's alone that one of these is redundant.
-- A cop that is known to find something else here in some version of RuboCop is refused there (`DIFFERENCES` in
-  `rubycop/loaded.rs`), rather than left for the comparison to catch.
-- Native results are not cached: linting again costs about as much as checking a cache.
 - **`--no-fallback` never starts Ruby and uses what is known** (`fallback/known.rs`): results from the cache, and cops that
   may run here. Nobody confirms what those find, so stderr names them. Cops that are left are listed, in the JSON as well.
   Its results are not kept, as they may lack something. With `--cache false` nothing is known, and only native cops run.
@@ -311,8 +327,8 @@ RuboCop's flags and meanings win wherever they exist, including `-f json` and ex
 conventions fill the gaps: diagnostics on stderr, `--profile`, `--version`. Where a house
 short flag clashes with a RuboCop one, RuboCop's meaning stands.
 
-A flag we don't support says so and exits 2; it is never ignored. If enabled cops can't run, because there is no
-RuboCop to fall back to, the run exits 2 unless `--no-fallback` says that is acceptable: a green run must mean what it
+An option of RuboCop's that we lack runs the project's RuboCop for the whole command, and says so. An unknown one exits 2.
+None is ignored. If enabled cops can't run, because there is no RuboCop to fall back to, the run exits 2 unless `--no-fallback` says that is acceptable: a green run must mean what it
 means with RuboCop.
 
 `--changed` filters the files found (`cli/changed.rs`), and those that a plugin adds. A run with it teaches the fallback
@@ -352,11 +368,24 @@ that leaves nodes out is worth more than faster code in a cop, and it is the fir
 Offenses cost too: a config that fits the code makes `Style/StringLiterals` cheap, and the default one on a project with
 double quotes makes it one of the costliest.
 
-With RuboCop's defaults, the first 234 cops take about three times read + parse + lower, and those left to port are about
-a tenth of the time that RuboCop's cops take. Ported cops with as small a share cost 0.1% to 1.2% each, so all end at
-about four times. The costliest on mastodon are `Layout/LineLength` at 12% and `Layout/RedundantLineBreak`, which RuboCop
-leaves off, at 11%.
-`docs/internal/research/port-order.tsv` ranks the cops left to port by their share of RuboCop's time.
+Two cops are far above their row: on mastodon, `Layout/LineLength` takes 12%, and `Layout/RedundantLineBreak`, which
+RuboCop leaves off, 11%.
+
+Tried or worked out, and not worth it:
+
+| Idea | Why not |
+|---|---|
+| static dispatch in place of `dyn Cop` | the callbacks stay; names in `Interests` remove two thirds of them. Plugins couldn't use it |
+| one cop at a time over lists of nodes | 2.7 times the instructions |
+| an automaton over all cops' patterns | saves at most 9% of a run if it were free |
+| one SIMD pass over the text, or a GPU | the text work that could move is about 1% of a run |
+| `mmap` | 16% more instructions than reading into a buffer that is used again |
+| other allocators, `panic=abort` | no gain on macOS, as buffers are used again. Linux wasn't measured |
+| largest files first | slower than taking them in the order of their paths |
+| a cache of native results | linting again costs about as much, as a hit still has to read the file |
+
+Instructions repeat from run to run where times don't: compare those, with the sources loaded first, as `examples/bench.rs`
+does.
 
 ### D10. Todo files are generated here
 
@@ -464,8 +493,6 @@ From [rwr](https://github.com/dpep/rwr), which rewrites Ruby at scale (MIT, same
 - **Links**: `--docs COP`, with the names that `--explain` takes, the `DocumentationBaseURL` that plugins set, and the
   style guide. `--show-docs-url` is RuboCop's, and as strict, since scripts use it.
   Clickable where the terminal can do it.
-- **A format that teaches**, chosen with `-f`: the code, the fix, and how to learn more. The default output stays
-  RuboCop's.
 - **Errors** say what happened, where, and what to do next. A misspelled cop, option or setting names the nearest real
   one, and never passes quietly. RuboCop's words stay, and our lines come after them, starting with `  --> `.
 
@@ -540,7 +567,6 @@ every Ruby from 2.7 on, and there is nothing to build again when a Ruby comes ou
   many threads, which is how we run. To be measured before anyone merges them.
 - **Linux is built in containers**, on runners of its own architecture, because a program needs at least the glibc that it was
   built with. Nothing is cross-compiled, so each gem can be tried where it was built.
-- **A Gemfile.lock lists platforms.** One written on a Mac may need `bundle lock --add-platform x86_64-linux-gnu` for CI.
 
 `.github/workflows/gems.yml` builds all seven gems, installs each where there is no Rust, and lints a file.
 `script/gem/build.sh` and `test.sh` do the same on one machine. Publishing is left to `release.yml`, which calls it, so
@@ -549,8 +575,8 @@ again, and skips what is there. [releasing.md](releasing.md) has the steps.
 
 ### D15. Claude hears of its offenses right after an edit, and at the end
 
-`--claude-hook` takes an event of Claude Code on stdin and answers it (`cli/claude.rs`). [claude.md](claude.md) has
-the plugin around it and what is next. After an edit (`PostToolUse`):
+`--claude-hook` takes an event of Claude Code on stdin and answers it (`cli/claude.rs`). [claude-plugin.md](claude-plugin.md) has the plugin
+around it. After an edit (`PostToolUse`):
 
 - **The budget is "no Ruby", not a choice of cops.** After one full run, little is left out without it.
 - **It finds the last full run by directory and config**, not by environment: an editor has another `PATH` than a terminal.
@@ -580,21 +606,10 @@ When Claude is done (`Stop`), the files that it edited get the full check:
 - **`SubagentStop` and `Interrupt` get no answer.** A subagent's edits come with the id of its session, whose `Stop` has them;
   while one runs, `Stop` waits for a later one. After an interrupt Claude Code calls no `Stop`, and listens to no hook.
 
-## Build order
+## What is next
 
-1. **Skeleton**: core types, module boundaries, gate.
-2. **Foundation**, three lanes: engine and tree; config, directives and CLI; conformance recorder and harness.
-3. **API proof**, each cop with its fix: TrailingCommaInArguments, StringLiterals, IndentationWidth,
-   UselessAssignment, GuardClause, NestedTernaryOperator, RedundantParentheses, SpaceInsideParens, and
-   `Discourse/Services/EmptyLinesAroundBlocks` as an outside author. Then the ten costliest, against the budget.
-   The trait may change here, and only here.
-4. **Fallback**, which makes the tool usable on real projects.
-5. **NodePattern.**
-6. **Todo files**: the cop API for settings that would allow an offense, then the generator. Before batch porting, so that
-   no cop has to be revisited.
-7. **Port in batches** grouped by shared helper.
-8. **Autocorrect**: `-a` and `-A` (D11).
-9. **Plugin gems**: rails, rspec, performance.
-
-Ergonomics (D12) has no step of its own. `--explain`, the links and unknown names come right after the fallback; the
-teaching format comes after autocorrect, which it shares its fixes with.
+1. **The rest of RuboCop's cops**, in batches grouped by shared helper. [port-order.tsv](research/port-order.tsv) ranks cops
+   by their share of RuboCop's time, those that are ported included.
+2. **Cops of plugin gems**: rubocop-rspec first, then rails and performance, each for the versions that were compared (D13).
+3. **A format that teaches**, chosen with `-f`: the code, the fix, and how to learn more. The default output stays
+   RuboCop's.

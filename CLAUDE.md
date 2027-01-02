@@ -1,22 +1,32 @@
 # rustycop development conventions
 
-A drop-in RuboCop replacement in Rust. Read [docs/internal/DESIGN.md](docs/internal/DESIGN.md) before changing
-anything structural; keep it in step with the code, in the same commit.
+A drop-in RuboCop replacement in Rust.
+
+## Where to read
+
+| For | Read |
+|---|---|
+| anything structural | [DESIGN.md](docs/internal/DESIGN.md). Keep it in step with the code, in the same commit |
+| a cop | [porting-cops.md](docs/porting-cops.md); for one outside this repo, [custom-cops.md](docs/custom-cops.md) |
+| fixtures, and what records them | [tests/fixtures/README.md](tests/fixtures/README.md) |
+| a new version of RuboCop or of a gem | [rubocop-releases.md](docs/internal/rubocop-releases.md) |
+| the hooks and the skill in `claude/` | [claude-plugin.md](docs/internal/claude-plugin.md) |
+| a release of ours | [releasing.md](docs/internal/releasing.md) |
 
 ## Principles, in the order they win arguments
 
 1. **Right before fast.** RuboCop 1.93.0 is the reference. A difference is a bug, or an entry with a reason in
-   the known-differences file.
+   `tests/fixtures/known-differences.tsv`.
 2. **Never skip silently.** A cop we can't run goes to RuboCop or is named in the output.
-3. **One API.** Built-in cops import only `crate::plugin` and `cops::support`.
-4. **The easy way to write a cop is the fast way.**
+3. **One API.** Built-in cops get nothing that plugin authors don't: they import only `crate::plugin` and `cops::support`.
+4. **The easy way to write a cop is the fast way.** Slow choices are spelled out.
 
 ## Traps
 
 - RuboCop counts characters; we store bytes. Convert only when reporting.
 - `on_send` does not fire for `a&.b`: `sends()` and `calls()` differ on purpose.
 - Fixes run on plain lint runs, because the correctable flag depends on them.
-- `ruby-prism` is pinned to the version of the prism gem that the reference RuboCop loads. Move both together.
+- `ruby-prism-sys` is pinned to the version of the prism gem that the reference RuboCop loads. Move both together.
 - Only `src/tree` may name Prism.
 - rubocop-ast redefines methods of `Node` in its subclasses: `a.b = 1` is an `assignment?`, and `multiline?` asks a block only
   about its braces. `Node::is_assignment` and `Node::is_multiline` follow it. `Kind::ASSIGNMENTS` and `Interests::multiline()` don't.

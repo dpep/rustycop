@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Records RuboCop's answers to its own cop specs into tests/fixtures/rubocop and
-# to our examples in tests/fixtures/ours, and the planning table beside the
-# research.
+# to our examples in tests/fixtures/ours, and the planning table
+# docs/internal/research/cop-inventory.tsv.
 #
 # usage: script/record.sh <rubocop checkout at the tag that src/versions.rs names> [--ours]
 #
