@@ -29,8 +29,8 @@
   `a (b; c)` or a `=begin` comment right before a method's name, below 3.1 those with `def a = b c` or `def a(&)`, and
   on older targets those with syntax that is newer, such as `&.` below 2.3 or `rescue` in a block below 2.5.
 - Below Ruby 3.3, a comment that ends with two `\r` keeps the first, as in the parser gem.
-- Claude Code can hear of the offenses in an edit right away, and of what is left when it is done: `rustycop --claude-hook`.
-  See [docs/claude-code.md](docs/claude-code.md).
+- Claude Code can hear of the offenses in an edit right away, and of what is left when it is done, and knows how to
+  work with cops and config: [install the plugin](docs/claude-code.md).
 - `--changed`, `--max-offenses-per-cop`, `--display-only-safe-correctable` and `--report-unused-todo-entries` no longer
   have RuboCop run the whole command.
 - `--no-fallback` also reports what is known of RuboCop's part from earlier runs, without starting it. With `--cache false`

@@ -4,28 +4,17 @@
 offenses that its edit brought in, and fixes them while it is still at it. When Claude is done, the files that it edited
 get a full check, RuboCop's part included.
 
-Put this in the project's `.claude/settings.json`:
+With `rustycop` [installed](../README.md#install), add the plugin:
 
-```json
-{
-  "hooks": {
-    "PostToolUse": [
-      {
-        "matcher": "Edit|Write",
-        "hooks": [{ "type": "command", "command": "rustycop --claude-hook", "timeout": 10 }]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [{ "type": "command", "command": "rustycop --claude-hook", "timeout": 60 }]
-      }
-    ]
-  }
-}
+```sh
+claude plugin marketplace add dpep/claude
+claude plugin install rustycop@dpep
 ```
 
-Then run `rustycop` once over the whole project. That run starts RuboCop, and the hook after an edit builds on what it
-found.
+It brings the hooks for these checks, and a skill: how to fix offenses, allow one on purpose, change `.rubocop.yml`, and
+shrink `.rubocop_todo.yml`. It is silent in a project without `.rubocop.yml`, so it can be on everywhere.
+
+Run `rustycop` once over the whole project. That run starts RuboCop, and the hook after an edit builds on what it found.
 
 ## After an edit
 
@@ -51,3 +40,25 @@ Claude Code calls `Stop` each time Claude ends its turn, also if it only answere
 - **If you interrupt Claude**, there is no check. The next one has those edits too.
 
 Edits that Claude makes by other means, such as `sed`, aren't noticed. Run `rustycop` before you commit, as always.
+
+## Without the plugin
+
+For the hooks alone, put this in the project's `.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [{ "type": "command", "command": "rustycop --claude-hook", "timeout": 10 }]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [{ "type": "command", "command": "rustycop --claude-hook", "timeout": 60 }]
+      }
+    ]
+  }
+}
+```
