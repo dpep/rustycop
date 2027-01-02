@@ -2,7 +2,7 @@
 
 use crate::cops::support::heredoc;
 use crate::cops::support::util::sent_to;
-use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Part, Span};
+use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Span};
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Style/RedundantArrayConstructor", |_| {
@@ -30,7 +30,7 @@ impl Cop for RedundantArrayConstructor {
         };
         let message = "Remove the redundant `Array` constructor.";
         cx.offense_with_fix(constructor, message, |fixer, cx| {
-            if !loses_comment_or_heredoc(node, literal, cx) {
+            if !heredoc::is_or_comment_lost(cx, node, literal) {
                 fixer.remove(Span::new(node.span().start, literal.start));
                 fixer.remove(Span::new(literal.end, node.span().end));
             }
@@ -58,15 +58,4 @@ fn constructor_and_literal(node: Node<'_>) -> Option<(Span, Span)> {
     }
     let brackets = Span::new(selector.start, node.span().end);
     node.is_method("[]").then_some((receiver.span(), brackets))
-}
-
-/// `removes_comment_or_heredoc?`. Only a heredoc's end can be in the call and not in the array.
-fn loses_comment_or_heredoc(node: Node<'_>, literal: Span, cx: &Cx<'_>) -> bool {
-    if node.is_single_line() {
-        return false;
-    }
-    let is_lost = |at: Span| node.span().contains(at) && !literal.contains(at);
-    let mut comments = cx.comments_in(node).iter();
-    comments.any(|comment| is_lost(comment.span))
-        || heredoc::all(cx).any(|it| it.loc(Part::HeredocEnd).is_some_and(is_lost))
 }

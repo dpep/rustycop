@@ -14,6 +14,7 @@ pub mod code_length;
 pub mod comments_help;
 pub mod configurable_enforced_style;
 pub mod configurable_formatting;
+pub mod constructor_inheritance;
 pub mod directive_comment;
 pub mod duplication;
 pub mod empty_line_separation;

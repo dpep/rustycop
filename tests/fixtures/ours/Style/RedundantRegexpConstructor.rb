@@ -1,0 +1,3 @@
+#--- {"source": "Regexp.new(/a/)\n::Regexp.compile /a/i\nRegexp.new(/a/, 1)\nRegexp.new(a)\nRegexp&.new(/a/)\nRegexp.new(/a/, &b)\nRegexp.escape(/a/)\n"}
+#--- {"source": "def z\nputs Regexp.new(/ a/)\nputs Regexp.new(/=a/), 1\nputs(Regexp.new(/ a/))\nputs Regexp.new(%r{ a})\nputs 1, Regexp.new(/ a/)\nputs Regexp.new(/ a/).b\na.b Regexp.new(/ a/)\na + Regexp.new(/ a/)\na.b = Regexp.new(/ a/)\nyield Regexp.new(/ a/)\nputs Regexp.new(/#{a} b/)\nputs Regexp.new(/\n/)\nputs [Regexp.new(/ a/)]\nend\n"}
+#--- {"source": "Regexp.new( # a\n  /a/\n)\nRegexp.new(\n  /a/\n)\nRegexp.new(/#{<<A}/)\na\nA\nRegexp.new(/#{<<A}/\na\nA\n)\nRegexp.new(/a # b\n/x)\n"}

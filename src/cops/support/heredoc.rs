@@ -34,6 +34,17 @@ pub fn is_or_comment_in(cx: &Cx<'_>, at: Span) -> bool {
     cx.text(at).contains('\n') && (!cx.comments_in(at).is_empty() || ends_in(cx, at))
 }
 
+/// Whether a comment or the end of a heredoc is lost when only a part of a node is kept.
+pub fn is_or_comment_lost(cx: &Cx<'_>, node: Node<'_>, kept: Span) -> bool {
+    if node.is_single_line() {
+        return false;
+    }
+    let is_lost = |at: Span| node.span().contains(at) && !kept.contains(at);
+    let mut comments = cx.comments_in(node).iter();
+    comments.any(|comment| is_lost(comment.span))
+        || all(cx).any(|it| it.loc(Part::HeredocEnd).is_some_and(is_lost))
+}
+
 /// The least indentation of the lines that aren't blank.
 pub fn indent_level(code: &str) -> usize {
     let lines = code.split_inclusive('\n');

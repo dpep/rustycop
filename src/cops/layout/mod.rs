@@ -70,6 +70,7 @@ mod space_around_keyword;
 mod space_around_method_call_operator;
 mod space_around_operators;
 mod space_before_block_braces;
+mod space_before_brackets;
 mod space_before_comma;
 mod space_before_comment;
 mod space_before_first_arg;
@@ -160,6 +161,7 @@ pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(space_around_method_call_operator::def());
     cops.push(space_around_operators::def());
     cops.push(space_before_block_braces::def());
+    cops.push(space_before_brackets::def());
     cops.push(space_before_comma::def());
     cops.push(space_before_comment::def());
     cops.push(space_before_first_arg::def());

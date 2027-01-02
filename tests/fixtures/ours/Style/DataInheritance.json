@@ -1,0 +1,93 @@
+{
+"cop": "Style/DataInheritance",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/DataInheritance.rb:1", "ruby": "3.4",
+"source": [
+"class A < Data.define(:a); end",
+""],
+"offenses": [{"at":[1,11,1,25,15],"severity":"convention","message":"Don't extend an instance initialized by `Data.define`. Use a block to customize the class.","correctable":true,"safe":false,"edits":[[0,6,""],[8,9,"="],[25,30,""]]}]},
+{"spec": "ours/Style/DataInheritance.rb:2", "ruby": "3.4",
+"source": [
+"class A < Data.define :a",
+"  def b; end",
+"end",
+""],
+"offenses": [{"at":[1,11,1,24,14],"severity":"convention","message":"Don't extend an instance initialized by `Data.define`. Use a block to customize the class.","correctable":true,"safe":false,"edits":[[0,6,""],[8,9,"="],[21,22,"("],[24,24,")"],[24,24," do"]]}]},
+{"spec": "ours/Style/DataInheritance.rb:3", "ruby": "3.4",
+"source": [
+"class A < Data.define(:a) { def b; end }",
+"  c",
+"end",
+""],
+"offenses": [{"at":[1,11,1,40,30],"severity":"convention","message":"Don't extend an instance initialized by `Data.define`. Use a block to customize the class.","correctable":true,"safe":false,"edits":[[0,6,""],[8,9,"="],[26,27,"do"],[38,40,""]]}]},
+{"spec": "ours/Style/DataInheritance.rb:4", "ruby": "3.4",
+"source": [
+"class A < Data.define(:a) {",
+"  def b; end }",
+"end",
+""],
+"offenses": [{"at":[1,11,2,14,32],"severity":"convention","message":"Don't extend an instance initialized by `Data.define`. Use a block to customize the class.","correctable":true,"safe":false,"edits":[[0,6,""],[8,9,"="],[26,27,"do"],[40,42,""]]}]},
+{"spec": "ours/Style/DataInheritance.rb:5", "ruby": "3.4",
+"source": [
+"class A < Data.define(:a) do |it| 1 end",
+"end",
+""],
+"offenses": [{"at":[1,11,1,39,29],"severity":"convention","message":"Don't extend an instance initialized by `Data.define`. Use a block to customize the class.","correctable":true,"safe":false,"edits":[[0,6,""],[8,9,"="],[35,39,""]]}]},
+{"spec": "ours/Style/DataInheritance.rb:6", "ruby": "3.4",
+"source": [
+"class A < Data.define { _1 }",
+"end",
+""],
+"offenses": []},
+{"spec": "ours/Style/DataInheritance.rb:7", "ruby": "3.4",
+"source": [
+"class A < ::Data.define",
+"  # a",
+"end",
+""],
+"offenses": [{"at":[1,11,1,23,13],"severity":"convention","message":"Don't extend an instance initialized by `Data.define`. Use a block to customize the class.","correctable":true,"safe":false,"edits":[[0,6,""],[8,9,"="],[30,34,""]]}]},
+{"spec": "ours/Style/DataInheritance.rb:8", "ruby": "3.4",
+"source": [
+"(class A < Data.define(:a); end).b",
+"class A < Data.define(:a)",
+"  # a",
+"end.b",
+""],
+"offenses": [
+{"at":[1,12,1,26,15],"severity":"convention","message":"Don't extend an instance initialized by `Data.define`. Use a block to customize the class.","correctable":true,"safe":false,"edits":[[1,7,""],[9,10,"="],[26,31,""]]},
+{"at":[2,11,2,25,15],"severity":"convention","message":"Don't extend an instance initialized by `Data.define`. Use a block to customize the class.","correctable":true,"safe":false,"edits":[[35,35,"("],[35,41,""],[43,44,"="],[60,60," do"],[70,70,")"]]}]},
+{"spec": "ours/Style/DataInheritance.rb:9", "ruby": "3.4",
+"source": [
+"a = class A < Data.define(:a); end",
+""],
+"offenses": [{"at":[1,15,1,29,15],"severity":"convention","message":"Don't extend an instance initialized by `Data.define`. Use a block to customize the class.","correctable":true,"safe":false,"edits":[[4,10,""],[12,13,"="],[29,34,""]]}]},
+{"spec": "ours/Style/DataInheritance.rb:10", "ruby": "3.4",
+"source": [
+"class A < Data.define(:a)",
+"  B = 1",
+"end",
+"class A < Data.new(:a); end",
+"class A < B::Data.define; end",
+"class A < Data&.define; end",
+""],
+"offenses": []},
+{"spec": "ours/Style/DataInheritance.rb:11", "ruby": "3.4",
+"source": [
+"module B",
+"  class A < Data.define *a ; end",
+"end",
+""],
+"offenses": [{"at":[2,13,2,26,14],"severity":"convention","message":"Don't extend an instance initialized by `Data.define`. Use a block to customize the class.","correctable":true,"safe":false,"edits":[[11,17,""],[19,20,"="],[35,41,""]]}]},
+{"spec": "ours/Style/DataInheritance.rb:12", "ruby": "3.4",
+"source": [
+"class A < Data.define; end if b",
+""],
+"offenses": [{"at":[1,11,1,21,11],"severity":"convention","message":"Don't extend an instance initialized by `Data.define`. Use a block to customize the class.","correctable":true,"safe":false,"edits":[[0,6,""],[8,9,"="],[21,26,""]]}]}
+]
+}

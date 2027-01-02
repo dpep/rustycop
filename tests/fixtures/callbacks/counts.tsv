@@ -78,6 +78,7 @@ Layout/SpaceAroundKeyword	4
 Layout/SpaceAroundMethodCallOperator	4
 Layout/SpaceAroundOperators	597
 Layout/SpaceBeforeBlockBraces	93
+Layout/SpaceBeforeBrackets	70
 Layout/SpaceBeforeComma	4
 Layout/SpaceBeforeComment	4
 Layout/SpaceBeforeFirstArg	943
@@ -97,8 +98,10 @@ Layout/TrailingWhitespace	4
 Lint/AmbiguousAssignment	266
 Lint/AmbiguousBlockAssociation	93
 Lint/AmbiguousOperator	4
+Lint/AmbiguousOperatorPrecedence	39
 Lint/AmbiguousRegexpLiteral	4
 Lint/ArgumentMismatch	0
+Lint/ArrayLiteralInRegexp	1
 Lint/AssignmentInCondition	104
 Lint/BigDecimalNew	33
 Lint/BinaryOperatorWithIdenticalOperands	55
@@ -126,6 +129,7 @@ Lint/DuplicateSetElement	3
 Lint/EachWithObjectArgument	0
 Lint/ElseLayout	30
 Lint/EmptyBlock	93
+Lint/EmptyClass	9
 Lint/EmptyConditionalBody	101
 Lint/EmptyEnsure	3
 Lint/EmptyExpression	180
@@ -139,6 +143,7 @@ Lint/FloatComparison	10
 Lint/FloatOutOfRange	0
 Lint/FormatParameterMismatch	0
 Lint/HashCompareByIdentity	74
+Lint/HashNewWithKeywordArgumentsAsDefault	2
 Lint/IdentityComparison	10
 Lint/ImplicitStringConcatenation	42
 Lint/IneffectiveAccessModifier	8
@@ -179,6 +184,7 @@ Lint/RedundantStringCoercion	65
 Lint/RedundantTypeConversion	8
 Lint/RedundantWithIndex	1
 Lint/RedundantWithObject	0
+Lint/RefinementImportMethods	3
 Lint/RegexpAsCondition	0
 Lint/RequireParentheses	135
 Lint/RescueException	12
@@ -193,6 +199,7 @@ Lint/SendWithMixinArgument	6
 Lint/ShadowedArgument	4
 Lint/ShadowedException	12
 Lint/ShadowingOuterLocalVariable	4
+Lint/SharedMutableDefault	2
 Lint/StructNewOverride	33
 Lint/SuperArgumentMismatch	0
 Lint/SuppressedException	12
@@ -200,6 +207,7 @@ Lint/SymbolConversion	155
 Lint/ToJSON	114
 Lint/TopLevelReturnWithArgument	40
 Lint/TrailingCommaInAttributeDeclaration	9
+Lint/TripleQuotes	42
 Lint/UnderscorePrefixedVariableName	4
 Lint/UnescapedBracketInRegexp	34
 Lint/UnexpectedBlockArity	1
@@ -213,8 +221,11 @@ Lint/UriEscapeUnescape	0
 Lint/UriRegexp	0
 Lint/UselessAccessModifier	10
 Lint/UselessAssignment	4
+Lint/UselessConstantScoping	7
+Lint/UselessDefaultValueArgument	36
 Lint/UselessElseWithoutRescue	0
 Lint/UselessMethodDefinition	114
+Lint/UselessNumericOperation	11
 Lint/UselessSetterCall	114
 Lint/UselessTimes	0
 Lint/Void	191
@@ -275,8 +286,11 @@ Security/YAMLLoad	1
 Style/AccessModifierDeclarations	6
 Style/AccessorGrouping	12
 Style/Alias	2
+Style/AmbiguousEndlessMethodDefinition	114
 Style/AndOr	104
 Style/ArgumentsForwarding	3
+Style/ArrayIntersect	2
+Style/ArrayIntersectWithSingleElement	0
 Style/ArrayJoin	0
 Style/Attr	0
 Style/BarePercentLiterals	382
@@ -292,16 +306,21 @@ Style/ClassCheck	0
 Style/ClassEqualityComparison	8
 Style/ClassMethods	8
 Style/ClassVars	0
+Style/CollectionQuerying	0
 Style/ColonMethodCall	4
 Style/ColonMethodDefinition	4
+Style/CombinableDefined	22
 Style/CombinableLoops	93
 Style/CommandLiteral	0
 Style/CommentAnnotation	4
 Style/CommentedKeyword	4
+Style/ComparableBetween	22
 Style/ComparableClamp	102
 Style/ConditionalAssignment	101
+Style/DataInheritance	5
 Style/DefWithParentheses	114
 Style/Dir	8
+Style/DirEmpty	6
 Style/DirectiveScope	4
 Style/Documentation	8
 Style/DoubleNegation	14
@@ -315,9 +334,11 @@ Style/EmptyHeredoc	4
 Style/EmptyLambdaParameter	3
 Style/EmptyLiteral	101
 Style/EmptyMethod	114
+Style/EmptyStringInsideInterpolation	43
 Style/Encoding	4
 Style/EndBlock	0
 Style/EndlessMethod	114
+Style/EnvHome	0
 Style/EvalWithLocation	0
 Style/EvenOdd	10
 Style/ExactRegexpMatch	0
@@ -325,6 +346,7 @@ Style/ExpandPathArguments	0
 Style/ExplicitBlockArgument	6
 Style/ExponentialNotation	0
 Style/FetchEnvVar	0
+Style/FileEmpty	42
 Style/FileNull	340
 Style/FloatDivision	1
 Style/For	8
@@ -335,6 +357,7 @@ Style/GlobalStdStream	0
 Style/GlobalVars	2
 Style/GuardClause	215
 Style/HashAsLastArrayItem	35
+Style/HashConversion	2
 Style/HashEachMethods	18
 Style/HashLikeCase	0
 Style/HashSyntax	35
@@ -348,6 +371,7 @@ Style/IfWithBooleanLiteralBranches	101
 Style/IfWithSemicolon	101
 Style/InfiniteLoop	3
 Style/InverseMethods	107
+Style/ItAssignment	342
 Style/ItBlockParameter	0
 Style/KeywordParametersOrder	6
 Style/Lambda	3
@@ -358,6 +382,7 @@ Style/MapIntoArray	8
 Style/MethodCallWithoutArgsParentheses	947
 Style/MethodDefParentheses	114
 Style/MinMax	86
+Style/MinMaxComparison	101
 Style/MissingRespondToMissing	114
 Style/MixinGrouping	8
 Style/MixinUsage	3
@@ -415,6 +440,7 @@ Style/RedundantDoubleSplatHashBraces	35
 Style/RedundantException	10
 Style/RedundantFetchBlock	0
 Style/RedundantFileExtensionInRequire	9
+Style/RedundantFilterChain	16
 Style/RedundantFreeze	8
 Style/RedundantHeredocDelimiterQuotes	4
 Style/RedundantInitialize	110
@@ -425,10 +451,12 @@ Style/RedundantMinMaxBy	0
 Style/RedundantParentheses	184
 Style/RedundantPercentQ	382
 Style/RedundantRegexpCharacterClass	1
+Style/RedundantRegexpConstructor	0
 Style/RedundantRegexpEscape	1
 Style/RedundantReturn	117
 Style/RedundantSelf	13
 Style/RedundantSelfAssignment	223
+Style/RedundantSelfAssignmentBranch	153
 Style/RedundantSort	6
 Style/RedundantSortBy	1
 Style/RedundantStringEscape	340
@@ -438,6 +466,7 @@ Style/RescueStandardError	12
 Style/ReturnNilInPredicateMethodDefinition	114
 Style/SafeNavigation	123
 Style/Sample	68
+Style/SelectByRange	6
 Style/SelfAssignment	206
 Style/Semicolon	184
 Style/SignalException	0
@@ -460,6 +489,7 @@ Style/SymbolArray	46
 Style/SymbolLiteral	155
 Style/SymbolProc	93
 Style/TernaryParentheses	101
+Style/TimeNow	0
 Style/TrailingBodyOnClass	9
 Style/TrailingBodyOnMethodDefinition	114
 Style/TrailingBodyOnModule	3

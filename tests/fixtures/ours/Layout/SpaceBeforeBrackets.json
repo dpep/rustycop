@@ -1,0 +1,41 @@
+{
+"cop": "Layout/SpaceBeforeBrackets",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Layout/SpaceBeforeBrackets.rb:1", "ruby": "3.4",
+"source": [
+"a = []",
+"a [1] += 1",
+"a [1] ||= 1",
+"a [1] = 2",
+"a.b  [1]",
+"a \\",
+"  [1]",
+""],
+"offenses": [
+{"at":[2,2,2,2,1],"severity":"convention","message":"Remove the space before the opening brackets.","correctable":true,"safe":true,"edits":[[8,9,""]]},
+{"at":[3,2,3,2,1],"severity":"convention","message":"Remove the space before the opening brackets.","correctable":true,"safe":true,"edits":[[19,20,""]]},
+{"at":[4,2,4,2,1],"severity":"convention","message":"Remove the space before the opening brackets.","correctable":true,"safe":true,"edits":[[31,32,""]]},
+{"at":[6,2,7,2,5],"severity":"convention","message":"Remove the space before the opening brackets.","correctable":true,"safe":true,"edits":[[50,55,""]]}]},
+{"spec": "ours/Layout/SpaceBeforeBrackets.rb:2", "ruby": "3.4",
+"source": [
+"a = []",
+"a [1]",
+"a[1], b = 2",
+"a&.[] 1",
+"a. [](1)",
+"b [1]",
+"(a) [1]",
+"a() [1]",
+""],
+"offenses": [
+{"at":[2,2,2,2,1],"severity":"convention","message":"Remove the space before the opening brackets.","correctable":true,"safe":true,"edits":[[8,9,""]]},
+{"at":[6,2,6,2,1],"severity":"convention","message":"Remove the space before the opening brackets.","correctable":true,"safe":true,"edits":[[43,44,""]]},
+{"at":[7,4,7,4,1],"severity":"convention","message":"Remove the space before the opening brackets.","correctable":true,"safe":true,"edits":[[51,52,""]]},
+{"at":[8,4,8,4,1],"severity":"convention","message":"Remove the space before the opening brackets.","correctable":true,"safe":true,"edits":[[59,60,""]]}]}
+]
+}

@@ -1,0 +1,79 @@
+{
+"cop": "Lint/AmbiguousOperatorPrecedence",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/AmbiguousOperatorPrecedence.rb:1", "ruby": "3.4",
+"source": [
+"a + b * c ** d",
+"a || b && c || d && e",
+"a or b and c",
+"a || (b && c)",
+"a and b || c",
+""],
+"offenses": [
+{"at":[1,5,1,14,10],"severity":"warning","message":"Wrap expressions with varying precedence with parentheses to avoid ambiguity.","correctable":true,"safe":true,"edits":[[4,4,"("],[14,14,")"]]},
+{"at":[1,9,1,14,6],"severity":"warning","message":"Wrap expressions with varying precedence with parentheses to avoid ambiguity.","correctable":true,"safe":true,"edits":[[8,8,"("],[14,14,")"]]},
+{"at":[2,6,2,11,6],"severity":"warning","message":"Wrap expressions with varying precedence with parentheses to avoid ambiguity.","correctable":true,"safe":true,"edits":[[20,20,"("],[26,26,")"]]},
+{"at":[2,16,2,21,6],"severity":"warning","message":"Wrap expressions with varying precedence with parentheses to avoid ambiguity.","correctable":true,"safe":true,"edits":[[30,30,"("],[36,36,")"]]}]},
+{"spec": "ours/Lint/AmbiguousOperatorPrecedence.rb:2", "ruby": "3.4",
+"source": [
+"a & b | c ^ d << 1 >> 2 - 3 % 4",
+"a - b + c",
+"-a ** b * c",
+"!a && b || c",
+""],
+"offenses": [
+{"at":[1,1,1,5,5],"severity":"warning","message":"Wrap expressions with varying precedence with parentheses to avoid ambiguity.","correctable":true,"safe":true,"edits":[[0,0,"("],[5,5,")"]]},
+{"at":[1,13,1,31,19],"severity":"warning","message":"Wrap expressions with varying precedence with parentheses to avoid ambiguity.","correctable":true,"safe":true,"edits":[[12,12,"("],[31,31,")"]]},
+{"at":[1,23,1,31,9],"severity":"warning","message":"Wrap expressions with varying precedence with parentheses to avoid ambiguity.","correctable":true,"safe":true,"edits":[[22,22,"("],[31,31,")"]]},
+{"at":[1,27,1,31,5],"severity":"warning","message":"Wrap expressions with varying precedence with parentheses to avoid ambiguity.","correctable":true,"safe":true,"edits":[[26,26,"("],[31,31,")"]]},
+{"at":[4,1,4,7,7],"severity":"warning","message":"Wrap expressions with varying precedence with parentheses to avoid ambiguity.","correctable":true,"safe":true,"edits":[[54,54,"("],[61,61,")"]]}]},
+{"spec": "ours/Lint/AmbiguousOperatorPrecedence.rb:3", "ruby": "3.4",
+"source": [
+"a.*(b) + c",
+"a.* b + c",
+"a * b == c",
+"a&.*(b) + c",
+"a + b.*(c)",
+"[a * b] + [c * d]",
+"a(b * c) + d",
+""],
+"offenses": []},
+{"spec": "ours/Lint/AmbiguousOperatorPrecedence.rb:4", "ruby": "3.4",
+"source": [
+"a * b && c",
+"a * b || c * d + e",
+"a * b and c",
+"a.+(b * c)",
+"a&.+ b * c",
+""],
+"offenses": [
+{"at":[1,1,1,5,5],"severity":"warning","message":"Wrap expressions with varying precedence with parentheses to avoid ambiguity.","correctable":true,"safe":true,"edits":[[0,0,"("],[5,5,")"]]},
+{"at":[2,1,2,5,5],"severity":"warning","message":"Wrap expressions with varying precedence with parentheses to avoid ambiguity.","correctable":true,"safe":true,"edits":[[11,11,"("],[16,16,")"]]},
+{"at":[2,10,2,18,9],"severity":"warning","message":"Wrap expressions with varying precedence with parentheses to avoid ambiguity.","correctable":true,"safe":true,"edits":[[20,20,"("],[29,29,")"]]},
+{"at":[2,10,2,14,5],"severity":"warning","message":"Wrap expressions with varying precedence with parentheses to avoid ambiguity.","correctable":true,"safe":true,"edits":[[20,20,"("],[25,25,")"]]},
+{"at":[4,5,4,9,5],"severity":"warning","message":"Wrap expressions with varying precedence with parentheses to avoid ambiguity.","correctable":true,"safe":true,"edits":[[46,46,"("],[51,51,")"]]}]},
+{"spec": "ours/Lint/AmbiguousOperatorPrecedence.rb:5", "ruby": "3.4",
+"source": [
+"a + b * c if d",
+"a <<",
+"  b + c",
+""],
+"offenses": [
+{"at":[1,5,1,9,5],"severity":"warning","message":"Wrap expressions with varying precedence with parentheses to avoid ambiguity.","correctable":true,"safe":true,"edits":[[4,4,"("],[9,9,")"]]},
+{"at":[3,3,3,7,5],"severity":"warning","message":"Wrap expressions with varying precedence with parentheses to avoid ambiguity.","correctable":true,"safe":true,"edits":[[22,22,"("],[27,27,")"]]}]},
+{"spec": "ours/Lint/AmbiguousOperatorPrecedence.rb:6", "ruby": "3.4",
+"source": [
+"a && b or c && d || e",
+"a % b * c ** d ** e",
+""],
+"offenses": [
+{"at":[1,1,1,6,6],"severity":"warning","message":"Wrap expressions with varying precedence with parentheses to avoid ambiguity.","correctable":true,"safe":true,"edits":[[0,0,"("],[6,6,")"]]},
+{"at":[1,11,1,16,6],"severity":"warning","message":"Wrap expressions with varying precedence with parentheses to avoid ambiguity.","correctable":true,"safe":true,"edits":[[10,10,"("],[16,16,")"]]},
+{"at":[2,9,2,19,11],"severity":"warning","message":"Wrap expressions with varying precedence with parentheses to avoid ambiguity.","correctable":true,"safe":true,"edits":[[30,30,"("],[41,41,")"]]}]}
+]
+}

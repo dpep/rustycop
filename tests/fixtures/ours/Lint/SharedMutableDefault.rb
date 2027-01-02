@@ -1,0 +1,2 @@
+#--- {"source": "Hash.new([], capacity: 1)\nHash.new({}, capacity: 1, b: 2)\nHash.new(capacity: 1)\nHash.new({capacity: 1})\nHash.new({capacity: 1}, capacity: 1)\nHash.new('capacity': 1)\nHash.new([], 1)\n"}
+#--- {"source": "Hash.new(Hash.new(Hash.new))\nHash.new(Array.new(1))\nHash.new(::Array.new) { }\nHash&.new([])\nHash.new(**a)\nHash.new(a: 1)\nHash.new([].b)\nHash.new('capacity' => 1)\nA::Hash.new([])\na(Hash).new([])\n"}

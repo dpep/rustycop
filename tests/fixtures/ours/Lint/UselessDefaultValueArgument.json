@@ -1,0 +1,79 @@
+{
+"cop": "Lint/UselessDefaultValueArgument",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AllowedReceivers": [],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/UselessDefaultValueArgument.rb:1", "ruby": "3.4",
+"source": [
+"a.fetch(1, 2) { 3 }",
+"a.fetch(1, 2) { _1 }",
+"a.fetch(1, 2) { it }",
+"a&.fetch(1, 2) { }",
+"Array.new(1, 2) { }",
+"::Array.new 1, 2 do end",
+"Array&.new(1, 2) { }",
+""],
+"offenses": [
+{"at":[1,12,1,12,1],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[9,12,""]]},
+{"at":[2,12,2,12,1],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[29,32,""]]},
+{"at":[3,12,3,12,1],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[50,53,""]]},
+{"at":[4,13,4,13,1],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[72,75,""]]},
+{"at":[5,14,5,14,1],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[92,95,""]]},
+{"at":[6,16,6,16,1],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[114,117,""]]}]},
+{"spec": "ours/Lint/UselessDefaultValueArgument.rb:2", "ruby": "3.4",
+"source": [
+"fetch(1, 2) { }",
+"a.fetch(1, b: 2) { }",
+"a.fetch(1, { b: 2 }) { }",
+"a.fetch(1) { }",
+"a.fetch(1, 2, 3) { }",
+"a.fetch(1, 2, &b)",
+"a.fetch(1, 2)",
+"A::Array.new(1, 2) { }",
+""],
+"offenses": [{"at":[3,12,3,19,8],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[46,56,""]]}]},
+{"spec": "ours/Lint/UselessDefaultValueArgument.rb:3", "ruby": "3.4",
+"source": [
+"a.fetch(1, 2) { b.fetch(3) }",
+"a.fetch(1, 2) { fetch(3) }",
+"a.fetch(1, 2) { b.new }",
+"fetch(1, 2) { b.fetch(3) }",
+"a.fetch(1, 2) { b.fetch(3, 4) { 5 } }",
+""],
+"offenses": [
+{"at":[1,12,1,12,1],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[9,12,""]]},
+{"at":[2,12,2,12,1],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[38,41,""]]},
+{"at":[3,12,3,12,1],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[65,68,""]]},
+{"at":[5,12,5,12,1],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[116,119,""]]},
+{"at":[5,28,5,28,1],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[132,135,""]]}]},
+{"spec": "ours/Lint/UselessDefaultValueArgument.rb:4", "ruby": "3.4",
+"source": [
+"a.fetch(1, # a",
+"  2) { }",
+"a.fetch(*b, *c) { }",
+"a.fetch(b, **c) { }",
+"a.fetch(1, [<<~A]) { }",
+"  a",
+"A",
+""],
+"offenses": [
+{"at":[2,3,2,3,1],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[9,18,""]]},
+{"at":[3,13,3,14,2],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[34,38,""]]},
+{"at":[5,12,5,17,6],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[73,81,""]]}]},
+{"spec": "ours/Lint/UselessDefaultValueArgument.rb:5", "ruby": "3.4", "config": {"Lint/UselessDefaultValueArgument":{"AllowedReceivers":["Rails.cache"]}},
+"source": [
+"Rails.cache.fetch(1, 2) { }",
+"Rails.cache.fetch(1, 2) { a.fetch(1) }",
+"a.fetch(1, 2) { Rails.cache.fetch(1) }",
+"Rails.cache(1).fetch(1, 2) { }",
+""],
+"offenses": [
+{"at":[2,22,2,22,1],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[47,50,""]]},
+{"at":[3,12,3,12,1],"severity":"warning","message":"Block supersedes default value argument.","correctable":true,"safe":false,"edits":[[76,79,""]]}]}
+]
+}

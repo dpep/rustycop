@@ -1,0 +1,98 @@
+{
+"cop": "Style/CombinableDefined",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/CombinableDefined.rb:1", "ruby": "3.4",
+"source": [
+"defined?(A) && defined?(A::B) && defined?(A::B::C)",
+""],
+"offenses": [
+{"at":[1,1,1,50,50],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,15,""]]},
+{"at":[1,1,1,29,29],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,15,""]]}]},
+{"spec": "ours/Style/CombinableDefined.rb:2", "ruby": "3.4",
+"source": [
+"defined?(A::B)&&defined?(A)",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[13,27,""]]}]},
+{"spec": "ours/Style/CombinableDefined.rb:3", "ruby": "3.4",
+"source": [
+"defined?(A) and # a",
+"  defined?(A::B)",
+""],
+"offenses": [{"at":[1,1,2,16,36],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,16,""]]}]},
+{"spec": "ours/Style/CombinableDefined.rb:4", "ruby": "3.4",
+"source": [
+"defined? A and defined? A::B",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,15,""]]}]},
+{"spec": "ours/Style/CombinableDefined.rb:5", "ruby": "3.4",
+"source": [
+"defined?(a) && defined?(a.b) && c",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,15,""]]}]},
+{"spec": "ours/Style/CombinableDefined.rb:6", "ruby": "3.4",
+"source": [
+"defined?(a.b) && defined?(a&.b.c)",
+""],
+"offenses": []},
+{"spec": "ours/Style/CombinableDefined.rb:7", "ruby": "3.4",
+"source": [
+"defined?(A) && (defined?(A::B) && c)",
+""],
+"offenses": []},
+{"spec": "ours/Style/CombinableDefined.rb:8", "ruby": "3.4",
+"source": [
+"(defined?(A) && defined?(A::B)) || c",
+""],
+"offenses": [{"at":[1,2,1,30,29],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[1,16,""]]}]},
+{"spec": "ours/Style/CombinableDefined.rb:9", "ruby": "3.4",
+"source": [
+"defined?(A) && defined?(A)",
+"defined?(A::B) && defined?(A) && defined?(A)",
+""],
+"offenses": [
+{"at":[2,1,2,44,44],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[41,57,""]]},
+{"at":[2,1,2,29,29],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[41,57,""]]}]},
+{"spec": "ours/Style/CombinableDefined.rb:10", "ruby": "3.4",
+"source": [
+"defined?(::A) && defined?(::A::B)",
+"defined?(A) && defined?(::A::B)",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,17,""]]}]},
+{"spec": "ours/Style/CombinableDefined.rb:11", "ruby": "3.4",
+"source": [
+"defined?(a) && defined?(a && b) && defined?(a.c)",
+""],
+"offenses": []},
+{"spec": "ours/Style/CombinableDefined.rb:12", "ruby": "3.4",
+"source": [
+"defined?(@a) && defined?(@a.b)",
+""],
+"offenses": []},
+{"spec": "ours/Style/CombinableDefined.rb:13", "ruby": "3.4",
+"source": [
+"é = defined?(A::B)  &&  defined?(A)   && 1",
+"é = defined?(A)  &&  defined?(A::B)   ;  1",
+""],
+"offenses": [
+{"at":[1,5,1,35,31],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[19,38,""]]},
+{"at":[2,5,2,35,31],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[47,64,""]]}]},
+{"spec": "ours/Style/CombinableDefined.rb:14", "ruby": "3.4",
+"source": [
+"defined?(A) &&",
+"  # and",
+"  defined?(A::B)",
+""],
+"offenses": [{"at":[1,1,3,16,39],"severity":"convention","message":"Combine nested `defined?` calls.","correctable":true,"safe":true,"edits":[[0,14,""]]}]},
+{"spec": "ours/Style/CombinableDefined.rb:15", "ruby": "3.4",
+"source": [
+"defined?(A::B) # and",
+"  .a && defined?(A)",
+""],
+"offenses": []}
+]
+}

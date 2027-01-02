@@ -1,0 +1,133 @@
+{
+"cop": "Style/EmptyStringInsideInterpolation",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "trailing_conditional",
+"SupportedStyles": ["trailing_conditional","ternary"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/EmptyStringInsideInterpolation.rb:1", "ruby": "3.4",
+"source": [
+"\"#{a ? '' : b}#{a ? b : nil}#{a ? '' : nil}#{a ? nil : ''}\"",
+""],
+"offenses": [
+{"at":[1,4,1,13,10],"severity":"convention","message":"Do not return empty strings in string interpolation.","correctable":true,"safe":true,"edits":[[3,12,""],[13,13," unless a"]]},
+{"at":[1,17,1,27,11],"severity":"convention","message":"Do not return empty strings in string interpolation.","correctable":true,"safe":true,"edits":[[16,20,""],[21,27," if a"]]},
+{"at":[1,31,1,42,12],"severity":"convention","message":"Do not return empty strings in string interpolation.","correctable":true,"safe":true,"edits":[[30,39,""],[42,42," unless a"]]},
+{"at":[1,46,1,57,12],"severity":"convention","message":"Do not return empty strings in string interpolation.","correctable":true,"safe":true,"edits":[[45,55,""],[57,57," unless a"]]}]},
+{"spec": "ours/Style/EmptyStringInsideInterpolation.rb:2", "ruby": "3.4",
+"source": [
+"\"#{if a then '' end}#{if a then b else '' end}#{unless a then '' else b end}#{unless a then b else '' end}\"",
+""],
+"offenses": [
+{"at":[1,23,1,45,23],"severity":"convention","message":"Do not return empty strings in string interpolation.","correctable":true,"safe":true,"edits":[[22,32,""],[33,45," if a"]]},
+{"at":[1,49,1,75,27],"severity":"convention","message":"Do not return empty strings in string interpolation.","correctable":true,"safe":true,"edits":[[48,70,""],[71,75," unless a"]]},
+{"at":[1,79,1,105,27],"severity":"convention","message":"Do not return empty strings in string interpolation.","correctable":true,"safe":true,"edits":[[78,92,""],[93,105," if a"]]}]},
+{"spec": "ours/Style/EmptyStringInsideInterpolation.rb:3", "ruby": "3.4",
+"source": [
+":\"#{a ? '' : b}\"",
+"/#{a ? '' : b}/",
+"`#{a ? '' : b}`",
+"%W[#{a ? '' : b}]",
+"<<A",
+"#{a ? '' : b}",
+"A",
+""],
+"offenses": [
+{"at":[1,5,1,14,10],"severity":"convention","message":"Do not return empty strings in string interpolation.","correctable":true,"safe":true,"edits":[[4,13,""],[14,14," unless a"]]},
+{"at":[2,4,2,13,10],"severity":"convention","message":"Do not return empty strings in string interpolation.","correctable":true,"safe":true,"edits":[[20,29,""],[30,30," unless a"]]},
+{"at":[3,4,3,13,10],"severity":"convention","message":"Do not return empty strings in string interpolation.","correctable":true,"safe":true,"edits":[[36,45,""],[46,46," unless a"]]},
+{"at":[4,6,4,15,10],"severity":"convention","message":"Do not return empty strings in string interpolation.","correctable":true,"safe":true,"edits":[[54,63,""],[64,64," unless a"]]},
+{"at":[6,3,6,12,10],"severity":"convention","message":"Do not return empty strings in string interpolation.","correctable":true,"safe":true,"edits":[[73,82,""],[83,83," unless a"]]}]},
+{"spec": "ours/Style/EmptyStringInsideInterpolation.rb:4", "ruby": "3.4",
+"source": [
+"\"#{\"#{a ? '' : b}\" ? '' : c}\"",
+"\"#{a ? \"#{b ? '' : c}\" : ''}\"",
+""],
+"offenses": [
+{"at":[1,4,1,27,24],"severity":"convention","message":"Do not return empty strings in string interpolation.","correctable":false},
+{"at":[1,7,1,16,10],"severity":"convention","message":"Do not return empty strings in string interpolation.","correctable":true,"safe":true,"edits":[[6,15,""],[16,16," unless a"]]},
+{"at":[2,4,2,27,24],"severity":"convention","message":"Do not return empty strings in string interpolation.","correctable":true,"safe":true,"edits":[[33,37,""],[52,57," if a"]]},
+{"at":[2,11,2,20,10],"severity":"convention","message":"Do not return empty strings in string interpolation.","correctable":true,"safe":true,"edits":[[40,49,""],[50,50," unless b"]]}]},
+{"spec": "ours/Style/EmptyStringInsideInterpolation.rb:5", "ruby": "3.4",
+"source": [
+"\"#{a; b ? '' : c}#{(b ? '' : c)}#{b ? '' : c; d}#{d(b ? '' : c)}\"",
+""],
+"offenses": [
+{"at":[1,7,1,16,10],"severity":"convention","message":"Do not return empty strings in string interpolation.","correctable":true,"safe":true,"edits":[[6,15,""],[16,16," unless b"]]},
+{"at":[1,35,1,44,10],"severity":"convention","message":"Do not return empty strings in string interpolation.","correctable":true,"safe":true,"edits":[[34,43,""],[44,44," unless b"]]}]},
+{"spec": "ours/Style/EmptyStringInsideInterpolation.rb:6", "ruby": "3.4",
+"source": [
+"\"#{a ? '' : b(",
+"1)}#{a ? c(",
+"1) : ''}\"",
+""],
+"offenses": []},
+{"spec": "ours/Style/EmptyStringInsideInterpolation.rb:7", "ruby": "3.4",
+"source": [
+"\"#{if a then '' elsif b then 1 end}#{if a then 1 elsif b then '' else 2 end}\"",
+""],
+"offenses": [{"at":[1,4,1,34,31],"severity":"convention","message":"Do not return empty strings in string interpolation.","correctable":true,"safe":true,"edits":[[3,16,""],[30,34," unless a"]]}]},
+{"spec": "ours/Style/EmptyStringInsideInterpolation.rb:8", "ruby": "3.4",
+"source": [
+"\"#{'' if a}#{b if a}#{'' ? '' : 1}#{a ? '' '' : 1}#{a ? \"\" : b}\"",
+""],
+"offenses": [
+{"at":[1,23,1,33,11],"severity":"convention","message":"Do not return empty strings in string interpolation.","correctable":true,"safe":true,"edits":[[22,32,""],[33,33," unless ''"]]},
+{"at":[1,53,1,62,10],"severity":"convention","message":"Do not return empty strings in string interpolation.","correctable":true,"safe":true,"edits":[[52,61,""],[62,62," unless a"]]}]},
+{"spec": "ours/Style/EmptyStringInsideInterpolation.rb:9", "ruby": "3.4",
+"source": [
+"\"#{a ? '' : <<~A}\"",
+"  a",
+"A",
+""],
+"offenses": [{"at":[1,4,1,16,13],"severity":"convention","message":"Do not return empty strings in string interpolation.","correctable":true,"safe":true,"edits":[[3,12,""],[16,16," unless a"]]}]},
+{"spec": "ours/Style/EmptyStringInsideInterpolation.rb:10", "ruby": "3.4", "config": {"Style/EmptyStringInsideInterpolation":{"EnforcedStyle":"ternary"}},
+"source": [
+"def z = \"#{a if b}#{a unless b}#{a ? b : ''}#{a b if c}#{a.b c, d  unless e}#{a() if b}#{a + b if c}#{a.b = c if d}#{yield a if b}#{a&.b c if d}#{super(a) if b}#{defined? a if b}\"",
+""],
+"offenses": [
+{"at":[1,10,1,18,9],"severity":"convention","message":"Do not use trailing conditionals in string interpolation.","correctable":true,"safe":true,"edits":[[11,17,"b ? a : ''"]]},
+{"at":[1,19,1,31,13],"severity":"convention","message":"Do not use trailing conditionals in string interpolation.","correctable":true,"safe":true,"edits":[[20,30,"b ? '' : a"]]},
+{"at":[1,45,1,55,11],"severity":"convention","message":"Do not use trailing conditionals in string interpolation.","correctable":true,"safe":true,"edits":[[46,54,"c ? a(b) : ''"]]},
+{"at":[1,56,1,76,21],"severity":"convention","message":"Do not use trailing conditionals in string interpolation.","correctable":true,"safe":true,"edits":[[57,75,"e ? '' : a.b(c, d)"]]},
+{"at":[1,77,1,87,11],"severity":"convention","message":"Do not use trailing conditionals in string interpolation.","correctable":true,"safe":true,"edits":[[78,86,"b ? a() : ''"]]},
+{"at":[1,88,1,100,13],"severity":"convention","message":"Do not use trailing conditionals in string interpolation.","correctable":true,"safe":true,"edits":[[89,99,"c ? a + b : ''"]]},
+{"at":[1,101,1,115,15],"severity":"convention","message":"Do not use trailing conditionals in string interpolation.","correctable":true,"safe":true,"edits":[[102,114,"d ? a.b = c : ''"]]},
+{"at":[1,116,1,130,15],"severity":"convention","message":"Do not use trailing conditionals in string interpolation.","correctable":true,"safe":true,"edits":[[117,129,"b ? yield(a) : ''"]]},
+{"at":[1,131,1,144,14],"severity":"convention","message":"Do not use trailing conditionals in string interpolation.","correctable":true,"safe":true,"edits":[[132,143,"d ? a&.b(c) : ''"]]},
+{"at":[1,145,1,160,16],"severity":"convention","message":"Do not use trailing conditionals in string interpolation.","correctable":true,"safe":true,"edits":[[146,159,"b ? super(a) : ''"]]},
+{"at":[1,161,1,178,18],"severity":"convention","message":"Do not use trailing conditionals in string interpolation.","correctable":true,"safe":true,"edits":[[162,177,"b ? defined? a : ''"]]}]},
+{"spec": "ours/Style/EmptyStringInsideInterpolation.rb:11", "ruby": "3.4", "config": {"Style/EmptyStringInsideInterpolation":{"EnforcedStyle":"ternary"}},
+"source": [
+"\"#{\"#{a if b}\" if c}#{a if \"#{b if c}\"}#{a if b ? \"#{c if d}\" : 1}\"",
+""],
+"offenses": [
+{"at":[1,2,1,20,19],"severity":"convention","message":"Do not use trailing conditionals in string interpolation.","correctable":false},
+{"at":[1,21,1,39,19],"severity":"convention","message":"Do not use trailing conditionals in string interpolation.","correctable":false},
+{"at":[1,40,1,66,27],"severity":"convention","message":"Do not use trailing conditionals in string interpolation.","correctable":false},
+{"at":[1,5,1,13,9],"severity":"convention","message":"Do not use trailing conditionals in string interpolation.","correctable":true,"safe":true,"edits":[[6,12,"b ? a : ''"]]},
+{"at":[1,29,1,37,9],"severity":"convention","message":"Do not use trailing conditionals in string interpolation.","correctable":true,"safe":true,"edits":[[30,36,"c ? b : ''"]]},
+{"at":[1,52,1,60,9],"severity":"convention","message":"Do not use trailing conditionals in string interpolation.","correctable":true,"safe":true,"edits":[[53,59,"d ? c : ''"]]}]},
+{"spec": "ours/Style/EmptyStringInsideInterpolation.rb:12", "ruby": "3.4", "config": {"Style/EmptyStringInsideInterpolation":{"EnforcedStyle":"ternary"}},
+"source": [
+"\"#{a; b if c}#{(a if b)}#{a while b}\"",
+"/#{a if b}/",
+""],
+"offenses": [
+{"at":[1,2,1,13,12],"severity":"convention","message":"Do not use trailing conditionals in string interpolation.","correctable":true,"safe":true,"edits":[[6,12,"c ? b : ''"]]},
+{"at":[2,2,2,10,9],"severity":"convention","message":"Do not use trailing conditionals in string interpolation.","correctable":true,"safe":true,"edits":[[41,47,"b ? a : ''"]]}]},
+{"spec": "ours/Style/EmptyStringInsideInterpolation.rb:13", "ruby": "3.4", "config": {"Style/EmptyStringInsideInterpolation":{"EnforcedStyle":"ternary"}},
+"source": [
+"\"#{a *b if c}#{a b do end if c}#{a :b, c: 1 if d}#{a \\",
+" b if c}\"",
+""],
+"offenses": [
+{"at":[1,2,1,13,12],"severity":"convention","message":"Do not use trailing conditionals in string interpolation.","correctable":true,"safe":true,"edits":[[3,12,"c ? a(*b) : ''"]]},
+{"at":[1,14,1,31,18],"severity":"convention","message":"Do not use trailing conditionals in string interpolation.","correctable":true,"safe":true,"edits":[[15,30,"c ? a b do end : ''"]]},
+{"at":[1,32,1,49,18],"severity":"convention","message":"Do not use trailing conditionals in string interpolation.","correctable":true,"safe":true,"edits":[[33,48,"d ? a(:b, c: 1) : ''"]]},
+{"at":[1,50,2,8,14],"severity":"convention","message":"Do not use trailing conditionals in string interpolation.","correctable":true,"safe":true,"edits":[[51,62,"c ? a \\(b) : ''"]]}]}
+]
+}

@@ -1,0 +1,8 @@
+#--- {"source": "(a & b).any?\n(a & b).empty?\n(a & b).none?\n(a & b)&.any?\n(a & b)&.empty?\na.intersection(b).any?\na&.intersection(b).any?\na&.intersection(b)&.none?\nintersection(b).any?\na.intersection(b, c).any?\na.intersection.any?\na & b.any?\n"}
+#--- {"source": "(a & b).size > 0\n(a & b).count.positive?\n(a & b).length != 0\n(a & b).size == 0\n(a & b).count.zero?\n(a & b)&.size&.zero?\n(a & b)&.size&.positive?\na.intersection(b).size > 0\n(a & b).size >= 0\n(a & b).size > 1\n(a & b).count(1) > 0\n(a & b).count { } > 0\n0 < (a & b).size\n"}
+#--- {"source": "(a & b).any? { }\n(a & b).any?(1)\n(a & b).any?(&c)\n(a & b; c).any?\n((a & b)).any?\n(a & b).present?\n(a & b).blank?\n(a & b).size.any?\n(a & b & c).any?\n(a && b).any?\n(a.&(b)).any?\n(a&.&(b)).any?\n"}
+#--- {"source": "a.any? { |b| c.member?(b) }\na.none? { |b| c.member?(b) }\na.any? { |b| [1].include?(b) }\na.any? { |b| c.include?(b) }\na.any? { _1.b; c.member?(_1) }\na.any? { c.member?(_1) }\na.none? { c.member?(it) }\na&.any? { |b| c.member?(b) }\na&.none? { |b| c.member?(b) }\na.any?(1) { |b| c.member?(b) }\na.any? { |b| member?(b) }\na.any? { |b| c&.member?(b) }\na.any? { |b, d| c.member?(b) }\na.any? { |b| c.member?(b, d) }\na.any? { |b| c.member?(d) }\na.all? { |b| c.member?(b) }\na::any? { |b| c.member?(b) }\n"}
+#--- {"source": "(<<A & b\na\nA\n).any?\n(a & [<<A\na\nA\n]).any?\n(a & <<A).any?\na\nA\na.any? { |b|\n  [<<A].include?(b)\na\nA\n}\n"}
+#--- {"source": "(a.any? { |b| c.member?(b) } & (c & d).any?).any?\n"}
+#--- {"source": "(a & b).any?\n", "ruby": "3.0"}
+#--- {"source": "(a & b).present?\n(a & b).blank?\na.intersection(b)&.present?\na.intersection(b)&.blank?\n", "others": {"AllCops": {"ActiveSupportExtensionsEnabled": true}}}

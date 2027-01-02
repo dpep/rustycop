@@ -1,0 +1,63 @@
+{
+"cop": "Style/DirEmpty",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/DirEmpty.rb:1", "ruby": "3.4",
+"source": [
+"Dir.entries(a).size == 2",
+"Dir.entries(a).size != 2",
+"::Dir.entries(a).size > 2",
+"Dir.children(a).size > 0",
+"Dir.children(a).empty?",
+"Dir.each_child(a).none?",
+""],
+"offenses": [
+{"at":[1,1,1,24,24],"severity":"convention","message":"Use `Dir.empty?(a)` instead.","correctable":true,"safe":true,"edits":[[0,24,"Dir.empty?(a)"]]},
+{"at":[2,1,2,24,24],"severity":"convention","message":"Use `!Dir.empty?(a)` instead.","correctable":true,"safe":true,"edits":[[25,49,"!Dir.empty?(a)"]]},
+{"at":[3,1,3,25,25],"severity":"convention","message":"Use `!::Dir.empty?(a)` instead.","correctable":true,"safe":true,"edits":[[50,75,"!::Dir.empty?(a)"]]},
+{"at":[4,1,4,24,24],"severity":"convention","message":"Use `!Dir.empty?(a)` instead.","correctable":true,"safe":true,"edits":[[76,100,"!Dir.empty?(a)"]]},
+{"at":[5,1,5,22,22],"severity":"convention","message":"Use `Dir.empty?(a)` instead.","correctable":true,"safe":true,"edits":[[101,123,"Dir.empty?(a)"]]},
+{"at":[6,1,6,23,23],"severity":"convention","message":"Use `Dir.empty?(a)` instead.","correctable":true,"safe":true,"edits":[[124,147,"Dir.empty?(a)"]]}]},
+{"spec": "ours/Style/DirEmpty.rb:2", "ruby": "3.4",
+"source": [
+"Dir.entries(a).size == 0",
+"Dir.entries(a).empty?",
+"Dir.children(a).none?",
+"Dir.children(a).size == 2",
+"Dir.children(a).size < 0",
+"Dir.children(a, b).empty?",
+"Dir.children.empty?",
+"Dir.children(a).empty?(1)",
+"Dir.each_child(a).none? { }",
+"Dir.each_child(a).none?(&b)",
+"Dir.each_child(a) { }.none?",
+"Dir&.children(a).empty?",
+"Dir.children(a)&.empty?",
+"A::Dir.children(a).empty?",
+"Dir.children(a).size.==(0, 1)",
+""],
+"offenses": []},
+{"spec": "ours/Style/DirEmpty.rb:3", "ruby": "3.4",
+"source": [
+"Dir.children(Dir.children(a).empty?).empty?",
+"!Dir.children(a).empty?",
+"Dir.children(&a).empty?",
+"Dir.children(*a).empty?",
+""],
+"offenses": [
+{"at":[1,1,1,43,43],"severity":"convention","message":"Use `Dir.empty?(Dir.children(a).empty?)` instead.","correctable":true,"safe":true,"edits":[[0,43,"Dir.empty?(Dir.children(a).empty?)"]]},
+{"at":[1,14,1,35,22],"severity":"convention","message":"Use `Dir.empty?(a)` instead.","correctable":true,"safe":true,"edits":[[13,35,"Dir.empty?(a)"]]},
+{"at":[2,2,2,23,22],"severity":"convention","message":"Use `Dir.empty?(a)` instead.","correctable":true,"safe":true,"edits":[[45,67,"Dir.empty?(a)"]]},
+{"at":[3,1,3,23,23],"severity":"convention","message":"Use `Dir.empty?(&a)` instead.","correctable":true,"safe":true,"edits":[[68,91,"Dir.empty?(&a)"]]},
+{"at":[4,1,4,23,23],"severity":"convention","message":"Use `Dir.empty?(*a)` instead.","correctable":true,"safe":true,"edits":[[92,115,"Dir.empty?(*a)"]]}]},
+{"spec": "ours/Style/DirEmpty.rb:4", "ruby": "2.3",
+"source": [
+"Dir.children(a).empty?",
+""],
+"offenses": []}
+]
+}

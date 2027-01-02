@@ -1,0 +1,48 @@
+{
+"cop": "Lint/RefinementImportMethods",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/RefinementImportMethods.rb:1", "ruby": "3.4",
+"source": [
+"refine A do",
+"  include B",
+"end",
+""],
+"offenses": [{"at":[2,3,2,9,7],"severity":"warning","message":"Use `import_methods` instead of `include` because it was removed in Ruby 3.2.","correctable":true,"safe":false,"edits":[[14,21,"import_methods"]]}]},
+{"spec": "ours/Lint/RefinementImportMethods.rb:2", "ruby": "3.4",
+"source": [
+"refine A do",
+"  include B",
+"  prepend C",
+"end",
+"a.refine(A) { prepend C, D }",
+"refine(A) { self.include B }",
+"refine(A) { _1; include B }",
+"refine(A) { include(_1) }",
+"refine(A) { a { include B } }",
+"refine(A) { include }",
+""],
+"offenses": [
+{"at":[5,15,5,21,7],"severity":"warning","message":"Use `import_methods` instead of `prepend` because it was removed in Ruby 3.2.","correctable":true,"safe":false,"edits":[[54,61,"import_methods"]]},
+{"at":[10,13,10,19,7],"severity":"warning","message":"Use `import_methods` instead of `include` because it was removed in Ruby 3.2.","correctable":true,"safe":false,"edits":[[194,201,"import_methods"]]}]},
+{"spec": "ours/Lint/RefinementImportMethods.rb:3", "ruby": "3.1",
+"source": [
+"refine A do",
+"  include B",
+"end",
+""],
+"offenses": [{"at":[2,3,2,9,7],"severity":"warning","message":"Use `import_methods` instead of `include` because it is deprecated in Ruby 3.1.","correctable":true,"safe":false,"edits":[[14,21,"import_methods"]]}]},
+{"spec": "ours/Lint/RefinementImportMethods.rb:4", "ruby": "3.0",
+"source": [
+"refine A do",
+"  include B",
+"end",
+""],
+"offenses": []}
+]
+}

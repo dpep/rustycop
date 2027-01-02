@@ -1,0 +1,3 @@
+#--- {"source": "a.select { }.any?\na.filter { _1 }.empty?\na.find_all { it }.none?\na.select(&:b).one?\na&.select { }&.any?\nselect { }.any?\na.select(1) { }.any?\na.select(1, &b).any?\na.select.any?\na.select { }.any?(1)\na.select { }.any? { }\na.select { }.any?(&b)\na.select { }.many?\na.select(&b).present?\n"}
+#--- {"source": "a.select do |b|\n  b\nend # c\n  .any?\na\n  .select(&b)\n  .empty?\na.select(&b) .any?()\na.reject { }.any?\n(a.select { }).any?\n"}
+#--- {"source": "a.select { }.many?\na.select(&b).present?\na.select { }.blank?\na.select { }.empty?\n", "others": {"AllCops": {"ActiveSupportExtensionsEnabled": true}}}

@@ -4,15 +4,24 @@
 
 ### Native cops
 
-- 30 cops that `NewCops: enable` turns on, 66 of 163 so far: `Layout/EmptyLinesAfterModuleInclusion`,
-  `Lint/DuplicateSetElement`, `Lint/EmptyBlock`, `Lint/LiteralAssignmentInCondition`, `Lint/NoReturnInBeginEndBlocks`,
-  `Lint/OrAssignmentToConstant`, `Lint/UnexpectedBlockArity`, `Lint/UnmodifiedReduceAccumulator`,
-  `Naming/BlockForwarding`, `Security/CompoundHash`, `Style/ComparableClamp`, `Style/EmptyClassDefinition`,
-  `Style/EmptyHeredoc`, `Style/EndlessMethod`, `Style/FetchEnvVar`, `Style/IfWithBooleanLiteralBranches`,
-  `Style/ItBlockParameter`, `Style/NegatedIfElseCondition`, `Style/NegativeArrayIndex`, `Style/NilLambda`,
-  `Style/ObjectThen`, `Style/OpenStructUse`, `Style/PartitionInsteadOfDoubleSelect`, `Style/QuotedSymbols`,
-  `Style/RedundantArrayConstructor`, `Style/RedundantDoubleSplatHashBraces`, `Style/RedundantInterpolationUnfreeze`,
-  `Style/RedundantMinMaxBy`, `Style/ReturnNilInPredicateMethodDefinition` and `Style/SingleLineDoEndBlock`.
+- 60 cops that `NewCops: enable` turns on, 96 of 163 so far: `Layout/EmptyLinesAfterModuleInclusion`,
+  `Layout/SpaceBeforeBrackets`, `Lint/AmbiguousOperatorPrecedence`, `Lint/ArrayLiteralInRegexp`,
+  `Lint/DuplicateSetElement`, `Lint/EmptyBlock`, `Lint/EmptyClass`, `Lint/HashNewWithKeywordArgumentsAsDefault`,
+  `Lint/LiteralAssignmentInCondition`, `Lint/NoReturnInBeginEndBlocks`, `Lint/OrAssignmentToConstant`,
+  `Lint/RefinementImportMethods`, `Lint/SharedMutableDefault`, `Lint/TripleQuotes`, `Lint/UnexpectedBlockArity`,
+  `Lint/UnmodifiedReduceAccumulator`, `Lint/UselessConstantScoping`, `Lint/UselessDefaultValueArgument`,
+  `Lint/UselessNumericOperation`, `Naming/BlockForwarding`, `Security/CompoundHash`,
+  `Style/AmbiguousEndlessMethodDefinition`, `Style/ArrayIntersect`, `Style/ArrayIntersectWithSingleElement`,
+  `Style/CollectionQuerying`, `Style/CombinableDefined`, `Style/ComparableBetween`, `Style/ComparableClamp`,
+  `Style/DataInheritance`, `Style/DirEmpty`, `Style/EmptyClassDefinition`, `Style/EmptyHeredoc`,
+  `Style/EmptyStringInsideInterpolation`, `Style/EndlessMethod`, `Style/EnvHome`, `Style/FetchEnvVar`,
+  `Style/FileEmpty`, `Style/HashConversion`, `Style/IfWithBooleanLiteralBranches`, `Style/ItAssignment`,
+  `Style/ItBlockParameter`, `Style/MinMaxComparison`, `Style/NegatedIfElseCondition`, `Style/NegativeArrayIndex`,
+  `Style/NilLambda`, `Style/ObjectThen`, `Style/OpenStructUse`, `Style/PartitionInsteadOfDoubleSelect`,
+  `Style/QuotedSymbols`, `Style/RedundantArrayConstructor`, `Style/RedundantDoubleSplatHashBraces`,
+  `Style/RedundantFilterChain`, `Style/RedundantInterpolationUnfreeze`, `Style/RedundantMinMaxBy`,
+  `Style/RedundantRegexpConstructor`, `Style/RedundantSelfAssignmentBranch`,
+  `Style/ReturnNilInPredicateMethodDefinition`, `Style/SelectByRange`, `Style/SingleLineDoEndBlock` and `Style/TimeNow`.
 
 ## 0.0.3 (2027-01-02)
 

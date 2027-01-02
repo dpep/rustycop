@@ -1,7 +1,7 @@
 //! RuboCop's `Util`, and what Ruby's regexps mean by their letters.
 
 use super::range_help::{Side, Space, with_surrounding_space};
-use crate::plugin::{Cx, Fixer, Kind, Node, Part, RubyRegex, Span};
+use crate::plugin::{Cx, Fixer, Kind, Literal, Node, Part, RubyRegex, Slot, Span};
 use std::sync::LazyLock;
 
 /// What `\s` matches. Rust's `is_ascii_whitespace` leaves out the vertical tab.
@@ -279,6 +279,22 @@ pub fn to_string_literal(text: &str) -> String {
 pub fn sent_to(receiver: Node<'_>) -> Option<Node<'_>> {
     let call = receiver.parent().filter(|it| it.kind() == Kind::Send)?;
     call.receiver()?.is(receiver).then_some(call)
+}
+
+/// The name of a block's only parameter: `a`, `_1` or `it`.
+pub fn only_parameter(block: Node<'_>) -> Option<&str> {
+    match block.kind() {
+        Kind::Block => {
+            let mut parameters = block.arguments();
+            let only = parameters.next().filter(|_| parameters.is_empty())?;
+            only.name().filter(|_| only.kind() == Kind::Arg)
+        }
+        Kind::Numblock => {
+            let is_one = |slot| matches!(slot, Slot::Value(Literal::Int(1)));
+            block.slots().any(is_one).then_some("_1")
+        }
+        _ => Some("it"),
+    }
 }
 
 #[cfg(test)]

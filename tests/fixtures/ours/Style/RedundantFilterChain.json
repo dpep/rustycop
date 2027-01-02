@@ -1,0 +1,63 @@
+{
+"cop": "Style/RedundantFilterChain",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/RedundantFilterChain.rb:1", "ruby": "3.4",
+"source": [
+"a.select { }.any?",
+"a.filter { _1 }.empty?",
+"a.find_all { it }.none?",
+"a.select(&:b).one?",
+"a&.select { }&.any?",
+"select { }.any?",
+"a.select(1) { }.any?",
+"a.select(1, &b).any?",
+"a.select.any?",
+"a.select { }.any?(1)",
+"a.select { }.any? { }",
+"a.select { }.any?(&b)",
+"a.select { }.many?",
+"a.select(&b).present?",
+""],
+"offenses": [
+{"at":[1,3,1,17,15],"severity":"convention","message":"Use `any?` instead of `select.any?`.","correctable":true,"safe":false,"edits":[[2,8,"any?"],[12,17,""]]},
+{"at":[2,3,2,22,20],"severity":"convention","message":"Use `none?` instead of `filter.empty?`.","correctable":true,"safe":false,"edits":[[20,26,"none?"],[33,40,""]]},
+{"at":[3,3,3,23,21],"severity":"convention","message":"Use `none?` instead of `find_all.none?`.","correctable":true,"safe":false,"edits":[[43,51,"none?"],[58,64,""]]},
+{"at":[4,3,4,18,16],"severity":"convention","message":"Use `one?` instead of `select.one?`.","correctable":true,"safe":false,"edits":[[67,73,"one?"],[78,83,""]]},
+{"at":[5,4,5,19,16],"severity":"convention","message":"Use `any?` instead of `select.any?`.","correctable":true,"safe":false,"edits":[[87,93,"any?"],[97,103,""]]},
+{"at":[6,1,6,15,15],"severity":"convention","message":"Use `any?` instead of `select.any?`.","correctable":true,"safe":false,"edits":[[104,110,"any?"],[114,119,""]]}]},
+{"spec": "ours/Style/RedundantFilterChain.rb:2", "ruby": "3.4",
+"source": [
+"a.select do |b|",
+"  b",
+"end # c",
+"  .any?",
+"a",
+"  .select(&b)",
+"  .empty?",
+"a.select(&b) .any?()",
+"a.reject { }.any?",
+"(a.select { }).any?",
+""],
+"offenses": [
+{"at":[1,3,4,7,33],"severity":"convention","message":"Use `any?` instead of `select.any?`.","correctable":true,"safe":false,"edits":[[2,8,"any?"],[23,35,""]]},
+{"at":[6,4,7,9,20],"severity":"convention","message":"Use `none?` instead of `select.empty?`.","correctable":true,"safe":false,"edits":[[41,47,"none?"],[51,61,""]]},
+{"at":[8,3,8,18,16],"severity":"convention","message":"Use `any?` instead of `select.any?`.","correctable":true,"safe":false,"edits":[[64,70,"any?"],[74,80,""]]}]},
+{"spec": "ours/Style/RedundantFilterChain.rb:3", "ruby": "3.4", "config": {"AllCops":{"ActiveSupportExtensionsEnabled":true}},
+"source": [
+"a.select { }.many?",
+"a.select(&b).present?",
+"a.select { }.blank?",
+"a.select { }.empty?",
+""],
+"offenses": [
+{"at":[1,3,1,18,16],"severity":"convention","message":"Use `many?` instead of `select.many?`.","correctable":true,"safe":false,"edits":[[2,8,"many?"],[12,18,""]]},
+{"at":[2,3,2,21,19],"severity":"convention","message":"Use `any?` instead of `select.present?`.","correctable":true,"safe":false,"edits":[[21,27,"any?"],[31,40,""]]},
+{"at":[4,3,4,19,17],"severity":"convention","message":"Use `none?` instead of `select.empty?`.","correctable":true,"safe":false,"edits":[[63,69,"none?"],[73,80,""]]}]}
+]
+}

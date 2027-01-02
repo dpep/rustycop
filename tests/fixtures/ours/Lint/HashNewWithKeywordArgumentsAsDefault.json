@@ -1,0 +1,48 @@
+{
+"cop": "Lint/HashNewWithKeywordArgumentsAsDefault",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/HashNewWithKeywordArgumentsAsDefault.rb:1", "ruby": "3.4",
+"source": [
+"Hash.new(a: 1)",
+"Hash.new a: 1",
+"Hash.new(**a)",
+"Hash.new(capacity: 1, **a)",
+"Hash.new(capacity: 1, a: 1)",
+"Hash.new('capacity': 1)",
+"Hash.new('capacity' => 1)",
+"Hash.new('a': 1)",
+"Hash.new :capacity => 1",
+""],
+"offenses": [
+{"at":[1,10,1,13,4],"severity":"warning","message":"Use a hash literal instead of keyword arguments.","correctable":true,"safe":true,"edits":[[9,9,"{"],[13,13,"}"]]},
+{"at":[2,10,2,13,4],"severity":"warning","message":"Use a hash literal instead of keyword arguments.","correctable":true,"safe":true,"edits":[[23,24,"({"],[28,28,"})"]]},
+{"at":[3,10,3,12,3],"severity":"warning","message":"Use a hash literal instead of keyword arguments.","correctable":true,"safe":true,"edits":[[38,38,"{"],[41,41,"}"]]},
+{"at":[5,10,5,26,17],"severity":"warning","message":"Use a hash literal instead of keyword arguments.","correctable":true,"safe":true,"edits":[[79,79,"{"],[96,96,"}"]]},
+{"at":[7,10,7,24,15],"severity":"warning","message":"Use a hash literal instead of keyword arguments.","correctable":true,"safe":true,"edits":[[131,131,"{"],[146,146,"}"]]},
+{"at":[8,10,8,15,6],"severity":"warning","message":"Use a hash literal instead of keyword arguments.","correctable":true,"safe":true,"edits":[[157,157,"{"],[163,163,"}"]]}]},
+{"spec": "ours/Lint/HashNewWithKeywordArgumentsAsDefault.rb:2", "ruby": "3.4",
+"source": [
+"Hash.new({a: 1})",
+"Hash.new(1, a: 1)",
+"Hash.new(a: 1) { }",
+"Hash&.new(a: 1)",
+"::Hash.new \\",
+"  a: 1, b: 2",
+"Hash.new(a: 1, &b)",
+"a(Hash).new(a: 1)",
+""],
+"offenses": [
+{"at":[3,10,3,13,4],"severity":"warning","message":"Use a hash literal instead of keyword arguments.","correctable":true,"safe":true,"edits":[[44,44,"{"],[48,48,"}"]]},
+{"at":[6,3,6,12,10],"severity":"warning","message":"Use a hash literal instead of keyword arguments.","correctable":true,"safe":true,"edits":[[80,85,"({"],[95,95,"})"]]}]},
+{"spec": "ours/Lint/HashNewWithKeywordArgumentsAsDefault.rb:3", "ruby": "3.4",
+"source": [
+"def a(**) = Hash.new(**)",
+""],
+"offenses": [{"at":[1,22,1,23,2],"severity":"warning","message":"Use a hash literal instead of keyword arguments.","correctable":true,"safe":true,"edits":[[21,21,"{"],[23,23,"}"]]}]}
+]
+}

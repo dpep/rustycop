@@ -2,8 +2,8 @@
 
 use super::*;
 use crate::cop::{Cop, Cx, Interests, Offense, Severity};
-use crate::source::{Span, TokenKind};
-use crate::tree::{Kind, Node, NodeId};
+use crate::source::{Source, Span, TokenKind};
+use crate::tree::{Ast, Kind, Node, NodeId, RubyVersion};
 use std::ops::ControlFlow;
 
 const RUBY: (u8, u8) = (3, 4);
@@ -573,4 +573,18 @@ fn syntax_errors_match_rubocop() {
         cases += 1;
     }
     assert!(cases > 20);
+}
+
+/// Prism lists those in a heredoc first, and the lookups by place and line search.
+#[test]
+fn comments_around_heredocs_are_in_source_order() {
+    let code = "# 1\na(<<~A, <<~B) # 2\n  #{b # 3\n  }\nA\n  #{\n  # 4\n  c}\nB\n# 5\n";
+    let source = Source::new("a.rb", code.into()).unwrap();
+    let mut ast = Ast::default();
+    ast.parse(source, RubyVersion(3, 4), false).unwrap();
+    let comments = ast.comments().iter().map(|it| ast.source().slice(*it));
+    assert_eq!(
+        comments.collect::<Vec<_>>(),
+        ["# 1", "# 2", "# 3", "# 4", "# 5"]
+    );
 }

@@ -1,0 +1,68 @@
+{
+"cop": "Lint/ArrayLiteralInRegexp",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/ArrayLiteralInRegexp.rb:1", "ruby": "3.4",
+"source": [
+"/#{[1, -2, 1.0, 1e20, 0x1F, 1_0]}/",
+""],
+"offenses": [{"at":[1,2,1,33,32],"severity":"warning","message":"Use alternation instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[1,33,"(?:1|\\-2|1\\.0|1\\.0e\\+20|31|10)"]]}]},
+{"spec": "ours/Lint/ArrayLiteralInRegexp.rb:2", "ruby": "3.4",
+"source": [
+"/#{[]}/",
+""],
+"offenses": [{"at":[1,2,1,6,5],"severity":"warning","message":"Use a character class instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[1,6,"[]"]]}]},
+{"spec": "ours/Lint/ArrayLiteralInRegexp.rb:3", "ruby": "3.4",
+"source": [
+"/#{%w[a b]}#{%i[é } ]}#{['a', nil]}/",
+""],
+"offenses": [
+{"at":[1,2,1,11,10],"severity":"warning","message":"Use a character class instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[1,11,"[ab]"]]},
+{"at":[1,12,1,22,11],"severity":"warning","message":"Use a character class instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[11,22,"[é\\}]"]]},
+{"at":[1,23,1,35,13],"severity":"warning","message":"Use alternation instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[22,35,"(?:a|nil)"]]}]},
+{"spec": "ours/Lint/ArrayLiteralInRegexp.rb:4", "ruby": "3.4",
+"source": [
+"/#{a; [1]}#{[1]; a}/",
+"\"#{[1]}\"",
+"%r{#{[1, 2r]}}",
+"`#{[1]}`",
+":\"#{[1]}\"",
+""],
+"offenses": [
+{"at":[1,2,1,10,9],"severity":"warning","message":"Use a character class instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[1,10,"[1]"]]},
+{"at":[3,4,3,13,10],"severity":"warning","message":"Use alternation or a character class instead of interpolating an array in a regexp.","correctable":false}]},
+{"spec": "ours/Lint/ArrayLiteralInRegexp.rb:5", "ruby": "3.4",
+"source": [
+"/#{[\"\\n\", ' ', '-']}#{['\\n', '.']}/x",
+""],
+"offenses": [
+{"at":[1,2,1,20,19],"severity":"warning","message":"Use a character class instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[1,20,"[\\n\\ \\-]"]]},
+{"at":[1,21,1,34,14],"severity":"warning","message":"Use alternation instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[20,34,"(?:\\\\n|\\.)"]]}]},
+{"spec": "ours/Lint/ArrayLiteralInRegexp.rb:6", "ruby": "3.4",
+"source": [
+"/#{[*a]}#{[[1]]}#{['a' 'b']}#{[\"#{a}\"]}#{[__FILE__]}#{[?a]}/",
+""],
+"offenses": [
+{"at":[1,2,1,8,7],"severity":"warning","message":"Use alternation or a character class instead of interpolating an array in a regexp.","correctable":false},
+{"at":[1,9,1,16,8],"severity":"warning","message":"Use alternation or a character class instead of interpolating an array in a regexp.","correctable":false},
+{"at":[1,17,1,28,12],"severity":"warning","message":"Use alternation or a character class instead of interpolating an array in a regexp.","correctable":false},
+{"at":[1,29,1,39,11],"severity":"warning","message":"Use alternation or a character class instead of interpolating an array in a regexp.","correctable":false},
+{"at":[1,40,1,52,13],"severity":"warning","message":"Use alternation instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[39,52,"(?:\\(string\\))"]]},
+{"at":[1,53,1,59,7],"severity":"warning","message":"Use a character class instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[52,59,"[a]"]]}]},
+{"spec": "ours/Lint/ArrayLiteralInRegexp.rb:7", "ruby": "3.4",
+"source": [
+"/#{[100000000000000000000000]}/",
+""],
+"offenses": [{"at":[1,2,1,30,29],"severity":"warning","message":"Use alternation instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[1,30,"(?:100000000000000000000000)"]]}]},
+{"spec": "ours/Lint/ArrayLiteralInRegexp.rb:8", "ruby": "3.4",
+"source": [
+"/#{[1, 2].b}#{([1])}#{[1, 2] }/",
+""],
+"offenses": [{"at":[1,21,1,30,10],"severity":"warning","message":"Use a character class instead of interpolating an array in a regexp.","correctable":true,"safe":false,"edits":[[20,30,"[12]"]]}]}
+]
+}
