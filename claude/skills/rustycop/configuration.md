@@ -6,8 +6,8 @@ All of this works the same in RuboCop, whose docs have more:
 [todo files](https://docs.rubocop.org/rubocop/latest/usage/auto_gen_config.html).
 
 **Loosening a rule is the user's decision**: switching a cop off, a higher `Max`, a new `Exclude`, another style, a
-regenerated todo. Do it when asked, or propose it and wait. Tightening a rule, such as taking out a todo entry that your fix
-made needless, is part of the fix.
+regenerated todo. Do it when asked, or propose it and wait. Tightening a rule, such as taking out a todo entry that your
+fix made needless, is part of the fix.
 
 ## Keep a line on purpose
 
@@ -41,8 +41,8 @@ rustycop --show-cops 'Style/*Quotes*'       # when you don't know the name
 rustycop -L                                 # the files that get linted
 ```
 
-Look before you change something, and again after it. A misspelled cop or style stops the run with exit code 2. A misspelled
-option only gets a warning on stderr.
+Look before you change something, and again after it. A misspelled cop or style stops the run with exit code 2. A
+misspelled option only gets a warning on stderr.
 
 ## Change a cop
 
@@ -63,8 +63,8 @@ Style/GuardClause:
 - Change the entry that is there, rather than adding a second one for the same cop.
 - `Style: {Enabled: false}` switches a department off. A cop with its own `Enabled: true` stays on.
 - After a change of style, `rustycop --only Style/StringLiterals -f offenses` says how much code it affects.
-- **New cops** are off and get announced until the config decides: `NewCops: enable` or `disable` under `AllCops`, or `Enabled`
-  for each of them.
+- **New cops** are off and get announced until the config decides: `NewCops: enable` or `disable` under `AllCops`, or
+  `Enabled` for each of them.
 
 ## Lists replace, they don't add up
 
@@ -93,8 +93,8 @@ inherit_from:
 ```
 
 The file's own settings win, then `inherit_from` with the last one first, then `inherit_gem`. Don't edit a gem's file:
-override it here. A `.rubocop.yml` in a directory replaces the one above it for the files there. To build on it, it needs
-`inherit_from: ../.rubocop.yml`.
+override it here. A `.rubocop.yml` in a directory replaces the one above it for the files there. To build on it, it
+needs `inherit_from: ../.rubocop.yml`.
 
 ## The todo file
 
@@ -106,11 +106,12 @@ override it here. A `.rubocop.yml` in a directory replaces the one above it for 
 rustycop --report-unused-todo-entries app/models/user.rb
 ```
 
-It checks the whole todo file, whatever file you name, and lists `Exclude` entries whose file has no such offense any more. It
-never adds any. Exit code 1 means that there are some, or other offenses. It needs RuboCop 1.90 and takes some seconds.
+It checks the whole todo file, whatever file you name, and lists `Exclude` entries whose file has no such offense any
+more. It never adds any. Exit code 1 means that there are some, or other offenses. It needs RuboCop 1.90 and takes some
+seconds.
 
-1. Delete the entries on the list that your work resolved. When an `Exclude` is empty, delete the cop's whole section with the
-   comments above it.
+1. Delete the entries on the list that your work resolved. When an `Exclude` is empty, delete the cop's whole section
+   with the comments above it.
 2. Run it again. Your entries are gone from the list, and there is no new offense.
 
 Tell the user of entries that were stale before, rather than mixing them into your change.
@@ -124,8 +125,9 @@ have it. There, if you think that you have fixed all offenses of a cop:
 
 ### Regenerating takes in everything
 
-`rustycop --regenerate-todo` writes the whole file again, with every offense that there is now. **That also hides what your
-edits just broke**, and it may turn a list of files into another `EnforcedStyle` or back. So only when the user asks or agrees:
+`rustycop --regenerate-todo` writes the whole file again, with every offense that there is now. **That also hides what
+your edits just broke**, and it may turn a list of files into another `EnforcedStyle` or back. So only when the user
+asks or agrees:
 
 1. First run `rustycop` and fix what is new.
 2. Run `rustycop --regenerate-todo`. It repeats the options that the file's header names.

@@ -526,8 +526,8 @@ again, and skips what is there. [releasing.md](releasing.md) has the steps.
 
 ### D15. Claude hears of its offenses right after an edit, and at the end
 
-`--claude-hook` takes an event of Claude Code on stdin and answers it (`cli/claude.rs`). [claude.md](claude.md) has what is
-next. After an edit (`PostToolUse`):
+`--claude-hook` takes an event of Claude Code on stdin and answers it (`cli/claude.rs`). [claude.md](claude.md) has
+the plugin around it and what is next. After an edit (`PostToolUse`):
 
 - **The budget is "no Ruby", not a choice of cops.** After one full run, little is left out without it.
 - **It finds the last full run by directory and config**, not by environment: an editor has another `PATH` than a terminal.

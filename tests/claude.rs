@@ -242,3 +242,24 @@ fn trouble_is_for_the_user() {
     assert_eq!((status, out.as_str()), (Some(1), ""));
     assert!(err.starts_with("rustycop: no feedback on edits: "), "{err}");
 }
+
+#[test]
+fn the_plugin_has_this_version_and_the_hooks_of_the_docs() {
+    let read = |file: &str| {
+        std::fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join(file)).unwrap()
+    };
+    let json = |text: &str| serde_json::from_str::<Value>(text).unwrap();
+    let plugin = json(&read("claude/.claude-plugin/plugin.json"));
+    assert_eq!(plugin["version"], env!("CARGO_PKG_VERSION"));
+
+    let docs = read("docs/claude-code.md");
+    let settings = docs.split("```json\n").nth(1).unwrap();
+    let settings = json(settings.split("```").next().unwrap());
+    let hooks = read("claude/hooks/hooks.json");
+    let hooks = json(&hooks.replace("command -v rustycop > /dev/null || exit 0; ", ""));
+    assert_eq!(hooks["hooks"], settings["hooks"]);
+
+    // Without it, Claude doesn't learn what the skill is for.
+    let skill = read("claude/skills/rustycop/SKILL.md");
+    assert!(skill.starts_with("---\nname: rustycop\ndescription: "));
+}
