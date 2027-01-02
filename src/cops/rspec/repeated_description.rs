@@ -1,7 +1,7 @@
 //! Adapted from rubocop-rspec's `rspec/repeated_description.rb` (MIT, Copyright (c) 2014 Ian MacLeod).
 
 use crate::cops::support::duplication::{groups_of_same_code, groups_with_same};
-use crate::cops::support::rspec::Language;
+use crate::cops::support::rspec::{Language, is_on_rspec};
 use crate::plugin::{Cop, CopDef, Cx, Interests, Node};
 
 const MSG: &str = "Don't repeat descriptions within an example group.";
@@ -25,7 +25,7 @@ impl Cop for RepeatedDescription {
     }
 
     fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
-        if !self.language.is_example_group(node) {
+        if !node.send_node().is_some_and(is_on_rspec) {
             return;
         }
         let examples = self
