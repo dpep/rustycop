@@ -2,7 +2,7 @@
 
 use super::{Allowed, Fixer, Offense, Severity};
 use crate::directive::{FileDirectives, WithNames};
-use crate::engine::ActiveCop;
+use crate::engine::{ActiveCop, Correcting};
 use crate::scopes::Scope;
 use crate::source::{Comment, Source, Span, Token, TokenKind};
 use crate::tree::{Ast, Diagnostic, Node, NodeId};
@@ -30,7 +30,8 @@ pub(crate) struct Found {
     pub(crate) message: Cow<'static, str>,
     pub(crate) severity: Severity,
     pub(crate) suppressed: bool,
-    pub(crate) fix: Option<Vec<(Span, String)>>,
+    pub(crate) fix: Option<Fixer>,
+    pub(crate) corrected: bool,
 }
 
 /// A cop that panicked.
@@ -101,6 +102,7 @@ pub struct Cx<'a> {
     pub(crate) scratch: &'a mut Scratch,
     pub(crate) suppresses: Suppresses<'a>,
     pub(crate) directives: Option<WithNames<'a>>,
+    pub(crate) correcting: Option<Correcting>,
 }
 
 /// The file.
@@ -311,7 +313,7 @@ impl<'a> Cx<'a> {
         } else {
             let mut fixer = Fixer::new(self.source().text().len() as u32);
             fix(&mut fixer, self);
-            (!fixer.is_empty()).then(|| fixer.into_edits())
+            (!fixer.is_empty()).then_some(fixer)
         };
         self.push(Some(at), offense.message, offense.severity, suppressed, fix);
     }
@@ -337,6 +339,14 @@ impl<'a> Cx<'a> {
         }
     }
 
+    /// RuboCop's `autocorrect?`: whether this run corrects what this cop reports. Only
+    /// for a cop that RuboCop has report something else then.
+    pub fn applies_fixes(&self) -> bool {
+        let cop = &self.cops[self.cop];
+        self.correcting
+            .is_some_and(|correcting| cop.applies_fixes(correcting))
+    }
+
     fn allowed(&mut self) -> &mut Allowed {
         let allowed = &mut self.scratch.allowed[self.cop];
         if allowed.is_empty() {
@@ -355,7 +365,7 @@ impl<'a> Cx<'a> {
         message: Cow<'static, str>,
         severity: Option<Severity>,
         suppressed: bool,
-        fix: Option<Vec<(Span, String)>>,
+        fix: Option<Fixer>,
     ) {
         self.scratch.found.push(Found {
             cop: self.cop,
@@ -364,6 +374,7 @@ impl<'a> Cx<'a> {
             severity: self.cops[self.cop].severity(severity),
             suppressed,
             fix,
+            corrected: false,
         });
     }
 

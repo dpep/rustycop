@@ -82,7 +82,7 @@ impl<'a> Reporter<'a> {
 
     fn fails(&self, offense: &Offense) -> bool {
         offense.suppressed.is_none()
-            && (offense.severity >= self.fail_level
+            && ((offense.corrected.is_none() && offense.severity >= self.fail_level)
                 || (self.options.fail_level == Some(FailLevel::Autocorrect) && offense.correctable))
     }
 }
@@ -194,6 +194,7 @@ mod tests {
         let config = Config::from_yaml("{}").unwrap();
         let cops = Arc::new(CopSet::new(config.clone(), &Selection::default()).unwrap());
         let offense = |length| Offense {
+            corrected: None,
             cop: "Style/CombinableDefined".into(),
             message: "Combine nested `defined?` calls.".into(),
             severity: Severity::Convention,

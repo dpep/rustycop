@@ -84,8 +84,25 @@ end
 test("RuboCop keeps what it does better") do |dir|
   same(dir, "-V", times: 0)
   same(dir, "--explain", "Style/Not", times: 0)
-  same(dir, "--only", "Style/StringLiterals", "-a", times: 0)
+  same(dir, "--only", "Style/StringLiterals", "--diff", times: 0)
   same(dir, "--server-status", times: 0)
+end
+
+test("corrections") do |dir|
+  code = "x = [ 1 ]\ny = \"1\"  \n"
+  [["-a"], ["-A", "-f", "json"], ["-x"], ["--autocorrect", "--only", "Style/StringLiterals"]].each do |args|
+    texts = ["off", ""].map do |takeover|
+      File.write("#{dir}/a.rb", code)
+      result = rubocop(dir, *args, "a.rb", RUSTYCOP_TAKEOVER: takeover)
+      result[0] = JSON.parse(result[0])["files"] if args.include?("json")
+      [result, File.read("#{dir}/a.rb")]
+    end
+    equal(*texts)
+    equal(false, texts.last.last == code)
+    equal([args, 1], [args, starts(dir)])
+    File.delete("#{dir}/starts")
+  end
+  same(dir, "-a", "--stdin", "b.rb", stdin: code)
 end
 
 test("as overcommit calls it, and guard") do |dir|

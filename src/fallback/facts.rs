@@ -55,6 +55,8 @@ pub(super) struct Facts {
     pub(super) places: HashMap<String, Vec<String>>,
     pub(super) registry: HashSet<String>,
     pub(super) corrections: Corrections,
+    /// Cops that may find something else while they correct.
+    pub(super) moody: BTreeSet<String>,
     /// Cops that RuboCop does not call for a file with a syntax error.
     pub(super) need_syntax: BTreeSet<String>,
     /// Digest of the code behind the results.
@@ -100,6 +102,9 @@ impl Facts {
                 ("corrects", [cop, safe @ ..]) => {
                     let safe = safe.first().map(|safe| safe == "true");
                     facts.corrections.insert(cop.clone(), safe);
+                }
+                ("moody", [cop]) => {
+                    facts.moody.insert(cop.clone());
                 }
                 ("target", [path, place @ ..]) => {
                     facts.targets.as_mut()?.push(path.clone());

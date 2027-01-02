@@ -181,6 +181,7 @@ impl Interpreter {
     pub(super) fn inspect(&self, targets: &[Target], request: &Request) -> Vec<Option<Findings>> {
         let request = Request {
             check_directives: false,
+            correcting: None,
             ..request.clone()
         };
         let mut all = Vec::with_capacity(targets.len());

@@ -79,8 +79,8 @@ impl Linter for Like<'_> {
                 let fewer = || Arc::new(target.cops.retain(|cop| self.has(cop)));
                 let key = Arc::as_ptr(&target.cops);
                 Target {
-                    path: target.path.clone(),
                     cops: sets.entry(key).or_insert_with(fewer).clone(),
+                    ..target.clone()
                 }
             })
             .collect();

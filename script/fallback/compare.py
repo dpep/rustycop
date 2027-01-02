@@ -84,6 +84,7 @@ def small_projects(work, only, other):
         if path := project.get("stdin"):
             source = project["files"][path]
             results.append(compare(dir, ["-f", "json", "--stdin", path], cache, source))
+            results.append(compare(dir, ["-A", "-f", "clang", "--stdin", path], cache, source))
     return results
 
 
@@ -102,7 +103,11 @@ def runs(project):
 
 def arguments(run, format="json"):
     # The text matters when a todo file is generated.
-    return run if set(run) & {"--auto-gen-config", "--regenerate-todo"} else ["-f", format, *run]
+    return run if set(run) & {"--auto-gen-config", "--regenerate-todo", "-f"} else ["-f", format, *run]
+
+
+def corrects(args):
+    return bool(set(args) & {"-a", "-A", "-x"})
 
 
 def record(work):
@@ -218,7 +223,8 @@ def compare(dir, args, cache, source=None, edit=None):
     handed_over = "; running `" in warm["err"]
     # Results of a file are not kept if a cop complained or failed there, as some do in some versions.
     complains = re.search(r"^[A-Z]\w+/\w+: .*config|^An error occurred while", theirs["err"], re.MULTILINE)
-    if not handed_over and not complains and (inspected is None or inspected[1] != "0"):
+    # Nor are corrections.
+    if not handed_over and not complains and not corrects(args) and (inspected is None or inspected[1] != "0"):
         problems.append(f"warm: {inspected and inspected[0]}")
     if other_ending := re.search("and here it ends with .*", cold["err"]):
         if theirs["status"] != 2:

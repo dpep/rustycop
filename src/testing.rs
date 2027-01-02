@@ -16,7 +16,7 @@ pub use crate::engine::{CopError, Correction, Edit, HandedOver, Location, Report
 pub enum LintError {
     Config(ConfigError),
     /// The source doesn't parse: `Lint/Syntax`'s offenses, if we can tell.
-    Source(Option<Report>),
+    Source(Option<Box<Report>>),
     /// The cop panicked.
     Cop(CopError),
 }
@@ -127,6 +127,7 @@ pub fn lint(
         cops: &Arc::new(cops),
         bytes: source.into(),
         ignore_directives: false,
+        correcting: None,
     };
     let native = Native::new([cop.clone()]);
     let result = std::thread::scope(|scope| {
@@ -143,7 +144,7 @@ pub fn lint(
     match failure {
         None => Ok(report),
         Some(Failure::Unsupported(_)) => Err(LintError::Source(None)),
-        Some(_) => Err(LintError::Source(Some(report))),
+        Some(_) => Err(LintError::Source(Some(Box::new(report)))),
     }
 }
 

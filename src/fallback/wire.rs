@@ -64,6 +64,8 @@ pub(super) struct Block {
     pub(super) warnings: Vec<String>,
     /// The source that positions refer to, if every cop ran there.
     pub(super) source: Option<String>,
+    /// The file's new bytes, if RuboCop has corrected it.
+    pub(super) rewrite: Option<Vec<u8>>,
 }
 
 impl Block {
@@ -119,6 +121,7 @@ impl Block {
                 ("here", cops) => block.here = cops.to_vec(),
                 ("idle", cops) => block.idle = cops.to_vec(),
                 ("source", [source]) => block.source = Some(source.clone()),
+                ("rewrite", [hex]) => block.rewrite = Some(bytes(hex)?),
                 ("error", [error]) => block.errors.push(error.clone()),
                 ("warning", [warning]) => block.warnings.push(warning.clone()),
                 ("allows", [cop, note @ ..]) => read_allowed(cop, note, &mut block.allowed)?,
@@ -189,12 +192,14 @@ pub(super) fn read_offense(
                 at: location(at)?,
                 suppressed: is_true(suppressed)?.then(|| reason.first().cloned()),
                 correctable: is_true(correctable)?,
+                corrected: None,
                 correction: Some(Correction {
                     safe: is_true(safe)?,
                     edits: Vec::new(),
                 }),
             });
         }
+        ("corrected", [line]) => offenses.last_mut()?.corrected = Some(line.as_str().into()),
         ("edit", [at @ .., replacement]) => {
             let fix = offenses.last_mut()?.correction.as_mut()?;
             fix.edits.push(Edit {
@@ -205,6 +210,16 @@ pub(super) fn read_offense(
         _ => return None,
     }
     Some(())
+}
+
+fn bytes(hex: &str) -> Option<Vec<u8>> {
+    let digit = |byte: u8| char::from(byte).to_digit(16);
+    let pairs = hex.as_bytes().chunks(2);
+    let byte = |pair: &[u8]| {
+        let [high, low] = *pair else { return None };
+        u8::try_from(digit(high)? * 16 + digit(low)?).ok()
+    };
+    pairs.map(byte).collect()
 }
 
 fn flag(on: bool) -> &'static str {

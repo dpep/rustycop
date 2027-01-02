@@ -6,7 +6,7 @@ use crate::config::{
     wrong_ruby_for_rubocop,
 };
 use crate::fallback::{Command, Project, how_to_install};
-use std::cell::Cell;
+use std::cell::{Cell, RefCell};
 use std::collections::{BTreeSet, HashMap};
 use std::io::Write;
 use std::process::Stdio;
@@ -100,17 +100,14 @@ fn lost_cops(run: &Run<'_>) -> Result<BTreeSet<String>, LoadError> {
         linter: run.linter,
         version: None,
         has_started: Cell::new(false),
+        corrected: RefCell::default(),
     };
     // RuboCop complains of a name that is wrong.
     let _ = run.qualify_cops(&*ours.for_cwd()?, &mut Vec::new());
-    let mut selection = run.options.selection.clone();
-    if let Some("-x" | "--fix-layout") = run.options.needs_rubocop.as_deref() {
-        selection.only = Some(vec!["Layout".into()]);
-    }
     let files = run.find_files(&mut ours)?;
     let mut project = Files {
         store: &mut ours,
-        selection,
+        selection: run.options.selection.clone(),
         paths: run.paths(),
         by_config: HashMap::new(),
     };

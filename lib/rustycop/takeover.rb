@@ -10,10 +10,10 @@ module Rustycop
   # `require` in `.rubocop.yml` it has read stdin, and nothing else is lost.
   module Takeover
     # RuboCop runs these itself. rustycop would start it again for them, or means something else by them.
-    STAYS = /\A(?:-[dhrvVx]|--(?:fix-layout|lsp|mcp|editor-mode|init|debug|help|explain|profile|memory|plugin|require|
-              version|verbose-version|server|no-server|start-server|stop-server|restart-server|server-status))/x.freeze
-    # Until rustycop corrects.
-    CORRECTS = /\A(?:-[aA]|--(?:auto-?correct|safe-auto|disable-unc|diff))/.freeze
+    STAYS = /\A(?:-[dhrvV]|--(?:lsp|mcp|editor-mode|init|debug|help|explain|profile|memory|plugin|require|
+              version|verbose-version|server|no-server|start-server|stop-server|restart-server|server-status|auto-correct|safe-auto|disable-unc|diff))/x.freeze
+    # And these, unless it is REFERENCE.
+    CORRECTS = /\A(?:-[aAx]|--(?:autocorrect|fix-layout))/.freeze
 
     REFERENCE = "1.93.0"
     OLDEST = "1.88.0"
@@ -39,7 +39,8 @@ module Rustycop
         # A program from before the takeover starts RuboCop without switching it off.
         return false if ENV["RUSTYCOP_TAKEN_OVER"]
 
-        ENV["RUSTYCOP_TAKEOVER"] != "off" && command? && (ARGV.grep(STAYS) + ARGV.grep(CORRECTS)).empty? && !stdin_read?
+        ENV["RUSTYCOP_TAKEOVER"] != "off" && command? && ARGV.grep(STAYS).empty? && !stdin_read? &&
+          (RuboCop::Version::STRING == REFERENCE || ARGV.grep(CORRECTS).empty?)
       end
 
       # Not a server, nor a program that has RuboCop as a library: haml-lint, Ruby LSP, a Rake task.

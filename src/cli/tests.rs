@@ -143,6 +143,7 @@ fn offense(source: &Source, listed: &Map) -> Offense {
     let is_suppressed = listed.contains_key("suppressed");
     let edits = listed.get("fix").map(Value::to_list).unwrap_or_default();
     Offense {
+        corrected: None,
         cop: text("cop").unwrap().into(),
         message: text("message").unwrap(),
         severity: Severity::from_name(&text("severity").unwrap()).unwrap(),
@@ -999,15 +1000,20 @@ fn a_command_that_rubocop_would_run_without_cops_of_ours_is_refused() {
                 end\n    end\n  end\nend\n";
     let (on, off) = ("Acme/NoBad", "Acme/NoBad: {Enabled: false}");
     for (name, config, args, lost) in [
-        ("on", "", "-a", on),
+        ("on", "", "-a --disable-uncorrectable", on),
         ("diff", "", "--diff", on),
         ("unread", "<%= 1 %>", "", "Acme/NoBad, Acme/Off"),
-        ("nested", off, "-a", on),
-        ("off", off, "-a a.rb", ""),
-        ("excluded", "Acme/NoBad: {Exclude: [a.rb]}", "-a a.rb", ""),
-        ("other", "", "-a --only Style/Send", ""),
-        ("layout", "", "-x", ""),
-        ("in-ruby", "require: ./no_bad.rb", "-a", ""),
+        ("nested", off, "--diff", on),
+        ("off", off, "--diff a.rb", ""),
+        (
+            "excluded",
+            "Acme/NoBad: {Exclude: [a.rb]}",
+            "--diff a.rb",
+            "",
+        ),
+        ("other", "", "--diff --only Style/Send", ""),
+        ("layout", "", "-x --diff", ""),
+        ("in-ruby", "require: ./no_bad.rb", "--diff", ""),
         ("listing", "require: ./other.rb", "-L", ""),
         ("format", "", "-f junit", on),
         ("format-off", off, "-f junit a.rb", ""),
@@ -1042,4 +1048,44 @@ fn a_command_that_rubocop_would_run_without_cops_of_ours_is_refused() {
             "{name}: {err}"
         );
     }
+}
+
+#[test]
+fn a_file_is_corrected_once_it_is_known_to_be_ours_alone() {
+    let config = "AllCops: {DisabledByDefault: true, SuggestExtensions: false}\n\
+                  Style/StringLiterals: {Enabled: true}\nLayout/ExtraSpacing: {Enabled: true}\n\
+                  Style/Semicolon: {Enabled: true}\n";
+    let linter = Native::with_plugins(Vec::new());
+    let code = "x =  \"a\"\n";
+    let files = [
+        (".rubocop.yml", config),
+        ("a.rb", code),
+        ("b.rb", "y = 1\n"),
+    ];
+    let project = Project::new("corrects", files.map(|(path, text)| (path, text.into())));
+    let (status, out, err) = project.run("-a -f clang", "", &linter);
+    let expected = "a.rb:1:4: C: [Corrected] Layout/ExtraSpacing: Unnecessary spacing detected.\n\
+                    x =  \"a\"\n   ^\n\
+                    a.rb:1:6: C: [Corrected] Style/StringLiterals: Prefer single-quoted strings when \
+                    you don't need string interpolation or special symbols.\nx =  \"a\"\n     ^^^\n\n\
+                    2 files inspected, 2 offenses detected, 2 offenses corrected\n";
+    assert_eq!((status, &*out, &*err), (0, expected, ""));
+    let read = |path| std::fs::read_to_string(format!("{}/{path}", project.root)).unwrap();
+    assert_eq!(read("a.rb"), "x = 'a'\n");
+    assert_eq!(read("b.rb"), "y = 1\n");
+
+    let (status, out, _) = project.run("-a -f quiet --stdin a.rb", code, &linter);
+    assert_eq!(status, 0);
+    assert!(
+        out.ends_with("2 offenses corrected\n====================\nx = 'a'\n"),
+        "{out}"
+    );
+
+    // Left as it was, and said so.
+    let code = "# rubocop:enable Style/Alias\nx = \"a\"\n";
+    std::fs::write(format!("{}/a.rb", project.root), code).unwrap();
+    let (status, _, err) = project.run("-a --no-fallback a.rb", "", &linter);
+    assert_eq!((status, &*read("a.rb")), (1, code));
+    let why = "1 file not corrected, or not entirely:\n  a.rb: a directive switches cops on\n";
+    assert!(err.contains(why), "{err}");
 }

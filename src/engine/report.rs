@@ -1,7 +1,7 @@
 //! Offenses as RuboCop prints them: sorted, and counted in characters.
 
 use crate::cop::{Allowed, Found, Severity};
-use crate::engine::ActiveCop;
+use crate::engine::{ActiveCop, Round};
 use crate::source::{CharCursor, Source, Span};
 use std::borrow::Cow;
 use std::sync::Arc;
@@ -18,6 +18,7 @@ pub struct Report {
     pub handed_over: Vec<HandedOver>,
     /// What cops noted of settings that would have allowed this file.
     pub allowed: Vec<(Arc<str>, Allowed)>,
+    pub(crate) round: Round,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -30,6 +31,8 @@ pub struct Reported {
     /// A directive covers it. RuboCop leaves it out of ordinary output.
     pub suppressed: bool,
     pub correctable: bool,
+    /// This run applied its correction.
+    pub corrected: bool,
     /// There can be one even when the offense doesn't count as correctable.
     pub correction: Option<Correction>,
 }
@@ -137,9 +140,10 @@ pub(crate) fn reported(
         let whole = location(source, &mut chars, found.at);
         let correctable = found.fix.is_some() && cop.corrects();
         let fix = found.fix.filter(|_| !cop.hides_fixes());
-        let correction = fix.map(|edits| Correction {
+        let correction = fix.map(|fix| Correction {
             safe: cop.is_safe(),
-            edits: edits
+            edits: fix
+                .into_edits()
                 .into_iter()
                 .map(|(at, replacement)| Edit {
                     // Most fixes replace just what the offense is at.
@@ -158,6 +162,7 @@ pub(crate) fn reported(
             at: whole,
             suppressed: found.suppressed,
             correctable,
+            corrected: found.corrected,
             correction,
         }
     }));

@@ -12,17 +12,19 @@ mod style;
 #[cfg(test)]
 mod tests;
 mod todo;
+mod write;
 
 use crate::config::{
     Config, ConfigFiles, ConfigStore, CopSet, Env, FindOptions, Gems, LoadError, LoadOptions,
     Selection, Value, find_files, listing, relative, similar,
 };
 use crate::cop::Plugin;
+use crate::engine::Correcting;
 use crate::fallback::{self, Command, Corrections, Failed, Fallback, Listener, Project, Settings};
 use crate::versions::{Like, Version};
 use args::{Options, UsageError};
 use format::{Context, Format, Formatter, Totals};
-use lint::{FileReport, Linter, Native, Request, Target};
+use lint::{FileReport, Linter, Native, Offense, Request, Rewrite, Target, left_to_correct};
 use report::Reporter;
 use std::cell::{Cell, RefCell};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -171,6 +173,7 @@ fn run(args: &[String], env: Env, io: &mut Io<'_>, linter: &dyn Linter) -> u8 {
             linter,
             version: None,
             has_started: Cell::new(false),
+            corrected: RefCell::default(),
         };
         match run.start(io) {
             Err(Stop::HandOver(reason)) if run.options.no_fallback => Err(Stop::Message(format!(
@@ -295,6 +298,8 @@ struct Run<'r> {
     version: Option<&'static Version>,
     /// Whether formatters have been told to start.
     has_started: Cell<bool>,
+    /// What became of `stdin`, if it was corrected.
+    corrected: RefCell<Option<Vec<u8>>>,
 }
 
 impl Run<'_> {
@@ -373,6 +378,7 @@ impl Run<'_> {
 
         if options.auto_gen_config {
             let odd = [
+                (options.correcting.is_some(), "--autocorrect"),
                 (options.stdin.is_some(), "--stdin"),
                 (options.list_target_files, "--list-target-files"),
                 (options.force_default_config, "--force-default-config"),
@@ -432,6 +438,7 @@ impl Run<'_> {
             linter: &linter,
             version: Some(version),
             has_started: Cell::new(false),
+            corrected: RefCell::default(),
         };
         let result = run.lint_with(version, io, &mut profile);
         self.stdin = run.stdin.take();
@@ -586,7 +593,11 @@ impl Run<'_> {
         let targets: Vec<Target> = files
             .into_iter()
             .zip(sets)
-            .map(|(path, cops)| Target { path, cops })
+            .map(|(path, cops)| Target {
+                path,
+                cops,
+                text: None,
+            })
             .collect();
         profile.phase("choose cops");
 
@@ -595,6 +606,7 @@ impl Run<'_> {
             ignore_directives: options.ignore_disable_comments,
             check_directives: options.selection.only.is_none(),
             except: options.selection.except.clone(),
+            correcting: options.correcting,
         };
         let facts = todo.as_mut().map(|(_, facts)| &mut **facts);
         let mut summary = None;
@@ -605,8 +617,14 @@ impl Run<'_> {
         let mut reports = Vec::new();
         let mut linted = Ok(());
         if purpose.is_none() && !options.no_fallback {
-            linted = linter.lint(&targets, &request, &mut |index, report| {
-                purpose = notices::left_to_rubocop(&report, &env.smart(&targets[index].path));
+            linted = linter.lint(&targets, &request, &mut |index, mut report| {
+                if options.correcting.is_some() {
+                    // Its corrections count too.
+                    let may_lack_cops = targets[index].cops.config.may_have_unknown_cops();
+                    report.judge_directives(&|cop| linter.has(cop), may_lack_cops);
+                }
+                let path = env.smart(&targets[index].path);
+                purpose = notices::left_to_rubocop(&report, options.correcting, &path);
                 reports.push((index, report));
                 match purpose {
                     Some(_) => ControlFlow::Break(()),
@@ -669,6 +687,9 @@ impl Run<'_> {
             self.inspect(&config, io, said, &lacking, facts, lint)?
         };
         profile.phase("lint and report");
+        if options.correcting.is_some() {
+            self.print_corrected_source(io)?;
+        }
         match &summary {
             Some(summary) => {
                 let tells = !notices::are_unwanted(env, io.err_is_terminal);
@@ -731,6 +752,7 @@ impl Run<'_> {
         let mut inspected = 0;
         let (mut errors, mut warnings) = (Vec::new(), Vec::new());
         let mut unsupported = Vec::new();
+        let (mut unwritten, mut uncorrected) = (Vec::new(), Vec::new());
         let mut handed_over: BTreeMap<Arc<str>, Vec<String>> = BTreeMap::new();
         let mut written: io::Result<()> = Ok(());
         let printer = RefCell::new((outputs, self.stream(io)));
@@ -759,10 +781,25 @@ impl Run<'_> {
                     let file = format!("{}: {}", env.smart(&target.path), left.reason);
                     handed_over.entry(left.cop).or_default().push(file);
                 }
+                if options.no_fallback
+                    && let Some(reason) = not_corrected(&report, options.correcting)
+                {
+                    uncorrected.push(format!("{}: {reason}", env.smart(&target.path)));
+                }
+                let rewrite = report.rewrite.take();
+                let error = rewrite.and_then(|rewrite| self.rewrite(target, rewrite).err());
+                let is_written = error.is_none();
+                if let Some(error) = error {
+                    report = FileReport {
+                        errors: vec![error.clone()],
+                        ..FileReport::default()
+                    };
+                    unwritten.push(error);
+                }
                 let allowed = std::mem::take(&mut report.allowed);
                 let (file, file_passes) = reporter.file(&target.path, &target.cops, report);
                 passes &= file_passes;
-                for offense in file.offenses.iter().filter(|o| o.suppressed.is_none()) {
+                for offense in file.offenses.iter().filter(|o| is_left(o)) {
                     *by_cop.entry(offense.cop.to_string()).or_default() += 1;
                 }
                 if let Some(facts) = &mut *facts.borrow_mut() {
@@ -772,7 +809,9 @@ impl Run<'_> {
                     }
                 }
                 written = print(&|f| f.file(&file));
-                errors.extend(file.errors);
+                if is_written {
+                    errors.extend(file.errors);
+                }
                 match written.is_err() || (options.fail_fast && !file_passes) {
                     true => ControlFlow::Break(()),
                     false => ControlFlow::Continue(()),
@@ -799,13 +838,43 @@ impl Run<'_> {
         }
         notices::errors(&errors, self.style, io.err)?;
         notices::unsupported(&unsupported, self.style, io.err)?;
+        for error in &unwritten {
+            writeln!(io.err, "{}", self.style.red(&format!("Error: {error}")))?;
+        }
         notices::handed_over(&handed_over, io.err)?;
+        notices::uncorrected(&uncorrected, io.err)?;
         let is_quiet = ["q", "quiet"].contains(&options.last_format().unwrap_or_default());
         let is_for_reading = !is_quiet && !options.auto_gen_config;
         if io.err_is_terminal && env.var("CI").is_none() && is_for_reading {
             notices::how_to_learn_more(&by_cop, io.err)?;
         }
-        Ok(passes && errors.is_empty() && unsupported.is_empty())
+        Ok(passes && errors.is_empty() && unsupported.is_empty() && unwritten.is_empty())
+    }
+
+    fn rewrite(&self, target: &Target, rewrite: Rewrite) -> Result<(), String> {
+        if self.stdin.is_some() {
+            *self.corrected.borrow_mut() = Some(rewrite.new);
+            return Ok(());
+        }
+        write::correct(&target.path, &rewrite.original, &rewrite.new)
+    }
+
+    /// RuboCop's `maybe_print_corrected_source`.
+    fn print_corrected_source(&self, io: &mut Io<'_>) -> io::Result<()> {
+        const FOR_TOOLS: [&str; 8] = ["h", "html", "j", "json", "ju", "junit", "sa", "sarif"];
+        let Some(source) = &self.stdin else {
+            return Ok(());
+        };
+        if self
+            .options
+            .last_format()
+            .is_some_and(|name| FOR_TOOLS.contains(&name))
+        {
+            return Ok(());
+        }
+        writeln!(self.stream(io), "{}", "=".repeat(20))?;
+        let corrected = self.corrected.borrow();
+        io.out.write_all(corrected.as_ref().unwrap_or(source))
     }
 
     /// Where results go unless a formatter has its own file.
@@ -850,6 +919,7 @@ impl Run<'_> {
                 fail_level: report::fail_level(options, config),
                 style: self.style.for_output(options.color, is_watched),
                 links: options.display_style_guide,
+                is_safe: options.correcting == Some(Correcting::Safe),
                 version: self
                     .version
                     .map_or(RUBOCOP_VERSION, |version| version.number),
@@ -916,6 +986,17 @@ fn warn_all(
         said.push(warning);
     }
     Ok(())
+}
+
+/// Why RuboCop would have to correct the file, if so.
+fn not_corrected(report: &FileReport, correcting: Option<Correcting>) -> Option<String> {
+    let left = report.left.clone();
+    left.or_else(|| left_to_correct(&report.offenses, correcting?))
+}
+
+/// Whether the offense is still in the file, and counts.
+fn is_left(offense: &Offense) -> bool {
+    offense.suppressed.is_none() && offense.corrected.is_none()
 }
 
 /// The files and configs of a run.

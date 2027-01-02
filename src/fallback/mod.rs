@@ -8,6 +8,7 @@
 mod cache;
 mod child;
 mod command;
+mod correct;
 mod facts;
 mod interpret;
 mod record;
@@ -147,6 +148,8 @@ pub(crate) struct Summary {
     pub(crate) targets: usize,
     /// Files that RuboCop inspected now, rather than in an earlier run.
     pub(crate) inspected: usize,
+    /// Those of them that it also corrects, each alone.
+    pub(crate) correcting: usize,
     /// Whether it was started.
     pub(crate) has_started: bool,
     /// Cops that are RuboCop's to run, with the reason.
@@ -166,6 +169,9 @@ pub(crate) struct Listener<'a> {
     /// Gets each file's report, in order, and may end the run.
     pub(crate) each: &'a mut dyn FnMut(&Target, FileReport) -> ControlFlow<()>,
 }
+
+/// RuboCop's answers that came before they were waited for, in a round that asks.
+type Answers = Option<HashMap<String, Block>>;
 
 /// Files under one config.
 struct Group {
@@ -192,7 +198,7 @@ struct Item {
 #[derive(Clone, Debug)]
 enum Work {
     Nothing,
-    Known(Block),
+    Known(Box<Block>),
     Ask(Box<Ask>),
 }
 
@@ -383,6 +389,10 @@ impl<'a> Fallback<'a> {
         listener: Listener<'_>,
     ) -> Result<Summary, Failed> {
         let (linter, request) = (self.linter, self.settings.request);
+        if let Some(mode) = request.correcting {
+            self.correct(targets, project, listener, mode)?;
+            return Ok(self.finish());
+        }
         let (send, receive) = mpsc::channel();
         std::thread::scope(|scope| {
             let native = scope.spawn(move || {
@@ -407,11 +417,15 @@ impl<'a> Fallback<'a> {
                 (merged, _) => merged,
             }
         })?;
+        Ok(self.finish())
+    }
+
+    fn finish(mut self) -> Summary {
         if let Some(child) = self.child.take() {
             self.summary.output = child.finish();
         }
         self.cache.prune();
-        Ok(self.summary)
+        self.summary
     }
 
     fn merge(
@@ -430,7 +444,7 @@ impl<'a> Fallback<'a> {
         };
         let mut shared = self.share(&facts);
         let mut items = self.plan(targets, &facts, &shared, project)?;
-        self.interpret(&mut items, &shared, &facts);
+        self.interpret(&mut items, &shared, &facts, true);
         let asks = |items: &[Item]| items.iter().any(|item| matches!(item.work, Work::Ask(_)));
         if self.child.is_none() && asks(&items) {
             let now = self.greet(&facts_key, project)?;
@@ -438,7 +452,7 @@ impl<'a> Fallback<'a> {
                 facts = now;
                 shared = self.share(&facts);
                 items = self.plan(targets, &facts, &shared, project)?;
-                self.interpret(&mut items, &shared, &facts);
+                self.interpret(&mut items, &shared, &facts, true);
             }
         }
         for shared in &shared {
@@ -458,13 +472,14 @@ impl<'a> Fallback<'a> {
         for (i, item) in items.iter().enumerate() {
             let block = match &item.work {
                 Work::Nothing => None,
-                Work::Known(block) => Some(block.clone()),
+                Work::Known(block) => Some((**block).clone()),
                 Work::Ask(ask) => Some(self.answer(&mut answers, item, ask, &facts)?),
             };
             if let (Some(check), Some(block)) = (&mut check, &block) {
                 check.hear(i, block);
             }
-            let settled = self.settle(item, block, &shared, &facts, &mut reports)?;
+            let report = item.native.map(|native| reports.take(native)).transpose()?;
+            let settled = self.settle(item, block, &shared, &facts, report);
             if matches!(settled, Settled::Again(_)) {
                 again.push(i);
             }
@@ -505,7 +520,7 @@ impl<'a> Fallback<'a> {
         for (item, settled) in items[first..].iter().zip(waiting) {
             let report = match (settled, &item.work) {
                 (Settled::Done(report), _) => report,
-                (Settled::Again(ours), Work::Known(block)) => ours.beside(block.clone()),
+                (Settled::Again(ours), Work::Known(block)) => ours.beside((**block).clone()),
                 (Settled::Again(ours), Work::Ask(ask)) => {
                     ours.beside(self.answer(&mut answers, item, ask, &facts)?)
                 }
@@ -631,15 +646,17 @@ impl<'a> Fallback<'a> {
     }
 
     /// Does without RuboCop what can be done on the files that it would get now:
-    /// leaves out cops that it wouldn't call, and runs those that may run here.
-    fn interpret(&self, items: &mut [Item], shared: &[Shared], facts: &Facts) {
+    /// leaves out cops that it wouldn't call, and runs those that may run here. With
+    /// `compares`, not for files that it gets for a first comparison.
+    fn interpret(&self, items: &mut [Item], shared: &[Shared], facts: &Facts, compares: bool) {
         if self.settings.version.is_some() {
             return;
         }
         // For a comparison RuboCop has to run them all.
         let unchecked = self.unchecked(shared, facts);
-        let is_first =
-            |group: usize| self.verdicts[group].is_none() && !unchecked[group].is_empty();
+        let is_first = |group: usize| {
+            compares && self.verdicts[group].is_none() && !unchecked[group].is_empty()
+        };
         let is_ours = |item: &Item| {
             let is_share = matches!(&item.work, Work::Ask(ask) if ask.part == Part::Share);
             let group = item.group.filter(|_| is_share && item.cops.is_some());
@@ -716,7 +733,7 @@ impl<'a> Fallback<'a> {
             if is_done {
                 let ask = ask.clone();
                 let block = self.keep(&items[job.place], &ask, block, facts);
-                items[job.place].work = Work::Known(block);
+                items[job.place].work = Work::Known(Box::new(block));
             } else {
                 let verdicts = self.verdicts[item.group.expect("as asked above")].as_ref();
                 let why = |cop: String| {
@@ -851,6 +868,7 @@ impl<'a> Fallback<'a> {
                             target: Target {
                                 path: path.clone(),
                                 cops: project.cops_for(path)?,
+                                text: None,
                             },
                             native: None,
                             group: None,
@@ -928,10 +946,11 @@ impl<'a> Fallback<'a> {
     }
 
     fn bytes(&self, item: &Item) -> Vec<u8> {
-        match &self.settings.request.stdin {
-            Some(source) => source.clone(),
+        match (&item.target.text, &self.settings.request.stdin) {
+            (Some(text), _) => text.as_bytes().into(),
+            (None, Some(source)) => source.clone(),
             // Our linter says so if the file can't be read.
-            None => std::fs::read(&item.target.path).unwrap_or_default(),
+            (None, None) => std::fs::read(&item.target.path).unwrap_or_default(),
         }
     }
 
@@ -1008,7 +1027,9 @@ impl<'a> Fallback<'a> {
             part == Part::Share && (self.settings.version.is_some() || applies())
         });
         match record.missing(&part, applicable) {
-            None => record.into_block().map_or(Work::Nothing, Work::Known),
+            None => record
+                .into_block()
+                .map_or(Work::Nothing, |block| Work::Known(Box::new(block))),
             Some(part) => Work::Ask(Box::new(Ask {
                 part,
                 key,
@@ -1020,61 +1041,64 @@ impl<'a> Fallback<'a> {
     }
 
     /// Sends a round of work, if there is any. Answers come in any order.
-    fn ask<'i>(
-        &mut self,
-        items: impl IntoIterator<Item = &'i Item>,
-    ) -> Result<Option<HashMap<String, Block>>, Failed> {
+    fn ask<'i>(&mut self, items: impl IntoIterator<Item = &'i Item>) -> Result<Answers, Failed> {
         let mut text = String::new();
         for item in items {
-            let Work::Ask(ask) = &item.work else {
-                continue;
-            };
-            let path = item.target.path.as_str();
-            let partly = ask.partly.as_ref();
-            let is_less = |block: &Block| !block.here.is_empty() || !block.idle.is_empty();
-            if let Some(partly) = partly.filter(|partly| is_less(&partly.block)) {
-                let cops = partly.team.iter().map(String::as_str);
-                wire::line(&mut text, ["some", path].into_iter().chain(cops));
-                self.summary.inspected += 1;
-                continue;
+            if let Work::Ask(ask) = &item.work {
+                self.question(&mut text, item, ask);
             }
-            match &ask.part {
-                Part::Whole => wire::line(&mut text, ["whole", path]),
-                Part::Share => wire::line(&mut text, ["share", path]),
-                Part::Some(cops) => {
-                    let cops = cops.iter().map(String::as_str);
-                    wire::line(&mut text, ["some", path].into_iter().chain(cops));
-                }
-            }
-            self.summary.inspected += 1;
         }
+        self.send(&text)
+    }
+
+    fn question(&mut self, text: &mut String, item: &Item, ask: &Ask) {
+        self.summary.inspected += 1;
+        let path = item.target.path.as_str();
+        let partly = ask.partly.as_ref();
+        let is_less = |block: &Block| !block.here.is_empty() || !block.idle.is_empty();
+        let some = match (partly.filter(|partly| is_less(&partly.block)), &ask.part) {
+            (Some(partly), _) => &partly.team,
+            (None, Part::Some(cops)) => &cops[..],
+            (None, Part::Whole) => return wire::line(text, ["whole", path]),
+            (None, Part::Share) => return wire::line(text, ["share", path]),
+        };
+        let cops = some.iter().map(String::as_str);
+        wire::line(text, ["some", path].into_iter().chain(cops));
+    }
+
+    fn send(&mut self, text: &str) -> Result<Answers, Failed> {
         if text.is_empty() {
             return Ok(None);
         }
         let child = self.child.as_mut().expect("started for the work");
-        child.ask(&text).map_err(Failed::RuboCop)?;
+        child.ask(text).map_err(Failed::RuboCop)?;
         Ok(Some(HashMap::new()))
     }
 
-    /// Waits for RuboCop's answer on a file, and keeps it for the next run.
-    fn answer(
-        &mut self,
-        answers: &mut Option<HashMap<String, Block>>,
-        item: &Item,
-        ask: &Ask,
-        facts: &Facts,
-    ) -> Result<Block, Failed> {
+    /// Waits for RuboCop's answer on a file.
+    fn hear(&mut self, answers: &mut Answers, item: &Item) -> Result<Block, Failed> {
         let child = self.child.as_mut().expect("started for the work");
         let answers = answers.as_mut().expect("there was something to ask");
-        let mut block = loop {
+        loop {
             if let Some(block) = answers.remove(&item.target.path) {
-                break block;
+                return Ok(block);
             }
             match child.next().map_err(Failed::RuboCop)? {
                 Some(block) => answers.insert(block.path.clone(), block),
                 None => return Err(Failed::RuboCop(child.garbled())),
             };
-        };
+        }
+    }
+
+    /// The same, and keeps it for the next run.
+    fn answer(
+        &mut self,
+        answers: &mut Answers,
+        item: &Item,
+        ask: &Ask,
+        facts: &Facts,
+    ) -> Result<Block, Failed> {
+        let mut block = self.hear(answers, item)?;
         if let Some(partly) = &ask.partly {
             if let Some(findings) = &partly.findings {
                 let asked = partly.checked.iter();
@@ -1125,7 +1149,7 @@ impl<'a> Fallback<'a> {
         record.into_block().expect("just updated")
     }
 
-    fn round_is_over(&mut self, answers: &Option<HashMap<String, Block>>) -> Result<(), Failed> {
+    fn round_is_over(&mut self, answers: &Answers) -> Result<(), Failed> {
         let (Some(answers), Some(child)) = (answers, &mut self.child) else {
             return Ok(());
         };
@@ -1135,20 +1159,20 @@ impl<'a> Fallback<'a> {
         }
     }
 
-    /// One report of both sides' results, if they add up.
+    /// One report of both sides' results, if they add up. `report` is our linter's, if
+    /// it had the file.
     fn settle(
         &mut self,
         item: &Item,
         block: Option<Block>,
         shared: &[Shared],
         facts: &Facts,
-        reports: &mut Reports,
-    ) -> Result<Settled, Failed> {
-        let Some(native) = item.native else {
+        report: Option<FileReport>,
+    ) -> Settled {
+        let Some(mut report) = report else {
             let report = OnlyHere::default().beside(block.unwrap_or_default());
-            return Ok(Settled::Done(report));
+            return Settled::Done(report);
         };
-        let mut report = reports.take(native)?;
         let shared = &shared[item.group.expect("our linter's files have one")];
         let only_here = self.only_here(facts);
         if item.whole.is_some() {
@@ -1158,7 +1182,7 @@ impl<'a> Fallback<'a> {
             };
             let mut ours = OnlyHere::of(report, &only_here, item);
             ours.report.warnings = warnings;
-            return Ok(Settled::Done(ours.beside(block.unwrap_or_default())));
+            return Settled::Done(ours.beside(block.unwrap_or_default()));
         }
         let parsed = block.as_ref().filter(|block| block.is_parsed);
         let rubocop_rejects =
@@ -1181,7 +1205,7 @@ impl<'a> Fallback<'a> {
         };
         if let Some(reason) = reason {
             *self.summary.whole.entry(reason).or_default() += 1;
-            return Ok(Settled::Again(OnlyHere::of(report, &only_here, item)));
+            return Settled::Again(OnlyHere::of(report, &only_here, item));
         }
         fail_for_handing_over(&mut report, &only_here, item);
 
@@ -1201,7 +1225,7 @@ impl<'a> Fallback<'a> {
             report.text = source.map_or(String::new(), |source| source.text().into());
         }
         report.judge_directives(&|_| true, false);
-        Ok(Settled::Done(report))
+        Settled::Done(report)
     }
 
     /// The cops that exist only in Rust, which RuboCop can't stand in for.

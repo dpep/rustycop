@@ -1,5 +1,6 @@
 //! Which cops to call for which nodes.
 
+use super::correct::Correcting;
 use crate::config::{ConfigError, CopConfig, Value};
 use crate::cop::{Cop, CopDef, Interests, Severity};
 use crate::tree::{Kind, Node};
@@ -115,6 +116,11 @@ impl ActiveCop {
 
     pub(crate) fn hides_fixes(&self) -> bool {
         self.options.hides_fixes
+    }
+
+    /// RuboCop's `autocorrect?`.
+    pub(crate) fn applies_fixes(&self, correcting: Correcting) -> bool {
+        !self.options.hides_fixes && (correcting == Correcting::All || self.options.safe)
     }
 
     pub(crate) fn is_safe(&self) -> bool {

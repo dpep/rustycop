@@ -244,6 +244,7 @@ fn redundant_directives_are_judged_as_in_rubocops_specs() {
             Arc::new(CopSet::new(config, &Selection::default()).unwrap())
         });
         let target = Target {
+            text: None,
             path: "/project/example.rb".into(),
             cops: cops.clone(),
         };

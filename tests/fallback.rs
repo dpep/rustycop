@@ -978,7 +978,9 @@ fn replay(project: &Value, run: &Value) {
             "{case}"
         );
         let has_started = std::fs::remove_file(fake.join("log")).is_ok();
-        assert!(start == "cold" || !has_started, "{case}");
+        let corrects = |arg: &Value| ["-a", "-A", "-x"].iter().any(|flag| arg == flag);
+        let may_start = start == "cold" || args.iter().any(corrects);
+        assert!(may_start || !has_started, "{case}");
 
         for (path, text) in run["after"].as_object().unwrap() {
             let ours = std::fs::read_to_string(dir.join(path)).unwrap_or_default();

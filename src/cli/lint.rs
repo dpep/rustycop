@@ -4,8 +4,8 @@ use crate::config::{CopMask, CopSet, PluginConfig, Value};
 use crate::cop::{Allowed, CopDef, Plugin, Severity};
 use crate::directive::{Directives, Found, Judge, REDUNDANT_DISABLE, redundant};
 use crate::engine::{
-    ActiveCop, CopError, Correction, Edit, Failure, HandedOver, Location, Plans, Report, Worker,
-    in_parallel,
+    ActiveCop, CopError, Correcting, Correction, Edit, Failure, HandedOver, Location, Plans,
+    Report, Round, Worker, in_parallel,
 };
 use crate::source::{Source, Span};
 use crate::tree::{Ast, Kind, Part};
@@ -24,6 +24,8 @@ pub(crate) struct Target {
     /// The config that applies to it, and the cops that config and command line
     /// select. Files under one config share it.
     pub(crate) cops: Arc<CopSet>,
+    /// In place of what is on disk.
+    pub(crate) text: Option<Arc<str>>,
 }
 
 /// What is the same for every file.
@@ -37,6 +39,8 @@ pub(crate) struct Request {
     pub(crate) check_directives: bool,
     /// `--except`, qualified.
     pub(crate) except: Vec<String>,
+    /// Correct the files, as far as we can. Nothing is written.
+    pub(crate) correcting: Option<Correcting>,
 }
 
 pub(crate) trait Linter: Sync {
@@ -71,7 +75,8 @@ pub(crate) struct FileReport {
     pub(crate) allowed: Vec<(Arc<str>, Allowed)>,
     /// Cops that left the file to RuboCop. They have an unknown note in `allowed`.
     pub(crate) handed_over: Vec<HandedOver>,
-    /// The source that positions refer to. Empty without offenses.
+    /// The source that positions refer to, except those of corrected offenses. Empty
+    /// without offenses.
     pub(crate) text: String,
     /// Cops that failed, in words.
     pub(crate) errors: Vec<String>,
@@ -81,6 +86,44 @@ pub(crate) struct FileReport {
     pub(crate) unsupported: Option<String>,
     /// The file's directives, if `Lint/RedundantCopDisableDirective` is on.
     pub(crate) unjudged: Option<Box<Unjudged>>,
+    /// The file's new text. `offenses` are what is left in it, and what was corrected.
+    pub(crate) rewrite: Option<Rewrite>,
+    /// Why RuboCop has to correct the file. The report is then of the file as it was.
+    pub(crate) left: Option<String>,
+}
+
+/// A corrected file.
+#[derive(Debug)]
+pub(crate) struct Rewrite {
+    pub(crate) original: Vec<u8>,
+    pub(crate) new: Vec<u8>,
+    /// What each round made of it, unless that was RuboCop.
+    pub(crate) versions: Vec<Arc<str>>,
+}
+
+/// Cops that correct what they don't call correctable.
+const QUIET_ABOUT_CORRECTING: [&str; 3] = [
+    SCRIPT_PERMISSION,
+    "Style/BisectedAttrAccessor",
+    "Style/Copyright",
+];
+
+/// Why RuboCop has to correct a file with these offenses, if they are what is left
+/// after our own corrections.
+pub(crate) fn left_to_correct(offenses: &[Offense], correcting: Correcting) -> Option<String> {
+    // It corrects nothing in a file that doesn't parse.
+    if offenses.iter().any(|offense| *offense.cop == *SYNTAX) {
+        return None;
+    }
+    let is_left = |offense: &&Offense| {
+        let is_safe = || offense.correction.as_ref().is_none_or(|fix| fix.safe);
+        let is_corrected = offense.correctable && (correcting == Correcting::All || is_safe());
+        offense.corrected.is_none()
+            && offense.suppressed.is_none()
+            && (is_corrected || QUIET_ABOUT_CORRECTING.contains(&&*offense.cop))
+    };
+    let offense = offenses.iter().find(is_left)?;
+    Some(format!("{} corrects them", offense.cop))
 }
 
 impl FileReport {
@@ -181,6 +224,8 @@ pub(crate) struct Offense {
     /// A directive covers it, with the reason it gives.
     pub(crate) suppressed: Option<Option<String>>,
     pub(crate) correctable: bool,
+    /// For a corrected one, its line of code, which may no longer be in the file.
+    pub(crate) corrected: Option<Arc<str>>,
     pub(crate) correction: Option<Correction>,
 }
 
@@ -191,6 +236,7 @@ pub(crate) struct File<'f> {
     pub(crate) cops: &'f Arc<CopSet>,
     pub(crate) bytes: Vec<u8>,
     pub(crate) ignore_directives: bool,
+    pub(crate) correcting: Option<Correcting>,
 }
 
 /// What the cops, or the parser, say of one file.
@@ -312,6 +358,7 @@ impl Native {
                     &|id| mask.contains(id),
                     &suppresses,
                     directives.with_names(cops, self::statement_end),
+                    file.correcting,
                 )
             }
         };
@@ -347,39 +394,127 @@ impl Native {
         request: &Request,
     ) -> Result<FileReport, String> {
         let path = &target.path;
-        let cops = &target.cops;
-        let bytes = match &request.stdin {
-            Some(source) => source.clone(),
-            None => std::fs::read(path).map_err(|error| match error.kind() {
+        let bytes = match (&target.text, &request.stdin) {
+            (Some(text), _) => text.as_bytes().into(),
+            (None, Some(source)) => source.clone(),
+            (None, None) => std::fs::read(path).map_err(|error| match error.kind() {
                 std::io::ErrorKind::NotFound => format!("No such file or directory: {path}"),
                 _ => format!("{path}: {error}"),
             })?,
         };
+        match request.correcting {
+            Some(_) => self.correct(worker, plans, target, request, bytes),
+            None => Ok(self.version(worker, plans, target, request, bytes)?.report),
+        }
+    }
+
+    /// Lints and corrects until nothing changes.
+    fn correct(
+        &self,
+        worker: &mut Worker,
+        plans: &Plans<usize>,
+        target: &Target,
+        request: &Request,
+        original: Vec<u8>,
+    ) -> Result<FileReport, String> {
+        let mut versions: Vec<Arc<str>> = Vec::new();
+        let mut corrected = Vec::new();
+        let mut version = self.version(worker, plans, target, request, original.clone())?;
+        let why = loop {
+            if let Some(why) = version.why_left() {
+                break why;
+            }
+            let Round::Corrected(text) = version.round else {
+                let mut report = version.report;
+                if let Some(last) = versions.last() {
+                    if report.has_syntax_error() || report.unsupported.is_some() {
+                        break "the corrected code doesn't parse".into();
+                    }
+                    corrected.append(&mut report.offenses);
+                    report.offenses = corrected;
+                    report.rewrite = Some(Rewrite {
+                        original,
+                        new: last.as_bytes().into(),
+                        versions,
+                    });
+                }
+                return Ok(report);
+            };
+            let is_known = |known: &[u8]| known == text.as_bytes();
+            if is_known(&original) || versions.iter().any(|known| is_known(known.as_bytes())) {
+                break "the corrections go round in circles".into();
+            }
+            if versions.len() == MOST_ROUNDS {
+                break "the corrections don't come to an end".into();
+            }
+            let offenses = version.report.offenses.into_iter();
+            corrected.extend(offenses.filter(|offense| offense.corrected.is_some()));
+            let bytes = text.as_bytes().into();
+            versions.push(text.into());
+            version = self.version(worker, plans, target, request, bytes)?;
+        };
+        let as_it_was = Request {
+            correcting: None,
+            ..request.clone()
+        };
+        let version = self.version(worker, plans, target, &as_it_was, original)?;
+        Ok(FileReport {
+            left: Some(why),
+            ..version.report
+        })
+    }
+
+    /// Lints a version of a file.
+    fn version(
+        &self,
+        worker: &mut Worker,
+        plans: &Plans<usize>,
+        target: &Target,
+        request: &Request,
+        bytes: Vec<u8>,
+    ) -> Result<Version, String> {
+        let path = &target.path;
+        let cops = &target.cops;
         let file = File {
             path,
             cops,
             bytes,
             ignore_directives: request.ignore_directives,
+            correcting: request.correcting,
         };
         let Inspected {
-            report,
+            mut report,
             failure,
             directives,
             mask,
         } = self.inspect(worker, plans, file)?;
         match failure {
             Some(Failure::Unsupported(reason)) => {
-                return Ok(FileReport {
+                let report = FileReport {
                     unsupported: Some(reason),
                     ..FileReport::default()
-                });
+                };
+                return Ok(report.into());
             }
             Some(Failure::Unreadable(_)) => {
-                return Ok(finish(path, "", report, &directives, request));
+                return Ok(finish(path, "", report, &directives, request).into());
             }
             Some(Failure::Syntax(_)) | None => {}
         }
         let source = worker.ast().source();
+        let round = std::mem::take(&mut report.round);
+        let obstacle = if source.has_crlf() || source.is_binary() {
+            Some("their line endings or encoding would change")
+        } else if directives
+            .opted_in()
+            .iter()
+            .any(|cop| !cops.is_enabled(cop))
+        {
+            // RuboCop runs those after all others.
+            Some("a directive switches cops on")
+        } else {
+            None
+        };
         let mut out = finish(path, source.text(), report, &directives, request);
         if request.stdin.is_some() {
             // The file by that name isn't what is linted.
@@ -404,7 +539,56 @@ impl Native {
                 ignore_directives: request.ignore_directives,
             }));
         }
-        Ok(out)
+        Ok(Version {
+            report: out,
+            round,
+            obstacle,
+        })
+    }
+}
+
+/// RuboCop's `MAX_ITERATIONS`.
+const MOST_ROUNDS: usize = 200;
+
+/// What one round made of a file.
+struct Version {
+    report: FileReport,
+    round: Round,
+    /// Why we can't make corrections in this text.
+    obstacle: Option<&'static str>,
+}
+
+impl From<FileReport> for Version {
+    fn from(report: FileReport) -> Self {
+        Self {
+            report,
+            round: Round::Unchanged,
+            obstacle: None,
+        }
+    }
+}
+
+impl Version {
+    /// Why RuboCop has to correct the file, as far as this round shows. What it has to
+    /// do in a lint run too is in the report.
+    fn why_left(&self) -> Option<String> {
+        let report = &self.report;
+        if let Round::Conflict(cop) = &self.round {
+            return Some(format!("corrections of {cop} conflict"));
+        }
+        if report.errors.is_empty() && self.round == Round::Unchanged {
+            return None;
+        }
+        if !report.errors.is_empty() {
+            return Some("a cop of rustycop failed".into());
+        }
+        if let Some(left) = report.handed_over.first() {
+            return Some(format!(
+                "{} left them to RuboCop: {}",
+                left.cop, left.reason
+            ));
+        }
+        self.obstacle.map(str::to_string)
     }
 }
 
@@ -420,6 +604,7 @@ impl Unjudged {
         let found: Vec<Found<'_>> = out
             .offenses
             .iter()
+            .filter(|offense| offense.corrected.is_none())
             .map(|offense| Found {
                 cop: &offense.cop,
                 first_line: offense.at.start_line,
@@ -456,6 +641,7 @@ impl Unjudged {
                 suppressed: suppression(&cop, at, directives, self.ignore_directives),
                 at,
                 correctable: fix.is_some(),
+                corrected: None,
                 correction: fix.map(|(span, text)| Correction {
                     safe: !is("Safe", false) && !is("SafeAutoCorrect", false),
                     edits: vec![Edit {
@@ -507,6 +693,11 @@ fn finish(
     request: &Request,
 ) -> FileReport {
     let text = if report.offenses.is_empty() { "" } else { text };
+    let line = |number: u32| {
+        text.split('\n')
+            .nth(number as usize - 1)
+            .unwrap_or_default()
+    };
     let offense = |found: crate::engine::Reported| Offense {
         suppressed: found.suppressed.then(|| {
             suppression(&found.cop, found.at, directives, request.ignore_directives).flatten()
@@ -516,6 +707,7 @@ fn finish(
         severity: found.severity,
         at: found.at,
         correctable: found.correctable,
+        corrected: found.corrected.then(|| line(found.at.start_line).into()),
         correction: found.correction,
     };
     let mut allowed = report.allowed;
@@ -531,8 +723,7 @@ fn finish(
         text: text.into(),
         errors: report.errors.iter().map(|e| cop_error(path, e)).collect(),
         warnings: directives.warnings().to_vec(),
-        unsupported: None,
-        unjudged: None,
+        ..FileReport::default()
     }
 }
 

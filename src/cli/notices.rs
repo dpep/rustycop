@@ -3,9 +3,11 @@
 use super::Io;
 use super::args::Options;
 use super::lint::FileReport;
+use super::not_corrected;
 use super::style::Style;
 use super::{RUBOCOP_VERSION, format::count};
 use crate::config::{Config, Env, department_of, locked_gems};
+use crate::engine::Correcting;
 use crate::fallback::{Summary, TakenOver};
 use std::collections::{BTreeMap, BTreeSet};
 use std::io::{self, Write};
@@ -137,16 +139,21 @@ pub(super) fn fallback(
     if !tells {
         return Ok(());
     }
-    let files = count(summary.inspected, "file");
-    if summary.inspected > 0 && summary.cops.is_empty() && !summary.whole.is_empty() {
+    let linted = summary.inspected - summary.correcting;
+    let files = count(linted, "file");
+    if summary.correcting > 0 {
+        let files = count(summary.correcting, "file");
+        writeln!(err, "rustycop: RuboCop corrected {files}.")?;
+    }
+    if linted > 0 && summary.cops.is_empty() && !summary.whole.is_empty() {
         writeln!(err, "rustycop: RuboCop inspected {files}.")?;
-    } else if summary.inspected > 0 && summary.cops.is_empty() {
+    } else if linted > 0 && summary.cops.is_empty() {
         writeln!(err, "rustycop: RuboCop read the directives in {files}.")?;
-    } else if summary.inspected > 0 {
+    } else if linted > 0 {
         let asked = summary.asked.as_ref().map(BTreeMap::len);
         let cops = count(asked.unwrap_or(summary.cops.len()), "cop");
         writeln!(err, "rustycop: RuboCop ran {cops} on {files}.")?;
-    } else if summary.has_started {
+    } else if summary.correcting == 0 && summary.has_started {
         writeln!(
             err,
             "rustycop: RuboCop loaded the project's Ruby code, for the cops and files it may add."
@@ -155,8 +162,8 @@ pub(super) fn fallback(
     if explain {
         writeln!(
             err,
-            "RuboCop inspected {} of {} files",
-            summary.inspected, summary.targets
+            "RuboCop inspected {linted} of {} files",
+            summary.targets
         )?;
         let mut reasons: BTreeMap<&str, usize> = BTreeMap::new();
         for reason in summary.cops.values() {
@@ -225,12 +232,32 @@ pub(super) fn how_to_learn_more(
 }
 
 /// What a file needs RuboCop for, if a cop or the parser left it to RuboCop.
-pub(super) fn left_to_rubocop(report: &FileReport, path: &str) -> Option<String> {
+pub(super) fn left_to_rubocop(
+    report: &FileReport,
+    correcting: Option<Correcting>,
+    path: &str,
+) -> Option<String> {
     if report.unsupported.is_some() {
         return Some(format!("only RuboCop can read {path}"));
     }
+    if let Some(reason) = not_corrected(report, correcting) {
+        return Some(format!("only RuboCop can correct {path}: {reason}"));
+    }
     let left = report.handed_over.first()?;
     Some(format!("{} needs RuboCop for {path}", left.cop))
+}
+
+/// Files that only RuboCop can correct, or finish correcting, with the reasons.
+pub(super) fn uncorrected(files: &[String], err: &mut dyn Write) -> io::Result<()> {
+    if files.is_empty() {
+        return Ok(());
+    }
+    let number = count(files.len(), "file");
+    writeln!(err, "\n{number} not corrected, or not entirely:")?;
+    for file in files {
+        writeln!(err, "  {file}")?;
+    }
+    writeln!(err, "Leave out --no-fallback to have RuboCop correct them.")
 }
 
 /// Files that cops left to RuboCop, by cop, with the reasons.

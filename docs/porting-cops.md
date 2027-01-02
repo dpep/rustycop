@@ -277,7 +277,7 @@ Examples that a fixture can't hold are in `tests/fixtures/rubocop/omitted.tsv`.
 - Edits are compared as RuboCop prints them: in source order, whatever order the Ruby makes them in. `wrap` is two
   insertions, and an insertion at the edge of a replaced range stays an edit of its own.
 - Edits that undo each other panic, as RuboCop's `ClobberingError` does. `cx.edited` tries a fix without that.
-- `autocorrect?` is false in a lint run, so leave out what the Ruby does only when it holds. The edits of offenses
+- `autocorrect?` is false in a lint run, and `cx.applies_fixes()` here. Few cops need it. The edits of offenses
   inside one another are all printed.
 
 **Text**

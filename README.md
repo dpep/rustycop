@@ -47,7 +47,7 @@ And in a file named `.rubocop`, next to `.rubocop.yml`:
 
 - **It's opt-in.** Without that second line, `rubocop` is just RuboCop.
 - **Output and exit codes stay the same.** Only error messages can be worded differently, and a terminal shows a line that says `rustycop` is running.
-- **RuboCop carries on** if the program is missing or can't run, and says why. It also keeps autocorrection.
+- **RuboCop carries on** if the program is missing or can't run, and says why.
 - **`RUSTYCOP_TAKEOVER=off` turns it off**, for one run or for good.
 
 With nothing changed since the last run, checking discourse, an open-source Rails app, takes 5.2 seconds of CPU time instead of 14.6. That's a prototype on one machine. First runs are slow either way, and it gets faster as more cops are ported.
@@ -73,7 +73,7 @@ It reads the same `.rubocop.yml`, todo files, cops from gems and `rubocop:disabl
 - **RuboCop runs the rest**, your custom cops included. The results are cached, so a repeated run with no changes doesn't start Ruby.
 - **Your project needs RuboCop in its bundle.** The first run has to wait for it, so don't expect that one to be much faster.
 - **RuboCop 1.93.0 is the reference.** 1.88.0 to 1.92.3 are supported too, with fewer native cops. With any other version, RuboCop runs the whole command.
-- **RuboCop does the autocorrecting for now.** `-a` and `-A` work, at RuboCop's speed.
+- **`-a`, `-A` and `-x` correct files natively where they can.** A file that a cop without a native version may correct goes to RuboCop, and the result is the same. Corrected files are replaced in one step, and never if they changed in the meantime.
 
 ## Custom cops
 

@@ -1,5 +1,6 @@
 //! Linting files, one after another or in parallel.
 
+use super::correct::Correcting;
 use super::plan::Plan;
 use super::report::Report;
 use super::scan::Scanner;
@@ -81,19 +82,22 @@ impl Worker {
         suppresses: Suppresses<'_>,
     ) -> Report {
         self.scanner
-            .scan(&self.ast, plan, applies, suppresses, None)
+            .scan(&self.ast, plan, applies, suppresses, None, None)
     }
 
-    /// The same with the file's directives, for cops that read them.
+    /// The same with the file's directives, for cops that read them, and with
+    /// corrections if `correcting`.
     pub(crate) fn scan_with(
         &mut self,
         plan: &Plan,
         applies: &dyn Fn(usize) -> bool,
         suppresses: Suppresses<'_>,
         directives: WithNames<'_>,
+        correcting: Option<Correcting>,
     ) -> Report {
+        let directives = Some(directives);
         self.scanner
-            .scan(&self.ast, plan, applies, suppresses, Some(directives))
+            .scan(&self.ast, plan, applies, suppresses, directives, correcting)
     }
 
     /// What `Lint/Syntax` says of a file that `parse` failed on. `None` for an

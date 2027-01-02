@@ -1,8 +1,9 @@
 //! One pass over a file's nodes, calling cops.
 
+use super::correct::{Correcting, Round, round};
 use super::plan::{ActiveCop, CopIndex, Names, Plan};
 use super::report::{CopError, HandedOver, Report, location, reported};
-use crate::cop::{Cop, Cx, Hook, Problem, Scratch, Suppresses};
+use crate::cop::{Cop, Cx, Found, Hook, Problem, Scratch, Suppresses};
 use crate::directive::WithNames;
 use crate::source::{Source, Span};
 use crate::tree::{Ast, Node, NodeId};
@@ -40,6 +41,7 @@ impl Scanner {
         applies: &dyn Fn(usize) -> bool,
         suppresses: Suppresses<'_>,
         directives: Option<WithNames<'_>>,
+        correcting: Option<Correcting>,
     ) -> Report {
         self.wants.clear();
         self.wants.extend(plan.cops.iter().map(|cop| {
@@ -68,6 +70,7 @@ impl Scanner {
                 scratch: &mut self.scratch,
                 suppresses,
                 directives,
+                correcting,
             },
         };
         run.hook(Hook::Start);
@@ -119,9 +122,13 @@ impl Scanner {
         let allowed = allowed.map(|(cop, allowed)| (plan.cops[cop].name().clone(), allowed));
         let allowed = allowed.collect();
         let found = self.scratch.found.drain(..);
-        let found = found.filter(|found| is_ours(found.cop));
+        let mut found: Vec<Found> = found.filter(|found| is_ours(found.cop)).collect();
+        let round = correcting.map_or(Round::Unchanged, |correcting| {
+            round(source.text(), &plan.cops, &mut found, correcting)
+        });
         Report {
-            offenses: reported(source, &plan.cops, found),
+            offenses: reported(source, &plan.cops, found.into_iter()),
+            round,
             errors,
             handed_over: handed_over
                 .iter()

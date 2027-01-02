@@ -100,6 +100,7 @@ pub(crate) struct Formatter<'a> {
     config: &'a Config,
     fail_level: Severity,
     links: bool,
+    is_safe: bool,
     /// RuboCop's, for the JSON.
     version: &'a str,
     json_is_plain: bool,
@@ -107,6 +108,7 @@ pub(crate) struct Formatter<'a> {
     kept: Vec<FileResult>,
     files: usize,
     offenses: usize,
+    corrected: usize,
     correctable: usize,
     errors: usize,
     /// Offenses and links.
@@ -127,6 +129,8 @@ pub(crate) struct Context<'a> {
     pub(crate) style: Style,
     /// `--display-style-guide`
     pub(crate) links: bool,
+    /// `--autocorrect`, which leaves unsafe corrections out.
+    pub(crate) is_safe: bool,
     /// The RuboCop version that results are like.
     pub(crate) version: &'a str,
     /// Whether that version's JSON has neither corrections nor errors.
@@ -143,11 +147,13 @@ impl<'a> Formatter<'a> {
             config: context.config,
             fail_level: context.fail_level,
             links: context.links,
+            is_safe: context.is_safe,
             version: context.version,
             json_is_plain: context.json_is_plain,
             kept: Vec::new(),
             files: 0,
             offenses: 0,
+            corrected: 0,
             correctable: 0,
             errors: 0,
             by_cop: BTreeMap::new(),
@@ -174,7 +180,10 @@ impl<'a> Formatter<'a> {
 
     pub(crate) fn file(&mut self, file: &FileResult) -> std::fmt::Result {
         self.offenses += file.offenses.len();
-        self.correctable += file.offenses.iter().filter(|o| is_correctable(o)).count();
+        let corrected = file.offenses.iter().filter(|o| o.corrected.is_some());
+        self.corrected += corrected.count();
+        let correctable = file.offenses.iter().filter(|o| o.corrected.is_none());
+        self.correctable += correctable.filter(|o| is_correctable(o)).count();
         match self.format {
             Format::Progress | Format::AutoGenConf => {
                 let worst = file.offenses.iter().map(|offense| offense.severity).max();
@@ -321,7 +330,10 @@ impl<'a> Formatter<'a> {
             if *at == WHOLE_FILE {
                 continue;
             }
-            let line = lines.get(at.start_line);
+            let line = match &offense.corrected {
+                Some(line) => line,
+                None => lines.get(at.start_line),
+            };
             if line.trim().is_empty() {
                 continue;
             }
@@ -356,6 +368,7 @@ impl<'a> Formatter<'a> {
         let status = match status(offense) {
             "" => String::new(),
             text if offense.suppressed.is_some() => self.style.magenta(text),
+            text if offense.corrected.is_some() => self.style.green(text),
             text => self.style.yellow(text),
         };
         let mut out = status;
@@ -384,7 +397,21 @@ impl<'a> Formatter<'a> {
             "\n{} inspected, {offenses} detected",
             count(inspected, "file")
         )?;
-        if self.correctable > 0 {
+        if self.corrected > 0 {
+            let corrected = count(self.corrected, "offense");
+            let corrected = match self.corrected == self.offenses {
+                true => style.green(&corrected),
+                false => style.cyan(&corrected),
+            };
+            write!(self.out, ", {corrected} corrected")?;
+        }
+        if self.correctable > 0 && self.is_safe {
+            let correctable = style.yellow(&count(self.correctable, "more offense"));
+            write!(
+                self.out,
+                ", {correctable} can be corrected with `rubocop -A`"
+            )?;
+        } else if self.correctable > 0 {
             let correctable = style.yellow(&count(self.correctable, "offense"));
             write!(self.out, ", {correctable} autocorrectable")?;
         }
@@ -471,11 +498,12 @@ impl<'a> Formatter<'a> {
         let at = &offense.at;
         write!(
             self.out,
-            "{{\"severity\":\"{}\",\"message\":{},\"cop_name\":{},\"corrected\":false,\
+            "{{\"severity\":\"{}\",\"message\":{},\"cop_name\":{},\"corrected\":{},\
              \"correctable\":{},\"location\":{{{},\"length\":{},\"line\":{},\"column\":{}}}",
             offense.severity.name(),
             json(&offense.message),
             json(&offense.cop),
+            offense.corrected.is_some(),
             is_correctable(offense),
             json_lines(at),
             at.end_pos - at.begin_pos,
@@ -527,6 +555,8 @@ fn is_correctable(offense: &Offense) -> bool {
 fn status(offense: &Offense) -> &'static str {
     if offense.suppressed.is_some() {
         "[Suppressed] "
+    } else if offense.corrected.is_some() {
+        "[Corrected] "
     } else if offense.correctable {
         "[Correctable] "
     } else {

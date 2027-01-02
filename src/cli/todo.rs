@@ -16,7 +16,6 @@ use crate::fallback::Corrections;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;
 use std::io;
-use std::os::unix::fs::PermissionsExt;
 use std::sync::Arc;
 
 const TODO: &str = ".rubocop_todo.yml";
@@ -140,23 +139,9 @@ impl Change {
         )))
     }
 
-    /// Readers see the old file or the new one, never a part.
     fn write(&self) -> Result<(), Stop> {
-        // A link stays one.
-        let path = std::fs::canonicalize(&self.path).unwrap_or_else(|_| self.path.clone().into());
-        let mode = std::fs::metadata(&path).map(|meta| meta.permissions().mode());
-        let part = path.with_extension(format!("yml.{}", std::process::id()));
-        let write = || {
-            std::fs::write(&part, &self.new)?;
-            if let Ok(mode) = mode {
-                std::fs::set_permissions(&part, std::fs::Permissions::from_mode(mode))?;
-            }
-            std::fs::rename(&part, &path)
-        };
-        write().map_err(|error| {
-            let _ = std::fs::remove_file(&part);
-            Stop::Message(format!("Error: {}: {error}", self.path))
-        })
+        let result = super::write::replace(&self.path, self.new.as_bytes());
+        result.map_err(|error| Stop::Message(format!("Error: {}: {error}", self.path)))
     }
 }
 

@@ -111,9 +111,14 @@ impl Scan {
             });
             directives.with_names(cops, |_, _| None)
         });
-        let report = self
-            .scanner
-            .scan(ast, &self.plan, &|_| true, &|_, _, _| false, directives);
+        let report = self.scanner.scan(
+            ast,
+            &self.plan,
+            &|_| true,
+            &|_, _, _| false,
+            directives,
+            None,
+        );
         for (total, calls) in self.calls.iter_mut().zip(&self.scanner.calls) {
             *total += calls;
         }
@@ -183,6 +188,7 @@ pub fn lint_project(
                 cops,
                 bytes: std::fs::read(path).map_err(|error| error.to_string())?,
                 ignore_directives: false,
+                correcting: None,
             };
             native.inspect(worker, &plans, file)
         },

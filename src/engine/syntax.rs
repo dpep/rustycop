@@ -61,6 +61,7 @@ fn offense(message: String, at: Location, suppressed: bool) -> Reported {
         at,
         suppressed,
         correctable: false,
+        corrected: false,
         correction: None,
     }
 }

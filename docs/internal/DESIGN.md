@@ -392,10 +392,11 @@ answer the same question, and can follow if the numbers ask for it.
 
 **Which files are RuboCop's**, whole and from the original text:
 
+- a cop of a gem or the project may do something else while it corrects, by the methods that its code calls;
 - a cop that we lack has something to correct on some version, or fails, or only Ruby could tell;
 - a directive turns out to be redundant, as `Lint/RedundantCopDisableDirective` corrects last and starts the rounds again;
-- a cop's own fixes conflict, a cop fails or hands over, a directive switches a cop on, or `Lint/ScriptPermission`
-  reports, whose correction is a `chmod`;
+- a cop's own fixes conflict, a cop fails or hands over, a directive switches a cop on that config has off, or a cop reports
+  that corrects apart from its offenses, as `Lint/ScriptPermission` does with a `chmod`;
 - the text comes back to what it was, or changes more than 200 times: the error is then RuboCop's to word;
 - a correction makes the code invalid, so that such a file is never one of ours;
 - the text isn't the file's bytes: `\r\n`, or an encoding other than UTF-8.
@@ -403,15 +404,15 @@ answer the same question, and can follow if the numbers ask for it.
 The child corrects them in memory and sends the new bytes. `--profile` has the reasons. It could send its fixes as trees
 instead, for us to merge, at the price of a round trip per round. That waits until such files turn out to be many.
 
-**Writing.** Beside the file, then renamed, with signals held back in between; links stay links, and the mode stays. A file that has changed since it was read
-is left alone, with an error. RuboCop's own results are written the same way. Files are written in the order of the
-report, so `--fail-fast` stops where RuboCop does.
+**Writing.** Beside the file, then renamed, with signals held back in between; links stay links, and the mode stays. A
+file that has changed since it was read is left alone, with an error. RuboCop's own results are written the same way.
+Files are written in the order of the report, so `--fail-fast` stops where RuboCop does.
 
 **With other options.** `--only`, `--except` and todo files choose cops as in a lint run. `--stdin` prints the text after
 the report. The result cache holds what cops found in a text, whatever the mode, so a lint run also serves `-a`.
 `--disable-uncorrectable`, `--diff`, `--auto-gen-config` and other versions of RuboCop hand over the whole command.
-`--no-fallback` refuses to correct. A cop that exists only in Rust can't correct a file that is RuboCop's: that file is
-left alone, with an error.
+With `--no-fallback`, native cops correct what they can, and the files that take more are listed with the reasons. A cop
+that exists only in Rust can't correct a file that is RuboCop's: that file is left alone, with an error.
 
 **Proof.** `script/correct/compare.py` corrects copies of a directory with both tools and compares bytes and reports.
 

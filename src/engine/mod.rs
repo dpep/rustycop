@@ -1,5 +1,6 @@
 //! Plans, the scan, and running files in parallel.
 
+mod correct;
 mod plan;
 mod report;
 mod run;
@@ -8,6 +9,7 @@ mod syntax;
 #[cfg(test)]
 mod tests;
 
+pub(crate) use correct::{Correcting, Round};
 pub(crate) use plan::{ActiveCop, Plan};
 pub use report::{CopError, Correction, Edit, HandedOver, Location, Report, Reported};
 pub(crate) use run::{STACK, Worker};

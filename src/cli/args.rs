@@ -5,6 +5,7 @@ use super::similar_to;
 use super::todo::TodoOptions;
 use crate::config::{LoadOptions, SEVERITIES, Selection};
 use crate::cop::Severity;
+use crate::engine::Correcting;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum Takes {
@@ -127,12 +128,12 @@ const FLAGS: &[Flag] = &[
     flag("server-status", None, Nothing, RunsRuboCop, ""),
     flag("no-detach", None, Nothing, RunsRuboCop, ""),
     flag("report-unused-todo-entries", None, Nothing, RunsRuboCop, ""),
-    flag("autocorrect", Some('a'), Nothing, RunsRuboCop, "Correct offenses, safe ones only"),
-    flag("autocorrect-all", Some('A'), Nothing, RunsRuboCop, "Correct offenses"),
+    flag("autocorrect", Some('a'), Nothing, Yes, "Correct offenses, safe ones only"),
+    flag("autocorrect-all", Some('A'), Nothing, Yes, "Correct offenses"),
     flag("auto-correct", None, Nothing, RunsRuboCop, ""),
     flag("safe-auto-correct", None, Nothing, RunsRuboCop, ""),
     flag("auto-correct-all", None, Nothing, RunsRuboCop, ""),
-    flag("fix-layout", Some('x'), Nothing, RunsRuboCop, "Correct offenses of the Layout department"),
+    flag("fix-layout", Some('x'), Nothing, Yes, "Correct offenses of the Layout department"),
     flag("disable-uncorrectable", None, Nothing, RunsRuboCop, "With --autocorrect, disable what is left"),
     flag("diff", None, Nothing, RunsRuboCop, "Print what autocorrection would change"),
     flag("auto-gen-config", None, Nothing, Yes, "Generate .rubocop_todo.yml"),
@@ -229,6 +230,7 @@ pub(crate) struct Options {
     pub(crate) regenerate_todo: bool,
     pub(crate) todo: TodoOptions,
     pub(crate) help: bool,
+    pub(crate) correcting: Option<Correcting>,
     /// The option that makes RuboCop run the whole command.
     pub(crate) needs_rubocop: Option<String>,
     /// Names of the options given.
@@ -392,6 +394,15 @@ impl Options {
                 let only = self.selection.only.get_or_insert_default();
                 only.push("Lint".into());
             }
+            "fix-layout" => {
+                let only = self.selection.only.get_or_insert_default();
+                only.push("Layout".into());
+                self.correcting.get_or_insert(Correcting::All);
+            }
+            "autocorrect" => self.correcting = Some(Correcting::Safe),
+            "autocorrect-all" => {
+                self.correcting.get_or_insert(Correcting::All);
+            }
             "safe" => self.selection.safe = true,
             "only-guide-cops" => self.selection.only_guide_cops = true,
             "enable-pending-cops" => self.selection.enable_pending = true,
@@ -487,6 +498,17 @@ impl Options {
             }
             // RuboCop checks the rest itself.
             return Ok(());
+        }
+        let is_given = |name| self.given.contains(&name);
+        if is_given("autocorrect") && is_given("autocorrect-all") {
+            return semantic(
+                "Error: Both safe and unsafe autocorrect options are specified, use only one.",
+            );
+        }
+        if self.correcting.is_some() && self.only_correctable {
+            return semantic(
+                "--autocorrect cannot be used with --display-only-[safe-]correctable.",
+            );
         }
         let named = |names: &[String], short: &str| {
             names
@@ -774,11 +796,11 @@ mod tests {
 
     #[test]
     fn options_we_lack_are_sent_to_rubocop() {
-        for flag in ["-a", "--lsp", "--max-offenses-per-cop=3"] {
+        for flag in ["--diff", "--lsp", "--max-offenses-per-cop=3"] {
             let name = flag.split('=').next();
             assert_eq!(parsed(flag).unwrap().needs_rubocop.as_deref(), name);
         }
-        assert!(message("-a --no-fallback").contains("--no-fallback"));
+        assert!(message("--diff --no-fallback").contains("--no-fallback"));
         // `set` panics on a supported flag it forgot.
         for flag in FLAGS.iter().filter(|flag| flag.support == Yes) {
             let value = if flag.name == "cache" { "true" } else { "W" };

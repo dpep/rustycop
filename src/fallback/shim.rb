@@ -220,6 +220,15 @@ module Rustycop
       end
     end
 
+    # Whether a cop has code outside RuboCop that may do more while it corrects than its offenses say.
+    def moody?(cop)
+      modules = cop.class.ancestors - RuboCop::Cop::Base.ancestors
+      files = modules.filter_map { |mod| foreign(Object.const_source_location(Rustycop.name_of(mod).to_s)) }
+      files.uniq.any? { |file| File.binread(file).match?(/\b(?:autocorrect\?|current_corrector)|^\s*correct(?:\(| (?!=))/) }
+    rescue NameError
+      true
+    end
+
     def real(path)
       File.realpath(path)
     rescue SystemCallError
@@ -587,6 +596,11 @@ module Rustycop
       @cops = cops
     end
 
+    # One that corrects, with everything kept in memory: rustycop writes the file.
+    def self.correcting(options, store, mode)
+      new(options.merge(autocorrect: true, safe_autocorrect: mode == 'correct', diff: true), store, nil)
+    end
+
     def block(file)
       return Wire.line('file', file, 'skipped') + Wire.line('end') unless needed?(file)
 
@@ -596,6 +610,10 @@ module Rustycop
       offenses.each { |offense| add(lines, offense) }
       Allowed.take(@fragments).each { |cop, notes| notes.each { |note| lines << Wire.line('allows', cop, *note) } }
       lines << Wire.line('source', source_of(offenses)) if @cops.nil?
+      if offenses.any?(&:corrected?)
+        # As bytes, whatever their encoding.
+        lines << Wire.line('rewrite', @diff_sources.fetch(file).last.unpack1('H*'))
+      end
       plain_messages(errors).each { |error| lines << Wire.line('error', error) }
       plain_messages(warnings).each { |warning| lines << Wire.line('warning', warning) }
       lines << Wire.line('end')
@@ -643,6 +661,7 @@ module Rustycop
                                            last_column, at.begin_pos, at.end_pos),
         offense.message, *known(offense, :justification, nil)
       )
+      lines << Wire.line('corrected', at.source_line) if offense.corrected?
       known(offense, :corrections, []).each do |edit|
         range = Parser::Source::Range.new(at.source_buffer, edit.begin_pos, edit.end_pos)
         last_column = range.last_column.zero? ? 1 : range.last_column
@@ -661,7 +680,7 @@ module Rustycop
     end
 
     def source_of(offenses)
-      located = offenses.map(&:location).grep(Parser::Source::Range).first
+      located = offenses.reject(&:corrected?).map(&:location).grep(Parser::Source::Range).first
       located ? located.source_buffer.source : ''
     end
 
@@ -730,6 +749,10 @@ module Rustycop
     end
 
     def inspector(mode, cops = [])
+      if mode.start_with?('correct')
+        return @inspectors[mode] ||= Inspector.correcting(@options, @store, mode)
+      end
+
       wanted =
         case mode
         when 'share' then ->(name) { name == SYNTAX || (name != REDUNDANT && !NATIVE.key?(name)) }
@@ -797,6 +820,7 @@ module Rustycop
       lines << ['config', *inspector('share').enabled(config)]
       cops.each do |cop|
         lines << ['corrects', cop.cop_name, *(cop.class.new.safe_autocorrect? if cop.correctable?)]
+        lines << ['moody', cop.cop_name] if cop.correctable? && origins.moody?(cop)
         # RuboCop's own cops only ask for the project index, which rustycop leaves to RuboCop.
         next unless origins.foreign(cop.method(:external_dependency_checksum).source_location)
 

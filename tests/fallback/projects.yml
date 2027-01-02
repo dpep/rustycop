@@ -69,6 +69,8 @@ house_cop:
     - [--ignore-disable-comments]
     - [app/a.rb, app/clean.rb]
     - [-L]
+    - [-a]
+    - [-A]
   stdin: app/a.rb
 
 read_cops:
@@ -472,9 +474,92 @@ todo:
     - [app/old.rb]
     - [--auto-gen-config, --no-auto-gen-timestamp]
     - [--regenerate-todo]
+    - [-a]
     - edit: {.rubocop_todo.yml: "House/NoPuts: {Enabled: false}\n"}
     - edit: {.rubocop_todo.yml: "Metrics/MethodLength: {Enabled: true, Max: 1}\nLint/UselessAssignment: {Enabled: true}\n"}
     - edit: {.rubocop_todo.yml: *todo, app/new.rb: "puts \"short\"\n"}
+
+correct:
+  # Files that rustycop can correct alone, files that only RuboCop can, and some that nobody can.
+  recorded: true
+  files:
+    .rubocop.yml: |
+      require: [./lib/cops/no_sleep.rb, ./lib/cops/moody.rb]
+      AllCops: {SuggestExtensions: false, NewCops: enable, TargetRubyVersion: 3.3}
+      House/Moody: {Include: [app/moody.rb]}
+      Style/PreferredHashMethods: {AutoCorrect: false}
+    lib/cops/no_sleep.rb: *cops
+    lib/cops/moody.rb: |
+      # frozen_string_literal: true
+
+      module RuboCop
+        module Cop
+          module House
+            # Says something else while it corrects.
+            class Moody < Base
+              extend AutoCorrector
+
+              def on_int(node)
+                add_offense(node, message: autocorrect? ? 'Corrects.' : 'Lints.')
+              end
+            end
+          end
+        end
+      end
+    app/rounds.rb: |
+      def rounds a, b
+          if !a == nil then
+              b = b.map{|x| x.to_s }.flatten.map { |y| y.length } ;
+        else
+            return  [ "a", 'b' ,]
+          end
+          return b
+      end
+    app/unsafe.rb: |
+      # frozen_string_literal: true
+
+      x = {}
+      puts x.has_key?(1)
+      puts [1, 2].select { |i| i.odd? }.first
+      def y() = "é"
+    app/both.rb: |
+      # frozen_string_literal: true
+
+      sleep( 1 )
+      puts "both" # rubocop:disable House
+      foo(1, 2,)
+    app/theirs_after_ours.rb: |
+      # frozen_string_literal: true
+
+      puts (not true)
+      BEGIN { puts(1) }
+    app/redundant.rb: |
+      # frozen_string_literal: true
+
+      foo 1  # rubocop:disable Layout/LineLength
+      foo "x" # rubocop:disable Style/StringLiterals
+    app/moody.rb: |
+      # frozen_string_literal: true
+
+      foo  1
+    app/broken.rb: "def x( \n"
+    app/clean.rb: |
+      # frozen_string_literal: true
+
+      foo 1
+  runs:
+    - [-a]
+    - [-A]
+    - [-x]
+    - [-a, -x]
+    - [-a, --fail-level, autocorrect]
+    - [-A, app/rounds.rb, app/clean.rb]
+    - [-a, --only, "Style/StringLiterals,House/NoSleep"]
+    - [-a, -f, clang]
+    - [-A, -f, progress]
+    - [-A, -f, simple, --display-suppressed]
+    - [-a, --fail-fast, app/clean.rb, app/unsafe.rb, app/rounds.rb]
+  stdin: app/rounds.rb
 
 generate:
   # Todo files with a limit, two limits, styles that do and don't fit, excludes that merge and that don't, a file

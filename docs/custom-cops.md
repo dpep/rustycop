@@ -97,7 +97,7 @@ assert!(report.offenses.is_empty());
 ### The Ruby class
 
 RuboCop runs the same cop through a class without code, which asks your program. That goes for `rubocop` itself, for
-editors, and for `-a`, which `rustycop` leaves to RuboCop. **Plain RuboCop needs your program**: without it, or if it
+editors, and for files that `rustycop -a` leaves to RuboCop. **Plain RuboCop needs your program**: without it, or if it
 lacks the cop, RuboCop stops and says so. Build it in CI and wherever else RuboCop runs.
 
 [examples/own_cops](../examples/own_cops) has all four files. The program's `main` is
@@ -191,8 +191,8 @@ Positions are bytes. `cx.column` counts characters, as RuboCop does.
   `sends` is not. `kinds(&[Kind::Def])` asks for a type of node.
 - Two fixes of one offense that undo each other panic. A panic loses the offense, and is reported with the line of the cop.
 - `cx.hand_over` is for cops that have a Ruby version too. In others it fails the run and names the cop.
-- Without its class, a cop runs only in `rustycop`. `-a`, and whatever else runs RuboCop for the whole command, then fails
-  and names the cop if it is on for one of the files.
+- Without its class, a cop runs only in `rustycop`. Whatever runs RuboCop for the whole command then fails and
+  names the cop if it is on for one of the files. So does `-a` for each file that only RuboCop can correct.
 - `plugin::support` has the helpers of the built-in cops. They may change in any release, and the rest of `plugin` only
   with the version number.
 - [Porting a cop](porting-cops.md) has the traps, and what RuboCop's methods are called here.

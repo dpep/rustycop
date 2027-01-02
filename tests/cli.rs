@@ -37,18 +37,18 @@ fn text(bytes: &[u8]) -> &str {
 }
 
 #[test]
-fn rubocop_runs_what_needs_corrections() {
+fn rubocop_runs_what_rustycop_lacks() {
     let root = project("delegate");
     std::fs::write(root.join(".rubocop"), "--except Style").unwrap();
-    let run = rustycop(&root, &["-a", "--only", "A B", "x.rb"], "");
-    assert_eq!(text(&run.stdout), "args: -a --only A B x.rb\n");
+    let run = rustycop(&root, &["--diff", "--only", "A B", "x.rb"], "");
+    assert_eq!(text(&run.stdout), "args: --diff --only A B x.rb\n");
     assert_eq!(
         text(&run.stderr),
-        "rustycop: `-a` needs RuboCop; running `rubocop`.\n"
+        "rustycop: `--diff` needs RuboCop; running `rubocop`.\n"
     );
     assert_eq!(run.status.code(), Some(7));
 
-    let run = rustycop(&root, &["-a", "--no-fallback"], "");
+    let run = rustycop(&root, &["--diff", "--no-fallback"], "");
     assert_eq!((run.status.code(), text(&run.stdout)), (Some(2), ""));
     std::fs::remove_dir_all(root).unwrap();
 }

@@ -10,6 +10,10 @@
   [docs/keep-calling-rubocop.md](docs/keep-calling-rubocop.md).
 - Every option and format of RuboCop works: what rustycop doesn't have itself, such as `-f junit`, a formatter class or
   `--lsp`, runs your project's RuboCop.
+- `-a`, `-A` and `-x` correct files here, in parallel, and no longer run RuboCop for the whole command. Files and report are
+  the ones that RuboCop leaves. RuboCop still corrects a file when a cop that needs it might have something to correct
+  there; `--profile` says which files and why. A file that changed while rustycop was running is left alone, with an
+  error. `--diff` and `--disable-uncorrectable` still run RuboCop.
 - RuboCop can run your cops in Rust: give each a class, `class NoSleep < Rustycop::Cop; end`, and it asks your program. It
   needs that program wherever it runs. See [docs/custom-cops.md](docs/custom-cops.md).
 - If a plugin in Rust has the name of a gem, the gem's `config/default.yml` counts, as in RuboCop. Cops that the gem lacks

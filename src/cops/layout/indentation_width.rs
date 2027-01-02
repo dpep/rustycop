@@ -40,6 +40,10 @@ struct IndentationWidth {
     aligns_with_def: bool,
 }
 
+/// What the fixes so far move.
+#[derive(Default)]
+struct Moved(Vec<Span>);
+
 impl Cop for IndentationWidth {
     fn interests(&self) -> Interests {
         use Kind::*;
@@ -281,8 +285,18 @@ impl IndentationWidth {
 
         // The fix of an offense around this one moves it too. RuboCop checks for
         // that only while it corrects, so a lint run prints both.
+        let is_moved = cx.applies_fixes() && {
+            let Moved(ranges) = cx.state();
+            let is_moved = ranges.iter().any(|range| range.contains(first.span()));
+            if !is_moved {
+                ranges.push(first.span());
+            }
+            is_moved
+        };
         cx.offense_with_fix(at, message, |fixer, cx| {
-            self.alignment.shift_levels(fixer, first, by, cx);
+            if !is_moved {
+                self.alignment.shift_levels(fixer, first, by, cx);
+            }
         });
     }
 

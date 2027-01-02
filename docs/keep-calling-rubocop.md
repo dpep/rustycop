@@ -58,7 +58,7 @@ Scripts and CI don't get that line. There, run `bundle exec rubocop -f json`: `m
 
 ## What stays with RuboCop
 
-- Autocorrection: `-a`, `-A`, `-x` and the like.
+- Autocorrection with RuboCop before 1.93.0, and `--diff` and `--disable-uncorrectable`. Otherwise `rustycop` corrects.
 - `--lsp`, `--debug`, `--init`, `--version`, and runs that a RuboCop server answers.
 - Programs that load RuboCop as a library, such as Ruby LSP, haml-lint and `RuboCop::RakeTask`.
 - Cops that `rustycop` doesn't have, your own included. `rustycop` starts RuboCop for those and merges the results.
