@@ -873,6 +873,12 @@ fn finish(
     let text = if report.offenses.is_empty() { "" } else { text };
     // They are in order.
     let mut lines = Lines::new(text);
+    // Shared, as a long line can have an offense every few characters.
+    let mut last: Option<(u32, Arc<str>)> = None;
+    let mut line_at = |line: u32| match &last {
+        Some((at, text)) if *at == line => text.clone(),
+        _ => last.insert((line, lines.get(line).into())).1.clone(),
+    };
     let offense = |found: crate::engine::Reported| Offense {
         suppressed: found.suppressed.then(|| {
             suppression(&found.cop, found.at, directives, request.ignore_directives).flatten()
@@ -882,9 +888,7 @@ fn finish(
         severity: found.severity,
         at: found.at,
         correctable: found.correctable,
-        corrected: found
-            .corrected
-            .then(|| lines.get(found.at.start_line).into()),
+        corrected: found.corrected.then(|| line_at(found.at.start_line)),
         correction: found.correction,
     };
     let mut allowed = report.allowed;

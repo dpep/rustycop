@@ -90,6 +90,7 @@
 - If RustyCop has a bug that makes it leave a file to RuboCop, a run says so on stderr, with where to report it.
 - **Large generated files** take far less time, those with thousands of unused variables, accessors, directives, `when`
   branches, constants, `let`s or corrections, and those with long lines, above all with characters that aren't ASCII.
+- **Correcting a very long line** needs far less memory: 42 MB in place of 1.9 GB for 11,200 statements on one line.
 - **Large projects with many offenses need far less memory**, as results no longer pile up behind the output: with 3
   million offenses in 50,000 files, under 100 MB in place of 1 to 2 GB. The formats `progress` and `github`, which print
   offenses at the end, still keep their text until then.
