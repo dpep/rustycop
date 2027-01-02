@@ -104,8 +104,10 @@ pub(crate) struct Formatter<'a> {
     /// RuboCop's, for the JSON.
     version: &'a str,
     json_is_plain: bool,
-    /// Kept for the formats that print at the end.
-    kept: Vec<FileResult>,
+    /// What comes after the last file.
+    later: String,
+    /// Files with offenses.
+    offending: usize,
     files: usize,
     offenses: usize,
     corrected: usize,
@@ -152,7 +154,8 @@ impl<'a> Formatter<'a> {
             is_safe: context.is_safe,
             version: context.version,
             json_is_plain: context.json_is_plain,
-            kept: Vec::new(),
+            later: String::new(),
+            offending: 0,
             files: 0,
             offenses: 0,
             corrected: 0,
@@ -186,7 +189,18 @@ impl<'a> Formatter<'a> {
     }
 
     pub(crate) fn file(&mut self, file: &FileResult) -> std::fmt::Result {
-        self.print(file, Self::add)
+        self.print(file, Self::add)?;
+        let print = match self.format {
+            Format::Progress => Self::clang,
+            Format::GitHub => Self::github,
+            _ => return Ok(()),
+        };
+        if !file.offenses.is_empty() {
+            std::mem::swap(&mut self.out, &mut self.later);
+            self.print(file, print)?;
+            std::mem::swap(&mut self.out, &mut self.later);
+        }
+        Ok(())
     }
 
     /// Prints a file, or nothing of it if that panics.
@@ -208,6 +222,7 @@ impl<'a> Formatter<'a> {
 
     fn add(&mut self, file: &FileResult) -> std::fmt::Result {
         self.offenses += file.offenses.len();
+        self.offending += usize::from(!file.offenses.is_empty());
         let corrected = file.offenses.iter().filter(|o| o.corrected.is_some());
         self.corrected += corrected.count();
         let correctable = file.offenses.iter().filter(|o| o.corrected.is_none());
@@ -220,9 +235,6 @@ impl<'a> Formatter<'a> {
                     None => self.style.green("."),
                 };
                 self.out.push_str(&mark);
-                if self.format == Format::Progress {
-                    self.keep(file);
-                }
             }
             Format::Clang => {
                 self.clang(file)?;
@@ -259,9 +271,8 @@ impl<'a> Formatter<'a> {
                         entry.1 = trailing_links(&offense.message).into();
                     }
                 }
-                self.keep(file);
             }
-            Format::GitHub => self.keep(file),
+            Format::GitHub => {}
             Format::Json => {
                 if self.written == 0 {
                     self.json_start()?;
@@ -275,26 +286,12 @@ impl<'a> Formatter<'a> {
         Ok(())
     }
 
-    fn keep(&mut self, file: &FileResult) {
-        if !file.offenses.is_empty() {
-            self.kept.push(FileResult {
-                path: file.path.clone(),
-                offenses: file.offenses.clone(),
-                text: file.text.clone(),
-                errors: Vec::new(),
-            });
-        }
-    }
-
     pub(crate) fn finished(&mut self, totals: &Totals) -> std::fmt::Result {
         match self.format {
             Format::Progress | Format::AutoGenConf => {
                 writeln!(self.out)?;
-                if !self.kept.is_empty() {
-                    write!(self.out, "\nOffenses:\n\n")?;
-                    for file in std::mem::take(&mut self.kept) {
-                        self.print(&file, Self::clang)?;
-                    }
+                if !self.later.is_empty() {
+                    write!(self.out, "\nOffenses:\n\n{}", self.later)?;
                 }
                 self.summary(totals.inspected)?;
             }
@@ -302,25 +299,25 @@ impl<'a> Formatter<'a> {
             Format::Clang | Format::Simple | Format::Quiet => self.summary(totals.inspected)?,
             Format::Emacs | Format::Files => {}
             Format::Offenses => self.offense_counts()?,
-            Format::GitHub => {
-                for file in &self.kept {
-                    for offense in &file.offenses {
-                        let is_warning = offense.severity < self.fail_level;
-                        let message = offense.message.replace('%', "%25");
-                        write!(
-                            self.out,
-                            "\n::{} file={},line={},col={}::{}",
-                            if is_warning { "warning" } else { "error" },
-                            self.env.smart(&file.path),
-                            offense.at.start_line,
-                            offense.at.start_column,
-                            message.replace('\n', "%0A").replace('\r', "%0D")
-                        )?;
-                    }
-                }
-                writeln!(self.out)?;
-            }
+            Format::GitHub => writeln!(self.out, "{}", self.later)?,
             Format::Json => self.json_end(totals)?,
+        }
+        Ok(())
+    }
+
+    fn github(&mut self, file: &FileResult) -> std::fmt::Result {
+        for offense in &file.offenses {
+            let is_warning = offense.severity < self.fail_level;
+            let message = offense.message.replace('%', "%25");
+            write!(
+                self.out,
+                "\n::{} file={},line={},col={}::{}",
+                if is_warning { "warning" } else { "error" },
+                self.env.smart(&file.path),
+                offense.at.start_line,
+                offense.at.start_column,
+                message.replace('\n', "%0A").replace('\r', "%0D")
+            )?;
         }
         Ok(())
     }
@@ -462,7 +459,7 @@ impl<'a> Formatter<'a> {
             writeln!(self.out, "{count:<width$}{cop}{correctable}{links}")?;
         }
         writeln!(self.out, "--")?;
-        let files = count(self.kept.len(), "file");
+        let files = count(self.offending, "file");
         writeln!(self.out, "{total}  Total in {files}\n")
     }
 

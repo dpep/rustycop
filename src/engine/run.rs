@@ -17,6 +17,9 @@ use std::sync::mpsc;
 /// The parser, lowering and some cops recurse. Only what is used becomes memory.
 pub(crate) const STACK: usize = 16 << 20;
 
+/// How many results for each thread may wait for the one that takes them.
+const QUEUED: usize = 8;
+
 /// Why a file has no tree for cops to look at.
 #[derive(Clone, Debug, PartialEq)]
 pub(crate) enum Failure {
@@ -136,9 +139,12 @@ pub(crate) fn in_parallel<T: Sync, R: Send>(
     mut each: impl FnMut(usize, Result<R, Panic>) -> ControlFlow<()>,
 ) {
     let next = AtomicUsize::new(0);
-    let (send, receive) = mpsc::channel();
+    let threads = threads.clamp(1, items.len().max(1));
+    // Results can be large, and `each` slower than the threads. It waits for none of them
+    // in particular, so a full queue can't block both sides.
+    let (send, receive) = mpsc::sync_channel(threads * QUEUED);
     let (next, work) = (&next, &work);
-    let run = |send: mpsc::Sender<(usize, Result<R, Panic>)>| {
+    let run = |send: mpsc::SyncSender<(usize, Result<R, Panic>)>| {
         let mut worker = Worker::default();
         loop {
             let i = next.fetch_add(1, Ordering::Relaxed);
@@ -153,7 +159,7 @@ pub(crate) fn in_parallel<T: Sync, R: Send>(
         }
     };
     std::thread::scope(|scope| {
-        for _ in 0..threads.clamp(1, items.len().max(1)) {
+        for _ in 0..threads {
             let send = send.clone();
             let builder = std::thread::Builder::new().stack_size(STACK);
             let thread = builder.spawn_scoped(scope, move || run(send));
