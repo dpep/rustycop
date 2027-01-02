@@ -28,8 +28,8 @@ A cop that remembers other files, as one that wants every class name to be uniqu
 all. RuboCop inspects files in parallel and caches results, and so does RustyCop. For such a cop, add `--cache false`:
 both then inspect one file after the other.
 
-Use that in a run of its own, with `--only Acme/UniqueClass`. Without the cache and parallel work, a run over all cops
-takes many times as long.
+Use that in a run of its own, with `--only Acme/UniqueClass`, and keep the cache on for the other cops. Without it, every
+run costs as much as the first.
 
 ## Where patterns trip people up
 
