@@ -8,6 +8,7 @@
 #
 # Each GEMFILE is of a bundle with another RuboCop from 1.88.0 on, in the same BUNDLE_PATH unless it has its own.
 
+require "fileutils"
 require "json"
 require "open3"
 require "shellwords"
@@ -16,11 +17,15 @@ require "tmpdir"
 PROGRAM = File.expand_path(ARGV.fetch(0))
 LIB = File.expand_path("../../lib", __dir__)
 CONFIG = "AllCops: {NewCops: disable, SuggestExtensions: false}\n"
-HERE = { ".rubocop" => "-r rustycop/takeover\n", ".rubocop.yml" => CONFIG, "a.rb" => "x = [ 1 ]\n", "ok.rb" => "" }.freeze
+REQUIRE = "require: rustycop/takeover\n"
+HERE = { ".rubocop.yml" => REQUIRE + CONFIG, "a.rb" => "x = [ 1 ]\n", "ok.rb" => "" }.freeze
 
 def test(name, files = {})
   Dir.mktmpdir("takeover") do |dir|
-    HERE.merge(files).each { |path, text| text && File.write("#{dir}/#{path}", text) }
+    HERE.merge(files).each do |path, text|
+      FileUtils.mkdir_p(File.dirname("#{dir}/#{path}"))
+      File.write("#{dir}/#{path}", text)
+    end
     # Counts how often the program starts.
     File.write("#{dir}/program", "#!/bin/sh\necho >> #{"#{dir}/starts".shellescape}\nexec #{PROGRAM.shellescape} \"$@\"\n")
     File.chmod(0o755, "#{dir}/program")
@@ -71,9 +76,10 @@ test("options, formats and exit codes", "with space.rb" => "y = 1\n") do |dir|
   same(dir, "--cache", "false", "--color")
   same(dir, "missing.rb", error: true)
   same(dir, "--max-offenses-per-cop", "1")
-  same(dir, "--nope", error: true)
-  same(dir, "-c", "missing.yml", error: true)
   same(dir, "-L")
+  # RuboCop ends before it reads config.
+  same(dir, "--nope", times: 0)
+  same(dir, "-c", "missing.yml", times: 0)
 end
 
 test("what rustycop lacks comes back to this RuboCop, and ends there") do |dir|
@@ -111,7 +117,14 @@ test("as overcommit calls it, and guard") do |dir|
   equal(1, JSON.parse(File.read("#{dir}/out.json"))["summary"]["inspected_file_count"])
 end
 
-test("stdin") { |dir| same(dir, "-f", "emacs", "--stdin", "b.rb", stdin: "x = 1\n") }
+test("stdin") do |dir|
+  same(dir, "-f", "emacs", "--stdin", "b.rb", stdin: "x = 1\n")
+  same(dir, "-f", "emacs", "-s", "b.rb", stdin: "")
+  same(dir, "-f", "emacs", "--stdin", "b.rb", stdin: "x = '\u00e9 \xff'\r\n".b)
+  # More than a pipe holds.
+  same(dir, "-f", "emacs", "--only", "Style/StringLiterals", "--stdin", "b.rb", stdin: "foo(\"a\")\n" * 20_000)
+  same(dir, "-f", "tap", "--stdin", "b.rb", stdin: "x = 1\n")
+end
 
 test("JSON says which Ruby, and that rustycop ran") do |dir|
   theirs, ours = [["RUSTYCOP_TAKEOVER", "off"], ["RUBOCOP_CACHE_ROOT", "#{dir}/other"]].map do |name, value|
@@ -121,19 +134,44 @@ test("JSON says which Ruby, and that rustycop ran") do |dir|
   equal(theirs, ours)
 end
 
-in_config = { ".rubocop" => nil, ".rubocop.yml" => "require: rustycop/takeover\n#{CONFIG}" }
-test("from .rubocop.yml, in a directory above too", in_config) do |dir|
-  Dir.mkdir("#{dir}/.rubocop") # As in Mastodon.
-  same(dir, "-f", "emacs")
+test("from a directory above, and one below") do |dir|
   Dir.mkdir("#{dir}/sub")
   File.write("#{dir}/sub/b.rb", "x = 1\n")
   same(dir, "-f", "simple", chdir: "#{dir}/sub")
-  # RuboCop has read it by then.
-  same(dir, "-f", "emacs", "--stdin", "b.rb", stdin: "x = 1\n", times: 0)
+  File.write("#{dir}/.rubocop.yml", CONFIG)
+  File.write("#{dir}/sub/.rubocop.yml", "inherit_from: ../.rubocop.yml\n#{REQUIRE}")
+  # RuboCop has started to print when it gets there, or is in a worker.
+  same(dir, "-f", "emacs", times: 0)
+  same(dir, "-f", "emacs", "--no-parallel", times: 0)
+  same(dir, "-f", "emacs", chdir: "#{dir}/sub")
 end
 
-test("from RUBOCOP_OPTS, for one person", ".rubocop" => nil) do |dir|
+test("with other config, for which that has to ask as well", "other.yml" => CONFIG) do |dir|
+  same(dir, "-c", "other.yml", times: 0)
+  same(dir, "--force-default-config", times: 0)
+  File.write("#{dir}/other.yml", REQUIRE + CONFIG)
+  same(dir, "-c", "other.yml", "-f", "emacs")
+end
+
+shared = {
+  ".rubocop.yml" => "inherit_from: shared/a.yml\ninherit_gem: {ours: b.yml}\nrequire: [./own, set]\n#{CONFIG}",
+  "own.rb" => "",
+  "gem/ours.gemspec" => "Gem::Specification.new { |s| s.name = 'ours'; s.version = '1'; s.summary = s.author = 'x' }\n",
+}
+{ "shared/a.yml" => "a parent", "gem/b.yml" => "a gem's config" }.each do |asks, name|
+  both = { "shared/a.yml" => "", "gem/b.yml" => "", asks => "require: [set, rustycop/takeover]\n" }
+  test("from #{name}, among other files", shared.merge(both)) do |dir|
+    gemfile = "#{File.read(Bundler.default_gemfile)}\ngem 'ours', path: '#{dir}/gem'\n"
+    File.write("#{dir}/Gemfile", gemfile)
+    FileUtils.cp(Bundler.default_lockfile, "#{dir}/Gemfile.lock")
+    out, = same(dir, "-f", "emacs", BUNDLE_GEMFILE: "#{dir}/Gemfile", BUNDLE_PATH: ENV.fetch("BUNDLE_PATH"), bundle: false)
+    equal(true, out.include?("a.rb:1:1: W:"))
+  end
+end
+
+test("from RUBOCOP_OPTS, for one person", ".rubocop.yml" => CONFIG) do |dir|
   same(dir, RUBOCOP_OPTS: "--require rustycop/takeover")
+  same(dir, "-f", "emacs", "--stdin", "b.rb", stdin: "x = 1\n", RUBOCOP_OPTS: "--require rustycop/takeover")
 end
 
 test("rustycop itself ignores it, and RuboCop that it starts does not hand over") do |dir|

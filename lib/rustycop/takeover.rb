@@ -6,8 +6,7 @@ require_relative "../rustycop"
 module Rustycop
   # Has `rubocop` start `rustycop` in its place, in a project that asks for it. See docs/keep-calling-rubocop.md.
   #
-  # From `.rubocop`, RuboCop loads this while it reads its options: before config, stdin and output. From the
-  # `require` in `.rubocop.yml` it has read stdin, and nothing else is lost.
+  # `.rubocop.yml` requires this, or a config that it inherits. RuboCop has printed nothing by then, but has read stdin.
   module Takeover
     # RuboCop runs these itself. rustycop would start it again for them, or means something else by them.
     STAYS = /\A(?:-[dhrvV]|--(?:lsp|mcp|editor-mode|init|debug|help|explain|profile|memory|plugin|require|
@@ -27,6 +26,7 @@ module Rustycop
 
         say("running in place of RuboCop.") if $stderr.tty?
         $stdout.flush
+        give_back(@stdin) if @stdin
         ENV["RUSTYCOP_TAKEN_OVER"] = description
         exec([program, program], *ARGV)
       rescue SystemCallError => e
@@ -39,8 +39,8 @@ module Rustycop
         # A program from before the takeover starts RuboCop without switching it off.
         return false if ENV["RUSTYCOP_TAKEN_OVER"]
 
-        ENV["RUSTYCOP_TAKEOVER"] != "off" && command? && ARGV.grep(STAYS).empty? && !stdin_read? &&
-          (RuboCop::Version::STRING == REFERENCE || ARGV.grep(CORRECTS).empty?)
+        ENV["RUSTYCOP_TAKEOVER"] != "off" && command? && ARGV.grep(STAYS).empty? && !running? &&
+          (RuboCop::Version::STRING == REFERENCE || ARGV.grep(CORRECTS).empty?) && stdin?
       end
 
       # Not a server, nor a program that has RuboCop as a library: haml-lint, Ruby LSP, a Rake task.
@@ -48,8 +48,28 @@ module Rustycop
         File.basename($PROGRAM_NAME) == "rubocop" && !$PROGRAM_NAME.start_with?("rubocop --server")
       end
 
-      def stdin_read?
-        ARGV.grep(/\A(?:-s|--stdin)/).any? && caller_locations.any? { |at| at.path.end_with?("/config_loader.rb") }
+      # Config of a subdirectory is loaded between two files, and maybe in a worker.
+      def running?
+        caller_locations.any? { |at| at.path.include?("/rubocop/cli/command/") }
+      end
+
+      # Whether stdin is unread, or its text is found. Only the options have that, and nothing leads to them.
+      def stdin?
+        return true if ARGV.grep(/\A(?:-s|--stdin)/).empty?
+
+        cli = ObjectSpace.each_object(RuboCop::CLI).first
+        options = cli&.instance_variable_get(:@options)
+        @stdin = options[:stdin] if options
+        !options.nil?
+      end
+
+      def give_back(text)
+        require "tempfile"
+        file = Tempfile.create("rustycop", binmode: true)
+        File.unlink(file.path)
+        file.write(text)
+        file.rewind
+        $stdin.reopen(file)
       end
 
       def obstacle
