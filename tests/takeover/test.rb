@@ -218,7 +218,7 @@ end
     next :skip if err.include?("can't find gem rubocop")
 
     equal([1, why ? 0 : 1], [status, starts(dir)])
-    equal("rustycop: RuboCop runs, because rustycop #{why}.\n", err) if why
+    equal("rustycop: RuboCop runs, because RustyCop #{why}.\n", err) if why
     equal(true, out.include?("1 file inspected"))
   end
 end
