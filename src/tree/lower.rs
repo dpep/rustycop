@@ -236,6 +236,20 @@ fn follows_keyword(call: prism::Call<'_>, source: &[u8]) -> bool {
     !is_name && (is_keyword || word.first().is_some_and(u8::is_ascii_uppercase))
 }
 
+/// What the outer parentheses of `((a, b)) = c` have in them.
+fn only_targets<'p>(
+    lefts: List<'p>,
+    rest: Option<Syn<'p>>,
+    rights: List<'p>,
+) -> Option<prism::MultiTarget<'p>> {
+    match lefts.first().map(Syn::any) {
+        Some(Any::MultiTarget(only)) if lefts.len() == 1 && rights.is_empty() && rest.is_none() => {
+            Some(only)
+        }
+        _ => None,
+    }
+}
+
 /// Perhaps a literal's text starts after it.
 fn ends_in_delimiter(code: &[u8]) -> bool {
     let last = code.last();
@@ -968,6 +982,9 @@ impl<'t> Lower<'t> {
             Any::MatchWrite(n) => self.match_write(n.call()),
             Any::MultiTarget(n) => {
                 let (begin, end) = (n.lparen_loc(), n.rparen_loc());
+                if only_targets(n.lefts(), n.rest(), n.rights()).is_some() {
+                    self.since(PRISM, "parentheses around those of a target");
+                }
                 self.targets(n.lefts(), n.rest(), n.rights(), begin, end)
             }
             Any::MultiWrite(n) => self.multi_write(n),
@@ -1373,15 +1390,7 @@ impl<'t> Lower<'t> {
         let id = self.open(Kind::Masgn, 0);
         self.part(Part::Operator, node.operator_loc());
         let (begin, end) = (node.lparen_loc(), node.rparen_loc());
-        let only = match node.lefts().first().map(Syn::any) {
-            Some(Any::MultiTarget(only))
-                if node.lefts().len() == 1 && node.rights().is_empty() && node.rest().is_none() =>
-            {
-                Some(only)
-            }
-            _ => None,
-        };
-        let left = match only {
+        let left = match only_targets(node.lefts(), node.rest(), node.rights()) {
             Some(only) => self.targets(only.lefts(), only.rest(), only.rights(), begin, end),
             None => self.targets(node.lefts(), node.rest(), node.rights(), begin, end),
         };
