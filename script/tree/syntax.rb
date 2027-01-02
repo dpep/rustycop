@@ -15,7 +15,7 @@ SOURCES = [
   "def a; class B; end; end", "def a; module B; end; end", "def a=(b) = 1", "=begin\nfoo\n",
   "@@", "@1", "$", "proc { |x| _1 }", "-> { _1; -> { _1 } }", "def a(b, b); end",
   "_1 = 1", "/a/z", "def (1).a; end", "'abc", "foo ]", "def a; B = 1; end", "é = (\n", "}", "end",
-  "a b: 1, b"
+  "a b: 1, b", "x = /(?é)/", "é = /(?aé)/", "x = /a/é", "%é1é", '"\\u{é}"', '"\\xé"'
 ].freeze
 
 config = RuboCop::Config.new('AllCops' => { 'TargetRubyVersion' => 3.4 })

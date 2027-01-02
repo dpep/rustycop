@@ -318,7 +318,8 @@ impl Ast {
         let keep = |problem: prism::Problem| Diagnostic {
             kind: problem.kind.to_owned(),
             message: problem.message.to_owned(),
-            span: problem.span,
+            // Prism may point to some of a character's bytes.
+            span: self.source.whole_characters(problem.span),
         };
         self.warnings.extend(parsed.warnings().map(keep));
         let result = if self.version.is_before_prism() && self.source.has_indented_end_marker() {

@@ -317,6 +317,13 @@ impl Source {
         &self.text[span.start as usize..span.end as usize]
     }
 
+    /// The span with all of the characters that it starts or ends in.
+    pub(crate) fn whole_characters(&self, span: Span) -> Span {
+        let start = self.text.floor_char_boundary(span.start as usize);
+        let end = self.text.ceil_char_boundary(span.end as usize);
+        Span::new(start as u32, end as u32)
+    }
+
     #[inline]
     fn index(&self) -> &Lines {
         self.lines.get_or_init(|| Lines::of(&self.text))

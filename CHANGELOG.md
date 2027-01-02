@@ -75,6 +75,7 @@
 - Cops that remember other files report the same as in RuboCop. With options such as `--cache false`, `--cache-root` and
   `--fail-fast`, RuboCop inspects one file after the other, and so does RustyCop then. That takes longer if many files
   need RuboCop, so keep the cache on, and set its place with `RUBOCOP_CACHE_ROOT`.
+- A syntax error at a letter outside ASCII, as in `/(?é)/`, is reported instead of ending the run.
 - `Lint/RedundantCopDisableDirective` accepts a directive for `Layout/LineContinuationLeadingSpace` after a line that ends
   in `%q(…) \`, and one for `Layout/MultilineMethodCallBraceLayout` in `a(b(<<~C, d`.
 - `Style/BlockDelimiters` leaves a commented-out directive after a block's `}` where it is.

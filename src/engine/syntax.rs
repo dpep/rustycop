@@ -88,7 +88,10 @@ fn describe(source: &Source, error: &Diagnostic) -> (String, Span) {
         "incomplete_variable_class"
         | "incomplete_variable_class_3_3"
         | "incomplete_variable_instance"
-        | "incomplete_variable_instance_3_3" => at.end = (at.end + 1).min(end),
+        | "incomplete_variable_instance_3_3" => {
+            at.end = (at.end + 1).min(end);
+            at = source.whole_characters(at);
+        }
         _ => {}
     }
     let name = source.slice(at);
