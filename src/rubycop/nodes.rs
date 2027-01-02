@@ -3,7 +3,6 @@
 
 use super::facts::{Kinds, locations_with, nodes_of_type, nodes_with};
 use super::methods::{Args, Method};
-use super::offsets::Offsets;
 use super::run::{Flow, Run, in_order};
 use super::value::{Dict, List, Value};
 use crate::source::Span;
@@ -401,16 +400,12 @@ impl<'r> Run<'r, '_, '_> {
         }))
     }
 
-    fn offsets(&self) -> &Offsets<'r> {
-        self.offsets.get_or_init(|| Offsets::of(self.source()))
-    }
-
     pub(super) fn char_at(&self, byte: u32) -> u32 {
-        self.offsets().char_at(byte)
+        self.source().char_offset(byte)
     }
 
     pub(super) fn byte_at(&self, char: i64) -> Option<u32> {
-        self.offsets().byte_at(char)
+        self.source().byte_at(char)
     }
 
     /// A method of `processed_source` or its buffer.

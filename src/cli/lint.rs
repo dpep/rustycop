@@ -8,7 +8,7 @@ use crate::engine::{
     ActiveCop, CopError, Correcting, Correction, Edit, Failure, HandedOver, Location, Panic, Plans,
     Report, Round, Worker, guarded, in_parallel,
 };
-use crate::source::{Source, Span};
+use crate::source::Source;
 use crate::tree::{Ast, Kind, Part};
 use crate::versions::Release;
 use rustc_hash::FxHashMap;
@@ -801,7 +801,7 @@ impl Unjudged {
         let applies = |mode: &Correcting| safe || *mode == Correcting::All;
         let mut fixes = self.correcting.filter(applies).map(|_| new_fixer());
         for found in redundant {
-            let at = location(source, found.at);
+            let at = Location::new(source, found.at);
             let fix = found.fix.filter(|_| corrects);
             let suppressed = suppression(&cop, at, directives, self.ignore_directives);
             if let (Some((span, text)), None) = (fix, &suppressed) {
@@ -820,7 +820,7 @@ impl Unjudged {
                 correction: fix.map(|(span, text)| Correction {
                     safe,
                     edits: vec![Edit {
-                        at: location(source, span),
+                        at: Location::new(source, span),
                         replacement: text.into(),
                     }],
                 }),
@@ -926,17 +926,6 @@ fn cop_error(path: &str, error: &CopError) -> String {
         "An error occurred while {} cop was inspecting {path}{at}.\n{} ({})",
         error.cop, error.message, error.thrown_at
     )
-}
-
-pub(crate) fn location(source: &Source, at: Span) -> Location {
-    Location {
-        start_line: source.line(at.start),
-        start_column: source.column(at.start) + 1,
-        last_line: source.line(at.end),
-        last_column: source.column(at.end).max(1),
-        begin_pos: source.char_offset(at.start),
-        end_pos: source.char_offset(at.end),
-    }
 }
 
 /// The last line of the statement that starts on `line`, its heredocs included.

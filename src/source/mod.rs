@@ -1,11 +1,13 @@
 //! Bytes, positions, comments and tokens. Offsets are bytes; RuboCop counts
 //! characters, so convert only when reporting.
 
+mod offsets;
 mod token;
 
 pub(crate) use token::ByKind;
 pub use token::{Token, TokenKind};
 
+use offsets::Offsets;
 use std::sync::OnceLock;
 
 /// What is space to Ruby. To its parser, any other one is a letter.
@@ -110,6 +112,8 @@ pub struct Source {
     single_byte: bool,
     binary: bool,
     lines: OnceLock<Lines>,
+    /// Unless a character is a byte.
+    offsets: OnceLock<Offsets>,
     /// What the lines up to each one hold, from none at all.
     tally: OnceLock<Vec<LineTally>>,
     /// Where the lines of code end: see `data_start`.
@@ -425,6 +429,14 @@ impl Source {
         self.slice(self.chomped(line))
     }
 
+    /// How many characters `line_text` has.
+    ///
+    /// # Panics
+    /// If there is no such line.
+    pub fn line_length(&self, line: u32) -> u32 {
+        self.chars(self.chomped(line))
+    }
+
     /// The 0-based column of an offset, in characters.
     pub fn column(&self, offset: u32) -> u32 {
         self.position(offset).1
@@ -443,58 +455,38 @@ impl Source {
             && starts.get(line as usize).is_none_or(|&next| offset < next)
     }
 
-    /// An offset counted in characters from the start of the file.
+    /// An offset counted in characters from the start of the file. What is past the end,
+    /// where RuboCop's ranges may go, counts as one per byte.
     pub fn char_offset(&self, offset: u32) -> u32 {
-        self.chars(Span::new(0, offset))
-    }
-
-    pub(crate) fn char_cursor(&self) -> CharCursor<'_> {
-        CharCursor {
-            source: self,
-            byte: 0,
-            char: 0,
+        match self.single_byte {
+            true => offset,
+            false => self.offsets().char_at(&self.text, offset),
         }
     }
 
-    /// The length of a span in characters. What is past the end of the file, where
-    /// RuboCop's ranges may go, counts as one per byte.
+    /// Where a character starts, or `None` if it is past the end.
+    pub(crate) fn byte_at(&self, char: i64) -> Option<u32> {
+        let char = u32::try_from(char).ok()?;
+        match self.single_byte {
+            true => (char as usize <= self.text.len()).then_some(char),
+            false => self.offsets().byte_at(&self.text, char),
+        }
+    }
+
+    fn offsets(&self) -> &Offsets {
+        self.offsets.get_or_init(|| Offsets::of(&self.text))
+    }
+
+    /// The length of a span in characters, as `char_offset` counts.
     pub fn chars(&self, span: Span) -> u32 {
         if self.single_byte {
             return span.len();
         }
-        let size = self.text.len() as u32;
-        let (start, end) = (span.start.min(size), span.end.min(size));
-        let bytes = &self.text.as_bytes()[start as usize..end as usize];
-        // Every byte but the continuation bytes starts a character.
-        let inside = bytes.iter().filter(|&&b| (b as i8) >= -0x40).count() as u32;
-        inside + span.len() - (end - start)
-    }
-}
-
-/// Character offsets, each counted from the one before. Cheap for offsets that
-/// are close together.
-pub(crate) struct CharCursor<'s> {
-    source: &'s Source,
-    byte: u32,
-    char: u32,
-}
-
-impl CharCursor<'_> {
-    pub(crate) fn offset(&mut self, byte: u32) -> u32 {
-        let between = Span::new(self.byte.min(byte), self.byte.max(byte));
-        let chars = self.source.chars(between);
-        if byte >= self.byte {
-            self.char += chars;
-        } else {
-            self.char -= chars;
+        let bytes = self.text.as_bytes();
+        match bytes.get(span.start as usize..span.end as usize) {
+            Some(bytes) if bytes.len() <= offsets::BLOCK => offsets::starts(bytes),
+            _ => self.char_offset(span.end) - self.char_offset(span.start),
         }
-        self.byte = byte;
-        self.char
-    }
-
-    /// The span with its ends counted in characters.
-    pub(crate) fn span(&mut self, span: Span) -> Span {
-        Span::new(self.offset(span.start), self.offset(span.end))
     }
 }
 

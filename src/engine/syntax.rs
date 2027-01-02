@@ -21,7 +21,6 @@ pub(crate) fn errors(
     suppresses: Suppresses<'_>,
 ) -> Report {
     let mut seen = FxHashSet::default();
-    let mut chars = source.char_cursor();
     let mut offenses = Vec::new();
     for error in errors {
         let (message, at) = describe(source, error);
@@ -35,7 +34,7 @@ pub(crate) fn errors(
             ruby.0, ruby.1
         );
         let suppressed = suppresses(NAME, source.line(at.start), source.line(at.end));
-        let at = location(source, &mut chars, Some(at));
+        let at = location(source, Some(at));
         offenses.push(offense(message, at, suppressed));
     }
     sort(&mut offenses);

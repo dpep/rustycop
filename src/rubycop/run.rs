@@ -9,7 +9,6 @@ use super::ir::{
     Place, Program, Refusal, Signature, Supply, Target, Targets,
 };
 use super::nodes::has_no_loc;
-use super::offsets::Offsets;
 use super::regex::Match;
 use super::settings::Settings;
 use super::state::FileState;
@@ -74,7 +73,6 @@ pub(super) struct Run<'r, 'c, 'a> {
     /// Empty unless the cop asks for them.
     pub(super) comments: &'r [Comment],
     pub(super) settings: &'r Settings,
-    pub(super) offsets: OnceCell<Offsets<'r>>,
     /// `None` for a file whose tokens we can't tell.
     pub(super) pieces: OnceCell<Option<Pieces>>,
     /// RuboCop's `tokens` and `sorted_tokens`.
@@ -124,7 +122,6 @@ impl<'r, 'c, 'a> Run<'r, 'c, 'a> {
             root: ast.and_then(Ast::root),
             comments,
             settings,
-            offsets: OnceCell::new(),
             pieces: OnceCell::new(),
             tokens: [OnceCell::new(), OnceCell::new()],
             associated: OnceCell::new(),

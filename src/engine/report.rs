@@ -2,7 +2,7 @@
 
 use crate::cop::{Allowed, Found, Severity};
 use crate::engine::{ActiveCop, Round};
-use crate::source::{CharCursor, Source, Span};
+use crate::source::{Source, Span};
 use std::borrow::Cow;
 use std::sync::Arc;
 
@@ -80,9 +80,9 @@ impl Location {
         self.end_pos - self.begin_pos
     }
 
-    fn new(source: &Source, chars: &mut CharCursor<'_>, at: Span) -> Self {
+    pub(crate) fn new(source: &Source, at: Span) -> Self {
         let (start_line, start_column) = source.position(at.start);
-        let (begin_pos, end_pos) = (chars.offset(at.start), chars.offset(at.end));
+        let (begin_pos, end_pos) = (source.char_offset(at.start), source.char_offset(at.end));
         let (last_line, last_column) = if source.is_on_line(at.end, start_line) {
             (start_line, start_column + end_pos - begin_pos)
         } else {
@@ -133,11 +133,10 @@ pub(crate) fn reported(
     cops: &[ActiveCop],
     found: impl Iterator<Item = Found>,
 ) -> Vec<Reported> {
-    let mut chars = source.char_cursor();
     let mut offenses: Vec<Reported> = Vec::with_capacity(found.size_hint().1.unwrap_or(0));
     offenses.extend(found.map(|found| {
         let cop = &cops[found.cop];
-        let whole = location(source, &mut chars, found.at);
+        let whole = location(source, found.at);
         let correctable = found.fix.is_some() && cop.corrects();
         let fix = found.fix.filter(|_| !cop.hides_fixes());
         let correction = fix.map(|fix| Correction {
@@ -149,7 +148,7 @@ pub(crate) fn reported(
                     // Most fixes replace just what the offense is at.
                     at: match found.at == Some(at) {
                         true => whole,
-                        false => Location::new(source, &mut chars, at),
+                        false => Location::new(source, at),
                     },
                     replacement,
                 })
@@ -170,6 +169,6 @@ pub(crate) fn reported(
     offenses
 }
 
-pub(crate) fn location(source: &Source, chars: &mut CharCursor<'_>, at: Option<Span>) -> Location {
-    at.map_or(Location::FILE, |at| Location::new(source, chars, at))
+pub(crate) fn location(source: &Source, at: Option<Span>) -> Location {
+    at.map_or(Location::FILE, |at| Location::new(source, at))
 }

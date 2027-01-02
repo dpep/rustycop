@@ -19,8 +19,8 @@ impl LineBreakable {
         let elements = elements(node)?;
         let line = node.first_line();
         if node.kind().is_call() && is_chained_to_heredoc(node)
-            || !is_breakable(node, &elements)
-            || cx.line_text(line).chars().count() as i64 <= max
+            || !is_breakable(node)
+            || i64::from(cx.source().line_length(line)) <= max
             || cx.comment_on_line(line).is_some()
             || self.is_left_alone(node)
         {
@@ -42,11 +42,12 @@ impl LineBreakable {
 
     fn is_in_collection_to_break_up(&mut self, node: Node<'_>) -> bool {
         for around in node.ancestors().filter(|a| !a.kind().is_any_def()) {
-            let Some(elements) = elements(around).filter(|e| is_breakable(around, e)) else {
+            if !is_breakable(around) {
                 continue;
-            };
+            }
             let could_be = self.0.entry(around.id());
-            return *could_be.or_insert_with(|| could_be_broken_up(&elements));
+            return *could_be
+                .or_insert_with(|| could_be_broken_up(&elements(around).unwrap_or_default()));
         }
         false
     }
@@ -76,8 +77,23 @@ fn elements(node: Node<'_>) -> Option<Vec<Node<'_>>> {
     Some(elements)
 }
 
-fn is_breakable(node: Node<'_>, elements: &[Node<'_>]) -> bool {
-    elements.len() >= 2 && (node.kind() != Kind::Hash || node.loc(Part::Begin).is_some())
+/// Whether there are two elements to break a line between. Asked of everything around a
+/// node, so it doesn't look at the others.
+fn is_breakable(node: Node<'_>) -> bool {
+    match node.kind() {
+        Kind::Hash if node.loc(Part::Begin).is_none() => false,
+        Kind::Array | Kind::Hash => node.children().nth(1).is_some(),
+        kind if kind.is_call() => {
+            let mut arguments = node.arguments();
+            let first = arguments.next();
+            let is_bare = |first: &Node<'_>| first.kind() == Kind::Hash && !first.has_braces();
+            arguments.next().is_some()
+                || first
+                    .filter(is_bare)
+                    .is_some_and(|hash| hash.children().nth(1).is_some())
+        }
+        kind => kind.is_any_def() && node.arguments().nth(1).is_some(),
+    }
 }
 
 fn first_over_limit<'a>(
@@ -130,9 +146,7 @@ fn heredoc_start(node: Node<'_>) -> Option<u32> {
 fn is_in_breakable_on_same_line(node: Node<'_>) -> bool {
     let line = node.first_line();
     let around = node.ancestors().take_while(|a| a.first_line() == line);
-    around
-        .filter(|a| !a.kind().is_any_def())
-        .any(|a| elements(a).is_some_and(|elements| is_breakable(a, &elements)))
+    around.filter(|a| !a.kind().is_any_def()).any(is_breakable)
 }
 
 fn could_be_broken_up(elements: &[Node<'_>]) -> bool {

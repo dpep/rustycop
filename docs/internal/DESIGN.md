@@ -129,6 +129,8 @@ Interests::new().tokens()                    // the cop calls `cx.tokens()`
   too, in a `OnceCell` in `Ast` that `Ast::parse` empties. `cx.scopes()` is one: it follows RuboCop's `VariableForce`,
   quirks included. `script/scopes/compare.sh` compares the two, and `tests/scopes/` keeps recorded answers.
   `node.blocks()` and `node.heredocs()` come from lists that lowering makes, so they need no walk.
+- **Places in text that isn't ASCII** are found through an index of characters in `Source`, made on first use. So
+  `cx.column` costs about the same anywhere on a long line.
 - **Tokens** cost time in the parse, so they are collected only if a cop in the plan says `tokens()`. `cx.tokens()`
   panics for one that doesn't.
 - **A panic in a cop** is reported as an error of that cop in that file. Only the callback that panicked is lost.

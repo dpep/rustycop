@@ -102,7 +102,6 @@ impl Scanner {
         run.hook(Hook::End);
 
         let source = ast.source();
-        let mut chars = source.char_cursor();
         let problems = self.scratch.problems.drain(..);
         let errors = problems
             .map(|problem| CopError {
@@ -111,7 +110,7 @@ impl Scanner {
                 thrown_at: problem.thrown_at,
                 at: problem
                     .node
-                    .map(|id| location(source, &mut chars, Some(ast.node(id).span()))),
+                    .map(|id| location(source, Some(ast.node(id).span()))),
             })
             .collect();
         let handed_over = std::mem::take(&mut self.scratch.handed_over);

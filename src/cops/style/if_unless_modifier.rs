@@ -155,7 +155,7 @@ impl IfUnlessModifier {
 
     /// `too_long_due_to_comment_after_modifier?`
     fn is_too_long_only_with(&self, comment: Span, cx: &Cx<'_>) -> bool {
-        let length = cx.line_text(cx.line(comment.start)).chars().count() as i64;
+        let length = i64::from(cx.source().line_length(cx.line(comment.start)));
         let without = length - i64::from(cx.source().chars(comment));
         let max = self.modifier.line_length.max;
         max.is_some_and(|max| (without..=length).contains(&max))

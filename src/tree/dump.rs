@@ -1,25 +1,25 @@
 //! The tree as text, in the format of `script/tree/dump.rb`.
 
 use super::{Ast, Literal, Node, Slot};
-use crate::source::{CharCursor, Span};
+use crate::source::{Source, Span};
 use std::fmt::Write;
 
 /// One line per node, in preorder: `type begin end name:begin-end ... | children`.
 /// Offsets count characters.
 pub fn dump(ast: &Ast) -> String {
     let mut out = String::new();
-    let mut chars = ast.source().char_cursor();
     for node in ast.root().into_iter().flat_map(Node::each_node) {
         // Writing to a `String` can't fail.
-        let _ = write_node(node, &mut chars, &mut out);
+        let _ = write_node(node, ast.source(), &mut out);
     }
     out
 }
 
-fn write_node(node: Node<'_>, chars: &mut CharCursor<'_>, out: &mut String) -> std::fmt::Result {
+fn write_node(node: Node<'_>, source: &Source, out: &mut String) -> std::fmt::Result {
+    let place = |span: Span| (source.char_offset(span.start), source.char_offset(span.end));
     out.push_str(node.kind().name());
     if node.has_span() {
-        let Span { start, end } = chars.span(node.span());
+        let (start, end) = place(node.span());
         write!(out, " {start} {end}")?;
     } else {
         out.push_str(" - -");
@@ -27,7 +27,7 @@ fn write_node(node: Node<'_>, chars: &mut CharCursor<'_>, out: &mut String) -> s
     let mut locs: Vec<String> = node
         .locs()
         .map(|(part, span)| {
-            let Span { start, end } = chars.span(span);
+            let (start, end) = place(span);
             format!("{}:{start}-{end}", snake_case(&format!("{part:?}")))
         })
         .collect();

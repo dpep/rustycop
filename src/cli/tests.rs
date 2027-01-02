@@ -130,7 +130,7 @@ fn offense(source: &Source, listed: &Map) -> Offense {
             let end = source.text().len() as u32;
             chars.nth(position as usize).unwrap_or(end)
         };
-        super::lint::location(source, Span::new(byte(0), byte(1)))
+        Location::new(source, Span::new(byte(0), byte(1)))
     };
     let whole_file = Location {
         start_line: 1,
