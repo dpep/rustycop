@@ -25,8 +25,6 @@
 
 ### Native cops
 
-- `RSpec/Focus`, the first of rubocop-rspec, with its versions 3.10.0 to 3.12.0 and RuboCop 1.92.0 to 1.93.0. With any
-  other version it runs in Ruby, and also if the gem comes from a path or from git, or if the project changes its code.
 - These 136 cops of RuboCop, and so all 394 that are on by default: `Bundler/DuplicatedGem`,
   `Bundler/DuplicatedGroup`, `Bundler/GemFilename`, `Bundler/InsecureProtocolSource`, `Bundler/OrderedGems`,
   `Gemspec/DuplicatedAssignment`, `Gemspec/OrderedDependencies`, `Gemspec/RequiredRubyVersion`,
@@ -67,29 +65,6 @@
   `RSpec/MultipleSubjects`, `RSpec/NamedSubject`, `RSpec/RepeatedDescription` and `RSpec/SubjectStub`. The three
   `RSpec/Empty…` need 3.11.0. With any other version they run in Ruby, and also if the gem comes from a path or from
   git, or if the project changes its code.
-- These 89 cops of RuboCop: `Bundler/DuplicatedGem`, `Bundler/DuplicatedGroup`, `Bundler/GemFilename`,
-  `Bundler/InsecureProtocolSource`, `Bundler/OrderedGems`, `Gemspec/DuplicatedAssignment`,
-  `Gemspec/OrderedDependencies`, `Gemspec/RequiredRubyVersion`, `Gemspec/RubyVersionGlobalsUsage`,
-  `Layout/BeginEndAlignment`, `Layout/SpaceAfterNot`, `Layout/SpaceInLambdaLiteral`, `Layout/SpaceInsideRangeLiteral`,
-  `Lint/BigDecimalNew`, `Lint/BinaryOperatorWithIdenticalOperands`, `Lint/CircularArgumentReference`,
-  `Lint/ConstantDefinitionInBlock`, `Lint/DisjunctiveAssignmentInConstructor`, `Lint/DuplicateCaseCondition`,
-  `Lint/DuplicateElsifCondition`, `Lint/DuplicateRescueException`, `Lint/EachWithObjectArgument`, `Lint/ElseLayout`,
-  `Lint/EmptyConditionalBody`, `Lint/EmptyEnsure`, `Lint/EmptyFile`, `Lint/EmptyWhen`, `Lint/EnsureReturn`,
-  `Lint/FlipFlop`, `Lint/HashCompareByIdentity`, `Lint/IdentityComparison`, `Lint/LiteralAsCondition`, `Lint/Loop`,
-  `Lint/MultipleComparison`, `Lint/NonLocalExitFromIterator`, `Lint/PercentSymbolArray`, `Lint/RandOne`,
-  `Lint/RedundantRequireStatement`, `Lint/RedundantStringCoercion`, `Lint/RegexpAsCondition`, `Lint/RescueException`,
-  `Lint/RescueType`, `Lint/ReturnInVoidContext`, `Lint/SafeNavigationWithEmpty`, `Lint/StructNewOverride`,
-  `Lint/SuppressedException`, `Lint/ToJSON`, `Lint/TrailingCommaInAttributeDeclaration`, `Lint/UriEscapeUnescape`,
-  `Lint/UriRegexp`, `Lint/UselessElseWithoutRescue`, `Naming/ClassAndModuleCamelCase`, `Naming/ConstantName`,
-  `Security/Eval`, `Security/JSONLoad`, `Security/MarshalLoad`, `Security/Open`, `Security/YAMLLoad`, `Style/ArrayJoin`,
-  `Style/BeginBlock`, `Style/BlockComments`, `Style/ClassMethods`, `Style/ClassVars`, `Style/ColonMethodDefinition`,
-  `Style/DefWithParentheses`, `Style/Dir`, `Style/EndBlock`, `Style/EvenOdd`, `Style/HashLikeCase`,
-  `Style/IfUnlessModifierOfIfUnless`, `Style/MinMax`, `Style/MissingRespondToMissing`, `Style/MixinUsage`,
-  `Style/MultilineIfThen`, `Style/MultilineWhenThen`, `Style/OptionalBooleanParameter`, `Style/PreferredHashMethods`,
-  `Style/RedundantCapitalW`, `Style/RedundantConditional`, `Style/RedundantFileExtensionInRequire`,
-  `Style/RedundantInterpolation`, `Style/Strip`, `Style/TrailingBodyOnClass`, `Style/TrailingBodyOnModule`,
-  `Style/UnlessElse`, `Style/UnpackFirst`, `Style/VariableInterpolation`, `Style/WhenThen` and
-  `Style/WhileUntilDo`.
 
 ### Closer to RuboCop
 
