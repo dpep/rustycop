@@ -35,6 +35,7 @@
   it runs native cops only, as before.
 - A run after the first takes about 0.1 s less where RuboCop's cops run natively from their Ruby code.
 - RuboCop starts sooner after the first run, as when it confirms an offense in a file that you edited.
+- A first run with many plugin cops takes less CPU.
 
 ## 0.0.2 (2027-01-01)
 

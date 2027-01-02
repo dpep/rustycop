@@ -589,6 +589,38 @@ module Rustycop
     end
   end
 
+  # The cops for a file, as RuboCop's own method picks them. Only the patterns have to do with the file,
+  # and most cops share theirs with others, so one of them is asked for all.
+  module OnDuty
+    ASKED = %i[excluded_file? relevant_file? file_name_matches_any?].freeze
+
+    private
+
+    def roundup_relevant_cops(source)
+      # A directive may switch on more.
+      return super unless source.comment_config.opt_in_cops.empty?
+
+      # By place, as most cops are made anew for each file.
+      @alike ||= cops.each_index.select { |place| enlisted?(cops[place]) }.group_by { |place| patterns(cops[place]) }
+      on_duty = @alike.each_value.reject { |places| cops[places.first].excluded_file?(source.file_path) }
+      on_duty.flatten.sort.map { |place| cops[place] }
+    end
+
+    def enlisted?(cop)
+      cop.send(:target_satisfies_all_gem_version_requirements?) && @registry.enabled?(cop, @config) &&
+        support_target_ruby_version?(cop) && support_target_rails_version?(cop)
+    end
+
+    def patterns(cop)
+      return cop.cop_name unless ASKED.all? { |name| cop.method(name).owner == RuboCop::Cop::Base }
+
+      cop.cop_config.values_at('Include', 'Exclude')
+    end
+  end
+
+  # Other versions pick them in other ways.
+  RuboCop::Cop::Team.prepend(OnDuty) if READINGS.empty?
+
   # RuboCop's runner, for a part of the cops.
   class Inspector < RuboCop::Runner
     # `cops` are the names to run; nil means every cop, as RuboCop alone.

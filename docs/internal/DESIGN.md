@@ -263,6 +263,8 @@ Its offenses merge into ours before directives are judged and formatters run.
 - **On a full hit, Ruby never starts.** What RuboCop said of the project is cached too, with a stamp of every file and
   listing it came from. When it has to start after all, it gets that answer back: it loads the same code, and if Ruby,
   the gems and the files are the same, it repeats the answer instead of looking at every class again.
+- **RuboCop is asked once for cops with the same `Include` and `Exclude`** whether they are for a file (`OnDuty` in
+  `shim.rb`). Left to itself it asks each cop about each file. Cops with their own way to tell are asked themselves.
 - **Ruby cops that we can read run here once they have proved themselves** (`fallback/interpret.rs`). On the first run
   over the whole project RuboCop does its part as always, and we run the same cops on the same files beside it. A cop
   with the same offenses, corrections and notes on every file that it got through may run here from then on. The verdict
