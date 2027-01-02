@@ -1,6 +1,6 @@
 ---
 name: rustycop
-description: Everything about RuboCop in a project that has `rustycop`, a fast RuboCop replacement with the same `.rubocop.yml`. Use before you lint or correct Ruby, fix RuboCop offenses, look up what a cop wants, disable a cop for a line, or edit `.rubocop.yml` or `.rubocop_todo.yml`.
+description: Read this first for any task that mentions RuboCop, a cop, `.rubocop.yml` or `.rubocop_todo.yml`, however small. Use to fix RuboCop offenses, lint or autocorrect Ruby, disable a cop or keep a line as it is, change a cop's settings, and take files out of the todo or update it. It says when to run `rustycop` in place of `rubocop`, what to change yourself and what to ask.
 ---
 
 # rustycop
