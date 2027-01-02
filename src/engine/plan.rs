@@ -133,7 +133,10 @@ impl ActiveCop {
 pub(crate) struct ByName {
     sends: Vec<CopIndex>,
     csends: Vec<CopIndex>,
+    /// `Kind::Block`.
     blocks: Vec<CopIndex>,
+    /// `Kind::Numblock` and `Kind::Itblock`.
+    implicit_blocks: Vec<CopIndex>,
     consts: Vec<CopIndex>,
 }
 
@@ -217,8 +220,11 @@ impl Plan {
         if interests.setters {
             subscribe(&mut self.by_name[SETTER as usize].sends, cop);
         }
-        for name in &interests.blocks_of {
+        for name in interests.blocks_of.iter().chain(&interests.plain_blocks_of) {
             subscribe(&mut self.name(name).blocks, cop);
+        }
+        for name in &interests.blocks_of {
+            subscribe(&mut self.name(name).implicit_blocks, cop);
         }
         for name in &interests.consts {
             subscribe(&mut self.name(name).consts, cop);
@@ -258,7 +264,8 @@ impl Plan {
             Kind::Csend => (node, |cops| &cops.csends),
             Kind::Block | Kind::Numblock | Kind::Itblock => {
                 match node.send_node().filter(|call| call.kind().is_call()) {
-                    Some(call) => (call, |cops| &cops.blocks),
+                    Some(call) if node.kind() == Kind::Block => (call, |cops| &cops.blocks),
+                    Some(call) => (call, |cops| &cops.implicit_blocks),
                     None => return &[],
                 }
             }

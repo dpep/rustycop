@@ -142,6 +142,7 @@ pub struct Interests {
     pub(crate) sends: Vec<String>,
     pub(crate) calls: Vec<String>,
     pub(crate) blocks_of: Vec<String>,
+    pub(crate) plain_blocks_of: Vec<String>,
     pub(crate) consts: Vec<String>,
     pub(crate) setters: bool,
     pub(crate) every_call: bool,
@@ -195,6 +196,14 @@ impl Interests {
     /// Blocks whose call has one of these names.
     pub fn blocks_of<S: AsRef<str>>(mut self, names: &[S]) -> Self {
         self.blocks_of
+            .extend(names.iter().map(|n| n.as_ref().into()));
+        self
+    }
+
+    /// The same without blocks that use `_1` or `it`, as RuboCop's `on_block` when it has no
+    /// `on_numblock` beside it.
+    pub fn plain_blocks_of<S: AsRef<str>>(mut self, names: &[S]) -> Self {
+        self.plain_blocks_of
             .extend(names.iter().map(|n| n.as_ref().into()));
         self
     }

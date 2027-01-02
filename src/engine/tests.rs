@@ -185,6 +185,8 @@ fn nodes_are_dispatched_by_kind_and_name() {
     );
     let blocks = seen(Interests::new().blocks_of(&["foo"]));
     assert_eq!(messages(&blocks), ["foo { 1 }", "a&.foo { _1 }"]);
+    let plain = seen(Interests::new().plain_blocks_of(&["foo"]));
+    assert_eq!(messages(&plain), ["foo { 1 }"]);
     let kinds = seen(Interests::new().kinds(&[Kind::Int, Kind::Numblock]));
     assert_eq!(messages(&kinds), ["1", "a&.foo { _1 }"]);
     let consts = {
