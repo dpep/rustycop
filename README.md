@@ -26,6 +26,34 @@ cargo install rustycop --locked
 
 Both compile the program on your machine, so you need a recent [Rust toolchain](https://rustup.rs) and a C compiler. Ready-built gems are planned.
 
+## Keep typing `rubocop`
+
+You don't have to change a command to use it. There are two ways to run it:
+
+- **`rustycop`** is the fastest.
+- **`rubocop`, which hands its run to `rustycop`**, changes nothing for your team, scripts, hooks and CI.
+
+The second isn't in 0.0.1: it comes with the next release. It takes two lines. In the Gemfile, in the same group as `rubocop`:
+
+```ruby
+gem "rustycop", require: false
+```
+
+And in a file named `.rubocop`, next to `.rubocop.yml`:
+
+```text
+-r rustycop/takeover
+```
+
+- **It's opt-in.** Without that second line, `rubocop` is just RuboCop.
+- **Output and exit codes stay the same.** Only error messages can be worded differently, and a terminal shows a line that says `rustycop` is running.
+- **RuboCop carries on** if the program is missing or can't run, and says why. It also keeps autocorrection.
+- **`RUSTYCOP_TAKEOVER=off` turns it off**, for one run or for good.
+
+With nothing changed since the last run, checking discourse, an open-source Rails app, takes 5.2 seconds of CPU time instead of 14.6. That's a prototype on one machine. First runs are slow either way, and it gets faster as more cops are ported.
+
+[Keep calling rubocop](https://github.com/dpep/rustycop/blob/main/docs/keep-calling-rubocop.md) has the setup in full, versions, CI and what stays with RuboCop.
+
 ## Use
 
 Run `rustycop` where you would run `rubocop`:
@@ -38,8 +66,6 @@ rustycop --explain GuardClause    # what a cop does, and why it is on or off her
 ```
 
 It reads the same `.rubocop.yml`, todo files, cops from gems and `rubocop:disable` comments. It prints the same output and has the same exit codes. Options and formats that it doesn't have itself, such as `--lsp` or `-f junit`, run your project's RuboCop. `rustycop --help` lists what it has.
-
-To keep typing `rubocop`, or if other tools do, [let it hand over to `rustycop`](https://github.com/dpep/rustycop/blob/main/docs/keep-calling-rubocop.md).
 
 ## How it works
 
