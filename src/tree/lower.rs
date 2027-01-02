@@ -1609,9 +1609,24 @@ impl<'t> Lower<'t> {
         if has_brace && has_newline_before_parenthesis(node, self.source) {
             self.since(PRISM, "`{` after a parenthesis on a line of its own");
         }
+        if has_brace && self.reads_like_a_constant(node) {
+            self.since(PRISM, "a block in braces after `A::B`");
+        }
         self.with_block(block, |lower| {
             lower.bare_call(node, block_pass, block.is_some())
         })
+    }
+
+    /// `A::B`, without arguments
+    fn reads_like_a_constant(&self, node: prism::Call<'_>) -> bool {
+        let is_scoped = node.call_operator_loc().map(|dot| self.slice(dot)) == Some(b"::");
+        let name = node.message_loc().map_or(&b""[..], |name| self.slice(name));
+        is_scoped
+            && node.opening_loc().is_none()
+            && node.arguments().is_none()
+            && name.first().is_some_and(u8::is_ascii_uppercase)
+            && !name.ends_with(b"?")
+            && !name.ends_with(b"!")
     }
 
     fn is_in_block(&self) -> bool {
