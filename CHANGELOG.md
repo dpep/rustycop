@@ -52,6 +52,11 @@
 - `Style/HashExcept` runs below Ruby 3.0 in projects with rubocop-rails, also in files where nothing else needs RuboCop.
 - If RuboCop comes from another bundle than the project's, a change of the project's lockfile counts for cops that ask for
   a gem's version, such as `Rails/HttpStatusNameConsistency`.
+### New
+
+- **`--verify`** compares RustyCop with your project's RuboCop on your own code, and says what differs and what it
+  couldn't prove. `--verify-report FILE` writes a report for an issue, without anything of your project. See
+  [docs/keep-calling-rubocop.md](docs/keep-calling-rubocop.md#check-it-on-your-own-code).
 
 ## 0.0.3 (2027-01-02)
 

@@ -97,11 +97,56 @@ itself. The gem still has to be installed there. If CI skips Gemfile groups, che
 Tools that run the `rubocop` command get the handover too. Our tests cover the command lines of overcommit and
 guard-rubocop. Editor plugins are untested. To keep a tool on RuboCop, set `RUSTYCOP_TAKEOVER=off` in its environment.
 
-## If something looks wrong
+## Check it on your own code
 
-1. Run the same command again with `RUSTYCOP_TAKEOVER=off` and `--cache false`.
-2. Run it with `--cache false` only.
-3. If the two differ in anything but [the above](#what-differs), that's a bug. Please
-   [open an issue](https://github.com/dpep/rustycop/issues) with both outputs, the code and the config.
+```sh
+rustycop --verify                  # the whole project
+rustycop --verify app lib          # or what you usually pass
+```
 
-Leave `RUSTYCOP_TAKEOVER=off` set until it's fixed.
+This runs your RuboCop with RustyCop out of the way, then RustyCop with its cache as it is and without one. It compares
+the exit code, the files, the errors, and each offense down to its correction. Offenses that directives disable count
+too, with RuboCop 1.93.0.
+
+| Exit code | Meaning |
+|---|---|
+| 0 | the same |
+| 1 | something differs: each difference is listed, with commands that show it |
+| 2 | it couldn't compare, as when RuboCop fails on its own |
+
+- **It is slow.** RuboCop runs without its cache, and so inspects one file after the other. That is the only way in which
+  its answer doesn't depend on chance if a cop remembers other files. If one finds something else when RuboCop works in
+  parallel, `--verify` names the cop and leaves it out.
+- **"The same" covers the cops that found something.** In a clean project most cops find nothing, and for those there was
+  nothing to compare. It says how many, and `--verify-names` lists them.
+- **No file of your project changes.** RustyCop's cache fills, as in any run.
+
+In CI, give it a job of its own that doesn't block merges. Every night is enough:
+
+```yaml
+on:
+  schedule: [{cron: "0 3 * * *"}]
+jobs:
+  rustycop-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with: {bundler-cache: true}
+      - run: bundle exec rustycop --verify
+```
+
+Restore the cache of your usual lint job first if it has one, as that cache is part of what `--verify` checks.
+
+### If something differs
+
+Set `RUSTYCOP_TAKEOVER=off` until it's fixed, or use `--cache false` if only the run with the cache differs. Then
+[open an issue](https://github.com/dpep/rustycop/issues) with the file that this writes:
+
+```sh
+rustycop --verify --verify-report report.json
+```
+
+It has versions, the names of options and public cops, and what kind of difference there was. Source, messages, paths and
+the names of your own cops stay out: those are `custom-1` and so on. Nothing is sent for you. If you can share the code
+in question, add it to the issue.

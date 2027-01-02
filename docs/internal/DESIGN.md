@@ -333,6 +333,15 @@ RuboCop's options, formats and exit codes keep their meaning. `--profile` is an 
 - **What we add** to RuboCop's output goes to stderr.
 - **`--changed`** filters the files found (`cli/changed.rs`), and those that a plugin adds. Such a run doesn't qualify
   Ruby cops to run here (D6), as that takes the whole project.
+- **`--verify`** (`cli/verify.rs`) compares us with the project's RuboCop, for teams to run on their own code.
+  - The reference runs without our child, takeover or cache, and so one file after the other. Ours run as they usually
+    do, parallel included, as that is what a team relies on.
+  - If only our run with a cache differs, in a cop that runs in Ruby, RuboCop runs once more in parallel. If its own
+    answer for the cop changes as well, the cop is left out by name.
+  - A run that failed, changed files, or errors on both sides are never "the same". Cops with no offense to compare are
+    counted.
+  - A command is printed in short form only after it has shown the difference.
+  - The report names a cop only if it is RuboCop's or from a list of public gems.
 
 ### D8. Proof
 

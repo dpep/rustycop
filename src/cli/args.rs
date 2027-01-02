@@ -147,6 +147,9 @@ const FLAGS: &[Flag] = &[
     either("auto-gen-enforced-style", None, Yes, "With --auto-gen-config, set a style that fits the code (default)"),
     flag("no-fallback", None, Nothing, Yes, "Never start RuboCop: use what is known from earlier runs, and list the cops that were not run"),
     flag("profile", None, Nothing, Yes, "Print timings to stderr"),
+    flag("verify", None, Nothing, Yes, "Compare with RuboCop alone: exits 0 if all is the same, 1 if not, 2 if it couldn't compare"),
+    flag("verify-names", None, Nothing, Yes, "The same, and list the cops that found nothing to compare"),
+    flag("verify-report", None, Value, Yes, "FILE  The same, and write a report for us, with nothing of your project in it"),
     flag("version", Some('v'), Nothing, Yes, "Print the version"),
     flag("verbose-version", Some('V'), Nothing, Yes, "Print the version and what it is analyzing"),
     flag("help", Some('h'), Nothing, Yes, "Print this help"),
@@ -173,7 +176,15 @@ const LASTING: &[&str] = &[
 ];
 
 /// Options that RuboCop lacks, or that don't make it do what we do.
-const OURS: &[&str] = &["claude-hook", "for-rubocop", "no-fallback", "profile"];
+const OURS: &[&str] = &[
+    "claude-hook",
+    "for-rubocop",
+    "no-fallback",
+    "profile",
+    "verify",
+    "verify-names",
+    "verify-report",
+];
 
 const STDIN_NEEDS_A_PATH: &str = "-s/--stdin requires exactly one path, relative to the root of the \
     project. RuboCop will use this path to determine which cops are enabled (via eg. \
@@ -234,6 +245,9 @@ pub(crate) struct Options {
     /// The input is an event of Claude Code, and so is the output.
     pub(crate) claude_hook: bool,
     pub(crate) profile: bool,
+    pub(crate) verify: bool,
+    pub(crate) verify_names: bool,
+    pub(crate) verify_report: Option<String>,
     pub(crate) version: bool,
     pub(crate) verbose_version: bool,
     pub(crate) auto_gen_config: bool,
@@ -488,6 +502,9 @@ impl Options {
             }
             "claude-hook" => self.claude_hook = true,
             "profile" => self.profile = true,
+            "verify" => self.verify = true,
+            "verify-names" => (self.verify, self.verify_names) = (true, true),
+            "verify-report" => (self.verify, self.verify_report) = (true, value),
             "version" => self.version = true,
             "verbose-version" => self.verbose_version = true,
             "auto-gen-config" => self.auto_gen_config = true,
@@ -660,6 +677,24 @@ impl Options {
     pub(crate) fn rubocops_keys(&self) -> Vec<String> {
         let given = self.given.iter().filter(|name| !OURS.contains(name));
         given.map(|name| name.replace('-', "_")).collect()
+    }
+
+    /// Everything as JSON. The run stays as parallel as it was, so `given` lacks these.
+    pub(crate) fn report_to_verify(&mut self, lists_suppressed: bool) {
+        self.formatters = vec![("json".into(), None)];
+        self.display_suppressed |= lists_suppressed;
+        (self.stderr, self.profile) = (false, false);
+    }
+
+    /// As with `--cache false`.
+    pub(crate) fn turn_cache_off(&mut self) {
+        self.cache = Some(false);
+        self.given.push("cache");
+    }
+
+    /// The options given, without their values.
+    pub(crate) fn names(&self) -> &[&'static str] {
+        &self.given
     }
 
     /// An option given that RuboCop has changed at some time, or lacked.

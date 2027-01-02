@@ -314,7 +314,7 @@ pub(crate) fn patience(env: &Env) -> Duration {
 }
 
 /// Only we can look into it, as Ruby runs code from there.
-fn work_dir(env: &Env) -> std::io::Result<PathBuf> {
+pub(crate) fn work_dir(env: &Env) -> std::io::Result<PathBuf> {
     let parent = env.var("TMPDIR").filter(|dir| !dir.is_empty());
     let now = std::time::UNIX_EPOCH.elapsed().unwrap_or_default();
     let name = format!("rustycop-{}-{}", std::process::id(), now.as_nanos());

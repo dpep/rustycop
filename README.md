@@ -65,6 +65,8 @@ If RustyCop and RuboCop disagree, that's a bug. Please [open an issue](https://g
 - what each tool printed
 - the output of `rustycop -V` and `rubocop -V`
 
+`rustycop --verify` looks for such differences in [your own code](https://github.com/dpep/rustycop/blob/main/docs/keep-calling-rubocop.md#check-it-on-your-own-code).
+
 ## License
 
 [MIT](https://github.com/dpep/rustycop/blob/main/LICENSE.txt). Not affiliated with RuboCop.

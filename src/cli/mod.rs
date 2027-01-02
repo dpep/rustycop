@@ -15,6 +15,7 @@ mod style;
 #[cfg(test)]
 mod tests;
 mod todo;
+mod verify;
 mod write;
 
 use crate::config::{
@@ -178,6 +179,9 @@ fn run(args: &[String], env: Env, io: &mut Io<'_>, linter: &dyn Linter) -> u8 {
             true => linter,
             false => &with_gems,
         };
+        if options.verify && !options.help {
+            return verify::verify(args, &options, &env, io, linter);
+        }
         let mut run = Run {
             options,
             style,
