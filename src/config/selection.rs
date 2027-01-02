@@ -150,9 +150,7 @@ impl CopSet {
             if is_on {
                 set.enabled.insert(index);
             }
-            if info.min_ruby.is_none_or(|min| target >= min)
-                && info.max_ruby.is_none_or(|max| target <= max)
-            {
+            if info.supports(target) {
                 set.supports_ruby.insert(index);
             }
             let options = config.options(name);

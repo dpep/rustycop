@@ -25,6 +25,12 @@ pub(crate) struct CopInfo {
     pub(crate) origin: Option<String>,
 }
 
+impl CopInfo {
+    pub(crate) fn supports(&self, ruby: RubyVersion) -> bool {
+        self.min_ruby.is_none_or(|min| min <= ruby) && self.max_ruby.is_none_or(|max| ruby <= max)
+    }
+}
+
 #[derive(Clone, Debug)]
 pub(crate) struct Registry {
     cops: IndexMap<String, CopInfo>,
@@ -76,6 +82,12 @@ impl Registry {
             self.departments.insert(department.into());
         }
         self.cops.entry(name.into()).or_insert(info);
+    }
+
+    pub(crate) fn set_min_ruby(&mut self, name: &str, version: RubyVersion) {
+        if let Some(info) = self.cops.get_mut(name) {
+            info.min_ruby = Some(version);
+        }
     }
 
     pub(crate) fn len(&self) -> usize {

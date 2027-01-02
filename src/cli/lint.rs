@@ -370,10 +370,16 @@ impl Native {
         let mut known: Vec<(usize, &CopDef)> = known.collect();
         known.sort_unstable_by_key(|(id, _)| *id);
         let mut active = Vec::new();
+        // The registry has RuboCop's limits, and what a gem made of them. Those of other cops only
+        // the cop knows.
+        let supports = |def: &CopDef| match config.registry().info(&def.name) {
+            Some(info) if info.min_ruby.is_some() || info.max_ruby.is_some() => info.supports(ruby),
+            _ => def.meta.supports(ruby),
+        };
         for (id, def) in known {
             let name = &*def.name;
             let opted_in = opted_in.iter().any(|cop| cop == name);
-            if opted_in || (cops.is_enabled(name) && def.meta.supports(ruby)) {
+            if opted_in || (cops.is_enabled(name) && supports(def)) {
                 let cop = ActiveCop::new(id, def, &config.cop(name));
                 active.push(cop.map_err(|error| format!("{name}: {error}"))?);
             }

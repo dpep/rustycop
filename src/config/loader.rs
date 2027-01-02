@@ -14,7 +14,7 @@ use super::paths::{
     Env, ascend, basename, dirname, exists, expand_from, find_last_upwards, is_absolute, is_remote,
     join, relative,
 };
-use super::registry::{CopInfo, Registry};
+use super::registry::{CopInfo, Registry, RubyVersion, ruby_version};
 use super::ruby_cops;
 use super::target::{self, Place, TargetRuby};
 use super::validate;
@@ -64,6 +64,20 @@ fn cannot_load<T>(feature: &str) -> Result<T, LoadError> {
     Err(LoadError::CannotLoad(format!(
         "cannot load such file -- {feature}"
     )))
+}
+
+/// Cops for which a gem's main file sets the first Ruby: rubocop-rails has `Style/HashExcept` for
+/// older ones too, as Rails brings its own `Hash#except`.
+fn oldest_rubies(code: &str) -> Vec<(String, RubyVersion)> {
+    let lines = code.lines().filter_map(|line| {
+        let call = line.strip_prefix("RuboCop::Cop::")?;
+        let (cop, version) = call.split_once(".minimum_target_ruby_version(")?;
+        Some((
+            cop.replace("::", "/"),
+            ruby_version(version.strip_suffix(')')?)?,
+        ))
+    });
+    lines.collect()
 }
 
 /// The cops that a gem's `default.yml` names.
@@ -624,7 +638,11 @@ impl Loader {
             Arc::make_mut(&mut self.defaults).hash = merged;
         }
         let obsoletion = std::fs::read_to_string(join(&gem.dir, "config/obsoletion.yml"));
+        let main = std::fs::read_to_string(join(&gem.dir, &format!("lib/{}.rb", gem.name)));
         let defaults = Arc::make_mut(&mut self.defaults);
+        for (cop, version) in oldest_rubies(&main.unwrap_or_default()) {
+            defaults.registry.set_min_ruby(&cop, version);
+        }
         if let Ok(text) = obsoletion {
             defaults
                 .obsoletions
@@ -1049,4 +1067,16 @@ fn has_inherit_mode(map: &Map) -> bool {
 fn without_erb(text: &str) -> Option<String> {
     let literal = text.replace("<%%", "\0");
     (!literal.contains("<%")).then(|| literal.replace('\0', "<%"))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::oldest_rubies;
+
+    #[test]
+    fn a_gem_can_have_a_cop_for_older_rubies() {
+        let code =
+            "require 'rubocop'\nRuboCop::Cop::Style::HashExcept.minimum_target_ruby_version(2.0)\n";
+        assert_eq!(oldest_rubies(code), [("Style/HashExcept".into(), (2, 0))]);
+    }
 }
