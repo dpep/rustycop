@@ -2,19 +2,8 @@
 
 use crate::cops::support::line_length_help::max_line_length;
 use crate::cops::support::range_help::{Side, Space, with_surrounding_space};
+use crate::cops::support::util::argument_list;
 use crate::plugin::{Cop, CopDef, Cx, Fixer, Interests, Kind, Node, Part, Span};
-
-const ARGUMENTS: [Kind; 9] = [
-    Kind::Arg,
-    Kind::Optarg,
-    Kind::Restarg,
-    Kind::Kwarg,
-    Kind::Kwoptarg,
-    Kind::Kwrestarg,
-    Kind::Blockarg,
-    Kind::ForwardArg,
-    Kind::Shadowarg,
-];
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Layout/MultilineBlockLayout", |config| {
@@ -124,11 +113,7 @@ fn parameters(args: Node<'_>, some: Node<'_>) -> String {
         _ => parameter.source().to_owned(),
     });
     let mut text = sources.collect::<Vec<_>>().join(", ");
-    let is_one = args
-        .descendants()
-        .filter(|it| it.is_any(&ARGUMENTS))
-        .count()
-        == 1;
+    let is_one = argument_list(args).count() == 1;
     if is_one && args.source().contains(',') {
         text.push(',');
     }

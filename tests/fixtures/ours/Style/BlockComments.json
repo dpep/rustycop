@@ -1,0 +1,93 @@
+{
+"cop": "Style/BlockComments",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/BlockComments.rb:1", "ruby": "3.4",
+"source": [
+"=begin",
+"a",
+"",
+"b",
+"#c",
+"",
+"",
+"  d",
+"=end",
+"e",
+""],
+"offenses": [{"at":[1,1,10,1,26],"severity":"convention","message":"Do not use block comments.","correctable":true,"safe":true,"edits":[[0,7,""],[7,21,"# a\n#\n# b\n#c\n#\n# \n#   d\n"],[21,26,""]]}]},
+{"spec": "ours/Style/BlockComments.rb:2", "ruby": "3.4",
+"source": [
+"=begin",
+"=end",
+""],
+"offenses": [{"at":[1,1,3,1,12],"severity":"convention","message":"Do not use block comments.","correctable":true,"safe":true,"edits":[[0,7,""],[7,12,""]]}]},
+{"spec": "ours/Style/BlockComments.rb:3", "ruby": "3.4",
+"source": [
+"a",
+"=begin x",
+"é",
+"=end y",
+"b",
+""],
+"offenses": [{"at":[2,1,5,1,18],"severity":"convention","message":"Do not use block comments.","correctable":true,"safe":true,"edits":[[2,9,""],[9,15,"# x\n# é\n# =e"],[15,20,""]]}]},
+{"spec": "ours/Style/BlockComments.rb:4", "ruby": "3.4",
+"source": [
+"=begin",
+"a",
+"=end"],
+"offenses": [{"at":[1,1,3,4,13],"severity":"convention","message":"Do not use block comments.","correctable":true,"safe":true,"edits":[[0,7,""],[7,11,""]]}]},
+{"spec": "ours/Style/BlockComments.rb:5", "ruby": "3.4",
+"source": [
+"=begin\r",
+"a\r",
+"\r",
+"b\r",
+"=end\r",
+""],
+"offenses": [{"at":[1,1,6,1,17],"severity":"convention","message":"Do not use block comments.","correctable":true,"safe":true,"edits":[[0,7,""],[7,12,"# a\n#\n# b\n"],[12,17,""]]}]},
+{"spec": "ours/Style/BlockComments.rb:6", "ruby": "3.4",
+"source": [
+"=begin",
+"",
+"=end",
+"# a",
+"=begin",
+"",
+"",
+"",
+"a",
+"=end",
+""],
+"offenses": [
+{"at":[1,1,4,1,13],"severity":"convention","message":"Do not use block comments.","correctable":true,"safe":true,"edits":[[0,7,""],[7,8,"# \n"],[8,13,""]]},
+{"at":[5,1,11,1,17],"severity":"convention","message":"Do not use block comments.","correctable":true,"safe":true,"edits":[[17,24,""],[24,29,"# \n#\n# \n# a\n"],[29,34,""]]}]},
+{"spec": "ours/Style/BlockComments.rb:7", "ruby": "3.4",
+"source": [
+"__END__",
+"=begin",
+"=end",
+""],
+"offenses": []},
+{"spec": "ours/Style/BlockComments.rb:8", "ruby": "3.4",
+"source": [
+"=begin",
+"#a",
+"#",
+"",
+"#b",
+"=end",
+""],
+"offenses": [{"at":[1,1,7,1,21],"severity":"convention","message":"Do not use block comments.","correctable":true,"safe":true,"edits":[[0,7,""],[7,16,"# #a\n#\n#\n#b\n"],[16,21,""]]}]},
+{"spec": "ours/Style/BlockComments.rb:9", "ruby": "3.4",
+"source": [
+"=begin",
+"=end é漢b",
+""],
+"offenses": [{"at":[1,1,3,1,16],"severity":"convention","message":"Do not use block comments.","correctable":true,"safe":true,"edits":[[0,7,""],[7,11,"# =end"],[11,16,""]]}]}
+]
+}

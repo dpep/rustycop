@@ -1,0 +1,34 @@
+{
+"cop": "Lint/DuplicateElsifCondition",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/DuplicateElsifCondition.rb:1", "ruby": "3.4",
+"source": [
+"if a",
+"elsif b",
+"elsif a",
+"elsif b",
+"elsif a",
+"end",
+"if a then b else",
+"  if a then c end",
+"end",
+"a ? b : (a ? c : d)",
+"a ? b : a ? c : d",
+"unless a",
+"  b",
+"else",
+"  if a then c end",
+"end",
+""],
+"offenses": [
+{"at":[3,7,3,7,1],"severity":"warning","message":"Duplicate `elsif` condition detected.","correctable":false},
+{"at":[4,7,4,7,1],"severity":"warning","message":"Duplicate `elsif` condition detected.","correctable":false},
+{"at":[5,7,5,7,1],"severity":"warning","message":"Duplicate `elsif` condition detected.","correctable":false},
+{"at":[8,6,8,6,1],"severity":"warning","message":"Duplicate `elsif` condition detected.","correctable":false}]}
+]
+}

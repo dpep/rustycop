@@ -1,0 +1,2 @@
+#--- {"source": "a do\n  B = 1\n  ::C = 2\n  D ||= 3\n  E, F = 4\n  class G; end\n  if b\n    module H; end\n  end\n  class << self; I = 1; end\nend\na { B = 1 }\na { (B = 1) }\na { _1; class B < C; end }\na { it; module B; end }\nenums do\n  A = 1\n  class B; end\nend\n-> { A = 1 }\nbegin\n  A = 1\nend\na { begin; A = 1; end }\n"}
+#--- {"source": "-> { A = 1 }\na&.b { A = 1 }\nenums { A = 1 }\n", "config": {"AllowedMethods": ["lambda", "b"]}}

@@ -1,0 +1,44 @@
+{
+"cop": "Style/MixinUsage",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/MixinUsage.rb:1", "ruby": "3.4",
+"source": [
+"include A",
+"extend A, B::C",
+"if a",
+"  prepend A",
+"end",
+"begin",
+"  include B",
+"end",
+"def a",
+"  include B",
+"end",
+"def self.a",
+"  include B",
+"end",
+"a { include A }",
+"include a",
+"self.include A",
+"include A, b",
+"include",
+"a = include(A)",
+"(include A)",
+"class A",
+"  include B",
+"end",
+""],
+"offenses": [
+{"at":[1,1,1,9,9],"severity":"convention","message":"`include` is used at the top level. Use inside `class` or `module`.","correctable":false},
+{"at":[2,1,2,14,14],"severity":"convention","message":"`extend` is used at the top level. Use inside `class` or `module`.","correctable":false},
+{"at":[4,3,4,11,9],"severity":"convention","message":"`prepend` is used at the top level. Use inside `class` or `module`.","correctable":false},
+{"at":[7,3,7,11,9],"severity":"convention","message":"`include` is used at the top level. Use inside `class` or `module`.","correctable":false},
+{"at":[10,3,10,11,9],"severity":"convention","message":"`include` is used at the top level. Use inside `class` or `module`.","correctable":false},
+{"at":[21,2,21,10,9],"severity":"convention","message":"`include` is used at the top level. Use inside `class` or `module`.","correctable":false}]}
+]
+}

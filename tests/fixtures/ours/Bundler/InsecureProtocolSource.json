@@ -1,0 +1,36 @@
+{
+"cop": "Bundler/InsecureProtocolSource",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Severity": "warning",
+"AllowHttpProtocol": true,
+"Include": ["**/*.gemfile","**/Gemfile","**/gems.rb"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Bundler/InsecureProtocolSource.rb:1", "ruby": "3.4",
+"source": [
+"source :gemcutter",
+"source 'http://rubygems.org'",
+"source :é",
+"source(:rubygems)",
+"a.source :rubyforge",
+"source :rubyforge, 1",
+"source :rubyforge do",
+"end",
+""],
+"offenses": [
+{"at":[1,8,1,17,10],"severity":"warning","message":"The source `:gemcutter` is deprecated because HTTP requests are insecure. Please change your source to 'https://rubygems.org' if possible, or 'http://rubygems.org' if not.","correctable":true,"safe":true,"edits":[[7,17,"'https://rubygems.org'"]]},
+{"at":[4,8,4,16,9],"severity":"warning","message":"The source `:rubygems` is deprecated because HTTP requests are insecure. Please change your source to 'https://rubygems.org' if possible, or 'http://rubygems.org' if not.","correctable":true,"safe":true,"edits":[[64,73,"'https://rubygems.org'"]]},
+{"at":[7,8,7,17,10],"severity":"warning","message":"The source `:rubyforge` is deprecated because HTTP requests are insecure. Please change your source to 'https://rubygems.org' if possible, or 'http://rubygems.org' if not.","correctable":true,"safe":true,"edits":[[123,133,"'https://rubygems.org'"]]}]},
+{"spec": "ours/Bundler/InsecureProtocolSource.rb:2", "ruby": "3.4", "config": {"Bundler/InsecureProtocolSource":{"AllowHttpProtocol":false}},
+"source": [
+"source 'http://rubygems.org'",
+"source \"http://rubygems.org\" do end",
+""],
+"offenses": [
+{"at":[1,8,1,28,21],"severity":"warning","message":"Use `https://rubygems.org` instead of `http://rubygems.org`.","correctable":true,"safe":true,"edits":[[7,28,"'https://rubygems.org'"]]},
+{"at":[2,8,2,28,21],"severity":"warning","message":"Use `https://rubygems.org` instead of `http://rubygems.org`.","correctable":true,"safe":true,"edits":[[36,57,"'https://rubygems.org'"]]}]}
+]
+}

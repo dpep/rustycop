@@ -1,0 +1,25 @@
+{
+"cop": "Lint/RescueException",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/RescueException.rb:1", "ruby": "3.4",
+"source": [
+"begin",
+"  a",
+"rescue Exception, B => e",
+"  c",
+"rescue ::Exception",
+"rescue A::Exception",
+"rescue *Exception",
+"end",
+"a rescue Exception",
+""],
+"offenses": [
+{"at":[3,1,4,3,28],"severity":"warning","message":"Avoid rescuing the `Exception` class. Perhaps you meant to rescue `StandardError`?","correctable":false},
+{"at":[5,1,5,18,18],"severity":"warning","message":"Avoid rescuing the `Exception` class. Perhaps you meant to rescue `StandardError`?","correctable":false}]}
+]
+}

@@ -1,5 +1,35 @@
 # Changelog
 
+## Unreleased
+
+- These 90 cops are native too: `Bundler/DuplicatedGem`, `Bundler/DuplicatedGroup`, `Bundler/GemFilename`,
+  `Bundler/InsecureProtocolSource`, `Bundler/OrderedGems`, `Gemspec/DuplicatedAssignment`,
+  `Gemspec/OrderedDependencies`, `Gemspec/RequiredRubyVersion`, `Gemspec/RubyVersionGlobalsUsage`,
+  `Layout/BeginEndAlignment`, `Layout/SpaceAfterNot`, `Layout/SpaceInLambdaLiteral`, `Layout/SpaceInsideRangeLiteral`,
+  `Lint/BigDecimalNew`, `Lint/BinaryOperatorWithIdenticalOperands`, `Lint/CircularArgumentReference`,
+  `Lint/ConstantDefinitionInBlock`, `Lint/DisjunctiveAssignmentInConstructor`, `Lint/DuplicateCaseCondition`,
+  `Lint/DuplicateElsifCondition`, `Lint/DuplicateRescueException`, `Lint/EachWithObjectArgument`, `Lint/ElseLayout`,
+  `Lint/EmptyConditionalBody`, `Lint/EmptyEnsure`, `Lint/EmptyFile`, `Lint/EmptyWhen`, `Lint/EnsureReturn`,
+  `Lint/FlipFlop`, `Lint/HashCompareByIdentity`, `Lint/IdentityComparison`, `Lint/LiteralAsCondition`, `Lint/Loop`,
+  `Lint/MultipleComparison`, `Lint/NonLocalExitFromIterator`, `Lint/PercentSymbolArray`, `Lint/RandOne`,
+  `Lint/RedundantRequireStatement`, `Lint/RedundantStringCoercion`, `Lint/RegexpAsCondition`, `Lint/RescueException`,
+  `Lint/RescueType`, `Lint/ReturnInVoidContext`, `Lint/SafeNavigationWithEmpty`, `Lint/StructNewOverride`,
+  `Lint/SuppressedException`, `Lint/ToJSON`, `Lint/TrailingCommaInAttributeDeclaration`, `Lint/UriEscapeUnescape`,
+  `Lint/UriRegexp`, `Lint/UselessElseWithoutRescue`, `Naming/ClassAndModuleCamelCase`, `Naming/ConstantName`,
+  `Security/Eval`, `Security/JSONLoad`, `Security/MarshalLoad`, `Security/Open`, `Security/YAMLLoad`, `Style/ArrayJoin`,
+  `Style/BeginBlock`, `Style/BlockComments`, `Style/ClassMethods`, `Style/ClassVars`, `Style/ColonMethodDefinition`,
+  `Style/DefWithParentheses`, `Style/Dir`, `Style/EndBlock`, `Style/EvenOdd`, `Style/HashLikeCase`,
+  `Style/IfUnlessModifierOfIfUnless`, `Style/MinMax`, `Style/MissingRespondToMissing`, `Style/MixinUsage`,
+  `Style/MultilineIfThen`, `Style/MultilineWhenThen`, `Style/OptionalBooleanParameter`, `Style/PreferredHashMethods`,
+  `Style/RedundantCapitalW`, `Style/RedundantConditional`, `Style/RedundantFileExtensionInRequire`,
+  `Style/RedundantInterpolation`, `Style/Strip`, `Style/TrailingBodyOnClass`, `Style/TrailingBodyOnModule`,
+  `Style/UnlessElse`, `Style/UnpackFirst`, `Style/VariableInterpolation`, `Style/WhenThen`, `Style/WhileUntilDo` and
+  `Style/WhileUntilModifier`.
+- Files that the parser gem can't read are left to RuboCop, which reports the syntax error: below Ruby 3.3 those with
+  `a (b; c)` or a `=begin` comment right before a method's name, below 3.1 those with `def a = b c` or `def a(&)`, and
+  on older targets those with syntax that is newer, such as `&.` below 2.3 or `rescue` in a block below 2.5.
+- Below Ruby 3.3, a comment that ends with two `\r` keeps the first, as in the parser gem.
+
 ## 0.0.2 (2027-01-01)
 
 - The gem installs without Rust on macOS and Linux, on ARM and x86-64. Elsewhere it compiles the program, as before. If
@@ -39,10 +69,6 @@
   new name in `alias :a é!`.
 - Below Ruby 3.3, files with `nil!=a`, `A!=a` or `a, ((b, c)) = d` are left to RuboCop, and below Ruby 2.5 those with `a
   (b)` where `a` is a variable too: the parser gem reads them in its own way.
-- Files that the parser gem can't read are left to RuboCop, which reports the syntax error: below Ruby 3.3 those with
-  `a (b; c)` or a `=begin` comment right before a method's name, below 3.1 those with `def a = b c` or `def a(&)`, and
-  on older targets those with syntax that is newer, such as `&.` below 2.3 or `rescue` in a block below 2.5.
-- Below Ruby 3.3, a comment that ends with two `\r` keeps the first, as in the parser gem.
 - Runs on large projects take about a quarter less time, apart from what RuboCop does: directories are listed in
   parallel, Include and Exclude patterns match faster, and a run with nothing changed looks at fewer of them.
 - `Lint/ShadowedException` rarely needs RuboCop for a file that rescues exceptions of a gem, of the project or of Ruby's

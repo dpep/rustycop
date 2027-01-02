@@ -1,0 +1,32 @@
+{
+"cop": "Lint/StructNewOverride",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/StructNewOverride.rb:1", "ruby": "3.4",
+"source": [
+"Struct.new(:count, :a, 'size', \"zip\")",
+"Struct.new('Count', 'count')",
+"Struct.new('count')",
+"::Struct.new(:[]=, :\"!~\", :é, keyword_init: true)",
+"Struct.new(*a, :hash) do",
+"end",
+"A::Struct.new(:hash)",
+"Struct&.new(:hash)",
+"Struct.new(:\"count\", :\"a#{b}\", \"\\x68ash\")",
+""],
+"offenses": [
+{"at":[1,12,1,17,6],"severity":"warning","message":"`:count` member overrides `Struct#count` and it may be unexpected.","correctable":false},
+{"at":[1,24,1,29,6],"severity":"warning","message":"`\"size\"` member overrides `Struct#size` and it may be unexpected.","correctable":false},
+{"at":[1,32,1,36,5],"severity":"warning","message":"`\"zip\"` member overrides `Struct#zip` and it may be unexpected.","correctable":false},
+{"at":[2,21,2,27,7],"severity":"warning","message":"`\"count\"` member overrides `Struct#count` and it may be unexpected.","correctable":false},
+{"at":[4,14,4,17,4],"severity":"warning","message":"`:[]=` member overrides `Struct#[]=` and it may be unexpected.","correctable":false},
+{"at":[4,20,4,24,5],"severity":"warning","message":"`:!~` member overrides `Struct#!~` and it may be unexpected.","correctable":false},
+{"at":[5,16,5,20,5],"severity":"warning","message":"`:hash` member overrides `Struct#hash` and it may be unexpected.","correctable":false},
+{"at":[9,12,9,19,8],"severity":"warning","message":"`:count` member overrides `Struct#count` and it may be unexpected.","correctable":false},
+{"at":[9,32,9,40,9],"severity":"warning","message":"`\"hash\"` member overrides `Struct#hash` and it may be unexpected.","correctable":false}]}
+]
+}

@@ -1,0 +1,29 @@
+{
+"cop": "Lint/EachWithObjectArgument",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/EachWithObjectArgument.rb:1", "ruby": "3.4",
+"source": [
+"a.each_with_object(0) { |b, c| }",
+"a&.each_with_object(:a)",
+"a.each_with_object('')",
+"a.each_with_object(nil, 1)",
+"each_with_object(1.5)",
+"a.each_with_object([])",
+"a.each_with_object(1..2)",
+"a.each_with_object(:\"a#{b}\")",
+"a.each_with_object(1r)",
+"a.each_with_object(-b)",
+""],
+"offenses": [
+{"at":[1,1,1,21,21],"severity":"warning","message":"The argument to each_with_object cannot be immutable.","correctable":false},
+{"at":[2,1,2,23,23],"severity":"warning","message":"The argument to each_with_object cannot be immutable.","correctable":false},
+{"at":[5,1,5,21,21],"severity":"warning","message":"The argument to each_with_object cannot be immutable.","correctable":false},
+{"at":[8,1,8,28,28],"severity":"warning","message":"The argument to each_with_object cannot be immutable.","correctable":false},
+{"at":[9,1,9,22,22],"severity":"warning","message":"The argument to each_with_object cannot be immutable.","correctable":false}]}
+]
+}

@@ -1,0 +1,62 @@
+{
+"cop": "Lint/EmptyFile",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AllowComments": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/EmptyFile.rb:1", "ruby": "3.4",
+"source": [""],
+"offenses": [{"at":[1,1,1,1,0],"severity":"warning","message":"Empty file detected.","correctable":false}]},
+{"spec": "ours/Lint/EmptyFile.rb:2", "ruby": "3.4",
+"source": [
+"",
+""],
+"offenses": []},
+{"spec": "ours/Lint/EmptyFile.rb:3", "ruby": "3.4",
+"source": [
+"# a",
+"",
+""],
+"offenses": []},
+{"spec": "ours/Lint/EmptyFile.rb:4", "ruby": "3.4",
+"source": [
+"a",
+""],
+"offenses": []},
+{"spec": "ours/Lint/EmptyFile.rb:5", "ruby": "3.4", "config": {"Lint/EmptyFile":{"AllowComments":false}},
+"source": [""],
+"offenses": [{"at":[1,1,1,1,0],"severity":"warning","message":"Empty file detected.","correctable":false}]},
+{"spec": "ours/Lint/EmptyFile.rb:6", "ruby": "3.4", "config": {"Lint/EmptyFile":{"AllowComments":false}},
+"source": [
+"  ",
+""],
+"offenses": [{"at":[1,1,1,1,0],"severity":"warning","message":"Empty file detected.","correctable":false}]},
+{"spec": "ours/Lint/EmptyFile.rb:7", "ruby": "3.4", "config": {"Lint/EmptyFile":{"AllowComments":false}},
+"source": [
+" # a",
+"# b",
+""],
+"offenses": [{"at":[1,1,1,1,0],"severity":"warning","message":"Empty file detected.","correctable":false}]},
+{"spec": "ours/Lint/EmptyFile.rb:8", "ruby": "3.4", "config": {"Lint/EmptyFile":{"AllowComments":false}},
+"source": [
+"=begin",
+"a",
+"=end",
+""],
+"offenses": []},
+{"spec": "ours/Lint/EmptyFile.rb:9", "ruby": "3.4", "config": {"Lint/EmptyFile":{"AllowComments":false}},
+"source": [
+"__END__",
+"a",
+""],
+"offenses": []},
+{"spec": "ours/Lint/EmptyFile.rb:10", "ruby": "3.4", "config": {"Lint/EmptyFile":{"AllowComments":false}},
+"source": [
+"\t#é\r",
+""],
+"offenses": [{"at":[1,1,1,1,0],"severity":"warning","message":"Empty file detected.","correctable":false}]}
+]
+}

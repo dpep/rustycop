@@ -16,7 +16,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 COPS = ROOT / "src/cops"
-KEYWORDS = {"for"}
+KEYWORDS = {"for", "loop"}
 NOTE = "// Written by script/cops.py.\n\n"
 
 

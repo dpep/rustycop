@@ -1,0 +1,45 @@
+{
+"cop": "Style/ClassMethods",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/ClassMethods.rb:1", "ruby": "3.4",
+"source": [
+"class A",
+"  def A.b; end",
+"  def B.c; end",
+"  def self.d; end",
+"  if e",
+"    def A.f; end",
+"  end",
+"end",
+"module A::B",
+"  def (A::B).c = 1",
+"end",
+"class A",
+"  def A.b; end",
+"end",
+"class É < A",
+"  a; def É.é(a) end",
+"end",
+"class << A",
+"  def A.b; end",
+"end",
+""],
+"offenses": [
+{"at":[2,7,2,7,1],"severity":"convention","message":"Use `self.b` instead of `A.b`.","correctable":true,"safe":true,"edits":[[14,15,"self"]]},
+{"at":[10,11,10,11,1],"severity":"convention","message":"Use `self.c` instead of `A::B.c`.","correctable":true,"safe":true,"edits":[[109,113,"self"]]},
+{"at":[13,7,13,7,1],"severity":"convention","message":"Use `self.b` instead of `A.b`.","correctable":true,"safe":true,"edits":[[139,140,"self"]]},
+{"at":[16,10,16,10,1],"severity":"convention","message":"Use `self.é` instead of `É.é`.","correctable":true,"safe":true,"edits":[[173,174,"self"]]}]},
+{"spec": "ours/Style/ClassMethods.rb:2", "ruby": "3.4",
+"source": [
+"module A",
+"  (def A.b; end; 1)",
+"end",
+""],
+"offenses": [{"at":[2,8,2,8,1],"severity":"convention","message":"Use `self.b` instead of `A.b`.","correctable":true,"safe":true,"edits":[[16,17,"self"]]}]}
+]
+}

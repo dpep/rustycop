@@ -4,6 +4,8 @@ mod accessor_method_name;
 mod ascii_identifiers;
 mod binary_operator_parameter_name;
 mod block_parameter_name;
+mod class_and_module_camel_case;
+mod constant_name;
 mod file_name;
 mod heredoc_delimiter_case;
 mod heredoc_delimiter_naming;
@@ -23,6 +25,8 @@ pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(ascii_identifiers::def());
     cops.push(binary_operator_parameter_name::def());
     cops.push(block_parameter_name::def());
+    cops.push(class_and_module_camel_case::def());
+    cops.push(constant_name::def());
     cops.push(file_name::def());
     cops.push(heredoc_delimiter_case::def());
     cops.push(heredoc_delimiter_naming::def());

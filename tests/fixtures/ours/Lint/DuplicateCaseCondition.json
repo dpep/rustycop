@@ -1,0 +1,53 @@
+{
+"cop": "Lint/DuplicateCaseCondition",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/DuplicateCaseCondition.rb:1", "ruby": "3.4",
+"source": [
+"case a",
+"when b, c, b",
+"when *d, c then e",
+"when *d",
+"when 1.0, 1, 1.0, 'a', \"a\", :a, %q(a)",
+"else b",
+"end",
+""],
+"offenses": [
+{"at":[2,12,2,12,1],"severity":"warning","message":"Duplicate `when` condition detected.","correctable":false},
+{"at":[3,10,3,10,1],"severity":"warning","message":"Duplicate `when` condition detected.","correctable":false},
+{"at":[4,6,4,7,2],"severity":"warning","message":"Duplicate `when` condition detected.","correctable":false},
+{"at":[5,14,5,16,3],"severity":"warning","message":"Duplicate `when` condition detected.","correctable":false},
+{"at":[5,24,5,26,3],"severity":"warning","message":"Duplicate `when` condition detected.","correctable":false},
+{"at":[5,33,5,37,5],"severity":"warning","message":"Duplicate `when` condition detected.","correctable":false}]},
+{"spec": "ours/Lint/DuplicateCaseCondition.rb:2", "ruby": "3.4",
+"source": [
+"case",
+"when a&.b, a.b",
+"when a . b",
+"when a.b()",
+"end",
+"case a",
+"in 1 then b",
+"in 1 then c",
+"end",
+""],
+"offenses": [
+{"at":[3,6,3,10,5],"severity":"warning","message":"Duplicate `when` condition detected.","correctable":false},
+{"at":[4,6,4,10,5],"severity":"warning","message":"Duplicate `when` condition detected.","correctable":false}]},
+{"spec": "ours/Lint/DuplicateCaseCondition.rb:3", "ruby": "3.4",
+"source": [
+"case a",
+"when 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 3, 0x4, 3",
+"  b",
+"end",
+""],
+"offenses": [
+{"at":[2,37,2,37,1],"severity":"warning","message":"Duplicate `when` condition detected.","correctable":false},
+{"at":[2,40,2,42,3],"severity":"warning","message":"Duplicate `when` condition detected.","correctable":false},
+{"at":[2,45,2,45,1],"severity":"warning","message":"Duplicate `when` condition detected.","correctable":false}]}
+]
+}

@@ -1,0 +1,2 @@
+#--- {"source": "def initialize\n  return 1\n  return\n  a { return 2 }\n  lambda { return 3 }\n  -> { return 4 }\n  return 1, 2 if b\nend\ndef a=(b)\n  return b\nend\ndef self.a=(b)\n  return b\nend\n"}
+#--- {"source": "def self.initialize\n  return 1\nend\ndef ==(a)\n  return a\nend\ndef []=(a, b)\n  return a\nend\ndefine_method(:a) do\n  def b=(c)\n    return c\n  end\nend\ndef a=(b)\n  def c; return 1; end\nend\na&.define_method(:b) { return 1 }\n"}

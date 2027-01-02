@@ -1,0 +1,1 @@
+#--- {"source": "open(a)\nopen('a')\nopen(\"|a\")\nopen('')\nopen(\"a#{b}\")\nopen(\"#{b}a\")\nopen('a' + b)\nopen('|a' + b)\nopen(a + 'b')\nURI.open(a)\n::URI.open 'a'\n::URI.open(é)\nopen\nself.open(a)\nopen(*a)\nopen('a' 'b')\nopen('' 'b')\nopen(\"\\xff\")\nURI&.open(a)\nopen(<<~A)\n  |a\nA\nopen(\"a\" + b + c)\nopen(:a)\n"}

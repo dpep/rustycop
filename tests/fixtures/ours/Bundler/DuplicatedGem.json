@@ -1,0 +1,66 @@
+{
+"cop": "Bundler/DuplicatedGem",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Severity": "warning",
+"Include": ["**/*.gemfile","**/Gemfile","**/gems.rb"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Bundler/DuplicatedGem.rb:1", "ruby": "3.4",
+"source": [
+"gem 'a'",
+"gem 'a'",
+"gem 'a', '1',",
+"    '2'",
+"gem \"b\"",
+"gem 'é'; gem 'é'",
+"gem 'b', c: 1",
+""],
+"offenses": [
+{"at":[2,1,2,7,7],"severity":"warning","message":"Gem `a` requirements already given on line 1 of the Gemfile.","correctable":false},
+{"at":[3,1,3,7,7],"severity":"warning","message":"Gem `a` requirements already given on line 1 of the Gemfile.","correctable":false},
+{"at":[7,1,7,13,13],"severity":"warning","message":"Gem `b` requirements already given on line 5 of the Gemfile.","correctable":false},
+{"at":[6,10,6,16,7],"severity":"warning","message":"Gem `é` requirements already given on line 6 of the Gemfile.","correctable":false}]},
+{"spec": "ours/Bundler/DuplicatedGem.rb:2", "ruby": "3.4",
+"source": [
+"if a",
+"  gem 'a'",
+"elsif b",
+"  gem 'c'",
+"  gem 'a'",
+"else",
+"  gem 'a'",
+"end",
+"case a",
+"when b",
+"  gem 'd'",
+"else",
+"  c { gem 'd' }",
+"end",
+"if a then gem 'f' else gem 'f' end",
+"gem 'e' if a",
+"gem 'e' unless a",
+""],
+"offenses": []},
+{"spec": "ours/Bundler/DuplicatedGem.rb:3", "ruby": "3.4",
+"source": [
+"    gem 'a',",
+"'b'",
+"    gem 'a',",
+"'b'",
+""],
+"offenses": [{"at":[3,5,3,4,0],"severity":"warning","message":"Gem `a` requirements already given on line 1 of the Gemfile.","correctable":false}]},
+{"spec": "ours/Bundler/DuplicatedGem.rb:4", "ruby": "3.4",
+"source": [
+"gem 'a' if b",
+"gem 'a'",
+"case c",
+"when d then gem 'e'",
+"when f then gem 'e'",
+"end",
+""],
+"offenses": []}
+]
+}

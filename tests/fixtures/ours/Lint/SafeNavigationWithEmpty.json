@@ -1,0 +1,29 @@
+{
+"cop": "Lint/SafeNavigationWithEmpty",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/SafeNavigationWithEmpty.rb:1", "ruby": "3.4",
+"source": [
+"return unless a&.empty?",
+"a&.empty? ? b : c",
+"if a&.b&.empty? then c end",
+"if a.b&.empty? then c end",
+"a if b&.empty?(1)",
+"a if !b&.empty?",
+"if é&.empty?",
+"elsif a&.empty?",
+"end",
+"while a&.empty? do end",
+""],
+"offenses": [
+{"at":[1,15,1,23,9],"severity":"warning","message":"Avoid calling `empty?` with the safe navigation operator in conditionals.","correctable":true,"safe":true,"edits":[[14,23,"a && a.empty?"]]},
+{"at":[2,1,2,9,9],"severity":"warning","message":"Avoid calling `empty?` with the safe navigation operator in conditionals.","correctable":true,"safe":true,"edits":[[24,33,"a && a.empty?"]]},
+{"at":[4,4,4,14,11],"severity":"warning","message":"Avoid calling `empty?` with the safe navigation operator in conditionals.","correctable":true,"safe":true,"edits":[[72,83,"a.b && a.b.empty?"]]},
+{"at":[7,4,7,12,9],"severity":"warning","message":"Avoid calling `empty?` with the safe navigation operator in conditionals.","correctable":true,"safe":true,"edits":[[132,141,"é && é.empty?"]]},
+{"at":[8,7,8,15,9],"severity":"warning","message":"Avoid calling `empty?` with the safe navigation operator in conditionals.","correctable":true,"safe":true,"edits":[[148,157,"a && a.empty?"]]}]}
+]
+}

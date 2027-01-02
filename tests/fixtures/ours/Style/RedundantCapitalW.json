@@ -1,0 +1,28 @@
+{
+"cop": "Style/RedundantCapitalW",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/RedundantCapitalW.rb:1", "ruby": "3.4",
+"source": [
+"%W[a b]",
+"%W(a\\nb)",
+"%W[a#{b}]",
+"%W[a\\\\b]",
+"%W[]",
+"%W|é ' W|",
+"%w[a]",
+"%W[a",
+"  b\\ c]",
+"%W[#a]",
+""],
+"offenses": [
+{"at":[1,1,1,7,7],"severity":"convention","message":"Do not use `%W` unless interpolation is needed. If not, use `%w`.","correctable":true,"safe":true,"edits":[[0,3,"%w["]]},
+{"at":[4,1,4,8,8],"severity":"convention","message":"Do not use `%W` unless interpolation is needed. If not, use `%w`.","correctable":true,"safe":true,"edits":[[27,30,"%w["]]},
+{"at":[5,1,5,4,4],"severity":"convention","message":"Do not use `%W` unless interpolation is needed. If not, use `%w`.","correctable":true,"safe":true,"edits":[[36,39,"%w["]]},
+{"at":[10,1,10,6,6],"severity":"convention","message":"Do not use `%W` unless interpolation is needed. If not, use `%w`.","correctable":true,"safe":true,"edits":[[70,73,"%w["]]}]}
+]
+}

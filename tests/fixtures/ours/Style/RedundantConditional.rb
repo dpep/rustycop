@@ -1,0 +1,2 @@
+#--- {"source": "a == b ? true : false\nif a > b\n  false\nelse\n  true\nend\nif c\n  d\nelsif a <= é\n  true\nelse\n  false\nend\nunless a == b then true else false end\na.==(b) ? true : false\na&.==(b) ? true : false\na ? true : false\n!a ? true : false\na != b ? true : true\na <=> b ? true : false\na == b && c ? true : false\ntrue if a == b\n(a == b) ? true : false\na =~ b ? true : false\n"}
+#--- {"source": "  x = if a\n    1\n  elsif b.c\n    2\n  elsif b === c then false else true end\n"}

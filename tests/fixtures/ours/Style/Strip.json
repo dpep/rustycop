@@ -1,0 +1,32 @@
+{
+"cop": "Style/Strip",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/Strip.rb:1", "ruby": "3.4",
+"source": [
+"a.lstrip.rstrip",
+"a&.rstrip&.lstrip",
+"a.lstrip(1).rstrip",
+"a.lstrip.rstrip.lstrip",
+"a.lstrip.lstrip",
+"lstrip.rstrip",
+"é",
+"  .lstrip # b",
+"  .rstrip()",
+"a.rstrip.lstrip(&b)",
+"a::rstrip::lstrip { }",
+""],
+"offenses": [
+{"at":[1,3,1,15,13],"severity":"convention","message":"Use `strip` instead of `lstrip.rstrip`.","correctable":true,"safe":true,"edits":[[2,15,"strip"]]},
+{"at":[2,4,2,17,14],"severity":"convention","message":"Use `strip` instead of `rstrip&.lstrip`.","correctable":true,"safe":true,"edits":[[19,33,"strip"]]},
+{"at":[4,10,4,22,13],"severity":"convention","message":"Use `strip` instead of `rstrip.lstrip`.","correctable":true,"safe":true,"edits":[[62,75,"strip"]]},
+{"at":[4,3,4,15,13],"severity":"convention","message":"Use `strip` instead of `lstrip.rstrip`.","correctable":true,"safe":true,"edits":[[55,68,"strip"]]},
+{"at":[6,1,6,13,13],"severity":"convention","message":"Use `strip` instead of `lstrip.rstrip`.","correctable":true,"safe":true,"edits":[[92,105,"strip"]]},
+{"at":[8,4,9,11,22],"severity":"convention","message":"Use `strip` instead of `lstrip # b\n  .rstrip()`.","correctable":true,"safe":true,"edits":[[111,133,"strip"]]},
+{"at":[11,4,11,17,14],"severity":"convention","message":"Use `strip` instead of `rstrip::lstrip`.","correctable":true,"safe":true,"edits":[[157,171,"strip"]]}]}
+]
+}

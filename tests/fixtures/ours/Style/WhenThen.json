@@ -1,0 +1,34 @@
+{
+"cop": "Style/WhenThen",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/WhenThen.rb:1", "ruby": "3.4",
+"source": [
+"case a",
+"when b; c",
+"when b, *d; e",
+"when f;",
+"when g then h",
+"when i;",
+"  j",
+"end",
+""],
+"offenses": [
+{"at":[2,7,2,7,1],"severity":"convention","message":"Do not use `when b;`. Use `when b then` instead.","correctable":true,"safe":true,"edits":[[13,14," then"]]},
+{"at":[3,11,3,11,1],"severity":"convention","message":"Do not use `when b, *d;`. Use `when b, *d then` instead.","correctable":true,"safe":true,"edits":[[27,28," then"]]}]},
+{"spec": "ours/Style/WhenThen.rb:2", "ruby": "3.4",
+"source": [
+"case a when b; c else d end",
+"case a when :é ; c end",
+"case a when b;() end",
+""],
+"offenses": [
+{"at":[1,14,1,14,1],"severity":"convention","message":"Do not use `when b;`. Use `when b then` instead.","correctable":true,"safe":true,"edits":[[13,14," then"]]},
+{"at":[2,16,2,16,1],"severity":"convention","message":"Do not use `when :é;`. Use `when :é then` instead.","correctable":true,"safe":true,"edits":[[43,44," then"]]},
+{"at":[3,14,3,14,1],"severity":"convention","message":"Do not use `when b;`. Use `when b then` instead.","correctable":true,"safe":true,"edits":[[64,65," then"]]}]}
+]
+}

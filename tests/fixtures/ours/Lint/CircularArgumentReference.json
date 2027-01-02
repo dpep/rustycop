@@ -1,0 +1,41 @@
+{
+"cop": "Lint/CircularArgumentReference",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/CircularArgumentReference.rb:1", "ruby": "3.4",
+"source": [
+"def a(b = b); end",
+"def a(b: b) end",
+"def a(b = c = b) end",
+"def a(b = c = d = c) end",
+"def a(b = (b)) end",
+"def a(b = b.c) end",
+"def a(b = @b) end",
+"def a(b = @c = b) end",
+"def a(b = c = 1) end",
+"a { |é = é| }",
+"->(b: c = b) { }",
+"def a(c, b = c) end",
+"def a(b = b()) end",
+""],
+"offenses": [
+{"at":[1,11,1,11,1],"severity":"warning","message":"Circular argument reference - `b`.","correctable":false},
+{"at":[2,10,2,10,1],"severity":"warning","message":"Circular argument reference - `b`.","correctable":false},
+{"at":[3,15,3,15,1],"severity":"warning","message":"Circular argument reference - `b`.","correctable":false},
+{"at":[4,19,4,19,1],"severity":"warning","message":"Circular argument reference - `b`.","correctable":false},
+{"at":[10,10,10,10,1],"severity":"warning","message":"Circular argument reference - `é`.","correctable":false},
+{"at":[11,11,11,11,1],"severity":"warning","message":"Circular argument reference - `b`.","correctable":false}]},
+{"spec": "ours/Lint/CircularArgumentReference.rb:2", "ruby": "3.4",
+"source": [
+"def a(b: b) end",
+"def a(b = c = b) end",
+""],
+"offenses": [
+{"at":[1,10,1,10,1],"severity":"warning","message":"Circular argument reference - `b`.","correctable":false},
+{"at":[2,15,2,15,1],"severity":"warning","message":"Circular argument reference - `b`.","correctable":false}]}
+]
+}

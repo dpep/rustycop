@@ -1,0 +1,1 @@
+#--- {"source": "begin\nrescue nil\nrescue 'a', B, :c => e\nrescue [A]\nrescue *a, 1\nrescue \"#{a}\", -1.5\nrescue B\nrescue\nrescue 1r, 2i , {}\nend\na rescue nil\nbegin\n  a\nrescue(nil)\n  b\nrescue é, nil then c\nrescue A,\n  'b'\nend\n"}

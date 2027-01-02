@@ -1,0 +1,4 @@
+#--- {"source": "case a\nwhen 'b' then 1\nwhen 'c' then -2\nwhen 'd' then 3\nend\ncase a\nwhen :b then [1, {a: :é}]\nwhen :c then []\nwhen :d\n  [nil]\nelse\nend\ncase\nwhen 'b' then 1\nwhen 'c' then 2\nwhen 'd' then 3\nend\n"}
+#--- {"source": "case a\nwhen 'b' then 1\nwhen 'c' then 2\nwhen :d then 3\nend\ncase a\nwhen 'b' then 1\nwhen 'c' then 2\nwhen 'd' then 3.0\nend\ncase a\nwhen 'b', 'e' then 1\nwhen 'c' then 2\nwhen 'd' then 3\nend\ncase a\nwhen 'b' then \"#{x}\"\nwhen 'c' then \"#{1}\"\nwhen 'd' then \"#{1}\"\nend\ncase a\nwhen 'b' then 1\nwhen 'c' then 2\nwhen 'd' then 3\nelse 4\nend\ncase a\nwhen 'b' then 1\nwhen 'c' then 1..2\nwhen 'd'\nend\ncase a\nwhen 'b' then (1)\nwhen 'c' then (2)\nwhen 'd' then (3; 4)\nend\n"}
+#--- {"source": "case a\nwhen 'b' then 1\nend\n", "config": {"MinBranchesCount": 1}}
+#--- {"source": "case a\nwhen 'b' then 1\nwhen 'c' then 2\nwhen 'd' then 3\nend\n", "config": {"MinBranchesCount": null}}

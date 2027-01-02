@@ -1,0 +1,4 @@
+#--- {"source": "require 'enumerator'\nrequire \"thread\"\nrequire 'rational' if a\nrequire 'complex' unless a\nrequire 'set'\nrequire 'fiber'; require 'pathname'\nbegin\n  require 'thread'\nrescue LoadError\n  require 'thread'\nend\n", "ruby": "3.4"}
+#--- {"source": "a = require 'thread'\nrequire 'thread' rescue b\nb rescue require 'thread'\nrequire('thread') || c\ndef a = require('thread')\ndef b; require 'thread'; end\na { require 'thread' }\na ? require('thread') : b\nKernel.require 'thread'\nrequire 'thread', 1\n", "ruby": "3.4"}
+#--- {"source": "require 'set'\nrequire 'pathname'\nrequire 'fiber'\nrequire 'ruby2_keywords'\nrequire 'thread' while a\n", "ruby": "4.0"}
+#--- {"source": "while a\n  require 'thread'\nend\ncase a\nwhen b then require 'thread'\nelse require 'thread'\nend\nfor a in b do require 'thread' end\nbegin\nensure\n  require 'thread'\nend\nclass A; require 'thread'; end\n"}

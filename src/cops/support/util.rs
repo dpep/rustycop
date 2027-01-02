@@ -82,6 +82,27 @@ pub fn add_parentheses(fixer: &mut Fixer, node: Node<'_>, cx: &Cx<'_>) {
     }
 }
 
+/// `argument_list`: each parameter, with those in `(a, b)`. `args` is that of a method or block.
+pub fn argument_list(args: Node<'_>) -> impl Iterator<Item = Node<'_>> {
+    use Kind::*;
+    let parameters = [
+        Arg, Optarg, Restarg, Kwarg, Kwoptarg, Kwrestarg, Blockarg, ForwardArg, Shadowarg,
+    ];
+    args.descendants().filter(move |it| it.is_any(&parameters))
+}
+
+/// The corrector's `swap`, for two places that don't overlap.
+pub fn swap(fixer: &mut Fixer, a: Span, b: Span, cx: &Cx<'_>) {
+    let (first, second) = if a.start < b.start { (a, b) } else { (b, a) };
+    if first.end == second.start {
+        fixer.insert_before(first, cx.text(second));
+        fixer.remove(second);
+    } else {
+        fixer.replace(a, cx.text(b));
+        fixer.replace(b, cx.text(a));
+    }
+}
+
 /// The character after the method's name or the keyword.
 pub fn args_begin(node: Node<'_>, cx: &Cx<'_>) -> Option<Span> {
     let name = match node.kind() {

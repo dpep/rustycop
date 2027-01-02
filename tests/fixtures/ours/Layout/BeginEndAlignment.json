@@ -1,0 +1,64 @@
+{
+"cop": "Layout/BeginEndAlignment",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyleAlignWith": "start_of_line",
+"SupportedStylesAlignWith": ["start_of_line","begin"],
+"Severity": "warning",
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Layout/BeginEndAlignment.rb:1", "ruby": "3.4",
+"source": [
+"x = begin",
+"  a",
+"    end",
+"x << begin",
+"  a",
+"     end",
+"puts 1; begin",
+"  a",
+"end",
+"begin; a; end",
+"é = b(begin",
+"  a",
+"  end)",
+"\tbegin",
+"  a",
+"end while c",
+""],
+"offenses": [
+{"at":[3,5,3,7,3],"severity":"warning","message":"`end` at 3, 4 is not aligned with `x = begin` at 1, 0.","correctable":true,"safe":true,"edits":[[14,18,""]]},
+{"at":[6,6,6,8,3],"severity":"warning","message":"`end` at 6, 5 is not aligned with `x << begin` at 4, 0.","correctable":true,"safe":true,"edits":[[37,42,""]]},
+{"at":[13,3,13,5,3],"severity":"warning","message":"`end` at 13, 2 is not aligned with `é = b(begin` at 11, 0.","correctable":true,"safe":true,"edits":[[98,100,""]]},
+{"at":[16,1,16,3,3],"severity":"warning","message":"`end` at 16, 0 is not aligned with `begin` at 14, 1.","correctable":true,"safe":true,"edits":[[116,116," "]]}],
+"allows": [
+["style","EnforcedStyleAlignWith","begin"],
+["style","EnforcedStyleAlignWith","start_of_line"],
+["style","EnforcedStyleAlignWith"]]},
+{"spec": "ours/Layout/BeginEndAlignment.rb:2", "ruby": "3.4", "config": {"Layout/BeginEndAlignment":{"EnforcedStyleAlignWith":"begin"}},
+"source": [
+"x = begin",
+"  a",
+"end",
+"begin",
+" end",
+"x = begin",
+"  a",
+"    end",
+"\tx = begin",
+"  a",
+"end",
+""],
+"offenses": [
+{"at":[3,1,3,3,3],"severity":"warning","message":"`end` at 3, 0 is not aligned with `begin` at 1, 4.","correctable":true,"safe":true,"edits":[[14,14,"    "]]},
+{"at":[5,2,5,4,3],"severity":"warning","message":"`end` at 5, 1 is not aligned with `begin` at 4, 0.","correctable":true,"safe":true,"edits":[[24,25,""]]},
+{"at":[11,1,11,3,3],"severity":"warning","message":"`end` at 11, 0 is not aligned with `begin` at 9, 5.","correctable":true,"safe":true,"edits":[[66,66,"     "]]}],
+"allows": [
+["style","EnforcedStyleAlignWith","start_of_line"],
+["style","EnforcedStyleAlignWith"],
+["style","EnforcedStyleAlignWith","begin"],
+["style","EnforcedStyleAlignWith"]]}
+]
+}

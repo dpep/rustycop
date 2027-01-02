@@ -1,0 +1,49 @@
+{
+"cop": "Style/MissingRespondToMissing",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/MissingRespondToMissing.rb:1", "ruby": "3.4",
+"source": [
+"class A",
+"  def method_missing; end",
+"  def self.method_missing; end",
+"  def self.respond_to_missing?; end",
+"  class B",
+"    def respond_to_missing?; end",
+"  end",
+"end",
+"def method_missing; end",
+""],
+"offenses": [
+{"at":[2,3,2,25,23],"severity":"convention","message":"When using `method_missing`, define `respond_to_missing?`.","correctable":false},
+{"at":[9,1,9,23,23],"severity":"convention","message":"When using `method_missing`, define `respond_to_missing?`.","correctable":false}]},
+{"spec": "ours/Style/MissingRespondToMissing.rb:2", "ruby": "3.4",
+"source": [
+"def method_missing; end",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"When using `method_missing`, define `respond_to_missing?`.","correctable":false}]},
+{"spec": "ours/Style/MissingRespondToMissing.rb:3", "ruby": "3.4",
+"source": [
+"def method_missing; end",
+"def respond_to_missing?; end",
+""],
+"offenses": []},
+{"spec": "ours/Style/MissingRespondToMissing.rb:4", "ruby": "3.4",
+"source": [
+"class A",
+"  a do",
+"    def method_missing(é) = b",
+"  end",
+"  def respond_to_missing?(*) = true",
+"  class << self",
+"    def method_missing; end",
+"  end",
+"end",
+""],
+"offenses": [{"at":[7,5,7,27,23],"severity":"convention","message":"When using `method_missing`, define `respond_to_missing?`.","correctable":false}]}
+]
+}

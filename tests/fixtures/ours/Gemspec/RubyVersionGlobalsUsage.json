@@ -1,0 +1,41 @@
+{
+"cop": "Gemspec/RubyVersionGlobalsUsage",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Severity": "warning",
+"Include": ["**/*.gemspec"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Gemspec/RubyVersionGlobalsUsage.rb:1", "ruby": "3.4",
+"source": [
+"Gem::Specification.new do |s|",
+"  RUBY_VERSION",
+"  ::RUBY_VERSION",
+"  Ruby::VERSION",
+"  ::Ruby::VERSION",
+"  A::RUBY_VERSION",
+"  VERSION",
+"end",
+""],
+"offenses": [
+{"at":[2,3,2,14,12],"severity":"warning","message":"Do not use `RUBY_VERSION` in gemspec file.","correctable":false},
+{"at":[3,3,3,16,14],"severity":"warning","message":"Do not use `::RUBY_VERSION` in gemspec file.","correctable":false},
+{"at":[4,3,4,15,13],"severity":"warning","message":"Do not use `Ruby::VERSION` in gemspec file.","correctable":false},
+{"at":[5,3,5,17,15],"severity":"warning","message":"Do not use `::Ruby::VERSION` in gemspec file.","correctable":false}]},
+{"spec": "ours/Gemspec/RubyVersionGlobalsUsage.rb:2", "ruby": "3.4",
+"source": [
+"RUBY_VERSION",
+"Gem::Specification.new do |s, a|",
+"end",
+""],
+"offenses": []},
+{"spec": "ours/Gemspec/RubyVersionGlobalsUsage.rb:3", "ruby": "3.4",
+"source": [
+"::Gem::Specification.new { |s| }",
+"RUBY_VERSION > 'é'",
+""],
+"offenses": [{"at":[2,1,2,12,12],"severity":"warning","message":"Do not use `RUBY_VERSION` in gemspec file.","correctable":false}]}
+]
+}

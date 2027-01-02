@@ -1,0 +1,42 @@
+{
+"cop": "Style/UnpackFirst",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/UnpackFirst.rb:1", "ruby": "3.4",
+"source": [
+"a.unpack('b').first",
+"a.unpack('b')[0]",
+"a&.unpack(b)&.slice(0)",
+"a.unpack('b').at(1)",
+"a.unpack('b').at(0, 1)",
+"unpack('b').first",
+"a.unpack.first",
+"a.unpack('b').first(1)",
+"a.unpack('b', c).first",
+"a.unpack b: 1",
+"a.unpack('é')",
+"  .first()",
+"a.unpack(*b)[0x0]",
+"a.unpack('b')[0] = 1",
+"a.unpack('b')[0] += 1",
+"a.unpack('b').first { }",
+""],
+"offenses": [
+{"at":[1,3,1,19,17],"severity":"convention","message":"Use `unpack1('b')` instead of `unpack('b').first`.","correctable":true,"safe":true,"edits":[[2,8,"unpack1"],[13,19,""]]},
+{"at":[2,3,2,16,14],"severity":"convention","message":"Use `unpack1('b')` instead of `unpack('b')[0]`.","correctable":true,"safe":true,"edits":[[22,28,"unpack1"],[33,36,""]]},
+{"at":[3,4,3,22,19],"severity":"convention","message":"Use `unpack1(b)` instead of `unpack(b)&.slice(0)`.","correctable":true,"safe":true,"edits":[[40,46,"unpack1"],[49,59,""]]},
+{"at":[11,3,12,10,22],"severity":"convention","message":"Use `unpack1('é')` instead of `unpack('é')\n  .first()`.","correctable":true,"safe":true,"edits":[[198,204,"unpack1"],[209,220,""]]},
+{"at":[13,3,13,17,15],"severity":"convention","message":"Use `unpack1(*b)` instead of `unpack(*b)[0x0]`.","correctable":true,"safe":true,"edits":[[223,229,"unpack1"],[233,238,""]]},
+{"at":[15,3,15,16,14],"severity":"convention","message":"Use `unpack1('b')` instead of `unpack('b')[0]`.","correctable":true,"safe":true,"edits":[[262,268,"unpack1"],[273,276,""]]},
+{"at":[16,3,16,19,17],"severity":"convention","message":"Use `unpack1('b')` instead of `unpack('b').first`.","correctable":true,"safe":true,"edits":[[284,290,"unpack1"],[295,301,""]]}]},
+{"spec": "ours/Style/UnpackFirst.rb:2", "ruby": "2.3",
+"source": [
+"a.unpack('b').first",
+""],
+"offenses": []}
+]
+}

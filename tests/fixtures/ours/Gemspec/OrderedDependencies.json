@@ -1,0 +1,31 @@
+{
+"cop": "Gemspec/OrderedDependencies",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"TreatCommentsAsGroupSeparators": true,
+"ConsiderPunctuation": false,
+"Include": ["**/*.gemspec"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Gemspec/OrderedDependencies.rb:1", "ruby": "3.4",
+"source": [
+"Gem::Specification.new do |s|",
+"  s.add_dependency 'b'",
+"  s.add_dependency 'a'",
+"  s.add_development_dependency 'b'",
+"  s.add_development_dependency 'a'",
+"  s.add_runtime_dependency('é', '1')",
+"  # c",
+"  s.add_runtime_dependency 'A'",
+"  add_dependency 'a'",
+"  s.add_dependency 'B'.freeze",
+"  s.add_dependency 'a'",
+"end",
+""],
+"offenses": [
+{"at":[3,3,3,22,20],"severity":"convention","message":"Dependencies should be sorted in an alphabetical order within their section of the gemspec. Dependency `a` should appear before `b`.","correctable":true,"safe":true,"edits":[[30,30,"  s.add_dependency 'a'\n"],[53,76,""]]},
+{"at":[5,3,5,34,32],"severity":"convention","message":"Dependencies should be sorted in an alphabetical order within their section of the gemspec. Dependency `a` should appear before `b`.","correctable":true,"safe":true,"edits":[[76,76,"  s.add_development_dependency 'a'\n"],[111,146,""]]}]}
+]
+}

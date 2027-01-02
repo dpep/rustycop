@@ -1,0 +1,1 @@
+#--- {"source": "File.expand_path(File.dirname(__FILE__))\n::File.dirname(::File.realpath(__FILE__))\nFile.expand_path(File.dirname(__FILE__), a)\nFile.dirname(File.dirname(__FILE__))\nFile.dirname(File.realpath('__FILE__'))\nFile&.expand_path(File.dirname(__FILE__))\nFile.expand_path File.dirname __FILE__\n"}

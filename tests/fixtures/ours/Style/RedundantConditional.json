@@ -1,0 +1,52 @@
+{
+"cop": "Style/RedundantConditional",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/RedundantConditional.rb:1", "ruby": "3.4",
+"source": [
+"a == b ? true : false",
+"if a > b",
+"  false",
+"else",
+"  true",
+"end",
+"if c",
+"  d",
+"elsif a <= é",
+"  true",
+"else",
+"  false",
+"end",
+"unless a == b then true else false end",
+"a.==(b) ? true : false",
+"a&.==(b) ? true : false",
+"a ? true : false",
+"!a ? true : false",
+"a != b ? true : true",
+"a <=> b ? true : false",
+"a == b && c ? true : false",
+"true if a == b",
+"(a == b) ? true : false",
+"a =~ b ? true : false",
+""],
+"offenses": [
+{"at":[1,1,1,21,21],"severity":"convention","message":"This conditional expression can just be replaced by `a == b`.","correctable":true,"safe":true,"edits":[[0,21,"a == b"]]},
+{"at":[2,1,6,3,32],"severity":"convention","message":"This conditional expression can just be replaced by `!(a > b)`.","correctable":true,"safe":true,"edits":[[22,54,"!(a > b)"]]},
+{"at":[9,1,12,7,32],"severity":"convention","message":"This conditional expression can just be replaced by `\nelse\n  a <= é`.","correctable":true,"safe":true,"edits":[[64,96,"else\n  a <= é"]]},
+{"at":[14,1,14,38,38],"severity":"convention","message":"This conditional expression can just be replaced by `!(a == b)`.","correctable":true,"safe":true,"edits":[[101,139,"!(a == b)"]]},
+{"at":[15,1,15,22,22],"severity":"convention","message":"This conditional expression can just be replaced by `a.==(b)`.","correctable":true,"safe":true,"edits":[[140,162,"a.==(b)"]]}]},
+{"spec": "ours/Style/RedundantConditional.rb:2", "ruby": "3.4",
+"source": [
+"  x = if a",
+"    1",
+"  elsif b.c",
+"    2",
+"  elsif b === c then false else true end",
+""],
+"offenses": [{"at":[5,3,5,36,34],"severity":"convention","message":"This conditional expression can just be replaced by `\nelse\n    !(b === c)`.","correctable":true,"safe":true,"edits":[[37,71,"else\n    !(b === c)"]]}]}
+]
+}

@@ -1,0 +1,28 @@
+{
+"cop": "Lint/IdentityComparison",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/IdentityComparison.rb:1", "ruby": "3.4",
+"source": [
+"a.object_id == b.object_id",
+"a.object_id != b.c(1).object_id",
+"object_id == a.object_id",
+"a.object_id == object_id",
+"a&.object_id == b.object_id",
+"a.object_id(1) == b.object_id",
+"a.object_id === b.object_id",
+"a.object_id.==(é.object_id)",
+"a.object_id&.==(b.object_id)",
+"a.b + c.object_id == (d).object_id",
+"!a.object_id == b.object_id",
+""],
+"offenses": [
+{"at":[1,1,1,26,26],"severity":"warning","message":"Use `equal?` instead of `==` when comparing `object_id`.","correctable":true,"safe":true,"edits":[[0,26,"a.equal?(b)"]]},
+{"at":[2,1,2,31,31],"severity":"warning","message":"Use `!equal?` instead of `!=` when comparing `object_id`.","correctable":true,"safe":true,"edits":[[27,58,"!a.equal?(b.c(1))"]]},
+{"at":[8,1,8,27,27],"severity":"warning","message":"Use `equal?` instead of `==` when comparing `object_id`.","correctable":true,"safe":true,"edits":[[195,222,"a.equal?(é)"]]}]}
+]
+}

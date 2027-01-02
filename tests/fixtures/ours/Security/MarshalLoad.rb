@@ -1,0 +1,1 @@
+#--- {"source": "Marshal.load(a)\n::Marshal.restore(a, b)\nMarshal.load(a, b, c)\nMarshal.load\nMarshal.load(Marshal.dump(a))\nMarshal.load(::Marshal.dump(a), b)\nMarshal.load(a, Marshal.dump(b))\nA::Marshal.load(a)\nMarshal&.load(a)\nMarshal.load(Marshal&.dump(a))\n"}

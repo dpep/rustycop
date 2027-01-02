@@ -1,0 +1,29 @@
+{
+"cop": "Lint/TrailingCommaInAttributeDeclaration",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/TrailingCommaInAttributeDeclaration.rb:1", "ruby": "3.4",
+"source": [
+"attr_reader :a, def b",
+"  1",
+"end",
+"attr_accessor :a , :b  ,",
+"",
+" def self.c; end",
+"attr_writer def b; end",
+"attr :é, def b() = 1",
+"a.attr_reader :a, def b; end",
+"attr_reader(:a, def b; end)",
+"attr_reader :a, :b",
+""],
+"offenses": [
+{"at":[1,15,1,15,1],"severity":"warning","message":"Avoid leaving a trailing comma in attribute declarations.","correctable":true,"safe":true,"edits":[[14,15,""]]},
+{"at":[4,24,4,24,1],"severity":"warning","message":"Avoid leaving a trailing comma in attribute declarations.","correctable":true,"safe":true,"edits":[[53,54,""]]},
+{"at":[8,8,8,8,1],"severity":"warning","message":"Avoid leaving a trailing comma in attribute declarations.","correctable":true,"safe":true,"edits":[[103,104,""]]},
+{"at":[10,15,10,15,1],"severity":"warning","message":"Avoid leaving a trailing comma in attribute declarations.","correctable":true,"safe":true,"edits":[[160,161,""]]}]}
+]
+}

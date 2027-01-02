@@ -1,0 +1,1 @@
+#--- {"source": "include A\nextend A, B::C\nif a\n  prepend A\nend\nbegin\n  include B\nend\ndef a\n  include B\nend\ndef self.a\n  include B\nend\na { include A }\ninclude a\nself.include A\ninclude A, b\ninclude\na = include(A)\n(include A)\nclass A\n  include B\nend\n"}

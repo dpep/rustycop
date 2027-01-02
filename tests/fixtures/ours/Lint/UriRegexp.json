@@ -1,0 +1,30 @@
+{
+"cop": "Lint/UriRegexp",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/UriRegexp.rb:1", "ruby": "3.3",
+"source": [
+"URI.regexp",
+"::URI.regexp('http')",
+"URI.regexp(%w[a b], c)",
+"URI&.regexp",
+"A::URI.regexp",
+"regexp",
+"URI.regexp é",
+""],
+"offenses": [
+{"at":[1,5,1,10,6],"severity":"warning","message":"`URI.regexp` is obsolete and should not be used. Instead, use `URI::DEFAULT_PARSER.make_regexp`.","correctable":true,"safe":true,"edits":[[0,10,"URI::DEFAULT_PARSER.make_regexp"]]},
+{"at":[2,7,2,12,6],"severity":"warning","message":"`::URI.regexp('http')` is obsolete and should not be used. Instead, use `::URI::DEFAULT_PARSER.make_regexp('http')`.","correctable":true,"safe":true,"edits":[[11,31,"::URI::DEFAULT_PARSER.make_regexp('http')"]]},
+{"at":[3,5,3,10,6],"severity":"warning","message":"`URI.regexp(%w[a b], c)` is obsolete and should not be used. Instead, use `URI::DEFAULT_PARSER.make_regexp(%w[a b])`.","correctable":true,"safe":true,"edits":[[32,54,"URI::DEFAULT_PARSER.make_regexp(%w[a b])"]]},
+{"at":[7,5,7,10,6],"severity":"warning","message":"`URI.regexp é` is obsolete and should not be used. Instead, use `URI::DEFAULT_PARSER.make_regexp(é)`.","correctable":true,"safe":true,"edits":[[88,100,"URI::DEFAULT_PARSER.make_regexp(é)"]]}]},
+{"spec": "ours/Lint/UriRegexp.rb:2", "ruby": "3.4",
+"source": [
+"URI.regexp(a) =~ b",
+""],
+"offenses": [{"at":[1,5,1,10,6],"severity":"warning","message":"`URI.regexp(a)` is obsolete and should not be used. Instead, use `URI::RFC2396_PARSER.make_regexp(a)`.","correctable":true,"safe":true,"edits":[[0,13,"URI::RFC2396_PARSER.make_regexp(a)"]]}]}
+]
+}

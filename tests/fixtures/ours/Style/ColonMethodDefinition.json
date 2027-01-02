@@ -1,0 +1,21 @@
+{
+"cop": "Style/ColonMethodDefinition",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/ColonMethodDefinition.rb:1", "ruby": "3.4",
+"source": [
+"def self::a; end",
+"def a::b(c) = d",
+"def self.a; end",
+"def é::b; end",
+""],
+"offenses": [
+{"at":[1,9,1,10,2],"severity":"convention","message":"Do not use `::` for defining class methods.","correctable":true,"safe":true,"edits":[[8,10,"."]]},
+{"at":[2,6,2,7,2],"severity":"convention","message":"Do not use `::` for defining class methods.","correctable":true,"safe":true,"edits":[[22,24,"."]]},
+{"at":[4,6,4,7,2],"severity":"convention","message":"Do not use `::` for defining class methods.","correctable":true,"safe":true,"edits":[[54,56,"."]]}]}
+]
+}

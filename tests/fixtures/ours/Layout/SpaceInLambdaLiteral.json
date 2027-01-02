@@ -1,0 +1,51 @@
+{
+"cop": "Layout/SpaceInLambdaLiteral",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "require_no_space",
+"SupportedStyles": ["require_no_space","require_space"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Layout/SpaceInLambdaLiteral.rb:1", "ruby": "3.4",
+"source": [
+"-> (a) { }",
+"->(a) { }",
+"->  a, b { }",
+"->a { }",
+"-> { }",
+"->() { }",
+"-> () { }",
+"->(;a) { }",
+"lambda { |a| }",
+"-> (é) do",
+"end",
+"-> \\",
+"  (a) { }",
+"a(-> (b) { }, 1)",
+""],
+"offenses": [
+{"at":[1,3,1,3,1],"severity":"convention","message":"Do not use spaces between `->` and `(` in lambda literals.","correctable":true,"safe":true,"edits":[[2,3,""]]},
+{"at":[3,3,3,4,2],"severity":"convention","message":"Do not use spaces between `->` and `(` in lambda literals.","correctable":true,"safe":true,"edits":[[23,25,""]]},
+{"at":[10,3,10,3,1],"severity":"convention","message":"Do not use spaces between `->` and `(` in lambda literals.","correctable":true,"safe":true,"edits":[[96,97,""]]},
+{"at":[12,3,13,2,5],"severity":"convention","message":"Do not use spaces between `->` and `(` in lambda literals.","correctable":true,"safe":true,"edits":[[110,115,""]]},
+{"at":[14,5,14,5,1],"severity":"convention","message":"Do not use spaces between `->` and `(` in lambda literals.","correctable":true,"safe":true,"edits":[[127,128,""]]}]},
+{"spec": "ours/Layout/SpaceInLambdaLiteral.rb:2", "ruby": "3.4", "config": {"Layout/SpaceInLambdaLiteral":{"EnforcedStyle":"require_space"}},
+"source": [
+"->(a) { }",
+"-> (a) { }",
+"->a { }",
+"->(a, b = 1) do",
+"end",
+"->(é) { ->(b) { } }",
+"-> { _1 }",
+""],
+"offenses": [
+{"at":[1,1,1,5,5],"severity":"convention","message":"Use a space between `->` and `(` in lambda literals.","correctable":true,"safe":true,"edits":[[2,2," "]]},
+{"at":[3,1,3,3,3],"severity":"convention","message":"Use a space between `->` and `(` in lambda literals.","correctable":true,"safe":true,"edits":[[23,23," "]]},
+{"at":[4,1,4,12,12],"severity":"convention","message":"Use a space between `->` and `(` in lambda literals.","correctable":true,"safe":true,"edits":[[31,31," "]]},
+{"at":[6,1,6,5,5],"severity":"convention","message":"Use a space between `->` and `(` in lambda literals.","correctable":true,"safe":true,"edits":[[51,51," "]]},
+{"at":[6,9,6,13,5],"severity":"convention","message":"Use a space between `->` and `(` in lambda literals.","correctable":true,"safe":true,"edits":[[59,59," "]]}]}
+]
+}

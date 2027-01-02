@@ -1,0 +1,28 @@
+{
+"cop": "Security/MarshalLoad",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Security/MarshalLoad.rb:1", "ruby": "3.4",
+"source": [
+"Marshal.load(a)",
+"::Marshal.restore(a, b)",
+"Marshal.load(a, b, c)",
+"Marshal.load",
+"Marshal.load(Marshal.dump(a))",
+"Marshal.load(::Marshal.dump(a), b)",
+"Marshal.load(a, Marshal.dump(b))",
+"A::Marshal.load(a)",
+"Marshal&.load(a)",
+"Marshal.load(Marshal&.dump(a))",
+""],
+"offenses": [
+{"at":[1,9,1,12,4],"severity":"warning","message":"Avoid using `Marshal.load`.","correctable":false},
+{"at":[2,11,2,17,7],"severity":"warning","message":"Avoid using `Marshal.restore`.","correctable":false},
+{"at":[7,9,7,12,4],"severity":"warning","message":"Avoid using `Marshal.load`.","correctable":false},
+{"at":[10,9,10,12,4],"severity":"warning","message":"Avoid using `Marshal.load`.","correctable":false}]}
+]
+}

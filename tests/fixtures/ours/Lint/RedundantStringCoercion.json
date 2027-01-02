@@ -1,0 +1,73 @@
+{
+"cop": "Lint/RedundantStringCoercion",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/RedundantStringCoercion.rb:1", "ruby": "3.4",
+"source": [
+"\"#{a.to_s} #{b; c&.to_s} #{to_s} #{d.to_s(1)} #{}\"",
+"`#{a.to_s}`",
+"/#{é.to_s}/",
+":\"#{a.to_s { }}\"",
+"puts a.to_s, b.to_s, to_s",
+"warn(a.to_s, c: d.to_s)",
+"puts(*a.to_s)",
+"a.puts b.to_s",
+"print a.to_s()",
+"%W[#{a.to_s}]",
+"\"#{a.to_s.to_s}\"",
+""],
+"offenses": [
+{"at":[1,6,1,9,4],"severity":"warning","message":"Redundant use of `Object#to_s` in interpolation.","correctable":true,"safe":true,"edits":[[4,9,""]]},
+{"at":[1,20,1,23,4],"severity":"warning","message":"Redundant use of `Object#to_s` in interpolation.","correctable":true,"safe":true,"edits":[[17,23,""]]},
+{"at":[1,28,1,31,4],"severity":"warning","message":"Use `self` instead of `Object#to_s` in interpolation.","correctable":true,"safe":true,"edits":[[27,31,"self"]]},
+{"at":[2,6,2,9,4],"severity":"warning","message":"Redundant use of `Object#to_s` in interpolation.","correctable":true,"safe":true,"edits":[[55,60,""]]},
+{"at":[3,6,3,9,4],"severity":"warning","message":"Redundant use of `Object#to_s` in interpolation.","correctable":true,"safe":true,"edits":[[67,72,""]]},
+{"at":[5,8,5,11,4],"severity":"warning","message":"Redundant use of `Object#to_s` in `puts`.","correctable":true,"safe":true,"edits":[[98,103,""]]},
+{"at":[5,16,5,19,4],"severity":"warning","message":"Redundant use of `Object#to_s` in `puts`.","correctable":true,"safe":true,"edits":[[106,111,""]]},
+{"at":[5,22,5,25,4],"severity":"warning","message":"Use `self` instead of `Object#to_s` in `puts`.","correctable":true,"safe":true,"edits":[[113,117,"self"]]},
+{"at":[6,8,6,11,4],"severity":"warning","message":"Redundant use of `Object#to_s` in `warn`.","correctable":true,"safe":true,"edits":[[124,129,""]]},
+{"at":[9,9,9,12,4],"severity":"warning","message":"Redundant use of `Object#to_s` in `print`.","correctable":true,"safe":true,"edits":[[177,184,""]]},
+{"at":[10,8,10,11,4],"severity":"warning","message":"Redundant use of `Object#to_s` in interpolation.","correctable":true,"safe":true,"edits":[[191,196,""]]},
+{"at":[11,11,11,14,4],"severity":"warning","message":"Redundant use of `Object#to_s` in interpolation.","correctable":true,"safe":true,"edits":[[208,213,""]]}]},
+{"spec": "ours/Lint/RedundantStringCoercion.rb:2", "ruby": "3.4",
+"source": [
+"\"#{a <<~B.to_s}\"",
+"  c",
+"B",
+"puts <<~A.to_s",
+"  b",
+"A",
+"puts <<~A",
+"  #{b.to_s}",
+"A",
+"puts a(<<~A).to_s",
+"  b",
+"A",
+"puts \"a",
+"\".to_s",
+"puts a",
+"  .to_s # b",
+""],
+"offenses": [
+{"at":[4,11,4,14,4],"severity":"warning","message":"Redundant use of `Object#to_s` in `puts`.","correctable":true,"safe":true,"edits":[[32,37,""]]},
+{"at":[8,7,8,10,4],"severity":"warning","message":"Redundant use of `Object#to_s` in interpolation.","correctable":true,"safe":true,"edits":[[59,64,""]]},
+{"at":[10,14,10,17,4],"severity":"warning","message":"Redundant use of `Object#to_s` in `puts`.","correctable":true,"safe":true,"edits":[[80,85,""]]},
+{"at":[14,3,14,6,4],"severity":"warning","message":"Redundant use of `Object#to_s` in `puts`.","correctable":true,"safe":true,"edits":[[101,106,""]]},
+{"at":[16,4,16,7,4],"severity":"warning","message":"Redundant use of `Object#to_s` in `puts`.","correctable":true,"safe":true,"edits":[[113,121,""]]}]},
+{"spec": "ours/Lint/RedundantStringCoercion.rb:3", "ruby": "3.4",
+"source": [
+"puts <<~A .to_s",
+"A",
+"puts a(<<~A) .to_s",
+"  b",
+"A",
+""],
+"offenses": [
+{"at":[1,12,1,15,4],"severity":"warning","message":"Redundant use of `Object#to_s` in `puts`.","correctable":true,"safe":true,"edits":[[10,15,""]]},
+{"at":[3,15,3,18,4],"severity":"warning","message":"Redundant use of `Object#to_s` in `puts`.","correctable":true,"safe":true,"edits":[[31,36,""]]}]}
+]
+}

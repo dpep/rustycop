@@ -1,0 +1,41 @@
+{
+"cop": "Style/MultilineWhenThen",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/MultilineWhenThen.rb:1", "ruby": "3.4",
+"source": [
+"case a",
+"when b then",
+"  c",
+"when b,",
+"  c then",
+"  d",
+"when 1.. then",
+"  e",
+"when (1..) then",
+"  e",
+"when f then g",
+"when h then",
+"when i # j",
+"  then k",
+"when é   then # l",
+"  m",
+"when 1, [2..] then",
+"  n",
+"when [3, 4..],",
+"  5.. then",
+"end",
+""],
+"offenses": [
+{"at":[2,8,2,11,4],"severity":"convention","message":"Do not use `then` for multiline `when` statement.","correctable":true,"safe":true,"edits":[[13,18,""]]},
+{"at":[9,12,9,15,4],"severity":"convention","message":"Do not use `then` for multiline `when` statement.","correctable":true,"safe":true,"edits":[[72,77,""]]},
+{"at":[12,8,12,11,4],"severity":"convention","message":"Do not use `then` for multiline `when` statement.","correctable":true,"safe":true,"edits":[[102,107,""]]},
+{"at":[14,3,14,6,4],"severity":"convention","message":"Do not use `then` for multiline `when` statement.","correctable":true,"safe":true,"edits":[[119,125,""]]},
+{"at":[15,10,15,13,4],"severity":"convention","message":"Do not use `then` for multiline `when` statement.","correctable":true,"safe":true,"edits":[[134,141,""]]},
+{"at":[17,15,17,18,4],"severity":"convention","message":"Do not use `then` for multiline `when` statement.","correctable":true,"safe":true,"edits":[[163,168,""]]}]}
+]
+}

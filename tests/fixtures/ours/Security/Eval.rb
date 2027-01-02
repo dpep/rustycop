@@ -1,0 +1,1 @@
+#--- {"source": "eval a\neval(\"#{1}\")\neval(\"#{a}\")\neval(\"a\")\neval(\"a\" \"b\")\neval\nbinding.eval(a)\nbinding(1).eval(a)\nKernel.eval a\n::Kernel.eval(a, b)\nself.eval(a)\na&.eval(b)\neval(*a)\neval(<<~A)\n  b #{c}\nA\neval(`a`)\neval(\"#{[1, {a: nil}]}\")\n"}

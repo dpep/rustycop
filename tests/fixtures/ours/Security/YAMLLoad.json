@@ -1,0 +1,32 @@
+{
+"cop": "Security/YAMLLoad",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Security/YAMLLoad.rb:1", "ruby": "3.0",
+"source": [
+"YAML.load(a)",
+"::YAML.load a",
+"YAML&.load(a)",
+"A::YAML.load(a)",
+"YAML.load_file(a)",
+"YAML.load",
+"Psych.load(a)",
+"YAML.load(é)",
+""],
+"offenses": [
+{"at":[1,6,1,9,4],"severity":"warning","message":"Prefer using `YAML.safe_load` over `YAML.load`.","correctable":true,"safe":false,"edits":[[5,9,"safe_load"]]},
+{"at":[2,8,2,11,4],"severity":"warning","message":"Prefer using `YAML.safe_load` over `YAML.load`.","correctable":true,"safe":false,"edits":[[20,24,"safe_load"]]},
+{"at":[6,6,6,9,4],"severity":"warning","message":"Prefer using `YAML.safe_load` over `YAML.load`.","correctable":true,"safe":false,"edits":[[80,84,"safe_load"]]},
+{"at":[8,6,8,9,4],"severity":"warning","message":"Prefer using `YAML.safe_load` over `YAML.load`.","correctable":true,"safe":false,"edits":[[104,108,"safe_load"]]}]},
+{"spec": "ours/Security/YAMLLoad.rb:2", "ruby": "3.1",
+"source": [
+"YAML.load(a)",
+""],
+"offenses": []}
+]
+}

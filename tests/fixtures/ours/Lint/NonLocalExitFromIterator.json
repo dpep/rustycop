@@ -1,0 +1,49 @@
+{
+"cop": "Lint/NonLocalExitFromIterator",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/NonLocalExitFromIterator.rb:1", "ruby": "3.4",
+"source": [
+"a.each do |b|",
+"  return",
+"  return 1",
+"  return if c",
+"  d { return }",
+"  e.f { return }",
+"  g { |h| return }",
+"  -> { return }",
+"  ->(x) { return }",
+"end",
+"a.b { _1; return }",
+"a.b { it; return }",
+"a&.b { |c| return }",
+"a.b { |;c| return }",
+"a.b { || return }",
+"a.b { |(c, d)| return }",
+"a.b { |**nil| return }",
+"a.b { |c| lambda { return } }",
+"a.b { |c| define_method(:d) { return } }",
+"a.b { |c| d.define_method(:d, e) { |f| return } }",
+"a.b { |c| def d; return; end }",
+"super { |c| return }",
+"a.b { |c| d { |e| return } }",
+""],
+"offenses": [
+{"at":[2,3,2,8,6],"severity":"warning","message":"Non-local exit from iterator, without return value. `next`, `break`, `Array#find`, `Array#any?`, etc. is preferred.","correctable":false},
+{"at":[4,3,4,8,6],"severity":"warning","message":"Non-local exit from iterator, without return value. `next`, `break`, `Array#find`, `Array#any?`, etc. is preferred.","correctable":false},
+{"at":[5,7,5,12,6],"severity":"warning","message":"Non-local exit from iterator, without return value. `next`, `break`, `Array#find`, `Array#any?`, etc. is preferred.","correctable":false},
+{"at":[6,9,6,14,6],"severity":"warning","message":"Non-local exit from iterator, without return value. `next`, `break`, `Array#find`, `Array#any?`, etc. is preferred.","correctable":false},
+{"at":[7,11,7,16,6],"severity":"warning","message":"Non-local exit from iterator, without return value. `next`, `break`, `Array#find`, `Array#any?`, etc. is preferred.","correctable":false},
+{"at":[11,11,11,16,6],"severity":"warning","message":"Non-local exit from iterator, without return value. `next`, `break`, `Array#find`, `Array#any?`, etc. is preferred.","correctable":false},
+{"at":[12,11,12,16,6],"severity":"warning","message":"Non-local exit from iterator, without return value. `next`, `break`, `Array#find`, `Array#any?`, etc. is preferred.","correctable":false},
+{"at":[13,12,13,17,6],"severity":"warning","message":"Non-local exit from iterator, without return value. `next`, `break`, `Array#find`, `Array#any?`, etc. is preferred.","correctable":false},
+{"at":[14,12,14,17,6],"severity":"warning","message":"Non-local exit from iterator, without return value. `next`, `break`, `Array#find`, `Array#any?`, etc. is preferred.","correctable":false},
+{"at":[16,16,16,21,6],"severity":"warning","message":"Non-local exit from iterator, without return value. `next`, `break`, `Array#find`, `Array#any?`, etc. is preferred.","correctable":false},
+{"at":[20,40,20,45,6],"severity":"warning","message":"Non-local exit from iterator, without return value. `next`, `break`, `Array#find`, `Array#any?`, etc. is preferred.","correctable":false},
+{"at":[23,19,23,24,6],"severity":"warning","message":"Non-local exit from iterator, without return value. `next`, `break`, `Array#find`, `Array#any?`, etc. is preferred.","correctable":false}]}
+]
+}

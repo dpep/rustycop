@@ -1,0 +1,1 @@
+#--- {"source": "def a()\n  b\nend\ndef a() b end\ndef a(); b; end\ndef a() = b\ndef a()= b\ndef a() \\\n  = b\ndef a()\n  = b\ndef self.é( )\n  c\nend\ndef a(\n)\nend\ndef a() end\ndef a; end\ndef a() # b\nend\ndef a(  );end\ndef a(b)\nend\ndef a()  =b\ndef a()\t= b\n"}

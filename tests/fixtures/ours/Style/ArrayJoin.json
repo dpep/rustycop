@@ -1,0 +1,28 @@
+{
+"cop": "Style/ArrayJoin",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/ArrayJoin.rb:1", "ruby": "3.4",
+"source": [
+"%w[a b] * \",\"",
+"[a] * 'b' * 2",
+"[a] * b",
+"[a]&.*('b')",
+"[a].*('b')",
+"a * 'b'",
+"[] * \"#{c}\"",
+"[a] * __FILE__",
+"[é] * 'é'",
+""],
+"offenses": [
+{"at":[1,9,1,9,1],"severity":"convention","message":"Favor `Array#join` over `Array#*`.","correctable":true,"safe":true,"edits":[[0,13,"%w[a b].join(\",\")"]]},
+{"at":[2,5,2,5,1],"severity":"convention","message":"Favor `Array#join` over `Array#*`.","correctable":true,"safe":true,"edits":[[14,23,"[a].join('b')"]]},
+{"at":[5,5,5,5,1],"severity":"convention","message":"Favor `Array#join` over `Array#*`.","correctable":true,"safe":true,"edits":[[48,58,"[a].join('b')"]]},
+{"at":[8,5,8,5,1],"severity":"convention","message":"Favor `Array#join` over `Array#*`.","correctable":true,"safe":true,"edits":[[79,93,"[a].join(__FILE__)"]]},
+{"at":[9,5,9,5,1],"severity":"convention","message":"Favor `Array#join` over `Array#*`.","correctable":true,"safe":true,"edits":[[94,103,"[é].join('é')"]]}]}
+]
+}

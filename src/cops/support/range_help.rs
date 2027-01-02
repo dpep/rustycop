@@ -114,6 +114,17 @@ pub fn by_whole_lines_with_newline(cx: &Cx<'_>, at: impl Into<Span>) -> Span {
     Span::new(lines.start, end)
 }
 
+/// From the column where the node starts to the one where it ends, both on its first line:
+/// where `source_range(buffer, line, column...last_column)` is.
+pub fn columns_on_first_line(cx: &Cx<'_>, node: Node<'_>) -> Span {
+    let Span { start, end } = node.span();
+    if node.is_single_line() {
+        return node.span();
+    }
+    let size = i64::from(cx.column(end)) - i64::from(cx.column(start));
+    Span::new(start, offset_by(cx, start, size.max(0)))
+}
+
 /// What to remove with a statement: its whole lines, with a comment after it
 /// and the newline, when no other code is on them. Otherwise the statement and
 /// the spaces after it.

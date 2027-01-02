@@ -1,0 +1,33 @@
+{
+"cop": "Style/OptionalBooleanParameter",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AllowedMethods": ["respond_to_missing?"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/OptionalBooleanParameter.rb:1", "ruby": "3.4",
+"source": [
+"def a(b = !true, c = (true), d = nil); end",
+"def a(é = true); end",
+"def respond_to_missing?(a, b = false); end",
+"def self.a(b  =  false) = c",
+""],
+"offenses": [
+{"at":[2,7,2,14,8],"severity":"convention","message":"Prefer keyword arguments for arguments with a boolean default value; use `é: true` instead of `é = true`.","correctable":false},
+{"at":[4,12,4,22,11],"severity":"convention","message":"Prefer keyword arguments for arguments with a boolean default value; use `b: false` instead of `b  =  false`.","correctable":false}]},
+{"spec": "ours/Style/OptionalBooleanParameter.rb:2", "ruby": "3.4", "config": {"Style/OptionalBooleanParameter":{"AllowedMethods":["a"]}},
+"source": [
+"def a(b = true); end",
+"def b(c = true); end",
+""],
+"offenses": [{"at":[2,7,2,14,8],"severity":"convention","message":"Prefer keyword arguments for arguments with a boolean default value; use `c: true` instead of `c = true`.","correctable":false}]},
+{"spec": "ours/Style/OptionalBooleanParameter.rb:3", "ruby": "3.4", "config": {"Style/OptionalBooleanParameter":{"AllowedMethods":null}},
+"source": [
+"def a(b = true); end",
+""],
+"offenses": [{"at":[1,7,1,14,8],"severity":"convention","message":"Prefer keyword arguments for arguments with a boolean default value; use `b: true` instead of `b = true`.","correctable":false}]}
+]
+}

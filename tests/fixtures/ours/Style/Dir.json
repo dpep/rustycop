@@ -1,0 +1,24 @@
+{
+"cop": "Style/Dir",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/Dir.rb:1", "ruby": "3.4",
+"source": [
+"File.expand_path(File.dirname(__FILE__))",
+"::File.dirname(::File.realpath(__FILE__))",
+"File.expand_path(File.dirname(__FILE__), a)",
+"File.dirname(File.dirname(__FILE__))",
+"File.dirname(File.realpath('__FILE__'))",
+"File&.expand_path(File.dirname(__FILE__))",
+"File.expand_path File.dirname __FILE__",
+""],
+"offenses": [
+{"at":[1,1,1,40,40],"severity":"convention","message":"Use `__dir__` to get an absolute path to the current file's directory.","correctable":true,"safe":true,"edits":[[0,40,"__dir__"]]},
+{"at":[2,1,2,41,41],"severity":"convention","message":"Use `__dir__` to get an absolute path to the current file's directory.","correctable":true,"safe":true,"edits":[[41,82,"__dir__"]]},
+{"at":[7,1,7,38,38],"severity":"convention","message":"Use `__dir__` to get an absolute path to the current file's directory.","correctable":true,"safe":true,"edits":[[246,284,"__dir__"]]}]}
+]
+}

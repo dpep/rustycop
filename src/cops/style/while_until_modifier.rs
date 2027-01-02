@@ -1,11 +1,11 @@
+//! Adapted from RuboCop's `style/while_until_modifier.rb` (MIT, Copyright (c) Bozhidar Batsov).
+
 use crate::cops::support::statement_modifier::StatementModifier;
 use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Part};
 
-const NAME: &str = "Style/WhileUntilModifier";
-
 pub(crate) fn def() -> CopDef {
-    CopDef::new(NAME, |config| {
-        let modifier = StatementModifier::new(NAME, config)?;
+    CopDef::new("Style/WhileUntilModifier", |config| {
+        let modifier = StatementModifier::new("Style/WhileUntilModifier", config)?;
         Ok(WhileUntilModifier { modifier })
     })
 }
@@ -20,19 +20,16 @@ impl Cop for WhileUntilModifier {
     }
 
     fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
-        let (Some(keyword), Some(body)) = (node.loc(Part::Keyword), node.body()) else {
-            return;
-        };
-        if body.kind().is_conditional()
-            || body.kind() == Kind::Kwbegin
-            || !self.modifier.fits_as_modifier(cx, node)
-        {
+        let is_statement =
+            |body: Node<'_>| !body.kind().is_conditional() && body.kind() != Kind::Kwbegin;
+        if !node.body().is_some_and(is_statement) || !self.modifier.fits_as_modifier(cx, node) {
             return;
         }
-        let message = format!(
-            "Favor modifier `{}` usage when having a single-line body.",
-            cx.text(keyword)
-        );
+        let Some(keyword) = node.loc(Part::Keyword) else {
+            return;
+        };
+        let name = cx.text(keyword);
+        let message = format!("Favor modifier `{name}` usage when having a single-line body.");
         cx.offense_with_fix(keyword, message, |fixer, cx| {
             fixer.replace(node, self.modifier.modifier_form(cx, node));
         });

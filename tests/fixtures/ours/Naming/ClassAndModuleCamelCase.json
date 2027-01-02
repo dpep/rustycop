@@ -1,0 +1,53 @@
+{
+"cop": "Naming/ClassAndModuleCamelCase",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AllowedNames": ["module_parent"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Naming/ClassAndModuleCamelCase.rb:1", "ruby": "3.4",
+"source": [
+"class A_B < C; end",
+"module A::B_c; end",
+"class module_parent::A; end",
+"class A_b::C; end",
+"class module_parent::A_b; end",
+"module a_b::C; end",
+"class É_a; end",
+"class Getter_b; end",
+""],
+"offenses": [
+{"at":[1,7,1,9,3],"severity":"convention","message":"Use CamelCase for classes and modules.","correctable":false},
+{"at":[2,8,2,13,6],"severity":"convention","message":"Use CamelCase for classes and modules.","correctable":false},
+{"at":[4,7,4,12,6],"severity":"convention","message":"Use CamelCase for classes and modules.","correctable":false},
+{"at":[5,7,5,24,18],"severity":"convention","message":"Use CamelCase for classes and modules.","correctable":false},
+{"at":[6,8,6,13,6],"severity":"convention","message":"Use CamelCase for classes and modules.","correctable":false},
+{"at":[7,7,7,9,3],"severity":"convention","message":"Use CamelCase for classes and modules.","correctable":false},
+{"at":[8,7,8,14,8],"severity":"convention","message":"Use CamelCase for classes and modules.","correctable":false}]},
+{"spec": "ours/Naming/ClassAndModuleCamelCase.rb:2", "ruby": "3.4", "config": {"Naming/ClassAndModuleCamelCase":{"AllowedNames":["A_b","_d"]}},
+"source": [
+"class A_b; end",
+"class A_b_c; end",
+"class A_d; end",
+""],
+"offenses": [{"at":[2,7,2,11,5],"severity":"convention","message":"Use CamelCase for classes and modules.","correctable":false}]},
+{"spec": "ours/Naming/ClassAndModuleCamelCase.rb:3", "ruby": "3.4", "config": {"Naming/ClassAndModuleCamelCase":{"AllowedNames":[]}},
+"source": [
+"class A_b; end",
+""],
+"offenses": [{"at":[1,7,1,9,3],"severity":"convention","message":"Use CamelCase for classes and modules.","correctable":false}]},
+{"spec": "ours/Naming/ClassAndModuleCamelCase.rb:4", "ruby": "3.4", "config": {"Naming/ClassAndModuleCamelCase":{"AllowedNames":["A_b","(?<!b)É_"]}},
+"source": [
+"class A_bA_b_b; end",
+"class É_a; end",
+""],
+"offenses": [{"at":[1,7,1,14,8],"severity":"convention","message":"Use CamelCase for classes and modules.","correctable":false}]},
+{"spec": "ours/Naming/ClassAndModuleCamelCase.rb:5", "ruby": "3.4", "config": {"Naming/ClassAndModuleCamelCase":{"AllowedNames":[]}},
+"source": [
+"class É_a; end",
+""],
+"offenses": [{"at":[1,7,1,9,3],"severity":"convention","message":"Use CamelCase for classes and modules.","correctable":false}]}
+]
+}

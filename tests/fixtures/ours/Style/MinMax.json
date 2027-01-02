@@ -1,0 +1,34 @@
+{
+"cop": "Style/MinMax",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/MinMax.rb:1", "ruby": "3.4",
+"source": [
+"[a.min, a.max]",
+"return a.min, a.max",
+"return [a.min, a.max]",
+"x = a.min, a.max",
+"[a.b(1).min, a.b( 1 ).max]",
+"[min, max]",
+"[a.max, a.min]",
+"[a&.min, a&.max]",
+"[a.min(1), a.max]",
+"[a.min, a.max, 1]",
+"[é.min,",
+" é.max]",
+"[a.min, b.max]",
+"[a.min {}, a.max]",
+""],
+"offenses": [
+{"at":[1,1,1,14,14],"severity":"convention","message":"Use `a.minmax` instead of `[a.min, a.max]`.","correctable":true,"safe":true,"edits":[[0,14,"a.minmax"]]},
+{"at":[2,8,2,19,12],"severity":"convention","message":"Use `a.minmax` instead of `a.min, a.max`.","correctable":true,"safe":true,"edits":[[22,34,"a.minmax"]]},
+{"at":[3,8,3,21,14],"severity":"convention","message":"Use `a.minmax` instead of `[a.min, a.max]`.","correctable":true,"safe":true,"edits":[[42,56,"a.minmax"]]},
+{"at":[4,5,4,16,12],"severity":"convention","message":"Use `a.minmax` instead of `a.min, a.max`.","correctable":true,"safe":true,"edits":[[61,73,"a.minmax"]]},
+{"at":[5,1,5,26,26],"severity":"convention","message":"Use `a.b(1).minmax` instead of `[a.b(1).min, a.b( 1 ).max]`.","correctable":true,"safe":true,"edits":[[74,100,"a.b(1).minmax"]]},
+{"at":[11,1,12,7,15],"severity":"convention","message":"Use `é.minmax` instead of `[é.min,\n é.max]`.","correctable":true,"safe":true,"edits":[[180,195,"é.minmax"]]}]}
+]
+}

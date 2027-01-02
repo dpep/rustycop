@@ -1,0 +1,24 @@
+{
+"cop": "Lint/BigDecimalNew",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/BigDecimalNew.rb:1", "ruby": "3.4",
+"source": [
+"BigDecimal.new(a)",
+"::BigDecimal.new",
+"BigDecimal&.new(a)",
+"BigDecimal::new(1, 2)",
+"A::BigDecimal.new(a)",
+"BigDecimal.new '1'",
+""],
+"offenses": [
+{"at":[1,12,1,14,3],"severity":"warning","message":"`BigDecimal.new()` is deprecated. Use `BigDecimal()` instead.","correctable":true,"safe":true,"edits":[[10,11,""],[11,14,""]]},
+{"at":[2,14,2,16,3],"severity":"warning","message":"`BigDecimal.new()` is deprecated. Use `BigDecimal()` instead.","correctable":true,"safe":true,"edits":[[18,20,""],[30,31,""],[31,34,""]]},
+{"at":[4,13,4,15,3],"severity":"warning","message":"`BigDecimal.new()` is deprecated. Use `BigDecimal()` instead.","correctable":true,"safe":true,"edits":[[64,66,""],[66,69,""]]},
+{"at":[6,12,6,14,3],"severity":"warning","message":"`BigDecimal.new()` is deprecated. Use `BigDecimal()` instead.","correctable":true,"safe":true,"edits":[[107,108,""],[108,111,""]]}]}
+]
+}

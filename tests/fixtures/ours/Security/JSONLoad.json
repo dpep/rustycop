@@ -1,0 +1,32 @@
+{
+"cop": "Security/JSONLoad",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Security/JSONLoad.rb:1", "ruby": "3.4",
+"source": [
+"JSON.load(a)",
+"JSON.restore a, create_additions: false",
+"::JSON.load(a, nil, create_additions: true)",
+"JSON.load(a, nil, b: 1)",
+"JSON.load",
+"JSON.load(create_additions: 1)",
+"JSON.load(a, b, {c: {create_additions: 1}})",
+"JSON.load(a, b, 'create_additions' => 1)",
+"A::JSON.load(a)",
+"JSON&.load(a)",
+"JSON.load(a, [create_additions: 1])",
+"JSON.load(a, create_additions: 1, &b)",
+""],
+"offenses": [
+{"at":[1,6,1,9,4],"severity":"warning","message":"Prefer `JSON.parse` over `JSON.load`.","correctable":true,"safe":false,"edits":[[5,9,"parse"]]},
+{"at":[2,6,2,12,7],"severity":"warning","message":"Prefer `JSON.parse` over `JSON.restore`.","correctable":true,"safe":false,"edits":[[18,25,"parse"]]},
+{"at":[4,6,4,9,4],"severity":"warning","message":"Prefer `JSON.parse` over `JSON.load`.","correctable":true,"safe":false,"edits":[[102,106,"parse"]]},
+{"at":[8,6,8,9,4],"severity":"warning","message":"Prefer `JSON.parse` over `JSON.load`.","correctable":true,"safe":false,"edits":[[211,215,"parse"]]},
+{"at":[12,6,12,9,4],"severity":"warning","message":"Prefer `JSON.parse` over `JSON.load`.","correctable":true,"safe":false,"edits":[[318,322,"parse"]]}]}
+]
+}

@@ -1,0 +1,35 @@
+{
+"cop": "Lint/EmptyEnsure",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/EmptyEnsure.rb:1", "ruby": "3.4",
+"source": [
+"def a",
+"  b",
+"ensure",
+"end",
+"begin; é; ensure; end",
+"a do",
+"  b",
+"rescue",
+"ensure # c",
+"end",
+""],
+"offenses": [
+{"at":[3,1,3,6,6],"severity":"warning","message":"Empty `ensure` block detected.","correctable":true,"safe":true,"edits":[[10,16,""]]},
+{"at":[5,11,5,16,6],"severity":"warning","message":"Empty `ensure` block detected.","correctable":true,"safe":true,"edits":[[31,37,""]]},
+{"at":[9,1,9,6,6],"severity":"warning","message":"Empty `ensure` block detected.","correctable":true,"safe":true,"edits":[[59,65,""]]}]},
+{"spec": "ours/Lint/EmptyEnsure.rb:2", "ruby": "3.4",
+"source": [
+"begin",
+"ensure",
+"  ()",
+"end",
+""],
+"offenses": []}
+]
+}

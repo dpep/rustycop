@@ -1,0 +1,31 @@
+{
+"cop": "Style/IfUnlessModifierOfIfUnless",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/IfUnlessModifierOfIfUnless.rb:1", "ruby": "3.4",
+"source": [
+"a if b unless c",
+"a unless b if c",
+"(a ? b : c) if d",
+"a ? b : c if d",
+"if a",
+"  b",
+"end if c",
+"a if b if c if d",
+"if a then é end unless b && c # d",
+"a if b while c",
+""],
+"offenses": [
+{"at":[1,8,1,13,6],"severity":"convention","message":"Avoid modifier `unless` after another conditional.","correctable":true,"safe":true,"edits":[[0,0,"unless c\n"],[6,6,"\nend"],[6,15,""]]},
+{"at":[2,12,2,13,2],"severity":"convention","message":"Avoid modifier `if` after another conditional.","correctable":true,"safe":true,"edits":[[16,16,"if c\n"],[26,26,"\nend"],[26,31,""]]},
+{"at":[4,11,4,12,2],"severity":"convention","message":"Avoid modifier `if` after another conditional.","correctable":true,"safe":true,"edits":[[49,49,"if d\n"],[58,58,"\nend"],[58,63,""]]},
+{"at":[7,5,7,6,2],"severity":"convention","message":"Avoid modifier `if` after another conditional.","correctable":true,"safe":true,"edits":[[64,64,"if c\n"],[76,76,"\nend"],[76,81,""]]},
+{"at":[8,13,8,14,2],"severity":"convention","message":"Avoid modifier `if` after another conditional.","correctable":true,"safe":true,"edits":[[82,82,"if d\n"],[93,93,"\nend"],[93,98,""]]},
+{"at":[8,8,8,9,2],"severity":"convention","message":"Avoid modifier `if` after another conditional.","correctable":true,"safe":true,"edits":[[82,82,"if c\n"],[88,88,"\nend"],[88,93,""]]},
+{"at":[9,17,9,22,6],"severity":"convention","message":"Avoid modifier `unless` after another conditional.","correctable":true,"safe":true,"edits":[[99,99,"unless b && c\n"],[114,114,"\nend"],[114,128,""]]}]}
+]
+}

@@ -1,0 +1,43 @@
+{
+"cop": "Lint/RegexpAsCondition",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/RegexpAsCondition.rb:1", "ruby": "3.4",
+"source": [
+"if /a/",
+"  b",
+"elsif !/a/",
+"end",
+"a if /b/ && !/c/i",
+"/a/ ? b : c",
+"while not /a/ do end",
+"if /#{/a/ ? 1 : 2}/ then b end",
+""],
+"offenses": [
+{"at":[1,4,1,6,3],"severity":"warning","message":"Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.","correctable":true,"safe":true,"edits":[[3,6,"/a/ =~ $_"]]},
+{"at":[3,8,3,10,3],"severity":"warning","message":"Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.","correctable":true,"safe":true,"edits":[[17,21,"!(/a/ =~ $_)"]]},
+{"at":[5,6,5,8,3],"severity":"warning","message":"Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.","correctable":true,"safe":true,"edits":[[31,34,"/b/ =~ $_"]]},
+{"at":[5,14,5,17,4],"severity":"warning","message":"Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.","correctable":true,"safe":true,"edits":[[38,43,"!(/c/i =~ $_)"]]},
+{"at":[6,1,6,3,3],"severity":"warning","message":"Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.","correctable":true,"safe":true,"edits":[[44,47,"/a/ =~ $_"]]},
+{"at":[7,11,7,13,3],"severity":"warning","message":"Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.","correctable":true,"safe":true,"edits":[[62,69,"!(/a/ =~ $_)"]]},
+{"at":[8,4,8,19,16],"severity":"warning","message":"Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.","correctable":true,"safe":true,"edits":[[80,96,"/#{/a/ ? 1 : 2}/ =~ $_"]]}]},
+{"spec": "ours/Lint/RegexpAsCondition.rb:2", "ruby": "3.4",
+"source": [
+"!/a/",
+"case a",
+"when b then !/c/",
+"end",
+"if a then b unless /é/ end",
+"if a == /b/ then c end",
+"if (/a/) || b then c end",
+""],
+"offenses": [
+{"at":[3,14,3,16,3],"severity":"warning","message":"Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.","correctable":true,"safe":true,"edits":[[24,28,"!(/c/ =~ $_)"]]},
+{"at":[5,20,5,22,3],"severity":"warning","message":"Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.","correctable":true,"safe":true,"edits":[[52,55,"/é/ =~ $_"]]},
+{"at":[7,5,7,7,3],"severity":"warning","message":"Do not use regexp literal as a condition. The regexp literal matches `$_` implicitly.","correctable":true,"safe":true,"edits":[[87,90,"/a/ =~ $_"]]}]}
+]
+}

@@ -1,0 +1,1 @@
+#--- {"source": "Struct.new(:count, :a, 'size', \"zip\")\nStruct.new('Count', 'count')\nStruct.new('count')\n::Struct.new(:[]=, :\"!~\", :é, keyword_init: true)\nStruct.new(*a, :hash) do\nend\nA::Struct.new(:hash)\nStruct&.new(:hash)\nStruct.new(:\"count\", :\"a#{b}\", \"\\x68ash\")\n"}

@@ -1,0 +1,1 @@
+#--- {"source": "[a.min, a.max]\nreturn a.min, a.max\nreturn [a.min, a.max]\nx = a.min, a.max\n[a.b(1).min, a.b( 1 ).max]\n[min, max]\n[a.max, a.min]\n[a&.min, a&.max]\n[a.min(1), a.max]\n[a.min, a.max, 1]\n[é.min,\n é.max]\n[a.min, b.max]\n[a.min {}, a.max]\n"}

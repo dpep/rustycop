@@ -1,0 +1,34 @@
+{
+"cop": "Style/WhileUntilDo",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/WhileUntilDo.rb:1", "ruby": "3.4",
+"source": [
+"while a do",
+"  b",
+"end",
+"until a  do # c",
+"end",
+"while a do b",
+"end",
+"while a",
+"  b",
+"end",
+"until (é) \\",
+"  do",
+"  b",
+"end",
+"for a in b do",
+" c",
+"end",
+""],
+"offenses": [
+{"at":[1,9,1,10,2],"severity":"convention","message":"Do not use `do` with multi-line `while`.","correctable":true,"safe":true,"edits":[[7,10,""]]},
+{"at":[4,10,4,11,2],"severity":"convention","message":"Do not use `do` with multi-line `until`.","correctable":true,"safe":true,"edits":[[26,30,""]]},
+{"at":[12,3,12,4,2],"severity":"convention","message":"Do not use `do` with multi-line `until`.","correctable":true,"safe":true,"edits":[[81,88,""]]}]}
+]
+}

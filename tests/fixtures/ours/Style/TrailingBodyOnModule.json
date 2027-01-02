@@ -1,0 +1,28 @@
+{
+"cop": "Style/TrailingBodyOnModule",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/TrailingBodyOnModule.rb:1", "ruby": "3.4",
+"source": [
+"module A; b; end",
+"module A b",
+"end",
+"module A::B; b # c",
+"  d",
+"end",
+"  module é::C; def a; end",
+"  end",
+"module A; class B",
+"end; end",
+""],
+"offenses": [
+{"at":[2,10,2,10,1],"severity":"convention","message":"Place the first line of module body on its own line.","correctable":true,"safe":true,"edits":[[26,26,"\n  "]]},
+{"at":[4,14,4,14,1],"severity":"convention","message":"Place the first line of module body on its own line.","correctable":true,"safe":true,"edits":[[32,32,"# c\n"],[43,44,""],[45,45,"\n  "],[47,50,""]]},
+{"at":[7,16,7,25,10],"severity":"convention","message":"Place the first line of module body on its own line.","correctable":true,"safe":true,"edits":[[72,73,""],[74,74,"\n    "]]},
+{"at":[9,11,10,3,11],"severity":"convention","message":"Place the first line of module body on its own line.","correctable":true,"safe":true,"edits":[[99,100,""],[101,101,"\n  "]]}]}
+]
+}

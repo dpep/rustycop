@@ -1,0 +1,30 @@
+{
+"cop": "Lint/PercentSymbolArray",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/PercentSymbolArray.rb:1", "ruby": "3.4",
+"source": [
+"%i[:a, b]",
+"%I[a, :#{b}, ,]",
+"%i[a b]",
+"%i[: , a]",
+"%i[:é, \"b\"]",
+"%i[a:b c,d]",
+"[:a, :b]",
+"%i[:a",
+" b,",
+" ::c,,]",
+"%I[:\\u0061 b]",
+""],
+"offenses": [
+{"at":[1,1,1,9,9],"severity":"warning","message":"Within `%i`/`%I`, ':' and ',' are unnecessary and may be unwanted in the resulting symbols.","correctable":true,"safe":true,"edits":[[3,4,""],[5,6,""]]},
+{"at":[2,1,2,15,15],"severity":"warning","message":"Within `%i`/`%I`, ':' and ',' are unnecessary and may be unwanted in the resulting symbols.","correctable":true,"safe":true,"edits":[[14,15,""],[16,17,""],[21,22,""],[23,24,""]]},
+{"at":[5,1,5,11,11],"severity":"warning","message":"Within `%i`/`%I`, ':' and ',' are unnecessary and may be unwanted in the resulting symbols.","correctable":true,"safe":true,"edits":[[47,48,""],[49,50,""]]},
+{"at":[8,1,10,7,17],"severity":"warning","message":"Within `%i`/`%I`, ':' and ',' are unnecessary and may be unwanted in the resulting symbols.","correctable":true,"safe":true,"edits":[[80,81,""],[85,86,""],[88,89,""],[92,93,""]]},
+{"at":[11,1,11,13,13],"severity":"warning","message":"Within `%i`/`%I`, ':' and ',' are unnecessary and may be unwanted in the resulting symbols.","correctable":true,"safe":true,"edits":[[98,99,""]]}]}
+]
+}

@@ -1,0 +1,1 @@
+#--- {"source": "def initialize\n  @a ||= 1\n  b ||= 1\n  @é ||= 2\n  c\n  @d ||= 3\nend\ndef initialize = @a ||= 1\ndef self.initialize\n  @a ||= 1\nend\ndef initialize\n  super\n  @a ||= 1\nend\ndef initialize\n  @a ||= 1\nrescue\nend\ndef initialize; (@a ||= 1); end\ndef initialize; end\ndef initialize\n  @a &&= 1\n  @b ||= 1\nend\n"}

@@ -1,0 +1,1 @@
+#--- {"source": "require 'a.rb'\nrequire_relative \"é.rb\"\nrequire 'a.rb', 1\na.require 'a.rb'\nrequire '.rb'\nrequire %q(a.rb)\nrequire \"a.r\\x62\"\nrequire \"a\\.rb\"\nrequire 'a' '.rb'\nrequire 'a.rb '\nrequire 'a.RB'\nrequire __FILE__\nrequire \"#{a}.rb\"\n"}

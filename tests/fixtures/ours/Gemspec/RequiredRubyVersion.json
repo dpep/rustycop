@@ -1,0 +1,48 @@
+{
+"cop": "Gemspec/RequiredRubyVersion",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Severity": "warning",
+"Include": ["**/*.gemspec"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Gemspec/RequiredRubyVersion.rb:1", "ruby": "3.4",
+"source": [
+"s.required_ruby_version = '>= 3.4'",
+"s.required_ruby_version = '3'",
+"s.required_ruby_version = ['< 4', '>= 3.4.0']",
+"s.required_ruby_version = ['>= 3.4']",
+"s.required_ruby_version = Gem::Requirement.new('~> 3.4', '> 2.7')",
+"s.required_ruby_version = ::Gem::Requirement.new('3.4')",
+"s.required_ruby_version = a",
+"s.required_ruby_version = a.b",
+"s.required_ruby_version = \"#{a}\"",
+"s.required_ruby_version = \"a\" \"b\"",
+"s.required_ruby_version = A",
+"s.required_ruby_version = ['3.4', '2']",
+"s.required_ruby_version = é",
+""],
+"offenses": [
+{"at":[2,27,2,29,3],"severity":"warning","message":"`required_ruby_version` and `TargetRubyVersion` (3.4, which may be specified in .rubocop.yml) should be equal.","correctable":false},
+{"at":[4,27,4,36,10],"severity":"warning","message":"`required_ruby_version` and `TargetRubyVersion` (3.4, which may be specified in .rubocop.yml) should be equal.","correctable":false},
+{"at":[6,27,6,55,29],"severity":"warning","message":"`required_ruby_version` and `TargetRubyVersion` (3.4, which may be specified in .rubocop.yml) should be equal.","correctable":false},
+{"at":[10,27,10,33,7],"severity":"warning","message":"`required_ruby_version` and `TargetRubyVersion` (3.4, which may be specified in .rubocop.yml) should be equal.","correctable":false},
+{"at":[11,27,11,27,1],"severity":"warning","message":"`required_ruby_version` and `TargetRubyVersion` (3.4, which may be specified in .rubocop.yml) should be equal.","correctable":false},
+{"at":[12,27,12,38,12],"severity":"warning","message":"`required_ruby_version` and `TargetRubyVersion` (3.4, which may be specified in .rubocop.yml) should be equal.","correctable":false}]},
+{"spec": "ours/Gemspec/RequiredRubyVersion.rb:2", "ruby": "3.4",
+"source": [""],
+"offenses": [{"at":[1,1,1,1,0],"severity":"warning","message":"`required_ruby_version` should be specified.","correctable":false}]},
+{"spec": "ours/Gemspec/RequiredRubyVersion.rb:3", "ruby": "3.4",
+"source": [
+"# a",
+""],
+"offenses": [{"at":[1,1,1,1,0],"severity":"warning","message":"`required_ruby_version` should be specified.","correctable":false}]},
+{"spec": "ours/Gemspec/RequiredRubyVersion.rb:4", "ruby": "3.4",
+"source": [
+"a&.required_ruby_version = '3.4'",
+""],
+"offenses": [{"at":[1,1,1,1,0],"severity":"warning","message":"`required_ruby_version` should be specified.","correctable":false}]}
+]
+}

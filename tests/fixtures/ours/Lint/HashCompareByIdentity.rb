@@ -1,0 +1,1 @@
+#--- {"source": "a[b.object_id]\na[b.object_id] = c\na&.key?(object_id)\na.fetch(b.object_id, c)\na.has_key?(b&.object_id)\na[b.object_id(1)]\na[b, c.object_id]\na[b.object_id] += 1\nkey?(b.object_id)\na.value?(b.object_id)\n"}

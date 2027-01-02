@@ -1,0 +1,40 @@
+{
+"cop": "Lint/Loop",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/Loop.rb:1", "ruby": "3.4",
+"source": [
+"begin",
+"  a",
+"end while b",
+"begin a end until b && c",
+"  begin; é; end   until b # c",
+"x = (begin",
+"  a",
+"  end until b)",
+"begin end while a",
+"a while b",
+"begin",
+"end until a",
+"begin a;end while b",
+""],
+"offenses": [
+{"at":[3,5,3,9,5],"severity":"warning","message":"Use `Kernel#loop` with `break` rather than `begin/end/until`(or `while`).","correctable":true,"safe":false,"edits":[[0,5,"loop do"],[10,10,"break unless b\n"],[13,21,""]]},
+{"at":[4,13,4,17,5],"severity":"warning","message":"Use `Kernel#loop` with `break` rather than `begin/end/until`(or `while`).","correctable":true,"safe":false,"edits":[[22,27,"loop do"],[29,30,"\n  break if b && c\n"],[33,46,""]]},
+{"at":[5,19,5,23,5],"severity":"warning","message":"Use `Kernel#loop` with `break` rather than `begin/end/until`(or `while`).","correctable":true,"safe":false,"edits":[[49,54,"loop do"],[58,59,"\n    break if b\n  "],[62,72,""]]},
+{"at":[8,7,8,11,5],"severity":"warning","message":"Use `Kernel#loop` with `break` rather than `begin/end/until`(or `while`).","correctable":true,"safe":false,"edits":[[82,87,"loop do"],[94,94,"break if b\n     "],[97,105,""]]},
+{"at":[9,11,9,15,5],"severity":"warning","message":"Use `Kernel#loop` with `break` rather than `begin/end/until`(or `while`).","correctable":true,"safe":false,"edits":[[107,112,"loop do"],[112,113,"\n  break unless a\n"],[116,124,""]]},
+{"at":[12,5,12,9,5],"severity":"warning","message":"Use `Kernel#loop` with `break` rather than `begin/end/until`(or `while`).","correctable":true,"safe":false,"edits":[[135,140,"loop do"],[141,141,"break if a\n"],[144,152,""]]},
+{"at":[13,13,13,17,5],"severity":"warning","message":"Use `Kernel#loop` with `break` rather than `begin/end/until`(or `while`).","correctable":true,"safe":false,"edits":[[153,158,"loop do"],[161,161,"\n  break unless b\n"],[164,172,""]]}]},
+{"spec": "ours/Lint/Loop.rb:2", "ruby": "3.4", "config": {"Lint/Loop":{"IndentationWidth":4}},
+"source": [
+"begin a end until b",
+""],
+"offenses": [{"at":[1,13,1,17,5],"severity":"warning","message":"Use `Kernel#loop` with `break` rather than `begin/end/until`(or `while`).","correctable":true,"safe":false,"edits":[[0,5,"loop do"],[7,8,"\n    break if b\n"],[11,19,""]]}]}
+]
+}

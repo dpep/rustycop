@@ -1,0 +1,41 @@
+{
+"cop": "Layout/SpaceInsideRangeLiteral",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Layout/SpaceInsideRangeLiteral.rb:1", "ruby": "3.4",
+"source": [
+"1 .. 2",
+"1.. 2",
+"1 ...2",
+"(1 ..)",
+"(.. 2)",
+"1..",
+"  2",
+"1 ..",
+"  2",
+"(a ... b)",
+"1..2",
+"é  ..  é",
+"1.. # a",
+"  2",
+"(1).. (2)",
+"1 .. # a",
+"  2",
+""],
+"offenses": [
+{"at":[1,1,1,6,6],"severity":"convention","message":"Space inside range literal.","correctable":true,"safe":true,"edits":[[1,2,""],[4,5,""]]},
+{"at":[2,1,2,5,5],"severity":"convention","message":"Space inside range literal.","correctable":true,"safe":true,"edits":[[10,11,""]]},
+{"at":[3,1,3,6,6],"severity":"convention","message":"Space inside range literal.","correctable":true,"safe":true,"edits":[[14,15,""]]},
+{"at":[4,2,4,5,4],"severity":"convention","message":"Space inside range literal.","correctable":true,"safe":true,"edits":[[22,23,""]]},
+{"at":[5,2,5,5,4],"severity":"convention","message":"Space inside range literal.","correctable":true,"safe":true,"edits":[[30,31,""]]},
+{"at":[8,1,9,3,8],"severity":"convention","message":"Space inside range literal.","correctable":true,"safe":true,"edits":[[43,44,""],[46,49,""]]},
+{"at":[10,2,10,8,7],"severity":"convention","message":"Space inside range literal.","correctable":true,"safe":true,"edits":[[53,54,""],[57,58,""]]},
+{"at":[12,1,12,8,8],"severity":"convention","message":"Space inside range literal.","correctable":true,"safe":true,"edits":[[67,69,""],[71,73,""]]},
+{"at":[15,1,15,9,9],"severity":"convention","message":"Space inside range literal.","correctable":true,"safe":true,"edits":[[92,93,""]]},
+{"at":[16,1,17,3,12],"severity":"convention","message":"Space inside range literal.","correctable":true,"safe":true,"edits":[[98,99,""]]}]}
+]
+}

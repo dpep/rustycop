@@ -1,0 +1,31 @@
+{
+"cop": "Style/RedundantFileExtensionInRequire",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/RedundantFileExtensionInRequire.rb:1", "ruby": "3.4",
+"source": [
+"require 'a.rb'",
+"require_relative \"é.rb\"",
+"require 'a.rb', 1",
+"a.require 'a.rb'",
+"require '.rb'",
+"require %q(a.rb)",
+"require \"a.r\\x62\"",
+"require \"a\\.rb\"",
+"require 'a' '.rb'",
+"require 'a.rb '",
+"require 'a.RB'",
+"require __FILE__",
+"require \"#{a}.rb\"",
+""],
+"offenses": [
+{"at":[1,11,1,13,3],"severity":"convention","message":"Redundant `.rb` file extension detected.","correctable":true,"safe":true,"edits":[[10,13,""]]},
+{"at":[2,20,2,22,3],"severity":"convention","message":"Redundant `.rb` file extension detected.","correctable":true,"safe":true,"edits":[[34,37,""]]},
+{"at":[5,10,5,12,3],"severity":"convention","message":"Redundant `.rb` file extension detected.","correctable":true,"safe":true,"edits":[[83,86,""]]},
+{"at":[6,13,6,15,3],"severity":"convention","message":"Redundant `.rb` file extension detected.","correctable":true,"safe":true,"edits":[[100,103,""]]}]}
+]
+}

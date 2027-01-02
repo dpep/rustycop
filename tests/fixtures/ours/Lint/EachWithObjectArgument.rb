@@ -1,0 +1,1 @@
+#--- {"source": "a.each_with_object(0) { |b, c| }\na&.each_with_object(:a)\na.each_with_object('')\na.each_with_object(nil, 1)\neach_with_object(1.5)\na.each_with_object([])\na.each_with_object(1..2)\na.each_with_object(:\"a#{b}\")\na.each_with_object(1r)\na.each_with_object(-b)\n"}

@@ -1,0 +1,44 @@
+{
+"cop": "Lint/DisjunctiveAssignmentInConstructor",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/DisjunctiveAssignmentInConstructor.rb:1", "ruby": "3.4",
+"source": [
+"def initialize",
+"  @a ||= 1",
+"  b ||= 1",
+"  @é ||= 2",
+"  c",
+"  @d ||= 3",
+"end",
+"def initialize = @a ||= 1",
+"def self.initialize",
+"  @a ||= 1",
+"end",
+"def initialize",
+"  super",
+"  @a ||= 1",
+"end",
+"def initialize",
+"  @a ||= 1",
+"rescue",
+"end",
+"def initialize; (@a ||= 1); end",
+"def initialize; end",
+"def initialize",
+"  @a &&= 1",
+"  @b ||= 1",
+"end",
+""],
+"offenses": [
+{"at":[2,6,2,8,3],"severity":"warning","message":"Unnecessary disjunctive assignment. Use plain assignment.","correctable":true,"safe":false,"edits":[[20,23,"="]]},
+{"at":[4,6,4,8,3],"severity":"warning","message":"Unnecessary disjunctive assignment. Use plain assignment.","correctable":true,"safe":false,"edits":[[41,44,"="]]},
+{"at":[8,21,8,23,3],"severity":"warning","message":"Unnecessary disjunctive assignment. Use plain assignment.","correctable":true,"safe":false,"edits":[[86,89,"="]]},
+{"at":[20,21,20,23,3],"severity":"warning","message":"Unnecessary disjunctive assignment. Use plain assignment.","correctable":true,"safe":false,"edits":[[222,225,"="]]}]}
+]
+}

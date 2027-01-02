@@ -1,0 +1,58 @@
+{
+"cop": "Style/WhileUntilModifier",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/WhileUntilModifier.rb:1", "ruby": "3.4",
+"source": [
+"while a",
+"  b",
+"end",
+"until a",
+"  b # c",
+"end",
+"while a # é",
+"  b",
+"end",
+"x = while a",
+"  b",
+"end",
+"while a do b end",
+"while (a = b)",
+"  c",
+"end",
+""],
+"offenses": [
+{"at":[1,1,1,5,5],"severity":"convention","message":"Favor modifier `while` usage when having a single-line body.","correctable":true,"safe":true,"edits":[[0,15,"b while a"]]},
+{"at":[7,1,7,5,5],"severity":"convention","message":"Favor modifier `while` usage when having a single-line body.","correctable":true,"safe":true,"edits":[[36,55,"b while a # é"]]},
+{"at":[10,5,10,9,5],"severity":"convention","message":"Favor modifier `while` usage when having a single-line body.","correctable":true,"safe":true,"edits":[[60,75,"(b while a)"]]},
+{"at":[13,1,13,5,5],"severity":"convention","message":"Favor modifier `while` usage when having a single-line body.","correctable":true,"safe":true,"edits":[[76,92,"b while a"]]}]},
+{"spec": "ours/Style/WhileUntilModifier.rb:2", "ruby": "3.4",
+"source": [
+"until a",
+"  if b then c end",
+"end",
+"while a",
+"  begin; b; end",
+"end",
+"while a",
+"  ()",
+"end",
+"until a",
+"",
+"  b c:",
+"",
+"end",
+"while a",
+"  b; c",
+"end",
+"b(while a do c end)",
+""],
+"offenses": [
+{"at":[10,1,10,5,5],"severity":"convention","message":"Favor modifier `until` usage when having a single-line body.","correctable":true,"safe":true,"edits":[[75,95,"b(c:) until a"]]},
+{"at":[18,3,18,7,5],"severity":"convention","message":"Favor modifier `while` usage when having a single-line body.","correctable":true,"safe":true,"edits":[[117,133,"(c while a)"]]}]}
+]
+}

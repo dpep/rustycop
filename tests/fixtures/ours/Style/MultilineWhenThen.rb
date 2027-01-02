@@ -1,0 +1,1 @@
+#--- {"source": "case a\nwhen b then\n  c\nwhen b,\n  c then\n  d\nwhen 1.. then\n  e\nwhen (1..) then\n  e\nwhen f then g\nwhen h then\nwhen i # j\n  then k\nwhen é   then # l\n  m\nwhen 1, [2..] then\n  n\nwhen [3, 4..],\n  5.. then\nend\n"}

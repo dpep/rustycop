@@ -1,0 +1,38 @@
+{
+"cop": "Style/VariableInterpolation",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/VariableInterpolation.rb:1", "ruby": "3.4",
+"source": [
+"\"a#@a #@@b #$c #{@d} #$1 #$~\"",
+"/a#@b/",
+"`a#$1`",
+":\"#@é\"",
+"%W[a#@b c]",
+"<<~A",
+"  #@a",
+"  #$b",
+"A",
+"\"a\" \"#@b\"",
+"'#@a'",
+"\"\\#@a\"",
+""],
+"offenses": [
+{"at":[1,4,1,5,2],"severity":"convention","message":"Replace interpolated variable `@a` with expression `#{@a}`.","correctable":true,"safe":true,"edits":[[3,5,"{@a}"]]},
+{"at":[1,8,1,10,3],"severity":"convention","message":"Replace interpolated variable `@@b` with expression `#{@@b}`.","correctable":true,"safe":true,"edits":[[7,10,"{@@b}"]]},
+{"at":[1,13,1,14,2],"severity":"convention","message":"Replace interpolated variable `$c` with expression `#{$c}`.","correctable":true,"safe":true,"edits":[[12,14,"{$c}"]]},
+{"at":[1,23,1,24,2],"severity":"convention","message":"Replace interpolated variable `$1` with expression `#{$1}`.","correctable":true,"safe":true,"edits":[[22,24,"{$1}"]]},
+{"at":[1,27,1,28,2],"severity":"convention","message":"Replace interpolated variable `$~` with expression `#{$~}`.","correctable":true,"safe":true,"edits":[[26,28,"{$~}"]]},
+{"at":[2,4,2,5,2],"severity":"convention","message":"Replace interpolated variable `@b` with expression `#{@b}`.","correctable":true,"safe":true,"edits":[[33,35,"{@b}"]]},
+{"at":[3,4,3,5,2],"severity":"convention","message":"Replace interpolated variable `$1` with expression `#{$1}`.","correctable":true,"safe":true,"edits":[[40,42,"{$1}"]]},
+{"at":[4,4,4,5,2],"severity":"convention","message":"Replace interpolated variable `@é` with expression `#{@é}`.","correctable":true,"safe":true,"edits":[[47,49,"{@é}"]]},
+{"at":[5,6,5,7,2],"severity":"convention","message":"Replace interpolated variable `@b` with expression `#{@b}`.","correctable":true,"safe":true,"edits":[[56,58,"{@b}"]]},
+{"at":[7,4,7,5,2],"severity":"convention","message":"Replace interpolated variable `@a` with expression `#{@a}`.","correctable":true,"safe":true,"edits":[[70,72,"{@a}"]]},
+{"at":[8,4,8,5,2],"severity":"convention","message":"Replace interpolated variable `$b` with expression `#{$b}`.","correctable":true,"safe":true,"edits":[[76,78,"{$b}"]]},
+{"at":[10,7,10,8,2],"severity":"convention","message":"Replace interpolated variable `@b` with expression `#{@b}`.","correctable":true,"safe":true,"edits":[[87,89,"{@b}"]]}]}
+]
+}

@@ -1,0 +1,2 @@
+#--- {"source": "Gem::Specification.new do |s|\n  s.name = 'a'\n  s.name = 'b' if c\n  s.a == b\n  s.name ||= 1\n  s.a, s.name = 1\n  s.metadata['a'] = 1\n  s.metadata[\"a\"] = 2\n  s.metadata[a] = 2\n  s.metadata[a] = 2\n  s[1] = 2\n  s[2] = 2\n  s.metadata[:b] += 1\n  s.add(\n1)\n  s.é = <<~A\n  A\n  s.é = <<~A\n  A\nend\n"}
+#--- {"source": "Gem::Specification.new do |s|\n  s.name = 1\nend\nGem::Specification.new do |s|\n  s.name = 1\n  s.name = [\n  1]\nend\nGem::Specification.new do |t|\n  t.name = 1\n  t.name = 1\nend\n"}

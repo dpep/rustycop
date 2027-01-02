@@ -1,0 +1,21 @@
+{
+"cop": "Lint/UselessElseWithoutRescue",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/UselessElseWithoutRescue.rb:1", "ruby": "2.5",
+"source": [
+"def a",
+"  b",
+"rescue",
+"  c",
+"else",
+"  d",
+"end",
+""],
+"offenses": []}
+]
+}

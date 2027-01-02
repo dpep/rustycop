@@ -132,6 +132,13 @@ fn remove_comma_alone(fixer: &mut Fixer, end: Span, node: Node<'_>, cx: &Cx<'_>)
     }
 }
 
+/// The child of a `begin` that has one.
+pub fn inside_parentheses(node: Node<'_>) -> Option<Node<'_>> {
+    let mut children = node.children();
+    let inside = children.next().filter(|_| node.kind() == Kind::Begin)?;
+    children.next().is_none().then_some(inside)
+}
+
 /// The only child is a `begin`: `only_begin_arg?`.
 pub fn only_begin(node: Node<'_>) -> Option<Node<'_>> {
     let first = match node.slots().next()? {

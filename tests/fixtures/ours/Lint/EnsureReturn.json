@@ -1,0 +1,49 @@
+{
+"cop": "Lint/EnsureReturn",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/EnsureReturn.rb:1", "ruby": "3.4",
+"source": [
+"begin",
+"  return",
+"ensure",
+"  return 1",
+"  a { return }",
+"  lambda { return }",
+"  ->(b) { return }",
+"  def a; return; end",
+"  def a",
+"  ensure",
+"    return 2",
+"  end",
+"end",
+""],
+"offenses": [
+{"at":[4,3,4,10,8],"severity":"warning","message":"Do not return from an `ensure` block.","correctable":false},
+{"at":[5,7,5,12,6],"severity":"warning","message":"Do not return from an `ensure` block.","correctable":false},
+{"at":[11,5,11,12,8],"severity":"warning","message":"Do not return from an `ensure` block.","correctable":false}]},
+{"spec": "ours/Lint/EnsureReturn.rb:2", "ruby": "3.4",
+"source": [
+"a do",
+"  b",
+"ensure",
+"  begin",
+"    c",
+"  ensure",
+"    return if d",
+"  end",
+"end",
+"def a",
+"ensure",
+"  return",
+"end",
+""],
+"offenses": [
+{"at":[7,5,7,10,6],"severity":"warning","message":"Do not return from an `ensure` block.","correctable":false},
+{"at":[12,3,12,8,6],"severity":"warning","message":"Do not return from an `ensure` block.","correctable":false}]}
+]
+}

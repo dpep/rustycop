@@ -1,0 +1,1 @@
+#--- {"source": "a.lstrip.rstrip\na&.rstrip&.lstrip\na.lstrip(1).rstrip\na.lstrip.rstrip.lstrip\na.lstrip.lstrip\nlstrip.rstrip\né\n  .lstrip # b\n  .rstrip()\na.rstrip.lstrip(&b)\na::rstrip::lstrip { }\n"}

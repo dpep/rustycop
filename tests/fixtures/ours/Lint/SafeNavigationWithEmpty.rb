@@ -1,0 +1,1 @@
+#--- {"source": "return unless a&.empty?\na&.empty? ? b : c\nif a&.b&.empty? then c end\nif a.b&.empty? then c end\na if b&.empty?(1)\na if !b&.empty?\nif é&.empty?\nelsif a&.empty?\nend\nwhile a&.empty? do end\n"}

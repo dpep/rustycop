@@ -38,6 +38,12 @@ Lint/NumberedParameterAssignment	lint/numbered_parameter_assignment_spec.rb:7.6	
 Lint/NumberedParameterAssignment	lint/numbered_parameter_assignment_spec.rb:7.7	`_7 = 1`: Prism rejects it, as Ruby does since 3.0, and RuboCop uses an older parser for targets below 3.3
 Lint/NumberedParameterAssignment	lint/numbered_parameter_assignment_spec.rb:7.8	`_8 = 1`: Prism rejects it, as Ruby does since 3.0, and RuboCop uses an older parser for targets below 3.3
 Lint/NumberedParameterAssignment	lint/numbered_parameter_assignment_spec.rb:7.9	`_9 = 1`: Prism rejects it, as Ruby does since 3.0, and RuboCop uses an older parser for targets below 3.3
+Style/RedundantInterpolation	style/redundant_interpolation_spec.rb:147	`#$+` in a string, which the parser gem reads differently for targets below 3.3; such files are RuboCop's
+Style/VariableInterpolation	style/variable_interpolation_spec.rb:59	`#$+` in a string, which the parser gem reads differently for targets below 3.3; such files are RuboCop's
+Lint/PercentSymbolArray	lint/percent_symbol_array_spec.rb:49	the file is in BINARY, which we leave to RuboCop
+Lint/PercentSymbolArray	lint/percent_symbol_array_spec.rb:49/corrected	the file is in BINARY, which we leave to RuboCop
+Lint/PercentSymbolArray	lint/percent_symbol_array_spec.rb:64	the file is in BINARY, which we leave to RuboCop
+Lint/UselessElseWithoutRescue	lint/useless_else_without_rescue_spec.rb:5	`else` without `rescue`: Prism rejects it, as Ruby does since 2.6, and RuboCop uses an older parser for targets below 3.3
 # Not about a case, since RuboCop's cop raises there: these treat an option that is set to null as one that is not set.
 #   Naming/BlockParameterName, Naming/MethodParameterName: `AllowedNames`, `ForbiddenNames`
 #   Style/StringConcatenation: `Mode`

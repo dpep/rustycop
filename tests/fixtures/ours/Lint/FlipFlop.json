@@ -1,0 +1,21 @@
+{
+"cop": "Lint/FlipFlop",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/FlipFlop.rb:1", "ruby": "3.4",
+"source": [
+"if (a == 1)..(b == 2) then c end",
+"if (a == 1)...(b == 2) then c end",
+"a if b..c",
+"a = b..c",
+""],
+"offenses": [
+{"at":[1,4,1,21,18],"severity":"warning","message":"Avoid the use of flip-flop operators.","correctable":false},
+{"at":[2,4,2,22,19],"severity":"warning","message":"Avoid the use of flip-flop operators.","correctable":false},
+{"at":[3,6,3,9,4],"severity":"warning","message":"Avoid the use of flip-flop operators.","correctable":false}]}
+]
+}

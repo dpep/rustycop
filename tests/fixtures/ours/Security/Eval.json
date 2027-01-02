@@ -1,0 +1,40 @@
+{
+"cop": "Security/Eval",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Security/Eval.rb:1", "ruby": "3.4",
+"source": [
+"eval a",
+"eval(\"#{1}\")",
+"eval(\"#{a}\")",
+"eval(\"a\")",
+"eval(\"a\" \"b\")",
+"eval",
+"binding.eval(a)",
+"binding(1).eval(a)",
+"Kernel.eval a",
+"::Kernel.eval(a, b)",
+"self.eval(a)",
+"a&.eval(b)",
+"eval(*a)",
+"eval(<<~A)",
+"  b #{c}",
+"A",
+"eval(`a`)",
+"eval(\"#{[1, {a: nil}]}\")",
+""],
+"offenses": [
+{"at":[1,1,1,4,4],"severity":"warning","message":"The use of `eval` is a serious security risk.","correctable":false},
+{"at":[3,1,3,4,4],"severity":"warning","message":"The use of `eval` is a serious security risk.","correctable":false},
+{"at":[7,9,7,12,4],"severity":"warning","message":"The use of `eval` is a serious security risk.","correctable":false},
+{"at":[9,8,9,11,4],"severity":"warning","message":"The use of `eval` is a serious security risk.","correctable":false},
+{"at":[10,10,10,13,4],"severity":"warning","message":"The use of `eval` is a serious security risk.","correctable":false},
+{"at":[13,1,13,4,4],"severity":"warning","message":"The use of `eval` is a serious security risk.","correctable":false},
+{"at":[14,1,14,4,4],"severity":"warning","message":"The use of `eval` is a serious security risk.","correctable":false},
+{"at":[17,1,17,4,4],"severity":"warning","message":"The use of `eval` is a serious security risk.","correctable":false}]}
+]
+}

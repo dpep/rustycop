@@ -32,6 +32,11 @@ impl Alignment {
         }
     }
 
+    /// `indentation(node)`: of a line inside the node.
+    pub fn indentation(self, node: Node<'_>, cx: &Cx<'_>) -> String {
+        " ".repeat(cx.column(node.span().start) as usize + self.width.max(0) as usize)
+    }
+
     /// `check_alignment`: reports the items that start a line and aren't at the
     /// column, which is the first one's if it isn't given.
     pub fn check<'a>(

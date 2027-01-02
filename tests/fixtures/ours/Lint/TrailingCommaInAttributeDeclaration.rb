@@ -1,0 +1,1 @@
+#--- {"source": "attr_reader :a, def b\n  1\nend\nattr_accessor :a , :b  ,\n\n def self.c; end\nattr_writer def b; end\nattr :é, def b() = 1\na.attr_reader :a, def b; end\nattr_reader(:a, def b; end)\nattr_reader :a, :b\n"}

@@ -1,0 +1,1 @@
+#--- {"source": "Gem::Specification.new do |s|\n  s.add_dependency 'b'\n  s.add_dependency 'a'\n  s.add_development_dependency 'b'\n  s.add_development_dependency 'a'\n  s.add_runtime_dependency('é', '1')\n  # c\n  s.add_runtime_dependency 'A'\n  add_dependency 'a'\n  s.add_dependency 'B'.freeze\n  s.add_dependency 'a'\nend\n"}

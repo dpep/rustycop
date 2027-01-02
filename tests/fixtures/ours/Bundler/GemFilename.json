@@ -1,0 +1,31 @@
+{
+"cop": "Bundler/GemFilename",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "Gemfile",
+"SupportedStyles": ["Gemfile","gems.rb"],
+"Include": ["**/Gemfile","**/gems.rb","**/Gemfile.lock","**/gems.locked"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Bundler/GemFilename.rb:1", "ruby": "3.4", "file": "gems.rb",
+"source": [
+"a",
+""],
+"offenses": [{"at":[1,1,1,1,0],"severity":"convention","message":"`gems.rb` file was found but `Gemfile` is required (file path: /project/gems.rb).","correctable":false}]},
+{"spec": "ours/Bundler/GemFilename.rb:2", "ruby": "3.4", "file": "a/Gemfile",
+"source": [""],
+"offenses": []},
+{"spec": "ours/Bundler/GemFilename.rb:3", "ruby": "3.4", "file": "gems.rb", "config": {"Bundler/GemFilename":{"EnforcedStyle":"gems.rb"}},
+"source": [
+"a",
+""],
+"offenses": []},
+{"spec": "ours/Bundler/GemFilename.rb:4", "ruby": "3.4", "file": "b/Gemfile", "config": {"Bundler/GemFilename":{"EnforcedStyle":"gems.rb"}},
+"source": [
+"a",
+""],
+"offenses": [{"at":[1,1,1,1,0],"severity":"convention","message":"`Gemfile` was found but `gems.rb` file is required (file path: /project/b/Gemfile).","correctable":false}]}
+]
+}

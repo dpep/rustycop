@@ -1,0 +1,57 @@
+{
+"cop": "Gemspec/DuplicatedAssignment",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Severity": "warning",
+"Include": ["**/*.gemspec"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Gemspec/DuplicatedAssignment.rb:1", "ruby": "3.4",
+"source": [
+"Gem::Specification.new do |s|",
+"  s.name = 'a'",
+"  s.name = 'b' if c",
+"  s.a == b",
+"  s.name ||= 1",
+"  s.a, s.name = 1",
+"  s.metadata['a'] = 1",
+"  s.metadata[\"a\"] = 2",
+"  s.metadata[a] = 2",
+"  s.metadata[a] = 2",
+"  s[1] = 2",
+"  s[2] = 2",
+"  s.metadata[:b] += 1",
+"  s.add(",
+"1)",
+"  s.é = <<~A",
+"  A",
+"  s.é = <<~A",
+"  A",
+"end",
+""],
+"offenses": [
+{"at":[3,3,3,14,12],"severity":"warning","message":"`name=` method calls already given on line 2 of the gemspec.","correctable":false},
+{"at":[6,8,6,13,6],"severity":"warning","message":"`name=` method calls already given on line 2 of the gemspec.","correctable":false},
+{"at":[12,3,12,10,8],"severity":"warning","message":"`[]=` method calls already given on line 11 of the gemspec.","correctable":false},
+{"at":[18,3,18,12,10],"severity":"warning","message":"`é=` method calls already given on line 16 of the gemspec.","correctable":false},
+{"at":[8,3,8,21,19],"severity":"warning","message":"`metadata[\"a\"]=` method calls already given on line 7 of the gemspec.","correctable":false}]},
+{"spec": "ours/Gemspec/DuplicatedAssignment.rb:2", "ruby": "3.4",
+"source": [
+"Gem::Specification.new do |s|",
+"  s.name = 1",
+"end",
+"Gem::Specification.new do |s|",
+"  s.name = 1",
+"  s.name = [",
+"  1]",
+"end",
+"Gem::Specification.new do |t|",
+"  t.name = 1",
+"  t.name = 1",
+"end",
+""],
+"offenses": [{"at":[6,3,6,4,2],"severity":"warning","message":"`name=` method calls already given on line 5 of the gemspec.","correctable":false}]}
+]
+}

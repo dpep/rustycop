@@ -1,0 +1,1 @@
+#--- {"source": "JSON.load(a)\nJSON.restore a, create_additions: false\n::JSON.load(a, nil, create_additions: true)\nJSON.load(a, nil, b: 1)\nJSON.load\nJSON.load(create_additions: 1)\nJSON.load(a, b, {c: {create_additions: 1}})\nJSON.load(a, b, 'create_additions' => 1)\nA::JSON.load(a)\nJSON&.load(a)\nJSON.load(a, [create_additions: 1])\nJSON.load(a, create_additions: 1, &b)\n"}
