@@ -1,9 +1,9 @@
-# Claude Code integration: what is next
+# The Claude Code plugin
 
-The hooks after an edit and at the end are there (D15 in [DESIGN.md](DESIGN.md)). [`claude/`](../../claude) is the
-plugin that brings both, and the skill:
+[`claude/`](../../claude) is the plugin: the hooks after an edit and at the end, and the skill. What the hooks do and why is
+D15 in [DESIGN.md](DESIGN.md), and [docs/claude-code.md](../claude-code.md) is for users.
 
-- `hooks/hooks.json` has the same hooks as the settings in [docs/claude-code.md](../claude-code.md). The
+- `hooks/hooks.json` has the same hooks as the settings in docs/claude-code.md, which a test checks. The
   hook is silent in a project without `.rubocop.yml`, so the plugin can be on everywhere.
 - `hooks/rustycop.sh` runs it. If `rustycop` is missing (status 127, as from rbenv's shim too) or doesn't know the
   option (2, which would go to Claude), it tells the user how to get it. That is a `systemMessage`, which Claude doesn't
@@ -42,17 +42,14 @@ claude plugin install rustycop@its-name
 claude plugin details rustycop
 ```
 
-## What else
-
-**Options that agents use** are native, as far as
-[RuboCop's page for agents](https://docs.rubocop.org/rubocop/latest/usage/ai_agents.html) has them, but for
-`--display-only-failed`. That is for `-f junit` only, which is RuboCop's.
-
-**Left out on purpose:**
+## Left out on purpose
 
 - *A command that shrinks the todo file.* `--report-unused-todo-entries` lists the stale entries, and never adds one.
   Claude deletes them. It judges `Exclude` only, not `Max`, `EnforcedStyle` or `Enabled: false`.
 - *A time budget, or a choice of cops.* What takes time is starting Ruby, not the number of cops. Without Ruby,
   everything that is known fits.
 - *A daemon, or an MCP server* as RuboCop has. Loading config takes 20 ms. It would be worth it if that grew.
+- *`--display-only-failed`*, the one option on [RuboCop's page for
+  agents](https://docs.rubocop.org/rubocop/latest/usage/ai_agents.html) that isn't native. It is for `-f junit` only,
+  which is RuboCop's.
 - *A hook for `Bash`*, which can change files too. The full check before a commit finds those.

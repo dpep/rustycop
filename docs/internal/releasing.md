@@ -2,8 +2,8 @@
 
 The crate is published by hand, and a tag publishes the gems. The crate comes first, because the source gem compiles it.
 
-1. Set the version in `Cargo.toml` and `lib/rustycop/version.rb`, and run `cargo check`, which updates `Cargo.lock`. In
-   `CHANGELOG.md`, rename `## Unreleased` to the version and date.
+1. Set the version in `Cargo.toml`, `lib/rustycop/version.rb` and `claude/.claude-plugin/plugin.json`, and run
+   `cargo check`, which updates `Cargo.lock`. In `CHANGELOG.md`, rename `## Unreleased` to the version and date.
 2. Run `./script/check.sh`, commit, and push to main.
 3. Try it: `gh workflow run release.yml`. This builds and tests all gems and says what it would push. It can't push: only a
    tag starts the job with the credentials. It reports that crates.io lacks the version, which is right at this point.

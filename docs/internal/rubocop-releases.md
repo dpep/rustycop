@@ -32,8 +32,9 @@ script/versions.py --try 1.94.0
 
 ## Move the reference
 
-1. Set the version in `src/versions.rs`, the gems in `script/record/Gemfile`, and `ruby-prism` in `Cargo.toml` to match
-   the prism gem. `rg -l '1\.93\.0' script tests docs` finds the other places that name the version.
+1. Set the version in `src/versions.rs`, the gems in `script/record/Gemfile`, and `ruby-prism-sys` in `Cargo.toml` to
+   match the prism gem. After that one, run `script/tree/generate_syntax.py`. `rg -l '1\.93\.0'` finds the other places
+   that name the version, such as `lib/rustycop/takeover.rb`.
 2. Copy `default.yml` and `obsoletion.yml` from RuboCop's `config` to `src/config/data`.
    `WRITE_DEFAULTS=1 cargo test compact` makes `default.txt` of it, which is what the program loads. Run
    `tests/config/cops.rb` for `cops.tsv` and `script/explain/docs.rb` for `docs.txt`, with the new RuboCop in the bundle.

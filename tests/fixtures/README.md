@@ -60,6 +60,10 @@ example is for.
 What RuboCop makes of several files in a row, by its own sums: a cop, the numbers of a few of its examples, and then the
 options and the limits that a todo file would set. It checks that the notes of single files add up to the same.
 
+## pattern/
+
+NodePatterns and what rubocop-ast matches with them: see [its README](pattern/README.md).
+
 ## callbacks/
 
 A few of RuboCop's own files, under the same licence, and how often each cop is called on them: see

@@ -14,7 +14,7 @@ Take `Style/NilLambda`, with RuboCop checked out at `v1.93.0`:
 | Its specs | `spec/rubocop/cop/style/nil_lambda_spec.rb` |
 | What RuboCop answers to them | `tests/fixtures/rubocop/Style/NilLambda.json`, described in [the fixtures README](../tests/fixtures/README.md) |
 | Size, fix and mixins of every cop | [cop-inventory.tsv](internal/research/cop-inventory.tsv) |
-| What to port next, and which cops share helpers (`lane`) | [port-order.tsv](internal/research/port-order.tsv) |
+| What to port next, and which cops share helpers (`lane`) | [port-order.tsv](internal/research/port-order.tsv), which has ported cops too |
 | Your port | `src/cops/style/nil_lambda.rs`; shared helpers in `src/cops/support/` |
 
 ## The loop
@@ -238,7 +238,8 @@ is dropped, and RuboCop inspects the file. Guessing would be a wrong answer, and
 ## Cost
 
 `cargo run --release --example bench -- --built-in < PATHS` measures each cop alone, and `--only Style/NilLambda` just
-yours. The budget for an average cop is 0.67% of reading and parsing. With `BENCH_RUNS=1000`, a profiler has time to
+yours. What a cop may cost is in
+[DESIGN.md](internal/DESIGN.md#d9-performance-budget). With `BENCH_RUNS=1000`, a profiler has time to
 look. A YAML file after the options stands for `.rubocop.yml`, and can name the plugins that directives mention.
 
 - A callback costs about 35 instructions before your code runs, and calls are a third of all nodes. So name the
@@ -314,7 +315,6 @@ Examples that a fixture can't hold are in `tests/fixtures/rubocop/omitted.tsv`.
 **Tree**
 
 - `node.place(n)` is `children[n]`, and `None` when it is `nil`. `first_child` and `child(n)` skip what is missing.
-
 - `on_send` does not see `a&.b`; look for `alias on_csend on_send`. Likewise `on_numblock` and `on_itblock`.
 - `==` on nodes in Ruby compares structure, not identity and not text: `same_code`. `equal?` is `is`.
 - A setter in `files[:a], b.c = x` is a call named `[]=` without its value.
