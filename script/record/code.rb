@@ -35,7 +35,7 @@ UNNAMED = /\A(?:on_|after_|initialize|method_missing|respond_to_missing|included
               |to_|each\z|call\z|hash\z|inspect\z|eql\?|coerce\z|[^a-zA-Z_])/x
 DYNAMIC = %i[send public_send __send__ method instance_method define_method const_get].freeze
 
-# Only read while files are corrected, which other versions leave to RuboCop.
+# Compared by what it returns, with the other traits of a gem's cops. Other RuboCops correct by themselves.
 LEFT_OUT = "autocorrect_incompatible_with"
 
 Part = Struct.new(:file, :owner, :name, :nodes) do

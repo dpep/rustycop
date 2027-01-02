@@ -3,6 +3,7 @@
 
 use super::plan::ActiveCop;
 use crate::cop::{Fixer, Found};
+use crate::versions::gem_cops;
 use rustc_hash::FxHashSet;
 use std::collections::BTreeMap;
 use std::sync::LazyLock;
@@ -76,7 +77,7 @@ pub(super) fn round(
     all.map_or(Round::Unchanged, |all| Round::Corrected(all.apply(source)))
 }
 
-/// Each cop with the others that it says it is incompatible with.
+/// Each of RuboCop's cops with the others that it says it is incompatible with.
 const INCOMPATIBLE: &str = include_str!("incompatible.tsv");
 
 fn are_incompatible(cop: &str, other: &str) -> bool {
@@ -85,7 +86,26 @@ fn are_incompatible(cop: &str, other: &str) -> bool {
             .lines()
             .filter_map(|line| line.split_once('\t'));
         let pairs = lines.flat_map(|(cop, others)| others.split('\t').map(move |o| (cop, o)));
-        pairs.collect()
+        let gems = gem_cops().flat_map(|cop| cop.apart.into_iter().map(move |o| (cop.name, o)));
+        pairs.chain(gems).collect()
     });
     PAIRS.contains(&(cop, other)) || PAIRS.contains(&(other, cop))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::are_incompatible;
+
+    #[test]
+    fn cops_say_who_corrects_apart_from_whom() {
+        let pairs = [
+            ("Layout/EmptyLines", "Layout/ClassStructure"),
+            ("RSpec/HooksBeforeExamples", "RSpec/ScatteredSetup"),
+            ("Layout/ExtraSpacing", "RSpec/AlignLeftLetBrace"),
+        ];
+        for (a, b) in pairs {
+            assert!(are_incompatible(a, b) && are_incompatible(b, a), "{a} {b}");
+        }
+        assert!(!are_incompatible("RSpec/Focus", "RSpec/ScatteredSetup"));
+    }
 }

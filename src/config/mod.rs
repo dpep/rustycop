@@ -30,7 +30,7 @@ pub(crate) use loader::{ConfigFiles, Extension, LoadError, LoadOptions, PluginCo
 pub(crate) use origin::without_pointers;
 pub(crate) use origin::{Origins, POINTER, Place, Setting};
 pub(crate) use paths::{Env, join, relative};
-pub(crate) use registry::{CopInfo, Registry, RubyVersion, department_of};
+pub(crate) use registry::{CopInfo, Registry, RubyVersion, department_of, ruby_version};
 pub(crate) use ruby_cops::find as find_ruby_cop;
 pub(crate) use selection::{CopMask, CopSet, Selection};
 pub(crate) use similar::similar;

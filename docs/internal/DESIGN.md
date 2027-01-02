@@ -415,7 +415,8 @@ written once. What was corrected is reported as of its own round, the rest as of
 registry order, and leaves out a cop whose fixes conflict with those before it, until the next round. An insertion
 remembers the range that it was made for, which decides what nests in what. So fixes stay trees until the text is made.
 `tests/correct/merges.jsonl` has random ones, with what RuboCop's corrector makes of them. Cops that are
-`autocorrect_incompatible_with` each other, listed in `engine/incompatible.tsv`, don't correct in one round.
+`autocorrect_incompatible_with` each other, listed in `engine/incompatible.tsv`, don't correct in one round. Pairs with
+cops of a gem are in `gems/GEM.tsv`.
 
 **Which cops correct** follows `AutocorrectLogic`: not with `AutoCorrect: false` or `disabled`, and under `-a` not with
 `Safe` or `SafeAutoCorrect` off. `contextual` holds back in editors only, so it is like `always`.

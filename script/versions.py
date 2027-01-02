@@ -189,7 +189,8 @@ class Version:
         return []
 
     def traits(self):
-        lines = self.output("cops.tsv", ROOT / "tests/config/cops.rb").read_text().splitlines()
+        script = ROOT / "tests/config/cops.rb"
+        lines = self.output(f"cops-{digest(script)}.tsv", script).read_text().splitlines()
         return {line.split("\t")[0]: line for line in lines}
 
     def runs(self):

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Records the answers of a gem's cops to its own specs into tests/fixtures/GEM, and to our examples in
-# tests/fixtures/ours-GEM, as script/record.sh does for RuboCop's.
+# tests/fixtures/ours-GEM, as script/record.sh does for RuboCop's. What its cops say of themselves goes to
+# src/gems/GEM.tsv.
 #
 # usage: script/record_gem.sh rubocop-rspec <checkout at the tag that src/versions.rs names> [--ours]
 #
@@ -46,6 +47,7 @@ if [[ ${3-} != --ours ]]; then
   fi
   cp ./*LICENSE* "$out/LICENSE.md"
   cp config/default.yml "$out/"
+  bundle exec ruby -I "$root/script/record" "$root/tests/config/cops.rb" >"$root/src/gems/$RECORD_GEM.tsv"
   bundle exec ruby "$root/script/record/build.rb" "$RECORD_TO" "$out"
 fi
 exec bundle exec ruby "$root/script/record/ours.rb" "$ours"

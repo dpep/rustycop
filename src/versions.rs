@@ -2,7 +2,7 @@
 //! DESIGN.md D13 has the reasons.
 
 use crate::cli::lint::{FileReport, Linter, Request, SYNTAX, Target};
-use crate::config::{CopSet, Env, Gems, PluginConfig, Registry, department_of};
+use crate::config::{CopSet, Env, Gems, PluginConfig, Registry, department_of, ruby_version};
 use crate::fallback::Command;
 use std::collections::{HashMap, HashSet};
 use std::ops::ControlFlow;
@@ -105,6 +105,8 @@ struct Gem {
     /// As `TABLE`, for that release with the reference RuboCop. Versions are those of
     /// both, as in `3.11.0+1.93.0`.
     table: &'static str,
+    /// What its cops say of themselves, see `tests/config/cops.rb`.
+    cops: &'static str,
 }
 
 const GEMS: [Gem; 1] = [Gem {
@@ -112,11 +114,42 @@ const GEMS: [Gem; 1] = [Gem {
     department: "RSpec",
     reference: "3.12.0",
     table: include_str!("versions/rubocop-rspec.tsv"),
+    cops: include_str!("gems/rubocop-rspec.tsv"),
 }];
 
 /// The gems' names, in order.
 pub fn gems() -> impl Iterator<Item = &'static str> {
     GEMS.iter().map(|gem| gem.name)
+}
+
+/// A cop of a gem, as the gem's reference describes it.
+#[derive(Debug)]
+pub(crate) struct GemCop {
+    pub(crate) name: &'static str,
+    pub(crate) min_ruby: Option<(u8, u8)>,
+    pub(crate) max_ruby: Option<(u8, u8)>,
+    /// What the project's lockfile must have for it, as `railties >= 5.0`.
+    pub(crate) needs: &'static str,
+    /// The cops that don't correct in the same round.
+    pub(crate) apart: Vec<&'static str>,
+}
+
+/// Those of all gems, ours or not.
+pub(crate) fn gem_cops() -> impl Iterator<Item = GemCop> {
+    let lines = GEMS.iter().flat_map(|gem| gem.cops.lines());
+    lines.map(|line| {
+        let fields: Vec<&str> = line.split('\t').collect();
+        let [name, _, min, max, needs, apart] = fields[..] else {
+            unreachable!("a line of tests/config/cops.rb: {line}");
+        };
+        GemCop {
+            name,
+            min_ruby: ruby_version(min),
+            max_ruby: ruby_version(max),
+            needs,
+            apart: apart.split_whitespace().collect(),
+        }
+    })
 }
 
 /// Where the project has a cop from, for a cop of ours that is not RuboCop's own.
