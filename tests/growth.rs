@@ -192,14 +192,19 @@ fn project(name: &str) -> PathBuf {
     root
 }
 
-/// How much more the larger file takes, with these arguments.
-fn growth(root: &Path, shape: &Shape, args: &[&str]) -> f64 {
+/// How much more a file with `TIMES` the `count` of shapes takes, with these arguments. Other
+/// programs only ever add to the time of a run, so the least of `runs` is the nearest to its own.
+fn growth(root: &Path, shape: &Shape, args: &[&str], count: usize, runs: usize) -> f64 {
     let cost = |code: String| {
-        std::fs::write(root.join("x.rb"), code).unwrap();
-        spent(root, args)
+        let spent = (0..runs).map(|_| {
+            // `-A` has changed it.
+            std::fs::write(root.join("x.rb"), &code).unwrap();
+            spent(root, args)
+        });
+        spent.fold(f64::INFINITY, f64::min)
     };
     let nothing = cost(String::new());
-    let (small, large) = (cost(shape.code(SMALL)), cost(shape.code(SMALL * TIMES)));
+    let (small, large) = (cost(shape.code(count)), cost(shape.code(count * TIMES)));
     // Costs too small to measure, next to starting, don't count as growth.
     (large - nothing) / (small - nothing).max(nothing / 10.0)
 }
@@ -274,10 +279,11 @@ fn work_grows_no_faster_than_the_code() {
     let mut wrong = Vec::new();
     for shape in SHAPES {
         for args in [&[][..], &["-A"]] {
-            let mut grown = growth(&root, shape, args);
+            let mut grown = growth(&root, shape, args, SMALL, 1);
             if grown > LIMIT && shape.may_grow.is_none() {
-                // Time, unlike instructions, depends on what else runs.
-                grown = grown.min(growth(&root, shape, args));
+                // Time also jumps where memory no longer fits a cache or the allocator's pools.
+                // With more code only work that really grows still does.
+                grown = growth(&root, shape, args, SMALL * TIMES, 5);
             }
             if std::env::var_os("SHOW").is_some() {
                 println!("{grown:5.1} {} {}", shape.name, args.join(" "));
