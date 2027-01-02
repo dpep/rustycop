@@ -64,6 +64,8 @@ struct Lower<'t> {
     differs: Option<&'static str>,
     tree: &'t mut Tree,
     parent: Id,
+    /// Where the last statement ends, without the text of its heredocs.
+    code_end: u32,
     depth: u32,
     too_deep: bool,
     fixed: u32,
@@ -422,6 +424,7 @@ impl<'t> Lower<'t> {
             version,
             differs: None,
             tree,
+            code_end: parsed.root().statements().span().end,
             parent: NONE,
             depth: 0,
             too_deep: false,
@@ -1693,10 +1696,30 @@ impl<'t> Lower<'t> {
             && !name.ends_with(b"!")
     }
 
+    fn is_in_block(&self) -> bool {
+        let parent = |id: Id| (id != NONE).then_some(id);
+        let mut around = std::iter::successors(parent(self.parent), |&id| {
+            parent(self.tree.nodes[id as usize].parent)
+        });
+        around.any(|id| self.tree.nodes[id as usize].kind.is_any_block())
+    }
+
+    /// `_1 *2`, which passes `*2` to a method for the parser gem.
+    fn could_have_argument(&self, name: Span) -> bool {
+        let after = &self.source[name.end as usize..];
+        let argument = after.trim_ascii_start();
+        argument.len() < after.len()
+            && argument
+                .first()
+                .is_some_and(|byte| b"*&+-[(:/%<?".contains(byte))
+    }
+
     fn bare_call(&mut self, node: prism::Call<'_>, pass: Option<Syn<'_>>, has_block: bool) -> Id {
         let name = self.name(node.name());
         let selector = node.message_loc();
-        if matches!(self.slice(node.span()), [b'_', b'1'..=b'9']) {
+        if matches!(self.slice(node.span()), [b'_', b'1'..=b'9'])
+            && (self.is_in_block() || self.could_have_argument(node.span()))
+        {
             self.since(PRISM, "`_1` outside the block that has it");
         }
         if node.call_operator_loc().is_none() {
@@ -2942,8 +2965,8 @@ impl<'t> Lower<'t> {
         if is_heredoc(opening) {
             return self.plain_heredoc(Kind::Dstr, begin, content.0, content.1, end);
         }
-        if opening == b"%\n" {
-            self.since(PRISM, "a string between newlines");
+        if opening == b"%\n" && self.source[end.end as usize..].starts_with(b"__END__") {
+            self.since(PRISM, "an `__END__` after a string between newlines");
         }
         if opening.starts_with(b"%") && content.0.is_empty() {
             let id = self.open(Kind::Dstr, 0);
@@ -2973,8 +2996,11 @@ impl<'t> Lower<'t> {
             .strip_suffix(b"?")
             .or(before.strip_suffix(b"!"))
             .unwrap_or(before);
-        let is_in_name = |last: &u8| last.is_ascii_alphanumeric() || *last == b'_' || *last > 127;
-        if before.last().is_some_and(is_in_name) {
+        let is_other = |byte: &u8| !(byte.is_ascii_alphanumeric() || *byte == b'_' || *byte > 127);
+        let start = before.iter().rposition(is_other).map_or(0, |at| at + 1);
+        // The first word of the file can't be in a place for a label.
+        let is_first = before[..start].trim_ascii().is_empty();
+        if start < before.len() && !is_first {
             self.since(PRISM, "a symbol right after a name");
         }
     }
@@ -3204,10 +3230,11 @@ impl<'t> Lower<'t> {
         if self.version.is_before_prism() {
             // The last line may have another heredoc, whose lines are below it.
             span.end = span.end.max(end.start);
-            if memchr::memmem::find(self.slice(span), b"\n__END__\n").is_some()
-                || self.slice(span).starts_with(b"__END__\n")
-            {
-                self.since(PRISM, "an `__END__` in a heredoc");
+            let has_end = memchr::memmem::find(self.slice(span), b"\n__END__\n").is_some()
+                || self.slice(span).starts_with(b"__END__\n");
+            if has_end && self.code_end <= span.start {
+                // The parser gem has the last token where the heredoc ends.
+                self.since(PRISM, "an `__END__` in the heredoc that ends the code");
             }
         }
         self.tree.parts[body].span = span;

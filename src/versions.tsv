@@ -599,7 +599,7 @@ examples	Layout/FirstArrayElementIndentation bf44bf9e14f3a983	1.92.3 1.92.2 1.92
 examples	Layout/FirstHashElementIndentation 9d4e671ed88945c8	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/FirstParameterIndentation 964b45455df6ba9e	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/HashAlignment 9c7399e3f0318900	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-examples	Layout/HeredocIndentation a0636cec49bfbf93	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+examples	Layout/HeredocIndentation c0d27831e1a4946e	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/IndentationStyle be74e662770d10d6	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/IndentationWidth 59746ca63a681973	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Layout/InitialIndentation 70a4de3ade6e8263	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
@@ -1014,6 +1014,7 @@ examples	Style/Strip 761af4f16d56815b	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 
 examples	Style/StructInheritance 6f32745695e1e6a2	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Style/SuperArguments d8e178cd39f3bc4e	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Style/SwapValues fda1e2a05a68b841	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+examples	Style/SymbolArray e56f811d3c8ef096	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Style/SymbolLiteral 587cee7c7863dbcd	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Style/SymbolProc d8dcdf4d9dce21a2	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Style/TernaryParentheses 9d0b8a8975c2148d	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0

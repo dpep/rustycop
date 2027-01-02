@@ -166,6 +166,12 @@ fn what_older_parsers_read_differently_is_left_to_rubocop() {
     assert!(!left((2, 4), "a (b).c\na = 1\na.a (b).c"));
     for same in [
         "a do\n  ..b\nend",
+        "%\n\n",
+        "a = %\nb\n",
+        "a = <<B\n__END__\nB\nc",
+        "for _ in a do\n  b _1\nend\n_1",
+        "alias:a b",
+        "a:b => 1",
         "case a\nin ^(b) then 1\nin {\"b\":} then 2\nin {\u{e9}:} then 3\nend",
         "a b ? c : d\na(b ? :c : :d, :e)\n{ a: :b }\na::b :c\nx = \"%\\n\"",
         "A::B() { }\nA::b { }\nA::B? { }\nA.B { }\nB { }\na A::B do\nend",
