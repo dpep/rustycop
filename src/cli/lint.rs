@@ -4,8 +4,8 @@ use crate::config::{CopMask, CopSet, PluginConfig, Value};
 use crate::cop::{Allowed, CopDef, Fixer, Plugin, Severity};
 use crate::directive::{Directives, Found, Judge, REDUNDANT_DISABLE, redundant};
 use crate::engine::{
-    ActiveCop, CopError, Correcting, Correction, Edit, Failure, HandedOver, Location, Plans,
-    Report, Round, Worker, in_parallel,
+    ActiveCop, CopError, Correcting, Correction, Edit, Failure, HandedOver, Location, Panic, Plans,
+    Report, Round, Worker, guarded, in_parallel,
 };
 use crate::source::{Source, Span};
 use crate::tree::{Ast, Kind, Part};
@@ -151,8 +151,21 @@ impl FileReport {
         ran: &dyn Fn(&str) -> bool,
         may_have_unknown_cops: bool,
     ) {
-        if let Some(unjudged) = self.unjudged.take() {
-            unjudged.judge(self, ran, may_have_unknown_cops);
+        if let Some(unjudged) = self.unjudged.take()
+            && let Err(panic) = guarded(|| unjudged.judge(self, ran, may_have_unknown_cops))
+        {
+            let path = unjudged.source.path();
+            self.errors.push(format!(
+                "An error occurred while {REDUNDANT_DISABLE} cop was inspecting {path}.\n{panic}"
+            ));
+        }
+    }
+
+    /// For a file that we gave up on, so that nothing is known of it.
+    fn panicked(panic: &Panic) -> Self {
+        Self {
+            unsupported: Some(panic.to_string()),
+            ..Self::default()
         }
     }
 
@@ -216,6 +229,15 @@ pub(crate) struct SwitchedOff {
 /// The cops that a file's comments switch on, and where they switch `cop` off.
 /// Nothing if the file can't be read.
 pub(crate) fn switched_off(
+    path: &str,
+    bytes: Vec<u8>,
+    cops: &CopSet,
+    cop: &str,
+) -> (Vec<String>, Vec<SwitchedOff>) {
+    guarded(|| read_switched_off(path, bytes, cops, cop)).unwrap_or_default()
+}
+
+fn read_switched_off(
     path: &str,
     bytes: Vec<u8>,
     cops: &CopSet,
@@ -432,7 +454,8 @@ impl Native {
         })
     }
 
-    /// Lints the targets as `lint` does, and goes on after one that fails.
+    /// Lints the targets as `lint` does, and goes on after one that fails. A file that we
+    /// panic on is left to RuboCop.
     pub(crate) fn inspect_all(
         &self,
         targets: &[Target],
@@ -444,7 +467,10 @@ impl Native {
             targets,
             self.threads,
             |worker, target| self.file(worker, &plans, target, request),
-            each,
+            |index, report| {
+                let given_up = |panic| Ok(FileReport::panicked(&panic));
+                each(index, report.unwrap_or_else(given_up))
+            },
         );
     }
 

@@ -126,6 +126,14 @@ fn claude_hears_of_what_its_edit_brought_in() {
 }
 
 #[test]
+fn what_an_unread_file_had_is_not_blamed_on_the_edit() {
+    let project = Project::new("unread");
+    let before = "# encoding: koi8-r\ndef oldName = 1\n";
+    let text = project.edit("a.rb", Some(before), "def newName = 1\ndef oldName = 1\n");
+    assert!(text.ends_with("\n  line 1: Naming/MethodName: Use snake_case for method names."));
+}
+
+#[test]
 fn a_long_list_is_cut() {
     let project = Project::new("long");
     let methods: String = (0..25).map(|i| format!("def badName{i} = 1\n")).collect();

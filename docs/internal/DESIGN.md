@@ -131,6 +131,9 @@ Interests::new().tokens()                    // the cop calls `cx.tokens()`
 - **Tokens** cost time in the parse, so they are collected only if a cop in the plan says `tokens()`. `cx.tokens()`
   panics for one that doesn't.
 - **A panic in a cop** is reported as an error of that cop in that file. Only the callback that panicked is lost.
+- **A panic anywhere else costs that file.** `in_parallel` catches it, and the file counts as one that we can't read: it
+  goes to RuboCop, or `--no-fallback` names it and the run fails. Nothing that we made of it is kept. `guarded` does
+  the same for what comes after the scan.
 - **Order between cops** matters only when corrections are merged. Duplicate offenses never cross cops.
 
 ### D3. A cop computes its fix when it reports

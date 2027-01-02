@@ -7,7 +7,7 @@ use super::not_corrected;
 use super::style::Style;
 use super::{RUBOCOP_VERSION, format::count};
 use crate::config::{Config, Env, department_of, locked_gems};
-use crate::engine::Correcting;
+use crate::engine::{Correcting, PANICKED};
 use crate::fallback::{Summary, TakenOver};
 use std::collections::{BTreeMap, BTreeSet};
 use std::io::{self, Write};
@@ -235,9 +235,7 @@ pub(super) fn errors(errors: &[String], style: Style, err: &mut dyn Write) -> io
     }
     let report = format!(
         "These are bugs in the cops, not in your code. To get results without a cop, pass --except \
-         and its name. If it is RustyCop's own, please report it to {}/issues with the version, \
-         {VERSION}.",
-        env!("CARGO_PKG_REPOSITORY")
+         and its name. If it is RustyCop's own, please report it to {WHERE_TO_REPORT}."
     );
     writeln!(err, "{}", style.yellow(&report))
 }
@@ -310,6 +308,12 @@ pub(super) fn handed_over(
     writeln!(err, "Leave out --no-fallback to have RuboCop inspect them.")
 }
 
+const WHERE_TO_REPORT: &str = concat!(
+    env!("CARGO_PKG_REPOSITORY"),
+    "/issues with the version, ",
+    env!("CARGO_PKG_VERSION")
+);
+
 /// Files that no cop has seen. The run fails, as it can't vouch for them.
 pub(super) fn unsupported(files: &[String], style: Style, err: &mut dyn Write) -> io::Result<()> {
     if files.is_empty() {
@@ -322,6 +326,12 @@ pub(super) fn unsupported(files: &[String], style: Style, err: &mut dyn Write) -
     writeln!(err, "{}", style.red(&heading))?;
     for file in files {
         writeln!(err, "  {file}")?;
+    }
+    if files.iter().any(|file| file.contains(PANICKED)) {
+        writeln!(
+            err,
+            "A panic is a bug in RustyCop. Please report it to {WHERE_TO_REPORT}."
+        )?;
     }
     writeln!(err, "Leave out --no-fallback to have RuboCop inspect them.")
 }

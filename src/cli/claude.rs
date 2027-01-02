@@ -496,7 +496,8 @@ fn describe(
 
 /// The offenses of `now` that weren't there before. Lines move and counts in
 /// messages change, so those don't tell offenses apart. Nobody ran the cops of
-/// `unknown` before, so for those only a line that wasn't there is new.
+/// `unknown` before, or any if the file couldn't be read, so for those only a line that
+/// wasn't there is new.
 fn brought_in(
     now: FileReport,
     before: Option<(&str, FileReport)>,
@@ -504,6 +505,10 @@ fn brought_in(
 ) -> Vec<Offense> {
     let mut known: HashMap<(Arc<str>, String, &str), usize> = HashMap::new();
     let mut lines: HashSet<&str> = HashSet::new();
+    let is_known = |cop: &str| {
+        let was_read = |(_, report): &(_, FileReport)| report.unsupported.is_none();
+        before.as_ref().is_none_or(was_read) && !unknown.contains(cop)
+    };
     if let Some((text, report)) = &before {
         lines.extend(text.lines().map(str::trim));
         for offense in counted(&report.offenses) {
@@ -513,7 +518,7 @@ fn brought_in(
     let mut fresh: Vec<Offense> = counted(&now.offenses).cloned().collect();
     fresh.retain(|offense| {
         let identity = identity(offense, &now.text);
-        if unknown.contains(&*offense.cop) && lines.contains(identity.2) {
+        if !is_known(&offense.cop) && lines.contains(identity.2) {
             return false;
         }
         match known.get_mut(&identity) {

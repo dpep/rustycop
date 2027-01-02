@@ -4,7 +4,7 @@ pub use crate::scopes::dump as dump_scopes;
 pub use crate::source::Source;
 pub use crate::tree::{Ast, ParseError, RubyVersion, dump};
 
-use crate::cli::lint::{File, Inspected, Native};
+use crate::cli::lint::{File, Native};
 use crate::config::{
     Config, ConfigError, ConfigStore, CopInfo, CopSet, Env, FindOptions, LoadOptions, PluginConfig,
     Registry, Selection, Value, find_files,
@@ -205,7 +205,7 @@ pub fn lint_project(
             };
             native.inspect(worker, &plans, file)
         },
-        |index, result: Result<Inspected, String>| match result {
+        |index, result| match result.unwrap_or_else(|panic| Err(panic.to_string())) {
             Ok(inspected) => {
                 let (path, cops) = &targets[index];
                 let mask = cops.for_file(path, &[]);

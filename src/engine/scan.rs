@@ -1,15 +1,14 @@
 //! One pass over a file's nodes, calling cops.
 
 use super::correct::{Correcting, Round, round};
+use super::panic::{Panic, Quiet};
 use super::plan::{ActiveCop, CopIndex, Names, Plan};
 use super::report::{CopError, HandedOver, Report, location, reported};
 use crate::cop::{Cop, Cx, Found, Hook, Problem, Scratch, Suppresses};
 use crate::directive::WithNames;
 use crate::source::{Source, Span};
 use crate::tree::{Ast, Node, NodeId};
-use std::cell::{Cell, RefCell};
 use std::panic::{AssertUnwindSafe, catch_unwind};
-use std::sync::Once;
 use std::sync::atomic::Ordering;
 
 /// Which nodes of its kinds a cop is called for in this file.
@@ -250,7 +249,7 @@ impl<'a> Run<'a> {
     #[cold]
     fn problem(&mut self, node: Option<NodeId>) {
         let cop = self.cx.cop;
-        let Panic { message, thrown_at } = PANIC.take().unwrap_or_default();
+        let Panic { message, thrown_at } = Panic::take();
         let problems = &mut self.cx.scratch.problems;
         let known = |p: &Problem| p.cop == cop && p.thrown_at == thrown_at;
         if !problems.iter().any(known) {
@@ -260,55 +259,6 @@ impl<'a> Run<'a> {
                 thrown_at,
                 node,
             });
-        }
-    }
-}
-
-#[derive(Default)]
-struct Panic {
-    message: String,
-    thrown_at: String,
-}
-
-thread_local! {
-    static IN_COP: Cell<bool> = const { Cell::new(false) };
-    /// The last panic in a cop.
-    static PANIC: RefCell<Option<Panic>> = const { RefCell::new(None) };
-}
-
-/// While it lives, a panic on this thread is kept instead of printed.
-struct Quiet;
-
-impl Quiet {
-    fn start() -> Self {
-        static HOOK: Once = Once::new();
-        HOOK.call_once(|| {
-            let print = std::panic::take_hook();
-            std::panic::set_hook(Box::new(move |info| {
-                if !IN_COP.get() {
-                    return print(info);
-                }
-                let message = info.payload_as_str().unwrap_or("panicked");
-                let thrown_at = info.location().map(ToString::to_string);
-                PANIC.set(Some(Panic {
-                    message: message.to_owned(),
-                    thrown_at: thrown_at.unwrap_or_default(),
-                }));
-            }));
-        });
-        IN_COP.set(true);
-        Self
-    }
-}
-
-impl Drop for Quiet {
-    fn drop(&mut self) {
-        IN_COP.set(false);
-        // A panic that gets here is the engine's own.
-        if std::thread::panicking()
-            && let Some(panic) = PANIC.take()
-        {
-            eprintln!("{} ({})", panic.message, panic.thrown_at);
         }
     }
 }

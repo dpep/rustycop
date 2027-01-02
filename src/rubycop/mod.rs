@@ -39,7 +39,7 @@ pub(crate) use read::Needed;
 
 use crate::config::ConfigError;
 use crate::cop::{Cop, CopDef, CopMeta, Cx, Interests};
-use crate::engine::in_parallel;
+use crate::engine::{Panic, in_parallel};
 use crate::tree::{Kind, Node, NodeId};
 use ir::{Callee, Program};
 use read::{Library, NodeClasses};
@@ -94,17 +94,28 @@ fn found(library: &Library) -> Vec<Found> {
     everywhere.extend(read::unnamed_cops(library));
     let nodes = NodeClasses::read(library, &modules);
     let cops = read::cops(library, &modules);
-    each(&cops, |&cop| Found {
+    let compiled = each(&cops, |&cop| match everywhere.is_empty() {
+        true => compile(library, &modules, &nodes, cop),
+        false => Err(everywhere.clone()),
+    });
+    let cops = cops.iter().zip(compiled);
+    let cops = cops.map(|(&cop, compiled)| Found {
         name: read::cop_name(&modules[cop].path),
-        cop: match everywhere.is_empty() {
-            true => compile(library, &modules, &nodes, cop),
-            false => Err(everywhere.clone()),
-        },
-    })
+        cop: compiled.unwrap_or_else(give_up),
+    });
+    cops.collect()
+}
+
+fn give_up(panic: Panic) -> Result<RubyCop, Vec<Refusal>> {
+    Err(vec![Refusal {
+        path: Arc::default(),
+        line: 0,
+        what: panic.to_string(),
+    }])
 }
 
 /// Does this for all of them on several threads, and keeps their order.
-fn each<T: Sync, R: Send>(items: &[T], work: impl Fn(&T) -> R + Sync) -> Vec<R> {
+fn each<T: Sync, R: Send>(items: &[T], work: impl Fn(&T) -> R + Sync) -> Vec<Result<R, Panic>> {
     // More threads add to the CPU time and hardly shorten the wait.
     let threads = std::thread::available_parallelism()
         .map_or(1, usize::from)

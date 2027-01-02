@@ -1357,3 +1357,141 @@ fn the_project_s_code_may_define_only_what_it_names() {
         assert!(handed_over(dynamic, "Lost"), "{dynamic}");
     }
 }
+
+/// A cop that can't even be made, so that a file where a directive switches it on
+/// ends in a panic that no cop's callback is to blame for.
+fn unmade() -> CopDef {
+    CopDef {
+        new: Arc::new(|_| panic!("a bug\nof ours")),
+        ..no_bad("Style/Not")
+    }
+}
+
+#[test]
+fn a_panic_costs_one_file_and_is_told() {
+    let config = "AllCops: {DisabledByDefault: true, SuggestExtensions: false}\n\
+                  Style/Send: {Enabled: true}\n";
+    let unlucky = "# rubocop:enable Style/Not\nbad\n";
+    let files = [
+        (".rubocop.yml", config),
+        ("a.rb", "bad\n"),
+        ("b.rb", unlucky),
+        ("c.rb", "bad\n"),
+    ];
+    let project = Project::new("panic", files.map(|(path, text)| (path, text.into())));
+    let linter = Native::new([no_bad("Style/Send"), unmade()]);
+    let told = "1 file could not be inspected without RuboCop:\n  \
+                b.rb: RustyCop panicked: a bug of ours (src/cli/tests.rs:";
+    let read = |path: &str| std::fs::read_to_string(format!("{}/{path}", project.root)).unwrap();
+
+    let (status, out, err) = project.run("--no-fallback -f e", "", &linter);
+    let paths: Vec<&str> = out.lines().map(|line| &line[..6]).collect();
+    assert_eq!(
+        (status, &paths[..]),
+        (1, &["@/a.rb", "@/c.rb"][..]),
+        "{err}"
+    );
+    assert!(err.contains(told) && err.contains("/issues"), "{err}");
+
+    let (status, out, err) = project.run("--no-fallback -s b.rb", unlucky, &linter);
+    assert!(out.contains("no offenses"), "{out}");
+    assert!(status == 1 && err.contains(told), "{err}");
+
+    let (status, _, err) = project.run("--no-fallback --auto-gen-config", "", &linter);
+    assert!(
+        status != 0 && err.contains("b.rb: RustyCop panicked"),
+        "{err}"
+    );
+
+    let no_rubocop = [("RUSTYCOP_RUBOCOP".into(), "./gone".into())];
+    let (status, _, err) = project.run_with(no_rubocop, "", "", &linter);
+    assert_eq!(status, 2, "{err}");
+    assert!(err.contains("only RuboCop can read b.rb"), "{err}");
+
+    let (status, _, err) = project.run("--no-fallback -a", "", &linter);
+    assert!(status == 1 && err.contains(told), "{err}");
+    let texts = ["a.rb", "b.rb", "c.rb"].map(read);
+    assert_eq!(texts, ["good\n", unlucky, "good\n"]);
+}
+
+/// Reports one offense in each file, at a place that isn't there in the second.
+struct Misplaced;
+
+impl Linter for Misplaced {
+    fn has(&self, _cop: &str) -> bool {
+        true
+    }
+
+    fn lint(
+        &self,
+        targets: &[Target],
+        _request: &Request,
+        each: &mut dyn FnMut(usize, FileReport) -> ControlFlow<()>,
+    ) -> Result<(), String> {
+        let listed = load("{cop: Style/Send, message: No., severity: warning, at: [0, 1]}");
+        let source = Source::new("a.rb", "x\n".into()).unwrap();
+        for index in 0..targets.len() {
+            let mut offense = offense(&source, &listed);
+            if index == 1 {
+                offense.at.start_column = 0;
+                offense.at.begin_pos = 9;
+            }
+            let report = FileReport {
+                offenses: vec![offense],
+                text: "x\n".into(),
+                ..FileReport::default()
+            };
+            if each(index, report).is_break() {
+                break;
+            }
+        }
+        Ok(())
+    }
+}
+
+#[test]
+fn a_file_that_cannot_be_printed_leaves_the_others() {
+    let files = ["a.rb", "b.rb", "c.rb"].map(|path| (path, "x\n".to_string()));
+    let project = Project::new("unprintable", files);
+    for format in ["progress", "clang", "json"] {
+        let (status, out, err) = project.run(&format!("-f {format}"), "", &Misplaced);
+        assert!(out.contains("a.rb") && out.contains("c.rb"), "{out}");
+        assert!(!out.contains("b.rb"), "{out}");
+        let error = "An error occurred while RustyCop was reporting @/b.rb.\n";
+        assert!(status == 1 && err.contains(error), "{err}");
+        if format == "json" {
+            serde_json::from_str::<serde_json::Value>(&out).unwrap();
+        }
+    }
+}
+
+#[test]
+fn a_panic_over_directives_is_an_error_of_their_cop() {
+    let code = "x = 1 # rubocop:disable Style/Send\n";
+    let config = "AllCops: {DisabledByDefault: true}\nStyle/Send: {Enabled: true}\n\
+                  Lint/RedundantCopDisableDirective: {Enabled: true}\n";
+    let config = crate::config::Config::of_plugin(
+        Plugin::new("rubocop-none", "1.0", "Acme/None: {Enabled: false}").config(),
+        config,
+    );
+    let selection = crate::config::Selection::default();
+    let cops = crate::config::CopSet::new(config.unwrap(), &selection);
+    let target = Target {
+        path: "/a.rb".into(),
+        cops: Arc::new(cops.unwrap()),
+        text: Some(code.into()),
+    };
+    let request = Request {
+        check_directives: true,
+        ..Request::default()
+    };
+    let linter = native("Style/Send");
+    let lint = linter.lint(&[target], &request, &mut |_, mut report| {
+        report.judge_directives(&|_| panic!("a bug"), false);
+        let error = "An error occurred while Lint/RedundantCopDisableDirective cop was \
+                     inspecting /a.rb.\nRustyCop panicked: a bug (src/cli/tests.rs:";
+        assert!(report.errors[0].starts_with(error), "{:?}", report.errors);
+        ControlFlow::Continue(())
+    });
+    lint.unwrap();
+}

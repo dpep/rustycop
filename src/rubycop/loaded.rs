@@ -11,7 +11,7 @@ use super::read::{
     statements,
 };
 use super::value::Const;
-use super::{Found, RubyCop, compile, each};
+use super::{Found, RubyCop, compile, each, give_up};
 use crate::tree::{Kind, Node};
 use rustc_hash::FxHashMap;
 use std::path::Path;
@@ -138,7 +138,7 @@ pub(crate) fn read_loaded(
     let mut everywhere = library.broken.clone();
     everywhere.extend(changes_to_ruby(loaded));
     let nodes = NodeClasses::read(&library, &modules);
-    let found = each(wanted, |cop| {
+    let compiled = each(wanted, |cop| {
         let refuse = |what: String| {
             Err(vec![Refusal {
                 path: "".into(),
@@ -148,7 +148,7 @@ pub(crate) fn read_loaded(
         };
         let class = loaded.classes.get(*cop).and_then(Option::as_deref);
         let bodies = class.map(|class| modules.named(class));
-        let cop_or_refusals = match bodies {
+        match bodies {
             _ if !everywhere.is_empty() => Err(everywhere.clone()),
             _ if let Some(why) = known_difference(cop, &loaded.version) => refuse(why.into()),
             None => refuse("its class has no name".into()),
@@ -165,16 +165,17 @@ pub(crate) fn read_loaded(
                     false => Err(differences),
                 }
             }),
-        };
-        Found {
-            name: (*cop).to_owned(),
-            cop: cop_or_refusals,
         }
+    });
+    let found = wanted.iter().zip(compiled);
+    let found = found.map(|(cop, compiled)| Found {
+        name: (*cop).to_owned(),
+        cop: compiled.unwrap_or_else(give_up),
     });
     // Without a file that doesn't parse, nobody would know that it is there.
     let is_whole = library.broken.is_empty();
     let needed = is_whole.then(|| library.needed(&modules, wanted));
-    Ok((found, needed))
+    Ok((found.collect(), needed))
 }
 
 /// RuboCop's own come first.

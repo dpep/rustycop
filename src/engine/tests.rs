@@ -526,7 +526,7 @@ fn files_in_parallel_keep_their_order_and_can_stop() {
             },
             |i, count| {
                 assert_eq!(i, counts.len());
-                counts.push(count);
+                counts.push(count.unwrap());
                 if i == until {
                     return ControlFlow::Break(());
                 }

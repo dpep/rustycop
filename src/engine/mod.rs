@@ -1,6 +1,7 @@
 //! Plans, the scan, and running files in parallel.
 
 mod correct;
+mod panic;
 mod plan;
 mod report;
 mod run;
@@ -10,6 +11,7 @@ mod syntax;
 mod tests;
 
 pub(crate) use correct::{Correcting, Round};
+pub(crate) use panic::{PANICKED, Panic, guarded};
 pub(crate) use plan::{ActiveCop, Plan};
 pub use report::{CopError, Correction, Edit, HandedOver, Location, Report, Reported};
 pub(crate) use run::{STACK, Worker};

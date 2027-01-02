@@ -391,7 +391,8 @@ impl Fallback<'_> {
                 new: last.as_bytes().into(),
                 versions,
             });
-            steps[place] = match self.obstacle(item, &report, mode, facts) {
+            let why = self.obstacle(item, &report, mode, facts);
+            steps[place] = match why.or(report.unsupported.take()) {
                 Some(why) => self.hand_over(item, &why, facts),
                 None => {
                     let offenses = std::mem::take(&mut report.offenses);

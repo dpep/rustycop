@@ -189,17 +189,22 @@ impl Library {
         });
         for (n, ((path, _), tree)) in files.into_iter().zip(trees).enumerate() {
             match tree {
-                Ok(ast) => {
+                Ok(Ok(ast)) => {
                     library.cops += usize::from(n < cops.len());
                     library.files.push(File {
                         path: (*path).into(),
                         ast,
                     });
                 }
-                Err(_) => library.broken.push(Refusal {
+                Ok(Err(_)) => library.broken.push(Refusal {
                     path: (*path).into(),
                     line: 1,
                     what: "a syntax error".into(),
+                }),
+                Err(panic) => library.broken.push(Refusal {
+                    path: (*path).into(),
+                    line: 1,
+                    what: panic.to_string(),
                 }),
             }
         }

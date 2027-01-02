@@ -6,7 +6,7 @@ use super::similar_to;
 use super::style::{Style, severity_code};
 use crate::config::{Config, Env, POINTER};
 use crate::cop::Severity;
-use crate::engine::Location;
+use crate::engine::{Location, guarded};
 use crate::fallback::{Corrections, TakenOver};
 use std::collections::BTreeMap;
 use std::fmt::Write;
@@ -117,6 +117,8 @@ pub(crate) struct Formatter<'a> {
     corrections: Corrections,
     /// In the JSON so far.
     written: usize,
+    /// Files that it couldn't print, in words.
+    unprinted: Vec<String>,
 }
 
 /// What formatters need to know of the run.
@@ -159,6 +161,7 @@ impl<'a> Formatter<'a> {
             by_cop: BTreeMap::new(),
             corrections: Corrections::new(),
             written: 0,
+            unprinted: Vec::new(),
         }
     }
 
@@ -178,7 +181,32 @@ impl<'a> Formatter<'a> {
         std::mem::take(&mut self.out)
     }
 
+    pub(crate) fn take_unprinted(&mut self) -> Vec<String> {
+        std::mem::take(&mut self.unprinted)
+    }
+
     pub(crate) fn file(&mut self, file: &FileResult) -> std::fmt::Result {
+        self.print(file, Self::add)
+    }
+
+    /// Prints a file, or nothing of it if that panics.
+    fn print(
+        &mut self,
+        file: &FileResult,
+        print: impl FnOnce(&mut Self, &FileResult) -> std::fmt::Result,
+    ) -> std::fmt::Result {
+        let before = self.out.len();
+        guarded(|| print(self, file)).unwrap_or_else(|panic| {
+            self.out.truncate(before);
+            self.unprinted.push(format!(
+                "An error occurred while RustyCop was reporting {}.\n{panic}",
+                file.path
+            ));
+            Ok(())
+        })
+    }
+
+    fn add(&mut self, file: &FileResult) -> std::fmt::Result {
         self.offenses += file.offenses.len();
         let corrected = file.offenses.iter().filter(|o| o.corrected.is_some());
         self.corrected += corrected.count();
@@ -265,7 +293,7 @@ impl<'a> Formatter<'a> {
                 if !self.kept.is_empty() {
                     write!(self.out, "\nOffenses:\n\n")?;
                     for file in std::mem::take(&mut self.kept) {
-                        self.clang(&file)?;
+                        self.print(&file, Self::clang)?;
                     }
                 }
                 self.summary(totals.inspected)?;

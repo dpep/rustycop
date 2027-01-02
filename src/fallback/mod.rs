@@ -497,8 +497,8 @@ impl<'a> Fallback<'a> {
                     ..target.clone()
                 }
             },
-            |_, target| {
-                read.push(target);
+            |index, target| {
+                read.push(target.unwrap_or_else(|_| targets[index].clone()));
                 ControlFlow::Continue(())
             },
         );
@@ -1110,8 +1110,12 @@ impl<'a> Fallback<'a> {
                 };
                 (whole, work, cops)
             },
-            |_, work| {
-                works.push(work);
+            |index, work| {
+                works.push(work.unwrap_or_else(|panic| {
+                    let item = &items[index];
+                    let work = this.look_up_bytes(item, Part::Whole, facts, &this.bytes(item));
+                    (Some(panic.to_string()), work, None)
+                }));
                 ControlFlow::Continue(())
             },
         );

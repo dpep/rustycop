@@ -86,7 +86,7 @@ impl<'f> Triggers<'f> {
                 idle.cloned().collect()
             },
             |_, idle| {
-                all.push(idle);
+                all.push(idle.unwrap_or_default());
                 ControlFlow::Continue(())
             },
         );

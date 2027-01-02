@@ -1,6 +1,7 @@
 //! Linting files, one after another or in parallel.
 
 use super::correct::Correcting;
+use super::panic::{Panic, guarded};
 use super::plan::Plan;
 use super::report::Report;
 use super::scan::Scanner;
@@ -126,22 +127,27 @@ impl Worker {
 }
 
 /// Does `work` for every item on `threads` threads, and hands `each` the results
-/// in the items' order, as early as it can. Stops when `each` breaks.
+/// in the items' order, as early as it can. Stops when `each` breaks. A panic in `work`
+/// costs the item it was for.
 pub(crate) fn in_parallel<T: Sync, R: Send>(
     items: &[T],
     threads: usize,
     work: impl Fn(&mut Worker, &T) -> R + Sync,
-    mut each: impl FnMut(usize, R) -> ControlFlow<()>,
+    mut each: impl FnMut(usize, Result<R, Panic>) -> ControlFlow<()>,
 ) {
     let next = AtomicUsize::new(0);
     let (send, receive) = mpsc::channel();
     let (next, work) = (&next, &work);
-    let run = |send: mpsc::Sender<(usize, R)>| {
+    let run = |send: mpsc::Sender<(usize, Result<R, Panic>)>| {
         let mut worker = Worker::default();
         loop {
             let i = next.fetch_add(1, Ordering::Relaxed);
             let Some(item) = items.get(i) else { return };
-            if send.send((i, work(&mut worker, item))).is_err() {
+            let result = guarded(|| work(&mut worker, item));
+            if result.is_err() {
+                worker = Worker::default();
+            }
+            if send.send((i, result)).is_err() {
                 return;
             }
         }
@@ -156,7 +162,7 @@ pub(crate) fn in_parallel<T: Sync, R: Send>(
         drop(send);
         // Owned here, so that leaving early tells the workers to stop.
         let receive = receive;
-        let mut waiting: Vec<Option<R>> = items.iter().map(|_| None).collect();
+        let mut waiting: Vec<Option<Result<R, Panic>>> = items.iter().map(|_| None).collect();
         let mut due = 0;
         for (i, result) in &receive {
             waiting[i] = Some(result);

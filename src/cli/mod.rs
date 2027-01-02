@@ -998,7 +998,9 @@ impl Run<'_> {
             };
             print(&|f| f.finished(&totals))?;
         }
-        drop(printer);
+        for output in &mut printer.into_inner().0 {
+            errors.extend(output.formatter.take_unprinted());
+        }
         result?;
         io.out.flush()?;
         if let Some(left_out) = reporter.left_out() {
