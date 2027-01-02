@@ -56,7 +56,7 @@ impl Verdicts {
             None => "no full run has compared it yet".into(),
             Some(Verdict::Same { files: 0, .. }) => "the last full run had no file for it".into(),
             Some(Verdict::Same { .. }) => "it runs here".into(),
-            Some(Verdict::Differs(at)) => format!("rustycop had another result at {at}"),
+            Some(Verdict::Differs(at)) => format!("RustyCop had another result at {at}"),
             Some(Verdict::Refused(why)) => why.clone(),
         }
     }
@@ -69,7 +69,7 @@ impl Verdicts {
         };
         Some(match self.by_cop.get(cop)? {
             Verdict::Same { files: 0, .. } => {
-                "RuboCop, as the last full run had no file to compare rustycop's results on".into()
+                "RuboCop, as the last full run had no file to compare RustyCop's results on".into()
             }
             Verdict::Same { files, offenses } => {
                 let found = match offenses {
@@ -77,16 +77,16 @@ impl Verdicts {
                     n => format!("with {}", count(*n, "offense")),
                 };
                 format!(
-                    "rustycop, interpreted from its Ruby code, and RuboCop confirms what it finds; \
+                    "RustyCop, interpreted from its Ruby code, and RuboCop confirms what it finds; \
                      in the last full run the two agreed on {}, {found}",
                     count(*files, "file")
                 )
             }
             Verdict::Differs(at) => {
-                format!("RuboCop, as rustycop had another result with its Ruby code at {at}")
+                format!("RuboCop, as RustyCop had another result with its Ruby code at {at}")
             }
             Verdict::Refused(why) => {
-                format!("RuboCop, as rustycop can't interpret its Ruby code: {why}")
+                format!("RuboCop, as RustyCop can't interpret its Ruby code: {why}")
             }
         })
     }
@@ -294,8 +294,8 @@ impl Findings {
         let mut left = self.report.handed_over.iter();
         match left.find(|left| *left.cop == *cop) {
             Some(left) => left.reason.clone(),
-            None if self.report.crashed(cop) => "it failed in rustycop".into(),
-            None => "to confirm what rustycop found".into(),
+            None if self.report.crashed(cop) => "it failed in RustyCop".into(),
+            None => "to confirm what RustyCop found".into(),
         }
     }
 

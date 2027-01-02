@@ -22,7 +22,7 @@ pub(super) fn route(cop: &str, linter: &dyn Linter, facts: &Facts) -> Route {
     } else if linter.has(cop) {
         Route::Native
     } else {
-        Route::RuboCop("not in rustycop".into())
+        Route::RuboCop("not in RustyCop".into())
     }
 }
 
@@ -148,7 +148,7 @@ impl Shared {
     pub(super) fn runs_here(&mut self, verdicts: &Verdicts) {
         for (cop, reason) in self.theirs.values_mut() {
             if verdicts.allows(cop) {
-                *reason = "it confirms what rustycop finds with their Ruby code".into();
+                *reason = "it confirms what RustyCop finds with their Ruby code".into();
             }
         }
     }

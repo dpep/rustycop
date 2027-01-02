@@ -123,7 +123,7 @@ impl From<Failed> for Stop {
             Failed::Output(error) => error.into(),
             Failed::OtherVersion(version) => Stop::HandOver(other_version(&version)),
             Failed::Misread(name) => Stop::HandOver(format!(
-                "the project's RuboCop reads the config of {name} in another way than rustycop"
+                "the project's RuboCop reads the config of {name} in another way than RustyCop"
             )),
             Failed::RuboCop(message) | Failed::Native(message) => {
                 Stop::Message(format!("Error: {message}"))
@@ -520,11 +520,11 @@ impl Run<'_> {
         };
         if let Some(name) = options.that_may_differ() {
             return hand_over(&format!(
-                "rustycop knows `--{name}` of {RUBOCOP_VERSION} only"
+                "RustyCop knows `--{name}` of {RUBOCOP_VERSION} only"
             ));
         }
         let Some(gem) = Gems::new(env).locked_release("rubocop", env) else {
-            return hand_over("rustycop can't find that release");
+            return hand_over("RustyCop can't find that release");
         };
         let load = LoadOptions {
             plugins: self.linter.plugins(),
@@ -1230,7 +1230,7 @@ fn first_line_then(text: &str, after: &str, end: &str) -> String {
 
 fn other_version(version: &str) -> String {
     format!(
-        "the project has RuboCop {version}, and rustycop matches {} only",
+        "the project has RuboCop {version}, and RustyCop matches {} only",
         RUBOCOP_VERSION
     )
 }

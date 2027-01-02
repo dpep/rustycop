@@ -707,7 +707,7 @@ impl Version {
             return None;
         }
         if !report.errors.is_empty() {
-            return Some("a cop of rustycop failed".into());
+            return Some("a cop of RustyCop failed".into());
         }
         if let Some(left) = report.handed_over.first() {
             return Some(format!(

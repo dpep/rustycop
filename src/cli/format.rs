@@ -74,7 +74,7 @@ impl Format {
                 let hint = hint.unwrap_or_default();
                 let ours = supported();
                 Err(format!(
-                    "Formatter \"{name}\" not found.{hint}{POINTER}rustycop has: {ours}"
+                    "Formatter \"{name}\" not found.{hint}{POINTER}RustyCop has: {ours}"
                 ))
             }
             None => Ok(None),

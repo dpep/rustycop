@@ -235,7 +235,7 @@ pub(super) fn errors(errors: &[String], style: Style, err: &mut dyn Write) -> io
     }
     let report = format!(
         "These are bugs in the cops, not in your code. To get results without a cop, pass --except \
-         and its name. If it is rustycop's own, please report it to {}/issues with the version, \
+         and its name. If it is RustyCop's own, please report it to {}/issues with the version, \
          {VERSION}.",
         env!("CARGO_PKG_REPOSITORY")
     );

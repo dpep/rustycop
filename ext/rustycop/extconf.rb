@@ -4,7 +4,7 @@ require_relative "../../lib/rustycop/version"
 
 cargo = ENV.fetch("CARGO", "cargo")
 unless system(cargo, "--version", out: File::NULL, err: File::NULL)
-  abort "rustycop is built when it is installed, which needs Rust: https://rustup.rs"
+  abort "RustyCop is built when it is installed, which needs Rust: https://rustup.rs"
 end
 
 # RUSTYCOP_CRATE builds a checkout, for tests and before a release.

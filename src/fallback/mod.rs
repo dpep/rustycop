@@ -1375,9 +1375,9 @@ fn why_again(
     let rubocop_rejects =
         parsed.map(|block| block.offenses.iter().any(|offense| *offense.cop == *SYNTAX));
     if let Some(reason) = &report.unsupported {
-        Some(format!("rustycop can't read them: {reason}"))
+        Some(format!("RustyCop can't read them: {reason}"))
     } else if rubocop_rejects.is_some_and(|rejects| rejects != report.has_syntax_error()) {
-        Some("it and rustycop disagree on whether they parse".into())
+        Some("it and RustyCop disagree on whether they parse".into())
     } else if report.has_syntax_error() && parsed.is_none() && shared.has_other_parser {
         Some("they have a syntax error, for a Ruby that another parser reads".into())
     } else if report.unjudged.is_some() && !shared.same_registry {

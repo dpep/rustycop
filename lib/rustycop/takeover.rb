@@ -75,9 +75,9 @@ module Rustycop
       def obstacle
         version = RuboCop::Version::STRING
         known = Gem::Version.new(version).between?(Gem::Version.new(OLDEST), Gem::Version.new(REFERENCE))
-        return "rustycop doesn't know version #{version}" unless known
+        return "RustyCop doesn't know version #{version}" unless known
         # rustycop reads the defaults of other versions from the bundle.
-        return "rustycop needs `bundle exec rubocop` for version #{version}" unless
+        return "RustyCop needs `bundle exec rubocop` for version #{version}" unless
           version == REFERENCE || ENV["BUNDLE_GEMFILE"]
 
         "#{program} is missing" unless File.file?(program)

@@ -685,7 +685,7 @@ fn objection(work: &Work, mode: Correcting) -> Option<String> {
         return Some("a cop failed".into());
     }
     if block.offenses.iter().any(|o| *o.cop == *SYNTAX) {
-        return Some("it and rustycop disagree on whether they parse".into());
+        return Some("it and RustyCop disagree on whether they parse".into());
     }
     left_to_correct(&block.offenses, mode)
 }

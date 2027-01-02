@@ -49,7 +49,7 @@ impl std::fmt::Display for LoadError {
             Self::NeedsRuby(what) => {
                 write!(
                     f,
-                    "Error: {what}. rustycop can't read that without RuboCop."
+                    "Error: {what}. RustyCop can't read that without RuboCop."
                 )
             }
         }

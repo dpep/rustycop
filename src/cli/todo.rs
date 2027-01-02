@@ -82,7 +82,7 @@ impl Facts {
     ) {
         let path = env.smart(&file.path);
         if let Some(reason) = unsupported {
-            self.missing = Some(format!("rustycop can't read {path}: {reason}"));
+            self.missing = Some(format!("RustyCop can't read {path}: {reason}"));
         } else if !file.errors.is_empty() {
             self.missing = Some(format!("a cop failed on {path}"));
         }
@@ -134,7 +134,7 @@ impl Change {
             return Ok(());
         }
         Err(Stop::Message(format!(
-            "Error: {} changed while rustycop was running, so no file was written. Run it again.",
+            "Error: {} changed while RustyCop was running, so no file was written. Run it again.",
             self.path
         )))
     }

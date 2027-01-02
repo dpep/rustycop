@@ -303,7 +303,7 @@ pub(super) fn with_advice(message: String, name: &str, config: &Config) -> Strin
             format!("Cops about that: {}", about.join(", "))
         } else if config.may_have_unknown_cops() {
             format!(
-                "Config loads Ruby code that may define it in a way that rustycop can't read: \
+                "Config loads Ruby code that may define it in a way that RustyCop can't read: \
                  `rubocop --explain {name}` runs that code."
             )
         } else {
@@ -516,12 +516,12 @@ impl<'a> Cop<'a> {
             Some(version) => format!(
                 "RuboCop {version}, which this project has; what is said here is {RUBOCOP_VERSION}'s"
             ),
-            None if linter.has(self.name) => "rustycop".into(),
+            None if linter.has(self.name) => "RustyCop".into(),
             None => {
                 let root = options.cache_root.as_deref();
                 let verdicts = latest_verdicts(config, env, options.cache, root);
                 let known = verdicts.and_then(|verdicts| verdicts.describe(self.name));
-                known.unwrap_or_else(|| "RuboCop, which rustycop starts for it".into())
+                known.unwrap_or_else(|| "RuboCop, which RustyCop starts for it".into())
             }
         };
         here.push(format!("Run by:      {runner}"));

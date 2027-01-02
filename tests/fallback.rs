@@ -742,7 +742,7 @@ fn a_cop_that_agreed_with_rubocop_runs_here_and_rubocop_confirms_what_it_finds()
 
     assert_eq!(project.lint_all(""), FOUND);
     let line = project.run_by();
-    assert!(line.contains("rustycop, interpreted"), "{line}");
+    assert!(line.contains("RustyCop, interpreted"), "{line}");
     assert!(line.contains("agreed on 2 files, with 1 offense"), "{line}");
     project.log();
 
@@ -754,7 +754,7 @@ fn a_cop_that_agreed_with_rubocop_runs_here_and_rubocop_confirms_what_it_finds()
     let (_, out, err) = project.lint("", &["--profile"]);
     assert_eq!(out, both);
     assert_eq!(project.log(), "start\nsome a.rb House/Rule\n");
-    let why = "House/Rule needed it for 1 file: to confirm what rustycop found";
+    let why = "House/Rule needed it for 1 file: to confirm what RustyCop found";
     assert!(err.contains(why), "{err}");
     // A directive may switch on more cops than we know of.
     project.write("a.rb", "foo(1) # rubocop:enable House\n");

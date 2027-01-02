@@ -433,7 +433,7 @@ fn explain_says_which_line_decides() {
 In this project
 
   Runs:        no, `Enabled: false`, base.yml:2
-  Run by:      RuboCop, which rustycop starts for it
+  Run by:      RuboCop, which RustyCop starts for it
   Settings:    Max: 150 (default: 120), todo.yml:2
 
 What to type
@@ -448,7 +448,7 @@ What to type
 In this project
 
   Runs:        yes, RuboCop's default
-  Run by:      rustycop
+  Run by:      RustyCop
   Settings:    Exclude: a.rb, b.rb, .rubocop.yml:4 and todo.yml:4
 
 What to type

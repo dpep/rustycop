@@ -220,7 +220,7 @@ impl Child {
     fn wait(&mut self) -> Result<(), String> {
         if self.last_sign.elapsed() > self.patience {
             return Err(format!(
-                "`{}` made no progress for {} seconds, so rustycop stopped it. ${TIMEOUT} sets how \
+                "`{}` made no progress for {} seconds, so RustyCop stopped it. ${TIMEOUT} sets how \
                  long to wait, as in {TIMEOUT}=600.{}",
                 self.shown,
                 self.patience.as_secs(),
@@ -265,7 +265,7 @@ impl Child {
 
     pub(super) fn garbled(&self) -> String {
         format!(
-            "`{}` gave results that rustycop can't read. Code that config loads may print to \
+            "`{}` gave results that RustyCop can't read. Code that config loads may print to \
              stdout; `{} -f json` shows it.{}",
             self.shown,
             self.shown,

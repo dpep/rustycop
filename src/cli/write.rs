@@ -18,7 +18,7 @@ pub(super) fn correct(path: &str, original: &[u8], new: &[u8]) -> Result<(), Str
         return replace(path, new).map_err(|error| format!("{path}: cannot write: {error}"));
     }
     Err(format!(
-        "{path} changed while rustycop was running, so it was left alone. Run it again."
+        "{path} changed while RustyCop was running, so it was left alone. Run it again."
     ))
 }
 
