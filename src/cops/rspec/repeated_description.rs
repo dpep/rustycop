@@ -36,7 +36,7 @@ impl Cop for RepeatedDescription {
         let calls = others.into_iter().filter_map(Node::send_node);
         // One without a description has none to repeat.
         let described = calls.filter(|call| call.has_arguments());
-        for call in groups_with_same(described, Node::arguments)
+        for call in groups_with_same(described, |call| ((), call.arguments()))
             .into_iter()
             .flatten()
         {

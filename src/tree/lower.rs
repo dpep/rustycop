@@ -1839,6 +1839,9 @@ impl<'t> Lower<'t> {
             _ => (Kind::Block, 0),
         };
         let id = self.open(kind, data);
+        if kind == Kind::Block {
+            self.tree.blocks.push(super::NodeId(id));
+        }
         self.part(Part::Begin, begin);
         self.part(Part::End, end);
         id

@@ -158,6 +158,8 @@ struct Tree {
     parts: Vec<PartRec>,
     /// The nodes that are heredocs, in order.
     heredocs: Vec<NodeId>,
+    /// The `Kind::Block`s, in order.
+    blocks: Vec<NodeId>,
     texts: Vec<Text>,
     /// How many of `texts` are names, which come first. The rest are literals.
     name_count: u32,
@@ -172,6 +174,7 @@ impl Tree {
         self.part_starts.clear();
         self.parts.clear();
         self.heredocs.clear();
+        self.blocks.clear();
         self.texts.clear();
         self.strings.clear();
         self.bytes.clear();

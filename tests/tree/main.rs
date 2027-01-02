@@ -3,7 +3,7 @@
 //! `script/tree/compare.sh` compares the trees of whole projects.
 
 use rustycop::dev::{Ast, RubyVersion, Source, dump};
-use rustycop::plugin::{Node, Span};
+use rustycop::plugin::{Kind, Node, Span};
 use std::path::Path;
 
 /// Calls `check` with each snippet's name, tree, and recording.
@@ -49,6 +49,19 @@ fn node_methods_match_rubocop() {
         let nodes = ast.root().into_iter().flat_map(Node::each_node);
         let lines: Vec<String> = nodes.map(|node| views(ast, node)).collect();
         assert_lines(name, &lines.join("\n"), expected);
+    });
+}
+
+#[test]
+fn blocks_are_those_of_a_walk() {
+    each_snippet("tree", |name, ast, _| {
+        for node in ast.root().into_iter().flat_map(Node::each_node) {
+            let walked = node.descendants().filter(|it| it.kind() == Kind::Block);
+            assert!(
+                node.blocks().map(Node::id).eq(walked.map(Node::id)),
+                "{name}"
+            );
+        }
     });
 }
 

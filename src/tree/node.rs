@@ -212,7 +212,15 @@ impl<'a> Node<'a> {
 
     /// The heredocs below this one. Most files have few, so this is cheap to ask.
     pub fn heredocs(self) -> impl Iterator<Item = Node<'a>> {
-        let all = &self.ast.tree.heredocs;
+        self.those_below(&self.ast.tree.heredocs)
+    }
+
+    /// Every `Kind::Block` below this one, in order, without a walk.
+    pub fn blocks(self) -> impl Iterator<Item = Node<'a>> {
+        self.those_below(&self.ast.tree.blocks)
+    }
+
+    fn those_below(self, all: &'a [NodeId]) -> impl Iterator<Item = Node<'a>> {
         let first = all.partition_point(|&id| id <= self.id);
         let nodes = all[first..].iter().map(move |&id| self.other(id));
         nodes.take_while(move |&node| self.contains(node))
