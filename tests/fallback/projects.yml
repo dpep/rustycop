@@ -1258,6 +1258,7 @@ rspec:
       require: ./lib/patch.rb
       AllCops: {DisabledByDefault: true, SuggestExtensions: false}
       RSpec: {Language: {Examples: {Regular: [check]}}}
+      RSpec/DescribedClass: {Enabled: true}
       RSpec/EmptyExampleGroup: {Enabled: true}
       RSpec/EmptyLineAfterExample: {Enabled: true}
       RSpec/EmptyLineAfterExampleGroup: {Enabled: true}
@@ -1265,18 +1266,26 @@ rspec:
       RSpec/EmptyLineAfterHook: {Enabled: true}
       RSpec/EmptyLineAfterSubject: {Enabled: true}
       RSpec/ExampleWording: {Enabled: true}
+      RSpec/ExcessiveDocstringSpacing: {Enabled: true}
       RSpec/Focus: {Enabled: true}
       RSpec/InstanceSpy: {Enabled: true}
       RSpec/LetSetup: {Enabled: true}
+      RSpec/MessageSpies: {Enabled: true}
+      RSpec/MultipleExpectations: {Enabled: true}
+      RSpec/MultipleMemoizedHelpers: {Enabled: true}
       RSpec/MultipleSubjects: {Enabled: true}
       RSpec/NamedSubject: {Enabled: true}
+      RSpec/OverwritingSetup: {Enabled: true}
       RSpec/PendingWithoutReason: {Enabled: true}
       RSpec/RepeatedDescription: {Enabled: true}
       RSpec/RepeatedExample: {Enabled: true}
       RSpec/RepeatedExampleGroupBody: {Enabled: true}
       RSpec/RepeatedExampleGroupDescription: {Enabled: true}
+      RSpec/RepeatedSubjectCall: {Enabled: true}
+      RSpec/ScatteredSetup: {Enabled: true}
       RSpec/SharedExamples: {Enabled: true}
       RSpec/SubjectStub: {Enabled: true}
+      RSpec/VoidExpect: {Enabled: true}
       RSpec/Dialect: {Enabled: true, PreferredMethods: {context: describe}}
       Style/TrailingCommaInArguments: {Enabled: true}
     lib/patch.rb: ""
@@ -1301,12 +1310,18 @@ rspec:
           let!(:i) { 1 }
           before { foo }
           it('should have j') { include_examples :k }
+          before { bar }
+          check('l  m') { expect(A).to receive(:n); expect(1) }
+          it('o') { subject; expect { subject }.to raise_error }
+          let(:a) { 2 }
           foo
         end
       end
     app/a.rb: |
       fit 1
+  # Without RSpec/ExcessiveDocstringSpacing and RSpec/ScatteredSetup, which 3.11.0 corrects in another way.
   native: &rspec_cops
+    - RSpec/DescribedClass
     - RSpec/EmptyExampleGroup
     - RSpec/EmptyLineAfterExample
     - RSpec/EmptyLineAfterExampleGroup
@@ -1317,15 +1332,21 @@ rspec:
     - RSpec/Focus
     - RSpec/InstanceSpy
     - RSpec/LetSetup
+    - RSpec/MessageSpies
+    - RSpec/MultipleExpectations
+    - RSpec/MultipleMemoizedHelpers
     - RSpec/MultipleSubjects
     - RSpec/NamedSubject
+    - RSpec/OverwritingSetup
     - RSpec/PendingWithoutReason
     - RSpec/RepeatedDescription
     - RSpec/RepeatedExample
     - RSpec/RepeatedExampleGroupBody
     - RSpec/RepeatedExampleGroupDescription
+    - RSpec/RepeatedSubjectCall
     - RSpec/SharedExamples
     - RSpec/SubjectStub
+    - RSpec/VoidExpect
   runs: &rspec_runs
     - []
     - [--only, RSpec]

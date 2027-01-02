@@ -1,0 +1,37 @@
+{
+"cop": "RSpec/OverwritingSetup",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/RSpec/OverwritingSetup.rb:1", "ruby": "3.4",
+"source": [
+"describe A do",
+"  let(:a) { 1 }",
+"  let('a') { 2 }",
+"  let!(:a) { 3 }",
+"  subject(:a) { 4 }",
+"  subject { 5 }",
+"  subject!(:subject) { 6 }",
+"  let(a) { 7 }",
+"  let(:\"a#{b}\") { 7 }",
+"  let(:a) { _1 }",
+"  let(:a, &b)",
+"  x.let(:a) { 8 }",
+"  context('b') { let(:a) { 9 } }",
+"end",
+"describe(B) { let(:a) { 1 } }",
+"describe(C) { _1; let(:a) { 1 }; let(:a) { 1 } }",
+"shared_examples('d') { let(:a) { 1 }; let(:a) { 1 } }",
+"RSpec.describe(D) { let(:é) { 1 }; let('é') { 1 } }",
+""],
+"offenses": [
+{"at":[3,3,3,16,14],"severity":"convention","message":"`a` is already defined.","correctable":false},
+{"at":[4,3,4,16,14],"severity":"convention","message":"`a` is already defined.","correctable":false},
+{"at":[5,3,5,19,17],"severity":"convention","message":"`a` is already defined.","correctable":false},
+{"at":[7,3,7,26,24],"severity":"convention","message":"`subject` is already defined.","correctable":false},
+{"at":[18,36,18,49,14],"severity":"convention","message":"`é` is already defined.","correctable":false}]}
+]
+}

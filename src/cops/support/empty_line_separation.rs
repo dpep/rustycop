@@ -1,9 +1,10 @@
 //! An empty line after a part of a spec: rubocop-rspec's `EmptyLineSeparation`.
 
 use super::directive_comment::enables;
+use super::final_end_location::final_end_location;
 use super::source_lines::{code_line, is_blank};
 use super::util::is_space;
-use crate::plugin::{Cx, Kind, Node, Part, Span};
+use crate::plugin::{Cx, Kind, Node, Span};
 
 /// `message` gets the name of the method.
 pub fn missing_separating_line_offense<'a>(
@@ -31,7 +32,7 @@ pub fn is_in_row_of_one_liners<'a>(node: Node<'a>, is_one: impl Fn(Node<'a>) -> 
 
 /// The line that it should follow, without indentation.
 fn missing_separating_line(node: Node<'_>, cx: &Cx<'_>) -> Option<Span> {
-    let end = final_end_line(node, cx);
+    let end = cx.line(final_end_location(node, cx).start);
     let (mut line, mut enables_at) = (end, None);
     while let Some(comment) = cx.comment_on_line(line + 1) {
         line += 1;
@@ -48,12 +49,4 @@ fn missing_separating_line(node: Node<'_>, cx: &Cx<'_>) -> Option<Span> {
     let code = text.trim_start_matches(|c| is_space(c) || c == '\0');
     let line_end = line_start + text.len() as u32;
     Some(Span::new(line_end - code.len() as u32, line_end))
-}
-
-/// The line of `final_end_location`: heredocs can go on after the node.
-fn final_end_line(node: Node<'_>, cx: &Cx<'_>) -> u32 {
-    let end = node.loc(Part::End).unwrap_or(node.span()).end;
-    let heredocs = node.heredocs().filter_map(|it| it.loc(Part::HeredocEnd));
-    let ends = heredocs.map(|end| cx.line(end.start));
-    ends.fold(cx.line(end), u32::max)
 }

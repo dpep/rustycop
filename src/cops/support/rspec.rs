@@ -1,7 +1,13 @@
 //! What a project calls the parts of its specs: rubocop-rspec's `RSpec::Language`, which is
 //! `Language` in the config of `RSpec`.
 
-use crate::plugin::{ConfigError, CopConfig, Cx, Kind, Map, Node, Value};
+use crate::plugin::{ConfigError, CopConfig, Cx, Kind, Map, Node, NodeId, Value};
+use std::collections::HashMap;
+
+pub const RUNNERS: [&str; 3] = ["to", "to_not", "not_to"];
+
+/// The names that example groups define themselves.
+pub type Defined<'a> = HashMap<NodeId, Vec<&'a str>>;
 
 #[derive(Default)]
 pub struct Language {
@@ -12,6 +18,8 @@ pub struct Language {
     pub helpers: Words,
     pub hooks: Words,
     pub subjects: Words,
+    pub expectations: Words,
+    pub error_matchers: Words,
 }
 
 /// The methods with one role. Each has the name of its kind in the config, as `Focused`.
@@ -99,6 +107,8 @@ impl Language {
             helpers: Words::plain(language, "Helpers")?,
             hooks: Words::plain(language, "Hooks")?,
             subjects: Words::plain(language, "Subjects")?,
+            expectations: Words::plain(language, "Expectations")?,
+            error_matchers: Words::plain(language, "ErrorMatchers")?,
         })
     }
 }
@@ -110,6 +120,27 @@ pub fn is_on_rspec(call: Node<'_>) -> bool {
 }
 
 impl Language {
+    /// `ALL`: whether the name has any role.
+    pub fn has(&self, name: &str) -> bool {
+        let roles = [
+            &self.example_groups,
+            &self.examples,
+            &self.shared_groups,
+            &self.includes,
+            &self.helpers,
+            &self.hooks,
+            &self.subjects,
+            &self.expectations,
+            &self.error_matchers,
+        ];
+        RUNNERS.contains(&name) || roles.iter().any(|words| words.has(name))
+    }
+
+    /// The names of example groups and shared ones.
+    pub fn groups(&self) -> impl Iterator<Item = &str> {
+        self.example_groups.iter().chain(self.shared_groups.iter())
+    }
+
     pub fn is_example_group(&self, node: Node<'_>) -> bool {
         self.is_group(node, |name| self.example_groups.has(name))
     }
@@ -129,6 +160,11 @@ impl Language {
 
     pub fn is_example(&self, node: Node<'_>) -> bool {
         block_of(node).is_some_and(|name| self.examples.has(name))
+    }
+
+    /// `inside_example?`
+    pub fn is_in_example(&self, node: Node<'_>) -> bool {
+        node.ancestors().any(|it| self.is_example(it))
     }
 
     pub fn is_hook(&self, node: Node<'_>) -> bool {
@@ -211,6 +247,35 @@ impl Language {
         self.changes_scope(node) || self.is_example(node)
     }
 
+    /// The name of the subject that a call with a block defines.
+    pub fn subject_name<'a>(&self, call: Node<'a>) -> Option<&'a str> {
+        let name = called(call).filter(|name| self.subjects.has(name))?;
+        match call.has_arguments() {
+            true => only_symbol(call),
+            false => Some(name),
+        }
+    }
+
+    /// What calls with a block define in a group and those in it, by the closest one.
+    pub fn defined<'a>(
+        &self,
+        top: Node<'a>,
+        name_in: impl Fn(Node<'a>) -> Option<&'a str>,
+    ) -> Defined<'a> {
+        let mut defined = Defined::new();
+        for block in top.blocks() {
+            let Some(name) = block.send_node().and_then(&name_in) else {
+                continue;
+            };
+            let blocks = block.ancestors().filter(|node| node.kind() == Kind::Block);
+            let mut groups = blocks.filter(|node| self.is_example_group(*node));
+            if let Some(group) = groups.next() {
+                defined.entry(group.id()).or_default().push(name);
+            }
+        }
+        defined
+    }
+
     /// `TopLevelGroup`
     pub fn top_level_groups<'a>(&self, cx: &Cx<'a>) -> Vec<Node<'a>> {
         let mut top = cx.root();
@@ -229,6 +294,13 @@ impl Language {
 pub fn called(node: Node<'_>) -> Option<&str> {
     let is_one = node.kind() == Kind::Send && node.receiver().is_none();
     node.method_name().filter(|_| is_one)
+}
+
+/// The argument, if it is one symbol.
+pub fn only_symbol<'a>(call: Node<'a>) -> Option<&'a str> {
+    let mut arguments = call.arguments();
+    let symbol = arguments.next().filter(|it| it.kind() == Kind::Sym)?;
+    symbol.name().filter(|_| arguments.next().is_none())
 }
 
 /// `(block (send nil? name ...) ...)`

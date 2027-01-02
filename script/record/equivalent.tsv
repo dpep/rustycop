@@ -4,3 +4,7 @@
 cop/rspec/mixin/final_end_location.rb RuboCop::Cop::RSpec::FinalEndLocation final_end_location	11fb107501bd	c4d21126caf8	rubocop-rspec 3.12.0 moves the heredocs' ends, unchanged, into heredoc_endings
 cop/rspec/mixin/final_end_location.rb RuboCop::Cop::RSpec::FinalEndLocation heredoc_endings	-	ce5068afbfcb	the method that it moves them to
 rspec/hook.rb RuboCop::RSpec::Hook metadata	80cbcfdc094e	d2fb34a6622f	rubocop-rspec 3.11.0 writes flat_map for map and flatten, of hashes or arrays of them
+cop/rspec/mixin/variable.rb RuboCop::Cop::RSpec::Variable variable_definition?	0dae02865881	ad748cfc2f74	rubocop-rspec 3.12.0 answers true in place of the name, which callers that want it now read themselves
+cop/rspec/multiple_memoized_helpers.rb RuboCop::Cop::RSpec::MultipleMemoizedHelpers helpers	9df761d8683a	82e3e7651dfb	one of those callers
+cop/rspec/multiple_memoized_helpers.rb RuboCop::Cop::RSpec::MultipleMemoizedHelpers variable_name	-	2aba8207c765	where it reads the name
+cop/rspec/multiple_memoized_helpers.rb RuboCop::Cop::RSpec::MultipleMemoizedHelpers	8a7e9ced9623	f8a2a99b15b2	rubocop-rspec 3.11.0 drops a reader that nothing called

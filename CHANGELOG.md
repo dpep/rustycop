@@ -36,6 +36,11 @@
 - RuboCop reports the syntax error in more files that only the parser gem rejects, for targets below Ruby 3.3: a name
   that starts outside ASCII right after the `?` of a ternary, `(;)` after an operator on the line below its dot, and a
   `=begin` comment right after a heredoc in a call.
+- These 9 cops of rubocop-rspec, with its versions 3.11.0 and 3.12.0 and RuboCop 1.92.0 to 1.93.0:
+  `RSpec/DescribedClass`, `RSpec/ExcessiveDocstringSpacing`, `RSpec/MessageSpies`, `RSpec/MultipleExpectations`,
+  `RSpec/MultipleMemoizedHelpers`, `RSpec/OverwritingSetup`, `RSpec/RepeatedSubjectCall`, `RSpec/ScatteredSetup` and
+  `RSpec/VoidExpect`. `ExcessiveDocstringSpacing` and `ScatteredSetup` are for 3.12.0 alone. `MultipleExpectations`,
+  `MultipleMemoizedHelpers`, `OverwritingSetup`, `RepeatedSubjectCall` and `VoidExpect` have 3.10.0 too.
 
 ## 0.0.3 (2027-01-02)
 

@@ -585,5 +585,8 @@ When Claude is done (`Stop`), the files that it edited get the full check:
    compared, from rubygems.org; `plugins` names those gems alone; nothing has `require`, `inherit_gem`, ERB or `-r`; all
    enabled cops are native; and each gem's default config can be read. A digest of the installed gem's code has to say
    that nobody edited it, which Ruby says now.
+   Until then a file costs Ruby's reading, parsing and AST as soon as one of its cops is RuboCop's, and no port shortens
+   that. Where that is most of a first run, as on discourse, the last cop ported for a file counts for more than all
+   before it. Where hundreds of cops run in Ruby, as on mastodon, each port counts.
 4. **A format that teaches**, chosen with `-f`: the code, the fix, and how to learn more. The default output stays
    RuboCop's.

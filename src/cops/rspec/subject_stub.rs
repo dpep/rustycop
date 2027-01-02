@@ -1,8 +1,7 @@
 //! Adapted from rubocop-rspec's `rspec/subject_stub.rb` (MIT, Copyright (c) 2014 Ian MacLeod).
 
-use crate::cops::support::rspec::{Language, called};
-use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, NodeId};
-use std::collections::HashMap;
+use crate::cops::support::rspec::{Defined, Language, RUNNERS, called, only_symbol};
+use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node};
 
 const MSG: &str = "Do not stub methods of the object under test.";
 
@@ -25,9 +24,6 @@ struct SubjectStub {
     language: Language,
 }
 
-/// The names that example groups define themselves.
-type Defined<'a> = HashMap<NodeId, Vec<&'a str>>;
-
 impl Cop for SubjectStub {
     fn interests(&self) -> Interests {
         Interests::new().sends(&MATCHERS)
@@ -41,43 +37,15 @@ impl Cop for SubjectStub {
         }
         *cx.state() = true;
         for group in self.language.top_level_groups(cx) {
-            let subjects = self.defined(group, |call| self.subject(call));
-            let overrides = self.defined(group, |call| match called(call) {
+            let subjects = self
+                .language
+                .defined(group, |call| self.language.subject_name(call));
+            let overrides = self.language.defined(group, |call| match called(call) {
                 Some("let") => only_symbol(call),
                 _ => None,
             });
             check(group, &[], &subjects, &overrides, cx);
         }
-    }
-}
-
-impl SubjectStub {
-    /// The name of the subject that a call with a block defines.
-    fn subject<'a>(&self, call: Node<'a>) -> Option<&'a str> {
-        let name = called(call).filter(|name| self.language.subjects.has(name))?;
-        match call.has_arguments() {
-            true => only_symbol(call),
-            false => Some(name),
-        }
-    }
-
-    fn defined<'a>(
-        &self,
-        top: Node<'a>,
-        name_in: impl Fn(Node<'a>) -> Option<&'a str>,
-    ) -> Defined<'a> {
-        let mut defined = Defined::new();
-        for block in top.blocks() {
-            let Some(name) = block.send_node().and_then(&name_in) else {
-                continue;
-            };
-            let blocks = block.ancestors().filter(|node| node.kind() == Kind::Block);
-            let mut groups = blocks.filter(|node| self.language.is_example_group(*node));
-            if let Some(group) = groups.next() {
-                defined.entry(group.id()).or_default().push(name);
-            }
-        }
-        defined
     }
 }
 
@@ -112,16 +80,12 @@ fn check<'a>(
     }
 }
 
-/// The argument, if it is one symbol.
-fn only_symbol<'a>(call: Node<'a>) -> Option<&'a str> {
-    let mut arguments = call.arguments();
-    let symbol = arguments.next().filter(|it| it.kind() == Kind::Sym)?;
-    symbol.name().filter(|_| arguments.next().is_none())
-}
-
 /// `message_expectation?`: `expect(subject).to receive(:a)` and the like, and what it is about.
 fn expected<'a>(node: Node<'a>) -> Option<&'a str> {
-    if node.kind() != Kind::Send || !matches!(node.method_name(), Some("to" | "to_not" | "not_to"))
+    if node.kind() != Kind::Send
+        || !node
+            .method_name()
+            .is_some_and(|name| RUNNERS.contains(&name))
     {
         return None;
     }

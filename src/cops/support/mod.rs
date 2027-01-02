@@ -23,6 +23,7 @@ pub mod empty_lines_around_body;
 pub mod end_keyword_alignment;
 pub mod endless_method_body_help;
 pub mod endless_method_rewriter;
+pub mod final_end_location;
 pub mod format_string;
 pub mod frozen_string_literal;
 pub mod gem_declaration;
