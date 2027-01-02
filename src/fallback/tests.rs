@@ -1,11 +1,13 @@
 //! What needs no RuboCop, real or fake: see `tests/fallback.rs` for that.
 
 use super::cache::{Cache, Digest};
+use super::interpret::{read_needed, write_needed};
 use super::record::{Part, Record};
 use super::wire::{self, Block};
 use crate::cli::lint::{Linter, Native, Request, Target};
 use crate::config::{Config, CopSet, Env, Selection};
 use crate::cop::Severity;
+use crate::rubycop::Needed;
 use serde_json::Value as Json;
 use std::collections::BTreeMap;
 use std::ops::ControlFlow;
@@ -358,4 +360,17 @@ fn directives_may_name_cops_that_rubocop_lacks() {
     let covered = "offense\tStyle/Ours\twarning\tfalse\ttrue\ttrue\t1\t1\t1\t1\t0\t1\tm\n";
     let wide = [redundant("all cops"), redundant("`Style` department")];
     assert_eq!(judged(&wide, covered), after(&[]));
+}
+
+/// Nobody would notice if this failed: all of the code would be read each time.
+#[test]
+fn what_cops_needed_of_the_code_can_be_kept() {
+    let needed = Needed {
+        cops: ["A/B".to_string(), "A/C".to_string()].into(),
+        files: vec!["/a\tb.rb".into(), "/c.rb".into()],
+        defined: Vec::new(),
+        set_by_config: vec!["max".into()],
+    };
+    assert_eq!(read_needed(&write_needed(&needed)), Some(needed));
+    assert_eq!(read_needed("A/B\n"), None);
 }

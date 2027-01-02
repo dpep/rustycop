@@ -575,7 +575,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
     /// What a method's name means, if anything here may have it.
     fn name(&mut self, name: &str, is_bare: bool) -> Option<Name> {
         let known = named(name, is_bare);
-        if known.is_none() && name != "new" && !self.library.defined.contains(name) {
+        if known.is_none() && name != "new" && !self.library.defines(name) {
             return None;
         }
         self.ask(name);
@@ -939,7 +939,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
         }
         let nesting = &self.modules[self.home].nesting;
         for outer in nesting {
-            if let Some(found) = self.assignment_in(self.modules.named(outer), name) {
+            if let Some(found) = self.assignment_in(self.modules.opened(outer), name) {
                 return found;
             }
         }
@@ -1811,6 +1811,7 @@ impl<'x, 'l> Lowerer<'x, 'l> {
                 let members = singletons(self.library, self.modules, *module);
                 members.iter().any(|member| member.name == name)
             })
+            .inspect(|module| self.modules.uses(*module))
             .collect();
         if let [module] = having[..] {
             return match self.function(module, name) {

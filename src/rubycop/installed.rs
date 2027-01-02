@@ -18,17 +18,19 @@ pub fn read_installed(rubocop: &Path, plugins: &[&Path]) -> std::io::Result<Vec<
     for (gem, dir) in std::iter::once(&rubocop).chain(plugins).enumerate() {
         rubocops_files(dir, gem == 0, &mut cops, &mut others)?;
     }
+    let (cops, others) = (contents(cops)?, contents(others)?);
     let mut library = Library::read(&borrowed(&cops), &borrowed(&others));
     library.is_rubocop = true;
     Ok(found(&library))
 }
 
-/// Adds the files with cops, and those with what cops use, of RuboCop or a plugin.
+/// Adds the paths of files with cops, and of those with what cops use, of RuboCop
+/// or a plugin.
 pub(super) fn rubocops_files(
     dir: &Path,
     is_rubocop: bool,
-    cops: &mut Vec<(String, String)>,
-    others: &mut Vec<(String, String)>,
+    cops: &mut Vec<String>,
+    others: &mut Vec<String>,
 ) -> std::io::Result<()> {
     let mut paths = Vec::new();
     ruby_files(&dir.join("lib/rubocop"), &mut paths)?;
@@ -49,13 +51,24 @@ pub(super) fn rubocops_files(
             _ => false,
         };
         let name = path.to_string_lossy().into_owned();
-        let code = std::fs::read_to_string(&path)?;
-        if is_cop { &mut *cops } else { &mut *others }.push((name, code));
+        if is_cop { &mut *cops } else { &mut *others }.push(name);
     }
     Ok(())
 }
 
-fn borrowed(files: &[(String, String)]) -> Vec<(&str, &str)> {
+/// The files, as path and code.
+pub(super) fn contents(paths: Vec<String>) -> std::io::Result<Vec<(String, String)>> {
+    let read = |path: String| match std::fs::read_to_string(&path) {
+        Ok(code) => Ok((path, code)),
+        Err(error) => Err(std::io::Error::new(
+            error.kind(),
+            format!("{path}: {error}"),
+        )),
+    };
+    paths.into_iter().map(read).collect()
+}
+
+pub(super) fn borrowed(files: &[(String, String)]) -> Vec<(&str, &str)> {
     files
         .iter()
         .map(|(path, code)| (&**path, &**code))

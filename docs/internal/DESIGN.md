@@ -266,6 +266,10 @@ Its offenses merge into ours before directives are judged and formatters run.
   over the whole project RuboCop does its part as always, and we run the same cops on the same files beside it. A cop
   with the same offenses, corrections and notes on every file that it got through may run here from then on. The verdict
   counts for one config, the code that RuboCop loaded and our version; anything else starts over.
+- **Only the first run reads all of RuboCop's code for that.** It notes which files something was found in, and what only all
+  of the code can tell, such as whether any method has some name. The next run reads just those files: what was found is
+  there, and what wasn't is still missing, so each cop comes out the same (`Needed` in `rubycop/read.rs`). All lookups go
+  through `Modules`, which does the noting.
 - **RuboCop confirms every offense.** All that we take from such a cop is that it has nothing to report. A file where it
   finds something goes to RuboCop with the cops that are left, and a cop whose offense isn't confirmed loses its verdict,
   and all results that rested on it. So what can go wrong is an offense that is missed, by a cop that missed none on the

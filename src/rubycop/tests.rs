@@ -5,6 +5,7 @@ use super::lower::named;
 use super::run::{Run, Stop};
 use super::settings::Settings;
 use super::value::Value;
+use super::{Loaded, read_loaded};
 use crate::config::{ConfigStore, Env, LoadOptions};
 use crate::source::{Source, Span};
 use crate::testing::lint;
@@ -460,4 +461,65 @@ fn a_projects_settings_are_those_of_rubocop() {
         }
         assert_eq!(found, expected, "{path}");
     }
+}
+
+/// RuboCop has many files, and a few cops need few of them.
+#[test]
+fn cops_are_read_the_same_from_what_they_needed_of_the_code() {
+    let root = std::env::temp_dir().join(format!("rustycop-needed-{}", std::process::id()));
+    let cop = |name: &str, body: &str| {
+        let body = format!("class {name} < Base\n{body}\nend");
+        format!("module RuboCop\nmodule Cop\nmodule Style\n{body}\nend\nend\nend\n")
+    };
+    let wanted = "MSG = 'Shout.'\ninclude Loud\n\
+                  def on_send(node)\nadd_offense(node) if loud?(node, LIMIT)\n\
+                  far_away if node.nowhere\nnode.receiver.far_away\nend";
+    let loud = "def loud?(node, limit)\nnode.method_name.length > limit\nend";
+    let files = [
+        ("style/zeal.rb", cop("Zeal", "def far_away\nend")),
+        (
+            "style/limits.rb",
+            cop("Limits", "end\nLIMIT = 3\nclass Other"),
+        ),
+        ("style/shout.rb", cop("Shout", wanted)),
+        (
+            "mixin/loud.rb",
+            format!("module RuboCop\nmodule Cop\nmodule Loud\n{loud}\nend\nend\nend\n"),
+        ),
+    ];
+    for (path, code) in files {
+        let path = root.join("lib/rubocop/cop").join(path);
+        std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+        std::fs::write(path, code).unwrap();
+    }
+    let class = Some("RuboCop::Cop::Style::Shout".to_string());
+    let loaded = Loaded {
+        version: "1.93.0".into(),
+        sources: vec![root.to_str().unwrap().into()],
+        classes: [("Style/Shout".to_string(), class)].into_iter().collect(),
+        ..Loaded::default()
+    };
+    let read = |known| {
+        let (found, needed) = read_loaded(&loaded, &["Style/Shout"], known).unwrap();
+        let cop = found.into_iter().next().unwrap().cop.ok().unwrap();
+        let escapes: Vec<String> = cop.escapes().iter().map(ToString::to_string).collect();
+        (escapes, needed.unwrap())
+    };
+    let (escapes, needed) = read(None);
+    let again = read(Some(&needed));
+    assert_eq!((&again.0, &again.1), (&escapes, &needed));
+    std::fs::remove_dir_all(&root).unwrap();
+    let names = needed
+        .files
+        .iter()
+        .map(|path| path.rsplit('/').next().unwrap());
+    assert_eq!(
+        names.collect::<Vec<_>>(),
+        ["limits.rb", "shout.rb", "loud.rb"]
+    );
+    assert_eq!(needed.defined, ["far_away"]);
+    assert!(
+        escapes[0].ends_with("shout.rb:9: `node.nowhere`"),
+        "{escapes:?}"
+    );
 }

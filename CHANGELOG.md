@@ -33,6 +33,7 @@
   [docs/claude-code.md](docs/claude-code.md).
 - `--no-fallback` also reports what is known of RuboCop's part from earlier runs, without starting it. With `--cache false`
   it runs native cops only, as before.
+- A run after the first takes about 0.1 s less where RuboCop's cops run natively from their Ruby code.
 
 ## 0.0.2 (2027-01-01)
 

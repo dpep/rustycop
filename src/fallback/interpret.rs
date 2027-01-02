@@ -5,11 +5,12 @@
 //! Even then only "nothing to report" is taken from them. Whatever one finds
 //! goes to RuboCop, which has the last word.
 
+use super::cache::Cache;
 use super::wire::{self, Block};
 use crate::cli::lint::{FileReport, Linter, Native, Offense, Request, Target};
 use crate::config::CopSet;
 use crate::engine::{ActiveCop, Edit};
-use crate::rubycop::{Loaded, read_loaded};
+use crate::rubycop::{Found, Loaded, Needed, read_loaded};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::ops::ControlFlow;
 use std::sync::Arc;
@@ -141,12 +142,50 @@ pub(super) struct Interpreter {
 impl Interpreter {
     /// Reads `cops`, for these configs. What goes wrong with one of them keeps
     /// that one out.
-    pub(super) fn new(loaded: &Loaded, cops: &BTreeSet<String>, configs: &[Arc<CopSet>]) -> Self {
+    fn new(loaded: &Loaded, cops: &BTreeSet<String>, configs: &[Arc<CopSet>]) -> Self {
         let names: Vec<&str> = cops.iter().map(String::as_str).collect();
+        let read = read_loaded(loaded, &names, None);
+        Self::of(read.map(|(found, _)| found), cops, configs)
+    }
+
+    /// The same for cops that may run here. What they need of the code is kept under
+    /// `key`, so that only the first run has to read all of it.
+    pub(super) fn of_allowed(
+        loaded: &Loaded,
+        cops: &BTreeSet<String>,
+        cache: &Cache,
+        key: &str,
+    ) -> Self {
+        let names: Vec<&str> = cops.iter().map(String::as_str).collect();
+        let known = cache.get(key).and_then(|text| read_needed(&text));
+        if let Some(known) = &known
+            && known.cops.is_superset(cops)
+            && let Ok((found, _)) = read_loaded(loaded, &names, Some(known))
+        {
+            return Self::of(Ok(found), cops, &[]);
+        }
+        // Other files will have other cops, and those need not read it all again.
+        let known = known.unwrap_or_default();
+        let all: Vec<&str> = known.cops.union(cops).map(String::as_str).collect();
+        let read = read_loaded(loaded, &all, None).map(|(mut found, needed)| {
+            if let Some(needed) = needed {
+                cache.put(key, &write_needed(&needed));
+            }
+            found.retain(|found| cops.contains(&found.name));
+            found
+        });
+        Self::of(read, cops, &[])
+    }
+
+    fn of(
+        read: Result<Vec<Found>, String>,
+        cops: &BTreeSet<String>,
+        configs: &[Arc<CopSet>],
+    ) -> Self {
         let mut refused = BTreeMap::new();
         let mut defs = Vec::new();
-        match read_loaded(loaded, &names) {
-            Err(error) => refused.extend(cops.iter().map(|cop| (cop.clone(), error.to_string()))),
+        match read {
+            Err(error) => refused.extend(cops.iter().map(|cop| (cop.clone(), error.clone()))),
             Ok(all) => {
                 for found in all {
                     let def = match found.cop {
@@ -196,6 +235,31 @@ impl Interpreter {
     pub(super) fn has(&self, cop: &str) -> bool {
         self.native.has(cop)
     }
+}
+
+pub(super) fn write_needed(needed: &Needed) -> String {
+    let mut out = String::new();
+    let cops: Vec<String> = needed.cops.iter().cloned().collect();
+    let lists = [&cops, &needed.files, &needed.defined, &needed.set_by_config];
+    for list in lists {
+        wire::line(&mut out, list.iter().map(String::as_str));
+    }
+    out
+}
+
+pub(super) fn read_needed(text: &str) -> Option<Needed> {
+    let list = |line: &str| match line {
+        "" => Vec::new(),
+        _ => wire::fields(line),
+    };
+    let lists: Vec<Vec<String>> = text.lines().map(list).collect();
+    let [cops, files, defined, set_by_config] = lists.try_into().ok()?;
+    Some(Needed {
+        cops: cops.into_iter().collect(),
+        files,
+        defined,
+        set_by_config,
+    })
 }
 
 /// What the cops found in a file.

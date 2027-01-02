@@ -4,10 +4,10 @@
 //! Code can change a class from anywhere. So Ruby tells what it ended up with:
 //! each module's ancestors, and where each of its methods was written.
 
-use super::installed::rubocops_files;
+use super::installed::{borrowed, contents, rubocops_files};
 use super::ir::Refusal;
 use super::read::{
-    HARMLESS_MIXINS, Library, Modules, NodeClasses, constant_name, included, literal_name,
+    HARMLESS_MIXINS, Library, Modules, Needed, NodeClasses, constant_name, included, literal_name,
     statements,
 };
 use super::value::Const;
@@ -99,25 +99,30 @@ fn known_difference(cop: &str, version: &str) -> Option<&'static str> {
     all.find(is_it).map(|known| known.why)
 }
 
-/// Reads these cops.
+/// Reads these cops, and says what of the code they needed. `known` is what they
+/// needed before, if nothing of the code has changed since.
 ///
 /// # Errors
 /// When a file can't be read, in words.
-pub(crate) fn read_loaded(loaded: &Loaded, wanted: &[&str]) -> Result<Vec<Found>, String> {
-    let mut files = Vec::new();
-    for (i, dir) in loaded.sources.iter().enumerate() {
-        let (mut cops, mut others) = (Vec::new(), Vec::new());
-        rubocops_files(Path::new(dir), i == 0, &mut cops, &mut others)
-            .map_err(|error| format!("{dir}: {error}"))?;
-        files.extend(cops.into_iter().chain(others));
+pub(crate) fn read_loaded(
+    loaded: &Loaded,
+    wanted: &[&str],
+    known: Option<&Needed>,
+) -> Result<(Vec<Found>, Option<Needed>), String> {
+    let files = match known {
+        Some(known) => known.files.clone(),
+        None => all_files(loaded)?,
+    };
+    let is_rubocops = |path: &&String| {
+        let mut dirs = loaded.sources.iter();
+        dirs.any(|dir| Path::new(*path).starts_with(dir))
+    };
+    let core = files.iter().filter(is_rubocops).count();
+    let files = contents(files).map_err(|error| error.to_string())?;
+    let mut library = Library::read(&borrowed(&files), &[]);
+    if let Some(known) = known {
+        library.complete(known);
     }
-    let core = files.len();
-    for path in loaded.files.iter().filter(|path| path.ends_with(".rb")) {
-        let code = std::fs::read_to_string(path).map_err(|error| format!("{path}: {error}"))?;
-        files.push((path.clone(), code));
-    }
-    let files: Vec<(&str, &str)> = files.iter().map(|(a, b)| (&**a, &**b)).collect();
-    let mut library = Library::read(&files, &[]);
     library.is_rubocop = true;
     library.core = core;
     library.replaced = loaded.modules.keys().cloned().collect();
@@ -133,7 +138,7 @@ pub(crate) fn read_loaded(loaded: &Loaded, wanted: &[&str]) -> Result<Vec<Found>
     let mut everywhere = library.broken.clone();
     everywhere.extend(changes_to_ruby(loaded));
     let nodes = NodeClasses::read(&library, &modules);
-    Ok(each(wanted, |cop| {
+    let found = each(wanted, |cop| {
         let refuse = |what: String| {
             Err(vec![Refusal {
                 path: "".into(),
@@ -165,7 +170,25 @@ pub(crate) fn read_loaded(loaded: &Loaded, wanted: &[&str]) -> Result<Vec<Found>
             name: (*cop).to_owned(),
             cop: cop_or_refusals,
         }
-    }))
+    });
+    // Without a file that doesn't parse, nobody would know that it is there.
+    let is_whole = library.broken.is_empty();
+    let needed = is_whole.then(|| library.needed(&modules, wanted));
+    Ok((found, needed))
+}
+
+/// RuboCop's own come first.
+fn all_files(loaded: &Loaded) -> Result<Vec<String>, String> {
+    let mut files = Vec::new();
+    for (i, dir) in loaded.sources.iter().enumerate() {
+        let (mut cops, mut others) = (Vec::new(), Vec::new());
+        rubocops_files(Path::new(dir), i == 0, &mut cops, &mut others)
+            .map_err(|error| format!("{dir}: {error}"))?;
+        files.extend(cops.into_iter().chain(others));
+    }
+    let others = loaded.files.iter().filter(|path| path.ends_with(".rb"));
+    files.extend(others.cloned());
+    Ok(files)
 }
 
 fn constant(value: &[String]) -> Option<Const> {

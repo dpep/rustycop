@@ -713,7 +713,8 @@ impl<'a> Fallback<'a> {
         let cops: BTreeSet<String> = jobs.iter().flat_map(|job| &job.may).cloned().collect();
         if !cops.is_empty() {
             // The configs are the ones that the verdicts are about.
-            let interpreter = Interpreter::new(&facts.loaded(), &cops, &[]);
+            let key = needed_key(facts);
+            let interpreter = Interpreter::of_allowed(&facts.loaded(), &cops, &self.cache, &key);
             let mut jobs: Vec<&mut Job> = jobs.iter_mut().filter(|j| !j.may.is_empty()).collect();
             let targets = jobs.iter().map(|job| items[job.place].target.clone());
             let targets: Vec<Target> = targets.collect();
@@ -1424,6 +1425,13 @@ fn verdicts_key(group: &Group, facts: &Facts) -> String {
     digest.add("verdicts").add(env!("CARGO_PKG_VERSION"));
     digest.add(RUBOCOP_VERSION).add(SHIM).add(ALLOWED);
     digest.add(&facts.code).add(&group.digest).text()
+}
+
+/// What `Needed` holds for.
+fn needed_key(facts: &Facts) -> String {
+    let mut digest = Digest::default();
+    digest.add("needed").add(env!("CARGO_PKG_VERSION"));
+    digest.add(RUBOCOP_VERSION).add(&facts.code).text()
 }
 
 /// Where the last verdicts for a config are, for when there are no `Facts`.

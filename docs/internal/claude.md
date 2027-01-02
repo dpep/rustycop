@@ -32,9 +32,6 @@ command to RuboCop for now:
 Each is small, and needs a comparison with RuboCop like any other option. `--explain`, `--display-suppressed` and
 `--display-only-correctable` are native.
 
-**A faster hook.** Most of its time goes into `read_loaded`, which parses all of RuboCop's library for the few dozen cops that
-a file needs. Ruby has told us where each of their methods is, so those files would do.
-
 **Left out on purpose:**
 
 - *A time budget, or a choice of cops.* What takes time is starting Ruby, not the number of cops. Without Ruby, everything

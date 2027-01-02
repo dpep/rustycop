@@ -35,6 +35,7 @@ mod tests;
 pub use installed::read_installed;
 pub use ir::Refusal;
 pub(crate) use loaded::{Loaded, Module, Written, read_loaded};
+pub(crate) use read::Needed;
 
 use crate::config::ConfigError;
 use crate::cop::{Cop, CopDef, CopMeta, Cx, Interests};
