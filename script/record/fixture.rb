@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require_relative "cop_gem"
 require_relative "shared"
 
 # The committed form of an example. tests/fixtures/README.md describes it.
@@ -24,8 +25,19 @@ module Fixture
     @defaults ||= {}
     @defaults[cop] ||= begin
       config = RuboCop::ConfigLoader.default_configuration.for_cop(cop).to_h
-      Recording.encode(config.merge("Enabled" => true, "AutoCorrect" => "always")).except(*PROSE)
+      options = Recording.encode(config.merge("Enabled" => true, "AutoCorrect" => "always")).except(*PROSE)
+      options.transform_values { |value| value.is_a?(Array) ? value.map { |item| relocate(item) } : value }
     end
+  end
+
+  # A gem's defaults exclude files of the directory that they are loaded in.
+  def relocate(item) = item.is_a?(String) ? item.sub(%r{\A#{Regexp.escape(Dir.pwd)}(?=/)}o, "/project") : item
+
+  # What `CopGem.shared` has, as fixtures write it.
+  def shared = @shared ||= @borrowed ? @defaults.reject { |name, _| name.include?("/") } : Recording.encode(CopGem.shared)
+
+  def write_shared(dir)
+    File.write("#{dir}/shared.json", "#{JSON.pretty_generate(shared)}\n") unless shared.empty?
   end
 
   def from(entry)
@@ -37,6 +49,11 @@ module Fixture
 
     config["AllCops"]&.delete("TargetRubyVersion") if config.dig("AllCops", "TargetRubyVersion").to_s == fixture["ruby"]
     config.delete("AllCops") if config["AllCops"]&.empty?
+    CopGem.shared.each_key do |name|
+      raise TypeError, "the config has no #{name}" unless config.key?(name)
+
+      config.delete(name) if config[name] == shared[name]
+    end
     own = config[cop] || {}
     if (defaults(cop).keys - own.keys).empty?
       config[cop] = own.reject { |key, value| defaults(cop).key?(key) && defaults(cop)[key] == value }
@@ -51,6 +68,7 @@ module Fixture
   # What a runner must rebuild from a fixture.
   def expand(fixture, cop)
     config = fixture.fetch("config", {}).dup
+    config = shared.merge(config)
     config[cop] = defaults(cop).merge(config.fetch(cop, {})) unless fixture["bare"]
     config["AllCops"] = { "TargetRubyVersion" => fixture["ruby"].to_f }.merge(config.fetch("AllCops", {}))
     fixture.slice("file", "source", "prior").merge(

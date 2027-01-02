@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# usage: build.rb RAW.jsonl FIXTURE_DIR INVENTORY.tsv
+# usage: build.rb RAW.jsonl FIXTURE_DIR [INVENTORY.tsv]
 #
 # Turns what the hook saw into one fixture file per cop. Every expectation is
 # RuboCop's answer to the fixture as written, replayed away from its spec.
@@ -13,7 +13,7 @@ require_relative "fixture"
 require_relative "inventory"
 
 raw, out, inventory = ARGV
-abort "usage: build.rb RAW.jsonl FIXTURE_DIR INVENTORY.tsv" unless inventory
+abort "usage: build.rb RAW.jsonl FIXTURE_DIR [INVENTORY.tsv]" unless out
 
 # Notes about old-style directives in the sources under test.
 def quietly
@@ -24,7 +24,7 @@ ensure
   $stderr = stderr
 end
 
-core = RuboCop::ConfigLoader.default_configuration.keys.grep(%r{/}).sort
+core = CopGem.cops
 entries = File.foreach(raw).map { |line| JSON.parse(line) }
 core_entries, = entries.partition { |entry| !entry["cop"] || core.include?(entry["cop"]) }
 
@@ -101,7 +101,8 @@ end
 File.write("#{out}/index.tsv", index.map { |row| row.join("\t") }.join("\n") + "\n")
 tally = omitted.tally.sort_by { |(cop, spec, _), _| [cop, spec] }
 File.write("#{out}/omitted.tsv", (["cop\tspec\treason\ttimes"] + tally.map { |row, n| [*row, n].join("\t") }).join("\n") + "\n")
-Inventory.write(inventory, core, by_cop)
+Inventory.write(inventory, core, by_cop) if inventory
+Fixture.write_shared(out)
 
 puts "#{investigations.size} investigations, #{examples.size} distinct examples, #{by_cop.size} of #{core.size} cops"
 puts "#{examples.count { |_, f| f["corrected"] }} with a corrected source"

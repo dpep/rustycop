@@ -7,6 +7,11 @@ They are generated: `script/record.sh <rubocop checkout at v1.93.0>` runs the sp
 `docs/internal/research/cop-inventory.tsv`. Don't edit them; the runner checks each against the hash in
 `rubocop/index.tsv`. A difference from RuboCop that we accept goes in `known-differences.tsv`, with a reason.
 
+`rubocop-rspec/` has the same for the cops of that gem, in the version that `src/versions.rs` names, under
+[its licence](rubocop-rspec/LICENSE.md). `script/record_gem.sh rubocop-rspec <checkout at that version's tag>` writes it.
+Its `shared.json` has the sections of config that every example has, such as RSpec's `Language`. `config` has one of
+them only where it differs.
+
 ## Where an expectation comes from
 
 The hook notes every source and config that a spec investigates. Each is then linted again by RuboCop outside its
@@ -47,6 +52,8 @@ format above, whose `spec` is the line in `COP.rb`. Each example follows a line 
 set what isn't the default: `#--- {"ruby": "2.7", "config": {"Max": 3}, "file": "lib/a.rb"}`. `others` has the config of
 other cops, by name, `source` is for code that an editor or git might change, as `"a\r\nb"`, and `why` says what the
 example is for.
+
+`ours-rubocop-rspec/` has those for its cops. `script/record_gem.sh` takes `--ours` too.
 
 ## todo.json
 

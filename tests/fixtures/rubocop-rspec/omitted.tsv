@@ -1,0 +1,8 @@
+cop	spec	reason	times
+RSpec/SpecFilePathFormat	rspec/spec_file_path_format_spec.rb:268	needs more than its source and config: stubs, files on disk, options, LSP mode or an earlier file	1
+RSpec/SpecFilePathFormat	rspec/spec_file_path_format_spec.rb:410	RuboCop raises outside the spec: RuntimeError	1
+RSpec/SpecFilePathFormat	rspec/spec_file_path_format_spec.rb:417	RuboCop raises outside the spec: NameError	1
+RSpec/SpecFilePathFormat	rspec/spec_file_path_format_spec.rb:424	RuboCop raises outside the spec: NameError	1
+RSpec/SpecFilePathFormat	rspec/spec_file_path_format_spec.rb:430	RuboCop raises outside the spec: NameError	1
+RSpec/SpecFilePathFormat	rspec/spec_file_path_format_spec.rb:491	RuboCop raises outside the spec: NameError	1
+RSpec/SpecFilePathFormat	rspec/spec_file_path_format_spec.rb:527	RuboCop raises outside the spec: NameError	1

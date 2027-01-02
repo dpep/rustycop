@@ -7,7 +7,7 @@
 # differs from that version's defaults, so that another version can be asked the same under its own.
 
 require "digest"
-require "rubocop"
+require_relative "cop_gem"
 require_relative "fixture"
 
 from = ARGV.fetch(0)
@@ -21,9 +21,8 @@ examples =
       end
     end
   else
-    core = RuboCop::ConfigLoader.default_configuration
     File.foreach(from).lazy.map { |line| JSON.parse(line) }
-        .select { |entry| entry["observed"] && core.key?(entry["cop"]) }
+        .select { |entry| entry["observed"] && CopGem.cops.include?(entry["cop"]) }
         .map { |entry| [entry["cop"], Fixture.from(entry)] }
   end
 

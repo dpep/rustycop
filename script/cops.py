@@ -7,7 +7,7 @@ Run it after adding or removing a cop or a helper, and after merging branches
 that did: git keeps both sides' lines, and this puts them in order. --check
 changes nothing and exits with 1 if a list is out of date.
 
-Both name the cops with examples in tests/fixtures/ours that other RuboCops weren't asked about, as src/versions.tsv then
+Both name the cops with examples in tests/fixtures/ours* that other RuboCops weren't asked about, as src/versions.tsv then
 claims more than it should. See docs/internal/rubocop-releases.md.
 """
 
@@ -62,10 +62,16 @@ def support(helpers):
 
 def unasked():
     """Cops whose examples, as they are now, not every version in the table has answered."""
-    table = [line.split("\t") for line in (ROOT / "src/versions.tsv").read_text().splitlines() if line[0] != "#"]
+    gems = [table.stem for table in (ROOT / "src/versions").glob("*.tsv")]
+    sets = [("src/versions.tsv", "ours"), *((f"src/versions/{gem}.tsv", f"ours-{gem}") for gem in sorted(gems))]
+    return [cop for table, examples in sets for cop in unasked_in(ROOT / table, ROOT / "tests/fixtures" / examples)]
+
+
+def unasked_in(table, examples):
+    table = [line.split("\t") for line in table.read_text().splitlines() if line[0] != "#"]
     versions = {name for kind, name, _ in table if kind == "version"}
     asked = {name: set(where.split()) for kind, name, where in table if kind == "examples"}
-    rows = [line.split("\t") for line in (ROOT / "tests/fixtures/ours/index.tsv").read_text().splitlines()]
+    rows = [line.split("\t") for line in (examples / "index.tsv").read_text().splitlines()]
     return [cop for cop, _, hash in rows if asked.get(f"{cop} {hash}", set()) != versions]
 
 

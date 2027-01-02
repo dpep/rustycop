@@ -13,7 +13,7 @@ defaults = JSON.parse(File.read(ARGV.fetch(0)))
 # What these say depends on more than the file.
 SKIPPED = %w[Lint/RedundantCopDisableDirective Lint/Syntax].freeze
 registry = RuboCop::Cop::Registry.global
-classes = defaults.keys.-(SKIPPED).filter_map { |cop| registry.find_by_cop_name(cop) }
+classes = defaults.keys.grep(%r{/}).-(SKIPPED).filter_map { |cop| registry.find_by_cop_name(cop) }
 sections = defaults.transform_values { |options| Recording.decode(options) }
 
 configs = [3.4, 2.7].map do |ruby|

@@ -1,0 +1,6 @@
+# Code of two releases that does the same, though it was written in another way. Each was read and judged, never found by
+# a script, and is for a reviewer to check. A cop that runs it is claimed in src/versions if its answers are the same too.
+# part, digest in the older release (or -), digest in the reference (or -), why
+cop/rspec/mixin/final_end_location.rb RuboCop::Cop::RSpec::FinalEndLocation final_end_location	11fb107501bd	c4d21126caf8	rubocop-rspec 3.12.0 moves the heredocs' ends, unchanged, into heredoc_endings
+cop/rspec/mixin/final_end_location.rb RuboCop::Cop::RSpec::FinalEndLocation heredoc_endings	-	ce5068afbfcb	the method that it moves them to
+rspec/hook.rb RuboCop::RSpec::Hook metadata	80cbcfdc094e	d2fb34a6622f	rubocop-rspec 3.11.0 writes flat_map for map and flatten, of hashes or arrays of them

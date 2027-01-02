@@ -40,6 +40,7 @@ end
 
 Rustycop::Allowed.install
 
+Fixture.write_shared(dir)
 index = Dir.glob("#{dir}/*/*.rb").sort.map do |path|
   cop = path.delete_prefix("#{dir}/").delete_suffix(".rb")
   list = examples(cop, File.read(path))
@@ -48,4 +49,4 @@ index = Dir.glob("#{dir}/*/*.rb").sort.map do |path|
   puts "#{cop}: #{list.map { |example| example["offenses"].size }.join(" ")}"
   [cop, list.size, Fixture.checksum(text)]
 end
-File.write("#{dir}/index.tsv", index.map { |row| row.join("\t") }.join("\n") + "\n")
+File.write("#{dir}/index.tsv", index.map { |row| "#{row.join("\t")}\n" }.join)

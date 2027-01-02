@@ -1,8 +1,10 @@
 # frozen_string_literal: true
 
 # usage: code.rb > CODE.json
+#        code.rb RUBOCOP GEM > CODE.json
 #
-# The code that each cop runs, in the RuboCop that is the current directory: two versions of a cop with the same code do
+# The code that each cop runs, in the RuboCop that is the current directory, or that each cop of a gem runs, in these
+# directories: two versions of a cop with the same code do
 # the same, as far as SHARED does. Each cop has a list of parts, and each part a digest of its syntax tree, without
 # comments and layout.
 #
@@ -14,14 +16,19 @@ require "digest"
 require "json"
 require "prism"
 
+ROOTS = (ARGV.empty? ? ["."] : ARGV).map { |dir| "#{dir}/" }.freeze
+
+def files_of(pattern) = ROOTS.to_h { |root| [root, Dir.glob(pattern, base: root).sort] }
+
 # What every cop goes through changes with each release, so that it can't tell one cop from another. Nor can what runs
 # around the cops, such as formatters. DESIGN.md D13 lists this as a risk. It may call any method of a cop that it names.
-SHARED = Dir["lib/rubocop/{#{%w[
+SHARED = files_of("lib/rubocop/{#{%w[
   ast_aliases cli config config_loader config_store core_ext/* formatter formatter/* lsp lsp/* options remote_config
   result_cache runner server server/* target_finder util version
   cop/autocorrect_logic cop/badge cop/base cop/commissioner cop/corrector cop/exclude_limit cop/force cop/ignored_node
   cop/lazy_loader cop/message_annotator cop/offense cop/registry cop/severity cop/team cop/util
-].join(',')}}.rb"].freeze
+  cop/rspec/base rspec/plugin
+].join(',')}}.rb").values.flatten.freeze
 NAMESPACES = [%w[RuboCop], %w[RuboCop Cop]].freeze
 # Called by Ruby or the commissioner, without being named.
 UNNAMED = /\A(?:on_|after_|initialize|method_missing|respond_to_missing|included|extended|inherited|prepended
@@ -86,8 +93,8 @@ def path_of(node)
   end
 end
 
-def parts_of(file)
-  result = Prism.parse_file(file)
+def parts_of(root, file)
+  result = Prism.parse_file(root + file)
   abort "#{file}: invalid Ruby" unless result.success?
 
   parts = Hash.new { |hash, (owner, name)| hash[[owner, name]] = Part.new(file, owner, name, []) }
@@ -110,8 +117,10 @@ def parts_of(file)
   parts.values.reject { |part| part.name == LEFT_OUT }
 end
 
-files = Dir["lib/rubocop/**/*.rb"].sort.grep_v(%r{/(?:internal_affairs|generator)})
-BY_FILE = files.to_h { |path| [path, parts_of(path)] }
+files = files_of("lib/rubocop/**/*.rb").transform_values { |paths| paths.grep_v(%r{/(?:internal_affairs|generator)}) }
+twice = files.values.flatten.tally.select { |_, times| times > 1 }
+abort "in both directories: #{twice.keys.join(", ")}" if twice.any?
+BY_FILE = files.flat_map { |root, paths| paths.map { |path| [path, parts_of(root, path)] } }.to_h
 shared = BY_FILE.slice(*SHARED).values.flatten
 OWNERS = BY_FILE.except(*SHARED).values.flatten.group_by(&:owner).except(*NAMESPACES)
 CALLED_BY_SHARED = shared.flat_map { |part| part.names.keys }.to_h { |name| [name, true] }.freeze
@@ -154,7 +163,8 @@ def reached_from(file)
 end
 
 cops = {}
-Dir["lib/rubocop/cop/{bundler,gemspec,layout,lint,metrics,migration,naming,security,style}/**/*.rb"].sort.each do |path|
+DEPARTMENTS = ROOTS.one? ? "{bundler,gemspec,layout,lint,metrics,migration,naming,security,style}/**" : "*"
+files_of("lib/rubocop/cop/#{DEPARTMENTS}/*.rb")[ROOTS.last].each do |path|
   reached = reached_from(path)
   BY_FILE[path].map(&:owner).uniq.each do |owner|
     cops[owner.last(2).join("/")] = reached if owner.size == 4 && owner.first(2) == %w[RuboCop Cop]

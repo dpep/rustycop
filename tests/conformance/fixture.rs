@@ -88,6 +88,12 @@ pub(crate) struct CopCases {
 pub(crate) fn load(dir: &Path) -> Result<Vec<CopCases>, String> {
     let index = read(&dir.join("index.tsv"))?;
     let index = String::from_utf8_lossy(&index);
+    let shared = match dir.join("shared.json") {
+        path if path.exists() => serde_json::from_slice(&read(&path)?)
+            .map_err(|error| format!("{}: {error}", path.display()))?,
+        _ => Map::new(),
+    };
+    let shared = &shared;
     let files: Vec<&str> = index.lines().collect();
     if files.is_empty() {
         return Err(format!("{}: no fixtures", dir.display()));
@@ -97,7 +103,7 @@ pub(crate) fn load(dir: &Path) -> Result<Vec<CopCases>, String> {
     std::thread::scope(|scope| {
         let parts: Vec<_> = files
             .chunks(share)
-            .map(|part| scope.spawn(|| part.iter().map(|row| load_cop(dir, row)).collect()))
+            .map(|part| scope.spawn(|| part.iter().map(|row| load_cop(dir, row, shared)).collect()))
             .collect();
         let parts: Result<Vec<Vec<_>>, String> = parts
             .into_iter()
@@ -107,7 +113,7 @@ pub(crate) fn load(dir: &Path) -> Result<Vec<CopCases>, String> {
     })
 }
 
-fn load_cop(dir: &Path, row: &str) -> Result<CopCases, String> {
+fn load_cop(dir: &Path, row: &str, shared: &Map<String, Json>) -> Result<CopCases, String> {
     let [cop, examples, hash] = row.split('\t').collect::<Vec<_>>()[..] else {
         return Err(format!("index.tsv: cannot read {row:?}"));
     };
@@ -123,14 +129,14 @@ fn load_cop(dir: &Path, row: &str) -> Result<CopCases, String> {
     if found == 0 || found.to_string() != examples {
         return Err(format!("{cop}.json has {found} examples, not {examples}"));
     }
-    Ok(parse(&json))
+    Ok(parse(&json, shared))
 }
 
-/// The cases in one fixture file.
+/// The cases in one fixture file. `shared` are sections that each has in its config.
 ///
 /// # Panics
 /// On a malformed file: fixtures are generated, so that is a bug here.
-pub(crate) fn parse(json: &Json) -> CopCases {
+pub(crate) fn parse(json: &Json, shared: &Map<String, Json>) -> CopCases {
     let cop = string(&json["cop"]);
     let defaults = object(&json["defaults"]);
     let mut seen: BTreeMap<String, u32> = BTreeMap::new();
@@ -142,7 +148,7 @@ pub(crate) fn parse(json: &Json) -> CopCases {
         if *nth > 1 {
             id = format!("{id}.{nth}");
         }
-        let case = case(id, &cop, defaults, example);
+        let case = case(id, &cop, defaults, shared, example);
         let corrected = example.get("corrected").map(|source_lines| Case {
             id: format!("{}/corrected", case.id),
             source: source(source_lines),
@@ -156,10 +162,19 @@ pub(crate) fn parse(json: &Json) -> CopCases {
     CopCases { cop, cases }
 }
 
-fn case(id: String, cop: &str, defaults: &Map<String, Json>, example: &Json) -> Case {
+fn case(
+    id: String,
+    cop: &str,
+    defaults: &Map<String, Json>,
+    shared: &Map<String, Json>,
+    example: &Json,
+) -> Case {
     let (major, minor) = example["ruby"].as_str().unwrap().split_once('.').unwrap();
     let mut config = example.get("config").map(object).cloned();
     let config = config.get_or_insert_default();
+    for (name, section) in shared {
+        config.entry(name).or_insert_with(|| section.clone());
+    }
     if example.get("bare").is_none() {
         let mut own = defaults.clone();
         if let Some(options) = config.get(cop) {

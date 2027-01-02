@@ -9,9 +9,8 @@
 require_relative "replay"
 require_relative "fixture"
 
-core = RuboCop::ConfigLoader.default_configuration.keys.grep(%r{/})
 if ARGV == ["--defaults"]
-  puts JSON.pretty_generate(core.sort.to_h { |cop| [cop, Fixture.defaults(cop)] })
+  puts JSON.pretty_generate(CopGem.cops.to_h { |cop| [cop, Fixture.defaults(cop)] }.merge(Fixture.shared))
   exit
 end
 
@@ -23,7 +22,7 @@ inputs.each do |file|
   File.foreach(file) do |line|
     input = JSON.parse(line)
     cop = input["cop"]
-    next if !core.include?(cop) || !Fixture.defaults(cop) || seen[input["id"]]
+    next if !CopGem.cops.include?(cop) || !Fixture.defaults(cop) || seen[input["id"]]
 
     seen[input["id"]] = true
 

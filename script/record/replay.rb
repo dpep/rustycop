@@ -2,6 +2,7 @@
 
 require "rubocop"
 require "rubocop/cop/internal_affairs"
+require_relative "cop_gem"
 require_relative "shared"
 require_relative "../../src/fallback/allowed"
 

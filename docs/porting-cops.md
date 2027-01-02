@@ -70,6 +70,23 @@ Take `Style/NilLambda`, with RuboCop checked out at `v1.93.0`:
 
    For a cop with options, `script/fallback/compare.py --name generate` checks todo files against RuboCop's.
 
+## A cop of a gem
+
+rubocop-rspec is the one so far. All of the above holds, with these in place of their names:
+
+| | |
+|---|---|
+| The Ruby | the gem's repository at the tag of the version that `src/versions.rs` names |
+| Your port | `src/cops/rspec/`, and `support::rspec` for its `Language` |
+| Fixtures | `tests/fixtures/rubocop-rspec` and `ours-rubocop-rspec` |
+| Real code | `script/corpus.py DIR --gem rubocop-rspec --only RSpec/Focus`, with the gem in the bundle |
+| Generated code | `script/fuzz_gem.rb rubocop-rspec RSpec/Focus`, in the bundle of `script/fuzz/Gemfile` |
+| Other versions | `script/versions.py --gem rubocop-rspec --examples` |
+
+- Methods have the names that the project's config gives them, so ask `Language` for the names in `interests`.
+- Most of its cops have an `on_block` and no `on_numblock`, which is `plain_blocks_of`. `example_group?` would take a
+  block with `_1`, but is never asked about one.
+
 ## A cop to copy
 
 `Style/NestedTernaryOperator`, shortened. Built-in cops write `crate::` for `rustycop::`, and name their constructor

@@ -62,6 +62,23 @@ script/versions.py --examples
 The gate prints a note with the cops whose examples were not asked about. It goes on, so that a branch can wait with
 this until its last commit. Commit the table with the cops. A claim can only be added by a full comparison.
 
+## When a gem with cops of ours releases a version
+
+Its cops rest on two versions, so each pair is compared with the newest gem on the reference RuboCop, and the record is
+`src/versions/rubocop-rspec.tsv`. Name the RuboCops that projects may have with it:
+
+```sh
+script/versions.py --gem rubocop-rspec 3.11.0+1.93.0 3.11.0+1.92.3 --files paths.txt
+script/versions.py --gem rubocop-rspec --examples
+```
+
+If the report has nothing but `other code` for a cop, read that code in both versions. Where it was only written in
+another way, add a line to `script/record/equivalent.tsv` with both hashes, which `target/versions/PAIR/code-*.json` has,
+and the reason. Never do that for code that does something else, even if you find no input that shows it.
+
+To move the reference, set the gem's version in `src/versions.rs` and `script/fuzz/Gemfile`, and run
+`script/record_gem.sh rubocop-rspec <checkout>`. Then compare the older pairs again, as above.
+
 ## Add an older version
 
 `script/versions.py 1.85.0 --files paths.txt`, and `--try`. If its specs fail while they are recorded,

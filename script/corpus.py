@@ -2,6 +2,7 @@
 """Compare rustycop with RuboCop 1.93.0 on a directory, offense by offense.
 
 usage: script/corpus.py DIR [--only COP[,COP]] [--config YAML] [--binary PATH] [--ruby 3.4] [--examples 3]
+                        [--gem GEM]
 
 Runs every core cop we have (those with a file under src/cops), or those named
 by --only, with every cop enabled and default options. DIR's own .rubocop.yml
@@ -9,6 +10,8 @@ is not used; its directives are. Corrections are compared, but never applied.
 
 --config names a file with options for the cops in --only, to compare styles
 that are not the default. RuboCop then runs only those cops.
+
+--gem compares the cops of a gem instead, as rubocop-rspec's. The bundle needs it.
 
 RuboCop is the command in $RUBOCOP (default `rubocop`), which may hold
 arguments. Its report is kept under target/corpus, keyed on the content of DIR,
@@ -53,6 +56,7 @@ def main(argv):
     parser.add_argument("--binary", default=ROOT / "target/release/rustycop", type=pathlib.Path)
     parser.add_argument("--ruby", default="3.4", help="TargetRubyVersion")
     parser.add_argument("--examples", default=3, type=int, help="differences to show per cop")
+    parser.add_argument("--gem", help="compare its cops instead of RuboCop's own")
     parser.add_argument("--cache", default=ROOT / "target/corpus", type=pathlib.Path)
     args = parser.parse_args(argv)
     try:
@@ -67,9 +71,11 @@ def compare(args):
         raise Broken(f"{args.dir} is not a directory")
     if not os.access(args.binary, os.X_OK):
         raise Broken(f"no binary at {args.binary}; build it with `cargo build --release`")
-    cops = selected(args.only)
+    cops = selected(args.only, args.gem or "rubocop")
 
     config = f"AllCops:\n  EnabledByDefault: true\n  SuggestExtensions: false\n  TargetRubyVersion: {args.ruby}\n"
+    if args.gem:
+        config = f"plugins: [{args.gem}]\n{config}"
     narrow = []
     if args.config:
         if not args.only:
@@ -87,8 +93,11 @@ def compare(args):
     return show(reference, ours, set(cops), args.examples)
 
 
-def selected(only):
-    names = [row.split("\t")[0] for row in (ROOT / "tests/fixtures/rubocop/index.tsv").read_text().splitlines()]
+def selected(only, gem):
+    index = ROOT / f"tests/fixtures/{gem}/index.tsv"
+    if not index.exists():
+        raise Broken(f"no cops are recorded for {gem}")
+    names = [row.split("\t")[0] for row in index.read_text().splitlines()]
     if only:
         cops = only.split(",")
         unknown = set(cops) - set(names)
