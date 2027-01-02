@@ -398,9 +398,9 @@ remembers the range that it was made for, which decides what nests in what. So f
 
 **Cops that run in Ruby** could correct in any round too. So native cops correct a file first, in memory. Then each
 version of its text, the original included, is checked for the cops that we lack (D6): the cache knows the text, or
-RuboCop wouldn't call them, or they run here and find nothing, or the child runs them on that text. If none of them has a
-correction on any version, RuboCop's rounds would have been the same, and the file is ours. Offenses that they report on
-the last version go into the report. When a first full run compares RuboCop with the cops' Ruby code, the corrected
+RuboCop wouldn't call them, or they run here and find nothing, or the child runs them on that text. If none of them has
+a correction on any version, RuboCop's rounds would have been the same, and the file is ours. Offenses that they report
+on the last version go into the report. When a first full run compares RuboCop with the cops' Ruby code, the corrected
 versions wait for the outcome, as most cops run here afterwards.
 
 **Redundant directives** go last, as in RuboCop's `add_redundant_disables`. Once nothing else changes, the stage that
