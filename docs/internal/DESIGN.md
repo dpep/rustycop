@@ -397,14 +397,15 @@ remembers the range that it was made for, which decides what nests in what. So f
 `Safe` or `SafeAutoCorrect` off. `contextual` holds back in editors only, so it is like `always`.
 
 **Cops that run in Ruby** could correct in any round too. So native cops correct a file first, in memory. Then each
-version of its text, the original included, is checked for the cops that we lack, without Ruby: the cache knows the
-text, or RuboCop wouldn't call them, or they run here and find nothing (D6). If none of them has a correction on any
-version, RuboCop's rounds would have been the same, and the file is ours. Offenses that they report on the last version
-go into the report.
+version of its text, the original included, is checked for the cops that we lack (D6): the cache knows the text, or
+RuboCop wouldn't call them, or they run here and find nothing, or the child runs them on that text. If none of them has a
+correction on any version, RuboCop's rounds would have been the same, and the file is ours. Offenses that they report on
+the last version go into the report. When a first full run compares RuboCop with the cops' Ruby code, the corrected
+versions wait for the outcome, as most cops run here afterwards.
 
 **RuboCop corrects a file**, whole and from the original text, when
 
-- a cop that we lack has something to correct on some version, or fails, or only Ruby could tell;
+- a cop that we lack has something to correct on some version, or fails;
 - a cop of a gem or the project may do something else while it corrects, by the methods that its code calls;
 - a directive turns out to be redundant, as `Lint/RedundantCopDisableDirective` corrects last and starts the rounds
   again;
@@ -415,7 +416,8 @@ go into the report.
 - a correction makes the code invalid;
 - the text isn't the file's bytes: `\r\n`, or an encoding other than UTF-8.
 
-The child corrects these in memory and sends the new bytes. `--profile` has the reasons.
+The child corrects these in memory and sends the new bytes. It is started as soon as a file is known to need it, before
+our linter runs, because starting takes most of the time of a run after a small edit. `--profile` has the reasons.
 
 **Writing.** A new file beside the old one is renamed over it, with signals held back in between. Links stay links, and
 owner, mode and extended attributes stay. Where a new file can't have them all, or the old one has several names, the

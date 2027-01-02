@@ -15,6 +15,8 @@
 
 ### Faster
 
+- `-a` and `-A` leave far fewer files to RuboCop, on a first run too: only those where one of its cops has something to
+  correct.
 - Runs over a project that was linted before take about a quarter less CPU where RuboCop's cops count too. They need
   memory for all source files at once.
 - RuboCop starts sooner after the first run, as when it confirms an offense in a file that you edited.

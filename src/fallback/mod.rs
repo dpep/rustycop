@@ -43,6 +43,7 @@ use interpret::{Check, Findings, Interpreter};
 use memchr::memmem;
 use record::{Part, Record};
 use route::Shared;
+use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::io;
 use std::ops::ControlFlow;
@@ -193,6 +194,7 @@ struct Group {
     digest: String,
 }
 
+#[derive(Clone, Debug)]
 struct Item {
     target: Target,
     /// Its place among the files that our linter gets.
@@ -203,7 +205,31 @@ struct Item {
     whole: Option<String>,
     /// The cops that are RuboCop's there, if that is clear and matters.
     cops: Option<Vec<String>>,
+    text: Text,
     work: Work,
+}
+
+/// Which text of a file it is, in a run that corrects.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+enum Text {
+    /// As it is on disk.
+    #[default]
+    Original,
+    /// After a round, the last one not included. Only corrections matter there.
+    Passing(usize),
+    /// What the corrections lead to.
+    Last,
+}
+
+impl Item {
+    /// What RuboCop's answer is told by. No target has two slashes in a row.
+    fn id(&self) -> Cow<'_, str> {
+        match self.text {
+            Text::Original => Cow::Borrowed(&self.target.path),
+            Text::Passing(round) => format!("{}//{round}", self.target.path).into(),
+            Text::Last => format!("{}//", self.target.path).into(),
+        }
+    }
 }
 
 /// What is left to do for RuboCop's part.
@@ -292,6 +318,8 @@ pub(crate) struct Fallback<'a> {
     /// By group. `None` where no full run has compared the two sides yet.
     verdicts: Vec<Option<Verdicts>>,
     child: Option<Child>,
+    /// The same before it was heard, if it was started ahead of `greet`.
+    starting: Option<Result<Child, String>>,
     /// From `meet`.
     facts: Option<Facts>,
     summary: Summary,
@@ -393,6 +421,7 @@ impl<'a> Fallback<'a> {
             only_ours,
             verdicts: Vec::new(),
             child: None,
+            starting: None,
             facts: None,
             summary: Summary::default(),
             without_ruby: false,
@@ -666,14 +695,8 @@ impl<'a> Fallback<'a> {
         })
     }
 
-    /// Starts RuboCop and hears what it makes of the project. That is quicker if it
-    /// gets `known` facts that still hold.
-    fn greet(
-        &mut self,
-        key: &str,
-        known: Option<&Facts>,
-        project: &mut dyn Project,
-    ) -> Result<Facts, Failed> {
+    /// `known` is an earlier answer that should still hold: then a start is quicker.
+    fn start(&self, known: Option<&Facts>) -> Result<Child, String> {
         let Settings {
             env,
             command,
@@ -682,7 +705,7 @@ impl<'a> Fallback<'a> {
         } = &self.settings;
         let (version, stdin) = (version(&self.settings), request.stdin.as_deref());
         let known = known.map(|facts| &*facts.text);
-        let child = match self.settings.version {
+        match self.settings.version {
             None => Child::start(command, env, version, &self.job, known, stdin),
             Some(_) => {
                 let mut job = self.job.clone();
@@ -691,7 +714,18 @@ impl<'a> Fallback<'a> {
                 }
                 Child::start(command, env, version, &job, known, stdin)
             }
-        };
+        }
+    }
+
+    /// Starts RuboCop, unless that is done, and hears what it makes of the project.
+    fn greet(
+        &mut self,
+        key: &str,
+        known: Option<&Facts>,
+        project: &mut dyn Project,
+    ) -> Result<Facts, Failed> {
+        let version = version(&self.settings);
+        let child = self.starting.take().unwrap_or_else(|| self.start(known));
         let mut child = child.map_err(|message| {
             let purpose = &self.settings.purpose;
             Failed::RuboCop(format!("{purpose}, and {message}.\n{}", how_to_install()))
@@ -948,6 +982,7 @@ impl<'a> Fallback<'a> {
             group: group_of(target),
             whole: None,
             cops: None,
+            text: Text::Original,
             work: Work::Nothing,
         });
         let mut items: Vec<Item> = match &facts.targets {
@@ -971,6 +1006,7 @@ impl<'a> Fallback<'a> {
                             group: None,
                             whole: None,
                             cops: None,
+                            text: Text::Original,
                             work: Work::Nothing,
                         },
                     });
@@ -1146,25 +1182,11 @@ impl<'a> Fallback<'a> {
         let mut text = String::new();
         for item in items {
             if let Work::Ask(ask) = &item.work {
-                self.question(&mut text, item, ask);
+                self.summary.inspected += 1;
+                question(&mut text, item, ask);
             }
         }
         self.send(&text)
-    }
-
-    fn question(&mut self, text: &mut String, item: &Item, ask: &Ask) {
-        self.summary.inspected += 1;
-        let path = item.target.path.as_str();
-        let partly = ask.partly.as_ref();
-        let is_less = |block: &Block| !block.here.is_empty() || !block.idle.is_empty();
-        let some = match (partly.filter(|partly| is_less(&partly.block)), &ask.part) {
-            (Some(partly), _) => &partly.team,
-            (None, Part::Some(cops)) => &cops[..],
-            (None, Part::Whole) => return wire::line(text, ["whole", path]),
-            (None, Part::Share) => return wire::line(text, ["share", path]),
-        };
-        let cops = some.iter().map(String::as_str);
-        wire::line(text, ["some", path].into_iter().chain(cops));
     }
 
     fn send(&mut self, text: &str) -> Result<Answers, Failed> {
@@ -1181,7 +1203,8 @@ impl<'a> Fallback<'a> {
         let child = self.child.as_mut().expect("started for the work");
         let answers = answers.as_mut().expect("there was something to ask");
         loop {
-            if let Some(block) = answers.remove(&item.target.path) {
+            if let Some(mut block) = answers.remove(&*item.id()) {
+                block.path.clone_from(&item.target.path);
                 return Ok(block);
             }
             match child.next().map_err(Failed::RuboCop)? {
@@ -1243,6 +1266,7 @@ impl<'a> Fallback<'a> {
         let is_same = || Digest::default().add(self.bytes(item)).text() == ask.content;
         if self.cache.is_on()
             && !self.without_ruby
+            && !matches!(item.text, Text::Passing(_))
             && let Some(text) = record.write()
             && is_same()
         {
@@ -1495,6 +1519,32 @@ pub(crate) fn fail_for_leaving(report: &mut FileReport, path: &str) {
 
 fn threads() -> usize {
     std::thread::available_parallelism().map_or(1, usize::from)
+}
+
+fn question(text: &mut String, item: &Item, ask: &Ask) {
+    let path = item.target.path.as_str();
+    let id = item.id();
+    let mut line: Vec<&str> = match (&item.text, &item.target.text) {
+        (Text::Original, _) | (_, None) => Vec::new(),
+        (_, Some(corrected)) => vec!["version", &id, path, corrected],
+    };
+    let passes = matches!(item.text, Text::Passing(_));
+    let partly = ask.partly.as_ref();
+    let is_less = |block: &Block| passes || !block.here.is_empty() || !block.idle.is_empty();
+    let (mode, cops) = match (partly.filter(|partly| is_less(&partly.block)), &ask.part) {
+        (Some(partly), _) => ("some", &partly.team[..]),
+        (None, Part::Some(cops)) => ("some", &cops[..]),
+        (None, Part::Whole) => ("whole", &[][..]),
+        (None, Part::Share) => ("share", &[][..]),
+    };
+    line.push(mode);
+    if line.len() == 1 {
+        line.push(path);
+    }
+    wire::line(
+        text,
+        line.into_iter().chain(cops.iter().map(String::as_str)),
+    );
 }
 
 /// How an error about a cop starts, as in RuboCop.

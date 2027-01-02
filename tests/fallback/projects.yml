@@ -568,17 +568,18 @@ correct:
       # frozen_string_literal: true
 
       foo 1
+  # Without a cache no cop is compared, which a recording can't bring back.
   runs:
-    - [-a]
-    - [-A]
+    - [-a, --cache, "false"]
+    - [-A, --cache, "false"]
     - [-x]
     - [-a, -x]
-    - [-a, --fail-level, autocorrect]
+    - [-a, --fail-level, autocorrect, --cache, "false"]
     - [-A, app/rounds.rb, app/clean.rb]
     - [-a, --only, "Style/StringLiterals,House/NoSleep"]
-    - [-a, -f, clang]
-    - [-A, -f, progress]
-    - [-A, -f, simple, --display-suppressed]
+    - [-a, -f, clang, --cache, "false"]
+    - [-A, -f, progress, --cache, "false"]
+    - [-A, -f, simple, --display-suppressed, --cache, "false"]
     - [-a, --fail-fast, app/clean.rb, app/unsafe.rb, app/rounds.rb]
   stdin: app/rounds.rb
 

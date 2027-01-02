@@ -675,12 +675,14 @@ module Rustycop
       new(options.merge(autocorrect: true, safe_autocorrect: mode == 'correct', diff: true), store, nil)
     end
 
-    def block(file)
-      return Wire.line('file', file, 'skipped') + Wire.line('end') unless needed?(file)
+    # Of `text`, if there is one, in place of the file's own.
+    def block(file, id = file, text = nil)
+      @text = text
+      return Wire.line('file', id, 'skipped') + Wire.line('end') unless needed?(file)
 
       Allowed.start
       offenses, (errors, warnings) = collect_problems { process_file(file) }
-      lines = [Wire.line('file', file, 'inspected')]
+      lines = [Wire.line('file', id, 'inspected')]
       offenses.each { |offense| add(lines, offense) }
       Allowed.take(@fragments).each { |cop, notes| notes.each { |note| lines << Wire.line('allows', cop, *note) } }
       lines << Wire.line('source', source_of(offenses)) if @cops.nil?
@@ -765,7 +767,7 @@ module Rustycop
       team = standby_team(@config_store.for_file(file))
       return true if team.cops.any? { |cop| cop.cop_name != SYNTAX && !cop.excluded_file?(file) }
 
-      (@options[:stdin] || File.binread(file)).b.match?(/rubocop\s*:\s*(?:enable|push|next)/)
+      (@text || @options[:stdin] || File.binread(file)).b.match?(/rubocop\s*:\s*(?:enable|push|next)/)
     end
 
     # Only the team is smaller. Cops ask the registry about each other, so that stays whole.
@@ -783,6 +785,10 @@ module Rustycop
 
     def extract_ruby_sources(source)
       super.tap { |fragments| @fragments = fragments.size }
+    end
+
+    def get_processed_source(file, *rest, **options)
+      @text ? super(file, nil, source: @text) : super
     end
 
     def check_for_redundant_disables?(source)
@@ -819,7 +825,12 @@ module Rustycop
     def work(round)
       name = "work#{round}"
       sleep(0.005) until File.exist?(File.join(DIR, name))
-      Wire.read(name).map { |mode, path, *cops| [inspector(mode, cops), path] }
+      Wire.read(name).map do |mode, path, *cops|
+        next [inspector(mode, cops), path] unless mode == 'version'
+
+        file, text, mode, *cops = cops
+        [inspector(mode, cops), file, path, text]
+      end
     end
 
     def inspector(mode, cops = [])
@@ -842,7 +853,7 @@ module Rustycop
         results.flush
       end
       serial = files.one? ? { in_processes: 0 } : {}
-      Parallel.each(files, finish: write, **serial) { |inspector, path| inspector.block(path) }
+      Parallel.each(files, finish: write, **serial) { |inspector, *file| inspector.block(*file) }
       results.write(Wire.line('done'))
       results.flush
     end

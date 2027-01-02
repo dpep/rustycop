@@ -6,16 +6,21 @@ use super::facts::Facts;
 use super::record::Part;
 use super::route::{self, Shared};
 use super::wire::{self, Block};
-use super::{Ask, Failed, Fallback, Item, Listener, OnlyHere, Project, Settled, Work, asked};
+use super::{
+    Answers, Ask, Asked, Failed, Fallback, Item, Listener, OnlyHere, Project, Settled, Text, Work,
+    asked, question,
+};
 use crate::cli::lint::{FileReport, Rewrite, SYNTAX, Target, left_to_correct};
+use crate::config::Value;
 use crate::engine::Correcting;
-use std::ops::{ControlFlow, Range};
+use std::ops::ControlFlow;
+use std::sync::Arc;
 
 /// What a file waits for.
 enum Step {
     Done(Box<FileReport>),
-    /// Results of RuboCop's share, to go with ours.
-    Share(Box<FileReport>),
+    /// What RuboCop's share of the cops says of its texts.
+    Texts(Box<Texts>),
     /// RuboCop's results for all of it. It lacks a cop, so it can't correct it.
     Whole(Box<OnlyHere>),
     /// RuboCop's corrections.
@@ -26,13 +31,34 @@ enum Step {
     },
 }
 
-/// A file that our linter corrected.
-struct Corrected {
-    /// Among the items.
-    place: usize,
+/// A file that our linter may have corrected.
+struct Texts {
     report: FileReport,
-    /// Its texts after each round, among the versions.
-    versions: Range<usize>,
+    /// The original, and what each round made of it once that is looked up.
+    items: Vec<Item>,
+}
+
+impl Texts {
+    fn corrected(&self) -> &[Arc<str>] {
+        self.report.rewrite.as_ref().map_or(&[], |it| &it.versions)
+    }
+
+    fn are_all(&self) -> bool {
+        self.items.len() > self.corrected().len()
+    }
+
+    fn waits(&self) -> bool {
+        self.items
+            .iter()
+            .any(|item| matches!(item.work, Work::Ask(_)))
+    }
+
+    /// Why our corrections are not all, if it is known.
+    fn objection(&self, mode: Correcting) -> Option<String> {
+        self.items
+            .iter()
+            .find_map(|item| objection(&item.work, mode))
+    }
 }
 
 /// The files of a run, and how far each is.
@@ -67,20 +93,21 @@ impl Fallback<'_> {
         }
         let Files {
             mut items,
-            shared,
+            mut shared,
             mut steps,
         } = files;
         for shared in &shared {
             self.summary.cops.extend(shared.reasons());
         }
         self.summary.targets = items.len();
-        self.summary.asked = asked(&items);
+        self.summary.asked = Some(Asked::new());
         started(items.len(), &facts.corrections)?;
 
         let candidates = self.unchecked(&shared, &facts);
         let mut check = self.check(&candidates, &items, &facts);
         // Files that only RuboCop can judge, so that there is nothing to compare.
         let mut alone: Vec<usize> = Vec::new();
+        let mut inspected = vec![false; items.len()];
         let mut shown = 0;
         let mut show = |steps: &mut [Step], items: &[Item]| {
             while let Some(Step::Done(report)) = steps.get_mut(shown) {
@@ -91,58 +118,79 @@ impl Fallback<'_> {
             ControlFlow::Continue(())
         };
         loop {
-            if show(&mut steps, &items).is_break() || !steps.iter().any(waits) {
+            // While cops are compared, files have to stay as they are.
+            let is_over = !steps.iter().any(waits);
+            if (is_over || check.is_none()) && show(&mut steps, &items).is_break() || is_over {
                 return Ok(());
             }
             let mut text = String::new();
-            for (item, step) in items.iter().zip(&steps) {
-                match (step, &item.work) {
-                    (Step::Correct { .. }, _) => {
+            for ((item, step), inspected) in items.iter().zip(&steps).zip(&mut inspected) {
+                let is_first = !std::mem::replace(inspected, true);
+                match step {
+                    Step::Done(_) => *inspected = !is_first,
+                    Step::Correct { .. } => {
                         let kind = match mode {
                             Correcting::Safe => "correct",
                             Correcting::All => "correct_all",
                         };
                         wire::line(&mut text, [kind, &item.target.path]);
-                        self.summary.inspected += 1;
                         self.summary.correcting += 1;
                     }
-                    (Step::Share(_) | Step::Whole(_), Work::Ask(ask)) => {
-                        self.question(&mut text, item, ask);
+                    Step::Whole(_) => ask_about(&mut text, item),
+                    Step::Texts(texts) => {
+                        texts
+                            .items
+                            .iter()
+                            .for_each(|item| ask_about(&mut text, item));
+                        if is_first {
+                            count(&mut self.summary.asked, asked(&texts.items));
+                        }
                     }
-                    _ => {}
                 }
+                self.summary.inspected += usize::from(is_first && *inspected);
             }
             let mut answers = self.send(&text)?;
+            let mut incomplete = Vec::new();
             for i in 0..items.len() {
                 if !waits(&steps[i]) {
                     continue;
                 }
-                let step = std::mem::replace(&mut steps[i], Step::Done(Box::default()));
                 let item = &mut items[i];
-                steps[i] = if let Step::Correct { original, lint } = step {
-                    let block = self.hear(&mut answers, item)?;
-                    self.corrected(item, block, original, lint, mode, &facts)
-                } else {
-                    let Work::Ask(ask) = std::mem::replace(&mut item.work, Work::Nothing) else {
-                        unreachable!("it waits for an answer");
-                    };
-                    let block = self.answer(&mut answers, item, &ask, &facts)?;
-                    let settled = match step {
-                        Step::Whole(ours) => Settled::Done(ours.beside(block)),
-                        Step::Share(report) => {
-                            if let Some(check) = &mut check {
-                                check.hear(i, &block);
-                            }
-                            self.settle(item, Some(block), &shared, &facts, Some(*report))
-                        }
-                        _ => unreachable!("handled above"),
-                    };
-                    if matches!(settled, Settled::Again(_)) {
-                        alone.push(i);
+                steps[i] = match std::mem::replace(&mut steps[i], Step::Done(Box::default())) {
+                    Step::Done(_) => unreachable!("it waits for an answer"),
+                    Step::Correct { original, lint } => {
+                        let block = self.hear(&mut answers, item)?;
+                        self.corrected(item, block, original, lint, mode, &facts)
                     }
-                    self.judge(item, settled, mode, &facts)
+                    Step::Whole(ours) => {
+                        self.hear_about(&mut answers, item, &facts)?;
+                        let block = known(std::mem::replace(&mut item.work, Work::Nothing));
+                        let settled = Settled::Done(ours.beside(block.unwrap_or_default()));
+                        self.judge(item, settled, mode, &facts)
+                    }
+                    Step::Texts(mut texts) => {
+                        for item in &mut texts.items {
+                            self.hear_about(&mut answers, item, &facts)?;
+                        }
+                        if let (Some(check), Work::Known(block)) =
+                            (&mut check, &texts.items[0].work)
+                        {
+                            check.hear(i, block);
+                        }
+                        if texts.are_all() || texts.objection(mode).is_some() {
+                            let (step, is_alone) =
+                                self.conclude(item, *texts, &shared, &facts, mode);
+                            if is_alone {
+                                alone.push(i);
+                            }
+                            step
+                        } else {
+                            incomplete.push(i);
+                            Step::Texts(texts)
+                        }
+                    }
                 };
-                if show(&mut steps[..=i], &items).is_break() {
+                if check.is_none() && show(&mut steps[..=i], &items).is_break() {
                     return Ok(());
                 }
             }
@@ -156,7 +204,9 @@ impl Fallback<'_> {
                     ),
                 };
                 self.keep_verdicts(check.finish(&candidates, cops_of), &facts);
+                shared = self.share(&facts);
             }
+            self.complete(&incomplete, &mut items, &mut steps, &shared, &facts, mode);
         }
     }
 
@@ -171,6 +221,11 @@ impl Fallback<'_> {
         let shared = self.share(facts);
         let mut items = self.plan(targets, facts, &shared, project)?;
         self.interpret(&mut items, &shared, facts, true);
+        let asks = |item: &Item| matches!(item.work, Work::Ask(_));
+        if self.child.is_none() && items.iter().any(asks) {
+            // It takes longer to start than we take for the files.
+            self.starting = Some(self.start(Some(facts)));
+        }
         let mut reports: Vec<Option<FileReport>> = targets.iter().map(|_| None).collect();
         let mut each = |i: usize, report| {
             reports[i] = Some(report);
@@ -181,74 +236,60 @@ impl Fallback<'_> {
             .lint(targets, request, &mut each)
             .map_err(Failed::Native)?;
 
+        // Afterwards more cops may run here, so the other texts can wait for that.
+        let compares = self
+            .unchecked(&shared, facts)
+            .iter()
+            .any(|cops| !cops.is_empty());
         let mut steps = Vec::with_capacity(items.len());
-        let mut versions: Vec<Item> = Vec::new();
-        let mut all_corrected = Vec::new();
+        let mut incomplete = Vec::new();
         for (place, item) in items.iter_mut().enumerate() {
             let report = item.native.and_then(|i| reports[i].take());
             let whole = item.whole.is_some() || report.is_none();
-            steps.push(
-                match (report, std::mem::replace(&mut item.work, Work::Nothing)) {
-                    (report, Work::Ask(ask)) if whole => {
-                        let ours = report.map(|report| {
-                            let only_here = self.only_here(facts);
-                            OnlyHere::of(report, &only_here, item)
-                        });
-                        self.whole(item, ours.unwrap_or_default(), ask, facts)
-                    }
-                    (Some(report), work) if !whole => {
-                        match self.obstacle(item, &report, &work, mode, facts) {
-                            Some(why) => self.hand_over(item, &why, facts),
-                            None if report.rewrite.is_some() => {
-                                let first = versions.len();
-                                let rewrite = report.rewrite.iter();
-                                for text in rewrite.flat_map(|rewrite| &rewrite.versions) {
-                                    versions.push(self.version(item, text.clone(), &shared, facts));
-                                }
-                                all_corrected.push(Corrected {
-                                    place,
-                                    report,
-                                    versions: first..versions.len(),
-                                });
-                                Step::Done(Box::default())
-                            }
-                            None if matches!(work, Work::Ask(_)) => {
-                                item.work = work;
-                                Step::Share(Box::new(report))
-                            }
-                            None => {
-                                let block = known(work);
-                                let settled =
-                                    self.settle(item, block, &shared, facts, Some(report));
-                                self.judge(item, settled, mode, facts)
-                            }
+            let work = std::mem::replace(&mut item.work, Work::Nothing);
+            steps.push(match (report, work) {
+                (report, Work::Ask(ask)) if whole => {
+                    let ours = report.map(|report| {
+                        let only_here = self.only_here(facts);
+                        OnlyHere::of(report, &only_here, item)
+                    });
+                    self.whole(item, ours.unwrap_or_default(), ask, facts)
+                }
+                (Some(report), work) if !whole => {
+                    let why = self.obstacle(item, &report, mode, facts);
+                    let why = why.or_else(|| {
+                        report.rewrite.as_ref()?;
+                        objection(&work, mode)
+                    });
+                    let original = Item {
+                        work,
+                        ..item.clone()
+                    };
+                    let texts = Texts {
+                        report,
+                        items: vec![original],
+                    };
+                    match why {
+                        Some(why) => self.hand_over(item, &why, facts),
+                        None if texts.waits() && (compares || texts.are_all()) => {
+                            Step::Texts(Box::new(texts))
+                        }
+                        None if texts.are_all() => {
+                            self.conclude(item, texts, &shared, facts, mode).0
+                        }
+                        None => {
+                            incomplete.push(place);
+                            Step::Texts(Box::new(texts))
                         }
                     }
-                    (report, work) => {
-                        let settled = self.settle(item, known(work), &shared, facts, report);
-                        self.judge(item, settled, mode, facts)
-                    }
-                },
-            );
-        }
-
-        self.interpret(&mut versions, &shared, facts, false);
-        for corrected in all_corrected {
-            let item = &mut items[corrected.place];
-            let versions = &mut versions[corrected.versions];
-            let works = versions.iter().map(|version| &version.work);
-            let why = works.filter_map(|work| objection(work, mode)).next();
-            steps[corrected.place] = if let Some(why) = why {
-                self.hand_over(item, &why, facts)
-            } else {
-                let last = versions.last_mut().expect("a round for each version");
-                let block = known(std::mem::replace(&mut last.work, Work::Nothing));
-                match self.settle(last, block, &shared, facts, Some(corrected.report)) {
-                    Settled::Done(report) => self.judge(item, Settled::Done(report), mode, facts),
-                    Settled::Again(_) => self.hand_over(item, "", facts),
                 }
-            };
+                (report, work) => {
+                    let settled = self.settle(item, known(work), &shared, facts, report);
+                    self.judge(item, settled, mode, facts)
+                }
+            });
         }
+        self.complete(&incomplete, &mut items, &mut steps, &shared, facts, mode);
         Ok(Files {
             items,
             shared,
@@ -256,43 +297,138 @@ impl Fallback<'_> {
         })
     }
 
-    /// The file with another text, and what is known of it.
-    fn version(
-        &self,
-        item: &Item,
-        text: std::sync::Arc<str>,
+    /// Looks up the corrected texts of some files, and settles those that wait for nothing.
+    fn complete(
+        &mut self,
+        places: &[usize],
+        items: &mut [Item],
+        steps: &mut [Step],
         shared: &[Shared],
         facts: &Facts,
-    ) -> Item {
-        let bytes = text.as_bytes().to_vec();
-        let mut version = Item {
-            target: Target {
-                text: Some(text),
-                ..item.target.clone()
-            },
-            native: item.native,
-            group: item.group,
-            whole: None,
-            cops: None,
-            work: Work::Nothing,
-        };
-        let group = item.group.expect("our linter's files have one");
-        (version.work, version.cops) = self.look_up_share(&version, &shared[group], facts, &bytes);
-        version
+        mode: Correcting,
+    ) {
+        let (mut passing, mut last) = (Vec::new(), Vec::new());
+        for &place in places {
+            let Step::Texts(texts) = &steps[place] else {
+                continue;
+            };
+            let texts = texts.corrected();
+            for (round, text) in texts.iter().enumerate() {
+                let (list, which) = match round + 1 == texts.len() {
+                    true => (&mut last, Text::Last),
+                    false => (&mut passing, Text::Passing(round)),
+                };
+                let item = self.corrected_item(&items[place], text, which, shared, facts, mode);
+                list.push((place, item));
+            }
+        }
+        // Apart, as each has one team of cops, and passing texts need fewer.
+        for list in [passing, last] {
+            let (places, mut list): (Vec<usize>, Vec<Item>) = list.into_iter().unzip();
+            self.interpret(&mut list, shared, facts, false);
+            for (place, item) in places.into_iter().zip(list) {
+                if let Step::Texts(texts) = &mut steps[place] {
+                    texts.items.push(item);
+                }
+            }
+        }
+        for &place in places {
+            let step = std::mem::replace(&mut steps[place], Step::Done(Box::default()));
+            steps[place] = match step {
+                Step::Texts(texts) if !texts.waits() || texts.objection(mode).is_some() => {
+                    self.conclude(&mut items[place], *texts, shared, facts, mode)
+                        .0
+                }
+                step => step,
+            };
+        }
     }
 
-    /// Why RuboCop has to correct the file, as far as its first text shows.
+    /// The file with another text, and what is known of it.
+    fn corrected_item(
+        &self,
+        item: &Item,
+        text: &Arc<str>,
+        which: Text,
+        shared: &[Shared],
+        facts: &Facts,
+        mode: Correcting,
+    ) -> Item {
+        let mut corrected = Item {
+            target: Target {
+                text: Some(text.clone()),
+                ..item.target.clone()
+            },
+            text: which,
+            cops: None,
+            work: Work::Nothing,
+            ..item.clone()
+        };
+        let shared = &shared[item.group.expect("our linter's files have one")];
+        let (work, mut cops) = self.look_up_share(&corrected, shared, facts, text.as_bytes());
+        corrected.work = work;
+        if let (Text::Passing(_), Some(cops)) = (which, &mut cops) {
+            cops.retain(|cop| may_correct(cop, &item.target, facts, mode));
+            if cops.is_empty() {
+                corrected.work = Work::Nothing;
+            }
+        }
+        corrected.cops = cops;
+        corrected
+    }
+
+    /// What becomes of a file when RuboCop's share of its texts is known. Also whether only
+    /// RuboCop can judge it.
+    fn conclude(
+        &mut self,
+        item: &mut Item,
+        texts: Texts,
+        shared: &[Shared],
+        facts: &Facts,
+        mode: Correcting,
+    ) -> (Step, bool) {
+        let has_rewrite = texts.report.rewrite.is_some();
+        if has_rewrite && let Some(why) = texts.objection(mode) {
+            return (self.hand_over(item, &why, facts), false);
+        }
+        let mut items = texts.items;
+        let mut last = items.pop().expect("the original at least");
+        let block = known(std::mem::replace(&mut last.work, Work::Nothing));
+        let settled = self.settle(&last, block, shared, facts, Some(texts.report));
+        let is_alone = matches!(settled, Settled::Again(_));
+        let step = match settled {
+            Settled::Again(_) if has_rewrite => self.hand_over(item, "", facts),
+            settled => self.judge(item, settled, mode, facts),
+        };
+        (step, is_alone)
+    }
+
+    /// Takes RuboCop's answer on an item that has a question.
+    fn hear_about(
+        &mut self,
+        answers: &mut Answers,
+        item: &mut Item,
+        facts: &Facts,
+    ) -> Result<(), Failed> {
+        if let Work::Ask(ask) = &item.work {
+            let ask = ask.clone();
+            let block = self.answer(answers, item, &ask, facts)?;
+            item.work = Work::Known(Box::new(block));
+        }
+        Ok(())
+    }
+
+    /// Why RuboCop has to correct the file, as far as our report shows.
     fn obstacle(
         &self,
         item: &Item,
         report: &FileReport,
-        work: &Work,
         mode: Correcting,
         facts: &Facts,
     ) -> Option<String> {
         let enabled = &facts.views[item.group?].enabled;
         let mut moody = facts.moody.iter().filter(|cop| enabled.contains(*cop));
-        if let Some(cop) = moody.find(|cop| route::may_apply(&item.target, cop)) {
+        if let Some(cop) = moody.find(|cop| may_correct(cop, &item.target, facts, mode)) {
             return Some(format!("{cop} may find something else while it corrects"));
         }
         if report.left.is_some() {
@@ -300,10 +436,8 @@ impl Fallback<'_> {
         }
         report.rewrite.as_ref()?;
         let mut corrected = report.offenses.iter().filter(|o| o.corrected.is_some());
-        match corrected.find(|offense| facts.changed.contains_key(&*offense.cop)) {
-            Some(offense) => Some(format!("other code changes {}", offense.cop)),
-            None => objection(work, mode),
-        }
+        let offense = corrected.find(|offense| facts.changed.contains_key(&*offense.cop))?;
+        Some(format!("other code changes {}", offense.cop))
     }
 
     fn judge(
@@ -398,26 +532,47 @@ fn known(work: Work) -> Option<Block> {
     }
 }
 
-/// Why our corrections may not be all, by what is known of RuboCop's share of a text.
+/// Why our corrections are not all, by what RuboCop's share says of a text.
 fn objection(work: &Work, mode: Correcting) -> Option<String> {
-    match work {
-        Work::Nothing => None,
-        Work::Ask(ask) => {
-            let left = ask.partly.iter().flat_map(|partly| &partly.left);
-            let cops: Vec<&str> = left.map(|(cop, _)| cop.as_str()).collect();
-            Some(match cops[..] {
-                [] => "only RuboCop can tell whether its cops correct them".into(),
-                [cop] => format!("only RuboCop can tell whether {cop} corrects them"),
-                [cop, ..] => format!(
-                    "only RuboCop can tell whether {cop} and others, {} in all, correct them",
-                    cops.len()
-                ),
-            })
+    let Work::Known(block) = work else {
+        return None;
+    };
+    if !block.errors.is_empty() {
+        return Some("a cop failed".into());
+    }
+    if block.offenses.iter().any(|o| *o.cop == *SYNTAX) {
+        return Some("it and rustycop disagree on whether they parse".into());
+    }
+    left_to_correct(&block.offenses, mode)
+}
+
+/// Whether the cop might correct something in the file, as RuboCop's `autocorrect?`.
+fn may_correct(cop: &str, target: &Target, facts: &Facts, mode: Correcting) -> bool {
+    if !route::may_apply(target, cop) || facts.corrections.get(cop) == Some(&None) {
+        return false;
+    }
+    let options = target.cops.config.for_cop(cop);
+    let is_off = |key: &str| options.get(key) == Some(&Value::Bool(false));
+    !is_off("AutoCorrect")
+        && (mode == Correcting::All || !is_off("Safe") && !is_off("SafeAutoCorrect"))
+}
+
+fn ask_about(text: &mut String, item: &Item) {
+    if let Work::Ask(ask) = &item.work {
+        question(text, item, ask);
+    }
+}
+
+/// Adds a file to the cops that RuboCop was needed for.
+fn count(all: &mut Option<Asked>, of_file: Option<Asked>) {
+    let (Some(known), Some(of_file)) = (all.as_mut(), of_file) else {
+        *all = None;
+        return;
+    };
+    for (cop, reasons) in of_file {
+        let known = known.entry(cop).or_default();
+        for reason in reasons.into_keys() {
+            *known.entry(reason).or_default() += 1;
         }
-        Work::Known(block) if !block.errors.is_empty() => Some("a cop failed".into()),
-        Work::Known(block) if block.offenses.iter().any(|o| *o.cop == *SYNTAX) => {
-            Some("it and rustycop disagree on whether they parse".into())
-        }
-        Work::Known(block) => left_to_correct(&block.offenses, mode),
     }
 }
