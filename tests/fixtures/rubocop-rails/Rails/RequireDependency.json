@@ -1,0 +1,45 @@
+{
+"cop": "Rails/RequireDependency",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/require_dependency_spec.rb:5", "ruby": "2.7",
+"source": [
+"require 'foo'",
+""],
+"offenses": []},
+{"spec": "rails/require_dependency_spec.rb:13", "ruby": "2.7",
+"source": [
+"require_relative 'foo'",
+""],
+"offenses": []},
+{"spec": "rails/require_dependency_spec.rb:23", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"require_dependency 'foo'",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Do not use `require_dependency` with Zeitwerk mode.","correctable":false}]},
+{"spec": "rails/require_dependency_spec.rb:32", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Kernel.require_dependency 'foo'",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Do not use `require_dependency` with Zeitwerk mode.","correctable":false}]},
+{"spec": "rails/require_dependency_spec.rb:41", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"::Kernel.require_dependency 'foo'",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Do not use `require_dependency` with Zeitwerk mode.","correctable":false}]},
+{"spec": "rails/require_dependency_spec.rb:50", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Foo::Kernel.require_dependency 'foo'",
+""],
+"offenses": []},
+{"spec": "rails/require_dependency_spec.rb:59", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.2}},
+"source": [
+"require_dependency 'foo'",
+""],
+"offenses": []}
+]
+}

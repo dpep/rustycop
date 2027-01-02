@@ -1,0 +1,75 @@
+{
+"cop": "Rails/Exit",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Include": ["**/app/**/*.rb","**/config/**/*.rb","**/lib/**/*.rb"],
+"Exclude": ["/project/**/lib/**/*.rake"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/exit_spec.rb:4", "ruby": "2.7",
+"source": [
+"exit",
+""],
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Do not use `exit` in Rails applications.","correctable":false}]},
+{"spec": "rails/exit_spec.rb:11", "ruby": "2.7",
+"source": [
+"exit!",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"convention","message":"Do not use `exit!` in Rails applications.","correctable":false}]},
+{"spec": "rails/exit_spec.rb:18", "ruby": "2.7",
+"source": [
+"abort",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"convention","message":"Do not use `abort` in Rails applications.","correctable":false}]},
+{"spec": "rails/exit_spec.rb:26", "ruby": "2.7",
+"source": ["Object.new.exit"],
+"offenses": []},
+{"spec": "rails/exit_spec.rb:30", "ruby": "2.7",
+"source": ["Object.new.exit(0)"],
+"offenses": []},
+{"spec": "rails/exit_spec.rb:34", "ruby": "2.7",
+"source": ["Object.new.exit!(0)"],
+"offenses": []},
+{"spec": "rails/exit_spec.rb:38", "ruby": "2.7",
+"source": ["Object.new.abort(\"failed\")"],
+"offenses": []},
+{"spec": "rails/exit_spec.rb:44", "ruby": "2.7",
+"source": [
+"exit(0)",
+""],
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Do not use `exit` in Rails applications.","correctable":false}]},
+{"spec": "rails/exit_spec.rb:51", "ruby": "2.7",
+"source": ["exit(1, 2)"],
+"offenses": []},
+{"spec": "rails/exit_spec.rb:55", "ruby": "2.7",
+"source": [
+"abort(\"message\")",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"convention","message":"Do not use `abort` in Rails applications.","correctable":false}]},
+{"spec": "rails/exit_spec.rb:62", "ruby": "2.7",
+"source": ["abort(\"message\", \"another message\")"],
+"offenses": []},
+{"spec": "rails/exit_spec.rb:68", "ruby": "2.7",
+"source": [
+"Kernel.exit",
+""],
+"offenses": [{"at":[1,8,1,11,4],"severity":"convention","message":"Do not use `exit` in Rails applications.","correctable":false}]},
+{"spec": "rails/exit_spec.rb:75", "ruby": "2.7",
+"source": [
+"Process.exit",
+""],
+"offenses": [{"at":[1,9,1,12,4],"severity":"convention","message":"Do not use `exit` in Rails applications.","correctable":false}]},
+{"spec": "rails/exit_spec.rb:82", "ruby": "2.7",
+"source": [
+"Kernel.abort",
+""],
+"offenses": [{"at":[1,8,1,12,5],"severity":"convention","message":"Do not use `abort` in Rails applications.","correctable":false}]},
+{"spec": "rails/exit_spec.rb:89", "ruby": "2.7",
+"source": [
+"Process.abort",
+""],
+"offenses": [{"at":[1,9,1,13,5],"severity":"convention","message":"Do not use `abort` in Rails applications.","correctable":false}]}
+]
+}

@@ -1,0 +1,81 @@
+{
+"cop": "Rails/ApplicationController",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/application_controller_spec.rb:4", "ruby": "2.7",
+"source": [
+"class ApplicationController < ActionController::Base; end",
+""],
+"offenses": []},
+{"spec": "rails/application_controller_spec.rb:10", "ruby": "2.7",
+"source": [
+"ApplicationController = Class.new(ActionController::Base)",
+""],
+"offenses": []},
+{"spec": "rails/application_controller_spec.rb:16", "ruby": "2.7",
+"source": [
+"class MyController < ActionController::Base; end",
+""],
+"corrected": [
+"class MyController < ApplicationController; end",
+""],
+"offenses": [{"at":[1,22,1,43,22],"severity":"convention","message":"Controllers should subclass `ApplicationController`.","correctable":true,"safe":false,"edits":[[21,43,"ApplicationController"]]}]},
+{"spec": "rails/application_controller_spec.rb:27", "ruby": "2.7",
+"source": [
+"class MyController < ::ActionController::Base; end",
+""],
+"corrected": [
+"class MyController < ApplicationController; end",
+""],
+"offenses": [{"at":[1,22,1,45,24],"severity":"convention","message":"Controllers should subclass `ApplicationController`.","correctable":true,"safe":false,"edits":[[21,45,"ApplicationController"]]}]},
+{"spec": "rails/application_controller_spec.rb:38", "ruby": "2.7",
+"source": [
+"module Nested",
+"  class MyController < ActionController::Base; end",
+"end",
+""],
+"corrected": [
+"module Nested",
+"  class MyController < ApplicationController; end",
+"end",
+""],
+"offenses": [{"at":[2,24,2,45,22],"severity":"convention","message":"Controllers should subclass `ApplicationController`.","correctable":true,"safe":false,"edits":[[37,59,"ApplicationController"]]}]},
+{"spec": "rails/application_controller_spec.rb:53", "ruby": "2.7",
+"source": [
+"class Nested::MyController < ActionController::Base; end",
+""],
+"corrected": [
+"class Nested::MyController < ApplicationController; end",
+""],
+"offenses": [{"at":[1,30,1,51,22],"severity":"convention","message":"Controllers should subclass `ApplicationController`.","correctable":true,"safe":false,"edits":[[29,51,"ApplicationController"]]}]},
+{"spec": "rails/application_controller_spec.rb:64", "ruby": "2.7",
+"source": [
+"MyController = Class.new(ActionController::Base)",
+""],
+"corrected": [
+"MyController = Class.new(ApplicationController)",
+""],
+"offenses": [{"at":[1,26,1,47,22],"severity":"convention","message":"Controllers should subclass `ApplicationController`.","correctable":true,"safe":false,"edits":[[25,47,"ApplicationController"]]}]},
+{"spec": "rails/application_controller_spec.rb:75", "ruby": "2.7",
+"source": [
+"Nested::MyController = Class.new(ActionController::Base)",
+""],
+"corrected": [
+"Nested::MyController = Class.new(ApplicationController)",
+""],
+"offenses": [{"at":[1,34,1,55,22],"severity":"convention","message":"Controllers should subclass `ApplicationController`.","correctable":true,"safe":false,"edits":[[33,55,"ApplicationController"]]}]},
+{"spec": "rails/application_controller_spec.rb:86", "ruby": "2.7",
+"source": [
+"Class.new(ActionController::Base) {}",
+""],
+"corrected": [
+"Class.new(ApplicationController) {}",
+""],
+"offenses": [{"at":[1,11,1,32,22],"severity":"convention","message":"Controllers should subclass `ApplicationController`.","correctable":true,"safe":false,"edits":[[10,32,"ApplicationController"]]}]}
+]
+}

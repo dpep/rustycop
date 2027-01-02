@@ -1,0 +1,54 @@
+{
+"cop": "Rails/ActiveRecordAliases",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/active_record_aliases_spec.rb:5", "ruby": "2.7",
+"source": [
+"book.update_attributes(author: \"Alice\")",
+""],
+"corrected": [
+"book.update(author: \"Alice\")",
+""],
+"offenses": [{"at":[1,6,1,22,17],"severity":"warning","message":"Use `update` instead of `update_attributes`.","correctable":true,"safe":false,"edits":[[5,22,"update"]]}]},
+{"spec": "rails/active_record_aliases_spec.rb:17", "ruby": "2.7",
+"source": [
+"book&.update_attributes(author: \"Alice\")",
+""],
+"corrected": [
+"book&.update(author: \"Alice\")",
+""],
+"offenses": [{"at":[1,7,1,23,17],"severity":"warning","message":"Use `update` instead of `update_attributes`.","correctable":true,"safe":false,"edits":[[6,23,"update"]]}]},
+{"spec": "rails/active_record_aliases_spec.rb:30", "ruby": "2.7",
+"source": [
+"user.update(update_attributes)",
+""],
+"offenses": []},
+{"spec": "rails/active_record_aliases_spec.rb:39", "ruby": "2.7",
+"source": [
+"book.update_attributes!(author: \"Bob\")",
+""],
+"corrected": [
+"book.update!(author: \"Bob\")",
+""],
+"offenses": [{"at":[1,6,1,23,18],"severity":"warning","message":"Use `update!` instead of `update_attributes!`.","correctable":true,"safe":false,"edits":[[5,23,"update!"]]}]},
+{"spec": "rails/active_record_aliases_spec.rb:52", "ruby": "2.7",
+"source": ["book.update(author: \"Alice\")"],
+"offenses": []},
+{"spec": "rails/active_record_aliases_spec.rb:58", "ruby": "2.7",
+"source": ["book.update!(author: \"Bob\")"],
+"offenses": []},
+{"spec": "rails/active_record_aliases_spec.rb:64", "ruby": "2.7",
+"source": [
+"update_attributes_book.update_attributes(author: \"Alice\")",
+""],
+"corrected": [
+"update_attributes_book.update(author: \"Alice\")",
+""],
+"offenses": [{"at":[1,24,1,40,17],"severity":"warning","message":"Use `update` instead of `update_attributes`.","correctable":true,"safe":false,"edits":[[23,40,"update"]]}]}
+]
+}

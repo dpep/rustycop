@@ -1,0 +1,1076 @@
+{
+"cop": "Rails/RedundantActiveRecordAllMethod",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AllowedReceivers": ["ActionMailer::Preview","ActiveSupport::TimeZone"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.and(User.where(age: 30))",
+""],
+"corrected": [
+"User.and(User.where(age: 30))",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.annotate(\"selecting id\")",
+""],
+"corrected": [
+"User.annotate(\"selecting id\")",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.any?",
+""],
+"corrected": [
+"User.any?",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.average(:age)",
+""],
+"corrected": [
+"User.average(:age)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.calculate(:average, :age)",
+""],
+"corrected": [
+"User.calculate(:average, :age)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.count",
+""],
+"corrected": [
+"User.count",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.create_or_find_by(name: name)",
+""],
+"corrected": [
+"User.create_or_find_by(name: name)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.create_or_find_by!(name: name)",
+""],
+"corrected": [
+"User.create_or_find_by!(name: name)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.create_with(name: name)",
+""],
+"corrected": [
+"User.create_with(name: name)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.delete_all",
+""],
+"corrected": [
+"User.delete_all",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.delete_by(id: id)",
+""],
+"corrected": [
+"User.delete_by(id: id)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.destroy_all",
+""],
+"corrected": [
+"User.destroy_all",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.destroy_by(id: id)",
+""],
+"corrected": [
+"User.destroy_by(id: id)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.distinct",
+""],
+"corrected": [
+"User.distinct",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.eager_load(:articles)",
+""],
+"corrected": [
+"User.eager_load(:articles)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.except(:order)",
+""],
+"corrected": [
+"User.except(:order)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.excluding(user)",
+""],
+"corrected": [
+"User.excluding(user)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.exists?",
+""],
+"corrected": [
+"User.exists?",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.extending(Pagination)",
+""],
+"corrected": [
+"User.extending(Pagination)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.extract_associated(:articles)",
+""],
+"corrected": [
+"User.extract_associated(:articles)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.fifth",
+""],
+"corrected": [
+"User.fifth",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.fifth!",
+""],
+"corrected": [
+"User.fifth!",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.find(id)",
+""],
+"corrected": [
+"User.find(id)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.find_by(name: name)",
+""],
+"corrected": [
+"User.find_by(name: name)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.find_by!(name: name)",
+""],
+"corrected": [
+"User.find_by!(name: name)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.find_each(&:do_something)",
+""],
+"corrected": [
+"User.find_each(&:do_something)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.find_in_batches(&:do_something)",
+""],
+"corrected": [
+"User.find_in_batches(&:do_something)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.find_or_create_by(name: name)",
+""],
+"corrected": [
+"User.find_or_create_by(name: name)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.find_or_create_by!(name: name)",
+""],
+"corrected": [
+"User.find_or_create_by!(name: name)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.find_or_initialize_by(name: name)",
+""],
+"corrected": [
+"User.find_or_initialize_by(name: name)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.find_sole_by(name: name)",
+""],
+"corrected": [
+"User.find_sole_by(name: name)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.first",
+""],
+"corrected": [
+"User.first",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.first!",
+""],
+"corrected": [
+"User.first!",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.first_or_create(name: name)",
+""],
+"corrected": [
+"User.first_or_create(name: name)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.first_or_create!(name: name)",
+""],
+"corrected": [
+"User.first_or_create!(name: name)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.first_or_initialize(name: name)",
+""],
+"corrected": [
+"User.first_or_initialize(name: name)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.forty_two",
+""],
+"corrected": [
+"User.forty_two",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.forty_two!",
+""],
+"corrected": [
+"User.forty_two!",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.fourth",
+""],
+"corrected": [
+"User.fourth",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.fourth!",
+""],
+"corrected": [
+"User.fourth!",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.from(\"users\")",
+""],
+"corrected": [
+"User.from(\"users\")",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.group(:age)",
+""],
+"corrected": [
+"User.group(:age)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.having(\"AVG(age) > 30\")",
+""],
+"corrected": [
+"User.having(\"AVG(age) > 30\")",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.ids",
+""],
+"corrected": [
+"User.ids",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.in_batches(&:do_something)",
+""],
+"corrected": [
+"User.in_batches(&:do_something)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.in_order_of(:id, ids)",
+""],
+"corrected": [
+"User.in_order_of(:id, ids)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.includes(:articles)",
+""],
+"corrected": [
+"User.includes(:articles)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.invert_where",
+""],
+"corrected": [
+"User.invert_where",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.joins(:articles)",
+""],
+"corrected": [
+"User.joins(:articles)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.last",
+""],
+"corrected": [
+"User.last",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.last!",
+""],
+"corrected": [
+"User.last!",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.left_joins(:articles)",
+""],
+"corrected": [
+"User.left_joins(:articles)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.left_outer_joins(:articles)",
+""],
+"corrected": [
+"User.left_outer_joins(:articles)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.limit(n)",
+""],
+"corrected": [
+"User.limit(n)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.lock",
+""],
+"corrected": [
+"User.lock",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.many?",
+""],
+"corrected": [
+"User.many?",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.maximum(:age)",
+""],
+"corrected": [
+"User.maximum(:age)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.merge(users)",
+""],
+"corrected": [
+"User.merge(users)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.minimum(:age)",
+""],
+"corrected": [
+"User.minimum(:age)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.none",
+""],
+"corrected": [
+"User.none",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.none?",
+""],
+"corrected": [
+"User.none?",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.offset(n)",
+""],
+"corrected": [
+"User.offset(n)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.one?",
+""],
+"corrected": [
+"User.one?",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.only(:order)",
+""],
+"corrected": [
+"User.only(:order)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.optimizer_hints(\"SeqScan(users)\", \"Parallel(users 8)\")",
+""],
+"corrected": [
+"User.optimizer_hints(\"SeqScan(users)\", \"Parallel(users 8)\")",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.or(User.where(age: 30))",
+""],
+"corrected": [
+"User.or(User.where(age: 30))",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.order(:created_at)",
+""],
+"corrected": [
+"User.order(:created_at)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.pick(:id)",
+""],
+"corrected": [
+"User.pick(:id)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.pluck(:age)",
+""],
+"corrected": [
+"User.pluck(:age)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.preload(:articles)",
+""],
+"corrected": [
+"User.preload(:articles)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.readonly",
+""],
+"corrected": [
+"User.readonly",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.references(:articles)",
+""],
+"corrected": [
+"User.references(:articles)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.reorder(:created_at)",
+""],
+"corrected": [
+"User.reorder(:created_at)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.reselect(:age)",
+""],
+"corrected": [
+"User.reselect(:age)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.rewhere(id: ids)",
+""],
+"corrected": [
+"User.rewhere(id: ids)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.second",
+""],
+"corrected": [
+"User.second",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.second!",
+""],
+"corrected": [
+"User.second!",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.second_to_last",
+""],
+"corrected": [
+"User.second_to_last",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.second_to_last!",
+""],
+"corrected": [
+"User.second_to_last!",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.select(:age)",
+""],
+"corrected": [
+"User.select(:age)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.sole",
+""],
+"corrected": [
+"User.sole",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.strict_loading",
+""],
+"corrected": [
+"User.strict_loading",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.sum(:age)",
+""],
+"corrected": [
+"User.sum(:age)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.take(n)",
+""],
+"corrected": [
+"User.take(n)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.take!",
+""],
+"corrected": [
+"User.take!",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.third",
+""],
+"corrected": [
+"User.third",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.third!",
+""],
+"corrected": [
+"User.third!",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.third_to_last",
+""],
+"corrected": [
+"User.third_to_last",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.third_to_last!",
+""],
+"corrected": [
+"User.third_to_last!",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.touch_all",
+""],
+"corrected": [
+"User.touch_all",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.unscope(:order)",
+""],
+"corrected": [
+"User.unscope(:order)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.update_all(name: name)",
+""],
+"corrected": [
+"User.update_all(name: name)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.where(id: ids)",
+""],
+"corrected": [
+"User.where(id: ids)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:213", "ruby": "2.7",
+"source": [
+"User.all.without(user)",
+""],
+"corrected": [
+"User.without(user)",
+""],
+"offenses": [{"at":[1,6,1,8,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,8,""],[8,9,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:225", "ruby": "2.7",
+"source": [
+"user.articles.all.order(:created_at)",
+""],
+"corrected": [
+"user.articles.order(:created_at)",
+""],
+"offenses": [{"at":[1,15,1,17,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[14,17,""],[17,18,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:236", "ruby": "2.7",
+"source": [
+"User.all",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:242", "ruby": "2.7",
+"source": [
+"User.all.map(&:do_something)",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:249", "ruby": "2.7",
+"source": [
+"do_something(User.all)",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:255", "ruby": "2.7",
+"source": [
+"do_something(User.all.order(:created_at))",
+""],
+"corrected": [
+"do_something(User.order(:created_at))",
+""],
+"offenses": [{"at":[1,19,1,21,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[18,21,""],[21,22,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:266", "ruby": "2.7",
+"source": [
+"sum(User.all)",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:274", "ruby": "2.7",
+"source": [
+"page.all(:parameter)",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:280", "ruby": "2.7",
+"source": [
+"page.all(:parameter).do_something",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:286", "ruby": "2.7",
+"source": [
+"page.all(:parameter).select(some_filter)",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:294", "ruby": "2.7",
+"source": [
+"User.all()",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:300", "ruby": "2.7",
+"source": [
+"User.all().order(:created_at)",
+""],
+"corrected": [
+"User.order(:created_at)",
+""],
+"offenses": [{"at":[1,6,1,10,5],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[5,10,""],[10,11,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:311", "ruby": "2.7",
+"source": [
+"User.all().do_something",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:320", "ruby": "2.7",
+"source": [
+"User.all.any? { |item| item.do_something }",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:326", "ruby": "2.7",
+"source": [
+"User.all.any? { _1.do_something }",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:338", "ruby": "2.7",
+"source": [
+"User.all.any?(&:do_something)",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:344", "ruby": "2.7",
+"source": [
+"do_something { User.all.any? }",
+""],
+"offenses": [{"at":[1,21,1,23,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[20,23,""],[23,24,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:320", "ruby": "2.7",
+"source": [
+"User.all.count { |item| item.do_something }",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:326", "ruby": "2.7",
+"source": [
+"User.all.count { _1.do_something }",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:338", "ruby": "2.7",
+"source": [
+"User.all.count(&:do_something)",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:344", "ruby": "2.7",
+"source": [
+"do_something { User.all.count }",
+""],
+"offenses": [{"at":[1,21,1,23,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[20,23,""],[23,24,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:320", "ruby": "2.7",
+"source": [
+"User.all.find { |item| item.do_something }",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:326", "ruby": "2.7",
+"source": [
+"User.all.find { _1.do_something }",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:338", "ruby": "2.7",
+"source": [
+"User.all.find(&:do_something)",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:344", "ruby": "2.7",
+"source": [
+"do_something { User.all.find }",
+""],
+"offenses": [{"at":[1,21,1,23,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[20,23,""],[23,24,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:320", "ruby": "2.7",
+"source": [
+"User.all.none? { |item| item.do_something }",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:326", "ruby": "2.7",
+"source": [
+"User.all.none? { _1.do_something }",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:338", "ruby": "2.7",
+"source": [
+"User.all.none?(&:do_something)",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:344", "ruby": "2.7",
+"source": [
+"do_something { User.all.none? }",
+""],
+"offenses": [{"at":[1,21,1,23,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[20,23,""],[23,24,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:320", "ruby": "2.7",
+"source": [
+"User.all.one? { |item| item.do_something }",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:326", "ruby": "2.7",
+"source": [
+"User.all.one? { _1.do_something }",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:338", "ruby": "2.7",
+"source": [
+"User.all.one?(&:do_something)",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:344", "ruby": "2.7",
+"source": [
+"do_something { User.all.one? }",
+""],
+"offenses": [{"at":[1,21,1,23,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[20,23,""],[23,24,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:320", "ruby": "2.7",
+"source": [
+"User.all.select { |item| item.do_something }",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:326", "ruby": "2.7",
+"source": [
+"User.all.select { _1.do_something }",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:338", "ruby": "2.7",
+"source": [
+"User.all.select(&:do_something)",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:344", "ruby": "2.7",
+"source": [
+"do_something { User.all.select }",
+""],
+"offenses": [{"at":[1,21,1,23,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[20,23,""],[23,24,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:320", "ruby": "2.7",
+"source": [
+"User.all.sum { |item| item.do_something }",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:326", "ruby": "2.7",
+"source": [
+"User.all.sum { _1.do_something }",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:338", "ruby": "2.7",
+"source": [
+"User.all.sum(&:do_something)",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:344", "ruby": "2.7",
+"source": [
+"do_something { User.all.sum }",
+""],
+"offenses": [{"at":[1,21,1,23,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[20,23,""],[23,24,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:354", "ruby": "2.7",
+"source": [
+"class User",
+"  def do_something",
+"    all.where(id: ids)",
+"  end",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:364", "ruby": "2.7",
+"source": [
+"class User < Foo",
+"  def do_something",
+"    all.where(id: ids)",
+"  end",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:374", "ruby": "2.7",
+"source": [
+"class User < ApplicationRecord",
+"  scope :admins, -> { all.where(admin: true) }",
+"end",
+""],
+"corrected": [
+"class User < ApplicationRecord",
+"  scope :admins, -> { where(admin: true) }",
+"end",
+""],
+"offenses": [{"at":[2,23,2,25,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[53,56,""],[56,57,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:389", "ruby": "2.7",
+"source": [
+"class User < ::ApplicationRecord",
+"  scope :admins, -> { all.where(admin: true) }",
+"end",
+""],
+"corrected": [
+"class User < ::ApplicationRecord",
+"  scope :admins, -> { where(admin: true) }",
+"end",
+""],
+"offenses": [{"at":[2,23,2,25,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[55,58,""],[58,59,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:404", "ruby": "2.7",
+"source": [
+"class User < ActiveRecord::Base",
+"  scope :admins, -> { all.where(admin: true) }",
+"end",
+""],
+"corrected": [
+"class User < ActiveRecord::Base",
+"  scope :admins, -> { where(admin: true) }",
+"end",
+""],
+"offenses": [{"at":[2,23,2,25,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[54,57,""],[57,58,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:419", "ruby": "2.7",
+"source": [
+"class User < ::ActiveRecord::Base",
+"  scope :admins, -> { all.where(admin: true) }",
+"end",
+""],
+"corrected": [
+"class User < ::ActiveRecord::Base",
+"  scope :admins, -> { where(admin: true) }",
+"end",
+""],
+"offenses": [{"at":[2,23,2,25,3],"severity":"convention","message":"Redundant `all` detected.","correctable":true,"safe":false,"edits":[[56,59,""],[59,60,""]]}]},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:444", "ruby": "2.7",
+"source": [
+"user.articles.all.delete_all",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:450", "ruby": "2.7",
+"source": [
+"users = User.all",
+"users.all.delete_all",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:457", "ruby": "2.7",
+"source": [
+"all.delete_all",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:444", "ruby": "2.7",
+"source": [
+"user.articles.all.destroy_all",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:450", "ruby": "2.7",
+"source": [
+"users = User.all",
+"users.all.destroy_all",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:457", "ruby": "2.7",
+"source": [
+"all.destroy_all",
+""],
+"offenses": []},
+{"spec": "rails/redundant_active_record_all_method_spec.rb:477", "ruby": "2.7",
+"source": [
+"ActiveSupport::TimeZone.all.first",
+""],
+"offenses": []}
+]
+}

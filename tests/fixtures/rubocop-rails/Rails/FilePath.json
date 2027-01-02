@@ -1,0 +1,513 @@
+{
+"cop": "Rails/FilePath",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "slashes",
+"SupportedStyles": ["slashes","arguments"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/file_path_spec.rb:8", "ruby": "2.7",
+"source": [
+"Rails.root.join('app', 'models', 'user.rb')",
+""],
+"corrected": [
+"Rails.root.join(\"app/models/user.rb\")",
+""],
+"offenses": [{"at":[1,1,1,43,43],"severity":"convention","message":"Prefer `Rails.root.join('path/to')`.","correctable":true,"safe":true,"edits":[[16,21,"\"app/models/user.rb\""],[21,31,""],[31,42,""]]}]},
+{"spec": "rails/file_path_spec.rb:21", "ruby": "2.7",
+"source": [
+"File.join(Rails.root, '/app/models', '/user.rb')",
+""],
+"corrected": [
+"Rails.root.join(\"app/models/user.rb\").to_s",
+""],
+"offenses": [{"at":[1,1,1,48,48],"severity":"convention","message":"Prefer `Rails.root.join('path/to').to_s`.","correctable":true,"safe":true,"edits":[[0,4,"Rails.root"],[10,22,""],[22,35,"\"app/models\""],[37,47,"\"user.rb\""],[48,48,".to_s"]]}]},
+{"spec": "rails/file_path_spec.rb:21", "ruby": "2.7",
+"source": [
+"Rails.root.join(\"app/models\", \"user.rb\").to_s",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Prefer `Rails.root.join('path/to')`.","correctable":true,"safe":true,"edits":[[16,28,"\"app/models/user.rb\""],[28,39,""]]}]},
+{"spec": "rails/file_path_spec.rb:34", "ruby": "2.7",
+"source": [
+"::Rails.root.join('app', 'models', 'user.rb')",
+""],
+"corrected": [
+"::Rails.root.join(\"app/models/user.rb\")",
+""],
+"offenses": [{"at":[1,1,1,45,45],"severity":"convention","message":"Prefer `Rails.root.join('path/to')`.","correctable":true,"safe":true,"edits":[[18,23,"\"app/models/user.rb\""],[23,33,""],[33,44,""]]}]},
+{"spec": "rails/file_path_spec.rb:47", "ruby": "2.7",
+"source": [
+"system \"rm -rf #{Rails.root.join('a', 'b.png')}\"",
+""],
+"corrected": [
+"system \"rm -rf #{Rails.root.join(\"a/b.png\")}\"",
+""],
+"offenses": [{"at":[1,18,1,46,29],"severity":"convention","message":"Prefer `Rails.root.join('path/to')`.","correctable":true,"safe":true,"edits":[[33,36,"\"a/b.png\""],[36,45,""]]}]},
+{"spec": "rails/file_path_spec.rb:60", "ruby": "2.7",
+"source": [
+"\"#{Rails.root.join('log/production.log')}\"",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:68", "ruby": "2.7",
+"source": [
+"\"#{Rails.root}. a message\"",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:76", "ruby": "2.7",
+"source": [
+"repo_name = \"#{repo_name}/#{repo_name}\" unless repo_name.include?('/')",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:84", "ruby": "2.7",
+"source": [
+"\"#{42}/\"",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:92", "ruby": "2.7",
+"source": [
+"File.join(Rails.root, 'app', 'models')",
+""],
+"corrected": [
+"Rails.root.join(\"app/models\").to_s",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `Rails.root.join('path/to').to_s`.","correctable":true,"safe":true,"edits":[[0,4,"Rails.root"],[10,22,""],[22,27,"\"app\""],[29,37,"\"models\""],[38,38,".to_s"]]}]},
+{"spec": "rails/file_path_spec.rb:92", "ruby": "2.7",
+"source": [
+"Rails.root.join(\"app\", \"models\").to_s",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"convention","message":"Prefer `Rails.root.join('path/to')`.","correctable":true,"safe":true,"edits":[[16,21,"\"app/models\""],[21,31,""]]}]},
+{"spec": "rails/file_path_spec.rb:105", "ruby": "2.7",
+"source": [
+"::File.join(Rails.root, 'app', 'models')",
+""],
+"corrected": [
+"Rails.root.join(\"app/models\").to_s",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Prefer `Rails.root.join('path/to').to_s`.","correctable":true,"safe":true,"edits":[[0,6,"Rails.root"],[12,24,""],[24,29,"\"app\""],[31,39,"\"models\""],[40,40,".to_s"]]}]},
+{"spec": "rails/file_path_spec.rb:118", "ruby": "2.7",
+"source": [
+"File.join([Rails.root, 'foo'])",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Prefer `Rails.root.join('path/to').to_s`.","correctable":false}]},
+{"spec": "rails/file_path_spec.rb:127", "ruby": "2.7",
+"source": [
+"File.join([Rails.root, 'foo', ['bar']])",
+""],
+"offenses": [{"at":[1,1,1,39,39],"severity":"convention","message":"Prefer `Rails.root.join('path/to').to_s`.","correctable":false}]},
+{"spec": "rails/file_path_spec.rb:138", "ruby": "2.7",
+"source": ["Rails.root.join('app/models/goober')"],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:144", "ruby": "2.7",
+"source": [
+"\"#{Rails.root}/app/models/goober\"",
+""],
+"corrected": [
+"\"#{Rails.root.join(\"app/models/goober\")}\"",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Prefer `Rails.root.join('path/to')`.","correctable":true,"safe":true,"edits":[[3,13,"Rails.root.join(\"app/models/goober\")"],[14,32,""]]}]},
+{"spec": "rails/file_path_spec.rb:157", "ruby": "2.7",
+"source": [
+"\"#{Rails.root}/a/#{b}\"",
+""],
+"corrected": [
+"\"#{Rails.root.join(\"a/#{b}\")}\"",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Prefer `Rails.root.join('path/to')`.","correctable":true,"safe":true,"edits":[[3,13,"Rails.root.join(\"a/#{b}\")"],[14,17,""],[17,21,""]]}]},
+{"spec": "rails/file_path_spec.rb:170", "ruby": "2.7",
+"source": [
+"system \"rm -rf #{Rails.root}/foo/bar\"",
+""],
+"corrected": [
+"system \"rm -rf #{Rails.root.join(\"foo/bar\")}\"",
+""],
+"offenses": [{"at":[1,8,1,37,30],"severity":"convention","message":"Prefer `Rails.root.join('path/to')`.","correctable":true,"safe":true,"edits":[[17,27,"Rails.root.join(\"foo/bar\")"],[28,36,""]]}]},
+{"spec": "rails/file_path_spec.rb:183", "ruby": "2.7",
+"source": [
+"\"#{Rails.root.join('tmp', user.id, 'icon')}.png\"",
+""],
+"corrected": [
+"\"#{Rails.root.join('tmp', user.id, 'icon.png')}\"",
+""],
+"offenses": [{"at":[1,1,1,48,48],"severity":"convention","message":"Prefer `Rails.root.join('path/to')`.","correctable":true,"safe":true,"edits":[[40,40,".png"],[43,47,""]]}]},
+{"spec": "rails/file_path_spec.rb:196", "ruby": "2.7",
+"source": [
+"foo(bar(File.join(Rails.root, \"app\", \"models\")))",
+""],
+"corrected": [
+"foo(bar(Rails.root.join(\"app/models\").to_s))",
+""],
+"offenses": [{"at":[1,9,1,46,38],"severity":"convention","message":"Prefer `Rails.root.join('path/to').to_s`.","correctable":true,"safe":true,"edits":[[8,12,"Rails.root"],[18,30,""],[30,35,"\"app\""],[37,45,"\"models\""],[46,46,".to_s"]]}]},
+{"spec": "rails/file_path_spec.rb:196", "ruby": "2.7",
+"source": [
+"foo(bar(Rails.root.join(\"app\", \"models\").to_s))",
+""],
+"offenses": [{"at":[1,9,1,40,32],"severity":"convention","message":"Prefer `Rails.root.join('path/to')`.","correctable":true,"safe":true,"edits":[[24,29,"\"app/models\""],[29,39,""]]}]},
+{"spec": "rails/file_path_spec.rb:209", "ruby": "2.7",
+"source": [
+"foo(Rails.root.join('app/models'))",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:217", "ruby": "2.7",
+"source": [
+"Rails.root.join(\"tmp\", \"data\", index/3, \"data.csv\")",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:225", "ruby": "2.7",
+"source": [
+"puts \"test #{123}. Hey!\"",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:233", "ruby": "2.7",
+"source": [
+"\"#{Rails.root}:/foo/bar\"",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:241", "ruby": "2.7",
+"source": [
+"join(Rails.root, path)",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:249", "ruby": "2.7",
+"source": [
+"File.join(Rails.root, ['app', 'models'])",
+""],
+"corrected": [
+"Rails.root.join(*['app', 'models']).to_s",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Prefer `Rails.root.join('path/to').to_s`.","correctable":true,"safe":true,"edits":[[0,4,"Rails.root"],[10,22,""],[22,39,"*['app', 'models']"],[40,40,".to_s"]]}]},
+{"spec": "rails/file_path_spec.rb:262", "ruby": "2.7",
+"source": [
+"File.join(Rails.root, \"app\", [\"models\", \"goober\"])",
+""],
+"corrected": [
+"Rails.root.join(\"app\", *[\"models\", \"goober\"]).to_s",
+""],
+"offenses": [{"at":[1,1,1,50,50],"severity":"convention","message":"Prefer `Rails.root.join('path/to').to_s`.","correctable":true,"safe":true,"edits":[[0,4,"Rails.root"],[10,22,""],[22,27,"\"app\""],[29,49,"*[\"models\", \"goober\"]"],[50,50,".to_s"]]}]},
+{"spec": "rails/file_path_spec.rb:275", "ruby": "2.7",
+"source": [
+"File.join(Rails.root, [\"app\", \"models\"], \"goober\")",
+""],
+"corrected": [
+"Rails.root.join(*[\"app\", \"models\"], \"goober\").to_s",
+""],
+"offenses": [{"at":[1,1,1,50,50],"severity":"convention","message":"Prefer `Rails.root.join('path/to').to_s`.","correctable":true,"safe":true,"edits":[[0,4,"Rails.root"],[10,22,""],[22,39,"*[\"app\", \"models\"]"],[41,49,"\"goober\""],[50,50,".to_s"]]}]},
+{"spec": "rails/file_path_spec.rb:288", "ruby": "2.7",
+"source": [
+"File.join(Rails.root, %w[app models])",
+""],
+"corrected": [
+"Rails.root.join(*%w[app models]).to_s",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Prefer `Rails.root.join('path/to').to_s`.","correctable":true,"safe":true,"edits":[[0,4,"Rails.root"],[10,22,""],[22,36,"*%w[app models]"],[37,37,".to_s"]]}]},
+{"spec": "rails/file_path_spec.rb:301", "ruby": "2.7",
+"source": [
+"File.join(Rails.root, \"app\", %w[models goober])",
+""],
+"corrected": [
+"Rails.root.join(\"app\", *%w[models goober]).to_s",
+""],
+"offenses": [{"at":[1,1,1,47,47],"severity":"convention","message":"Prefer `Rails.root.join('path/to').to_s`.","correctable":true,"safe":true,"edits":[[0,4,"Rails.root"],[10,22,""],[22,27,"\"app\""],[29,46,"*%w[models goober]"],[47,47,".to_s"]]}]},
+{"spec": "rails/file_path_spec.rb:314", "ruby": "2.7",
+"source": [
+"File.join(Rails.root, %w[app models], \"goober\")",
+""],
+"corrected": [
+"Rails.root.join(*%w[app models], \"goober\").to_s",
+""],
+"offenses": [{"at":[1,1,1,47,47],"severity":"convention","message":"Prefer `Rails.root.join('path/to').to_s`.","correctable":true,"safe":true,"edits":[[0,4,"Rails.root"],[10,22,""],[22,36,"*%w[app models]"],[38,46,"\"goober\""],[47,47,".to_s"]]}]},
+{"spec": "rails/file_path_spec.rb:327", "ruby": "2.7",
+"source": [
+"default_path = '/models'",
+"File.join(Rails.root, 'app', default_path)",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:336", "ruby": "2.7",
+"source": [
+"File.join(Rails.root, 'app', @default_path)",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:344", "ruby": "2.7",
+"source": [
+"File.join(Rails.root, 'app', @@default_path)",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:352", "ruby": "2.7",
+"source": [
+"File.join(Rails.root, 'app', $default_path)",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:360", "ruby": "2.7",
+"source": [
+"File.join(Rails.root, 'app', DEFAULT_PATH)",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:368", "ruby": "2.7",
+"source": [
+"default_path = '/models'",
+"Rails.root.join(Rails.root, 'app', default_path)",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:377", "ruby": "2.7",
+"source": [
+"Rails.root.join(Rails.root, 'app', @default_path)",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:385", "ruby": "2.7",
+"source": [
+"Rails.root.join(Rails.root, 'app', @@default_path)",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:393", "ruby": "2.7",
+"source": [
+"Rails.root.join(Rails.root, 'app', $default_path)",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:401", "ruby": "2.7",
+"source": [
+"Rails.root.join(Rails.root, 'app', DEFAULT_PATH)",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:409", "ruby": "2.7",
+"source": [
+"Rails.root.join('/app/models')",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:417", "ruby": "2.7",
+"source": [
+"Rails.root.join('/app', 'models')",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:425", "ruby": "2.7",
+"source": [
+"Rails.root.join('app', '/models')",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:433", "ruby": "2.7",
+"source": [
+"Rails.root.join('public//', 'assets')",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:441", "ruby": "2.7",
+"source": [
+"File.join(Rails.root, 'public//', 'assets')",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:453", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": ["Rails.root.join('app', 'models', 'user.rb')"],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:459", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"'system \"rm -rf #{Rails.root.join(\\'a\\', \\'b.png\\')}\"'",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:467", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"\"#{Rails.root.join('log', 'production.log')}\"",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:475", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"repo_name = \"#{repo_name}/#{repo_name}\" unless repo_name.include?('/')",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:483", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"\"#{42}/\"",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:491", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"File.join(Rails.root, 'app', 'models')",
+""],
+"corrected": [
+"Rails.root.join(\"app\", \"models\").to_s",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `Rails.root.join('path', 'to').to_s`.","correctable":true,"safe":true,"edits":[[0,4,"Rails.root"],[10,22,""],[22,27,"\"app\""],[29,37,"\"models\""],[38,38,".to_s"]]}]},
+{"spec": "rails/file_path_spec.rb:504", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"File.join(Rails.root, '/app/models', '/user.rb')",
+""],
+"corrected": [
+"Rails.root.join(\"app\", \"models\", \"user.rb\").to_s",
+""],
+"offenses": [{"at":[1,1,1,48,48],"severity":"convention","message":"Prefer `Rails.root.join('path', 'to').to_s`.","correctable":true,"safe":true,"edits":[[0,4,"Rails.root"],[10,22,""],[22,35,"\"app/models\""],[37,47,"\"user.rb\""],[48,48,".to_s"]]}]},
+{"spec": "rails/file_path_spec.rb:504", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"Rails.root.join(\"app/models\", \"user.rb\").to_s",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Prefer `Rails.root.join('path', 'to')`.","correctable":true,"safe":true,"edits":[[20,27,""],[28,28,", \"models\""]]}]},
+{"spec": "rails/file_path_spec.rb:517", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"Rails.root.join('app/models/goober')",
+""],
+"corrected": [
+"Rails.root.join('app', \"models\", \"goober\")",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `Rails.root.join('path', 'to')`.","correctable":true,"safe":true,"edits":[[20,34,""],[35,35,", \"models/goober\""]]}]},
+{"spec": "rails/file_path_spec.rb:517", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"Rails.root.join('app', \"models/goober\")",
+""],
+"offenses": [{"at":[1,1,1,39,39],"severity":"convention","message":"Prefer `Rails.root.join('path', 'to')`.","correctable":true,"safe":true,"edits":[[30,37,""],[38,38,", \"goober\""]]}]},
+{"spec": "rails/file_path_spec.rb:530", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"\"#{Rails.root}/app/models/goober\"",
+""],
+"corrected": [
+"\"#{Rails.root.join(\"app\", \"models\", \"goober\")}\"",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Prefer `Rails.root.join('path', 'to')`.","correctable":true,"safe":true,"edits":[[3,13,"Rails.root.join(\"app/models/goober\")"],[14,32,""]]}]},
+{"spec": "rails/file_path_spec.rb:530", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"\"#{Rails.root.join(\"app/models/goober\")}\"",
+""],
+"offenses": [{"at":[1,4,1,39,36],"severity":"convention","message":"Prefer `Rails.root.join('path', 'to')`.","correctable":true,"safe":true,"edits":[[23,37,""],[38,38,", \"models/goober\""]]}]},
+{"spec": "rails/file_path_spec.rb:530", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"\"#{Rails.root.join(\"app\", \"models/goober\")}\"",
+""],
+"offenses": [{"at":[1,4,1,42,39],"severity":"convention","message":"Prefer `Rails.root.join('path', 'to')`.","correctable":true,"safe":true,"edits":[[33,40,""],[41,41,", \"goober\""]]}]},
+{"spec": "rails/file_path_spec.rb:543", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"system \"rm -rf #{Rails.root}/foo/bar\"",
+""],
+"corrected": [
+"system \"rm -rf #{Rails.root.join(\"foo\", \"bar\")}\"",
+""],
+"offenses": [{"at":[1,8,1,37,30],"severity":"convention","message":"Prefer `Rails.root.join('path', 'to')`.","correctable":true,"safe":true,"edits":[[17,27,"Rails.root.join(\"foo/bar\")"],[28,36,""]]}]},
+{"spec": "rails/file_path_spec.rb:543", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"system \"rm -rf #{Rails.root.join(\"foo/bar\")}\"",
+""],
+"offenses": [{"at":[1,18,1,43,26],"severity":"convention","message":"Prefer `Rails.root.join('path', 'to')`.","correctable":true,"safe":true,"edits":[[37,41,""],[42,42,", \"bar\""]]}]},
+{"spec": "rails/file_path_spec.rb:556", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"\"#{Rails.root.join('tmp', user.id, 'icon')}.png\"",
+""],
+"corrected": [
+"\"#{Rails.root.join('tmp', user.id, 'icon.png')}\"",
+""],
+"offenses": [{"at":[1,1,1,48,48],"severity":"convention","message":"Prefer `Rails.root.join('path', 'to')`.","correctable":true,"safe":true,"edits":[[40,40,".png"],[43,47,""]]}]},
+{"spec": "rails/file_path_spec.rb:569", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"foo(bar(File.join(Rails.root, \"app\", \"models\")))",
+""],
+"corrected": [
+"foo(bar(Rails.root.join(\"app\", \"models\").to_s))",
+""],
+"offenses": [{"at":[1,9,1,46,38],"severity":"convention","message":"Prefer `Rails.root.join('path', 'to').to_s`.","correctable":true,"safe":true,"edits":[[8,12,"Rails.root"],[18,30,""],[30,35,"\"app\""],[37,45,"\"models\""],[46,46,".to_s"]]}]},
+{"spec": "rails/file_path_spec.rb:582", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"foo(Rails.root.join(\"app/models\"))",
+""],
+"corrected": [
+"foo(Rails.root.join(\"app\", \"models\"))",
+""],
+"offenses": [{"at":[1,5,1,33,29],"severity":"convention","message":"Prefer `Rails.root.join('path', 'to')`.","correctable":true,"safe":true,"edits":[[24,31,""],[32,32,", \"models\""]]}]},
+{"spec": "rails/file_path_spec.rb:595", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"Rails.root.join(\"tmp\", \"data\", index/3, \"data.csv\")",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:603", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"puts \"test #{123}. Hey!\"",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:611", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"\"#{Rails.root}:/foo/bar\"",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:619", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"\"#{Rails.root || '.'}/config\"",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:625", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"\"#{Rails.root rescue '.'}/config\"",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:633", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"join(Rails.root, path)",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:641", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"File.join(Rails.root, ['app', 'models'])",
+""],
+"corrected": [
+"Rails.root.join(*['app', 'models']).to_s",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Prefer `Rails.root.join('path', 'to').to_s`.","correctable":true,"safe":true,"edits":[[0,4,"Rails.root"],[10,22,""],[22,39,"*['app', 'models']"],[40,40,".to_s"]]}]},
+{"spec": "rails/file_path_spec.rb:654", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"File.join(Rails.root, \"app\", [\"models\", \"goober\"])",
+""],
+"corrected": [
+"Rails.root.join(\"app\", *[\"models\", \"goober\"]).to_s",
+""],
+"offenses": [{"at":[1,1,1,50,50],"severity":"convention","message":"Prefer `Rails.root.join('path', 'to').to_s`.","correctable":true,"safe":true,"edits":[[0,4,"Rails.root"],[10,22,""],[22,27,"\"app\""],[29,49,"*[\"models\", \"goober\"]"],[50,50,".to_s"]]}]},
+{"spec": "rails/file_path_spec.rb:667", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"File.join(Rails.root, [\"app\", \"models\"], \"goober\")",
+""],
+"corrected": [
+"Rails.root.join(*[\"app\", \"models\"], \"goober\").to_s",
+""],
+"offenses": [{"at":[1,1,1,50,50],"severity":"convention","message":"Prefer `Rails.root.join('path', 'to').to_s`.","correctable":true,"safe":true,"edits":[[0,4,"Rails.root"],[10,22,""],[22,39,"*[\"app\", \"models\"]"],[41,49,"\"goober\""],[50,50,".to_s"]]}]},
+{"spec": "rails/file_path_spec.rb:680", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"File.join(Rails.root, %w[app models])",
+""],
+"corrected": [
+"Rails.root.join(*%w[app models]).to_s",
+""],
+"offenses": [{"at":[1,1,1,37,37],"severity":"convention","message":"Prefer `Rails.root.join('path', 'to').to_s`.","correctable":true,"safe":true,"edits":[[0,4,"Rails.root"],[10,22,""],[22,36,"*%w[app models]"],[37,37,".to_s"]]}]},
+{"spec": "rails/file_path_spec.rb:693", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"File.join(Rails.root, \"app\", %w[models goober])",
+""],
+"corrected": [
+"Rails.root.join(\"app\", *%w[models goober]).to_s",
+""],
+"offenses": [{"at":[1,1,1,47,47],"severity":"convention","message":"Prefer `Rails.root.join('path', 'to').to_s`.","correctable":true,"safe":true,"edits":[[0,4,"Rails.root"],[10,22,""],[22,27,"\"app\""],[29,46,"*%w[models goober]"],[47,47,".to_s"]]}]},
+{"spec": "rails/file_path_spec.rb:706", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"File.join(Rails.root, %w[app models], \"goober\")",
+""],
+"corrected": [
+"Rails.root.join(*%w[app models], \"goober\").to_s",
+""],
+"offenses": [{"at":[1,1,1,47,47],"severity":"convention","message":"Prefer `Rails.root.join('path', 'to').to_s`.","correctable":true,"safe":true,"edits":[[0,4,"Rails.root"],[10,22,""],[22,36,"*%w[app models]"],[38,46,"\"goober\""],[47,47,".to_s"]]}]},
+{"spec": "rails/file_path_spec.rb:719", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"Rails.root.join('/app/models')",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:727", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"Rails.root.join('/app', 'models')",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:735", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"Rails.root.join('app', '/models')",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:743", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"Rails.root.join('public//', 'assets')",
+""],
+"offenses": []},
+{"spec": "rails/file_path_spec.rb:751", "ruby": "2.7", "config": {"Rails/FilePath":{"EnforcedStyle":"arguments"}},
+"source": [
+"File.join(Rails.root, 'public//', 'assets')",
+""],
+"offenses": []}
+]
+}

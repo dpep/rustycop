@@ -1,0 +1,117 @@
+{
+"cop": "Rails/ActiveSupportOnLoad",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/active_support_on_load_spec.rb:4", "ruby": "2.7",
+"source": [
+"ActiveRecord::Base.include(MyClass)",
+""],
+"corrected": [
+"ActiveSupport.on_load(:active_record) { include MyClass }",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Use `ActiveSupport.on_load(:active_record) { include MyClass }` instead of `ActiveRecord::Base.include(MyClass)`.","correctable":true,"safe":false,"edits":[[0,35,"ActiveSupport.on_load(:active_record) { include MyClass }"]]}]},
+{"spec": "rails/active_support_on_load_spec.rb:15", "ruby": "2.7",
+"source": [
+"ActiveRecord::Base.include",
+""],
+"offenses": []},
+{"spec": "rails/active_support_on_load_spec.rb:21", "ruby": "2.7",
+"source": [
+"ActiveRecord::Base.prepend(MyClass)",
+""],
+"corrected": [
+"ActiveSupport.on_load(:active_record) { prepend MyClass }",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Use `ActiveSupport.on_load(:active_record) { prepend MyClass }` instead of `ActiveRecord::Base.prepend(MyClass)`.","correctable":true,"safe":false,"edits":[[0,35,"ActiveSupport.on_load(:active_record) { prepend MyClass }"]]}]},
+{"spec": "rails/active_support_on_load_spec.rb:32", "ruby": "2.7",
+"source": [
+"ActiveRecord::Base.extend(MyClass)",
+""],
+"corrected": [
+"ActiveSupport.on_load(:active_record) { extend MyClass }",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Use `ActiveSupport.on_load(:active_record) { extend MyClass }` instead of `ActiveRecord::Base.extend(MyClass)`.","correctable":true,"safe":false,"edits":[[0,34,"ActiveSupport.on_load(:active_record) { extend MyClass }"]]}]},
+{"spec": "rails/active_support_on_load_spec.rb:43", "ruby": "2.7",
+"source": [
+"::ActiveRecord::Base.extend(MyClass)",
+""],
+"corrected": [
+"ActiveSupport.on_load(:active_record) { extend MyClass }",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Use `ActiveSupport.on_load(:active_record) { extend MyClass }` instead of `::ActiveRecord::Base.extend(MyClass)`.","correctable":true,"safe":false,"edits":[[0,36,"ActiveSupport.on_load(:active_record) { extend MyClass }"]]}]},
+{"spec": "rails/active_support_on_load_spec.rb:54", "ruby": "2.7",
+"source": [
+"ActiveRecord::Base.extend(my_class)",
+""],
+"corrected": [
+"ActiveSupport.on_load(:active_record) { extend my_class }",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Use `ActiveSupport.on_load(:active_record) { extend my_class }` instead of `ActiveRecord::Base.extend(my_class)`.","correctable":true,"safe":false,"edits":[[0,35,"ActiveSupport.on_load(:active_record) { extend my_class }"]]}]},
+{"spec": "rails/active_support_on_load_spec.rb:65", "ruby": "2.7",
+"source": [
+"foo.extend(MyClass)",
+""],
+"offenses": []},
+{"spec": "rails/active_support_on_load_spec.rb:71", "ruby": "2.7",
+"source": [
+"ActiveSupport.on_load(:active_record) { include MyClass }",
+""],
+"offenses": []},
+{"spec": "rails/active_support_on_load_spec.rb:77", "ruby": "2.7",
+"source": [
+"ActiveSupport.on_load(:active_record) do",
+"  include MyClass",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/active_support_on_load_spec.rb:85", "ruby": "2.7",
+"source": [
+"ActiveRecord::Base.include_root_in_json = false",
+""],
+"offenses": []},
+{"spec": "rails/active_support_on_load_spec.rb:91", "ruby": "2.7",
+"source": [
+"name.include?('bob')",
+""],
+"offenses": []},
+{"spec": "rails/active_support_on_load_spec.rb:97", "ruby": "2.7",
+"source": [
+"MyClass1.prepend(MyClass)",
+""],
+"offenses": []},
+{"spec": "rails/active_support_on_load_spec.rb:104", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.2}},
+"source": [
+"ActiveRecord::ConnectionAdapters::SQLite3Adapter.include(MyClass)",
+""],
+"corrected": [
+"ActiveSupport.on_load(:active_record_sqlite3adapter) { include MyClass }",
+""],
+"offenses": [{"at":[1,1,1,65,65],"severity":"convention","message":"Use `ActiveSupport.on_load(:active_record_sqlite3adapter) { include MyClass }` instead of `ActiveRecord::ConnectionAdapters::SQLite3Adapter.include(MyClass)`.","correctable":true,"safe":false,"edits":[[0,65,"ActiveSupport.on_load(:active_record_sqlite3adapter) { include MyClass }"]]}]},
+{"spec": "rails/active_support_on_load_spec.rb:115", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.2}},
+"source": [
+"ActiveRecord::TestFixtures.include(MyClass)",
+""],
+"offenses": []},
+{"spec": "rails/active_support_on_load_spec.rb:123", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.1}},
+"source": [
+"ActiveRecord::ConnectionAdapters::SQLite3Adapter.include(MyClass)",
+""],
+"corrected": [
+"ActiveSupport.on_load(:active_record_sqlite3adapter) { include MyClass }",
+""],
+"offenses": [{"at":[1,1,1,65,65],"severity":"convention","message":"Use `ActiveSupport.on_load(:active_record_sqlite3adapter) { include MyClass }` instead of `ActiveRecord::ConnectionAdapters::SQLite3Adapter.include(MyClass)`.","correctable":true,"safe":false,"edits":[[0,65,"ActiveSupport.on_load(:active_record_sqlite3adapter) { include MyClass }"]]}]},
+{"spec": "rails/active_support_on_load_spec.rb:134", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.1}},
+"source": [
+"ActiveRecord::TestFixtures.include(MyClass)",
+""],
+"corrected": [
+"ActiveSupport.on_load(:active_record_fixtures) { include MyClass }",
+""],
+"offenses": [{"at":[1,1,1,43,43],"severity":"convention","message":"Use `ActiveSupport.on_load(:active_record_fixtures) { include MyClass }` instead of `ActiveRecord::TestFixtures.include(MyClass)`.","correctable":true,"safe":false,"edits":[[0,43,"ActiveSupport.on_load(:active_record_fixtures) { include MyClass }"]]}]}
+]
+}

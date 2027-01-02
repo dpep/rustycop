@@ -1,0 +1,67 @@
+{
+"cop": "Rails/RedundantTravelBack",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Include": ["**/spec/**/*.rb","**/test/**/*.rb"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/redundant_travel_back_spec.rb:5", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.2}},
+"source": [
+"def teardown",
+"  do_something",
+"  travel_back",
+"end",
+""],
+"corrected": [
+"def teardown",
+"  do_something",
+"end",
+""],
+"offenses": [{"at":[3,3,3,13,11],"severity":"convention","message":"Redundant `travel_back` detected.","correctable":true,"safe":true,"edits":[[28,42,""]]}]},
+{"spec": "rails/redundant_travel_back_spec.rb:21", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.2}},
+"source": [
+"after do",
+"  do_something",
+"  travel_back",
+"end",
+""],
+"corrected": [
+"after do",
+"  do_something",
+"end",
+""],
+"offenses": [{"at":[3,3,3,13,11],"severity":"convention","message":"Redundant `travel_back` detected.","correctable":true,"safe":true,"edits":[[24,38,""]]}]},
+{"spec": "rails/redundant_travel_back_spec.rb:37", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.2}},
+"source": [
+"def do_something",
+"  travel_back",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/redundant_travel_back_spec.rb:45", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.2}},
+"source": [
+"do_something do",
+"  travel_back",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/redundant_travel_back_spec.rb:55", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"def teardown",
+"  do_something",
+"  travel_back",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/redundant_travel_back_spec.rb:64", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"after do",
+"  do_something",
+"  travel_back",
+"end",
+""],
+"offenses": []}
+]
+}

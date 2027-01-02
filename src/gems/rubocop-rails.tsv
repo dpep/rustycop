@@ -1,0 +1,138 @@
+Rails/ActionControllerFlashBeforeRender	1				
+Rails/ActionControllerTestCase	1			railties >= 5.0	
+Rails/ActionFilter	1				
+Rails/ActionOrder	1				
+Rails/ActiveRecordAliases	1				
+Rails/ActiveRecordCallbacksOrder	1				
+Rails/ActiveRecordOverride	0				
+Rails/ActiveSupportAliases	1				
+Rails/ActiveSupportOnLoad	1				
+Rails/AddColumnIndex	1				
+Rails/AfterCommitOverride	0				
+Rails/ApplicationController	1				
+Rails/ApplicationJob	1			railties >= 5.0	
+Rails/ApplicationMailer	1			railties >= 5.0	
+Rails/ApplicationRecord	1			railties >= 5.0	
+Rails/ArelStar	1				
+Rails/AssertNot	1				
+Rails/AttributeDefaultBlockValue	1				
+Rails/BelongsTo	1			railties >= 5.0	
+Rails/Blank	1				
+Rails/BulkChangeTable	0				
+Rails/CompactBlank	1			railties >= 6.1	
+Rails/ContentTag	1			railties >= 5.1	
+Rails/CreateTableWithTimestamps	0				
+Rails/DangerousColumnNames	0				
+Rails/Date	1				
+Rails/DefaultScope	0				
+Rails/Delegate	1				
+Rails/DelegateAllowBlank	1				
+Rails/DeprecatedActiveModelErrorsMethods	1				
+Rails/DotSeparatedKeys	1				
+Rails/DuplicateAssociation	1				
+Rails/DuplicateScope	0				
+Rails/DurationArithmetic	1				
+Rails/DynamicFindBy	1				
+Rails/EagerEvaluationLogMessage	1				Style/MethodCallWithArgsParentheses
+Rails/EnumHash	1				
+Rails/EnumSyntax	1	3.0		railties >= 7.0	
+Rails/EnumUniqueness	0				
+Rails/Env	0				
+Rails/EnvLocal	1			railties >= 7.1	
+Rails/EnvironmentComparison	1				
+Rails/EnvironmentVariableAccess	0				
+Rails/Exit	0				
+Rails/ExpandedDateRange	1			railties >= 5.1	
+Rails/FilePath	1				
+Rails/FindBy	1				
+Rails/FindById	1				
+Rails/FindByOrAssignmentMemoization	1				
+Rails/FindEach	1				
+Rails/FreezeTime	1			railties >= 5.2	
+Rails/HasAndBelongsToMany	0				
+Rails/HasManyOrHasOneDependent	0				
+Rails/HelperInstanceVariable	0				
+Rails/HttpPositionalArguments	1			railties >= 5.0	
+Rails/HttpStatus	1				
+Rails/HttpStatusNameConsistency	1			rack >= 3.1.0	
+Rails/I18nLazyLookup	1				
+Rails/I18nLocaleAssignment	0				
+Rails/I18nLocaleTexts	0				
+Rails/IgnoredColumnsAssignment	1				
+Rails/IgnoredSkipActionFilterOption	1				
+Rails/IndexBy	1				
+Rails/IndexWith	1			railties >= 6.0	
+Rails/Inquiry	0				
+Rails/InverseOf	0				
+Rails/LexicallyScopedActionFilter	0				
+Rails/LinkToBlank	1				Style/TrailingCommaInArguments
+Rails/MailerName	1				
+Rails/MatchRoute	1				
+Rails/MigrationClassName	1				
+Rails/MultipleRoutePaths	1				
+Rails/NegateInclude	1				Style/InverseMethods
+Rails/NotNullColumn	0				
+Rails/OrderArguments	1				
+Rails/OrderById	0				
+Rails/Output	1				
+Rails/OutputSafety	0				
+Rails/Pick	1			railties >= 6.0	
+Rails/Pluck	1			railties >= 5.0	
+Rails/PluckId	1				
+Rails/PluckInWhere	1				
+Rails/PluralizationGrammar	1				
+Rails/Presence	1				
+Rails/Present	1				
+Rails/RakeEnvironment	1				
+Rails/ReadWriteAttribute	1				
+Rails/RedirectBackOrTo	1			railties >= 7.0	
+Rails/RedundantActiveRecordAllMethod	1				
+Rails/RedundantAllowNil	1				
+Rails/RedundantForeignKey	1				
+Rails/RedundantPresenceValidationOnBelongsTo	1			railties >= 5.0	
+Rails/RedundantReceiverInWithOptions	1				
+Rails/RedundantTravelBack	1			railties >= 5.2	
+Rails/ReflectionClassName	1				
+Rails/RefuteMethods	1				
+Rails/RelativeDateConstant	1				
+Rails/RenderInline	0				
+Rails/RenderPlainText	1				
+Rails/RequestReferer	1				
+Rails/RequireDependency	0			railties >= 6.0	
+Rails/ResponseParsedBody	1			railties >= 5.0	
+Rails/ReversibleMigration	0				
+Rails/ReversibleMigrationMethodDefinition	0				
+Rails/RootJoinChain	1				
+Rails/RootPathnameMethods	1				
+Rails/RootPublicPath	1				
+Rails/SafeNavigation	1	2.3			Style/RedundantSelf
+Rails/SafeNavigationWithBlank	1				
+Rails/SaveBang	1				
+Rails/SchemaComment	0				
+Rails/ScopeArgs	1				
+Rails/SelectMap	1				
+Rails/ShortI18n	1				
+Rails/SkipsModelValidations	0				
+Rails/SquishedSQLHeredocs	1				
+Rails/StripHeredoc	1	2.3			
+Rails/StrongParametersExpect	1			railties >= 8.0	
+Rails/TableNameAssignment	0				
+Rails/ThreeStateBooleanColumn	0				
+Rails/TimeZone	1				
+Rails/TimeZoneAssignment	0				
+Rails/ToFormattedS	1			railties >= 7.0	
+Rails/ToSWithArgument	1			railties >= 7.0	
+Rails/TopLevelHashWithIndifferentAccess	1			railties >= 5.1	
+Rails/TransactionExitStatement	0				
+Rails/UniqBeforePluck	1				
+Rails/UniqueValidationWithoutIndex	0				
+Rails/UnknownEnv	0				
+Rails/UnusedIgnoredColumns	0				
+Rails/UnusedRenderContent	0				
+Rails/Validation	1				
+Rails/WhereEquals	1				
+Rails/WhereExists	1				
+Rails/WhereMissing	1			railties >= 6.1	
+Rails/WhereNot	1				
+Rails/WhereNotWithMultipleConditions	0				
+Rails/WhereRange	1	2.6		railties >= 6.0	

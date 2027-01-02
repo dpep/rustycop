@@ -1,0 +1,53 @@
+{
+"cop": "Rails/ArelStar",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/arel_star_spec.rb:4", "ruby": "2.7",
+"source": [
+"class MyModel < ApplicationRecord",
+"  scope :my_scope, -> { select(arel_table[\"*\"]) }",
+"end",
+""],
+"corrected": [
+"class MyModel < ApplicationRecord",
+"  scope :my_scope, -> { select(arel_table[Arel.star]) }",
+"end",
+""],
+"offenses": [{"at":[2,43,2,45,3],"severity":"convention","message":"Use `Arel.star` instead of `\"*\"` for expanded column lists.","correctable":true,"safe":false,"edits":[[76,79,"Arel.star"]]}]},
+{"spec": "rails/arel_star_spec.rb:19", "ruby": "2.7",
+"source": [
+"arel_table[\"*\"]",
+""],
+"corrected": [
+"arel_table[Arel.star]",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"convention","message":"Use `Arel.star` instead of `\"*\"` for expanded column lists.","correctable":true,"safe":false,"edits":[[11,14,"Arel.star"]]}]},
+{"spec": "rails/arel_star_spec.rb:30", "ruby": "2.7",
+"source": [
+"MyModel.arel_table[\"*\"]",
+""],
+"corrected": [
+"MyModel.arel_table[Arel.star]",
+""],
+"offenses": [{"at":[1,20,1,22,3],"severity":"convention","message":"Use `Arel.star` instead of `\"*\"` for expanded column lists.","correctable":true,"safe":false,"edits":[[19,22,"Arel.star"]]}]},
+{"spec": "rails/arel_star_spec.rb:41", "ruby": "2.7",
+"source": [
+"MyModel[\"*\"]",
+""],
+"corrected": [
+"MyModel[Arel.star]",
+""],
+"offenses": [{"at":[1,9,1,11,3],"severity":"convention","message":"Use `Arel.star` instead of `\"*\"` for expanded column lists.","correctable":true,"safe":false,"edits":[[8,11,"Arel.star"]]}]},
+{"spec": "rails/arel_star_spec.rb:52", "ruby": "2.7",
+"source": [
+"hsh = { '*' => 'foo' }",
+"hsh['*']",
+""],
+"offenses": []}
+]
+}

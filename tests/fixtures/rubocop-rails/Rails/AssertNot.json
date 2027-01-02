@@ -1,0 +1,56 @@
+{
+"cop": "Rails/AssertNot",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Include": ["**/test/**/*"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/assert_not_spec.rb:4", "ruby": "2.7",
+"source": [
+"assert !foo",
+""],
+"corrected": [
+"assert_not foo",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer `assert_not` over `assert !`.","correctable":true,"safe":true,"edits":[[0,11,"assert_not foo"]]}]},
+{"spec": "rails/assert_not_spec.rb:15", "ruby": "2.7",
+"source": [
+"assert !foo, 'a failure message'",
+""],
+"corrected": [
+"assert_not foo, 'a failure message'",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"convention","message":"Prefer `assert_not` over `assert !`.","correctable":true,"safe":true,"edits":[[0,32,"assert_not foo, 'a failure message'"]]}]},
+{"spec": "rails/assert_not_spec.rb:26", "ruby": "2.7",
+"source": [
+"assert !foo.bar(baz)",
+""],
+"corrected": [
+"assert_not foo.bar(baz)",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Prefer `assert_not` over `assert !`.","correctable":true,"safe":true,"edits":[[0,20,"assert_not foo.bar(baz)"]]}]},
+{"spec": "rails/assert_not_spec.rb:37", "ruby": "2.7",
+"source": [
+"assert   !  foo",
+""],
+"corrected": [
+"assert_not foo",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Prefer `assert_not` over `assert !`.","correctable":true,"safe":true,"edits":[[0,15,"assert_not foo"]]}]},
+{"spec": "rails/assert_not_spec.rb:48", "ruby": "2.7",
+"source": [
+"assert(!foo)",
+""],
+"corrected": [
+"assert_not(foo)",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Prefer `assert_not` over `assert !`.","correctable":true,"safe":true,"edits":[[0,12,"assert_not(foo)"]]}]},
+{"spec": "rails/assert_not_spec.rb:59", "ruby": "2.7",
+"source": [
+"assert_not foo",
+""],
+"offenses": []}
+]
+}

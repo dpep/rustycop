@@ -1,0 +1,43 @@
+{
+"cop": "Rails/BelongsTo",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/belongs_to_spec.rb:4", "ruby": "2.7",
+"source": [
+"belongs_to :foo, required: false",
+""],
+"corrected": [
+"belongs_to :foo, optional: true",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"You specified `required: false`, in Rails > 5.0 the required option is deprecated and you want to use `optional: true`.","correctable":true,"safe":true,"edits":[[17,32,"optional: true"]]}]},
+{"spec": "rails/belongs_to_spec.rb:15", "ruby": "2.7",
+"source": [
+"belongs_to :foo, required: true",
+""],
+"corrected": [
+"belongs_to :foo, optional: false",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"You specified `required: true`, in Rails > 5.0 the required option is deprecated and you want to use `optional: false`. In most configurations, this is the default and you can omit this option altogether","correctable":true,"safe":true,"edits":[[17,31,"optional: false"]]}]},
+{"spec": "rails/belongs_to_spec.rb:26", "ruby": "2.7",
+"source": [
+"belongs_to :foo, -> { bar }, required: false",
+""],
+"corrected": [
+"belongs_to :foo, -> { bar }, optional: true",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"You specified `required: false`, in Rails > 5.0 the required option is deprecated and you want to use `optional: true`.","correctable":true,"safe":true,"edits":[[29,44,"optional: true"]]}]},
+{"spec": "rails/belongs_to_spec.rb:37", "ruby": "2.7",
+"source": ["belongs_to :foo, optional: true"],
+"offenses": []},
+{"spec": "rails/belongs_to_spec.rb:41", "ruby": "2.7",
+"source": ["belongs_to :foo"],
+"offenses": []},
+{"spec": "rails/belongs_to_spec.rb:41", "ruby": "2.7",
+"source": ["belongs_to :foo, polymorphic: true"],
+"offenses": []}
+]
+}

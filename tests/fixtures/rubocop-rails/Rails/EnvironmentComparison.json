@@ -1,0 +1,122 @@
+{
+"cop": "Rails/EnvironmentComparison",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/environment_comparison_spec.rb:168", "ruby": "2.7",
+"source": [
+"Rails.env.production?",
+"Rails.env.test?",
+""],
+"offenses": []},
+{"spec": "rails/environment_comparison_spec.rb:6", "ruby": "2.7",
+"source": [
+"Rails.env == 'production'",
+""],
+"corrected": [
+"Rails.env.production?",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Favor `Rails.env.production?` over `Rails.env == 'production'`.","correctable":true,"safe":true,"edits":[[0,25,"Rails.env.production?"]]}]},
+{"spec": "rails/environment_comparison_spec.rb:17", "ruby": "2.7",
+"source": [
+"'production' == Rails.env",
+""],
+"corrected": [
+"Rails.env.production?",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Favor `Rails.env.production?` over `'production' == Rails.env`.","correctable":true,"safe":true,"edits":[[0,25,"Rails.env.production?"]]}]},
+{"spec": "rails/environment_comparison_spec.rb:30", "ruby": "2.7",
+"source": [
+"Rails.env != 'production'",
+""],
+"corrected": [
+"!Rails.env.production?",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Favor `!Rails.env.production?` over `Rails.env != 'production'`.","correctable":true,"safe":true,"edits":[[0,25,"!Rails.env.production?"]]}]},
+{"spec": "rails/environment_comparison_spec.rb:41", "ruby": "2.7",
+"source": [
+"'production' != Rails.env",
+""],
+"corrected": [
+"!Rails.env.production?",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Favor `!Rails.env.production?` over `'production' != Rails.env`.","correctable":true,"safe":true,"edits":[[0,25,"!Rails.env.production?"]]}]},
+{"spec": "rails/environment_comparison_spec.rb:56", "ruby": "2.7",
+"source": [
+"Rails.env == :production",
+""],
+"corrected": [
+"Rails.env.production?",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Do not compare `Rails.env` with a symbol, it will always evaluate to `false`.","correctable":true,"safe":true,"edits":[[0,24,"Rails.env.production?"]]}]},
+{"spec": "rails/environment_comparison_spec.rb:67", "ruby": "2.7",
+"source": [
+":production == Rails.env",
+""],
+"corrected": [
+"Rails.env.production?",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Do not compare `Rails.env` with a symbol, it will always evaluate to `false`.","correctable":true,"safe":true,"edits":[[0,24,"Rails.env.production?"]]}]},
+{"spec": "rails/environment_comparison_spec.rb:80", "ruby": "2.7",
+"source": [
+"Rails.env != :production",
+""],
+"corrected": [
+"!Rails.env.production?",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Do not compare `Rails.env` with a symbol, it will always evaluate to `false`.","correctable":true,"safe":true,"edits":[[0,24,"!Rails.env.production?"]]}]},
+{"spec": "rails/environment_comparison_spec.rb:91", "ruby": "2.7",
+"source": [
+":production != Rails.env",
+""],
+"corrected": [
+"!Rails.env.production?",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Do not compare `Rails.env` with a symbol, it will always evaluate to `false`.","correctable":true,"safe":true,"edits":[[0,24,"!Rails.env.production?"]]}]},
+{"spec": "rails/environment_comparison_spec.rb:106", "ruby": "2.7",
+"source": [
+"Rails.env.to_sym == :production",
+""],
+"corrected": [
+"Rails.env.production?",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Favor `Rails.env.production?` over `Rails.env.to_sym == :production`.","correctable":true,"safe":true,"edits":[[0,31,"Rails.env.production?"]]}]},
+{"spec": "rails/environment_comparison_spec.rb:117", "ruby": "2.7",
+"source": [
+":production == Rails.env.to_sym",
+""],
+"corrected": [
+"Rails.env.production?",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Favor `Rails.env.production?` over `:production == Rails.env.to_sym`.","correctable":true,"safe":true,"edits":[[0,31,"Rails.env.production?"]]}]},
+{"spec": "rails/environment_comparison_spec.rb:130", "ruby": "2.7",
+"source": [
+"Rails.env.to_sym != :production",
+""],
+"corrected": [
+"!Rails.env.production?",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Favor `!Rails.env.production?` over `Rails.env.to_sym != :production`.","correctable":true,"safe":true,"edits":[[0,31,"!Rails.env.production?"]]}]},
+{"spec": "rails/environment_comparison_spec.rb:141", "ruby": "2.7",
+"source": [
+":production != Rails.env.to_sym",
+""],
+"corrected": [
+"!Rails.env.production?",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Favor `!Rails.env.production?` over `:production != Rails.env.to_sym`.","correctable":true,"safe":true,"edits":[[0,31,"!Rails.env.production?"]]}]},
+{"spec": "rails/environment_comparison_spec.rb:155", "ruby": "2.7",
+"source": [
+"Rails.env.to_sym == 'production'",
+""],
+"offenses": []},
+{"spec": "rails/environment_comparison_spec.rb:161", "ruby": "2.7",
+"source": [
+"'production' == Rails.env.to_sym",
+""],
+"offenses": []}
+]
+}

@@ -273,14 +273,17 @@ depends on which files one process inspects, and in which order.
   runs here.
 - **A cop can give up on a file** with `cx.hand_over`. If the cop is native, or the file can't be read here, RuboCop
   inspects the whole file.
+- **`Rails/UniqueValidationWithoutIndex` isn't ported.** It reads `db/schema.rb`, and finds a model's table with the
+  inflections of the ActiveSupport in the bundle. Our version would be for one release of a gem that we don't follow.
 - **A cop that exists only in Rust has nobody to stand in for it.** Its offenses go beside RuboCop's report, and if it
   couldn't judge the file, that is an error of the run. RuboCop calls directives for such a cop unknown or redundant,
   which we leave out. So nobody says that one of these is redundant in a file that is RuboCop's alone.
 
 #### The cache
 
-- **It holds a record per source file**, under a name made of its content, path, config, options, and the code that
-  RuboCop loaded, and of the project's versions of gems that some cop asks for. A cop with an `external_dependency_checksum` has its own part, so that it goes stale alone.
+- **It holds a record per source file**, under a name made of its content, path, config, options, the code that
+  RuboCop loaded, and the project's versions of gems that some cop asks for. A cop with an
+  `external_dependency_checksum` has its own part, so that it goes stale alone.
 - **If everything is in the cache, Ruby never starts.** What RuboCop said of the project is cached too, with a stamp of
   every file and listing it came from. When the child does start and Ruby, the gems and the files are the same, it
   repeats that answer instead of looking at every class again.

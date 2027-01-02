@@ -109,13 +109,22 @@ struct Gem {
     cops: &'static str,
 }
 
-const GEMS: [Gem; 1] = [Gem {
-    name: "rubocop-rspec",
-    department: "RSpec",
-    reference: "3.12.0",
-    table: include_str!("versions/rubocop-rspec.tsv"),
-    cops: include_str!("gems/rubocop-rspec.tsv"),
-}];
+const GEMS: [Gem; 2] = [
+    Gem {
+        name: "rubocop-rails",
+        department: "Rails",
+        reference: "2.38.0",
+        table: include_str!("versions/rubocop-rails.tsv"),
+        cops: include_str!("gems/rubocop-rails.tsv"),
+    },
+    Gem {
+        name: "rubocop-rspec",
+        department: "RSpec",
+        reference: "3.12.0",
+        table: include_str!("versions/rubocop-rspec.tsv"),
+        cops: include_str!("gems/rubocop-rspec.tsv"),
+    },
+];
 
 /// The gems' names, in order.
 pub fn gems() -> impl Iterator<Item = &'static str> {

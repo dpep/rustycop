@@ -1,0 +1,37 @@
+{
+"cop": "Rails/SafeNavigationWithBlank",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/safe_navigation_with_blank_spec.rb:5", "ruby": "2.7",
+"source": [
+"do_something unless foo&.blank?",
+""],
+"corrected": [
+"do_something unless foo.blank?",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Avoid calling `blank?` with the safe navigation operator in conditionals.","correctable":true,"safe":false,"edits":[[23,25,"."]]}]},
+{"spec": "rails/safe_navigation_with_blank_spec.rb:16", "ruby": "2.7",
+"source": [
+"do_something unless foo&.bar&.blank?",
+""],
+"corrected": [
+"do_something unless foo&.bar.blank?",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Avoid calling `blank?` with the safe navigation operator in conditionals.","correctable":true,"safe":false,"edits":[[28,30,"."]]}]},
+{"spec": "rails/safe_navigation_with_blank_spec.rb:27", "ruby": "2.7",
+"source": [
+"return if foo.blank?",
+""],
+"offenses": []},
+{"spec": "rails/safe_navigation_with_blank_spec.rb:35", "ruby": "2.7",
+"source": [
+"bar = foo&.blank?",
+""],
+"offenses": []}
+]
+}

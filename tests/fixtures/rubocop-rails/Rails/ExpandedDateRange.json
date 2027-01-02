@@ -1,0 +1,156 @@
+{
+"cop": "Rails/ExpandedDateRange",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/expanded_date_range_spec.rb:5", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"date.beginning_of_day..date.end_of_day",
+""],
+"corrected": [
+"date.all_day",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Use `date.all_day` instead.","correctable":true,"safe":true,"edits":[[0,38,"date.all_day"]]}]},
+{"spec": "rails/expanded_date_range_spec.rb:16", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"date.beginning_of_week..date.end_of_week",
+""],
+"corrected": [
+"date.all_week",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Use `date.all_week` instead.","correctable":true,"safe":true,"edits":[[0,40,"date.all_week"]]}]},
+{"spec": "rails/expanded_date_range_spec.rb:27", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"date.beginning_of_month..date.end_of_month",
+""],
+"corrected": [
+"date.all_month",
+""],
+"offenses": [{"at":[1,1,1,42,42],"severity":"convention","message":"Use `date.all_month` instead.","correctable":true,"safe":true,"edits":[[0,42,"date.all_month"]]}]},
+{"spec": "rails/expanded_date_range_spec.rb:38", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"date.beginning_of_quarter..date.end_of_quarter",
+""],
+"corrected": [
+"date.all_quarter",
+""],
+"offenses": [{"at":[1,1,1,46,46],"severity":"convention","message":"Use `date.all_quarter` instead.","correctable":true,"safe":true,"edits":[[0,46,"date.all_quarter"]]}]},
+{"spec": "rails/expanded_date_range_spec.rb:49", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"date.beginning_of_week(:sunday)..date.end_of_week(:sunday)",
+""],
+"corrected": [
+"date.all_week(:sunday)",
+""],
+"offenses": [{"at":[1,1,1,58,58],"severity":"convention","message":"Use `date.all_week(:sunday)` instead.","correctable":true,"safe":true,"edits":[[0,58,"date.all_week(:sunday)"]]}]},
+{"spec": "rails/expanded_date_range_spec.rb:60", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"date.beginning_of_week(:sunday)..date.end_of_week",
+""],
+"offenses": []},
+{"spec": "rails/expanded_date_range_spec.rb:66", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"date.beginning_of_year..date.end_of_year",
+""],
+"corrected": [
+"date.all_year",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Use `date.all_year` instead.","correctable":true,"safe":true,"edits":[[0,40,"date.all_year"]]}]},
+{"spec": "rails/expanded_date_range_spec.rb:77", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"Model.do_something(foo_at: date.beginning_of_day..date.end_of_day)",
+""],
+"corrected": [
+"Model.do_something(foo_at: date.all_day)",
+""],
+"offenses": [{"at":[1,28,1,65,38],"severity":"convention","message":"Use `date.all_day` instead.","correctable":true,"safe":true,"edits":[[27,65,"date.all_day"]]}]},
+{"spec": "rails/expanded_date_range_spec.rb:88", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"foo_at = date.beginning_of_day..date.end_of_day",
+"Model.find_by(foo_at: foo_at)",
+""],
+"corrected": [
+"foo_at = date.all_day",
+"Model.find_by(foo_at: foo_at)",
+""],
+"offenses": [{"at":[1,10,1,47,38],"severity":"convention","message":"Use `date.all_day` instead.","correctable":true,"safe":true,"edits":[[9,47,"date.all_day"]]}]},
+{"spec": "rails/expanded_date_range_spec.rb:101", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"Model.where(foo_at: date1.beginning_of_week..date1.end_of_week, bar_at: date2.beginning_of_year..date2.end_of_year)",
+""],
+"corrected": [
+"Model.where(foo_at: date1.all_week, bar_at: date2.all_year)",
+""],
+"offenses": [
+{"at":[1,21,1,62,42],"severity":"convention","message":"Use `date1.all_week` instead.","correctable":true,"safe":true,"edits":[[20,62,"date1.all_week"]]},
+{"at":[1,73,1,114,42],"severity":"convention","message":"Use `date2.all_year` instead.","correctable":true,"safe":true,"edits":[[72,114,"date2.all_year"]]}]},
+{"spec": "rails/expanded_date_range_spec.rb:113", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"date.beginning_of_day...date.end_of_day",
+""],
+"offenses": []},
+{"spec": "rails/expanded_date_range_spec.rb:119", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"date1.beginning_of_day..date2.end_of_day",
+""],
+"offenses": []},
+{"spec": "rails/expanded_date_range_spec.rb:125", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"date.beginning_of_day..date.end_of_year",
+""],
+"offenses": []},
+{"spec": "rails/expanded_date_range_spec.rb:131", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"date.beginning_of_week(:sunday)..date.end_of_week(:saturday)",
+""],
+"offenses": []},
+{"spec": "rails/expanded_date_range_spec.rb:137", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"date.beginning_of_day(arg)..date.end_of_day(arg)",
+""],
+"offenses": []},
+{"spec": "rails/expanded_date_range_spec.rb:143", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"beginning_of_day..end_of_day",
+""],
+"offenses": []},
+{"spec": "rails/expanded_date_range_spec.rb:149", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"beginning_of_day..date.end_of_day",
+""],
+"offenses": []},
+{"spec": "rails/expanded_date_range_spec.rb:155", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"date.beginning_of_day..end_of_day",
+""],
+"offenses": []},
+{"spec": "rails/expanded_date_range_spec.rb:163", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"date.beginning_of_day..date.end_of_day",
+""],
+"offenses": []},
+{"spec": "rails/expanded_date_range_spec.rb:169", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"date.beginning_of_week..date.end_of_week",
+""],
+"offenses": []},
+{"spec": "rails/expanded_date_range_spec.rb:175", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"date.beginning_of_month..date.end_of_month",
+""],
+"offenses": []},
+{"spec": "rails/expanded_date_range_spec.rb:181", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"date.beginning_of_quarter..date.end_of_quarter",
+""],
+"offenses": []},
+{"spec": "rails/expanded_date_range_spec.rb:187", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"date.beginning_of_year..date.end_of_year",
+""],
+"offenses": []}
+]
+}

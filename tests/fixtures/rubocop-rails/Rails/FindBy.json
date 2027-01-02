@@ -1,0 +1,126 @@
+{
+"cop": "Rails/FindBy",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"IgnoreWhereFirst": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/find_by_spec.rb:4", "ruby": "2.7",
+"source": [
+"User.where(id: x).take",
+""],
+"corrected": [
+"User.find_by(id: x)",
+""],
+"offenses": [{"at":[1,6,1,22,17],"severity":"convention","message":"Use `find_by` instead of `where.take`.","correctable":true,"safe":true,"edits":[[5,10,"find_by"],[17,22,""]]}]},
+{"spec": "rails/find_by_spec.rb:15", "ruby": "2.7",
+"source": [
+"User.where(id: x)&.take",
+""],
+"corrected": [
+"User.find_by(id: x)",
+""],
+"offenses": [{"at":[1,6,1,23,18],"severity":"convention","message":"Use `find_by` instead of `where&.take`.","correctable":true,"safe":true,"edits":[[5,10,"find_by"],[17,23,""]]}]},
+{"spec": "rails/find_by_spec.rb:26", "ruby": "2.7",
+"source": [
+"User&.where(id: x)&.take",
+""],
+"corrected": [
+"User&.find_by(id: x)",
+""],
+"offenses": [{"at":[1,7,1,24,18],"severity":"convention","message":"Use `find_by` instead of `where&.take`.","correctable":true,"safe":true,"edits":[[6,11,"find_by"],[18,24,""]]}]},
+{"spec": "rails/find_by_spec.rb:37", "ruby": "2.7",
+"source": [
+"User",
+"  .where(id: x)",
+"  .take",
+""],
+"corrected": [
+"User",
+"  .find_by(id: x)",
+""],
+"offenses": [{"at":[2,4,3,7,20],"severity":"convention","message":"Use `find_by` instead of `where.take`.","correctable":true,"safe":true,"edits":[[8,13,"find_by"],[20,28,""]]}]},
+{"spec": "rails/find_by_spec.rb:51", "ruby": "2.7",
+"source": [
+"User.",
+"  where(id: x).",
+"  take",
+""],
+"corrected": [
+"User.",
+"  find_by(id: x)",
+""],
+"offenses": [{"at":[2,3,3,6,20],"severity":"convention","message":"Use `find_by` instead of `where.take`.","correctable":true,"safe":true,"edits":[[8,13,"find_by"],[20,28,""]]}]},
+{"spec": "rails/find_by_spec.rb:78", "ruby": "2.7",
+"source": ["User.find_by(id: x)"],
+"offenses": []},
+{"spec": "rails/find_by_spec.rb:82", "ruby": "2.7",
+"source": [
+"Model.where(foo: :bar).order(:baz).take",
+""],
+"offenses": []},
+{"spec": "rails/find_by_spec.rb:88", "ruby": "2.7",
+"source": [
+"User.where(attr: arg).take(5)",
+""],
+"offenses": []},
+{"spec": "rails/find_by_spec.rb:94", "ruby": "2.7",
+"source": [
+"do_something {}.take(5)",
+""],
+"offenses": []},
+{"spec": "rails/find_by_spec.rb:100", "ruby": "2.7",
+"source": [
+"take(5)",
+""],
+"offenses": []},
+{"spec": "rails/find_by_spec.rb:106", "ruby": "2.7",
+"source": [
+"where { foo }.take",
+""],
+"offenses": []},
+{"spec": "rails/find_by_spec.rb:66", "ruby": "2.7",
+"source": [
+"users&.where(id: x).take",
+""],
+"corrected": [
+"users&.find_by(id: x)",
+""],
+"offenses": [{"at":[1,8,1,24,17],"severity":"convention","message":"Use `find_by` instead of `where.take`.","correctable":true,"safe":true,"edits":[[7,12,"find_by"],[19,24,""]]}]},
+{"spec": "rails/find_by_spec.rb:117", "ruby": "2.7",
+"source": [
+"User.where(id: x).first",
+""],
+"offenses": []},
+{"spec": "rails/find_by_spec.rb:129", "ruby": "2.7", "config": {"Rails/FindBy":{"IgnoreWhereFirst":false}},
+"source": [
+"User.where(id: x).first",
+""],
+"offenses": [{"at":[1,6,1,23,18],"severity":"convention","message":"Use `find_by` instead of `where.first`.","correctable":false}]},
+{"spec": "rails/find_by_spec.rb:138", "ruby": "2.7", "config": {"Rails/FindBy":{"IgnoreWhereFirst":false}},
+"source": [
+"User.where(attr: arg).first(5)",
+""],
+"offenses": []},
+{"spec": "rails/find_by_spec.rb:147", "ruby": "2.7",
+"source": [
+"array = Array.new(1) { rand }",
+"array.compact.take",
+""],
+"offenses": []},
+{"spec": "rails/find_by_spec.rb:156", "ruby": "2.7",
+"source": [
+"array = Array.new(1) { rand }",
+"array.compact.first",
+""],
+"offenses": []},
+{"spec": "rails/find_by_spec.rb:165", "ruby": "2.7",
+"source": ["(1..2).first"],
+"offenses": []},
+{"spec": "rails/find_by_spec.rb:171", "ruby": "2.7",
+"source": ["(1..2).take(1)"],
+"offenses": []}
+]
+}

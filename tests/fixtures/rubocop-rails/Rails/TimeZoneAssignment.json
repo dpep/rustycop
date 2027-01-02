@@ -1,0 +1,28 @@
+{
+"cop": "Rails/TimeZoneAssignment",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Include": ["**/spec/**/*.rb","**/test/**/*.rb"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/time_zone_assignment_spec.rb:4", "ruby": "2.7",
+"source": [
+"Time.zone = 'EST'",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `Time.use_zone` with block instead of `Time.zone=`.","correctable":false}]},
+{"spec": "rails/time_zone_assignment_spec.rb:11", "ruby": "2.7",
+"source": [
+"::Time.zone = 'EST'",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `Time.use_zone` with block instead of `Time.zone=`.","correctable":false}]},
+{"spec": "rails/time_zone_assignment_spec.rb:18", "ruby": "2.7",
+"source": [
+"Time.use_zone('EST') do",
+"  current_est_time = Time.zone.now",
+"end",
+""],
+"offenses": []}
+]
+}

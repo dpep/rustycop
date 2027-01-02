@@ -23,7 +23,7 @@ module CopGem
     # Sections that each example of the gem has, as its specs give them to a cop.
     def shared
       @shared ||= case NAME
-                  when nil then {}
+                  when nil, "rubocop-rails" then {}
                   when "rubocop-rspec" then { "RSpec" => defaults.fetch("RSpec").slice("Include", "Language") }
                   else raise "what do the specs of #{NAME} have in common?"
                   end

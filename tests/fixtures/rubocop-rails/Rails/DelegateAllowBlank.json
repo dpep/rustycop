@@ -1,0 +1,24 @@
+{
+"cop": "Rails/DelegateAllowBlank",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/delegate_allow_blank_spec.rb:4", "ruby": "2.7",
+"source": [
+"delegate :foo, to: :bar, allow_blank: true",
+""],
+"corrected": [
+"delegate :foo, to: :bar, allow_nil: true",
+""],
+"offenses": [{"at":[1,26,1,42,17],"severity":"convention","message":"`allow_blank` is not a valid option, use `allow_nil`.","correctable":true,"safe":true,"edits":[[25,36,"allow_nil"]]}]},
+{"spec": "rails/delegate_allow_blank_spec.rb:15", "ruby": "2.7",
+"source": ["delegate :foo, to: :bar, allow_nil: true"],
+"offenses": []},
+{"spec": "rails/delegate_allow_blank_spec.rb:19", "ruby": "2.7",
+"source": ["delegate :foo, to: :bar"],
+"offenses": []}
+]
+}

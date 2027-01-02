@@ -1,0 +1,128 @@
+{
+"cop": "Rails/ReflectionClassName",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/reflection_class_name_spec.rb:70", "ruby": "2.7",
+"source": [
+"has_many :accounts, class_name: \"#{prefix}Account\"",
+""],
+"offenses": []},
+{"spec": "rails/reflection_class_name_spec.rb:76", "ruby": "2.7",
+"source": [
+"has_many :accounts, class_name: do_something.to_s",
+""],
+"offenses": []},
+{"spec": "rails/reflection_class_name_spec.rb:82", "ruby": "2.7",
+"source": [
+"has_many :accounts, class_name: to_s",
+""],
+"offenses": []},
+{"spec": "rails/reflection_class_name_spec.rb:88", "ruby": "2.7",
+"source": [
+"has_many :accounts, class_name: 'Account', foreign_key: :account_id",
+"has_one :account, class_name: 'Account'",
+"belongs_to :account, class_name: 'Account'",
+""],
+"offenses": []},
+{"spec": "rails/reflection_class_name_spec.rb:96", "ruby": "2.7",
+"source": [
+"has_many :accounts, class_name: :Account, foreign_key: :account_id",
+"has_one :account, class_name: :Account",
+"belongs_to :account, class_name: :Account",
+""],
+"offenses": []},
+{"spec": "rails/reflection_class_name_spec.rb:104", "ruby": "2.7",
+"source": [
+"class_name = Account",
+"",
+"has_many :accounts, class_name: class_name",
+""],
+"offenses": [{"at":[3,21,3,42,22],"severity":"convention","message":"Use a string value for `class_name`.","correctable":false}]},
+{"spec": "rails/reflection_class_name_spec.rb:113", "ruby": "2.7",
+"source": [
+"class_name = 'Account'",
+"",
+"has_many :accounts, class_name: class_name",
+""],
+"offenses": []},
+{"spec": "rails/reflection_class_name_spec.rb:121", "ruby": "2.7",
+"source": [
+"has_many :accounts, class_name: class_name",
+""],
+"offenses": []},
+{"spec": "rails/reflection_class_name_spec.rb:127", "ruby": "2.7",
+"source": [
+"has_many :accounts, class_name: some_thing.class_name",
+""],
+"offenses": []},
+{"spec": "rails/reflection_class_name_spec.rb:5", "ruby": "2.7",
+"source": [
+"has_many :accounts, class_name: Account, foreign_key: :account_id",
+""],
+"corrected": [
+"has_many :accounts, class_name: \"Account\", foreign_key: :account_id",
+""],
+"offenses": [{"at":[1,21,1,39,19],"severity":"convention","message":"Use a string value for `class_name`.","correctable":true,"safe":false,"edits":[[32,39,"\"Account\""]]}]},
+{"spec": "rails/reflection_class_name_spec.rb:16", "ruby": "2.7",
+"source": [
+"has_many :accounts, class_name: Account.name",
+""],
+"corrected": [
+"has_many :accounts, class_name: \"Account\"",
+""],
+"offenses": [{"at":[1,21,1,44,24],"severity":"convention","message":"Use a string value for `class_name`.","correctable":true,"safe":false,"edits":[[32,44,"\"Account\""]]}]},
+{"spec": "rails/reflection_class_name_spec.rb:27", "ruby": "2.7",
+"source": [
+"has_many :accounts, class_name: Account.to_s",
+""],
+"corrected": [
+"has_many :accounts, class_name: \"Account\"",
+""],
+"offenses": [{"at":[1,21,1,44,24],"severity":"convention","message":"Use a string value for `class_name`.","correctable":true,"safe":false,"edits":[[32,44,"\"Account\""]]}]},
+{"spec": "rails/reflection_class_name_spec.rb:38", "ruby": "2.7",
+"source": [
+"has_one :account, class_name: Account",
+""],
+"corrected": [
+"has_one :account, class_name: \"Account\"",
+""],
+"offenses": [{"at":[1,19,1,37,19],"severity":"convention","message":"Use a string value for `class_name`.","correctable":true,"safe":false,"edits":[[30,37,"\"Account\""]]}]},
+{"spec": "rails/reflection_class_name_spec.rb:49", "ruby": "2.7",
+"source": [
+"belongs_to :account, class_name: Account",
+""],
+"corrected": [
+"belongs_to :account, class_name: \"Account\"",
+""],
+"offenses": [{"at":[1,22,1,40,19],"severity":"convention","message":"Use a string value for `class_name`.","correctable":true,"safe":false,"edits":[[33,40,"\"Account\""]]}]},
+{"spec": "rails/reflection_class_name_spec.rb:62", "ruby": "2.7",
+"source": [
+"belongs_to :account, -> { distinct }, class_name: Account",
+""],
+"offenses": [{"at":[1,39,1,57,19],"severity":"convention","message":"Use a string value for `class_name`.","correctable":true,"safe":false,"edits":[[50,57,"\"Account\""]]}]},
+{"spec": "rails/reflection_class_name_spec.rb:134", "ruby": "3.1",
+"source": [
+"class_name = Account",
+"",
+"has_many :accounts, class_name:",
+""],
+"offenses": [{"at":[3,21,3,31,11],"severity":"convention","message":"Use a string value for `class_name`.","correctable":false}]},
+{"spec": "rails/reflection_class_name_spec.rb:143", "ruby": "3.1",
+"source": [
+"class_name = 'Account'",
+"",
+"has_many :accounts, class_name:",
+""],
+"offenses": []},
+{"spec": "rails/reflection_class_name_spec.rb:151", "ruby": "3.1",
+"source": [
+"has_many :accounts, class_name:",
+""],
+"offenses": []}
+]
+}

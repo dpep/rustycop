@@ -1,0 +1,53 @@
+{
+"cop": "Rails/AfterCommitOverride",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/after_commit_override_spec.rb:4", "ruby": "2.7",
+"source": [
+"class User < ApplicationRecord",
+"  after_create_commit :log_action",
+"  after_commit :log_action, on: :update",
+"  after_destroy_commit :log_action",
+"end",
+""],
+"offenses": [
+{"at":[3,3,3,39,37],"severity":"convention","message":"There can only be one `after_*_commit :log_action` hook defined for a model.","correctable":false},
+{"at":[4,3,4,34,32],"severity":"convention","message":"There can only be one `after_*_commit :log_action` hook defined for a model.","correctable":false}]},
+{"spec": "rails/after_commit_override_spec.rb:16", "ruby": "2.7",
+"source": [
+"class User < ApplicationRecord",
+"  after_create_commit :log_create_action",
+"  after_destroy_commit :log_destroy_action",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/after_commit_override_spec.rb:25", "ruby": "2.7",
+"source": [
+"class User < ApplicationRecord",
+"  before_save :log_action",
+"  after_create_commit :log_action",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/after_commit_override_spec.rb:34", "ruby": "2.7",
+"source": [
+"class User < ApplicationRecord",
+"  after_commit -> { foo }",
+"  after_destroy_commit -> { foo }",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/after_commit_override_spec.rb:43", "ruby": "2.7",
+"source": [
+"class User < ApplicationRecord",
+"  after_commit",
+"  after_destroy_commit",
+"end",
+""],
+"offenses": []}
+]
+}

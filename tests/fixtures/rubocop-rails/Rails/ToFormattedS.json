@@ -1,0 +1,64 @@
+{
+"cop": "Rails/ToFormattedS",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "to_fs",
+"SupportedStyles": ["to_fs","to_formatted_s"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/to_formatted_s_spec.rb:8", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"time.to_formatted_s(:db)",
+""],
+"corrected": [
+"time.to_fs(:db)",
+""],
+"offenses": [{"at":[1,6,1,19,14],"severity":"convention","message":"Use `to_fs` instead.","correctable":true,"safe":true,"edits":[[5,19,"to_fs"]]}]},
+{"spec": "rails/to_formatted_s_spec.rb:19", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"time&.to_formatted_s(:db)",
+""],
+"corrected": [
+"time&.to_fs(:db)",
+""],
+"offenses": [{"at":[1,7,1,20,14],"severity":"convention","message":"Use `to_fs` instead.","correctable":true,"safe":true,"edits":[[6,20,"to_fs"]]}]},
+{"spec": "rails/to_formatted_s_spec.rb:30", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"time.to_fs(:db)",
+""],
+"offenses": []},
+{"spec": "rails/to_formatted_s_spec.rb:40", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0},"Rails/ToFormattedS":{"EnforcedStyle":"to_formatted_s"}},
+"source": [
+"time.to_fs(:db)",
+""],
+"corrected": [
+"time.to_formatted_s(:db)",
+""],
+"offenses": [{"at":[1,6,1,10,5],"severity":"convention","message":"Use `to_formatted_s` instead.","correctable":true,"safe":true,"edits":[[5,10,"to_formatted_s"]]}]},
+{"spec": "rails/to_formatted_s_spec.rb:51", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0},"Rails/ToFormattedS":{"EnforcedStyle":"to_formatted_s"}},
+"source": [
+"time&.to_fs(:db)",
+""],
+"corrected": [
+"time&.to_formatted_s(:db)",
+""],
+"offenses": [{"at":[1,7,1,11,5],"severity":"convention","message":"Use `to_formatted_s` instead.","correctable":true,"safe":true,"edits":[[6,11,"to_formatted_s"]]}]},
+{"spec": "rails/to_formatted_s_spec.rb:62", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0},"Rails/ToFormattedS":{"EnforcedStyle":"to_formatted_s"}},
+"source": [
+"time.to_formatted_s(:db)",
+""],
+"offenses": []},
+{"spec": "rails/to_formatted_s_spec.rb:74", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"time.to_formatted_s(:db)",
+""],
+"offenses": []},
+{"spec": "rails/to_formatted_s_spec.rb:84", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1},"Rails/ToFormattedS":{"EnforcedStyle":"to_formatted_s"}},
+"source": [
+"time.to_fs(:db)",
+""],
+"offenses": []}
+]
+}

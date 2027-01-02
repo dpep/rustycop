@@ -1,0 +1,127 @@
+{
+"cop": "Rails/SchemaComment",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/schema_comment_spec.rb:9", "ruby": "2.7", "file": "20250101010101_add_column_to_table.rb", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"add_column :table, :column, :integer",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"New database column without `comment`.","correctable":false}]},
+{"spec": "rails/schema_comment_spec.rb:16", "ruby": "2.7", "file": "20190101010101_add_column_to_table.rb", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"add_column :table, :column, :integer",
+""],
+"offenses": []},
+{"spec": "rails/schema_comment_spec.rb:22", "ruby": "2.7", "file": "20250101010101_add_column_to_table.rb", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"add_column :table, :column, :integer, default: 0",
+""],
+"offenses": [{"at":[1,1,1,48,48],"severity":"convention","message":"New database column without `comment`.","correctable":false}]},
+{"spec": "rails/schema_comment_spec.rb:29", "ruby": "2.7", "file": "20250101010101_add_column_to_table.rb", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"add_column :table, :column, :integer, comment: nil",
+""],
+"offenses": [{"at":[1,1,1,50,50],"severity":"convention","message":"New database column without `comment`.","correctable":false}]},
+{"spec": "rails/schema_comment_spec.rb:36", "ruby": "2.7", "file": "20250101010101_add_column_to_table.rb", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"add_column :table, :column, :integer, comment: ''",
+""],
+"offenses": [{"at":[1,1,1,49,49],"severity":"convention","message":"New database column without `comment`.","correctable":false}]},
+{"spec": "rails/schema_comment_spec.rb:43", "ruby": "2.7", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"add_column :table, :column, :integer, comment: 'An integer field'",
+""],
+"offenses": []},
+{"spec": "rails/schema_comment_spec.rb:49", "ruby": "2.7", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"add_column :table, :column, :integer, null: false, comment: 'An integer field', default: 0",
+""],
+"offenses": []},
+{"spec": "rails/schema_comment_spec.rb:57", "ruby": "2.7", "file": "20250101010101_create_users.rb", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"create_table :users do |t|",
+"end",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"New database table without `comment`.","correctable":false}]},
+{"spec": "rails/schema_comment_spec.rb:65", "ruby": "2.7", "file": "20250101010101_create_users.rb", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"create_table :users, comment: nil do |t|",
+"end",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"New database table without `comment`.","correctable":false}]},
+{"spec": "rails/schema_comment_spec.rb:73", "ruby": "2.7", "file": "20250101010101_create_users.rb", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"create_table :users, comment: '' do |t|",
+"",
+"end",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"convention","message":"New database table without `comment`.","correctable":false}]},
+{"spec": "rails/schema_comment_spec.rb:82", "ruby": "2.7", "file": "20250101010101_create_users.rb", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"create_table :users, comment: 'Table' do |t|",
+"  t.column :column, :integer",
+"end",
+""],
+"offenses": [{"at":[2,3,2,28,26],"severity":"convention","message":"New database column without `comment`.","correctable":false}]},
+{"spec": "rails/schema_comment_spec.rb:91", "ruby": "2.7", "file": "20250101010101_create_users.rb", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"create_table :users, comment: 'Table' do |t|",
+"  t.integer :column",
+"end",
+""],
+"offenses": [{"at":[2,3,2,19,17],"severity":"convention","message":"New database column without `comment`.","correctable":false}]},
+{"spec": "rails/schema_comment_spec.rb:100", "ruby": "2.7", "file": "20250101010101_create_users.rb", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"create_table :users, comment: 'Table' do |t|",
+"  t.column :column1, :integer",
+"  t.column :column2, :integer",
+"end",
+""],
+"offenses": [
+{"at":[2,3,2,29,27],"severity":"convention","message":"New database column without `comment`.","correctable":false},
+{"at":[3,3,3,29,27],"severity":"convention","message":"New database column without `comment`.","correctable":false}]},
+{"spec": "rails/schema_comment_spec.rb:111", "ruby": "2.7", "file": "20250101010101_create_users.rb", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"create_table :users, comment: 'Table' do |t|",
+"  t.integer :column1",
+"  t.integer :column2",
+"end",
+""],
+"offenses": [
+{"at":[2,3,2,20,18],"severity":"convention","message":"New database column without `comment`.","correctable":false},
+{"at":[3,3,3,20,18],"severity":"convention","message":"New database column without `comment`.","correctable":false}]},
+{"spec": "rails/schema_comment_spec.rb:122", "ruby": "2.7", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"create_table :users, comment: 'Table' do |t|",
+"  t.column :column, :integer, comment: 'I am a column'",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/schema_comment_spec.rb:130", "ruby": "2.7", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"create_table :users, comment: 'Table' do |t|",
+"  t.column :column, :integer, default: nil, comment: 'I am a column', null: true",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/schema_comment_spec.rb:138", "ruby": "2.7", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"create_table :users, comment: 'Table' do |t|",
+"  t.integer :column, default: nil, comment: 'I am a column', null: true",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/schema_comment_spec.rb:146", "ruby": "2.7", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"create_table :users, comment: 'Table' do |t|",
+"  i_am_a_comment = 'I am a column'",
+"  t.integer :column, comment: i_am_a_comment",
+"end",
+""],
+"offenses": []}
+]
+}

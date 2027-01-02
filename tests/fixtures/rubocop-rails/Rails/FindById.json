@@ -1,0 +1,71 @@
+{
+"cop": "Rails/FindById",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/find_by_id_spec.rb:4", "ruby": "2.7",
+"source": [
+"User.where(id: 1).take!",
+""],
+"corrected": [
+"User.find(1)",
+""],
+"offenses": [{"at":[1,6,1,23,18],"severity":"convention","message":"Use `find(1)` instead of `where(id: 1).take!`.","correctable":true,"safe":true,"edits":[[5,23,"find(1)"]]}]},
+{"spec": "rails/find_by_id_spec.rb:15", "ruby": "2.7",
+"source": [
+"User.where(id: 1)&.take!",
+""],
+"corrected": [
+"User.find(1)",
+""],
+"offenses": [{"at":[1,6,1,24,19],"severity":"convention","message":"Use `find(1)` instead of `where(id: 1)&.take!`.","correctable":true,"safe":true,"edits":[[5,24,"find(1)"]]}]},
+{"spec": "rails/find_by_id_spec.rb:26", "ruby": "2.7",
+"source": [
+"User&.where(id: 1)&.take!",
+""],
+"corrected": [
+"User&.find(1)",
+""],
+"offenses": [{"at":[1,7,1,25,19],"severity":"convention","message":"Use `find(1)` instead of `where(id: 1)&.take!`.","correctable":true,"safe":true,"edits":[[6,25,"find(1)"]]}]},
+{"spec": "rails/find_by_id_spec.rb:37", "ruby": "2.7",
+"source": [
+"User.find_by_id!(1)",
+""],
+"corrected": [
+"User.find(1)",
+""],
+"offenses": [{"at":[1,6,1,19,14],"severity":"convention","message":"Use `find(1)` instead of `find_by_id!(1)`.","correctable":true,"safe":true,"edits":[[5,19,"find(1)"]]}]},
+{"spec": "rails/find_by_id_spec.rb:48", "ruby": "2.7",
+"source": [
+"User&.find_by_id!(1)",
+""],
+"corrected": [
+"User&.find(1)",
+""],
+"offenses": [{"at":[1,7,1,20,14],"severity":"convention","message":"Use `find(1)` instead of `find_by_id!(1)`.","correctable":true,"safe":true,"edits":[[6,20,"find(1)"]]}]},
+{"spec": "rails/find_by_id_spec.rb:59", "ruby": "2.7",
+"source": [
+"User.find_by!(id: 1)",
+""],
+"corrected": [
+"User.find(1)",
+""],
+"offenses": [{"at":[1,6,1,20,15],"severity":"convention","message":"Use `find(1)` instead of `find_by!(id: 1)`.","correctable":true,"safe":true,"edits":[[5,20,"find(1)"]]}]},
+{"spec": "rails/find_by_id_spec.rb:70", "ruby": "2.7",
+"source": [
+"User&.find_by!(id: 1)",
+""],
+"corrected": [
+"User&.find(1)",
+""],
+"offenses": [{"at":[1,7,1,21,15],"severity":"convention","message":"Use `find(1)` instead of `find_by!(id: 1)`.","correctable":true,"safe":true,"edits":[[6,21,"find(1)"]]}]},
+{"spec": "rails/find_by_id_spec.rb:81", "ruby": "2.7",
+"source": [
+"User.find(1)",
+""],
+"offenses": []}
+]
+}

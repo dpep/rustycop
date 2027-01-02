@@ -1,0 +1,112 @@
+{
+"cop": "Rails/ApplicationJob",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/application_job_spec.rb:5", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": [
+"class ApplicationJob < ActiveJob::Base",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/application_job_spec.rb:12", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": [
+"class MyJob < ActiveJob::Base",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/application_job_spec.rb:19", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": ["class MyJob < ActiveJob::Base; end"],
+"offenses": []},
+{"spec": "rails/application_job_spec.rb:23", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": [
+"module Nested",
+"  class MyJob < ActiveJob::Base",
+"  end",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/application_job_spec.rb:32", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": [
+"class Nested::MyJob < ActiveJob::Base",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/application_job_spec.rb:39", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": ["MyJob = Class.new(ActiveJob::Base)"],
+"offenses": []},
+{"spec": "rails/application_job_spec.rb:43", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": ["Nested::MyJob = Class.new(ActiveJob::Base)"],
+"offenses": []},
+{"spec": "rails/application_job_spec.rb:47", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": ["Class.new(ActiveJob::Base) {}"],
+"offenses": []},
+{"spec": "rails/application_job_spec.rb:51", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": ["ApplicationJob = Class.new(ActiveJob::Base)"],
+"offenses": []},
+{"spec": "rails/application_job_spec.rb:57", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"class ApplicationJob < ActiveJob::Base; end",
+""],
+"offenses": []},
+{"spec": "rails/application_job_spec.rb:109", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"MyJob = Class.new(ActiveJob::Base)",
+""],
+"corrected": [
+"MyJob = Class.new(ApplicationJob)",
+""],
+"offenses": [{"at":[1,19,1,33,15],"severity":"convention","message":"Jobs should subclass `ApplicationJob`.","correctable":true,"safe":false,"edits":[[18,33,"ApplicationJob"]]}]},
+{"spec": "rails/application_job_spec.rb:120", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"Nested::MyJob = Class.new(ActiveJob::Base)",
+""],
+"corrected": [
+"Nested::MyJob = Class.new(ApplicationJob)",
+""],
+"offenses": [{"at":[1,27,1,41,15],"severity":"convention","message":"Jobs should subclass `ApplicationJob`.","correctable":true,"safe":false,"edits":[[26,41,"ApplicationJob"]]}]},
+{"spec": "rails/application_job_spec.rb:131", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"Class.new(ActiveJob::Base) {}",
+""],
+"corrected": [
+"Class.new(ApplicationJob) {}",
+""],
+"offenses": [{"at":[1,11,1,25,15],"severity":"convention","message":"Jobs should subclass `ApplicationJob`.","correctable":true,"safe":false,"edits":[[10,25,"ApplicationJob"]]}]},
+{"spec": "rails/application_job_spec.rb:142", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": ["ApplicationJob = Class.new(ActiveJob::Base)"],
+"offenses": []},
+{"spec": "rails/application_job_spec.rb:64", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"class MyJob < ActiveJob::Base; end",
+""],
+"corrected": [
+"class MyJob < ApplicationJob; end",
+""],
+"offenses": [{"at":[1,15,1,29,15],"severity":"convention","message":"Jobs should subclass `ApplicationJob`.","correctable":true,"safe":false,"edits":[[14,29,"ApplicationJob"]]}]},
+{"spec": "rails/application_job_spec.rb:77", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"class MyJob < ::ActiveJob::Base; end",
+""],
+"corrected": [
+"class MyJob < ApplicationJob; end",
+""],
+"offenses": [{"at":[1,15,1,31,17],"severity":"convention","message":"Jobs should subclass `ApplicationJob`.","correctable":true,"safe":false,"edits":[[14,31,"ApplicationJob"]]}]},
+{"spec": "rails/application_job_spec.rb:90", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"module Nested",
+"  class MyJob < ActiveJob::Base; end",
+"end",
+""],
+"offenses": [{"at":[2,17,2,31,15],"severity":"convention","message":"Jobs should subclass `ApplicationJob`.","correctable":true,"safe":false,"edits":[[30,45,"ApplicationJob"]]}]},
+{"spec": "rails/application_job_spec.rb:101", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"class Nested::MyJob < ActiveJob::Base; end",
+""],
+"offenses": [{"at":[1,23,1,37,15],"severity":"convention","message":"Jobs should subclass `ApplicationJob`.","correctable":true,"safe":false,"edits":[[22,37,"ApplicationJob"]]}]}
+]
+}

@@ -1,0 +1,74 @@
+{
+"cop": "Rails/HelperInstanceVariable",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Include": ["**/app/helpers/**/*.rb"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/helper_instance_variable_spec.rb:4", "ruby": "2.7",
+"source": [
+"def welcome_message",
+"  \"Hello #{@user.name}\"",
+"end",
+""],
+"offenses": [{"at":[2,12,2,16,5],"severity":"convention","message":"Do not use instance variables in helpers.","correctable":false}]},
+{"spec": "rails/helper_instance_variable_spec.rb:13", "ruby": "2.7",
+"source": [
+"def welcome_message(user)",
+"  @user_name = user.name",
+"end",
+""],
+"offenses": [{"at":[2,3,2,12,10],"severity":"convention","message":"Do not use instance variables in helpers.","correctable":false}]},
+{"spec": "rails/helper_instance_variable_spec.rb:22", "ruby": "2.7",
+"source": [
+"def welcome_message(user)",
+"  \"Hello #{user.name}\"",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/helper_instance_variable_spec.rb:30", "ruby": "2.7",
+"source": [
+"def foo",
+"  @cache ||= heavy_load",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/helper_instance_variable_spec.rb:38", "ruby": "2.7",
+"source": [
+"class MyFormBuilder < ActionView::Helpers::FormBuilder",
+"  def do_something",
+"    @template",
+"    @template = do_something",
+"  end",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/helper_instance_variable_spec.rb:49", "ruby": "2.7",
+"source": [
+"class MyFormBuilder < ::ActionView::Helpers::FormBuilder",
+"  def do_something",
+"    @template",
+"    @template = do_something",
+"  end",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/helper_instance_variable_spec.rb:60", "ruby": "2.7",
+"source": [
+"module ButtonHelper",
+"  class Button",
+"    def initialize(text:)",
+"      @text = text",
+"    end",
+"  end",
+"",
+"  def button(**args)",
+"    render Button.new(**args)",
+"  end",
+"end",
+""],
+"offenses": []}
+]
+}

@@ -1,0 +1,179 @@
+{
+"cop": "Rails/WhereRange",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/where_range_spec.rb:5", "ruby": "2.5",
+"source": [
+"Model.where('column >= ?', value)",
+""],
+"offenses": []},
+{"spec": "rails/where_range_spec.rb:11", "ruby": "2.5",
+"source": [
+"Model.where('column <= ?', value)",
+""],
+"offenses": []},
+{"spec": "rails/where_range_spec.rb:19", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"Model.where('column >= ?', value)",
+""],
+"offenses": []},
+{"spec": "rails/where_range_spec.rb:28", "ruby": "2.6", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Model.where('column >= ?', value)",
+""],
+"corrected": [
+"Model.where(column: value..)",
+""],
+"offenses": [{"at":[1,7,1,33,27],"severity":"convention","message":"Use `where(column: value..)` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[6,33,"where(column: value..)"]]}]},
+{"spec": "rails/where_range_spec.rb:39", "ruby": "2.6", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Model.where('column >= :min', min: value)",
+""],
+"corrected": [
+"Model.where(column: value..)",
+""],
+"offenses": [{"at":[1,7,1,41,35],"severity":"convention","message":"Use `where(column: value..)` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[6,41,"where(column: value..)"]]}]},
+{"spec": "rails/where_range_spec.rb:50", "ruby": "2.6", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Model.where('table.column >= ?', value)",
+""],
+"corrected": [
+"Model.where(table: { column: value.. })",
+""],
+"offenses": [{"at":[1,7,1,39,33],"severity":"convention","message":"Use `where(table: { column: value.. })` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[6,39,"where(table: { column: value.. })"]]}]},
+{"spec": "rails/where_range_spec.rb:61", "ruby": "2.6", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Model.where('column > ?', value)",
+""],
+"offenses": []},
+{"spec": "rails/where_range_spec.rb:67", "ruby": "2.6", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Model.where('column >= ? AND column < ?', value1, value2)",
+""],
+"corrected": [
+"Model.where(column: value1...value2)",
+""],
+"offenses": [{"at":[1,7,1,57,51],"severity":"convention","message":"Use `where(column: value1...value2)` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[6,57,"where(column: value1...value2)"]]}]},
+{"spec": "rails/where_range_spec.rb:78", "ruby": "2.6", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Model.where('column >= ? AND column <= ?', value1, value2)",
+""],
+"corrected": [
+"Model.where(column: value1..value2)",
+""],
+"offenses": [{"at":[1,7,1,58,52],"severity":"convention","message":"Use `where(column: value1..value2)` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[6,58,"where(column: value1..value2)"]]}]},
+{"spec": "rails/where_range_spec.rb:89", "ruby": "2.6", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Model.where('column >= :min AND column < :max', min: value1, max: value2)",
+""],
+"corrected": [
+"Model.where(column: value1...value2)",
+""],
+"offenses": [{"at":[1,7,1,73,67],"severity":"convention","message":"Use `where(column: value1...value2)` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[6,73,"where(column: value1...value2)"]]}]},
+{"spec": "rails/where_range_spec.rb:100", "ruby": "2.6", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Model.where('column1 >= ? AND column2 < ?', value1, value2)",
+""],
+"offenses": []},
+{"spec": "rails/where_range_spec.rb:106", "ruby": "2.6", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Model.where('column >= :min AND column < :max', min: value)",
+""],
+"offenses": []},
+{"spec": "rails/where_range_spec.rb:112", "ruby": "2.6", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Model.where(['column >= ?', value])",
+""],
+"corrected": [
+"Model.where(column: value..)",
+""],
+"offenses": [{"at":[1,7,1,35,29],"severity":"convention","message":"Use `where(column: value..)` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[6,35,"where(column: value..)"]]}]},
+{"spec": "rails/where_range_spec.rb:123", "ruby": "2.6", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Model.where(['column >= ? AND column <= ?', value1, value2])",
+""],
+"corrected": [
+"Model.where(column: value1..value2)",
+""],
+"offenses": [{"at":[1,7,1,60,54],"severity":"convention","message":"Use `where(column: value1..value2)` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[6,60,"where(column: value1..value2)"]]}]},
+{"spec": "rails/where_range_spec.rb:134", "ruby": "2.6", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Model.where.not('column >= ?', value)",
+""],
+"corrected": [
+"Model.where.not(column: value..)",
+""],
+"offenses": [{"at":[1,13,1,37,25],"severity":"convention","message":"Use `not(column: value..)` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[12,37,"not(column: value..)"]]}]},
+{"spec": "rails/where_range_spec.rb:145", "ruby": "2.6", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Model.where('  column  >= ?   ', value)",
+"Model.where(' column >=     :min    ', min: value)",
+"Model.where(' column   >=    ?   AND   column  <   ? ', value1, value2)",
+"Model.where(' column   >=  :min  AND column   <   :max    ', min: value1, max: value2)",
+""],
+"offenses": [
+{"at":[1,7,1,39,33],"severity":"convention","message":"Use `where(column: value..)` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[6,39,"where(column: value..)"]]},
+{"at":[2,7,2,50,44],"severity":"convention","message":"Use `where(column: value..)` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[46,90,"where(column: value..)"]]},
+{"at":[3,7,3,71,65],"severity":"convention","message":"Use `where(column: value1...value2)` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[97,162,"where(column: value1...value2)"]]},
+{"at":[4,7,4,86,80],"severity":"convention","message":"Use `where(column: value1...value2)` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[169,249,"where(column: value1...value2)"]]}]},
+{"spec": "rails/where_range_spec.rb:158", "ruby": "2.6", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Model.where(column: value..)",
+""],
+"offenses": []},
+{"spec": "rails/where_range_spec.rb:164", "ruby": "2.6", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Model.where.not(column: value..)",
+""],
+"offenses": []},
+{"spec": "rails/where_range_spec.rb:170", "ruby": "2.6", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"foo.not('column >= ?', value)",
+""],
+"offenses": []},
+{"spec": "rails/where_range_spec.rb:176", "ruby": "2.6", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Model.where('column >= ?', true ? 1 : 2)",
+""],
+"corrected": [
+"Model.where(column: (true ? 1 : 2)..)",
+""],
+"offenses": [{"at":[1,7,1,40,34],"severity":"convention","message":"Use `where(column: (true ? 1 : 2)..)` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[6,40,"where(column: (true ? 1 : 2)..)"]]}]},
+{"spec": "rails/where_range_spec.rb:189", "ruby": "2.6", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Model.where('column <= ?', value)",
+""],
+"offenses": []},
+{"spec": "rails/where_range_spec.rb:195", "ruby": "2.6", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Model.where('column < ?', value)",
+""],
+"offenses": []},
+{"spec": "rails/where_range_spec.rb:203", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Model.where('column <= ?', value)",
+""],
+"corrected": [
+"Model.where(column: ..value)",
+""],
+"offenses": [{"at":[1,7,1,33,27],"severity":"convention","message":"Use `where(column: ..value)` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[6,33,"where(column: ..value)"]]}]},
+{"spec": "rails/where_range_spec.rb:214", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Model.where('column < ?', value)",
+""],
+"corrected": [
+"Model.where(column: ...value)",
+""],
+"offenses": [{"at":[1,7,1,32,26],"severity":"convention","message":"Use `where(column: ...value)` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[6,32,"where(column: ...value)"]]}]},
+{"spec": "rails/where_range_spec.rb:225", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Model.where('database.table.column >= ?', value)",
+""],
+"offenses": []}
+]
+}

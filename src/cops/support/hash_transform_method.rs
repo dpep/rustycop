@@ -179,13 +179,13 @@ fn find(block: Node<'_>, transform: Transform, has_to_h_block: bool) -> Option<M
 }
 
 /// The nodes, if there are as many.
-fn all<'a, const N: usize>(mut nodes: impl Iterator<Item = Node<'a>>) -> Option<[Node<'a>; N]> {
+pub fn all<'a, const N: usize>(mut nodes: impl Iterator<Item = Node<'a>>) -> Option<[Node<'a>; N]> {
     let first: Vec<Node<'a>> = nodes.by_ref().take(N).collect();
     first.try_into().ok().filter(|_| nodes.next().is_none())
 }
 
 /// The name is anywhere in the code: as a variable, method or symbol.
-fn mentions(node: Node<'_>, name: &str) -> bool {
+pub fn mentions(node: Node<'_>, name: &str) -> bool {
     let is_name = |slot: Slot<'_>| matches!(slot, Slot::Name(other) if other == name);
     node.each_node().any(|node| node.slots().any(is_name))
 }

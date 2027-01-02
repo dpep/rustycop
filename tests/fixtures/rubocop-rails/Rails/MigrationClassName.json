@@ -1,0 +1,66 @@
+{
+"cop": "Rails/MigrationClassName",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Include": ["db/**/*.rb"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/migration_class_name_spec.rb:10", "ruby": "2.7", "file": "db/migrate/20250101010101_create_users.rb", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"class CreateUsers < ActiveRecord::Migration[7.0]",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/migration_class_name_spec.rb:18", "ruby": "2.7", "file": "db/migrate/20250101010101_create_users.rb", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"class Article < ActiveRecord::Base",
+"end",
+"",
+"class CreateUsers < ActiveRecord::Migration[7.0]",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/migration_class_name_spec.rb:30", "ruby": "2.7", "file": "db/migrate/20250101010101_create_users.rb", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"class CreateUsers < ActiveRecord::Migration[7.0]",
+"  class Article < ActiveRecord::Base",
+"  end",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/migration_class_name_spec.rb:42", "ruby": "2.7", "file": "db/migrate/20250101010101_create_users.rb", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"class SellBooks < ActiveRecord::Migration[7.0]",
+"end",
+""],
+"corrected": [
+"class CreateUsers < ActiveRecord::Migration[7.0]",
+"end",
+""],
+"offenses": [{"at":[1,7,1,15,9],"severity":"convention","message":"Replace with `CreateUsers` that matches the file name.","correctable":true,"safe":true,"edits":[[6,15,"CreateUsers"]]}]},
+{"spec": "rails/migration_class_name_spec.rb:57", "ruby": "2.7", "file": "db/migrate/20250101010101_create_users.rb", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"class ::SellBooks < ActiveRecord::Migration[7.0]",
+"end",
+""],
+"corrected": [
+"class ::CreateUsers < ActiveRecord::Migration[7.0]",
+"end",
+""],
+"offenses": [{"at":[1,9,1,17,9],"severity":"convention","message":"Replace with `CreateUsers` that matches the file name.","correctable":true,"safe":true,"edits":[[8,17,"CreateUsers"]]}]},
+{"spec": "rails/migration_class_name_spec.rb:74", "ruby": "2.7", "file": "db/migrate/20220101050505_add_blobs.active_storage.rb", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"class AddBlobs < ActiveRecord::Migration[7.0]",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/migration_class_name_spec.rb:93", "ruby": "2.7", "file": "db/migrate/20250101010101_remove_unused_oauth_scope_grants.rb", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"class RemoveUnusedOAuthScopeGrants < ActiveRecord::Migration[7.0]",
+"end",
+""],
+"offenses": []}
+]
+}

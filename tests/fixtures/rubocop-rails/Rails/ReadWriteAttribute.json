@@ -1,0 +1,235 @@
+{
+"cop": "Rails/ReadWriteAttribute",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Include": ["**/app/models/**/*.rb"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/read_write_attribute_spec.rb:5", "ruby": "2.7",
+"source": [
+"res = read_attribute(:test)",
+""],
+"corrected": [
+"res = self[:test]",
+""],
+"offenses": [{"at":[1,7,1,27,21],"severity":"convention","message":"Prefer `self[:test]`.","correctable":true,"safe":true,"edits":[[6,27,"self[:test]"]]}]},
+{"spec": "rails/read_write_attribute_spec.rb:16", "ruby": "2.7",
+"source": [
+"res = read_attribute('test')",
+""],
+"corrected": [
+"res = self['test']",
+""],
+"offenses": [{"at":[1,7,1,28,22],"severity":"convention","message":"Prefer `self['test']`.","correctable":true,"safe":true,"edits":[[6,28,"self['test']"]]}]},
+{"spec": "rails/read_write_attribute_spec.rb:27", "ruby": "2.7",
+"source": [
+"def foo",
+"  bar || read_attribute(:foo)",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/read_write_attribute_spec.rb:35", "ruby": "2.7",
+"source": [
+"def foo",
+"  bar || read_attribute(:baz)",
+"end",
+""],
+"corrected": [
+"def foo",
+"  bar || self[:baz]",
+"end",
+""],
+"offenses": [{"at":[2,10,2,29,20],"severity":"convention","message":"Prefer `self[:baz]`.","correctable":true,"safe":true,"edits":[[17,37,"self[:baz]"]]}]},
+{"spec": "rails/read_write_attribute_spec.rb:50", "ruby": "2.7",
+"source": [
+"res = read_attribute 'test'",
+""],
+"corrected": [
+"res = self['test']",
+""],
+"offenses": [{"at":[1,7,1,27,21],"severity":"convention","message":"Prefer `self['test']`.","correctable":true,"safe":true,"edits":[[6,27,"self['test']"]]}]},
+{"spec": "rails/read_write_attribute_spec.rb:61", "ruby": "2.7",
+"source": [
+"res = read_attribute('test_' + postfix)",
+""],
+"corrected": [
+"res = self['test_' + postfix]",
+""],
+"offenses": [{"at":[1,7,1,39,33],"severity":"convention","message":"Prefer `self['test_' + postfix]`.","correctable":true,"safe":true,"edits":[[6,39,"self['test_' + postfix]"]]}]},
+{"spec": "rails/read_write_attribute_spec.rb:72", "ruby": "2.7",
+"source": [
+"res = read_attribute(",
+"(",
+"'test_' + postfix",
+").to_sym",
+")",
+""],
+"corrected": [
+"res = self[(",
+"'test_' + postfix",
+").to_sym]",
+""],
+"offenses": [{"at":[1,7,5,1,46],"severity":"convention","message":"Prefer `self[:attr]`.","correctable":true,"safe":true,"edits":[[6,52,"self[(\n'test_' + postfix\n).to_sym]"]]}]},
+{"spec": "rails/read_write_attribute_spec.rb:89", "ruby": "2.7",
+"source": ["res = object.read_attribute(:test)"],
+"offenses": []},
+{"spec": "rails/read_write_attribute_spec.rb:95", "ruby": "2.7",
+"source": [
+"def do_the_read_from(column)",
+"  read_attribute(column)",
+"end",
+""],
+"corrected": [
+"def do_the_read_from(column)",
+"  self[column]",
+"end",
+""],
+"offenses": [{"at":[2,3,2,24,22],"severity":"convention","message":"Prefer `self[column]`.","correctable":true,"safe":true,"edits":[[31,53,"self[column]"]]}]},
+{"spec": "rails/read_write_attribute_spec.rb:112", "ruby": "2.7",
+"source": [
+"def do_the_read",
+"  read_attribute(ATTR_NAME)",
+"end",
+""],
+"corrected": [
+"def do_the_read",
+"  self[ATTR_NAME]",
+"end",
+""],
+"offenses": [{"at":[2,3,2,27,25],"severity":"convention","message":"Prefer `self[ATTR_NAME]`.","correctable":true,"safe":true,"edits":[[18,43,"self[ATTR_NAME]"]]}]},
+{"spec": "rails/read_write_attribute_spec.rb:193", "ruby": "2.7",
+"source": [
+"write_attribute 'attr', 'test'",
+""],
+"corrected": [
+"self['attr'] = 'test'",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Prefer `self['attr'] = 'test'`.","correctable":true,"safe":true,"edits":[[0,30,"self['attr'] = 'test'"]]}]},
+{"spec": "rails/read_write_attribute_spec.rb:204", "ruby": "2.7",
+"source": [
+"def foo=(value)",
+"  bar(value) || write_attribute(:foo, \"baz\")",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/read_write_attribute_spec.rb:212", "ruby": "2.7",
+"source": [
+"def foo=(value)",
+"  bar(value) || write_attribute(:baz, \"baz\")",
+"end",
+""],
+"corrected": [
+"def foo=(value)",
+"  bar(value) || self[:baz] = \"baz\"",
+"end",
+""],
+"offenses": [{"at":[2,17,2,44,28],"severity":"convention","message":"Prefer `self[:baz] = \"baz\"`.","correctable":true,"safe":true,"edits":[[32,60,"self[:baz] = \"baz\""]]}]},
+{"spec": "rails/read_write_attribute_spec.rb:227", "ruby": "2.7",
+"source": [
+"write_attribute(:attr, 'test_' + postfix)",
+""],
+"corrected": [
+"self[:attr] = 'test_' + postfix",
+""],
+"offenses": [{"at":[1,1,1,41,41],"severity":"convention","message":"Prefer `self[:attr] = 'test_' + postfix`.","correctable":true,"safe":true,"edits":[[0,41,"self[:attr] = 'test_' + postfix"]]}]},
+{"spec": "rails/read_write_attribute_spec.rb:238", "ruby": "2.7",
+"source": [
+"def attr2=(k)",
+"  write_attribute(\"attr\", 'test_' + postfix)",
+"end",
+""],
+"corrected": [
+"def attr2=(k)",
+"  self[\"attr\"] = 'test_' + postfix",
+"end",
+""],
+"offenses": [{"at":[2,3,2,44,42],"severity":"convention","message":"Prefer `self[\"attr\"] = 'test_' + postfix`.","correctable":true,"safe":true,"edits":[[16,58,"self[\"attr\"] = 'test_' + postfix"]]}]},
+{"spec": "rails/read_write_attribute_spec.rb:253", "ruby": "2.7",
+"source": [
+"write_attribute(",
+":attr,",
+"(",
+"'test_' + postfix",
+").to_sym",
+")",
+""],
+"corrected": [
+"self[:attr] = (",
+"'test_' + postfix",
+").to_sym",
+""],
+"offenses": [{"at":[1,1,6,1,54],"severity":"convention","message":"Prefer `self[:attr] = val`.","correctable":true,"safe":true,"edits":[[0,54,"self[:attr] = (\n'test_' + postfix\n).to_sym"]]}]},
+{"spec": "rails/read_write_attribute_spec.rb:271", "ruby": "2.7",
+"source": ["object.write_attribute(:test, val)"],
+"offenses": []},
+{"spec": "rails/read_write_attribute_spec.rb:275", "ruby": "2.7",
+"source": [
+"def foo",
+"  write_attribute(:bar, read_attribute(:foo))",
+"end",
+""],
+"corrected": [
+"def foo",
+"  self[:bar] = read_attribute(:foo)",
+"end",
+""],
+"offenses": [{"at":[2,3,2,45,43],"severity":"convention","message":"Prefer `self[:bar] = read_attribute(:foo)`.","correctable":true,"safe":true,"edits":[[10,53,"self[:bar] = read_attribute(:foo)"]]}]},
+{"spec": "rails/read_write_attribute_spec.rb:290", "ruby": "2.7",
+"source": [
+"write_attribute(:attr, read_attribute(:other))",
+""],
+"corrected": [
+"self[:attr] = self[:other]",
+""],
+"offenses": [
+{"at":[1,1,1,46,46],"severity":"convention","message":"Prefer `self[:attr] = read_attribute(:other)`.","correctable":false},
+{"at":[1,24,1,45,22],"severity":"convention","message":"Prefer `self[:other]`.","correctable":true,"safe":true,"edits":[[23,45,"self[:other]"]]}]},
+{"spec": "rails/read_write_attribute_spec.rb:290", "ruby": "2.7",
+"source": [
+"write_attribute(:attr, self[:other])",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `self[:attr] = self[:other]`.","correctable":true,"safe":true,"edits":[[0,36,"self[:attr] = self[:other]"]]}]},
+{"spec": "rails/read_write_attribute_spec.rb:132", "ruby": "2.7",
+"source": [
+"write_attribute(:test, val)",
+""],
+"corrected": [
+"self[:test] = val",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"convention","message":"Prefer `self[:test] = val`.","correctable":true,"safe":true,"edits":[[0,27,"self[:test] = val"]]}]},
+{"spec": "rails/read_write_attribute_spec.rb:146", "ruby": "2.7",
+"source": [
+"def do_the_write_to(column)",
+"  write_attribute(column, 'value')",
+"end",
+""],
+"corrected": [
+"def do_the_write_to(column)",
+"  self[column] = 'value'",
+"end",
+""],
+"offenses": [{"at":[2,3,2,34,32],"severity":"convention","message":"Prefer `self[column] = 'value'`.","correctable":true,"safe":true,"edits":[[30,62,"self[column] = 'value'"]]}]},
+{"spec": "rails/read_write_attribute_spec.rb:163", "ruby": "2.7",
+"source": [
+"def do_the_write(value)",
+"  write_attribute(ATTR_NAME, value)",
+"end",
+""],
+"corrected": [
+"def do_the_write(value)",
+"  self[ATTR_NAME] = value",
+"end",
+""],
+"offenses": [{"at":[2,3,2,35,33],"severity":"convention","message":"Prefer `self[ATTR_NAME] = value`.","correctable":true,"safe":true,"edits":[[26,59,"self[ATTR_NAME] = value"]]}]},
+{"spec": "rails/read_write_attribute_spec.rb:181", "ruby": "2.7",
+"source": [
+"write_attribute('attr', 'test')",
+""],
+"corrected": [
+"self['attr'] = 'test'",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Prefer `self['attr'] = 'test'`.","correctable":true,"safe":true,"edits":[[0,31,"self['attr'] = 'test'"]]}]}
+]
+}

@@ -1245,6 +1245,72 @@ project_index:
         LIMIT = 2
       end
 
+rails_cops:
+  # Cops of rubocop-rails that are ours, in two of its releases, and the gem's code changed by the project.
+  files: &rails_cops
+    Gemfile: |
+      source 'https://rubygems.org'
+      gem 'rubocop', '1.93.0'
+      gem 'rubocop-rails', '2.38.0'
+    .rubocop.yml: |
+      plugins: rubocop-rails
+      require: ./lib/patch.rb
+      AllCops: {DisabledByDefault: true, SuggestExtensions: false, TargetRailsVersion: 7.1}
+      Rails/ApplicationController: {Enabled: true}
+      Rails/DeprecatedActiveModelErrorsMethods: {Enabled: true}
+      Rails/DynamicFindBy: {Enabled: true}
+      Rails/IndexBy: {Enabled: true}
+      Rails/UnknownEnv: {Enabled: true}
+      Rails/Blank: {Enabled: true}
+      Style/TrailingCommaInArguments: {Enabled: true}
+    lib/patch.rb: ""
+    app/controllers/a_controller.rb: |
+      class AController < ActionController::Base
+        def a
+          b = User.find_by_email(c,)
+          b.errors[:name] << 'd' if Rails.env.tset?
+          b.errors.keys unless Rails.env.local? # rubocop:disable Rails/DeprecatedActiveModelErrorsMethods
+          e = b.to_h { |f| [f.id, f] }
+          e.nil? || e.empty?
+        end
+      end
+    app/models/a.rb: |
+      class A < ApplicationRecord
+        def a = errors[:b].clear
+        def self.c(d) = find_by_d!(d).map { |e| [e.f, e] }.to_h
+      end
+  # Without Rails/UnknownEnv, which finds less in 2.34.3.
+  native: &rails_natives
+    - Rails/ApplicationController
+    - Rails/DeprecatedActiveModelErrorsMethods
+    - Rails/DynamicFindBy
+    - Rails/IndexBy
+  runs: &rails_runs
+    - []
+    - [-A]
+    - edit:
+        .rubocop.yml: |
+          plugins: rubocop-rails
+          AllCops: {DisabledByDefault: true, SuggestExtensions: false, TargetRailsVersion: 6.0}
+          Rails/DeprecatedActiveModelErrorsMethods: {Enabled: true}
+          Rails/UnknownEnv: {Enabled: true}
+    - edit:
+        lib/patch.rb: |
+          RuboCop::Cop::EnforceSuperclass.define_method(:on_class) { |node| }
+    - edit:
+        lib/patch.rb: |
+          RuboCop::Cop::Rails::DynamicFindBy.prepend(Module.new { def on_send(node) = nil })
+
+rails_cops_older:
+  files:
+    <<: *rails_cops
+    Gemfile: |
+      source 'https://rubygems.org'
+      gem 'rubocop', '1.93.0'
+      gem 'rubocop-rails', '2.34.3'
+  native: *rails_natives
+  runs: *rails_runs
+
 rspec:
   # Cops of a gem that are ours, in two of its releases and in one that we don't know, and the gem's code changed by
   # the project: the cop itself, what its cops share, and how RuboCop registers them.

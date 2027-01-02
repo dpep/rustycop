@@ -1,0 +1,60 @@
+{
+"cop": "Rails/ApplicationController",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Rails/ApplicationController.rb:1", "ruby": "3.4",
+"source": [
+"class A < ActionController::Base; end",
+"class A < ::ActionController::Base; end",
+"class A < ::ActionController::Base::B; end",
+"class A < B::ActionController::Base; end",
+"class B::ApplicationController < ActionController::Base; end",
+"class ApplicationController < ActionController::Base; end",
+"class ::ApplicationController < ActionController::Base; end",
+"class ActionController::Base; end",
+"class A",
+"  ActionController::Base",
+"end",
+"class << ActionController::Base; end",
+"A = Class.new(ActionController::Base)",
+"A = ::Class.new(::ActionController::Base) { def a; end }",
+"Class.new(ActionController::Base) { _1 }",
+"Class.new ActionController::Base do end",
+"Class&.new(ActionController::Base)",
+"B::Class.new(ActionController::Base)",
+"Class.new(A, ActionController::Base)",
+"Class.new(ActionController::Base, a: 1)",
+"Class.new(ActionController::Base, &a)",
+"Class.new(*ActionController::Base)",
+""],
+"offenses": [
+{"at":[1,11,1,32,22],"severity":"convention","message":"Controllers should subclass `ApplicationController`.","correctable":true,"safe":false,"edits":[[10,32,"ApplicationController"]]},
+{"at":[2,11,2,34,24],"severity":"convention","message":"Controllers should subclass `ApplicationController`.","correctable":true,"safe":false,"edits":[[48,72,"ApplicationController"]]},
+{"at":[13,15,13,36,22],"severity":"convention","message":"Controllers should subclass `ApplicationController`.","correctable":true,"safe":false,"edits":[[463,485,"ApplicationController"]]},
+{"at":[14,17,14,40,24],"severity":"convention","message":"Controllers should subclass `ApplicationController`.","correctable":true,"safe":false,"edits":[[503,527,"ApplicationController"]]},
+{"at":[15,11,15,32,22],"severity":"convention","message":"Controllers should subclass `ApplicationController`.","correctable":true,"safe":false,"edits":[[554,576,"ApplicationController"]]},
+{"at":[16,11,16,32,22],"severity":"convention","message":"Controllers should subclass `ApplicationController`.","correctable":true,"safe":false,"edits":[[595,617,"ApplicationController"]]}]},
+{"spec": "ours/Rails/ApplicationController.rb:24", "ruby": "3.4",
+"source": [
+"ApplicationController = Class.new(ActionController::Base)",
+"::ApplicationController = Class.new(ActionController::Base)",
+"A::ApplicationController = Class.new(ActionController::Base)",
+"ApplicationController = Class.new(ActionController::Base) { a }",
+"ApplicationController = Class.new(ActionController::Base) { _1 }",
+"ApplicationController ||= Class.new(ActionController::Base)",
+"ApplicationController = a(Class.new(ActionController::Base))",
+"ApplicationController = Class.new(ActionController::Base).new",
+""],
+"offenses": [
+{"at":[3,38,3,59,22],"severity":"convention","message":"Controllers should subclass `ApplicationController`.","correctable":true,"safe":false,"edits":[[155,177,"ApplicationController"]]},
+{"at":[5,35,5,56,22],"severity":"convention","message":"Controllers should subclass `ApplicationController`.","correctable":true,"safe":false,"edits":[[277,299,"ApplicationController"]]},
+{"at":[6,37,6,58,22],"severity":"convention","message":"Controllers should subclass `ApplicationController`.","correctable":true,"safe":false,"edits":[[344,366,"ApplicationController"]]},
+{"at":[7,37,7,58,22],"severity":"convention","message":"Controllers should subclass `ApplicationController`.","correctable":true,"safe":false,"edits":[[404,426,"ApplicationController"]]},
+{"at":[8,35,8,56,22],"severity":"convention","message":"Controllers should subclass `ApplicationController`.","correctable":true,"safe":false,"edits":[[463,485,"ApplicationController"]]}]}
+]
+}

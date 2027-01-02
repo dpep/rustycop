@@ -1,0 +1,21 @@
+{
+"cop": "Rails/HasAndBelongsToMany",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Include": ["**/app/models/**/*.rb"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/has_and_belongs_to_many_spec.rb:4", "ruby": "2.7",
+"source": [
+"has_and_belongs_to_many :groups",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Prefer `has_many :through` to `has_and_belongs_to_many`.","correctable":false}]},
+{"spec": "rails/has_and_belongs_to_many_spec.rb:11", "ruby": "2.7",
+"source": [
+"obj.has_and_belongs_to_many :groups",
+""],
+"offenses": []}
+]
+}

@@ -1,6 +1,7 @@
 //! What several cops need, in files named after RuboCop's mixins.
 // Written by script/cops.py.
 
+pub mod active_record_helper;
 pub mod alignment;
 pub mod allowed_methods;
 pub mod allowed_pattern;
@@ -23,6 +24,7 @@ pub mod empty_lines_around_body;
 pub mod end_keyword_alignment;
 pub mod endless_method_body_help;
 pub mod endless_method_rewriter;
+pub mod enforce_superclass;
 pub mod final_end_location;
 pub mod format_string;
 pub mod frozen_string_literal;
@@ -36,6 +38,7 @@ pub mod heredoc;
 pub mod identifiers;
 pub mod if_then_corrector;
 pub mod ignored_node;
+pub mod index_method;
 pub mod lambda_literal_to_method;
 pub mod line_break;
 pub mod line_length_help;

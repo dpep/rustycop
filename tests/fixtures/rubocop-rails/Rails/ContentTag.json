@@ -1,0 +1,151 @@
+{
+"cop": "Rails/ContentTag",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Exclude": ["/project/**/app/models/**/*.rb","/project/**/config/**/*.rb"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/content_tag_spec.rb:5", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"tag.br",
+""],
+"offenses": []},
+{"spec": "rails/content_tag_spec.rb:11", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"tag.p('Hello world!')",
+""],
+"offenses": []},
+{"spec": "rails/content_tag_spec.rb:17", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"tag.div(\"Hello world!\", class: [\"strong\", \"highlight\"])",
+""],
+"offenses": []},
+{"spec": "rails/content_tag_spec.rb:23", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"tag.div() { tag.strong('Hi') }",
+""],
+"offenses": []},
+{"spec": "rails/content_tag_spec.rb:29", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"tag(:br)",
+""],
+"offenses": []},
+{"spec": "rails/content_tag_spec.rb:35", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"tag(:br, {class: [\"strong\", \"highlight\"]}, true, false)",
+""],
+"offenses": []},
+{"spec": "rails/content_tag_spec.rb:43", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"tag.p('Hello world!')",
+""],
+"offenses": []},
+{"spec": "rails/content_tag_spec.rb:49", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"tag.br",
+""],
+"offenses": []},
+{"spec": "rails/content_tag_spec.rb:55", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"tag.div(\"Hello world!\", class: [\"strong\", \"highlight\"])",
+""],
+"offenses": []},
+{"spec": "rails/content_tag_spec.rb:61", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"tag.div() { tag.strong('Hi') }",
+""],
+"offenses": []},
+{"spec": "rails/content_tag_spec.rb:67", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"tag(:br)",
+""],
+"corrected": [
+"tag.br()",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"convention","message":"Use `tag.br` instead of `tag(:br)`.","correctable":true,"safe":true,"edits":[[0,8,"tag.br()"]]}]},
+{"spec": "rails/content_tag_spec.rb:80", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"tag(:br, {class: [\"strong\", \"highlight\"]}, true, false)",
+""],
+"offenses": []},
+{"spec": "rails/content_tag_spec.rb:88", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"tag(:br, {class: [\"strong\", \"highlight\"]}, true)",
+""],
+"offenses": []},
+{"spec": "rails/content_tag_spec.rb:94", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"tag('foo-bar', class: 'strong')",
+""],
+"corrected": [
+"tag.foo_bar(class: 'strong')",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Use `tag.foo_bar` instead of `tag('foo-bar')`.","correctable":true,"safe":true,"edits":[[0,31,"tag.foo_bar(class: 'strong')"]]}]},
+{"spec": "rails/content_tag_spec.rb:105", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"tag('foo_bar', class: 'strong')",
+""],
+"offenses": []},
+{"spec": "rails/content_tag_spec.rb:111", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"tag('-foo', class: 'strong')",
+""],
+"corrected": [
+"tag._foo(class: 'strong')",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Use `tag._foo` instead of `tag('-foo')`.","correctable":true,"safe":true,"edits":[[0,28,"tag._foo(class: 'strong')"]]}]},
+{"spec": "rails/content_tag_spec.rb:122", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"tag('_foo', class: 'strong')",
+""],
+"offenses": []},
+{"spec": "rails/content_tag_spec.rb:129", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"name = do_something",
+"tag(name, class: [\"strong\", \"highlight\"])",
+""],
+"offenses": []},
+{"spec": "rails/content_tag_spec.rb:136", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"tag(@name, class: [\"strong\", \"highlight\"])",
+""],
+"offenses": []},
+{"spec": "rails/content_tag_spec.rb:142", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"tag(@@name, class: [\"strong\", \"highlight\"])",
+""],
+"offenses": []},
+{"spec": "rails/content_tag_spec.rb:148", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"tag($name, class: [\"strong\", \"highlight\"])",
+""],
+"offenses": []},
+{"spec": "rails/content_tag_spec.rb:154", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"tag(*args)",
+""],
+"offenses": []},
+{"spec": "rails/content_tag_spec.rb:162", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"tag(name, class: [\"strong\", \"highlight\"])",
+""],
+"offenses": []},
+{"spec": "rails/content_tag_spec.rb:170", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"tag(CONST, class: [\"strong\", \"highlight\"])",
+""],
+"offenses": []},
+{"spec": "rails/content_tag_spec.rb:178", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"tag(factory: :tag)",
+""],
+"offenses": []},
+{"spec": "rails/content_tag_spec.rb:186", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"intercom.tags.tag(foo: 'foo', bar: 'bar')",
+""],
+"offenses": []}
+]
+}

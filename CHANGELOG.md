@@ -41,6 +41,9 @@
   `RSpec/MultipleMemoizedHelpers`, `RSpec/OverwritingSetup`, `RSpec/RepeatedSubjectCall`, `RSpec/ScatteredSetup` and
   `RSpec/VoidExpect`. `ExcessiveDocstringSpacing` and `ScatteredSetup` are for 3.12.0 alone. `MultipleExpectations`,
   `MultipleMemoizedHelpers`, `OverwritingSetup`, `RepeatedSubjectCall` and `VoidExpect` have 3.10.0 too.
+- These 5 cops of rubocop-rails: `Rails/ApplicationController`, `Rails/DeprecatedActiveModelErrorsMethods`,
+  `Rails/DynamicFindBy`, `Rails/IndexBy` and `Rails/UnknownEnv`, with its versions 2.34.3 to 2.38.0 and RuboCop 1.93.0
+  or, except for 2.35.0 to 2.35.4, 1.92.0 to 1.92.3. `UnknownEnv` runs in Ruby with 2.34.3.
 
 ### Closer to RuboCop
 

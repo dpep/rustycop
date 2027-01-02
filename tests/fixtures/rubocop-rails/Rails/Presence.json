@@ -1,0 +1,559 @@
+{
+"cop": "Rails/Presence",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/presence_spec.rb:4", "ruby": "2.7",
+"source": [
+"a.present? ? a : nil",
+""],
+"corrected": [
+"a.presence",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `a.presence` instead of `a.present? ? a : nil`.","correctable":true,"safe":true,"edits":[[0,20,"a.presence"]]}]},
+{"spec": "rails/presence_spec.rb:15", "ruby": "2.7",
+"source": [
+"!a.present? ? nil: a",
+""],
+"corrected": [
+"a.presence",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `a.presence` instead of `!a.present? ? nil: a`.","correctable":true,"safe":true,"edits":[[0,20,"a.presence"]]}]},
+{"spec": "rails/presence_spec.rb:26", "ruby": "2.7",
+"source": [
+"a.blank? ? nil : a",
+""],
+"corrected": [
+"a.presence",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `a.presence` instead of `a.blank? ? nil : a`.","correctable":true,"safe":true,"edits":[[0,18,"a.presence"]]}]},
+{"spec": "rails/presence_spec.rb:37", "ruby": "2.7",
+"source": [
+"!a.blank? ? a : nil",
+""],
+"corrected": [
+"a.presence",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `a.presence` instead of `!a.blank? ? a : nil`.","correctable":true,"safe":true,"edits":[[0,19,"a.presence"]]}]},
+{"spec": "rails/presence_spec.rb:48", "ruby": "2.7",
+"source": [
+"a.present? ? a : b",
+""],
+"corrected": [
+"a.presence || b",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `a.presence || b` instead of `a.present? ? a : b`.","correctable":true,"safe":true,"edits":[[0,18,"a.presence || b"]]}]},
+{"spec": "rails/presence_spec.rb:59", "ruby": "2.7",
+"source": [
+"!a.present? ? b : a",
+""],
+"corrected": [
+"a.presence || b",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `a.presence || b` instead of `!a.present? ? b : a`.","correctable":true,"safe":true,"edits":[[0,19,"a.presence || b"]]}]},
+{"spec": "rails/presence_spec.rb:70", "ruby": "2.7",
+"source": [
+"a.blank? ? b : a",
+""],
+"corrected": [
+"a.presence || b",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `a.presence || b` instead of `a.blank? ? b : a`.","correctable":true,"safe":true,"edits":[[0,16,"a.presence || b"]]}]},
+{"spec": "rails/presence_spec.rb:81", "ruby": "2.7",
+"source": [
+"!a.blank? ? a : b",
+""],
+"corrected": [
+"a.presence || b",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `a.presence || b` instead of `!a.blank? ? a : b`.","correctable":true,"safe":true,"edits":[[0,17,"a.presence || b"]]}]},
+{"spec": "rails/presence_spec.rb:92", "ruby": "2.7",
+"source": [
+"a.present? ? a : 1",
+""],
+"corrected": [
+"a.presence || 1",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `a.presence || 1` instead of `a.present? ? a : 1`.","correctable":true,"safe":true,"edits":[[0,18,"a.presence || 1"]]}]},
+{"spec": "rails/presence_spec.rb:103", "ruby": "2.7",
+"source": [
+"a.blank? ? 1 : a",
+""],
+"corrected": [
+"a.presence || 1",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `a.presence || 1` instead of `a.blank? ? 1 : a`.","correctable":true,"safe":true,"edits":[[0,16,"a.presence || 1"]]}]},
+{"spec": "rails/presence_spec.rb:114", "ruby": "2.7",
+"source": [
+"a(:bar).map(&:baz).present? ? a(:bar).map(&:baz) : nil",
+""],
+"corrected": [
+"a(:bar).map(&:baz).presence",
+""],
+"offenses": [{"at":[1,1,1,54,54],"severity":"convention","message":"Use `a(:bar).map(&:baz).presence` instead of `a(:bar).map(&:baz).present? ? a(:bar).map(&:baz) : nil`.","correctable":true,"safe":true,"edits":[[0,54,"a(:bar).map(&:baz).presence"]]}]},
+{"spec": "rails/presence_spec.rb:125", "ruby": "2.7",
+"source": [
+"a.present? ? a : b[:c]",
+""],
+"corrected": [
+"a.presence || b[:c]",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `a.presence || b[:c]` instead of `a.present? ? a : b[:c]`.","correctable":true,"safe":true,"edits":[[0,22,"a.presence || b[:c]"]]}]},
+{"spec": "rails/presence_spec.rb:136", "ruby": "2.7",
+"source": [
+"if a.present?",
+"  a",
+"else",
+"  nil",
+"end",
+""],
+"corrected": [
+"a.presence",
+""],
+"offenses": [{"at":[1,1,5,3,32],"severity":"convention","message":"Use `a.presence` instead of `if a.present? ... end`.","correctable":true,"safe":true,"edits":[[0,32,"a.presence"]]}]},
+{"spec": "rails/presence_spec.rb:151", "ruby": "2.7",
+"source": [
+"unless a.present?",
+"  nil",
+"else",
+"  a",
+"end",
+""],
+"corrected": [
+"a.presence",
+""],
+"offenses": [{"at":[1,1,5,3,36],"severity":"convention","message":"Use `a.presence` instead of `unless a.present? ... end`.","correctable":true,"safe":true,"edits":[[0,36,"a.presence"]]}]},
+{"spec": "rails/presence_spec.rb:166", "ruby": "2.7",
+"source": [
+"if a.present?",
+"  a",
+"else",
+"  b.to_f + 12.0",
+"end",
+""],
+"corrected": [
+"a.presence || b.to_f + 12.0",
+""],
+"offenses": [{"at":[1,1,5,3,42],"severity":"convention","message":"Use `a.presence || b.to_f + 12.0` instead of `if a.present? ... end`.","correctable":true,"safe":true,"edits":[[0,42,"a.presence || b.to_f + 12.0"]]}]},
+{"spec": "rails/presence_spec.rb:181", "ruby": "2.7",
+"source": [
+"if a.present?",
+"  a",
+"else",
+"  b.to_f * 12.0",
+"end",
+""],
+"corrected": [
+"a.presence || b.to_f * 12.0",
+""],
+"offenses": [{"at":[1,1,5,3,42],"severity":"convention","message":"Use `a.presence || b.to_f * 12.0` instead of `if a.present? ... end`.","correctable":true,"safe":true,"edits":[[0,42,"a.presence || b.to_f * 12.0"]]}]},
+{"spec": "rails/presence_spec.rb:196", "ruby": "2.7",
+"source": [
+"a if a.present?",
+""],
+"corrected": [
+"a.presence",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Use `a.presence` instead of `a if a.present?`.","correctable":true,"safe":true,"edits":[[0,15,"a.presence"]]}]},
+{"spec": "rails/presence_spec.rb:207", "ruby": "2.7",
+"source": [
+"a unless a.blank?",
+""],
+"corrected": [
+"a.presence",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `a.presence` instead of `a unless a.blank?`.","correctable":true,"safe":true,"edits":[[0,17,"a.presence"]]}]},
+{"spec": "rails/presence_spec.rb:218", "ruby": "2.7",
+"source": [
+"if [1, 2, 3].map { |num| num + 1 }",
+"            .map { |num| num + 2 }",
+"            .present?",
+"            [1, 2, 3].map { |num| num + 1 }.map { |num| num + 2 }",
+"else",
+"  b",
+"end",
+""],
+"corrected": [
+"[1, 2, 3].map { |num| num + 1 }",
+"            .map { |num| num + 2 }.presence || b",
+""],
+"offenses": [{"at":[1,1,7,3,170],"severity":"convention","message":"Use `[1, 2, 3].map { |num| num + 1 }.map { |num| num + 2 }.presence || b` instead of `if [1, 2, 3].map { |num| num + 1 }.map { |num| num + 2 }.present? ... end`.","correctable":true,"safe":true,"edits":[[0,170,"[1, 2, 3].map { |num| num + 1 }\n            .map { |num| num + 2 }.presence || b"]]}]},
+{"spec": "rails/presence_spec.rb:533", "ruby": "2.7",
+"source": [
+"a.presence",
+""],
+"offenses": []},
+{"spec": "rails/presence_spec.rb:539", "ruby": "2.7",
+"source": [
+"a.present? ? b : nil",
+""],
+"offenses": []},
+{"spec": "rails/presence_spec.rb:539", "ruby": "2.7",
+"source": [
+"puts foo if present?",
+"puts foo if !present?",
+""],
+"offenses": []},
+{"spec": "rails/presence_spec.rb:550", "ruby": "2.7",
+"source": [
+"a.blank? ? nil : b",
+""],
+"offenses": []},
+{"spec": "rails/presence_spec.rb:550", "ruby": "2.7",
+"source": [
+"puts foo if blank?",
+"puts foo if !blank?",
+""],
+"offenses": []},
+{"spec": "rails/presence_spec.rb:561", "ruby": "2.7",
+"source": ["a if a.blank?"],
+"offenses": []},
+{"spec": "rails/presence_spec.rb:561", "ruby": "2.7",
+"source": ["a unless a.present?"],
+"offenses": []},
+{"spec": "rails/presence_spec.rb:568", "ruby": "2.7",
+"source": [
+"if a.present?",
+"  a",
+"else",
+"  something",
+"  something",
+"  something",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/presence_spec.rb:580", "ruby": "2.7",
+"source": [
+"if a.present?",
+"  a",
+"else",
+"  something; something; something",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/presence_spec.rb:590", "ruby": "2.7",
+"source": [
+"if a.present?",
+"  a",
+"elsif b",
+"  b",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/presence_spec.rb:600", "ruby": "2.7",
+"source": [
+"if a.present?",
+"  a",
+"else",
+"  b if c",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/presence_spec.rb:610", "ruby": "2.7",
+"source": [
+"if something_method.present?",
+"  something_method",
+"else",
+"  invalid_method rescue StandardError",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/presence_spec.rb:620", "ruby": "2.7",
+"source": [
+"if a.present?",
+"  a",
+"else",
+"  fetch_state while waiting?",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/presence_spec.rb:630", "ruby": "2.7",
+"source": [
+"if something?",
+"  a",
+"elsif b.present?",
+"  b",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/presence_spec.rb:237", "ruby": "2.7",
+"source": [
+"a.present? ? a.foo : nil",
+""],
+"corrected": [
+"a.presence&.foo",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Use `a.presence&.foo` instead of `a.present? ? a.foo : nil`.","correctable":true,"safe":true,"edits":[[0,24,"a.presence&.foo"]]}]},
+{"spec": "rails/presence_spec.rb:248", "ruby": "2.7",
+"source": [
+"a.blank? ? nil : a.foo",
+""],
+"corrected": [
+"a.presence&.foo",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `a.presence&.foo` instead of `a.blank? ? nil : a.foo`.","correctable":true,"safe":true,"edits":[[0,22,"a.presence&.foo"]]}]},
+{"spec": "rails/presence_spec.rb:259", "ruby": "2.7",
+"source": [
+"a.foo if a.present?",
+""],
+"corrected": [
+"a.presence&.foo",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `a.presence&.foo` instead of `a.foo if a.present?`.","correctable":true,"safe":true,"edits":[[0,19,"a.presence&.foo"]]}]},
+{"spec": "rails/presence_spec.rb:270", "ruby": "2.7",
+"source": [
+"a.foo unless a.blank?",
+""],
+"corrected": [
+"a.presence&.foo",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use `a.presence&.foo` instead of `a.foo unless a.blank?`.","correctable":true,"safe":true,"edits":[[0,21,"a.presence&.foo"]]}]},
+{"spec": "rails/presence_spec.rb:281", "ruby": "2.7",
+"source": [
+"a.present? ? a.foo(42, key: :value) : nil",
+""],
+"corrected": [
+"a.presence&.foo(42, key: :value)",
+""],
+"offenses": [{"at":[1,1,1,41,41],"severity":"convention","message":"Use `a.presence&.foo(42, key: :value)` instead of `a.present? ? a.foo(42, key: :value) : nil`.","correctable":true,"safe":true,"edits":[[0,41,"a.presence&.foo(42, key: :value)"]]}]},
+{"spec": "rails/presence_spec.rb:292", "ruby": "2.7",
+"source": [
+"a.present? ? a[1] : nil",
+""],
+"offenses": []},
+{"spec": "rails/presence_spec.rb:298", "ruby": "2.7",
+"source": [
+"a[1] = 1 if a.present?",
+""],
+"offenses": []},
+{"spec": "rails/presence_spec.rb:304", "ruby": "2.7",
+"source": [
+"a.attribute = 42 if a.present?",
+""],
+"offenses": []},
+{"spec": "rails/presence_spec.rb:310", "ruby": "2.7",
+"source": [
+"a.present? ? a + 42 : nil",
+""],
+"offenses": []},
+{"spec": "rails/presence_spec.rb:316", "ruby": "2.7",
+"source": [
+"a <= 0 if a.present?",
+""],
+"offenses": []},
+{"spec": "rails/presence_spec.rb:322", "ruby": "2.7",
+"source": [
+"a.present? ? a > 42 : nil",
+""],
+"offenses": []},
+{"spec": "rails/presence_spec.rb:328", "ruby": "2.7",
+"source": [
+"foo << \"bar\" if foo.present?",
+""],
+"offenses": []},
+{"spec": "rails/presence_spec.rb:334", "ruby": "2.7",
+"source": [
+"foo =~ /pattern/ if foo.present?",
+""],
+"offenses": []},
+{"spec": "rails/presence_spec.rb:340", "ruby": "2.7",
+"source": [
+"a.present? ? a.foo.bar : nil",
+""],
+"offenses": []},
+{"spec": "rails/presence_spec.rb:346", "ruby": "2.7",
+"source": [
+"x = a.present? ? a.foo : nil",
+""],
+"corrected": [
+"x = a.presence&.foo",
+""],
+"offenses": [{"at":[1,5,1,28,24],"severity":"convention","message":"Use `a.presence&.foo` instead of `a.present? ? a.foo : nil`.","correctable":true,"safe":true,"edits":[[4,28,"a.presence&.foo"]]}]},
+{"spec": "rails/presence_spec.rb:359", "ruby": "2.7",
+"source": [
+"a.present? ?",
+"  a :",
+"  nil",
+""],
+"corrected": [
+"a.presence",
+""],
+"offenses": [{"at":[1,1,3,5,24],"severity":"convention","message":"Use `a.presence` instead of `a.present? ? a : nil`.","correctable":true,"safe":true,"edits":[[0,24,"a.presence"]]}]},
+{"spec": "rails/presence_spec.rb:374", "ruby": "2.7",
+"source": [
+"if value.present?",
+"  value",
+"else",
+"  do_something(value)",
+"end",
+""],
+"corrected": [
+"value.presence || do_something(value)",
+""],
+"offenses": [{"at":[1,1,5,3,56],"severity":"convention","message":"Use `value.presence || do_something(value)` instead of `if value.present? ... end`.","correctable":true,"safe":true,"edits":[[0,56,"value.presence || do_something(value)"]]}]},
+{"spec": "rails/presence_spec.rb:391", "ruby": "2.7",
+"source": [
+"if value.present?",
+"  value",
+"else",
+"  do_something value",
+"end",
+""],
+"corrected": [
+"value.presence || do_something(value)",
+""],
+"offenses": [{"at":[1,1,5,3,55],"severity":"convention","message":"Use `value.presence || do_something(value)` instead of `if value.present? ... end`.","correctable":true,"safe":true,"edits":[[0,55,"value.presence || do_something(value)"]]}]},
+{"spec": "rails/presence_spec.rb:408", "ruby": "2.7",
+"source": [
+"if value.present?",
+"  value",
+"else",
+"  do_something arg1, arg2",
+"end",
+""],
+"corrected": [
+"value.presence || do_something(arg1, arg2)",
+""],
+"offenses": [{"at":[1,1,5,3,60],"severity":"convention","message":"Use `value.presence || do_something(arg1, arg2)` instead of `if value.present? ... end`.","correctable":true,"safe":true,"edits":[[0,60,"value.presence || do_something(arg1, arg2)"]]}]},
+{"spec": "rails/presence_spec.rb:425", "ruby": "2.7",
+"source": [
+"if value.present?",
+"  value",
+"else",
+"  foo.do_something value",
+"end",
+""],
+"corrected": [
+"value.presence || foo.do_something(value)",
+""],
+"offenses": [{"at":[1,1,5,3,59],"severity":"convention","message":"Use `value.presence || foo.do_something(value)` instead of `if value.present? ... end`.","correctable":true,"safe":true,"edits":[[0,59,"value.presence || foo.do_something(value)"]]}]},
+{"spec": "rails/presence_spec.rb:443", "ruby": "2.7",
+"source": [
+"a < if b.present?",
+"  b",
+"else",
+"  c",
+"end",
+""],
+"corrected": [
+"a < (b.presence || c)",
+""],
+"offenses": [{"at":[1,5,5,3,30],"severity":"convention","message":"Use `(b.presence || c)` instead of `if b.present? ... end`.","correctable":true,"safe":true,"edits":[[4,34,"(b.presence || c)"]]}]},
+{"spec": "rails/presence_spec.rb:443", "ruby": "2.7",
+"source": [
+"a > if b.present?",
+"  b",
+"else",
+"  c",
+"end",
+""],
+"corrected": [
+"a > (b.presence || c)",
+""],
+"offenses": [{"at":[1,5,5,3,30],"severity":"convention","message":"Use `(b.presence || c)` instead of `if b.present? ... end`.","correctable":true,"safe":true,"edits":[[4,34,"(b.presence || c)"]]}]},
+{"spec": "rails/presence_spec.rb:443", "ruby": "2.7",
+"source": [
+"a <= if b.present?",
+"  b",
+"else",
+"  c",
+"end",
+""],
+"corrected": [
+"a <= (b.presence || c)",
+""],
+"offenses": [{"at":[1,6,5,3,30],"severity":"convention","message":"Use `(b.presence || c)` instead of `if b.present? ... end`.","correctable":true,"safe":true,"edits":[[5,35,"(b.presence || c)"]]}]},
+{"spec": "rails/presence_spec.rb:443", "ruby": "2.7",
+"source": [
+"a >= if b.present?",
+"  b",
+"else",
+"  c",
+"end",
+""],
+"corrected": [
+"a >= (b.presence || c)",
+""],
+"offenses": [{"at":[1,6,5,3,30],"severity":"convention","message":"Use `(b.presence || c)` instead of `if b.present? ... end`.","correctable":true,"safe":true,"edits":[[5,35,"(b.presence || c)"]]}]},
+{"spec": "rails/presence_spec.rb:443", "ruby": "2.7",
+"source": [
+"a == if b.present?",
+"  b",
+"else",
+"  c",
+"end",
+""],
+"corrected": [
+"a == (b.presence || c)",
+""],
+"offenses": [{"at":[1,6,5,3,30],"severity":"convention","message":"Use `(b.presence || c)` instead of `if b.present? ... end`.","correctable":true,"safe":true,"edits":[[5,35,"(b.presence || c)"]]}]},
+{"spec": "rails/presence_spec.rb:443", "ruby": "2.7",
+"source": [
+"a != if b.present?",
+"  b",
+"else",
+"  c",
+"end",
+""],
+"corrected": [
+"a != (b.presence || c)",
+""],
+"offenses": [{"at":[1,6,5,3,30],"severity":"convention","message":"Use `(b.presence || c)` instead of `if b.present? ... end`.","correctable":true,"safe":true,"edits":[[5,35,"(b.presence || c)"]]}]},
+{"spec": "rails/presence_spec.rb:461", "ruby": "2.7",
+"source": [
+"a && if b.present?",
+"       b",
+"     else",
+"       c",
+"     end",
+""],
+"corrected": [
+"a && (b.presence || c)",
+""],
+"offenses": [{"at":[1,6,5,8,50],"severity":"convention","message":"Use `(b.presence || c)` instead of `if b.present? ... end`.","correctable":true,"safe":true,"edits":[[5,55,"(b.presence || c)"]]}]},
+{"spec": "rails/presence_spec.rb:478", "ruby": "2.7",
+"source": [
+"foo(a.present? ? a : b)",
+""],
+"corrected": [
+"foo(a.presence || b)",
+""],
+"offenses": [{"at":[1,5,1,22,18],"severity":"convention","message":"Use `a.presence || b` instead of `a.present? ? a : b`.","correctable":true,"safe":true,"edits":[[4,22,"a.presence || b"]]}]},
+{"spec": "rails/presence_spec.rb:491", "ruby": "2.7",
+"source": [
+"foo bar, a.present? ? a : b",
+""],
+"corrected": [
+"foo bar, (a.presence || b)",
+""],
+"offenses": [{"at":[1,10,1,27,18],"severity":"convention","message":"Use `(a.presence || b)` instead of `a.present? ? a : b`.","correctable":true,"safe":true,"edits":[[9,27,"(a.presence || b)"]]}]},
+{"spec": "rails/presence_spec.rb:504", "ruby": "2.7",
+"source": [
+"a || if b.present?",
+"       b",
+"     else",
+"       c",
+"     end",
+""],
+"corrected": [
+"a || b.presence || c",
+""],
+"offenses": [{"at":[1,6,5,8,50],"severity":"convention","message":"Use `b.presence || c` instead of `if b.present? ... end`.","correctable":true,"safe":true,"edits":[[5,55,"b.presence || c"]]}]},
+{"spec": "rails/presence_spec.rb:521", "ruby": "2.7",
+"source": [
+"x = a.present? ? a : b",
+""],
+"corrected": [
+"x = a.presence || b",
+""],
+"offenses": [{"at":[1,5,1,22,18],"severity":"convention","message":"Use `a.presence || b` instead of `a.present? ? a : b`.","correctable":true,"safe":true,"edits":[[4,22,"a.presence || b"]]}]},
+{"spec": "rails/presence_spec.rb:645", "ruby": "2.7", "file": "20190101010101_add_column_to_table.rb", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"a.present? ? a : nil",
+""],
+"offenses": []}
+]
+}

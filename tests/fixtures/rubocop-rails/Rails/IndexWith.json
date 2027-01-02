@@ -1,0 +1,212 @@
+{
+"cop": "Rails/IndexWith",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/index_with_spec.rb:157", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Hash[x.map { |el| [el, el.to_sym] }]",
+""],
+"corrected": [
+"x.index_with { |el| el.to_sym }",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"convention","message":"Prefer `index_with` over `Hash[map { ... }]`.","correctable":true,"safe":false,"edits":[[0,5,""],[7,10,"index_with"],[13,17,"|el|"],[18,33,"el.to_sym"],[35,36,""]]}]},
+{"spec": "rails/index_with_spec.rb:168", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"::Hash[x.map { |el| [el, el.to_sym] }]",
+""],
+"corrected": [
+"x.index_with { |el| el.to_sym }",
+""],
+"offenses": [{"at":[1,1,1,38,38],"severity":"convention","message":"Prefer `index_with` over `Hash[map { ... }]`.","correctable":true,"safe":false,"edits":[[0,7,""],[9,12,"index_with"],[15,19,"|el|"],[20,35,"el.to_sym"],[37,38,""]]}]},
+{"spec": "rails/index_with_spec.rb:179", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Foo::Hash[x.map { |el| [el, el.to_sym] }]",
+""],
+"offenses": []},
+{"spec": "rails/index_with_spec.rb:6", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"x.each_with_object({}) { |el, h| h[el] = foo(el) }",
+""],
+"corrected": [
+"x.index_with { |el| foo(el) }",
+""],
+"offenses": [{"at":[1,1,1,50,50],"severity":"convention","message":"Prefer `index_with` over `each_with_object`.","correctable":true,"safe":false,"edits":[[2,22,"index_with"],[25,32,"|el|"],[33,48,"foo(el)"]]}]},
+{"spec": "rails/index_with_spec.rb:19", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"x.each_with_object({}) do |el, memo|",
+"  memo[el] = el.to_sym",
+"end",
+""],
+"corrected": [
+"x.index_with do |el|",
+"  el.to_sym",
+"end",
+""],
+"offenses": [{"at":[1,1,3,3,63],"severity":"convention","message":"Prefer `index_with` over `each_with_object`.","correctable":true,"safe":false,"edits":[[2,22,"index_with"],[26,36,"|el|"],[39,59,"el.to_sym"]]}]},
+{"spec": "rails/index_with_spec.rb:36", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"x&.each_with_object({}) { |el, h| h[el] = foo(el) }",
+""],
+"corrected": [
+"x&.index_with { |el| foo(el) }",
+""],
+"offenses": [{"at":[1,1,1,51,51],"severity":"convention","message":"Prefer `index_with` over `each_with_object`.","correctable":true,"safe":false,"edits":[[3,23,"index_with"],[26,33,"|el|"],[34,49,"foo(el)"]]}]},
+{"spec": "rails/index_with_spec.rb:49", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"x.each_with_object({}) { |el, h| h[el.to_sym] = foo(el) }",
+""],
+"offenses": []},
+{"spec": "rails/index_with_spec.rb:57", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": ["x.each_with_object({}) { |el, h| h[el] = el }"],
+"offenses": []},
+{"spec": "rails/index_with_spec.rb:63", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"x.each_with_object({}) { |el, h| other_h[el] = el.to_sym }",
+""],
+"offenses": []},
+{"spec": "rails/index_with_spec.rb:71", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"x.each_with_object({}) { |el, h| h[el] = h.count }",
+""],
+"offenses": []},
+{"spec": "rails/index_with_spec.rb:79", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"x.map { |el| [el, el.to_sym] }.to_h { |k, v| [v, k] }",
+""],
+"corrected": [
+"x.index_with { |el| el.to_sym }.to_h { |k, v| [v, k] }",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `index_with` over `map { ... }.to_h`.","correctable":true,"safe":false,"edits":[[2,5,"index_with"],[8,12,"|el|"],[13,28,"el.to_sym"]]}]},
+{"spec": "rails/index_with_spec.rb:92", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"x.map { |el| [el, el.to_sym] }.to_h",
+""],
+"corrected": [
+"x.index_with { |el| el.to_sym }",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `index_with` over `map { ... }.to_h`.","correctable":true,"safe":false,"edits":[[2,5,"index_with"],[8,12,"|el|"],[13,28,"el.to_sym"],[30,35,""]]}]},
+{"spec": "rails/index_with_spec.rb:105", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"x.map { |el| [el, { value: el }] }.to_h",
+""],
+"corrected": [
+"x.index_with { |el| { value: el } }",
+""],
+"offenses": [{"at":[1,1,1,39,39],"severity":"convention","message":"Prefer `index_with` over `map { ... }.to_h`.","correctable":true,"safe":false,"edits":[[2,5,"index_with"],[8,12,"|el|"],[13,32,"{ value: el }"],[34,39,""]]}]},
+{"spec": "rails/index_with_spec.rb:118", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"x.map { |el| [el, value: el] }.to_h",
+""],
+"corrected": [
+"x.index_with { |el| { value: el } }",
+""],
+"offenses": [{"at":[1,1,1,35,35],"severity":"convention","message":"Prefer `index_with` over `map { ... }.to_h`.","correctable":true,"safe":false,"edits":[[2,5,"index_with"],[8,12,"|el|"],[13,28,"{ value: el }"],[30,35,""]]}]},
+{"spec": "rails/index_with_spec.rb:131", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": ["x.map { |el| [el, el.to_sym] }"],
+"offenses": []},
+{"spec": "rails/index_with_spec.rb:137", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"wrapping do",
+"  x.map do |el|",
+"    [el, el.to_sym]",
+"  end.to_h",
+"end",
+""],
+"corrected": [
+"wrapping do",
+"  x.index_with do |el|",
+"    el.to_sym",
+"  end",
+"end",
+""],
+"offenses": [{"at":[2,3,4,10,44],"severity":"convention","message":"Prefer `index_with` over `map { ... }.to_h`.","correctable":true,"safe":false,"edits":[[16,19,"index_with"],[23,27,"|el|"],[32,47,"el.to_sym"],[53,58,""]]}]},
+{"spec": "rails/index_with_spec.rb:186", "ruby": "2.6", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"x.to_h { |el| [el, el.to_sym] }",
+""],
+"corrected": [
+"x.index_with { |el| el.to_sym }",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Prefer `index_with` over `to_h { ... }`.","correctable":true,"safe":false,"edits":[[2,6,"index_with"],[9,13,"|el|"],[14,29,"el.to_sym"]]}]},
+{"spec": "rails/index_with_spec.rb:199", "ruby": "2.5", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"x.to_h { |el| [el, el.to_sym] }",
+""],
+"offenses": []},
+{"spec": "rails/index_with_spec.rb:207", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"x.map { [_1, _1.to_sym] }.to_h",
+""],
+"corrected": [
+"x.index_with { _1.to_sym }",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Prefer `index_with` over `map { ... }.to_h`.","correctable":true,"safe":false,"edits":[[2,5,"index_with"],[8,23,"_1.to_sym"],[25,30,""]]}]},
+{"spec": "rails/index_with_spec.rb:226", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Hash[x.map { [_1, _1.to_sym] }]",
+""],
+"corrected": [
+"x.index_with { _1.to_sym }",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"convention","message":"Prefer `index_with` over `Hash[map { ... }]`.","correctable":true,"safe":false,"edits":[[0,5,""],[7,10,"index_with"],[13,28,"_1.to_sym"],[30,31,""]]}]},
+{"spec": "rails/index_with_spec.rb:245", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"x.to_h { [_1, _1.to_sym] }",
+""],
+"corrected": [
+"x.index_with { _1.to_sym }",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Prefer `index_with` over `to_h { ... }`.","correctable":true,"safe":false,"edits":[[2,6,"index_with"],[9,24,"_1.to_sym"]]}]},
+{"spec": "rails/index_with_spec.rb:219", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"x.map { [foo(_1), _1.to_sym] }.to_h",
+""],
+"offenses": []},
+{"spec": "rails/index_with_spec.rb:238", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Hash[x.map { [_2, _1.to_sym] }]",
+""],
+"offenses": []},
+{"spec": "rails/index_with_spec.rb:257", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"x.to_h { [_1, _2.to_sym] }",
+""],
+"offenses": []},
+{"spec": "rails/index_with_spec.rb:330", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"x.each_with_object({}) do |el, h|",
+"  h[el] = el.each_with_object({}) do |inner_el, inner_h|",
+"    inner_h[inner_el] = foo(inner_el)",
+"  end",
+"end",
+""],
+"corrected": [
+"x.index_with do |el|",
+"  el.each_with_object({}) do |inner_el, inner_h|",
+"    inner_h[inner_el] = foo(inner_el)",
+"  end",
+"end",
+""],
+"offenses": [
+{"at":[1,1,5,3,138],"severity":"convention","message":"Prefer `index_with` over `each_with_object`.","correctable":true,"safe":false,"edits":[[2,22,"index_with"],[26,33,"|el|"],[36,134,"el.each_with_object({}) do |inner_el, inner_h|\n    inner_h[inner_el] = foo(inner_el)\n  end"]]},
+{"at":[2,11,4,5,90],"severity":"convention","message":"Prefer `index_with` over `each_with_object`.","correctable":false}],
+"left": [{"at":[2,3,4,5,90],"severity":"convention","message":"Prefer `index_with` over `each_with_object`.","correctable":true,"safe":false,"edits":[[26,46,"index_with"],[50,69,"|inner_el|"],[74,107,"foo(inner_el)"]]}]},
+{"spec": "rails/index_with_spec.rb:353", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.2}},
+"source": ["x.each_with_object({}) { |el, h| h[el] = foo(el) }"],
+"offenses": []},
+{"spec": "rails/index_with_spec.rb:363", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.2}},
+"source": ["x.map { |el| [el, el.to_sym] }.to_h"],
+"offenses": []},
+{"spec": "rails/index_with_spec.rb:367", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.2}},
+"source": ["Hash[x.map { |el| [el, el.to_sym] }]"],
+"offenses": []},
+{"spec": "rails/index_with_spec.rb:358", "ruby": "2.6", "config": {"AllCops":{"TargetRailsVersion":5.2}},
+"source": ["x.to_h { |el| [el, el.to_sym] }"],
+"offenses": []}
+]
+}

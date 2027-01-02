@@ -1,0 +1,126 @@
+{
+"cop": "Rails/OrderArguments",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/order_arguments_spec.rb:4", "ruby": "2.7",
+"source": [
+"User.order('first_name')",
+""],
+"corrected": [
+"User.order(:first_name)",
+""],
+"offenses": [{"at":[1,12,1,23,12],"severity":"convention","message":"Prefer `:first_name` instead.","correctable":true,"safe":false,"edits":[[11,23,":first_name"]]}]},
+{"spec": "rails/order_arguments_spec.rb:15", "ruby": "2.7",
+"source": [
+"User.order('first_name', 'last_name')",
+""],
+"corrected": [
+"User.order(:first_name, :last_name)",
+""],
+"offenses": [{"at":[1,12,1,36,25],"severity":"convention","message":"Prefer `:first_name, :last_name` instead.","correctable":true,"safe":false,"edits":[[11,36,":first_name, :last_name"]]}]},
+{"spec": "rails/order_arguments_spec.rb:26", "ruby": "2.7",
+"source": [
+"User.order('name DESC')",
+""],
+"corrected": [
+"User.order(name: :desc)",
+""],
+"offenses": [{"at":[1,12,1,22,11],"severity":"convention","message":"Prefer `name: :desc` instead.","correctable":true,"safe":false,"edits":[[11,22,"name: :desc"]]}]},
+{"spec": "rails/order_arguments_spec.rb:37", "ruby": "2.7",
+"source": [
+"User.order('name ASC')",
+""],
+"corrected": [
+"User.order(:name)",
+""],
+"offenses": [{"at":[1,12,1,21,10],"severity":"convention","message":"Prefer `:name` instead.","correctable":true,"safe":false,"edits":[[11,21,":name"]]}]},
+{"spec": "rails/order_arguments_spec.rb:48", "ruby": "2.7",
+"source": [
+"User.order('first_name DESC, last_name')",
+""],
+"corrected": [
+"User.order(first_name: :desc, last_name: :asc)",
+""],
+"offenses": [{"at":[1,12,1,39,28],"severity":"convention","message":"Prefer `first_name: :desc, last_name: :asc` instead.","correctable":true,"safe":false,"edits":[[11,39,"first_name: :desc, last_name: :asc"]]}]},
+{"spec": "rails/order_arguments_spec.rb:59", "ruby": "2.7",
+"source": [
+"User.order('first_name ASC, last_name')",
+""],
+"corrected": [
+"User.order(:first_name, :last_name)",
+""],
+"offenses": [{"at":[1,12,1,38,27],"severity":"convention","message":"Prefer `:first_name, :last_name` instead.","correctable":true,"safe":false,"edits":[[11,38,":first_name, :last_name"]]}]},
+{"spec": "rails/order_arguments_spec.rb:70", "ruby": "2.7",
+"source": [
+"User&.order('first_name')",
+""],
+"corrected": [
+"User&.order(:first_name)",
+""],
+"offenses": [{"at":[1,13,1,24,12],"severity":"convention","message":"Prefer `:first_name` instead.","correctable":true,"safe":false,"edits":[[12,24,":first_name"]]}]},
+{"spec": "rails/order_arguments_spec.rb:81", "ruby": "2.7",
+"source": [
+"User.order('first_name, middle_name', 'last_name')",
+""],
+"corrected": [
+"User.order(:first_name, :middle_name, :last_name)",
+""],
+"offenses": [{"at":[1,12,1,49,38],"severity":"convention","message":"Prefer `:first_name, :middle_name, :last_name` instead.","correctable":true,"safe":false,"edits":[[11,49,":first_name, :middle_name, :last_name"]]}]},
+{"spec": "rails/order_arguments_spec.rb:92", "ruby": "2.7",
+"source": [
+"User.order('name desc')",
+""],
+"corrected": [
+"User.order(name: :desc)",
+""],
+"offenses": [{"at":[1,12,1,22,11],"severity":"convention","message":"Prefer `name: :desc` instead.","correctable":true,"safe":false,"edits":[[11,22,"name: :desc"]]}]},
+{"spec": "rails/order_arguments_spec.rb:103", "ruby": "2.7",
+"source": [
+"User.order('NAME DESC')",
+""],
+"corrected": [
+"User.order(name: :desc)",
+""],
+"offenses": [{"at":[1,12,1,22,11],"severity":"convention","message":"Prefer `name: :desc` instead.","correctable":true,"safe":false,"edits":[[11,22,"name: :desc"]]}]},
+{"spec": "rails/order_arguments_spec.rb:114", "ruby": "2.7",
+"source": [
+"User.order(:first_name)",
+""],
+"offenses": []},
+{"spec": "rails/order_arguments_spec.rb:120", "ruby": "2.7",
+"source": [
+"User.order(:first_name, 'last_name')",
+""],
+"offenses": []},
+{"spec": "rails/order_arguments_spec.rb:126", "ruby": "2.7",
+"source": [
+"User.order('LEFT(first_name, 1)')",
+""],
+"offenses": []},
+{"spec": "rails/order_arguments_spec.rb:133", "ruby": "2.7",
+"source": [
+"User.order('1')",
+""],
+"offenses": []},
+{"spec": "rails/order_arguments_spec.rb:139", "ruby": "2.7",
+"source": [
+"User.order('1', 'last_name')",
+""],
+"offenses": []},
+{"spec": "rails/order_arguments_spec.rb:145", "ruby": "2.7",
+"source": [
+"User.order('1 DESC')",
+""],
+"offenses": []},
+{"spec": "rails/order_arguments_spec.rb:151", "ruby": "2.7",
+"source": [
+"User.order('1 ASC')",
+""],
+"offenses": []}
+]
+}

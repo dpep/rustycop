@@ -1,0 +1,66 @@
+{
+"cop": "Rails/RedirectBackOrTo",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Severity": "warning",
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/redirect_back_or_to_spec.rb:5", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"redirect_back(fallback_location: root_path)",
+""],
+"corrected": [
+"redirect_back_or_to(root_path)",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"warning","message":"Use `redirect_back_or_to` instead of `redirect_back` with `:fallback_location` keyword argument.","correctable":true,"safe":true,"edits":[[0,13,"redirect_back_or_to"],[14,42,"root_path"]]}]},
+{"spec": "rails/redirect_back_or_to_spec.rb:16", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"redirect_back(fallback_location: root_path, status: 303, allow_other_host: true)",
+""],
+"corrected": [
+"redirect_back_or_to(root_path, status: 303, allow_other_host: true)",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"warning","message":"Use `redirect_back_or_to` instead of `redirect_back` with `:fallback_location` keyword argument.","correctable":true,"safe":true,"edits":[[0,13,"redirect_back_or_to"],[14,44,""],[44,44,"root_path, "]]}]},
+{"spec": "rails/redirect_back_or_to_spec.rb:27", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"redirect_back(fallback_location: root_path, **options)",
+""],
+"corrected": [
+"redirect_back_or_to(root_path, **options)",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"warning","message":"Use `redirect_back_or_to` instead of `redirect_back` with `:fallback_location` keyword argument.","correctable":true,"safe":true,"edits":[[0,13,"redirect_back_or_to"],[14,53,"root_path, **options"]]}]},
+{"spec": "rails/redirect_back_or_to_spec.rb:38", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"redirect_back fallback_location: {action: 'index'}",
+""],
+"corrected": [
+"redirect_back_or_to({action: 'index'})",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"warning","message":"Use `redirect_back_or_to` instead of `redirect_back` with `:fallback_location` keyword argument.","correctable":true,"safe":true,"edits":[[0,13,"redirect_back_or_to"],[13,14,"("],[14,50,"{action: 'index'}"],[50,50,")"]]}]},
+{"spec": "rails/redirect_back_or_to_spec.rb:49", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"redirect_back(fallback_location: {action: 'index'})",
+""],
+"corrected": [
+"redirect_back_or_to({action: 'index'})",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"warning","message":"Use `redirect_back_or_to` instead of `redirect_back` with `:fallback_location` keyword argument.","correctable":true,"safe":true,"edits":[[0,13,"redirect_back_or_to"],[14,50,"{action: 'index'}"]]}]},
+{"spec": "rails/redirect_back_or_to_spec.rb:60", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"redirect_back_or_to(root_path)",
+""],
+"offenses": []},
+{"spec": "rails/redirect_back_or_to_spec.rb:66", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"redirect_back(allow_other_host: false)",
+""],
+"offenses": []},
+{"spec": "rails/redirect_back_or_to_spec.rb:74", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"redirect_back(fallback_location: root_path)",
+""],
+"offenses": []}
+]
+}

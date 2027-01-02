@@ -1,0 +1,173 @@
+{
+"cop": "Rails/UniqBeforePluck",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "conservative",
+"SupportedStyles": ["conservative","aggressive"],
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/uniq_before_pluck_spec.rb:91", "ruby": "2.7",
+"source": [
+"Model.pluck(:name).uniq",
+""],
+"offenses": [{"at":[1,20,1,23,4],"severity":"convention","message":"Use `distinct` before `pluck`.","correctable":true,"safe":false,"edits":[[5,5,".distinct"],[18,23,""]]}]},
+{"spec": "rails/uniq_before_pluck_spec.rb:103", "ruby": "2.7",
+"source": [
+"Model.scope.pluck(:name).uniq",
+""],
+"offenses": []},
+{"spec": "rails/uniq_before_pluck_spec.rb:109", "ruby": "2.7",
+"source": [
+"instance.assoc.pluck(:name).uniq",
+""],
+"offenses": []},
+{"spec": "rails/uniq_before_pluck_spec.rb:115", "ruby": "2.7",
+"source": [
+"pluck(:name).uniq",
+""],
+"offenses": []},
+{"spec": "rails/uniq_before_pluck_spec.rb:16", "ruby": "2.7",
+"source": [
+"Model.pluck(:name)",
+"  .uniq",
+""],
+"corrected": [
+"Model.distinct.pluck(:name)",
+""],
+"offenses": [{"at":[2,4,2,7,4],"severity":"convention","message":"Use `distinct` before `pluck`.","correctable":true,"safe":false,"edits":[[5,5,".distinct"],[18,26,""]]}]},
+{"spec": "rails/uniq_before_pluck_spec.rb:28", "ruby": "2.7",
+"source": [
+"Model.pluck(:name).",
+"  uniq",
+""],
+"corrected": [
+"Model.distinct.pluck(:name)",
+""],
+"offenses": [{"at":[2,3,2,6,4],"severity":"convention","message":"Use `distinct` before `pluck`.","correctable":true,"safe":false,"edits":[[5,5,".distinct"],[18,26,""]]}]},
+{"spec": "rails/uniq_before_pluck_spec.rb:40", "ruby": "2.7",
+"source": [
+"Model",
+"  .pluck(:name)",
+"  .uniq",
+""],
+"corrected": [
+"Model",
+"  .distinct.pluck(:name)",
+""],
+"offenses": [{"at":[3,4,3,7,4],"severity":"convention","message":"Use `distinct` before `pluck`.","correctable":true,"safe":false,"edits":[[8,8,".distinct"],[21,29,""]]}]},
+{"spec": "rails/uniq_before_pluck_spec.rb:54", "ruby": "2.7",
+"source": [
+"Model.where(foo: 1).uniq.pluck(:something)",
+""],
+"offenses": []},
+{"spec": "rails/uniq_before_pluck_spec.rb:60", "ruby": "2.7",
+"source": [
+"uniq.something",
+""],
+"offenses": []},
+{"spec": "rails/uniq_before_pluck_spec.rb:66", "ruby": "2.7",
+"source": [
+"Model.uniq",
+""],
+"offenses": []},
+{"spec": "rails/uniq_before_pluck_spec.rb:72", "ruby": "2.7",
+"source": [
+"Model.where(foo: 1).pluck(:name).uniq { |k| k[0] }",
+""],
+"offenses": []},
+{"spec": "rails/uniq_before_pluck_spec.rb:78", "ruby": "2.7",
+"source": [
+"Model.where(foo: 1).pluck(:name).uniq { _1[0] }",
+""],
+"offenses": []},
+{"spec": "rails/uniq_before_pluck_spec.rb:127", "ruby": "2.7", "config": {"Rails/UniqBeforePluck":{"EnforcedStyle":"aggressive"}},
+"source": [
+"Model.scope.pluck(:name).uniq",
+""],
+"corrected": [
+"Model.scope.distinct.pluck(:name)",
+""],
+"offenses": [{"at":[1,26,1,29,4],"severity":"convention","message":"Use `distinct` before `pluck`.","correctable":true,"safe":false,"edits":[[11,11,".distinct"],[24,29,""]]}]},
+{"spec": "rails/uniq_before_pluck_spec.rb:138", "ruby": "2.7", "config": {"Rails/UniqBeforePluck":{"EnforcedStyle":"aggressive"}},
+"source": [
+"instance.assoc.pluck(:name).uniq",
+""],
+"corrected": [
+"instance.assoc.distinct.pluck(:name)",
+""],
+"offenses": [{"at":[1,29,1,32,4],"severity":"convention","message":"Use `distinct` before `pluck`.","correctable":true,"safe":false,"edits":[[14,14,".distinct"],[27,32,""]]}]},
+{"spec": "rails/uniq_before_pluck_spec.rb:149", "ruby": "2.7", "config": {"Rails/UniqBeforePluck":{"EnforcedStyle":"aggressive"}},
+"source": [
+"pluck(:name).uniq",
+""],
+"corrected": [
+"distinct.pluck(:name)",
+""],
+"offenses": [{"at":[1,14,1,17,4],"severity":"convention","message":"Use `distinct` before `pluck`.","correctable":true,"safe":false,"edits":[[0,0,"distinct."],[12,17,""]]}]},
+{"spec": "rails/uniq_before_pluck_spec.rb:5", "ruby": "2.7", "config": {"Rails/UniqBeforePluck":{"EnforcedStyle":"aggressive"}},
+"source": [
+"Model.pluck(:name).uniq",
+""],
+"corrected": [
+"Model.distinct.pluck(:name)",
+""],
+"offenses": [{"at":[1,20,1,23,4],"severity":"convention","message":"Use `distinct` before `pluck`.","correctable":true,"safe":false,"edits":[[5,5,".distinct"],[18,23,""]]}]},
+{"spec": "rails/uniq_before_pluck_spec.rb:16", "ruby": "2.7", "config": {"Rails/UniqBeforePluck":{"EnforcedStyle":"aggressive"}},
+"source": [
+"Model.pluck(:name)",
+"  .uniq",
+""],
+"corrected": [
+"Model.distinct.pluck(:name)",
+""],
+"offenses": [{"at":[2,4,2,7,4],"severity":"convention","message":"Use `distinct` before `pluck`.","correctable":true,"safe":false,"edits":[[5,5,".distinct"],[18,26,""]]}]},
+{"spec": "rails/uniq_before_pluck_spec.rb:28", "ruby": "2.7", "config": {"Rails/UniqBeforePluck":{"EnforcedStyle":"aggressive"}},
+"source": [
+"Model.pluck(:name).",
+"  uniq",
+""],
+"corrected": [
+"Model.distinct.pluck(:name)",
+""],
+"offenses": [{"at":[2,3,2,6,4],"severity":"convention","message":"Use `distinct` before `pluck`.","correctable":true,"safe":false,"edits":[[5,5,".distinct"],[18,26,""]]}]},
+{"spec": "rails/uniq_before_pluck_spec.rb:40", "ruby": "2.7", "config": {"Rails/UniqBeforePluck":{"EnforcedStyle":"aggressive"}},
+"source": [
+"Model",
+"  .pluck(:name)",
+"  .uniq",
+""],
+"corrected": [
+"Model",
+"  .distinct.pluck(:name)",
+""],
+"offenses": [{"at":[3,4,3,7,4],"severity":"convention","message":"Use `distinct` before `pluck`.","correctable":true,"safe":false,"edits":[[8,8,".distinct"],[21,29,""]]}]},
+{"spec": "rails/uniq_before_pluck_spec.rb:54", "ruby": "2.7", "config": {"Rails/UniqBeforePluck":{"EnforcedStyle":"aggressive"}},
+"source": [
+"Model.where(foo: 1).uniq.pluck(:something)",
+""],
+"offenses": []},
+{"spec": "rails/uniq_before_pluck_spec.rb:60", "ruby": "2.7", "config": {"Rails/UniqBeforePluck":{"EnforcedStyle":"aggressive"}},
+"source": [
+"uniq.something",
+""],
+"offenses": []},
+{"spec": "rails/uniq_before_pluck_spec.rb:66", "ruby": "2.7", "config": {"Rails/UniqBeforePluck":{"EnforcedStyle":"aggressive"}},
+"source": [
+"Model.uniq",
+""],
+"offenses": []},
+{"spec": "rails/uniq_before_pluck_spec.rb:72", "ruby": "2.7", "config": {"Rails/UniqBeforePluck":{"EnforcedStyle":"aggressive"}},
+"source": [
+"Model.where(foo: 1).pluck(:name).uniq { |k| k[0] }",
+""],
+"offenses": []},
+{"spec": "rails/uniq_before_pluck_spec.rb:78", "ruby": "2.7", "config": {"Rails/UniqBeforePluck":{"EnforcedStyle":"aggressive"}},
+"source": [
+"Model.where(foo: 1).pluck(:name).uniq { _1[0] }",
+""],
+"offenses": []}
+]
+}

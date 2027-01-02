@@ -1,0 +1,257 @@
+{
+"cop": "Rails/Pluck",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/pluck_spec.rb:7", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"x.map { |a| a[:foo] }",
+""],
+"corrected": [
+"x.pluck(:foo)",
+""],
+"offenses": [{"at":[1,3,1,21,19],"severity":"convention","message":"Prefer `pluck(:foo)` over `map { |a| a[:foo] }`.","correctable":true,"safe":false,"edits":[[2,21,"pluck(:foo)"]]}]},
+{"spec": "rails/pluck_spec.rb:20", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"x&.map { |a| a[:foo] }",
+""],
+"corrected": [
+"x&.pluck(:foo)",
+""],
+"offenses": [{"at":[1,4,1,22,19],"severity":"convention","message":"Prefer `pluck(:foo)` over `map { |a| a[:foo] }`.","correctable":true,"safe":false,"edits":[[3,22,"pluck(:foo)"]]}]},
+{"spec": "rails/pluck_spec.rb:33", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"x.map { |a| a['foo'] }",
+""],
+"corrected": [
+"x.pluck('foo')",
+""],
+"offenses": [{"at":[1,3,1,22,20],"severity":"convention","message":"Prefer `pluck('foo')` over `map { |a| a['foo'] }`.","correctable":true,"safe":false,"edits":[[2,22,"pluck('foo')"]]}]},
+{"spec": "rails/pluck_spec.rb:46", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"x.map { |a| a[obj.do_something] }",
+""],
+"corrected": [
+"x.pluck(obj.do_something)",
+""],
+"offenses": [{"at":[1,3,1,33,31],"severity":"convention","message":"Prefer `pluck(obj.do_something)` over `map { |a| a[obj.do_something] }`.","correctable":true,"safe":false,"edits":[[2,33,"pluck(obj.do_something)"]]}]},
+{"spec": "rails/pluck_spec.rb:59", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"x.map { |a| b[:foo] }",
+""],
+"offenses": []},
+{"spec": "rails/pluck_spec.rb:67", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"x.map { |a| a[foo...a.to_something] }",
+""],
+"offenses": []},
+{"spec": "rails/pluck_spec.rb:75", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"lvar = do_something",
+"x.map { |id| lvar[id] }",
+""],
+"offenses": []},
+{"spec": "rails/pluck_spec.rb:84", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"x.map { |_, obj| obj['id'] }",
+""],
+"offenses": []},
+{"spec": "rails/pluck_spec.rb:92", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"x.map { |a| a[/regexp/] }",
+""],
+"offenses": []},
+{"spec": "rails/pluck_spec.rb:102", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"x.map { _1[:foo] }",
+""],
+"corrected": [
+"x.pluck(:foo)",
+""],
+"offenses": [{"at":[1,3,1,18,16],"severity":"convention","message":"Prefer `pluck(:foo)` over `map { _1[:foo] }`.","correctable":true,"safe":false,"edits":[[2,18,"pluck(:foo)"]]}]},
+{"spec": "rails/pluck_spec.rb:115", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"x.map { _1[foo..._1.to_something] }",
+""],
+"offenses": []},
+{"spec": "rails/pluck_spec.rb:123", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"x.map { _2['id'] }",
+""],
+"offenses": []},
+{"spec": "rails/pluck_spec.rb:158", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"foo do",
+"  x.map { |a| a[:foo] }",
+"end",
+""],
+"corrected": [
+"foo do",
+"  x.pluck(:foo)",
+"end",
+""],
+"offenses": [{"at":[2,5,2,23,19],"severity":"convention","message":"Prefer `pluck(:foo)` over `map { |a| a[:foo] }`.","correctable":true,"safe":false,"edits":[[11,30,"pluck(:foo)"]]}]},
+{"spec": "rails/pluck_spec.rb:175", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"n.each do |x|",
+"  x.map { |a| a[:foo] }",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/pluck_spec.rb:185", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"n.each do |x|",
+"  do_something",
+"  x.map { |a| a[:foo] }",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/pluck_spec.rb:196", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"n.each do",
+"  _1.map { |a| a[:foo] }",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/pluck_spec.rb:206", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"n.each do",
+"  do_something",
+"  _1.map { |a| a[:foo] }",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/pluck_spec.rb:218", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": [
+"x.map { |a| a[:foo] }",
+""],
+"offenses": []},
+{"spec": "rails/pluck_spec.rb:7", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"x.collect { |a| a[:foo] }",
+""],
+"corrected": [
+"x.pluck(:foo)",
+""],
+"offenses": [{"at":[1,3,1,25,23],"severity":"convention","message":"Prefer `pluck(:foo)` over `collect { |a| a[:foo] }`.","correctable":true,"safe":false,"edits":[[2,25,"pluck(:foo)"]]}]},
+{"spec": "rails/pluck_spec.rb:20", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"x&.collect { |a| a[:foo] }",
+""],
+"corrected": [
+"x&.pluck(:foo)",
+""],
+"offenses": [{"at":[1,4,1,26,23],"severity":"convention","message":"Prefer `pluck(:foo)` over `collect { |a| a[:foo] }`.","correctable":true,"safe":false,"edits":[[3,26,"pluck(:foo)"]]}]},
+{"spec": "rails/pluck_spec.rb:33", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"x.collect { |a| a['foo'] }",
+""],
+"corrected": [
+"x.pluck('foo')",
+""],
+"offenses": [{"at":[1,3,1,26,24],"severity":"convention","message":"Prefer `pluck('foo')` over `collect { |a| a['foo'] }`.","correctable":true,"safe":false,"edits":[[2,26,"pluck('foo')"]]}]},
+{"spec": "rails/pluck_spec.rb:46", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"x.collect { |a| a[obj.do_something] }",
+""],
+"corrected": [
+"x.pluck(obj.do_something)",
+""],
+"offenses": [{"at":[1,3,1,37,35],"severity":"convention","message":"Prefer `pluck(obj.do_something)` over `collect { |a| a[obj.do_something] }`.","correctable":true,"safe":false,"edits":[[2,37,"pluck(obj.do_something)"]]}]},
+{"spec": "rails/pluck_spec.rb:59", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"x.collect { |a| b[:foo] }",
+""],
+"offenses": []},
+{"spec": "rails/pluck_spec.rb:67", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"x.collect { |a| a[foo...a.to_something] }",
+""],
+"offenses": []},
+{"spec": "rails/pluck_spec.rb:75", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"lvar = do_something",
+"x.collect { |id| lvar[id] }",
+""],
+"offenses": []},
+{"spec": "rails/pluck_spec.rb:84", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"x.collect { |_, obj| obj['id'] }",
+""],
+"offenses": []},
+{"spec": "rails/pluck_spec.rb:92", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"x.collect { |a| a[/regexp/] }",
+""],
+"offenses": []},
+{"spec": "rails/pluck_spec.rb:102", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"x.collect { _1[:foo] }",
+""],
+"corrected": [
+"x.pluck(:foo)",
+""],
+"offenses": [{"at":[1,3,1,22,20],"severity":"convention","message":"Prefer `pluck(:foo)` over `collect { _1[:foo] }`.","correctable":true,"safe":false,"edits":[[2,22,"pluck(:foo)"]]}]},
+{"spec": "rails/pluck_spec.rb:115", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"x.collect { _1[foo..._1.to_something] }",
+""],
+"offenses": []},
+{"spec": "rails/pluck_spec.rb:123", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"x.collect { _2['id'] }",
+""],
+"offenses": []},
+{"spec": "rails/pluck_spec.rb:158", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"foo do",
+"  x.collect { |a| a[:foo] }",
+"end",
+""],
+"corrected": [
+"foo do",
+"  x.pluck(:foo)",
+"end",
+""],
+"offenses": [{"at":[2,5,2,27,23],"severity":"convention","message":"Prefer `pluck(:foo)` over `collect { |a| a[:foo] }`.","correctable":true,"safe":false,"edits":[[11,34,"pluck(:foo)"]]}]},
+{"spec": "rails/pluck_spec.rb:175", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"n.each do |x|",
+"  x.collect { |a| a[:foo] }",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/pluck_spec.rb:185", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"n.each do |x|",
+"  do_something",
+"  x.collect { |a| a[:foo] }",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/pluck_spec.rb:196", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"n.each do",
+"  _1.collect { |a| a[:foo] }",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/pluck_spec.rb:206", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"n.each do",
+"  do_something",
+"  _1.collect { |a| a[:foo] }",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/pluck_spec.rb:218", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": [
+"x.collect { |a| a[:foo] }",
+""],
+"offenses": []}
+]
+}

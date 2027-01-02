@@ -1,0 +1,471 @@
+{
+"cop": "Rails/DeprecatedActiveModelErrorsMethods",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Severity": "warning",
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:6", "ruby": "2.7", "file": "/foo/app/models/bar.rb",
+"source": [
+"user.errors[:name] << 'msg'",
+""],
+"corrected": [
+"user.errors.add(:name, 'msg')",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":true,"safe":false,"edits":[[11,27,".add(:name, 'msg')"]]}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:18", "ruby": "2.7", "file": "/foo/app/models/bar.rb",
+"source": [
+"user.errors[:name] = []",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":false}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:29", "ruby": "2.7", "file": "/foo/app/models/bar.rb",
+"source": [
+"user.errors[:name].clear",
+""],
+"corrected": [
+"user.errors.delete(:name)",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":true,"safe":false,"edits":[[11,24,".delete(:name)"]]}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:43", "ruby": "2.7", "file": "/foo/app/models/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"user = create_user",
+"user.errors.keys",
+""],
+"corrected": [
+"user = create_user",
+"user.errors.attribute_names",
+""],
+"offenses": [{"at":[2,1,2,16,16],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":true,"safe":false,"edits":[[30,35,".attribute_names"]]}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:56", "ruby": "2.7", "file": "/foo/app/models/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"user.errors.keys.include?(:name)",
+""],
+"corrected": [
+"user.errors.attribute_names.include?(:name)",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":true,"safe":false,"edits":[[11,16,".attribute_names"]]}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:69", "ruby": "2.7", "file": "/foo/app/models/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"user.errors.values",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":false}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:80", "ruby": "2.7", "file": "/foo/app/models/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"user.errors.to_h",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":false}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:91", "ruby": "2.7", "file": "/foo/app/models/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"user.errors.to_xml",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":false}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:104", "ruby": "2.7", "file": "/foo/app/models/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"user = create_user",
+"user.errors.keys",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:111", "ruby": "2.7", "file": "/foo/app/models/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"user.errors.keys.include?(:name)",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:119", "ruby": "2.7", "file": "/foo/app/models/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"user.errors.values",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:127", "ruby": "2.7", "file": "/foo/app/models/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"user.errors.to_h",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:135", "ruby": "2.7", "file": "/foo/app/models/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"user.errors.to_xml",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:145", "ruby": "2.7", "file": "/foo/app/models/bar.rb",
+"source": [
+"user.errors.messages[:name] << 'msg'",
+""],
+"corrected": [
+"user.errors.add(:name, 'msg')",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":true,"safe":false,"edits":[[11,36,".add(:name, 'msg')"]]}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:157", "ruby": "2.7", "file": "/foo/app/models/bar.rb",
+"source": [
+"user.errors.messages[:name] = []",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":false}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:168", "ruby": "2.7", "file": "/foo/app/models/bar.rb",
+"source": [
+"user.errors.messages[:name].clear",
+""],
+"corrected": [
+"user.errors.delete(:name)",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":true,"safe":false,"edits":[[11,33,".delete(:name)"]]}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:181", "ruby": "2.7", "file": "/foo/app/models/bar.rb",
+"source": [
+"errors.messages[:name].present?",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:190", "ruby": "2.7", "file": "/foo/app/models/bar.rb",
+"source": [
+"user.errors.details[:name] << {}",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":false}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:200", "ruby": "2.7", "file": "/foo/app/models/bar.rb",
+"source": [
+"user.errors.details[:name] = []",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":false}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:211", "ruby": "2.7", "file": "/foo/app/models/bar.rb",
+"source": [
+"user.errors.details[:name].clear",
+""],
+"corrected": [
+"user.errors.delete(:name)",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":true,"safe":false,"edits":[[11,32,".delete(:name)"]]}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:224", "ruby": "2.7", "file": "/foo/app/models/bar.rb",
+"source": [
+"errors.details[:name].present?",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:252", "ruby": "2.7", "file": "/foo/app/models/bar.rb",
+"source": [
+"errors[:name] << 'msg'",
+""],
+"corrected": [
+"errors.add(:name, 'msg')",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":true,"safe":false,"edits":[[6,22,".add(:name, 'msg')"]]}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:264", "ruby": "2.7", "file": "/foo/app/models/bar.rb",
+"source": [
+"errors[:name] = []",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":false}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:275", "ruby": "2.7", "file": "/foo/app/models/bar.rb",
+"source": [
+"errors[:name].clear",
+""],
+"corrected": [
+"errors.delete(:name)",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":true,"safe":false,"edits":[[6,19,".delete(:name)"]]}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:289", "ruby": "2.7", "file": "/foo/app/models/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"errors.keys",
+""],
+"corrected": [
+"errors.attribute_names",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":true,"safe":false,"edits":[[6,11,".attribute_names"]]}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:302", "ruby": "2.7", "file": "/foo/app/models/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"errors.values",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":false}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:313", "ruby": "2.7", "file": "/foo/app/models/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"errors.to_h",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":false}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:324", "ruby": "2.7", "file": "/foo/app/models/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"errors.to_xml",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":false}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:337", "ruby": "2.7", "file": "/foo/app/models/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"errors.keys",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:370", "ruby": "2.7", "file": "/foo/app/models/bar.rb",
+"source": [
+"errors[:name].present?",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:379", "ruby": "2.7", "file": "/foo/app/models/bar.rb",
+"source": [
+"errors.messages[:name] << 'msg'",
+""],
+"corrected": [
+"errors.add(:name, 'msg')",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":true,"safe":false,"edits":[[6,31,".add(:name, 'msg')"]]}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:391", "ruby": "2.7", "file": "/foo/app/models/bar.rb",
+"source": [
+"errors.messages[:name] = []",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":false}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:402", "ruby": "2.7", "file": "/foo/app/models/bar.rb",
+"source": [
+"errors.messages[:name].clear",
+""],
+"corrected": [
+"errors.delete(:name)",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":true,"safe":false,"edits":[[6,28,".delete(:name)"]]}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:415", "ruby": "2.7", "file": "/foo/app/models/bar.rb",
+"source": [
+"errors.messages[:name].keys",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:432", "ruby": "2.7", "file": "/foo/app/models/bar.rb",
+"source": [
+"errors.details[:name] << {}",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":false}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:442", "ruby": "2.7", "file": "/foo/app/models/bar.rb",
+"source": [
+"errors.details[:name] = []",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":false}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:453", "ruby": "2.7", "file": "/foo/app/models/bar.rb",
+"source": [
+"errors.details[:name].clear",
+""],
+"corrected": [
+"errors.delete(:name)",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":true,"safe":false,"edits":[[6,27,".delete(:name)"]]}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:466", "ruby": "2.7", "file": "/foo/app/models/bar.rb",
+"source": [
+"errors.details[:name].keys",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:6", "ruby": "2.7", "file": "/foo/app/lib/bar.rb",
+"source": [
+"user.errors[:name] << 'msg'",
+""],
+"corrected": [
+"user.errors.add(:name, 'msg')",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":true,"safe":false,"edits":[[11,27,".add(:name, 'msg')"]]}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:18", "ruby": "2.7", "file": "/foo/app/lib/bar.rb",
+"source": [
+"user.errors[:name] = []",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":false}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:29", "ruby": "2.7", "file": "/foo/app/lib/bar.rb",
+"source": [
+"user.errors[:name].clear",
+""],
+"corrected": [
+"user.errors.delete(:name)",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":true,"safe":false,"edits":[[11,24,".delete(:name)"]]}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:43", "ruby": "2.7", "file": "/foo/app/lib/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"user = create_user",
+"user.errors.keys",
+""],
+"corrected": [
+"user = create_user",
+"user.errors.attribute_names",
+""],
+"offenses": [{"at":[2,1,2,16,16],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":true,"safe":false,"edits":[[30,35,".attribute_names"]]}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:56", "ruby": "2.7", "file": "/foo/app/lib/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"user.errors.keys.include?(:name)",
+""],
+"corrected": [
+"user.errors.attribute_names.include?(:name)",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":true,"safe":false,"edits":[[11,16,".attribute_names"]]}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:69", "ruby": "2.7", "file": "/foo/app/lib/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"user.errors.values",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":false}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:80", "ruby": "2.7", "file": "/foo/app/lib/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"user.errors.to_h",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":false}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:91", "ruby": "2.7", "file": "/foo/app/lib/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"user.errors.to_xml",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":false}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:104", "ruby": "2.7", "file": "/foo/app/lib/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"user = create_user",
+"user.errors.keys",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:111", "ruby": "2.7", "file": "/foo/app/lib/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"user.errors.keys.include?(:name)",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:119", "ruby": "2.7", "file": "/foo/app/lib/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"user.errors.values",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:127", "ruby": "2.7", "file": "/foo/app/lib/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"user.errors.to_h",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:135", "ruby": "2.7", "file": "/foo/app/lib/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"user.errors.to_xml",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:145", "ruby": "2.7", "file": "/foo/app/lib/bar.rb",
+"source": [
+"user.errors.messages[:name] << 'msg'",
+""],
+"corrected": [
+"user.errors.add(:name, 'msg')",
+""],
+"offenses": [{"at":[1,1,1,36,36],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":true,"safe":false,"edits":[[11,36,".add(:name, 'msg')"]]}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:157", "ruby": "2.7", "file": "/foo/app/lib/bar.rb",
+"source": [
+"user.errors.messages[:name] = []",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":false}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:168", "ruby": "2.7", "file": "/foo/app/lib/bar.rb",
+"source": [
+"user.errors.messages[:name].clear",
+""],
+"corrected": [
+"user.errors.delete(:name)",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":true,"safe":false,"edits":[[11,33,".delete(:name)"]]}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:181", "ruby": "2.7", "file": "/foo/app/lib/bar.rb",
+"source": [
+"errors.messages[:name].present?",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:190", "ruby": "2.7", "file": "/foo/app/lib/bar.rb",
+"source": [
+"user.errors.details[:name] << {}",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":false}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:200", "ruby": "2.7", "file": "/foo/app/lib/bar.rb",
+"source": [
+"user.errors.details[:name] = []",
+""],
+"offenses": [{"at":[1,1,1,31,31],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":false}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:211", "ruby": "2.7", "file": "/foo/app/lib/bar.rb",
+"source": [
+"user.errors.details[:name].clear",
+""],
+"corrected": [
+"user.errors.delete(:name)",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"warning","message":"Avoid manipulating ActiveModel errors as hash directly.","correctable":true,"safe":false,"edits":[[11,32,".delete(:name)"]]}]},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:224", "ruby": "2.7", "file": "/foo/app/lib/bar.rb",
+"source": [
+"errors.details[:name].present?",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:252", "ruby": "2.7", "file": "/foo/app/lib/bar.rb",
+"source": [
+"errors[:name] << 'msg'",
+"",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:264", "ruby": "2.7", "file": "/foo/app/lib/bar.rb",
+"source": [
+"errors[:name] = []",
+"",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:275", "ruby": "2.7", "file": "/foo/app/lib/bar.rb",
+"source": [
+"errors[:name].clear",
+"",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:289", "ruby": "2.7", "file": "/foo/app/lib/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"errors.keys",
+"",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:302", "ruby": "2.7", "file": "/foo/app/lib/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"errors.values",
+"",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:313", "ruby": "2.7", "file": "/foo/app/lib/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"errors.to_h",
+"",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:324", "ruby": "2.7", "file": "/foo/app/lib/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"errors.to_xml",
+"",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:337", "ruby": "2.7", "file": "/foo/app/lib/bar.rb", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"errors.keys",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:370", "ruby": "2.7", "file": "/foo/app/lib/bar.rb",
+"source": [
+"errors[:name].present?",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:379", "ruby": "2.7", "file": "/foo/app/lib/bar.rb",
+"source": [
+"errors.messages[:name] << 'msg'",
+"",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:391", "ruby": "2.7", "file": "/foo/app/lib/bar.rb",
+"source": [
+"errors.messages[:name] = []",
+"",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:402", "ruby": "2.7", "file": "/foo/app/lib/bar.rb",
+"source": [
+"errors.messages[:name].clear",
+"",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:415", "ruby": "2.7", "file": "/foo/app/lib/bar.rb",
+"source": [
+"errors.messages[:name].keys",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:432", "ruby": "2.7", "file": "/foo/app/lib/bar.rb",
+"source": [
+"errors.details[:name] << {}",
+"",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:442", "ruby": "2.7", "file": "/foo/app/lib/bar.rb",
+"source": [
+"errors.details[:name] = []",
+"",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:453", "ruby": "2.7", "file": "/foo/app/lib/bar.rb",
+"source": [
+"errors.details[:name].clear",
+"",
+""],
+"offenses": []},
+{"spec": "rails/deprecated_active_model_errors_methods_spec.rb:466", "ruby": "2.7", "file": "/foo/app/lib/bar.rb",
+"source": [
+"errors.details[:name].keys",
+""],
+"offenses": []}
+]
+}

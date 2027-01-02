@@ -1,0 +1,180 @@
+{
+"cop": "Rails/MailerName",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"Include": ["**/app/mailers/**/*.rb"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/mailer_name_spec.rb:11", "ruby": "2.7",
+"source": [
+"class User < ::ActionMailer::Base",
+"end",
+""],
+"corrected": [
+"class UserMailer < ::ActionMailer::Base",
+"end",
+""],
+"offenses": [{"at":[1,7,1,10,4],"severity":"convention","message":"Mailer should end with `Mailer` suffix.","correctable":true,"safe":false,"edits":[[6,10,"UserMailer"]]}]},
+{"spec": "rails/mailer_name_spec.rb:24", "ruby": "2.7",
+"source": [
+"class UserMailer < ::ActionMailer::Base",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/mailer_name_spec.rb:33", "ruby": "2.7",
+"source": [
+"User = Class.new(::ActionMailer::Base)",
+""],
+"corrected": [
+"UserMailer = Class.new(::ActionMailer::Base)",
+""],
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Mailer should end with `Mailer` suffix.","correctable":true,"safe":false,"edits":[[0,4,"UserMailer"]]}]},
+{"spec": "rails/mailer_name_spec.rb:44", "ruby": "2.7",
+"source": [
+"UserMailer = Class.new(::ActionMailer::Base)",
+""],
+"offenses": []},
+{"spec": "rails/mailer_name_spec.rb:52", "ruby": "2.7",
+"source": [
+"User = ::Class.new(::ActionMailer::Base)",
+""],
+"corrected": [
+"UserMailer = ::Class.new(::ActionMailer::Base)",
+""],
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Mailer should end with `Mailer` suffix.","correctable":true,"safe":false,"edits":[[0,4,"UserMailer"]]}]},
+{"spec": "rails/mailer_name_spec.rb:63", "ruby": "2.7",
+"source": [
+"UserMailer = ::Class.new(::ActionMailer::Base)",
+""],
+"offenses": []},
+{"spec": "rails/mailer_name_spec.rb:11", "ruby": "2.7",
+"source": [
+"class User < ::ApplicationMailer",
+"end",
+""],
+"corrected": [
+"class UserMailer < ::ApplicationMailer",
+"end",
+""],
+"offenses": [{"at":[1,7,1,10,4],"severity":"convention","message":"Mailer should end with `Mailer` suffix.","correctable":true,"safe":false,"edits":[[6,10,"UserMailer"]]}]},
+{"spec": "rails/mailer_name_spec.rb:24", "ruby": "2.7",
+"source": [
+"class UserMailer < ::ApplicationMailer",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/mailer_name_spec.rb:33", "ruby": "2.7",
+"source": [
+"User = Class.new(::ApplicationMailer)",
+""],
+"corrected": [
+"UserMailer = Class.new(::ApplicationMailer)",
+""],
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Mailer should end with `Mailer` suffix.","correctable":true,"safe":false,"edits":[[0,4,"UserMailer"]]}]},
+{"spec": "rails/mailer_name_spec.rb:44", "ruby": "2.7",
+"source": [
+"UserMailer = Class.new(::ApplicationMailer)",
+""],
+"offenses": []},
+{"spec": "rails/mailer_name_spec.rb:52", "ruby": "2.7",
+"source": [
+"User = ::Class.new(::ApplicationMailer)",
+""],
+"corrected": [
+"UserMailer = ::Class.new(::ApplicationMailer)",
+""],
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Mailer should end with `Mailer` suffix.","correctable":true,"safe":false,"edits":[[0,4,"UserMailer"]]}]},
+{"spec": "rails/mailer_name_spec.rb:63", "ruby": "2.7",
+"source": [
+"UserMailer = ::Class.new(::ApplicationMailer)",
+""],
+"offenses": []},
+{"spec": "rails/mailer_name_spec.rb:11", "ruby": "2.7",
+"source": [
+"class User < ActionMailer::Base",
+"end",
+""],
+"corrected": [
+"class UserMailer < ActionMailer::Base",
+"end",
+""],
+"offenses": [{"at":[1,7,1,10,4],"severity":"convention","message":"Mailer should end with `Mailer` suffix.","correctable":true,"safe":false,"edits":[[6,10,"UserMailer"]]}]},
+{"spec": "rails/mailer_name_spec.rb:24", "ruby": "2.7",
+"source": [
+"class UserMailer < ActionMailer::Base",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/mailer_name_spec.rb:33", "ruby": "2.7",
+"source": [
+"User = Class.new(ActionMailer::Base)",
+""],
+"corrected": [
+"UserMailer = Class.new(ActionMailer::Base)",
+""],
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Mailer should end with `Mailer` suffix.","correctable":true,"safe":false,"edits":[[0,4,"UserMailer"]]}]},
+{"spec": "rails/mailer_name_spec.rb:44", "ruby": "2.7",
+"source": [
+"UserMailer = Class.new(ActionMailer::Base)",
+""],
+"offenses": []},
+{"spec": "rails/mailer_name_spec.rb:52", "ruby": "2.7",
+"source": [
+"User = ::Class.new(ActionMailer::Base)",
+""],
+"corrected": [
+"UserMailer = ::Class.new(ActionMailer::Base)",
+""],
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Mailer should end with `Mailer` suffix.","correctable":true,"safe":false,"edits":[[0,4,"UserMailer"]]}]},
+{"spec": "rails/mailer_name_spec.rb:63", "ruby": "2.7",
+"source": [
+"UserMailer = ::Class.new(ActionMailer::Base)",
+""],
+"offenses": []},
+{"spec": "rails/mailer_name_spec.rb:11", "ruby": "2.7",
+"source": [
+"class User < ApplicationMailer",
+"end",
+""],
+"corrected": [
+"class UserMailer < ApplicationMailer",
+"end",
+""],
+"offenses": [{"at":[1,7,1,10,4],"severity":"convention","message":"Mailer should end with `Mailer` suffix.","correctable":true,"safe":false,"edits":[[6,10,"UserMailer"]]}]},
+{"spec": "rails/mailer_name_spec.rb:24", "ruby": "2.7",
+"source": [
+"class UserMailer < ApplicationMailer",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/mailer_name_spec.rb:33", "ruby": "2.7",
+"source": [
+"User = Class.new(ApplicationMailer)",
+""],
+"corrected": [
+"UserMailer = Class.new(ApplicationMailer)",
+""],
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Mailer should end with `Mailer` suffix.","correctable":true,"safe":false,"edits":[[0,4,"UserMailer"]]}]},
+{"spec": "rails/mailer_name_spec.rb:44", "ruby": "2.7",
+"source": [
+"UserMailer = Class.new(ApplicationMailer)",
+""],
+"offenses": []},
+{"spec": "rails/mailer_name_spec.rb:52", "ruby": "2.7",
+"source": [
+"User = ::Class.new(ApplicationMailer)",
+""],
+"corrected": [
+"UserMailer = ::Class.new(ApplicationMailer)",
+""],
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Mailer should end with `Mailer` suffix.","correctable":true,"safe":false,"edits":[[0,4,"UserMailer"]]}]},
+{"spec": "rails/mailer_name_spec.rb:63", "ruby": "2.7",
+"source": [
+"UserMailer = ::Class.new(ApplicationMailer)",
+""],
+"offenses": []}
+]
+}

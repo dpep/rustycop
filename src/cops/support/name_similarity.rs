@@ -5,6 +5,12 @@
 
 /// The name most like `name`, if any is close.
 pub fn find_similar_name<'a>(name: &str, known: &[&'a str]) -> Option<&'a str> {
+    similar_names(name, known).first().copied()
+}
+
+/// `DidYouMean::SpellChecker#correct`: all names that `name` may be a typing error for, or else
+/// one that is spelled much like it. The closest comes first.
+pub fn similar_names<'a>(name: &str, known: &[&'a str]) -> Vec<&'a str> {
     let input = normalize(name);
     let length = input.chars().count();
     let threshold = if length > 3 { 0.834 } else { 0.77 };
@@ -18,12 +24,16 @@ pub fn find_similar_name<'a>(name: &str, known: &[&'a str]) -> Option<&'a str> {
     close.reverse();
 
     let distance = |other: &str| levenshtein(&normalize(other), &input);
-    let mistyped = length.div_ceil(4);
     let misspelled = |other: &str| length.min(normalize(other).chars().count());
     let names = || close.iter().map(|(_, other)| *other);
-    names()
-        .find(|other| distance(other) <= mistyped)
-        .or_else(|| names().find(|other| distance(other) < misspelled(other)))
+    let mistyped: Vec<&str> = names()
+        .filter(|other| distance(other) <= length.div_ceil(4))
+        .collect();
+    if !mistyped.is_empty() {
+        return mistyped;
+    }
+    let similar = names().find(|other| distance(other) < misspelled(other));
+    similar.into_iter().collect()
 }
 
 fn normalize(name: &str) -> String {

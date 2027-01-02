@@ -1,0 +1,134 @@
+{
+"cop": "Rails/ApplicationRecord",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"Exclude": ["/project/db/**/*.rb"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/application_record_spec.rb:5", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": [
+"class ApplicationRecord < ActiveRecord::Base; end",
+""],
+"offenses": []},
+{"spec": "rails/application_record_spec.rb:11", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": [
+"class MyModel < ActiveRecord::Base; end",
+""],
+"offenses": []},
+{"spec": "rails/application_record_spec.rb:17", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": ["class MyModel < ActiveRecord::Base; end"],
+"offenses": []},
+{"spec": "rails/application_record_spec.rb:21", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": [
+"module Nested",
+"  class MyModel < ActiveRecord::Base; end",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/application_record_spec.rb:29", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": [
+"class Nested::MyModel < ActiveRecord::Base; end",
+""],
+"offenses": []},
+{"spec": "rails/application_record_spec.rb:35", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": ["MyModel = Class.new(ActiveRecord::Base)"],
+"offenses": []},
+{"spec": "rails/application_record_spec.rb:39", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": ["Nested::MyModel = Class.new(ActiveRecord::Base)"],
+"offenses": []},
+{"spec": "rails/application_record_spec.rb:43", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": ["Class.new(ActiveRecord::Base) {}"],
+"offenses": []},
+{"spec": "rails/application_record_spec.rb:47", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": ["ApplicationRecord = Class.new(ActiveRecord::Base)"],
+"offenses": []},
+{"spec": "rails/application_record_spec.rb:53", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"class ApplicationRecord < ActiveRecord::Base",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/application_record_spec.rb:60", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"class MyModel < ActiveRecord::Base",
+"end",
+""],
+"corrected": [
+"class MyModel < ApplicationRecord",
+"end",
+""],
+"offenses": [{"at":[1,17,1,34,18],"severity":"convention","message":"Models should subclass `ApplicationRecord`.","correctable":true,"safe":false,"edits":[[16,34,"ApplicationRecord"]]}]},
+{"spec": "rails/application_record_spec.rb:73", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"class MyModel < ::ActiveRecord::Base",
+"end",
+""],
+"corrected": [
+"class MyModel < ApplicationRecord",
+"end",
+""],
+"offenses": [{"at":[1,17,1,36,20],"severity":"convention","message":"Models should subclass `ApplicationRecord`.","correctable":true,"safe":false,"edits":[[16,36,"ApplicationRecord"]]}]},
+{"spec": "rails/application_record_spec.rb:86", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"class MyModel < ActiveRecord::Base; end",
+""],
+"corrected": [
+"class MyModel < ApplicationRecord; end",
+""],
+"offenses": [{"at":[1,17,1,34,18],"severity":"convention","message":"Models should subclass `ApplicationRecord`.","correctable":true,"safe":false,"edits":[[16,34,"ApplicationRecord"]]}]},
+{"spec": "rails/application_record_spec.rb:97", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"module Nested",
+"  class MyModel < ActiveRecord::Base",
+"  end",
+"end",
+""],
+"corrected": [
+"module Nested",
+"  class MyModel < ApplicationRecord",
+"  end",
+"end",
+""],
+"offenses": [{"at":[2,19,2,36,18],"severity":"convention","message":"Models should subclass `ApplicationRecord`.","correctable":true,"safe":false,"edits":[[32,50,"ApplicationRecord"]]}]},
+{"spec": "rails/application_record_spec.rb:114", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"class Nested::MyModel < ActiveRecord::Base",
+"end",
+""],
+"corrected": [
+"class Nested::MyModel < ApplicationRecord",
+"end",
+""],
+"offenses": [{"at":[1,25,1,42,18],"severity":"convention","message":"Models should subclass `ApplicationRecord`.","correctable":true,"safe":false,"edits":[[24,42,"ApplicationRecord"]]}]},
+{"spec": "rails/application_record_spec.rb:127", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"MyModel = Class.new(ActiveRecord::Base)",
+""],
+"corrected": [
+"MyModel = Class.new(ApplicationRecord)",
+""],
+"offenses": [{"at":[1,21,1,38,18],"severity":"convention","message":"Models should subclass `ApplicationRecord`.","correctable":true,"safe":false,"edits":[[20,38,"ApplicationRecord"]]}]},
+{"spec": "rails/application_record_spec.rb:138", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"Nested::MyModel = Class.new(ActiveRecord::Base)",
+""],
+"corrected": [
+"Nested::MyModel = Class.new(ApplicationRecord)",
+""],
+"offenses": [{"at":[1,29,1,46,18],"severity":"convention","message":"Models should subclass `ApplicationRecord`.","correctable":true,"safe":false,"edits":[[28,46,"ApplicationRecord"]]}]},
+{"spec": "rails/application_record_spec.rb:149", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"Class.new(ActiveRecord::Base) {}",
+""],
+"corrected": [
+"Class.new(ApplicationRecord) {}",
+""],
+"offenses": [{"at":[1,11,1,28,18],"severity":"convention","message":"Models should subclass `ApplicationRecord`.","correctable":true,"safe":false,"edits":[[10,28,"ApplicationRecord"]]}]},
+{"spec": "rails/application_record_spec.rb:160", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": ["ApplicationRecord = Class.new(ActiveRecord::Base)"],
+"offenses": []}
+]
+}

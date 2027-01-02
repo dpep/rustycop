@@ -1,0 +1,189 @@
+{
+"cop": "Rails/EnumHash",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Include": ["**/app/models/**/*.rb"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/enum_hash_spec.rb:97", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"enum :status, [:old, :\"very active\", \"is archived\", 42]",
+""],
+"corrected": [
+"enum :status, {:old => 0, :\"very active\" => 1, \"is archived\" => 2, 42 => 3}",
+""],
+"offenses": [{"at":[1,15,1,55,41],"severity":"convention","message":"Enum defined as an array found in `status` enum declaration. Use hash syntax instead.","correctable":true,"safe":true,"edits":[[14,55,"{:old => 0, :\"very active\" => 1, \"is archived\" => 2, 42 => 3}"]]}]},
+{"spec": "rails/enum_hash_spec.rb:108", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"enum :status, [OLD, ACTIVE]",
+""],
+"corrected": [
+"enum :status, {OLD => 0, ACTIVE => 1}",
+""],
+"offenses": [{"at":[1,15,1,27,13],"severity":"convention","message":"Enum defined as an array found in `status` enum declaration. Use hash syntax instead.","correctable":true,"safe":true,"edits":[[14,27,"{OLD => 0, ACTIVE => 1}"]]}]},
+{"spec": "rails/enum_hash_spec.rb:119", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"enum :status, [STATUS::OLD, STATUS::ACTIVE]",
+""],
+"corrected": [
+"enum :status, {STATUS::OLD => 0, STATUS::ACTIVE => 1}",
+""],
+"offenses": [{"at":[1,15,1,43,29],"severity":"convention","message":"Enum defined as an array found in `status` enum declaration. Use hash syntax instead.","correctable":true,"safe":true,"edits":[[14,43,"{STATUS::OLD => 0, STATUS::ACTIVE => 1}"]]}]},
+{"spec": "rails/enum_hash_spec.rb:130", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"enum :status, %w[active archived]",
+""],
+"corrected": [
+"enum :status, {\"active\" => 0, \"archived\" => 1}",
+""],
+"offenses": [{"at":[1,15,1,33,19],"severity":"convention","message":"Enum defined as an array found in `status` enum declaration. Use hash syntax instead.","correctable":true,"safe":true,"edits":[[14,33,"{\"active\" => 0, \"archived\" => 1}"]]}]},
+{"spec": "rails/enum_hash_spec.rb:141", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"enum :status, %w(active archived)",
+""],
+"corrected": [
+"enum :status, {\"active\" => 0, \"archived\" => 1}",
+""],
+"offenses": [{"at":[1,15,1,33,19],"severity":"convention","message":"Enum defined as an array found in `status` enum declaration. Use hash syntax instead.","correctable":true,"safe":true,"edits":[[14,33,"{\"active\" => 0, \"archived\" => 1}"]]}]},
+{"spec": "rails/enum_hash_spec.rb:152", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"enum :status, %i[active archived]",
+""],
+"corrected": [
+"enum :status, {:active => 0, :archived => 1}",
+""],
+"offenses": [{"at":[1,15,1,33,19],"severity":"convention","message":"Enum defined as an array found in `status` enum declaration. Use hash syntax instead.","correctable":true,"safe":true,"edits":[[14,33,"{:active => 0, :archived => 1}"]]}]},
+{"spec": "rails/enum_hash_spec.rb:163", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"enum :status, %i(active archived)",
+""],
+"corrected": [
+"enum :status, {:active => 0, :archived => 1}",
+""],
+"offenses": [{"at":[1,15,1,33,19],"severity":"convention","message":"Enum defined as an array found in `status` enum declaration. Use hash syntax instead.","correctable":true,"safe":true,"edits":[[14,33,"{:active => 0, :archived => 1}"]]}]},
+{"spec": "rails/enum_hash_spec.rb:59", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"enum :status, [:active, :archived]",
+""],
+"corrected": [
+"enum :status, {:active => 0, :archived => 1}",
+""],
+"offenses": [{"at":[1,15,1,34,20],"severity":"convention","message":"Enum defined as an array found in `status` enum declaration. Use hash syntax instead.","correctable":true,"safe":true,"edits":[[14,34,"{:active => 0, :archived => 1}"]]}]},
+{"spec": "rails/enum_hash_spec.rb:72", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"enum \"status\", %i[active archived]",
+""],
+"corrected": [
+"enum \"status\", {:active => 0, :archived => 1}",
+""],
+"offenses": [{"at":[1,16,1,34,19],"severity":"convention","message":"Enum defined as an array found in `status` enum declaration. Use hash syntax instead.","correctable":true,"safe":true,"edits":[[15,34,"{:active => 0, :archived => 1}"]]}]},
+{"spec": "rails/enum_hash_spec.rb:85", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"enum KEY, %i[active archived]",
+""],
+"corrected": [
+"enum KEY, {:active => 0, :archived => 1}",
+""],
+"offenses": [{"at":[1,11,1,29,19],"severity":"convention","message":"Enum defined as an array found in `KEY` enum declaration. Use hash syntax instead.","correctable":true,"safe":true,"edits":[[10,29,"{:active => 0, :archived => 1}"]]}]},
+{"spec": "rails/enum_hash_spec.rb:176", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": ["enum :status, { active: 0, archived: 1 }"],
+"offenses": []},
+{"spec": "rails/enum_hash_spec.rb:291", "ruby": "2.7",
+"source": [
+"enum status: [:old, :\"very active\", \"is archived\", 42]",
+""],
+"corrected": [
+"enum status: {:old => 0, :\"very active\" => 1, \"is archived\" => 2, 42 => 3}",
+""],
+"offenses": [{"at":[1,14,1,54,41],"severity":"convention","message":"Enum defined as an array found in `status` enum declaration. Use hash syntax instead.","correctable":true,"safe":true,"edits":[[13,54,"{:old => 0, :\"very active\" => 1, \"is archived\" => 2, 42 => 3}"]]}]},
+{"spec": "rails/enum_hash_spec.rb:302", "ruby": "2.7",
+"source": [
+"enum status: [OLD, ACTIVE]",
+""],
+"corrected": [
+"enum status: {OLD => 0, ACTIVE => 1}",
+""],
+"offenses": [{"at":[1,14,1,26,13],"severity":"convention","message":"Enum defined as an array found in `status` enum declaration. Use hash syntax instead.","correctable":true,"safe":true,"edits":[[13,26,"{OLD => 0, ACTIVE => 1}"]]}]},
+{"spec": "rails/enum_hash_spec.rb:313", "ruby": "2.7",
+"source": [
+"enum status: [STATUS::OLD, STATUS::ACTIVE]",
+""],
+"corrected": [
+"enum status: {STATUS::OLD => 0, STATUS::ACTIVE => 1}",
+""],
+"offenses": [{"at":[1,14,1,42,29],"severity":"convention","message":"Enum defined as an array found in `status` enum declaration. Use hash syntax instead.","correctable":true,"safe":true,"edits":[[13,42,"{STATUS::OLD => 0, STATUS::ACTIVE => 1}"]]}]},
+{"spec": "rails/enum_hash_spec.rb:324", "ruby": "2.7",
+"source": [
+"enum status: %w[active archived]",
+""],
+"corrected": [
+"enum status: {\"active\" => 0, \"archived\" => 1}",
+""],
+"offenses": [{"at":[1,14,1,32,19],"severity":"convention","message":"Enum defined as an array found in `status` enum declaration. Use hash syntax instead.","correctable":true,"safe":true,"edits":[[13,32,"{\"active\" => 0, \"archived\" => 1}"]]}]},
+{"spec": "rails/enum_hash_spec.rb:335", "ruby": "2.7",
+"source": [
+"enum status: %w(active archived)",
+""],
+"corrected": [
+"enum status: {\"active\" => 0, \"archived\" => 1}",
+""],
+"offenses": [{"at":[1,14,1,32,19],"severity":"convention","message":"Enum defined as an array found in `status` enum declaration. Use hash syntax instead.","correctable":true,"safe":true,"edits":[[13,32,"{\"active\" => 0, \"archived\" => 1}"]]}]},
+{"spec": "rails/enum_hash_spec.rb:346", "ruby": "2.7",
+"source": [
+"enum status: %i[active archived]",
+""],
+"corrected": [
+"enum status: {:active => 0, :archived => 1}",
+""],
+"offenses": [{"at":[1,14,1,32,19],"severity":"convention","message":"Enum defined as an array found in `status` enum declaration. Use hash syntax instead.","correctable":true,"safe":true,"edits":[[13,32,"{:active => 0, :archived => 1}"]]}]},
+{"spec": "rails/enum_hash_spec.rb:357", "ruby": "2.7",
+"source": [
+"enum status: %i(active archived)",
+""],
+"corrected": [
+"enum status: {:active => 0, :archived => 1}",
+""],
+"offenses": [{"at":[1,14,1,32,19],"severity":"convention","message":"Enum defined as an array found in `status` enum declaration. Use hash syntax instead.","correctable":true,"safe":true,"edits":[[13,32,"{:active => 0, :archived => 1}"]]}]},
+{"spec": "rails/enum_hash_spec.rb:237", "ruby": "2.7",
+"source": [
+"enum status: [:active, :archived]",
+""],
+"corrected": [
+"enum status: {:active => 0, :archived => 1}",
+""],
+"offenses": [{"at":[1,14,1,33,20],"severity":"convention","message":"Enum defined as an array found in `status` enum declaration. Use hash syntax instead.","correctable":true,"safe":true,"edits":[[13,33,"{:active => 0, :archived => 1}"]]}]},
+{"spec": "rails/enum_hash_spec.rb:250", "ruby": "2.7",
+"source": [
+"enum \"status\" => %i[active archived]",
+""],
+"corrected": [
+"enum \"status\" => {:active => 0, :archived => 1}",
+""],
+"offenses": [{"at":[1,18,1,36,19],"severity":"convention","message":"Enum defined as an array found in `status` enum declaration. Use hash syntax instead.","correctable":true,"safe":true,"edits":[[17,36,"{:active => 0, :archived => 1}"]]}]},
+{"spec": "rails/enum_hash_spec.rb:263", "ruby": "2.7",
+"source": [
+"enum KEY => %i[active archived]",
+""],
+"corrected": [
+"enum KEY => {:active => 0, :archived => 1}",
+""],
+"offenses": [{"at":[1,13,1,31,19],"severity":"convention","message":"Enum defined as an array found in `KEY` enum declaration. Use hash syntax instead.","correctable":true,"safe":true,"edits":[[12,31,"{:active => 0, :archived => 1}"]]}]},
+{"spec": "rails/enum_hash_spec.rb:276", "ruby": "2.7",
+"source": [
+"enum status: %i[active archived],",
+"     role: %i[owner member guest]",
+""],
+"corrected": [
+"enum status: {:active => 0, :archived => 1},",
+"     role: {:owner => 0, :member => 1, :guest => 2}",
+""],
+"offenses": [
+{"at":[1,14,1,32,19],"severity":"convention","message":"Enum defined as an array found in `status` enum declaration. Use hash syntax instead.","correctable":true,"safe":true,"edits":[[13,32,"{:active => 0, :archived => 1}"]]},
+{"at":[2,12,2,33,22],"severity":"convention","message":"Enum defined as an array found in `role` enum declaration. Use hash syntax instead.","correctable":true,"safe":true,"edits":[[45,67,"{:owner => 0, :member => 1, :guest => 2}"]]}]},
+{"spec": "rails/enum_hash_spec.rb:370", "ruby": "2.7",
+"source": ["enum status: { active: 0, archived: 1 }"],
+"offenses": []}
+]
+}

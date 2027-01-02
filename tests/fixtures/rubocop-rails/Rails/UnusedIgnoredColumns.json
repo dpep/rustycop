@@ -1,0 +1,46 @@
+{
+"cop": "Rails/UnusedIgnoredColumns",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Include": ["**/app/models/**/*.rb"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/unused_ignored_columns_spec.rb:5", "ruby": "2.7",
+"source": [
+"class User < ApplicationRecord",
+"  self.ignored_columns = [:real_name]",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/unused_ignored_columns_spec.rb:37", "ruby": "2.7",
+"source": [
+"module Abc",
+"  self.ignored_columns = [:real_name]",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/unused_ignored_columns_spec.rb:58", "ruby": "2.7",
+"source": [
+"class User < ApplicationRecord",
+"  self.ignored_columns = [:account]",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/unused_ignored_columns_spec.rb:68", "ruby": "2.7",
+"source": [
+"class User < ApplicationRecord",
+"  self.ignored_columns = ['account']",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/unused_ignored_columns_spec.rb:100", "ruby": "2.7",
+"source": [
+"class User < ApplicationRecord",
+"  self.ignored_columns = array",
+"end",
+""],
+"offenses": []}
+]
+}

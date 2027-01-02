@@ -1,0 +1,98 @@
+{
+"cop": "Rails/StripHeredoc",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/strip_heredoc_spec.rb:5", "ruby": "2.2",
+"source": [
+"<<-EOS.strip_heredoc",
+"  some text",
+"EOS",
+""],
+"offenses": []},
+{"spec": "rails/strip_heredoc_spec.rb:15", "ruby": "2.3",
+"source": [
+"<<EOS.strip_heredoc",
+"  some text",
+"EOS",
+""],
+"corrected": [
+"<<~EOS",
+"  some text",
+"EOS",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use squiggly heredoc (`<<~`) instead of `strip_heredoc`.","correctable":true,"safe":true,"edits":[[0,5,"<<~EOS"],[5,6,""],[6,19,""]]}]},
+{"spec": "rails/strip_heredoc_spec.rb:30", "ruby": "2.3",
+"source": [
+"<<-EOS.strip_heredoc",
+"  some text",
+"EOS",
+""],
+"corrected": [
+"<<~EOS",
+"  some text",
+"EOS",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use squiggly heredoc (`<<~`) instead of `strip_heredoc`.","correctable":true,"safe":true,"edits":[[0,6,"<<~EOS"],[6,7,""],[7,20,""]]}]},
+{"spec": "rails/strip_heredoc_spec.rb:45", "ruby": "2.3",
+"source": [
+"<<-EOS.strip_heredoc.do_something",
+"  some text",
+"EOS",
+""],
+"corrected": [
+"<<~EOS.do_something",
+"  some text",
+"EOS",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use squiggly heredoc (`<<~`) instead of `strip_heredoc`.","correctable":true,"safe":true,"edits":[[0,6,"<<~EOS"],[6,7,""],[7,20,""]]}]},
+{"spec": "rails/strip_heredoc_spec.rb:60", "ruby": "2.3",
+"source": [
+"<<-EOS.strip_heredoc",
+"  some text",
+"  some text",
+"EOS",
+""],
+"corrected": [
+"<<~EOS",
+"  some text",
+"  some text",
+"EOS",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use squiggly heredoc (`<<~`) instead of `strip_heredoc`.","correctable":true,"safe":true,"edits":[[0,6,"<<~EOS"],[6,7,""],[7,20,""]]}]},
+{"spec": "rails/strip_heredoc_spec.rb:77", "ruby": "2.3",
+"source": [
+"<<~EOS.strip_heredoc",
+"  some text",
+"EOS",
+""],
+"corrected": [
+"<<~EOS",
+"  some text",
+"EOS",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use squiggly heredoc (`<<~`) instead of `strip_heredoc`.","correctable":true,"safe":true,"edits":[[0,6,"<<~EOS"],[6,7,""],[7,20,""]]}]},
+{"spec": "rails/strip_heredoc_spec.rb:92", "ruby": "2.3",
+"source": [
+"<<~EOS",
+"  some text",
+"EOS",
+""],
+"offenses": []},
+{"spec": "rails/strip_heredoc_spec.rb:100", "ruby": "2.3",
+"source": [
+"<<-EOS.do_something.strip_heredoc",
+"  some text",
+"EOS",
+""],
+"offenses": []},
+{"spec": "rails/strip_heredoc_spec.rb:108", "ruby": "2.3",
+"source": [
+"strip_heredoc",
+""],
+"offenses": []}
+]
+}

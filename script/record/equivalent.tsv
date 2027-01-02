@@ -8,3 +8,14 @@ cop/rspec/mixin/variable.rb RuboCop::Cop::RSpec::Variable variable_definition?	0
 cop/rspec/multiple_memoized_helpers.rb RuboCop::Cop::RSpec::MultipleMemoizedHelpers helpers	9df761d8683a	82e3e7651dfb	one of those callers
 cop/rspec/multiple_memoized_helpers.rb RuboCop::Cop::RSpec::MultipleMemoizedHelpers variable_name	-	2aba8207c765	where it reads the name
 cop/rspec/multiple_memoized_helpers.rb RuboCop::Cop::RSpec::MultipleMemoizedHelpers	8a7e9ced9623	f8a2a99b15b2	rubocop-rspec 3.11.0 drops a reader that nothing called
+cop/mixin/target_rails_version.rb RuboCop::Cop::TargetRailsVersion DEFAULT_RAILS_VERSION	-	8490e584a866	rubocop-rails 2.38.0 finds the target Rails by itself: the same default as RuboCop's
+cop/mixin/target_rails_version.rb RuboCop::Cop::TargetRailsVersion TARGET_GEM_NAME	-	d2bf138380c3	the same gem
+cop/mixin/target_rails_version.rb RuboCop::Cop::TargetRailsVersion USES_REQUIRES_GEM_API	-	194692de8570	RuboCop looks for it elsewhere
+cop/mixin/target_rails_version.rb RuboCop::Cop::TargetRailsVersion extended	-	451f9a256efa	where it adds these methods to a cop
+cop/mixin/target_rails_version.rb RuboCop::Cop::TargetRailsVersion resolve	-	eb0d249d4be0	the same steps as RuboCop's Config#target_rails_version
+cop/mixin/target_rails_version.rb RuboCop::Cop::TargetRailsVersion support_target_rails_version?	-	a76ee77e08cb	true for a cop without a minimum_target_rails_version, as RuboCop has it for one without this method
+cop/mixin/target_rails_version.rb RuboCop::Cop::TargetRailsVersion::InstanceMethods	-	0215f60c2d4d	where they are private
+cop/mixin/target_rails_version.rb RuboCop::Cop::TargetRailsVersion::InstanceMethods target_rails_version	-	06b01e224cf4	calls resolve
+cop/mixin/target_rails_version.rb RuboCop::Cop::TargetRailsVersion::InstanceMethods target_satisfies_all_gem_version_requirements?	-	9435a63fbe47	another answer only for cops with a minimum_target_rails_version, whose own change keeps them out
+cop/rails/deprecated_active_model_errors_methods.rb RuboCop::Cop::Rails::DeprecatedActiveModelErrorsMethods	ad40aea03fb0	02c0385cbc01	one of the cops that now extend TargetRailsVersion
+cop/rails/unknown_env.rb RuboCop::Cop::Rails::UnknownEnv	15ec7275c705	e25656371857	another one. Before 2.35.0 its methods differ too

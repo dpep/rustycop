@@ -1,0 +1,70 @@
+{
+"cop": "Rails/RenderPlainText",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"ContentTypeCompatibility": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/render_plain_text_spec.rb:40", "ruby": "2.7",
+"source": [
+"render text: 'Ruby!'",
+""],
+"offenses": []},
+{"spec": "rails/render_plain_text_spec.rb:5", "ruby": "2.7",
+"source": [
+"render text: 'Ruby!', content_type: 'text/plain'",
+""],
+"corrected": [
+"render plain: 'Ruby!'",
+""],
+"offenses": [{"at":[1,1,1,48,48],"severity":"convention","message":"Prefer `render plain:` over `render text:`.","correctable":true,"safe":true,"edits":[[0,48,"render plain: 'Ruby!'"]]}]},
+{"spec": "rails/render_plain_text_spec.rb:16", "ruby": "2.7",
+"source": [
+"render text: 'Ruby!', content_type: 'text/html'",
+""],
+"offenses": []},
+{"spec": "rails/render_plain_text_spec.rb:22", "ruby": "2.7",
+"source": [
+"render text: 'Ruby!', content_type: Foo",
+""],
+"offenses": []},
+{"spec": "rails/render_plain_text_spec.rb:28", "ruby": "2.7",
+"source": [
+"render plain: 'Ruby!'",
+""],
+"offenses": []},
+{"spec": "rails/render_plain_text_spec.rb:54", "ruby": "2.7", "config": {"Rails/RenderPlainText":{"ContentTypeCompatibility":false}},
+"source": [
+"render text: 'Ruby!'",
+""],
+"corrected": [
+"render plain: 'Ruby!'",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Prefer `render plain:` over `render text:`.","correctable":true,"safe":true,"edits":[[0,20,"render plain: 'Ruby!'"]]}]},
+{"spec": "rails/render_plain_text_spec.rb:5", "ruby": "2.7", "config": {"Rails/RenderPlainText":{"ContentTypeCompatibility":false}},
+"source": [
+"render text: 'Ruby!', content_type: 'text/plain'",
+""],
+"corrected": [
+"render plain: 'Ruby!'",
+""],
+"offenses": [{"at":[1,1,1,48,48],"severity":"convention","message":"Prefer `render plain:` over `render text:`.","correctable":true,"safe":true,"edits":[[0,48,"render plain: 'Ruby!'"]]}]},
+{"spec": "rails/render_plain_text_spec.rb:16", "ruby": "2.7", "config": {"Rails/RenderPlainText":{"ContentTypeCompatibility":false}},
+"source": [
+"render text: 'Ruby!', content_type: 'text/html'",
+""],
+"offenses": []},
+{"spec": "rails/render_plain_text_spec.rb:22", "ruby": "2.7", "config": {"Rails/RenderPlainText":{"ContentTypeCompatibility":false}},
+"source": [
+"render text: 'Ruby!', content_type: Foo",
+""],
+"offenses": []},
+{"spec": "rails/render_plain_text_spec.rb:28", "ruby": "2.7", "config": {"Rails/RenderPlainText":{"ContentTypeCompatibility":false}},
+"source": [
+"render plain: 'Ruby!'",
+""],
+"offenses": []}
+]
+}

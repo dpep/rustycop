@@ -1,0 +1,48 @@
+{
+"cop": "Rails/DefaultScope",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/default_scope_spec.rb:4", "ruby": "2.7",
+"source": [
+"class Post < ApplicationRecord",
+"  default_scope -> { where(hidden: false) }",
+"end",
+""],
+"offenses": [{"at":[2,3,2,15,13],"severity":"convention","message":"Avoid use of `default_scope`. It is better to use explicitly named scopes.","correctable":false}]},
+{"spec": "rails/default_scope_spec.rb:13", "ruby": "2.7",
+"source": [
+"class Post < ApplicationRecord",
+"  def self.default_scope",
+"  end",
+"end",
+""],
+"offenses": [{"at":[2,12,2,24,13],"severity":"convention","message":"Avoid use of `default_scope`. It is better to use explicitly named scopes.","correctable":false}]},
+{"spec": "rails/default_scope_spec.rb:23", "ruby": "2.7",
+"source": [
+"class Post < ApplicationRecord",
+"  class << self",
+"    def default_scope",
+"    end",
+"  end",
+"end",
+""],
+"offenses": [{"at":[3,9,3,21,13],"severity":"convention","message":"Avoid use of `default_scope`. It is better to use explicitly named scopes.","correctable":false}]},
+{"spec": "rails/default_scope_spec.rb:35", "ruby": "2.7",
+"source": [
+"class Post < ApplicationRecord",
+"  def default_scope",
+"  end",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/default_scope_spec.rb:44", "ruby": "2.7",
+"source": [
+"foo.default_scope",
+""],
+"offenses": []}
+]
+}

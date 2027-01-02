@@ -1,0 +1,616 @@
+{
+"cop": "Rails/Validation",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Include": ["**/app/models/**/*.rb"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/validation_spec.rb:5", "ruby": "2.7",
+"source": [
+"validates_acceptance_of :full_name, :birth_date",
+""],
+"corrected": [
+"validates :full_name, :birth_date, acceptance: true",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Prefer the new style validations `validates :column, acceptance: value` over `validates_acceptance_of`.","correctable":true,"safe":true,"edits":[[0,23,"validates"],[47,47,", acceptance: true"]]}]},
+{"spec": "rails/validation_spec.rb:17", "ruby": "2.7",
+"source": [
+"validates_acceptance_of(:full_name, :birth_date)",
+""],
+"corrected": [
+"validates(:full_name, :birth_date, acceptance: true)",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Prefer the new style validations `validates :column, acceptance: value` over `validates_acceptance_of`.","correctable":true,"safe":true,"edits":[[0,23,"validates"],[47,47,", acceptance: true"]]}]},
+{"spec": "rails/validation_spec.rb:29", "ruby": "2.7",
+"source": [
+"validates_acceptance_of [:full_name, :birth_date]",
+""],
+"corrected": [
+"validates :full_name, :birth_date, acceptance: true",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Prefer the new style validations `validates :column, acceptance: value` over `validates_acceptance_of`.","correctable":true,"safe":true,"edits":[[0,23,"validates"],[24,49,":full_name, :birth_date, acceptance: true"]]}]},
+{"spec": "rails/validation_spec.rb:41", "ruby": "2.7",
+"source": [
+"validates_acceptance_of [:full_name, :birth_date].freeze",
+""],
+"corrected": [
+"validates :full_name, :birth_date, acceptance: true",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Prefer the new style validations `validates :column, acceptance: value` over `validates_acceptance_of`.","correctable":true,"safe":true,"edits":[[0,23,"validates"],[24,56,":full_name, :birth_date, acceptance: true"]]}]},
+{"spec": "rails/validation_spec.rb:53", "ruby": "2.7",
+"source": [
+"validates_acceptance_of %i[full_name birth_date]",
+""],
+"corrected": [
+"validates :full_name, :birth_date, acceptance: true",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Prefer the new style validations `validates :column, acceptance: value` over `validates_acceptance_of`.","correctable":true,"safe":true,"edits":[[0,23,"validates"],[24,48,":full_name, :birth_date, acceptance: true"]]}]},
+{"spec": "rails/validation_spec.rb:66", "ruby": "2.7",
+"source": [
+"validates_acceptance_of %i[full_name birth_date].freeze",
+""],
+"corrected": [
+"validates :full_name, :birth_date, acceptance: true",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Prefer the new style validations `validates :column, acceptance: value` over `validates_acceptance_of`.","correctable":true,"safe":true,"edits":[[0,23,"validates"],[24,55,":full_name, :birth_date, acceptance: true"]]}]},
+{"spec": "rails/validation_spec.rb:5", "ruby": "2.7",
+"source": [
+"validates_comparison_of :full_name, :birth_date",
+""],
+"corrected": [
+"validates :full_name, :birth_date, comparison: true",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Prefer the new style validations `validates :column, comparison: value` over `validates_comparison_of`.","correctable":true,"safe":true,"edits":[[0,23,"validates"],[47,47,", comparison: true"]]}]},
+{"spec": "rails/validation_spec.rb:17", "ruby": "2.7",
+"source": [
+"validates_comparison_of(:full_name, :birth_date)",
+""],
+"corrected": [
+"validates(:full_name, :birth_date, comparison: true)",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Prefer the new style validations `validates :column, comparison: value` over `validates_comparison_of`.","correctable":true,"safe":true,"edits":[[0,23,"validates"],[47,47,", comparison: true"]]}]},
+{"spec": "rails/validation_spec.rb:29", "ruby": "2.7",
+"source": [
+"validates_comparison_of [:full_name, :birth_date]",
+""],
+"corrected": [
+"validates :full_name, :birth_date, comparison: true",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Prefer the new style validations `validates :column, comparison: value` over `validates_comparison_of`.","correctable":true,"safe":true,"edits":[[0,23,"validates"],[24,49,":full_name, :birth_date, comparison: true"]]}]},
+{"spec": "rails/validation_spec.rb:41", "ruby": "2.7",
+"source": [
+"validates_comparison_of [:full_name, :birth_date].freeze",
+""],
+"corrected": [
+"validates :full_name, :birth_date, comparison: true",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Prefer the new style validations `validates :column, comparison: value` over `validates_comparison_of`.","correctable":true,"safe":true,"edits":[[0,23,"validates"],[24,56,":full_name, :birth_date, comparison: true"]]}]},
+{"spec": "rails/validation_spec.rb:53", "ruby": "2.7",
+"source": [
+"validates_comparison_of %i[full_name birth_date]",
+""],
+"corrected": [
+"validates :full_name, :birth_date, comparison: true",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Prefer the new style validations `validates :column, comparison: value` over `validates_comparison_of`.","correctable":true,"safe":true,"edits":[[0,23,"validates"],[24,48,":full_name, :birth_date, comparison: true"]]}]},
+{"spec": "rails/validation_spec.rb:66", "ruby": "2.7",
+"source": [
+"validates_comparison_of %i[full_name birth_date].freeze",
+""],
+"corrected": [
+"validates :full_name, :birth_date, comparison: true",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Prefer the new style validations `validates :column, comparison: value` over `validates_comparison_of`.","correctable":true,"safe":true,"edits":[[0,23,"validates"],[24,55,":full_name, :birth_date, comparison: true"]]}]},
+{"spec": "rails/validation_spec.rb:5", "ruby": "2.7",
+"source": [
+"validates_confirmation_of :full_name, :birth_date",
+""],
+"corrected": [
+"validates :full_name, :birth_date, confirmation: true",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Prefer the new style validations `validates :column, confirmation: value` over `validates_confirmation_of`.","correctable":true,"safe":true,"edits":[[0,25,"validates"],[49,49,", confirmation: true"]]}]},
+{"spec": "rails/validation_spec.rb:17", "ruby": "2.7",
+"source": [
+"validates_confirmation_of(:full_name, :birth_date)",
+""],
+"corrected": [
+"validates(:full_name, :birth_date, confirmation: true)",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Prefer the new style validations `validates :column, confirmation: value` over `validates_confirmation_of`.","correctable":true,"safe":true,"edits":[[0,25,"validates"],[49,49,", confirmation: true"]]}]},
+{"spec": "rails/validation_spec.rb:29", "ruby": "2.7",
+"source": [
+"validates_confirmation_of [:full_name, :birth_date]",
+""],
+"corrected": [
+"validates :full_name, :birth_date, confirmation: true",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Prefer the new style validations `validates :column, confirmation: value` over `validates_confirmation_of`.","correctable":true,"safe":true,"edits":[[0,25,"validates"],[26,51,":full_name, :birth_date, confirmation: true"]]}]},
+{"spec": "rails/validation_spec.rb:41", "ruby": "2.7",
+"source": [
+"validates_confirmation_of [:full_name, :birth_date].freeze",
+""],
+"corrected": [
+"validates :full_name, :birth_date, confirmation: true",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Prefer the new style validations `validates :column, confirmation: value` over `validates_confirmation_of`.","correctable":true,"safe":true,"edits":[[0,25,"validates"],[26,58,":full_name, :birth_date, confirmation: true"]]}]},
+{"spec": "rails/validation_spec.rb:53", "ruby": "2.7",
+"source": [
+"validates_confirmation_of %i[full_name birth_date]",
+""],
+"corrected": [
+"validates :full_name, :birth_date, confirmation: true",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Prefer the new style validations `validates :column, confirmation: value` over `validates_confirmation_of`.","correctable":true,"safe":true,"edits":[[0,25,"validates"],[26,50,":full_name, :birth_date, confirmation: true"]]}]},
+{"spec": "rails/validation_spec.rb:66", "ruby": "2.7",
+"source": [
+"validates_confirmation_of %i[full_name birth_date].freeze",
+""],
+"corrected": [
+"validates :full_name, :birth_date, confirmation: true",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Prefer the new style validations `validates :column, confirmation: value` over `validates_confirmation_of`.","correctable":true,"safe":true,"edits":[[0,25,"validates"],[26,57,":full_name, :birth_date, confirmation: true"]]}]},
+{"spec": "rails/validation_spec.rb:5", "ruby": "2.7",
+"source": [
+"validates_exclusion_of :full_name, :birth_date",
+""],
+"corrected": [
+"validates :full_name, :birth_date, exclusion: true",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Prefer the new style validations `validates :column, exclusion: value` over `validates_exclusion_of`.","correctable":true,"safe":true,"edits":[[0,22,"validates"],[46,46,", exclusion: true"]]}]},
+{"spec": "rails/validation_spec.rb:17", "ruby": "2.7",
+"source": [
+"validates_exclusion_of(:full_name, :birth_date)",
+""],
+"corrected": [
+"validates(:full_name, :birth_date, exclusion: true)",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Prefer the new style validations `validates :column, exclusion: value` over `validates_exclusion_of`.","correctable":true,"safe":true,"edits":[[0,22,"validates"],[46,46,", exclusion: true"]]}]},
+{"spec": "rails/validation_spec.rb:29", "ruby": "2.7",
+"source": [
+"validates_exclusion_of [:full_name, :birth_date]",
+""],
+"corrected": [
+"validates :full_name, :birth_date, exclusion: true",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Prefer the new style validations `validates :column, exclusion: value` over `validates_exclusion_of`.","correctable":true,"safe":true,"edits":[[0,22,"validates"],[23,48,":full_name, :birth_date, exclusion: true"]]}]},
+{"spec": "rails/validation_spec.rb:41", "ruby": "2.7",
+"source": [
+"validates_exclusion_of [:full_name, :birth_date].freeze",
+""],
+"corrected": [
+"validates :full_name, :birth_date, exclusion: true",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Prefer the new style validations `validates :column, exclusion: value` over `validates_exclusion_of`.","correctable":true,"safe":true,"edits":[[0,22,"validates"],[23,55,":full_name, :birth_date, exclusion: true"]]}]},
+{"spec": "rails/validation_spec.rb:53", "ruby": "2.7",
+"source": [
+"validates_exclusion_of %i[full_name birth_date]",
+""],
+"corrected": [
+"validates :full_name, :birth_date, exclusion: true",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Prefer the new style validations `validates :column, exclusion: value` over `validates_exclusion_of`.","correctable":true,"safe":true,"edits":[[0,22,"validates"],[23,47,":full_name, :birth_date, exclusion: true"]]}]},
+{"spec": "rails/validation_spec.rb:66", "ruby": "2.7",
+"source": [
+"validates_exclusion_of %i[full_name birth_date].freeze",
+""],
+"corrected": [
+"validates :full_name, :birth_date, exclusion: true",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Prefer the new style validations `validates :column, exclusion: value` over `validates_exclusion_of`.","correctable":true,"safe":true,"edits":[[0,22,"validates"],[23,54,":full_name, :birth_date, exclusion: true"]]}]},
+{"spec": "rails/validation_spec.rb:5", "ruby": "2.7",
+"source": [
+"validates_format_of :full_name, :birth_date",
+""],
+"corrected": [
+"validates :full_name, :birth_date, format: true",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Prefer the new style validations `validates :column, format: value` over `validates_format_of`.","correctable":true,"safe":true,"edits":[[0,19,"validates"],[43,43,", format: true"]]}]},
+{"spec": "rails/validation_spec.rb:17", "ruby": "2.7",
+"source": [
+"validates_format_of(:full_name, :birth_date)",
+""],
+"corrected": [
+"validates(:full_name, :birth_date, format: true)",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Prefer the new style validations `validates :column, format: value` over `validates_format_of`.","correctable":true,"safe":true,"edits":[[0,19,"validates"],[43,43,", format: true"]]}]},
+{"spec": "rails/validation_spec.rb:29", "ruby": "2.7",
+"source": [
+"validates_format_of [:full_name, :birth_date]",
+""],
+"corrected": [
+"validates :full_name, :birth_date, format: true",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Prefer the new style validations `validates :column, format: value` over `validates_format_of`.","correctable":true,"safe":true,"edits":[[0,19,"validates"],[20,45,":full_name, :birth_date, format: true"]]}]},
+{"spec": "rails/validation_spec.rb:41", "ruby": "2.7",
+"source": [
+"validates_format_of [:full_name, :birth_date].freeze",
+""],
+"corrected": [
+"validates :full_name, :birth_date, format: true",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Prefer the new style validations `validates :column, format: value` over `validates_format_of`.","correctable":true,"safe":true,"edits":[[0,19,"validates"],[20,52,":full_name, :birth_date, format: true"]]}]},
+{"spec": "rails/validation_spec.rb:53", "ruby": "2.7",
+"source": [
+"validates_format_of %i[full_name birth_date]",
+""],
+"corrected": [
+"validates :full_name, :birth_date, format: true",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Prefer the new style validations `validates :column, format: value` over `validates_format_of`.","correctable":true,"safe":true,"edits":[[0,19,"validates"],[20,44,":full_name, :birth_date, format: true"]]}]},
+{"spec": "rails/validation_spec.rb:66", "ruby": "2.7",
+"source": [
+"validates_format_of %i[full_name birth_date].freeze",
+""],
+"corrected": [
+"validates :full_name, :birth_date, format: true",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Prefer the new style validations `validates :column, format: value` over `validates_format_of`.","correctable":true,"safe":true,"edits":[[0,19,"validates"],[20,51,":full_name, :birth_date, format: true"]]}]},
+{"spec": "rails/validation_spec.rb:5", "ruby": "2.7",
+"source": [
+"validates_inclusion_of :full_name, :birth_date",
+""],
+"corrected": [
+"validates :full_name, :birth_date, inclusion: true",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Prefer the new style validations `validates :column, inclusion: value` over `validates_inclusion_of`.","correctable":true,"safe":true,"edits":[[0,22,"validates"],[46,46,", inclusion: true"]]}]},
+{"spec": "rails/validation_spec.rb:17", "ruby": "2.7",
+"source": [
+"validates_inclusion_of(:full_name, :birth_date)",
+""],
+"corrected": [
+"validates(:full_name, :birth_date, inclusion: true)",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Prefer the new style validations `validates :column, inclusion: value` over `validates_inclusion_of`.","correctable":true,"safe":true,"edits":[[0,22,"validates"],[46,46,", inclusion: true"]]}]},
+{"spec": "rails/validation_spec.rb:29", "ruby": "2.7",
+"source": [
+"validates_inclusion_of [:full_name, :birth_date]",
+""],
+"corrected": [
+"validates :full_name, :birth_date, inclusion: true",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Prefer the new style validations `validates :column, inclusion: value` over `validates_inclusion_of`.","correctable":true,"safe":true,"edits":[[0,22,"validates"],[23,48,":full_name, :birth_date, inclusion: true"]]}]},
+{"spec": "rails/validation_spec.rb:41", "ruby": "2.7",
+"source": [
+"validates_inclusion_of [:full_name, :birth_date].freeze",
+""],
+"corrected": [
+"validates :full_name, :birth_date, inclusion: true",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Prefer the new style validations `validates :column, inclusion: value` over `validates_inclusion_of`.","correctable":true,"safe":true,"edits":[[0,22,"validates"],[23,55,":full_name, :birth_date, inclusion: true"]]}]},
+{"spec": "rails/validation_spec.rb:53", "ruby": "2.7",
+"source": [
+"validates_inclusion_of %i[full_name birth_date]",
+""],
+"corrected": [
+"validates :full_name, :birth_date, inclusion: true",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Prefer the new style validations `validates :column, inclusion: value` over `validates_inclusion_of`.","correctable":true,"safe":true,"edits":[[0,22,"validates"],[23,47,":full_name, :birth_date, inclusion: true"]]}]},
+{"spec": "rails/validation_spec.rb:66", "ruby": "2.7",
+"source": [
+"validates_inclusion_of %i[full_name birth_date].freeze",
+""],
+"corrected": [
+"validates :full_name, :birth_date, inclusion: true",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Prefer the new style validations `validates :column, inclusion: value` over `validates_inclusion_of`.","correctable":true,"safe":true,"edits":[[0,22,"validates"],[23,54,":full_name, :birth_date, inclusion: true"]]}]},
+{"spec": "rails/validation_spec.rb:5", "ruby": "2.7",
+"source": [
+"validates_length_of :full_name, :birth_date",
+""],
+"corrected": [
+"validates :full_name, :birth_date, length: true",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Prefer the new style validations `validates :column, length: value` over `validates_length_of`.","correctable":true,"safe":true,"edits":[[0,19,"validates"],[43,43,", length: true"]]}]},
+{"spec": "rails/validation_spec.rb:17", "ruby": "2.7",
+"source": [
+"validates_length_of(:full_name, :birth_date)",
+""],
+"corrected": [
+"validates(:full_name, :birth_date, length: true)",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Prefer the new style validations `validates :column, length: value` over `validates_length_of`.","correctable":true,"safe":true,"edits":[[0,19,"validates"],[43,43,", length: true"]]}]},
+{"spec": "rails/validation_spec.rb:29", "ruby": "2.7",
+"source": [
+"validates_length_of [:full_name, :birth_date]",
+""],
+"corrected": [
+"validates :full_name, :birth_date, length: true",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Prefer the new style validations `validates :column, length: value` over `validates_length_of`.","correctable":true,"safe":true,"edits":[[0,19,"validates"],[20,45,":full_name, :birth_date, length: true"]]}]},
+{"spec": "rails/validation_spec.rb:41", "ruby": "2.7",
+"source": [
+"validates_length_of [:full_name, :birth_date].freeze",
+""],
+"corrected": [
+"validates :full_name, :birth_date, length: true",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Prefer the new style validations `validates :column, length: value` over `validates_length_of`.","correctable":true,"safe":true,"edits":[[0,19,"validates"],[20,52,":full_name, :birth_date, length: true"]]}]},
+{"spec": "rails/validation_spec.rb:53", "ruby": "2.7",
+"source": [
+"validates_length_of %i[full_name birth_date]",
+""],
+"corrected": [
+"validates :full_name, :birth_date, length: true",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Prefer the new style validations `validates :column, length: value` over `validates_length_of`.","correctable":true,"safe":true,"edits":[[0,19,"validates"],[20,44,":full_name, :birth_date, length: true"]]}]},
+{"spec": "rails/validation_spec.rb:66", "ruby": "2.7",
+"source": [
+"validates_length_of %i[full_name birth_date].freeze",
+""],
+"corrected": [
+"validates :full_name, :birth_date, length: true",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Prefer the new style validations `validates :column, length: value` over `validates_length_of`.","correctable":true,"safe":true,"edits":[[0,19,"validates"],[20,51,":full_name, :birth_date, length: true"]]}]},
+{"spec": "rails/validation_spec.rb:5", "ruby": "2.7",
+"source": [
+"validates_numericality_of :full_name, :birth_date",
+""],
+"corrected": [
+"validates :full_name, :birth_date, numericality: true",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Prefer the new style validations `validates :column, numericality: value` over `validates_numericality_of`.","correctable":true,"safe":true,"edits":[[0,25,"validates"],[49,49,", numericality: true"]]}]},
+{"spec": "rails/validation_spec.rb:17", "ruby": "2.7",
+"source": [
+"validates_numericality_of(:full_name, :birth_date)",
+""],
+"corrected": [
+"validates(:full_name, :birth_date, numericality: true)",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Prefer the new style validations `validates :column, numericality: value` over `validates_numericality_of`.","correctable":true,"safe":true,"edits":[[0,25,"validates"],[49,49,", numericality: true"]]}]},
+{"spec": "rails/validation_spec.rb:29", "ruby": "2.7",
+"source": [
+"validates_numericality_of [:full_name, :birth_date]",
+""],
+"corrected": [
+"validates :full_name, :birth_date, numericality: true",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Prefer the new style validations `validates :column, numericality: value` over `validates_numericality_of`.","correctable":true,"safe":true,"edits":[[0,25,"validates"],[26,51,":full_name, :birth_date, numericality: true"]]}]},
+{"spec": "rails/validation_spec.rb:41", "ruby": "2.7",
+"source": [
+"validates_numericality_of [:full_name, :birth_date].freeze",
+""],
+"corrected": [
+"validates :full_name, :birth_date, numericality: true",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Prefer the new style validations `validates :column, numericality: value` over `validates_numericality_of`.","correctable":true,"safe":true,"edits":[[0,25,"validates"],[26,58,":full_name, :birth_date, numericality: true"]]}]},
+{"spec": "rails/validation_spec.rb:53", "ruby": "2.7",
+"source": [
+"validates_numericality_of %i[full_name birth_date]",
+""],
+"corrected": [
+"validates :full_name, :birth_date, numericality: true",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Prefer the new style validations `validates :column, numericality: value` over `validates_numericality_of`.","correctable":true,"safe":true,"edits":[[0,25,"validates"],[26,50,":full_name, :birth_date, numericality: true"]]}]},
+{"spec": "rails/validation_spec.rb:66", "ruby": "2.7",
+"source": [
+"validates_numericality_of %i[full_name birth_date].freeze",
+""],
+"corrected": [
+"validates :full_name, :birth_date, numericality: true",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Prefer the new style validations `validates :column, numericality: value` over `validates_numericality_of`.","correctable":true,"safe":true,"edits":[[0,25,"validates"],[26,57,":full_name, :birth_date, numericality: true"]]}]},
+{"spec": "rails/validation_spec.rb:5", "ruby": "2.7",
+"source": [
+"validates_presence_of :full_name, :birth_date",
+""],
+"corrected": [
+"validates :full_name, :birth_date, presence: true",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Prefer the new style validations `validates :column, presence: value` over `validates_presence_of`.","correctable":true,"safe":true,"edits":[[0,21,"validates"],[45,45,", presence: true"]]}]},
+{"spec": "rails/validation_spec.rb:17", "ruby": "2.7",
+"source": [
+"validates_presence_of(:full_name, :birth_date)",
+""],
+"corrected": [
+"validates(:full_name, :birth_date, presence: true)",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Prefer the new style validations `validates :column, presence: value` over `validates_presence_of`.","correctable":true,"safe":true,"edits":[[0,21,"validates"],[45,45,", presence: true"]]}]},
+{"spec": "rails/validation_spec.rb:29", "ruby": "2.7",
+"source": [
+"validates_presence_of [:full_name, :birth_date]",
+""],
+"corrected": [
+"validates :full_name, :birth_date, presence: true",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Prefer the new style validations `validates :column, presence: value` over `validates_presence_of`.","correctable":true,"safe":true,"edits":[[0,21,"validates"],[22,47,":full_name, :birth_date, presence: true"]]}]},
+{"spec": "rails/validation_spec.rb:41", "ruby": "2.7",
+"source": [
+"validates_presence_of [:full_name, :birth_date].freeze",
+""],
+"corrected": [
+"validates :full_name, :birth_date, presence: true",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Prefer the new style validations `validates :column, presence: value` over `validates_presence_of`.","correctable":true,"safe":true,"edits":[[0,21,"validates"],[22,54,":full_name, :birth_date, presence: true"]]}]},
+{"spec": "rails/validation_spec.rb:53", "ruby": "2.7",
+"source": [
+"validates_presence_of %i[full_name birth_date]",
+""],
+"corrected": [
+"validates :full_name, :birth_date, presence: true",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Prefer the new style validations `validates :column, presence: value` over `validates_presence_of`.","correctable":true,"safe":true,"edits":[[0,21,"validates"],[22,46,":full_name, :birth_date, presence: true"]]}]},
+{"spec": "rails/validation_spec.rb:66", "ruby": "2.7",
+"source": [
+"validates_presence_of %i[full_name birth_date].freeze",
+""],
+"corrected": [
+"validates :full_name, :birth_date, presence: true",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Prefer the new style validations `validates :column, presence: value` over `validates_presence_of`.","correctable":true,"safe":true,"edits":[[0,21,"validates"],[22,53,":full_name, :birth_date, presence: true"]]}]},
+{"spec": "rails/validation_spec.rb:5", "ruby": "2.7",
+"source": [
+"validates_absence_of :full_name, :birth_date",
+""],
+"corrected": [
+"validates :full_name, :birth_date, absence: true",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Prefer the new style validations `validates :column, absence: value` over `validates_absence_of`.","correctable":true,"safe":true,"edits":[[0,20,"validates"],[44,44,", absence: true"]]}]},
+{"spec": "rails/validation_spec.rb:17", "ruby": "2.7",
+"source": [
+"validates_absence_of(:full_name, :birth_date)",
+""],
+"corrected": [
+"validates(:full_name, :birth_date, absence: true)",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Prefer the new style validations `validates :column, absence: value` over `validates_absence_of`.","correctable":true,"safe":true,"edits":[[0,20,"validates"],[44,44,", absence: true"]]}]},
+{"spec": "rails/validation_spec.rb:29", "ruby": "2.7",
+"source": [
+"validates_absence_of [:full_name, :birth_date]",
+""],
+"corrected": [
+"validates :full_name, :birth_date, absence: true",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Prefer the new style validations `validates :column, absence: value` over `validates_absence_of`.","correctable":true,"safe":true,"edits":[[0,20,"validates"],[21,46,":full_name, :birth_date, absence: true"]]}]},
+{"spec": "rails/validation_spec.rb:41", "ruby": "2.7",
+"source": [
+"validates_absence_of [:full_name, :birth_date].freeze",
+""],
+"corrected": [
+"validates :full_name, :birth_date, absence: true",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Prefer the new style validations `validates :column, absence: value` over `validates_absence_of`.","correctable":true,"safe":true,"edits":[[0,20,"validates"],[21,53,":full_name, :birth_date, absence: true"]]}]},
+{"spec": "rails/validation_spec.rb:53", "ruby": "2.7",
+"source": [
+"validates_absence_of %i[full_name birth_date]",
+""],
+"corrected": [
+"validates :full_name, :birth_date, absence: true",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Prefer the new style validations `validates :column, absence: value` over `validates_absence_of`.","correctable":true,"safe":true,"edits":[[0,20,"validates"],[21,45,":full_name, :birth_date, absence: true"]]}]},
+{"spec": "rails/validation_spec.rb:66", "ruby": "2.7",
+"source": [
+"validates_absence_of %i[full_name birth_date].freeze",
+""],
+"corrected": [
+"validates :full_name, :birth_date, absence: true",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Prefer the new style validations `validates :column, absence: value` over `validates_absence_of`.","correctable":true,"safe":true,"edits":[[0,20,"validates"],[21,52,":full_name, :birth_date, absence: true"]]}]},
+{"spec": "rails/validation_spec.rb:5", "ruby": "2.7",
+"source": [
+"validates_uniqueness_of :full_name, :birth_date",
+""],
+"corrected": [
+"validates :full_name, :birth_date, uniqueness: true",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Prefer the new style validations `validates :column, uniqueness: value` over `validates_uniqueness_of`.","correctable":true,"safe":true,"edits":[[0,23,"validates"],[47,47,", uniqueness: true"]]}]},
+{"spec": "rails/validation_spec.rb:17", "ruby": "2.7",
+"source": [
+"validates_uniqueness_of(:full_name, :birth_date)",
+""],
+"corrected": [
+"validates(:full_name, :birth_date, uniqueness: true)",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Prefer the new style validations `validates :column, uniqueness: value` over `validates_uniqueness_of`.","correctable":true,"safe":true,"edits":[[0,23,"validates"],[47,47,", uniqueness: true"]]}]},
+{"spec": "rails/validation_spec.rb:29", "ruby": "2.7",
+"source": [
+"validates_uniqueness_of [:full_name, :birth_date]",
+""],
+"corrected": [
+"validates :full_name, :birth_date, uniqueness: true",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Prefer the new style validations `validates :column, uniqueness: value` over `validates_uniqueness_of`.","correctable":true,"safe":true,"edits":[[0,23,"validates"],[24,49,":full_name, :birth_date, uniqueness: true"]]}]},
+{"spec": "rails/validation_spec.rb:41", "ruby": "2.7",
+"source": [
+"validates_uniqueness_of [:full_name, :birth_date].freeze",
+""],
+"corrected": [
+"validates :full_name, :birth_date, uniqueness: true",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Prefer the new style validations `validates :column, uniqueness: value` over `validates_uniqueness_of`.","correctable":true,"safe":true,"edits":[[0,23,"validates"],[24,56,":full_name, :birth_date, uniqueness: true"]]}]},
+{"spec": "rails/validation_spec.rb:53", "ruby": "2.7",
+"source": [
+"validates_uniqueness_of %i[full_name birth_date]",
+""],
+"corrected": [
+"validates :full_name, :birth_date, uniqueness: true",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Prefer the new style validations `validates :column, uniqueness: value` over `validates_uniqueness_of`.","correctable":true,"safe":true,"edits":[[0,23,"validates"],[24,48,":full_name, :birth_date, uniqueness: true"]]}]},
+{"spec": "rails/validation_spec.rb:66", "ruby": "2.7",
+"source": [
+"validates_uniqueness_of %i[full_name birth_date].freeze",
+""],
+"corrected": [
+"validates :full_name, :birth_date, uniqueness: true",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Prefer the new style validations `validates :column, uniqueness: value` over `validates_uniqueness_of`.","correctable":true,"safe":true,"edits":[[0,23,"validates"],[24,55,":full_name, :birth_date, uniqueness: true"]]}]},
+{"spec": "rails/validation_spec.rb:79", "ruby": "2.7",
+"source": [
+"validates_numericality_of :a",
+""],
+"corrected": [
+"validates :a, numericality: true",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Prefer the new style validations `validates :column, numericality: value` over `validates_numericality_of`.","correctable":true,"safe":true,"edits":[[0,25,"validates"],[28,28,", numericality: true"]]}]},
+{"spec": "rails/validation_spec.rb:90", "ruby": "2.7",
+"source": [
+"validates_numericality_of :a, :b",
+""],
+"corrected": [
+"validates :a, :b, numericality: true",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Prefer the new style validations `validates :column, numericality: value` over `validates_numericality_of`.","correctable":true,"safe":true,"edits":[[0,25,"validates"],[32,32,", numericality: true"]]}]},
+{"spec": "rails/validation_spec.rb:101", "ruby": "2.7",
+"source": [
+"validates_numericality_of :a, :b, minimum: 1",
+""],
+"corrected": [
+"validates :a, :b, numericality: { minimum: 1 }",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Prefer the new style validations `validates :column, numericality: value` over `validates_numericality_of`.","correctable":true,"safe":true,"edits":[[0,25,"validates"],[34,44,"numericality: { minimum: 1 }"]]}]},
+{"spec": "rails/validation_spec.rb:112", "ruby": "2.7",
+"source": [
+"validates_numericality_of :a, :b, { minimum: 1 }",
+""],
+"corrected": [
+"validates :a, :b, numericality: { minimum: 1 }",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Prefer the new style validations `validates :column, numericality: value` over `validates_numericality_of`.","correctable":true,"safe":true,"edits":[[0,25,"validates"],[34,48,"numericality: { minimum: 1 }"]]}]},
+{"spec": "rails/validation_spec.rb:123", "ruby": "2.7",
+"source": [
+"validates_comparison_of :a, :b, greater_than: -> { Time.zone.today }",
+""],
+"corrected": [
+"validates :a, :b, comparison: { greater_than: -> { Time.zone.today } }",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Prefer the new style validations `validates :column, comparison: value` over `validates_comparison_of`.","correctable":true,"safe":true,"edits":[[0,23,"validates"],[32,68,"comparison: { greater_than: -> { Time.zone.today } }"]]}]},
+{"spec": "rails/validation_spec.rb:134", "ruby": "2.7",
+"source": [
+"validates_numericality_of :a, *b",
+""],
+"corrected": [
+"validates :a, *b, numericality: true",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Prefer the new style validations `validates :column, numericality: value` over `validates_numericality_of`.","correctable":true,"safe":true,"edits":[[0,25,"validates"],[32,32,", numericality: true"]]}]},
+{"spec": "rails/validation_spec.rb:145", "ruby": "2.7",
+"source": [
+"validates_numericality_of :a, *b, :c, minimum: 1",
+""],
+"corrected": [
+"validates :a, *b, :c, numericality: { minimum: 1 }",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Prefer the new style validations `validates :column, numericality: value` over `validates_numericality_of`.","correctable":true,"safe":true,"edits":[[0,25,"validates"],[38,48,"numericality: { minimum: 1 }"]]}]},
+{"spec": "rails/validation_spec.rb:156", "ruby": "2.7",
+"source": [
+"validates_numericality_of :a, b",
+""],
+"offenses": []},
+{"spec": "rails/validation_spec.rb:162", "ruby": "2.7",
+"source": [
+"validates_numericality_of :a, B",
+""],
+"offenses": []},
+{"spec": "rails/validation_spec.rb:168", "ruby": "2.7",
+"source": [
+"b = { minimum: 1 }",
+"validates_numericality_of :a, b",
+""],
+"offenses": []},
+{"spec": "rails/validation_spec.rb:175", "ruby": "2.7",
+"source": [
+"validates_numericality_of",
+""],
+"offenses": []}
+]
+}

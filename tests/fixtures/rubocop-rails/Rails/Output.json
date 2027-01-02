@@ -1,0 +1,167 @@
+{
+"cop": "Rails/Output",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"Include": ["**/app/**/*.rb","**/config/**/*.rb","db/**/*.rb","**/lib/**/*.rb"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/output_spec.rb:4", "ruby": "2.7",
+"source": [
+"p \"edmond dantes\"",
+""],
+"corrected": [
+"Rails.logger.debug \"edmond dantes\"",
+""],
+"offenses": [{"at":[1,1,1,1,1],"severity":"convention","message":"Do not write to stdout. Use Rails's logger if you want to log.","correctable":true,"safe":false,"edits":[[0,1,"Rails.logger.debug"]]}]},
+{"spec": "rails/output_spec.rb:15", "ruby": "2.7",
+"source": [
+"puts \"sinbad\"",
+""],
+"corrected": [
+"Rails.logger.debug \"sinbad\"",
+""],
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Do not write to stdout. Use Rails's logger if you want to log.","correctable":true,"safe":false,"edits":[[0,4,"Rails.logger.debug"]]}]},
+{"spec": "rails/output_spec.rb:26", "ruby": "2.7",
+"source": [
+"print \"abbe busoni\"",
+""],
+"corrected": [
+"Rails.logger.debug \"abbe busoni\"",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"convention","message":"Do not write to stdout. Use Rails's logger if you want to log.","correctable":true,"safe":false,"edits":[[0,5,"Rails.logger.debug"]]}]},
+{"spec": "rails/output_spec.rb:37", "ruby": "2.7",
+"source": [
+"pp \"monte cristo\"",
+""],
+"corrected": [
+"Rails.logger.debug \"monte cristo\"",
+""],
+"offenses": [{"at":[1,1,1,2,2],"severity":"convention","message":"Do not write to stdout. Use Rails's logger if you want to log.","correctable":true,"safe":false,"edits":[[0,2,"Rails.logger.debug"]]}]},
+{"spec": "rails/output_spec.rb:48", "ruby": "2.7",
+"source": [
+"$stdout.write \"lord wilmore\"",
+""],
+"corrected": [
+"Rails.logger.debug \"lord wilmore\"",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Do not write to stdout. Use Rails's logger if you want to log.","correctable":true,"safe":false,"edits":[[0,13,"Rails.logger.debug"]]}]},
+{"spec": "rails/output_spec.rb:59", "ruby": "2.7",
+"source": [
+"$stderr.syswrite \"faria\"",
+""],
+"corrected": [
+"Rails.logger.debug \"faria\"",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Do not write to stdout. Use Rails's logger if you want to log.","correctable":true,"safe":false,"edits":[[0,16,"Rails.logger.debug"]]}]},
+{"spec": "rails/output_spec.rb:70", "ruby": "2.7",
+"source": [
+"STDOUT.write \"bertuccio\"",
+""],
+"corrected": [
+"Rails.logger.debug \"bertuccio\"",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Do not write to stdout. Use Rails's logger if you want to log.","correctable":true,"safe":false,"edits":[[0,12,"Rails.logger.debug"]]}]},
+{"spec": "rails/output_spec.rb:81", "ruby": "2.7",
+"source": [
+"::STDOUT.write \"bertuccio\"",
+""],
+"corrected": [
+"Rails.logger.debug \"bertuccio\"",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Do not write to stdout. Use Rails's logger if you want to log.","correctable":true,"safe":false,"edits":[[0,14,"Rails.logger.debug"]]}]},
+{"spec": "rails/output_spec.rb:92", "ruby": "2.7",
+"source": [
+"STDERR.write \"bertuccio\"",
+""],
+"corrected": [
+"Rails.logger.debug \"bertuccio\"",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Do not write to stdout. Use Rails's logger if you want to log.","correctable":true,"safe":false,"edits":[[0,12,"Rails.logger.debug"]]}]},
+{"spec": "rails/output_spec.rb:103", "ruby": "2.7",
+"source": [
+"::STDERR.write \"bertuccio\"",
+""],
+"corrected": [
+"Rails.logger.debug \"bertuccio\"",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Do not write to stdout. Use Rails's logger if you want to log.","correctable":true,"safe":false,"edits":[[0,14,"Rails.logger.debug"]]}]},
+{"spec": "rails/output_spec.rb:114", "ruby": "2.7",
+"source": [
+"obj.print",
+"something.p",
+"nothing.pp",
+""],
+"offenses": []},
+{"spec": "rails/output_spec.rb:122", "ruby": "2.7",
+"source": [
+"print",
+"pp",
+"puts",
+"$stdout.write",
+"STDERR.write",
+""],
+"offenses": [
+{"at":[1,1,1,5,5],"severity":"convention","message":"Do not write to stdout. Use Rails's logger if you want to log.","correctable":true,"safe":false,"edits":[[0,5,"Rails.logger.debug"]]},
+{"at":[2,1,2,2,2],"severity":"convention","message":"Do not write to stdout. Use Rails's logger if you want to log.","correctable":true,"safe":false,"edits":[[6,8,"Rails.logger.debug"]]},
+{"at":[3,1,3,4,4],"severity":"convention","message":"Do not write to stdout. Use Rails's logger if you want to log.","correctable":true,"safe":false,"edits":[[9,13,"Rails.logger.debug"]]},
+{"at":[4,1,4,13,13],"severity":"convention","message":"Do not write to stdout. Use Rails's logger if you want to log.","correctable":true,"safe":false,"edits":[[14,27,"Rails.logger.debug"]]},
+{"at":[5,1,5,12,12],"severity":"convention","message":"Do not write to stdout. Use Rails's logger if you want to log.","correctable":true,"safe":false,"edits":[[28,40,"Rails.logger.debug"]]}]},
+{"spec": "rails/output_spec.rb:137", "ruby": "2.7",
+"source": [
+"p(do_something)",
+""],
+"corrected": [
+"Rails.logger.debug(do_something)",
+""],
+"offenses": [{"at":[1,1,1,1,1],"severity":"convention","message":"Do not write to stdout. Use Rails's logger if you want to log.","correctable":true,"safe":false,"edits":[[0,1,"Rails.logger.debug"]]}]},
+{"spec": "rails/output_spec.rb:148", "ruby": "2.7",
+"source": [
+"p.do_something",
+""],
+"offenses": []},
+{"spec": "rails/output_spec.rb:154", "ruby": "2.7",
+"source": [
+"p(class: 'this `p` method is a DSL')",
+""],
+"offenses": []},
+{"spec": "rails/output_spec.rb:160", "ruby": "2.7",
+"source": [
+"p(&:this_p_method_is_a_dsl)",
+""],
+"offenses": []},
+{"spec": "rails/output_spec.rb:166", "ruby": "2.7",
+"source": [
+"# phlex-rails gem.",
+"div do",
+"  p { 'Some text' }",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/output_spec.rb:175", "ruby": "2.7",
+"source": [
+"obj.write { do_somethig }",
+""],
+"offenses": []},
+{"spec": "rails/output_spec.rb:181", "ruby": "2.7",
+"source": [
+"obj.write { do_something(_1) }",
+""],
+"offenses": []},
+{"spec": "rails/output_spec.rb:194", "ruby": "2.7",
+"source": [
+"p&.do_something",
+""],
+"offenses": []},
+{"spec": "rails/output_spec.rb:200", "ruby": "2.7",
+"source": [
+"# print \"test\"",
+"# p",
+"# $stdout.write",
+"# STDERR.binwrite",
+""],
+"offenses": []}
+]
+}

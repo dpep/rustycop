@@ -1,0 +1,62 @@
+{
+"cop": "Rails/HttpStatusNameConsistency",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Severity": "warning",
+"Include": ["**/app/controllers/**/*.rb"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/http_status_name_consistency_spec.rb:7", "ruby": "2.7",
+"source": [
+"render json: { error: 'Invalid data' }, status: :unprocessable_entity",
+"head :payload_too_large",
+""],
+"offenses": []},
+{"spec": "rails/http_status_name_consistency_spec.rb:85", "ruby": "2.7",
+"source": [
+"render json: { error: 'Invalid data' }, status: :unprocessable_content",
+""],
+"offenses": []},
+{"spec": "rails/http_status_name_consistency_spec.rb:91", "ruby": "2.7",
+"source": [
+"{ unprocessable_entity: 'Invalid data' }",
+""],
+"offenses": []},
+{"spec": "rails/http_status_name_consistency_spec.rb:97", "ruby": "2.7",
+"source": [
+"status_var = :unprocessable_entity",
+"head status_var",
+"render json: { error: 'Invalid data' }, status: status_var",
+"redirect_to some_path, status: status_var",
+"assert_response status_var",
+""],
+"offenses": []},
+{"spec": "rails/http_status_name_consistency_spec.rb:107", "ruby": "2.7",
+"source": [
+"head get_status_code",
+"render json: { error: 'Invalid data' }, status: calculate_status",
+""],
+"offenses": []},
+{"spec": "rails/http_status_name_consistency_spec.rb:182", "ruby": "2.7",
+"source": [
+"render json: { error: 'File too big' }, status: :content_too_large",
+""],
+"offenses": []},
+{"spec": "rails/http_status_name_consistency_spec.rb:188", "ruby": "2.7",
+"source": [
+"{ payload_too_large: 'File too big' }",
+""],
+"offenses": []},
+{"spec": "rails/http_status_name_consistency_spec.rb:194", "ruby": "2.7",
+"source": [
+"status_var = :payload_too_large",
+"head status_var",
+"render json: { error: 'Invalid data' }, status: status_var",
+"redirect_to some_path, status: status_var",
+"assert_response status_var",
+""],
+"offenses": []}
+]
+}

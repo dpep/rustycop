@@ -1,0 +1,84 @@
+{
+"cop": "Rails/ActionControllerTestCase",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"Include": ["**/test/**/*.rb"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/action_controller_test_case_spec.rb:13", "ruby": "2.7",
+"source": [
+"class MyControllerTest < ActionController::TestCase",
+"end",
+""],
+"corrected": [
+"class MyControllerTest < ActionDispatch::IntegrationTest",
+"end",
+""],
+"offenses": [{"at":[1,26,1,51,26],"severity":"convention","message":"Use `ActionDispatch::IntegrationTest` instead.","correctable":true,"safe":false,"edits":[[25,51,"ActionDispatch::IntegrationTest"]]}]},
+{"spec": "rails/action_controller_test_case_spec.rb:26", "ruby": "2.7",
+"source": [
+"class MyControllerTest < ::ActionController::TestCase",
+"end",
+""],
+"corrected": [
+"class MyControllerTest < ActionDispatch::IntegrationTest",
+"end",
+""],
+"offenses": [{"at":[1,26,1,53,28],"severity":"convention","message":"Use `ActionDispatch::IntegrationTest` instead.","correctable":true,"safe":false,"edits":[[25,53,"ActionDispatch::IntegrationTest"]]}]},
+{"spec": "rails/action_controller_test_case_spec.rb:39", "ruby": "2.7",
+"source": [
+"class ::MyControllerTest < ActionController::TestCase",
+"end",
+""],
+"corrected": [
+"class ::MyControllerTest < ActionDispatch::IntegrationTest",
+"end",
+""],
+"offenses": [{"at":[1,28,1,53,26],"severity":"convention","message":"Use `ActionDispatch::IntegrationTest` instead.","correctable":true,"safe":false,"edits":[[27,53,"ActionDispatch::IntegrationTest"]]}]},
+{"spec": "rails/action_controller_test_case_spec.rb:52", "ruby": "2.7",
+"source": [
+"class MyControllerTest < ActionController::TestCase",
+"  def test_foo",
+"  end",
+"end",
+""],
+"corrected": [
+"class MyControllerTest < ActionDispatch::IntegrationTest",
+"  def test_foo",
+"  end",
+"end",
+""],
+"offenses": [{"at":[1,26,1,51,26],"severity":"convention","message":"Use `ActionDispatch::IntegrationTest` instead.","correctable":true,"safe":false,"edits":[[25,51,"ActionDispatch::IntegrationTest"]]}]},
+{"spec": "rails/action_controller_test_case_spec.rb:69", "ruby": "2.7",
+"source": [
+"class Foo::Bar::MyControllerTest < ActionController::TestCase",
+"end",
+""],
+"corrected": [
+"class Foo::Bar::MyControllerTest < ActionDispatch::IntegrationTest",
+"end",
+""],
+"offenses": [{"at":[1,36,1,61,26],"severity":"convention","message":"Use `ActionDispatch::IntegrationTest` instead.","correctable":true,"safe":false,"edits":[[35,61,"ActionDispatch::IntegrationTest"]]}]},
+{"spec": "rails/action_controller_test_case_spec.rb:82", "ruby": "2.7",
+"source": [
+"class MyControllerTest < ActionDispatch::IntegrationTest",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/action_controller_test_case_spec.rb:89", "ruby": "2.7",
+"source": [
+"class MyControllerTest < SuperControllerTest",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/action_controller_test_case_spec.rb:5", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": [
+"class MyControllerTest < ActionController::TestCase",
+"end",
+""],
+"offenses": []}
+]
+}

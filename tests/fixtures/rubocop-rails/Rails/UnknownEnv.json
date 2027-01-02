@@ -1,0 +1,99 @@
+{
+"cop": "Rails/UnknownEnv",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Severity": "warning",
+"Environments": ["development","test","production"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/unknown_env_spec.rb:130", "ruby": "2.7", "config": {"Rails/UnknownEnv":{"Environments":["development","production","test"]}},
+"source": [
+"Rails.env.production?",
+"Rails.env == 'production'",
+""],
+"offenses": []},
+{"spec": "rails/unknown_env_spec.rb:19", "ruby": "2.7", "config": {"Rails/UnknownEnv":{"Environments":["development","production","test"]}},
+"source": [
+"Rails.env.proudction?",
+"Rails.env.developpment?",
+"Rails.env.something?",
+"Rails.env.local?",
+""],
+"offenses": [
+{"at":[1,11,1,21,11],"severity":"warning","message":"Unknown environment `proudction`. Did you mean `production`?","correctable":false},
+{"at":[2,11,2,23,13],"severity":"warning","message":"Unknown environment `developpment`. Did you mean `development`?","correctable":false},
+{"at":[3,11,3,20,10],"severity":"warning","message":"Unknown environment `something`.","correctable":false},
+{"at":[4,11,4,16,6],"severity":"warning","message":"Unknown environment `local`.","correctable":false}]},
+{"spec": "rails/unknown_env_spec.rb:32", "ruby": "2.7", "config": {"Rails/UnknownEnv":{"Environments":["development","production","test"]}},
+"source": [
+"Rails.env == 'proudction'",
+"'developpment' == Rails.env",
+"",
+"'something' === Rails.env",
+"",
+"'local' === Rails.env",
+""],
+"offenses": [
+{"at":[1,14,1,25,12],"severity":"warning","message":"Unknown environment `proudction`. Did you mean `production`?","correctable":false},
+{"at":[2,1,2,14,14],"severity":"warning","message":"Unknown environment `developpment`. Did you mean `development`?","correctable":false},
+{"at":[4,1,4,11,11],"severity":"warning","message":"Unknown environment `something`.","correctable":false},
+{"at":[6,1,6,7,7],"severity":"warning","message":"Unknown environment `local`.","correctable":false}]},
+{"spec": "rails/unknown_env_spec.rb:47", "ruby": "2.7", "config": {"Rails/UnknownEnv":{"Environments":["development","production","test"]}},
+"source": [
+"Rails.env != 'proudction'",
+"'developpment' != Rails.env",
+""],
+"offenses": [
+{"at":[1,14,1,25,12],"severity":"warning","message":"Unknown environment `proudction`. Did you mean `production`?","correctable":false},
+{"at":[2,1,2,14,14],"severity":"warning","message":"Unknown environment `developpment`. Did you mean `development`?","correctable":false}]},
+{"spec": "rails/unknown_env_spec.rb:56", "ruby": "2.7", "config": {"Rails/UnknownEnv":{"Environments":["development","production","test"]}},
+"source": [
+"case Rails.env",
+"when 'proudction'",
+"  something",
+"end",
+""],
+"offenses": [{"at":[2,6,2,17,12],"severity":"warning","message":"Unknown environment `proudction`. Did you mean `production`?","correctable":false}]},
+{"spec": "rails/unknown_env_spec.rb:66", "ruby": "2.7", "config": {"Rails/UnknownEnv":{"Environments":["development","production","test"]}},
+"source": [
+"case Rails.env",
+"when 'development', 'proudction'",
+"  something",
+"end",
+""],
+"offenses": [{"at":[2,21,2,32,12],"severity":"warning","message":"Unknown environment `proudction`. Did you mean `production`?","correctable":false}]},
+{"spec": "rails/unknown_env_spec.rb:76", "ruby": "2.7", "config": {"Rails/UnknownEnv":{"Environments":["development","production","test"]}},
+"source": [
+"case Rails.env",
+"when proudction",
+"  something",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/unknown_env_spec.rb:86", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.1},"Rails/UnknownEnv":{"Environments":["development","production","test"]}},
+"source": [
+"case Rails.env",
+"when 'local'",
+"  something",
+"end",
+""],
+"offenses": [{"at":[2,6,2,12,7],"severity":"warning","message":"Unknown environment `local`.","correctable":false}]},
+{"spec": "rails/unknown_env_spec.rb:138", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.1},"Rails/UnknownEnv":{"Environments":["development","production","test"]}},
+"source": [
+"Rails.env == 'local'",
+""],
+"offenses": [{"at":[1,14,1,20,7],"severity":"warning","message":"Unknown environment `local`.","correctable":false}]},
+{"spec": "rails/unknown_env_spec.rb:145", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.1},"Rails/UnknownEnv":{"Environments":["development","production","test"]}},
+"source": [
+"Rails.env.local?",
+""],
+"offenses": []},
+{"spec": "rails/unknown_env_spec.rb:166", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.1},"Rails/UnknownEnv":{"Environments":null}},
+"source": [
+"Rails.env.local?",
+""],
+"offenses": []}
+]
+}

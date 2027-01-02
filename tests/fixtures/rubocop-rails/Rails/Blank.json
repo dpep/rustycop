@@ -1,0 +1,286 @@
+{
+"cop": "Rails/Blank",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"NilOrEmpty": true,
+"NotPresent": true,
+"UnlessPresent": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/blank_spec.rb:22", "ruby": "2.7",
+"source": ["foo.nil?"],
+"offenses": []},
+{"spec": "rails/blank_spec.rb:26", "ruby": "2.7",
+"source": ["foo.empty?"],
+"offenses": []},
+{"spec": "rails/blank_spec.rb:30", "ruby": "2.7",
+"source": ["foo.nil? || bar.empty?"],
+"offenses": []},
+{"spec": "rails/blank_spec.rb:35", "ruby": "2.7",
+"source": ["foo.empty? || bar"],
+"offenses": []},
+{"spec": "rails/blank_spec.rb:39", "ruby": "2.7",
+"source": ["bar || foo.empty?"],
+"offenses": []},
+{"spec": "rails/blank_spec.rb:44", "ruby": "2.7",
+"source": ["x(1) || something"],
+"offenses": []},
+{"spec": "rails/blank_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo.nil? || foo.empty?",
+""],
+"corrected": [
+"foo.blank?",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `foo.blank?` instead of `foo.nil? || foo.empty?`.","correctable":true,"safe":false,"edits":[[0,22,"foo.blank?"]]}]},
+{"spec": "rails/blank_spec.rb:5", "ruby": "2.7",
+"source": [
+"nil? || empty?",
+""],
+"corrected": [
+"blank?",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use `blank?` instead of `nil? || empty?`.","correctable":true,"safe":false,"edits":[[0,14,"blank?"]]}]},
+{"spec": "rails/blank_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo == nil || foo.empty?",
+""],
+"corrected": [
+"foo.blank?",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Use `foo.blank?` instead of `foo == nil || foo.empty?`.","correctable":true,"safe":false,"edits":[[0,24,"foo.blank?"]]}]},
+{"spec": "rails/blank_spec.rb:5", "ruby": "2.7",
+"source": [
+"nil == foo || foo.empty?",
+""],
+"corrected": [
+"foo.blank?",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Use `foo.blank?` instead of `nil == foo || foo.empty?`.","correctable":true,"safe":false,"edits":[[0,24,"foo.blank?"]]}]},
+{"spec": "rails/blank_spec.rb:5", "ruby": "2.7",
+"source": [
+"!foo || foo.empty?",
+""],
+"corrected": [
+"foo.blank?",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `foo.blank?` instead of `!foo || foo.empty?`.","correctable":true,"safe":false,"edits":[[0,18,"foo.blank?"]]}]},
+{"spec": "rails/blank_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo.nil? || !!foo.empty?",
+""],
+"corrected": [
+"foo.blank?",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Use `foo.blank?` instead of `foo.nil? || !!foo.empty?`.","correctable":true,"safe":false,"edits":[[0,24,"foo.blank?"]]}]},
+{"spec": "rails/blank_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo == nil || !!foo.empty?",
+""],
+"corrected": [
+"foo.blank?",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Use `foo.blank?` instead of `foo == nil || !!foo.empty?`.","correctable":true,"safe":false,"edits":[[0,26,"foo.blank?"]]}]},
+{"spec": "rails/blank_spec.rb:5", "ruby": "2.7",
+"source": [
+"nil == foo || !!foo.empty?",
+""],
+"corrected": [
+"foo.blank?",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Use `foo.blank?` instead of `nil == foo || !!foo.empty?`.","correctable":true,"safe":false,"edits":[[0,26,"foo.blank?"]]}]},
+{"spec": "rails/blank_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo.bar.nil? || foo.bar.empty?",
+""],
+"corrected": [
+"foo.bar.blank?",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Use `foo.bar.blank?` instead of `foo.bar.nil? || foo.bar.empty?`.","correctable":true,"safe":false,"edits":[[0,30,"foo.bar.blank?"]]}]},
+{"spec": "rails/blank_spec.rb:5", "ruby": "2.7",
+"source": [
+"FOO.nil? || FOO.empty?",
+""],
+"corrected": [
+"FOO.blank?",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `FOO.blank?` instead of `FOO.nil? || FOO.empty?`.","correctable":true,"safe":false,"edits":[[0,22,"FOO.blank?"]]}]},
+{"spec": "rails/blank_spec.rb:5", "ruby": "2.7",
+"source": [
+"Foo.nil? || Foo.empty?",
+""],
+"corrected": [
+"Foo.blank?",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `Foo.blank?` instead of `Foo.nil? || Foo.empty?`.","correctable":true,"safe":false,"edits":[[0,22,"Foo.blank?"]]}]},
+{"spec": "rails/blank_spec.rb:5", "ruby": "2.7",
+"source": [
+"Foo::Bar.nil? || Foo::Bar.empty?",
+""],
+"corrected": [
+"Foo::Bar.blank?",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"convention","message":"Use `Foo::Bar.blank?` instead of `Foo::Bar.nil? || Foo::Bar.empty?`.","correctable":true,"safe":false,"edits":[[0,32,"Foo::Bar.blank?"]]}]},
+{"spec": "rails/blank_spec.rb:5", "ruby": "2.7",
+"source": [
+"@foo.nil? || @foo.empty?",
+""],
+"corrected": [
+"@foo.blank?",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Use `@foo.blank?` instead of `@foo.nil? || @foo.empty?`.","correctable":true,"safe":false,"edits":[[0,24,"@foo.blank?"]]}]},
+{"spec": "rails/blank_spec.rb:5", "ruby": "2.7",
+"source": [
+"$foo.nil? || $foo.empty?",
+""],
+"corrected": [
+"$foo.blank?",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Use `$foo.blank?` instead of `$foo.nil? || $foo.empty?`.","correctable":true,"safe":false,"edits":[[0,24,"$foo.blank?"]]}]},
+{"spec": "rails/blank_spec.rb:5", "ruby": "2.7",
+"source": [
+"@@foo.nil? || @@foo.empty?",
+""],
+"corrected": [
+"@@foo.blank?",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Use `@@foo.blank?` instead of `@@foo.nil? || @@foo.empty?`.","correctable":true,"safe":false,"edits":[[0,26,"@@foo.blank?"]]}]},
+{"spec": "rails/blank_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo[bar].nil? || foo[bar].empty?",
+""],
+"corrected": [
+"foo[bar].blank?",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"convention","message":"Use `foo[bar].blank?` instead of `foo[bar].nil? || foo[bar].empty?`.","correctable":true,"safe":false,"edits":[[0,32,"foo[bar].blank?"]]}]},
+{"spec": "rails/blank_spec.rb:5", "ruby": "2.7",
+"source": [
+"foo(bar).nil? || foo(bar).empty?",
+""],
+"corrected": [
+"foo(bar).blank?",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"convention","message":"Use `foo(bar).blank?` instead of `foo(bar).nil? || foo(bar).empty?`.","correctable":true,"safe":false,"edits":[[0,32,"foo(bar).blank?"]]}]},
+{"spec": "rails/blank_spec.rb:119", "ruby": "2.7",
+"source": ["def blank?; !present? end"],
+"offenses": []},
+{"spec": "rails/blank_spec.rb:5", "ruby": "2.7",
+"source": [
+"!foo.present?",
+""],
+"corrected": [
+"foo.blank?",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Use `foo.blank?` instead of `!foo.present?`.","correctable":true,"safe":false,"edits":[[0,13,"foo.blank?"]]}]},
+{"spec": "rails/blank_spec.rb:5", "ruby": "2.7",
+"source": [
+"not foo.present?",
+""],
+"corrected": [
+"foo.blank?",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `foo.blank?` instead of `not foo.present?`.","correctable":true,"safe":false,"edits":[[0,16,"foo.blank?"]]}]},
+{"spec": "rails/blank_spec.rb:5", "ruby": "2.7",
+"source": [
+"!present?",
+""],
+"corrected": [
+"blank?",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Use `blank?` instead of `!present?`.","correctable":true,"safe":false,"edits":[[0,9,"blank?"]]}]},
+{"spec": "rails/blank_spec.rb:129", "ruby": "2.7",
+"source": ["something if foo.present?"],
+"offenses": []},
+{"spec": "rails/blank_spec.rb:133", "ruby": "2.7",
+"source": ["something unless foo.blank?"],
+"offenses": []},
+{"spec": "rails/blank_spec.rb:137", "ruby": "2.7",
+"source": [
+"if foo.present?",
+"  something",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/blank_spec.rb:145", "ruby": "2.7",
+"source": [
+"unless foo.blank?",
+"  something",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/blank_spec.rb:153", "ruby": "2.7",
+"source": [
+"if bar.present?",
+"  something",
+"elsif bar.present?",
+"  something_else",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/blank_spec.rb:165", "ruby": "2.7",
+"source": [
+"something unless foo.present?",
+""],
+"corrected": [
+"something if foo.blank?",
+""],
+"offenses": [{"at":[1,11,1,29,19],"severity":"convention","message":"Use `if foo.blank?` instead of `unless foo.present?`.","correctable":true,"safe":false,"edits":[[10,16,"if"],[17,29,"foo.blank?"]]}]},
+{"spec": "rails/blank_spec.rb:178", "ruby": "2.7",
+"source": [
+"something unless present?",
+""],
+"corrected": [
+"something if blank?",
+""],
+"offenses": [{"at":[1,11,1,25,15],"severity":"convention","message":"Use `if blank?` instead of `unless present?`.","correctable":true,"safe":false,"edits":[[10,16,"if"],[17,25,"blank?"]]}]},
+{"spec": "rails/blank_spec.rb:192", "ruby": "2.7",
+"source": [
+"unless foo.present?",
+"  something",
+"end",
+""],
+"corrected": [
+"if foo.blank?",
+"  something",
+"end",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `if foo.blank?` instead of `unless foo.present?`.","correctable":true,"safe":false,"edits":[[0,6,"if"],[7,19,"foo.blank?"]]}]},
+{"spec": "rails/blank_spec.rb:221", "ruby": "2.7", "bare": true, "config": {"Rails/Blank":{"UnlessPresent":true},"Style/UnlessElse":{"Enabled":false}},
+"source": [
+"unless foo.present?",
+"  something",
+"else",
+"  something_else",
+"end",
+""],
+"corrected": [
+"if foo.blank?",
+"  something",
+"else",
+"  something_else",
+"end",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `if foo.blank?` instead of `unless foo.present?`.","correctable":true,"safe":true,"edits":[[0,6,"if"],[7,19,"foo.blank?"]]}]},
+{"spec": "rails/blank_spec.rb:253", "ruby": "2.7", "bare": true, "config": {"Rails/Blank":{"UnlessPresent":true},"Style/UnlessElse":{"Enabled":true}},
+"source": [
+"unless foo.present?",
+"  something",
+"else",
+"  something_else",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/blank_spec.rb:273", "ruby": "2.7", "config": {"Rails/Blank":{"NilOrEmpty":false}},
+"source": ["foo.nil? || foo.empty?"],
+"offenses": []},
+{"spec": "rails/blank_spec.rb:285", "ruby": "2.7", "config": {"Rails/Blank":{"NotPresent":false}},
+"source": ["!foo.present?"],
+"offenses": []},
+{"spec": "rails/blank_spec.rb:297", "ruby": "2.7", "config": {"Rails/Blank":{"UnlessPresent":false}},
+"source": ["something unless foo.present?"],
+"offenses": []}
+]
+}

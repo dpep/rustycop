@@ -1,0 +1,2042 @@
+{
+"cop": "Rails/PluralizationGrammar",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/pluralization_grammar_spec.rb:7", "ruby": "2.7",
+"source": [
+"some_variable.seconds",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:17", "ruby": "2.7",
+"source": [
+"some_method.second",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.seconds.ago",
+""],
+"corrected": [
+"-1.second.ago",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer `-1.second`.","correctable":true,"safe":true,"edits":[[3,10,"second"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.second",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.0.seconds.ago",
+""],
+"corrected": [
+"-1.0.second.ago",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Prefer `-1.0.second`.","correctable":true,"safe":true,"edits":[[5,12,"second"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.0.second",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.seconds.ago",
+""],
+"corrected": [
+"1.second.ago",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Prefer `1.second`.","correctable":true,"safe":true,"edits":[[2,9,"second"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.second",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.0.seconds.ago",
+""],
+"corrected": [
+"1.0.second.ago",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer `1.0.second`.","correctable":true,"safe":true,"edits":[[4,11,"second"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.0.second",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-861.seconds",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-861.second.from_now",
+""],
+"corrected": [
+"-861.seconds.from_now",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer `-861.seconds`.","correctable":true,"safe":true,"edits":[[5,11,"seconds"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-0.6308483768134776.seconds",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-0.6308483768134776.second.from_now",
+""],
+"corrected": [
+"-0.6308483768134776.seconds.from_now",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Prefer `-0.6308483768134776.seconds`.","correctable":true,"safe":true,"edits":[[20,26,"seconds"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.seconds",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.second.from_now",
+""],
+"corrected": [
+"0.seconds.from_now",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"convention","message":"Prefer `0.seconds`.","correctable":true,"safe":true,"edits":[[2,8,"seconds"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.45850250721652863.seconds",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.45850250721652863.second.from_now",
+""],
+"corrected": [
+"0.45850250721652863.seconds.from_now",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Prefer `0.45850250721652863.seconds`.","correctable":true,"safe":true,"edits":[[20,26,"seconds"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"335.seconds",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"335.second.from_now",
+""],
+"corrected": [
+"335.seconds.from_now",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer `335.seconds`.","correctable":true,"safe":true,"edits":[[4,10,"seconds"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:7", "ruby": "2.7",
+"source": [
+"some_variable.minutes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:17", "ruby": "2.7",
+"source": [
+"some_method.minute",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.minutes.ago",
+""],
+"corrected": [
+"-1.minute.ago",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer `-1.minute`.","correctable":true,"safe":true,"edits":[[3,10,"minute"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.minute",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.0.minutes.ago",
+""],
+"corrected": [
+"-1.0.minute.ago",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Prefer `-1.0.minute`.","correctable":true,"safe":true,"edits":[[5,12,"minute"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.0.minute",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.minutes.ago",
+""],
+"corrected": [
+"1.minute.ago",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Prefer `1.minute`.","correctable":true,"safe":true,"edits":[[2,9,"minute"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.minute",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.0.minutes.ago",
+""],
+"corrected": [
+"1.0.minute.ago",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer `1.0.minute`.","correctable":true,"safe":true,"edits":[[4,11,"minute"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.0.minute",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-612.minutes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-612.minute.from_now",
+""],
+"corrected": [
+"-612.minutes.from_now",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer `-612.minutes`.","correctable":true,"safe":true,"edits":[[5,11,"minutes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-0.03294663382086127.minutes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-0.03294663382086127.minute.from_now",
+""],
+"corrected": [
+"-0.03294663382086127.minutes.from_now",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"convention","message":"Prefer `-0.03294663382086127.minutes`.","correctable":true,"safe":true,"edits":[[21,27,"minutes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.minutes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.minute.from_now",
+""],
+"corrected": [
+"0.minutes.from_now",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"convention","message":"Prefer `0.minutes`.","correctable":true,"safe":true,"edits":[[2,8,"minutes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.15613914717891553.minutes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.15613914717891553.minute.from_now",
+""],
+"corrected": [
+"0.15613914717891553.minutes.from_now",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Prefer `0.15613914717891553.minutes`.","correctable":true,"safe":true,"edits":[[20,26,"minutes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"503.minutes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"503.minute.from_now",
+""],
+"corrected": [
+"503.minutes.from_now",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer `503.minutes`.","correctable":true,"safe":true,"edits":[[4,10,"minutes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:7", "ruby": "2.7",
+"source": [
+"some_variable.hours",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:17", "ruby": "2.7",
+"source": [
+"some_method.hour",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.hours.ago",
+""],
+"corrected": [
+"-1.hour.ago",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"convention","message":"Prefer `-1.hour`.","correctable":true,"safe":true,"edits":[[3,8,"hour"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.hour",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.0.hours.ago",
+""],
+"corrected": [
+"-1.0.hour.ago",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer `-1.0.hour`.","correctable":true,"safe":true,"edits":[[5,10,"hour"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.0.hour",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.hours.ago",
+""],
+"corrected": [
+"1.hour.ago",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"convention","message":"Prefer `1.hour`.","correctable":true,"safe":true,"edits":[[2,7,"hour"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.hour",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.0.hours.ago",
+""],
+"corrected": [
+"1.0.hour.ago",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Prefer `1.0.hour`.","correctable":true,"safe":true,"edits":[[4,9,"hour"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.0.hour",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-230.hours",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-230.hour.from_now",
+""],
+"corrected": [
+"-230.hours.from_now",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Prefer `-230.hours`.","correctable":true,"safe":true,"edits":[[5,9,"hours"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-0.5048149385489796.hours",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-0.5048149385489796.hour.from_now",
+""],
+"corrected": [
+"-0.5048149385489796.hours.from_now",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Prefer `-0.5048149385489796.hours`.","correctable":true,"safe":true,"edits":[[20,24,"hours"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.hours",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.hour.from_now",
+""],
+"corrected": [
+"0.hours.from_now",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Prefer `0.hours`.","correctable":true,"safe":true,"edits":[[2,6,"hours"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.3564827575799011.hours",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.3564827575799011.hour.from_now",
+""],
+"corrected": [
+"0.3564827575799011.hours.from_now",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Prefer `0.3564827575799011.hours`.","correctable":true,"safe":true,"edits":[[19,23,"hours"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"318.hours",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"318.hour.from_now",
+""],
+"corrected": [
+"318.hours.from_now",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"convention","message":"Prefer `318.hours`.","correctable":true,"safe":true,"edits":[[4,8,"hours"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:7", "ruby": "2.7",
+"source": [
+"some_variable.days",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:17", "ruby": "2.7",
+"source": [
+"some_method.day",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.days.ago",
+""],
+"corrected": [
+"-1.day.ago",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"convention","message":"Prefer `-1.day`.","correctable":true,"safe":true,"edits":[[3,7,"day"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.day",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.0.days.ago",
+""],
+"corrected": [
+"-1.0.day.ago",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Prefer `-1.0.day`.","correctable":true,"safe":true,"edits":[[5,9,"day"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.0.day",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.days.ago",
+""],
+"corrected": [
+"1.day.ago",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Prefer `1.day`.","correctable":true,"safe":true,"edits":[[2,6,"day"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.day",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.0.days.ago",
+""],
+"corrected": [
+"1.0.day.ago",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"convention","message":"Prefer `1.0.day`.","correctable":true,"safe":true,"edits":[[4,8,"day"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.0.day",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-114.days",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-114.day.from_now",
+""],
+"corrected": [
+"-114.days.from_now",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"convention","message":"Prefer `-114.days`.","correctable":true,"safe":true,"edits":[[5,8,"days"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-0.7397292634131324.days",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-0.7397292634131324.day.from_now",
+""],
+"corrected": [
+"-0.7397292634131324.days.from_now",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Prefer `-0.7397292634131324.days`.","correctable":true,"safe":true,"edits":[[20,23,"days"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.days",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.day.from_now",
+""],
+"corrected": [
+"0.days.from_now",
+""],
+"offenses": [{"at":[1,1,1,5,5],"severity":"convention","message":"Prefer `0.days`.","correctable":true,"safe":true,"edits":[[2,5,"days"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.26200583761297025.days",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.26200583761297025.day.from_now",
+""],
+"corrected": [
+"0.26200583761297025.days.from_now",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Prefer `0.26200583761297025.days`.","correctable":true,"safe":true,"edits":[[20,23,"days"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"819.days",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"819.day.from_now",
+""],
+"corrected": [
+"819.days.from_now",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"convention","message":"Prefer `819.days`.","correctable":true,"safe":true,"edits":[[4,7,"days"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:7", "ruby": "2.7",
+"source": [
+"some_variable.weeks",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:17", "ruby": "2.7",
+"source": [
+"some_method.week",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.weeks.ago",
+""],
+"corrected": [
+"-1.week.ago",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"convention","message":"Prefer `-1.week`.","correctable":true,"safe":true,"edits":[[3,8,"week"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.week",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.0.weeks.ago",
+""],
+"corrected": [
+"-1.0.week.ago",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer `-1.0.week`.","correctable":true,"safe":true,"edits":[[5,10,"week"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.0.week",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.weeks.ago",
+""],
+"corrected": [
+"1.week.ago",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"convention","message":"Prefer `1.week`.","correctable":true,"safe":true,"edits":[[2,7,"week"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.week",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.0.weeks.ago",
+""],
+"corrected": [
+"1.0.week.ago",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Prefer `1.0.week`.","correctable":true,"safe":true,"edits":[[4,9,"week"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.0.week",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-249.weeks",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-249.week.from_now",
+""],
+"corrected": [
+"-249.weeks.from_now",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Prefer `-249.weeks`.","correctable":true,"safe":true,"edits":[[5,9,"weeks"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-0.7240454386898872.weeks",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-0.7240454386898872.week.from_now",
+""],
+"corrected": [
+"-0.7240454386898872.weeks.from_now",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Prefer `-0.7240454386898872.weeks`.","correctable":true,"safe":true,"edits":[[20,24,"weeks"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.weeks",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.week.from_now",
+""],
+"corrected": [
+"0.weeks.from_now",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Prefer `0.weeks`.","correctable":true,"safe":true,"edits":[[2,6,"weeks"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.9763188763485167.weeks",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.9763188763485167.week.from_now",
+""],
+"corrected": [
+"0.9763188763485167.weeks.from_now",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Prefer `0.9763188763485167.weeks`.","correctable":true,"safe":true,"edits":[[19,23,"weeks"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"962.weeks",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"962.week.from_now",
+""],
+"corrected": [
+"962.weeks.from_now",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"convention","message":"Prefer `962.weeks`.","correctable":true,"safe":true,"edits":[[4,8,"weeks"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:7", "ruby": "2.7",
+"source": [
+"some_variable.fortnights",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:17", "ruby": "2.7",
+"source": [
+"some_method.fortnight",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.fortnights.ago",
+""],
+"corrected": [
+"-1.fortnight.ago",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Prefer `-1.fortnight`.","correctable":true,"safe":true,"edits":[[3,13,"fortnight"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.fortnight",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.0.fortnights.ago",
+""],
+"corrected": [
+"-1.0.fortnight.ago",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Prefer `-1.0.fortnight`.","correctable":true,"safe":true,"edits":[[5,15,"fortnight"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.0.fortnight",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.fortnights.ago",
+""],
+"corrected": [
+"1.fortnight.ago",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Prefer `1.fortnight`.","correctable":true,"safe":true,"edits":[[2,12,"fortnight"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.fortnight",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.0.fortnights.ago",
+""],
+"corrected": [
+"1.0.fortnight.ago",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Prefer `1.0.fortnight`.","correctable":true,"safe":true,"edits":[[4,14,"fortnight"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.0.fortnight",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-774.fortnights",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-774.fortnight.from_now",
+""],
+"corrected": [
+"-774.fortnights.from_now",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Prefer `-774.fortnights`.","correctable":true,"safe":true,"edits":[[5,14,"fortnights"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-0.3762851148549038.fortnights",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-0.3762851148549038.fortnight.from_now",
+""],
+"corrected": [
+"-0.3762851148549038.fortnights.from_now",
+""],
+"offenses": [{"at":[1,1,1,29,29],"severity":"convention","message":"Prefer `-0.3762851148549038.fortnights`.","correctable":true,"safe":true,"edits":[[20,29,"fortnights"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.fortnights",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.fortnight.from_now",
+""],
+"corrected": [
+"0.fortnights.from_now",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer `0.fortnights`.","correctable":true,"safe":true,"edits":[[2,11,"fortnights"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.04006773419057241.fortnights",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.04006773419057241.fortnight.from_now",
+""],
+"corrected": [
+"0.04006773419057241.fortnights.from_now",
+""],
+"offenses": [{"at":[1,1,1,29,29],"severity":"convention","message":"Prefer `0.04006773419057241.fortnights`.","correctable":true,"safe":true,"edits":[[20,29,"fortnights"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"842.fortnights",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"842.fortnight.from_now",
+""],
+"corrected": [
+"842.fortnights.from_now",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Prefer `842.fortnights`.","correctable":true,"safe":true,"edits":[[4,13,"fortnights"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:7", "ruby": "2.7",
+"source": [
+"some_variable.months",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:17", "ruby": "2.7",
+"source": [
+"some_method.month",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.months.ago",
+""],
+"corrected": [
+"-1.month.ago",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Prefer `-1.month`.","correctable":true,"safe":true,"edits":[[3,9,"month"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.month",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.0.months.ago",
+""],
+"corrected": [
+"-1.0.month.ago",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer `-1.0.month`.","correctable":true,"safe":true,"edits":[[5,11,"month"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.0.month",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.months.ago",
+""],
+"corrected": [
+"1.month.ago",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"convention","message":"Prefer `1.month`.","correctable":true,"safe":true,"edits":[[2,8,"month"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.month",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.0.months.ago",
+""],
+"corrected": [
+"1.0.month.ago",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer `1.0.month`.","correctable":true,"safe":true,"edits":[[4,10,"month"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.0.month",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-718.months",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-718.month.from_now",
+""],
+"corrected": [
+"-718.months.from_now",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer `-718.months`.","correctable":true,"safe":true,"edits":[[5,10,"months"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-0.7293943153596171.months",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-0.7293943153596171.month.from_now",
+""],
+"corrected": [
+"-0.7293943153596171.months.from_now",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Prefer `-0.7293943153596171.months`.","correctable":true,"safe":true,"edits":[[20,25,"months"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.months",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.month.from_now",
+""],
+"corrected": [
+"0.months.from_now",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"convention","message":"Prefer `0.months`.","correctable":true,"safe":true,"edits":[[2,7,"months"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.9887862234671824.months",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.9887862234671824.month.from_now",
+""],
+"corrected": [
+"0.9887862234671824.months.from_now",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Prefer `0.9887862234671824.months`.","correctable":true,"safe":true,"edits":[[19,24,"months"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"769.months",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"769.month.from_now",
+""],
+"corrected": [
+"769.months.from_now",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Prefer `769.months`.","correctable":true,"safe":true,"edits":[[4,9,"months"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:7", "ruby": "2.7",
+"source": [
+"some_variable.years",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:17", "ruby": "2.7",
+"source": [
+"some_method.year",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.years.ago",
+""],
+"corrected": [
+"-1.year.ago",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"convention","message":"Prefer `-1.year`.","correctable":true,"safe":true,"edits":[[3,8,"year"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.year",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.0.years.ago",
+""],
+"corrected": [
+"-1.0.year.ago",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer `-1.0.year`.","correctable":true,"safe":true,"edits":[[5,10,"year"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.0.year",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.years.ago",
+""],
+"corrected": [
+"1.year.ago",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"convention","message":"Prefer `1.year`.","correctable":true,"safe":true,"edits":[[2,7,"year"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.year",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.0.years.ago",
+""],
+"corrected": [
+"1.0.year.ago",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Prefer `1.0.year`.","correctable":true,"safe":true,"edits":[[4,9,"year"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.0.year",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-810.years",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-810.year.from_now",
+""],
+"corrected": [
+"-810.years.from_now",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Prefer `-810.years`.","correctable":true,"safe":true,"edits":[[5,9,"years"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-0.5384515307181477.years",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-0.5384515307181477.year.from_now",
+""],
+"corrected": [
+"-0.5384515307181477.years.from_now",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Prefer `-0.5384515307181477.years`.","correctable":true,"safe":true,"edits":[[20,24,"years"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.years",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.year.from_now",
+""],
+"corrected": [
+"0.years.from_now",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Prefer `0.years`.","correctable":true,"safe":true,"edits":[[2,6,"years"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.18264902759836077.years",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.18264902759836077.year.from_now",
+""],
+"corrected": [
+"0.18264902759836077.years.from_now",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Prefer `0.18264902759836077.years`.","correctable":true,"safe":true,"edits":[[20,24,"years"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"812.years",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"812.year.from_now",
+""],
+"corrected": [
+"812.years.from_now",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"convention","message":"Prefer `812.years`.","correctable":true,"safe":true,"edits":[[4,8,"years"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:7", "ruby": "2.7",
+"source": [
+"some_variable.bytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:17", "ruby": "2.7",
+"source": [
+"some_method.byte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.bytes.ago",
+""],
+"corrected": [
+"-1.byte.ago",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"convention","message":"Prefer `-1.byte`.","correctable":true,"safe":true,"edits":[[3,8,"byte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.byte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.0.bytes.ago",
+""],
+"corrected": [
+"-1.0.byte.ago",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer `-1.0.byte`.","correctable":true,"safe":true,"edits":[[5,10,"byte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.0.byte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.bytes.ago",
+""],
+"corrected": [
+"1.byte.ago",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"convention","message":"Prefer `1.byte`.","correctable":true,"safe":true,"edits":[[2,7,"byte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.byte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.0.bytes.ago",
+""],
+"corrected": [
+"1.0.byte.ago",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Prefer `1.0.byte`.","correctable":true,"safe":true,"edits":[[4,9,"byte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.0.byte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-169.bytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-169.byte.from_now",
+""],
+"corrected": [
+"-169.bytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Prefer `-169.bytes`.","correctable":true,"safe":true,"edits":[[5,9,"bytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-0.1375608746833098.bytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-0.1375608746833098.byte.from_now",
+""],
+"corrected": [
+"-0.1375608746833098.bytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Prefer `-0.1375608746833098.bytes`.","correctable":true,"safe":true,"edits":[[20,24,"bytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.bytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.byte.from_now",
+""],
+"corrected": [
+"0.bytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Prefer `0.bytes`.","correctable":true,"safe":true,"edits":[[2,6,"bytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.5614853236058609.bytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.5614853236058609.byte.from_now",
+""],
+"corrected": [
+"0.5614853236058609.bytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Prefer `0.5614853236058609.bytes`.","correctable":true,"safe":true,"edits":[[19,23,"bytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"33.bytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"33.byte.from_now",
+""],
+"corrected": [
+"33.bytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"convention","message":"Prefer `33.bytes`.","correctable":true,"safe":true,"edits":[[3,7,"bytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:7", "ruby": "2.7",
+"source": [
+"some_variable.kilobytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:17", "ruby": "2.7",
+"source": [
+"some_method.kilobyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.kilobytes.ago",
+""],
+"corrected": [
+"-1.kilobyte.ago",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Prefer `-1.kilobyte`.","correctable":true,"safe":true,"edits":[[3,12,"kilobyte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.kilobyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.0.kilobytes.ago",
+""],
+"corrected": [
+"-1.0.kilobyte.ago",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Prefer `-1.0.kilobyte`.","correctable":true,"safe":true,"edits":[[5,14,"kilobyte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.0.kilobyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.kilobytes.ago",
+""],
+"corrected": [
+"1.kilobyte.ago",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer `1.kilobyte`.","correctable":true,"safe":true,"edits":[[2,11,"kilobyte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.kilobyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.0.kilobytes.ago",
+""],
+"corrected": [
+"1.0.kilobyte.ago",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Prefer `1.0.kilobyte`.","correctable":true,"safe":true,"edits":[[4,13,"kilobyte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.0.kilobyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-362.kilobytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-362.kilobyte.from_now",
+""],
+"corrected": [
+"-362.kilobytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Prefer `-362.kilobytes`.","correctable":true,"safe":true,"edits":[[5,13,"kilobytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-0.3755388635972051.kilobytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-0.3755388635972051.kilobyte.from_now",
+""],
+"corrected": [
+"-0.3755388635972051.kilobytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Prefer `-0.3755388635972051.kilobytes`.","correctable":true,"safe":true,"edits":[[20,28,"kilobytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.kilobytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.kilobyte.from_now",
+""],
+"corrected": [
+"0.kilobytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer `0.kilobytes`.","correctable":true,"safe":true,"edits":[[2,10,"kilobytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.45334286948473.kilobytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.45334286948473.kilobyte.from_now",
+""],
+"corrected": [
+"0.45334286948473.kilobytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Prefer `0.45334286948473.kilobytes`.","correctable":true,"safe":true,"edits":[[17,25,"kilobytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"15.kilobytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"15.kilobyte.from_now",
+""],
+"corrected": [
+"15.kilobytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer `15.kilobytes`.","correctable":true,"safe":true,"edits":[[3,11,"kilobytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:7", "ruby": "2.7",
+"source": [
+"some_variable.megabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:17", "ruby": "2.7",
+"source": [
+"some_method.megabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.megabytes.ago",
+""],
+"corrected": [
+"-1.megabyte.ago",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Prefer `-1.megabyte`.","correctable":true,"safe":true,"edits":[[3,12,"megabyte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.megabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.0.megabytes.ago",
+""],
+"corrected": [
+"-1.0.megabyte.ago",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Prefer `-1.0.megabyte`.","correctable":true,"safe":true,"edits":[[5,14,"megabyte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.0.megabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.megabytes.ago",
+""],
+"corrected": [
+"1.megabyte.ago",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer `1.megabyte`.","correctable":true,"safe":true,"edits":[[2,11,"megabyte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.megabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.0.megabytes.ago",
+""],
+"corrected": [
+"1.0.megabyte.ago",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Prefer `1.0.megabyte`.","correctable":true,"safe":true,"edits":[[4,13,"megabyte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.0.megabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-136.megabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-136.megabyte.from_now",
+""],
+"corrected": [
+"-136.megabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Prefer `-136.megabytes`.","correctable":true,"safe":true,"edits":[[5,13,"megabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-0.28775001257746113.megabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-0.28775001257746113.megabyte.from_now",
+""],
+"corrected": [
+"-0.28775001257746113.megabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,29,29],"severity":"convention","message":"Prefer `-0.28775001257746113.megabytes`.","correctable":true,"safe":true,"edits":[[21,29,"megabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.megabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.megabyte.from_now",
+""],
+"corrected": [
+"0.megabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer `0.megabytes`.","correctable":true,"safe":true,"edits":[[2,10,"megabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.6980418114077215.megabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.6980418114077215.megabyte.from_now",
+""],
+"corrected": [
+"0.6980418114077215.megabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"convention","message":"Prefer `0.6980418114077215.megabytes`.","correctable":true,"safe":true,"edits":[[19,27,"megabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"5.megabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"5.megabyte.from_now",
+""],
+"corrected": [
+"5.megabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer `5.megabytes`.","correctable":true,"safe":true,"edits":[[2,10,"megabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:7", "ruby": "2.7",
+"source": [
+"some_variable.gigabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:17", "ruby": "2.7",
+"source": [
+"some_method.gigabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.gigabytes.ago",
+""],
+"corrected": [
+"-1.gigabyte.ago",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Prefer `-1.gigabyte`.","correctable":true,"safe":true,"edits":[[3,12,"gigabyte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.gigabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.0.gigabytes.ago",
+""],
+"corrected": [
+"-1.0.gigabyte.ago",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Prefer `-1.0.gigabyte`.","correctable":true,"safe":true,"edits":[[5,14,"gigabyte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.0.gigabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.gigabytes.ago",
+""],
+"corrected": [
+"1.gigabyte.ago",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer `1.gigabyte`.","correctable":true,"safe":true,"edits":[[2,11,"gigabyte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.gigabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.0.gigabytes.ago",
+""],
+"corrected": [
+"1.0.gigabyte.ago",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Prefer `1.0.gigabyte`.","correctable":true,"safe":true,"edits":[[4,13,"gigabyte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.0.gigabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-321.gigabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-321.gigabyte.from_now",
+""],
+"corrected": [
+"-321.gigabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Prefer `-321.gigabytes`.","correctable":true,"safe":true,"edits":[[5,13,"gigabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-0.41396735362811266.gigabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-0.41396735362811266.gigabyte.from_now",
+""],
+"corrected": [
+"-0.41396735362811266.gigabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,29,29],"severity":"convention","message":"Prefer `-0.41396735362811266.gigabytes`.","correctable":true,"safe":true,"edits":[[21,29,"gigabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.gigabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.gigabyte.from_now",
+""],
+"corrected": [
+"0.gigabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer `0.gigabytes`.","correctable":true,"safe":true,"edits":[[2,10,"gigabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.16445617232029064.gigabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.16445617232029064.gigabyte.from_now",
+""],
+"corrected": [
+"0.16445617232029064.gigabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Prefer `0.16445617232029064.gigabytes`.","correctable":true,"safe":true,"edits":[[20,28,"gigabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"350.gigabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"350.gigabyte.from_now",
+""],
+"corrected": [
+"350.gigabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Prefer `350.gigabytes`.","correctable":true,"safe":true,"edits":[[4,12,"gigabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:7", "ruby": "2.7",
+"source": [
+"some_variable.terabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:17", "ruby": "2.7",
+"source": [
+"some_method.terabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.terabytes.ago",
+""],
+"corrected": [
+"-1.terabyte.ago",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Prefer `-1.terabyte`.","correctable":true,"safe":true,"edits":[[3,12,"terabyte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.terabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.0.terabytes.ago",
+""],
+"corrected": [
+"-1.0.terabyte.ago",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Prefer `-1.0.terabyte`.","correctable":true,"safe":true,"edits":[[5,14,"terabyte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.0.terabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.terabytes.ago",
+""],
+"corrected": [
+"1.terabyte.ago",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer `1.terabyte`.","correctable":true,"safe":true,"edits":[[2,11,"terabyte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.terabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.0.terabytes.ago",
+""],
+"corrected": [
+"1.0.terabyte.ago",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Prefer `1.0.terabyte`.","correctable":true,"safe":true,"edits":[[4,13,"terabyte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.0.terabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-521.terabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-521.terabyte.from_now",
+""],
+"corrected": [
+"-521.terabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Prefer `-521.terabytes`.","correctable":true,"safe":true,"edits":[[5,13,"terabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-0.8279908813887945.terabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-0.8279908813887945.terabyte.from_now",
+""],
+"corrected": [
+"-0.8279908813887945.terabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Prefer `-0.8279908813887945.terabytes`.","correctable":true,"safe":true,"edits":[[20,28,"terabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.terabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.terabyte.from_now",
+""],
+"corrected": [
+"0.terabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer `0.terabytes`.","correctable":true,"safe":true,"edits":[[2,10,"terabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.25928739145542445.terabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.25928739145542445.terabyte.from_now",
+""],
+"corrected": [
+"0.25928739145542445.terabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Prefer `0.25928739145542445.terabytes`.","correctable":true,"safe":true,"edits":[[20,28,"terabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"66.terabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"66.terabyte.from_now",
+""],
+"corrected": [
+"66.terabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer `66.terabytes`.","correctable":true,"safe":true,"edits":[[3,11,"terabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:7", "ruby": "2.7",
+"source": [
+"some_variable.petabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:17", "ruby": "2.7",
+"source": [
+"some_method.petabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.petabytes.ago",
+""],
+"corrected": [
+"-1.petabyte.ago",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Prefer `-1.petabyte`.","correctable":true,"safe":true,"edits":[[3,12,"petabyte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.petabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.0.petabytes.ago",
+""],
+"corrected": [
+"-1.0.petabyte.ago",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Prefer `-1.0.petabyte`.","correctable":true,"safe":true,"edits":[[5,14,"petabyte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.0.petabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.petabytes.ago",
+""],
+"corrected": [
+"1.petabyte.ago",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer `1.petabyte`.","correctable":true,"safe":true,"edits":[[2,11,"petabyte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.petabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.0.petabytes.ago",
+""],
+"corrected": [
+"1.0.petabyte.ago",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Prefer `1.0.petabyte`.","correctable":true,"safe":true,"edits":[[4,13,"petabyte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.0.petabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-205.petabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-205.petabyte.from_now",
+""],
+"corrected": [
+"-205.petabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Prefer `-205.petabytes`.","correctable":true,"safe":true,"edits":[[5,13,"petabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-0.25557668322153826.petabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-0.25557668322153826.petabyte.from_now",
+""],
+"corrected": [
+"-0.25557668322153826.petabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,29,29],"severity":"convention","message":"Prefer `-0.25557668322153826.petabytes`.","correctable":true,"safe":true,"edits":[[21,29,"petabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.petabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.petabyte.from_now",
+""],
+"corrected": [
+"0.petabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer `0.petabytes`.","correctable":true,"safe":true,"edits":[[2,10,"petabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.14998513918124556.petabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.14998513918124556.petabyte.from_now",
+""],
+"corrected": [
+"0.14998513918124556.petabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Prefer `0.14998513918124556.petabytes`.","correctable":true,"safe":true,"edits":[[20,28,"petabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"153.petabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"153.petabyte.from_now",
+""],
+"corrected": [
+"153.petabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Prefer `153.petabytes`.","correctable":true,"safe":true,"edits":[[4,12,"petabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:7", "ruby": "2.7",
+"source": [
+"some_variable.exabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:17", "ruby": "2.7",
+"source": [
+"some_method.exabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.exabytes.ago",
+""],
+"corrected": [
+"-1.exabyte.ago",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer `-1.exabyte`.","correctable":true,"safe":true,"edits":[[3,11,"exabyte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.exabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.0.exabytes.ago",
+""],
+"corrected": [
+"-1.0.exabyte.ago",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Prefer `-1.0.exabyte`.","correctable":true,"safe":true,"edits":[[5,13,"exabyte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.0.exabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.exabytes.ago",
+""],
+"corrected": [
+"1.exabyte.ago",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer `1.exabyte`.","correctable":true,"safe":true,"edits":[[2,10,"exabyte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.exabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.0.exabytes.ago",
+""],
+"corrected": [
+"1.0.exabyte.ago",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Prefer `1.0.exabyte`.","correctable":true,"safe":true,"edits":[[4,12,"exabyte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.0.exabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-208.exabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-208.exabyte.from_now",
+""],
+"corrected": [
+"-208.exabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Prefer `-208.exabytes`.","correctable":true,"safe":true,"edits":[[5,12,"exabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-0.38621446000979853.exabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-0.38621446000979853.exabyte.from_now",
+""],
+"corrected": [
+"-0.38621446000979853.exabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Prefer `-0.38621446000979853.exabytes`.","correctable":true,"safe":true,"edits":[[21,28,"exabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.exabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.exabyte.from_now",
+""],
+"corrected": [
+"0.exabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Prefer `0.exabytes`.","correctable":true,"safe":true,"edits":[[2,9,"exabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.438125176095726.exabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.438125176095726.exabyte.from_now",
+""],
+"corrected": [
+"0.438125176095726.exabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Prefer `0.438125176095726.exabytes`.","correctable":true,"safe":true,"edits":[[18,25,"exabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"515.exabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"515.exabyte.from_now",
+""],
+"corrected": [
+"515.exabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer `515.exabytes`.","correctable":true,"safe":true,"edits":[[4,11,"exabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:7", "ruby": "2.7",
+"source": [
+"some_variable.zettabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:17", "ruby": "2.7",
+"source": [
+"some_method.zettabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.zettabytes.ago",
+""],
+"corrected": [
+"-1.zettabyte.ago",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Prefer `-1.zettabyte`.","correctable":true,"safe":true,"edits":[[3,13,"zettabyte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.zettabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"-1.0.zettabytes.ago",
+""],
+"corrected": [
+"-1.0.zettabyte.ago",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Prefer `-1.0.zettabyte`.","correctable":true,"safe":true,"edits":[[5,15,"zettabyte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"-1.0.zettabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.zettabytes.ago",
+""],
+"corrected": [
+"1.zettabyte.ago",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Prefer `1.zettabyte`.","correctable":true,"safe":true,"edits":[[2,12,"zettabyte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.zettabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:27", "ruby": "2.7",
+"source": [
+"1.0.zettabytes.ago",
+""],
+"corrected": [
+"1.0.zettabyte.ago",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Prefer `1.0.zettabyte`.","correctable":true,"safe":true,"edits":[[4,14,"zettabyte"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:40", "ruby": "2.7",
+"source": [
+"1.0.zettabyte",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-829.zettabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-829.zettabyte.from_now",
+""],
+"corrected": [
+"-829.zettabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Prefer `-829.zettabytes`.","correctable":true,"safe":true,"edits":[[5,14,"zettabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"-0.44470178191532983.zettabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"-0.44470178191532983.zettabyte.from_now",
+""],
+"corrected": [
+"-0.44470178191532983.zettabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Prefer `-0.44470178191532983.zettabytes`.","correctable":true,"safe":true,"edits":[[21,30,"zettabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.zettabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.zettabyte.from_now",
+""],
+"corrected": [
+"0.zettabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer `0.zettabytes`.","correctable":true,"safe":true,"edits":[[2,11,"zettabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"0.940194519384703.zettabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"0.940194519384703.zettabyte.from_now",
+""],
+"corrected": [
+"0.940194519384703.zettabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"convention","message":"Prefer `0.940194519384703.zettabytes`.","correctable":true,"safe":true,"edits":[[18,27,"zettabytes"]]}]},
+{"spec": "rails/pluralization_grammar_spec.rb:55", "ruby": "2.7",
+"source": [
+"777.zettabytes",
+""],
+"offenses": []},
+{"spec": "rails/pluralization_grammar_spec.rb:63", "ruby": "2.7",
+"source": [
+"777.zettabyte.from_now",
+""],
+"corrected": [
+"777.zettabytes.from_now",
+""],
+"offenses": [{"at":[1,1,1,13,13],"severity":"convention","message":"Prefer `777.zettabytes`.","correctable":true,"safe":true,"edits":[[4,13,"zettabytes"]]}]}
+]
+}

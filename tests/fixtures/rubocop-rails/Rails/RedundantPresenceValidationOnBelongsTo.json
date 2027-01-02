@@ -1,0 +1,252 @@
+{
+"cop": "Rails/RedundantPresenceValidationOnBelongsTo",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:232", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :user",
+"validates :user_count, presence: true",
+""],
+"offenses": []},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:239", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :user",
+"validates :user_id, presence: false",
+""],
+"offenses": []},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:246", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :user, optional: true",
+"validates :user_id, presence: true",
+""],
+"offenses": []},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:253", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :user, required: false",
+"validates :user_id, presence: true",
+""],
+"offenses": []},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:260", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :author, foreign_key: :user_id",
+"validates :author_id, presence: true",
+""],
+"offenses": []},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:267", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :author, foreign_key: :user_id, optional: true",
+"validates :author, presence: true",
+""],
+"offenses": []},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:274", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :user",
+"validates :user, presence: true, if: -> { condition }",
+""],
+"offenses": []},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:281", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :user",
+"validates :user, presence: true, if: -> { condition }, numericality: true",
+""],
+"offenses": []},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:288", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :user",
+"validates :user, presence: true, unless: -> { condition }",
+""],
+"offenses": []},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:295", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :user",
+"validates :user, presence: true, strict: true",
+""],
+"offenses": []},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:302", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :user",
+"validates :user, presence: true, strict: MissingUserError",
+""],
+"offenses": []},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:309", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :user",
+"validates :user, presence: true, allow_blank: false",
+""],
+"offenses": []},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:6", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :user",
+"validates :user, presence: true",
+""],
+"corrected": [
+"belongs_to :user",
+""],
+"offenses": [{"at":[2,18,2,31,14],"severity":"convention","message":"Remove explicit presence validation for `user`.","correctable":true,"safe":false,"edits":[[17,49,""]]}]},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:18", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :user",
+"validates :user_id, presence: true",
+""],
+"corrected": [
+"belongs_to :user",
+""],
+"offenses": [{"at":[2,21,2,34,14],"severity":"convention","message":"Remove explicit presence validation for `user_id`.","correctable":true,"safe":false,"edits":[[17,52,""]]}]},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:30", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :author, foreign_key: :user_id",
+"validates :user_id, presence: true",
+""],
+"corrected": [
+"belongs_to :author, foreign_key: :user_id",
+""],
+"offenses": [{"at":[2,21,2,34,14],"severity":"convention","message":"Remove explicit presence validation for `user_id`.","correctable":true,"safe":false,"edits":[[42,77,""]]}]},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:42", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :author, class_name: 'User', foreign_key: :user_id",
+"validates :user_id, presence: true",
+""],
+"corrected": [
+"belongs_to :author, class_name: 'User', foreign_key: :user_id",
+""],
+"offenses": [{"at":[2,21,2,34,14],"severity":"convention","message":"Remove explicit presence validation for `user_id`.","correctable":true,"safe":false,"edits":[[62,97,""]]}]},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:54", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :author, foreign_key: :user_id",
+"validates :author, presence: true",
+""],
+"corrected": [
+"belongs_to :author, foreign_key: :user_id",
+""],
+"offenses": [{"at":[2,20,2,33,14],"severity":"convention","message":"Remove explicit presence validation for `author`.","correctable":true,"safe":false,"edits":[[42,76,""]]}]},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:66", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :user, -> { not_deleted }",
+"validates :user, presence: true",
+""],
+"corrected": [
+"belongs_to :user, -> { not_deleted }",
+""],
+"offenses": [{"at":[2,18,2,31,14],"severity":"convention","message":"Remove explicit presence validation for `user`.","correctable":true,"safe":false,"edits":[[37,69,""]]}]},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:78", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :user",
+"validates :user, uniqueness: true, presence: true",
+""],
+"corrected": [
+"belongs_to :user",
+"validates :user, uniqueness: true",
+""],
+"offenses": [{"at":[2,36,2,49,14],"severity":"convention","message":"Remove explicit presence validation for `user`.","correctable":true,"safe":false,"edits":[[50,66,""]]}]},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:91", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :user",
+"validates :user, presence: true, uniqueness: true",
+""],
+"corrected": [
+"belongs_to :user",
+"validates :user, uniqueness: true",
+""],
+"offenses": [{"at":[2,18,2,31,14],"severity":"convention","message":"Remove explicit presence validation for `user`.","correctable":true,"safe":false,"edits":[[32,48,""]]}]},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:104", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :user",
+"belongs_to :book",
+"validates :user, :book, presence: true",
+""],
+"corrected": [
+"belongs_to :user",
+"belongs_to :book",
+""],
+"offenses": [{"at":[3,25,3,38,14],"severity":"convention","message":"Remove explicit presence validation for `user`/`book`.","correctable":true,"safe":false,"edits":[[34,73,""]]}]},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:118", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :user",
+"validates :user, :name, presence: true",
+""],
+"corrected": [
+"belongs_to :user",
+"validates :name, presence: true",
+""],
+"offenses": [{"at":[2,25,2,38,14],"severity":"convention","message":"Remove explicit presence validation for `user`.","correctable":true,"safe":false,"edits":[[27,34,""]]}]},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:131", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :user",
+"validates :name, :user, presence: true",
+""],
+"corrected": [
+"belongs_to :user",
+"validates :name, presence: true",
+""],
+"offenses": [{"at":[2,25,2,38,14],"severity":"convention","message":"Remove explicit presence validation for `user`.","correctable":true,"safe":false,"edits":[[34,41,""]]}]},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:144", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :user",
+"validates :user, :name, presence: true, uniqueness: true",
+""],
+"corrected": [
+"belongs_to :user",
+"validates :name, presence: true, uniqueness: true",
+"validates :user, uniqueness: true",
+""],
+"offenses": [{"at":[2,25,2,38,14],"severity":"convention","message":"Remove explicit presence validation for `user`.","correctable":true,"safe":false,"edits":[[27,34,""],[74,74,"validates :user, uniqueness: true\n"]]}]},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:158", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"class Profile",
+"  belongs_to :user",
+"  validates :user, :name, presence: true, uniqueness: true",
+"end",
+""],
+"corrected": [
+"class Profile",
+"  belongs_to :user",
+"  validates :name, presence: true, uniqueness: true",
+"  validates :user, uniqueness: true",
+"end",
+""],
+"offenses": [{"at":[3,27,3,40,14],"severity":"convention","message":"Remove explicit presence validation for `user`.","correctable":true,"safe":false,"edits":[[45,52,""],[92,92,"  validates :user, uniqueness: true\n"]]}]},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:176", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :user",
+"validates :user, presence: { message: 'Must be present' }",
+""],
+"offenses": []},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:183", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :user, -> { where(foo: true) }, inverse_of: :employee",
+"validates :user_id, presence: true",
+""],
+"offenses": [{"at":[2,21,2,34,14],"severity":"convention","message":"Remove explicit presence validation for `user_id`.","correctable":true,"safe":false,"edits":[[65,100,""]]}]},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:191", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :user",
+"with_options presence: true do",
+"  validates :user",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:203", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :user",
+"validates :user, absence: false",
+""],
+"offenses": []},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:217", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"belongs_to :user",
+"validates 'user', presence: true",
+""],
+"offenses": []},
+{"spec": "rails/redundant_presence_validation_on_belongs_to_spec.rb:318", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": [
+"belongs_to :user # belongs_to is optional by default in Rails 4.2",
+"validates :user, presence: true",
+""],
+"offenses": []}
+]
+}

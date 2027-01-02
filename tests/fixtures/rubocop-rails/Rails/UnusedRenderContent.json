@@ -1,0 +1,104 @@
+{
+"cop": "Rails/UnusedRenderContent",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Severity": "warning",
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/unused_render_content_spec.rb:4", "ruby": "2.7",
+"source": [
+"render status: :ok, plain: 'Ruby!'",
+""],
+"offenses": []},
+{"spec": "rails/unused_render_content_spec.rb:10", "ruby": "2.7",
+"source": [
+"render status: :no_content",
+""],
+"offenses": []},
+{"spec": "rails/unused_render_content_spec.rb:16", "ruby": "2.7",
+"source": [
+"render 'foo', status: :continue",
+""],
+"offenses": [{"at":[1,8,1,12,5],"severity":"warning","message":"Do not specify body content for a response with a non-content status code","correctable":false}]},
+{"spec": "rails/unused_render_content_spec.rb:24", "ruby": "2.7",
+"source": [
+"render(",
+"  :foo,",
+"  status: :switching_protocols",
+")",
+""],
+"offenses": [{"at":[2,3,2,6,4],"severity":"warning","message":"Do not specify body content for a response with a non-content status code","correctable":false}]},
+{"spec": "rails/unused_render_content_spec.rb:34", "ruby": "2.7",
+"source": [
+"render status: :processing, action: :foo",
+""],
+"offenses": [{"at":[1,29,1,40,12],"severity":"warning","message":"Do not specify body content for a response with a non-content status code","correctable":false}]},
+{"spec": "rails/unused_render_content_spec.rb:41", "ruby": "2.7",
+"source": [
+"render body: 'foo', status: :early_hints",
+""],
+"offenses": [{"at":[1,8,1,18,11],"severity":"warning","message":"Do not specify body content for a response with a non-content status code","correctable":false}]},
+{"spec": "rails/unused_render_content_spec.rb:48", "ruby": "2.7",
+"source": [
+"render status: :no_content, content_type: 'foo', another: 'option'",
+""],
+"offenses": [{"at":[1,29,1,47,19],"severity":"warning","message":"Do not specify body content for a response with a non-content status code","correctable":false}]},
+{"spec": "rails/unused_render_content_spec.rb:55", "ruby": "2.7",
+"source": [
+"render status: :reset_content, file: 'foo'",
+""],
+"offenses": [{"at":[1,32,1,42,11],"severity":"warning","message":"Do not specify body content for a response with a non-content status code","correctable":false}]},
+{"spec": "rails/unused_render_content_spec.rb:62", "ruby": "2.7",
+"source": [
+"render status: :not_modified, html: 'foo'",
+""],
+"offenses": [{"at":[1,31,1,41,11],"severity":"warning","message":"Do not specify body content for a response with a non-content status code","correctable":false}]},
+{"spec": "rails/unused_render_content_spec.rb:69", "ruby": "2.7",
+"source": [
+"render status: 100, inline: 'foo'",
+""],
+"offenses": [{"at":[1,21,1,33,13],"severity":"warning","message":"Do not specify body content for a response with a non-content status code","correctable":false}]},
+{"spec": "rails/unused_render_content_spec.rb:76", "ruby": "2.7",
+"source": [
+"render status: 101, json: 'foo'",
+""],
+"offenses": [{"at":[1,21,1,31,11],"severity":"warning","message":"Do not specify body content for a response with a non-content status code","correctable":false}]},
+{"spec": "rails/unused_render_content_spec.rb:83", "ruby": "2.7",
+"source": [
+"render status: 102, js: 'foo'",
+""],
+"offenses": [{"at":[1,21,1,29,9],"severity":"warning","message":"Do not specify body content for a response with a non-content status code","correctable":false}]},
+{"spec": "rails/unused_render_content_spec.rb:90", "ruby": "2.7",
+"source": [
+"render status: 103, layout: 'foo'",
+""],
+"offenses": [{"at":[1,21,1,33,13],"severity":"warning","message":"Do not specify body content for a response with a non-content status code","correctable":false}]},
+{"spec": "rails/unused_render_content_spec.rb:97", "ruby": "2.7",
+"source": [
+"render status: 204, plain: 'foo'",
+""],
+"offenses": [{"at":[1,21,1,32,12],"severity":"warning","message":"Do not specify body content for a response with a non-content status code","correctable":false}]},
+{"spec": "rails/unused_render_content_spec.rb:104", "ruby": "2.7",
+"source": [
+"render status: 205, raw: 'foo'",
+""],
+"offenses": [{"at":[1,21,1,30,10],"severity":"warning","message":"Do not specify body content for a response with a non-content status code","correctable":false}]},
+{"spec": "rails/unused_render_content_spec.rb:111", "ruby": "2.7",
+"source": [
+"render status: 304, template: 'foo'",
+""],
+"offenses": [{"at":[1,21,1,35,15],"severity":"warning","message":"Do not specify body content for a response with a non-content status code","correctable":false}]},
+{"spec": "rails/unused_render_content_spec.rb:118", "ruby": "2.7",
+"source": [
+"render status: 304, text: 'foo'",
+""],
+"offenses": [{"at":[1,21,1,31,11],"severity":"warning","message":"Do not specify body content for a response with a non-content status code","correctable":false}]},
+{"spec": "rails/unused_render_content_spec.rb:125", "ruby": "2.7",
+"source": [
+"render status: 304, xml: 'foo'",
+""],
+"offenses": [{"at":[1,21,1,30,10],"severity":"warning","message":"Do not specify body content for a response with a non-content status code","correctable":false}]}
+]
+}

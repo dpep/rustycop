@@ -1,0 +1,139 @@
+{
+"cop": "Rails/EnumSyntax",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Severity": "warning",
+"Include": ["**/app/models/**/*.rb","**/lib/**/*.rb"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/enum_syntax_spec.rb:115", "ruby": "3.0", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"enum status: { active: 0, archived: 1 }",
+""],
+"corrected": [
+"enum :status, { active: 0, archived: 1 }",
+""],
+"offenses": [{"at":[1,14,1,39,26],"severity":"warning","message":"Enum defined with keyword arguments in `status` enum declaration. Use positional arguments instead.","correctable":true,"safe":true,"edits":[[0,39,"enum :status, { active: 0, archived: 1 }"]]}]},
+{"spec": "rails/enum_syntax_spec.rb:126", "ruby": "3.0", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"enum status: { active: 0, archived: 1 }, _prefix: true, _suffix: true, _default: :active, _scopes: true, _instance_methods: true",
+""],
+"corrected": [
+"enum :status, { active: 0, archived: 1 }, prefix: true, suffix: true, default: :active, scopes: true, instance_methods: true",
+""],
+"offenses": [{"at":[1,14,1,39,26],"severity":"warning","message":"Enum defined with keyword arguments in `status` enum declaration. Use positional arguments instead.","correctable":true,"safe":true,"edits":[[0,128,"enum :status, { active: 0, archived: 1 }, prefix: true, suffix: true, default: :active, scopes: true, instance_methods: true"]]}]},
+{"spec": "rails/enum_syntax_spec.rb:7", "ruby": "3.0", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"enum status: %i[active archived], _prefix: true",
+""],
+"corrected": [
+"enum :status, %i[active archived], prefix: true",
+""],
+"offenses": [{"at":[1,14,1,32,19],"severity":"warning","message":"Enum defined with keyword arguments in `status` enum declaration. Use positional arguments instead.","correctable":true,"safe":true,"edits":[[0,47,"enum :status, %i[active archived], prefix: true"]]}]},
+{"spec": "rails/enum_syntax_spec.rb:20", "ruby": "3.0", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"enum x: %i[foo bar], y: %i[baz qux]",
+""],
+"offenses": [
+{"at":[1,9,1,19,11],"severity":"warning","message":"Enum defined with keyword arguments in `x` enum declaration. Use positional arguments instead.","correctable":false},
+{"at":[1,25,1,35,11],"severity":"warning","message":"Enum defined with keyword arguments in `y` enum declaration. Use positional arguments instead.","correctable":false}]},
+{"spec": "rails/enum_syntax_spec.rb:37", "ruby": "3.0", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"enum status: { active: 0, archived: 1 }, _prefix: true",
+""],
+"corrected": [
+"enum :status, { active: 0, archived: 1 }, prefix: true",
+""],
+"offenses": [{"at":[1,14,1,39,26],"severity":"warning","message":"Enum defined with keyword arguments in `status` enum declaration. Use positional arguments instead.","correctable":true,"safe":true,"edits":[[0,54,"enum :status, { active: 0, archived: 1 }, prefix: true"]]}]},
+{"spec": "rails/enum_syntax_spec.rb:50", "ruby": "3.0", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"enum :status, { active: 0, archived: 1 }, _prefix: true, _suffix: true",
+""],
+"corrected": [
+"enum :status, { active: 0, archived: 1 }, prefix: true, suffix: true",
+""],
+"offenses": [
+{"at":[1,43,1,49,7],"severity":"warning","message":"Enum defined with deprecated options in `status` enum declaration. Remove the `_` prefix.","correctable":true,"safe":true,"edits":[[42,49,"prefix"]]},
+{"at":[1,58,1,64,7],"severity":"warning","message":"Enum defined with deprecated options in `status` enum declaration. Remove the `_` prefix.","correctable":true,"safe":true,"edits":[[57,64,"suffix"]]}]},
+{"spec": "rails/enum_syntax_spec.rb:64", "ruby": "3.0", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"enum \"status\" => { active: 0, archived: 1 }",
+""],
+"corrected": [
+"enum \"status\", { active: 0, archived: 1 }",
+""],
+"offenses": [{"at":[1,18,1,43,26],"severity":"warning","message":"Enum defined with keyword arguments in `status` enum declaration. Use positional arguments instead.","correctable":true,"safe":true,"edits":[[0,43,"enum \"status\", { active: 0, archived: 1 }"]]}]},
+{"spec": "rails/enum_syntax_spec.rb:77", "ruby": "3.0", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"enum KEY => { active: 0, archived: 1 }",
+""],
+"corrected": [
+"enum KEY, { active: 0, archived: 1 }",
+""],
+"offenses": [{"at":[1,13,1,38,26],"severity":"warning","message":"Enum defined with keyword arguments in `KEY` enum declaration. Use positional arguments instead.","correctable":true,"safe":true,"edits":[[0,38,"enum KEY, { active: 0, archived: 1 }"]]}]},
+{"spec": "rails/enum_syntax_spec.rb:90", "ruby": "3.0", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"enum :_key => { active: 0, archived: 1 }, _prefix: true",
+""],
+"corrected": [
+"enum :_key, { active: 0, archived: 1 }, prefix: true",
+""],
+"offenses": [{"at":[1,15,1,40,26],"severity":"warning","message":"Enum defined with keyword arguments in `_key` enum declaration. Use positional arguments instead.","correctable":true,"safe":true,"edits":[[0,55,"enum :_key, { active: 0, archived: 1 }, prefix: true"]]}]},
+{"spec": "rails/enum_syntax_spec.rb:103", "ruby": "3.0", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"enum key: %i[foo bar].map.with_index { |v, i| [v, i] }.to_h",
+""],
+"corrected": [
+"enum :key, %i[foo bar].map.with_index { |v, i| [v, i] }.to_h",
+""],
+"offenses": [{"at":[1,11,1,59,49],"severity":"warning","message":"Enum defined with keyword arguments in `key` enum declaration. Use positional arguments instead.","correctable":true,"safe":true,"edits":[[0,59,"enum :key, %i[foo bar].map.with_index { |v, i| [v, i] }.to_h"]]}]},
+{"spec": "rails/enum_syntax_spec.rb:139", "ruby": "3.0", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": ["enum :status, { active: 0, archived: 1 }, prefix: true"],
+"offenses": []},
+{"spec": "rails/enum_syntax_spec.rb:145", "ruby": "3.0", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": ["enum"],
+"offenses": []},
+{"spec": "rails/enum_syntax_spec.rb:151", "ruby": "3.0", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"enum :status, { active: 0, archived: 1 }, prefix",
+""],
+"offenses": []},
+{"spec": "rails/enum_syntax_spec.rb:162", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"enum status: %i[active archived], _prefix: true",
+""],
+"offenses": []},
+{"spec": "rails/enum_syntax_spec.rb:205", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"enum status: { active: 0, archived: 1 }",
+""],
+"offenses": []},
+{"spec": "rails/enum_syntax_spec.rb:211", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"enum status: { active: 0, archived: 1 }, _prefix: true, _suffix: true",
+""],
+"offenses": []},
+{"spec": "rails/enum_syntax_spec.rb:174", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"enum status: { active: 0, archived: 1 }, _prefix: true",
+""],
+"offenses": []},
+{"spec": "rails/enum_syntax_spec.rb:182", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"enum :status, { active: 0, archived: 1 }, _prefix: true, _suffix: true",
+""],
+"offenses": []},
+{"spec": "rails/enum_syntax_spec.rb:190", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"enum \"status\" => { active: 0, archived: 1 }",
+""],
+"offenses": []},
+{"spec": "rails/enum_syntax_spec.rb:198", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"enum KEY => { active: 0, archived: 1 }",
+""],
+"offenses": []}
+]
+}

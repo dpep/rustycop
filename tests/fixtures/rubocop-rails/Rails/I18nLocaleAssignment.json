@@ -1,0 +1,28 @@
+{
+"cop": "Rails/I18nLocaleAssignment",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Include": ["**/spec/**/*.rb","**/test/**/*.rb"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/i18n_locale_assignment_spec.rb:4", "ruby": "2.7",
+"source": [
+"I18n.locale = :fr",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `I18n.with_locale` with block instead of `I18n.locale=`.","correctable":false}]},
+{"spec": "rails/i18n_locale_assignment_spec.rb:11", "ruby": "2.7",
+"source": [
+"::I18n.locale = :fr",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `I18n.with_locale` with block instead of `I18n.locale=`.","correctable":false}]},
+{"spec": "rails/i18n_locale_assignment_spec.rb:18", "ruby": "2.7",
+"source": [
+"I18n.with_locale(:fr) do",
+"  do_something",
+"end",
+""],
+"offenses": []}
+]
+}

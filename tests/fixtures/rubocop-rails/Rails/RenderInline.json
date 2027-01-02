@@ -1,0 +1,36 @@
+{
+"cop": "Rails/RenderInline",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/render_inline_spec.rb:4", "ruby": "2.7",
+"source": [
+"render status: 200, inline: 'inline template'",
+""],
+"offenses": [{"at":[1,1,1,45,45],"severity":"convention","message":"Prefer using a template over inline rendering.","correctable":false}]},
+{"spec": "rails/render_inline_spec.rb:11", "ruby": "2.7",
+"source": [
+"render status: 200, 'inline' => 'inline template'",
+""],
+"offenses": [{"at":[1,1,1,49,49],"severity":"convention","message":"Prefer using a template over inline rendering.","correctable":false}]},
+{"spec": "rails/render_inline_spec.rb:18", "ruby": "2.7",
+"source": [
+"render :index",
+""],
+"offenses": []},
+{"spec": "rails/render_inline_spec.rb:24", "ruby": "2.7",
+"source": [
+"render json: users, serializer: UserSerializer",
+""],
+"offenses": []},
+{"spec": "rails/render_inline_spec.rb:30", "ruby": "2.7",
+"source": [
+"serializer = users.respond_to?(:each) ? :each_serializer : :serializer",
+"render json: users, serializer => UserSerializer",
+""],
+"offenses": []}
+]
+}

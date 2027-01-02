@@ -1,0 +1,40 @@
+{
+"cop": "Rails/IgnoredSkipActionFilterOption",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Include": ["**/app/controllers/**/*.rb","**/app/mailers/**/*.rb"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/ignored_skip_action_filter_option_spec.rb:4", "ruby": "2.7",
+"source": [
+"skip_before_action :login_required, only: :show, if: :trusted_origin?",
+""],
+"corrected": [
+"skip_before_action :login_required, only: :show",
+""],
+"offenses": [{"at":[1,50,1,69,20],"severity":"convention","message":"`if` option will be ignored when `only` and `if` are used together.","correctable":true,"safe":true,"edits":[[47,69,""]]}]},
+{"spec": "rails/ignored_skip_action_filter_option_spec.rb:15", "ruby": "2.7",
+"source": [
+"skip_before_action :login_required, :another_action, only: :show, if: :trusted_origin?",
+""],
+"corrected": [
+"skip_before_action :login_required, :another_action, only: :show",
+""],
+"offenses": [{"at":[1,67,1,86,20],"severity":"convention","message":"`if` option will be ignored when `only` and `if` are used together.","correctable":true,"safe":true,"edits":[[64,86,""]]}]},
+{"spec": "rails/ignored_skip_action_filter_option_spec.rb:26", "ruby": "2.7",
+"source": [
+"skip_before_action :login_required, except: :admin, if: :trusted_origin?",
+""],
+"corrected": [
+"skip_before_action :login_required, if: :trusted_origin?",
+""],
+"offenses": [{"at":[1,37,1,50,14],"severity":"convention","message":"`except` option will be ignored when `if` and `except` are used together.","correctable":true,"safe":true,"edits":[[34,50,""]]}]},
+{"spec": "rails/ignored_skip_action_filter_option_spec.rb:37", "ruby": "2.7",
+"source": [
+"skip_before_action :login_required, if: -> { trusted_origin? && action_name == \"show\" }",
+""],
+"offenses": []}
+]
+}

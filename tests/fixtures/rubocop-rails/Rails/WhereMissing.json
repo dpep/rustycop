@@ -1,0 +1,292 @@
+{
+"cop": "Rails/WhereMissing",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/where_missing_spec.rb:5", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"Foo.left_joins(:foo).where(foos: { id: nil }).where(bar: \"bar\")",
+""],
+"corrected": [
+"Foo.where.missing(:foo).where(bar: \"bar\")",
+""],
+"offenses": [{"at":[1,5,1,20,16],"severity":"convention","message":"Use `where.missing(:foo)` instead of `left_joins(:foo).where(foos: { id: nil })`.","correctable":true,"safe":true,"edits":[[4,14,"where.missing"],[20,21,""],[21,45,""]]}]},
+{"spec": "rails/where_missing_spec.rb:16", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"Foo.left_joins(:foo).where(foo: { id: nil }).where(bar: \"bar\")",
+""],
+"corrected": [
+"Foo.where.missing(:foo).where(bar: \"bar\")",
+""],
+"offenses": [{"at":[1,5,1,20,16],"severity":"convention","message":"Use `where.missing(:foo)` instead of `left_joins(:foo).where(foo: { id: nil })`.","correctable":true,"safe":true,"edits":[[4,14,"where.missing"],[20,21,""],[21,44,""]]}]},
+{"spec": "rails/where_missing_spec.rb:27", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"left_joins(:foo).where(foo: { id: nil }).where(bar: \"bar\")",
+""],
+"corrected": [
+"where.missing(:foo).where(bar: \"bar\")",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `where.missing(:foo)` instead of `left_joins(:foo).where(foo: { id: nil })`.","correctable":true,"safe":true,"edits":[[0,10,"where.missing"],[16,17,""],[17,40,""]]}]},
+{"spec": "rails/where_missing_spec.rb:38", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"Foo.left_outer_joins(:foo).where(foos: { id: nil }).where(bar: \"bar\")",
+""],
+"corrected": [
+"Foo.where.missing(:foo).where(bar: \"bar\")",
+""],
+"offenses": [{"at":[1,5,1,26,22],"severity":"convention","message":"Use `where.missing(:foo)` instead of `left_outer_joins(:foo).where(foos: { id: nil })`.","correctable":true,"safe":true,"edits":[[4,20,"where.missing"],[26,27,""],[27,51,""]]}]},
+{"spec": "rails/where_missing_spec.rb:49", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"Foo.where(foos: { id: nil }).left_joins(:foo).where(bar: \"bar\")",
+""],
+"corrected": [
+"Foo.where.missing(:foo).where(bar: \"bar\")",
+""],
+"offenses": [{"at":[1,30,1,45,16],"severity":"convention","message":"Use `where.missing(:foo)` instead of `left_joins(:foo).where(foos: { id: nil })`.","correctable":true,"safe":true,"edits":[[3,4,""],[4,28,""],[29,39,"where.missing"]]}]},
+{"spec": "rails/where_missing_spec.rb:60", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"where(foos: { id: nil }).left_joins(:foo).where(bar: \"bar\")",
+""],
+"corrected": [
+"where.missing(:foo).where(bar: \"bar\")",
+""],
+"offenses": [{"at":[1,26,1,41,16],"severity":"convention","message":"Use `where.missing(:foo)` instead of `left_joins(:foo).where(foos: { id: nil })`.","correctable":true,"safe":true,"edits":[[0,24,""],[24,25,""],[25,35,"where.missing"]]}]},
+{"spec": "rails/where_missing_spec.rb:71", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"Foo.where(foos: { id: nil }, bar: \"bar\").left_joins(:foo)",
+""],
+"corrected": [
+"Foo.where(bar: \"bar\").where.missing(:foo)",
+""],
+"offenses": [{"at":[1,42,1,57,16],"severity":"convention","message":"Use `where.missing(:foo)` instead of `left_joins(:foo).where(foos: { id: nil })`.","correctable":true,"safe":true,"edits":[[10,29,""],[41,51,"where.missing"]]}]},
+{"spec": "rails/where_missing_spec.rb:82", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"where(foos: { id: nil }, bar: \"bar\").left_joins(:foo)",
+""],
+"corrected": [
+"where(bar: \"bar\").where.missing(:foo)",
+""],
+"offenses": [{"at":[1,38,1,53,16],"severity":"convention","message":"Use `where.missing(:foo)` instead of `left_joins(:foo).where(foos: { id: nil })`.","correctable":true,"safe":true,"edits":[[6,25,""],[37,47,"where.missing"]]}]},
+{"spec": "rails/where_missing_spec.rb:93", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"Foo.left_joins(:foo).where(foos: { id: nil }, bar: \"bar\")",
+""],
+"corrected": [
+"Foo.where.missing(:foo).where(bar: \"bar\")",
+""],
+"offenses": [{"at":[1,5,1,20,16],"severity":"convention","message":"Use `where.missing(:foo)` instead of `left_joins(:foo).where(foos: { id: nil })`.","correctable":true,"safe":true,"edits":[[4,14,"where.missing"],[27,46,""]]}]},
+{"spec": "rails/where_missing_spec.rb:104", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"Foo.left_joins(:foo).where(bar: \"bar\", foos: { id: nil })",
+""],
+"corrected": [
+"Foo.where.missing(:foo).where(bar: \"bar\")",
+""],
+"offenses": [{"at":[1,5,1,20,16],"severity":"convention","message":"Use `where.missing(:foo)` instead of `left_joins(:foo).where(foos: { id: nil })`.","correctable":true,"safe":true,"edits":[[4,14,"where.missing"],[37,56,""]]}]},
+{"spec": "rails/where_missing_spec.rb:115", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"Foo.left_joins(:foo).joins(:bar).where(foos: { id: nil })",
+""],
+"corrected": [
+"Foo.where.missing(:foo).joins(:bar)",
+""],
+"offenses": [{"at":[1,5,1,20,16],"severity":"convention","message":"Use `where.missing(:foo)` instead of `left_joins(:foo).where(foos: { id: nil })`.","correctable":true,"safe":true,"edits":[[4,14,"where.missing"],[32,33,""],[33,57,""]]}]},
+{"spec": "rails/where_missing_spec.rb:127", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"Foo",
+"  .left_joins(:foo)",
+"  .where(foos: { id: nil })",
+"  .where(bar: \"bar\")",
+""],
+"corrected": [
+"Foo",
+"  .where.missing(:foo)",
+"  .where(bar: \"bar\")",
+""],
+"offenses": [{"at":[2,4,2,19,16],"severity":"convention","message":"Use `where.missing(:foo)` instead of `left_joins(:foo).where(foos: { id: nil })`.","correctable":true,"safe":true,"edits":[[7,17,"where.missing"],[24,52,""]]}]},
+{"spec": "rails/where_missing_spec.rb:144", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"Foo",
+"  .left_joins(:foo)",
+"  .where(foos: { id: nil }, bar: \"bar\")",
+""],
+"corrected": [
+"Foo",
+"  .where.missing(:foo)",
+"  .where(bar: \"bar\")",
+""],
+"offenses": [{"at":[2,4,2,19,16],"severity":"convention","message":"Use `where.missing(:foo)` instead of `left_joins(:foo).where(foos: { id: nil })`.","correctable":true,"safe":true,"edits":[[7,17,"where.missing"],[33,52,""]]}]},
+{"spec": "rails/where_missing_spec.rb:160", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"Foo",
+"  .left_joins(:foo)",
+"  .where(",
+"    foos: { id: nil },",
+"    bar: \"bar\"",
+"  )",
+""],
+"corrected": [
+"Foo",
+"  .where.missing(:foo)",
+"  .where(",
+"    bar: \"bar\"",
+"  )",
+""],
+"offenses": [{"at":[2,4,2,19,16],"severity":"convention","message":"Use `where.missing(:foo)` instead of `left_joins(:foo).where(foos: { id: nil })`.","correctable":true,"safe":true,"edits":[[7,17,"where.missing"],[38,61,""]]}]},
+{"spec": "rails/where_missing_spec.rb:181", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"Foo.",
+"  left_joins(:foo).",
+"  where(foos: { id: nil }).",
+"  where(bar: \"bar\")",
+""],
+"corrected": [
+"Foo.",
+"  where.missing(:foo).",
+"  where(bar: \"bar\")",
+""],
+"offenses": [{"at":[2,3,2,18,16],"severity":"convention","message":"Use `where.missing(:foo)` instead of `left_joins(:foo).where(foos: { id: nil })`.","correctable":true,"safe":true,"edits":[[7,17,"where.missing"],[25,53,""]]}]},
+{"spec": "rails/where_missing_spec.rb:198", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"Foo.left_joins(:foo).where(foos: { id: nil })",
+"  .where(bar: \"bar\")",
+""],
+"corrected": [
+"Foo.where.missing(:foo)",
+"  .where(bar: \"bar\")",
+""],
+"offenses": [{"at":[1,5,1,20,16],"severity":"convention","message":"Use `where.missing(:foo)` instead of `left_joins(:foo).where(foos: { id: nil })`.","correctable":true,"safe":true,"edits":[[4,14,"where.missing"],[20,21,""],[21,45,""]]}]},
+{"spec": "rails/where_missing_spec.rb:212", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"Foo",
+"  .left_joins(:foo).where(bar: \"bar\")",
+"  .where(foos: { id: nil })",
+""],
+"corrected": [
+"Foo",
+"  .where.missing(:foo).where(bar: \"bar\")",
+""],
+"offenses": [{"at":[2,4,2,19,16],"severity":"convention","message":"Use `where.missing(:foo)` instead of `left_joins(:foo).where(foos: { id: nil })`.","correctable":true,"safe":true,"edits":[[7,17,"where.missing"],[42,70,""]]}]},
+{"spec": "rails/where_missing_spec.rb:227", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"Foo",
+"  .left_joins(:foo).where(foos: { id: nil })",
+"  .where(bar: \"bar\")",
+""],
+"corrected": [
+"Foo",
+"  .where.missing(:foo)",
+"  .where(bar: \"bar\")",
+""],
+"offenses": [{"at":[2,4,2,19,16],"severity":"convention","message":"Use `where.missing(:foo)` instead of `left_joins(:foo).where(foos: { id: nil })`.","correctable":true,"safe":true,"edits":[[7,17,"where.missing"],[23,24,""],[24,48,""]]}]},
+{"spec": "rails/where_missing_spec.rb:243", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"def test",
+"  Foo.left_joins(:foo).any?",
+"",
+"  do_something",
+"",
+"  Foo.left_joins(:foo).where(foos: {id: nil})",
+"end",
+""],
+"corrected": [
+"def test",
+"  Foo.left_joins(:foo).any?",
+"",
+"  do_something",
+"",
+"  Foo.where.missing(:foo)",
+"end",
+""],
+"offenses": [{"at":[6,7,6,22,16],"severity":"convention","message":"Use `where.missing(:foo)` instead of `left_joins(:foo).where(foos: { id: nil })`.","correctable":true,"safe":true,"edits":[[60,70,"where.missing"],[76,77,""],[77,99,""]]}]},
+{"spec": "rails/where_missing_spec.rb:266", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"Foo.left_joins(:foo).or(Foo.where(foos: {id: nil}))",
+""],
+"offenses": []},
+{"spec": "rails/where_missing_spec.rb:272", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"Foo.where(foos: {id: nil}).and(Foo.left_joins(:foo))",
+""],
+"offenses": []},
+{"spec": "rails/where_missing_spec.rb:278", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"Foo.left_joins(:foo).where(foos: {id: nil}).or(Foo.where(bar: \"bar\").left_joins(:foo))",
+""],
+"corrected": [
+"Foo.where.missing(:foo).or(Foo.where(bar: \"bar\").left_joins(:foo))",
+""],
+"offenses": [{"at":[1,5,1,20,16],"severity":"convention","message":"Use `where.missing(:foo)` instead of `left_joins(:foo).where(foos: { id: nil })`.","correctable":true,"safe":true,"edits":[[4,14,"where.missing"],[20,21,""],[21,43,""]]}]},
+{"spec": "rails/where_missing_spec.rb:289", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"Foo.left_joins(:foo).where(bar: \"bar\").and(Foo.where(foos: {id: nil}).left_joins(:foo))",
+""],
+"corrected": [
+"Foo.left_joins(:foo).where(bar: \"bar\").and(Foo.where.missing(:foo))",
+""],
+"offenses": [{"at":[1,71,1,86,16],"severity":"convention","message":"Use `where.missing(:foo)` instead of `left_joins(:foo).where(foos: { id: nil })`.","correctable":true,"safe":true,"edits":[[46,47,""],[47,69,""],[70,80,"where.missing"]]}]},
+{"spec": "rails/where_missing_spec.rb:301", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"def test",
+"  Foo.left_joins(:foo).where(foos: {id: nil})",
+"",
+"  do_something",
+"",
+"  Foo.left_joins(:foo).where(foos: {id: nil})",
+"end",
+""],
+"corrected": [
+"def test",
+"  Foo.where.missing(:foo)",
+"",
+"  do_something",
+"",
+"  Foo.where.missing(:foo)",
+"end",
+""],
+"offenses": [
+{"at":[2,7,2,22,16],"severity":"convention","message":"Use `where.missing(:foo)` instead of `left_joins(:foo).where(foos: { id: nil })`.","correctable":true,"safe":true,"edits":[[15,25,"where.missing"],[31,32,""],[32,54,""]]},
+{"at":[6,7,6,22,16],"severity":"convention","message":"Use `where.missing(:foo)` instead of `left_joins(:foo).where(foos: { id: nil })`.","correctable":true,"safe":true,"edits":[[78,88,"where.missing"],[94,95,""],[95,117,""]]}]},
+{"spec": "rails/where_missing_spec.rb:325", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"Foo.left_joins(:foo).where(bazs: { id: nil })",
+"Foo.left_joins(:foobar).where(foo: { id: nil })",
+"Foo.left_joins(:foo).where(foobar: { id: nil })",
+""],
+"offenses": []},
+{"spec": "rails/where_missing_spec.rb:333", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"Foo.left_joins(:foo).where(foos: { name: nil })",
+""],
+"offenses": []},
+{"spec": "rails/where_missing_spec.rb:339", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"Foo.left_joins(:foo).where(foos: { id: 1 })",
+""],
+"offenses": []},
+{"spec": "rails/where_missing_spec.rb:345", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"Foo.left_joins(foo: :bar).where(bars: { id: nil })",
+"Foo.left_joins(bar: :foo).where(bars: { id: nil })",
+""],
+"offenses": []},
+{"spec": "rails/where_missing_spec.rb:352", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"Foo.left_joins(left_joins).where(bars: { id: nil })",
+""],
+"offenses": []},
+{"spec": "rails/where_missing_spec.rb:360", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Foo.left_joins(:foo).where(foos: { id: nil }).where(bar: \"bar\")",
+""],
+"offenses": []},
+{"spec": "rails/where_missing_spec.rb:366", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"Foo.left_outer_joins(:foo).where(foos: { id: nil }).where(bar: \"bar\")",
+""],
+"offenses": []}
+]
+}

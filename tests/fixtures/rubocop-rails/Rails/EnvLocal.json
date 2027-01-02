@@ -1,0 +1,141 @@
+{
+"cop": "Rails/EnvLocal",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/env_local_spec.rb:32", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.1}},
+"source": [
+"Rails.env.development? || Rails.env.test?",
+"Rails.env.test? || Rails.env.development?",
+""],
+"corrected": [
+"Rails.env.local?",
+"Rails.env.local?",
+""],
+"offenses": [
+{"at":[1,1,1,41,41],"severity":"convention","message":"Use `Rails.env.local?` instead.","correctable":true,"safe":true,"edits":[[0,41,"Rails.env.local?"]]},
+{"at":[2,1,2,41,41],"severity":"convention","message":"Use `Rails.env.local?` instead.","correctable":true,"safe":true,"edits":[[42,83,"Rails.env.local?"]]}]},
+{"spec": "rails/env_local_spec.rb:46", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.1}},
+"source": [
+"Rails.env.development? || Rails.env.test? || foo?",
+"foo? || Rails.env.test? || Rails.env.development?",
+""],
+"corrected": [
+"Rails.env.local? || foo?",
+"foo? || Rails.env.local?",
+""],
+"offenses": [
+{"at":[1,1,1,41,41],"severity":"convention","message":"Use `Rails.env.local?` instead.","correctable":true,"safe":true,"edits":[[0,41,"Rails.env.local?"]]},
+{"at":[2,9,2,49,41],"severity":"convention","message":"Use `Rails.env.local?` instead.","correctable":true,"safe":true,"edits":[[58,99,"Rails.env.local?"]]}]},
+{"spec": "rails/env_local_spec.rb:60", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.1}},
+"source": [
+"!Rails.env.development? && !Rails.env.test?",
+"!Rails.env.test? && !Rails.env.development?",
+""],
+"corrected": [
+"!Rails.env.local?",
+"!Rails.env.local?",
+""],
+"offenses": [
+{"at":[1,1,1,43,43],"severity":"convention","message":"Use `!Rails.env.local?` instead.","correctable":true,"safe":true,"edits":[[0,43,"!Rails.env.local?"]]},
+{"at":[2,1,2,43,43],"severity":"convention","message":"Use `!Rails.env.local?` instead.","correctable":true,"safe":true,"edits":[[44,87,"!Rails.env.local?"]]}]},
+{"spec": "rails/env_local_spec.rb:74", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.1}},
+"source": [
+"!Rails.env.development? && !Rails.env.test? || foo?",
+"foo? || !Rails.env.test? && !Rails.env.development?",
+""],
+"corrected": [
+"!Rails.env.local? || foo?",
+"foo? || !Rails.env.local?",
+""],
+"offenses": [
+{"at":[1,1,1,43,43],"severity":"convention","message":"Use `!Rails.env.local?` instead.","correctable":true,"safe":true,"edits":[[0,43,"!Rails.env.local?"]]},
+{"at":[2,9,2,51,43],"severity":"convention","message":"Use `!Rails.env.local?` instead.","correctable":true,"safe":true,"edits":[[60,103,"!Rails.env.local?"]]}]},
+{"spec": "rails/env_local_spec.rb:88", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.1}},
+"source": [
+"!Rails.env.development? && !Rails.env.test? && foo?",
+"foo? && !Rails.env.test? && !Rails.env.development?",
+""],
+"corrected": [
+"!Rails.env.local? && foo?",
+"foo? && !Rails.env.local?",
+""],
+"offenses": [
+{"at":[1,1,1,43,43],"severity":"convention","message":"Use `!Rails.env.local?` instead.","correctable":true,"safe":true,"edits":[[0,43,"!Rails.env.local?"]]},
+{"at":[2,9,2,51,43],"severity":"convention","message":"Use `!Rails.env.local?` instead.","correctable":true,"safe":true,"edits":[[60,103,"!Rails.env.local?"]]}]},
+{"spec": "rails/env_local_spec.rb:102", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.1}},
+"source": [
+"Rails.env.local?",
+""],
+"offenses": []},
+{"spec": "rails/env_local_spec.rb:108", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.1}},
+"source": [
+"Rails.env.development? || Rails.env.test? && foo?",
+""],
+"offenses": []},
+{"spec": "rails/env_local_spec.rb:5", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.1}},
+"source": [
+"Rails.env.development? || Rails.env.production?",
+"Rails.env.test? || Rails.env.production?",
+"Rails.env.production? || Rails.env.other?",
+""],
+"offenses": []},
+{"spec": "rails/env_local_spec.rb:13", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.1}},
+"source": [
+"!Rails.env.development? && Rails.env.production?",
+"!Rails.env.test? && Rails.env.production?",
+"!Rails.env.production? && Rails.env.other?",
+""],
+"offenses": []},
+{"spec": "rails/env_local_spec.rb:21", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.1}},
+"source": [
+"Rails.env.development?",
+"Rails.env.test?",
+"Rails.env.production?",
+"Rails.env.other?",
+""],
+"offenses": []},
+{"spec": "rails/env_local_spec.rb:118", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"Rails.env.development? || Rails.env.test?",
+"Rails.env.test? || Rails.env.development?",
+""],
+"offenses": []},
+{"spec": "rails/env_local_spec.rb:125", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"!Rails.env.development? && !Rails.env.test?",
+"!Rails.env.test? && !Rails.env.development?",
+""],
+"offenses": []},
+{"spec": "rails/env_local_spec.rb:132", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"Rails.env.local?",
+""],
+"offenses": []},
+{"spec": "rails/env_local_spec.rb:5", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"Rails.env.development? || Rails.env.production?",
+"Rails.env.test? || Rails.env.production?",
+"Rails.env.production? || Rails.env.other?",
+""],
+"offenses": []},
+{"spec": "rails/env_local_spec.rb:13", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"!Rails.env.development? && Rails.env.production?",
+"!Rails.env.test? && Rails.env.production?",
+"!Rails.env.production? && Rails.env.other?",
+""],
+"offenses": []},
+{"spec": "rails/env_local_spec.rb:21", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.0}},
+"source": [
+"Rails.env.development?",
+"Rails.env.test?",
+"Rails.env.production?",
+"Rails.env.other?",
+""],
+"offenses": []}
+]
+}

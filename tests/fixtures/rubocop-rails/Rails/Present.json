@@ -1,0 +1,243 @@
+{
+"cop": "Rails/Present",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"NotNilAndNotEmpty": true,
+"NotBlank": true,
+"UnlessBlank": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/present_spec.rb:24", "ruby": "2.7", "config": {"Rails/Present":{"NotBlank":false,"UnlessBlank":false}},
+"source": ["foo.nil?"],
+"offenses": []},
+{"spec": "rails/present_spec.rb:28", "ruby": "2.7", "config": {"Rails/Present":{"NotBlank":false,"UnlessBlank":false}},
+"source": ["foo.empty?"],
+"offenses": []},
+{"spec": "rails/present_spec.rb:32", "ruby": "2.7", "config": {"Rails/Present":{"NotBlank":false,"UnlessBlank":false}},
+"source": ["foo.nil? || bar.empty?"],
+"offenses": []},
+{"spec": "rails/present_spec.rb:36", "ruby": "2.7", "config": {"Rails/Present":{"NotBlank":false,"UnlessBlank":false}},
+"source": ["foo && !bar.empty?"],
+"offenses": []},
+{"spec": "rails/present_spec.rb:5", "ruby": "2.7", "config": {"Rails/Present":{"NotBlank":false,"UnlessBlank":false}},
+"source": [
+"foo && !foo.empty?",
+""],
+"corrected": [
+"foo.present?",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `foo.present?` instead of `foo && !foo.empty?`.","correctable":true,"safe":true,"edits":[[0,18,"foo.present?"]]}]},
+{"spec": "rails/present_spec.rb:5", "ruby": "2.7", "config": {"Rails/Present":{"NotBlank":false,"UnlessBlank":false}},
+"source": [
+"!foo.nil? && !foo.empty?",
+""],
+"corrected": [
+"foo.present?",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Use `foo.present?` instead of `!foo.nil? && !foo.empty?`.","correctable":true,"safe":true,"edits":[[0,24,"foo.present?"]]}]},
+{"spec": "rails/present_spec.rb:5", "ruby": "2.7", "config": {"Rails/Present":{"NotBlank":false,"UnlessBlank":false}},
+"source": [
+"!nil? && !empty?",
+""],
+"corrected": [
+"present?",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Use `present?` instead of `!nil? && !empty?`.","correctable":true,"safe":true,"edits":[[0,16,"present?"]]}]},
+{"spec": "rails/present_spec.rb:5", "ruby": "2.7", "config": {"Rails/Present":{"NotBlank":false,"UnlessBlank":false}},
+"source": [
+"foo != nil && !foo.empty?",
+""],
+"corrected": [
+"foo.present?",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Use `foo.present?` instead of `foo != nil && !foo.empty?`.","correctable":true,"safe":true,"edits":[[0,25,"foo.present?"]]}]},
+{"spec": "rails/present_spec.rb:5", "ruby": "2.7", "config": {"Rails/Present":{"NotBlank":false,"UnlessBlank":false}},
+"source": [
+"!!foo && !foo.empty?",
+""],
+"corrected": [
+"foo.present?",
+""],
+"offenses": [{"at":[1,1,1,20,20],"severity":"convention","message":"Use `foo.present?` instead of `!!foo && !foo.empty?`.","correctable":true,"safe":true,"edits":[[0,20,"foo.present?"]]}]},
+{"spec": "rails/present_spec.rb:5", "ruby": "2.7", "config": {"Rails/Present":{"NotBlank":false,"UnlessBlank":false}},
+"source": [
+"!foo.bar.nil? && !foo.bar.empty?",
+""],
+"corrected": [
+"foo.bar.present?",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"convention","message":"Use `foo.bar.present?` instead of `!foo.bar.nil? && !foo.bar.empty?`.","correctable":true,"safe":true,"edits":[[0,32,"foo.bar.present?"]]}]},
+{"spec": "rails/present_spec.rb:5", "ruby": "2.7", "config": {"Rails/Present":{"NotBlank":false,"UnlessBlank":false}},
+"source": [
+"!FOO.nil? && !FOO.empty?",
+""],
+"corrected": [
+"FOO.present?",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Use `FOO.present?` instead of `!FOO.nil? && !FOO.empty?`.","correctable":true,"safe":true,"edits":[[0,24,"FOO.present?"]]}]},
+{"spec": "rails/present_spec.rb:5", "ruby": "2.7", "config": {"Rails/Present":{"NotBlank":false,"UnlessBlank":false}},
+"source": [
+"!Foo.nil? && !Foo.empty?",
+""],
+"corrected": [
+"Foo.present?",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Use `Foo.present?` instead of `!Foo.nil? && !Foo.empty?`.","correctable":true,"safe":true,"edits":[[0,24,"Foo.present?"]]}]},
+{"spec": "rails/present_spec.rb:5", "ruby": "2.7", "config": {"Rails/Present":{"NotBlank":false,"UnlessBlank":false}},
+"source": [
+"!@foo.nil? && !@foo.empty?",
+""],
+"corrected": [
+"@foo.present?",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Use `@foo.present?` instead of `!@foo.nil? && !@foo.empty?`.","correctable":true,"safe":true,"edits":[[0,26,"@foo.present?"]]}]},
+{"spec": "rails/present_spec.rb:5", "ruby": "2.7", "config": {"Rails/Present":{"NotBlank":false,"UnlessBlank":false}},
+"source": [
+"!$foo.nil? && !$foo.empty?",
+""],
+"corrected": [
+"$foo.present?",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Use `$foo.present?` instead of `!$foo.nil? && !$foo.empty?`.","correctable":true,"safe":true,"edits":[[0,26,"$foo.present?"]]}]},
+{"spec": "rails/present_spec.rb:5", "ruby": "2.7", "config": {"Rails/Present":{"NotBlank":false,"UnlessBlank":false}},
+"source": [
+"!@@foo.nil? && !@@foo.empty?",
+""],
+"corrected": [
+"@@foo.present?",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Use `@@foo.present?` instead of `!@@foo.nil? && !@@foo.empty?`.","correctable":true,"safe":true,"edits":[[0,28,"@@foo.present?"]]}]},
+{"spec": "rails/present_spec.rb:5", "ruby": "2.7", "config": {"Rails/Present":{"NotBlank":false,"UnlessBlank":false}},
+"source": [
+"!foo[bar].nil? && !foo[bar].empty?",
+""],
+"corrected": [
+"foo[bar].present?",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Use `foo[bar].present?` instead of `!foo[bar].nil? && !foo[bar].empty?`.","correctable":true,"safe":true,"edits":[[0,34,"foo[bar].present?"]]}]},
+{"spec": "rails/present_spec.rb:5", "ruby": "2.7", "config": {"Rails/Present":{"NotBlank":false,"UnlessBlank":false}},
+"source": [
+"!Foo::Bar.nil? && !Foo::Bar.empty?",
+""],
+"corrected": [
+"Foo::Bar.present?",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Use `Foo::Bar.present?` instead of `!Foo::Bar.nil? && !Foo::Bar.empty?`.","correctable":true,"safe":true,"edits":[[0,34,"Foo::Bar.present?"]]}]},
+{"spec": "rails/present_spec.rb:5", "ruby": "2.7", "config": {"Rails/Present":{"NotBlank":false,"UnlessBlank":false}},
+"source": [
+"!foo(bar).nil? && !foo(bar).empty?",
+""],
+"corrected": [
+"foo(bar).present?",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Use `foo(bar).present?` instead of `!foo(bar).nil? && !foo(bar).empty?`.","correctable":true,"safe":true,"edits":[[0,34,"foo(bar).present?"]]}]},
+{"spec": "rails/present_spec.rb:5", "ruby": "2.7", "config": {"Rails/Present":{"NotNilAndNotEmpty":false,"UnlessBlank":false}},
+"source": [
+"!foo.blank?",
+""],
+"corrected": [
+"foo.present?",
+""],
+"offenses": [{"at":[1,1,1,11,11],"severity":"convention","message":"Use `foo.present?` instead of `!foo.blank?`.","correctable":true,"safe":true,"edits":[[0,11,"foo.present?"]]}]},
+{"spec": "rails/present_spec.rb:5", "ruby": "2.7", "config": {"Rails/Present":{"NotNilAndNotEmpty":false,"UnlessBlank":false}},
+"source": [
+"not foo.blank?",
+""],
+"corrected": [
+"foo.present?",
+""],
+"offenses": [{"at":[1,1,1,14,14],"severity":"convention","message":"Use `foo.present?` instead of `not foo.blank?`.","correctable":true,"safe":true,"edits":[[0,14,"foo.present?"]]}]},
+{"spec": "rails/present_spec.rb:5", "ruby": "2.7", "config": {"Rails/Present":{"NotNilAndNotEmpty":false,"UnlessBlank":false}},
+"source": [
+"!blank?",
+""],
+"corrected": [
+"present?",
+""],
+"offenses": [{"at":[1,1,1,7,7],"severity":"convention","message":"Use `present?` instead of `!blank?`.","correctable":true,"safe":true,"edits":[[0,7,"present?"]]}]},
+{"spec": "rails/present_spec.rb:118", "ruby": "2.7", "config": {"Rails/Present":{"NotNilAndNotEmpty":false,"NotBlank":false}},
+"source": ["something if foo.blank?"],
+"offenses": []},
+{"spec": "rails/present_spec.rb:122", "ruby": "2.7", "config": {"Rails/Present":{"NotNilAndNotEmpty":false,"NotBlank":false}},
+"source": ["something unless foo.present?"],
+"offenses": []},
+{"spec": "rails/present_spec.rb:126", "ruby": "2.7", "config": {"Rails/Present":{"NotNilAndNotEmpty":false,"NotBlank":false}},
+"source": [
+"if foo.blank?",
+"  something",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/present_spec.rb:134", "ruby": "2.7", "config": {"Rails/Present":{"NotNilAndNotEmpty":false,"NotBlank":false}},
+"source": [
+"unless foo.present?",
+"  something",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/present_spec.rb:145", "ruby": "2.7", "config": {"Rails/Present":{"NotNilAndNotEmpty":false,"NotBlank":false}},
+"source": [
+"something unless foo.blank?",
+""],
+"corrected": [
+"something if foo.present?",
+""],
+"offenses": [{"at":[1,11,1,27,17],"severity":"convention","message":"Use `if foo.present?` instead of `unless foo.blank?`.","correctable":true,"safe":true,"edits":[[10,16,"if"],[17,27,"foo.present?"]]}]},
+{"spec": "rails/present_spec.rb:158", "ruby": "2.7", "config": {"Rails/Present":{"NotNilAndNotEmpty":false,"NotBlank":false}},
+"source": [
+"something unless blank?",
+""],
+"corrected": [
+"something if present?",
+""],
+"offenses": [{"at":[1,11,1,23,13],"severity":"convention","message":"Use `if present?` instead of `unless blank?`.","correctable":true,"safe":true,"edits":[[10,16,"if"],[17,23,"present?"]]}]},
+{"spec": "rails/present_spec.rb:172", "ruby": "2.7", "config": {"Rails/Present":{"NotNilAndNotEmpty":false,"NotBlank":false}},
+"source": [
+"unless foo.blank?",
+"  something",
+"end",
+""],
+"corrected": [
+"if foo.present?",
+"  something",
+"end",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `if foo.present?` instead of `unless foo.blank?`.","correctable":true,"safe":true,"edits":[[0,6,"if"],[7,17,"foo.present?"]]}]},
+{"spec": "rails/present_spec.rb:201", "ruby": "2.7", "bare": true, "config": {"Rails/Present":{"UnlessBlank":true},"Style/UnlessElse":{"Enabled":false}},
+"source": [
+"unless foo.blank?",
+"  something",
+"else",
+"  something_else",
+"end",
+""],
+"corrected": [
+"if foo.present?",
+"  something",
+"else",
+"  something_else",
+"end",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `if foo.present?` instead of `unless foo.blank?`.","correctable":true,"safe":true,"edits":[[0,6,"if"],[7,17,"foo.present?"]]}]},
+{"spec": "rails/present_spec.rb:233", "ruby": "2.7", "bare": true, "config": {"Rails/Present":{"UnlessBlank":true},"Style/UnlessElse":{"Enabled":true}},
+"source": [
+"unless foo.blank?",
+"  something",
+"else",
+"  something_else",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/present_spec.rb:254", "ruby": "2.7", "config": {"Rails/Present":{"NotNilAndNotEmpty":false}},
+"source": ["foo.nil? || foo.empty?"],
+"offenses": []},
+{"spec": "rails/present_spec.rb:266", "ruby": "2.7", "config": {"Rails/Present":{"NotBlank":false}},
+"source": ["!foo.blank?"],
+"offenses": []},
+{"spec": "rails/present_spec.rb:278", "ruby": "2.7", "config": {"Rails/Present":{"UnlessBlank":false}},
+"source": ["something unless foo.blank?"],
+"offenses": []}
+]
+}

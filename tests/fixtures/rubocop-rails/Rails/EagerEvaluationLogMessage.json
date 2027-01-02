@@ -1,0 +1,76 @@
+{
+"cop": "Rails/EagerEvaluationLogMessage",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/eager_evaluation_log_message_spec.rb:4", "ruby": "2.7",
+"source": [
+"Rails.logger.debug \"The time is #{Time.now}\"",
+""],
+"corrected": [
+"Rails.logger.debug { \"The time is #{Time.now}\" }",
+""],
+"offenses": [{"at":[1,20,1,44,25],"severity":"convention","message":"Pass a block to `Rails.logger.debug`.","correctable":true,"safe":true,"edits":[[19,44,"{ \"The time is #{Time.now}\" }"]]}]},
+{"spec": "rails/eager_evaluation_log_message_spec.rb:15", "ruby": "2.7",
+"source": [
+"Rails.logger.info(\"The time is #{Time.now}\")",
+"Rails.logger.info \"The time is #{Time.now}\"",
+""],
+"offenses": []},
+{"spec": "rails/eager_evaluation_log_message_spec.rb:22", "ruby": "2.7",
+"source": [
+"Rails.logger.debug('A log message')",
+"Rails.logger.debug 'A log message'",
+""],
+"offenses": []},
+{"spec": "rails/eager_evaluation_log_message_spec.rb:29", "ruby": "2.7",
+"source": [
+"Rails.logger.debug { \"The time is #{Time.now}\" }",
+"Rails.logger.debug do",
+"  \"The time is #{Time.now}\"",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/eager_evaluation_log_message_spec.rb:38", "ruby": "2.7",
+"source": [
+"names.each do |name|",
+"  Rails.logger.debug \"The name is #{name}\"",
+"end",
+""],
+"corrected": [
+"names.each do |name|",
+"  Rails.logger.debug { \"The name is #{name}\" }",
+"end",
+""],
+"offenses": [{"at":[2,22,2,42,21],"severity":"convention","message":"Pass a block to `Rails.logger.debug`.","correctable":true,"safe":true,"edits":[[42,63,"{ \"The name is #{name}\" }"]]}]},
+{"spec": "rails/eager_evaluation_log_message_spec.rb:53", "ruby": "2.7",
+"source": [
+"names.each do |name|",
+"  Rails.logger.debug(\"The name is #{name}\")",
+"end",
+""],
+"corrected": [
+"names.each do |name|",
+"  Rails.logger.debug { \"The name is #{name}\" }",
+"end",
+""],
+"offenses": [{"at":[2,21,2,43,23],"severity":"convention","message":"Pass a block to `Rails.logger.debug`.","correctable":true,"safe":true,"edits":[[41,64," { \"The name is #{name}\" }"]]}]},
+{"spec": "rails/eager_evaluation_log_message_spec.rb:68", "ruby": "2.7",
+"source": [
+"names.each do |name|",
+"  process(name)",
+"  Rails.logger.debug \"The name is #{name}\"",
+"end",
+""],
+"corrected": [
+"names.each do |name|",
+"  process(name)",
+"  Rails.logger.debug { \"The name is #{name}\" }",
+"end",
+""],
+"offenses": [{"at":[3,22,3,42,21],"severity":"convention","message":"Pass a block to `Rails.logger.debug`.","correctable":true,"safe":true,"edits":[[58,79,"{ \"The name is #{name}\" }"]]}]}
+]
+}

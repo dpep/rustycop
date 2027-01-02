@@ -1,0 +1,280 @@
+{
+"cop": "Rails/LinkToBlank",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/link_to_blank_spec.rb:6", "ruby": "2.7",
+"source": [
+"link_to 'Click here', 'https://www.example.com'",
+""],
+"offenses": []},
+{"spec": "rails/link_to_blank_spec.rb:12", "ruby": "2.7",
+"source": [
+"link_to 'Click here', 'https://www.example.com', class: 'big'",
+""],
+"offenses": []},
+{"spec": "rails/link_to_blank_spec.rb:18", "ruby": "2.7",
+"source": [
+"link_to 'https://www.example.com', class: 'big' do",
+"  \"Click Here\"",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/link_to_blank_spec.rb:29", "ruby": "2.7",
+"source": [
+"link_to 'Click here', 'https://www.example.com', target: '_blank'",
+""],
+"corrected": [
+"link_to 'Click here', 'https://www.example.com', target: '_blank', rel: 'noopener'",
+""],
+"offenses": [{"at":[1,50,1,65,16],"severity":"convention","message":"Specify a `:rel` option containing noopener.","correctable":true,"safe":true,"edits":[[65,65,", rel: 'noopener'"]]}]},
+{"spec": "rails/link_to_blank_spec.rb:40", "ruby": "2.7",
+"source": [
+"link_to 'Click here', 'https://www.example.com', \"target\" => '_blank'",
+""],
+"offenses": [{"at":[1,50,1,69,20],"severity":"convention","message":"Specify a `:rel` option containing noopener.","correctable":true,"safe":true,"edits":[[69,69,", rel: 'noopener'"]]}]},
+{"spec": "rails/link_to_blank_spec.rb:47", "ruby": "2.7",
+"source": [
+"link_to 'Click here', 'https://www.example.com', target: :_blank",
+""],
+"offenses": [{"at":[1,50,1,64,15],"severity":"convention","message":"Specify a `:rel` option containing noopener.","correctable":true,"safe":true,"edits":[[64,64,", rel: :noopener"]]}]},
+{"spec": "rails/link_to_blank_spec.rb:54", "ruby": "2.7",
+"source": [
+"link_to 'https://www.example.com', target: '_blank' do",
+"  \"Click here\"",
+"end",
+""],
+"corrected": [
+"link_to 'https://www.example.com', target: '_blank', rel: 'noopener' do",
+"  \"Click here\"",
+"end",
+""],
+"offenses": [{"at":[1,36,1,51,16],"severity":"convention","message":"Specify a `:rel` option containing noopener.","correctable":true,"safe":true,"edits":[[51,51,", rel: 'noopener'"]]}]},
+{"spec": "rails/link_to_blank_spec.rb:69", "ruby": "2.7",
+"source": [
+"link_to('https://www.example.com', target: '_blank') do",
+"  \"Click here\"",
+"end",
+""],
+"offenses": [{"at":[1,36,1,51,16],"severity":"convention","message":"Specify a `:rel` option containing noopener.","correctable":true,"safe":true,"edits":[[51,51,", rel: 'noopener'"]]}]},
+{"spec": "rails/link_to_blank_spec.rb:93", "ruby": "2.7",
+"source": [
+"link_to 'Click here', 'https://www.example.com', { target: :_blank }",
+""],
+"corrected": [
+"link_to 'Click here', 'https://www.example.com', { target: :_blank, rel: :noopener }",
+""],
+"offenses": [{"at":[1,52,1,66,15],"severity":"convention","message":"Specify a `:rel` option containing noopener.","correctable":true,"safe":true,"edits":[[66,66,", rel: :noopener"]]}]},
+{"spec": "rails/link_to_blank_spec.rb:107", "ruby": "2.7",
+"source": [
+"link_to 'Click here', 'https://www.example.com', \"target\" => '_blank', rel: 'unrelated'",
+""],
+"corrected": [
+"link_to 'Click here', 'https://www.example.com', \"target\" => '_blank', rel: 'unrelated noopener'",
+""],
+"offenses": [{"at":[1,50,1,69,20],"severity":"convention","message":"Specify a `:rel` option containing noopener.","correctable":true,"safe":true,"edits":[[77,86,"unrelated noopener"]]}]},
+{"spec": "rails/link_to_blank_spec.rb:120", "ruby": "2.7",
+"source": [
+"link_to 'Click here', 'https://www.example.com', target: '_blank', rel: 'noopener unrelated'",
+""],
+"offenses": []},
+{"spec": "rails/link_to_blank_spec.rb:128", "ruby": "2.7",
+"source": [
+"link_to 'Click here', 'https://www.example.com', target: '_blank', rel: 'unrelated noreferrer'",
+""],
+"offenses": []},
+{"spec": "rails/link_to_blank_spec.rb:136", "ruby": "2.7",
+"source": [
+"link_to 'Click here', 'https://www.example.com', target: '_blank', rel: 'noopener noreferrer'",
+""],
+"offenses": []},
+{"spec": "rails/link_to_blank_spec.rb:144", "ruby": "2.7",
+"source": [
+"link_to 'Click here', 'https://www.example.com', target: :_blank, rel: :noopener",
+""],
+"offenses": []},
+{"spec": "rails/link_to_blank_spec.rb:156", "ruby": "2.7",
+"source": [
+"link_to_if condition?, 'Click here', 'https://www.example.com'",
+""],
+"offenses": []},
+{"spec": "rails/link_to_blank_spec.rb:162", "ruby": "2.7",
+"source": [
+"link_to_if condition?, 'Click here', 'https://www.example.com', class: 'big'",
+""],
+"offenses": []},
+{"spec": "rails/link_to_blank_spec.rb:168", "ruby": "2.7",
+"source": [
+"link_to_if condition?, 'https://www.example.com', class: 'big' do",
+"  \"Click Here\"",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/link_to_blank_spec.rb:179", "ruby": "2.7",
+"source": [
+"link_to_if condition?, 'Click here', 'https://www.example.com', target: '_blank'",
+""],
+"corrected": [
+"link_to_if condition?, 'Click here', 'https://www.example.com', target: '_blank', rel: 'noopener'",
+""],
+"offenses": [{"at":[1,65,1,80,16],"severity":"convention","message":"Specify a `:rel` option containing noopener.","correctable":true,"safe":true,"edits":[[80,80,", rel: 'noopener'"]]}]},
+{"spec": "rails/link_to_blank_spec.rb:190", "ruby": "2.7",
+"source": [
+"link_to_if condition?, 'Click here', 'https://www.example.com', \"target\" => '_blank'",
+""],
+"offenses": [{"at":[1,65,1,84,20],"severity":"convention","message":"Specify a `:rel` option containing noopener.","correctable":true,"safe":true,"edits":[[84,84,", rel: 'noopener'"]]}]},
+{"spec": "rails/link_to_blank_spec.rb:197", "ruby": "2.7",
+"source": [
+"link_to_if condition?, 'Click here', 'https://www.example.com', target: :_blank",
+""],
+"offenses": [{"at":[1,65,1,79,15],"severity":"convention","message":"Specify a `:rel` option containing noopener.","correctable":true,"safe":true,"edits":[[79,79,", rel: :noopener"]]}]},
+{"spec": "rails/link_to_blank_spec.rb:204", "ruby": "2.7",
+"source": [
+"link_to_if condition?, 'https://www.example.com', target: '_blank' do",
+"  \"Click here\"",
+"end",
+""],
+"corrected": [
+"link_to_if condition?, 'https://www.example.com', target: '_blank', rel: 'noopener' do",
+"  \"Click here\"",
+"end",
+""],
+"offenses": [{"at":[1,51,1,66,16],"severity":"convention","message":"Specify a `:rel` option containing noopener.","correctable":true,"safe":true,"edits":[[66,66,", rel: 'noopener'"]]}]},
+{"spec": "rails/link_to_blank_spec.rb:219", "ruby": "2.7",
+"source": [
+"link_to_if(condition?, 'https://www.example.com', target: '_blank') do",
+"  \"Click here\"",
+"end",
+""],
+"offenses": [{"at":[1,51,1,66,16],"severity":"convention","message":"Specify a `:rel` option containing noopener.","correctable":true,"safe":true,"edits":[[66,66,", rel: 'noopener'"]]}]},
+{"spec": "rails/link_to_blank_spec.rb:243", "ruby": "2.7",
+"source": [
+"link_to_if condition?, 'Click here', 'https://www.example.com', { target: :_blank }",
+""],
+"corrected": [
+"link_to_if condition?, 'Click here', 'https://www.example.com', { target: :_blank, rel: :noopener }",
+""],
+"offenses": [{"at":[1,67,1,81,15],"severity":"convention","message":"Specify a `:rel` option containing noopener.","correctable":true,"safe":true,"edits":[[81,81,", rel: :noopener"]]}]},
+{"spec": "rails/link_to_blank_spec.rb:257", "ruby": "2.7",
+"source": [
+"link_to_if condition?, 'Click here', 'https://www.example.com', \"target\" => '_blank', rel: 'unrelated'",
+""],
+"corrected": [
+"link_to_if condition?, 'Click here', 'https://www.example.com', \"target\" => '_blank', rel: 'unrelated noopener'",
+""],
+"offenses": [{"at":[1,65,1,84,20],"severity":"convention","message":"Specify a `:rel` option containing noopener.","correctable":true,"safe":true,"edits":[[92,101,"unrelated noopener"]]}]},
+{"spec": "rails/link_to_blank_spec.rb:270", "ruby": "2.7",
+"source": [
+"link_to_if condition?, 'Click here', 'https://www.example.com', target: '_blank', rel: 'noopener unrelated'",
+""],
+"offenses": []},
+{"spec": "rails/link_to_blank_spec.rb:278", "ruby": "2.7",
+"source": [
+"link_to_if condition?, 'Click here', 'https://www.example.com', target: '_blank', rel: 'unrelated noreferrer'",
+""],
+"offenses": []},
+{"spec": "rails/link_to_blank_spec.rb:286", "ruby": "2.7",
+"source": [
+"link_to_if condition?, 'Click here', 'https://www.example.com', target: '_blank', rel: 'noopener noreferrer'",
+""],
+"offenses": []},
+{"spec": "rails/link_to_blank_spec.rb:294", "ruby": "2.7",
+"source": [
+"link_to_if condition?, 'Click here', 'https://www.example.com', target: :_blank, rel: :noopener",
+""],
+"offenses": []},
+{"spec": "rails/link_to_blank_spec.rb:306", "ruby": "2.7",
+"source": [
+"link_to_unless condition?, 'Click here', 'https://www.example.com'",
+""],
+"offenses": []},
+{"spec": "rails/link_to_blank_spec.rb:312", "ruby": "2.7",
+"source": [
+"link_to_unless condition?, 'Click here', 'https://www.example.com', class: 'big'",
+""],
+"offenses": []},
+{"spec": "rails/link_to_blank_spec.rb:318", "ruby": "2.7",
+"source": [
+"link_to_unless condition?, 'https://www.example.com', class: 'big' do",
+"  \"Click Here\"",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/link_to_blank_spec.rb:329", "ruby": "2.7",
+"source": [
+"link_to_unless condition?, 'Click here', 'https://www.example.com', target: '_blank'",
+""],
+"corrected": [
+"link_to_unless condition?, 'Click here', 'https://www.example.com', target: '_blank', rel: 'noopener'",
+""],
+"offenses": [{"at":[1,69,1,84,16],"severity":"convention","message":"Specify a `:rel` option containing noopener.","correctable":true,"safe":true,"edits":[[84,84,", rel: 'noopener'"]]}]},
+{"spec": "rails/link_to_blank_spec.rb:340", "ruby": "2.7",
+"source": [
+"link_to_unless condition?, 'Click here', 'https://www.example.com', \"target\" => '_blank'",
+""],
+"offenses": [{"at":[1,69,1,88,20],"severity":"convention","message":"Specify a `:rel` option containing noopener.","correctable":true,"safe":true,"edits":[[88,88,", rel: 'noopener'"]]}]},
+{"spec": "rails/link_to_blank_spec.rb:347", "ruby": "2.7",
+"source": [
+"link_to_unless condition?, 'Click here', 'https://www.example.com', target: :_blank",
+""],
+"offenses": [{"at":[1,69,1,83,15],"severity":"convention","message":"Specify a `:rel` option containing noopener.","correctable":true,"safe":true,"edits":[[83,83,", rel: :noopener"]]}]},
+{"spec": "rails/link_to_blank_spec.rb:354", "ruby": "2.7",
+"source": [
+"link_to_unless condition?, 'https://www.example.com', target: '_blank' do",
+"  \"Click here\"",
+"end",
+""],
+"corrected": [
+"link_to_unless condition?, 'https://www.example.com', target: '_blank', rel: 'noopener' do",
+"  \"Click here\"",
+"end",
+""],
+"offenses": [{"at":[1,55,1,70,16],"severity":"convention","message":"Specify a `:rel` option containing noopener.","correctable":true,"safe":true,"edits":[[70,70,", rel: 'noopener'"]]}]},
+{"spec": "rails/link_to_blank_spec.rb:369", "ruby": "2.7",
+"source": [
+"link_to_unless(condition?, 'https://www.example.com', target: '_blank') do",
+"  \"Click here\"",
+"end",
+""],
+"offenses": [{"at":[1,55,1,70,16],"severity":"convention","message":"Specify a `:rel` option containing noopener.","correctable":true,"safe":true,"edits":[[70,70,", rel: 'noopener'"]]}]},
+{"spec": "rails/link_to_blank_spec.rb:393", "ruby": "2.7",
+"source": [
+"link_to_unless condition?, 'Click here', 'https://www.example.com', { target: :_blank }",
+""],
+"corrected": [
+"link_to_unless condition?, 'Click here', 'https://www.example.com', { target: :_blank, rel: :noopener }",
+""],
+"offenses": [{"at":[1,71,1,85,15],"severity":"convention","message":"Specify a `:rel` option containing noopener.","correctable":true,"safe":true,"edits":[[85,85,", rel: :noopener"]]}]},
+{"spec": "rails/link_to_blank_spec.rb:407", "ruby": "2.7",
+"source": [
+"link_to_unless condition?, 'Click here', 'https://www.example.com', \"target\" => '_blank', rel: 'unrelated'",
+""],
+"corrected": [
+"link_to_unless condition?, 'Click here', 'https://www.example.com', \"target\" => '_blank', rel: 'unrelated noopener'",
+""],
+"offenses": [{"at":[1,69,1,88,20],"severity":"convention","message":"Specify a `:rel` option containing noopener.","correctable":true,"safe":true,"edits":[[96,105,"unrelated noopener"]]}]},
+{"spec": "rails/link_to_blank_spec.rb:420", "ruby": "2.7",
+"source": [
+"link_to_unless condition?, 'Click here', 'https://www.example.com', target: '_blank', rel: 'noopener unrelated'",
+""],
+"offenses": []},
+{"spec": "rails/link_to_blank_spec.rb:428", "ruby": "2.7",
+"source": [
+"link_to_unless condition?, 'Click here', 'https://www.example.com', target: '_blank', rel: 'unrelated noreferrer'",
+""],
+"offenses": []},
+{"spec": "rails/link_to_blank_spec.rb:436", "ruby": "2.7",
+"source": [
+"link_to_unless condition?, 'Click here', 'https://www.example.com', target: '_blank', rel: 'noopener noreferrer'",
+""],
+"offenses": []},
+{"spec": "rails/link_to_blank_spec.rb:444", "ruby": "2.7",
+"source": [
+"link_to_unless condition?, 'Click here', 'https://www.example.com', target: :_blank, rel: :noopener",
+""],
+"offenses": []}
+]
+}

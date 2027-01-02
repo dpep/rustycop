@@ -1,0 +1,62 @@
+{
+"cop": "Rails/PluckId",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/pluck_id_spec.rb:4", "ruby": "2.7",
+"source": [
+"User.pluck(:id)",
+""],
+"corrected": [
+"User.ids",
+""],
+"offenses": [{"at":[1,6,1,15,10],"severity":"convention","message":"Use `ids` instead of `pluck(:id)`.","correctable":true,"safe":false,"edits":[[5,15,"ids"]]}]},
+{"spec": "rails/pluck_id_spec.rb:15", "ruby": "2.7",
+"source": [
+"User&.pluck(:id)",
+""],
+"corrected": [
+"User&.ids",
+""],
+"offenses": [{"at":[1,7,1,16,10],"severity":"convention","message":"Use `ids` instead of `pluck(:id)`.","correctable":true,"safe":false,"edits":[[6,16,"ids"]]}]},
+{"spec": "rails/pluck_id_spec.rb:26", "ruby": "2.7",
+"source": [
+"def self.user_ids",
+"  pluck(primary_key)",
+"end",
+""],
+"corrected": [
+"def self.user_ids",
+"  ids",
+"end",
+""],
+"offenses": [{"at":[2,3,2,20,18],"severity":"convention","message":"Use `ids` instead of `pluck(primary_key)`.","correctable":true,"safe":false,"edits":[[20,38,"ids"]]}]},
+{"spec": "rails/pluck_id_spec.rb:41", "ruby": "2.7",
+"source": [
+"user.posts.pluck(:votes)",
+""],
+"offenses": []},
+{"spec": "rails/pluck_id_spec.rb:47", "ruby": "2.7",
+"source": [
+"user.posts.pluck(:id, :votes)",
+""],
+"offenses": []},
+{"spec": "rails/pluck_id_spec.rb:53", "ruby": "2.7",
+"source": [
+"Post.where(user_id: User.pluck(:id))",
+""],
+"offenses": []},
+{"spec": "rails/pluck_id_spec.rb:60", "ruby": "2.7",
+"source": [
+"Post.pluck(:id).where(id: 1..10)",
+""],
+"corrected": [
+"Post.ids.where(id: 1..10)",
+""],
+"offenses": [{"at":[1,6,1,15,10],"severity":"convention","message":"Use `ids` instead of `pluck(:id)`.","correctable":true,"safe":false,"edits":[[5,15,"ids"]]}]}
+]
+}

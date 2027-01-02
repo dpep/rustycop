@@ -1,0 +1,206 @@
+{
+"cop": "Rails/PluckInWhere",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"EnforcedStyle": "conservative",
+"SupportedStyles": ["conservative","aggressive"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/pluck_in_where_spec.rb:9", "ruby": "2.7",
+"source": [
+"Post.where(user_id: User.active.pluck(:id))",
+""],
+"corrected": [
+"Post.where(user_id: User.active.select(:id))",
+""],
+"offenses": [{"at":[1,33,1,37,5],"severity":"convention","message":"Use `select` instead of `pluck` within `where` query method.","correctable":true,"safe":false,"edits":[[32,37,"select"]]}]},
+{"spec": "rails/pluck_in_where_spec.rb:20", "ruby": "2.7",
+"source": [
+"Post.where(user_id: User.active.ids)",
+""],
+"corrected": [
+"Post.where(user_id: User.active.select(:id))",
+""],
+"offenses": [{"at":[1,33,1,35,3],"severity":"convention","message":"Use `select(:id)` instead of `ids` within `where` query method.","correctable":true,"safe":false,"edits":[[32,35,"select(:id)"]]}]},
+{"spec": "rails/pluck_in_where_spec.rb:31", "ruby": "2.7",
+"source": [
+"Post.where.not(user_id: User.active.pluck(:id))",
+""],
+"corrected": [
+"Post.where.not(user_id: User.active.select(:id))",
+""],
+"offenses": [{"at":[1,37,1,41,5],"severity":"convention","message":"Use `select` instead of `pluck` within `where` query method.","correctable":true,"safe":false,"edits":[[36,41,"select"]]}]},
+{"spec": "rails/pluck_in_where_spec.rb:42", "ruby": "2.7",
+"source": [
+"Post.where.not(user_id: User.active.ids)",
+""],
+"corrected": [
+"Post.where.not(user_id: User.active.select(:id))",
+""],
+"offenses": [{"at":[1,37,1,39,3],"severity":"convention","message":"Use `select(:id)` instead of `ids` within `where` query method.","correctable":true,"safe":false,"edits":[[36,39,"select(:id)"]]}]},
+{"spec": "rails/pluck_in_where_spec.rb:53", "ruby": "2.7",
+"source": [
+"Post&.where(user_id: User&.active&.pluck(:id))",
+""],
+"corrected": [
+"Post&.where(user_id: User&.active&.select(:id))",
+""],
+"offenses": [{"at":[1,36,1,40,5],"severity":"convention","message":"Use `select` instead of `pluck` within `where` query method.","correctable":true,"safe":false,"edits":[[35,40,"select"]]}]},
+{"spec": "rails/pluck_in_where_spec.rb:64", "ruby": "2.7",
+"source": [
+"Post.rewhere('user_id IN (?)', User.active.pluck(:id))",
+""],
+"corrected": [
+"Post.rewhere('user_id IN (?)', User.active.select(:id))",
+""],
+"offenses": [{"at":[1,44,1,48,5],"severity":"convention","message":"Use `select` instead of `pluck` within `where` query method.","correctable":true,"safe":false,"edits":[[43,48,"select"]]}]},
+{"spec": "rails/pluck_in_where_spec.rb:75", "ruby": "2.7",
+"source": [
+"Post.rewhere('user_id IN (?)', User.active.ids)",
+""],
+"corrected": [
+"Post.rewhere('user_id IN (?)', User.active.select(:id))",
+""],
+"offenses": [{"at":[1,44,1,46,3],"severity":"convention","message":"Use `select(:id)` instead of `ids` within `where` query method.","correctable":true,"safe":false,"edits":[[43,46,"select(:id)"]]}]},
+{"spec": "rails/pluck_in_where_spec.rb:86", "ruby": "2.7",
+"source": [
+"Post.where(user_id: User.active.select(:id))",
+""],
+"offenses": []},
+{"spec": "rails/pluck_in_where_spec.rb:92", "ruby": "2.7",
+"source": [
+"Post.where(user_id: User.pluck(:id).map(&:to_i))",
+""],
+"offenses": []},
+{"spec": "rails/pluck_in_where_spec.rb:98", "ruby": "2.7",
+"source": [
+"Post.where(user_id: User.ids.map(&:to_i))",
+""],
+"offenses": []},
+{"spec": "rails/pluck_in_where_spec.rb:104", "ruby": "2.7",
+"source": [
+"Post.order(columns.pluck(:name))",
+""],
+"offenses": []},
+{"spec": "rails/pluck_in_where_spec.rb:110", "ruby": "2.7",
+"source": [
+"Post.order(columns.ids)",
+""],
+"offenses": []},
+{"spec": "rails/pluck_in_where_spec.rb:123", "ruby": "2.7",
+"source": [
+"Post.where(user_id: users.active.pluck(:id))",
+""],
+"offenses": []},
+{"spec": "rails/pluck_in_where_spec.rb:129", "ruby": "2.7",
+"source": [
+"Post.where(user_id: users.active.ids)",
+""],
+"offenses": []},
+{"spec": "rails/pluck_in_where_spec.rb:137", "ruby": "2.7",
+"source": [
+"Post.pluck(:id).where(id: 1..10)",
+""],
+"offenses": []},
+{"spec": "rails/pluck_in_where_spec.rb:9", "ruby": "2.7", "config": {"Rails/PluckInWhere":{"EnforcedStyle":"aggressive"}},
+"source": [
+"Post.where(user_id: User.active.pluck(:id))",
+""],
+"corrected": [
+"Post.where(user_id: User.active.select(:id))",
+""],
+"offenses": [{"at":[1,33,1,37,5],"severity":"convention","message":"Use `select` instead of `pluck` within `where` query method.","correctable":true,"safe":false,"edits":[[32,37,"select"]]}]},
+{"spec": "rails/pluck_in_where_spec.rb:20", "ruby": "2.7", "config": {"Rails/PluckInWhere":{"EnforcedStyle":"aggressive"}},
+"source": [
+"Post.where(user_id: User.active.ids)",
+""],
+"corrected": [
+"Post.where(user_id: User.active.select(:id))",
+""],
+"offenses": [{"at":[1,33,1,35,3],"severity":"convention","message":"Use `select(:id)` instead of `ids` within `where` query method.","correctable":true,"safe":false,"edits":[[32,35,"select(:id)"]]}]},
+{"spec": "rails/pluck_in_where_spec.rb:31", "ruby": "2.7", "config": {"Rails/PluckInWhere":{"EnforcedStyle":"aggressive"}},
+"source": [
+"Post.where.not(user_id: User.active.pluck(:id))",
+""],
+"corrected": [
+"Post.where.not(user_id: User.active.select(:id))",
+""],
+"offenses": [{"at":[1,37,1,41,5],"severity":"convention","message":"Use `select` instead of `pluck` within `where` query method.","correctable":true,"safe":false,"edits":[[36,41,"select"]]}]},
+{"spec": "rails/pluck_in_where_spec.rb:42", "ruby": "2.7", "config": {"Rails/PluckInWhere":{"EnforcedStyle":"aggressive"}},
+"source": [
+"Post.where.not(user_id: User.active.ids)",
+""],
+"corrected": [
+"Post.where.not(user_id: User.active.select(:id))",
+""],
+"offenses": [{"at":[1,37,1,39,3],"severity":"convention","message":"Use `select(:id)` instead of `ids` within `where` query method.","correctable":true,"safe":false,"edits":[[36,39,"select(:id)"]]}]},
+{"spec": "rails/pluck_in_where_spec.rb:53", "ruby": "2.7", "config": {"Rails/PluckInWhere":{"EnforcedStyle":"aggressive"}},
+"source": [
+"Post&.where(user_id: User&.active&.pluck(:id))",
+""],
+"corrected": [
+"Post&.where(user_id: User&.active&.select(:id))",
+""],
+"offenses": [{"at":[1,36,1,40,5],"severity":"convention","message":"Use `select` instead of `pluck` within `where` query method.","correctable":true,"safe":false,"edits":[[35,40,"select"]]}]},
+{"spec": "rails/pluck_in_where_spec.rb:64", "ruby": "2.7", "config": {"Rails/PluckInWhere":{"EnforcedStyle":"aggressive"}},
+"source": [
+"Post.rewhere('user_id IN (?)', User.active.pluck(:id))",
+""],
+"corrected": [
+"Post.rewhere('user_id IN (?)', User.active.select(:id))",
+""],
+"offenses": [{"at":[1,44,1,48,5],"severity":"convention","message":"Use `select` instead of `pluck` within `where` query method.","correctable":true,"safe":false,"edits":[[43,48,"select"]]}]},
+{"spec": "rails/pluck_in_where_spec.rb:75", "ruby": "2.7", "config": {"Rails/PluckInWhere":{"EnforcedStyle":"aggressive"}},
+"source": [
+"Post.rewhere('user_id IN (?)', User.active.ids)",
+""],
+"corrected": [
+"Post.rewhere('user_id IN (?)', User.active.select(:id))",
+""],
+"offenses": [{"at":[1,44,1,46,3],"severity":"convention","message":"Use `select(:id)` instead of `ids` within `where` query method.","correctable":true,"safe":false,"edits":[[43,46,"select(:id)"]]}]},
+{"spec": "rails/pluck_in_where_spec.rb:86", "ruby": "2.7", "config": {"Rails/PluckInWhere":{"EnforcedStyle":"aggressive"}},
+"source": [
+"Post.where(user_id: User.active.select(:id))",
+""],
+"offenses": []},
+{"spec": "rails/pluck_in_where_spec.rb:92", "ruby": "2.7", "config": {"Rails/PluckInWhere":{"EnforcedStyle":"aggressive"}},
+"source": [
+"Post.where(user_id: User.pluck(:id).map(&:to_i))",
+""],
+"offenses": []},
+{"spec": "rails/pluck_in_where_spec.rb:98", "ruby": "2.7", "config": {"Rails/PluckInWhere":{"EnforcedStyle":"aggressive"}},
+"source": [
+"Post.where(user_id: User.ids.map(&:to_i))",
+""],
+"offenses": []},
+{"spec": "rails/pluck_in_where_spec.rb:104", "ruby": "2.7", "config": {"Rails/PluckInWhere":{"EnforcedStyle":"aggressive"}},
+"source": [
+"Post.order(columns.pluck(:name))",
+""],
+"offenses": []},
+{"spec": "rails/pluck_in_where_spec.rb:110", "ruby": "2.7", "config": {"Rails/PluckInWhere":{"EnforcedStyle":"aggressive"}},
+"source": [
+"Post.order(columns.ids)",
+""],
+"offenses": []},
+{"spec": "rails/pluck_in_where_spec.rb:151", "ruby": "2.7", "config": {"Rails/PluckInWhere":{"EnforcedStyle":"aggressive"}},
+"source": [
+"Post.where(user_id: users.active.pluck(:id))",
+""],
+"corrected": [
+"Post.where(user_id: users.active.select(:id))",
+""],
+"offenses": [{"at":[1,34,1,38,5],"severity":"convention","message":"Use `select` instead of `pluck` within `where` query method.","correctable":true,"safe":false,"edits":[[33,38,"select"]]}]},
+{"spec": "rails/pluck_in_where_spec.rb:162", "ruby": "2.7", "config": {"Rails/PluckInWhere":{"EnforcedStyle":"aggressive"}},
+"source": [
+"Post.where(user_id: users.active.ids)",
+""],
+"corrected": [
+"Post.where(user_id: users.active.select(:id))",
+""],
+"offenses": [{"at":[1,34,1,36,3],"severity":"convention","message":"Use `select(:id)` instead of `ids` within `where` query method.","correctable":true,"safe":false,"edits":[[33,36,"select(:id)"]]}]}
+]
+}

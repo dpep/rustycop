@@ -1,0 +1,28 @@
+{
+"cop": "Rails/RequestReferer",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "referer",
+"SupportedStyles": ["referer","referrer"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/request_referer_spec.rb:7", "ruby": "2.7",
+"source": [
+"puts request.referrer",
+""],
+"corrected": [
+"puts request.referer",
+""],
+"offenses": [{"at":[1,6,1,21,16],"severity":"convention","message":"Use `request.referer` instead of `request.referrer`.","correctable":true,"safe":true,"edits":[[5,21,"request.referer"]]}]},
+{"spec": "rails/request_referer_spec.rb:22", "ruby": "2.7", "config": {"Rails/RequestReferer":{"EnforcedStyle":"referrer"}},
+"source": [
+"puts request.referer",
+""],
+"corrected": [
+"puts request.referrer",
+""],
+"offenses": [{"at":[1,6,1,20,15],"severity":"convention","message":"Use `request.referrer` instead of `request.referer`.","correctable":true,"safe":true,"edits":[[5,20,"request.referrer"]]}]}
+]
+}

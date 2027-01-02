@@ -1,0 +1,81 @@
+{
+"cop": "Rails/RefuteMethods",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "assert_not",
+"SupportedStyles": ["assert_not","refute"],
+"Include": ["**/test/**/*"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/refute_methods_spec.rb:18", "ruby": "2.7", "bare": true, "config": {"Rails/RefuteMethods":{"EnforcedStyle":"assert_not","SupportedStyles":["assert_not","refute"]}},
+"source": [
+"refute foo",
+""],
+"corrected": [
+"assert_not foo",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Prefer `assert_not` over `refute`.","correctable":true,"safe":true,"edits":[[0,6,"assert_not"]]}]},
+{"spec": "rails/refute_methods_spec.rb:29", "ruby": "2.7", "bare": true, "config": {"Rails/RefuteMethods":{"EnforcedStyle":"assert_not","SupportedStyles":["assert_not","refute"]}},
+"source": [
+"refute foo, bar, baz",
+""],
+"corrected": [
+"assert_not foo, bar, baz",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Prefer `assert_not` over `refute`.","correctable":true,"safe":true,"edits":[[0,6,"assert_not"]]}]},
+{"spec": "rails/refute_methods_spec.rb:40", "ruby": "2.7", "bare": true, "config": {"Rails/RefuteMethods":{"EnforcedStyle":"assert_not","SupportedStyles":["assert_not","refute"]}},
+"source": [
+"refute_empty foo",
+""],
+"corrected": [
+"assert_not_empty foo",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Prefer `assert_not_empty` over `refute_empty`.","correctable":true,"safe":true,"edits":[[0,12,"assert_not_empty"]]}]},
+{"spec": "rails/refute_methods_spec.rb:51", "ruby": "2.7", "bare": true, "config": {"Rails/RefuteMethods":{"EnforcedStyle":"assert_not","SupportedStyles":["assert_not","refute"]}},
+"source": [
+"assert_not foo",
+""],
+"offenses": []},
+{"spec": "rails/refute_methods_spec.rb:57", "ruby": "2.7", "bare": true, "config": {"Rails/RefuteMethods":{"EnforcedStyle":"assert_not","SupportedStyles":["assert_not","refute"]}},
+"source": [
+"assert_not foo, bar, baz",
+""],
+"offenses": []},
+{"spec": "rails/refute_methods_spec.rb:67", "ruby": "2.7", "bare": true, "config": {"Rails/RefuteMethods":{"EnforcedStyle":"refute","SupportedStyles":["assert_not","refute"]}},
+"source": [
+"assert_not foo",
+""],
+"corrected": [
+"refute foo",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer `refute` over `assert_not`.","correctable":true,"safe":true,"edits":[[0,10,"refute"]]}]},
+{"spec": "rails/refute_methods_spec.rb:78", "ruby": "2.7", "bare": true, "config": {"Rails/RefuteMethods":{"EnforcedStyle":"refute","SupportedStyles":["assert_not","refute"]}},
+"source": [
+"assert_not foo, bar, baz",
+""],
+"corrected": [
+"refute foo, bar, baz",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Prefer `refute` over `assert_not`.","correctable":true,"safe":true,"edits":[[0,10,"refute"]]}]},
+{"spec": "rails/refute_methods_spec.rb:89", "ruby": "2.7", "bare": true, "config": {"Rails/RefuteMethods":{"EnforcedStyle":"refute","SupportedStyles":["assert_not","refute"]}},
+"source": [
+"assert_not_empty foo",
+""],
+"corrected": [
+"refute_empty foo",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Prefer `refute_empty` over `assert_not_empty`.","correctable":true,"safe":true,"edits":[[0,16,"refute_empty"]]}]},
+{"spec": "rails/refute_methods_spec.rb:100", "ruby": "2.7", "bare": true, "config": {"Rails/RefuteMethods":{"EnforcedStyle":"refute","SupportedStyles":["assert_not","refute"]}},
+"source": [
+"refute foo",
+""],
+"offenses": []},
+{"spec": "rails/refute_methods_spec.rb:106", "ruby": "2.7", "bare": true, "config": {"Rails/RefuteMethods":{"EnforcedStyle":"refute","SupportedStyles":["assert_not","refute"]}},
+"source": [
+"refute foo, bar, baz",
+""],
+"offenses": []}
+]
+}

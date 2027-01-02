@@ -1,0 +1,123 @@
+{
+"cop": "Rails/ApplicationMailer",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/application_mailer_spec.rb:5", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": [
+"class ApplicationMailer < ActionMailer::Base; end",
+""],
+"offenses": []},
+{"spec": "rails/application_mailer_spec.rb:11", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": [
+"ApplicationMailer = Class.new(ActionMailer::Base)",
+""],
+"offenses": []},
+{"spec": "rails/application_mailer_spec.rb:17", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": [
+"class MyMailer < ActionMailer::Base; end",
+""],
+"offenses": []},
+{"spec": "rails/application_mailer_spec.rb:23", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": [
+"module Nested",
+"  class MyMailer < ActionMailer::Base; end",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/application_mailer_spec.rb:31", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": [
+"class Nested::MyMailer < ActionMailer::Base; end",
+""],
+"offenses": []},
+{"spec": "rails/application_mailer_spec.rb:37", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": [
+"MyMailer = Class.new(ActionMailer::Base)",
+""],
+"offenses": []},
+{"spec": "rails/application_mailer_spec.rb:43", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": [
+"Nested::MyMailer = Class.new(ActionMailer::Base)",
+""],
+"offenses": []},
+{"spec": "rails/application_mailer_spec.rb:49", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":4.2}},
+"source": [
+"Class.new(ActionMailer::Base) {}",
+""],
+"offenses": []},
+{"spec": "rails/application_mailer_spec.rb:57", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"class ApplicationMailer < ActionMailer::Base; end",
+""],
+"offenses": []},
+{"spec": "rails/application_mailer_spec.rb:63", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"ApplicationMailer = Class.new(ActionMailer::Base)",
+""],
+"offenses": []},
+{"spec": "rails/application_mailer_spec.rb:69", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"class MyMailer < ActionMailer::Base; end",
+""],
+"corrected": [
+"class MyMailer < ApplicationMailer; end",
+""],
+"offenses": [{"at":[1,18,1,35,18],"severity":"convention","message":"Mailers should subclass `ApplicationMailer`.","correctable":true,"safe":false,"edits":[[17,35,"ApplicationMailer"]]}]},
+{"spec": "rails/application_mailer_spec.rb:80", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"class MyMailer < ::ActionMailer::Base; end",
+""],
+"corrected": [
+"class MyMailer < ApplicationMailer; end",
+""],
+"offenses": [{"at":[1,18,1,37,20],"severity":"convention","message":"Mailers should subclass `ApplicationMailer`.","correctable":true,"safe":false,"edits":[[17,37,"ApplicationMailer"]]}]},
+{"spec": "rails/application_mailer_spec.rb:91", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"module Nested",
+"  class MyMailer < ActionMailer::Base; end",
+"end",
+""],
+"corrected": [
+"module Nested",
+"  class MyMailer < ApplicationMailer; end",
+"end",
+""],
+"offenses": [{"at":[2,20,2,37,18],"severity":"convention","message":"Mailers should subclass `ApplicationMailer`.","correctable":true,"safe":false,"edits":[[33,51,"ApplicationMailer"]]}]},
+{"spec": "rails/application_mailer_spec.rb:106", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"class Nested::MyMailer < ActionMailer::Base; end",
+""],
+"corrected": [
+"class Nested::MyMailer < ApplicationMailer; end",
+""],
+"offenses": [{"at":[1,26,1,43,18],"severity":"convention","message":"Mailers should subclass `ApplicationMailer`.","correctable":true,"safe":false,"edits":[[25,43,"ApplicationMailer"]]}]},
+{"spec": "rails/application_mailer_spec.rb:117", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"MyMailer = Class.new(ActionMailer::Base)",
+""],
+"corrected": [
+"MyMailer = Class.new(ApplicationMailer)",
+""],
+"offenses": [{"at":[1,22,1,39,18],"severity":"convention","message":"Mailers should subclass `ApplicationMailer`.","correctable":true,"safe":false,"edits":[[21,39,"ApplicationMailer"]]}]},
+{"spec": "rails/application_mailer_spec.rb:128", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"Nested::MyMailer = Class.new(ActionMailer::Base)",
+""],
+"corrected": [
+"Nested::MyMailer = Class.new(ApplicationMailer)",
+""],
+"offenses": [{"at":[1,30,1,47,18],"severity":"convention","message":"Mailers should subclass `ApplicationMailer`.","correctable":true,"safe":false,"edits":[[29,47,"ApplicationMailer"]]}]},
+{"spec": "rails/application_mailer_spec.rb:139", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"Class.new(ActionMailer::Base) {}",
+""],
+"corrected": [
+"Class.new(ApplicationMailer) {}",
+""],
+"offenses": [{"at":[1,11,1,28,18],"severity":"convention","message":"Mailers should subclass `ApplicationMailer`.","correctable":true,"safe":false,"edits":[[10,28,"ApplicationMailer"]]}]}
+]
+}

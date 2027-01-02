@@ -1,0 +1,165 @@
+{
+"cop": "Rails/RakeEnvironment",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"Include": ["**/Rakefile","**/*.rake"],
+"Exclude": ["/project/**/lib/capistrano/tasks/**/*.rake"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/rake_environment_spec.rb:4", "ruby": "2.7",
+"source": [
+"task :foo do",
+"end",
+""],
+"corrected": [
+"task foo: :environment do",
+"end",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Include `:environment` task as a dependency for all Rake tasks.","correctable":true,"safe":false,"edits":[[5,9,"foo: :environment"]]}]},
+{"spec": "rails/rake_environment_spec.rb:17", "ruby": "2.7",
+"source": [
+"task 'bar' do",
+"end",
+""],
+"corrected": [
+"task 'bar' => :environment do",
+"end",
+""],
+"offenses": [{"at":[1,1,1,10,10],"severity":"convention","message":"Include `:environment` task as a dependency for all Rake tasks.","correctable":true,"safe":false,"edits":[[5,10,"'bar' => :environment"]]}]},
+{"spec": "rails/rake_environment_spec.rb:30", "ruby": "2.7",
+"source": [
+"task 'foo:bar:baz' do",
+"end",
+""],
+"corrected": [
+"task 'foo:bar:baz' => :environment do",
+"end",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Include `:environment` task as a dependency for all Rake tasks.","correctable":true,"safe":false,"edits":[[5,18,"'foo:bar:baz' => :environment"]]}]},
+{"spec": "rails/rake_environment_spec.rb:43", "ruby": "2.7",
+"source": [
+"task :foo, [:arg] do",
+"end",
+""],
+"corrected": [
+"task :foo, [:arg] => :environment do",
+"end",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Include `:environment` task as a dependency for all Rake tasks.","correctable":true,"safe":false,"edits":[[11,17,"[:arg] => :environment"]]}]},
+{"spec": "rails/rake_environment_spec.rb:56", "ruby": "2.7",
+"source": [
+"task :foo, :arg do",
+"end",
+""],
+"corrected": [
+"task :foo, [:arg] => :environment do",
+"end",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Include `:environment` task as a dependency for all Rake tasks.","correctable":true,"safe":false,"edits":[[11,15,"[:arg] => :environment"]]}]},
+{"spec": "rails/rake_environment_spec.rb:69", "ruby": "2.7",
+"source": [
+"task :foo, :arg1, 'arg2' do",
+"end",
+""],
+"corrected": [
+"task :foo, [:arg1, 'arg2'] => :environment do",
+"end",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Include `:environment` task as a dependency for all Rake tasks.","correctable":true,"safe":false,"edits":[[11,24,"[:arg1, 'arg2'] => :environment"]]}]},
+{"spec": "rails/rake_environment_spec.rb:82", "ruby": "2.7",
+"source": [
+"task :foo, *args do",
+"end",
+""],
+"offenses": [{"at":[1,1,1,16,16],"severity":"convention","message":"Include `:environment` task as a dependency for all Rake tasks.","correctable":false}]},
+{"spec": "rails/rake_environment_spec.rb:92", "ruby": "2.7",
+"source": [
+"task foo: [] do",
+"end",
+""],
+"corrected": [
+"task foo: [:environment] do",
+"end",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Include `:environment` task as a dependency for all Rake tasks.","correctable":true,"safe":false,"edits":[[10,12,"[:environment]"]]}]},
+{"spec": "rails/rake_environment_spec.rb:105", "ruby": "2.7",
+"source": [
+"task :foo, [:arg] => [] do",
+"end",
+""],
+"corrected": [
+"task :foo, [:arg] => [:environment] do",
+"end",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Include `:environment` task as a dependency for all Rake tasks.","correctable":true,"safe":false,"edits":[[21,23,"[:environment]"]]}]},
+{"spec": "rails/rake_environment_spec.rb:118", "ruby": "2.7",
+"source": [
+"task foo: [:bar, `:environment`] do",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/rake_environment_spec.rb:125", "ruby": "2.7",
+"source": [
+"task foo: :bar do",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/rake_environment_spec.rb:132", "ruby": "2.7",
+"source": [
+"task foo: [:foo, :bar] do",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/rake_environment_spec.rb:139", "ruby": "2.7",
+"source": [
+"task foo: [:bar, dep]",
+""],
+"offenses": []},
+{"spec": "rails/rake_environment_spec.rb:145", "ruby": "2.7",
+"source": [
+"task foo: `:environment` do",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/rake_environment_spec.rb:152", "ruby": "2.7",
+"source": [
+"task foo: [`:environment`, :bar] do",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/rake_environment_spec.rb:159", "ruby": "2.7",
+"source": [
+"task :foo, [:arg] => `:environment` do",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/rake_environment_spec.rb:166", "ruby": "2.7",
+"source": [
+"task foo: dep",
+""],
+"offenses": []},
+{"spec": "rails/rake_environment_spec.rb:172", "ruby": "2.7",
+"source": [
+"task foo: [dep, :bar]",
+""],
+"offenses": []},
+{"spec": "rails/rake_environment_spec.rb:178", "ruby": "2.7",
+"source": [
+"task default: :spec",
+""],
+"offenses": []},
+{"spec": "rails/rake_environment_spec.rb:184", "ruby": "2.7",
+"source": [
+"task(:foo).do_something",
+""],
+"offenses": []},
+{"spec": "rails/rake_environment_spec.rb:190", "ruby": "2.7",
+"source": [
+"task 'foo' => [dep, :bar]",
+""],
+"offenses": []}
+]
+}

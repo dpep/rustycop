@@ -1,0 +1,61 @@
+{
+"cop": "Rails/IgnoredColumnsAssignment",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/ignored_columns_assignment_spec.rb:4", "ruby": "2.7",
+"source": [
+"class User < ActiveRecord::Base",
+"  self.ignored_columns = [:one]",
+"end",
+""],
+"corrected": [
+"class User < ActiveRecord::Base",
+"  self.ignored_columns += [:one]",
+"end",
+""],
+"offenses": [{"at":[2,24,2,24,1],"severity":"convention","message":"Use `+=` instead of `=`.","correctable":true,"safe":false,"edits":[[55,56,"+="]]}]},
+{"spec": "rails/ignored_columns_assignment_spec.rb:19", "ruby": "2.7",
+"source": [
+"class User < ActiveRecord::Base",
+"  self.ignored_columns = [:one]",
+"  self.ignored_columns = [:two]",
+"end",
+""],
+"corrected": [
+"class User < ActiveRecord::Base",
+"  self.ignored_columns += [:one]",
+"  self.ignored_columns += [:two]",
+"end",
+""],
+"offenses": [
+{"at":[2,24,2,24,1],"severity":"convention","message":"Use `+=` instead of `=`.","correctable":true,"safe":false,"edits":[[55,56,"+="]]},
+{"at":[3,24,3,24,1],"severity":"convention","message":"Use `+=` instead of `=`.","correctable":true,"safe":false,"edits":[[87,88,"+="]]}]},
+{"spec": "rails/ignored_columns_assignment_spec.rb:37", "ruby": "2.7",
+"source": [
+"class User < ActiveRecord::Base",
+"  self.ignored_columns += [:one]",
+"  self.ignored_columns = [:two]",
+"end",
+""],
+"corrected": [
+"class User < ActiveRecord::Base",
+"  self.ignored_columns += [:one]",
+"  self.ignored_columns += [:two]",
+"end",
+""],
+"offenses": [{"at":[3,24,3,24,1],"severity":"convention","message":"Use `+=` instead of `=`.","correctable":true,"safe":false,"edits":[[88,89,"+="]]}]},
+{"spec": "rails/ignored_columns_assignment_spec.rb:54", "ruby": "2.7",
+"source": [
+"class User < ActiveRecord::Base",
+"  self.ignored_columns += [:one]",
+"  self.ignored_columns += [:two]",
+"end",
+""],
+"offenses": []}
+]
+}

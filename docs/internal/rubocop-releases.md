@@ -66,7 +66,7 @@ this until its last commit. Commit the table with the cops. A claim can only be 
 ## When a gem with cops of ours releases a version
 
 Its cops rest on two versions, so each pair is compared with the newest gem on the reference RuboCop, and the record is
-`src/versions/rubocop-rspec.tsv`. Name the RuboCops that projects may have with it:
+`src/versions/GEM.tsv`. Name the RuboCops that projects may have with it:
 
 ```sh
 script/versions.py --gem rubocop-rspec 3.11.0+1.93.0 3.11.0+1.92.3 --files paths.txt

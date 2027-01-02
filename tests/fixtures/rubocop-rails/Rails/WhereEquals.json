@@ -1,0 +1,178 @@
+{
+"cop": "Rails/WhereEquals",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/where_equals_spec.rb:4", "ruby": "2.7",
+"source": [
+"User.where('name = ?', 'Gabe')",
+""],
+"corrected": [
+"User.where(name: 'Gabe')",
+""],
+"offenses": [{"at":[1,6,1,30,25],"severity":"convention","message":"Use `where(name: 'Gabe')` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[5,30,"where(name: 'Gabe')"]]}]},
+{"spec": "rails/where_equals_spec.rb:15", "ruby": "2.7",
+"source": [
+"User.where.not('name = ?', 'Gabe')",
+""],
+"corrected": [
+"User.where.not(name: 'Gabe')",
+""],
+"offenses": [{"at":[1,12,1,34,23],"severity":"convention","message":"Use `not(name: 'Gabe')` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[11,34,"not(name: 'Gabe')"]]}]},
+{"spec": "rails/where_equals_spec.rb:26", "ruby": "2.7",
+"source": [
+"User&.where('name = ?', 'Gabe')",
+""],
+"corrected": [
+"User&.where(name: 'Gabe')",
+""],
+"offenses": [{"at":[1,7,1,31,25],"severity":"convention","message":"Use `where(name: 'Gabe')` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[6,31,"where(name: 'Gabe')"]]}]},
+{"spec": "rails/where_equals_spec.rb:37", "ruby": "2.7",
+"source": [
+"User.where('name = :name', name: 'Gabe')",
+""],
+"corrected": [
+"User.where(name: 'Gabe')",
+""],
+"offenses": [{"at":[1,6,1,40,35],"severity":"convention","message":"Use `where(name: 'Gabe')` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[5,40,"where(name: 'Gabe')"]]}]},
+{"spec": "rails/where_equals_spec.rb:48", "ruby": "2.7",
+"source": [
+"User.where('name IS NULL')",
+""],
+"corrected": [
+"User.where(name: nil)",
+""],
+"offenses": [{"at":[1,6,1,26,21],"severity":"convention","message":"Use `where(name: nil)` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[5,26,"where(name: nil)"]]}]},
+{"spec": "rails/where_equals_spec.rb:59", "ruby": "2.7",
+"source": [
+"User.where(\"name IN (?)\", ['john', 'jane'])",
+""],
+"corrected": [
+"User.where(name: ['john', 'jane'])",
+""],
+"offenses": [{"at":[1,6,1,43,38],"severity":"convention","message":"Use `where(name: ['john', 'jane'])` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[5,43,"where(name: ['john', 'jane'])"]]}]},
+{"spec": "rails/where_equals_spec.rb:70", "ruby": "2.7",
+"source": [
+"User.where(\"name IN (:names)\", names: ['john', 'jane'])",
+""],
+"corrected": [
+"User.where(name: ['john', 'jane'])",
+""],
+"offenses": [{"at":[1,6,1,55,50],"severity":"convention","message":"Use `where(name: ['john', 'jane'])` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[5,55,"where(name: ['john', 'jane'])"]]}]},
+{"spec": "rails/where_equals_spec.rb:81", "ruby": "2.7",
+"source": [
+"Course.where('enrollments.student_id = ?', student.id)",
+""],
+"corrected": [
+"Course.where(enrollments: { student_id: student.id })",
+""],
+"offenses": [{"at":[1,8,1,54,47],"severity":"convention","message":"Use `where(enrollments: { student_id: student.id })` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[7,54,"where(enrollments: { student_id: student.id })"]]}]},
+{"spec": "rails/where_equals_spec.rb:171", "ruby": "2.7",
+"source": [
+"User.where(name: nil)",
+""],
+"offenses": []},
+{"spec": "rails/where_equals_spec.rb:177", "ruby": "2.7",
+"source": [
+"User.where(name: 'john')",
+""],
+"offenses": []},
+{"spec": "rails/where_equals_spec.rb:183", "ruby": "2.7",
+"source": [
+"User.where('name != ?', 'john')",
+""],
+"offenses": []},
+{"spec": "rails/where_equals_spec.rb:189", "ruby": "2.7",
+"source": [
+"User.where('name = ? AND age = ?', 'john', 19)",
+""],
+"offenses": []},
+{"spec": "rails/where_equals_spec.rb:195", "ruby": "2.7",
+"source": [
+"sql = User.where('name = :name').select(:id).to_sql",
+"",
+"User.where(\"id IN (#{sql})\", name: 'Lastname').first",
+""],
+"offenses": []},
+{"spec": "rails/where_equals_spec.rb:203", "ruby": "2.7",
+"source": [
+"User.where('name = ?', )",
+""],
+"offenses": []},
+{"spec": "rails/where_equals_spec.rb:209", "ruby": "2.7",
+"source": [
+"User.where(\"name IN (:names)\", )",
+""],
+"offenses": []},
+{"spec": "rails/where_equals_spec.rb:215", "ruby": "2.7",
+"source": [
+"users.not('name = ?', 'Gabe')",
+""],
+"offenses": []},
+{"spec": "rails/where_equals_spec.rb:221", "ruby": "2.7",
+"source": [
+"User.where('database.users.name = ?', 'Gabe')",
+""],
+"offenses": []},
+{"spec": "rails/where_equals_spec.rb:93", "ruby": "2.7",
+"source": [
+"User.where(['name = ?', 'Gabe'])",
+""],
+"corrected": [
+"User.where(name: 'Gabe')",
+""],
+"offenses": [{"at":[1,6,1,32,27],"severity":"convention","message":"Use `where(name: 'Gabe')` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[5,32,"where(name: 'Gabe')"]]}]},
+{"spec": "rails/where_equals_spec.rb:104", "ruby": "2.7",
+"source": [
+"User&.where(['name = ?', 'Gabe'])",
+""],
+"corrected": [
+"User&.where(name: 'Gabe')",
+""],
+"offenses": [{"at":[1,7,1,33,27],"severity":"convention","message":"Use `where(name: 'Gabe')` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[6,33,"where(name: 'Gabe')"]]}]},
+{"spec": "rails/where_equals_spec.rb:115", "ruby": "2.7",
+"source": [
+"User.where(['name = :name', { name: 'Gabe' }])",
+""],
+"corrected": [
+"User.where(name: 'Gabe')",
+""],
+"offenses": [{"at":[1,6,1,46,41],"severity":"convention","message":"Use `where(name: 'Gabe')` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[5,46,"where(name: 'Gabe')"]]}]},
+{"spec": "rails/where_equals_spec.rb:126", "ruby": "2.7",
+"source": [
+"User.where(['name IS NULL'])",
+""],
+"corrected": [
+"User.where(name: nil)",
+""],
+"offenses": [{"at":[1,6,1,28,23],"severity":"convention","message":"Use `where(name: nil)` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[5,28,"where(name: nil)"]]}]},
+{"spec": "rails/where_equals_spec.rb:137", "ruby": "2.7",
+"source": [
+"User.where([\"name IN (?)\", ['john', 'jane']])",
+""],
+"corrected": [
+"User.where(name: ['john', 'jane'])",
+""],
+"offenses": [{"at":[1,6,1,45,40],"severity":"convention","message":"Use `where(name: ['john', 'jane'])` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[5,45,"where(name: ['john', 'jane'])"]]}]},
+{"spec": "rails/where_equals_spec.rb:148", "ruby": "2.7",
+"source": [
+"User.where([\"name IN (:names)\", names: ['john', 'jane']])",
+""],
+"corrected": [
+"User.where(name: ['john', 'jane'])",
+""],
+"offenses": [{"at":[1,6,1,57,52],"severity":"convention","message":"Use `where(name: ['john', 'jane'])` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[5,57,"where(name: ['john', 'jane'])"]]}]},
+{"spec": "rails/where_equals_spec.rb:159", "ruby": "2.7",
+"source": [
+"Course.where(['enrollments.student_id = ?', student.id])",
+""],
+"corrected": [
+"Course.where(enrollments: { student_id: student.id })",
+""],
+"offenses": [{"at":[1,8,1,56,49],"severity":"convention","message":"Use `where(enrollments: { student_id: student.id })` instead of manually constructing SQL.","correctable":true,"safe":false,"edits":[[7,56,"where(enrollments: { student_id: student.id })"]]}]}
+]
+}

@@ -1,0 +1,480 @@
+{
+"cop": "Rails/StrongParametersExpect",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Include": ["**/app/controllers/**/*.rb"],
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/strong_parameters_expect_spec.rb:5", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].do_something",
+""],
+"corrected": [
+"params.expect(:key).do_something",
+""],
+"offenses": [{"at":[1,7,1,12,6],"severity":"convention","message":"Use `expect(:key)` instead.","correctable":true,"safe":false,"edits":[[6,12,".expect(:key)"]]}]},
+{"spec": "rails/strong_parameters_expect_spec.rb:16", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key]",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:22", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].nil?",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:28", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].to_i",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:34", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].to_s",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:40", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].inspect",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:46", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].to_a",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:52", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].to_f",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:58", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].to_h",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:64", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].is_a?(String)",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:70", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].kind_of?(String)",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:76", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].instance_of?(String)",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:82", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].try(:method)",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:88", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].try!(:method)",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:94", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].key?(:inner)",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:100", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].has_key?(:inner)",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:106", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].include?(:inner)",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:112", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].member?(:inner)",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:118", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].delete(:inner)",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:124", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].each do |_index, subparams|",
+"  do_something(subparams)",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:132", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].map { |item| item[:id] }",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:138", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].select(&:present?)",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:144", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].reject { |_k, v| v.blank? }",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:150", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].keys",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:156", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].values",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:162", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].slice(:a, :b)",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:168", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].except(:a)",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:174", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].merge(other)",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:180", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].dig(:a, :b)",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:186", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].fetch(:inner)",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:192", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].compact",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:198", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].transform_values(&:to_s)",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:204", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].to_unsafe_h",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:210", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key] == 'value'",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:216", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"!params[:key]",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:222", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"condition && !params[:key]",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:228", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].blank?",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:234", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].present?",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:240", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:key].presence || default",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:246", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"sort_direction = params[:sort_direction]&.downcase",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:252", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"if params[:query]&.present?",
+"  filter(params[:query])",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:260", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"direction = (params[:sort_direction]&.downcase == \"asc\") ? :asc : :desc",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:266", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"Model.find(params[:id])",
+""],
+"corrected": [
+"Model.find(params.expect(:id))",
+""],
+"offenses": [{"at":[1,18,1,22,5],"severity":"convention","message":"Use `expect(:id)` instead.","correctable":true,"safe":false,"edits":[[17,22,".expect(:id)"]]}]},
+{"spec": "rails/strong_parameters_expect_spec.rb:277", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"Model&.find(params[:id])",
+""],
+"corrected": [
+"Model&.find(params.expect(:id))",
+""],
+"offenses": [{"at":[1,19,1,23,5],"severity":"convention","message":"Use `expect(:id)` instead.","correctable":true,"safe":false,"edits":[[18,23,".expect(:id)"]]}]},
+{"spec": "rails/strong_parameters_expect_spec.rb:288", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"Model.find(params[:id] || DEFAULT_VALUE)",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:294", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"Model.find_by(key: params[:key])",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:300", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"Model.find_by!(key: params[:key])",
+""],
+"corrected": [
+"Model.find_by!(key: params.expect(:key))",
+""],
+"offenses": [{"at":[1,27,1,32,6],"severity":"convention","message":"Use `expect(:key)` instead.","correctable":true,"safe":false,"edits":[[26,32,".expect(:key)"]]}]},
+{"spec": "rails/strong_parameters_expect_spec.rb:311", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"Model.find_or_initialize_by(key: params[:key])",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:317", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"Model&.find_or_initialize_by(key: params[:key])",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:323", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"Model.find_or_create_by(key: params[:key])",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:329", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"Model.find_or_create_by!(key: params[:key])",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:335", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"Model.find_sole_by(key: params[:key])",
+""],
+"corrected": [
+"Model.find_sole_by(key: params.expect(:key))",
+""],
+"offenses": [{"at":[1,31,1,36,6],"severity":"convention","message":"Use `expect(:key)` instead.","correctable":true,"safe":false,"edits":[[30,36,".expect(:key)"]]}]},
+{"spec": "rails/strong_parameters_expect_spec.rb:346", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"Model.find(non_params[:key])",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:352", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"Model.findxxx(params[:key])",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:358", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"Model.where(key: params[:key])",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:364", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"Model.delete(params[:id])",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:370", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"Model.destroy(params[:id])",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:376", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"Model.delete_by(key: params[:key])",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:382", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"Model.destroy_by(key: params[:key])",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:388", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"Model.delete_custom_method(params[:key])",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:394", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"Model.destroy_custom_method(params[:key])",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:400", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params.require(:user).permit(:name, :age)",
+""],
+"corrected": [
+"params.expect(user: [:name, :age])",
+""],
+"offenses": [{"at":[1,8,1,41,34],"severity":"convention","message":"Use `expect(user: [:name, :age])` instead.","correctable":true,"safe":false,"edits":[[6,21,""],[22,28,"expect"],[29,29,"user: ["],[40,40,"]"]]}]},
+{"spec": "rails/strong_parameters_expect_spec.rb:411", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params&.require(:user)&.permit(:name, :age)",
+""],
+"corrected": [
+"params&.expect(user: [:name, :age])",
+""],
+"offenses": [{"at":[1,9,1,43,35],"severity":"convention","message":"Use `expect(user: [:name, :age])` instead.","correctable":true,"safe":false,"edits":[[6,22,""],[24,30,"expect"],[31,31,"user: ["],[42,42,"]"]]}]},
+{"spec": "rails/strong_parameters_expect_spec.rb:422", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params.permit(user: [:name, :age]).require(:user)",
+""],
+"corrected": [
+"params.expect(user: [:name, :age])",
+""],
+"offenses": [{"at":[1,8,1,49,42],"severity":"convention","message":"Use `expect(user: [:name, :age])` instead.","correctable":true,"safe":false,"edits":[[7,13,"expect"],[34,49,""]]}]},
+{"spec": "rails/strong_parameters_expect_spec.rb:433", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params&.permit(user: [:name, :age])&.require(:user)",
+""],
+"corrected": [
+"params&.expect(user: [:name, :age])",
+""],
+"offenses": [{"at":[1,9,1,51,43],"severity":"convention","message":"Use `expect(user: [:name, :age])` instead.","correctable":true,"safe":false,"edits":[[8,14,"expect"],[35,51,""]]}]},
+{"spec": "rails/strong_parameters_expect_spec.rb:444", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params.require(:user).permit(:name, some_ids: [])",
+""],
+"corrected": [
+"params.expect(user: [:name, some_ids: []])",
+""],
+"offenses": [{"at":[1,8,1,49,42],"severity":"convention","message":"Use `expect(user: [:name, some_ids: []])` instead.","correctable":true,"safe":false,"edits":[[6,21,""],[22,28,"expect"],[29,29,"user: ["],[48,48,"]"]]}]},
+{"spec": "rails/strong_parameters_expect_spec.rb:455", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params.require(:user).permit(*parameters, some_ids: [])",
+""],
+"corrected": [
+"params.expect(user: [*parameters, some_ids: []])",
+""],
+"offenses": [{"at":[1,8,1,55,48],"severity":"convention","message":"Use `expect(user: [*parameters, some_ids: []])` instead.","correctable":true,"safe":false,"edits":[[6,21,""],[22,28,"expect"],[29,29,"user: ["],[54,54,"]"]]}]},
+{"spec": "rails/strong_parameters_expect_spec.rb:466", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"var = :user",
+"params.require(var).permit(:name, some_ids: [])",
+""],
+"corrected": [
+"var = :user",
+"params.expect(var => [:name, some_ids: []])",
+""],
+"offenses": [{"at":[2,8,2,47,40],"severity":"convention","message":"Use `expect(var => [:name, some_ids: []])` instead.","correctable":true,"safe":false,"edits":[[18,31,""],[32,38,"expect"],[39,39,"var => ["],[58,58,"]"]]}]},
+{"spec": "rails/strong_parameters_expect_spec.rb:479", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params.require(:user).permit(",
+"  :name, # comment",
+"  :age # comment",
+")",
+""],
+"corrected": [
+"params.expect(",
+"  user: [:name, # comment",
+"  :age] # comment",
+")",
+""],
+"offenses": [{"at":[1,8,4,1,60],"severity":"convention","message":"Use `expect(user: [:name, :age])` instead.","correctable":true,"safe":false,"edits":[[6,21,""],[22,28,"expect"],[32,32,"user: ["],[55,55,"]"]]}]},
+{"spec": "rails/strong_parameters_expect_spec.rb:496", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params",
+"  .require(:user)",
+"  .permit(:name, :age)",
+""],
+"corrected": [
+"params",
+"  .expect(user: [:name, :age])",
+""],
+"offenses": [{"at":[2,4,3,22,37],"severity":"convention","message":"Use `expect(user: [:name, :age])` instead.","correctable":true,"safe":false,"edits":[[6,24,""],[28,34,"expect"],[35,35,"user: ["],[46,46,"]"]]}]},
+{"spec": "rails/strong_parameters_expect_spec.rb:510", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params.expect(user: [:name, :age])",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:516", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params.require(:moderation_comment).permit(policy(ModerationComment).permitted_attributes_for_create)",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:522", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"permitted_keys = %i[name age]",
+"params.require(:user).permit(permitted_keys)",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:529", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params.permit(unmatch_require_param: [:name, :age]).require(:user)",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:535", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params.require([:foo, :bar]).permit(:baz)",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:541", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params.require(:name)",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:547", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params.permit(:name)",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:553", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params.require(:target).permit",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:559", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:name]",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:565", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params.fetch(:name)",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:571", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":8.0}},
+"source": [
+"params[:user][:name]",
+""],
+"offenses": []},
+{"spec": "rails/strong_parameters_expect_spec.rb:579", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":7.2}},
+"source": [
+"params.require(:user).permit(:name, :age)",
+""],
+"offenses": []}
+]
+}

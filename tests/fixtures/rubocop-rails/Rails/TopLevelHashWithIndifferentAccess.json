@@ -1,0 +1,53 @@
+{
+"cop": "Rails/TopLevelHashWithIndifferentAccess",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Severity": "warning",
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/top_level_hash_with_indifferent_access_spec.rb:5", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"HashWithIndifferentAccess.new(foo: 'bar')",
+""],
+"corrected": [
+"ActiveSupport::HashWithIndifferentAccess.new(foo: 'bar')",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"warning","message":"Avoid top-level `HashWithIndifferentAccess`.","correctable":true,"safe":true,"edits":[[0,0,"ActiveSupport::"]]}]},
+{"spec": "rails/top_level_hash_with_indifferent_access_spec.rb:18", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"::HashWithIndifferentAccess.new(foo: 'bar')",
+""],
+"corrected": [
+"::ActiveSupport::HashWithIndifferentAccess.new(foo: 'bar')",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"warning","message":"Avoid top-level `HashWithIndifferentAccess`.","correctable":true,"safe":true,"edits":[[2,2,"ActiveSupport::"]]}]},
+{"spec": "rails/top_level_hash_with_indifferent_access_spec.rb:31", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"HashWithIndifferentAccess",
+""],
+"corrected": [
+"ActiveSupport::HashWithIndifferentAccess",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"warning","message":"Avoid top-level `HashWithIndifferentAccess`.","correctable":true,"safe":true,"edits":[[0,0,"ActiveSupport::"]]}]},
+{"spec": "rails/top_level_hash_with_indifferent_access_spec.rb:44", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"ActiveSupport::HashWithIndifferentAccess.new(foo: 'bar')",
+""],
+"offenses": []},
+{"spec": "rails/top_level_hash_with_indifferent_access_spec.rb:52", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.1}},
+"source": [
+"module CoreExt",
+"  class HashWithIndifferentAccess",
+"  end",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/top_level_hash_with_indifferent_access_spec.rb:63", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":5.0}},
+"source": [
+"HashWithIndifferentAccess.new(foo: 'bar')",
+""],
+"offenses": []}
+]
+}

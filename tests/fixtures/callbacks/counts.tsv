@@ -298,6 +298,11 @@ RSpec/SharedExamples	3
 RSpec/SubjectStub	12
 Security/CompoundHash	14
 RSpec/VoidExpect	26
+Rails/ApplicationController	0
+Rails/DeprecatedActiveModelErrorsMethods	3
+Rails/DynamicFindBy	1
+Rails/IndexBy	6
+Rails/UnknownEnv	0
 Security/Eval	0
 Security/IoMethods	1
 Security/JSONLoad	1

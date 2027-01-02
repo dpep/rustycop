@@ -1,0 +1,40 @@
+{
+"cop": "Rails/Inquiry",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/inquiry_spec.rb:4", "ruby": "2.7",
+"source": [
+"'two'.inquiry",
+""],
+"offenses": [{"at":[1,7,1,13,7],"severity":"convention","message":"Prefer Ruby's comparison operators over Active Support's `inquiry`.","correctable":false}]},
+{"spec": "rails/inquiry_spec.rb:11", "ruby": "2.7",
+"source": [
+"'two'&.inquiry",
+""],
+"offenses": [{"at":[1,8,1,14,7],"severity":"convention","message":"Prefer Ruby's comparison operators over Active Support's `inquiry`.","correctable":false}]},
+{"spec": "rails/inquiry_spec.rb:18", "ruby": "2.7",
+"source": [
+"[foo, bar].inquiry",
+""],
+"offenses": [{"at":[1,12,1,18,7],"severity":"convention","message":"Prefer Ruby's comparison operators over Active Support's `inquiry`.","correctable":false}]},
+{"spec": "rails/inquiry_spec.rb:25", "ruby": "2.7",
+"source": [
+"inquiry",
+""],
+"offenses": []},
+{"spec": "rails/inquiry_spec.rb:31", "ruby": "2.7",
+"source": [
+"foo.inquiry",
+""],
+"offenses": []},
+{"spec": "rails/inquiry_spec.rb:37", "ruby": "2.7",
+"source": [
+"'foo'.inquiry(bar)",
+""],
+"offenses": []}
+]
+}

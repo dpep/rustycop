@@ -1,0 +1,40 @@
+{
+"cop": "Rails/OrderById",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/order_by_id_spec.rb:4", "ruby": "2.7",
+"source": [
+"User.order(:id)",
+""],
+"offenses": [{"at":[1,6,1,15,10],"severity":"convention","message":"Do not use the `id` column for ordering. Use a timestamp column to order chronologically.","correctable":false}]},
+{"spec": "rails/order_by_id_spec.rb:11", "ruby": "2.7",
+"source": [
+"User.order(id: :asc)",
+""],
+"offenses": [{"at":[1,6,1,20,15],"severity":"convention","message":"Do not use the `id` column for ordering. Use a timestamp column to order chronologically.","correctable":false}]},
+{"spec": "rails/order_by_id_spec.rb:18", "ruby": "2.7",
+"source": [
+"scope :chronological, -> { order(primary_key) }",
+""],
+"offenses": [{"at":[1,28,1,45,18],"severity":"convention","message":"Do not use the `id` column for ordering. Use a timestamp column to order chronologically.","correctable":false}]},
+{"spec": "rails/order_by_id_spec.rb:25", "ruby": "2.7",
+"source": [
+"scope :chronological, -> { order(primary_key => :asc) }",
+""],
+"offenses": [{"at":[1,28,1,53,26],"severity":"convention","message":"Do not use the `id` column for ordering. Use a timestamp column to order chronologically.","correctable":false}]},
+{"spec": "rails/order_by_id_spec.rb:32", "ruby": "2.7",
+"source": [
+"User.order(:created_at)",
+""],
+"offenses": []},
+{"spec": "rails/order_by_id_spec.rb:38", "ruby": "2.7",
+"source": [
+"User.order(id: :asc, created_at: :desc)",
+""],
+"offenses": []}
+]
+}

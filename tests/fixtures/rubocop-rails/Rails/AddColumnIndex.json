@@ -1,0 +1,87 @@
+{
+"cop": "Rails/AddColumnIndex",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Include": ["db/**/*.rb"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/add_column_index_spec.rb:8", "ruby": "2.7", "file": "20250101010101_add_column_to_table.rb", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"add_column :table, :column, :integer, default: 0, index: true",
+""],
+"corrected": [
+"add_column :table, :column, :integer, default: 0",
+"add_index :table, :column",
+""],
+"offenses": [{"at":[1,51,1,61,11],"severity":"convention","message":"`add_column` does not accept an `index` key, use `add_index` instead.","correctable":true,"safe":true,"edits":[[48,61,""],[61,61,"\nadd_index :table, :column"]]}]},
+{"spec": "rails/add_column_index_spec.rb:20", "ruby": "2.7", "file": "20250101010101_add_column_to_table.rb", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"add_column :table, :column, :integer, default: 0, index: { unique: true, name: 'my_unique_index' }",
+""],
+"corrected": [
+"add_column :table, :column, :integer, default: 0",
+"add_index :table, :column, unique: true, name: 'my_unique_index'",
+""],
+"offenses": [{"at":[1,51,1,98,48],"severity":"convention","message":"`add_column` does not accept an `index` key, use `add_index` instead.","correctable":true,"safe":true,"edits":[[48,98,""],[98,98,"\nadd_index :table, :column, unique: true, name: 'my_unique_index'"]]}]},
+{"spec": "rails/add_column_index_spec.rb:32", "ruby": "2.7", "file": "20250101010101_add_column_to_table.rb", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"add_column :table, :column, :integer, index: true, default: 0",
+""],
+"corrected": [
+"add_column :table, :column, :integer, default: 0",
+"add_index :table, :column",
+""],
+"offenses": [{"at":[1,39,1,49,11],"severity":"convention","message":"`add_column` does not accept an `index` key, use `add_index` instead.","correctable":true,"safe":true,"edits":[[36,49,""],[61,61,"\nadd_index :table, :column"]]}]},
+{"spec": "rails/add_column_index_spec.rb:44", "ruby": "2.7", "file": "20250101010101_add_column_to_table.rb", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"add_column :table, :column, :integer, 'index' => true, default: 0",
+""],
+"corrected": [
+"add_column :table, :column, :integer, default: 0",
+"add_index :table, :column",
+""],
+"offenses": [{"at":[1,39,1,53,15],"severity":"convention","message":"`add_column` does not accept an `index` key, use `add_index` instead.","correctable":true,"safe":true,"edits":[[36,53,""],[65,65,"\nadd_index :table, :column"]]}]},
+{"spec": "rails/add_column_index_spec.rb:56", "ruby": "2.7", "file": "20250101010101_add_column_to_table.rb", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"add_column :table, :column, :integer,",
+"           index: true,",
+"           default: 0",
+""],
+"corrected": [
+"add_column :table, :column, :integer,",
+"           default: 0",
+"add_index :table, :column",
+""],
+"offenses": [{"at":[2,12,2,22,11],"severity":"convention","message":"`add_column` does not accept an `index` key, use `add_index` instead.","correctable":true,"safe":true,"edits":[[36,60,""],[83,83,"\nadd_index :table, :column"]]}]},
+{"spec": "rails/add_column_index_spec.rb:71", "ruby": "2.7", "file": "20250101010101_add_column_to_table.rb", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"add_column :table, :column, :integer, default: 0, index: true",
+"add_column :table, :column2, :integer, default: 0, index: true",
+""],
+"corrected": [
+"add_column :table, :column, :integer, default: 0",
+"add_index :table, :column",
+"add_column :table, :column2, :integer, default: 0",
+"add_index :table, :column2",
+""],
+"offenses": [
+{"at":[1,51,1,61,11],"severity":"convention","message":"`add_column` does not accept an `index` key, use `add_index` instead.","correctable":true,"safe":true,"edits":[[48,61,""],[61,61,"\nadd_index :table, :column"]]},
+{"at":[2,52,2,62,11],"severity":"convention","message":"`add_column` does not accept an `index` key, use `add_index` instead.","correctable":true,"safe":true,"edits":[[111,124,""],[124,124,"\nadd_index :table, :column2"]]}]},
+{"spec": "rails/add_column_index_spec.rb:87", "ruby": "2.7", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":"20240101010101"}},
+"source": [
+"add_column :table, :column, :integer, default: 0",
+""],
+"offenses": []},
+{"spec": "rails/add_column_index_spec.rb:98", "ruby": "2.7", "file": "20250101010101_add_column_to_table.rb", "bare": true, "config": {"AllCops":{"MigratedSchemaVersion":20240101010101}},
+"source": [
+"add_column :table, :column, :integer, default: 0, index: true",
+""],
+"corrected": [
+"add_column :table, :column, :integer, default: 0",
+"add_index :table, :column",
+""],
+"offenses": [{"at":[1,51,1,61,11],"severity":"convention","message":"`add_column` does not accept an `index` key, use `add_index` instead.","correctable":true,"safe":true,"edits":[[48,61,""],[61,61,"\nadd_index :table, :column"]]}]}
+]
+}

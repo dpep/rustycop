@@ -1,0 +1,122 @@
+{
+"cop": "Rails/ShortI18n",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "conservative",
+"SupportedStyles": ["conservative","aggressive"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/short_i18n_spec.rb:73", "ruby": "2.7",
+"source": ["translate :key"],
+"offenses": []},
+{"spec": "rails/short_i18n_spec.rb:77", "ruby": "2.7",
+"source": ["localize Time.now"],
+"offenses": []},
+{"spec": "rails/short_i18n_spec.rb:5", "ruby": "2.7",
+"source": [
+"I18n.translate :key",
+""],
+"corrected": [
+"I18n.t :key",
+""],
+"offenses": [{"at":[1,6,1,14,9],"severity":"convention","message":"Use `t` instead of `translate`.","correctable":true,"safe":true,"edits":[[5,14,"t"]]}]},
+{"spec": "rails/short_i18n_spec.rb:16", "ruby": "2.7",
+"source": [
+"::I18n.translate :key",
+""],
+"corrected": [
+"::I18n.t :key",
+""],
+"offenses": [{"at":[1,8,1,16,9],"severity":"convention","message":"Use `t` instead of `translate`.","correctable":true,"safe":true,"edits":[[7,16,"t"]]}]},
+{"spec": "rails/short_i18n_spec.rb:27", "ruby": "2.7",
+"source": [
+"I18n.localize Time.now",
+""],
+"corrected": [
+"I18n.l Time.now",
+""],
+"offenses": [{"at":[1,6,1,13,8],"severity":"convention","message":"Use `l` instead of `localize`.","correctable":true,"safe":true,"edits":[[5,13,"l"]]}]},
+{"spec": "rails/short_i18n_spec.rb:38", "ruby": "2.7",
+"source": [
+"::I18n.localize Time.now",
+""],
+"corrected": [
+"::I18n.l Time.now",
+""],
+"offenses": [{"at":[1,8,1,15,8],"severity":"convention","message":"Use `l` instead of `localize`.","correctable":true,"safe":true,"edits":[[7,15,"l"]]}]},
+{"spec": "rails/short_i18n_spec.rb:49", "ruby": "2.7",
+"source": ["I18n.t :key"],
+"offenses": []},
+{"spec": "rails/short_i18n_spec.rb:53", "ruby": "2.7",
+"source": ["I18n.l Time.now"],
+"offenses": []},
+{"spec": "rails/short_i18n_spec.rb:57", "ruby": "2.7",
+"source": ["t :key"],
+"offenses": []},
+{"spec": "rails/short_i18n_spec.rb:61", "ruby": "2.7",
+"source": ["l Time.now"],
+"offenses": []},
+{"spec": "rails/short_i18n_spec.rb:89", "ruby": "2.7", "config": {"Rails/ShortI18n":{"EnforcedStyle":"aggressive"}},
+"source": [
+"translate :key",
+""],
+"corrected": [
+"t :key",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Use `t` instead of `translate`.","correctable":true,"safe":true,"edits":[[0,9,"t"]]}]},
+{"spec": "rails/short_i18n_spec.rb:100", "ruby": "2.7", "config": {"Rails/ShortI18n":{"EnforcedStyle":"aggressive"}},
+"source": [
+"localize Time.now",
+""],
+"corrected": [
+"l Time.now",
+""],
+"offenses": [{"at":[1,1,1,8,8],"severity":"convention","message":"Use `l` instead of `localize`.","correctable":true,"safe":true,"edits":[[0,8,"l"]]}]},
+{"spec": "rails/short_i18n_spec.rb:5", "ruby": "2.7", "config": {"Rails/ShortI18n":{"EnforcedStyle":"aggressive"}},
+"source": [
+"I18n.translate :key",
+""],
+"corrected": [
+"I18n.t :key",
+""],
+"offenses": [{"at":[1,6,1,14,9],"severity":"convention","message":"Use `t` instead of `translate`.","correctable":true,"safe":true,"edits":[[5,14,"t"]]}]},
+{"spec": "rails/short_i18n_spec.rb:16", "ruby": "2.7", "config": {"Rails/ShortI18n":{"EnforcedStyle":"aggressive"}},
+"source": [
+"::I18n.translate :key",
+""],
+"corrected": [
+"::I18n.t :key",
+""],
+"offenses": [{"at":[1,8,1,16,9],"severity":"convention","message":"Use `t` instead of `translate`.","correctable":true,"safe":true,"edits":[[7,16,"t"]]}]},
+{"spec": "rails/short_i18n_spec.rb:27", "ruby": "2.7", "config": {"Rails/ShortI18n":{"EnforcedStyle":"aggressive"}},
+"source": [
+"I18n.localize Time.now",
+""],
+"corrected": [
+"I18n.l Time.now",
+""],
+"offenses": [{"at":[1,6,1,13,8],"severity":"convention","message":"Use `l` instead of `localize`.","correctable":true,"safe":true,"edits":[[5,13,"l"]]}]},
+{"spec": "rails/short_i18n_spec.rb:38", "ruby": "2.7", "config": {"Rails/ShortI18n":{"EnforcedStyle":"aggressive"}},
+"source": [
+"::I18n.localize Time.now",
+""],
+"corrected": [
+"::I18n.l Time.now",
+""],
+"offenses": [{"at":[1,8,1,15,8],"severity":"convention","message":"Use `l` instead of `localize`.","correctable":true,"safe":true,"edits":[[7,15,"l"]]}]},
+{"spec": "rails/short_i18n_spec.rb:49", "ruby": "2.7", "config": {"Rails/ShortI18n":{"EnforcedStyle":"aggressive"}},
+"source": ["I18n.t :key"],
+"offenses": []},
+{"spec": "rails/short_i18n_spec.rb:53", "ruby": "2.7", "config": {"Rails/ShortI18n":{"EnforcedStyle":"aggressive"}},
+"source": ["I18n.l Time.now"],
+"offenses": []},
+{"spec": "rails/short_i18n_spec.rb:57", "ruby": "2.7", "config": {"Rails/ShortI18n":{"EnforcedStyle":"aggressive"}},
+"source": ["t :key"],
+"offenses": []},
+{"spec": "rails/short_i18n_spec.rb:61", "ruby": "2.7", "config": {"Rails/ShortI18n":{"EnforcedStyle":"aggressive"}},
+"source": ["l Time.now"],
+"offenses": []}
+]
+}

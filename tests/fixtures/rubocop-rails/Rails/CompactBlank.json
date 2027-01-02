@@ -1,0 +1,239 @@
+{
+"cop": "Rails/CompactBlank",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/compact_blank_spec.rb:5", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.reject { |e| e.blank? }",
+""],
+"corrected": [
+"collection.compact_blank",
+""],
+"offenses": [{"at":[1,12,1,34,23],"severity":"convention","message":"Use `compact_blank` instead.","correctable":true,"safe":false,"edits":[[11,34,"compact_blank"]]}]},
+{"spec": "rails/compact_blank_spec.rb:16", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.reject(&:blank?)",
+""],
+"corrected": [
+"collection.compact_blank",
+""],
+"offenses": [{"at":[1,12,1,27,16],"severity":"convention","message":"Use `compact_blank` instead.","correctable":true,"safe":false,"edits":[[11,27,"compact_blank"]]}]},
+{"spec": "rails/compact_blank_spec.rb:27", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.reject { |k, v| v.blank? }",
+""],
+"corrected": [
+"collection.compact_blank",
+""],
+"offenses": [{"at":[1,12,1,37,26],"severity":"convention","message":"Use `compact_blank` instead.","correctable":true,"safe":false,"edits":[[11,37,"compact_blank"]]}]},
+{"spec": "rails/compact_blank_spec.rb:38", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.delete_if { |e| e.blank? }",
+""],
+"corrected": [
+"collection.compact_blank!",
+""],
+"offenses": [{"at":[1,12,1,37,26],"severity":"convention","message":"Use `compact_blank!` instead.","correctable":true,"safe":false,"edits":[[11,37,"compact_blank!"]]}]},
+{"spec": "rails/compact_blank_spec.rb:49", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.delete_if(&:blank?)",
+""],
+"corrected": [
+"collection.compact_blank!",
+""],
+"offenses": [{"at":[1,12,1,30,19],"severity":"convention","message":"Use `compact_blank!` instead.","correctable":true,"safe":false,"edits":[[11,30,"compact_blank!"]]}]},
+{"spec": "rails/compact_blank_spec.rb:60", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.delete_if { |k, v| v.blank? }",
+""],
+"corrected": [
+"collection.compact_blank!",
+""],
+"offenses": [{"at":[1,12,1,40,29],"severity":"convention","message":"Use `compact_blank!` instead.","correctable":true,"safe":false,"edits":[[11,40,"compact_blank!"]]}]},
+{"spec": "rails/compact_blank_spec.rb:71", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.reject! { |e| e.blank? }",
+""],
+"offenses": []},
+{"spec": "rails/compact_blank_spec.rb:77", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.reject!(&:blank?)",
+""],
+"offenses": []},
+{"spec": "rails/compact_blank_spec.rb:83", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"hash.transform_values { |value| value.reject(&:blank?) }",
+""],
+"corrected": [
+"hash.transform_values { |value| value.compact_blank }",
+""],
+"offenses": [{"at":[1,39,1,54,16],"severity":"convention","message":"Use `compact_blank` instead.","correctable":true,"safe":false,"edits":[[38,54,"compact_blank"]]}]},
+{"spec": "rails/compact_blank_spec.rb:94", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.select { |e| e.present? }",
+""],
+"corrected": [
+"collection.compact_blank",
+""],
+"offenses": [{"at":[1,12,1,36,25],"severity":"convention","message":"Use `compact_blank` instead.","correctable":true,"safe":false,"edits":[[11,36,"compact_blank"]]}]},
+{"spec": "rails/compact_blank_spec.rb:105", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.select(&:present?)",
+""],
+"corrected": [
+"collection.compact_blank",
+""],
+"offenses": [{"at":[1,12,1,29,18],"severity":"convention","message":"Use `compact_blank` instead.","correctable":true,"safe":false,"edits":[[11,29,"compact_blank"]]}]},
+{"spec": "rails/compact_blank_spec.rb:116", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.select { |k, v| v.present? }",
+""],
+"corrected": [
+"collection.compact_blank",
+""],
+"offenses": [{"at":[1,12,1,39,28],"severity":"convention","message":"Use `compact_blank` instead.","correctable":true,"safe":false,"edits":[[11,39,"compact_blank"]]}]},
+{"spec": "rails/compact_blank_spec.rb:127", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.filter { |e| e.present? }",
+""],
+"corrected": [
+"collection.compact_blank",
+""],
+"offenses": [{"at":[1,12,1,36,25],"severity":"convention","message":"Use `compact_blank` instead.","correctable":true,"safe":false,"edits":[[11,36,"compact_blank"]]}]},
+{"spec": "rails/compact_blank_spec.rb:138", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.filter(&:present?)",
+""],
+"corrected": [
+"collection.compact_blank",
+""],
+"offenses": [{"at":[1,12,1,29,18],"severity":"convention","message":"Use `compact_blank` instead.","correctable":true,"safe":false,"edits":[[11,29,"compact_blank"]]}]},
+{"spec": "rails/compact_blank_spec.rb:149", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.filter { |k, v| v.present? }",
+""],
+"corrected": [
+"collection.compact_blank",
+""],
+"offenses": [{"at":[1,12,1,39,28],"severity":"convention","message":"Use `compact_blank` instead.","correctable":true,"safe":false,"edits":[[11,39,"compact_blank"]]}]},
+{"spec": "rails/compact_blank_spec.rb:160", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.keep_if { |e| e.present? }",
+""],
+"corrected": [
+"collection.compact_blank!",
+""],
+"offenses": [{"at":[1,12,1,37,26],"severity":"convention","message":"Use `compact_blank!` instead.","correctable":true,"safe":false,"edits":[[11,37,"compact_blank!"]]}]},
+{"spec": "rails/compact_blank_spec.rb:171", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.keep_if(&:present?)",
+""],
+"corrected": [
+"collection.compact_blank!",
+""],
+"offenses": [{"at":[1,12,1,30,19],"severity":"convention","message":"Use `compact_blank!` instead.","correctable":true,"safe":false,"edits":[[11,30,"compact_blank!"]]}]},
+{"spec": "rails/compact_blank_spec.rb:182", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.keep_if { |k, v| v.present? }",
+""],
+"corrected": [
+"collection.compact_blank!",
+""],
+"offenses": [{"at":[1,12,1,40,29],"severity":"convention","message":"Use `compact_blank!` instead.","correctable":true,"safe":false,"edits":[[11,40,"compact_blank!"]]}]},
+{"spec": "rails/compact_blank_spec.rb:193", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.select! { |e| e.present? }",
+""],
+"offenses": []},
+{"spec": "rails/compact_blank_spec.rb:199", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.select!(&:present?)",
+""],
+"offenses": []},
+{"spec": "rails/compact_blank_spec.rb:205", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.filter! { |e| e.present? }",
+""],
+"offenses": []},
+{"spec": "rails/compact_blank_spec.rb:211", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.filter!(&:present?)",
+""],
+"offenses": []},
+{"spec": "rails/compact_blank_spec.rb:217", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.compact_blank",
+""],
+"offenses": []},
+{"spec": "rails/compact_blank_spec.rb:223", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.compact_blank!",
+""],
+"offenses": []},
+{"spec": "rails/compact_blank_spec.rb:229", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.reject { |k, v| k.blank? }",
+""],
+"offenses": []},
+{"spec": "rails/compact_blank_spec.rb:235", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"def foo(arg)",
+"  collection.reject { |_| arg.blank? }",
+"end",
+""],
+"offenses": []},
+{"spec": "rails/compact_blank_spec.rb:243", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.reject { |e| e.empty? }",
+""],
+"offenses": []},
+{"spec": "rails/compact_blank_spec.rb:249", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.select { |e| e.blank? }",
+""],
+"offenses": []},
+{"spec": "rails/compact_blank_spec.rb:255", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.filter { |e| e.blank? }",
+""],
+"offenses": []},
+{"spec": "rails/compact_blank_spec.rb:262", "ruby": "2.6", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.filter { |e| e.present? }",
+""],
+"corrected": [
+"collection.compact_blank",
+""],
+"offenses": [{"at":[1,12,1,36,25],"severity":"convention","message":"Use `compact_blank` instead.","correctable":true,"safe":false,"edits":[[11,36,"compact_blank"]]}]},
+{"spec": "rails/compact_blank_spec.rb:275", "ruby": "2.5", "config": {"AllCops":{"TargetRailsVersion":6.1}},
+"source": [
+"collection.filter { |e| e.present? }",
+""],
+"offenses": []},
+{"spec": "rails/compact_blank_spec.rb:284", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"collection.reject { |e| e.blank? }",
+""],
+"offenses": []},
+{"spec": "rails/compact_blank_spec.rb:290", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"collection.reject { |e| e.empty? }",
+""],
+"offenses": []},
+{"spec": "rails/compact_blank_spec.rb:296", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"collection.select { |e| e.present? }",
+""],
+"offenses": []},
+{"spec": "rails/compact_blank_spec.rb:302", "ruby": "2.7", "config": {"AllCops":{"TargetRailsVersion":6.0}},
+"source": [
+"collection.filter { |e| e.present? }",
+""],
+"offenses": []}
+]
+}

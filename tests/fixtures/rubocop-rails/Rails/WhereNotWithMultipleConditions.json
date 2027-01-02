@@ -1,0 +1,56 @@
+{
+"cop": "Rails/WhereNotWithMultipleConditions",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Severity": "warning",
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "rails/where_not_with_multiple_conditions_spec.rb:4", "ruby": "2.7",
+"source": [
+"User.where.not(trashed: true)",
+""],
+"offenses": []},
+{"spec": "rails/where_not_with_multiple_conditions_spec.rb:10", "ruby": "2.7",
+"source": [
+"User.where.not(trashed: true, role: 'admin')",
+""],
+"offenses": [{"at":[1,6,1,44,39],"severity":"warning","message":"Use a SQL statement instead of `where.not` with multiple conditions.","correctable":false}]},
+{"spec": "rails/where_not_with_multiple_conditions_spec.rb:17", "ruby": "2.7",
+"source": [
+"User.joins(:posts).where.not({ posts: { trashed: true, title: 'Rails' } })",
+""],
+"offenses": [{"at":[1,20,1,74,55],"severity":"warning","message":"Use a SQL statement instead of `where.not` with multiple conditions.","correctable":false}]},
+{"spec": "rails/where_not_with_multiple_conditions_spec.rb:24", "ruby": "2.7",
+"source": [
+"User.where(trashed: false, role: 'admin')",
+""],
+"offenses": []},
+{"spec": "rails/where_not_with_multiple_conditions_spec.rb:30", "ruby": "2.7",
+"source": [
+"User.where.not('trashed = ? OR role = ?', true, 'admin')",
+""],
+"offenses": []},
+{"spec": "rails/where_not_with_multiple_conditions_spec.rb:36", "ruby": "2.7",
+"source": [
+"User.where.not(role: ['moderator', 'admin'])",
+""],
+"offenses": []},
+{"spec": "rails/where_not_with_multiple_conditions_spec.rb:42", "ruby": "2.7",
+"source": [
+"User.where.not(trashed: true).where.not(role: 'admin')",
+""],
+"offenses": []},
+{"spec": "rails/where_not_with_multiple_conditions_spec.rb:48", "ruby": "2.7",
+"source": [
+"User.where.not(data: {})",
+""],
+"offenses": []},
+{"spec": "rails/where_not_with_multiple_conditions_spec.rb:54", "ruby": "2.7",
+"source": [
+"User.where.not.lt(condition)",
+""],
+"offenses": []}
+]
+}

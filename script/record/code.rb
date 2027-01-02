@@ -35,6 +35,9 @@ UNNAMED = /\A(?:on_|after_|initialize|method_missing|respond_to_missing|included
               |to_|each\z|call\z|hash\z|inspect\z|eql\?|coerce\z|[^a-zA-Z_])/x
 DYNAMIC = %i[send public_send __send__ method instance_method define_method const_get].freeze
 
+# rubocop-rails removes RuboCop's EnforceSuperclass and defines its own. The other file has autoloads only.
+REPLACED = %w[lib/rubocop/cop/mixin.rb lib/rubocop/cop/mixin/enforce_superclass.rb].freeze
+
 # Compared by what it returns, with the other traits of a gem's cops. Other RuboCops correct by themselves.
 LEFT_OUT = "autocorrect_incompatible_with"
 
@@ -118,8 +121,8 @@ def parts_of(root, file)
 end
 
 files = files_of("lib/rubocop/**/*.rb").transform_values { |paths| paths.grep_v(%r{/(?:internal_affairs|generator)}) }
-twice = files.values.flatten.tally.select { |_, times| times > 1 }
-abort "in both directories: #{twice.keys.join(", ")}" if twice.any?
+twice = files.values.flatten.tally.select { |_, times| times > 1 }.keys - REPLACED
+abort "in both directories: #{twice.join(", ")}" if twice.any?
 BY_FILE = files.flat_map { |root, paths| paths.map { |path| [path, parts_of(root, path)] } }.to_h
 shared = BY_FILE.slice(*SHARED).values.flatten
 OWNERS = BY_FILE.except(*SHARED).values.flatten.group_by(&:owner).except(*NAMESPACES)

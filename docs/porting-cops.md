@@ -72,12 +72,12 @@ Take `Style/NilLambda`, with RuboCop checked out at `v1.93.0`:
 
 ## A cop of a gem
 
-rubocop-rspec is the one so far. All of the above holds, with these in place of their names:
+rubocop-rails and rubocop-rspec so far. All of the above holds, with these in place of their names:
 
 | | |
 |---|---|
 | The Ruby | the gem's repository at the tag of the version that `src/versions.rs` names |
-| Your port | `src/cops/rspec/`, and `support::rspec` for its `Language` |
+| Your port | `src/cops/rspec/` or `src/cops/rails/`, and `support::rspec` for the `Language` of the first |
 | Fixtures | `tests/fixtures/rubocop-rspec` and `ours-rubocop-rspec` |
 | Real code | `script/corpus.py DIR --gem rubocop-rspec --only RSpec/Focus`, with the gem in the bundle |
 | Generated code | `script/fuzz_gem.rb rubocop-rspec RSpec/Focus`, in the bundle of `script/fuzz/Gemfile` |
@@ -85,11 +85,12 @@ rubocop-rspec is the one so far. All of the above holds, with these in place of 
 
 - `src/gems/GEM.tsv` has what each cop says of itself: the versions of Ruby and the gems that it is for, and the cops
   that it doesn't correct with. A test compares the versions with yours.
-- Methods have the names that the project's config gives them, so ask `Language` for the names in `interests`.
+- In rubocop-rspec, methods have the names that the project's config gives them, so ask `Language` for the names in
+  `interests`.
 - Paste a NodePattern where the cop is called rarely or for few nodes, and write Rust where it is asked about every line
   of a spec, as in `RSpec/Focus`.
-- Most of its cops have an `on_block` and no `on_numblock`, which is `plain_blocks_of`. `example_group?` would take a
-  block with `_1`, but is never asked about one.
+- Most cops of rubocop-rspec have an `on_block` and no `on_numblock`, which is `plain_blocks_of`. `example_group?` would
+  take a block with `_1`, but is never asked about one.
 
 ## A cop to copy
 
@@ -252,7 +253,7 @@ look. A YAML file after the options stands for `.rubocop.yml`, and can name the 
 - A callback costs about 35 instructions before your code runs, and calls are a third of all nodes. So name the
   methods. `every_call` is for cops whose Ruby has no `RESTRICT_ON_SEND`, and even then look at what its first lines
   rule out: `setters()` is for those that go on with `setter_method?`, and `kinds(&[Kind::Csend])` for those that
-  only want `a&.b`.
+  only want `a&.b`. Where a regexp looks at how the name starts, take `calls_starting_with`.
 - If nothing happens for a node on one line, as in most cops about line breaks, say `multiline()` instead of returning
   early: 95% of calls are then never handed to you. Mind `correct_style_detected`, which such a node may still have to
   note: `Layout/DotPosition` does that once, in `on_end`.

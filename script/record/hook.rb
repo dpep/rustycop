@@ -130,6 +130,9 @@ module Recorder
   end
 end
 
+# Specs of gems name files in their project by it, and the bundle that records them is elsewhere.
+def Bundler.root = Pathname(ENV.fetch("RUBOCOP_SRC"))
+
 RuboCop::Cop::Team.prepend(Recorder::Investigating)
 RuboCop::Cop::Commissioner.prepend(Recorder::Investigating)
 RuboCop::RSpec::ExpectOffense.prepend(Recorder::Correcting)
