@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- These 90 cops are native too: `Bundler/DuplicatedGem`, `Bundler/DuplicatedGroup`, `Bundler/GemFilename`,
+- These 89 cops are native too: `Bundler/DuplicatedGem`, `Bundler/DuplicatedGroup`, `Bundler/GemFilename`,
   `Bundler/InsecureProtocolSource`, `Bundler/OrderedGems`, `Gemspec/DuplicatedAssignment`,
   `Gemspec/OrderedDependencies`, `Gemspec/RequiredRubyVersion`, `Gemspec/RubyVersionGlobalsUsage`,
   `Layout/BeginEndAlignment`, `Layout/SpaceAfterNot`, `Layout/SpaceInLambdaLiteral`, `Layout/SpaceInsideRangeLiteral`,
@@ -23,8 +23,8 @@
   `Style/MultilineIfThen`, `Style/MultilineWhenThen`, `Style/OptionalBooleanParameter`, `Style/PreferredHashMethods`,
   `Style/RedundantCapitalW`, `Style/RedundantConditional`, `Style/RedundantFileExtensionInRequire`,
   `Style/RedundantInterpolation`, `Style/Strip`, `Style/TrailingBodyOnClass`, `Style/TrailingBodyOnModule`,
-  `Style/UnlessElse`, `Style/UnpackFirst`, `Style/VariableInterpolation`, `Style/WhenThen`, `Style/WhileUntilDo` and
-  `Style/WhileUntilModifier`.
+  `Style/UnlessElse`, `Style/UnpackFirst`, `Style/VariableInterpolation`, `Style/WhenThen` and
+  `Style/WhileUntilDo`.
 - Files that the parser gem can't read are left to RuboCop, which reports the syntax error: below Ruby 3.3 those with
   `a (b; c)` or a `=begin` comment right before a method's name, below 3.1 those with `def a = b c` or `def a(&)`, and
   on older targets those with syntax that is newer, such as `&.` below 2.3 or `rescue` in a block below 2.5.
