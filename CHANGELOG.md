@@ -60,11 +60,15 @@
   `Style/SingleArgumentDig`, `Style/StabbyLambdaParentheses`, `Style/Strip`, `Style/StructInheritance`,
   `Style/TrailingBodyOnClass`, `Style/TrailingBodyOnModule`, `Style/UnlessElse`, `Style/UnpackFirst`,
   `Style/VariableInterpolation`, `Style/WhenThen`, `Style/WhileUntilDo` and `Style/ZeroLengthPredicate`.
-- These eight cops of rubocop-rspec, with its versions 3.10.0 to 3.12.0 and RuboCop 1.92.0 to 1.93.0:
-  `RSpec/EmptyExampleGroup`, `RSpec/EmptyLineAfterExampleGroup`, `RSpec/EmptyLineAfterFinalLet`, `RSpec/Focus`,
-  `RSpec/MultipleSubjects`, `RSpec/NamedSubject`, `RSpec/RepeatedDescription` and `RSpec/SubjectStub`. The three
-  `RSpec/Empty…` need 3.11.0. With any other version they run in Ruby, and also if the gem comes from a path or from
-  git, or if the project changes its code.
+- These 19 cops of rubocop-rspec, with its versions 3.11.0 and 3.12.0 and RuboCop 1.92.0 to 1.93.0:
+  `RSpec/EmptyExampleGroup`, `RSpec/EmptyLineAfterExample`, `RSpec/EmptyLineAfterExampleGroup`,
+  `RSpec/EmptyLineAfterFinalLet`, `RSpec/EmptyLineAfterHook`, `RSpec/EmptyLineAfterSubject`, `RSpec/ExampleWording`,
+  `RSpec/Focus`, `RSpec/InstanceSpy`, `RSpec/LetSetup`, `RSpec/MultipleSubjects`, `RSpec/NamedSubject`,
+  `RSpec/PendingWithoutReason`, `RSpec/RepeatedDescription`, `RSpec/RepeatedExample`, `RSpec/RepeatedExampleGroupBody`,
+  `RSpec/RepeatedExampleGroupDescription`, `RSpec/SharedExamples` and `RSpec/SubjectStub`. Seven of them have
+  3.10.0 too: `Focus`, `InstanceSpy`, `LetSetup`, `MultipleSubjects`, `NamedSubject`, `RepeatedDescription` and
+  `SubjectStub`. With any other version they run in Ruby, and also if the gem comes from a path or from git, or if the
+  project changes its code.
 
 ### Closer to RuboCop
 

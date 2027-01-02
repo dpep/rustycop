@@ -1,0 +1,55 @@
+{
+"cop": "RSpec/EmptyLineAfterHook",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AllowConsecutiveOneLiners": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/RSpec/EmptyLineAfterHook.rb:1", "ruby": "3.4",
+"source": [
+"describe A do",
+"  before { _1 }",
+"  foo",
+"  after(:each) { it }",
+"  foo",
+"  around { |a| a.call }",
+"  before { a }",
+"  after { b }",
+"  before do",
+"    a",
+"  end",
+"  after { b }",
+"  foo.before { a }",
+"  before(:each, &a)",
+"  RSpec.before { a }",
+"  append_before { a }",
+"  # rubocop:enable Foo/Bar",
+"  foo",
+"  before { <<~B }",
+"    a",
+"  B",
+"  after { a }",
+"  let(:a) { before { a }; foo }",
+"end",
+""],
+"offenses": [
+{"at":[2,3,2,15,13],"severity":"convention","message":"Add an empty line after `before`.","correctable":true,"safe":true,"edits":[[29,29,"\n"]]},
+{"at":[4,3,4,21,19],"severity":"convention","message":"Add an empty line after `after`.","correctable":true,"safe":true,"edits":[[57,57,"\n"]]},
+{"at":[8,3,8,13,11],"severity":"convention","message":"Add an empty line after `after`.","correctable":true,"safe":true,"edits":[[116,116,"\n"]]},
+{"at":[11,3,11,5,3],"severity":"convention","message":"Add an empty line after `before`.","correctable":true,"safe":true,"edits":[[140,140,"\n"]]},
+{"at":[12,3,12,13,11],"severity":"convention","message":"Add an empty line after `after`.","correctable":true,"safe":true,"edits":[[154,154,"\n"]]},
+{"at":[17,3,17,26,24],"severity":"convention","message":"Add an empty line after `append_before`.","correctable":true,"safe":true,"edits":[[263,263,"\n"]]},
+{"at":[22,3,22,13,11],"severity":"convention","message":"Add an empty line after `after`.","correctable":true,"safe":true,"edits":[[311,311,"\n"]]},
+{"at":[23,3,23,31,29],"severity":"convention","message":"Add an empty line after `before`.","correctable":true,"safe":true,"edits":[[343,343,"\n"]]}]},
+{"spec": "ours/RSpec/EmptyLineAfterHook.rb:26", "ruby": "3.4", "config": {"RSpec/EmptyLineAfterHook":{"AllowConsecutiveOneLiners":false}},
+"source": [
+"describe A do",
+"  before { a }",
+"  after { b }",
+"end",
+""],
+"offenses": [{"at":[2,3,2,14,12],"severity":"convention","message":"Add an empty line after `before`.","correctable":true,"safe":true,"edits":[[28,28,"\n"]]}]}
+]
+}

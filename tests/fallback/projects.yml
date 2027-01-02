@@ -957,12 +957,23 @@ rspec:
       AllCops: {DisabledByDefault: true, SuggestExtensions: false}
       RSpec: {Language: {Examples: {Regular: [check]}}}
       RSpec/EmptyExampleGroup: {Enabled: true}
+      RSpec/EmptyLineAfterExample: {Enabled: true}
       RSpec/EmptyLineAfterExampleGroup: {Enabled: true}
       RSpec/EmptyLineAfterFinalLet: {Enabled: true}
+      RSpec/EmptyLineAfterHook: {Enabled: true}
+      RSpec/EmptyLineAfterSubject: {Enabled: true}
+      RSpec/ExampleWording: {Enabled: true}
       RSpec/Focus: {Enabled: true}
+      RSpec/InstanceSpy: {Enabled: true}
+      RSpec/LetSetup: {Enabled: true}
       RSpec/MultipleSubjects: {Enabled: true}
       RSpec/NamedSubject: {Enabled: true}
+      RSpec/PendingWithoutReason: {Enabled: true}
       RSpec/RepeatedDescription: {Enabled: true}
+      RSpec/RepeatedExample: {Enabled: true}
+      RSpec/RepeatedExampleGroupBody: {Enabled: true}
+      RSpec/RepeatedExampleGroupDescription: {Enabled: true}
+      RSpec/SharedExamples: {Enabled: true}
       RSpec/SubjectStub: {Enabled: true}
       RSpec/Dialect: {Enabled: true, PreferredMethods: {context: describe}}
       Style/TrailingCommaInArguments: {Enabled: true}
@@ -984,6 +995,10 @@ rspec:
           check('c') { allow(b).to receive(:d) }
           context('e') { let(:f) { 4 } }
           context('g') { tell 'h' }
+          context('g') { it 'should be skipped', :skip }
+          let!(:i) { 1 }
+          before { foo }
+          it('should have j') { include_examples :k }
           foo
         end
       end
@@ -991,12 +1006,23 @@ rspec:
       fit 1
   native: &rspec_cops
     - RSpec/EmptyExampleGroup
+    - RSpec/EmptyLineAfterExample
     - RSpec/EmptyLineAfterExampleGroup
     - RSpec/EmptyLineAfterFinalLet
+    - RSpec/EmptyLineAfterHook
+    - RSpec/EmptyLineAfterSubject
+    - RSpec/ExampleWording
     - RSpec/Focus
+    - RSpec/InstanceSpy
+    - RSpec/LetSetup
     - RSpec/MultipleSubjects
     - RSpec/NamedSubject
+    - RSpec/PendingWithoutReason
     - RSpec/RepeatedDescription
+    - RSpec/RepeatedExample
+    - RSpec/RepeatedExampleGroupBody
+    - RSpec/RepeatedExampleGroupDescription
+    - RSpec/SharedExamples
     - RSpec/SubjectStub
   runs: &rspec_runs
     - []

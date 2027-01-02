@@ -1,0 +1,49 @@
+{
+"cop": "RSpec/EmptyLineAfterSubject",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/RSpec/EmptyLineAfterSubject.rb:1", "ruby": "3.4",
+"source": [
+"foo",
+"module A",
+"  describe B do",
+"    subject { 1 }",
+"    foo",
+"  end",
+"end",
+"describe B do",
+"  subject { 1 }",
+"  foo",
+"  subject! { _1 }",
+"  foo",
+"  foo { subject(:a) { 1 }; foo }",
+"  subject(:b, &c)",
+"  foo",
+"end",
+"RSpec.shared_examples 'c' do",
+"  def a",
+"    subject { 1 }",
+"    foo",
+"  end",
+"end",
+"subject { 1 }",
+"foo",
+""],
+"offenses": [
+{"at":[9,3,9,15,13],"severity":"convention","message":"Add an empty line after `subject`.","correctable":true,"safe":true,"edits":[[94,94,"\n"]]},
+{"at":[13,3,13,32,30],"severity":"convention","message":"Add an empty line after `subject`.","correctable":true,"safe":true,"edits":[[157,157,"\n"]]},
+{"at":[19,5,19,17,13],"severity":"convention","message":"Add an empty line after `subject`.","correctable":true,"safe":true,"edits":[[240,240,"\n"]]}]},
+{"spec": "ours/RSpec/EmptyLineAfterSubject.rb:26", "ruby": "3.4",
+"source": [
+"describe B do",
+"  subject { 1 }",
+"  foo",
+"end",
+""],
+"offenses": [{"at":[2,3,2,15,13],"severity":"convention","message":"Add an empty line after `subject`.","correctable":true,"safe":true,"edits":[[29,29,"\n"]]}]}
+]
+}

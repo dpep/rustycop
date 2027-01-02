@@ -23,6 +23,12 @@ pub fn missing_separating_line_offense<'a>(
     cx.offense_with_fix(at, message, |fixer, _| fixer.insert_after(at, "\n"));
 }
 
+/// Whether it and the next one of its sort take up a line each.
+pub fn is_in_row_of_one_liners<'a>(node: Node<'a>, is_one: impl Fn(Node<'a>) -> bool) -> bool {
+    let next = node.right_sibling().filter(|next| is_one(*next));
+    next.is_some_and(Node::is_single_line) && node.is_single_line()
+}
+
 /// The line that it should follow, without indentation.
 fn missing_separating_line(node: Node<'_>, cx: &Cx<'_>) -> Option<Span> {
     let end = final_end_line(node, cx);

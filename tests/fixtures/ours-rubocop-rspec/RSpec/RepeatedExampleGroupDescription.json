@@ -1,0 +1,51 @@
+{
+"cop": "RSpec/RepeatedExampleGroupDescription",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/RSpec/RepeatedExampleGroupDescription.rb:1", "ruby": "3.4",
+"source": [
+"describe('a') { b }",
+"context('a') { c }",
+"RSpec.describe('a') { b }; describe('a') { b }",
+"describe('a', :d) { b }",
+"describe('a', :d) { b }",
+"describe { b }",
+"describe { b }",
+"describe('a') { skip }",
+"describe('a') { skip 'e'; b }",
+"describe('a') { pending { } }",
+"xdescribe('a') { b }",
+"describe('e') { _1 }",
+"describe('f') { _1 }",
+"describe { it }",
+"describe(A) { }",
+"describe(A) { }",
+"foo.describe('a') { b }",
+"shared_examples('a') { b }",
+"foo { describe('g') { }; describe('h') { }; describe('g') { } }",
+"foo { describe('i') { }; foo }",
+"skip('a') { }",
+""],
+"offenses": [
+{"at":[1,1,1,19,19],"severity":"convention","message":"Repeated describe block description on line(s) [2, 3, 3, 9, 10, 11]","correctable":false},
+{"at":[2,1,2,18,18],"severity":"convention","message":"Repeated context block description on line(s) [1, 3, 3, 9, 10, 11]","correctable":false},
+{"at":[3,1,3,25,25],"severity":"convention","message":"Repeated describe block description on line(s) [1, 2, 9, 10, 11]","correctable":false},
+{"at":[3,28,3,46,19],"severity":"convention","message":"Repeated describe block description on line(s) [1, 2, 9, 10, 11]","correctable":false},
+{"at":[9,1,9,29,29],"severity":"convention","message":"Repeated describe block description on line(s) [1, 2, 3, 3, 10, 11]","correctable":false},
+{"at":[10,1,10,29,29],"severity":"convention","message":"Repeated describe block description on line(s) [1, 2, 3, 3, 9, 11]","correctable":false},
+{"at":[11,1,11,20,20],"severity":"convention","message":"Repeated xdescribe block description on line(s) [1, 2, 3, 3, 9, 10]","correctable":false},
+{"at":[4,1,4,23,23],"severity":"convention","message":"Repeated describe block description on line(s) [5]","correctable":false},
+{"at":[5,1,5,23,23],"severity":"convention","message":"Repeated describe block description on line(s) [4]","correctable":false},
+{"at":[12,1,12,20,20],"severity":"convention","message":"Repeated describe block description on line(s) [13, 14]","correctable":false},
+{"at":[13,1,13,20,20],"severity":"convention","message":"Repeated describe block description on line(s) [12, 14]","correctable":false},
+{"at":[14,1,14,15,15],"severity":"convention","message":"Repeated describe block description on line(s) [12, 13]","correctable":false},
+{"at":[15,1,15,15,15],"severity":"convention","message":"Repeated describe block description on line(s) [16]","correctable":false},
+{"at":[16,1,16,15,15],"severity":"convention","message":"Repeated describe block description on line(s) [15]","correctable":false},
+{"at":[19,7,19,23,17],"severity":"convention","message":"Repeated describe block description on line(s) []","correctable":false},
+{"at":[19,45,19,61,17],"severity":"convention","message":"Repeated describe block description on line(s) []","correctable":false}]}
+]
+}

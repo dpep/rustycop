@@ -1,0 +1,57 @@
+{
+"cop": "RSpec/EmptyLineAfterExample",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AllowConsecutiveOneLiners": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/RSpec/EmptyLineAfterExample.rb:1", "ruby": "3.4",
+"source": [
+"describe A do",
+"  it { a }",
+"  it { _1 }",
+"  foo",
+"  specify('a') { b }",
+"  it 'c' do",
+"    d",
+"  end",
+"  it { e }",
+"  it('f')",
+"  pending { a }; foo",
+"  it { a } # why",
+"  # rubocop:enable Foo/Bar",
+"  # why",
+"  foo",
+"  its(:a) { <<~B }",
+"    b",
+"  B",
+"  it { a }",
+"  RSpec.it { a }",
+"  foo",
+"  it { a }",
+"end",
+"if a",
+"  it { b }",
+"  foo",
+"end",
+""],
+"offenses": [
+{"at":[2,3,2,10,8],"severity":"convention","message":"Add an empty line after `it`.","correctable":true,"safe":true,"edits":[[24,24,"\n"]]},
+{"at":[5,3,5,20,18],"severity":"convention","message":"Add an empty line after `specify`.","correctable":true,"safe":true,"edits":[[63,63,"\n"]]},
+{"at":[8,3,8,5,3],"severity":"convention","message":"Add an empty line after `it`.","correctable":true,"safe":true,"edits":[[87,87,"\n"]]},
+{"at":[9,3,9,10,8],"severity":"convention","message":"Add an empty line after `it`.","correctable":true,"safe":true,"edits":[[98,98,"\n"]]},
+{"at":[13,3,13,26,24],"severity":"convention","message":"Add an empty line after `pending`.","correctable":true,"safe":true,"edits":[[173,173,"\n"]]},
+{"at":[19,3,19,10,8],"severity":"convention","message":"Add an empty line after `it`.","correctable":true,"safe":true,"edits":[[227,227,"\n"]]},
+{"at":[25,3,25,10,8],"severity":"convention","message":"Add an empty line after `it`.","correctable":true,"safe":true,"edits":[[281,281,"\n"]]}]},
+{"spec": "ours/RSpec/EmptyLineAfterExample.rb:29", "ruby": "3.4", "config": {"RSpec/EmptyLineAfterExample":{"AllowConsecutiveOneLiners":false}},
+"source": [
+"describe A do",
+"  it { a }",
+"  it { b }",
+"end",
+""],
+"offenses": [{"at":[2,3,2,10,8],"severity":"convention","message":"Add an empty line after `it`.","correctable":true,"safe":true,"edits":[[24,24,"\n"]]}]}
+]
+}

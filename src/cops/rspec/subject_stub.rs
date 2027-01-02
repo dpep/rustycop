@@ -67,7 +67,7 @@ impl SubjectStub {
         name_in: impl Fn(Node<'a>) -> Option<&'a str>,
     ) -> Defined<'a> {
         let mut defined = Defined::new();
-        for block in top.descendants().filter(|node| node.kind() == Kind::Block) {
+        for block in top.blocks() {
             let Some(name) = block.send_node().and_then(&name_in) else {
                 continue;
             };

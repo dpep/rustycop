@@ -16,9 +16,23 @@ pub struct Language {
 
 /// The methods with one role. Each has the name of its kind in the config, as `Focused`.
 #[derive(Default)]
-pub struct Words(Vec<(String, &'static str)>);
+pub struct Words {
+    words: Vec<(String, &'static str)>,
+    /// The bits of all words, as most names that are looked up are none of them.
+    bits: u64,
+}
+
+fn bit(word: &str) -> u64 {
+    let first = word.bytes().next().unwrap_or_default();
+    1 << ((usize::from(first) + 7 * word.len()) % 64)
+}
 
 impl Words {
+    fn of(words: Vec<(String, &'static str)>) -> Self {
+        let bits = words.iter().fold(0, |bits, (word, _)| bits | bit(word));
+        Self { words, bits }
+    }
+
     fn read(language: &Map, role: &str, kinds: &[&'static str]) -> Result<Self, ConfigError> {
         let section = language.get(role).and_then(Value::as_map);
         let mut words = Vec::new();
@@ -26,33 +40,33 @@ impl Words {
             let list = section.and_then(|section| section.get(kind));
             words.extend(strings(list, role)?.map(|word| (word, kind)));
         }
-        Ok(Self(words))
+        Ok(Self::of(words))
     }
 
     /// A role without kinds.
     fn plain(language: &Map, role: &str) -> Result<Self, ConfigError> {
         let words = strings(language.get(role), role)?;
-        Ok(Self(words.map(|word| (word, "")).collect()))
+        Ok(Self::of(words.map(|word| (word, "")).collect()))
     }
 
     /// `all`.
     pub fn has(&self, name: &str) -> bool {
-        self.0.iter().any(|(word, _)| word == name)
+        self.bits & bit(name) != 0 && self.words.iter().any(|(word, _)| word == name)
     }
 
     /// `regular`, `focused` and so on, by their names in the config.
     pub fn has_of(&self, kinds: &[&str], name: &str) -> bool {
-        let mut words = self.0.iter();
+        let mut words = self.words.iter();
         words.any(|(word, kind)| word == name && kinds.contains(kind))
     }
 
     pub fn of_kind(&self, kind: &str) -> impl Iterator<Item = &str> {
-        let words = self.0.iter().filter(move |(_, known)| *known == kind);
+        let words = self.words.iter().filter(move |(_, known)| *known == kind);
         words.map(|(word, _)| word.as_str())
     }
 
     pub fn iter(&self) -> impl Iterator<Item = &str> {
-        self.0.iter().map(|(word, _)| word.as_str())
+        self.words.iter().map(|(word, _)| word.as_str())
     }
 }
 
@@ -117,9 +131,10 @@ impl Language {
         block_of(node).is_some_and(|name| self.examples.has(name))
     }
 
-    /// For `Kind::Block`. The Ruby takes other blocks too.
     pub fn is_hook(&self, node: Node<'_>) -> bool {
-        block_of(node).is_some_and(|name| self.hooks.has(name))
+        let call = node.kind().is_any_block().then(|| node.send_node());
+        let name = call.flatten().and_then(called);
+        name.is_some_and(|name| self.hooks.has(name))
     }
 
     pub fn is_subject(&self, node: Node<'_>) -> bool {
@@ -139,30 +154,61 @@ impl Language {
         name.is_some_and(|name| self.helpers.has(name))
     }
 
+    /// Where definitions stop to hold outside: a group, or a block for what is included.
+    pub fn changes_scope(&self, node: Node<'_>) -> bool {
+        node.kind() == Kind::Block
+            && (self.is_spec_group(node)
+                || block_of(node).is_some_and(|name| self.includes.has(name)))
+    }
+
     /// `ExampleGroup#find_all_in_scope`: the blocks of these methods that belong to this group, and
     /// not to one in it.
     pub fn in_scope<'a>(&self, group: Node<'a>, wanted: &Words) -> Vec<Node<'a>> {
         let mut found = Vec::new();
-        let mut nodes = group.descendants();
-        while let Some(node) = nodes.next() {
-            if node.kind() != Kind::Block {
+        let mut inner: Option<Node<'a>> = None;
+        for block in group.blocks() {
+            if inner.is_some_and(|inner| inner.contains(block)) {
                 continue;
             }
-            let name = block_of(node);
-            let is_one = |words: &Words| name.is_some_and(|name| words.has(name));
-            let is_wanted = is_one(wanted);
+            let Some(call) = block.send_node() else {
+                continue;
+            };
+            let Some(name) = call.method_name() else {
+                continue;
+            };
+            let is_call = called(call).is_some();
+            let is_wanted = is_call && wanted.has(name);
             if is_wanted {
+                found.push(block);
+            }
+            let ends_scope = is_call && (self.examples.has(name) || self.includes.has(name))
+                || (self.example_groups.has(name) || self.shared_groups.has(name))
+                    && is_on_rspec(call);
+            if is_wanted || ends_scope {
+                inner = Some(block);
+            }
+        }
+        found
+    }
+
+    /// The same for `is_let`, which is not about blocks alone.
+    pub fn lets<'a>(&self, group: Node<'a>) -> Vec<Node<'a>> {
+        let mut found = Vec::new();
+        let mut nodes = group.descendants();
+        while let Some(node) = nodes.next() {
+            let is_let = self.is_let(node);
+            if is_let {
                 found.push(node);
             }
-            if is_wanted
-                || is_one(&self.examples)
-                || is_one(&self.includes)
-                || self.is_spec_group(node)
-            {
+            if is_let || self.ends_scope(node) {
                 nodes.skip_children();
             }
         }
         found
+    }
+
+    fn ends_scope(&self, node: Node<'_>) -> bool {
+        self.changes_scope(node) || self.is_example(node)
     }
 
     /// `TopLevelGroup`

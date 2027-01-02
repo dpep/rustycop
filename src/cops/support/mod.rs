@@ -62,6 +62,7 @@ pub mod range_help;
 pub mod recursive_literal;
 pub mod regexp_tree;
 pub mod reparsed_equivalence;
+pub mod repeated_items;
 pub mod rescue_node;
 pub mod rspec;
 pub mod safe_assignment;

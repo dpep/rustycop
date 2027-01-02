@@ -1,0 +1,45 @@
+{
+"cop": "RSpec/RepeatedExampleGroupBody",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/RSpec/RepeatedExampleGroupBody.rb:1", "ruby": "3.4",
+"source": [
+"describe('a') { b }",
+"context('c') { b }",
+"RSpec.describe('d') { b }; describe('e') { b }",
+"describe { b }",
+"describe { b }",
+"describe('a', :d) { b }",
+"describe('f', :d) { b }",
+"describe(A) { b }",
+"describe(A) { b }",
+"describe(C) { b }",
+"describe(C, :d) { b }",
+"describe(a) { b }",
+"describe('g') { }",
+"describe('h') { }",
+"describe('i') { skip }",
+"describe('j') { skip }",
+"describe('k') { _1 }",
+"describe('l') { _1 }",
+"describe('m') { |x| b }",
+""],
+"offenses": [
+{"at":[1,1,1,19,19],"severity":"convention","message":"Repeated describe block body on line(s) [2, 3, 3, 12, 19]","correctable":false},
+{"at":[2,1,2,18,18],"severity":"convention","message":"Repeated context block body on line(s) [1, 3, 3, 12, 19]","correctable":false},
+{"at":[3,1,3,25,25],"severity":"convention","message":"Repeated describe block body on line(s) [1, 2, 12, 19]","correctable":false},
+{"at":[3,28,3,46,19],"severity":"convention","message":"Repeated describe block body on line(s) [1, 2, 12, 19]","correctable":false},
+{"at":[12,1,12,17,17],"severity":"convention","message":"Repeated describe block body on line(s) [1, 2, 3, 3, 19]","correctable":false},
+{"at":[19,1,19,23,23],"severity":"convention","message":"Repeated describe block body on line(s) [1, 2, 3, 3, 12]","correctable":false},
+{"at":[4,1,4,14,14],"severity":"convention","message":"Repeated describe block body on line(s) [5]","correctable":false},
+{"at":[5,1,5,14,14],"severity":"convention","message":"Repeated describe block body on line(s) [4]","correctable":false},
+{"at":[6,1,6,23,23],"severity":"convention","message":"Repeated describe block body on line(s) [7]","correctable":false},
+{"at":[7,1,7,23,23],"severity":"convention","message":"Repeated describe block body on line(s) [6]","correctable":false},
+{"at":[8,1,8,17,17],"severity":"convention","message":"Repeated describe block body on line(s) [9]","correctable":false},
+{"at":[9,1,9,17,17],"severity":"convention","message":"Repeated describe block body on line(s) [8]","correctable":false}]}
+]
+}
