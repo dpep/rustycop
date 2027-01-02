@@ -34,6 +34,8 @@
   on older targets those with syntax that is newer, such as `&.` below 2.3 or `rescue` in a block below 2.5.
 - A cop that config turns off and a `# rubocop:enable` comment turns on is no longer skipped silently if it isn't native
   and the run needs RuboCop for nothing else: RuboCop runs it, and `--no-fallback` names it.
+- A `# rubocop:disable` comment is redundant, as in RuboCop, if the only offense it covers is one that the report drops,
+  because another with the same message starts at the same place.
 - Below Ruby 3.3, a comment that ends with two `\r` keeps the first, as in the parser gem.
 - Claude Code can hear of the offenses in an edit right away, and of what is left when it is done, and knows how to
   work with cops and config: [install the plugin](docs/claude-code.md).

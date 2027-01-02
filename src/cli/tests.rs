@@ -1253,6 +1253,32 @@ fn a_cop_that_only_a_directive_switches_on_is_not_forgotten() {
     assert_eq!((status, &*err), (0, ""));
 }
 
+/// Expected is what RuboCop says of it.
+#[test]
+fn a_directive_for_an_offense_that_is_dropped_is_redundant() {
+    let config = "AllCops: {DisabledByDefault: true, SuggestExtensions: false}\n\
+                  Style/RescueModifier: {Enabled: true}\n\
+                  Lint/RedundantCopDisableDirective: {Enabled: true}\n";
+    let code = "a rescue 1 rescue\\\n2 # rubocop:disable Style/RescueModifier\n";
+    let files = [(".rubocop.yml", config), ("a.rb", code)];
+    let project = Project::new(
+        "same-offense",
+        files.map(|(path, text)| (path, text.into())),
+    );
+    let linter = Native::with_plugins(Vec::new());
+    let (_, out, _) = project.run("-f e", "", &linter);
+    let places: Vec<&str> = out
+        .lines()
+        .map(|line| line.split_once("a.rb:").unwrap().1)
+        .collect();
+    let expected = [
+        "1:1: C: [Correctable] Style/RescueModifier: Avoid using `rescue` in its modifier form.",
+        "2:3: W: [Correctable] Lint/RedundantCopDisableDirective: Unnecessary disabling of \
+         `Style/RescueModifier`.",
+    ];
+    assert_eq!(places, expected);
+}
+
 #[test]
 fn directives_don_t_count_in_a_file_that_doesn_t_parse() {
     let config = "AllCops: {SuggestExtensions: false, TargetRubyVersion: 3.4}\n";

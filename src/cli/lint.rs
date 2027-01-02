@@ -11,6 +11,7 @@ use crate::source::{Source, Span};
 use crate::tree::{Ast, Kind, Part};
 use crate::versions::Release;
 use rustc_hash::FxHashMap;
+use std::collections::BTreeSet;
 use std::ops::ControlFlow;
 use std::sync::Arc;
 
@@ -236,6 +237,15 @@ pub(crate) struct Offense {
     /// For a corrected one, its line of code, which may no longer be in the file.
     pub(crate) corrected: Option<Arc<str>>,
     pub(crate) correction: Option<Correction>,
+}
+
+impl Offense {
+    /// To RuboCop two offenses are equal if these are, whatever their length. It keeps
+    /// the first.
+    pub(crate) fn identity(&self) -> (u32, u32, &str, &str, Severity) {
+        let at = (self.at.start_line, self.at.start_column);
+        (at.0, at.1, &self.cop, &self.message, self.severity)
+    }
 }
 
 /// One file for `Native::inspect`.
@@ -622,10 +632,12 @@ impl Unjudged {
             ..
         } = self;
         let registry = cops.config.registry();
+        // Those that the report will drop don't count.
+        let mut seen = BTreeSet::new();
         let found: Vec<Found<'_>> = out
             .offenses
             .iter()
-            .filter(|offense| offense.corrected.is_none())
+            .filter(|offense| seen.insert(offense.identity()) && offense.corrected.is_none())
             .map(|offense| Found {
                 cop: &offense.cop,
                 first_line: offense.at.start_line,

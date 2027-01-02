@@ -58,13 +58,8 @@ impl<'a> Reporter<'a> {
                 offense.message = format!("{before}{}{after}", offense.message);
             }
         }
-        fn key(o: &Offense) -> (u32, u32, &str, &str, Severity) {
-            let at = (o.at.start_line, o.at.start_column);
-            (at.0, at.1, &o.cop, &o.message, o.severity)
-        }
-        offenses.sort_by(|a, b| key(a).cmp(&key(b)));
-        // To RuboCop these are equal, whatever their length, and the first one stays.
-        offenses.dedup_by(|later, first| key(later) == key(first));
+        offenses.sort_by(|a, b| a.identity().cmp(&b.identity()));
+        offenses.dedup_by(|later, first| later.identity() == first.identity());
         if !self.options.display_suppressed {
             offenses.retain(|offense| offense.suppressed.is_none());
         }
