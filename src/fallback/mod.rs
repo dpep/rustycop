@@ -34,7 +34,7 @@ use crate::config::{
 use crate::directive::REDUNDANT_DISABLE;
 use crate::engine::in_parallel;
 use crate::source::Source;
-use crate::versions::Version;
+use crate::versions::{Release, Version};
 use cache::{Cache, Digest};
 use child::{ALLOWED, Child, SHIM};
 use facts::Facts;
@@ -316,15 +316,29 @@ impl<'a> Fallback<'a> {
         }
         let names = groups.iter().flat_map(|g| g.cops.config.registry().names());
         let core = Registry::core();
-        let (core, ported): (BTreeSet<&str>, BTreeSet<&str>) = names
+        let (core, others): (BTreeSet<&str>, BTreeSet<&str>) = names
             .filter(|cop| linter.has(cop))
             .partition(|cop| core.index(cop).is_some());
+        let mut released: BTreeMap<[&str; 2], Vec<&str>> = BTreeMap::new();
+        let mut ported = Vec::new();
+        for cop in others {
+            match linter.release_of(cop) {
+                Some(Release { gem, version }) => {
+                    released.entry([gem, version]).or_default().push(cop);
+                }
+                None => ported.push(cop),
+            }
+        }
         let mut only = settings.options.iter().filter(|o| o[1] == "only");
         let only_ours = only
             .next()
             .is_some_and(|only| only[2..].iter().all(|cop| linter.has(cop)));
         let mut options = String::new();
         wire::line(&mut options, ["native"].into_iter().chain(core));
+        for (gem, cops) in released {
+            let fields = ["released"].into_iter().chain(gem).chain(cops);
+            wire::line(&mut options, fields);
+        }
         // Their Ruby class comes from a gem or the project, as it should.
         wire::line(&mut options, ["ported"].into_iter().chain(ported));
         for option in &settings.options {

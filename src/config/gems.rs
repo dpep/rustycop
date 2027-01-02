@@ -305,8 +305,19 @@ impl Gems {
         }
     }
 
-    /// The directory of the locked version, if it is a release from rubygems.org
-    /// and installed. A checkout may hold anything under the same number.
+    /// The version that the project loads, if it is a release from rubygems.org. A checkout
+    /// may hold anything under the same number.
+    pub(crate) fn release(&self, name: &str) -> Option<String> {
+        match self.locked(name) {
+            Some(locked) => {
+                let is_release = matches!(locked.source, GemSource::Rubygems);
+                is_release.then(|| locked.version.clone())
+            }
+            None => Some(self.search(name)?.version),
+        }
+    }
+
+    /// The directory of the locked version, if it is such a release and installed.
     pub(crate) fn locked_release(&mut self, name: &str, env: &Env) -> Option<String> {
         let source = &self.locked(name)?.source;
         if !matches!(source, GemSource::Rubygems) {

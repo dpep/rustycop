@@ -76,7 +76,9 @@ module Rustycop
   JOB = Wire.read('job').group_by(&:first).transform_values { |lines| lines.map { |l| l.drop(1) } }
   # Cops of RuboCop's own, and others, that rustycop runs.
   BUILT_IN, PORTED = %w[native ported].map { |key| JOB.fetch(key, []).flatten }
-  NATIVE = (BUILT_IN + PORTED).to_h { |name| [name, true] }
+  # Cops of other gems that rustycop runs: the gem, its version, and the cops.
+  RELEASED = JOB.fetch('released', []).freeze
+  NATIVE = (BUILT_IN + PORTED + RELEASED.flat_map { |_, _, *cops| cops }).to_h { |name| [name, true] }
   # What rustycop makes of each config, if this isn't the version that it mirrors.
   READINGS = JOB.fetch('reading', []).flatten
   SYNTAX = 'Lint/Syntax'
@@ -291,7 +293,7 @@ module Rustycop
 
         file = elsewhere || constant_in(cop) || method_in(cop) || class_method_in(cop)
         [badge.to_s, file] if file
-      end
+      end + RELEASED.flat_map { |gem, version, *cops| changed_in(gem, version, cops) }
     end
 
     # Changes to what all cops share, as `RuboCop::Cop::Base` in `file`.
@@ -319,6 +321,48 @@ module Rustycop
 
     private
 
+    # Those of a gem's cops that are not as they were released. What its other modules do is for
+    # all of them.
+    def changed_in(gem, version, cops)
+      loaded = Gem.loaded_specs[gem]
+      home = loaded ? "#{@origins.real(loaded.full_gem_path)}/" : DIR
+      return cops.map { |cop| [cop, home] } unless loaded && loaded.version.to_s == version
+
+      registry = RuboCop::Cop::Registry.global
+      by_class = cops.to_h { |cop| [registry.find_by_cop_name(cop), cop] }
+      within(home) do
+        modules = ObjectSpace.each_object(Module).select do |mod|
+          name = Rustycop.name_of(mod)
+          name&.start_with?('RuboCop::') && (by_class[mod] || !(mod.is_a?(Class) && mod < RuboCop::Cop::Base))
+        end
+        # Those of RuboCop are for `shared`, which also hears of changes that this gem makes.
+        modules.select! { |mod| by_class[mod] || @origins.foreign(location_of(mod))&.start_with?(home) }
+        files = modules.to_h { |mod| [mod, defined_in(mod) || constant_in(mod) || method_in(mod) || class_method_in(mod)] }
+        common = files.reject { |mod, _| by_class[mod] }.values.compact.first
+        missing = by_class.key?(nil) ? home : nil
+        by_class.filter_map { |mod, cop| [cop, missing || common || files[mod]] if missing || common || files[mod] }
+      end
+    end
+
+    # Takes code in `home` for RuboCop's.
+    def within(home)
+      @home = home
+      yield
+    ensure
+      @home = nil
+    end
+
+    def foreign(location)
+      file = @origins.foreign(location)
+      file unless @home && file&.start_with?(@home)
+    end
+
+    def location_of(mod)
+      Object.const_source_location(Rustycop.name_of(mod))
+    rescue NameError
+      nil
+    end
+
     # RuboCop has an old copy of a mixin that older versions of rubocop-rails write over. That
     # changes nothing if none of RuboCop's own code uses it.
     def unused?(mod, file)
@@ -332,14 +376,11 @@ module Rustycop
     end
 
     def defined_in(mod)
-      name = Module.instance_method(:name).bind(mod).call
-      @origins.foreign(Object.const_source_location(name))
-    rescue NameError
-      nil
+      foreign(location_of(mod))
     end
 
     def constant_in(cop)
-      files = cop.constants(false).map { |name| @origins.foreign(cop.const_source_location(name, false)) }
+      files = cop.constants(false).map { |name| foreign(cop.const_source_location(name, false)) }
       files.compact.first
     end
 
@@ -357,7 +398,7 @@ module Rustycop
         next if rubys?(owner)
 
         (owner.instance_methods(false) + owner.private_instance_methods(false) - skip).each do |name|
-          file = @origins.foreign(owner.instance_method(name).source_location) or next
+          file = foreign(owner.instance_method(name).source_location) or next
           next if file.match?(KNOWN)
 
           return file if owner == mod || name.match?(/\A(?:on|after)_/) || replaces?(chain, owner, name)

@@ -9,6 +9,7 @@ use crate::engine::{
 };
 use crate::source::{Source, Span};
 use crate::tree::{Ast, Kind, Part};
+use crate::versions::Release;
 use rustc_hash::FxHashMap;
 use std::ops::ControlFlow;
 use std::sync::Arc;
@@ -50,6 +51,11 @@ pub(crate) trait Linter: Sync {
     /// What its plugins add to config.
     fn plugins(&self) -> Arc<[PluginConfig]> {
         Arc::default()
+    }
+
+    /// For a cop that it has in place of one of the project's gems.
+    fn release_of(&self, _cop: &str) -> Option<Release<'_>> {
+        None
     }
 
     /// Lints the targets in any order, and hands each report over in the order

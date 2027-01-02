@@ -59,6 +59,7 @@ pub mod recursive_literal;
 pub mod regexp_tree;
 pub mod reparsed_equivalence;
 pub mod rescue_node;
+pub mod rspec;
 pub mod source_lines;
 pub mod space_after_punctuation;
 pub mod space_before_punctuation;

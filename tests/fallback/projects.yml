@@ -1,6 +1,6 @@
 # Small projects for script/fallback/compare.py, each run with `-f json` and the arguments under `runs`, and in
 # every format. A run with `edit` changes files first. What a run does to files must match too. Cops under `run_here`
-# must have been read and found to agree with RuboCop after the first run.
+# must have been read and found to agree with RuboCop after the first run, and those under `native` are ours.
 #
 # A project with a Gemfile gets its bundle from it. The others need rubocop, rubocop-md and rubocop-rails in
 # $BUNDLE_GEMFILE. Those under `recorded` are also in recorded.json, for `cargo test`.
@@ -915,3 +915,65 @@ project_index:
       class A
         LIMIT = 2
       end
+
+rspec:
+  # Cops of a gem that are ours, in two of its releases and in one that we don't know, and the gem's code changed by
+  # the project: the cop itself, what its cops share, and how RuboCop registers them.
+  files: &rspec
+    Gemfile: |
+      source 'https://rubygems.org'
+      gem 'rubocop', '1.93.0'
+      gem 'rubocop-rspec', '3.12.0'
+    .rubocop.yml: |
+      plugins: rubocop-rspec
+      require: ./lib/patch.rb
+      AllCops: {DisabledByDefault: true, SuggestExtensions: false}
+      RSpec: {Language: {Examples: {Regular: [check]}}}
+      RSpec/Focus: {Enabled: true}
+      RSpec/Dialect: {Enabled: true, PreferredMethods: {context: describe}}
+      Style/TrailingCommaInArguments: {Enabled: true}
+    lib/patch.rb: ""
+    spec/a_spec.rb: |
+      RSpec.fdescribe 'a' do
+        it('b', :focus) { foo(1,) }
+        check 'c', focus: true
+        context('d') { tell 'e', :focus }
+        fit 'f' # rubocop:disable RSpec/Focus
+      end
+    app/a.rb: |
+      fit 1
+  native: [RSpec/Focus]
+  runs: &rspec_runs
+    - []
+    - [--only, RSpec]
+    - [-a]
+    - edit:
+        lib/patch.rb: |
+          RuboCop::Cop::RSpec::Focus.prepend(Module.new { def on_send(node) = (super if node.method?(:it)) })
+    - edit:
+        lib/patch.rb: |
+          RuboCop::RSpec::Language.const_get(:Examples).define_singleton_method(:regular) { |name| name == :tell }
+    - edit:
+        lib/patch.rb: |
+          class RuboCop::Cop::RSpec::Base
+            def add_offense(node, **) = super(node, message: 'Patched.')
+          end
+
+rspec_older:
+  files:
+    <<: *rspec
+    Gemfile: |
+      source 'https://rubygems.org'
+      gem 'rubocop', '1.93.0'
+      gem 'rubocop-rspec', '3.11.0'
+  native: [RSpec/Focus]
+  runs: *rspec_runs
+
+rspec_unknown:
+  files:
+    <<: *rspec
+    Gemfile: |
+      source 'https://rubygems.org'
+      gem 'rubocop', '1.93.0'
+      gem 'rubocop-rspec', '3.7.0'
+  runs: *rspec_runs

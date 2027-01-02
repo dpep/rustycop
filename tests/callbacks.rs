@@ -42,7 +42,9 @@ fn cops_are_called_as_often_as_recorded() {
     let directory = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/callbacks");
     let trees = sample(&directory);
     let mut counts = BTreeMap::new();
-    for (cop, mut scan) in built_in_scans("").unwrap() {
+    // RSpec's cops ask for the methods that config names.
+    let gems = include_str!("fixtures/rubocop-rspec/shared.json");
+    for (cop, mut scan) in built_in_scans("", gems).unwrap() {
         for tree in &trees {
             scan.run(tree);
         }

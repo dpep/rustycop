@@ -476,8 +476,8 @@ fn ready_made_sections_get_no_defaults() {
 fn built_in_cops_support_the_rubies_that_rubocops_do() {
     let registry = Registry::core();
     for cop in crate::cops::all() {
-        let info = registry.info(&cop.name);
-        let info = info.unwrap_or_else(|| panic!("RuboCop has no {}", cop.name));
+        // None of those that we have from gems is for some versions only.
+        let info = registry.info(&cop.name).cloned().unwrap_or_default();
         let limits = (cop.meta.min_ruby, cop.meta.max_ruby);
         assert_eq!(limits, (info.min_ruby, info.max_ruby), "{}", cop.name);
     }

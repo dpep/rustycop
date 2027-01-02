@@ -2,10 +2,11 @@
 //! DESIGN.md D13 has the reasons.
 
 use crate::cli::lint::{FileReport, Linter, Request, SYNTAX, Target};
-use crate::config::{CopSet, PluginConfig, Registry};
+use crate::config::{CopSet, Env, Gems, PluginConfig, Registry, department_of};
+use crate::fallback::Command;
 use std::collections::{HashMap, HashSet};
 use std::ops::ControlFlow;
-use std::sync::{Arc, LazyLock};
+use std::sync::{Arc, LazyLock, OnceLock};
 
 /// The release whose behavior and output we match.
 pub(crate) const REFERENCE: &str = "1.93.0";
@@ -25,7 +26,7 @@ pub(crate) struct Version {
 impl Version {
     /// `None` without evidence, and for the reference itself.
     pub(crate) fn find(number: &str) -> Option<&'static Self> {
-        static ALL: LazyLock<Vec<Version>> = LazyLock::new(|| read(TABLE));
+        static ALL: LazyLock<Vec<Version>> = LazyLock::new(|| read(TABLE, REFERENCE));
         ALL.iter().find(|version| version.number == number)
     }
 
@@ -65,26 +66,166 @@ impl Linter for Like<'_> {
         self.linter.plugins()
     }
 
-    /// The other cops are not even built: they may not know their settings here.
+    fn release_of(&self, cop: &str) -> Option<Release<'_>> {
+        self.linter.release_of(cop)
+    }
+
     fn lint(
         &self,
         targets: &[Target],
         request: &Request,
         each: &mut dyn FnMut(usize, FileReport) -> ControlFlow<()>,
     ) -> Result<(), String> {
-        let mut sets: HashMap<*const CopSet, Arc<CopSet>> = HashMap::new();
-        let targets: Vec<Target> = targets
-            .iter()
-            .map(|target| {
-                let fewer = || Arc::new(target.cops.retain(|cop| self.has(cop)));
-                let key = Arc::as_ptr(&target.cops);
-                Target {
-                    cops: sets.entry(key).or_insert_with(fewer).clone(),
-                    ..target.clone()
-                }
-            })
-            .collect();
+        let targets = only_cops_of(self, targets);
         self.linter.lint(&targets, request, each)
+    }
+}
+
+/// The targets without the cops that `linter` lacks. Those are not even built: they may
+/// not know their settings here.
+fn only_cops_of(linter: &dyn Linter, targets: &[Target]) -> Vec<Target> {
+    let mut sets: HashMap<*const CopSet, Arc<CopSet>> = HashMap::new();
+    let fewer = |target: &Target| {
+        let fewer = || Arc::new(target.cops.retain(|cop| linter.has(cop)));
+        let key = Arc::as_ptr(&target.cops);
+        Target {
+            cops: sets.entry(key).or_insert_with(fewer).clone(),
+            ..target.clone()
+        }
+    };
+    targets.iter().map(fewer).collect()
+}
+
+/// A gem with cops of which we have some.
+struct Gem {
+    name: &'static str,
+    department: &'static str,
+    /// The release that ours are like.
+    reference: &'static str,
+    /// As `TABLE`, for that release with the reference RuboCop. Versions are those of
+    /// both, as in `3.11.0+1.93.0`.
+    table: &'static str,
+}
+
+const GEMS: [Gem; 1] = [Gem {
+    name: "rubocop-rspec",
+    department: "RSpec",
+    reference: "3.12.0",
+    table: include_str!("versions/rubocop-rspec.tsv"),
+}];
+
+/// Where the project has a cop from, for a cop of ours that is not RuboCop's own.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(crate) struct Release<'a> {
+    pub(crate) gem: &'static str,
+    pub(crate) version: &'a str,
+}
+
+/// Which of our cops of a gem hold in a project, by the releases that it has of the gem
+/// and of RuboCop.
+enum Holds {
+    All { version: String },
+    Some { version: String, like: Version },
+    None,
+}
+
+impl Gem {
+    fn in_project(&self, env: &Env) -> Holds {
+        let Some(version) = Gems::new(env).release(self.name) else {
+            return Holds::None;
+        };
+        let command = Command::find(env);
+        let rubocop = command.other_version().unwrap_or(REFERENCE);
+        if version == self.reference && rubocop == REFERENCE {
+            return Holds::All { version };
+        }
+        let both = format!("{version}+{rubocop}");
+        let mut known = read(self.table, &self.both()).into_iter();
+        match known.find(|like| like.number == both) {
+            Some(like) => Holds::Some { version, like },
+            None => Holds::None,
+        }
+    }
+
+    fn both(&self) -> String {
+        format!("{}+{REFERENCE}", self.reference)
+    }
+}
+
+/// A linter whose cops of other gems run only where they hold.
+pub(crate) struct WithGems<'a> {
+    linter: &'a dyn Linter,
+    env: &'a Env,
+    /// As `GEMS`, for what has been asked.
+    holds: [OnceLock<Holds>; GEMS.len()],
+}
+
+impl<'a> WithGems<'a> {
+    pub(crate) fn new(linter: &'a dyn Linter, env: &'a Env) -> Self {
+        Self {
+            linter,
+            env,
+            holds: Default::default(),
+        }
+    }
+
+    /// `None` for cops that come with RuboCop, and for those of a plugin for rustycop.
+    fn gem(&self, cop: &str) -> Option<(&'static Gem, &Holds)> {
+        let department = department_of(cop)?;
+        let place = GEMS.iter().position(|gem| gem.department == department)?;
+        let plugins = self.linter.plugins();
+        let mut theirs = plugins.iter().flat_map(|plugin| &plugin.cops);
+        if theirs.any(|(name, _)| name == cop) {
+            return None;
+        }
+        let holds = self.holds[place].get_or_init(|| GEMS[place].in_project(self.env));
+        Some((&GEMS[place], holds))
+    }
+}
+
+impl Linter for WithGems<'_> {
+    fn has(&self, cop: &str) -> bool {
+        self.linter.has(cop)
+            && match self.gem(cop) {
+                Some((_, Holds::Some { like, .. })) => like.has_same_cop(cop),
+                Some((_, Holds::None)) => false,
+                Some((_, Holds::All { .. })) | None => true,
+            }
+    }
+
+    fn plugins(&self) -> Arc<[PluginConfig]> {
+        self.linter.plugins()
+    }
+
+    fn release_of(&self, cop: &str) -> Option<Release<'_>> {
+        let (gem, holds) = self.gem(cop)?;
+        match holds {
+            Holds::All { version } | Holds::Some { version, .. } => Some(Release {
+                gem: gem.name,
+                version,
+            }),
+            Holds::None => None,
+        }
+    }
+
+    fn lint(
+        &self,
+        targets: &[Target],
+        request: &Request,
+        each: &mut dyn FnMut(usize, FileReport) -> ControlFlow<()>,
+    ) -> Result<(), String> {
+        let lacks = |target: &Target| {
+            let mut cops = target.cops.config.registry().names();
+            cops.any(|cop| self.linter.has(cop) && !self.has(cop))
+        };
+        // Files mostly share a config.
+        let is_first = |i: usize| i == 0 || !Arc::ptr_eq(&targets[i].cops, &targets[i - 1].cops);
+        if (0..targets.len()).any(|i| is_first(i) && lacks(&targets[i])) {
+            return self
+                .linter
+                .lint(&only_cops_of(self, targets), request, each);
+        }
+        self.linter.lint(targets, request, each)
     }
 }
 
@@ -100,8 +241,8 @@ fn rows<'t>(table: &'t str, kind: &'t str) -> impl Iterator<Item = [&'t str; 2]>
 }
 
 /// Nothing if the table was made for another reference.
-fn read(table: &'static str) -> Vec<Version> {
-    if rows(table, "reference").all(|[number, _]| number != REFERENCE) {
+fn read(table: &'static str, reference: &str) -> Vec<Version> {
+    if rows(table, "reference").all(|[number, _]| number != reference) {
         return Vec::new();
     }
     rows(table, "version")
@@ -120,6 +261,7 @@ fn read(table: &'static str) -> Vec<Version> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::cli::lint::Native;
     use crate::config::Registry;
 
     const SAMPLE: &str = "\
@@ -133,7 +275,7 @@ format\temacs\t1.92.0
 
     #[test]
     fn a_cop_holds_only_where_the_table_says_so() {
-        let versions = read(SAMPLE);
+        let versions = read(SAMPLE, REFERENCE);
         let [new, old] = &versions[..] else {
             panic!("{versions:?}");
         };
@@ -146,13 +288,13 @@ format\temacs\t1.92.0
     #[test]
     fn evidence_against_another_reference_counts_for_nothing() {
         let table = SAMPLE.replace("1.93.0", "1.94.0");
-        assert!(read(Box::leak(table.into_boxed_str())).is_empty());
+        assert!(read(Box::leak(table.into_boxed_str()), REFERENCE).is_empty());
     }
 
     #[test]
     fn the_table_is_for_this_reference() {
         let hint = "run script/versions.py for each version, see docs/internal/rubocop-releases.md";
-        assert!(!read(TABLE).is_empty(), "{hint}");
+        assert!(!read(TABLE, REFERENCE).is_empty(), "{hint}");
         let core = Registry::core();
         for [cop, versions] in rows(TABLE, "cop") {
             assert!(core.index(cop).is_some(), "{cop}: {hint}");
@@ -160,6 +302,66 @@ format\temacs\t1.92.0
                 assert!(Version::find(version).is_some(), "{cop} {version}: {hint}");
             }
         }
+    }
+
+    #[test]
+    fn the_tables_of_gems_are_for_their_references() {
+        let ours = crate::cops::all();
+        for gem in &GEMS {
+            let known = read(gem.table, &gem.both());
+            assert!(!known.is_empty(), "{}", gem.name);
+            let prefix = format!("{}/", gem.department);
+            assert!(ours.iter().any(|cop| cop.name.starts_with(&prefix)));
+            for [cop, _] in rows(gem.table, "cop") {
+                assert!(cop.starts_with(&prefix), "{cop}");
+            }
+        }
+        let core = Registry::core();
+        for cop in ours.iter().filter(|cop| core.index(&cop.name).is_none()) {
+            let department = department_of(&cop.name);
+            assert!(
+                GEMS.iter().any(|gem| Some(gem.department) == department),
+                "{} would run whatever the project has",
+                cop.name
+            );
+        }
+    }
+
+    #[test]
+    fn a_cop_of_a_gem_runs_only_for_releases_that_are_known() {
+        let root = format!("/tmp/rustycop-versions-{}", std::process::id());
+        std::fs::create_dir_all(&root).unwrap();
+        let native = Native::new(crate::cops::all());
+        let has = |lock: String| {
+            std::fs::write(format!("{root}/Gemfile.lock"), lock).unwrap();
+            let env = Env {
+                cwd: root.clone(),
+                vars: Default::default(),
+            };
+            let linter = WithGems::new(&native, &env);
+            assert!(linter.has("Style/Alias"));
+            let release = linter.release_of("RSpec/Focus");
+            assert_eq!(release.is_some(), linter.has("RSpec/Focus"), "{release:?}");
+            linter.has("RSpec/Focus")
+        };
+        let gems = "GEM\n  remote: https://rubygems.org/\n  specs:\n";
+        let releases = |rubocop: &str, rspec: &str| {
+            has(format!(
+                "{gems}    rubocop ({rubocop})\n    rubocop-rspec ({rspec})\n"
+            ))
+        };
+        let found = [
+            releases("1.93.0", "3.12.0"),
+            releases("1.93.0", "3.11.0"),
+            releases("1.93.0", "3.99.0"),
+            releases("1.50.0", "3.12.0"),
+            has(format!("{gems}    rubocop (1.93.0)\n")),
+            has(format!(
+                "PATH\n  remote: vendor\n  specs:\n    rubocop-rspec (3.12.0)\n\n{gems}    rubocop (1.93.0)\n"
+            )),
+        ];
+        std::fs::remove_dir_all(&root).unwrap();
+        assert_eq!(found, [true, true, false, false, false, false]);
     }
 
     /// `rubocop` hands over in the versions that we know.

@@ -26,7 +26,7 @@ use crate::engine::Correcting;
 use crate::fallback::{
     self, Command, ConfigStates, Corrections, Failed, Fallback, Known, Listener, Project, Settings,
 };
-use crate::versions::{Like, Version};
+use crate::versions::{Like, Version, WithGems};
 use args::{Options, UsageError};
 use format::{Context, Format, Formatter, Totals};
 use lint::{FileReport, Linter, Native, Offense, Request, Rewrite, Target, left_to_correct};
@@ -172,6 +172,12 @@ fn run(args: &[String], env: Env, io: &mut Io<'_>, linter: &dyn Linter) -> u8 {
     let result = options.and_then(|options| {
         display_time = options.display_time;
         style = Style::for_messages(options.color, &env, terminals);
+        let with_gems = WithGems::new(linter, &env);
+        let linter = match options.claude_hook {
+            // Its project may be elsewhere.
+            true => linter,
+            false => &with_gems,
+        };
         let mut run = Run {
             options,
             style,

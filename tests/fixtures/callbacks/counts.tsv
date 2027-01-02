@@ -226,6 +226,7 @@ Naming/PredicatePrefix	114
 Naming/RescuedExceptionsVariableName	12
 Naming/VariableName	940
 Naming/VariableNumber	649
+RSpec/Focus	32
 Security/Eval	0
 Security/JSONLoad	1
 Security/MarshalLoad	1

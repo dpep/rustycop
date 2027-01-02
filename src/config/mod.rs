@@ -349,7 +349,9 @@ impl Config {
     /// Whether the cop's corrections are safe, or `None` if it has none.
     /// RuboCop asks the defaults, whatever the project's config says.
     pub(crate) fn correction_safety(&self, name: &str) -> Option<bool> {
-        if self.registry().info(name)?.corrects != Some(true) {
+        let info = self.registry().info(name)?;
+        let in_source = || ruby_cops::find(info.origin.as_deref()?, name).map(|cop| cop.corrects);
+        if info.corrects.or_else(in_source) != Some(true) {
             return None;
         }
         let options = self.defaults.hash.section(name);

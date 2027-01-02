@@ -38,6 +38,8 @@ use std::sync::LazyLock;
 use std::sync::atomic::{AtomicU64, Ordering};
 
 const RUBY: RubyVersion = RubyVersion(3, 4);
+/// What the cops of gems ask for by name.
+const GEMS: &str = include_str!("../tests/fixtures/rubocop-rspec/shared.json");
 
 struct Idle(Interests);
 
@@ -222,7 +224,7 @@ fn built_in(yaml: &str, only: Option<&str>) {
         "{:<40} {:>6} {:>10} {:>10}",
         "cop", "cost", "callbacks", "offenses"
     );
-    let scans = built_in_scans(yaml).unwrap().into_iter();
+    let scans = built_in_scans(yaml, GEMS).unwrap().into_iter();
     for (name, mut scan) in scans.filter(|(name, _)| only.is_none_or(|only| name == only)) {
         let (cost, offenses) = run(&mut scan, *RUNS);
         let cost = 100.0 * (cost - empty) / base;
@@ -264,7 +266,7 @@ fn together(yaml: &str) {
         for _ in 0..3 {
             let fresh = trees(&files);
             // A scan keeps directives by tree, so each round needs its own.
-            let mut scan = built_in_scan(yaml, all).unwrap();
+            let mut scan = built_in_scan(yaml, GEMS, all).unwrap();
             let mut run = || fresh.iter().map(|tree| scan.run(tree)).sum();
             first = first.min(cheapest(1, || offenses = run()));
             again = again.min(cheapest(*RUNS, || offenses = run()));

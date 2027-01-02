@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Cops of rubocop-rspec can be native, with its versions 3.10.0 to 3.12.0 and RuboCop 1.92.0 to 1.93.0. `RSpec/Focus` is
+  the first. With any other version they run in Ruby, as they do for a project that takes the gem from a path or from
+  git, or that changes its code.
+- `-f offenses` and todo files say that a plugin's cop can correct even if Ruby didn't start.
 - These 89 cops are native too: `Bundler/DuplicatedGem`, `Bundler/DuplicatedGroup`, `Bundler/GemFilename`,
   `Bundler/InsecureProtocolSource`, `Bundler/OrderedGems`, `Gemspec/DuplicatedAssignment`,
   `Gemspec/OrderedDependencies`, `Gemspec/RequiredRubyVersion`, `Gemspec/RubyVersionGlobalsUsage`,

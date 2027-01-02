@@ -249,7 +249,8 @@ Its offenses merge into ours before directives are judged and formatters run.
   files in a private directory, so nothing that Ruby code or a wrapper prints can be taken for a result. The
   protocol is in `shim.rb`; each line of work names a file and its cops, and rounds can follow each other.
 - **RuboCop is the authority on what code it loaded.** It reports cops of ours that the project redefined, and its
-  version then runs. It reports changes to what all cops share, such as `Cop::Base` or `AST::Node`; files under
+  version then runs. For a cop of a gem that goes by the gem that it loaded: another version than the lockfile's, or a
+  change to one of the modules that the gem's cops share, and all of them run there. It reports changes to what all cops share, such as `Cop::Base` or `AST::Node`; files under
   that config are then its alone, and it applies Include and Exclude itself. It reports the file list if a plugin has
   a say in that, and the registry, and the enabled cops. Where the two don't agree, the file is RuboCop's.
 - **`fallback/route.rs` decides who runs a cop**, with a reason that `--profile` prints.
@@ -318,7 +319,7 @@ nothing about which Ruby cops can run here: that takes the whole project.
 ### D8. Proof
 
 - **Fixtures recorded by running RuboCop's own specs** at v1.93.0: source, config, full expected offenses.
-  Committed with RuboCop's MIT notice, so `cargo test` needs no Ruby.
+  Committed with RuboCop's MIT notice, so `cargo test` needs no Ruby. Gems with cops of ours have theirs beside them.
 - **Small projects** with todo files, gems, directives and patched RuboCops, in `tests/fallback/projects.yml`.
   `script/fallback/compare.py` runs them, or any project, against RuboCop in every format, with an empty and a full
   cache. `cargo test` replays a recording of some.
@@ -475,7 +476,13 @@ assumed of another version, and a project on one keeps that version's behavior.
   name is not claimed, and RuboCop runs it. A format is claimed in the same way. The JSON of 1.88 to 1.91 is the
   reference's without corrections and errors, and that is claimed under a name of its own.
 - **A cop is claimed if both its answers and its code are the same.** No set of inputs shows every change, so neither
-  is enough alone. There is no way to claim a cop by hand.
+  is enough alone. There is no way to claim a cop by hand. What can be judged by hand is code that a release only wrote
+  in another way: `script/record/equivalent.tsv` names it, by its hash in both versions and with the reason, and a cop
+  that runs it still needs the same answers.
+- **A cop of a gem rests on two versions**, that of the gem and that of RuboCop, so `src/versions/GEM.tsv` lists pairs,
+  as `3.11.0+1.93.0`, and only the pairs that were compared. A cop runs here if the lockfile has such a pair and takes
+  the gem from rubygems.org: a checkout may hold anything under its number. Otherwise it is one of the cops that we
+  lack. The gem's own base class and plugin file are shared by its cops, as `cop/base.rb` is by RuboCop's.
 - **The answers compare RuboCop with RuboCop**, not our ports with each version. Both versions answer the inputs of
   both versions' specs and our own examples, under the defaults of the version in question, and real files with all
   cops on, as they are and with lines changed at random. The older one answers with the parser gems of its day and with

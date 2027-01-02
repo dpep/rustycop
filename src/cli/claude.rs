@@ -14,7 +14,7 @@ use crate::config::{
     Config, ConfigStore, Env, FindOptions, Gems, LoadOptions, Value, find_files, relative,
 };
 use crate::fallback::{Command, Known, Project};
-use crate::versions::{Like, Version};
+use crate::versions::{Like, Version, WithGems};
 use serde_json::{Value as Json, json};
 use session::Session;
 use std::cell::{Cell, RefCell};
@@ -291,8 +291,9 @@ fn in_project(
             Some(version.ok_or_else(|| Stop::Message(other_version(number)))?)
         }
     };
+    let linter = &WithGems::new(linter, &env);
     let like = version.map(|version| Like { version, linter });
-    let linter = like.as_ref().map_or(linter, |like| like);
+    let linter: &dyn Linter = like.as_ref().map_or(linter, |like| like);
     let mut args = configured_args(&env)?;
     without_takeover(&mut args);
     let mut options = args::parse(&args)?;
