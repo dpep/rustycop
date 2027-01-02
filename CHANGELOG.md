@@ -25,6 +25,16 @@
   `Style/NegatedUnless`, `Style/NegatedWhile`, `Style/OrAssignment`, `Style/Proc`, `Style/RedundantFetchBlock`,
   `Style/RedundantSortBy`, `Style/SingleLineMethods`, `Style/StderrPuts`, `Style/TernaryParentheses` and
   `Style/TrailingBodyOnMethodDefinition`.
+- And twenty others: `Layout/EmptyLinesAroundAttributeAccessor`, `Lint/EmptyExpression`, `Lint/NestedMethodDefinition`,
+  `Lint/UselessMethodDefinition`, `Naming/AccessorMethodName`, `Naming/BinaryOperatorParameterName`,
+  `Naming/HeredocDelimiterCase`, `Naming/HeredocDelimiterNaming`, `Naming/MemoizedInstanceVariableName`,
+  `Style/ClassEqualityComparison`, `Style/EmptyElse`, `Style/FormatString`, `Style/KeywordParametersOrder`,
+  `Style/MultilineIfModifier`, `Style/OptionalArguments`, `Style/RaiseArgs`, `Style/SlicingWithRange`,
+  `Style/TrailingMethodEndStatement`, `Style/TrailingUnderscoreVariable` and `Style/YodaCondition`.
+- `Style/IfUnlessModifier` reports `unless defined?(defined?(a))`. Below Ruby 3.3, `Naming/AsciiIdentifiers` reports the
+  new name in `alias :a é!`.
+- Below Ruby 3.3, files with `nil!=a`, `A!=a` or `a, ((b, c)) = d` are left to RuboCop, and below Ruby 2.5 those with `a
+  (b)` where `a` is a variable too: the parser gem reads them in its own way.
 - Runs on large projects take about a quarter less time, apart from what RuboCop does: directories are listed in
   parallel, Include and Exclude patterns match faster, and a run with nothing changed looks at fewer of them.
 - `Lint/ShadowedException` rarely needs RuboCop for a file that rescues exceptions of a gem, of the project or of Ruby's
