@@ -32,7 +32,7 @@ use crate::config::{
     lockfile_path, yaml,
 };
 use crate::directive::REDUNDANT_DISABLE;
-use crate::engine::in_parallel;
+use crate::engine::{PANICKED, in_parallel};
 use crate::source::Source;
 use crate::versions::{Release, Version};
 use cache::{Cache, Digest};
@@ -182,8 +182,20 @@ pub(crate) struct Summary {
     pub(crate) asked: Option<Asked>,
     /// Why some files were RuboCop's alone, with their number.
     pub(crate) whole: BTreeMap<String, usize>,
+    /// The files among them that we panicked on, with the panic.
+    pub(crate) panicked: BTreeMap<String, String>,
     /// What it printed.
     pub(crate) output: String,
+}
+
+impl Summary {
+    /// Takes note if `reason`, for which a file is RuboCop's alone, is a panic.
+    fn note_panic(&mut self, item: &Item, reason: Option<&String>) {
+        if let Some(panic) = reason.filter(|reason| reason.starts_with(PANICKED)) {
+            self.panicked
+                .insert(item.target.path.clone(), panic.clone());
+        }
+    }
 }
 
 /// Hears of a run.
@@ -1129,6 +1141,7 @@ impl<'a> Fallback<'a> {
             },
         );
         for (item, (whole, work, cops)) in items.iter_mut().zip(works) {
+            self.summary.note_panic(item, whole.as_ref());
             if let Some(reason) = &whole {
                 *self.summary.whole.entry(reason.clone()).or_default() += 1;
             }
@@ -1402,6 +1415,7 @@ impl<'a> Fallback<'a> {
             let report = OnlyHere::default().beside(block.unwrap_or_default());
             return Settled::Done(report);
         };
+        self.summary.note_panic(item, report.unsupported.as_ref());
         let shared = &shared[item.group.expect("our linter's files have one")];
         let only_here = self.only_here(facts);
         if item.whole.is_some() {

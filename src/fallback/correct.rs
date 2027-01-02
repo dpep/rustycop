@@ -265,6 +265,8 @@ impl Fallback<'_> {
         let mut incomplete = Vec::new();
         for (place, item) in items.iter_mut().enumerate() {
             let report = item.native.and_then(|i| reports[i].take());
+            let reason = report.as_ref().and_then(|it| it.unsupported.as_ref());
+            self.summary.note_panic(item, reason);
             let whole = item.whole.is_some() || report.is_none();
             let work = std::mem::replace(&mut item.work, Work::Nothing);
             let step = match (report, work) {
@@ -391,6 +393,7 @@ impl Fallback<'_> {
                 new: last.as_bytes().into(),
                 versions,
             });
+            self.summary.note_panic(item, report.unsupported.as_ref());
             let why = self.obstacle(item, &report, mode, facts);
             steps[place] = match why.or(report.unsupported.take()) {
                 Some(why) => self.hand_over(item, &why, facts),

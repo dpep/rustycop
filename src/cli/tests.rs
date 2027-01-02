@@ -6,6 +6,7 @@ use super::{Io, run};
 use crate::config::{Env, Map, Registry, Value, without_pointers, yaml};
 use crate::cop::{Cop, CopDef, CopMeta, Cx, Interests, Plugin, Severity};
 use crate::engine::{Correction, Edit, Location};
+use crate::fallback::Summary;
 use crate::source::{Source, Span};
 use crate::tree::Node;
 use std::ops::ControlFlow;
@@ -1365,6 +1366,30 @@ fn unmade() -> CopDef {
         new: Arc::new(|_| panic!("a bug\nof ours")),
         ..no_bad("Style/Not")
     }
+}
+
+#[test]
+fn a_panic_that_rubocop_makes_up_for_is_told_once() {
+    let env = Env {
+        cwd: "/project".into(),
+        ..Env::default()
+    };
+    let panicked = ["/project/a.rb", "/project/b.rb"];
+    let summary = Summary {
+        panicked: panicked
+            .map(|path| (path.into(), "RustyCop panicked: a bug (src/x.rs:1)".into()))
+            .into(),
+        ..Summary::default()
+    };
+    let told = |tells| {
+        let mut err = Vec::new();
+        super::notices::fallback(&summary, &env, &[], tells, false, &mut err).unwrap();
+        String::from_utf8(err).unwrap()
+    };
+    let line = "rustycop: 2 files went to RuboCop because of a bug in RustyCop. In a.rb: RustyCop \
+                panicked: a bug (src/x.rs:1)\nPlease report it to https://";
+    assert!(told(true).starts_with(line), "{}", told(true));
+    assert_eq!(told(false), "");
 }
 
 #[test]

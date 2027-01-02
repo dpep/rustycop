@@ -749,7 +749,7 @@ impl Run<'_> {
             Some(summary) => {
                 self.cached.set(Some(summary.cached));
                 let tells = !notices::are_unwanted(env, io.err_is_terminal);
-                notices::fallback(summary, said, tells, options.profile, io.err)?
+                notices::fallback(summary, env, said, tells, options.profile, io.err)?
             }
             None => {
                 let (unchecked, known) = open.into_inner();

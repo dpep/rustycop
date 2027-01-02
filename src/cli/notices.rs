@@ -150,6 +150,7 @@ pub(super) fn are_unwanted(env: &Env, err_is_terminal: bool) -> bool {
 /// printed.
 pub(super) fn fallback(
     summary: &Summary,
+    env: &Env,
     said: &[String],
     tells: bool,
     explain: bool,
@@ -184,6 +185,14 @@ pub(super) fn fallback(
         writeln!(
             err,
             "rustycop: RuboCop loaded the project's Ruby code, for the cops and files it may add."
+        )?;
+    }
+    if let Some((path, panic)) = summary.panicked.first_key_value() {
+        let (path, files) = (env.smart(path), count(summary.panicked.len(), "file"));
+        writeln!(
+            err,
+            "rustycop: {files} went to RuboCop because of a bug in RustyCop. In {path}: {panic}\n\
+             Please report it to {WHERE_TO_REPORT}."
         )?;
     }
     if explain {

@@ -62,6 +62,7 @@
   a heredoc whose last line starts another, for targets below Ruby 3.3.
 - `--no-fallback` no longer calls a `rubocop:disable` comment unnecessary if it is for a cop that only RuboCop has, in
   projects with a version of rubocop-rspec or rubocop-rails that RustyCop matches in part.
+- If RustyCop has a bug that makes it leave a file to RuboCop, a run says so on stderr, with where to report it.
 
 ## 0.0.3 (2027-01-02)
 
