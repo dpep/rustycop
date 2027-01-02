@@ -80,7 +80,7 @@ def small_projects(work, only, other):
             for cop in [] if other else project.pop("run_here", []):
                 results.append(runs_here(dir, cop, cache / "ours", "interpreted from"))
             for cop in project.pop("native", []):
-                results.append(runs_here(dir, cop, cache / "ours", "rustycop"))
+                results.append(runs_here(dir, cop, cache / "ours", "Run by: RustyCop"))
         for format in FORMATS:
             results.append(compare(dir, ["-f", format], cache))
         if path := project.get("stdin"):
@@ -93,8 +93,9 @@ def small_projects(work, only, other):
 def runs_here(dir, cop, cache, how):
     said = run([str(BINARY)], dir, ["--explain", cop], cache)["out"]
     by = next((line for line in said.splitlines() if "Run by" in line), said)
-    good = how in by.replace("RuboCop, which rustycop starts", "")
-    print("ok  " if good else "FAIL", f"{dir.name} {cop}: {by.strip()}")
+    by = " ".join(by.split())
+    good = by == how if how.startswith("Run by") else how in by
+    print("ok  " if good else "FAIL", f"{dir.name} {cop}: {by}")
     return good
 
 
