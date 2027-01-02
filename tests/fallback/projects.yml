@@ -12,6 +12,7 @@ house_cop:
       require: ./lib/cops/no_sleep.rb
       AllCops: {NewCops: enable, SuggestExtensions: false}
       House/NoSleep: {Severity: error, Exclude: [lib/cops/**/*]}
+      House/NoTell: {Enabled: false}
       Style/TrailingCommaInArguments: {SafeAutoCorrect: false}
     lib/cops/no_sleep.rb: |
       # frozen_string_literal: true
@@ -28,6 +29,16 @@ house_cop:
 
               def on_send(node)
                 add_offense(node) { |corrector| corrector.replace(node, 'wait') }
+              end
+            end
+
+            # Only a directive switches it on.
+            class NoTell < Base
+              MSG = 'Ask.'
+              RESTRICT_ON_SEND = %i[tell].freeze
+
+              def on_send(node)
+                add_offense(node)
               end
             end
           end
@@ -56,8 +67,8 @@ house_cop:
     app/enabled.rb: |
       # frozen_string_literal: true
 
-      # rubocop:enable Style/Copyright
-      puts 1
+      # rubocop:enable Style/Copyright, House/NoTell
+      tell 1
   runs:
     - []
     - [--only, "House,Style/TrailingCommaInArguments"]
@@ -393,8 +404,8 @@ opaque_cop:
       foo(2) # rubocop:disable Made/Number
 
 todo:
-  # A generated todo file holds for cops on both sides. Sleeping and long methods are RuboCop's to find; quotes and
-  # unused variables are ours.
+  # A generated todo file holds for cops on both sides. Those of the House are RuboCop's to find, the others
+  # are ours.
   recorded: true
   files:
     .rubocop.yml: |
@@ -505,7 +516,7 @@ correct:
   recorded: true
   files:
     .rubocop.yml: |
-      require: [./lib/cops/no_sleep.rb, ./lib/cops/moody.rb]
+      require: [./lib/cops/no_sleep.rb, ./lib/cops/moody.rb, ./lib/cops/quiet.rb]
       AllCops: {SuggestExtensions: false, NewCops: enable, TargetRubyVersion: 3.3}
       House/Moody: {Include: [app/moody.rb]}
       Style/PreferredHashMethods: {AutoCorrect: false}
@@ -527,10 +538,33 @@ correct:
           end
         end
       end
+    lib/cops/quiet.rb: |
+      # frozen_string_literal: true
+
+      module RuboCop
+        module Cop
+          module House
+            # Waits for cops of ours: each step takes the text as they leave it.
+            class Quiet < Base
+              extend AutoCorrector
+
+              MSG = 'Hush.'
+              STEPS = { "'quiet'" => '[ :quiet ]', '[:quiet]' => 'hush' }.freeze
+
+              def on_str(node)
+                step = STEPS[node.source]
+                add_offense(node) { |corrector| corrector.replace(node, step) } if step
+              end
+              alias on_array on_str
+            end
+          end
+        end
+      end
     app/rounds.rb: |
       def rounds a, b
           if !a == nil then
               b = b.map{|x| x.to_s }.flatten.map { |y| y.length } ;
+              b << "quiet"
         else
             return  [ "a", 'b' ,]
           end
@@ -560,6 +594,7 @@ correct:
     app/theirs_after_ours.rb: |
       # frozen_string_literal: true
 
+      puts "quiet"
       puts (not true)
       BEGIN { puts(1) }
     app/redundant.rb: |
@@ -610,19 +645,108 @@ correct:
   stdin: app/rounds.rb
 
 generate:
-  # Todo files with a limit, two limits, styles that do and don't fit, excludes that merge and that don't, a file
-  # with a syntax error, and a directory with config of its own, which inherits the todo file too.
+  # Todo files with a limit, two limits, styles that do and don't fit, of our cops and of RuboCop's; excludes that merge
+  # and that don't, a file with a syntax error, and a directory with config of its own, which inherits the todo file
+  # too.
   recorded: true
   files:
+    Gemfile: |
+      source 'https://rubygems.org'
+      gem 'rubocop', '1.93.0'
+      gem 'rubocop-tuned', path: 'gems/tuned'
+    gems/tuned/rubocop-tuned.gemspec: |
+      Gem::Specification.new do |s|
+        s.name = 'rubocop-tuned'
+        s.version = '1.0.0'
+        s.summary = 'A plugin'
+        s.authors = ['A']
+        s.files = Dir['{config,lib}/**/*']
+        s.metadata['default_lint_roller_plugin'] = 'RuboCop::Tuned::Plugin'
+        s.add_dependency 'lint_roller'
+        s.add_dependency 'rubocop'
+      end
+    # Without defaults, RuboCop can't write a limit.
+    gems/tuned/config/default.yml: |
+      Tuned/Arguments: {Enabled: true, Max: 3, MaxNamed: 1}
+      Tuned/Greeting: {Enabled: true, EnforcedStyle: hello, SupportedStyles: [hello, hi]}
+      Tuned/Farewell: {Enabled: true, EnforcedStyle: bye, SupportedStyles: [bye, ciao]}
+    gems/tuned/lib/rubocop-tuned.rb: |
+      # frozen_string_literal: true
+
+      require 'rubocop'
+      require 'lint_roller'
+
+      module RuboCop
+        module Tuned
+          class Plugin < LintRoller::Plugin
+            def about
+              LintRoller::About.new(name: 'rubocop-tuned', version: '1.0.0', homepage: '', description: '')
+            end
+
+            def supported?(context)
+              context.engine == :rubocop
+            end
+
+            def rules(_context)
+              LintRoller::Rules.new(
+                type: :path, config_format: :rubocop, value: File.expand_path('../config/default.yml', __dir__)
+              )
+            end
+          end
+        end
+
+        module Cop
+          module Tuned
+            # Has two limits.
+            class Arguments < Base
+              exclude_limit 'Max'
+              exclude_limit 'MaxNamed'
+
+              def on_send(node)
+                check(node, 'Max', node.arguments.size) { |count| self.max = count }
+                named = node.last_argument
+                check(node, 'MaxNamed', named.pairs.size) { |count| self.max_named = count } if named&.hash_type?
+              end
+
+              private
+
+              def check(node, limit, count)
+                return if count <= cop_config[limit]
+
+                add_offense(node, message: "#{limit} is #{cop_config[limit]}, not #{count}.") { yield count }
+              end
+            end
+
+            # Wants one word for all.
+            class Greeting < Base
+              include ConfigurableEnforcedStyle
+
+              def on_send(node)
+                return correct_style_detected if node.method?(style)
+                return unless node.method?(alternative_style)
+
+                add_offense(node, message: "Say #{style}.") { opposite_style_detected }
+              end
+            end
+
+            class Farewell < Greeting
+            end
+          end
+        end
+      end
     .rubocop.yml: |
       # Ours.
       require: ./lib/cops/no_sleep.rb
+      plugins: rubocop-tuned
       inherit_from:
         - config/base.yml
 
-      AllCops: {DisabledByDefault: true, SuggestExtensions: false}
+      AllCops: {DisabledByDefault: true, SuggestExtensions: false, Exclude: [gems/**/*]}
       House/NoSleep: {Enabled: true}
       House/NoPuts: {Enabled: true}
+      Tuned/Arguments: {Enabled: true}
+      Tuned/Greeting: {Enabled: true}
+      Tuned/Farewell: {Enabled: true}
       Layout/LineLength: {Enabled: true}
       Layout/SpaceInsideHashLiteralBraces: {Enabled: true}
       Metrics/ParameterLists: {Enabled: true}
@@ -654,6 +778,12 @@ generate:
       end
     app/c.rb: |
       foo("c", "d", [:a, :b])
+    app/d.rb: |
+      hi 1, 2, 3, 4
+      bye a: 1, b: 2
+    app/e.rb: |
+      hi 1, 2, 3, 4, 5
+      ciao a: 1, b: 2, c: 3
     app/broken.rb: |
       def x(
     lib/.rubocop.yml: |
@@ -692,15 +822,34 @@ generate:
     - []
 
 twice:
-  # RuboCop's cop reports the first line twice, with another length. That counts once, in a todo file as well.
+  # A cop of ours reports the first line twice, with another length, and one of RuboCop's the second. That counts
+  # once, in a todo file as well.
   recorded: true
   files:
     .rubocop.yml: |
+      require: ./chain.rb
       AllCops: {DisabledByDefault: true, SuggestExtensions: false}
+      House/Chain: {Enabled: true}
       Style/CombinableDefined: {Enabled: true}
       Style/StringLiterals: {Enabled: true}
+    chain.rb: |
+      module RuboCop
+        module Cop
+          module House
+            class Chain < Base
+              MSG = 'Unchain.'
+              RESTRICT_ON_SEND = %i[bar baz].freeze
+
+              def on_send(node)
+                add_offense(node)
+              end
+            end
+          end
+        end
+      end
     a.rb: |
       defined?(Foo) && defined?(Foo::Bar) && defined?(Foo::Bar::Baz)
+      foo.bar.baz
       foo "a"
   runs:
     - []

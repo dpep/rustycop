@@ -5,7 +5,7 @@ dir=${2%/*}
 echo start >> "${0%/*}/log"
 here=${0%/*}/$(grep -c start "${0%/*}/log")
 root=$(pwd -P)
-cp "$here/hello" "$dir/part"
+cp "$here/hello" "$dir/part" || exit 1 # Not recorded, or the whole command.
 mv "$dir/part" "$dir/hello"
 round=1
 while :; do
