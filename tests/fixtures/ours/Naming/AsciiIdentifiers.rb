@@ -43,3 +43,5 @@ def self.é=(v); end
 return é?
 #--- {"config":{"AsciiConstants":false}}
 É::Aé
+#--- {"source": "alias:é è!\nalias :a é?\nundef :é, è!\n", "ruby": "2.7"}
+#--- {"source": "alias :\"a b\" è!\nalias + è!\nalias if è!\nalias []= è!\nalias a b; è!\n%w[alias a]; è!\nalias A :a; è?\n alias a b\nè!\n", "ruby": "2.7"}

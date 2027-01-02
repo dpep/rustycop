@@ -201,3 +201,5 @@ foo((), if a
 end)
 #--- {"others":{"Layout/LineLength":{"Enabled":false,"Max":80}}}
 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb if aaaa # a comment that is long
+#--- {"source": "unless defined?(defined?(a))\n  a\nend\n"}
+#--- {"source": "if defined?(a) && b\n  a\nend\n"}

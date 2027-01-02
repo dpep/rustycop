@@ -127,7 +127,7 @@ Metrics/ModuleLength	2	ad15eb1fec203a69
 Metrics/ParameterLists	4	1e2ade9043d599d8
 Metrics/PerceivedComplexity	4	520de92a39468987
 Migration/DepartmentName	1	a91de9662b26e063
-Naming/AsciiIdentifiers	4	452753abd97b5549
+Naming/AsciiIdentifiers	6	62e49e02b242442a
 Naming/FileName	30	3f691a2f5ed5b575
 Naming/MethodName	5	d6ed37fde919e983
 Naming/MethodParameterName	3	5164eb39c83bfec1
@@ -173,7 +173,7 @@ Style/HashEachMethods	6	8b616c4dc55e7ab5
 Style/HashSyntax	2	7a172ec1ccc8c807
 Style/HashTransformKeys	10	fd5716b331816c4c
 Style/HashTransformValues	6	788eba958205fc61
-Style/IfUnlessModifier	4	da7ba13c493afd37
+Style/IfUnlessModifier	6	973dcfe819c64509
 Style/InfiniteLoop	4	11264f11893a9c82
 Style/Lambda	4	c478d3953e05a507
 Style/LambdaCall	2	a7a8eef37950d22d

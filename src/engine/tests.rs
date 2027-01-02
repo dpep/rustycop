@@ -49,6 +49,7 @@ fn what_older_parsers_read_differently_is_left_to_rubocop() {
         matches!(parsed, Some(Failure::Unsupported(_)))
     };
     let since = [
+        ((2, 5), "a = 1\na (b).c"),
         ((2, 6), "a = 1.."),
         ((2, 7), "a { _1 }"),
         ((2, 7), "b(..1)"),
@@ -88,6 +89,7 @@ fn what_older_parsers_read_differently_is_left_to_rubocop() {
         assert!(!left(ruby, source), "{source}");
     }
     assert!(left((3, 2), "a\n __END__\n)"));
+    assert!(!left((2, 4), "a (b).c\na = 1\na.a (b).c"));
     for same in [
         "a do\n  ..b\nend",
         "a\n\n  ..b",

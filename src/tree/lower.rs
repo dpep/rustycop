@@ -1408,6 +1408,9 @@ impl<'t> Lower<'t> {
         if self.version.is_before_prism() && is_signed_number(node, self.source) {
             self.since(PRISM, "a number with a space after its sign");
         }
+        if self.version < RubyVersion(2, 5) && self.is_call_like_a_variable(node, name) {
+            self.since(RubyVersion(2, 5), "`a (b)` where `a` is a variable too");
+        }
         let id = self.open(call_kind(node.flags()), name);
         self.part(Part::Dot, node.call_operator_loc());
         self.part(Part::Selector, selector);
@@ -1432,6 +1435,23 @@ impl<'t> Lower<'t> {
         let start = self.end_of(receiver).or(selector).or(finish);
         let start = start.unwrap_or(node.span());
         self.close(id, start.join(finish.unwrap_or(start)))
+    }
+
+    /// `a (b)` after something that may make `a` a variable: these parentheses were the
+    /// call's own, as in `a(b)`.
+    fn is_call_like_a_variable(&self, node: prism::Call<'_>, name: u32) -> bool {
+        let first = list(node.arguments()).next();
+        node.receiver().is_none()
+            && node.opening_loc().is_none()
+            && first.is_some_and(|first| self.source[first.span().start as usize] == b'(')
+            && self.tree.nodes.iter().any(|known| {
+                use Kind::*;
+                let names = [
+                    Lvasgn, Arg, Optarg, Restarg, Kwarg, Kwoptarg, Kwrestarg, Blockarg, Shadowarg,
+                ];
+                // That one's variables are in a regexp.
+                known.kind == MatchWithLvasgn || known.data == name && names.contains(&known.kind)
+            })
     }
 
     /// `a[1]`, or with `equal`, `a[1] = 2`.

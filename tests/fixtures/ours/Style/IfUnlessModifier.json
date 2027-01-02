@@ -255,6 +255,20 @@
 "source": [
 "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb if aaaa # a comment that is long",
 ""],
+"offenses": []},
+{"spec": "ours/Style/IfUnlessModifier.rb:204", "ruby": "3.4",
+"source": [
+"unless defined?(defined?(a))",
+"  a",
+"end",
+""],
+"offenses": [{"at":[1,1,1,6,6],"severity":"convention","message":"Favor modifier `unless` usage when having a single-line body. Another good alternative is the usage of control flow `&&`/`||`.","correctable":true,"safe":true,"edits":[[0,36,"a unless defined?(defined?(a))"]]}]},
+{"spec": "ours/Style/IfUnlessModifier.rb:205", "ruby": "3.4",
+"source": [
+"if defined?(a) && b",
+"  a",
+"end",
+""],
 "offenses": []}
 ]
 }

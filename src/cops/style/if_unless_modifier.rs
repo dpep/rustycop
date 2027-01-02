@@ -53,9 +53,11 @@ impl Cop for IfUnlessModifier {
             || node
                 .ancestors()
                 .any(|ancestor| ancestor.kind() == Kind::Dstr)
-            || condition
-                .each_node()
-                .any(|part| needs_condition_first(node, part))
+            || condition.each_node().any(|part| {
+                // RuboCop doesn't look for another `defined?` in one.
+                let is_inner = condition.kind() == Kind::Defined && !part.is(condition);
+                !(is_inner && part.kind() == Kind::Defined) && needs_condition_first(node, part)
+            })
         {
             return;
         }

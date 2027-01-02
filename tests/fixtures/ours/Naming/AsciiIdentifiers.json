@@ -85,6 +85,33 @@
 "source": [
 "É::Aé",
 ""],
-"offenses": []}
+"offenses": []},
+{"spec": "ours/Naming/AsciiIdentifiers.rb:46", "ruby": "2.7",
+"source": [
+"alias:é è!",
+"alias :a é?",
+"undef :é, è!",
+""],
+"offenses": [
+{"at":[1,9,1,9,1],"severity":"convention","message":"Use only ascii symbols in identifiers.","correctable":false},
+{"at":[2,10,2,10,1],"severity":"convention","message":"Use only ascii symbols in identifiers.","correctable":false},
+{"at":[3,11,3,11,1],"severity":"convention","message":"Use only ascii symbols in identifiers.","correctable":false}]},
+{"spec": "ours/Naming/AsciiIdentifiers.rb:47", "ruby": "2.7",
+"source": [
+"alias :\"a b\" è!",
+"alias + è!",
+"alias if è!",
+"alias []= è!",
+"alias a b; è!",
+"%w[alias a]; è!",
+"alias A :a; è?",
+" alias a b",
+"è!",
+""],
+"offenses": [
+{"at":[1,14,1,14,1],"severity":"convention","message":"Use only ascii symbols in identifiers.","correctable":false},
+{"at":[2,9,2,9,1],"severity":"convention","message":"Use only ascii symbols in identifiers.","correctable":false},
+{"at":[3,10,3,10,1],"severity":"convention","message":"Use only ascii symbols in identifiers.","correctable":false},
+{"at":[4,11,4,11,1],"severity":"convention","message":"Use only ascii symbols in identifiers.","correctable":false}]}
 ]
 }
