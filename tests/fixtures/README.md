@@ -7,18 +7,18 @@ They are generated: `script/record.sh <rubocop checkout at v1.93.0>` runs the sp
 `docs/internal/research/cop-inventory.tsv`. Don't edit them; the runner checks each against the hash in
 `rubocop/index.tsv`. A difference from RuboCop that we accept goes in `known-differences.tsv`, with a reason.
 
-`rubocop-rspec/` has the same for the cops of that gem, in the version that `src/versions.rs` names, under
-[its licence](rubocop-rspec/LICENSE.md). `script/record_gem.sh rubocop-rspec <checkout at that version's tag>` writes it.
-Its `shared.json` has the sections of config that every example has, such as RSpec's `Language`. `config` has one of
-them only where it differs.
+`rubocop-rspec/` has the same for the cops of that gem, in the version that `src/versions.rs` names, under [its
+licence](rubocop-rspec/LICENSE.md). `script/record_gem.sh rubocop-rspec <checkout at that version's tag>` writes it. Its
+`shared.json` has the sections of config that every example has, such as RSpec's `Language`. `config` has one of them
+only where it differs.
 
 ## Where an expectation comes from
 
 The hook notes every source and config that a spec investigates. Each is then linted again by RuboCop outside its
 spec: a fresh cop, no autocorrection, the parser that RuboCop's command line would choose, and only what the
-fixture holds. That second answer is the one recorded. Where it differs from what the spec saw, and correcting, the
-parser or a reused cop does not explain it, the example needs something a fixture doesn't hold, and it is listed in
-`rubocop/omitted.tsv` instead.
+fixture holds. That second answer is the one recorded. If it differs from what the spec saw, the example needs something
+that a fixture doesn't hold, and it is listed in `rubocop/omitted.tsv` instead. Differences that come from correcting,
+from the parser or from a reused cop don't count.
 
 Examples that RuboCop skips without the `rubydex` gem (its project index) are not recorded.
 
@@ -47,11 +47,15 @@ An option a cop reads that is in neither `config` nor `defaults` was absent for 
 ## ours/
 
 More examples, for what RuboCop's specs leave out: break the cop on purpose, and if no example notices, add one that
-does. We write `COP.rb`, and `script/record.sh <rubocop checkout> --ours` has RuboCop answer into `COP.json`, in the
-format above, whose `spec` is the line in `COP.rb`. Each example follows a line that starts with `#---`, which may
-set what isn't the default: `#--- {"ruby": "2.7", "config": {"Max": 3}, "file": "lib/a.rb"}`. `others` has the config of
-other cops, by name, `source` is for code that an editor or git might change, as `"a\r\nb"`, and `why` says what the
-example is for.
+does. We write `COP.rb`, and `script/record.sh <rubocop checkout> --ours` has RuboCop answer into `COP.json`. That has
+the format above, and its `spec` is the line in `COP.rb`.
+
+Each example follows a line that starts with `#---`, which may set what isn't the default:
+`#--- {"ruby": "2.7", "config": {"Max": 3}, "file": "lib/a.rb"}`. It can also have
+
+- `others`: the config of other cops, by name
+- `source`: code that an editor or git might change, as `"a\r\nb"`
+- `why`: what the example is for
 
 `ours-rubocop-rspec/` has those for its cops. `script/record_gem.sh` takes `--ours` too.
 

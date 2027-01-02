@@ -1,11 +1,12 @@
 # Patterns
 
-`recorded.json` holds NodePatterns from RuboCop 1.93.0 and seven of its plugin gems, those of
-`script/pattern/odd.txt`, example code they match, and how often rubocop-ast 1.54.0 matched each and what it
-captured. The patterns and most of the code are RuboCop's and the gems', under [their MIT licences](LICENSES.txt).
+`recorded.json` holds NodePatterns, code to match them with, and what rubocop-ast 1.54.0 made of each: how often it
+matched, and what it captured. The patterns come from RuboCop 1.93.0, from seven of its plugin gems, and from
+`script/pattern/odd.txt`, which has unusual ones of our own. Theirs and most of the code are under [their MIT
+licences](LICENSES.txt).
 
-It is generated, and a small part of the whole comparison, which also covers patterns Ruby raises on and two
-projects' code. To run that, in a bundle with RuboCop and the gems:
+It is generated, and a small part of the whole comparison, which also covers patterns that Ruby raises on and the code
+of two projects. To run that, in a bundle with RuboCop and the gems:
 
 ```sh
 bundle exec ruby script/pattern/collect.rb GEM... > patterns.json
