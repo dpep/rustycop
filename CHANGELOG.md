@@ -42,7 +42,9 @@
 - Runs on large projects take about a quarter less time, apart from what RuboCop does: directories are listed in
   parallel, Include and Exclude patterns match faster, and a run with nothing changed looks at fewer of them.
 - `Lint/ShadowedException` rarely needs RuboCop for a file that rescues exceptions of a gem, of the project or of Ruby's
-  library.
+  library. That goes for projects with cops of their own too, unless their code
+  loads files or defines constants in ways that its text doesn't show.
+- Directives in a file with a syntax error aren't reported as unnecessary: to RuboCop, such a file has no comments.
 - `Style/LineEndConcatenation` finds a concatenation after a heredoc that has another heredoc in it.
 - Below Ruby 3.3, `Style/RedundantParentheses` finds `(` at the end of a continued line.
 - Below Ruby 3.3, `Style/RedundantStringEscape` leaves files to RuboCop where the parser gem reads the text of a nested

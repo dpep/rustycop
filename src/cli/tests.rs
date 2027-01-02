@@ -1089,3 +1089,50 @@ fn a_file_is_corrected_once_it_is_known_to_be_ours_alone() {
     let why = "1 file not corrected, or not entirely:\n  a.rb: a directive switches cops on\n";
     assert!(err.contains(why), "{err}");
 }
+
+#[test]
+fn directives_don_t_count_in_a_file_that_doesn_t_parse() {
+    let config = "AllCops: {SuggestExtensions: false, TargetRubyVersion: 3.4}\n";
+    let code = "# rubocop:disable Metrics/AbcSize, Lint/Syntax\nx = (1\n";
+    let files = [(".rubocop.yml", config), ("a.rb", code)];
+    let project = Project::new("broken", files.map(|(path, text)| (path, text.into())));
+    let linter = Native::with_plugins(Vec::new());
+    let (status, out, _) = project.run("--no-fallback -f emacs", "", &linter);
+    assert_eq!(status, 1);
+    assert!(
+        !out.is_empty() && out.lines().all(|line| line.contains(" F: Lint/Syntax: ")),
+        "{out}"
+    );
+}
+
+#[test]
+fn the_project_s_code_may_define_only_what_it_names() {
+    let linter = Native::with_plugins(Vec::new());
+    let code = |name: &str| format!("begin\n  a\nrescue StandardError, {name}::Error\n  b\nend\n");
+    let handed_over = |required: &str, name: &str| {
+        let config = "{require: ./cop.rb, AllCops: {SuggestExtensions: false}}\n";
+        let files = [
+            (".rubocop.yml", config.into()),
+            ("cop.rb", required.to_string()),
+            ("other.rb", "class Found; end\n".into()),
+            ("a.rb", code(name)),
+        ];
+        let project = Project::new("constants", files);
+        let args = "--no-fallback --only Lint/ShadowedException a.rb";
+        let (_, _, err) = project.run(args, "", &linter);
+        err.contains("not checked by Lint/ShadowedException")
+    };
+    let cop = "module RuboCop\n  # load Lost\n  class Mine; end\nend\n";
+    assert!(!handed_over(cop, "Lost"));
+    assert!(handed_over(cop, "Mine"));
+    assert!(handed_over("require_relative 'other'\n", "Found"));
+    assert!(!handed_over("require_relative 'other'\n", "Lost"));
+    for dynamic in [
+        "require 'x'",
+        "Object.const_set(a, b)",
+        "x.send(a)",
+        "require_relative a",
+    ] {
+        assert!(handed_over(dynamic, "Lost"), "{dynamic}");
+    }
+}

@@ -335,7 +335,9 @@ impl Native {
         let parsed = failure.is_none();
         let statement_end = |line| parsed.then(|| statement_end(ast, line)).flatten();
         let text = ast.source().text();
-        let directives = Directives::new(text, ast.comments(), path, cops, &statement_end);
+        // To RuboCop, a file that doesn't parse has no comments.
+        let comments = if parsed { ast.comments() } else { &[] };
+        let directives = Directives::new(text, comments, path, cops, &statement_end);
         let suppresses = |cop: &str, first, last| {
             !file.ignore_directives && directives.suppresses(cop, first, last)
         };
