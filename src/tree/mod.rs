@@ -310,6 +310,8 @@ impl Ast {
             self.tokens = OnceLock::from(collected);
         }
         self.comment_spans.extend(parsed.comments());
+        // Prism reads a heredoc before the rest of the line that it starts on.
+        self.comment_spans.sort_unstable_by_key(|span| span.start);
         for index in 0..self.comment_spans.len() {
             self.comment_spans[index] = self.whole_comment(self.comment_spans[index]);
         }

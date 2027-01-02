@@ -1532,9 +1532,49 @@ impl<'t> Lower<'t> {
         let id = self.open(kind, name);
         self.target_parts(target);
         self.part(Part::Operator, at);
+        let is_top_level = matches!(target, Target::Path(path) if path.parent().is_none());
         let target = self.target(target);
         let value = self.node(value);
+        if is_top_level && self.version.is_before_prism() && self.is_command(value) {
+            self.since(PRISM, "a call without parentheses after `::A ||=`");
+        }
         self.close(id, self.join(target, value))
+    }
+
+    /// `command_rhs`: a call without parentheses, perhaps with a block, a `rescue` or other
+    /// assignments before it.
+    fn is_command(&self, id: Id) -> bool {
+        let node = &self.tree.nodes[id as usize];
+        let children = || {
+            let next = |&id: &Id| Some(self.tree.nodes.get(id as usize)?.next);
+            std::iter::successors(Some(id + 1), next).take_while(|&child| child < node.next)
+        };
+        let Some(last) = children().last() else {
+            return false;
+        };
+        let part = |part: Part| {
+            let from = self.tree.part_starts[id as usize] as usize;
+            let to = self.tree.part_starts.get(id as usize + 1);
+            let to = to.map_or(self.tree.parts.len(), |&to| to as usize);
+            let mut parts = self.tree.parts[from..to].iter();
+            parts.find(|it| it.part == part).map(|it| it.span)
+        };
+        match node.kind {
+            Kind::Super | Kind::Yield => part(Part::Begin).is_none(),
+            Kind::Send | Kind::Csend if part(Part::Operator).is_none() => {
+                let Some(selector) = part(Part::Selector) else {
+                    return self.is_command(id + 1);
+                };
+                let first = self.source[selector.start as usize];
+                let is_operator = part(Part::Dot).is_none()
+                    && (node.data == self.not || first.is_ascii_punctuation() && first != b'_');
+                let is_without_parentheses = part(Part::Begin).is_none()
+                    && self.tree.nodes[last as usize].start >= selector.end;
+                !is_operator && (is_without_parentheses || self.is_command(id + 1))
+            }
+            kind if kind.is_any_block() || kind == Kind::Rescue => self.is_command(id + 1),
+            _ => part(Part::Operator).is_some() && self.is_command(last),
+        }
     }
 
     fn constant_path(
@@ -2879,6 +2919,9 @@ impl<'t> Lower<'t> {
         let name = self.text(node.unescaped());
         let id = self.open(Kind::Sym, name);
         if node.opening_loc().is_some() {
+            if self.slice(at).starts_with(b":\\") {
+                self.since(PRISM, "a continued line after the `:` of a symbol");
+            }
             self.part(Part::Begin, Span::new(at.start, at.start + 1));
         }
         self.close(id, at)

@@ -134,6 +134,10 @@ fn what_older_parsers_read_differently_is_left_to_rubocop() {
         ((3, 3), "def a\n  yield (b; c)\nend"),
         ((3, 3), "A::B { }"),
         ((3, 3), "a b::\n  C{ |d| d }"),
+        ((3, 3), "::A ||= b c"),
+        ((3, 3), "::A += B = b.c = d.+ e"),
+        ((3, 3), "::A &&= b c do\nend.d { } rescue e"),
+        ((3, 3), "a ? b : :\\\nc"),
     ];
     for (ruby, source) in since {
         let before = match ruby {
@@ -148,6 +152,8 @@ fn what_older_parsers_read_differently_is_left_to_rubocop() {
     for same in [
         "a do\n  ..b\nend",
         "A::B() { }\nA::b { }\nA::B? { }\nA.B { }\nB { }\na A::B do\nend",
+        "::A ||= 1",
+        "::A ||= b(c) { }\n::A ||= not(b c)\n::A += b + c\n::A = b c\n::A ||= (b c)\nA::B ||= b c\n::A ||= b.c(d).e",
         "a\n\n  ..b",
         "a(-1, b - 1, -c)",
         "a, ((b, c), d) = ((e, f)) = g",

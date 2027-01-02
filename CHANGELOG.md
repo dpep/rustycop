@@ -82,11 +82,12 @@
   another with the same message starts at the same place.
 - `-f offenses` and todo files say that a plugin's cop can correct even if Ruby didn't start.
 - RuboCop reports the syntax error in files that only the parser gem rejects:
-  - below Ruby 3.3, `a (b; c)`, `a (b)` with an empty line before the `)`, `A::B { }`, or a `=begin` comment right
-    before a method's name
+  - below Ruby 3.3, `a (b; c)`, `a (b)` with an empty line before the `)`, `A::B { }`, `::A ||= b c`, a `:` and a
+    symbol's name on two lines, or a `=begin` comment right before a method's name
   - below 3.1, `def a = b c` or `def a(&)`
   - on older targets, newer syntax, such as `&.` below 2.3 or `rescue` in a block below 2.5
 - Below Ruby 3.3, a comment that ends with two `\r` keeps the first, as in the parser gem.
+- Cops find the comments in a heredoc's `#{…}` if there is one on the line where the heredoc starts too.
 
 ## 0.0.2 (2027-01-01)
 
