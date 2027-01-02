@@ -46,7 +46,7 @@ Layout/MultilineMethodCallBraceLayout	8	c863dbae4fee66e4
 Layout/MultilineMethodCallIndentation	9	13c902eacbd26e3e
 Layout/MultilineMethodDefinitionBraceLayout	3	2b11ce270c0c19dc
 Layout/MultilineOperationIndentation	5	819af772b7ceac7a
-Layout/RedundantLineBreak	2	384ffa712a3d934f
+Layout/RedundantLineBreak	4	830de148769f4ae4
 Layout/RescueEnsureAlignment	2	20f39f4da4f254dc
 Layout/SpaceAfterColon	1	c3e4f063a7c65d89
 Layout/SpaceAfterComma	3	66c49485575b4146

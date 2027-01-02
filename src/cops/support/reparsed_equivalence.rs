@@ -25,6 +25,11 @@ pub trait Reparsed {
         None
     }
 
+    /// Whether the corrected node means the same, known without a parse.
+    fn is_surely_same(&self, _node: Node<'_>, _cx: &Cx<'_>) -> bool {
+        false
+    }
+
     /// Changes both sides before they are parsed: `preprocess_reparsed_source`.
     fn preprocess<'t>(&self, code: &'t str) -> Cow<'t, str> {
         code.into()
@@ -58,7 +63,13 @@ pub fn verified_by_reparse<'a>(
         } else {
             let is_cut = || carriage_returns(cx) > 0;
             let parses = scope.is_none_or(|scope| parses_alone(scope) && !is_cut());
-            let is_same = |node: &Node<'a>| parses && is_same_alone(cx, *node, reparsed);
+            let is_same = |node: &Node<'a>| {
+                let has_line_number = || node.source().contains("__LINE__");
+                if !parses || has_line_number() {
+                    return false;
+                }
+                reparsed.is_surely_same(*node, cx) || is_same_alone(cx, *node, reparsed)
+            };
             let (same, unsure): (Vec<_>, Vec<_>) = group.into_iter().partition(is_same);
             verified.extend(same);
             if !unsure.is_empty() {
@@ -142,7 +153,7 @@ fn parses_alone(scope: Node<'_>) -> bool {
 /// local variables it uses. Then it does so in its place as well.
 fn is_same_alone(cx: &Cx<'_>, node: Node<'_>, reparsed: &impl Reparsed) -> bool {
     let corrected = reparsed.alone(node);
-    let Some(corrected) = corrected.filter(|_| !node.source().contains("__LINE__")) else {
+    let Some(corrected) = corrected else {
         return false;
     };
     let mut variables: Vec<&str> = Vec::new();

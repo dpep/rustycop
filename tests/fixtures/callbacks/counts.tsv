@@ -53,7 +53,7 @@ Layout/MultilineMethodCallIndentation	51
 Layout/MultilineMethodDefinitionBraceLayout	114
 Layout/MultilineOperationIndentation	71
 Layout/ParameterAlignment	114
-Layout/RedundantLineBreak	1196
+Layout/RedundantLineBreak	146
 Layout/RescueEnsureAlignment	15
 Layout/SpaceAfterColon	38
 Layout/SpaceAfterComma	4

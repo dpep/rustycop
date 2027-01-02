@@ -26,6 +26,19 @@
 ""],
 "offenses": [
 {"at":[1,1,2,8,16],"severity":"convention","message":"Redundant line break detected.","correctable":true,"safe":true,"edits":[[0,16,"foo(a, bbb)"]]},
-{"at":[3,1,4,8,16],"severity":"convention","message":"Redundant line break detected.","correctable":true,"safe":true,"edits":[[18,34,"foo(a, bbbb)"]]}]}
+{"at":[3,1,4,8,16],"severity":"convention","message":"Redundant line break detected.","correctable":true,"safe":true,"edits":[[18,34,"foo(a, bbbb)"]]}]},
+{"spec": "ours/Layout/RedundantLineBreak.rb:3", "ruby": "3.4",
+"source": [
+"<<~EOS ? a : b",
+"EOS",
+"  .bar",
+""],
+"offenses": []},
+{"spec": "ours/Layout/RedundantLineBreak.rb:7", "ruby": "3.4",
+"source": [
+"foo(%w[a",
+"  .b])",
+""],
+"offenses": []}
 ]
 }

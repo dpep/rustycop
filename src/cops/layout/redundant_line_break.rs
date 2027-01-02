@@ -4,7 +4,7 @@ use crate::cops::support::util::is_space;
 use crate::plugin::RubyRegex;
 use crate::plugin::{Cop, CopDef, Cx, Fixer, Interests, Kind, Literal, Node, NodeId, Part, Slot};
 use std::borrow::Cow;
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::sync::LazyLock;
 
 const MESSAGE: &str = "Redundant line break detected.";
@@ -26,13 +26,9 @@ struct RedundantLineBreak {
     breaks_block_chains: bool,
 }
 
+/// What could be on one line, each after the node where RuboCop gets to it.
 #[derive(Default)]
-struct Found {
-    /// The whole expressions that were looked at.
-    seen: HashSet<NodeId>,
-    /// What could be on one line.
-    candidates: Vec<NodeId>,
-}
+struct Found(Vec<(NodeId, NodeId)>);
 
 impl Cop for RedundantLineBreak {
     fn interests(&self) -> Interests {
@@ -41,23 +37,31 @@ impl Cop for RedundantLineBreak {
             .every_call()
             .kinds(&[Lvasgn, Ivasgn, Cvasgn, Gvasgn, Casgn, Masgn])
             .kinds(&[OpAsgn, OrAsgn, AndAsgn])
+            .kinds(&[And, Or, Block, Numblock, Itblock])
+            .multiline()
     }
 
     fn on_node<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
-        if !node.kind().is_call() {
-            let ends_oddly = || cx.source().text().ends_with("%\n\n");
-            if node.kind() != Kind::Lvasgn || !ends_oddly() {
-                self.check(node, cx);
+        let kind = node.kind();
+        if kind.is_any_block() && !self.inspects_blocks {
+            return;
+        }
+        let ends_oddly = || cx.source().text().ends_with("%\n\n");
+        let asked_at = match kind {
+            Kind::Lvasgn => (!ends_oddly()).then_some(node),
+            _ if kind.is_call() => (!is_part(node)).then_some(node),
+            _ if kind.is_any_block() || matches!(kind, Kind::And | Kind::Or) => {
+                let is_whole = !is_part(node);
+                is_whole.then(|| first_call(node)).flatten()
             }
-            return;
-        }
-        // The call around it came first, and has the same whole expression.
-        if node.parent().is_some_and(|p| p.kind() == Kind::Send) {
-            return;
-        }
-        let whole = whole_expression(node);
-        if whole.is_multiline() && cx.state::<Found>().seen.insert(whole.id()) {
-            self.check(whole, cx);
+            _ => Some(node),
+        };
+        if let Some(asked_at) = asked_at
+            && node.is_multiline()
+            && self.single_line.is_suitable(node, cx)
+            && self.is_inspected(node, cx)
+        {
+            cx.state::<Found>().0.push((asked_at.id(), node.id()));
         }
     }
 
@@ -65,8 +69,9 @@ impl Cop for RedundantLineBreak {
     /// about all of them at once. RuboCop asks one by one, which decides what the next
     /// ones are, so each answer that is no starts a new round.
     fn on_end<'a>(&self, cx: &mut Cx<'a>) {
-        let found = std::mem::take(&mut cx.state::<Found>().candidates);
-        let candidates: Vec<Node<'a>> = found.into_iter().map(|id| cx.node(id)).collect();
+        let mut found = std::mem::take(&mut cx.state::<Found>().0);
+        found.sort_unstable();
+        let candidates: Vec<Node<'a>> = found.iter().map(|&(_, id)| cx.node(id)).collect();
         let mut answers: HashMap<NodeId, bool> = HashMap::new();
         let chosen = loop {
             let is_same = |node: Node<'_>| *answers.get(&node.id()).unwrap_or(&true);
@@ -89,15 +94,6 @@ impl Cop for RedundantLineBreak {
 }
 
 impl RedundantLineBreak {
-    fn check<'a>(&self, node: Node<'a>, cx: &mut Cx<'a>) {
-        if node.is_multiline()
-            && self.single_line.is_suitable(node, cx)
-            && self.is_inspected(node, cx)
-        {
-            cx.state::<Found>().candidates.push(node.id());
-        }
-    }
-
     /// Those of the candidates to report, if `is_same` is right about which can change.
     fn choose<'a>(
         &self,
@@ -120,7 +116,9 @@ impl RedundantLineBreak {
                     lines = (lines.0.min(from), lines.1.max(to));
                 }
             }
-            if !self.single_line.is_too_long(lines, cx) && is_same(node) {
+            // A candidate alone fits, or it would be none.
+            let fits = lines == (first, last) || !self.single_line.is_too_long(lines, cx);
+            if fits && is_same(node) {
                 joined.retain(|&(from, to)| from < lines.0 || to > lines.1);
                 joined.push(lines);
                 chosen.push(node);
@@ -146,27 +144,73 @@ impl RedundantLineBreak {
         if self.breaks_block_chains && blocks().any(is_chained) {
             return false;
         }
-        self.inspects_blocks
-            || !node.kind().is_any_block() && !blocks().any(|block| block.is_multiline())
+        self.inspects_blocks || !blocks().any(|block| block.is_multiline())
     }
 }
 
-fn whole_expression(mut node: Node<'_>) -> Node<'_> {
-    while let Some(parent) = node.parent() {
-        let is_part = match parent.kind() {
-            Kind::Send | Kind::And | Kind::Or => true,
-            kind if kind.is_any_block() => {
-                parent.send_node().is_some_and(|call| call.same_code(node))
-                    && (node.is_parenthesized() || !node.has_arguments())
+/// Whether RuboCop goes on to the parent from here, looking for the whole expression that
+/// a call is in.
+fn is_part(node: Node<'_>) -> bool {
+    node.parent().is_some_and(|parent| match parent.kind() {
+        Kind::Send | Kind::And | Kind::Or => true,
+        kind if kind.is_any_block() => {
+            (node.is_parenthesized() || !node.has_arguments())
+                && parent.send_node().is_some_and(|call| call.same_code(node))
+        }
+        _ => false,
+    })
+}
+
+/// The first call from which RuboCop gets to this `and`, `or` or block.
+fn first_call(node: Node<'_>) -> Option<Node<'_>> {
+    node.children()
+        .filter(|part| is_part(*part))
+        .find_map(|part| {
+            let is_call = part.kind().is_call();
+            if is_call {
+                Some(part)
+            } else {
+                first_call(part)
             }
+        })
+}
+
+/// Whether line breaks separate nothing in this code, so that a space does as well. Text
+/// on one line stays as it is, whatever it says.
+fn is_free_of_line_breaks(node: Node<'_>, root: Node<'_>) -> bool {
+    use Kind::*;
+    // The text of a heredoc may be amid code that comes after it.
+    let is_amid = |heredoc: Node<'_>| {
+        let end = heredoc.loc(Part::HeredocEnd);
+        end.is_none_or(|end| node.span().contains(end))
+    };
+    if node.source().contains("\\\n") || node.heredocs().next().is_some() {
+        return false;
+    }
+    if root.is_heredoc() || root.heredocs().any(is_amid) {
+        return false;
+    }
+    let mut nodes = node.each_node();
+    while let Some(inside) = nodes.next() {
+        if !inside.source().contains('\n') {
+            nodes.skip_children();
+            continue;
+        }
+        let is_free = match inside.kind() {
+            Send | Csend | Super | Yield | And | Or | Hash | Pair => true,
+            BlockPass | Splat | Kwsplat | Const => true,
+            Lvasgn | Ivasgn | Gvasgn | Cvasgn | Casgn | OpAsgn | OrAsgn | AndAsgn => true,
+            // In `%w[]`, a line that starts with a dot would be joined to the word before.
+            Array => !inside.source().starts_with('%'),
+            // What comes before the braces may be on other lines.
+            Block | Numblock | Itblock => inside.is_single_line(),
             _ => false,
         };
-        if !is_part {
-            break;
+        if !is_free {
+            return false;
         }
-        node = parent;
     }
-    node
+    true
 }
 
 fn on_one_line(node: Node<'_>) -> String {
@@ -184,6 +228,11 @@ impl Reparsed for OnOneLine {
     /// Line breaks inside an expression are nothing to the code around it.
     fn alone(&self, node: Node<'_>) -> Option<String> {
         Some(on_one_line(node))
+    }
+
+    fn is_surely_same(&self, node: Node<'_>, cx: &Cx<'_>) -> bool {
+        cx.root()
+            .is_some_and(|root| is_free_of_line_breaks(node, root))
     }
 
     /// Line numbers change, and that is fine.
