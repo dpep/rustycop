@@ -956,6 +956,9 @@ module Rustycop
     def describe(config, origins, lines)
       cops = inspector('share').cops_for(config)
       lines << ['config', *inspector('share').enabled(config)]
+      # Since RuboCop 1.65.
+      asking = cops.map(&:class).select { |cop| cop.respond_to?(:gem_requirements) }
+      lines << ['needs', *asking.flat_map { |cop| cop.gem_requirements.keys }.uniq.sort]
       cops.each do |cop|
         lines << ['corrects', cop.cop_name, *(cop.class.new.safe_autocorrect? if cop.correctable?)]
         lines << ['moody', cop.cop_name] if cop.correctable? && origins.moody?(cop)

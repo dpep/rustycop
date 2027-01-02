@@ -1219,6 +1219,14 @@ impl<'a> Fallback<'a> {
             Some(group) => key.add(&self.groups[group].digest),
             None => key.add(config_digest(&item.target.cops.config)),
         };
+        let config = &item.target.cops.config;
+        let views = match item.group {
+            Some(group) => &facts.views[group..=group],
+            None => &facts.views,
+        };
+        for gem in views.iter().flat_map(|view| &view.needs) {
+            key.add(gem).add(format!("{:?}", config.locked(gem)));
+        }
         if part == Part::Whole {
             key.add("whole");
             // Files of a group that only RuboCop knows could depend on any.

@@ -265,7 +265,7 @@ def offenses(text):
 
 def run(command, dir, args, cache, source=None):
     env = {**os.environ, "RUBOCOP_CACHE_ROOT": str(cache), "CI": "1"}
-    if (dir / "Gemfile.lock").exists() and cache.parent.name.endswith(".cache"):
+    if (dir / "Gemfile").exists() and cache.parent.name.endswith(".cache"):
         env["BUNDLE_GEMFILE"] = str(dir / "Gemfile")
     started, cpu = time.monotonic(), cpu_seconds()
     result = subprocess.run([*command, *args], cwd=dir, env=env, input=source or "", capture_output=True, text=True)

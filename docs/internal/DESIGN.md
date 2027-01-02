@@ -279,7 +279,7 @@ depends on which files one process inspects, and in which order.
 #### The cache
 
 - **It holds a record per source file**, under a name made of its content, path, config, options, and the code that
-  RuboCop loaded. A cop with an `external_dependency_checksum` has its own part, so that it goes stale alone.
+  RuboCop loaded, and of the project's versions of gems that some cop asks for. A cop with an `external_dependency_checksum` has its own part, so that it goes stale alone.
 - **If everything is in the cache, Ruby never starts.** What RuboCop said of the project is cached too, with a stamp of
   every file and listing it came from. When the child does start and Ruby, the gems and the files are the same, it
   repeats that answer instead of looking at every class again.

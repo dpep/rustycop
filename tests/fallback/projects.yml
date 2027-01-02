@@ -1424,3 +1424,60 @@ incompatible:
     - [-a]
     - [-A]
     - [-A, spec]
+
+rails:
+  # What rubocop-rails changes for RuboCop's own cops, and the lockfile of a project that runs RuboCop from another
+  # bundle: cops are for some versions of Rails or of Rack only.
+  files:
+    .rubocop.yml: &rails_config |
+      plugins: rubocop-rails
+      AllCops: {DisabledByDefault: true, SuggestExtensions: false, TargetRubyVersion: 2.7}
+      Lint/DuplicateMethods: {Enabled: true}
+      Lint/UselessAccessModifier: {Enabled: true}
+      Style/CollectionCompact: {Enabled: true}
+      Style/HashExcept: {Enabled: true}
+      Style/StringLiterals: {Enabled: true}
+      Style/SymbolProc: {Enabled: true}
+      Rails/EnvLocal: {Enabled: true}
+      Rails/HttpStatusNameConsistency: {Enabled: true}
+      Rails/DeprecatedActiveModelErrorsMethods: {Enabled: true}
+    Gemfile.lock: |
+      GEM
+        remote: https://rubygems.org/
+        specs:
+          rack (2.2.9)
+          railties (6.0.6)
+            rack
+
+      PLATFORMS
+        ruby
+
+      DEPENDENCIES
+        railties
+    app/controllers/a.rb: |
+      head :unprocessable_entity
+    app/models/a.rb: |
+      class A
+        delegate :a, to: :b
+        def a; end
+
+        concerning(:C) { private }
+
+        def b
+          errors.keys
+          Rails.env.development? || Rails.env.test?
+          a.reject { |k, v| k == :b }
+          a.reject { |x| x.blank? }.map { |x| x.a }
+        end
+      end
+  runs:
+    - []
+    - edit:
+        Gemfile.lock: "GEM\n  remote: https://rubygems.org/\n  specs:\n    rack (2.2.9)\n    railties (7.1.3)\n"
+    - edit:
+        Gemfile.lock: "GEM\n  remote: https://rubygems.org/\n  specs:\n    rack (3.1.0)\n    railties (7.1.3)\n"
+    - edit:
+        .rubocop.yml: |
+          inherit_from: base.yml
+          AllCops: {ActiveSupportExtensionsEnabled: false, TargetRailsVersion: 7.0}
+        base.yml: *rails_config

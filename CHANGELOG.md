@@ -46,6 +46,9 @@
 
 - `-a` and `-A` keep two cops from correcting in one round if a project's own code says so, by changing
   `autocorrect_incompatible_with`.
+- `Style/HashExcept` runs below Ruby 3.0 in projects with rubocop-rails, also in files where nothing else needs RuboCop.
+- If RuboCop comes from another bundle than the project's, a change of the project's lockfile counts for cops that ask for
+  a gem's version, such as `Rails/HttpStatusNameConsistency`.
 
 ## 0.0.3 (2027-01-02)
 

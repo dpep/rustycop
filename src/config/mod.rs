@@ -266,14 +266,20 @@ impl Config {
     /// Whether the lockfile has this gem in a version like `>= 1.2`, as
     /// `requires_gem` asks. `None` for a requirement that isn't valid.
     pub(crate) fn locks_gem(&self, gem: &str, requirements: &[String]) -> Option<bool> {
+        match self.locked(gem) {
+            Some(version) => gems::satisfies(requirements, &version),
+            None => Some(false),
+        }
+    }
+
+    /// The gem's version in the lockfile of the project, which needn't be the one that
+    /// RuboCop was started with.
+    pub(crate) fn locked(&self, gem: &str) -> Option<gems::GemVersion> {
         let lockfile = self.lockfile.get_or_init(|| {
             let path = self.around().lockfile()?;
             gems::Lockfile::read(&path)
         });
-        match lockfile.as_ref().and_then(|lockfile| lockfile.version(gem)) {
-            Some(version) => gems::satisfies(requirements, &version),
-            None => Some(false),
-        }
+        lockfile.as_ref()?.version(gem)
     }
 
     /// The same for the version of Rails that the config targets.

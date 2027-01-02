@@ -16,6 +16,8 @@ pub(crate) type Corrections = HashMap<String, Option<bool>>;
 #[derive(Debug, Default)]
 pub(super) struct View {
     pub(super) enabled: HashSet<String>,
+    /// Gems that the project has to have locked in some version, for some cop to run.
+    pub(super) needs: Vec<String>,
     /// Cops whose answers depend on more than the file, with a checksum of it.
     pub(super) externals: BTreeMap<String, String>,
 }
@@ -81,8 +83,9 @@ impl Facts {
                 ("version", [version]) => facts.version = version.clone(),
                 ("config", enabled) => facts.views.push(View {
                     enabled: enabled.iter().cloned().collect(),
-                    externals: BTreeMap::new(),
+                    ..View::default()
                 }),
+                ("needs", gems) => facts.views.last_mut()?.needs = gems.to_vec(),
                 ("external", [cop, checksum @ ..]) => {
                     let checksum = checksum.first().cloned().unwrap_or_default();
                     let view = facts.views.last_mut()?;
