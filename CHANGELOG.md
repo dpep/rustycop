@@ -58,6 +58,11 @@
 - Of those that are off unless a project turns them on: `Style/InvertibleUnlessCondition`, `Style/Send` and
   `Style/UnlessLogicalOperators`.
 
+### Faster
+
+- With RuboCop 1.88.0 to 1.92.3, native cops run again. In 0.0.3 RuboCop ran every cop if the project's Ruby is above
+  2.5. If such a thing happens again, a run and `--verify` say so.
+
 ### Closer to RuboCop
 
 - RuboCop reports the syntax error in more files that only the parser gem rejects, for targets below Ruby 3.3: a name

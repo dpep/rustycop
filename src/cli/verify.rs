@@ -66,6 +66,8 @@ struct Said {
     errors: BTreeSet<String>,
     /// Files whose results were in the cache, if RuboCop has a part in the run.
     cached: Option<usize>,
+    /// See `Summary::disagreement`.
+    disagreement: Option<String>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -134,9 +136,12 @@ pub(super) fn verify(
     };
     writeln!(io.err, "rustycop: running RustyCop twice ...")?;
     let mut selection = None;
+    let mut disagreement = None;
     let mut run = |cache| {
-        let said = this.ours(&this.args, cache, &mut selection);
-        said.map(|ours| (compare(&theirs, &ours), ours.cached))
+        let ours = this.ours(&this.args, cache, &mut selection)?;
+        let differences = compare(&theirs, &ours);
+        disagreement = ours.disagreement;
+        Ok((differences, ours.cached))
     };
     let (warm, cold) = (run(Cache::AsItIs), run(Cache::Off));
     let cached = warm.as_ref().map_or(None, |(_, cached)| *cached);
@@ -170,6 +175,13 @@ pub(super) fn verify(
     };
     writeln!(io.out, "{verdict}")?;
     this.print_runs(&theirs, &warm, cached, &cold, io.out)?;
+    if let Some(why) = &disagreement {
+        writeln!(
+            io.out,
+            "\nRuboCop ran every cop on all files, in RustyCop's runs too. That is right but slow, and a \
+             bug in RustyCop:\n{why}"
+        )?;
+    }
     for cop in &by_chance {
         writeln!(
             io.out,
@@ -202,7 +214,10 @@ pub(super) fn verify(
     }
     if let Some(path) = &options.verify_report {
         let runs = [("as it is", &warm), ("off", &cold)];
-        let report = this.report(options, &theirs, &runs, config.as_deref(), silent.len());
+        let mut report = this.report(options, &theirs, &runs, config.as_deref(), silent.len());
+        if let Some(why) = disagreement {
+            report["no_native_cops"] = why.into();
+        }
         std::fs::write(env.expand(path), format!("{report:#}\n"))
             .map_err(|error| Stop::Message(format!("Error: cannot write {path}: {error}")))?;
         writeln!(
@@ -210,7 +225,7 @@ pub(super) fn verify(
             "\nWrote {path}. It has no source, messages, paths or names of your project, and nothing \
              was sent."
         )?;
-    } else if most > 0 {
+    } else if most > 0 || disagreement.is_some() {
         writeln!(
             io.out,
             "\nTo report this, add --verify-report FILE. The file has no source, messages, paths or \
@@ -305,6 +320,7 @@ impl Said {
             files: files.collect(),
             errors: errors.map(str::to_string).collect(),
             cached: None,
+            disagreement: None,
         })
     }
 
@@ -589,6 +605,7 @@ impl Verify<'_> {
             has_started: Cell::new(false),
             corrected: RefCell::default(),
             cached: Cell::default(),
+            disagreement: RefCell::default(),
         };
         let (mut out, mut err) = (Vec::new(), Vec::new());
         let result = run.start(&mut Io {
@@ -603,7 +620,11 @@ impl Verify<'_> {
         let err = String::from_utf8_lossy(&err);
         let cached = run.cached.get();
         Said::read(code, &String::from_utf8_lossy(&out), &err)
-            .map(|said| Said { cached, ..said })
+            .map(|said| Said {
+                cached,
+                disagreement: run.disagreement.take(),
+                ..said
+            })
             .ok_or_else(|| format!("RustyCop gave no result.{}", first_lines(&err)))
     }
 

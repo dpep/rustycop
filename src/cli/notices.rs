@@ -195,6 +195,13 @@ pub(super) fn fallback(
              Please report it to {WHERE_TO_REPORT}."
         )?;
     }
+    if let Some(why) = summary.disagreement() {
+        writeln!(
+            err,
+            "rustycop: RuboCop ran every cop on all files because of a bug in RustyCop: {why}\n\
+             Please report it to {WHERE_TO_REPORT}."
+        )?;
+    }
     if explain {
         writeln!(
             err,

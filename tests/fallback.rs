@@ -175,6 +175,21 @@ fn a_cache_is_verified_only_if_it_had_something() {
     }
 }
 
+#[test]
+fn verify_tells_if_no_cop_ran_in_rust() {
+    let project = on_rubocop(Project::new("verify-older"), "1.92.0");
+    let facts = std::fs::read_to_string(project.root.join("bin/facts")).unwrap();
+    let facts = facts.replace(".rb\t0", ".rb\t0\tStyle/StringLiterals");
+    project.write("bin/facts", &facts);
+    let report = project.run("", &["-f", "json", "--cache", "false", "a.rb", "b.rb"]);
+    std::fs::write(project.root.join("bin/report"), report.stdout).unwrap();
+    let output = project.run("", &["--verify", "a.rb", "b.rb"]);
+    let out = String::from_utf8(output.stdout).unwrap();
+    assert!(out.starts_with("The same as RuboCop.\n"), "{out}");
+    let why = "a bug in RustyCop:\nthe two disagree on their config: Style/StringLiterals\n";
+    assert!(out.contains(why), "{out}");
+}
+
 /// As RuboCop decides it. A cop may remember earlier files, so that matters.
 #[test]
 fn files_go_one_by_one_where_rubocop_would_take_them_so() {
@@ -495,8 +510,10 @@ fn another_rubocop_runs_what_may_not_be_the_same() {
         "bin/facts",
         &facts.replace("b.rb\t0", "b.rb\t0\tStyle/StringLiterals"),
     );
-    project.lint("", &["--cache", "false"]);
+    let (_, _, err) = project.lint("", &["--cache", "false"]);
     assert_eq!(project.log(), "start\nwhole a.rb\nwhole b.rb\n");
+    let why = "a bug in RustyCop: the two disagree on their config: Style/StringLiterals\n";
+    assert!(err.contains(why), "{err}");
 
     // Our config agrees: the cop is for a.rb and not for b.rb.
     project.write("a.rb", "foo(1)\n");

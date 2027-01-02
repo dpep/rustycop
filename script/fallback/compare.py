@@ -36,6 +36,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 BINARY = ROOT / "target/release/rustycop"
 UNRECORDED = ["ruby", "gem", "code", "fixed", "depends", "source", "class", "module", "extended", "method", "function",
               "added", "constant"]
+# For each run, whether cops of ours had a part in it.
+SHARED = []
 FORMATS = ["progress", "simple", "clang", "json", "emacs", "quiet", "files", "offenses", "github"]
 
 
@@ -62,6 +64,7 @@ def main():
 
 def small_projects(work, only, other):
     results = []
+    SHARED.clear()
     for name, project in load_projects().items():
         if only and name != only:
             continue
@@ -79,7 +82,8 @@ def small_projects(work, only, other):
             # Nothing is interpreted for other versions.
             for cop in [] if other else project.pop("run_here", []):
                 results.append(runs_here(dir, cop, cache / "ours", "interpreted from"))
-            for cop in project.pop("native", []):
+            # --explain speaks for the reference.
+            for cop in [] if other else project.pop("native", []):
                 results.append(runs_here(dir, cop, cache / "ours", "Run by: RustyCop"))
         for format in FORMATS:
             results.append(compare(dir, ["-f", format], cache))
@@ -87,6 +91,10 @@ def small_projects(work, only, other):
             source = project["files"][path]
             results.append(compare(dir, ["-f", "json", "--stdin", path], cache, source))
             results.append(compare(dir, ["-A", "-f", "clang", "--stdin", path], cache, source))
+    # The results are right without them too. One project may have none that the version shares.
+    if not only and not any(SHARED):
+        print("FAIL none of our cops ran")
+        results.append(False)
     return results
 
 
@@ -232,6 +240,9 @@ def compare(dir, args, cache, source=None, edit=None):
     if other_ending := re.search("and here it ends with .*", cold["err"]):
         if theirs["status"] != 2:
             problems.append(f"cold: {other_ending[0]}")
+    alone = sum(map(int, re.findall(r"(\d+) files? (?:is|are) RuboCop's alone", cold["err"])))
+    SHARED.append(alone < int((re.search(r"RuboCop inspected \d+ of (\d+) files", cold["err"]) or [0, 0])[1]))
+    problems += sorted({line.strip() for line in cold["err"].splitlines() if "the two disagree" in line})
     times = ", ".join(f"{n} {r['seconds']:.1f} ({r['cpu']:.1f} CPU)" for n, r in [("RuboCop", theirs), ("cold", cold), ("warm", warm)])
     note = " (handed over)" if handed_over else ""
     print(f"{'FAIL' if problems else 'ok  '} {label}{note}: exit {theirs['status']}, seconds: {times}", flush=True)

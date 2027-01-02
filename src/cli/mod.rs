@@ -193,6 +193,7 @@ fn run(args: &[String], env: Env, io: &mut Io<'_>, linter: &dyn Linter) -> u8 {
             has_started: Cell::new(false),
             corrected: RefCell::default(),
             cached: Cell::default(),
+            disagreement: RefCell::default(),
         };
         match run.start(io) {
             Err(Stop::HandOver(reason)) if run.options.no_fallback => Err(Stop::Message(format!(
@@ -323,6 +324,8 @@ struct Run<'r> {
     corrected: RefCell<Option<Vec<u8>>>,
     /// Files whose results were in the cache, if RuboCop has a part in the run.
     cached: Cell<Option<usize>>,
+    /// See `Summary::disagreement`.
+    disagreement: RefCell<Option<String>>,
 }
 
 impl Run<'_> {
@@ -494,10 +497,12 @@ impl Run<'_> {
             has_started: Cell::new(false),
             corrected: RefCell::default(),
             cached: Cell::default(),
+            disagreement: RefCell::default(),
         };
         let result = run.lint_with(version, io, &mut profile);
         self.stdin = run.stdin.take();
         self.cached.set(run.cached.get());
+        self.disagreement.swap(&run.disagreement);
         match result {
             Err(Stop::Message(message)) if !run.has_started.get() => {
                 let problem = message
@@ -748,6 +753,8 @@ impl Run<'_> {
         match &summary {
             Some(summary) => {
                 self.cached.set(Some(summary.cached));
+                self.disagreement
+                    .replace(summary.disagreement().map(str::to_string));
                 let tells = !notices::are_unwanted(env, io.err_is_terminal);
                 notices::fallback(summary, env, said, tells, options.profile, io.err)?
             }

@@ -143,6 +143,7 @@ impl Audit {
             has_started: Cell::new(false),
             corrected: RefCell::default(),
             cached: Cell::default(),
+            disagreement: Default::default(),
         };
         let states = ConfigStates {
             first: self.store.files(),

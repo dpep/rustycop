@@ -165,6 +165,9 @@ fn asked(items: &[Item]) -> Option<Asked> {
     Some(asked)
 }
 
+/// Starts the reason for a file whose config we read in another way than the project's RuboCop.
+const DISAGREE: &str = "the two disagree on their config";
+
 /// What RuboCop did.
 #[derive(Debug, Default)]
 pub(crate) struct Summary {
@@ -193,6 +196,14 @@ pub(crate) struct Summary {
 }
 
 impl Summary {
+    /// Why no cop of ours ran, if that is a bug of ours: on each file that was not RuboCop's for
+    /// another reason, the two disagree on the config.
+    pub(crate) fn disagreement(&self) -> Option<&str> {
+        let is_all = self.whole.values().sum::<usize>() == self.targets;
+        let mut reasons = self.whole.keys().filter(|why| why.starts_with(DISAGREE));
+        reasons.next().filter(|_| is_all).map(String::as_str)
+    }
+
     /// Takes note if `reason`, for which a file is RuboCop's alone, is a panic.
     fn note_panic(&mut self, item: &Item, reason: Option<&String>) {
         if let Some(panic) = reason.filter(|reason| reason.starts_with(PANICKED)) {
@@ -1180,11 +1191,18 @@ impl<'a> Fallback<'a> {
             let applies = registry.index(cop).is_none_or(|id| applying.contains(id));
             !applies && **cop != *SYNTAX && self.linter.has(cop)
         });
-        let mut ours: Vec<&str> = excluded.map(String::as_str).collect();
-        ours.sort_unstable();
+        let ours: BTreeSet<&str> = excluded.map(String::as_str).collect();
         let place = facts.places.get(path).and_then(|place| place.split_first());
-        let is_same = place.is_some_and(|(at, theirs)| *at == group.to_string() && ours == *theirs);
-        (!is_same).then(|| "the two disagree on the config for them".into())
+        let Some((_, theirs)) = place.filter(|(at, _)| **at == group.to_string()) else {
+            return Some(DISAGREE.into());
+        };
+        let theirs = theirs.iter().map(String::as_str).collect();
+        let differing: Vec<&str> = ours.symmetric_difference(&theirs).copied().collect();
+        match differing[..] {
+            [] => None,
+            [cop] => Some(format!("{DISAGREE}: {cop}")),
+            [cop, ref more @ ..] => Some(format!("{DISAGREE}: {cop} and {} more", more.len())),
+        }
     }
 
     fn bytes(&self, item: &Item) -> Vec<u8> {

@@ -731,6 +731,12 @@ module Rustycop
       NATIVE.keys.grep_v(SYNTAX).filter_map { |name| RuboCop::Cop::Registry.global.find_by_cop_name(name)&.new(config, @options) }
     end
 
+    # Whether RuboCop runs the cop for the versions of Ruby and Rails that the config names.
+    def for_target?(cop, config)
+      team = standby_team(config)
+      %i[support_target_ruby_version? support_target_rails_version?].all? { |name| team.send(name, cop) }
+    end
+
     # Loads the cops' classes too, once for all workers.
     def cops_for(config)
       standby_team(config).cops
@@ -997,12 +1003,14 @@ module Rustycop
       return files.each { |file| lines << ['target', File.expand_path(file)] } if READINGS.empty?
 
       native = {}.compare_by_identity
-      configs.each { |config| native[config] = enabled_native(config) }
+      configs.each do |config|
+        native[config] = enabled_native(config).map { |cop| [cop, inspector('share').for_target?(cop, config)] }
+      end
       files.each do |file|
         config = @store.for_file(file)
-        excluding = native.fetch(config, []).select { |cop| cop.excluded_file?(file) }
+        excluding = native.fetch(config, []).select { |cop, is_for_target| !is_for_target || cop.excluded_file?(file) }
         lines << ['target', File.expand_path(file), configs.index { |c| c.equal?(config) },
-                  *excluding.map(&:cop_name).sort]
+                  *excluding.map { |cop, _| cop.cop_name }.sort]
       end
     end
 
