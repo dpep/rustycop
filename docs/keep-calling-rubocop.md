@@ -77,14 +77,12 @@ without it, RuboCop can't load `rustycop/takeover` and exits with 2, even with `
 The gain is in repeated runs. A first run is slow either way, as RuboCop runs the cops that RustyCop lacks. Their
 results are cached. These are CPU seconds on one machine, for two open-source Rails apps:
 
-<!-- TODO before the release: these are from a prototype. Measure again. -->
-
 | | mastodon | discourse |
 |---|---|---|
-| nothing changed, RuboCop alone | 5.4 | 14.6 |
-| nothing changed, handed over | 2.4 | 5.2 |
-| one file edited, RuboCop alone | 6.0 | 13.8 |
-| one file edited, handed over | 5.5 | 7.7 |
+| nothing changed, RuboCop alone | 10 | 14 |
+| nothing changed, handed over | 1.6 | 3.4 |
+| one file edited, RuboCop alone | 10 | 15 |
+| one file edited, handed over | 3.0 | 3.6 |
 
 RuboCop has to start before it can hand over, which takes around half a second. Running `rustycop` directly saves that.
 
