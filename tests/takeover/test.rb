@@ -134,6 +134,13 @@ test("without the program, RuboCop runs and says why, once") do |dir|
   equal([expected, 1], [[out, status], err.scan("because #{dir}/a.rb can't").size])
 end
 
+test("a program that doesn't know of the takeover gets RuboCop, not itself again") do |dir|
+  File.write("#{dir}/old", "#!/bin/sh\necho >> starts\n[ $(wc -l < starts) -lt 5 ] && exec bundle exec rubocop \"$@\"\n")
+  File.chmod(0o755, "#{dir}/old")
+  out, _, status = rubocop(dir, "a.rb", RUSTYCOP_PROGRAM: "#{dir}/old")
+  equal([1, 1, true], [starts(dir), status, out.include?("1 file inspected")])
+end
+
 test("a program that only uses RuboCop keeps it") do |dir|
   File.write("#{dir}/tool.rb", 'require "rubocop"; exit RuboCop::CLI.new.run(["a.rb"])')
   _, err, status = run(dir, "bundle", "exec", "ruby", "tool.rb")

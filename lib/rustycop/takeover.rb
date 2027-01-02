@@ -36,6 +36,9 @@ module Rustycop
       private
 
       def wanted?
+        # A program from before the takeover starts RuboCop without switching it off.
+        return false if ENV["RUSTYCOP_TAKEN_OVER"]
+
         ENV["RUSTYCOP_TAKEOVER"] != "off" && command? && (ARGV.grep(STAYS) + ARGV.grep(CORRECTS)).empty? && !stdin_read?
       end
 
