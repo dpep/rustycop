@@ -337,12 +337,30 @@ last_line:
   # Since 1.90 a comment counts on any line of an offense, and before only on its first.
   files:
     .rubocop.yml: |
+      require: ./tall_array.rb
       AllCops: {DisabledByDefault: true, SuggestExtensions: false}
-      Layout/ArrayAlignment: {Enabled: true}
+      House/TallArray: {Enabled: true}
+    # The project's own, as RuboCop has to run it.
+    tall_array.rb: |
+      module RuboCop
+        module Cop
+          module House
+            class TallArray < Base
+              MSG = 'One line, please.'
+
+              def on_array(node)
+                add_offense(node) unless node.single_line?
+              end
+            end
+          end
+        end
+      end
     a.rb: |
       a = [1,
         [2,
-         3]] # rubocop:disable Layout/ArrayAlignment
+         3]] # rubocop:disable House/TallArray
+      b = [1,
+           2]
 
 opaque_cop:
   # A cop that no one can find without running Ruby.
