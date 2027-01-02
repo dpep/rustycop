@@ -403,12 +403,14 @@ correction on any version, RuboCop's rounds would have been the same, and the fi
 the last version go into the report. When a first full run compares RuboCop with the cops' Ruby code, the corrected
 versions wait for the outcome, as most cops run here afterwards.
 
+**Redundant directives** go last, as in RuboCop's `add_redundant_disables`. Once nothing else changes, the stage that
+judges them takes out those that it can, and all rounds start again on that text, until there is nothing to take out.
+The child is asked about the new versions as well.
+
 **RuboCop corrects a file**, whole and from the original text, when
 
 - a cop that we lack has something to correct on some version, or fails;
 - a cop of a gem or the project may do something else while it corrects, by the methods that its code calls;
-- a directive turns out to be redundant, as `Lint/RedundantCopDisableDirective` corrects last and starts the rounds
-  again;
 - a directive switches on a cop that config has off;
 - a cop's own fixes conflict, or a cop fails or hands over;
 - a cop reports that corrects apart from its offenses, as `Lint/ScriptPermission` does with a `chmod`;

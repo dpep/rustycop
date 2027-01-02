@@ -76,6 +76,10 @@ pub(crate) fn redundant(
                 by_directive.last_mut().expect("just pushed")
             }
         };
+        let name = match name {
+            Name::Cop(cop) if cop == "all" => Name::All,
+            name => name,
+        };
         if !entry.1.contains(&name) {
             entry.1.push(name);
         }
@@ -419,9 +423,11 @@ impl Finder<'_> {
         let (mut start, mut end) = (span.start as usize, span.end as usize);
         let last = rest.last().map_or(end, |last| last.end as usize);
         let ends_its_line = text[last..].split('\n').next().is_none_or(is_blank);
-        let only_commas = rest
-            .windows(2)
-            .all(|pair| text[pair[0].end as usize..pair[1].start as usize].trim() == ",");
+        let only_commas = rest.windows(2).all(|pair| {
+            // `Style` is found in `Style/Alias`, so they may overlap.
+            let (a, b) = (pair[0].end as usize, pair[1].start as usize);
+            text[a.min(b)..a.max(b)].trim() == ","
+        });
         if ends_its_line && only_commas {
             start = edges.left(start, true);
             start = edges.back(start, |b| b == b',');

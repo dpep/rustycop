@@ -21,6 +21,8 @@ enum Step {
     Done(Box<FileReport>),
     /// What RuboCop's share of the cops says of its texts.
     Texts(Box<Texts>),
+    /// Our linter, on the text without directives that were redundant.
+    Cleaned(Box<Cleaned>),
     /// RuboCop's results for all of it. It lacks a cop, so it can't correct it.
     Whole(Box<OnlyHere>),
     /// RuboCop's corrections.
@@ -36,11 +38,23 @@ struct Texts {
     report: FileReport,
     /// The original, and what each round made of it once that is looked up.
     items: Vec<Item>,
+    /// How many of the corrected texts were settled before directives went.
+    settled: usize,
+}
+
+/// A file as RuboCop's `add_redundant_disables` has it before it starts again.
+struct Cleaned {
+    /// With the corrected offenses alone.
+    report: FileReport,
+    original: Vec<u8>,
+    /// All the corrected texts, this one last.
+    versions: Vec<Arc<str>>,
 }
 
 impl Texts {
     fn corrected(&self) -> &[Arc<str>] {
-        self.report.rewrite.as_ref().map_or(&[], |it| &it.versions)
+        let rewrite = self.report.rewrite.as_ref();
+        rewrite.map_or(&[], |it| &it.versions[self.settled..])
     }
 
     fn are_all(&self) -> bool {
@@ -137,6 +151,7 @@ impl Fallback<'_> {
                         self.summary.correcting += 1;
                     }
                     Step::Whole(_) => ask_about(&mut text, item),
+                    Step::Cleaned(_) => unreachable!("`complete` lints it"),
                     Step::Texts(texts) => {
                         texts
                             .items
@@ -156,7 +171,7 @@ impl Fallback<'_> {
                     continue;
                 }
                 let item = &mut items[i];
-                steps[i] = match std::mem::replace(&mut steps[i], Step::Done(Box::default())) {
+                let step = match std::mem::replace(&mut steps[i], Step::Done(Box::default())) {
                     Step::Done(_) => unreachable!("it waits for an answer"),
                     Step::Correct { original, lint } => {
                         let block = self.hear(&mut answers, item)?;
@@ -189,7 +204,12 @@ impl Fallback<'_> {
                             Step::Texts(texts)
                         }
                     }
+                    Step::Cleaned(_) => unreachable!("`complete` lints it"),
                 };
+                if matches!(step, Step::Cleaned(_)) {
+                    incomplete.push(i);
+                }
+                steps[i] = step;
                 if check.is_none() && show(&mut steps[..=i], &items).is_break() {
                     return Ok(());
                 }
@@ -206,7 +226,7 @@ impl Fallback<'_> {
                 self.keep_verdicts(check.finish(&candidates, cops_of), &facts);
                 shared = self.share(&facts);
             }
-            self.complete(&incomplete, &mut items, &mut steps, &shared, &facts, mode);
+            self.complete(incomplete, &mut items, &mut steps, &shared, &facts, mode)?;
         }
     }
 
@@ -247,7 +267,7 @@ impl Fallback<'_> {
             let report = item.native.and_then(|i| reports[i].take());
             let whole = item.whole.is_some() || report.is_none();
             let work = std::mem::replace(&mut item.work, Work::Nothing);
-            steps.push(match (report, work) {
+            let step = match (report, work) {
                 (report, Work::Ask(ask)) if whole => {
                     let ours = report.map(|report| {
                         let only_here = self.only_here(facts);
@@ -268,6 +288,7 @@ impl Fallback<'_> {
                     let texts = Texts {
                         report,
                         items: vec![original],
+                        settled: 0,
                     };
                     match why {
                         Some(why) => self.hand_over(item, &why, facts),
@@ -287,9 +308,13 @@ impl Fallback<'_> {
                     let settled = self.settle(item, known(work), &shared, facts, report);
                     self.judge(item, settled, mode, facts)
                 }
-            });
+            };
+            if matches!(step, Step::Cleaned(_)) {
+                incomplete.push(place);
+            }
+            steps.push(step);
         }
-        self.complete(&incomplete, &mut items, &mut steps, &shared, facts, mode);
+        self.complete(incomplete, &mut items, &mut steps, &shared, facts, mode)?;
         Ok(Files {
             items,
             shared,
@@ -297,8 +322,96 @@ impl Fallback<'_> {
         })
     }
 
-    /// Looks up the corrected texts of some files, and settles those that wait for nothing.
+    /// Brings files as far as they get without RuboCop.
     fn complete(
+        &mut self,
+        mut places: Vec<usize>,
+        items: &mut [Item],
+        steps: &mut [Step],
+        shared: &[Shared],
+        facts: &Facts,
+        mode: Correcting,
+    ) -> Result<(), Failed> {
+        while !places.is_empty() {
+            self.lint_cleaned(&places, items, steps, facts, mode)?;
+            self.look_up_corrected(&places, items, steps, shared, facts, mode);
+            places.retain(|&place| matches!(steps[place], Step::Cleaned(_)));
+        }
+        Ok(())
+    }
+
+    fn lint_cleaned(
+        &mut self,
+        places: &[usize],
+        items: &[Item],
+        steps: &mut [Step],
+        facts: &Facts,
+        mode: Correcting,
+    ) -> Result<(), Failed> {
+        let (mut targets, mut files) = (Vec::new(), Vec::new());
+        for &place in places {
+            let Step::Cleaned(_) = &steps[place] else {
+                continue;
+            };
+            let step = std::mem::replace(&mut steps[place], Step::Done(Box::default()));
+            if let Step::Cleaned(file) = step {
+                targets.push(Target {
+                    text: file.versions.last().cloned(),
+                    ..items[place].target.clone()
+                });
+                files.push((place, *file));
+            }
+        }
+        if files.is_empty() {
+            return Ok(());
+        }
+        let mut reports = Vec::with_capacity(files.len());
+        let mut each = |_, report| {
+            reports.push(report);
+            ControlFlow::Continue(())
+        };
+        let request = self.settings.request;
+        self.linter
+            .lint(&targets, request, &mut each)
+            .map_err(Failed::Native)?;
+        for ((place, file), mut report) in files.into_iter().zip(reports) {
+            let item = &items[place];
+            let Cleaned {
+                report: before,
+                original,
+                mut versions,
+            } = file;
+            let settled = versions.len() - 1;
+            versions.extend(report.rewrite.take().into_iter().flat_map(|it| it.versions));
+            let last = versions.last().expect("the cleaned one at least");
+            report.rewrite = Some(Rewrite {
+                original,
+                new: last.as_bytes().into(),
+                versions,
+            });
+            steps[place] = match self.obstacle(item, &report, mode, facts) {
+                Some(why) => self.hand_over(item, &why, facts),
+                None => {
+                    let offenses = std::mem::take(&mut report.offenses);
+                    report.offenses = before.offenses;
+                    report.offenses.extend(offenses);
+                    Step::Texts(Box::new(Texts {
+                        report,
+                        // Its original is looked at already.
+                        items: vec![Item {
+                            work: Work::Nothing,
+                            ..item.clone()
+                        }],
+                        settled,
+                    }))
+                }
+            };
+        }
+        Ok(())
+    }
+
+    /// Looks up the corrected texts of some files, and settles those that wait for nothing.
+    fn look_up_corrected(
         &mut self,
         places: &[usize],
         items: &mut [Item],
@@ -312,11 +425,13 @@ impl Fallback<'_> {
             let Step::Texts(texts) = &steps[place] else {
                 continue;
             };
-            let texts = texts.corrected();
+            let (texts, settled) = (texts.corrected(), texts.settled);
             for (round, text) in texts.iter().enumerate() {
-                let (list, which) = match round + 1 == texts.len() {
-                    true => (&mut last, Text::Last),
-                    false => (&mut passing, Text::Passing(round)),
+                let is_last = round + 1 == texts.len();
+                let list = if is_last { &mut last } else { &mut passing };
+                let which = Text::Corrected {
+                    number: settled + round,
+                    is_last,
                 };
                 let item = self.corrected_item(&items[place], text, which, shared, facts, mode);
                 list.push((place, item));
@@ -367,7 +482,9 @@ impl Fallback<'_> {
         let shared = &shared[item.group.expect("our linter's files have one")];
         let (work, mut cops) = self.look_up_share(&corrected, shared, facts, text.as_bytes());
         corrected.work = work;
-        if let (Text::Passing(_), Some(cops)) = (which, &mut cops) {
+        if which.is_passing()
+            && let Some(cops) = &mut cops
+        {
             cops.retain(|cop| may_correct(cop, &item.target, facts, mode));
             if cops.is_empty() {
                 corrected.work = Work::Nothing;
@@ -448,10 +565,15 @@ impl Fallback<'_> {
         facts: &Facts,
     ) -> Step {
         match settled {
-            Settled::Done(report) => match left_to_correct(&report.offenses, mode) {
-                Some(why) => self.hand_over(item, &why, facts),
-                None => Step::Done(Box::new(report)),
-            },
+            Settled::Done(mut report) => {
+                if let Some(text) = report.remove_directives(mode) {
+                    return self.cleaned(item, report, text, facts);
+                }
+                match left_to_correct(&report.offenses, mode) {
+                    Some(why) => self.hand_over(item, &why, facts),
+                    None => Step::Done(Box::new(report)),
+                }
+            }
             Settled::Again(ours) => match self.look_up(item, Part::Whole, facts) {
                 Work::Ask(ask) => self.whole(item, ours, ask, facts),
                 work => {
@@ -460,6 +582,28 @@ impl Fallback<'_> {
                 }
             },
         }
+    }
+
+    fn cleaned(
+        &mut self,
+        item: &Item,
+        mut report: FileReport,
+        text: Arc<str>,
+        facts: &Facts,
+    ) -> Step {
+        let (original, mut versions) = match report.rewrite.take() {
+            Some(rewrite) => (rewrite.original, rewrite.versions),
+            None => (self.bytes(item), Vec::new()),
+        };
+        if original == text.as_bytes() || versions.contains(&text) {
+            return self.hand_over(item, "the corrections go round in circles", facts);
+        }
+        versions.push(text);
+        Step::Cleaned(Box::new(Cleaned {
+            report,
+            original,
+            versions,
+        }))
     }
 
     fn whole(&self, item: &mut Item, ours: OnlyHere, ask: Box<Ask>, facts: &Facts) -> Step {

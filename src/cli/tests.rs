@@ -1221,6 +1221,38 @@ fn a_file_is_corrected_once_it_is_known_to_be_ours_alone() {
     assert!(err.contains(why), "{err}");
 }
 
+/// Expected is what RuboCop makes of it.
+#[test]
+fn redundant_directives_go_once_all_else_is_corrected() {
+    let config = "AllCops: {DisabledByDefault: true, SuggestExtensions: false}\n\
+                  Layout/SpaceInsideParens: {Enabled: true}\nStyle/StringLiterals: {Enabled: true}\n\
+                  Lint/RedundantCopDisableDirective: {Enabled: true}\n\
+                  Lint/RedundantCopEnableDirective: {Enabled: true}\n";
+    let code = "x = (\"a\" ) # rubocop:disable Style/StringLiterals, Style/Alias -- why\n\n\
+                # rubocop:disable Style/StringLiterals\ny = 1\n# rubocop:enable Style/StringLiterals\n";
+    let files = [(".rubocop.yml", config), ("a.rb", code)];
+    let project = Project::new("redundant", files.map(|(path, text)| (path, text.into())));
+    let linter = Native::with_plugins(Vec::new());
+    let (status, out, err) = project.run("-a -f emacs", "", &linter);
+    assert_eq!((status, &*err), (0, ""));
+    let found: Vec<&str> = out
+        .lines()
+        .map(|line| line.split_once("a.rb:").unwrap().1)
+        .collect();
+    let redundant = "W: [Corrected] Lint/RedundantCopDisableDirective: Unnecessary disabling of";
+    let expected = [
+        "1:9: C: [Corrected] Layout/SpaceInsideParens: Space inside parentheses detected.",
+        &format!("1:51: {redundant} `Style/Alias`."),
+        &format!("3:1: {redundant} `Style/StringLiterals`."),
+        "4:18: W: [Corrected] Lint/RedundantCopEnableDirective: Unnecessary enabling of \
+         Style/StringLiterals.",
+    ];
+    assert_eq!(found, expected);
+    let left = std::fs::read_to_string(format!("{}/a.rb", project.root)).unwrap();
+    let corrected = "x = (\"a\") # rubocop:disable Style/StringLiterals, -- why\n\ny = 1\n";
+    assert_eq!(left, corrected);
+}
+
 #[test]
 fn a_cop_that_only_a_directive_switches_on_is_not_forgotten() {
     let config = "AllCops: {DisabledByDefault: true, SuggestExtensions: false}\n\

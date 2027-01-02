@@ -654,6 +654,7 @@ impl Run<'_> {
             check_directives: options.selection.only.is_none(),
             except: options.selection.except.clone(),
             correcting: options.correcting,
+            is_alone: false,
         };
         let facts = todo.as_mut().map(|(_, facts)| &mut **facts);
         let mut summary = None;
@@ -664,7 +665,7 @@ impl Run<'_> {
         let mut reports = Vec::new();
         let mut linted = Ok(());
         if purpose.is_none() && !options.no_fallback {
-            linted = linter.lint(&targets, &request, &mut |index, mut report| {
+            linted = linter.lint(&targets, &alone(&request), &mut |index, mut report| {
                 if options.correcting.is_some() {
                     // Its corrections count too.
                     let may_lack_cops = targets[index].cops.config.may_have_unknown_cops();
@@ -861,7 +862,7 @@ impl Run<'_> {
             }
             (listener.each)(target, report)
         };
-        let result = self.linter.lint(targets, request, &mut each);
+        let result = self.linter.lint(targets, &alone(request), &mut each);
         result.map_err(|message| Stop::Message(format!("Error: {message}")))
     }
 
@@ -1157,6 +1158,14 @@ fn create(path: &str) -> Result<std::fs::File, Stop> {
                 "Error: cannot write to {path}, which --out names: {error}"
             ))
         })
+}
+
+/// For when nobody but our linter looks at the files.
+fn alone(request: &Request) -> Request {
+    Request {
+        is_alone: true,
+        ..request.clone()
+    }
 }
 
 /// Prints what loading config brought up, and adds it to `said`.

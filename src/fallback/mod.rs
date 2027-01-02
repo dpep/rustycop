@@ -215,10 +215,18 @@ enum Text {
     /// As it is on disk.
     #[default]
     Original,
-    /// After a round, the last one not included. Only corrections matter there.
-    Passing(usize),
-    /// What the corrections lead to.
-    Last,
+    /// After some corrections.
+    Corrected {
+        number: usize,
+        /// Otherwise only corrections matter there.
+        is_last: bool,
+    },
+}
+
+impl Text {
+    fn is_passing(self) -> bool {
+        matches!(self, Text::Corrected { is_last: false, .. })
+    }
 }
 
 impl Item {
@@ -226,8 +234,7 @@ impl Item {
     fn id(&self) -> Cow<'_, str> {
         match self.text {
             Text::Original => Cow::Borrowed(&self.target.path),
-            Text::Passing(round) => format!("{}//{round}", self.target.path).into(),
-            Text::Last => format!("{}//", self.target.path).into(),
+            Text::Corrected { number, .. } => format!("{}//{number}", self.target.path).into(),
         }
     }
 }
@@ -1266,7 +1273,7 @@ impl<'a> Fallback<'a> {
         let is_same = || Digest::default().add(self.bytes(item)).text() == ask.content;
         if self.cache.is_on()
             && !self.without_ruby
-            && !matches!(item.text, Text::Passing(_))
+            && !item.text.is_passing()
             && let Some(text) = record.write()
             && is_same()
         {
@@ -1528,7 +1535,7 @@ fn question(text: &mut String, item: &Item, ask: &Ask) {
         (Text::Original, _) | (_, None) => Vec::new(),
         (_, Some(corrected)) => vec!["version", &id, path, corrected],
     };
-    let passes = matches!(item.text, Text::Passing(_));
+    let passes = item.text.is_passing();
     let partly = ask.partly.as_ref();
     let is_less = |block: &Block| passes || !block.here.is_empty() || !block.idle.is_empty();
     let (mode, cops) = match (partly.filter(|partly| is_less(&partly.block)), &ask.part) {

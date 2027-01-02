@@ -1,7 +1,7 @@
 //! Between the command line and the engine: one file in, its offenses out.
 
 use crate::config::{CopMask, CopSet, PluginConfig, Value};
-use crate::cop::{Allowed, CopDef, Plugin, Severity};
+use crate::cop::{Allowed, CopDef, Fixer, Plugin, Severity};
 use crate::directive::{Directives, Found, Judge, REDUNDANT_DISABLE, redundant};
 use crate::engine::{
     ActiveCop, CopError, Correcting, Correction, Edit, Failure, HandedOver, Location, Plans,
@@ -43,6 +43,8 @@ pub(crate) struct Request {
     pub(crate) except: Vec<String>,
     /// Correct the files, as far as we can. Nothing is written.
     pub(crate) correcting: Option<Correcting>,
+    /// No other linter adds to the reports, so directives can be judged, and removed.
+    pub(crate) is_alone: bool,
 }
 
 pub(crate) trait Linter: Sync {
@@ -96,6 +98,8 @@ pub(crate) struct FileReport {
     pub(crate) unsupported: Option<String>,
     /// The file's directives, if `Lint/RedundantCopDisableDirective` is on.
     pub(crate) unjudged: Option<Box<Unjudged>>,
+    /// The text without the redundant ones, if they are to be removed and can be.
+    pub(crate) cleaned: Option<Arc<str>>,
     /// The file's new text. `offenses` are what is left in it, and what was corrected.
     pub(crate) rewrite: Option<Rewrite>,
     /// Why RuboCop has to correct the file. The report is then of the file as it was.
@@ -125,15 +129,16 @@ pub(crate) fn left_to_correct(offenses: &[Offense], correcting: Correcting) -> O
     if offenses.iter().any(|offense| *offense.cop == *SYNTAX) {
         return None;
     }
-    let is_left = |offense: &&Offense| {
-        let is_safe = || offense.correction.as_ref().is_none_or(|fix| fix.safe);
-        let is_corrected = offense.correctable && (correcting == Correcting::All || is_safe());
-        offense.corrected.is_none()
-            && offense.suppressed.is_none()
-            && (is_corrected || QUIET_ABOUT_CORRECTING.contains(&&*offense.cop))
-    };
-    let offense = offenses.iter().find(is_left)?;
+    let offense = offenses.iter().find(|o| is_left(o, correcting))?;
     Some(format!("{} corrects them", offense.cop))
+}
+
+fn is_left(offense: &Offense, correcting: Correcting) -> bool {
+    let is_safe = || offense.correction.as_ref().is_none_or(|fix| fix.safe);
+    let is_corrected = offense.correctable && (correcting == Correcting::All || is_safe());
+    offense.corrected.is_none()
+        && offense.suppressed.is_none()
+        && (is_corrected || QUIET_ABOUT_CORRECTING.contains(&&*offense.cop))
 }
 
 impl FileReport {
@@ -149,6 +154,40 @@ impl FileReport {
         if let Some(unjudged) = self.unjudged.take() {
             unjudged.judge(self, ran, may_have_unknown_cops);
         }
+    }
+
+    /// The text to go on from, if only directives are left to correct. Then just the
+    /// corrected offenses stay, as in RuboCop's `add_redundant_disables`.
+    pub(crate) fn remove_directives(&mut self, correcting: Correcting) -> Option<Arc<str>> {
+        if !self.errors.is_empty() {
+            return None;
+        }
+        let cleaned = self.cleaned.take()?;
+        let (removed, others): (Vec<Offense>, Vec<Offense>) = std::mem::take(&mut self.offenses)
+            .into_iter()
+            .partition(|offense| {
+                *offense.cop == *REDUNDANT_DISABLE
+                    && offense.corrected.is_none()
+                    && is_left(offense, correcting)
+            });
+        if left_to_correct(&others, correcting).is_some() {
+            self.offenses = others.into_iter().chain(removed).collect();
+            return None;
+        }
+        let line = |offense: &Offense| -> Arc<str> {
+            let index = offense.at.start_line as usize - 1;
+            self.text.split('\n').nth(index).unwrap_or_default().into()
+        };
+        let removed: Vec<Offense> = removed
+            .into_iter()
+            .map(|offense| Offense {
+                corrected: Some(line(&offense)),
+                ..offense
+            })
+            .collect();
+        let corrected = others.into_iter().filter(|o| o.corrected.is_some());
+        self.offenses = corrected.chain(removed).collect();
+        Some(cleaned)
     }
 
     /// Whether the cop is among `errors`.
@@ -222,6 +261,8 @@ pub(crate) struct Unjudged {
     mask: CopMask,
     except: Vec<String>,
     ignore_directives: bool,
+    /// Unless the text can't be corrected here.
+    correcting: Option<Correcting>,
 }
 
 #[derive(Clone, Debug)]
@@ -429,7 +470,8 @@ impl Native {
         }
     }
 
-    /// Lints and corrects until nothing changes.
+    /// Lints and corrects until nothing changes. Directives that are then redundant go too,
+    /// if nobody else has a say, and all starts again.
     fn correct(
         &self,
         worker: &mut Worker,
@@ -438,41 +480,47 @@ impl Native {
         request: &Request,
         original: Vec<u8>,
     ) -> Result<FileReport, String> {
+        let may_lack_cops = target.cops.config.may_have_unknown_cops();
         let mut versions: Vec<Arc<str>> = Vec::new();
         let mut corrected = Vec::new();
-        let mut version = self.version(worker, plans, target, request, original.clone())?;
         let why = loop {
-            if let Some(why) = version.why_left() {
-                break why;
-            }
-            let Round::Corrected(text) = version.round else {
-                let mut report = version.report;
-                if let Some(last) = versions.last() {
-                    if report.has_syntax_error() || report.unsupported.is_some() {
-                        break "the corrected code doesn't parse".into();
-                    }
-                    corrected.append(&mut report.offenses);
-                    report.offenses = corrected;
-                    report.rewrite = Some(Rewrite {
-                        original,
-                        new: last.as_bytes().into(),
-                        versions,
-                    });
-                }
-                return Ok(report);
+            let from = versions.len();
+            let bytes = versions
+                .last()
+                .map_or(&original[..], |text| text.as_bytes());
+            let bytes = bytes.to_vec();
+            let rounds = self.rounds(worker, plans, target, request, bytes, &mut versions)?;
+            let mut report = match rounds {
+                Ok(report) => report,
+                Err(why) => break why,
             };
-            let is_known = |known: &[u8]| known == text.as_bytes();
-            if is_known(&original) || versions.iter().any(|known| is_known(known.as_bytes())) {
-                break "the corrections go round in circles".into();
+            if from > 0 && report.unsupported.is_some() {
+                break CORRECTED_IS_BROKEN.into();
             }
-            if versions.len() == MOST_ROUNDS {
-                break "the corrections don't come to an end".into();
+            corrected.append(&mut report.offenses);
+            report.offenses = std::mem::take(&mut corrected);
+            if let Some(correcting) = request.correcting.filter(|_| request.is_alone) {
+                report.judge_directives(&|cop| self.has(cop), may_lack_cops);
+                if report.handed_over.is_empty()
+                    && let Some(text) = report.remove_directives(correcting)
+                {
+                    let is_known = |known: &[u8]| known == text.as_bytes();
+                    if is_known(&original) || versions.iter().any(|it| is_known(it.as_bytes())) {
+                        break CIRCLES.into();
+                    }
+                    corrected = report.offenses;
+                    versions.push(text);
+                    continue;
+                }
             }
-            let offenses = version.report.offenses.into_iter();
-            corrected.extend(offenses.filter(|offense| offense.corrected.is_some()));
-            let bytes = text.as_bytes().into();
-            versions.push(text.into());
-            version = self.version(worker, plans, target, request, bytes)?;
+            if let Some(last) = versions.last() {
+                report.rewrite = Some(Rewrite {
+                    original,
+                    new: last.as_bytes().into(),
+                    versions,
+                });
+            }
+            return Ok(report);
         };
         let as_it_was = Request {
             correcting: None,
@@ -483,6 +531,50 @@ impl Native {
             left: Some(why),
             ..version.report
         })
+    }
+
+    /// RuboCop's `do_inspection_loop`: what is left and what was corrected, or why that is
+    /// RuboCop's to do. Adds what each round made of the text to `versions`.
+    fn rounds(
+        &self,
+        worker: &mut Worker,
+        plans: &Plans<usize>,
+        target: &Target,
+        request: &Request,
+        original: Vec<u8>,
+        versions: &mut Vec<Arc<str>>,
+    ) -> Result<Result<FileReport, String>, String> {
+        let before = versions.len();
+        let mut corrected = Vec::new();
+        let mut version = self.version(worker, plans, target, request, original.clone())?;
+        loop {
+            if let Some(why) = version.why_left() {
+                return Ok(Err(why));
+            }
+            let Round::Corrected(text) = version.round else {
+                let mut report = version.report;
+                let is_broken = report.has_syntax_error() || report.unsupported.is_some();
+                if versions.len() > before && is_broken {
+                    return Ok(Err(CORRECTED_IS_BROKEN.into()));
+                }
+                corrected.append(&mut report.offenses);
+                report.offenses = corrected;
+                return Ok(Ok(report));
+            };
+            let is_known = |known: &[u8]| known == text.as_bytes();
+            let mut known = versions[before..].iter();
+            if is_known(&original) || known.any(|known| is_known(known.as_bytes())) {
+                return Ok(Err(CIRCLES.into()));
+            }
+            if versions.len() - before == MOST_ROUNDS {
+                return Ok(Err("the corrections don't come to an end".into()));
+            }
+            let offenses = version.report.offenses.into_iter();
+            corrected.extend(offenses.filter(|offense| offense.corrected.is_some()));
+            let bytes = text.as_bytes().into();
+            versions.push(text.into());
+            version = self.version(worker, plans, target, request, bytes)?;
+        }
     }
 
     /// Lints a version of a file.
@@ -524,7 +616,8 @@ impl Native {
         }
         let source = worker.ast().source();
         let round = std::mem::take(&mut report.round);
-        let obstacle = if source.has_crlf() || source.is_binary() {
+        let changes_bytes = source.has_crlf() || source.is_binary();
+        let obstacle = if changes_bytes {
             Some("their line endings or encoding would change")
         } else if directives
             .opted_in()
@@ -568,6 +661,7 @@ impl Native {
                 mask,
                 except: request.except.clone(),
                 ignore_directives: request.ignore_directives,
+                correcting: request.correcting.filter(|_| !changes_bytes),
             }));
         }
         Ok(Version {
@@ -578,6 +672,8 @@ impl Native {
     }
 }
 
+const CIRCLES: &str = "the corrections go round in circles";
+const CORRECTED_IS_BROKEN: &str = "the corrected code doesn't parse";
 /// RuboCop's `MAX_ITERATIONS`.
 const MOST_ROUNDS: usize = 200;
 
@@ -632,12 +728,13 @@ impl Unjudged {
             ..
         } = self;
         let registry = cops.config.registry();
+        let (corrected, left): (Vec<&Offense>, Vec<&Offense>) =
+            out.offenses.iter().partition(|o| o.corrected.is_some());
         // Those that the report will drop don't count.
-        let mut seen = BTreeSet::new();
-        let found: Vec<Found<'_>> = out
-            .offenses
+        let mut seen: BTreeSet<_> = corrected.iter().map(|o| o.identity()).collect();
+        let found: Vec<Found<'_>> = left
             .iter()
-            .filter(|offense| seen.insert(offense.identity()) && offense.corrected.is_none())
+            .filter(|offense| seen.insert(offense.identity()))
             .map(|offense| Found {
                 cop: &offense.cop,
                 first_line: offense.at.start_line,
@@ -663,20 +760,30 @@ impl Unjudged {
         let is = |key: &str, value: bool| options.get(key) == Some(&Value::Bool(value));
         let corrects = !is("AutoCorrect", false);
         let severity = cops.config.severity(REDUNDANT_DISABLE);
+        let safe = !is("Safe", false) && !is("SafeAutoCorrect", false);
         let cop: Arc<str> = REDUNDANT_DISABLE.into();
+        let new_fixer = || Fixer::new(source.text().len() as u32);
+        let applies = |mode: &Correcting| safe || *mode == Correcting::All;
+        let mut fixes = self.correcting.filter(applies).map(|_| new_fixer());
         for found in redundant {
             let at = location(source, found.at);
             let fix = found.fix.filter(|_| corrects);
+            let suppressed = suppression(&cop, at, directives, self.ignore_directives);
+            if let (Some((span, text)), None) = (fix, &suppressed) {
+                let mut one = new_fixer();
+                one.replace(span, text);
+                fixes = fixes.and_then(|mut all| all.absorb(one).is_ok().then_some(all));
+            }
             out.offenses.push(Offense {
                 cop: cop.clone(),
                 message: found.message,
                 severity: severity.unwrap_or(Severity::Warning),
-                suppressed: suppression(&cop, at, directives, self.ignore_directives),
+                suppressed,
                 at,
                 correctable: fix.is_some(),
                 corrected: None,
                 correction: fix.map(|(span, text)| Correction {
-                    safe: !is("Safe", false) && !is("SafeAutoCorrect", false),
+                    safe,
                     edits: vec![Edit {
                         at: location(source, span),
                         replacement: text.into(),
@@ -684,6 +791,9 @@ impl Unjudged {
                 }),
             });
         }
+        out.cleaned = fixes
+            .filter(|fixes| !fixes.is_empty())
+            .map(|fixes| fixes.apply(source.text()).into());
         if out.text.is_empty() {
             out.text = source.text().into();
         }

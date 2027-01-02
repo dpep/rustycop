@@ -536,6 +536,14 @@ correct:
           end
           return b
       end
+    app/two_rounds.rb: |
+      # frozen_string_literal: true
+
+      def two_rounds(list)
+        if list
+          puts list.map{|x| x.to_s }
+        end
+      end
     app/unsafe.rb: |
       # frozen_string_literal: true
 
@@ -559,6 +567,23 @@ correct:
 
       foo 1  # rubocop:disable Layout/LineLength
       foo "x" # rubocop:disable Style/StringLiterals
+    app/redundant_pair.rb: |
+      # frozen_string_literal: true
+
+      foo("x" ) # rubocop:disable Layout/LineLength -- Was long.
+
+      # rubocop:disable Style/StringLiterals, Style/Semicolon
+      foo 'x'
+      # rubocop:enable Style/StringLiterals, Style/Semicolon
+      foo "y" # rubocop:disable Style/StringLiterals, Layout/LineLength
+      sleep 1 # rubocop:disable House/NoSleep, Style/Alias
+      # rubocop:disable all
+      foo 2
+    app/redundant_names.rb: |
+      # frozen_string_literal: true
+
+      foo 1 # rubocop:disable Metrics, all, Style/StringLiterals
+      foo "x" # rubocop:disable Style, Style/Alias, Layout/LineLength
     app/moody.rb: |
       # frozen_string_literal: true
 
@@ -576,6 +601,7 @@ correct:
     - [-a, -x]
     - [-a, --fail-level, autocorrect, --cache, "false"]
     - [-A, app/rounds.rb, app/clean.rb]
+    - [-A, app/two_rounds.rb]
     - [-a, --only, "Style/StringLiterals,House/NoSleep"]
     - [-a, -f, clang, --cache, "false"]
     - [-A, -f, progress, --cache, "false"]
