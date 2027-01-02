@@ -98,6 +98,8 @@ pub(crate) struct CopSet {
     /// Each list a cop must pass.
     by_cop: Vec<Vec<usize>>,
     preview: bool,
+    /// What `retain` made this from.
+    whole: Option<Arc<CopSet>>,
 }
 
 #[derive(Clone, Debug)]
@@ -119,6 +121,7 @@ impl CopSet {
             lists: Vec::new(),
             by_cop: Vec::new(),
             preview: selection.previews(&config),
+            whole: None,
             config: config.clone(),
         };
         let mut pattern_ids = HashMap::new();
@@ -189,6 +192,7 @@ impl CopSet {
     /// The same without the cops that `keep` turns down, whatever switches them on.
     pub(crate) fn retain(&self, keep: impl Fn(&str) -> bool) -> Self {
         let mut set = self.clone();
+        set.whole.get_or_insert_with(|| Arc::new(self.clone()));
         let registry = self.config.registry();
         let is_kept = |index: &usize| keep(registry.name(*index));
         for mask in [&mut set.available, &mut set.enabled] {
@@ -197,6 +201,11 @@ impl CopSet {
             *mask = kept;
         }
         set
+    }
+
+    /// With the cops that `retain` left out, if any.
+    pub(crate) fn whole(&self) -> Option<&Arc<Self>> {
+        self.whole.as_ref()
     }
 
     /// Undoes what the command line has left out, for these cops.

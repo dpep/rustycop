@@ -60,6 +60,8 @@
   statement.
 - `Style/SymbolArray` keeps what follows a continued line in `%I`, and `Layout/HeredocIndentation` has the whole text of
   a heredoc whose last line starts another, for targets below Ruby 3.3.
+- `--no-fallback` no longer calls a `rubocop:disable` comment unnecessary if it is for a cop that only RuboCop has, in
+  projects with a version of rubocop-rspec or rubocop-rails that RustyCop matches in part.
 
 ## 0.0.3 (2027-01-02)
 

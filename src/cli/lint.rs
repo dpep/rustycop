@@ -686,6 +686,11 @@ impl Native {
             && runs(REDUNDANT_DISABLE)
             && let Ok(source) = Source::new(path, source.raw().to_vec())
         {
+            // Cops that are left out here may still find something.
+            let (cops, mask) = match cops.whole() {
+                Some(whole) => (whole, whole.for_file(path, directives.opted_in())),
+                None => (cops, mask),
+            };
             out.unjudged = Some(Box::new(Unjudged {
                 source,
                 directives,

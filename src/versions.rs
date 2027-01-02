@@ -309,7 +309,7 @@ fn read(table: &'static str, reference: &str) -> Vec<Version> {
 mod tests {
     use super::*;
     use crate::cli::lint::Native;
-    use crate::config::Registry;
+    use crate::config::{Config, Registry, Selection};
 
     const SAMPLE: &str = "\
 reference\t1.93.0\t-
@@ -422,6 +422,37 @@ format\temacs\t1.92.0
         ];
         std::fs::remove_dir_all(&root).unwrap();
         assert_eq!(found, [true, true, false, false, false, false]);
+    }
+
+    /// A cop that is left out may still have found what a comment suppresses.
+    #[test]
+    fn directives_for_cops_that_are_left_out_stay() {
+        let alias = crate::cops::all()
+            .into_iter()
+            .filter(|cop| cop.name == "Style/Alias");
+        let native = Native::new(alias);
+        let cops = CopSet::new(Config::from_yaml("").unwrap(), &Selection::default());
+        let target = Target {
+            path: "/a.rb".into(),
+            cops: cops.unwrap().into(),
+            text: Some("a # rubocop:disable Style/For\nb # rubocop:disable Style/Alias\n".into()),
+        };
+        let request = Request {
+            check_directives: true,
+            ..Request::default()
+        };
+        let mut found = Vec::new();
+        let result = native.lint(
+            &only_cops_of(&native, &[target]),
+            &request,
+            &mut |_, mut report| {
+                report.judge_directives(&|cop| native.has(cop), false);
+                found.extend(report.offenses.into_iter().map(|offense| offense.message));
+                ControlFlow::Continue(())
+            },
+        );
+        result.unwrap();
+        assert_eq!(found, ["Unnecessary disabling of `Style/Alias`."]);
     }
 
     /// `rubocop` hands over in the versions that we know.
