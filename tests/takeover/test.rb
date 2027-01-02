@@ -70,6 +70,7 @@ test("options, formats and exit codes", "with space.rb" => "y = 1\n") do |dir|
   same(dir, "-f", "emacs", "--parallel")
   same(dir, "--cache", "false", "--color")
   same(dir, "missing.rb", error: true)
+  same(dir, "--max-offenses-per-cop", "1")
   same(dir, "--nope", error: true)
   same(dir, "-c", "missing.yml", error: true)
   same(dir, "-L")
@@ -78,7 +79,6 @@ end
 test("what rustycop lacks comes back to this RuboCop, and ends there") do |dir|
   same(dir, "-f", "markdown", "a.rb")
   same(dir, "-f", "RuboCop::Formatter::TapFormatter", "a.rb")
-  same(dir, "--max-offenses-per-cop", "1", "a.rb")
 end
 
 test("RuboCop keeps what it does better") do |dir|

@@ -12,7 +12,7 @@ that this page says to do without.
 ## When to run what
 
 ```sh
-git diff --name-only --diff-filter=d -z HEAD -- '*.rb' | xargs -0r rustycop --force-exclusion   # what you changed
+rustycop --changed                   # what you changed since the last commit
 rustycop -a app/models/user.rb       # correct what is safe to correct
 rustycop -f offenses                 # the whole project: a count per cop
 rustycop --only Style/For            # then one cop at a time
@@ -20,15 +20,16 @@ rustycop --explain Style/For         # what a cop wants, and why it is on or off
 ```
 
 - **While you edit**, leave linting to the hooks if there are any. They tell you of your own edits only.
-- **Name new files yourself**: git doesn't list those it doesn't track yet.
+- **`--changed` includes new files**, unless git ignores them. For a whole branch, `--changed=main`.
+- **Too much output?** `--max-offenses-per-cop 5` shows a few of each cop, and stderr says how many more there are.
 - **When the edits are done**, run `-a` on the files you changed, read them again, and fix what is left by hand. Not in
   between: it rewrites files that you are about to edit.
 - **Don't use `-A` unless asked.** It may change what the code does.
 - **`--no-fallback` never starts Ruby**, so it always answers fast. It names the cops that it couldn't run. Use it for a
   quick look, not as the last check.
 
-A run can take some seconds, as cops that exist only in Ruby start RuboCop. The next run knows the results. `--changed`,
-`--max-offenses-per-cop` and `--server` always start RuboCop, so do without them.
+A run can take some seconds, as cops that exist only in Ruby start RuboCop. The next run knows the results. Do without
+`--server`, which leaves the whole run to RuboCop.
 
 ## Exit codes
 

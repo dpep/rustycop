@@ -80,6 +80,7 @@ const FLAGS: &[Flag] = &[
     flag("ignore-disable-comments", None, Nothing, Yes, "Report offenses that directives disable"),
     flag("config", Some('c'), Value, Yes, "FILE  Use this config for every file"),
     flag("force-default-config", None, Nothing, Yes, "Ignore the project's config"),
+    flag("changed", None, Maybe, Yes, "REVISION  Inspect only files that differ from this git revision (default: HEAD), and untracked ones"),
     flag("ignore-parent-exclusion", None, Nothing, Yes, "Don't inherit AllCops/Exclude from parent directories"),
     flag("ignore-unrecognized-cops", None, Nothing, Yes, "Allow unknown cops in config"),
     flag("force-exclusion", None, Nothing, Yes, "Apply excludes to files named here too"),
@@ -94,6 +95,8 @@ const FLAGS: &[Flag] = &[
     flag("display-style-guide", Some('S'), Nothing, Yes, "Add style guide links to messages"),
     flag("display-only-fail-level-offenses", None, Nothing, Yes, "Leave out offenses below the fail level"),
     flag("display-only-correctable", None, Nothing, Yes, "Show only correctable offenses"),
+    flag("display-only-safe-correctable", None, Nothing, Yes, "Show only offenses that are safe to correct"),
+    flag("max-offenses-per-cop", None, Value, Yes, "COUNT  Show at most this many offenses of each cop"),
     flag("display-suppressed", None, Nothing, Yes, "Show offenses that directives disable"),
     flag("display-time", None, Nothing, Yes, "Print the elapsed time"),
     flag("stderr", None, Nothing, Yes, "Write results to stderr"),
@@ -112,10 +115,7 @@ const FLAGS: &[Flag] = &[
     flag("claude-hook", None, Nothing, Yes, "How Claude Code has its edits linted, see docs/claude-code.md"),
     flag("raise-cop-error", None, Nothing, RunsRuboCop, ""),
     flag("editor-mode", None, Nothing, RunsRuboCop, ""),
-    flag("changed", None, Maybe, RunsRuboCop, ""),
     flag("display-only-failed", None, Nothing, RunsRuboCop, ""),
-    flag("display-only-safe-correctable", None, Nothing, RunsRuboCop, ""),
-    flag("max-offenses-per-cop", None, Value, RunsRuboCop, ""),
     flag("list-enabled-cops-for", None, Value, RunsRuboCop, ""),
     flag("init", None, Nothing, RunsRuboCop, ""),
     flag("debug", Some('d'), Nothing, RunsRuboCop, ""),
@@ -128,7 +128,6 @@ const FLAGS: &[Flag] = &[
     flag("stop-server", None, Nothing, RunsRuboCop, ""),
     flag("server-status", None, Nothing, RunsRuboCop, ""),
     flag("no-detach", None, Nothing, RunsRuboCop, ""),
-    flag("report-unused-todo-entries", None, Nothing, RunsRuboCop, ""),
     flag("autocorrect", Some('a'), Nothing, Yes, "Correct offenses, safe ones only"),
     flag("autocorrect-all", Some('A'), Nothing, Yes, "Correct offenses"),
     flag("auto-correct", None, Nothing, RunsRuboCop, ""),
@@ -139,6 +138,7 @@ const FLAGS: &[Flag] = &[
     flag("diff", None, Nothing, RunsRuboCop, "Print what autocorrection would change"),
     flag("auto-gen-config", None, Nothing, Yes, "Generate .rubocop_todo.yml"),
     flag("regenerate-todo", None, Nothing, Yes, "Generate it with its last options"),
+    flag("report-unused-todo-entries", None, Nothing, Yes, "List the files in .rubocop_todo.yml that no longer need to be there, and fail if there are any"),
     flag("exclude-limit", None, Value, Yes, "COUNT  With --auto-gen-config, disable cops that would have more files to exclude (default: 15)"),
     flag("no-exclude-limit", None, Nothing, Yes, "With --auto-gen-config, always list the files"),
     either("offense-counts", None, Yes, "With --auto-gen-config, count offenses in the file (default)"),
@@ -196,6 +196,8 @@ pub(crate) struct Options {
     pub(crate) ignore_disable_comments: bool,
     pub(crate) force_exclusion: bool,
     pub(crate) only_recognized: bool,
+    /// The values of each `--changed`.
+    pub(crate) changed: Vec<Option<String>>,
     pub(crate) fail_fast: bool,
     pub(crate) fail_level: Option<FailLevel>,
     /// The file that stdin stands for.
@@ -208,6 +210,8 @@ pub(crate) struct Options {
     pub(crate) display_style_guide: bool,
     pub(crate) only_fail_level: bool,
     pub(crate) only_correctable: bool,
+    pub(crate) only_safe_correctable: bool,
+    pub(crate) max_per_cop: Option<usize>,
     pub(crate) display_suppressed: bool,
     pub(crate) display_time: bool,
     pub(crate) stderr: bool,
@@ -232,6 +236,7 @@ pub(crate) struct Options {
     pub(crate) auto_gen_config: bool,
     pub(crate) regenerate_todo: bool,
     pub(crate) todo: TodoOptions,
+    pub(crate) report_unused_todo: bool,
     pub(crate) help: bool,
     pub(crate) correcting: Option<Correcting>,
     /// The option that makes RuboCop run the whole command.
@@ -417,6 +422,7 @@ impl Options {
                 self.load.preview = Some(on);
             }
             "ignore-disable-comments" => self.ignore_disable_comments = true,
+            "changed" => self.changed.push(value),
             "config" => self.config = value,
             "force-default-config" => self.force_default_config = true,
             "ignore-parent-exclusion" => self.load.ignore_parent_exclusion = true,
@@ -439,6 +445,17 @@ impl Options {
             "display-style-guide" => self.display_style_guide = true,
             "display-only-fail-level-offenses" => self.only_fail_level = true,
             "display-only-correctable" => self.only_correctable = true,
+            "display-only-safe-correctable" => self.only_safe_correctable = true,
+            "max-offenses-per-cop" => {
+                let count = text();
+                if count.starts_with('0') || !is_number(&count) {
+                    return syntax(format!(
+                        "invalid argument: {spelled} --{} must be a positive integer",
+                        flag.name
+                    ));
+                }
+                self.max_per_cop = Some(count.parse().unwrap_or(usize::MAX));
+            }
             "display-suppressed" => self.display_suppressed = true,
             "display-time" => self.display_time = true,
             "stderr" => self.stderr = true,
@@ -472,9 +489,10 @@ impl Options {
             "verbose-version" => self.verbose_version = true,
             "auto-gen-config" => self.auto_gen_config = true,
             "regenerate-todo" => self.regenerate_todo = true,
+            "report-unused-todo-entries" => self.report_unused_todo = true,
             "exclude-limit" => {
                 let count = text();
-                if count.is_empty() || !count.bytes().all(|byte| byte.is_ascii_digit()) {
+                if !is_number(&count) {
                     return syntax(format!("missing argument: {spelled} {count}"));
                 }
                 self.todo.exclude_limit = Some(count);
@@ -509,7 +527,7 @@ impl Options {
                 "Error: Both safe and unsafe autocorrect options are specified, use only one.",
             );
         }
-        if self.correcting.is_some() && self.only_correctable {
+        if self.correcting.is_some() && (self.only_correctable || self.only_safe_correctable) {
             return semantic(
                 "--autocorrect cannot be used with --display-only-[safe-]correctable.",
             );
@@ -541,6 +559,9 @@ impl Options {
                 ));
             }
         }
+        if !self.changed.is_empty() && self.stdin.is_some() {
+            return semantic("--changed cannot be used with --stdin.");
+        }
         if self.load.enable_all_cops && self.load.disable_all_cops {
             return semantic("--enable-all-cops cannot be used together with --disable-all-cops.");
         }
@@ -564,6 +585,21 @@ impl Options {
             return semantic(STDIN_NEEDS_A_PATH);
         }
         Ok(())
+    }
+
+    /// For a run of its own within this one, with the same config and cache.
+    pub(crate) fn for_other_files(&self, paths: Vec<String>, selection: Selection) -> Self {
+        Self {
+            paths,
+            selection,
+            load: self.load.clone(),
+            config: self.config.clone(),
+            force_default_config: self.force_default_config,
+            ignore_disable_comments: self.ignore_disable_comments,
+            cache: self.cache,
+            cache_root: self.cache_root.clone(),
+            ..Self::default()
+        }
     }
 
     /// The options that change what RuboCop finds, in the fallback's format:
@@ -622,6 +658,10 @@ impl Options {
     pub(crate) fn last_format(&self) -> Option<&str> {
         self.formatters.last().map(|(name, _)| name.as_str())
     }
+}
+
+fn is_number(text: &str) -> bool {
+    !text.is_empty() && text.bytes().all(|byte| byte.is_ascii_digit())
 }
 
 fn fail_level(written: &str) -> Option<FailLevel> {
@@ -800,7 +840,7 @@ mod tests {
 
     #[test]
     fn options_we_lack_are_sent_to_rubocop() {
-        for flag in ["--diff", "--lsp", "--max-offenses-per-cop=3"] {
+        for flag in ["--diff", "--lsp", "--list-enabled-cops-for=a.rb"] {
             let name = flag.split('=').next();
             assert_eq!(parsed(flag).unwrap().needs_rubocop.as_deref(), name);
         }

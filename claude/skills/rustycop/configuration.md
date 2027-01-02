@@ -107,8 +107,7 @@ rustycop --report-unused-todo-entries app/models/user.rb
 ```
 
 It checks the whole todo file, whatever file you name, and lists `Exclude` entries whose file has no such offense any
-more. It never adds any. Exit code 1 means that there are some, or other offenses. It needs RuboCop 1.90 and takes some
-seconds.
+more. It never adds any. Exit code 1 means that there are some, or other offenses. It needs RuboCop 1.90.
 
 1. Delete the entries on the list that your work resolved. When an `Exclude` is empty, delete the cop's whole section
    with the comments above it.

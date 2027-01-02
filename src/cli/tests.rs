@@ -740,6 +740,133 @@ impl Cop for Unsure {
 }
 
 #[test]
+fn only_changed_files_are_linted() {
+    let config = "AllCops: {DisabledByDefault: true}\nStyle/Not: {Enabled: true}\n";
+    let bad = || "bad\n".to_string();
+    let files = [
+        (".rubocop.yml", config.into()),
+        (".gitignore", "ignored.rb".into()),
+    ];
+    let files = files.into_iter().chain(
+        [
+            "lib/old.rb",
+            "lib/é b.rb",
+            "new.rb",
+            "gone.rb",
+            "ignored.rb",
+        ]
+        .map(|file| (file, bad())),
+    );
+    let project = Project::new("changed", files);
+    let git = |args: &[&str]| {
+        let who = ["-c", "user.name=example", "-c", "user.email=example"];
+        let mut git = std::process::Command::new("git");
+        git.current_dir(&project.root).args(who).args(args);
+        // A hook that runs the tests has these set.
+        git.env_remove("GIT_DIR").env_remove("GIT_INDEX_FILE");
+        assert!(git.output().unwrap().status.success(), "git {args:?}");
+    };
+    let linter = Native::new([no_bad("Style/Not")]);
+    let path = || ("PATH".to_string(), std::env::var("PATH").unwrap());
+    let files = |args: &str| {
+        let args = format!("-f files {args}");
+        let (status, out, err) = project.run_with([path()], &args, "", &linter);
+        let out = out.replace("@/", "");
+        (status, out.lines().collect::<Vec<_>>().join(", "), err)
+    };
+    let (status, _, err) = files("--changed");
+    assert_eq!(status, 2);
+    assert!(
+        err.starts_with("Error: --changed could not ask git"),
+        "{err}"
+    );
+
+    git(&["init", "--quiet"]);
+    git(&["add", "lib"]);
+    git(&["config", "diff.relative", "true"]);
+    let all = "gone.rb, lib/old.rb, lib/é b.rb, new.rb";
+    assert_eq!(files("--changed"), (1, all.into(), String::new()));
+    git(&["add", "gone.rb"]);
+    git(&["commit", "--quiet", "--no-verify", "-m", "One"]);
+    std::fs::remove_file(format!("{}/gone.rb", project.root)).unwrap();
+    std::fs::write(format!("{}/lib/é b.rb", project.root), "bad\nbad\n").unwrap();
+    assert_eq!(files("--changed").1, "lib/é b.rb, new.rb");
+    assert_eq!(files("--changed lib").1, "lib/é b.rb");
+    git(&["commit", "--quiet", "--no-verify", "-am", "Two"]);
+    assert_eq!(files("--changed=HEAD~1 lib").1, "lib/é b.rb");
+    assert_eq!(files("--changed lib"), (0, String::new(), String::new()));
+
+    git(&["branch", "lib"]);
+    let (status, _, err) = files("--changed lib");
+    assert_eq!(status, 2);
+    assert!(err.contains("both a path and a git revision"), "{err}");
+}
+
+/// What RuboCop 1.93.0 says of the same project, with a cop that finds the same.
+#[test]
+fn unused_todo_entries_are_listed() {
+    let config = "inherit_from: .rubocop_todo.yml
+AllCops: {NewCops: disable, DisabledByDefault: true, Exclude: [vendor/**/*]}
+Style/Not: {Enabled: true}
+Style/For: {Enabled: false}
+";
+    let todo = "Style/Not:
+  Exclude:
+    - 'bad.rb'
+    - 'fixed.rb'
+    - 'gone.rb'
+    - 'allowed.rb'
+    - 'lib/**/*'
+    - 'app/*.rb'
+    - 'vendor/**/*'
+Style/For:
+  Exclude:
+    - 'bad.rb'
+Metrics/MethodLength:
+  Enabled: false
+  Max: 20
+";
+    let bad = "bad\n";
+    let files = [
+        (".rubocop.yml", config),
+        (".rubocop_todo.yml", todo),
+        ("bad.rb", bad),
+        ("fixed.rb", "good\n"),
+        ("allowed.rb", "bad # rubocop:disable Style/Not\n"),
+        ("lib/deep/bad.rb", bad),
+        ("app/fixed.rb", "good\n"),
+        ("vendor/bad.rb", bad),
+    ];
+    let project = Project::new("audit", files.map(|(path, text)| (path, text.to_string())));
+    let linter = Native::new([no_bad("Style/Not"), no_bad("Style/For")]);
+    let audit = |args: &str| {
+        let args = format!("--report-unused-todo-entries -f quiet {args}");
+        project.run(&args, "", &linter)
+    };
+    let unused = "
+6 unused todo entries found in `.rubocop_todo.yml`:
+  Style/Not: fixed.rb
+  Style/Not: gone.rb
+  Style/Not: allowed.rb
+  Style/Not: app/*.rb
+  Style/Not: vendor/**/*
+  Style/For: bad.rb
+";
+    assert_eq!(audit(""), (1, String::new(), unused.into()));
+    // The files and cops of the run don't matter.
+    assert_eq!(
+        audit("--only Style/For app"),
+        (1, String::new(), unused.into())
+    );
+    let (_, _, err) = audit("--ignore-disable-comments");
+    assert!(err.starts_with("\n5 unused"), "{err}");
+
+    let write = |text: &str| std::fs::write(format!("{}/.rubocop_todo.yml", project.root), text);
+    write("Style/Not: {Exclude: [bad.rb, lib/**/*]}").unwrap();
+    assert_eq!(audit("app"), (0, String::new(), String::new()));
+}
+
+#[test]
 fn rubocop_answers_for_files_that_a_native_cop_leaves_to_it() {
     let linter = || {
         Native::new([

@@ -108,6 +108,55 @@ mixed:
   status: 1
   out: "== b.rb ==\nE:  1:  1: [Correctable] Lint/UselessAssignment: Useless\tassignment a\n== lib/many.rb ==\nC:  2:  1: [Correctable] Layout/IndentationWidth: Use 2.\nC:  2: 13: [Correctable] Style/StringLiterals: Prefer 'b' over \"b\".\n\n4 files inspected, 3 offenses detected, 3 offenses autocorrectable\n"
   err: ''
+- args: "-f simple --display-only-safe-correctable"
+  status: 1
+  out: "== b.rb ==\nE:  1:  1: [Correctable] Lint/UselessAssignment: Useless\tassignment a\n== lib/many.rb ==\nC:  2:  1: [Correctable] Layout/IndentationWidth: Use 2.\nC:  2: 13: [Correctable] Style/StringLiterals: Prefer 'b' over \"b\".\n\n4 files inspected, 3 offenses detected, 3 offenses autocorrectable\n"
+  err: ''
+- args: "-f json --display-only-safe-correctable"
+  status: 1
+  out: '{"metadata":{"rubocop_version":"1.93.0"},"files":[{"path":"b.rb","offenses":[{"severity":"error","message":"Useless\tassignment `a`","cop_name":"Lint/UselessAssignment","corrected":false,"correctable":true,"location":{"start_line":1,"start_column":1,"last_line":1,"last_column":1,"length":1,"line":1,"column":1},"correction":{"safe":true,"edits":[{"start_line":1,"start_column":1,"last_line":1,"last_column":4,"begin_pos":0,"end_pos":4,"replacement":""}]}}]},{"path":"empty.rb","offenses":[]},{"path":"lib/clean.rb","offenses":[]},{"path":"lib/many.rb","offenses":[{"severity":"convention","message":"Use 2.","cop_name":"Layout/IndentationWidth","corrected":false,"correctable":true,"location":{"start_line":2,"start_column":1,"last_line":2,"last_column":1,"length":1,"line":2,"column":1},"correction":{"safe":false,"edits":[{"start_line":2,"start_column":1,"last_line":2,"last_column":1,"begin_pos":8,"end_pos":9,"replacement":"  "},{"start_line":8,"start_column":1,"last_line":8,"last_column":1,"begin_pos":51,"end_pos":51,"replacement":"\n"}]}},{"severity":"convention","message":"Prefer `''b''` over \"b\".","cop_name":"Style/StringLiterals","corrected":false,"correctable":true,"location":{"start_line":2,"start_column":13,"last_line":2,"last_column":15,"length":3,"line":2,"column":13},"correction":{"safe":true,"edits":[{"start_line":2,"start_column":13,"last_line":2,"last_column":15,"begin_pos":20,"end_pos":23,"replacement":"''b''"}]}}]}],"summary":{"offense_count":3,"target_file_count":4,"inspected_file_count":4}}'
+  err: ''
+- args: "-a --display-only-safe-correctable"
+  status: 2
+  out: ''
+  err: "--autocorrect cannot be used with --display-only-[safe-]correctable.\n"
+- args: "-f simple --max-offenses-per-cop 1"
+  status: 1
+  out: "== b.rb ==\nE:  1:  1: [Correctable] Lint/UselessAssignment: Useless\tassignment a\nC:  1:  1: Style/Copyright: Missing.\nC:  1: 10: Style/StringLiterals: Quotes.\n== lib/many.rb ==\nC:  2:  1: [Correctable] Layout/IndentationWidth: Use 2.\nR:  3:  3: Style/GuardClause: 100% if\nis bad\n\n4 files inspected, 5 offenses detected, 2 offenses autocorrectable\n"
+  err: '1 more offenses were not reported because of --max-offenses-per-cop=1 (Style/StringLiterals).
+
+    '
+- args: "-f progress --color --max-offenses-per-cop 1"
+  status: 1
+  out: "Inspecting 4 files\n\e[31mE\e[0m\e[32m.\e[0m\e[32m.\e[0m\e[33mC\e[0m\n\nOffenses:\n\n\e[36mb.rb\e[0m:1:1: \e[31mE\e[0m: \e[33m[Correctable] \e[0mLint/UselessAssignment: Useless\tassignment \e[33ma\e[0m\na = '\U0001F44D' + \"x\\ty\"\n^\n\e[36mb.rb\e[0m:1:1: \e[33mC\e[0m: Style/Copyright: Missing.\n\e[36mb.rb\e[0m:1:10: \e[33mC\e[0m: Style/StringLiterals: Quotes.\na = '\U0001F44D' + \"x\\ty\"\n          ^^^^^^\n\e[36mlib/many.rb\e[0m:2:1: \e[33mC\e[0m: \e[33m[Correctable] \e[0mLayout/IndentationWidth: Use 2.\n\tbar('é日本', \"b\")  \n^\n\e[36mlib/many.rb\e[0m:3:3: \e[33mR\e[0m: Style/GuardClause: 100% \e[33mif\e[0m\nis \e[33mbad\e[0m\n  if a \e[33m...\e[0m\n  ^^^^\n\n4 files inspected, \e[31m5 offenses\e[0m detected, \e[33m2 offenses\e[0m autocorrectable\n"
+  err: "\e[33m1 more offenses were not reported because of --max-offenses-per-cop=1 (Style/StringLiterals).\e[0m\n"
+- args: "--max-offenses-per-cop 1 --fail-level E --display-suppressed -f offenses"
+  status: 1
+  out: |2+
+
+    1  Layout/IndentationWidth [Safe Correctable]
+    1  Layout/TrailingWhitespace [Safe Correctable]
+    1  Lint/UselessAssignment [Safe Correctable]
+    1  Lint/Void [Safe Correctable]
+    1  Style/Copyright [Safe Correctable]
+    1  Style/GuardClause [Safe Correctable]
+    1  Style/StringLiterals [Safe Correctable]
+    --
+    7  Total in 2 files
+
+  err: '1 more offenses were not reported because of --max-offenses-per-cop=1 (Style/StringLiterals).
+
+    '
+- args: "--max-offenses-per-cop 0"
+  status: 2
+  out: ''
+  err: |
+    invalid argument: --max-offenses-per-cop --max-offenses-per-cop must be a positive integer
+    For usage information, use --help
+- args: "--changed --stdin lib/many.rb"
+  status: 2
+  out: ''
+  err: "--changed cannot be used with --stdin.\n"
 - args: "-f simple --display-only-fail-level-offenses --fail-level E"
   status: 1
   out: "== b.rb ==\nE:  1:  1: [Correctable] Lint/UselessAssignment: Useless\tassignment a\n\n4 files inspected, 1 offense detected, 1 offense autocorrectable\n"

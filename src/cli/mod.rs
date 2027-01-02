@@ -1,6 +1,8 @@
 //! The command line: options, which files and cops, formatters and exit codes.
 
 mod args;
+mod audit;
+mod changed;
 mod claude;
 mod explain;
 mod format;
@@ -22,7 +24,7 @@ use crate::config::{
 use crate::cop::Plugin;
 use crate::engine::Correcting;
 use crate::fallback::{
-    self, Command, Corrections, Failed, Fallback, Known, Listener, Project, Settings,
+    self, Command, ConfigStates, Corrections, Failed, Fallback, Known, Listener, Project, Settings,
 };
 use crate::versions::{Like, Version};
 use args::{Options, UsageError};
@@ -30,7 +32,7 @@ use format::{Context, Format, Formatter, Totals};
 use lint::{FileReport, Linter, Native, Offense, Request, Rewrite, Target, left_to_correct};
 use report::Reporter;
 use std::cell::{Cell, RefCell};
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::io::{self, BufWriter, IsTerminal, Read, Write};
 use std::ops::ControlFlow;
 use std::process::ExitCode;
@@ -177,6 +179,7 @@ fn run(args: &[String], env: Env, io: &mut Io<'_>, linter: &dyn Linter) -> u8 {
             env: &env,
             linter,
             version: None,
+            changed: None,
             has_started: Cell::new(false),
             corrected: RefCell::default(),
         };
@@ -301,6 +304,8 @@ struct Run<'r> {
     linter: &'r dyn Linter,
     /// The project's RuboCop, if it isn't the reference.
     version: Option<&'static Version>,
+    /// The files that `--changed` leaves, found or not.
+    changed: Option<HashSet<String>>,
     /// Whether formatters have been told to start.
     has_started: Cell<bool>,
     /// What became of `stdin`, if it was corrected.
@@ -323,6 +328,13 @@ impl Run<'_> {
         if let Some(flag) = &options.needs_rubocop {
             return Err(Stop::HandOver(format!("`{flag}` needs RuboCop")));
         }
+        let mut revision = None;
+        if !self.options.changed.is_empty() {
+            let (path, given) = changed::read_values(&self.options.changed, env)?;
+            self.options.paths.splice(0..0, path);
+            revision = Some(given);
+        }
+        let options = &self.options;
         if options.version {
             notices::version(io.out)?;
             return Ok(SUCCESS);
@@ -390,6 +402,13 @@ impl Run<'_> {
                 (options.stdin.is_some(), "--stdin"),
                 (options.list_target_files, "--list-target-files"),
                 (options.force_default_config, "--force-default-config"),
+                (revision.is_some(), "--changed"),
+                (
+                    options.only_safe_correctable,
+                    "--display-only-safe-correctable",
+                ),
+                (options.max_per_cop.is_some(), "--max-offenses-per-cop"),
+                (options.report_unused_todo, "--report-unused-todo-entries"),
             ];
             if let Some((_, flag)) = odd.iter().find(|(given, _)| *given) {
                 let reason = format!("`{flag}` with `--auto-gen-config` needs RuboCop");
@@ -402,7 +421,12 @@ impl Run<'_> {
             return Ok(SUCCESS);
         }
 
-        let files = self.find_files(&mut store)?;
+        let mut files = self.find_files(&mut store)?;
+        if let Some(revision) = revision {
+            let changed = changed::files(&revision, env)?;
+            files.retain(|file| changed.contains(file));
+            self.changed = Some(changed);
+        }
         warn_all(&mut store, &mut said, io.err)?;
         profile.phase("find files");
         let options = &self.options;
@@ -417,7 +441,15 @@ impl Run<'_> {
             return Ok(SUCCESS);
         }
         let count = files.len();
-        let passes = self.check(io, &mut store, files, None, &mut profile, &mut said)?;
+        let audit = match options.report_unused_todo {
+            true => Some(audit::prepare(self, &config)?),
+            false => None,
+        };
+        let mut passes = self.check(io, &mut store, files, None, &mut profile, &mut said)?;
+        if let Some(audit) = audit {
+            passes &= audit::report(audit, self, io.err)?;
+            profile.phase("audit");
+        }
         notices::suggest_extensions(&self.options, &config, env, io)?;
         if self.options.profile {
             profile.print(Some(count), io.err)?;
@@ -445,6 +477,7 @@ impl Run<'_> {
             env: self.env,
             linter: &linter,
             version: Some(version),
+            changed: None,
             has_started: Cell::new(false),
             corrected: RefCell::default(),
         };
@@ -561,7 +594,7 @@ impl Run<'_> {
         let mut states = None;
         if let Some((late, _)) = &todo {
             let first = store.files();
-            states = Some(fallback::ConfigStates {
+            states = Some(ConfigStates {
                 first,
                 late: (*late).clone(),
                 loaded_first: store.change_files((*late).clone()),
@@ -722,6 +755,7 @@ impl Run<'_> {
             purpose: String::new(),
             options: self.options.for_rubocop(),
             paths: self.paths(),
+            changed: self.changed.as_ref(),
             cache: self.options.cache,
             cache_root: self.options.cache_root.as_deref(),
             request,
@@ -729,6 +763,51 @@ impl Run<'_> {
             version: self.version,
             colors: self.style.enabled,
         }
+    }
+
+    /// Lints without printing anything, with RuboCop's help where it takes that.
+    fn reports(
+        &self,
+        config: &Config,
+        targets: &[Target],
+        request: &Request,
+        project: &mut dyn Project,
+        states: Option<ConfigStates>,
+    ) -> Result<Vec<(Target, FileReport)>, Stop> {
+        if let Some(setting) = fallback::needs_all_of_rubocop(config) {
+            return Err(Stop::HandOver(format!("{setting} needs RuboCop")));
+        }
+        let sets: Vec<_> = targets.iter().map(|target| target.cops.clone()).collect();
+        let lacking = not_run(&sets, self.linter);
+        let has_ruby_code = |config: &Config| fallback::has_ruby_code(config, self.linter);
+        let needs_rubocop = self.version.is_some()
+            || !lacking.is_empty()
+            || has_ruby_code(config)
+            || sets.iter().any(|set| has_ruby_code(&set.config));
+        let mut purpose = notices::purpose(&lacking);
+        if !needs_rubocop {
+            let reports = collect(|listener| self.lint_natively(targets, request, listener))?;
+            let left = reports.iter().find_map(|(target, report)| {
+                notices::left_to_rubocop(report, None, &self.env.smart(&target.path))
+            });
+            match left {
+                None => return Ok(reports),
+                Some(left) => purpose = left,
+            }
+        }
+        let settings = Settings {
+            purpose,
+            states,
+            ..self.settings(config, request)
+        };
+        let mut fallback = Fallback::new(settings, targets, self.linter);
+        if self.version.is_some() {
+            fallback.meet(project)?;
+        }
+        collect(|listener| {
+            fallback.lint(targets, project, listener)?;
+            Ok(())
+        })
     }
 
     /// Lints without Ruby, with what is known of RuboCop's part. `None` if nothing is,
@@ -903,6 +982,9 @@ impl Run<'_> {
         drop(printer);
         result?;
         io.out.flush()?;
+        if let Some(left_out) = reporter.left_out() {
+            writeln!(io.err, "{}", self.style.yellow(&left_out))?;
+        }
         for warning in warnings {
             writeln!(io.err, "{warning}")?;
             said.push(warning);
@@ -1004,6 +1086,21 @@ impl Run<'_> {
         }
         Ok(outputs)
     }
+}
+
+/// The reports that `lint` gives.
+fn collect(
+    lint: impl FnOnce(Listener<'_>) -> Result<(), Stop>,
+) -> Result<Vec<(Target, FileReport)>, Stop> {
+    let mut reports = Vec::new();
+    lint(Listener {
+        started: &mut |_, _| Ok(()),
+        each: &mut |target, report| {
+            reports.push((target.clone(), report));
+            ControlFlow::Continue(())
+        },
+    })?;
+    Ok(reports)
 }
 
 /// A formatter and where it writes: a file, or the run's stream.

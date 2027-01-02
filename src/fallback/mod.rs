@@ -42,7 +42,7 @@ use interpret::{Check, Findings, Interpreter};
 use memchr::memmem;
 use record::{Part, Record};
 use route::Shared;
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::io;
 use std::ops::ControlFlow;
 use std::sync::{Arc, mpsc};
@@ -67,6 +67,8 @@ pub(crate) struct Settings<'a> {
     /// `Options::for_rubocop`
     pub(crate) options: Vec<Vec<String>>,
     pub(crate) paths: &'a [String],
+    /// The only files to lint, if not all that are found.
+    pub(crate) changed: Option<&'a HashSet<String>>,
     pub(crate) cache: Option<bool>,
     pub(crate) cache_root: Option<&'a str>,
     pub(crate) request: &'a Request,
@@ -792,6 +794,7 @@ impl<'a> Fallback<'a> {
         } = &self.settings;
         let is_partial = |option: &Vec<String>| matches!(&*option[1], "only" | "except");
         let is_full = paths.iter().all(|path| path == ".")
+            && self.settings.changed.is_none()
             && request.stdin.is_none()
             && self.settings.version.is_none()
             && !options.iter().any(is_partial);
@@ -887,7 +890,9 @@ impl<'a> Fallback<'a> {
                 let mut ours: HashMap<String, Item> =
                     ours.map(|item| (item.target.path.clone(), item)).collect();
                 let mut items = Vec::with_capacity(paths.len());
-                for path in paths {
+                let changed = self.settings.changed;
+                let is_asked_for = |path: &&String| changed.is_none_or(|set| set.contains(*path));
+                for path in paths.iter().filter(is_asked_for) {
                     items.push(match ours.remove(path) {
                         Some(item) => item,
                         None => Item {

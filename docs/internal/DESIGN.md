@@ -308,6 +308,9 @@ A flag we don't support says so and exits 2; it is never ignored. If enabled cop
 RuboCop to fall back to, the run exits 2 unless `--no-fallback` says that is acceptable: a green run must mean what it
 means with RuboCop.
 
+`--changed` filters the files found (`cli/changed.rs`), and those that a plugin adds. A run with it teaches the fallback
+nothing about which Ruby cops can run here: that takes the whole project.
+
 ### D8. Proof
 
 - **Fixtures recorded by running RuboCop's own specs** at v1.93.0: source, config, full expected offenses.
@@ -371,6 +374,10 @@ each is written beside its target and renamed, unless someone else has changed i
 
 Directories with their own config inherit an empty todo file: RuboCop opens the file for writing before it reads those.
 Their files may so be listed for cops that they have a limit for, and we do the same.
+
+`--report-unused-todo-entries` (`cli/audit.rs`) is a second, silent run over the files that the entries name, of just
+those cops, with a todo file in memory that lacks the entries. RuboCop takes them out of each resolved config instead.
+The two differ if a path is also excluded elsewhere, and then the command is RuboCop's from the start.
 
 ### D11. Autocorrect runs here
 

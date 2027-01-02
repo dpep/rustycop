@@ -7,19 +7,18 @@ mod session;
 use super::args;
 use super::lint::{FileReport, Linter, Offense, Request, Target};
 use super::style::Style;
-use super::{Files, Io, Run, SUCCESS, Stop, configured_args, format, not_run, notices};
+use super::{Files, Io, Run, SUCCESS, Stop, collect, configured_args, format, not_run};
 use super::{other_version, without_takeover};
 use crate::config::paths::{ascend, basename, dirname, exists, join};
 use crate::config::{
     Config, ConfigStore, Env, FindOptions, Gems, LoadOptions, Value, find_files, relative,
 };
-use crate::fallback::{self, Command, Fallback, Known, Listener, Project, Settings};
+use crate::fallback::{Command, Known, Project};
 use crate::versions::{Like, Version};
 use serde_json::{Value as Json, json};
 use session::Session;
 use std::cell::{Cell, RefCell};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
-use std::ops::ControlFlow;
 use std::sync::Arc;
 
 /// For Claude Code, 2 would be a message to Claude. With any other error the user
@@ -306,6 +305,7 @@ fn in_project(
         env: &env,
         linter,
         version,
+        changed: None,
         has_started: Cell::new(false),
         corrected: RefCell::default(),
     };
@@ -378,7 +378,8 @@ impl Lint<'_> {
                 .lint_known(config, targets, request, project, listener)?;
             Ok(())
         })?;
-        Ok((reports, known))
+        let reports = reports.into_iter().map(|(_, report)| report);
+        Ok((reports.collect(), known))
     }
 
     /// Whether a later run knows what an earlier one has found.
@@ -390,56 +391,11 @@ impl Lint<'_> {
 
     /// Everything, with RuboCop's help where it takes that.
     fn all(&self, targets: &[Target]) -> Result<Vec<FileReport>, Stop> {
-        let Self { run, config, .. } = self;
-        if let Some(setting) = fallback::needs_all_of_rubocop(config) {
-            return Err(Stop::HandOver(format!("{setting} needs RuboCop")));
-        }
-        let sets: Vec<_> = targets.iter().map(|target| target.cops.clone()).collect();
-        let lacking = not_run(&sets, run.linter);
-        let has_ruby_code = |config: &Config| fallback::has_ruby_code(config, run.linter);
-        let needs_rubocop = run.version.is_some()
-            || !lacking.is_empty()
-            || has_ruby_code(config)
-            || sets.iter().any(|set| has_ruby_code(&set.config));
-        let mut purpose = notices::purpose(&lacking);
-        if !needs_rubocop {
-            let reports = collect(|listener| run.lint_natively(targets, &self.request, listener))?;
-            let mut all = reports.iter().zip(targets);
-            let left = all.find_map(|(report, target)| {
-                notices::left_to_rubocop(report, None, &run.env.smart(&target.path))
-            });
-            match left {
-                None => return Ok(reports),
-                Some(left) => purpose = left,
-            }
-        }
-        let settings = Settings {
-            purpose,
-            ..run.settings(config, &self.request)
-        };
-        let mut fallback = Fallback::new(settings, targets, run.linter);
         let project = &mut *self.project.borrow_mut();
-        if run.version.is_some() {
-            fallback.meet(project)?;
-        }
-        collect(|listener| {
-            fallback.lint(targets, project, listener)?;
-            Ok(())
-        })
+        let run = self.run;
+        let reports = run.reports(&self.config, targets, &self.request, project, None)?;
+        Ok(reports.into_iter().map(|(_, report)| report).collect())
     }
-}
-
-/// The reports that `lint` gives.
-fn collect(lint: impl FnOnce(Listener<'_>) -> Result<(), Stop>) -> Result<Vec<FileReport>, Stop> {
-    let mut reports = Vec::new();
-    lint(Listener {
-        started: &mut |_, _| Ok(()),
-        each: &mut |_, report| {
-            reports.push(report);
-            ControlFlow::Continue(())
-        },
-    })?;
-    Ok(reports)
 }
 
 /// `when` is for correcting. `place` words where an offense is, from a path and a line.

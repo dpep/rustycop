@@ -99,6 +99,7 @@ fn lost_cops(run: &Run<'_>) -> Result<BTreeSet<String>, LoadError> {
         env,
         linter: run.linter,
         version: None,
+        changed: None,
         has_started: Cell::new(false),
         corrected: RefCell::default(),
     };

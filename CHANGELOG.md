@@ -31,6 +31,8 @@
 - Below Ruby 3.3, a comment that ends with two `\r` keeps the first, as in the parser gem.
 - Claude Code can hear of the offenses in an edit right away, and of what is left when it is done: `rustycop --claude-hook`.
   See [docs/claude-code.md](docs/claude-code.md).
+- `--changed`, `--max-offenses-per-cop`, `--display-only-safe-correctable` and `--report-unused-todo-entries` no longer
+  have RuboCop run the whole command.
 - `--no-fallback` also reports what is known of RuboCop's part from earlier runs, without starting it. With `--cache false`
   it runs native cops only, as before.
 - A run after the first takes about 0.1 s less where RuboCop's cops run natively from their Ruby code.

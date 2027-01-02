@@ -5,7 +5,7 @@ use super::args::{FailLevel, Options};
 use super::lint::{FileReport, Offense};
 use crate::config::{Config, CopSet, Map, Value, department_of};
 use crate::cop::Severity;
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::sync::Arc;
 
 /// A file's results, as formatters get them.
@@ -24,6 +24,8 @@ pub(crate) struct Reporter<'a> {
     fail_level: Severity,
     /// What goes around a cop's messages, by config and cop.
     notes: HashMap<(usize, Arc<str>), (String, String)>,
+    /// How many offenses each cop had to show, for `--max-offenses-per-cop`.
+    offered: BTreeMap<Arc<str>, usize>,
 }
 
 impl<'a> Reporter<'a> {
@@ -33,6 +35,7 @@ impl<'a> Reporter<'a> {
             options,
             fail_level: fail_level(options, config),
             notes: HashMap::new(),
+            offered: BTreeMap::new(),
         }
     }
 
@@ -67,10 +70,22 @@ impl<'a> Reporter<'a> {
         }
         if self.options.only_fail_level {
             offenses.retain(|offense| self.fails(offense));
+        } else if self.options.only_safe_correctable {
+            offenses.retain(|offense| {
+                let is_correctable = offense.correctable && offense.suppressed.is_none();
+                is_correctable && is_safe_by_default(&cops.config, &offense.cop)
+            });
         } else if self.options.only_correctable {
             offenses.retain(|offense| offense.correctable && offense.suppressed.is_none());
         }
         let passes = !offenses.iter().any(|offense| self.fails(offense));
+        if let Some(most) = self.options.max_per_cop {
+            offenses.retain(|offense| {
+                let offered = self.offered.entry(offense.cop.clone()).or_default();
+                *offered += 1;
+                *offered <= most
+            });
+        }
         let result = FileResult {
             path: path.into(),
             offenses,
@@ -80,11 +95,36 @@ impl<'a> Reporter<'a> {
         (result, passes)
     }
 
+    /// What `--max-offenses-per-cop` kept from being shown, in words.
+    pub(crate) fn left_out(&self) -> Option<String> {
+        let most = self.options.max_per_cop?;
+        let over = self.offered.iter().filter(|(_, offered)| **offered > most);
+        let (cops, more): (Vec<&str>, Vec<usize>) =
+            over.map(|(cop, offered)| (&**cop, offered - most)).unzip();
+        (!cops.is_empty()).then(|| {
+            format!(
+                "{} more offenses were not reported because of --max-offenses-per-cop={most} ({}).",
+                more.iter().sum::<usize>(),
+                cops.join(", ")
+            )
+        })
+    }
+
     fn fails(&self, offense: &Offense) -> bool {
         offense.suppressed.is_none()
             && ((offense.corrected.is_none() && offense.severity >= self.fail_level)
                 || (self.options.fail_level == Some(FailLevel::Autocorrect) && offense.correctable))
     }
+}
+
+/// Whether RuboCop or the cop's plugin has its corrections as safe, whatever the project says.
+fn is_safe_by_default(config: &Config, cop: &str) -> bool {
+    let defaults = config.default_section(cop);
+    let is_on = |key| {
+        let value = defaults.and_then(|options| options.get(key));
+        value.is_none_or(Value::is_truthy)
+    };
+    is_on("Safe") && is_on("SafeAutoCorrect")
 }
 
 /// The severity from which a run fails, which `-f github` also shows.

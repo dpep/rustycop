@@ -54,6 +54,14 @@ projects:
       - -f json --display-suppressed
       - -f clang --display-suppressed --color
       - -f simple --display-only-correctable
+      - -f simple --display-only-safe-correctable
+      - -f json --display-only-safe-correctable
+      - -a --display-only-safe-correctable
+      - -f simple --max-offenses-per-cop 1
+      - -f progress --color --max-offenses-per-cop 1
+      - --max-offenses-per-cop 1 --fail-level E --display-suppressed -f offenses
+      - --max-offenses-per-cop 0
+      - --changed --stdin lib/many.rb
       - -f simple --display-only-fail-level-offenses --fail-level E
       # One offense in one file: the other cases have plurals.
       - -f progress --only Style/Copyright b.rb

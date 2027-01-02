@@ -18,7 +18,7 @@ use std::fmt::Write as _;
 use std::io;
 use std::sync::Arc;
 
-const TODO: &str = ".rubocop_todo.yml";
+pub(super) const TODO: &str = ".rubocop_todo.yml";
 const DOTFILE: &str = ".rubocop.yml";
 const LINE_LENGTH: &str = "Layout/LineLength";
 
