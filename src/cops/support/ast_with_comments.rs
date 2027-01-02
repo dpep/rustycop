@@ -3,7 +3,7 @@
 //! Adapted from the parser gem's `source/comment/associator.rb` (MIT, Copyright (c)
 //! whitequark and contributors).
 
-use crate::plugin::{Comment, Cx, Kind, Node, NodeId, RubyRegex};
+use crate::plugin::{Comment, Cx, Kind, Node, NodeId, RubyRegex, Span};
 use std::collections::HashMap;
 use std::sync::LazyLock;
 
@@ -20,6 +20,12 @@ pub fn comments_of<'a>(cx: &mut Cx<'a>, node: Node<'a>) -> Vec<Comment> {
     let owned = cx.state::<Option<Owned>>().as_ref();
     let owned = owned.and_then(|owned| owned.0.get(&node.id()));
     owned.cloned().unwrap_or_default()
+}
+
+/// `range_with_comments`: from the first of a node and its comments to the last.
+pub fn range_with_comments<'a>(cx: &mut Cx<'a>, node: Node<'a>) -> Span {
+    let comments = comments_of(cx, node).into_iter();
+    comments.fold(node.span(), |at, comment| at.join(comment.span))
 }
 
 struct Owned(HashMap<NodeId, Vec<Comment>>);

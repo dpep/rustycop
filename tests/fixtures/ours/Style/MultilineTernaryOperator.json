@@ -1,0 +1,57 @@
+{
+"cop": "Style/MultilineTernaryOperator",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/MultilineTernaryOperator.rb:1", "ruby": "3.4",
+"source": [
+"a ? b :",
+"  c",
+"x = a ?",
+"  b : # d",
+"  c",
+"foo a ?",
+"  b : c",
+"return a ?",
+"  b : c",
+"a ? (b",
+"  ) : c",
+"a.b = c ?",
+"  1 : 2",
+""],
+"offenses": [
+{"at":[1,1,2,3,11],"severity":"convention","message":"Avoid multi-line ternary operators, use `if` or `unless` instead.","correctable":true,"safe":true,"edits":[[0,11,"if a\n  b\nelse\n  c\nend"]]},
+{"at":[3,5,5,3,17],"severity":"convention","message":"Avoid multi-line ternary operators, use `if` or `unless` instead.","correctable":true,"safe":true,"edits":[[12,12,"# d\n"],[16,33,"if a\n  b\nelse\n  c\nend"]]},
+{"at":[6,5,7,7,11],"severity":"convention","message":"Avoid multi-line ternary operators, use single-line instead.","correctable":true,"safe":true,"edits":[[38,49,"a ? b : c"]]},
+{"at":[8,8,9,7,11],"severity":"convention","message":"Avoid multi-line ternary operators, use single-line instead.","correctable":true,"safe":true,"edits":[[57,68,"a ? b : c"]]},
+{"at":[10,1,11,7,14],"severity":"convention","message":"Avoid multi-line ternary operators, use `if` or `unless` instead.","correctable":true,"safe":true,"edits":[[69,83,"if a\n  (b\n  )\nelse\n  c\nend"]]},
+{"at":[12,7,13,7,11],"severity":"convention","message":"Avoid multi-line ternary operators, use `if` or `unless` instead.","correctable":true,"safe":true,"edits":[[90,101,"if c\n  1\nelse\n  2\nend"]]}]},
+{"spec": "ours/Style/MultilineTernaryOperator.rb:2", "ruby": "3.4",
+"source": [
+"a ? <<~A :",
+"  b",
+"A",
+"  c",
+"a ?",
+" b ?",
+" 1 : 2 : 3",
+"[a ?",
+" b : c]",
+""],
+"offenses": [
+{"at":[5,1,7,10,19],"severity":"convention","message":"Avoid multi-line ternary operators, use `if` or `unless` instead.","correctable":true,"safe":true,"edits":[[21,40,"if a\n  b ?\n 1 : 2\nelse\n  3\nend"]]},
+{"at":[6,2,7,6,10],"severity":"convention","message":"Avoid multi-line ternary operators, use `if` or `unless` instead.","correctable":false},
+{"at":[8,2,9,6,10],"severity":"convention","message":"Avoid multi-line ternary operators, use `if` or `unless` instead.","correctable":true,"safe":true,"edits":[[42,52,"if a\n  b\nelse\n  c\nend"]]}]},
+{"spec": "ours/Style/MultilineTernaryOperator.rb:3", "ruby": "3.4",
+"source": [
+"a ?",
+"# x",
+"  b :",
+"  c # y",
+""],
+"offenses": [{"at":[1,1,4,3,17],"severity":"convention","message":"Avoid multi-line ternary operators, use `if` or `unless` instead.","correctable":true,"safe":true,"edits":[[0,17,"if a\n  b\nelse\n  c\nend"]]}]}
+]
+}

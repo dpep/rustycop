@@ -1,0 +1,1 @@
+#--- {"source": "File.exists?(a)\nDir.exists?(a)\n::File.exists?(a)\nFoo::File.exists?(a)\niterator?\nblock_given?\nself.iterator?\nattr :a, true\nattr :a, false\nattr :a\nENV.freeze\nENV.clone\nENV.dup\nENV.clone(freeze: true)\n::ENV.dup\nSocket.gethostbyaddr(a)\nSocket.gethostbyname(a)\nFile.exists?\nattr 'a', true\n"}

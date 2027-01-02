@@ -1,23 +1,18 @@
-//! Adapted from RuboCop's `style/format_string_token.rb` and `utils/format_string.rb` (MIT,
+//! Adapted from RuboCop's `style/format_string_token.rb` (MIT,
 //! Copyright (c) Bozhidar Batsov).
 
 use crate::cops::support::allowed_methods::AllowedMethods;
 use crate::cops::support::allowed_pattern::AllowedPatterns;
 use crate::cops::support::configurable_enforced_style::EnforcedStyle;
+use crate::cops::support::format_string::{Style, Token};
 use crate::cops::support::nodes_at::nodes_at;
-use crate::plugin::{
-    Cop, CopDef, Cx, Interests, Kind, Literal, Node, Part, RubyRegex, Span, Value,
-};
-use std::sync::LazyLock;
+use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Literal, Node, Part, Span, Value};
 
-#[derive(Clone, Copy, Debug, PartialEq)]
-enum Style {
-    Annotated,
-    Template,
-    Unannotated,
+trait Described {
+    fn description(self) -> &'static str;
 }
 
-impl Style {
+impl Described for Style {
     fn description(self) -> &'static str {
         match self {
             Style::Annotated => "annotated tokens (like `%<foo>s`)",
@@ -196,71 +191,5 @@ fn is_formatted(node: Node<'_>) -> bool {
         Some("format" | "sprintf" | "printf") => is_it(call.first_argument()),
         Some("%") => is_it(call.receiver()) && call.arguments().count() == 1,
         _ => false,
-    }
-}
-
-/// A `%` sequence of a format string, other than `%%`.
-struct Token<'t> {
-    start: usize,
-    end: usize,
-    style: Style,
-    flags: String,
-    width: &'t str,
-    precision: &'t str,
-    name: Option<&'t str>,
-    /// The letter at its end, which a template has not.
-    kind: Option<&'t str>,
-}
-
-/// `FormatString::SEQUENCE`
-static SEQUENCE: LazyLock<RubyRegex> = LazyLock::new(|| {
-    let flag = r"(?:[ #0+-]|\d+\$)";
-    let number = r"(?:\d+|\*(?:\d+\$)?|\#\{.*?\})";
-    let width = format!("({number})");
-    let precision = format!(r"(?:\.({number}?))");
-    let name = r"(?:<(\w+)>)";
-    let sequence = format!(
-        r"%(%)|%({flag}*)(?:(?:{width}?{precision}?{name}?|{width}?{name}{precision}?|{name}({flag}*){width}?{precision}?)([bBdiouxXeEfgGaAcps])|{width}?{precision}?(?<!\#)\{{(\w+)\}})"
-    );
-    RubyRegex::new(&sequence).expect("the pattern is fixed")
-});
-
-impl<'t> Token<'t> {
-    fn all(text: &'t str) -> Vec<Self> {
-        let mut tokens = Vec::new();
-        let mut from = 0;
-        while let Some(groups) = SEQUENCE.captures_from(text, from) {
-            let Some((start, end)) = groups[0] else {
-                break;
-            };
-            from = end;
-            // The groups of one name, of which the last that matched counts.
-            let group = |places: &[usize]| {
-                let matched = places.iter().rev().find_map(|&place| groups[place]);
-                matched.map(|(start, end)| &text[start..end])
-            };
-            if group(&[1]).is_some() {
-                continue;
-            }
-            let name = group(&[5, 7, 9, 16]);
-            let style = match name {
-                Some(_) if text[start..end].contains('<') => Style::Annotated,
-                Some(_) => Style::Template,
-                None => Style::Unannotated,
-            };
-            tokens.push(Self {
-                start,
-                end,
-                style,
-                flags: [group(&[2]), group(&[10])]
-                    .map(Option::unwrap_or_default)
-                    .concat(),
-                width: group(&[3, 6, 11, 14]).unwrap_or_default(),
-                precision: group(&[4, 8, 12, 15]).unwrap_or_default(),
-                name,
-                kind: group(&[13]),
-            });
-        }
-        tokens
     }
 }

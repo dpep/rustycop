@@ -1,0 +1,53 @@
+{
+"cop": "Style/RedundantFreeze",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/RedundantFreeze.rb:1", "ruby": "3.4",
+"source": [
+"A = 1.freeze",
+"B = :a.freeze",
+"C = 'a'.freeze",
+"D = \"a#{b}\".freeze",
+"E = (1..2).freeze",
+"F = /a/.freeze",
+"G = (1 + 2).freeze",
+"H = [1].freeze",
+"I = ('a' * 2).freeze",
+"J = (a > b).freeze",
+"K = a.size.freeze",
+"L = nil.freeze",
+"M = 1&.freeze",
+"N = 1.5r.freeze",
+"O = a.b.freeze",
+"P = (a).freeze",
+""],
+"offenses": [
+{"at":[1,5,1,12,8],"severity":"convention","message":"Do not freeze immutable objects, as freezing them has no effect.","correctable":true,"safe":true,"edits":[[5,12,""]]},
+{"at":[2,5,2,13,9],"severity":"convention","message":"Do not freeze immutable objects, as freezing them has no effect.","correctable":true,"safe":true,"edits":[[19,26,""]]},
+{"at":[5,5,5,17,13],"severity":"convention","message":"Do not freeze immutable objects, as freezing them has no effect.","correctable":true,"safe":true,"edits":[[71,78,""]]},
+{"at":[6,5,6,14,10],"severity":"convention","message":"Do not freeze immutable objects, as freezing them has no effect.","correctable":true,"safe":true,"edits":[[86,93,""]]},
+{"at":[7,5,7,18,14],"severity":"convention","message":"Do not freeze immutable objects, as freezing them has no effect.","correctable":true,"safe":true,"edits":[[105,112,""]]},
+{"at":[10,5,10,18,14],"severity":"convention","message":"Do not freeze immutable objects, as freezing them has no effect.","correctable":true,"safe":true,"edits":[[160,167,""]]},
+{"at":[11,5,11,17,13],"severity":"convention","message":"Do not freeze immutable objects, as freezing them has no effect.","correctable":true,"safe":true,"edits":[[178,185,""]]},
+{"at":[12,5,12,14,10],"severity":"convention","message":"Do not freeze immutable objects, as freezing them has no effect.","correctable":true,"safe":true,"edits":[[193,200,""]]},
+{"at":[14,5,14,15,11],"severity":"convention","message":"Do not freeze immutable objects, as freezing them has no effect.","correctable":true,"safe":true,"edits":[[223,230,""]]}]},
+{"spec": "ours/Style/RedundantFreeze.rb:2", "ruby": "2.7",
+"source": [
+"A = 'a'.freeze",
+""],
+"offenses": []},
+{"spec": "ours/Style/RedundantFreeze.rb:3", "ruby": "2.7",
+"source": [
+"# frozen_string_literal: true",
+"A = 'a'.freeze",
+"B = \"a#{b}\".freeze",
+""],
+"offenses": [
+{"at":[2,5,2,14,10],"severity":"convention","message":"Do not freeze immutable objects, as freezing them has no effect.","correctable":true,"safe":true,"edits":[[37,44,""]]},
+{"at":[3,5,3,18,14],"severity":"convention","message":"Do not freeze immutable objects, as freezing them has no effect.","correctable":true,"safe":true,"edits":[[56,63,""]]}]}
+]
+}

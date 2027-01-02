@@ -1,0 +1,4 @@
+#--- {"source": "format('%s', 1, 2)\nformat('%s %s', 1)\nsprintf('%s', 1)\nformat('%s')\nformat('%s %s', *a)\nformat('%*d', 1)\nformat('%*d', 1, 2)\nformat('%%', 1)\nformat('a', 1)\nformat(a, 1)\nformat(\"a#{b}\", 1)\nKernel.format('%s', 1, 2)\nFoo::Kernel.format('%s', 1, 2)\na.format('%s', 1, 2)\n'a'.format('%s', 1, 2)\n"}
+#--- {"source": "'%s' % [1, 2]\n'%s %s' % [1]\n'%s' % a\n'%s' % 1\n'%s %s' % [*a]\n\"a#{b}\" % [1]\na % [1]\n'%<a>s %<b>s' % [1]\n'%{a}' % [1, 2]\n'%%' % []\n'a' % [1]\n"}
+#--- {"source": "format('%1$s %2$s', 1)\nformat('%1$s %1$s', 1)\nformat('%0$s', 1)\nformat('%1$s %s', 1)\nformat('%<a>s %s', 1)\nformat('%1$*2$d', 1)\nformat('%<a>s', a: 1)\nformat('%<a>s', 1, 2)\nformat('%#{a}s', 1, 2)\nformat('%-+5.2f|%05d', 1)\n"}
+#--- {"source": "format(<<~A, 1)\n  %s %s\nA\n<<~A % [1, 2]\n  %s\nA\n'%s' % <<~A\n  a\nA\n"}

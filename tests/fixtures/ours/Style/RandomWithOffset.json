@@ -1,0 +1,58 @@
+{
+"cop": "Style/RandomWithOffset",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/RandomWithOffset.rb:1", "ruby": "3.4",
+"source": [
+"rand(6) + 1",
+"1 - rand(6)",
+"Random.rand(6) - 1",
+"::Kernel.rand(1..6) + 2",
+"2 + Kernel::rand(1...6)",
+"rand(6).succ",
+"rand(-3..6).pred",
+"rand 6",
+"rand(6).next.succ",
+""],
+"offenses": [
+{"at":[1,1,1,11,11],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[0,11,"rand(1..6)"]]},
+{"at":[2,1,2,11,11],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[12,23,"rand(-4..1)"]]},
+{"at":[3,1,3,18,18],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[24,42,"Random.rand(-1..4)"]]},
+{"at":[4,1,4,23,23],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[43,66,"::Kernel.rand(3..8)"]]},
+{"at":[5,1,5,23,23],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[67,90,"Kernel.rand(3..7)"]]},
+{"at":[6,1,6,12,12],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[91,103,"rand(1..6)"]]},
+{"at":[7,1,7,16,16],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[104,120,"rand(-4..5)"]]},
+{"at":[9,1,9,12,12],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[128,140,"rand(1..6)"]]}]},
+{"spec": "ours/Style/RandomWithOffset.rb:2", "ruby": "3.4",
+"source": [
+"rand(6) + n",
+"n + rand(6)",
+"rand(n) + 1",
+"rand(1..n) + 1",
+"rand(1..) + 1",
+"rand(6) * 2",
+"rand + 1",
+"Foo.rand(6) + 1",
+"1 + 2",
+"rand(6)&.succ",
+"rand(1, 2) + 1",
+"rand(6).succ(1)",
+""],
+"offenses": []},
+{"spec": "ours/Style/RandomWithOffset.rb:3", "ruby": "3.4",
+"source": [
+"-3 + rand(0x10)",
+"rand(-5) + 1_000",
+"Random.rand(6) +",
+"  1",
+""],
+"offenses": [
+{"at":[1,1,1,15,15],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[0,15,"rand(-3..12)"]]},
+{"at":[2,1,2,16,16],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[16,32,"rand(1000..994)"]]},
+{"at":[3,1,4,3,20],"severity":"convention","message":"Prefer ranges when generating random numbers instead of integers with offsets.","correctable":true,"safe":true,"edits":[[33,53,"Random.rand(1..6)"]]}]}
+]
+}

@@ -1,0 +1,69 @@
+{
+"cop": "Layout/FirstParameterIndentation",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "consistent",
+"SupportedStyles": ["consistent","align_parentheses"],
+"IndentationWidth": null,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Layout/FirstParameterIndentation.rb:1", "ruby": "3.4",
+"source": [
+"def a(",
+"      b,",
+"  c)",
+"end",
+"def a(",
+"  b",
+")",
+"end",
+"  def self.a(",
+"b = 1)",
+"  end",
+"def a(b,",
+"  c)",
+"end",
+"x = def a(",
+"    b)",
+"end",
+"private def a(",
+"  b)",
+"end",
+"def a(",
+"  *)",
+"end",
+""],
+"offenses": [
+{"at":[2,7,2,7,1],"severity":"convention","message":"Use 2 spaces for indentation in method args, relative to the start of the line where the left parenthesis is.","correctable":true,"safe":true,"edits":[[9,13,""]]},
+{"at":[10,1,10,5,5],"severity":"convention","message":"Use 2 spaces for indentation in method args, relative to the start of the line where the left parenthesis is.","correctable":true,"safe":true,"edits":[[56,56,"    "]]},
+{"at":[16,5,16,5,1],"severity":"convention","message":"Use 2 spaces for indentation in method args, relative to the start of the line where the left parenthesis is.","correctable":true,"safe":true,"edits":[[100,102,""]]}],
+"allows": [
+["style","EnforcedStyle"],
+["style","EnforcedStyle","consistent","special_inside_parentheses"],
+["style","EnforcedStyle"],
+["style","EnforcedStyle","consistent","special_inside_parentheses"]]},
+{"spec": "ours/Layout/FirstParameterIndentation.rb:2", "ruby": "3.4", "config": {"Layout/FirstParameterIndentation":{"EnforcedStyle":"align_parentheses"}},
+"source": [
+"def a(",
+"      b)",
+"end",
+"  def c(",
+"      b)",
+"  end",
+""],
+"offenses": [
+{"at":[2,7,2,7,1],"severity":"convention","message":"Use 2 spaces for indentation in method args, relative to the position of the opening parenthesis.","correctable":true,"safe":true,"edits":[[13,13," "]]},
+{"at":[5,7,5,7,1],"severity":"convention","message":"Use 2 spaces for indentation in method args, relative to the position of the opening parenthesis.","correctable":true,"safe":true,"edits":[[35,35,"   "]]}],
+"allows": [["style","EnforcedStyle"]]},
+{"spec": "ours/Layout/FirstParameterIndentation.rb:3", "ruby": "3.4", "config": {"Layout/FirstParameterIndentation":{"IndentationWidth":4}},
+"source": [
+"def a(",
+"  b)",
+"end",
+""],
+"offenses": [{"at":[2,3,2,3,1],"severity":"convention","message":"Use 4 spaces for indentation in method args, relative to the start of the line where the left parenthesis is.","correctable":true,"safe":true,"edits":[[9,9,"  "]]}],
+"allows": [["style","EnforcedStyle"]]}
+]
+}

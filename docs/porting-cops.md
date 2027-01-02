@@ -161,6 +161,9 @@ Read them in `def`, as the Ruby does:
 The Ruby raises where it compares `nil` or a word with a number, and then the cop reports nothing. `limit`, `minimum`
 and `number` are errors then.
 
+What more than two cops needed is in `support` as well: `ast_with_comments::comments_of` and `range_with_comments`,
+`heredoc::ends_of`, `range_help`, `ignored_node` and `directive_comment`.
+
 ## Todo files
 
 `--auto-gen-config` writes `Max: 120` or `EnforcedStyle: compact` where that setting would allow all that a cop found.
@@ -264,7 +267,8 @@ look. A YAML file after the options stands for `.rubocop.yml`, and can name the 
   none, say so when you report.
 - `script/fuzz.rb` exits with 0 for the cop, and with `--directives` too: that disables the cop on some lines. A cop of
   RuboCop's that gives up or raises while it corrects still reports the offense there. A difference that isn't the
-  cop's, such as in directives or for a file that starts with a byte order mark, goes in your report.
+  cop's, such as in directives or for a file that starts with a byte order mark, goes in your report. Without a cop's
+  name it runs all native ones, on fewer files each.
 - Any accepted difference has a line in `tests/fixtures/known-differences.tsv`, with a reason that says why it can't
   or shouldn't match. "Hard to port" is not one. An entry that stops being true fails the run.
 - No fixture was edited, and the cop uses only the plugin API.
@@ -293,6 +297,9 @@ Examples that a fixture can't hold are in `tests/fixtures/rubocop/omitted.tsv`.
   whose fix does nothing is not correctable.
 - The fix runs when the offense is reported. Cops that ignore a node once it is fixed (`ignore_node`) then report
   less, in a plain lint run as well.
+- The fix doesn't run on a disabled line, like the Ruby's block. So where the block returns from the whole method or
+  raises, which drops the offense, RuboCop still reports it there, and a directive for it is needed:
+  `directive_comment::is_disabled_in` tells. What the block changes, such as by `ignore_node`, stays unchanged there.
 - Edits are compared as RuboCop prints them: in source order, whatever order the Ruby makes them in. `wrap` is two
   insertions, and an insertion at the edge of a replaced range stays an edit of its own.
 - Edits that undo each other panic, as RuboCop's `ClobberingError` does. `cx.edited` tries a fix without that.
@@ -304,6 +311,8 @@ Examples that a fixture can't hold are in `tests/fixtures/rubocop/omitted.tsv`.
 - Spans are bytes and RuboCop counts characters. `cx.column` and `source.chars` count characters; `+ 1` on a span is
   right only past an ASCII character.
 - `\s` in Ruby includes the vertical tab, and `is_ascii_whitespace` doesn't. Use `util::is_space`.
+- `cx.directive` is `DirectiveComment.new`: it passes over one that is commented out, as in `# # rubocop:disable A/B`.
+  Ruby that matches `DIRECTIVE_COMMENT_REGEXP` itself finds those too: `WrittenDirective::each`.
 - For anything beyond a literal prefix, compile the Ruby's own regexp with `RubyRegex`: it is the same engine.
 - `code_lines()` is the one way to take a file apart into lines. It knows that an `__END__` line ends nothing when no
   token precedes it, and that RuboCop's lines have no `\r`, which counts for what comes after them all the same. Clippy

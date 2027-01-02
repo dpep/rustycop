@@ -1,0 +1,47 @@
+{
+"cop": "Lint/ErbNewArguments",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/ErbNewArguments.rb:1", "ruby": "3.4",
+"source": [
+"ERB.new(a, nil, '-')",
+"ERB.new(a, nil, '-', 'b')",
+"ERB.new(a, nil)",
+"ERB.new(a, trim_mode: '-')",
+"ERB.new(a, nil, '-', trim_mode: 'c')",
+"ERB.new(a, 1, '-', eoutvar: 'd')",
+"::ERB.new(a, b, c, d)",
+"ERB.new(a, *b)",
+"ERB.new(a)",
+"Foo::ERB.new(a, nil)",
+"ERB.new(a, nil, nil, 'x')",
+""],
+"offenses": [
+{"at":[1,12,1,14,3],"severity":"warning","message":"Passing safe_level with the 2nd argument of `ERB.new` is deprecated. Do not use it, and specify other arguments as keyword arguments.","correctable":true,"safe":true,"edits":[[8,19,"a, trim_mode: '-'"]]},
+{"at":[1,17,1,19,3],"severity":"warning","message":"Passing trim_mode with the 3rd argument of `ERB.new` is deprecated. Use keyword argument like `ERB.new(str, trim_mode: '-')` instead.","correctable":true,"safe":true,"edits":[[8,19,"a, trim_mode: '-'"]]},
+{"at":[2,12,2,14,3],"severity":"warning","message":"Passing safe_level with the 2nd argument of `ERB.new` is deprecated. Do not use it, and specify other arguments as keyword arguments.","correctable":true,"safe":true,"edits":[[29,45,"a, trim_mode: '-', eoutvar: 'b'"]]},
+{"at":[2,17,2,19,3],"severity":"warning","message":"Passing trim_mode with the 3rd argument of `ERB.new` is deprecated. Use keyword argument like `ERB.new(str, trim_mode: '-')` instead.","correctable":true,"safe":true,"edits":[[29,45,"a, trim_mode: '-', eoutvar: 'b'"]]},
+{"at":[2,22,2,24,3],"severity":"warning","message":"Passing eoutvar with the 4th argument of `ERB.new` is deprecated. Use keyword argument like `ERB.new(str, eoutvar: 'b')` instead.","correctable":true,"safe":true,"edits":[[29,45,"a, trim_mode: '-', eoutvar: 'b'"]]},
+{"at":[3,12,3,14,3],"severity":"warning","message":"Passing safe_level with the 2nd argument of `ERB.new` is deprecated. Do not use it, and specify other arguments as keyword arguments.","correctable":true,"safe":true,"edits":[[55,61,"a"]]},
+{"at":[5,12,5,14,3],"severity":"warning","message":"Passing safe_level with the 2nd argument of `ERB.new` is deprecated. Do not use it, and specify other arguments as keyword arguments.","correctable":true,"safe":true,"edits":[[98,125,"a, trim_mode: '-'"]]},
+{"at":[5,17,5,19,3],"severity":"warning","message":"Passing trim_mode with the 3rd argument of `ERB.new` is deprecated. Use keyword argument like `ERB.new(str, trim_mode: '-')` instead.","correctable":true,"safe":true,"edits":[[98,125,"a, trim_mode: '-'"]]},
+{"at":[6,12,6,12,1],"severity":"warning","message":"Passing safe_level with the 2nd argument of `ERB.new` is deprecated. Do not use it, and specify other arguments as keyword arguments.","correctable":true,"safe":true,"edits":[[135,158,"a, trim_mode: '-', eoutvar: 'd'"]]},
+{"at":[6,15,6,17,3],"severity":"warning","message":"Passing trim_mode with the 3rd argument of `ERB.new` is deprecated. Use keyword argument like `ERB.new(str, trim_mode: '-')` instead.","correctable":true,"safe":true,"edits":[[135,158,"a, trim_mode: '-', eoutvar: 'd'"]]},
+{"at":[7,14,7,14,1],"severity":"warning","message":"Passing safe_level with the 2nd argument of `ERB.new` is deprecated. Do not use it, and specify other arguments as keyword arguments.","correctable":true,"safe":true,"edits":[[170,180,"a, trim_mode: c, eoutvar: d"]]},
+{"at":[7,17,7,17,1],"severity":"warning","message":"Passing trim_mode with the 3rd argument of `ERB.new` is deprecated. Use keyword argument like `ERB.new(str, trim_mode: c)` instead.","correctable":true,"safe":true,"edits":[[170,180,"a, trim_mode: c, eoutvar: d"]]},
+{"at":[7,20,7,20,1],"severity":"warning","message":"Passing eoutvar with the 4th argument of `ERB.new` is deprecated. Use keyword argument like `ERB.new(str, eoutvar: d)` instead.","correctable":true,"safe":true,"edits":[[170,180,"a, trim_mode: c, eoutvar: d"]]},
+{"at":[8,12,8,13,2],"severity":"warning","message":"Passing safe_level with the 2nd argument of `ERB.new` is deprecated. Do not use it, and specify other arguments as keyword arguments.","correctable":true,"safe":true,"edits":[[190,195,"a"]]},
+{"at":[11,12,11,14,3],"severity":"warning","message":"Passing safe_level with the 2nd argument of `ERB.new` is deprecated. Do not use it, and specify other arguments as keyword arguments.","correctable":true,"safe":true,"edits":[[237,253,"a, trim_mode: nil, eoutvar: 'x'"]]},
+{"at":[11,17,11,19,3],"severity":"warning","message":"Passing trim_mode with the 3rd argument of `ERB.new` is deprecated. Use keyword argument like `ERB.new(str, trim_mode: nil)` instead.","correctable":true,"safe":true,"edits":[[237,253,"a, trim_mode: nil, eoutvar: 'x'"]]},
+{"at":[11,22,11,24,3],"severity":"warning","message":"Passing eoutvar with the 4th argument of `ERB.new` is deprecated. Use keyword argument like `ERB.new(str, eoutvar: 'x')` instead.","correctable":true,"safe":true,"edits":[[237,253,"a, trim_mode: nil, eoutvar: 'x'"]]}]},
+{"spec": "ours/Lint/ErbNewArguments.rb:2", "ruby": "2.5",
+"source": [
+"ERB.new(a, nil, '-')",
+""],
+"offenses": []}
+]
+}

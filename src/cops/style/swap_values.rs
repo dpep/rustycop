@@ -1,6 +1,7 @@
 //! Adapted from RuboCop's `style/swap_values.rb` (MIT, Copyright (c) Bozhidar Batsov).
 
-use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Part};
+use crate::cops::support::heredoc::ends_in;
+use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node};
 
 const ASSIGNMENTS: [Kind; 5] = [
     Kind::Lvasgn,
@@ -49,12 +50,7 @@ impl Cop for SwapValues {
         cx.offense_with_fix(node, message, |fixer, cx| {
             let all = node.span().to(third.span());
             // The text of a heredoc that starts before these statements.
-            let mut heredocs = cx.root().into_iter().flat_map(Node::heredocs);
-            let has_text = heredocs.any(|heredoc| {
-                let end = heredoc.loc(Part::HeredocEnd);
-                end.is_some_and(|end| all.contains(end))
-            });
-            if cx.comments_in(all).is_empty() && !has_text {
+            if cx.comments_in(all).is_empty() && !ends_in(cx, all) {
                 fixer.replace(all, fixed);
             }
         });

@@ -1,0 +1,1 @@
+#--- {"source": "A.send(:include, B)\nA.public_send(:prepend, B)\nA.__send__(:extend, B, C)\nA.send('include', B)\nA.send(:include, b)\na.send(:include, B)\nA.send(:foo, B)\nA.send :include, B\nA&.send(:include, B)\nA.send(:include, B::C)\nself.send(:include, B)\nsend(:include, B)\nA.send(:include)\n"}

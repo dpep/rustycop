@@ -1,5 +1,6 @@
 //! Removing parentheses: RuboCop's `Parentheses` and `ParenthesesCorrector`.
 
+use super::heredoc::ends_of;
 use super::range_help::{Side, Space, by_whole_lines, with_surrounding_space};
 use super::util::is_space;
 use crate::plugin::{Cx, Fixer, Kind, Node, Part, Slot, Span};
@@ -83,10 +84,7 @@ fn heredoc_ends_before(end: Span, node: Node<'_>) -> bool {
     let Some(last) = node.children().last() else {
         return false;
     };
-    let mut ends = last
-        .each_node()
-        .filter_map(|inner| inner.loc(Part::HeredocEnd));
-    ends.any(|heredoc_end| heredoc_end.end <= end.start)
+    ends_of(last).any(|heredoc_end| heredoc_end.end <= end.start)
 }
 
 /// A comment is between the code and the closing parenthesis.

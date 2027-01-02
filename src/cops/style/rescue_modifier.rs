@@ -1,10 +1,11 @@
 //! Adapted from RuboCop's `style/rescue_modifier.rb` (MIT, Copyright (c) Bozhidar Batsov).
 
 use crate::cops::support::alignment::Alignment;
+use crate::cops::support::heredoc::ends_of;
 use crate::cops::support::ignored_node::{ignore_node, is_ignored_node};
 use crate::cops::support::parentheses::{has_parentheses, remove_parentheses};
 use crate::cops::support::rescue_node::is_rescue_modifier;
-use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Part, Span};
+use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Span};
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Style/RescueModifier", |config| {
@@ -69,7 +70,5 @@ impl Cop for RescueModifier {
 }
 
 fn last_heredoc_end(node: Node<'_>) -> Option<Span> {
-    let heredocs = node.each_node().filter(|node| node.is_heredoc());
-    let ends = heredocs.filter_map(|heredoc| heredoc.loc(Part::HeredocEnd));
-    ends.max_by_key(|end| end.end)
+    ends_of(node).max_by_key(|end| end.end)
 }

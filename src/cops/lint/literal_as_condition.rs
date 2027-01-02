@@ -1,6 +1,6 @@
 //! Adapted from RuboCop's `lint/literal_as_condition.rb` (MIT, Copyright (c) Bozhidar Batsov).
 
-use crate::cops::support::ast_with_comments::comments_of;
+use crate::cops::support::ast_with_comments::range_with_comments;
 use crate::cops::support::ignored_node::{ignore_node, is_ignored_node};
 use crate::cops::support::parentheses::inside_parentheses;
 use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Part, Span};
@@ -129,7 +129,7 @@ fn check_if<'a>(node: Node<'a>, cx: &mut Cx<'a>) {
     let better = match survivor {
         Some(branch) if node.is_elsif() => {
             let at = match is_met {
-                true => with_comments(branch, cx),
+                true => range_with_comments(cx, branch),
                 false => branch.span(),
             };
             format!("else\n  {}", cx.text(at))
@@ -141,17 +141,6 @@ fn check_if<'a>(node: Node<'a>, cx: &mut Cx<'a>) {
         None => removed(node),
     };
     report_with_fix(condition, node, cx, |_| Some(better));
-}
-
-/// `range_with_comments`
-fn with_comments<'a>(node: Node<'a>, cx: &mut Cx<'a>) -> Span {
-    let comments = comments_of(cx, node);
-    let mut at = node.span();
-    for comment in comments {
-        at.start = at.start.min(comment.span.start);
-        at.end = at.end.max(comment.span.end);
-    }
-    at
 }
 
 /// What stands for a node that does nothing.

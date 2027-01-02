@@ -326,6 +326,11 @@ pub fn elements_have_fixed_indentation(config: &CopConfig) -> bool {
     has_fixed_indentation(config, "Layout/ArrayAlignment")
 }
 
+/// The same for `Layout/ParameterAlignment`.
+pub fn parameters_have_fixed_indentation(config: &CopConfig) -> bool {
+    has_fixed_indentation(config, "Layout/ParameterAlignment")
+}
+
 fn has_fixed_indentation(config: &CopConfig, cop: &str) -> bool {
     let options = config.for_cop(cop);
     let style = options.get("EnforcedStyle").and_then(Value::as_str);

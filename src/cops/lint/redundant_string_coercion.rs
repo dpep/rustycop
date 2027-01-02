@@ -1,5 +1,6 @@
 //! Adapted from RuboCop's `lint/redundant_string_coercion.rb` (MIT, Copyright (c) Bozhidar Batsov).
 
+use crate::cops::support::heredoc::ends_of;
 use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Part, Span};
 
 pub(crate) fn def() -> CopDef {
@@ -49,9 +50,7 @@ fn report<'a>(call: Node<'a>, context: &str, cx: &mut Cx<'a>) {
     let message = format!("Redundant use of `Object#to_s` in {context}.");
     cx.offense_with_fix(selector, message, |fixer, _| {
         let end = receiver.span().end;
-        let is_before_body = receiver
-            .each_node()
-            .any(|it| it.loc(Part::HeredocEnd).is_some_and(|at| at.end > end));
+        let is_before_body = ends_of(receiver).any(|at| at.end > end);
         let dot = call.loc(Part::Dot).filter(|_| is_before_body);
         let start = dot.map_or(end, |dot| dot.start);
         fixer.remove(Span::new(start, call.span().end));

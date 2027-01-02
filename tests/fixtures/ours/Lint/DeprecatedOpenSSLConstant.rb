@@ -1,0 +1,3 @@
+#--- {"source": "OpenSSL::Cipher::AES.new(128, :GCM)\nOpenSSL::Cipher::AES128.new\nOpenSSL::Cipher::AES256.new('CBC')\n::OpenSSL::Cipher::AES.new('128-CBC')\nOpenSSL::Cipher::DES.new\nOpenSSL::Cipher::BF.new('ecb')\nOpenSSL::Cipher::RC4.new\nOpenSSL::Cipher::CAST5.new\n"}
+#--- {"source": "OpenSSL::Cipher::Cipher.new('aes-256')\nOpenSSL::Digest::SHA256.new\nOpenSSL::Digest::SHA256.digest('a')\nOpenSSL::Digest::Digest.new('a')\nOpenSSL::Digest::SHA256::new\nOpenSSL::Digest::SHA256.new 'a', \"b\"\n"}
+#--- {"source": "OpenSSL::Cipher::AES.new(a)\nOpenSSL::Cipher::AES.new(@a)\nOpenSSL::Cipher::AES.new(A)\nOpenSSL::Cipher::AES.new(a.b)\nOpenSSL::Cipher.new('a')\nFoo::Cipher::AES.new\nOpenSSL::Digest::SHA256&.new\nOpenSSL::Cipher::AES.new(\"#{1}-a\", '--')\n"}

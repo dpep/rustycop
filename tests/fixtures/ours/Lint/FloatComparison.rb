@@ -1,0 +1,1 @@
+#--- {"source": "a == 0.1\na != 0.1\na.to_f == b\na === 1.0\na.eql?(0.1)\na.equal?(0.1)\na == 0.0\n0.0 == a\na == nil\na.to_f == nil\na.fdiv(1) == b\na / 1.0 == b\na * 2 == b\n(a + 0.1) == b\na.round(1) == b\n1.5.ceil == b\na.to_f.abs == b\ncase a\nwhen 1.0, 0.0, 2 then 1\nend\n0.1.==(a)\na&.==(0.1)\n"}

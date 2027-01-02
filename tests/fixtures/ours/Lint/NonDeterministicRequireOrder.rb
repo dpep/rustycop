@@ -1,0 +1,4 @@
+#--- {"source": "Dir.glob('*') { |f| require f }\nDir['*'].each { |f| require_relative f }\n::Dir.glob('*').each do |f|\n  foo\n  require(f)\nend\nDir['*'].each { require _1 }\nDir['*'].each { _1; require _2 }\n", "ruby": "2.7"}
+#--- {"source": "Dir['*'].each { |f, g| require f }\nDir['*'].each { |f| load f }\nDir['*'].each { |f| a.require f }\nDir['*'].each { |f| require g }\nDir['*'].each { |f| }\nDir['*'].map { |f| require f }\nFoo['*'].each { |f| require f }\nDir['*'].each(1) { |f| require f }\n", "ruby": "2.7"}
+#--- {"source": "Dir['*'].each(&method(:require))\nDir.glob('*', &method(:require_relative))\nDir.glob('*', 1, &method(:require))\nDir.glob('*').each(&method(:load))\nDir.glob('*').each(&:require)\nDir.glob('*').each(1, &method(:require))\n", "ruby": "2.7"}
+#--- {"source": "Dir['*'].each { |f| require f }\n"}

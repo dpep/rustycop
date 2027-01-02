@@ -35,6 +35,7 @@ mod extra_spacing;
 mod first_argument_indentation;
 mod first_array_element_indentation;
 mod first_hash_element_indentation;
+mod first_parameter_indentation;
 mod hash_alignment;
 mod heredoc_indentation;
 mod indentation_consistency;
@@ -123,6 +124,7 @@ pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(first_argument_indentation::def());
     cops.push(first_array_element_indentation::def());
     cops.push(first_hash_element_indentation::def());
+    cops.push(first_parameter_indentation::def());
     cops.push(hash_alignment::def());
     cops.push(heredoc_indentation::def());
     cops.push(indentation_consistency::def());

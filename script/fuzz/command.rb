@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "fileutils"
 require "open3"
 require "parallel"
 require "rbconfig"
@@ -22,8 +23,8 @@ class Command
     were recorded with. Offenses must be the same in every field that `--format json` prints,
     corrections included, and so must the files that `-A` writes. Differences are made small before they are printed.
 
-    The same seed, cop and count give the same files. Build first: target/release/rustycop is
-    run as it is.
+    The same seed, cop and count give the same files. Build first: a copy of
+    target/release/rustycop is run as it is.
 
     "options" counts the sets of options with offenses, of those tried. "compared" leaves out
     what doesn't parse, files on which RuboCop's own cop raised an error, and those that rustycop
@@ -38,15 +39,18 @@ class Command
   # These look like a space, but are letters to Ruby.
   WIDE_SPACE = /[[:space:]&&[^\x00-\x7f]]/
 
+  # Enough for a named cop, and for each in a pass over all of them.
+  NAMED, ALL = 10_000, 1000
+
   Result = Struct.new(:cop, :counts, :differing, :shown)
 
   def initialize(argv)
-    @count = 10_000
     @seed = 1
     @examples = 3
-    @jobs = 4
+    @jobs = 2
     @binary = File.join(ROOT, "target/release/rustycop")
     @cops = parser.parse(argv)
+    @count ||= @cops.empty? ? ALL : NAMED
   end
 
   def call
@@ -54,7 +58,9 @@ class Command
     cops = chosen
     results = Dir.mktmpdir("fuzz") do |dir|
       dir = File.realpath(dir)
-      Parallel.map(cops, in_processes: [@jobs, cops.size].min) { |cop| fuzz(cop, dir) }
+      # A copy, so that a build can go on meanwhile.
+      @binary = File.join(dir, "rustycop").tap { |copy| FileUtils.cp(@binary, copy) }
+      Parallel.map(cops, in_processes: [@jobs, cops.size].min) { |cop| fuzz(cop, dir).tap { |result| progress(result, cops) } }
     end
     report(results)
   end
@@ -64,7 +70,7 @@ class Command
   def parser
     OptionParser.new(USAGE) do |options|
       options.separator ""
-      options.on("--count N", Integer, "files for each cop (#{@count})") { |n| @count = n }
+      options.on("--count N", Integer, "files for each cop (#{NAMED}, or #{ALL} without COP)") { |n| @count = n }
       options.on("--seed N", Integer, "(#{@seed})") { |n| @seed = n }
       options.on("--examples N", Integer, "differences to show for each cop (#{@examples})") { |n| @examples = n }
       options.on("--directives", "disable the cop on some lines, and compare what is suppressed",
@@ -119,6 +125,10 @@ class Command
     differing = differing.sort_by { |answer| answer.sample.source.bytesize }
     first = differing.uniq { |answer| Shrinker.kinds(answer) }
     (first + (differing - first)).first(@examples).map { |answer| shrinker.call(answer.sample) || answer }.uniq(&:sample)
+  end
+
+  def progress(result, cops)
+    warn "#{cops.index(result.cop) + 1}/#{cops.size} #{result.cop}: #{result.differing} differ" if cops.size > 1
   end
 
   def report(results)

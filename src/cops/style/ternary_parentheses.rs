@@ -2,6 +2,7 @@
 
 use crate::cops::support::configurable_enforced_style::EnforcedStyle;
 use crate::cops::support::reparsed_equivalence::{Oversized, Reparsed, verified_by_reparse};
+use crate::cops::support::safe_assignment::is_safe_assignment;
 use crate::cops::support::surrounding_space::has_space_after;
 use crate::plugin::{Cop, CopDef, Cx, Fixer, Interests, Kind, Node, Part, Slot, Span};
 
@@ -100,18 +101,6 @@ impl TernaryParentheses {
         condition.loc_is(Part::Begin, "(")
             && matches!(first, Some(Slot::Node(first)) if first.kind() == self.one_line_match)
     }
-}
-
-/// `(a = b)`
-fn is_safe_assignment(condition: Node<'_>) -> bool {
-    use Kind::*;
-    let Some(only) = condition
-        .first_child()
-        .filter(|_| condition.child(1).is_none())
-    else {
-        return false;
-    };
-    only.is_any(&[Lvasgn, Ivasgn, Cvasgn, Gvasgn, Casgn, Masgn]) || only.is_setter_method()
 }
 
 fn is_complex(condition: Node<'_>) -> bool {

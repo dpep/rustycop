@@ -10,6 +10,15 @@ require_relative "../record/shared"
 # The comparison cannot be made, so it must not look like a match.
 class Broken < StandardError; end
 
+# A correction that doubles the code each time never gets to RuboCop's 200 rounds.
+RuboCop::Runner.prepend(Module.new do
+  def check_for_infinite_loop(source, offenses)
+    raise RuboCop::Runner::InfiniteCorrectionLoop.new(source.path, offenses) if source.raw_source.size > 50_000
+
+    super
+  end
+end)
+
 # One file to lint. `config` has the options of every cop by name, as fixtures write them.
 Sample = Struct.new(:source, :file, :ruby, :config) do
   def options = [ruby, config]
@@ -60,7 +69,7 @@ class Comparison
     arguments = ["--config", config, "--cache", "false", "--format", "json"]
     arguments += @directives ? ["--display-suppressed"] : ["--only", cop]
     theirs = rubocop([*arguments, *paths.keys], "#{name}.json") or return []
-    ours = rustycop([*arguments, "--no-fallback"], paths.keys, until_death:)
+    ours = rustycop([*arguments, "--no-fallback"], paths, until_death:)
     unless [theirs, ours].all? { |said| said.keys.sort == paths.keys.sort }
       raise Broken, "#{cop}: of #{paths.size} files, RuboCop inspected #{theirs.size} and rustycop #{ours.size}"
     end
@@ -85,8 +94,8 @@ class Comparison
     answers = answers.select { |_, answer| !answer.skipped && !answer.differs? && answer.theirs.any? { |offense| offense["correctable"] } }
     return if answers.empty?
 
-    theirs = corrected(answers) { |paths| corrected_by_rubocop([*arguments, "-A"], paths, report) }
-    ours = corrected(answers) { |paths| rustycop([*arguments, "-A", "--no-fallback"], paths, until_death:) }
+    theirs = corrected(answers) { |samples| corrected_by_rubocop([*arguments, "-A"], samples, report) }
+    ours = corrected(answers) { |samples| rustycop([*arguments, "-A", "--no-fallback"], samples, until_death:) }
     answers.each do |path, answer|
       next if theirs[path].nil? || ours[path].nil? || ours[path]["left"]
 
@@ -95,20 +104,19 @@ class Comparison
   end
 
   def corrected(answers)
-    write(answers.transform_values(&:sample))
-    said = yield answers.keys
+    said = yield answers.transform_values(&:sample)
     said.to_h { |path, file| [path, file&.merge("text" => ["The corrected file:\n#{File.binread(File.join(@dir, path)).force_encoding("UTF-8")}"])] }
   end
 
   # Without the files on which it fails.
-  def corrected_by_rubocop(arguments, paths, report)
-    said = rubocop([*arguments, *paths], report) || {}
+  def corrected_by_rubocop(arguments, samples, report)
+    write(samples)
+    said = rubocop([*arguments, *samples.keys], report) || {}
     said.reject { |_, file| file["errors"] }
   rescue SystemStackError
-    # Some corrections make the code longer each time.
-    return {} if paths.one?
+    return {} if samples.one?
 
-    paths.each_slice((paths.size / 2.0).ceil).map { |half| corrected_by_rubocop(arguments, half, report) }.reduce(:merge)
+    samples.each_slice((samples.size / 2.0).ceil).map { |half| corrected_by_rubocop(arguments, half.to_h, report) }.reduce(:merge)
   end
 
   def yaml(sample, cop)
@@ -147,6 +155,9 @@ class Comparison
     return if status == 2 && raised.empty?
 
     files = JSON.parse(File.read(File.join(@dir, report)))["files"].to_h { |file| [file["path"], file.slice("offenses")] }
+    edits = files.each_value.flat_map { |file| file["offenses"] }.flat_map { |offense| offense.dig("correction", "edits") || [] }
+    # Lint/UselessTimes has its text in an array.
+    edits.each { |edit| edit["replacement"] = Array(edit["replacement"]).join }
     raised.each { |path| files.fetch(path.delete_prefix("#{@dir}/"))["errors"] = ["raised"] }
     files
   end
@@ -163,19 +174,22 @@ class Comparison
 
   # By path. If it dies, each file is tried alone: those it dies on have that for an answer.
   # With `until_death` they are tried alone from the start, and it is `nil` for those after one.
-  def rustycop(arguments, paths, until_death:)
-    said = limited([*arguments, *paths], 2 + (paths.size / 200)) unless until_death
+  def rustycop(arguments, samples, until_death:)
+    write(samples)
+    said = limited([*arguments, *samples.keys], 2 + (samples.size / 200)) unless until_death
     return said if said
 
     died = false
-    alone = paths.to_h do |path|
+    alone = samples.to_h do |path, sample|
       next [path, nil] if died && until_death
 
+      # A run that died may have corrected some.
+      write(path => sample)
       said = limited([*arguments, path], 1)
       died ||= said.nil?
       [path, said ? said[path] : DIED]
     end
-    raise Broken, "rustycop crashes on #{paths.size} files together, and on none alone" unless died || until_death
+    raise Broken, "rustycop crashes on #{samples.size} files together, and on none alone" unless died || until_death
 
     alone
   end

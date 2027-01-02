@@ -1,0 +1,49 @@
+{
+"cop": "Style/MultilineMemoization",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "keyword",
+"SupportedStyles": ["keyword","braces"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/MultilineMemoization.rb:1", "ruby": "3.4",
+"source": [
+"a ||= (",
+"  b",
+"  c",
+")",
+"a ||= (b; c)",
+"a ||= begin",
+"  b",
+"end",
+"a ||= (b",
+"  c)",
+"@a ||=",
+"  (b",
+"  c",
+"  )",
+""],
+"offenses": [
+{"at":[1,1,4,1,17],"severity":"convention","message":"Wrap multiline memoization blocks in `begin` and `end`.","correctable":true,"safe":true,"edits":[[6,7,"begin"],[16,17,"end"]]},
+{"at":[9,1,10,4,13],"severity":"convention","message":"Wrap multiline memoization blocks in `begin` and `end`.","correctable":true,"safe":true,"edits":[[57,58,"begin\n        "],[63,64,"\n      end"]]},
+{"at":[11,1,14,3,19],"severity":"convention","message":"Wrap multiline memoization blocks in `begin` and `end`.","correctable":true,"safe":true,"edits":[[74,75,"begin\n    "],[83,84,"end"]]}]},
+{"spec": "ours/Style/MultilineMemoization.rb:2", "ruby": "3.4", "config": {"Style/MultilineMemoization":{"EnforcedStyle":"braces"}},
+"source": [
+"a ||= begin",
+"  b",
+"  c",
+"end",
+"a ||= (",
+"  b",
+")",
+"foo.a ||= begin",
+"  # b",
+"  c end",
+""],
+"offenses": [
+{"at":[1,1,4,3,23],"severity":"convention","message":"Wrap multiline memoization blocks in `(` and `)`.","correctable":true,"safe":true,"edits":[[6,11,"("],[20,23,")"]]},
+{"at":[8,1,10,7,29],"severity":"convention","message":"Wrap multiline memoization blocks in `(` and `)`.","correctable":true,"safe":true,"edits":[[48,53,"("],[64,67,")"]]}]}
+]
+}

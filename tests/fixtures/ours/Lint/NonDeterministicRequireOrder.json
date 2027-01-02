@@ -1,0 +1,58 @@
+{
+"cop": "Lint/NonDeterministicRequireOrder",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/NonDeterministicRequireOrder.rb:1", "ruby": "2.7",
+"source": [
+"Dir.glob('*') { |f| require f }",
+"Dir['*'].each { |f| require_relative f }",
+"::Dir.glob('*').each do |f|",
+"  foo",
+"  require(f)",
+"end",
+"Dir['*'].each { require _1 }",
+"Dir['*'].each { _1; require _2 }",
+""],
+"offenses": [
+{"at":[1,1,1,13,13],"severity":"warning","message":"Sort files before requiring them.","correctable":true,"safe":false,"edits":[[0,13,"Dir.glob('*').sort.each"]]},
+{"at":[2,1,2,13,13],"severity":"warning","message":"Sort files before requiring them.","correctable":true,"safe":false,"edits":[[32,45,"Dir['*'].sort.each"]]},
+{"at":[3,1,3,20,20],"severity":"warning","message":"Sort files before requiring them.","correctable":true,"safe":false,"edits":[[73,93,"::Dir.glob('*').sort.each"]]},
+{"at":[7,1,7,13,13],"severity":"warning","message":"Sort files before requiring them.","correctable":true,"safe":false,"edits":[[124,137,"Dir['*'].sort.each"]]},
+{"at":[8,1,8,13,13],"severity":"warning","message":"Sort files before requiring them.","correctable":true,"safe":false,"edits":[[153,166,"Dir['*'].sort.each"]]}]},
+{"spec": "ours/Lint/NonDeterministicRequireOrder.rb:2", "ruby": "2.7",
+"source": [
+"Dir['*'].each { |f, g| require f }",
+"Dir['*'].each { |f| load f }",
+"Dir['*'].each { |f| a.require f }",
+"Dir['*'].each { |f| require g }",
+"Dir['*'].each { |f| }",
+"Dir['*'].map { |f| require f }",
+"Foo['*'].each { |f| require f }",
+"Dir['*'].each(1) { |f| require f }",
+""],
+"offenses": []},
+{"spec": "ours/Lint/NonDeterministicRequireOrder.rb:3", "ruby": "2.7",
+"source": [
+"Dir['*'].each(&method(:require))",
+"Dir.glob('*', &method(:require_relative))",
+"Dir.glob('*', 1, &method(:require))",
+"Dir.glob('*').each(&method(:load))",
+"Dir.glob('*').each(&:require)",
+"Dir.glob('*').each(1, &method(:require))",
+""],
+"offenses": [
+{"at":[1,1,1,32,32],"severity":"warning","message":"Sort files before requiring them.","correctable":true,"safe":false,"edits":[[9,13,"sort.each"]]},
+{"at":[2,1,2,41,41],"severity":"warning","message":"Sort files before requiring them.","correctable":true,"safe":false,"edits":[[45,73,""],[74,74,".sort.each(&method(:require_relative))"]]},
+{"at":[3,1,3,35,35],"severity":"warning","message":"Sort files before requiring them.","correctable":true,"safe":false,"edits":[[90,109,""],[110,110,".sort.each(&method(:require))"]]}]},
+{"spec": "ours/Lint/NonDeterministicRequireOrder.rb:4", "ruby": "3.4",
+"source": [
+"Dir['*'].each { |f| require f }",
+""],
+"offenses": []}
+]
+}

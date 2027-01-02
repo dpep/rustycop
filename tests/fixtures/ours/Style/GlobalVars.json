@@ -1,0 +1,39 @@
+{
+"cop": "Style/GlobalVars",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AllowedVariables": [],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/GlobalVars.rb:1", "ruby": "3.4",
+"source": [
+"$a",
+"$a = 1",
+"$stdout",
+"$1",
+"$_",
+"$LOAD_PATH",
+"$a ||= 1",
+"$a, $b = 1",
+"\"#$a\"",
+"alias $c $a",
+""],
+"offenses": [
+{"at":[1,1,1,2,2],"severity":"convention","message":"Do not introduce global variables.","correctable":false},
+{"at":[2,1,2,2,2],"severity":"convention","message":"Do not introduce global variables.","correctable":false},
+{"at":[7,1,7,2,2],"severity":"convention","message":"Do not introduce global variables.","correctable":false},
+{"at":[8,1,8,2,2],"severity":"convention","message":"Do not introduce global variables.","correctable":false},
+{"at":[8,5,8,6,2],"severity":"convention","message":"Do not introduce global variables.","correctable":false},
+{"at":[9,3,9,4,2],"severity":"convention","message":"Do not introduce global variables.","correctable":false},
+{"at":[10,7,10,8,2],"severity":"convention","message":"Do not introduce global variables.","correctable":false},
+{"at":[10,10,10,11,2],"severity":"convention","message":"Do not introduce global variables.","correctable":false}]},
+{"spec": "ours/Style/GlobalVars.rb:2", "ruby": "3.4", "config": {"Style/GlobalVars":{"AllowedVariables":["$a"]}},
+"source": [
+"$a",
+"$b",
+""],
+"offenses": [{"at":[2,1,2,2,2],"severity":"convention","message":"Do not introduce global variables.","correctable":false}]}
+]
+}

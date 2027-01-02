@@ -1,0 +1,2 @@
+#--- {"source": "!!a\nnot !a\n!!a && b\nx = !!a\ndef a\n  !!b\nend\ndef a\n  !!b\n  c\nend\ndef a\n  if b\n    !!c\n  else\n    foo(!!d)\n  end\nend\ndef a\n  return !!b if c\n  d\nend\ndef a\n  { b: !!c }\nend\ndef a\n  [!!b,\n   1]\nend\ndefine_method(:a) { !!b }\ndef a\n  case b\n  when 1 then !!c\n  end\nrescue\n  !!d\nensure\n  !!e\nend\n"}
+#--- {"source": "def a\n  !!b\nend\n", "config": {"EnforcedStyle": "forbidden"}}

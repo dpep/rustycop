@@ -1,0 +1,81 @@
+{
+"cop": "Style/MixinGrouping",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "separated",
+"SupportedStyles": ["separated","grouped"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/MixinGrouping.rb:1", "ruby": "3.4",
+"source": [
+"class A",
+"  include B, C",
+"  include(D, E)",
+"  extend F, G unless h",
+"  prepend",
+"  self.include I, J",
+"end",
+""],
+"offenses": [
+{"at":[2,3,2,14,12],"severity":"convention","message":"Put `include` mixins in separate statements.","correctable":true,"safe":true,"edits":[[10,22,"include C\n  include B"]]},
+{"at":[3,3,3,15,13],"severity":"convention","message":"Put `include` mixins in separate statements.","correctable":true,"safe":true,"edits":[[25,38,"include(E)\n  include(D)"]]}]},
+{"spec": "ours/Style/MixinGrouping.rb:2", "ruby": "3.4",
+"source": [
+"class A < (include B, C)",
+"  foo",
+"end",
+"module M",
+"  include X, Y; end",
+""],
+"offenses": [
+{"at":[1,12,1,23,12],"severity":"convention","message":"Put `include` mixins in separate statements.","correctable":true,"safe":true,"edits":[[11,23,"include C\n           include B"]]},
+{"at":[5,3,5,14,12],"severity":"convention","message":"Put `include` mixins in separate statements.","correctable":true,"safe":true,"edits":[[46,58,"include Y\n  include X"]]}]},
+{"spec": "ours/Style/MixinGrouping.rb:3", "ruby": "3.4",
+"source": [
+"class A",
+"  (include B, C)",
+"  foo do",
+"    include D, E",
+"  end",
+"end",
+""],
+"offenses": []},
+{"spec": "ours/Style/MixinGrouping.rb:4", "ruby": "3.4", "config": {"Style/MixinGrouping":{"EnforcedStyle":"grouped"}},
+"source": [
+"class A",
+"  include B",
+"  include C, D",
+"  foo",
+"  include(E)",
+"  include B",
+"  include",
+"end",
+""],
+"offenses": [
+{"at":[2,3,2,11,9],"severity":"convention","message":"Put `include` mixins in a single statement.","correctable":true,"safe":true,"edits":[[10,19,"include(B, E, C, D, B)"]]},
+{"at":[3,3,3,14,12],"severity":"convention","message":"Put `include` mixins in a single statement.","correctable":true,"safe":true,"edits":[[19,34,""]]},
+{"at":[5,3,5,12,10],"severity":"convention","message":"Put `include` mixins in a single statement.","correctable":true,"safe":true,"edits":[[43,53,""]]},
+{"at":[6,3,6,11,9],"severity":"convention","message":"Put `include` mixins in a single statement.","correctable":true,"safe":true,"edits":[[56,65,"include(B, E, C, D, B)"]]}]},
+{"spec": "ours/Style/MixinGrouping.rb:5", "ruby": "3.4", "config": {"Style/MixinGrouping":{"EnforcedStyle":"grouped"}},
+"source": [
+"class A",
+"  include B; include C # a",
+"  # b",
+"  include D",
+"end",
+""],
+"offenses": [
+{"at":[2,3,2,11,9],"severity":"convention","message":"Put `include` mixins in a single statement.","correctable":true,"safe":true,"edits":[[10,19,"include D, C, B"]]},
+{"at":[2,14,2,22,9],"severity":"convention","message":"Put `include` mixins in a single statement.","correctable":true,"safe":true,"edits":[[21,30,""]]},
+{"at":[4,3,4,11,9],"severity":"convention","message":"Put `include` mixins in a single statement.","correctable":true,"safe":true,"edits":[[43,52,""]]}]},
+{"spec": "ours/Style/MixinGrouping.rb:6", "ruby": "3.4", "config": {"Style/MixinGrouping":{"EnforcedStyle":"grouped"}},
+"source": [
+"module A",
+"  extend B",
+"end",
+""],
+"offenses": []}
+]
+}

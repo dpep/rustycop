@@ -1,0 +1,35 @@
+{
+"cop": "Lint/SendWithMixinArgument",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/SendWithMixinArgument.rb:1", "ruby": "3.4",
+"source": [
+"A.send(:include, B)",
+"A.public_send(:prepend, B)",
+"A.__send__(:extend, B, C)",
+"A.send('include', B)",
+"A.send(:include, b)",
+"a.send(:include, B)",
+"A.send(:foo, B)",
+"A.send :include, B",
+"A&.send(:include, B)",
+"A.send(:include, B::C)",
+"self.send(:include, B)",
+"send(:include, B)",
+"A.send(:include)",
+""],
+"offenses": [
+{"at":[1,3,1,19,17],"severity":"warning","message":"Use `include B` instead of `send(:include, B)`.","correctable":true,"safe":true,"edits":[[2,19,"include B"]]},
+{"at":[2,3,2,26,24],"severity":"warning","message":"Use `prepend B` instead of `public_send(:prepend, B)`.","correctable":true,"safe":true,"edits":[[22,46,"prepend B"]]},
+{"at":[3,3,3,25,23],"severity":"warning","message":"Use `extend B, C` instead of `__send__(:extend, B, C)`.","correctable":true,"safe":true,"edits":[[49,72,"extend B, C"]]},
+{"at":[4,3,4,20,18],"severity":"warning","message":"Use `include B` instead of `send('include', B)`.","correctable":true,"safe":true,"edits":[[75,93,"include B"]]},
+{"at":[8,3,8,18,16],"severity":"warning","message":"Use `include B` instead of `send :include, B`.","correctable":true,"safe":true,"edits":[[152,168,"include B"]]},
+{"at":[10,3,10,22,20],"severity":"warning","message":"Use `include B::C` instead of `send(:include, B::C)`.","correctable":true,"safe":true,"edits":[[192,212,"include B::C"]]},
+{"at":[11,6,11,22,17],"severity":"warning","message":"Use `include B` instead of `send(:include, B)`.","correctable":true,"safe":true,"edits":[[218,235,"include B"]]},
+{"at":[12,1,12,17,17],"severity":"warning","message":"Use `include B` instead of `send(:include, B)`.","correctable":true,"safe":true,"edits":[[236,253,"include B"]]}]}
+]
+}

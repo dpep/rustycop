@@ -122,8 +122,8 @@ fn assigned_value(node: Node<'_>) -> Option<Node<'_>> {
     node
 }
 
-/// `command_call?`
-fn is_command(node: Node<'_>) -> bool {
+/// `command_call?`, for a call with a block as well
+pub fn is_command(node: Node<'_>) -> bool {
     use Kind::*;
     let node = match node.kind() {
         kind if kind.is_any_block() => node.send_node().unwrap_or(node),

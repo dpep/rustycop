@@ -18,6 +18,11 @@ const NIL_METHODS: [&str; 64] = [
     "yield_self",
 ];
 
+/// Whether `nil` has the method. `to_d` only comes with a library.
+pub fn nil_has(name: &str) -> bool {
+    name == "|" || name != "to_d" && NIL_METHODS.binary_search(&name).is_ok()
+}
+
 /// `nil_methods`, with those that `AllowedMethods` adds.
 #[derive(Debug, Default)]
 pub struct NilMethods(AllowedMethods);
@@ -28,7 +33,7 @@ impl NilMethods {
     }
 
     pub fn has(&self, name: &str) -> bool {
-        name == "|" || NIL_METHODS.binary_search(&name).is_ok() || self.0.allow(name)
+        name == "to_d" || nil_has(name) || self.0.allow(name)
     }
 }
 

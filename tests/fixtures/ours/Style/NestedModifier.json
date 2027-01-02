@@ -1,0 +1,38 @@
+{
+"cop": "Style/NestedModifier",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/NestedModifier.rb:1", "ruby": "3.4",
+"source": [
+"a if b if c",
+"a unless b if c",
+"a if b unless c",
+"a while b if c",
+"a if b while c",
+"a if b or c if d && e",
+"a unless b == c if d",
+"a if b 1 if c 2",
+"a if b = 1 if c",
+"a if b unless c and d",
+"a if not b unless not c",
+"a if b if c if d",
+""],
+"offenses": [
+{"at":[1,3,1,4,2],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[2,11,"if c && b"]]},
+{"at":[2,3,2,8,6],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[14,27,"if c && !b"]]},
+{"at":[3,3,3,4,2],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[30,43,"unless c || !b"]]},
+{"at":[4,3,4,7,5],"severity":"convention","message":"Avoid using nested modifiers.","correctable":false},
+{"at":[5,3,5,4,2],"severity":"convention","message":"Avoid using nested modifiers.","correctable":false},
+{"at":[6,3,6,4,2],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[76,95,"if d && e && (b or c)"]]},
+{"at":[7,3,7,8,6],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[98,116,"if d && !(b == c)"]]},
+{"at":[8,3,8,4,2],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[119,132,"if c(2) && b(1)"]]},
+{"at":[9,3,9,4,2],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[135,148,"if c && (b = 1)"]]},
+{"at":[10,3,10,4,2],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[151,170,"unless (c and d) || !b"]]},
+{"at":[11,3,11,4,2],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[173,194,"unless (not c) || !(not b)"]]},
+{"at":[12,8,12,9,2],"severity":"convention","message":"Avoid using nested modifiers.","correctable":true,"safe":true,"edits":[[202,211,"if d && c"]]}]}
+]
+}

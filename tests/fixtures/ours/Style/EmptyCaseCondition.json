@@ -1,0 +1,58 @@
+{
+"cop": "Style/EmptyCaseCondition",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/EmptyCaseCondition.rb:1", "ruby": "3.4",
+"source": [
+"case",
+"when a then b",
+"when c, d then e",
+"else f",
+"end",
+""],
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Do not use empty `case` condition, instead use an `if` expression.","correctable":true,"safe":true,"edits":[[0,9,"if"],[19,23,"elsif"],[24,28,"c || d"]]}]},
+{"spec": "ours/Style/EmptyCaseCondition.rb:2", "ruby": "3.4",
+"source": [
+"x = case",
+"    when a, b",
+"      c",
+"    end",
+""],
+"offenses": [{"at":[1,5,1,8,4],"severity":"convention","message":"Do not use empty `case` condition, instead use an `if` expression.","correctable":true,"safe":true,"edits":[[4,17,"if"],[18,22,"a || b"]]}]},
+{"spec": "ours/Style/EmptyCaseCondition.rb:3", "ruby": "3.4",
+"source": [
+"case # a",
+"when b # c",
+"  d",
+"end",
+""],
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Do not use empty `case` condition, instead use an `if` expression.","correctable":true,"safe":true,"edits":[[0,0,"# a\n"],[0,13,"if"]]}]},
+{"spec": "ours/Style/EmptyCaseCondition.rb:4", "ruby": "3.4",
+"source": [
+"foo(case",
+"when a || b, c && d",
+"  1",
+"end)",
+"case",
+"when a",
+"  return 1",
+"end",
+""],
+"offenses": []},
+{"spec": "ours/Style/EmptyCaseCondition.rb:5", "ruby": "3.4",
+"source": [
+"case",
+"# c",
+"when a, b = 1 then 1",
+"end",
+"case a",
+"when b then 1",
+"end",
+""],
+"offenses": [{"at":[1,1,1,4,4],"severity":"convention","message":"Do not use empty `case` condition, instead use an `if` expression.","correctable":true,"safe":true,"edits":[[0,0,"# c\n"],[0,13,"if"],[14,22,"a || (b = 1)"],[22,27,"\n"]]}]}
+]
+}

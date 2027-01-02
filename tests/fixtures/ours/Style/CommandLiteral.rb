@@ -1,0 +1,4 @@
+#--- {"source": "%x(a)\n`a`\n%x(a `b`)\n`\n a\n`\n%x{\n a\n}\n<<`A`\n a\nA\n", "others": {"Style/PercentLiteralDelimiters": {"PreferredDelimiters": {"default": "()", "%i": "[]", "%I": "[]", "%r": "{}", "%w": "[]", "%W": "[]"}}}}
+#--- {"source": "%x(a)\n`a`\n`a \\`b\\``\n<<`A`\n a\nA\n`a)`\n", "config": {"EnforcedStyle": "percent_x"}, "others": {"Style/PercentLiteralDelimiters": {"PreferredDelimiters": {"default": "()", "%i": "[]", "%I": "[]", "%r": "{}", "%w": "[]", "%W": "[]"}}}}
+#--- {"source": "%x(a)\n`\n a\n`\n%x(\n a\n)\n`a \\`b\\``\n", "config": {"EnforcedStyle": "mixed"}, "others": {"Style/PercentLiteralDelimiters": {"PreferredDelimiters": {"default": "()", "%i": "[]", "%I": "[]", "%r": "{}", "%w": "[]", "%W": "[]"}}}}
+#--- {"source": "`a \\`b\\``\n%x(a `b`)\n", "config": {"AllowInnerBackticks": true}, "others": {"Style/PercentLiteralDelimiters": {"PreferredDelimiters": {"default": "()", "%i": "[]", "%I": "[]", "%r": "{}", "%w": "[]", "%W": "[]"}}}}

@@ -1,0 +1,63 @@
+{
+"cop": "Style/Sample",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/Sample.rb:1", "ruby": "3.4",
+"source": [
+"a.shuffle.first",
+"a&.shuffle&.last(2)",
+"a.shuffle(random: r).first(3)",
+"a.shuffle[0]",
+"a.shuffle[-1]",
+"a.shuffle[1]",
+"a.shuffle.at(-1)",
+"a.shuffle.at(0..3)",
+""],
+"offenses": [
+{"at":[1,3,1,15,13],"severity":"convention","message":"Use `sample` instead of `shuffle.first`.","correctable":true,"safe":true,"edits":[[2,15,"sample"]]},
+{"at":[2,4,2,19,16],"severity":"convention","message":"Use `sample(2)` instead of `shuffle&.last(2)`.","correctable":true,"safe":true,"edits":[[19,35,"sample(2)"]]},
+{"at":[3,3,3,29,27],"severity":"convention","message":"Use `sample(3, random: r)` instead of `shuffle(random: r).first(3)`.","correctable":false},
+{"at":[4,3,4,12,10],"severity":"convention","message":"Use `sample` instead of `shuffle[0]`.","correctable":true,"safe":true,"edits":[[68,78,"sample"]]},
+{"at":[5,3,5,13,11],"severity":"convention","message":"Use `sample` instead of `shuffle[-1]`.","correctable":true,"safe":true,"edits":[[81,92,"sample"]]},
+{"at":[7,3,7,16,14],"severity":"convention","message":"Use `sample` instead of `shuffle.at(-1)`.","correctable":true,"safe":true,"edits":[[108,122,"sample"]]},
+{"at":[8,3,8,18,16],"severity":"convention","message":"Use `sample` instead of `shuffle.at(0..3)`.","correctable":true,"safe":true,"edits":[[125,141,"sample"]]}]},
+{"spec": "ours/Style/Sample.rb:2", "ruby": "3.4",
+"source": [
+"a.shuffle[0..2]",
+"a.shuffle[0...2]",
+"a.shuffle[..2]",
+"a.shuffle[0..-1]",
+"a.shuffle[1..2]",
+"a.shuffle[0..]",
+"a.shuffle[0, 3]",
+"a.shuffle[0, n]",
+"a.shuffle[1, 3]",
+"a.shuffle[0, -3]",
+"a.shuffle.slice(0, 1, 2)",
+""],
+"offenses": [
+{"at":[1,3,1,15,13],"severity":"convention","message":"Use `sample(3)` instead of `shuffle[0..2]`.","correctable":true,"safe":true,"edits":[[2,15,"sample(3)"]]},
+{"at":[2,3,2,16,14],"severity":"convention","message":"Use `sample(2)` instead of `shuffle[0...2]`.","correctable":true,"safe":true,"edits":[[18,32,"sample(2)"]]},
+{"at":[3,3,3,14,12],"severity":"convention","message":"Use `sample(3)` instead of `shuffle[..2]`.","correctable":true,"safe":true,"edits":[[35,47,"sample(3)"]]},
+{"at":[7,3,7,15,13],"severity":"convention","message":"Use `sample(3)` instead of `shuffle[0, 3]`.","correctable":true,"safe":true,"edits":[[98,111,"sample(3)"]]},
+{"at":[10,3,10,16,14],"severity":"convention","message":"Use `sample(-3)` instead of `shuffle[0, -3]`.","correctable":true,"safe":true,"edits":[[146,160,"sample(-3)"]]},
+{"at":[11,3,11,24,22],"severity":"convention","message":"Use `sample` instead of `shuffle.slice(0, 1, 2)`.","correctable":true,"safe":true,"edits":[[163,185,"sample"]]}]},
+{"spec": "ours/Style/Sample.rb:3", "ruby": "3.4",
+"source": [
+"shuffle.first",
+"a.shuffle[]",
+"a.shuffle { }.first",
+"a.shuffle[n]",
+"a.shuffle",
+"  .first",
+""],
+"offenses": [
+{"at":[1,1,1,13,13],"severity":"convention","message":"Use `sample` instead of `shuffle.first`.","correctable":true,"safe":true,"edits":[[0,13,"sample"]]},
+{"at":[2,3,2,11,9],"severity":"convention","message":"Use `sample` instead of `shuffle[]`.","correctable":true,"safe":true,"edits":[[16,25,"sample"]]},
+{"at":[5,3,6,8,16],"severity":"convention","message":"Use `sample` instead of `shuffle\n  .first`.","correctable":true,"safe":true,"edits":[[61,77,"sample"]]}]}
+]
+}

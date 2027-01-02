@@ -1,6 +1,7 @@
 use crate::cops::support::allowed_methods::AllowedMethods;
 use crate::cops::support::allowed_pattern::AllowedPatterns;
 use crate::cops::support::configurable_enforced_style::EnforcedStyle;
+use crate::cops::support::heredoc::ends_of;
 use crate::cops::support::ignored_node::{ignore_node, is_part_of_ignored_node};
 use crate::cops::support::range_help::{Side, Space, with_surrounding_space};
 use crate::cops::support::util::is_space;
@@ -274,10 +275,7 @@ fn replace_do_end<'a>(fixer: &mut Fixer, block: Node<'a>, begin: Span, end: Span
         && block.children().any(has_clauses)
         && block.is_multiline()
     {
-        let heredocs = body
-            .each_node()
-            .filter_map(|node| node.loc(Part::HeredocEnd));
-        let last = heredocs.fold(
+        let last = ends_of(body).fold(
             body.span(),
             |last, end| {
                 if end.end > last.end { end } else { last }

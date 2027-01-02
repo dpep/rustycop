@@ -1,0 +1,29 @@
+{
+"cop": "Style/SingleArgumentDig",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/SingleArgumentDig.rb:1", "ruby": "3.4",
+"source": [
+"a.dig(:b)",
+"a.dig(:b, :c)",
+"a.dig(*b)",
+"a.dig(**b)",
+"a.dig",
+"dig(:a)",
+"a&.dig(:b)",
+"a.dig(:b).dig(:c)",
+"a.dig(&b)",
+"a.dig :b",
+"a.dig({ b: 1 })",
+"a.dig(b: 1)",
+""],
+"offenses": [
+{"at":[1,1,1,9,9],"severity":"convention","message":"Use `a[:b]` instead of `a.dig(:b)`.","correctable":true,"safe":false,"edits":[[1,6,"["],[8,9,"]"]]},
+{"at":[10,1,10,8,8],"severity":"convention","message":"Use `a[:b]` instead of `a.dig :b`.","correctable":true,"safe":false,"edits":[[99,104,"["],[106,106,"]"]]}]}
+]
+}

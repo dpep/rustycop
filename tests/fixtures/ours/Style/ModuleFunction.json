@@ -1,0 +1,67 @@
+{
+"cop": "Style/ModuleFunction",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Preview": {"Enabled":false},
+"EnforcedStyle": "module_function",
+"SupportedStyles": ["module_function","extend_self","forbidden"],
+"Autocorrect": false,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/ModuleFunction.rb:1", "ruby": "3.4",
+"source": [
+"module A",
+"  extend self",
+"  def a; end",
+"end",
+"module B",
+"  extend self",
+"end",
+"module C",
+"  extend self",
+"  private",
+"  def a; end",
+"end",
+"module D",
+"  module_function",
+"  def a; end",
+"end",
+""],
+"offenses": [
+{"at":[2,3,2,13,11],"severity":"convention","message":"Use `module_function` instead of `extend self`.","correctable":true,"safe":false,"edits":[[11,22,"module_function"]]},
+{"at":[6,3,6,13,11],"severity":"convention","message":"Use `module_function` instead of `extend self`.","correctable":true,"safe":false,"edits":[[51,62,"module_function"]]}]},
+{"spec": "ours/Style/ModuleFunction.rb:2", "ruby": "3.4", "config": {"Style/ModuleFunction":{"EnforcedStyle":"extend_self"}},
+"source": [
+"module A",
+"  module_function",
+"  def a; end",
+"end",
+"module B",
+"  extend self",
+"  def a; end",
+"end",
+"module C",
+"  module_function :a",
+"  foo",
+"end",
+""],
+"offenses": [{"at":[2,3,2,17,15],"severity":"convention","message":"Use `extend self` instead of `module_function`.","correctable":true,"safe":false,"edits":[[11,26,"extend self"]]}]},
+{"spec": "ours/Style/ModuleFunction.rb:3", "ruby": "3.4", "config": {"Style/ModuleFunction":{"EnforcedStyle":"forbidden"}},
+"source": [
+"module A",
+"  module_function",
+"  def a; end",
+"end",
+"module B",
+"  extend self",
+"  def a; end",
+"end",
+""],
+"offenses": [
+{"at":[2,3,2,17,15],"severity":"convention","message":"Do not use `module_function` or `extend self`.","correctable":false},
+{"at":[6,3,6,13,11],"severity":"convention","message":"Do not use `module_function` or `extend self`.","correctable":false}]}
+]
+}

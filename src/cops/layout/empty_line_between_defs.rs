@@ -1,3 +1,4 @@
+use crate::cops::support::heredoc::ends_of;
 use crate::cops::support::lines::{line_start, next_line};
 use crate::cops::support::util::is_space;
 use crate::plugin::{Cop, CopConfig, CopDef, Cx, Interests, Kind, Node, Part, Span, Value};
@@ -145,9 +146,7 @@ fn end_of(node: Node<'_>, cx: &Cx<'_>) -> u32 {
     if node.children().all(|child| child.span().end < last_line) {
         return end;
     }
-    let heredocs = node.descendants().filter(|node| node.is_heredoc());
-    let ends = heredocs.filter_map(|heredoc| heredoc.loc(Part::HeredocEnd));
-    let last = ends.map(|end| end.end).max().unwrap_or(0);
+    let last = ends_of(node).map(|end| end.end).max().unwrap_or(0);
     last.max(end)
 }
 

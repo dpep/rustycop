@@ -1,0 +1,5 @@
+#--- {"source": "0.times { foo }\n1.times { foo }\n-1.times { foo }\n2.times { foo }\n1.times(&:foo)\n0.times(&:foo)\n1.times(&foo)\n1.times(1)\n1.times\n0.times # a\n1.times { }\n1&.times { foo }\n"}
+#--- {"source": "1.times do |i|\n  foo(i)\n    bar i\n baz\nend\n  1.times do |i|\n    foo(i, 1)\n\n\tbar { |i| i }\n  end\n1.times do |i|\n  i = 2\nend\n1.times do |i, j|\n  a\nend\n1.times do |i, |\n  a\nend\n1.times do |*i|\n  a\nend\n"}
+#--- {"source": "1.times { |i| foo(i:) }\n1.times { |i| defined?(i) }\n1.times { |i| /(?<i>a)/ =~ b }\n1.times { |i| /(?<ii>a)/ =~ b }\n1.times { |i| a in i }\n1.times { |i| a in ^i }\n1.times { |i| i += 1 }\n1.times { |i| ->(i) { i } }\n"}
+#--- {"source": "1.times { foo; next }\n1.times { while a do next end }\n1.times { foo <<~A }\n  a\nA\n1.times do\n  a\nrescue\n  b\nend\n1.times { foo _1 }\n1.times { it }\n0.times { _1 }\n"}
+#--- {"source": "a = 1.times { foo }\na(1.times { foo })\n1.times { foo }.bar\n1.times { foo }; b\n0.times { foo }; b\n0.times { foo } # b\n  0.times do\n  a\n  end\n1.times { foo\n            bar\n  baz }\n"}
