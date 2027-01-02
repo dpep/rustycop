@@ -28,6 +28,8 @@ end
 Answer = Struct.new(:sample, :theirs, :ours, :skipped) do
   def died? = ours == Comparison::DIED["errors"]
   def differs? = skipped.nil? && theirs != ours
+  # Only RuboCop's parser rejects it. Then no cop runs there, so this says nothing about the cop.
+  def rejected? = differs? && theirs.any? && theirs.all? { |said| said.is_a?(Hash) && said["cop_name"] == Comparison::SYNTAX }
   def missing = theirs - ours
   def extra = ours - theirs
 end

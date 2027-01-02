@@ -357,8 +357,10 @@ RuboCop's options, formats and exit codes keep their meaning. `--profile` is an 
 - **Interpreted cops need positive controls.** `script/rubycop/controls.rb` runs the gems' cops on code that their own
   documentation calls bad, and lists by name those that found nothing or left each such file to RuboCop.
   `tests/rubycop/controls.tsv` has the last answer, so `--check` notices a cop that has less to show.
-- **On Linux, every night** (`nightly.yml`): generated code, the small projects, the oldest RuboCop, the takeover, own
-  cops and the controls. Each is a job, so a failure doesn't hide others. A release needs a green run of its commit.
+- **On Linux, every night** (`nightly.yml`): generated code with a fixed seed, the small projects, the oldest RuboCop,
+  the takeover, own cops and the controls. Each is a job, so a failure doesn't hide others, and a release needs them
+  green. Apart from those, a search with a new seed reports what it finds. Code that only RuboCop's parser rejects
+  doesn't make it red.
 - **Corrections count:** the comparison includes each offense's edits, in characters.
 - **Performance gate:** exact callback counts per cop, in `tests/callbacks.rs`. `examples/bench.rs --built-in`
   counts each cop's instructions, for a person to read.

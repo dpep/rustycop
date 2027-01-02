@@ -12,13 +12,12 @@ The crate is published by hand, and a tag publishes the gems. The crate comes fi
    gh run list --workflow nightly.yml --commit SHA
    ```
 
-   **Every job must be green for the commit that gets the tag**, with one exception. A run for an earlier commit counts
-   only if nothing but docs changed since. If a job fails by chance, as when rubygems.org can't be reached, run it again
-   with `gh run rerun RUN --failed`.
+   **Every job but the searches must be green for the commit that gets the tag.** They do the same each time, so red
+   means that a change broke something. A run for an earlier commit counts only if nothing but docs changed since. If a
+   job fails by chance, as when rubygems.org can't be reached, run it again with `gh run rerun RUN --failed`.
 
-   The exception is `Generated code`, for RuboCop's cops and for those of rubocop-rspec. It makes new code each day, so it
-   also finds differences that were released long ago. Run the last release with the same seed: what it has too may ship,
-   and what is new may not.
+   `Search` and `Panics` try new code each night, and so find what was released long ago. Read their summary or log: a
+   panic, or a cop that reports something wrong in ordinary code, is fixed first. The rest can wait.
 4. Try it: `gh workflow run release.yml`. This builds and tests all gems and says what it would push. It can't push:
    only a tag starts the job with the credentials. It reports that crates.io lacks the version, which is right at this
    point.

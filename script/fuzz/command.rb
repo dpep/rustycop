@@ -42,7 +42,10 @@ class Command
   # Enough for a named cop, and for each in a pass over all of them.
   NAMED, ALL = 10_000, 1000
 
-  Result = Struct.new(:cop, :counts, :differing, :shown)
+  # `rejected` counts those of `differing` that only RuboCop's parser rejects.
+  Result = Struct.new(:cop, :counts, :differing, :shown, :rejected) do
+    def differs?(allow_rejected) = differing > (allow_rejected ? rejected : 0)
+  end
 
   def initialize(argv)
     @seed = 1
@@ -77,6 +80,7 @@ class Command
                  "and which directives are redundant, instead of corrected files") { @directives = true }
       options.on("--keep", "add those to tests/fixtures/ours, and record what RuboCop says of them") { @keep = true }
       options.on("--allow-silent", "a cop without offenses is no failure") { @allow_silent = true }
+      options.on("--allow-rejected", "code that only RuboCop's parser rejects is no failure, but shown") { @allow_rejected = true }
       options.on("--jobs N", Integer, "cops at a time (#{@jobs})") { |n| @jobs = n }
       options.on("--binary PATH", "(target/release/rustycop)") { |path| @binary = File.expand_path(path) }
       options.separator AFTER
@@ -117,12 +121,12 @@ class Command
       offenses: firing.sum { |answer| answer.theirs.count { |offense| offense["cop_name"] == cop } }
     }
     differing = compared.select(&:differs?)
-    Result.new(cop, counts, differing.size, shrink(Shrinker.new(comparison, cop), differing))
+    Result.new(cop, counts, differing.size, shrink(Shrinker.new(comparison, cop), differing), differing.count(&:rejected?))
   end
 
   # The smallest of each kind of difference first, as one bug often has many files.
   def shrink(shrinker, differing)
-    differing = differing.sort_by { |answer| answer.sample.source.bytesize }
+    differing = differing.sort_by { |answer| [answer.rejected? ? 1 : 0, answer.sample.source.bytesize] }
     first = differing.uniq { |answer| Shrinker.kinds(answer) }
     (first + (differing - first)).first(@examples).map { |answer| shrinker.call(answer.sample) || answer }.uniq(&:sample)
   end
@@ -140,6 +144,7 @@ class Command
                   counts[:offenses], result.differing)
     end
     wrong = results.select { |result| result.differing.positive? }
+    failed = wrong.select { |result| result.differs?(@allow_rejected) }
     wrong.each { |result| result.shown.each { |answer| show(result.cop, answer) } }
     wrong.each { |result| keep(result.cop, result.shown) } if @keep
     left = results.select { |result| result.counts[:left].positive? }
@@ -150,8 +155,9 @@ class Command
     puts "", "Without an offense from RuboCop, so not shown to match: #{silent.join(", ")}" if silent.any?
     puts "", "fuzz: seed #{@seed}, #{results.sum { |result| result.counts[:compared] }} files compared, " \
              "#{results.sum { |result| result.counts[:offenses] }} offenses; #{wrong.size} of #{results.size} cops differ, " \
+             "#{wrong.count { |result| !result.differs?(true) }} of them only in code that RuboCop's parser rejects, " \
              "#{silent.size} without offenses"
-    return 1 if wrong.any?
+    return 1 if failed.any?
 
     silent.any? && !@allow_silent ? 3 : 0
   end

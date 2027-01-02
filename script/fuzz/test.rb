@@ -83,6 +83,11 @@ test("what only RuboCop can't parse is a difference, unless it is left to RuboCo
   equal [[true, nil], [false, :left]], answers.map { |answer| [answer.differs?, answer.skipped] }
 end
 
+test("what only RuboCop can't parse is counted apart, and nothing else is") do
+  deaf = ->(said) { said.transform_values { { "offenses" => [] } } }
+  equal [true, false], [sample("a (b; c)\n", ruby: "3.2"), sample].map { |given| compare(given, &deaf).first.rejected? }
+end
+
 test("files have names that the cop looks at") do
   files = ->(cop) { Examples.new(cop).samples(100, 1).map(&:file).uniq }
   equal [true, false, [nil]], [files["Gemspec/RequiredRubyVersion"].include?("a.gemspec"), files["Bundler/OrderedGems"].include?(nil), files[COP]]
@@ -154,7 +159,7 @@ Mutator::STEPS.uniq.each do |step|
 end
 
 test("the exit status tells a match, a difference and silence apart") do
-  result = ->(offenses, differing) { Command::Result.new(COP, { files: 1, refused: 0, parse: 1, compared: 1, left: 0, options: 1, firing: 1, offenses: }, differing, []) }
+  result = ->(offenses, differing, rejected = 0) { Command::Result.new(COP, { files: 1, refused: 0, parse: 1, compared: 1, left: 0, options: 1, firing: 1, offenses: }, differing, [], rejected) }
   status = lambda do |*arguments, results|
     shown = $stdout
     $stdout = StringIO.new
@@ -165,6 +170,8 @@ test("the exit status tells a match, a difference and silence apart") do
   matches, differs, silent = [[1, 0], [1, 1], [0, 0]].map { |numbers| result.call(*numbers) }
   equal [0, 1, 3, 0, 1], [status.call([matches]), status.call([matches, differs]), status.call([matches, silent]),
                           status.call("--allow-silent", [silent]), status.call("--allow-silent", [silent, differs])]
+  rejected, both = [1, 2].map { |differing| result.call(1, differing, 1) }
+  equal [1, 0, 1], [status.call([rejected]), status.call("--allow-rejected", [rejected]), status.call("--allow-rejected", [both])]
 end
 
 test("an example is written as the recorder reads it") do

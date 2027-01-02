@@ -1,8 +1,8 @@
 name: Nightly
 
-# Compares RustyCop with RuboCop, on Linux: generated code is new each night, the rest is the same. To repeat a run of
-# script/fuzz.rb or script/fuzz_gem.rb, use the seed that it prints. Also looks for panics in damaged code, which
-# tests/panics.rs says how to repeat. A release needs a green run, see docs/internal/releasing.md.
+# Compares RustyCop with RuboCop, on Linux. The jobs of `compare` do the same each time, so red means that a change broke
+# something, and a release needs them green: see docs/internal/releasing.md. `search` and `panics` look for what nobody
+# knew of, in new code each night. To repeat those, use the seed that script/fuzz.rb prints, or see tests/panics.rs.
 
 on:
   schedule:
@@ -44,10 +44,8 @@ jobs:
             bundle: fuzz
             run: |
               bundle exec ruby script/fuzz/test.rb
-              bundle exec ruby script/fuzz.rb --allow-silent --count 1000 --seed "$(date -u +%Y%m%d)"
-          - name: Generated code, rubocop-rspec
-            bundle: fuzz
-            run: bundle exec ruby script/fuzz_gem.rb rubocop-rspec --allow-silent --count 1000 --seed "$(date -u +%Y%m%d)"
+              bundle exec ruby script/fuzz.rb --allow-silent --count 200 --seed 1
+              bundle exec ruby script/fuzz_gem.rb rubocop-rspec --allow-silent --count 200 --seed 1
           - name: Gem cops that are interpreted
             bundle: fallback
             run: bundle exec ruby script/rubycop/controls.rb --check
@@ -86,6 +84,43 @@ jobs:
           chmod +x target/release/rustycop target/release/examples/own_cops
           touch target/release/rustycop
       - run: ${{ matrix.run }}
+
+  search:
+    name: ${{ matrix.name }}
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Search
+            run: script/fuzz.rb
+          - name: Search, rubocop-rspec
+            run: script/fuzz_gem.rb rubocop-rspec
+    env:
+      BUNDLE_GEMFILE: ${{ github.workspace }}/script/fuzz/Gemfile
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+      - uses: actions/download-artifact@v8
+        with:
+          name: programs
+          path: target/release
+      - run: |
+          chmod +x target/release/rustycop
+          touch target/release/rustycop
+      - run: >-
+          bundle exec ruby ${{ matrix.run }} --allow-silent --allow-rejected --count 1000
+          --seed "$(date -u +%Y%m%d)" | tee found.txt
+        shell: bash
+      # Without the table of all cops.
+      - if: always()
+        run: |
+          { echo '```'; sed -n '/^$/,$p' found.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
   panics:
     name: Panics
