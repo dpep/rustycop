@@ -3,9 +3,9 @@ name: rustycop
 description: Read this first for any task that mentions RuboCop, a cop, `.rubocop.yml` or `.rubocop_todo.yml`, however small. Use to fix RuboCop offenses, lint or autocorrect Ruby, disable a cop or keep a line as it is, change a cop's settings, and take files out of the todo or update it. It says when to run `rustycop` in place of `rubocop`, what to change yourself and what to ask.
 ---
 
-# rustycop
+# RustyCop
 
-Takes `rubocop`'s options and gives its output and exit codes, faster. What agents need most is below; RuboCop's [guide
+`rustycop` takes `rubocop`'s options and gives its output and exit codes, faster. What agents need most is below; RuboCop's [guide
 for agents](https://docs.rubocop.org/rubocop/latest/usage/ai_agents.html) has more, and holds here but for the options
 that this page says to do without.
 

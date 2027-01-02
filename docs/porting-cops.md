@@ -40,16 +40,16 @@ Take `Style/NilLambda`, with RuboCop checked out at `v1.93.0`:
    Build first: the script runs the release binary as it is. Exit status 3 means RuboCop has no offense for the cop
    there: that run proves nothing, so try another project. Real code rarely uses a style that isn't the default.
    `--config options.yml` compares one that isn't.
-5. Compare on code that nobody writes. This changes and combines the cop's recorded examples, under the options that they
-   were recorded with, compares offenses and the files that `-A` writes, and takes about a minute:
+5. Compare on code that nobody writes. This changes and combines the cop's recorded examples, under the options that
+   they were recorded with, compares offenses and the files that `-A` writes, and takes about a minute:
 
    ```sh
    bundle exec script/fuzz.rb Style/NilLambda
    ```
 
-   It needs a bundle (`BUNDLE_GEMFILE`) with RuboCop 1.93.0, and the release binary. Exit status 1 is a difference, 2 means
-   that nothing could be compared, and 3 that RuboCop found no offense, which proves nothing. Look at the table too:
-   few offenses, or options without any, are a weak proof.
+   It needs a bundle (`BUNDLE_GEMFILE`) with RuboCop 1.93.0, and the release binary. Exit status 1 is a difference, 2
+   means that nothing could be compared, and 3 that RuboCop found no offense, which proves nothing. Look at the table
+   too: few offenses, or options without any, are a weak proof.
 
    Each difference is printed as a small example in the format of `tests/fixtures/ours`. `--keep` adds them there, with
    RuboCop's answers: then make the conformance run pass. Three are shown for a cop, so run it again after a fix.
@@ -140,9 +140,9 @@ impl Cop for NestedTernaryOperator {
 }
 ```
 
-For an `EnforcedStyle`, see `Style/StringLiterals` and [todo files](#todo-files); for tokens instead of nodes, `Layout/SpaceInsideParens`:
-a cop that reads tokens says `tokens()` in `interests`. For another cop's
-options, `Layout/IndentationWidth`. For a cop outside this crate, `tests/plugin/`.
+For an `EnforcedStyle`, see `Style/StringLiterals` and [todo files](#todo-files); for tokens instead of nodes,
+`Layout/SpaceInsideParens`: a cop that reads tokens says `tokens()` in `interests`. For another cop's options,
+`Layout/IndentationWidth`. For a cop outside this crate, `tests/plugin/`.
 
 ## Options
 
@@ -262,9 +262,9 @@ look. A YAML file after the options stands for `.rubocop.yml`, and can name the 
 - The conformance run says `passed` for the cop.
 - The corpus run has nothing missing and nothing extra, on at least one project where the cop fires. If it fires on
   none, say so when you report.
-- `script/fuzz.rb` exits with 0 for the cop, and with `--directives` too: that disables the cop on some lines. A
-  cop of RuboCop's that gives up or raises while it corrects still reports the offense there. A difference that isn't the cop's, such as in directives or for a file that
-  starts with a byte order mark, goes in your report.
+- `script/fuzz.rb` exits with 0 for the cop, and with `--directives` too: that disables the cop on some lines. A cop of
+  RuboCop's that gives up or raises while it corrects still reports the offense there. A difference that isn't the
+  cop's, such as in directives or for a file that starts with a byte order mark, goes in your report.
 - Any accepted difference has a line in `tests/fixtures/known-differences.tsv`, with a reason that says why it can't
   or shouldn't match. "Hard to port" is not one. An entry that stops being true fails the run.
 - No fixture was edited, and the cop uses only the plugin API.
@@ -318,6 +318,5 @@ Examples that a fixture can't hold are in `tests/fixtures/rubocop/omitted.tsv`.
 - `on_send` does not see `a&.b`; look for `alias on_csend on_send`. Likewise `on_numblock` and `on_itblock`.
 - `==` on nodes in Ruby compares structure, not identity and not text: `same_code`. `equal?` is `is`.
 - A setter in `files[:a], b.c = x` is a call named `[]=` without its value.
-- Nearly all examples target Ruby 2.7, where RuboCop uses the old parser. That seldom matters: of 31,168 examples
-  below 3.3, RuboCop itself answers 18 differently with Prism, 16 of them in `Lint/AmbiguousRegexpLiteral`, and
-  another 35 are not valid Ruby 3.3.
+- Nearly all examples target Ruby 2.7, where RuboCop uses the old parser. That seldom matters, except in
+  `Lint/AmbiguousRegexpLiteral`, where RuboCop itself answers some of them differently with Prism.

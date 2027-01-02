@@ -1,4 +1,4 @@
-# rustycop: exceptions, config and the todo file
+# RustyCop: exceptions, config and the todo file
 
 All of this works the same in RuboCop, whose docs have more:
 [directives](https://docs.rubocop.org/rubocop/latest/usage/source_code_directives.html),

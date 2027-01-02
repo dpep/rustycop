@@ -1,6 +1,6 @@
 # When RuboCop releases a version
 
-rustycop mirrors one RuboCop, the reference, named in `src/versions.rs`. Other versions are served by what was compared
+RustyCop mirrors one RuboCop, the reference, named in `src/versions.rs`. Other versions are served by what was compared
 with it, and the record of that is `src/versions.tsv`. DESIGN.md D13 has the reasons.
 
 You need Ruby 3.4 and the network. All work happens in `target/versions`, which may be deleted at any time.
@@ -14,13 +14,13 @@ script/versions.py 1.94.0 --files paths.txt
 `paths.txt` lists Ruby files of real projects, one per line; some thousands are plenty. They are asked about
 as they are, and with some lines changed at random. Without the list only the specs' inputs are asked about.
 
-The report starts with the cops that differ, those we have ported first, each marked with `*`. Under each
-is the kind of difference and a spec or file that shows it. `other code` names what changed in the code that the cop
-runs; if that is all, no input showed a difference, and you have to read the change. After that come cops that the
-changelog names although nothing differs. Read those entries for the marked ones, since a spec may not show such a change. Most are about how
-corrections of two cops get along.
+The report starts with the cops that differ, those we have ported first, each marked with `*`. Under each is the kind of
+difference and a spec or file that shows it. `other code` names what changed in the code that the cop runs; if that is
+all, no input showed a difference, and you have to read the change. After that come cops that the changelog names
+although nothing differs. Read those entries for the marked ones, since a spec may not show such a change. Most are
+about how corrections of two cops get along.
 
-This also puts the release in `src/versions.tsv`, so that projects on it use rustycop for what is the same. Check the
+This also puts the release in `src/versions.tsv`, so that projects on it use RustyCop for what is the same. Check the
 rest of a run there, and then commit the table:
 
 ```sh
@@ -35,9 +35,9 @@ script/versions.py --try 1.94.0
 1. Set the version in `src/versions.rs`, the gems in `script/record/Gemfile`, and `ruby-prism-sys` in `Cargo.toml` to
    match the prism gem. After that one, run `script/tree/generate_syntax.py`. `rg -l '1\.93\.0'` finds the other places
    that name the version, such as `lib/rustycop/takeover.rb`.
-2. Copy `default.yml` and `obsoletion.yml` from RuboCop's `config` to `src/config/data`.
-   `WRITE_DEFAULTS=1 cargo test compact` makes `default.txt` of it, which is what the program loads. Run
-   `tests/config/cops.rb` for `cops.tsv` and `script/explain/docs.rb` for `docs.txt`, with the new RuboCop in the bundle.
+2. Copy `default.yml` and `obsoletion.yml` from RuboCop's `config` to `src/config/data`. `WRITE_DEFAULTS=1 cargo test
+   compact` makes `default.txt` of it, which is what the program loads. Run `tests/config/cops.rb` for `cops.tsv` and
+   `script/explain/docs.rb` for `docs.txt`, with the new RuboCop in the bundle.
 3. `script/record.sh target/versions/1.94.0/rubocop` records the specs. The other recordings in `tests` name their
    command in their first lines.
 4. `cargo test` now fails for the cops marked with `*`, and for what changed in config, directives and formats. Port the
@@ -74,8 +74,8 @@ script/versions.py --gem rubocop-rspec --examples
 ```
 
 If the report has nothing but `other code` for a cop, read that code in both versions. Where it was only written in
-another way, add a line to `script/record/equivalent.tsv` with both hashes, which `target/versions/PAIR/code-*.json` has,
-and the reason. Never do that for code that does something else, even if you find no input that shows it.
+another way, add a line to `script/record/equivalent.tsv` with both hashes, which `target/versions/PAIR/code-*.json`
+has, and the reason. Never do that for code that does something else, even if you find no input that shows it.
 
 To move the reference, set the gem's version in `src/versions.rs` and `script/fuzz/Gemfile`, and run
 `script/record_gem.sh rubocop-rspec <checkout>`. Then compare the older pairs again, as above.

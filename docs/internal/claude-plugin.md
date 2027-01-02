@@ -1,7 +1,7 @@
 # The Claude Code plugin
 
-[`claude/`](../../claude) is the plugin: the hooks after an edit and at the end, and the skill. What the hooks do and why is
-D15 in [DESIGN.md](DESIGN.md), and [docs/claude-code.md](../claude-code.md) is for users.
+[`claude/`](../../claude) is the plugin: the hooks after an edit and at the end, and the skill. What the hooks do and
+why is D15 in [DESIGN.md](DESIGN.md), and [docs/claude-code.md](../claude-code.md) is for users.
 
 - `hooks/hooks.json` has the same hooks as the settings in docs/claude-code.md, which a test checks. The
   hook is silent in a project without `.rubocop.yml`, so the plugin can be on everywhere.
@@ -18,14 +18,14 @@ claude` checks it.
 
 ## The marketplace entry
 
-The plugin comes out with 0.0.3, in the marketplace `dpep` ([dpep/claude](https://github.com/dpep/claude)). Once the
-release is out, this goes into the `plugins` of its `.claude-plugin/marketplace.json`:
+The plugin is in the marketplace `dpep` ([dpep/claude](https://github.com/dpep/claude)) from 0.0.3 on. Its entry goes
+into the `plugins` of `.claude-plugin/marketplace.json` there, once that release is out:
 
 ```json
 {
   "name": "rustycop",
   "source": { "source": "git-subdir", "url": "https://github.com/dpep/rustycop.git", "path": "claude" },
-  "description": "Lints the Ruby that Claude writes, via rustycop (github.com/dpep/rustycop), a fast RuboCop in Rust. Claude hears of new offenses right after an edit, and gets a full check when it is done. Skill plus two hooks; needs the rustycop binary."
+  "description": "Lints the Ruby that Claude writes, via RustyCop (github.com/dpep/rustycop), a fast RuboCop in Rust. Claude hears of new offenses right after an edit, and gets a full check when it is done. Skill plus two hooks; needs the rustycop binary."
 }
 ```
 
