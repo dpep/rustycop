@@ -210,6 +210,12 @@ def bundle(dir, install):
         sys.exit(2)
 
 
+def in_order(text):
+    """A todo file with the limits of each cop sorted. RuboCop has them as the disk lists their files."""
+    limits = re.compile(r"(?:^  Max\w*: \d+\n){2,}", re.MULTILINE)
+    return text and limits.sub(lambda found: "".join(sorted(found[0].splitlines(keepends=True))), text)
+
+
 def compare(dir, args, cache, source=None, edit=None):
     label = f"{dir.name} {' '.join(args)}" + (f" after editing {', '.join(edit)}" if edit else "")
     original = read(dir) if cache.name.endswith(".cache") else None
@@ -235,7 +241,7 @@ def compare(dir, args, cache, source=None, edit=None):
             problems.append(f"{name}: exit {result['status']}, not {theirs['status']}\n{result['err']}")
         problems += [f"{name}: {problem}" for problem in differences(theirs["out"], result["out"], args)]
         if result["files"] != theirs["files"]:
-            changed = [p for p, text in theirs["files"].items() if result["files"].get(p) != text]
+            changed = [p for p, text in theirs["files"].items() if in_order(result["files"].get(p)) != in_order(text)]
             problems += [f"{name}: {p} is\n{result['files'].get(p)}\nnot\n{theirs['files'][p]}" for p in changed]
     inspected = re.search(r"RuboCop inspected (\d+) of (\d+) files", warm["err"])
     handed_over = "; running `" in warm["err"]
