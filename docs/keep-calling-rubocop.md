@@ -15,18 +15,17 @@ RustyCop is an early preview, so leave it off where a run decides what gets merg
 
 2. Run `bundle install`. On macOS and Linux that needs nothing else. Other systems compile the program, which takes
    [Rust](https://rustup.rs) and a C compiler.
-3. Add this to [`.rubocop.yml`](https://docs.rubocop.org/rubocop/latest/configuration.html), or `rustycop/takeover` to
-   the `require` that is there:
+3. Add this to `.rubocop.yml`. If it has a `require` already, add `rustycop/takeover` to that.
 
    ```yaml
    require: rustycop/takeover
    ```
 
-The line also works in a config that others inherit, from a file or a gem. One line there switches on all the projects
-that use it, and each of them needs the gem. Two places don't count: a `.rubocop.yml` in a subdirectory, unless RuboCop
-is run there, and `.rubocop.yml` itself when `-c` names another file.
+To try it alone, skip step 3 and set `RUBOCOP_OPTS="-r rustycop/takeover"` in your shell.
 
-To try it alone, do steps 1 and 2, and set `RUBOCOP_OPTS="-r rustycop/takeover"` in your shell instead of step 3.
+The line also works in a config that others inherit, from a file or a gem. Each project that inherits it needs the gem.
+It doesn't count in the `.rubocop.yml` of a subdirectory, unless you run `rubocop` there, nor if `-c` names another
+file.
 
 ## Check that it's on
 
@@ -50,13 +49,15 @@ RustyCop did the work.
 ## What differs
 
 - Error messages, such as for an unknown option, can be worded differently.
-- In a terminal, RustyCop adds the line above, and a hint about `rustycop --explain` after a run with offenses.
+- In a terminal, RustyCop adds the line above, notes on what RuboCop ran, and a hint about `rustycop --explain` after a
+  run with offenses.
 - JSON has the `rustycop_version`.
 
 ## What stays with RuboCop
 
-- Autocorrection with RuboCop before 1.93.0, and `--diff` and `--disable-uncorrectable`. Otherwise RustyCop corrects.
-- `--lsp`, `--debug`, `--init`, `--version`, and runs that a RuboCop server answers.
+- `--lsp`, `--debug`, `--init`, `--version`, `--diff` and `--disable-uncorrectable`.
+- Autocorrection with RuboCop before 1.93.0.
+- Runs that a RuboCop server answers.
 - Programs that load RuboCop as a library, such as Ruby LSP, haml-lint and `RuboCop::RakeTask`.
 - Cops that RustyCop doesn't have, your own included. It starts RuboCop for those and merges the results.
 
@@ -73,8 +74,10 @@ without it, RuboCop can't load `rustycop/takeover` and exits with 2, even with `
 
 ## Speed
 
-The gain is in repeated runs. First runs are slow either way, as RuboCop runs the cops that RustyCop lacks. Their
-results are cached. These are CPU seconds, measured with a prototype on one machine, for two open-source Rails apps:
+The gain is in repeated runs. A first run is slow either way, as RuboCop runs the cops that RustyCop lacks. Their
+results are cached. These are CPU seconds on one machine, for two open-source Rails apps:
+
+<!-- TODO before the release: these are from a prototype. Measure again. -->
 
 | | mastodon | discourse |
 |---|---|---|
@@ -83,8 +86,7 @@ results are cached. These are CPU seconds, measured with a prototype on one mach
 | one file edited, RuboCop alone | 6.0 | 13.8 |
 | one file edited, handed over | 5.5 | 7.7 |
 
-It gets faster as more cops are ported. RuboCop still has to start before it can hand over, which takes around half a second.
-Running `rustycop` directly saves that.
+RuboCop has to start before it can hand over, which takes around half a second. Running `rustycop` directly saves that.
 
 ## CI
 
@@ -94,8 +96,8 @@ itself. The gem still has to be installed there. If CI skips Gemfile groups, che
 
 ## Other tools
 
-Tools that run the `rubocop` command get the handover too. The command lines of overcommit and guard-rubocop are part of our
-tests. Editor plugins haven't been tried. To keep a tool on RuboCop, set `RUSTYCOP_TAKEOVER=off` in its environment.
+Tools that run the `rubocop` command get the handover too. Our tests cover the command lines of overcommit and
+guard-rubocop. Editor plugins are untested. To keep a tool on RuboCop, set `RUSTYCOP_TAKEOVER=off` in its environment.
 
 ## If something looks wrong
 

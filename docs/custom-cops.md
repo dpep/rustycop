@@ -1,13 +1,15 @@
 # Custom cops
 
-Write them in Ruby, as for RuboCop. `rustycop` loads them from the same `require` and `plugins` in `.rubocop.yml`, and
+Write them in Ruby, as for RuboCop. RustyCop loads them from the same `require` and `plugins` in `.rubocop.yml`, and
 nothing in them has to change. RuboCop's [guide](https://docs.rubocop.org/rubocop/development.html) and its specs apply.
 
 ## How a Ruby cop runs
 
-RuboCop runs it at first. Meanwhile `rustycop` reads the cop's source and runs it on the same files. Once both agree on
-your whole project, later runs need Ruby only for files where the cop finds something, as RuboCop confirms that, and for
-code that `rustycop` can't judge.
+RuboCop runs it at first, and RustyCop runs it from its source on the same files. With RuboCop 1.93.0, once both agree
+on your whole project, later runs need Ruby only
+
+- for files where the cop finds something, as RuboCop confirms that;
+- for code that RustyCop can't judge.
 
 ```sh
 rustycop --explain Acme/NoSleep    # who runs the cop, and why
@@ -32,15 +34,14 @@ A pattern matches here exactly when it does in rubocop-ast 1.54.
 - **A body of one statement is that statement.** Two or more are in a `begin`.
 - **`"a"` is a `str` but `"a#{b}"` a `dstr`.** `{str dstr}` is any string literal.
 - **`%w[a b]`, `[a, b]` and `["a"]` are all `array`.** `foo(a: 1)` and `foo({ a: 1 })` both have a `hash`.
-- **Any order, `<a b>`, takes the first fit.** There is no going back: of two terms that both fit a child, the first
-  one gets it.
+- **Any order, `<a b>`, takes the first fit.** Of two terms that both fit a child, the first one gets it.
 - **`^x` is the parent, and `` `x `` any node below.** The second looks at the whole subtree: prefer a path.
 - **`_name` twice means the same code twice.** `_` alone is anything.
 
 ## Cops in Rust
 
 Start in Ruby. Move a cop to Rust when it has to be as fast as the built-in ones. It is compiled into a program of your
-own, which is `rustycop` with one more plugin, and it needs a [Ruby class](#the-ruby-class) for RuboCop.
+own, which is RustyCop with one more plugin, and it needs a [Ruby class](#the-ruby-class) for RuboCop.
 
 ```rust
 use rustycop::plugin::{Cop, CopDef, Cx, Interests, Node, Pattern, Plugin};
@@ -96,7 +97,7 @@ assert!(report.offenses.is_empty());
 
 ### The Ruby class
 
-RuboCop runs the same cop through a class without code, which asks your program. That goes for `rubocop` itself, for
+RuboCop runs the same cop through a class without code, which asks your program. That happens in `rubocop` itself, in
 editors, and for files that `rustycop -a` leaves to RuboCop. **Plain RuboCop needs your program**: without it, or if it
 lacks the cop, RuboCop stops and says so. Build it in CI and wherever else RuboCop runs.
 
@@ -189,10 +190,10 @@ Positions are bytes. `cx.column` counts characters, as RuboCop does.
 
 - A cop that needs no pattern names its calls: `Interests::new().calls(&["sleep"])` is also for `a&.sleep`, and
   `sends` is not. `kinds(&[Kind::Def])` asks for a type of node.
-- Two fixes of one offense that undo each other panic. A panic loses the offense, and is reported with the line of the cop.
+- Two edits in one fix that undo each other panic. A panic loses the offense, and is reported with the line of the cop.
 - `cx.hand_over` is for cops that have a Ruby version too. In others it fails the run and names the cop.
-- Without its class, a cop runs only in `rustycop`. Whatever runs RuboCop for the whole command then fails and
-  names the cop if it is on for one of the files. So does `-a` for each file that only RuboCop can correct.
+- Without its class, a cop runs only in `rustycop`. A command that RuboCop has to run as a whole then fails and names
+  the cop. So does `-a` for each file that only RuboCop can correct.
 - `plugin::support` has the helpers of the built-in cops. They may change in any release, and the rest of `plugin` only
   with the version number.
 - [Porting a cop](porting-cops.md) has the traps, and what RuboCop's methods are called here.
