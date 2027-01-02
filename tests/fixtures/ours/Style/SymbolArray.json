@@ -1,0 +1,46 @@
+{
+"cop": "Style/SymbolArray",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "percent",
+"Preview": {"EnforcedStyle":"brackets"},
+"MinSize": 2,
+"SupportedStyles": ["percent","brackets"],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/SymbolArray.rb:1", "ruby": "2.7", "config": {"Style/SymbolArray":{"EnforcedStyle":"brackets"}},
+"source": [
+"%I(\\",
+"a_#{a.tr(a, )})",
+""],
+"offenses": [{"at":[1,1,2,15,20],"severity":"convention","message":"Use `[:\"\\na_#{a.tr(a, )}\"]` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,20,"[:\"\\na_#{a.tr(a, )}\"]"]]}],
+"allows": [
+["array","percent","1"],
+["none"]]},
+{"spec": "ours/Style/SymbolArray.rb:2", "ruby": "2.7", "config": {"Style/SymbolArray":{"EnforcedStyle":"brackets"}},
+"source": [
+"%I(a\\",
+"b#{c} d)",
+""],
+"offenses": [{"at":[1,1,2,8,14],"severity":"convention","message":"Use `[:\"a\\nb#{c}\", :d]` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,14,"[:\"a\\nb#{c}\", :d]"]]}],
+"allows": [["array","percent","2"]]},
+{"spec": "ours/Style/SymbolArray.rb:3", "ruby": "3.4", "config": {"Style/SymbolArray":{"EnforcedStyle":"brackets"}},
+"source": [
+"%I(\\",
+"a_#{a.tr(a, )})",
+""],
+"offenses": [{"at":[1,1,2,15,20],"severity":"convention","message":"Use `[:\"\\n#{a.tr(a, )}\"]` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,20,"[:\"\\n#{a.tr(a, )}\"]"]]}],
+"allows": [
+["array","percent","1"],
+["none"]]},
+{"spec": "ours/Style/SymbolArray.rb:4", "ruby": "3.4", "config": {"Style/SymbolArray":{"EnforcedStyle":"brackets"}},
+"source": [
+"%I(a\\",
+"b#{c} d)",
+""],
+"offenses": [{"at":[1,1,2,8,14],"severity":"convention","message":"Use `[:\"a\\n#{c}\", :d]` for an array of symbols.","correctable":true,"safe":true,"edits":[[0,14,"[:\"a\\n#{c}\", :d]"]]}],
+"allows": [["array","percent","2"]]}
+]
+}

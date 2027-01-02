@@ -46,6 +46,9 @@ pub(super) fn lower(
     if version.is_before_prism() && has_comment_in_name(lower.source) {
         lower.since(PRISM, "a `=begin` comment before a method's name");
     }
+    if version.is_before_prism() && has_code_at_comment_end(lower.source) {
+        lower.since(PRISM, "code right after the `=end` of a comment");
+    }
     if lower.too_deep {
         return Err(ParseError::TooDeep);
     }
@@ -170,9 +173,19 @@ fn has_bare_backslash(source: &[u8]) -> bool {
         let mut lines = source[..at].rsplit(|&byte| byte == b'\n');
         let line = lines.next().unwrap_or_default();
         let above = lines.next().unwrap_or_default();
-        let below = source[at + 2..].trim_ascii_start();
+        let below = source[at + 2..].split(|&byte| byte == b'\n').next();
+        let below = below.unwrap_or_default().trim_ascii_start();
         let is_known = below.starts_with(b"#") && !above.trim_ascii_start().starts_with(b"#");
         line.trim_ascii().is_empty() && !above.ends_with(b"\\") && !is_known
+    })
+}
+
+/// `=end=begin`, which ends a comment for the parser gem alone.
+fn has_code_at_comment_end(source: &[u8]) -> bool {
+    let mut ends = memchr::memmem::find_iter(source, b"\n=end");
+    ends.any(|at| {
+        let next = source.get(at + 5);
+        next.is_some_and(|byte| !byte.is_ascii_whitespace())
     })
 }
 
@@ -450,10 +463,11 @@ impl<'t> Lower<'t> {
     fn starts_indented_statement(&self, operator: Span) -> bool {
         let before = self.slice(Span::new(0, operator.start));
         let code = before.trim_ascii_end();
-        let (begins_line, is_indented) = match &before[code.len()..] {
-            [b'\n', space @ ..] => (!space.contains(&b'\n'), !space.is_empty()),
-            _ => return false,
+        let mut lines = before[code.len()..].split(|&byte| byte == b'\n').skip(1);
+        let Some(indentation) = lines.next() else {
+            return false;
         };
+        let (begins_line, is_indented) = (lines.next().is_none(), !indentation.is_empty());
         let word = code.rsplit(|byte| !byte.is_ascii_alphabetic()).next();
         let opens_body = code.last().is_none_or(|last| b",;{([|=&".contains(last))
             || word.is_some_and(|word| {
@@ -1128,6 +1142,7 @@ impl<'t> Lower<'t> {
             Any::InterpolatedSymbol(n) => {
                 let (begin, end) = (n.opening_loc(), n.closing_loc());
                 let opening = self.opening(begin);
+                self.symbol_after_name(begin);
                 self.interpolated(Kind::Dsym, begin, n.parts(), opening, end)
             }
             Any::InterpolatedXString(n) => {
@@ -1231,6 +1246,10 @@ impl<'t> Lower<'t> {
             ),
             Any::PinnedExpression(n) => {
                 self.since(RubyVersion(3, 1), "a pinned expression");
+                let end = self.slice(Span::new(n.expression().span().end, n.rparen_loc().start));
+                if end.contains(&b'\n') {
+                    self.since(RubyVersion(3, 2), "a newline after a pinned expression");
+                }
                 let id = self.open(Kind::Pin, 0);
                 self.part(Part::Selector, n.operator_loc());
                 let outer = std::mem::replace(&mut self.in_pattern, false);
@@ -1634,6 +1653,10 @@ impl<'t> Lower<'t> {
             Some(only) => self.targets(only.lefts(), only.rest(), only.rights(), begin, end),
             None => self.targets(node.lefts(), node.rest(), node.rights(), begin, end),
         };
+        if matches!(node.value().any(), Any::RescueModifier(_)) {
+            let what = "a `rescue` after several assignments, which was for all of it";
+            self.since(RubyVersion(2, 7), what);
+        }
         let value = self.node(node.value());
         self.close(id, self.join(left, value))
     }
@@ -1670,18 +1693,10 @@ impl<'t> Lower<'t> {
             && !name.ends_with(b"!")
     }
 
-    fn is_in_block(&self) -> bool {
-        let parent = |id: Id| (id != NONE).then_some(id);
-        let mut around = std::iter::successors(parent(self.parent), |&id| {
-            parent(self.tree.nodes[id as usize].parent)
-        });
-        around.any(|id| self.tree.nodes[id as usize].kind.is_any_block())
-    }
-
     fn bare_call(&mut self, node: prism::Call<'_>, pass: Option<Syn<'_>>, has_block: bool) -> Id {
         let name = self.name(node.name());
         let selector = node.message_loc();
-        if matches!(self.slice(node.span()), [b'_', b'1'..=b'9']) && self.is_in_block() {
+        if matches!(self.slice(node.span()), [b'_', b'1'..=b'9']) {
             self.since(PRISM, "`_1` outside the block that has it");
         }
         if node.call_operator_loc().is_none() {
@@ -1982,6 +1997,10 @@ impl<'t> Lower<'t> {
         let mut run = Run::default();
         if let Some(parameters) = node.parameters() {
             self.parameters(parameters, &mut run);
+            let last = parameters.keyword_rest().map(Syn::any);
+            if begin.is_none() && matches!(last, Some(Any::ForwardingParameter(_))) {
+                self.since(RubyVersion(3, 1), "`...` without parentheses");
+            }
         }
         match self.around(begin, run, end) {
             Some(span) => self.close(args, span),
@@ -2734,6 +2753,9 @@ impl<'t> Lower<'t> {
             },
             _ => unreachable!("a pattern key is a symbol"),
         };
+        if name_at.start > at.start && !self.slice(name_at).is_ascii() {
+            self.since(PRISM, "a variable in quotes with a letter outside ASCII");
+        }
         let name = self.variable_name(target);
         let id = self.open(Kind::MatchVar, name);
         self.part(Part::Name, name_at);
@@ -2858,12 +2880,29 @@ impl<'t> Lower<'t> {
         let id = self.open(kind, 0);
         self.part(Part::Begin, begin);
         self.part(Part::End, end);
-        let run = self.parts(parts, opening);
+        let run = match begin {
+            // The parser gem has one part for a word, whatever lines it is on.
+            None if self.version.is_before_prism() => self.word_parts(parts),
+            _ => self.parts(parts, opening),
+        };
         self.close_around(id, begin, run, end);
         if let Some(single) = Self::collapsed(kind) {
             self.collapse(id, run, single);
         }
         id
+    }
+
+    fn word_parts(&mut self, parts: List<'_>) -> Run {
+        let mut run = Run::default();
+        for part in parts.iter() {
+            run.push(match part.any() {
+                Any::String(n) if n.opening_loc().is_none() => {
+                    self.str(n.unescaped(), n.content_loc())
+                }
+                _ => self.node(part),
+            });
+        }
+        run
     }
 
     fn parts(&mut self, parts: List<'_>, opening: &[u8]) -> Run {
@@ -2903,6 +2942,9 @@ impl<'t> Lower<'t> {
         if is_heredoc(opening) {
             return self.plain_heredoc(Kind::Dstr, begin, content.0, content.1, end);
         }
+        if opening == b"%\n" {
+            self.since(PRISM, "a string between newlines");
+        }
         if opening.starts_with(b"%") && content.0.is_empty() {
             let id = self.open(Kind::Dstr, 0);
             self.part(Part::Begin, begin);
@@ -2920,7 +2962,25 @@ impl<'t> Lower<'t> {
         self.delimited(Kind::Dstr, begin, content, end, end)
     }
 
+    /// `a = b:c`, where the parser gem reads a label. After some names it doesn't, as in
+    /// `puts:a`, but that isn't worth a rule.
+    fn symbol_after_name(&mut self, begin: Option<Span>) {
+        let Some(begin) = begin.filter(|_| self.version.is_before_prism()) else {
+            return;
+        };
+        let before = self.slice(Span::new(0, begin.start));
+        let before = before
+            .strip_suffix(b"?")
+            .or(before.strip_suffix(b"!"))
+            .unwrap_or(before);
+        let is_in_name = |last: &u8| last.is_ascii_alphanumeric() || *last == b'_' || *last > 127;
+        if before.last().is_some_and(is_in_name) {
+            self.since(PRISM, "a symbol right after a name");
+        }
+    }
+
     fn symbol(&mut self, node: prism::Symbol<'_>, at: Span) -> Id {
+        self.symbol_after_name(node.opening_loc());
         if let (Some(begin), Some(end)) = (node.opening_loc(), node.closing_loc()) {
             let content = (node.unescaped(), node.content_loc());
             return self.delimited(Kind::Dsym, begin, content, end, end);
@@ -3140,6 +3200,15 @@ impl<'t> Lower<'t> {
         let mut span = self.around(None, run, None).unwrap_or(end.at_start());
         if let Some(from) = from {
             span.start = from;
+        }
+        if self.version.is_before_prism() {
+            // The last line may have another heredoc, whose lines are below it.
+            span.end = span.end.max(end.start);
+            if memchr::memmem::find(self.slice(span), b"\n__END__\n").is_some()
+                || self.slice(span).starts_with(b"__END__\n")
+            {
+                self.since(PRISM, "an `__END__` in a heredoc");
+            }
         }
         self.tree.parts[body].span = span;
         if self.version.is_before_prism() && self.follows_escaped_newline(span.start) {

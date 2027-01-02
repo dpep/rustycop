@@ -141,6 +141,18 @@ fn what_older_parsers_read_differently_is_left_to_rubocop() {
         ((3, 3), "::A += B = b.c = d.+ e"),
         ((3, 3), "::A &&= b c do\nend.d { } rescue e"),
         ((3, 3), "a ? b : :\\\nc"),
+        ((2, 7), "a, = b rescue c"),
+        ((3, 2), "case a\nin ^(b\n)\nend"),
+        ((3, 3), "case a\nin {\"\u{1f600}\":}\nend"),
+        ((3, 3), "A=b:c"),
+        ((3, 3), "a if b?:\"c#{d}\""),
+        ((3, 3), "=begin\n=end=begin\n=end\na"),
+        ((3, 3), "%\n\n__END__\n"),
+        ((3, 3), "a<<_1 *2"),
+        ((3, 1), "def a ...\nend"),
+        ((3, 3), "A\n\\\n\n#a"),
+        ((3, 3), "until a\t\n ..a\nend"),
+        ((3, 3), "<<-A.b\n__END__\nA\n"),
     ];
     for (ruby, source) in since {
         let before = match ruby {
@@ -154,6 +166,8 @@ fn what_older_parsers_read_differently_is_left_to_rubocop() {
     assert!(!left((2, 4), "a (b).c\na = 1\na.a (b).c"));
     for same in [
         "a do\n  ..b\nend",
+        "case a\nin ^(b) then 1\nin {\"b\":} then 2\nin {\u{e9}:} then 3\nend",
+        "a b ? c : d\na(b ? :c : :d, :e)\n{ a: :b }\na::b :c\nx = \"%\\n\"",
         "A::B() { }\nA::b { }\nA::B? { }\nA.B { }\nB { }\na A::B do\nend",
         "::A ||= 1",
         "::A ||= b(c) { }\n::A ||= not(b c)\n::A += b + c\n::A = b c\n::A ||= (b c)\nA::B ||= b c\n::A ||= b.c(d).e",

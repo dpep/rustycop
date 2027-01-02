@@ -55,6 +55,11 @@
 - `Style/HashExcept` runs below Ruby 3.0 in projects with rubocop-rails, also in files where nothing else needs RuboCop.
 - If RuboCop comes from another bundle than the project's, a change of the project's lockfile counts for cops that ask for
   a gem's version, such as `Rails/HttpStatusNameConsistency`.
+- The same for a symbol right after a name (`a = b:c`), `...` without parentheses, code after the `=end` of a comment,
+  a string between newlines after `%`, and a few patterns. Below Ruby 2.7, a `rescue` after `a, b = c` is for the whole
+  statement.
+- `Style/SymbolArray` keeps what follows a continued line in `%I`, and `Layout/HeredocIndentation` has the whole text of
+  a heredoc whose last line starts another, for targets below Ruby 3.3.
 
 ## 0.0.3 (2027-01-02)
 

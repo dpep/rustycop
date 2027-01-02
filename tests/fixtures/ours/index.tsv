@@ -42,7 +42,7 @@ Layout/FirstArrayElementIndentation	7	bf44bf9e14f3a983
 Layout/FirstHashElementIndentation	10	9d4e671ed88945c8
 Layout/FirstParameterIndentation	3	964b45455df6ba9e
 Layout/HashAlignment	17	9c7399e3f0318900
-Layout/HeredocIndentation	6	a0636cec49bfbf93
+Layout/HeredocIndentation	9	c0d27831e1a4946e
 Layout/IndentationStyle	3	be74e662770d10d6
 Layout/IndentationWidth	3	59746ca63a681973
 Layout/InitialIndentation	6	70a4de3ade6e8263
@@ -457,6 +457,7 @@ Style/Strip	1	761af4f16d56815b
 Style/StructInheritance	6	6f32745695e1e6a2
 Style/SuperArguments	4	d8e178cd39f3bc4e
 Style/SwapValues	3	fda1e2a05a68b841
+Style/SymbolArray	4	e56f811d3c8ef096
 Style/SymbolLiteral	1	587cee7c7863dbcd
 Style/SymbolProc	8	d8dcdf4d9dce21a2
 Style/TernaryParentheses	9	9d0b8a8975c2148d
