@@ -1,0 +1,55 @@
+{
+"cop": "Performance/Squeeze",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Performance/Squeeze.rb:1", "ruby": "3.4",
+"source": [
+"a.gsub(/b+/, 'b')",
+"a.gsub!(/b+/, 'b')",
+"a&.gsub(/b+/, 'b')",
+"a.gsub(/\\n+/, \"\\n\")",
+"a.gsub(/\\n+/, '\\n')",
+"a.gsub(/\\.+/, '.')",
+"a.gsub(/\\\\+/, '\\\\')",
+"a.gsub(/\\s+/, ' ')",
+"a.gsub(/ +/, ' ')",
+"a.gsub(/'+/, \"'\")",
+"a.gsub(/\"+/, '\"')",
+"a.gsub(/é+/, 'é')",
+"a.gsub(/\\é+/, 'é')",
+"a.gsub(/bb+/, 'bb')",
+"a.gsub(/b++/, 'b')",
+"a.gsub(/b+/, 'c')",
+"a.gsub(/b+/i, 'b')",
+"a.gsub(/\\++/, '+')",
+"gsub(/b+/, 'b')",
+"a.sub(/b+/, 'b')",
+""],
+"offenses": [
+{"at":[1,3,1,6,4],"severity":"convention","message":"Use `squeeze` instead of `gsub`.","correctable":true,"safe":true,"edits":[[0,17,"a.squeeze('b')"]]},
+{"at":[2,3,2,7,5],"severity":"convention","message":"Use `squeeze!` instead of `gsub!`.","correctable":true,"safe":true,"edits":[[18,36,"a.squeeze!('b')"]]},
+{"at":[3,4,3,7,4],"severity":"convention","message":"Use `squeeze` instead of `gsub`.","correctable":true,"safe":true,"edits":[[37,55,"a&.squeeze('b')"]]},
+{"at":[4,3,4,6,4],"severity":"convention","message":"Use `squeeze` instead of `gsub`.","correctable":true,"safe":true,"edits":[[56,75,"a.squeeze(\"\\n\")"]]},
+{"at":[6,3,6,6,4],"severity":"convention","message":"Use `squeeze` instead of `gsub`.","correctable":true,"safe":true,"edits":[[96,114,"a.squeeze('.')"]]},
+{"at":[7,3,7,6,4],"severity":"convention","message":"Use `squeeze` instead of `gsub`.","correctable":true,"safe":true,"edits":[[115,134,"a.squeeze('\\\\')"]]},
+{"at":[9,3,9,6,4],"severity":"convention","message":"Use `squeeze` instead of `gsub`.","correctable":true,"safe":true,"edits":[[154,171,"a.squeeze(' ')"]]},
+{"at":[10,3,10,6,4],"severity":"convention","message":"Use `squeeze` instead of `gsub`.","correctable":true,"safe":true,"edits":[[172,189,"a.squeeze(\"'\")"]]},
+{"at":[11,3,11,6,4],"severity":"convention","message":"Use `squeeze` instead of `gsub`.","correctable":true,"safe":true,"edits":[[190,207,"a.squeeze('\"')"]]},
+{"at":[18,3,18,6,4],"severity":"convention","message":"Use `squeeze` instead of `gsub`.","correctable":true,"safe":true,"edits":[[321,339,"a.squeeze('+')"]]}]},
+{"spec": "ours/Performance/Squeeze.rb:22", "ruby": "2.7",
+"source": [
+"a.sub(/\\A\\é\\\\é/, \"\")",
+"a.gsub(/\\é+/, \"é\")",
+"a.gsub(/\\é+/, \"\\\\é\")",
+"a.gsub(/é+/, \"é\")",
+"a.gsub(/\\é/, \"b\")",
+"a.sub(/\\Aé",
+"\\é/, \"\")",
+""],
+"offenses": [{"at":[2,3,2,6,4],"severity":"convention","message":"Use `squeeze` instead of `gsub`.","correctable":true,"safe":true,"edits":[[21,39,"a.squeeze('é')"]]}]}
+]
+}

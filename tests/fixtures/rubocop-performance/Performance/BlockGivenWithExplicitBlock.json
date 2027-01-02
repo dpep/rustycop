@@ -1,0 +1,74 @@
+{
+"cop": "Performance/BlockGivenWithExplicitBlock",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "performance/block_given_with_explicit_block_spec.rb:4", "ruby": "2.7",
+"source": [
+"def method(x, &block)",
+"  do_something if block_given?",
+"end",
+""],
+"corrected": [
+"def method(x, &block)",
+"  do_something if block",
+"end",
+""],
+"offenses": [{"at":[2,19,2,30,12],"severity":"convention","message":"Check block argument explicitly instead of using `block_given?`.","correctable":true,"safe":true,"edits":[[40,52,"block"]]}]},
+{"spec": "performance/block_given_with_explicit_block_spec.rb:19", "ruby": "2.7",
+"source": [
+"def self.method(x, &block)",
+"  do_something if block_given?",
+"end",
+""],
+"corrected": [
+"def self.method(x, &block)",
+"  do_something if block",
+"end",
+""],
+"offenses": [{"at":[2,19,2,30,12],"severity":"convention","message":"Check block argument explicitly instead of using `block_given?`.","correctable":true,"safe":true,"edits":[[45,57,"block"]]}]},
+{"spec": "performance/block_given_with_explicit_block_spec.rb:34", "ruby": "2.7",
+"source": [
+"def method(x, &myblock)",
+"  do_something if block_given?",
+"end",
+""],
+"corrected": [
+"def method(x, &myblock)",
+"  do_something if myblock",
+"end",
+""],
+"offenses": [{"at":[2,19,2,30,12],"severity":"convention","message":"Check block argument explicitly instead of using `block_given?`.","correctable":true,"safe":true,"edits":[[42,54,"myblock"]]}]},
+{"spec": "performance/block_given_with_explicit_block_spec.rb:49", "ruby": "2.7",
+"source": [
+"def method(x)",
+"  do_something if block_given?",
+"end",
+""],
+"offenses": []},
+{"spec": "performance/block_given_with_explicit_block_spec.rb:57", "ruby": "2.7",
+"source": [
+"def method(a, &block)",
+"  block ||= -> {}",
+"  do_something if block_given?",
+"end",
+""],
+"offenses": []},
+{"spec": "performance/block_given_with_explicit_block_spec.rb:66", "ruby": "2.7",
+"source": [
+"do_something if block_given?",
+""],
+"offenses": []},
+{"spec": "performance/block_given_with_explicit_block_spec.rb:73", "ruby": "3.1",
+"source": [
+"def method(x, &)",
+"  raise ArgumentError, \"block required\" unless block_given?",
+"  do_something(&)",
+"end",
+""],
+"offenses": []}
+]
+}

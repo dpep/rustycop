@@ -1,0 +1,48 @@
+{
+"cop": "Performance/ChainArrayAllocation",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Performance/ChainArrayAllocation.rb:1", "ruby": "3.4",
+"source": [
+"a.map { |b| b }.flatten",
+"a.map(&:b).compact",
+"a.first(1).uniq",
+"a.first.uniq",
+"a.first('b').uniq",
+"a.first(b).uniq",
+"a.first(B).uniq",
+"a.zip(b).map { |c| c }",
+"a.zip { 1 }.map { |c| c }",
+"a.select { |b| b }.select { |c| c }",
+"a.select(&:b).select { |c| c }",
+"a.select(1) { |b| b }.select { |c| c }",
+"a.select { _1 }.reject { it }",
+"a.lazy.map { |b| b }.compact",
+"(a + b).uniq",
+"a.+(b).uniq",
+"a&.map { |b| b }.flatten",
+"a.map { |b| b }&.flatten",
+"a.flatten.first",
+"compact.flatten(1)",
+"compact.uniq { |a| a }",
+"a.shift(1).sort_by { |b| b }.sort",
+"a.product(b).sort { |c, d| d <=> c }",
+""],
+"offenses": [
+{"at":[1,17,1,23,7],"severity":"convention","message":"Use unchained `map` and `flatten!` (followed by `return array` if required) instead of chaining `map...flatten`.","correctable":false},
+{"at":[2,12,2,18,7],"severity":"convention","message":"Use unchained `map` and `compact!` (followed by `return array` if required) instead of chaining `map...compact`.","correctable":false},
+{"at":[3,12,3,15,4],"severity":"convention","message":"Use unchained `first` and `uniq!` (followed by `return array` if required) instead of chaining `first...uniq`.","correctable":false},
+{"at":[6,12,6,15,4],"severity":"convention","message":"Use unchained `first` and `uniq!` (followed by `return array` if required) instead of chaining `first...uniq`.","correctable":false},
+{"at":[8,10,8,12,3],"severity":"convention","message":"Use unchained `zip` and `map!` (followed by `return array` if required) instead of chaining `zip...map`.","correctable":false},
+{"at":[10,20,10,25,6],"severity":"convention","message":"Use unchained `select` and `select!` (followed by `return array` if required) instead of chaining `select...select`.","correctable":false},
+{"at":[13,17,13,22,6],"severity":"convention","message":"Use unchained `select` and `reject!` (followed by `return array` if required) instead of chaining `select...reject`.","correctable":false},
+{"at":[16,8,16,11,4],"severity":"convention","message":"Use unchained `+` and `uniq!` (followed by `return array` if required) instead of chaining `+...uniq`.","correctable":false},
+{"at":[20,9,20,18,10],"severity":"convention","message":"Use unchained `compact` and `flatten!` (followed by `return array` if required) instead of chaining `compact...flatten`.","correctable":false},
+{"at":[21,9,21,12,4],"severity":"convention","message":"Use unchained `compact` and `uniq!` (followed by `return array` if required) instead of chaining `compact...uniq`.","correctable":false},
+{"at":[23,14,23,17,4],"severity":"convention","message":"Use unchained `product` and `sort!` (followed by `return array` if required) instead of chaining `product...sort`.","correctable":false}]}
+]
+}

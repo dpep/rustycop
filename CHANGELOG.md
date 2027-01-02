@@ -55,6 +55,10 @@
 - These 5 cops of rubocop-rails: `Rails/ApplicationController`, `Rails/DeprecatedActiveModelErrorsMethods`,
   `Rails/DynamicFindBy`, `Rails/IndexBy` and `Rails/UnknownEnv`, with its versions 2.34.3 to 2.38.0 and RuboCop 1.93.0
   or, except for 2.35.0 to 2.35.4, 1.92.0 to 1.92.3. `UnknownEnv` runs in Ruby with 2.34.3.
+- All 52 cops of rubocop-performance, with its version 1.27.0 and RuboCop 1.90.0 to 1.93.0. If a project's other cops
+  are ours too, RuboCop only loads the plugin, on the first run, and inspects no file. With 1.24.0 to 1.26.1, the cops
+  that have changed since run in Ruby: 3 in 1.26.1, among them `Performance/RegexpMatch`, and 13 in 1.24.0.
+  `Performance/CaseWhenSplat` does before RuboCop 1.92.3.
 - Of those that are off unless a project turns them on: `Style/InvertibleUnlessCondition`, `Style/Send` and
   `Style/UnlessLogicalOperators`.
 
@@ -74,8 +78,10 @@
 - If RuboCop comes from another bundle than the project's, a change of the project's lockfile counts for cops that ask for
   a gem's version, such as `Rails/HttpStatusNameConsistency`.
 - The same for a symbol right after a name (`a = b:c`), `...` without parentheses, code after the `=end` of a comment,
-  `__END__` after a string between newlines (`%`), and a few patterns. Below Ruby 2.7, a `rescue` after `a, b = c` is for the whole
-  statement.
+  `__END__` after a string between newlines (`%`), an operator after `a..`, a comment between a sign and its operand, and
+  a few patterns. Below Ruby 2.7, a `rescue` after `a, b = c` is for the whole statement.
+- Below Ruby 3.3, cops have the `\` of `/\é/` in a regexp's text, as from the parser gem.
+- A directive right below the `=end` of a comment that follows a continued line counts for that line alone.
 - `Style/AccessorGrouping` counts the `attr_reader` in `class << attr_reader(:a)`.
 - `Style/SymbolArray` keeps what follows a continued line in `%I`, and `Layout/HeredocIndentation` has the whole text of
   a heredoc whose last line starts another, for targets below Ruby 3.3.

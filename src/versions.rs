@@ -109,7 +109,14 @@ struct Gem {
     cops: &'static str,
 }
 
-const GEMS: [Gem; 2] = [
+const GEMS: [Gem; 3] = [
+    Gem {
+        name: "rubocop-performance",
+        department: "Performance",
+        reference: "1.27.0",
+        table: include_str!("versions/rubocop-performance.tsv"),
+        cops: include_str!("gems/rubocop-performance.tsv"),
+    },
     Gem {
         name: "rubocop-rails",
         department: "Rails",

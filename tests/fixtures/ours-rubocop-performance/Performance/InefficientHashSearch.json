@@ -1,0 +1,44 @@
+{
+"cop": "Performance/InefficientHashSearch",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Performance/InefficientHashSearch.rb:1", "ruby": "3.4",
+"source": [
+"a.keys.include?(b)",
+"a.values.include?(b)",
+"a&.keys&.include?(b)",
+"a&.keys.include? b",
+"keys.include?(b)",
+"a.keys(1).include?(b)",
+"a.keys.include?(b, c)",
+"a.keys.include?",
+"a.keys.include?(*b)",
+"{ a: 1 }.keys.include?(b) { |c| c }",
+""],
+"offenses": [
+{"at":[1,1,1,18,18],"severity":"convention","message":"Use `#key?` instead of `#keys.include?`.","correctable":true,"safe":false,"edits":[[0,18,"a.key?(b)"]]},
+{"at":[2,1,2,20,20],"severity":"convention","message":"Use `#value?` instead of `#values.include?`.","correctable":true,"safe":false,"edits":[[19,39,"a.value?(b)"]]},
+{"at":[3,1,3,20,20],"severity":"convention","message":"Use `#key?` instead of `#keys.include?`.","correctable":true,"safe":false,"edits":[[40,60,"a&.key?(b)"]]},
+{"at":[4,1,4,18,18],"severity":"convention","message":"Use `#key?` instead of `#keys.include?`.","correctable":true,"safe":false,"edits":[[61,79,"a&.key?(b)"]]},
+{"at":[9,1,9,19,19],"severity":"convention","message":"Use `#key?` instead of `#keys.include?`.","correctable":true,"safe":false,"edits":[[157,176,"a.key?(*b)"]]},
+{"at":[10,1,10,25,25],"severity":"convention","message":"Use `#key?` instead of `#keys.include?`.","correctable":true,"safe":false,"edits":[[177,202,"{ a: 1 }.key?(b)"]]}]},
+{"spec": "ours/Performance/InefficientHashSearch.rb:12", "ruby": "3.4", "config": {"Style/PreferredHashMethods":{"Enabled":true,"EnforcedStyle":"long"}},
+"source": [
+"a.keys.include?(b)",
+"a.values.include?(b)",
+""],
+"offenses": [
+{"at":[1,1,1,18,18],"severity":"convention","message":"Use `#has_key?` instead of `#keys.include?`.","correctable":true,"safe":false,"edits":[[0,18,"a.has_key?(b)"]]},
+{"at":[2,1,2,20,20],"severity":"convention","message":"Use `#has_value?` instead of `#values.include?`.","correctable":true,"safe":false,"edits":[[19,39,"a.has_value?(b)"]]}]},
+{"spec": "ours/Performance/InefficientHashSearch.rb:15", "ruby": "3.4", "config": {"Style/PreferredHashMethods":{"Enabled":false,"EnforcedStyle":"long"}},
+"source": [
+"a.keys.include?(b)",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `#key?` instead of `#keys.include?`.","correctable":true,"safe":false,"edits":[[0,18,"a.key?(b)"]]}]}
+]
+}

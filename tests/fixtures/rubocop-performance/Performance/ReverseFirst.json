@@ -1,0 +1,60 @@
+{
+"cop": "Performance/ReverseFirst",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "performance/reverse_first_spec.rb:4", "ruby": "2.7",
+"source": [
+"array.reverse.first(5)",
+""],
+"corrected": [
+"array.last(5).reverse",
+""],
+"offenses": [{"at":[1,7,1,22,16],"severity":"convention","message":"Use `last(5).reverse` instead of `reverse.first(5)`.","correctable":true,"safe":true,"edits":[[6,22,"last(5).reverse"]]}]},
+{"spec": "performance/reverse_first_spec.rb:15", "ruby": "2.7",
+"source": [
+"array.reverse&.first(5)",
+""],
+"corrected": [
+"array.last(5)&.reverse",
+""],
+"offenses": [{"at":[1,7,1,23,17],"severity":"convention","message":"Use `last(5)&.reverse` instead of `reverse&.first(5)`.","correctable":true,"safe":true,"edits":[[6,23,"last(5)&.reverse"]]}]},
+{"spec": "performance/reverse_first_spec.rb:26", "ruby": "2.7",
+"source": [
+"array&.reverse&.first(5)",
+""],
+"corrected": [
+"array&.last(5)&.reverse",
+""],
+"offenses": [{"at":[1,8,1,24,17],"severity":"convention","message":"Use `last(5)&.reverse` instead of `reverse&.first(5)`.","correctable":true,"safe":true,"edits":[[7,24,"last(5)&.reverse"]]}]},
+{"spec": "performance/reverse_first_spec.rb:37", "ruby": "2.7",
+"source": [
+"array.reverse.first",
+""],
+"corrected": [
+"array.last",
+""],
+"offenses": [{"at":[1,7,1,19,13],"severity":"convention","message":"Use `last` instead of `reverse.first`.","correctable":true,"safe":true,"edits":[[6,19,"last"]]}]},
+{"spec": "performance/reverse_first_spec.rb:48", "ruby": "2.7",
+"source": [
+"array&.reverse.first",
+""],
+"corrected": [
+"array&.last",
+""],
+"offenses": [{"at":[1,8,1,20,13],"severity":"convention","message":"Use `last` instead of `reverse.first`.","correctable":true,"safe":true,"edits":[[7,20,"last"]]}]},
+{"spec": "performance/reverse_first_spec.rb:59", "ruby": "2.7",
+"source": [
+"array.reverse",
+""],
+"offenses": []},
+{"spec": "performance/reverse_first_spec.rb:59", "ruby": "2.7",
+"source": [
+"array.reverse.last(5)",
+""],
+"offenses": []}
+]
+}

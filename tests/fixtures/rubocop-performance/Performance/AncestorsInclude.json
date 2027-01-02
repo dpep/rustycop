@@ -1,0 +1,37 @@
+{
+"cop": "Performance/AncestorsInclude",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "performance/ancestors_include_spec.rb:4", "ruby": "2.7",
+"source": [
+"Class.ancestors.include?(Kernel)",
+""],
+"corrected": [
+"Class <= Kernel",
+""],
+"offenses": [{"at":[1,7,1,24,18],"severity":"convention","message":"Use `<=` instead of `ancestors.include?`.","correctable":true,"safe":false,"edits":[[0,32,"Class <= Kernel"]]}]},
+{"spec": "performance/ancestors_include_spec.rb:15", "ruby": "2.7",
+"source": [
+"ancestors.include?(Klass)",
+""],
+"corrected": [
+"self <= Klass",
+""],
+"offenses": [{"at":[1,1,1,18,18],"severity":"convention","message":"Use `<=` instead of `ancestors.include?`.","correctable":true,"safe":false,"edits":[[0,25,"self <= Klass"]]}]},
+{"spec": "performance/ancestors_include_spec.rb:26", "ruby": "2.7",
+"source": [
+"expect(object_one.ancestors.include?(object_two)).to eq(true)",
+""],
+"offenses": []},
+{"spec": "performance/ancestors_include_spec.rb:32", "ruby": "2.7",
+"source": [
+"Class <= Kernel",
+""],
+"offenses": []}
+]
+}

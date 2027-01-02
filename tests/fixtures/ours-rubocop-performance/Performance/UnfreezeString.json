@@ -1,0 +1,56 @@
+{
+"cop": "Performance/UnfreezeString",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Performance/UnfreezeString.rb:1", "ruby": "3.4",
+"source": [
+"'a'.dup",
+"\"a#{b}\".dup",
+"''.dup.b",
+"String.new",
+"String.new('a')",
+"String.new(\"a#{b}\")",
+"String.new('a').b",
+"String.new(a)",
+"String.new('a', 1)",
+"::String.new",
+"String&.new",
+"'a'&.dup",
+"'a'.dup(1)",
+"a('b'.dup)",
+"a(String.new('b'))",
+"a.b = 'c'.dup",
+"<<~A.dup",
+"  b",
+"A",
+"'a' 'b'.dup",
+"String.new.dup",
+""],
+"offenses": [
+{"at":[4,1,4,10,10],"severity":"convention","message":"Use unary plus to get an unfrozen string literal.","correctable":true,"safe":false,"edits":[[29,39,"+''"]]},
+{"at":[5,1,5,15,15],"severity":"convention","message":"Use unary plus to get an unfrozen string literal.","correctable":true,"safe":false,"edits":[[40,55,"+'a'"]]},
+{"at":[6,1,6,19,19],"severity":"convention","message":"Use unary plus to get an unfrozen string literal.","correctable":true,"safe":false,"edits":[[56,75,"+\"a#{b}\""]]},
+{"at":[7,1,7,15,15],"severity":"convention","message":"Use unary plus to get an unfrozen string literal.","correctable":true,"safe":false,"edits":[[76,91,"(+'a')"]]},
+{"at":[15,3,15,17,15],"severity":"convention","message":"Use unary plus to get an unfrozen string literal.","correctable":true,"safe":false,"edits":[[185,200,"(+'b')"]]},
+{"at":[21,1,21,10,10],"severity":"convention","message":"Use unary plus to get an unfrozen string literal.","correctable":true,"safe":false,"edits":[[243,253,"(+'')"]]}]},
+{"spec": "ours/Performance/UnfreezeString.rb:23", "ruby": "3.2",
+"source": [
+"'a'.dup",
+"\"a#{b}\".dup.c",
+""],
+"offenses": [
+{"at":[1,1,1,7,7],"severity":"convention","message":"Use unary plus to get an unfrozen string literal.","correctable":true,"safe":false,"edits":[[0,7,"+'a'"]]},
+{"at":[2,1,2,11,11],"severity":"convention","message":"Use unary plus to get an unfrozen string literal.","correctable":true,"safe":false,"edits":[[8,19,"(+\"a#{b}\")"]]}]},
+{"spec": "ours/Performance/UnfreezeString.rb:26", "ruby": "3.3",
+"source": [
+"'a'.dup",
+"String.new",
+""],
+"offenses": [{"at":[2,1,2,10,10],"severity":"convention","message":"Use unary plus to get an unfrozen string literal.","correctable":true,"safe":false,"edits":[[8,18,"+''"]]}]}
+]
+}

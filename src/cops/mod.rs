@@ -8,6 +8,7 @@ mod lint;
 mod metrics;
 mod migration;
 mod naming;
+mod performance;
 mod rails;
 mod rspec;
 mod security;
@@ -25,6 +26,7 @@ pub(crate) fn all() -> Vec<CopDef> {
     metrics::add_to(&mut cops);
     migration::add_to(&mut cops);
     naming::add_to(&mut cops);
+    performance::add_to(&mut cops);
     rails::add_to(&mut cops);
     rspec::add_to(&mut cops);
     security::add_to(&mut cops);

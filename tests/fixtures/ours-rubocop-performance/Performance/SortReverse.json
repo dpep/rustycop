@@ -1,0 +1,30 @@
+{
+"cop": "Performance/SortReverse",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Performance/SortReverse.rb:1", "ruby": "3.4",
+"source": [
+"a.sort { |b, c| c <=> b }",
+"a.sort { |b, c| b <=> c }",
+"a&.sort { |b, c| c <=> b }",
+"a.sort { _2 <=> _1 }",
+"a.sort(1) { |b, c| c <=> b }",
+"a.sort { |_a, _a| _a <=> _a }",
+"a::sort { |b, c| c <=> b }",
+"a.sort do |b, c|",
+"  c <=> b",
+"end.first",
+""],
+"offenses": [
+{"at":[1,3,1,25,23],"severity":"convention","message":"Use `sort.reverse` instead.","correctable":true,"safe":true,"edits":[[2,25,"sort.reverse"]]},
+{"at":[3,4,3,26,23],"severity":"convention","message":"Use `sort&.reverse` instead.","correctable":true,"safe":true,"edits":[[55,78,"sort&.reverse"]]},
+{"at":[4,3,4,20,18],"severity":"convention","message":"Use `sort.reverse` instead.","correctable":true,"safe":true,"edits":[[81,99,"sort.reverse"]]},
+{"at":[6,3,6,29,27],"severity":"convention","message":"Use `sort.reverse` instead.","correctable":true,"safe":true,"edits":[[131,158,"sort.reverse"]]},
+{"at":[7,4,7,26,23],"severity":"convention","message":"Use `sort::reverse` instead.","correctable":true,"safe":true,"edits":[[162,185,"sort::reverse"]]},
+{"at":[8,3,10,3,28],"severity":"convention","message":"Use `sort.reverse` instead.","correctable":true,"safe":true,"edits":[[188,216,"sort.reverse"]]}]}
+]
+}

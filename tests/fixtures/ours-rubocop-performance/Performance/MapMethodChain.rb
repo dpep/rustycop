@@ -1,0 +1,16 @@
+#---
+a.map(&:b).map(&:c)
+a.map(&:b).collect(&:c).map(&:d)
+a.collect(&:b).map(&:c)
+a.map(&:b).map(&:c).d.map(&:e).map(&:f)
+a.select(&:b).map(&:c)
+a.select(&:b).map(&:c).map(&:d)
+a.b.map(&:c).map(&:d)
+a.map(&:b).map { |c| c }
+a.map(&:b).map(&c)
+a&.map(&:b)&.map(&:c)
+a&.map(&:b).map(&:c)
+map(&:b).map(&:c)
+a.map(&:b).map(&:c).e(f.map(&:g).map(&:h))
+a.map(&:"b c").map(&:[])
+a.map(1, &:b).map(&:c)

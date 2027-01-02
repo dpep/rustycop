@@ -1,0 +1,194 @@
+{
+"cop": "Performance/DeleteSuffix",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"SafeMultiline": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "performance/delete_suffix_spec.rb:8", "ruby": "2.4",
+"source": [
+"str.gsub(/suffix\\z/, '')",
+""],
+"offenses": []},
+{"spec": "performance/delete_suffix_spec.rb:14", "ruby": "2.4",
+"source": [
+"str.gsub!(/suffix\\z/, '')",
+""],
+"offenses": []},
+{"spec": "performance/delete_suffix_spec.rb:20", "ruby": "2.4",
+"source": [
+"str.sub(/suffix\\z/, '')",
+""],
+"offenses": []},
+{"spec": "performance/delete_suffix_spec.rb:26", "ruby": "2.4",
+"source": [
+"str.sub!(/suffix\\z/, '')",
+""],
+"offenses": []},
+{"spec": "performance/delete_suffix_spec.rb:247", "ruby": "2.5",
+"source": [
+"str.delete_suffix('suffix')",
+""],
+"offenses": []},
+{"spec": "performance/delete_suffix_spec.rb:253", "ruby": "2.5",
+"source": [
+"str.delete_suffix!('suffix')",
+""],
+"offenses": []},
+{"spec": "performance/delete_suffix_spec.rb:35", "ruby": "2.5",
+"source": [
+"str.gsub(/suffix\\z/, '')",
+""],
+"corrected": [
+"str.delete_suffix('suffix')",
+""],
+"offenses": [{"at":[1,5,1,8,4],"severity":"convention","message":"Use `delete_suffix` instead of `gsub`.","correctable":true,"safe":false,"edits":[[0,24,"str.delete_suffix('suffix')"]]}]},
+{"spec": "performance/delete_suffix_spec.rb:46", "ruby": "2.5",
+"source": [
+"str&.gsub(/suffix\\z/, '')",
+""],
+"corrected": [
+"str&.delete_suffix('suffix')",
+""],
+"offenses": [{"at":[1,6,1,9,4],"severity":"convention","message":"Use `delete_suffix` instead of `gsub`.","correctable":true,"safe":false,"edits":[[0,25,"str&.delete_suffix('suffix')"]]}]},
+{"spec": "performance/delete_suffix_spec.rb:57", "ruby": "2.5",
+"source": [
+"str.gsub!(/suffix\\z/, '')",
+""],
+"corrected": [
+"str.delete_suffix!('suffix')",
+""],
+"offenses": [{"at":[1,5,1,9,5],"severity":"convention","message":"Use `delete_suffix!` instead of `gsub!`.","correctable":true,"safe":false,"edits":[[0,25,"str.delete_suffix!('suffix')"]]}]},
+{"spec": "performance/delete_suffix_spec.rb:68", "ruby": "2.5",
+"source": [
+"str.sub(/suffix\\z/, '')",
+""],
+"corrected": [
+"str.delete_suffix('suffix')",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use `delete_suffix` instead of `sub`.","correctable":true,"safe":false,"edits":[[0,23,"str.delete_suffix('suffix')"]]}]},
+{"spec": "performance/delete_suffix_spec.rb:79", "ruby": "2.5",
+"source": [
+"str.sub!(/suffix\\z/, '')",
+""],
+"corrected": [
+"str.delete_suffix!('suffix')",
+""],
+"offenses": [{"at":[1,5,1,8,4],"severity":"convention","message":"Use `delete_suffix!` instead of `sub!`.","correctable":true,"safe":false,"edits":[[0,24,"str.delete_suffix!('suffix')"]]}]},
+{"spec": "performance/delete_suffix_spec.rb:95", "ruby": "2.5",
+"source": [
+"str.gsub(/suffix$/, '')",
+""],
+"offenses": []},
+{"spec": "performance/delete_suffix_spec.rb:101", "ruby": "2.5",
+"source": [
+"str.gsub!(/suffix$/, '')",
+""],
+"offenses": []},
+{"spec": "performance/delete_suffix_spec.rb:107", "ruby": "2.5",
+"source": [
+"str.sub(/suffix$/, '')",
+""],
+"offenses": []},
+{"spec": "performance/delete_suffix_spec.rb:113", "ruby": "2.5",
+"source": [
+"str.sub!(/suffix$/, '')",
+""],
+"offenses": []},
+{"spec": "performance/delete_suffix_spec.rb:123", "ruby": "2.5", "config": {"Performance/DeleteSuffix":{"SafeMultiline":false}},
+"source": [
+"str.gsub(/suffix$/, '')",
+""],
+"corrected": [
+"str.delete_suffix('suffix')",
+""],
+"offenses": [{"at":[1,5,1,8,4],"severity":"convention","message":"Use `delete_suffix` instead of `gsub`.","correctable":true,"safe":false,"edits":[[0,23,"str.delete_suffix('suffix')"]]}]},
+{"spec": "performance/delete_suffix_spec.rb:134", "ruby": "2.5", "config": {"Performance/DeleteSuffix":{"SafeMultiline":false}},
+"source": [
+"str.gsub!(/suffix$/, '')",
+""],
+"corrected": [
+"str.delete_suffix!('suffix')",
+""],
+"offenses": [{"at":[1,5,1,9,5],"severity":"convention","message":"Use `delete_suffix!` instead of `gsub!`.","correctable":true,"safe":false,"edits":[[0,24,"str.delete_suffix!('suffix')"]]}]},
+{"spec": "performance/delete_suffix_spec.rb:145", "ruby": "2.5", "config": {"Performance/DeleteSuffix":{"SafeMultiline":false}},
+"source": [
+"str.sub(/suffix$/, '')",
+""],
+"corrected": [
+"str.delete_suffix('suffix')",
+""],
+"offenses": [{"at":[1,5,1,7,3],"severity":"convention","message":"Use `delete_suffix` instead of `sub`.","correctable":true,"safe":false,"edits":[[0,22,"str.delete_suffix('suffix')"]]}]},
+{"spec": "performance/delete_suffix_spec.rb:156", "ruby": "2.5", "config": {"Performance/DeleteSuffix":{"SafeMultiline":false}},
+"source": [
+"str.sub!(/suffix$/, '')",
+""],
+"corrected": [
+"str.delete_suffix!('suffix')",
+""],
+"offenses": [{"at":[1,5,1,8,4],"severity":"convention","message":"Use `delete_suffix!` instead of `sub!`.","correctable":true,"safe":false,"edits":[[0,23,"str.delete_suffix!('suffix')"]]}]},
+{"spec": "performance/delete_suffix_spec.rb:170", "ruby": "2.5",
+"source": [
+"str.gsub(/pattern/, '')",
+""],
+"offenses": []},
+{"spec": "performance/delete_suffix_spec.rb:176", "ruby": "2.5",
+"source": [
+"str.gsub!(/pattern/, '')",
+""],
+"offenses": []},
+{"spec": "performance/delete_suffix_spec.rb:182", "ruby": "2.5",
+"source": [
+"str.sub(/pattern/, '')",
+""],
+"offenses": []},
+{"spec": "performance/delete_suffix_spec.rb:188", "ruby": "2.5",
+"source": [
+"str.sub!(/pattern/, '')",
+""],
+"offenses": []},
+{"spec": "performance/delete_suffix_spec.rb:196", "ruby": "2.5",
+"source": [
+"str.gsub(/\\Asuffix\\z/, '')",
+""],
+"offenses": []},
+{"spec": "performance/delete_suffix_spec.rb:202", "ruby": "2.5",
+"source": [
+"str.gsub!(/\\Asuffix\\z/, '')",
+""],
+"offenses": []},
+{"spec": "performance/delete_suffix_spec.rb:208", "ruby": "2.5",
+"source": [
+"str.sub(/\\Asuffix\\z/, '')",
+""],
+"offenses": []},
+{"spec": "performance/delete_suffix_spec.rb:214", "ruby": "2.5",
+"source": [
+"str.sub!(/\\Asuffix\\z/, '')",
+""],
+"offenses": []},
+{"spec": "performance/delete_suffix_spec.rb:222", "ruby": "2.5",
+"source": [
+"str.gsub(/suffix\\z/, 'foo')",
+""],
+"offenses": []},
+{"spec": "performance/delete_suffix_spec.rb:228", "ruby": "2.5",
+"source": [
+"str.gsub!(/suffix\\z/, 'foo')",
+""],
+"offenses": []},
+{"spec": "performance/delete_suffix_spec.rb:234", "ruby": "2.5",
+"source": [
+"str.sub(/suffix\\z/, 'foo')",
+""],
+"offenses": []},
+{"spec": "performance/delete_suffix_spec.rb:240", "ruby": "2.5",
+"source": [
+"str.sub!(/suffix\\z/, 'foo')",
+""],
+"offenses": []}
+]
+}

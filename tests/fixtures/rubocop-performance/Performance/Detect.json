@@ -1,0 +1,656 @@
+{
+"cop": "Performance/Detect",
+"rubocop": "1.93.0",
+"defaults": {
+"SafeAutoCorrect": false,
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "performance/detect_spec.rb:14", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].select { |i| i % 2 == 0 }.first",
+""],
+"corrected": [
+"[1, 2, 3].detect { |i| i % 2 == 0 }",
+""],
+"offenses": [{"at":[1,11,1,41,31],"severity":"convention","message":"Use `detect` instead of `select.first`.","correctable":true,"safe":true,"edits":[[10,16,"detect"],[35,41,""]]}]},
+{"spec": "performance/detect_spec.rb:25", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"array&.select { |i| i % 2 == 0 }.first",
+""],
+"corrected": [
+"array&.detect { |i| i % 2 == 0 }",
+""],
+"offenses": [{"at":[1,8,1,38,31],"severity":"convention","message":"Use `detect` instead of `select.first`.","correctable":true,"safe":true,"edits":[[7,13,"detect"],[32,38,""]]}]},
+{"spec": "performance/detect_spec.rb:36", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": ["[1, 2, 3].select { |i| i % 2 == 0 }.first(n)"],
+"offenses": []},
+{"spec": "performance/detect_spec.rb:40", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].select { |i| i % 2 == 0 }.last",
+""],
+"corrected": [
+"[1, 2, 3].reverse.detect { |i| i % 2 == 0 }",
+""],
+"offenses": [{"at":[1,11,1,40,30],"severity":"convention","message":"Use `reverse.detect` instead of `select.last`.","correctable":true,"safe":true,"edits":[[10,16,"reverse.detect"],[35,40,""]]}]},
+{"spec": "performance/detect_spec.rb:51", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": ["[1, 2, 3].select { |i| i % 2 == 0 }.last(n)"],
+"offenses": []},
+{"spec": "performance/detect_spec.rb:55", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].select do |i|",
+"  i % 2 == 0",
+"end.first",
+""],
+"corrected": [
+"[1, 2, 3].detect do |i|",
+"  i % 2 == 0",
+"end",
+""],
+"offenses": [{"at":[1,11,3,9,36],"severity":"convention","message":"Use `detect` instead of `select.first`.","correctable":true,"safe":true,"edits":[[10,16,"detect"],[40,46,""]]}]},
+{"spec": "performance/detect_spec.rb:70", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].select do |i|",
+"  i % 2 == 0",
+"end.last",
+""],
+"corrected": [
+"[1, 2, 3].reverse.detect do |i|",
+"  i % 2 == 0",
+"end",
+""],
+"offenses": [{"at":[1,11,3,8,35],"severity":"convention","message":"Use `reverse.detect` instead of `select.last`.","correctable":true,"safe":true,"edits":[[10,16,"reverse.detect"],[40,45,""]]}]},
+{"spec": "performance/detect_spec.rb:85", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].select(&:even?).first",
+""],
+"corrected": [
+"[1, 2, 3].detect(&:even?)",
+""],
+"offenses": [{"at":[1,11,1,31,21],"severity":"convention","message":"Use `detect` instead of `select.first`.","correctable":true,"safe":true,"edits":[[10,16,"detect"],[25,31,""]]}]},
+{"spec": "performance/detect_spec.rb:96", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"array&.select(&:even?).first",
+""],
+"corrected": [
+"array&.detect(&:even?)",
+""],
+"offenses": [{"at":[1,8,1,28,21],"severity":"convention","message":"Use `detect` instead of `select.first`.","correctable":true,"safe":true,"edits":[[7,13,"detect"],[22,28,""]]}]},
+{"spec": "performance/detect_spec.rb:107", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].select(&:even?).last",
+""],
+"corrected": [
+"[1, 2, 3].reverse.detect(&:even?)",
+""],
+"offenses": [{"at":[1,11,1,30,20],"severity":"convention","message":"Use `reverse.detect` instead of `select.last`.","correctable":true,"safe":true,"edits":[[10,16,"reverse.detect"],[25,30,""]]}]},
+{"spec": "performance/detect_spec.rb:118", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].select(&:even?)[0]",
+""],
+"corrected": [
+"[1, 2, 3].detect(&:even?)",
+""],
+"offenses": [{"at":[1,11,1,28,18],"severity":"convention","message":"Use `detect` instead of `select[0]`.","correctable":true,"safe":true,"edits":[[10,16,"detect"],[25,28,""]]}]},
+{"spec": "performance/detect_spec.rb:129", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].select(&:even?)[-1]",
+""],
+"corrected": [
+"[1, 2, 3].reverse.detect(&:even?)",
+""],
+"offenses": [{"at":[1,11,1,29,19],"severity":"convention","message":"Use `reverse.detect` instead of `select[-1]`.","correctable":true,"safe":true,"edits":[[10,16,"reverse.detect"],[25,29,""]]}]},
+{"spec": "performance/detect_spec.rb:140", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"lazy.select(&:even?).first",
+""],
+"corrected": [
+"lazy.detect(&:even?)",
+""],
+"offenses": [{"at":[1,6,1,26,21],"severity":"convention","message":"Use `detect` instead of `select.first`.","correctable":true,"safe":true,"edits":[[5,11,"detect"],[20,26,""]]}]},
+{"spec": "performance/detect_spec.rb:151", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].select { |i| i % 2 == 0 }[0]",
+""],
+"corrected": [
+"[1, 2, 3].detect { |i| i % 2 == 0 }",
+""],
+"offenses": [{"at":[1,11,1,38,28],"severity":"convention","message":"Use `detect` instead of `select[0]`.","correctable":true,"safe":true,"edits":[[10,16,"detect"],[35,38,""]]}]},
+{"spec": "performance/detect_spec.rb:162", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].select { |i| i % 2 == 0 }[-1]",
+""],
+"corrected": [
+"[1, 2, 3].reverse.detect { |i| i % 2 == 0 }",
+""],
+"offenses": [{"at":[1,11,1,39,29],"severity":"convention","message":"Use `reverse.detect` instead of `select[-1]`.","correctable":true,"safe":true,"edits":[[10,16,"reverse.detect"],[35,39,""]]}]},
+{"spec": "performance/detect_spec.rb:173", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": ["[1, 2, 3].select { |i| i % 2 == 0 }"],
+"offenses": []},
+{"spec": "performance/detect_spec.rb:177", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": ["adapter.select.first"],
+"offenses": []},
+{"spec": "performance/detect_spec.rb:181", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": ["adapter.select('something').first"],
+"offenses": []},
+{"spec": "performance/detect_spec.rb:185", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": ["adapter.lazy.select { 'something' }.first"],
+"offenses": []},
+{"spec": "performance/detect_spec.rb:14", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].find_all { |i| i % 2 == 0 }.first",
+""],
+"corrected": [
+"[1, 2, 3].detect { |i| i % 2 == 0 }",
+""],
+"offenses": [{"at":[1,11,1,43,33],"severity":"convention","message":"Use `detect` instead of `find_all.first`.","correctable":true,"safe":true,"edits":[[10,18,"detect"],[37,43,""]]}]},
+{"spec": "performance/detect_spec.rb:25", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"array&.find_all { |i| i % 2 == 0 }.first",
+""],
+"corrected": [
+"array&.detect { |i| i % 2 == 0 }",
+""],
+"offenses": [{"at":[1,8,1,40,33],"severity":"convention","message":"Use `detect` instead of `find_all.first`.","correctable":true,"safe":true,"edits":[[7,15,"detect"],[34,40,""]]}]},
+{"spec": "performance/detect_spec.rb:36", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": ["[1, 2, 3].find_all { |i| i % 2 == 0 }.first(n)"],
+"offenses": []},
+{"spec": "performance/detect_spec.rb:40", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].find_all { |i| i % 2 == 0 }.last",
+""],
+"corrected": [
+"[1, 2, 3].reverse.detect { |i| i % 2 == 0 }",
+""],
+"offenses": [{"at":[1,11,1,42,32],"severity":"convention","message":"Use `reverse.detect` instead of `find_all.last`.","correctable":true,"safe":true,"edits":[[10,18,"reverse.detect"],[37,42,""]]}]},
+{"spec": "performance/detect_spec.rb:51", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": ["[1, 2, 3].find_all { |i| i % 2 == 0 }.last(n)"],
+"offenses": []},
+{"spec": "performance/detect_spec.rb:55", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].find_all do |i|",
+"  i % 2 == 0",
+"end.first",
+""],
+"corrected": [
+"[1, 2, 3].detect do |i|",
+"  i % 2 == 0",
+"end",
+""],
+"offenses": [{"at":[1,11,3,9,38],"severity":"convention","message":"Use `detect` instead of `find_all.first`.","correctable":true,"safe":true,"edits":[[10,18,"detect"],[42,48,""]]}]},
+{"spec": "performance/detect_spec.rb:70", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].find_all do |i|",
+"  i % 2 == 0",
+"end.last",
+""],
+"corrected": [
+"[1, 2, 3].reverse.detect do |i|",
+"  i % 2 == 0",
+"end",
+""],
+"offenses": [{"at":[1,11,3,8,37],"severity":"convention","message":"Use `reverse.detect` instead of `find_all.last`.","correctable":true,"safe":true,"edits":[[10,18,"reverse.detect"],[42,47,""]]}]},
+{"spec": "performance/detect_spec.rb:85", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].find_all(&:even?).first",
+""],
+"corrected": [
+"[1, 2, 3].detect(&:even?)",
+""],
+"offenses": [{"at":[1,11,1,33,23],"severity":"convention","message":"Use `detect` instead of `find_all.first`.","correctable":true,"safe":true,"edits":[[10,18,"detect"],[27,33,""]]}]},
+{"spec": "performance/detect_spec.rb:96", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"array&.find_all(&:even?).first",
+""],
+"corrected": [
+"array&.detect(&:even?)",
+""],
+"offenses": [{"at":[1,8,1,30,23],"severity":"convention","message":"Use `detect` instead of `find_all.first`.","correctable":true,"safe":true,"edits":[[7,15,"detect"],[24,30,""]]}]},
+{"spec": "performance/detect_spec.rb:107", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].find_all(&:even?).last",
+""],
+"corrected": [
+"[1, 2, 3].reverse.detect(&:even?)",
+""],
+"offenses": [{"at":[1,11,1,32,22],"severity":"convention","message":"Use `reverse.detect` instead of `find_all.last`.","correctable":true,"safe":true,"edits":[[10,18,"reverse.detect"],[27,32,""]]}]},
+{"spec": "performance/detect_spec.rb:118", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].find_all(&:even?)[0]",
+""],
+"corrected": [
+"[1, 2, 3].detect(&:even?)",
+""],
+"offenses": [{"at":[1,11,1,30,20],"severity":"convention","message":"Use `detect` instead of `find_all[0]`.","correctable":true,"safe":true,"edits":[[10,18,"detect"],[27,30,""]]}]},
+{"spec": "performance/detect_spec.rb:129", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].find_all(&:even?)[-1]",
+""],
+"corrected": [
+"[1, 2, 3].reverse.detect(&:even?)",
+""],
+"offenses": [{"at":[1,11,1,31,21],"severity":"convention","message":"Use `reverse.detect` instead of `find_all[-1]`.","correctable":true,"safe":true,"edits":[[10,18,"reverse.detect"],[27,31,""]]}]},
+{"spec": "performance/detect_spec.rb:140", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"lazy.find_all(&:even?).first",
+""],
+"corrected": [
+"lazy.detect(&:even?)",
+""],
+"offenses": [{"at":[1,6,1,28,23],"severity":"convention","message":"Use `detect` instead of `find_all.first`.","correctable":true,"safe":true,"edits":[[5,13,"detect"],[22,28,""]]}]},
+{"spec": "performance/detect_spec.rb:151", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].find_all { |i| i % 2 == 0 }[0]",
+""],
+"corrected": [
+"[1, 2, 3].detect { |i| i % 2 == 0 }",
+""],
+"offenses": [{"at":[1,11,1,40,30],"severity":"convention","message":"Use `detect` instead of `find_all[0]`.","correctable":true,"safe":true,"edits":[[10,18,"detect"],[37,40,""]]}]},
+{"spec": "performance/detect_spec.rb:162", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].find_all { |i| i % 2 == 0 }[-1]",
+""],
+"corrected": [
+"[1, 2, 3].reverse.detect { |i| i % 2 == 0 }",
+""],
+"offenses": [{"at":[1,11,1,41,31],"severity":"convention","message":"Use `reverse.detect` instead of `find_all[-1]`.","correctable":true,"safe":true,"edits":[[10,18,"reverse.detect"],[37,41,""]]}]},
+{"spec": "performance/detect_spec.rb:173", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": ["[1, 2, 3].find_all { |i| i % 2 == 0 }"],
+"offenses": []},
+{"spec": "performance/detect_spec.rb:177", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": ["adapter.find_all.first"],
+"offenses": []},
+{"spec": "performance/detect_spec.rb:181", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": ["adapter.find_all('something').first"],
+"offenses": []},
+{"spec": "performance/detect_spec.rb:185", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": ["adapter.lazy.find_all { 'something' }.first"],
+"offenses": []},
+{"spec": "performance/detect_spec.rb:14", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].filter { |i| i % 2 == 0 }.first",
+""],
+"corrected": [
+"[1, 2, 3].detect { |i| i % 2 == 0 }",
+""],
+"offenses": [{"at":[1,11,1,41,31],"severity":"convention","message":"Use `detect` instead of `filter.first`.","correctable":true,"safe":true,"edits":[[10,16,"detect"],[35,41,""]]}]},
+{"spec": "performance/detect_spec.rb:25", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"array&.filter { |i| i % 2 == 0 }.first",
+""],
+"corrected": [
+"array&.detect { |i| i % 2 == 0 }",
+""],
+"offenses": [{"at":[1,8,1,38,31],"severity":"convention","message":"Use `detect` instead of `filter.first`.","correctable":true,"safe":true,"edits":[[7,13,"detect"],[32,38,""]]}]},
+{"spec": "performance/detect_spec.rb:36", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": ["[1, 2, 3].filter { |i| i % 2 == 0 }.first(n)"],
+"offenses": []},
+{"spec": "performance/detect_spec.rb:40", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].filter { |i| i % 2 == 0 }.last",
+""],
+"corrected": [
+"[1, 2, 3].reverse.detect { |i| i % 2 == 0 }",
+""],
+"offenses": [{"at":[1,11,1,40,30],"severity":"convention","message":"Use `reverse.detect` instead of `filter.last`.","correctable":true,"safe":true,"edits":[[10,16,"reverse.detect"],[35,40,""]]}]},
+{"spec": "performance/detect_spec.rb:51", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": ["[1, 2, 3].filter { |i| i % 2 == 0 }.last(n)"],
+"offenses": []},
+{"spec": "performance/detect_spec.rb:55", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].filter do |i|",
+"  i % 2 == 0",
+"end.first",
+""],
+"corrected": [
+"[1, 2, 3].detect do |i|",
+"  i % 2 == 0",
+"end",
+""],
+"offenses": [{"at":[1,11,3,9,36],"severity":"convention","message":"Use `detect` instead of `filter.first`.","correctable":true,"safe":true,"edits":[[10,16,"detect"],[40,46,""]]}]},
+{"spec": "performance/detect_spec.rb:70", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].filter do |i|",
+"  i % 2 == 0",
+"end.last",
+""],
+"corrected": [
+"[1, 2, 3].reverse.detect do |i|",
+"  i % 2 == 0",
+"end",
+""],
+"offenses": [{"at":[1,11,3,8,35],"severity":"convention","message":"Use `reverse.detect` instead of `filter.last`.","correctable":true,"safe":true,"edits":[[10,16,"reverse.detect"],[40,45,""]]}]},
+{"spec": "performance/detect_spec.rb:85", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].filter(&:even?).first",
+""],
+"corrected": [
+"[1, 2, 3].detect(&:even?)",
+""],
+"offenses": [{"at":[1,11,1,31,21],"severity":"convention","message":"Use `detect` instead of `filter.first`.","correctable":true,"safe":true,"edits":[[10,16,"detect"],[25,31,""]]}]},
+{"spec": "performance/detect_spec.rb:96", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"array&.filter(&:even?).first",
+""],
+"corrected": [
+"array&.detect(&:even?)",
+""],
+"offenses": [{"at":[1,8,1,28,21],"severity":"convention","message":"Use `detect` instead of `filter.first`.","correctable":true,"safe":true,"edits":[[7,13,"detect"],[22,28,""]]}]},
+{"spec": "performance/detect_spec.rb:107", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].filter(&:even?).last",
+""],
+"corrected": [
+"[1, 2, 3].reverse.detect(&:even?)",
+""],
+"offenses": [{"at":[1,11,1,30,20],"severity":"convention","message":"Use `reverse.detect` instead of `filter.last`.","correctable":true,"safe":true,"edits":[[10,16,"reverse.detect"],[25,30,""]]}]},
+{"spec": "performance/detect_spec.rb:118", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].filter(&:even?)[0]",
+""],
+"corrected": [
+"[1, 2, 3].detect(&:even?)",
+""],
+"offenses": [{"at":[1,11,1,28,18],"severity":"convention","message":"Use `detect` instead of `filter[0]`.","correctable":true,"safe":true,"edits":[[10,16,"detect"],[25,28,""]]}]},
+{"spec": "performance/detect_spec.rb:129", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].filter(&:even?)[-1]",
+""],
+"corrected": [
+"[1, 2, 3].reverse.detect(&:even?)",
+""],
+"offenses": [{"at":[1,11,1,29,19],"severity":"convention","message":"Use `reverse.detect` instead of `filter[-1]`.","correctable":true,"safe":true,"edits":[[10,16,"reverse.detect"],[25,29,""]]}]},
+{"spec": "performance/detect_spec.rb:140", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"lazy.filter(&:even?).first",
+""],
+"corrected": [
+"lazy.detect(&:even?)",
+""],
+"offenses": [{"at":[1,6,1,26,21],"severity":"convention","message":"Use `detect` instead of `filter.first`.","correctable":true,"safe":true,"edits":[[5,11,"detect"],[20,26,""]]}]},
+{"spec": "performance/detect_spec.rb:151", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].filter { |i| i % 2 == 0 }[0]",
+""],
+"corrected": [
+"[1, 2, 3].detect { |i| i % 2 == 0 }",
+""],
+"offenses": [{"at":[1,11,1,38,28],"severity":"convention","message":"Use `detect` instead of `filter[0]`.","correctable":true,"safe":true,"edits":[[10,16,"detect"],[35,38,""]]}]},
+{"spec": "performance/detect_spec.rb:162", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": [
+"[1, 2, 3].filter { |i| i % 2 == 0 }[-1]",
+""],
+"corrected": [
+"[1, 2, 3].reverse.detect { |i| i % 2 == 0 }",
+""],
+"offenses": [{"at":[1,11,1,39,29],"severity":"convention","message":"Use `reverse.detect` instead of `filter[-1]`.","correctable":true,"safe":true,"edits":[[10,16,"reverse.detect"],[35,39,""]]}]},
+{"spec": "performance/detect_spec.rb:173", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": ["[1, 2, 3].filter { |i| i % 2 == 0 }"],
+"offenses": []},
+{"spec": "performance/detect_spec.rb:177", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": ["adapter.filter.first"],
+"offenses": []},
+{"spec": "performance/detect_spec.rb:181", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": ["adapter.filter('something').first"],
+"offenses": []},
+{"spec": "performance/detect_spec.rb:185", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": ["adapter.lazy.filter { 'something' }.first"],
+"offenses": []},
+{"spec": "performance/detect_spec.rb:190", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":null}}},
+"source": ["[1, 2, 3].detect { |i| i % 2 == 0 }"],
+"offenses": []},
+{"spec": "performance/detect_spec.rb:200", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":"detect"}}},
+"source": [
+"[1, 2, 3].select do |i|",
+"  i % 2 == 0",
+"end.first",
+""],
+"corrected": [
+"[1, 2, 3].detect do |i|",
+"  i % 2 == 0",
+"end",
+""],
+"offenses": [{"at":[1,11,3,9,36],"severity":"convention","message":"Use `detect` instead of `select.first`.","correctable":true,"safe":true,"edits":[[10,16,"detect"],[40,46,""]]}]},
+{"spec": "performance/detect_spec.rb:215", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":"detect"}}},
+"source": [
+"[1, 2, 3].select do |i|",
+"  i % 2 == 0",
+"end.last",
+""],
+"corrected": [
+"[1, 2, 3].reverse.detect do |i|",
+"  i % 2 == 0",
+"end",
+""],
+"offenses": [{"at":[1,11,3,8,35],"severity":"convention","message":"Use `reverse.detect` instead of `select.last`.","correctable":true,"safe":true,"edits":[[10,16,"reverse.detect"],[40,45,""]]}]},
+{"spec": "performance/detect_spec.rb:230", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":"detect"}}},
+"source": [
+"[1, 2, 3].select { true }",
+".first['x']",
+""],
+"corrected": [
+"[1, 2, 3].detect { true }['x']",
+""],
+"offenses": [{"at":[1,11,2,6,22],"severity":"convention","message":"Use `detect` instead of `select.first`.","correctable":true,"safe":true,"edits":[[10,16,"detect"],[25,32,""]]}]},
+{"spec": "performance/detect_spec.rb:242", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":"detect"}}},
+"source": [
+"[1, 2, 3].select(&:blank?)",
+".first['x']",
+""],
+"corrected": [
+"[1, 2, 3].detect(&:blank?)['x']",
+""],
+"offenses": [{"at":[1,11,2,6,23],"severity":"convention","message":"Use `detect` instead of `select.first`.","correctable":true,"safe":true,"edits":[[10,16,"detect"],[26,33,""]]}]},
+{"spec": "performance/detect_spec.rb:200", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":"detect"}}},
+"source": [
+"[1, 2, 3].find_all do |i|",
+"  i % 2 == 0",
+"end.first",
+""],
+"corrected": [
+"[1, 2, 3].detect do |i|",
+"  i % 2 == 0",
+"end",
+""],
+"offenses": [{"at":[1,11,3,9,38],"severity":"convention","message":"Use `detect` instead of `find_all.first`.","correctable":true,"safe":true,"edits":[[10,18,"detect"],[42,48,""]]}]},
+{"spec": "performance/detect_spec.rb:215", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":"detect"}}},
+"source": [
+"[1, 2, 3].find_all do |i|",
+"  i % 2 == 0",
+"end.last",
+""],
+"corrected": [
+"[1, 2, 3].reverse.detect do |i|",
+"  i % 2 == 0",
+"end",
+""],
+"offenses": [{"at":[1,11,3,8,37],"severity":"convention","message":"Use `reverse.detect` instead of `find_all.last`.","correctable":true,"safe":true,"edits":[[10,18,"reverse.detect"],[42,47,""]]}]},
+{"spec": "performance/detect_spec.rb:230", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":"detect"}}},
+"source": [
+"[1, 2, 3].find_all { true }",
+".first['x']",
+""],
+"corrected": [
+"[1, 2, 3].detect { true }['x']",
+""],
+"offenses": [{"at":[1,11,2,6,24],"severity":"convention","message":"Use `detect` instead of `find_all.first`.","correctable":true,"safe":true,"edits":[[10,18,"detect"],[27,34,""]]}]},
+{"spec": "performance/detect_spec.rb:242", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":"detect"}}},
+"source": [
+"[1, 2, 3].find_all(&:blank?)",
+".first['x']",
+""],
+"corrected": [
+"[1, 2, 3].detect(&:blank?)['x']",
+""],
+"offenses": [{"at":[1,11,2,6,25],"severity":"convention","message":"Use `detect` instead of `find_all.first`.","correctable":true,"safe":true,"edits":[[10,18,"detect"],[28,35,""]]}]},
+{"spec": "performance/detect_spec.rb:200", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":"detect"}}},
+"source": [
+"[1, 2, 3].filter do |i|",
+"  i % 2 == 0",
+"end.first",
+""],
+"corrected": [
+"[1, 2, 3].detect do |i|",
+"  i % 2 == 0",
+"end",
+""],
+"offenses": [{"at":[1,11,3,9,36],"severity":"convention","message":"Use `detect` instead of `filter.first`.","correctable":true,"safe":true,"edits":[[10,16,"detect"],[40,46,""]]}]},
+{"spec": "performance/detect_spec.rb:215", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":"detect"}}},
+"source": [
+"[1, 2, 3].filter do |i|",
+"  i % 2 == 0",
+"end.last",
+""],
+"corrected": [
+"[1, 2, 3].reverse.detect do |i|",
+"  i % 2 == 0",
+"end",
+""],
+"offenses": [{"at":[1,11,3,8,35],"severity":"convention","message":"Use `reverse.detect` instead of `filter.last`.","correctable":true,"safe":true,"edits":[[10,16,"reverse.detect"],[40,45,""]]}]},
+{"spec": "performance/detect_spec.rb:230", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":"detect"}}},
+"source": [
+"[1, 2, 3].filter { true }",
+".first['x']",
+""],
+"corrected": [
+"[1, 2, 3].detect { true }['x']",
+""],
+"offenses": [{"at":[1,11,2,6,22],"severity":"convention","message":"Use `detect` instead of `filter.first`.","correctable":true,"safe":true,"edits":[[10,16,"detect"],[25,32,""]]}]},
+{"spec": "performance/detect_spec.rb:242", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":"detect"}}},
+"source": [
+"[1, 2, 3].filter(&:blank?)",
+".first['x']",
+""],
+"corrected": [
+"[1, 2, 3].detect(&:blank?)['x']",
+""],
+"offenses": [{"at":[1,11,2,6,23],"severity":"convention","message":"Use `detect` instead of `filter.first`.","correctable":true,"safe":true,"edits":[[10,16,"detect"],[26,33,""]]}]},
+{"spec": "performance/detect_spec.rb:200", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":"find"}}},
+"source": [
+"[1, 2, 3].select do |i|",
+"  i % 2 == 0",
+"end.first",
+""],
+"corrected": [
+"[1, 2, 3].find do |i|",
+"  i % 2 == 0",
+"end",
+""],
+"offenses": [{"at":[1,11,3,9,36],"severity":"convention","message":"Use `find` instead of `select.first`.","correctable":true,"safe":true,"edits":[[10,16,"find"],[40,46,""]]}]},
+{"spec": "performance/detect_spec.rb:215", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":"find"}}},
+"source": [
+"[1, 2, 3].select do |i|",
+"  i % 2 == 0",
+"end.last",
+""],
+"corrected": [
+"[1, 2, 3].reverse.find do |i|",
+"  i % 2 == 0",
+"end",
+""],
+"offenses": [{"at":[1,11,3,8,35],"severity":"convention","message":"Use `reverse.find` instead of `select.last`.","correctable":true,"safe":true,"edits":[[10,16,"reverse.find"],[40,45,""]]}]},
+{"spec": "performance/detect_spec.rb:230", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":"find"}}},
+"source": [
+"[1, 2, 3].select { true }",
+".first['x']",
+""],
+"corrected": [
+"[1, 2, 3].find { true }['x']",
+""],
+"offenses": [{"at":[1,11,2,6,22],"severity":"convention","message":"Use `find` instead of `select.first`.","correctable":true,"safe":true,"edits":[[10,16,"find"],[25,32,""]]}]},
+{"spec": "performance/detect_spec.rb:242", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":"find"}}},
+"source": [
+"[1, 2, 3].select(&:blank?)",
+".first['x']",
+""],
+"corrected": [
+"[1, 2, 3].find(&:blank?)['x']",
+""],
+"offenses": [{"at":[1,11,2,6,23],"severity":"convention","message":"Use `find` instead of `select.first`.","correctable":true,"safe":true,"edits":[[10,16,"find"],[26,33,""]]}]},
+{"spec": "performance/detect_spec.rb:200", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":"find"}}},
+"source": [
+"[1, 2, 3].find_all do |i|",
+"  i % 2 == 0",
+"end.first",
+""],
+"corrected": [
+"[1, 2, 3].find do |i|",
+"  i % 2 == 0",
+"end",
+""],
+"offenses": [{"at":[1,11,3,9,38],"severity":"convention","message":"Use `find` instead of `find_all.first`.","correctable":true,"safe":true,"edits":[[10,18,"find"],[42,48,""]]}]},
+{"spec": "performance/detect_spec.rb:215", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":"find"}}},
+"source": [
+"[1, 2, 3].find_all do |i|",
+"  i % 2 == 0",
+"end.last",
+""],
+"corrected": [
+"[1, 2, 3].reverse.find do |i|",
+"  i % 2 == 0",
+"end",
+""],
+"offenses": [{"at":[1,11,3,8,37],"severity":"convention","message":"Use `reverse.find` instead of `find_all.last`.","correctable":true,"safe":true,"edits":[[10,18,"reverse.find"],[42,47,""]]}]},
+{"spec": "performance/detect_spec.rb:230", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":"find"}}},
+"source": [
+"[1, 2, 3].find_all { true }",
+".first['x']",
+""],
+"corrected": [
+"[1, 2, 3].find { true }['x']",
+""],
+"offenses": [{"at":[1,11,2,6,24],"severity":"convention","message":"Use `find` instead of `find_all.first`.","correctable":true,"safe":true,"edits":[[10,18,"find"],[27,34,""]]}]},
+{"spec": "performance/detect_spec.rb:242", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":"find"}}},
+"source": [
+"[1, 2, 3].find_all(&:blank?)",
+".first['x']",
+""],
+"corrected": [
+"[1, 2, 3].find(&:blank?)['x']",
+""],
+"offenses": [{"at":[1,11,2,6,25],"severity":"convention","message":"Use `find` instead of `find_all.first`.","correctable":true,"safe":true,"edits":[[10,18,"find"],[28,35,""]]}]},
+{"spec": "performance/detect_spec.rb:200", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":"find"}}},
+"source": [
+"[1, 2, 3].filter do |i|",
+"  i % 2 == 0",
+"end.first",
+""],
+"corrected": [
+"[1, 2, 3].find do |i|",
+"  i % 2 == 0",
+"end",
+""],
+"offenses": [{"at":[1,11,3,9,36],"severity":"convention","message":"Use `find` instead of `filter.first`.","correctable":true,"safe":true,"edits":[[10,16,"find"],[40,46,""]]}]},
+{"spec": "performance/detect_spec.rb:215", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":"find"}}},
+"source": [
+"[1, 2, 3].filter do |i|",
+"  i % 2 == 0",
+"end.last",
+""],
+"corrected": [
+"[1, 2, 3].reverse.find do |i|",
+"  i % 2 == 0",
+"end",
+""],
+"offenses": [{"at":[1,11,3,8,35],"severity":"convention","message":"Use `reverse.find` instead of `filter.last`.","correctable":true,"safe":true,"edits":[[10,16,"reverse.find"],[40,45,""]]}]},
+{"spec": "performance/detect_spec.rb:230", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":"find"}}},
+"source": [
+"[1, 2, 3].filter { true }",
+".first['x']",
+""],
+"corrected": [
+"[1, 2, 3].find { true }['x']",
+""],
+"offenses": [{"at":[1,11,2,6,22],"severity":"convention","message":"Use `find` instead of `filter.first`.","correctable":true,"safe":true,"edits":[[10,16,"find"],[25,32,""]]}]},
+{"spec": "performance/detect_spec.rb:242", "ruby": "2.7", "bare": true, "config": {"Style/CollectionMethods":{"PreferredMethods":{"detect":"find"}}},
+"source": [
+"[1, 2, 3].filter(&:blank?)",
+".first['x']",
+""],
+"corrected": [
+"[1, 2, 3].find(&:blank?)['x']",
+""],
+"offenses": [{"at":[1,11,2,6,23],"severity":"convention","message":"Use `find` instead of `filter.first`.","correctable":true,"safe":true,"edits":[[10,16,"find"],[26,33,""]]}]}
+]
+}

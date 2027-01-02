@@ -1,0 +1,47 @@
+{
+"cop": "Performance/FixedSize",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Performance/FixedSize.rb:1", "ruby": "3.4",
+"source": [
+"[1, 2].size",
+"'a'.length",
+":a.count",
+"{ a: 1 }.size",
+"\"a#{b}\".size",
+"[1, *a].size",
+"{ a: 1, **b }.size",
+"{ **b }.size",
+"'a'.count('b')",
+"'a'.count(b)",
+"'a'.count(\"b#{c}\")",
+"[1].count(&:a)",
+"[1].count { |a| a }",
+"[1]&.size",
+"A = [1].size",
+"A = a([1].size)",
+"a { [1].size }",
+"a { b = [1].size }",
+"a = 'b'.size",
+"a { _1 + 'b'.size }",
+"%w[a b].count",
+"[].size",
+"[[*a]].size",
+""],
+"offenses": [
+{"at":[1,1,1,11,11],"severity":"convention","message":"Do not compute the size of statically sized objects.","correctable":false},
+{"at":[2,1,2,10,10],"severity":"convention","message":"Do not compute the size of statically sized objects.","correctable":false},
+{"at":[3,1,3,8,8],"severity":"convention","message":"Do not compute the size of statically sized objects.","correctable":false},
+{"at":[4,1,4,13,13],"severity":"convention","message":"Do not compute the size of statically sized objects.","correctable":false},
+{"at":[9,1,9,14,14],"severity":"convention","message":"Do not compute the size of statically sized objects.","correctable":false},
+{"at":[14,1,14,9,9],"severity":"convention","message":"Do not compute the size of statically sized objects.","correctable":false},
+{"at":[19,5,19,12,8],"severity":"convention","message":"Do not compute the size of statically sized objects.","correctable":false},
+{"at":[21,1,21,13,13],"severity":"convention","message":"Do not compute the size of statically sized objects.","correctable":false},
+{"at":[22,1,22,7,7],"severity":"convention","message":"Do not compute the size of statically sized objects.","correctable":false},
+{"at":[23,1,23,11,11],"severity":"convention","message":"Do not compute the size of statically sized objects.","correctable":false}]}
+]
+}

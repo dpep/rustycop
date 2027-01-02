@@ -1,0 +1,67 @@
+{
+"cop": "Performance/RedundantSortBlock",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "performance/redundant_sort_block_spec.rb:4", "ruby": "2.7",
+"source": [
+"array.sort { |a, b| a <=> b }",
+""],
+"corrected": [
+"array.sort",
+""],
+"offenses": [{"at":[1,7,1,29,23],"severity":"convention","message":"Use `sort` without block.","correctable":true,"safe":true,"edits":[[6,29,"sort"]]}]},
+{"spec": "performance/redundant_sort_block_spec.rb:15", "ruby": "2.7",
+"source": [
+"array&.sort { |a, b| a <=> b }",
+""],
+"corrected": [
+"array&.sort",
+""],
+"offenses": [{"at":[1,8,1,30,23],"severity":"convention","message":"Use `sort` without block.","correctable":true,"safe":true,"edits":[[7,30,"sort"]]}]},
+{"spec": "performance/redundant_sort_block_spec.rb:26", "ruby": "2.7",
+"source": [
+"array.sort { |a, b| b <=> a }",
+""],
+"offenses": []},
+{"spec": "performance/redundant_sort_block_spec.rb:32", "ruby": "2.7",
+"source": [
+"array.sort { |a, b| a.x <=> b.x }",
+""],
+"offenses": []},
+{"spec": "performance/redundant_sort_block_spec.rb:38", "ruby": "2.7",
+"source": [
+"array.sort",
+""],
+"offenses": []},
+{"spec": "performance/redundant_sort_block_spec.rb:45", "ruby": "2.7",
+"source": [
+"array.sort { _1 <=> _2 }",
+""],
+"corrected": [
+"array.sort",
+""],
+"offenses": [{"at":[1,7,1,24,18],"severity":"convention","message":"Use `sort` without block.","correctable":true,"safe":true,"edits":[[6,24,"sort"]]}]},
+{"spec": "performance/redundant_sort_block_spec.rb:56", "ruby": "2.7",
+"source": [
+"array&.sort { _1 <=> _2 }",
+""],
+"corrected": [
+"array&.sort",
+""],
+"offenses": [{"at":[1,8,1,25,18],"severity":"convention","message":"Use `sort` without block.","correctable":true,"safe":true,"edits":[[7,25,"sort"]]}]},
+{"spec": "performance/redundant_sort_block_spec.rb:67", "ruby": "2.7",
+"source": [
+"array.sort { _2 <=> _1 }",
+""],
+"offenses": []},
+{"spec": "performance/redundant_sort_block_spec.rb:73", "ruby": "2.7",
+"source": [
+"array.sort { _1.x <=> _2.x }",
+""],
+"offenses": []}
+]
+}

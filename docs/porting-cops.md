@@ -72,12 +72,12 @@ Take `Style/NilLambda`, with RuboCop checked out at `v1.93.0`:
 
 ## A cop of a gem
 
-rubocop-rails and rubocop-rspec so far. All of the above holds, with these in place of their names:
+rubocop-performance, rubocop-rails and rubocop-rspec so far. All of the above holds, with these in place of their names:
 
 | | |
 |---|---|
 | The Ruby | the gem's repository at the tag of the version that `src/versions.rs` names |
-| Your port | `src/cops/rspec/` or `src/cops/rails/`, and `support::rspec` for the `Language` of the first |
+| Your port | `src/cops/performance/`, `src/cops/rails/` or `src/cops/rspec/`, and `support::rspec` for the `Language` of the last |
 | Fixtures | `tests/fixtures/rubocop-rspec` and `ours-rubocop-rspec` |
 | Real code | `script/corpus.py DIR --gem rubocop-rspec --only RSpec/Focus`, with the gem in the bundle |
 | Generated code | `script/fuzz_gem.rb rubocop-rspec RSpec/Focus`, in the bundle of `script/fuzz/Gemfile` |
@@ -91,6 +91,21 @@ rubocop-rails and rubocop-rspec so far. All of the above holds, with these in pl
   of a spec, as in `RSpec/Focus`.
 - Most cops of rubocop-rspec have an `on_block` and no `on_numblock`, which is `plain_blocks_of`. `example_group?` would
   take a block with `_1`, but is never asked about one.
+
+### Another gem
+
+Before its first cop:
+
+1. Name the gem in `GEMS` of `src/versions.rs`, in `script/fuzz/Gemfile` and its lockfile, and in `NOTICE.md`.
+2. In `script/record/cop_gem.rb`, say what its specs give to every example. Most gems give nothing.
+3. Begin `src/versions/GEM.tsv` with a line `reference`, the gem's version, `+` and RuboCop's, and a column with `-`,
+   since the crate doesn't compile without the file. `script/versions.py --gem GEM` writes the rest at the end.
+4. Record its specs with `script/record_gem.sh GEM <checkout>`, which writes `src/gems/GEM.tsv` too. Conformance wants
+   at least one example of ours as well, recorded by the same command with `--ours`.
+5. Name it in `CONFIG` and `project` of `tests/growth.rs`, which fails if a cop of ours doesn't run, and add a shape for
+   code that its cops look at.
+6. Add a project to `tests/fallback/projects.yml`, with this version and an older one. `script/fallback/compare.py --name PROJECT` runs it
+   and needs both installed where the bundle's gems are.
 
 ## A cop to copy
 

@@ -1,0 +1,46 @@
+{
+"cop": "Performance/DeleteSuffix",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"SafeMultiline": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Performance/DeleteSuffix.rb:1", "ruby": "3.4",
+"source": [
+"a.gsub(/b\\z/, '')",
+"a.gsub!(/b\\z/, '')",
+"a&.sub(/b\\z/, '')",
+"a.sub(/b$/, '')",
+"a.sub(/b\\Z/, '')",
+"a.sub(/b\\\\z/, '')",
+"a.sub(/b\\\\\\z/, '')",
+"a.sub(/\\z/, '')",
+"a.sub(/\\.b\\z/, '')",
+"a.sub(/\\sb\\z/, '')",
+"a.sub(/b\\z/, '', 1)",
+"a.sub(/#b\\z/, '')",
+""],
+"offenses": [
+{"at":[1,3,1,6,4],"severity":"convention","message":"Use `delete_suffix` instead of `gsub`.","correctable":true,"safe":false,"edits":[[0,17,"a.delete_suffix('b')"]]},
+{"at":[2,3,2,7,5],"severity":"convention","message":"Use `delete_suffix!` instead of `gsub!`.","correctable":true,"safe":false,"edits":[[18,36,"a.delete_suffix!('b')"]]},
+{"at":[3,4,3,6,3],"severity":"convention","message":"Use `delete_suffix` instead of `sub`.","correctable":true,"safe":false,"edits":[[37,54,"a&.delete_suffix('b')"]]},
+{"at":[7,3,7,5,3],"severity":"convention","message":"Use `delete_suffix` instead of `sub`.","correctable":true,"safe":false,"edits":[[106,124,"a.delete_suffix('b\\\\')"]]},
+{"at":[9,3,9,5,3],"severity":"convention","message":"Use `delete_suffix` instead of `sub`.","correctable":true,"safe":false,"edits":[[141,159,"a.delete_suffix('.b')"]]},
+{"at":[12,3,12,5,3],"severity":"convention","message":"Use `delete_suffix` instead of `sub`.","correctable":true,"safe":false,"edits":[[199,216,"a.delete_suffix('#b')"]]}]},
+{"spec": "ours/Performance/DeleteSuffix.rb:14", "ruby": "3.4", "config": {"Performance/DeleteSuffix":{"SafeMultiline":false}},
+"source": [
+"a.sub(/b$/, '')",
+"a.sub(/b\\$/, '')",
+"a.sub(/b\\\\$/, '')",
+"a.sub(/b\\z/, '')",
+"a.sub(/$/, '')",
+""],
+"offenses": [
+{"at":[1,3,1,5,3],"severity":"convention","message":"Use `delete_suffix` instead of `sub`.","correctable":true,"safe":false,"edits":[[0,15,"a.delete_suffix('b')"]]},
+{"at":[3,3,3,5,3],"severity":"convention","message":"Use `delete_suffix` instead of `sub`.","correctable":true,"safe":false,"edits":[[33,50,"a.delete_suffix('b\\\\')"]]},
+{"at":[4,3,4,5,3],"severity":"convention","message":"Use `delete_suffix` instead of `sub`.","correctable":true,"safe":false,"edits":[[51,67,"a.delete_suffix('b')"]]}]}
+]
+}

@@ -1,0 +1,9 @@
+#---
+URI::Parser.new
+::URI::Parser.new
+A::URI::Parser.new
+URI::Parser.new(1)
+URI::Parser
+URI::Parser&.new
+URI::Parser.new.a
+a.new(URI::Parser)

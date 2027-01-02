@@ -725,7 +725,7 @@ examples	Lint/ParenthesesAsGroupedExpression f1be73a7920d45b3	1.92.3 1.92.2 1.92
 examples	Lint/PercentSymbolArray 4428f731ee9c78db	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Lint/RaiseException 700ae90818634edd	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Lint/RandOne aadffd83b6f0757f	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
-examples	Lint/RedundantCopEnableDirective 3d2509cb2b88c715	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
+examples	Lint/RedundantCopEnableDirective 85d8a5900e97affb	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Lint/RedundantDirGlobSort 027609f1bda69706	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Lint/RedundantRegexpQuantifiers d7ead02639ee86d0	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0
 examples	Lint/RedundantRequireStatement 6bee16cf493ace60	1.92.3 1.92.2 1.92.1 1.92.0 1.91.0 1.90.0 1.89.0 1.88.1 1.88.0

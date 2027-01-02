@@ -168,7 +168,7 @@ Lint/ParenthesesAsGroupedExpression	2	f1be73a7920d45b3
 Lint/PercentSymbolArray	1	4428f731ee9c78db
 Lint/RaiseException	1	700ae90818634edd
 Lint/RandOne	1	aadffd83b6f0757f
-Lint/RedundantCopEnableDirective	2	3d2509cb2b88c715
+Lint/RedundantCopEnableDirective	3	85d8a5900e97affb
 Lint/RedundantDirGlobSort	3	027609f1bda69706
 Lint/RedundantRegexpQuantifiers	3	d7ead02639ee86d0
 Lint/RedundantRequireStatement	4	6bee16cf493ace60

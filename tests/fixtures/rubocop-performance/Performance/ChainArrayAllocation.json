@@ -1,0 +1,93 @@
+{
+"cop": "Performance/ChainArrayAllocation",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "performance/chain_array_allocation_spec.rb:5", "ruby": "2.7",
+"source": [
+"[1, 2, 3, 4].first.uniq",
+""],
+"offenses": []},
+{"spec": "performance/chain_array_allocation_spec.rb:12", "ruby": "2.7",
+"source": [
+"[1, 2, 3, 4].first(10).uniq",
+""],
+"offenses": [{"at":[1,24,1,27,4],"severity":"convention","message":"Use unchained `first` and `uniq!` (followed by `return array` if required) instead of chaining `first...uniq`.","correctable":false}]},
+{"spec": "performance/chain_array_allocation_spec.rb:19", "ruby": "2.7",
+"source": [
+"variable = 42",
+"[1, 2, 3, 4].first(variable).uniq",
+""],
+"offenses": [{"at":[2,30,2,33,4],"severity":"convention","message":"Use unchained `first` and `uniq!` (followed by `return array` if required) instead of chaining `first...uniq`.","correctable":false}]},
+{"spec": "performance/chain_array_allocation_spec.rb:27", "ruby": "2.7",
+"source": [
+"[1, 2, 3, 4].first(do_something).uniq",
+""],
+"offenses": [{"at":[1,34,1,37,4],"severity":"convention","message":"Use unchained `first` and `uniq!` (followed by `return array` if required) instead of chaining `first...uniq`.","correctable":false}]},
+{"spec": "performance/chain_array_allocation_spec.rb:36", "ruby": "2.7",
+"source": [
+"[1, 2, 3, 4].zip {|f| }.uniq",
+""],
+"offenses": []},
+{"spec": "performance/chain_array_allocation_spec.rb:36", "ruby": "2.7",
+"source": [
+"[1, 2, 3, 4].zip {|f| }.zip.uniq",
+""],
+"offenses": [{"at":[1,29,1,32,4],"severity":"convention","message":"Use unchained `zip` and `uniq!` (followed by `return array` if required) instead of chaining `zip...uniq`.","correctable":false}]},
+{"spec": "performance/chain_array_allocation_spec.rb:50", "ruby": "2.7",
+"source": [
+"nodes.flat_map(&:file_ids).compact.uniq",
+""],
+"offenses": [
+{"at":[1,36,1,39,4],"severity":"convention","message":"Use unchained `compact` and `uniq!` (followed by `return array` if required) instead of chaining `compact...uniq`.","correctable":false},
+{"at":[1,28,1,34,7],"severity":"convention","message":"Use unchained `flat_map` and `compact!` (followed by `return array` if required) instead of chaining `flat_map...compact`.","correctable":false}]},
+{"spec": "performance/chain_array_allocation_spec.rb:58", "ruby": "2.7",
+"source": [
+"nodes.flat_map { |node| node.file_ids }.uniq",
+""],
+"offenses": [{"at":[1,41,1,44,4],"severity":"convention","message":"Use unchained `flat_map` and `uniq!` (followed by `return array` if required) instead of chaining `flat_map...uniq`.","correctable":false}]},
+{"spec": "performance/chain_array_allocation_spec.rb:65", "ruby": "2.7",
+"source": [
+"nodes.filter_map(&:file_id).uniq",
+""],
+"offenses": [{"at":[1,29,1,32,4],"severity":"convention","message":"Use unchained `filter_map` and `uniq!` (followed by `return array` if required) instead of chaining `filter_map...uniq`.","correctable":false}]},
+{"spec": "performance/chain_array_allocation_spec.rb:72", "ruby": "2.7",
+"source": [
+"nodes.collect_concat(&:file_ids).uniq",
+""],
+"offenses": [{"at":[1,34,1,37,4],"severity":"convention","message":"Use unchained `collect_concat` and `uniq!` (followed by `return array` if required) instead of chaining `collect_concat...uniq`.","correctable":false}]},
+{"spec": "performance/chain_array_allocation_spec.rb:79", "ruby": "2.7",
+"source": [
+"nodes.flat_map(&:file_ids)",
+""],
+"offenses": []},
+{"spec": "performance/chain_array_allocation_spec.rb:87", "ruby": "2.7",
+"source": [
+"some_array.lazy.map(&:some_obj_method).reject(&:nil?).first",
+""],
+"offenses": []},
+{"spec": "performance/chain_array_allocation_spec.rb:95", "ruby": "2.7",
+"source": [
+"model.select(:foo, :bar).select { |item| item.do_something }",
+""],
+"offenses": []},
+{"spec": "performance/chain_array_allocation_spec.rb:103", "ruby": "2.7",
+"source": [
+"model.select { |item| item.foo }.select { |item| item.bar }",
+""],
+"offenses": [{"at":[1,34,1,39,6],"severity":"convention","message":"Use unchained `select` and `select!` (followed by `return array` if required) instead of chaining `select...select`.","correctable":false}]},
+{"spec": "performance/chain_array_allocation_spec.rb:112", "ruby": "2.7",
+"source": [
+"model.select { _1.foo }.select { |item| item.bar }",
+""],
+"offenses": [{"at":[1,25,1,30,6],"severity":"convention","message":"Use unchained `select` and `select!` (followed by `return array` if required) instead of chaining `select...select`.","correctable":false}]},
+{"spec": "performance/chain_array_allocation_spec.rb:130", "ruby": "2.7",
+"source": [
+"model.select(:foo, :bar).select(:baz, :qux)",
+""],
+"offenses": []}
+]
+}

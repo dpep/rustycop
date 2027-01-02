@@ -1,0 +1,59 @@
+{
+"cop": "Performance/ConstantRegexp",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "performance/constant_regexp_spec.rb:4", "ruby": "2.7",
+"source": [
+"str.match?(/A#{CONST}/)",
+""],
+"corrected": [
+"str.match?(/A#{CONST}/o)",
+""],
+"offenses": [{"at":[1,12,1,22,11],"severity":"convention","message":"Extract this regexp into a constant, memoize it, or append an `/o` option to its options.","correctable":true,"safe":true,"edits":[[22,22,"o"]]}]},
+{"spec": "performance/constant_regexp_spec.rb:15", "ruby": "2.7",
+"source": [
+"str.match?(/A#{CONST1}something#{CONST2}z/)",
+""],
+"corrected": [
+"str.match?(/A#{CONST1}something#{CONST2}z/o)",
+""],
+"offenses": [{"at":[1,12,1,42,31],"severity":"convention","message":"Extract this regexp into a constant, memoize it, or append an `/o` option to its options.","correctable":true,"safe":true,"edits":[[42,42,"o"]]}]},
+{"spec": "performance/constant_regexp_spec.rb:26", "ruby": "2.7",
+"source": [
+"str.match?(/A#{CONST1}something#{Regexp.escape(CONST2)}z/)",
+""],
+"corrected": [
+"str.match?(/A#{CONST1}something#{Regexp.escape(CONST2)}z/o)",
+""],
+"offenses": [{"at":[1,12,1,57,46],"severity":"convention","message":"Extract this regexp into a constant, memoize it, or append an `/o` option to its options.","correctable":true,"safe":true,"edits":[[57,57,"o"]]}]},
+{"spec": "performance/constant_regexp_spec.rb:37", "ruby": "2.7",
+"source": [
+"str.match?(/foo/)",
+""],
+"offenses": []},
+{"spec": "performance/constant_regexp_spec.rb:43", "ruby": "2.7",
+"source": [
+"CONST = str.match?(/#{ANOTHER_CONST}/)",
+""],
+"offenses": []},
+{"spec": "performance/constant_regexp_spec.rb:49", "ruby": "2.7",
+"source": [
+"@regexp ||= /#{ANOTHER_CONST}/",
+""],
+"offenses": []},
+{"spec": "performance/constant_regexp_spec.rb:55", "ruby": "2.7",
+"source": [
+"str.match?(/#{CONST}/o)",
+""],
+"offenses": []},
+{"spec": "performance/constant_regexp_spec.rb:61", "ruby": "2.7",
+"source": [
+"str.match?(/#{CONST}#{do_something(1)}/)",
+""],
+"offenses": []}
+]
+}

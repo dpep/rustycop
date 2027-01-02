@@ -1,0 +1,39 @@
+{
+"cop": "Performance/ArraySemiInfiniteRangeSlice",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Performance/ArraySemiInfiniteRangeSlice.rb:1", "ruby": "3.4",
+"source": [
+"a[2..]",
+"a[..2]",
+"a[...2]",
+"a[2...]",
+"a&.slice(2..)",
+"a[0..]",
+"a[..0]",
+"a[-1..]",
+"a['b'..]",
+"'a'[1..]",
+"\"a#{b}\"[1..]",
+"`a`[1..]",
+"a[1..2]",
+"a[(1..)]",
+"a[1.., 2]",
+"a[nil..1]",
+"a[1..] = 2",
+"a.slice 1..",
+""],
+"offenses": [
+{"at":[1,1,1,6,6],"severity":"convention","message":"Use `drop` instead of `[]` with semi-infinite range.","correctable":true,"safe":false,"edits":[[0,6,"a.drop(2)"]]},
+{"at":[2,1,2,6,6],"severity":"convention","message":"Use `take` instead of `[]` with semi-infinite range.","correctable":true,"safe":false,"edits":[[7,13,"a.take(3)"]]},
+{"at":[3,1,3,7,7],"severity":"convention","message":"Use `take` instead of `[]` with semi-infinite range.","correctable":true,"safe":false,"edits":[[14,21,"a.take(2)"]]},
+{"at":[4,1,4,7,7],"severity":"convention","message":"Use `drop` instead of `[]` with semi-infinite range.","correctable":true,"safe":false,"edits":[[22,29,"a.drop(2)"]]},
+{"at":[5,1,5,13,13],"severity":"convention","message":"Use `drop` instead of `slice` with semi-infinite range.","correctable":true,"safe":false,"edits":[[30,43,"a.drop(2)"]]},
+{"at":[18,1,18,11,11],"severity":"convention","message":"Use `drop` instead of `slice` with semi-infinite range.","correctable":true,"safe":false,"edits":[[154,165,"a.drop(1)"]]}]}
+]
+}

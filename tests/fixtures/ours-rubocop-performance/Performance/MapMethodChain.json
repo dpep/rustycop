@@ -1,0 +1,40 @@
+{
+"cop": "Performance/MapMethodChain",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Performance/MapMethodChain.rb:1", "ruby": "3.4",
+"source": [
+"a.map(&:b).map(&:c)",
+"a.map(&:b).collect(&:c).map(&:d)",
+"a.collect(&:b).map(&:c)",
+"a.map(&:b).map(&:c).d.map(&:e).map(&:f)",
+"a.select(&:b).map(&:c)",
+"a.select(&:b).map(&:c).map(&:d)",
+"a.b.map(&:c).map(&:d)",
+"a.map(&:b).map { |c| c }",
+"a.map(&:b).map(&c)",
+"a&.map(&:b)&.map(&:c)",
+"a&.map(&:b).map(&:c)",
+"map(&:b).map(&:c)",
+"a.map(&:b).map(&:c).e(f.map(&:g).map(&:h))",
+"a.map(&:\"b c\").map(&:[])",
+"a.map(1, &:b).map(&:c)",
+""],
+"offenses": [
+{"at":[1,3,1,19,17],"severity":"convention","message":"Use `map { |x| x.b.c }` instead of `map` method chain.","correctable":false},
+{"at":[2,3,2,32,30],"severity":"convention","message":"Use `map { |x| x.b.c.d }` instead of `map` method chain.","correctable":false},
+{"at":[3,3,3,23,21],"severity":"convention","message":"Use `collect { |x| x.b.c }` instead of `collect` method chain.","correctable":false},
+{"at":[4,23,4,39,17],"severity":"convention","message":"Use `map { |x| x.e.f }` instead of `map` method chain.","correctable":false},
+{"at":[7,5,7,21,17],"severity":"convention","message":"Use `map { |x| x.c.d }` instead of `map` method chain.","correctable":false},
+{"at":[11,4,11,20,17],"severity":"convention","message":"Use `map { |x| x.b.c }` instead of `map` method chain.","correctable":false},
+{"at":[12,1,12,17,17],"severity":"convention","message":"Use `map { |x| x.b.c }` instead of `map` method chain.","correctable":false},
+{"at":[13,3,13,19,17],"severity":"convention","message":"Use `map { |x| x.b.c }` instead of `map` method chain.","correctable":false},
+{"at":[13,25,13,41,17],"severity":"convention","message":"Use `map { |x| x.g.h }` instead of `map` method chain.","correctable":false},
+{"at":[14,3,14,24,22],"severity":"convention","message":"Use `map { |x| x.b c.[] }` instead of `map` method chain.","correctable":false}]}
+]
+}

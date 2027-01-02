@@ -455,14 +455,16 @@ impl Ast {
                 let line = self.source.line(span.start);
                 let before = Span::new(self.source.line_span(line).start, span.start);
                 let before = self.source.slice(before);
+                let above = self.source.line_text(line - 1);
                 let may_share_newline =
-                    has_newline_delimiter || self.source.line_text(line - 1).ends_with('\\');
+                    has_newline_delimiter || above.ends_with('\\') || above.starts_with("=end");
                 Comment {
                     span,
                     line,
                     own_line: is_blank(before),
                     alone: match may_share_newline {
-                        // The newline that ends `a \` can be the one after the comment.
+                        // The newline that ends `a \` can be the one after the comment, also with a `=begin`
+                        // comment between them.
                         true => !self.has_token_on(line),
                         false if line == 1 => {
                             let code = before.strip_prefix('\u{feff}').unwrap_or(before);

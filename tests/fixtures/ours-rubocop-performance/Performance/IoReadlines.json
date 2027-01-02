@@ -1,0 +1,42 @@
+{
+"cop": "Performance/IoReadlines",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Performance/IoReadlines.rb:1", "ruby": "3.4",
+"source": [
+"IO.readlines('a').each { |b| b }",
+"File.readlines('a').map { |b| b }",
+"::File.readlines('a').map { |b| b }",
+"A::File.readlines('a').map { |b| b }",
+"StringIO.readlines('a').map { |b| b }",
+"File.readlines('a').each_slice(2)",
+"file.readlines.each { |b| b }",
+"file.readlines.each",
+"file.readlines(chomp: true).map(&:b)",
+"file.readlines(1, chomp: true).each_slice(2) { |b| b }",
+"file&.readlines.map(&:b)",
+"file.readlines&.map(&:b)",
+"file.readlines.size",
+"file.readlines.each_line",
+"readlines.map(&:b)",
+"readlines(1).each",
+"file.readlines",
+"  .select { |b| b }",
+"  .map(&:c)",
+""],
+"offenses": [
+{"at":[1,4,1,22,19],"severity":"convention","message":"Use `each_line` instead of `readlines.each`.","correctable":false},
+{"at":[2,6,2,23,18],"severity":"convention","message":"Use `each_line.map` instead of `readlines.map`.","correctable":false},
+{"at":[7,6,7,19,14],"severity":"convention","message":"Use `each_line` instead of `readlines.each`.","correctable":true,"safe":true,"edits":[[217,231,"each_line"]]},
+{"at":[8,6,8,19,14],"severity":"convention","message":"Use `each_line` instead of `readlines.each`.","correctable":true,"safe":true,"edits":[[247,261,"each_line"]]},
+{"at":[9,6,9,31,26],"severity":"convention","message":"Use `each_line.map` instead of `readlines.map`.","correctable":true,"safe":true,"edits":[[267,289,"each_line(chomp: true)"]]},
+{"at":[10,6,10,41,36],"severity":"convention","message":"Use `each_line.each_slice` instead of `readlines.each_slice`.","correctable":true,"safe":true,"edits":[[304,329,"each_line(1, chomp: true)"]]},
+{"at":[15,1,15,13,13],"severity":"convention","message":"Use `each_line.map` instead of `readlines.map`.","correctable":false},
+{"at":[16,1,16,17,17],"severity":"convention","message":"Use `each_line` instead of `readlines.each`.","correctable":false},
+{"at":[17,6,18,9,19],"severity":"convention","message":"Use `each_line.select` instead of `readlines.select`.","correctable":true,"safe":true,"edits":[[491,503,"each_line"]]}]}
+]
+}

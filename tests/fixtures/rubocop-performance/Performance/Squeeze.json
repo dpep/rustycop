@@ -1,0 +1,57 @@
+{
+"cop": "Performance/Squeeze",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "performance/squeeze_spec.rb:4", "ruby": "2.7",
+"source": [
+"str.gsub(/a+/, 'a')",
+""],
+"corrected": [
+"str.squeeze('a')",
+""],
+"offenses": [{"at":[1,5,1,8,4],"severity":"convention","message":"Use `squeeze` instead of `gsub`.","correctable":true,"safe":true,"edits":[[0,19,"str.squeeze('a')"]]}]},
+{"spec": "performance/squeeze_spec.rb:15", "ruby": "2.7",
+"source": [
+"str&.gsub(/a+/, 'a')",
+""],
+"corrected": [
+"str&.squeeze('a')",
+""],
+"offenses": [{"at":[1,6,1,9,4],"severity":"convention","message":"Use `squeeze` instead of `gsub`.","correctable":true,"safe":true,"edits":[[0,20,"str&.squeeze('a')"]]}]},
+{"spec": "performance/squeeze_spec.rb:26", "ruby": "2.7",
+"source": [
+"str.gsub!(/a+/, 'a')",
+""],
+"corrected": [
+"str.squeeze!('a')",
+""],
+"offenses": [{"at":[1,5,1,9,5],"severity":"convention","message":"Use `squeeze!` instead of `gsub!`.","correctable":true,"safe":true,"edits":[[0,20,"str.squeeze!('a')"]]}]},
+{"spec": "performance/squeeze_spec.rb:37", "ruby": "2.7",
+"source": [
+"str.squeeze('a')",
+""],
+"offenses": []},
+{"spec": "performance/squeeze_spec.rb:43", "ruby": "2.7",
+"source": [
+"str.squeeze!('a')",
+""],
+"offenses": []},
+{"spec": "performance/squeeze_spec.rb:49", "ruby": "2.7",
+"source": [
+"str.gsub(/a+/, 'b')",
+""],
+"offenses": []},
+{"spec": "performance/squeeze_spec.rb:55", "ruby": "2.7",
+"source": [
+"str.gsub(/\\n+/, ?\\n)",
+""],
+"corrected": [
+"str.squeeze(\"\\n\")",
+""],
+"offenses": [{"at":[1,5,1,8,4],"severity":"convention","message":"Use `squeeze` instead of `gsub`.","correctable":true,"safe":true,"edits":[[0,20,"str.squeeze(\"\\n\")"]]}]}
+]
+}

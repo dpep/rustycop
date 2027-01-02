@@ -1,0 +1,59 @@
+{
+"cop": "Performance/SortReverse",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "performance/sort_reverse_spec.rb:9", "ruby": "2.7", "bare": true, "config": {"Performance/ChainArrayAllocation":{"Enabled":false}},
+"source": [
+"array.sort { |a, b| b <=> a }",
+""],
+"corrected": [
+"array.sort.reverse",
+""],
+"offenses": [{"at":[1,7,1,29,23],"severity":"convention","message":"Use `sort.reverse` instead.","correctable":true,"safe":true,"edits":[[6,29,"sort.reverse"]]}]},
+{"spec": "performance/sort_reverse_spec.rb:20", "ruby": "2.7", "bare": true, "config": {"Performance/ChainArrayAllocation":{"Enabled":false}},
+"source": [
+"array&.sort { |a, b| b <=> a }",
+""],
+"corrected": [
+"array&.sort&.reverse",
+""],
+"offenses": [{"at":[1,8,1,30,23],"severity":"convention","message":"Use `sort&.reverse` instead.","correctable":true,"safe":true,"edits":[[7,30,"sort&.reverse"]]}]},
+{"spec": "performance/sort_reverse_spec.rb:56", "ruby": "2.7", "bare": true, "config": {"Performance/ChainArrayAllocation":{"Enabled":false}},
+"source": [
+"array.sort { |a, b| a <=> b }",
+""],
+"offenses": []},
+{"spec": "performance/sort_reverse_spec.rb:62", "ruby": "2.7", "bare": true, "config": {"Performance/ChainArrayAllocation":{"Enabled":false}},
+"source": [
+"array.sort { |a, b| b.x <=> a.x }",
+""],
+"offenses": []},
+{"spec": "performance/sort_reverse_spec.rb:68", "ruby": "2.7", "bare": true, "config": {"Performance/ChainArrayAllocation":{"Enabled":false}},
+"source": [
+"array.sort.reverse",
+""],
+"offenses": []},
+{"spec": "performance/sort_reverse_spec.rb:32", "ruby": "2.7", "bare": true, "config": {"Performance/ChainArrayAllocation":{"Enabled":false}},
+"source": [
+"array.sort { _2 <=> _1 }",
+""],
+"corrected": [
+"array.sort.reverse",
+""],
+"offenses": [{"at":[1,7,1,24,18],"severity":"convention","message":"Use `sort.reverse` instead.","correctable":true,"safe":true,"edits":[[6,24,"sort.reverse"]]}]},
+{"spec": "performance/sort_reverse_spec.rb:43", "ruby": "2.7", "bare": true, "config": {"Performance/ChainArrayAllocation":{"Enabled":false}},
+"source": [
+"array.sort { _1 <=> _2 }",
+""],
+"offenses": []},
+{"spec": "performance/sort_reverse_spec.rb:49", "ruby": "2.7", "bare": true, "config": {"Performance/ChainArrayAllocation":{"Enabled":false}},
+"source": [
+"array.sort { _2.x <=> _1.x }",
+""],
+"offenses": []}
+]
+}

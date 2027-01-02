@@ -1,0 +1,91 @@
+{
+"cop": "Performance/ArraySemiInfiniteRangeSlice",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "performance/array_semi_infinite_range_slice_spec.rb:5", "ruby": "2.7",
+"source": [
+"array[..2]",
+"array[...2]",
+""],
+"corrected": [
+"array.take(3)",
+"array.take(2)",
+""],
+"offenses": [
+{"at":[1,1,1,10,10],"severity":"convention","message":"Use `take` instead of `[]` with semi-infinite range.","correctable":true,"safe":false,"edits":[[0,10,"array.take(3)"]]},
+{"at":[2,1,2,11,11],"severity":"convention","message":"Use `take` instead of `[]` with semi-infinite range.","correctable":true,"safe":false,"edits":[[11,22,"array.take(2)"]]}]},
+{"spec": "performance/array_semi_infinite_range_slice_spec.rb:19", "ruby": "2.7",
+"source": [
+"array[2..]",
+"array[2...]",
+""],
+"corrected": [
+"array.drop(2)",
+"array.drop(2)",
+""],
+"offenses": [
+{"at":[1,1,1,10,10],"severity":"convention","message":"Use `drop` instead of `[]` with semi-infinite range.","correctable":true,"safe":false,"edits":[[0,10,"array.drop(2)"]]},
+{"at":[2,1,2,11,11],"severity":"convention","message":"Use `drop` instead of `[]` with semi-infinite range.","correctable":true,"safe":false,"edits":[[11,22,"array.drop(2)"]]}]},
+{"spec": "performance/array_semi_infinite_range_slice_spec.rb:33", "ruby": "2.7",
+"source": [
+"array.slice(2..)",
+"array.slice(..2)",
+""],
+"corrected": [
+"array.drop(2)",
+"array.take(3)",
+""],
+"offenses": [
+{"at":[1,1,1,16,16],"severity":"convention","message":"Use `drop` instead of `slice` with semi-infinite range.","correctable":true,"safe":false,"edits":[[0,16,"array.drop(2)"]]},
+{"at":[2,1,2,16,16],"severity":"convention","message":"Use `take` instead of `slice` with semi-infinite range.","correctable":true,"safe":false,"edits":[[17,33,"array.take(3)"]]}]},
+{"spec": "performance/array_semi_infinite_range_slice_spec.rb:47", "ruby": "2.7",
+"source": [
+"array&.slice(2..)",
+"array&.slice(..2)",
+""],
+"corrected": [
+"array.drop(2)",
+"array.take(3)",
+""],
+"offenses": [
+{"at":[1,1,1,17,17],"severity":"convention","message":"Use `drop` instead of `slice` with semi-infinite range.","correctable":true,"safe":false,"edits":[[0,17,"array.drop(2)"]]},
+{"at":[2,1,2,17,17],"severity":"convention","message":"Use `take` instead of `slice` with semi-infinite range.","correctable":true,"safe":false,"edits":[[18,35,"array.take(3)"]]}]},
+{"spec": "performance/array_semi_infinite_range_slice_spec.rb:61", "ruby": "2.7",
+"source": [
+"array[0..2]",
+""],
+"offenses": []},
+{"spec": "performance/array_semi_infinite_range_slice_spec.rb:67", "ruby": "2.7",
+"source": [
+"array[..index]",
+"array[index..]",
+""],
+"offenses": []},
+{"spec": "performance/array_semi_infinite_range_slice_spec.rb:74", "ruby": "2.7",
+"source": [
+"array[..-2]",
+"array[-2..]",
+""],
+"offenses": []},
+{"spec": "performance/array_semi_infinite_range_slice_spec.rb:81", "ruby": "2.7",
+"source": [
+"'str'[3..]",
+""],
+"offenses": []},
+{"spec": "performance/array_semi_infinite_range_slice_spec.rb:87", "ruby": "2.7",
+"source": [
+"\"string#{interpolation}\"[3..]",
+""],
+"offenses": []},
+{"spec": "performance/array_semi_infinite_range_slice_spec.rb:93", "ruby": "2.7",
+"source": [
+"`str`[3..]",
+""],
+"offenses": []}
+]
+}

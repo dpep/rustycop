@@ -1,0 +1,91 @@
+{
+"cop": "Performance/RedundantSplitRegexpArgument",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "performance/redundant_split_regexp_argument_spec.rb:4", "ruby": "2.7",
+"source": ["'a,b,c'.insert(2, 'a')"],
+"offenses": []},
+{"spec": "performance/redundant_split_regexp_argument_spec.rb:8", "ruby": "2.7",
+"source": ["'a,b,c'.split(',')"],
+"offenses": []},
+{"spec": "performance/redundant_split_regexp_argument_spec.rb:12", "ruby": "2.7",
+"source": ["'a,b,c'.split(/,+/)"],
+"offenses": []},
+{"spec": "performance/redundant_split_regexp_argument_spec.rb:16", "ruby": "2.7",
+"source": ["'fooSplitbar'.split(/split/i)"],
+"offenses": []},
+{"spec": "performance/redundant_split_regexp_argument_spec.rb:20", "ruby": "2.7",
+"source": [
+"'foo         bar'.split(/ /)",
+""],
+"offenses": []},
+{"spec": "performance/redundant_split_regexp_argument_spec.rb:26", "ruby": "2.7",
+"source": [
+"'a,b,c'.split(/\\./)",
+""],
+"corrected": [
+"'a,b,c'.split(\".\")",
+""],
+"offenses": [{"at":[1,15,1,18,4],"severity":"convention","message":"Use string as argument instead of regexp.","correctable":true,"safe":true,"edits":[[14,18,"\".\""]]}]},
+{"spec": "performance/redundant_split_regexp_argument_spec.rb:37", "ruby": "2.7",
+"source": [
+"str&.split(/\\./)",
+""],
+"corrected": [
+"str&.split(\".\")",
+""],
+"offenses": [{"at":[1,12,1,15,4],"severity":"convention","message":"Use string as argument instead of regexp.","correctable":true,"safe":true,"edits":[[11,15,"\".\""]]}]},
+{"spec": "performance/redundant_split_regexp_argument_spec.rb:48", "ruby": "2.7",
+"source": [
+"\"foo\\nbar\\nbaz\\n\".split(/\\n/)",
+""],
+"corrected": [
+"\"foo\\nbar\\nbaz\\n\".split(\"\\n\")",
+""],
+"offenses": [{"at":[1,25,1,28,4],"severity":"convention","message":"Use string as argument instead of regexp.","correctable":true,"safe":true,"edits":[[24,28,"\"\\n\""]]}]},
+{"spec": "performance/redundant_split_regexp_argument_spec.rb:59", "ruby": "2.7",
+"source": [
+"\"foo\\n\\nbar\\n\\nbaz\\n\\n\".split(/\\n\\n/)",
+""],
+"corrected": [
+"\"foo\\n\\nbar\\n\\nbaz\\n\\n\".split(\"\\n\\n\")",
+""],
+"offenses": [{"at":[1,31,1,36,6],"severity":"convention","message":"Use string as argument instead of regexp.","correctable":true,"safe":true,"edits":[[30,36,"\"\\n\\n\""]]}]},
+{"spec": "performance/redundant_split_regexp_argument_spec.rb:70", "ruby": "2.7",
+"source": [
+"\"foo\\\\\\.bar\".split(/\\\\\\./)",
+""],
+"corrected": [
+"\"foo\\\\\\.bar\".split(\"\\\\.\")",
+""],
+"offenses": [{"at":[1,20,1,25,6],"severity":"convention","message":"Use string as argument instead of regexp.","correctable":true,"safe":true,"edits":[[19,25,"\"\\\\.\""]]}]},
+{"spec": "performance/redundant_split_regexp_argument_spec.rb:81", "ruby": "2.7",
+"source": [
+"\"foo\\nbar\\nbaz\\n\".split(/foo\\n\\.\\n/)",
+""],
+"corrected": [
+"\"foo\\nbar\\nbaz\\n\".split(\"foo\\n.\\n\")",
+""],
+"offenses": [{"at":[1,25,1,35,11],"severity":"convention","message":"Use string as argument instead of regexp.","correctable":true,"safe":true,"edits":[[24,35,"\"foo\\n.\\n\""]]}]},
+{"spec": "performance/redundant_split_regexp_argument_spec.rb:92", "ruby": "2.7",
+"source": [
+"'a,b,c'.split(/,/)",
+""],
+"corrected": [
+"'a,b,c'.split(\",\")",
+""],
+"offenses": [{"at":[1,15,1,17,3],"severity":"convention","message":"Use string as argument instead of regexp.","correctable":true,"safe":true,"edits":[[14,17,"\",\""]]}]},
+{"spec": "performance/redundant_split_regexp_argument_spec.rb:103", "ruby": "2.7",
+"source": [
+"'foo         bar'.split(/  /)",
+""],
+"corrected": [
+"'foo         bar'.split(\"  \")",
+""],
+"offenses": [{"at":[1,25,1,28,4],"severity":"convention","message":"Use string as argument instead of regexp.","correctable":true,"safe":true,"edits":[[24,28,"\"  \""]]}]}
+]
+}

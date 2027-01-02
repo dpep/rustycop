@@ -1,0 +1,32 @@
+{
+"cop": "Performance/StringBytesize",
+"rubocop": "1.93.0",
+"defaults": {
+"Safe": false,
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Performance/StringBytesize.rb:1", "ruby": "3.4",
+"source": [
+"a.bytes.size",
+"a.bytes.length",
+"a.bytes.count",
+"a&.bytes&.size",
+"'a'.bytes.size",
+"1.bytes.size",
+"bytes.size",
+"a.bytes(1).size",
+"a.bytes.count(1)",
+"a.bytes.count { |b| b }",
+"a.bytes { |b| b }.size",
+""],
+"offenses": [
+{"at":[1,3,1,12,10],"severity":"convention","message":"Use `String#bytesize` instead of calculating the size of the bytes array.","correctable":true,"safe":false,"edits":[[2,12,"bytesize"]]},
+{"at":[2,3,2,14,12],"severity":"convention","message":"Use `String#bytesize` instead of calculating the size of the bytes array.","correctable":true,"safe":false,"edits":[[15,27,"bytesize"]]},
+{"at":[3,3,3,13,11],"severity":"convention","message":"Use `String#bytesize` instead of calculating the size of the bytes array.","correctable":true,"safe":false,"edits":[[30,41,"bytesize"]]},
+{"at":[4,4,4,14,11],"severity":"convention","message":"Use `String#bytesize` instead of calculating the size of the bytes array.","correctable":true,"safe":false,"edits":[[45,56,"bytesize"]]},
+{"at":[5,5,5,14,10],"severity":"convention","message":"Use `String#bytesize` instead of calculating the size of the bytes array.","correctable":true,"safe":false,"edits":[[61,71,"bytesize"]]},
+{"at":[10,3,10,13,11],"severity":"convention","message":"Use `String#bytesize` instead of calculating the size of the bytes array.","correctable":true,"safe":false,"edits":[[131,142,"bytesize"]]}]}
+]
+}

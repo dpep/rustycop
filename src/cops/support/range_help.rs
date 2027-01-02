@@ -34,6 +34,11 @@ pub struct Space {
     pub continuations: bool,
 }
 
+/// From the name of the method that `call` calls to where `last` ends.
+pub fn from_selector(call: Node<'_>, last: impl Into<Span>) -> Option<Span> {
+    Some(Span::new(call.selector()?.start, last.into().end))
+}
+
 /// RuboCop's defaults.
 impl Default for Space {
     fn default() -> Self {

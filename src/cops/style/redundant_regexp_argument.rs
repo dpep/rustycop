@@ -1,6 +1,6 @@
 //! Adapted from RuboCop's `style/redundant_regexp_argument.rb` (MIT, Copyright (c) Bozhidar Batsov).
 
-use crate::cops::support::util::is_space;
+use crate::cops::support::regexp_metacharacter::is_literal;
 use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Value};
 
 pub(crate) fn def() -> CopDef {
@@ -41,7 +41,7 @@ impl Cop for RedundantRegexpArgument {
             return;
         };
         let has_options = regexp.regopt().is_some_and(|it| !it.source().is_empty());
-        if has_options || !is_plain_text(regexp.source()) {
+        if has_options || !is_literal(regexp.source()) {
             return;
         }
         let parts = regexp.children().filter_map(Node::str_value);
@@ -54,23 +54,6 @@ impl Cop for RedundantRegexpArgument {
         let message = format!("Use string `{prefer}` as argument instead of regexp `{current}`.");
         cx.offense_with_fix(regexp, message, |fixer, _| fixer.replace(regexp, prefer));
     }
-}
-
-/// `determinist_regexp?`: nothing but `LITERAL_REGEX`
-fn is_plain_text(source: &str) -> bool {
-    let mut chars = source.chars();
-    while let Some(c) = chars.next() {
-        let is_plain = match c {
-            '\\' => chars
-                .next()
-                .is_some_and(|c| !"AbBdDgGhHkpPRwWXsSzZ".contains(c) && !c.is_ascii_digit()),
-            _ => c.is_ascii_alphanumeric() || is_space(c) || "_-,\"'!#%&<>=;:`~/".contains(c),
-        };
-        if !is_plain {
-            return false;
-        }
-    }
-    true
 }
 
 impl RedundantRegexpArgument {

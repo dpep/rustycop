@@ -1,0 +1,49 @@
+{
+"cop": "Performance/BlockGivenWithExplicitBlock",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Performance/BlockGivenWithExplicitBlock.rb:1", "ruby": "3.4",
+"source": [
+"def a(&b)",
+"  block_given?",
+"  c if block_given?",
+"  self.block_given? && Kernel.block_given?",
+"  d { block_given? }",
+"end",
+"def a(&b)",
+"  b = 1",
+"  block_given?",
+"end",
+"def a(&b)",
+"  b, c = 1, 2",
+"  block_given?",
+"end",
+"def a(&b)",
+"  b ||= 1",
+"  block_given?",
+"end",
+"def a(&)",
+"  block_given?",
+"end",
+"def self.a(b, &c) = block_given?",
+"def a(&b)",
+"  def d = block_given?",
+"  define_method(:e) { block_given? }",
+"end",
+"def a(b) = block_given?",
+"block_given?",
+""],
+"offenses": [
+{"at":[2,3,2,14,12],"severity":"convention","message":"Check block argument explicitly instead of using `block_given?`.","correctable":true,"safe":true,"edits":[[12,24,"b"]]},
+{"at":[3,8,3,19,12],"severity":"convention","message":"Check block argument explicitly instead of using `block_given?`.","correctable":true,"safe":true,"edits":[[32,44,"b"]]},
+{"at":[4,3,4,19,17],"severity":"convention","message":"Check block argument explicitly instead of using `block_given?`.","correctable":true,"safe":true,"edits":[[47,64,"b"]]},
+{"at":[4,24,4,42,19],"severity":"convention","message":"Check block argument explicitly instead of using `block_given?`.","correctable":true,"safe":true,"edits":[[68,87,"b"]]},
+{"at":[5,7,5,18,12],"severity":"convention","message":"Check block argument explicitly instead of using `block_given?`.","correctable":true,"safe":true,"edits":[[94,106,"b"]]},
+{"at":[22,21,22,32,12],"severity":"convention","message":"Check block argument explicitly instead of using `block_given?`.","correctable":true,"safe":true,"edits":[[280,292,"c"]]},
+{"at":[25,23,25,34,12],"severity":"convention","message":"Check block argument explicitly instead of using `block_given?`.","correctable":true,"safe":true,"edits":[[348,360,"b"]]}]}
+]
+}

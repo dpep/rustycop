@@ -14,7 +14,7 @@ const TIMES: usize = 4;
 const LIMIT: f64 = 7.0;
 
 const CONFIG: &str = "\
-plugins: [rubocop-rails, rubocop-rspec]
+plugins: [rubocop-performance, rubocop-rails, rubocop-rspec]
 RSpec: {Include: ['**/*']}
 AllCops: {TargetRubyVersion: 3.4, NewCops: enable, SuggestExtensions: false}
 ";
@@ -117,6 +117,14 @@ const SHAPES: &[Shape] = &[
     shape("dynamic finders", "", "User.find_by_name(N)\n", ""),
     shape("environments", "", "Rails.env.testN?\n", ""),
     shape("blocks with it", "", "foo.map { |it| bar(it, N) }\n", ""),
+    shape("matches", "def m\n", "  foo(N) if a =~ /bN/\n", "end\n"),
+    shape("matches with globals", "def m\n", "  foo($1) if a =~ /b(N)/\n", "end\n"),
+    shape("literals in loops", "", "a.each { |b| [N, 2].include?(b) }\n", ""),
+    shape("literals in one loop", "loop do\n", "  [N, 2].include?(b)\n", "end\n"),
+    shape("splats", "case x\n", "when *AN then foo(N)\n", "end\n"),
+    shape("calls of a block", "def m(&block)\n", "  block.call(N) if block_given?\n", "end\n"),
+    shape("merges", "def m\n  a = {}\n", "  a.merge!(b: N)\n", "end\n"),
+    list("prefixes", "", "a.start_with?('bN')", " || ", "\n"),
     // Specs
     shape("examples", "RSpec.describe Foo do\n", "  it 'does N' do\n    expect(Foo.new.aN).to eq(N)\n  end\n\n", "end\n"),
     shape("helpers", "RSpec.describe Foo do\n", "  let(:aN) { N }\n", "\n  it { a0 }\nend\n"),
@@ -163,7 +171,7 @@ impl Shape {
 fn project(name: &str) -> PathBuf {
     let root = PathBuf::from(format!("/tmp/rustycop-{name}-{}", std::process::id()));
     let ours = Path::new(env!("CARGO_MANIFEST_DIR"));
-    for gem in ["rubocop-rails", "rubocop-rspec"] {
+    for gem in ["rubocop-performance", "rubocop-rails", "rubocop-rspec"] {
         let versions = ours.join("src/versions").join(gem).with_extension("tsv");
         let versions = std::fs::read_to_string(versions).unwrap();
         let reference = versions

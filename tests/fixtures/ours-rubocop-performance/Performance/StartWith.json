@@ -1,0 +1,49 @@
+{
+"cop": "Performance/StartWith",
+"rubocop": "1.93.0",
+"defaults": {
+"SafeAutoCorrect": false,
+"Enabled": true,
+"SafeMultiline": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Performance/StartWith.rb:1", "ruby": "3.4",
+"source": [
+"a =~ /\\Ab/",
+"a.match(/\\Ab/)",
+"a.match?(/\\Ab/)",
+"a&.match?(/\\Ab/)",
+"/\\Ab/ =~ a",
+"/\\Ab/.match(a)",
+"/\\Ab/.match?(a)",
+"/\\Ab/ === a",
+"a !~ /\\Ab/",
+"a =~ /^b/",
+"a =~ /\\A\\//",
+"a =~ /\\Ab/x",
+"a =~ /\\Ab\\z/",
+"a.match(/\\Ab/, 1)",
+"match?(/\\Ab/)",
+"if a.b =~ /\\A\"'/ then c end",
+""],
+"offenses": [
+{"at":[1,1,1,10,10],"severity":"convention","message":"Use `String#start_with?` instead of a regex match anchored to the beginning of the string.","correctable":true,"safe":false,"edits":[[0,10,"a.start_with?('b')"]]},
+{"at":[2,1,2,14,14],"severity":"convention","message":"Use `String#start_with?` instead of a regex match anchored to the beginning of the string.","correctable":true,"safe":false,"edits":[[11,25,"a.start_with?('b')"]]},
+{"at":[3,1,3,15,15],"severity":"convention","message":"Use `String#start_with?` instead of a regex match anchored to the beginning of the string.","correctable":true,"safe":false,"edits":[[26,41,"a.start_with?('b')"]]},
+{"at":[4,1,4,16,16],"severity":"convention","message":"Use `String#start_with?` instead of a regex match anchored to the beginning of the string.","correctable":true,"safe":false,"edits":[[42,58,"a&.start_with?('b')"]]},
+{"at":[5,1,5,10,10],"severity":"convention","message":"Use `String#start_with?` instead of a regex match anchored to the beginning of the string.","correctable":true,"safe":false,"edits":[[59,69,"a.start_with?('b')"]]},
+{"at":[6,1,6,14,14],"severity":"convention","message":"Use `String#start_with?` instead of a regex match anchored to the beginning of the string.","correctable":true,"safe":false,"edits":[[70,84,"a.start_with?('b')"]]},
+{"at":[7,1,7,15,15],"severity":"convention","message":"Use `String#start_with?` instead of a regex match anchored to the beginning of the string.","correctable":true,"safe":false,"edits":[[85,100,"a.start_with?('b')"]]},
+{"at":[11,1,11,11,11],"severity":"convention","message":"Use `String#start_with?` instead of a regex match anchored to the beginning of the string.","correctable":true,"safe":false,"edits":[[134,145,"a.start_with?('/')"]]},
+{"at":[16,4,16,16,13],"severity":"convention","message":"Use `String#start_with?` instead of a regex match anchored to the beginning of the string.","correctable":true,"safe":false,"edits":[[206,219,"a.b.start_with?(\"\\\"'\")"]]}]},
+{"spec": "ours/Performance/StartWith.rb:18", "ruby": "3.4", "config": {"Performance/StartWith":{"SafeMultiline":false}},
+"source": [
+"a =~ /^b/",
+"/^b/.match? a",
+""],
+"offenses": [
+{"at":[1,1,1,9,9],"severity":"convention","message":"Use `String#start_with?` instead of a regex match anchored to the beginning of the string.","correctable":true,"safe":false,"edits":[[0,9,"a.start_with?('b')"]]},
+{"at":[2,1,2,13,13],"severity":"convention","message":"Use `String#start_with?` instead of a regex match anchored to the beginning of the string.","correctable":true,"safe":false,"edits":[[10,23,"a.start_with?('b')"]]}]}
+]
+}

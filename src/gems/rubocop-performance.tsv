@@ -1,0 +1,52 @@
+Performance/AncestorsInclude	1				
+Performance/ArraySemiInfiniteRangeSlice	1	2.7			
+Performance/BigDecimalWithNumericArgument	1	3.1			
+Performance/BindCall	1	2.7			
+Performance/BlockGivenWithExplicitBlock	1				Lint/UnusedMethodArgument Naming/BlockForwarding
+Performance/Caller	1				
+Performance/CaseWhenSplat	1				
+Performance/Casecmp	1				
+Performance/ChainArrayAllocation	0				
+Performance/CollectionLiteralInLoop	0				
+Performance/CompareWithBlock	1				
+Performance/ConcurrentMonotonicTime	1				
+Performance/ConstantRegexp	1				Performance/RegexpMatch
+Performance/Count	1				
+Performance/DeletePrefix	1	2.5			
+Performance/DeleteSuffix	1	2.5			
+Performance/Detect	1				
+Performance/DoubleStartEndWith	1				
+Performance/EndWith	1				
+Performance/FixedSize	0				
+Performance/FlatMap	1				
+Performance/InefficientHashSearch	1				
+Performance/IoReadlines	1				
+Performance/MapCompact	1	2.7			
+Performance/MapMethodChain	0				
+Performance/MethodObjectAsBlock	0				
+Performance/OpenStruct	0				
+Performance/RangeInclude	1				
+Performance/RedundantBlockCall	1				
+Performance/RedundantEqualityComparisonBlock	1	2.5			
+Performance/RedundantMatch	1				
+Performance/RedundantMerge	1				
+Performance/RedundantSortBlock	1				
+Performance/RedundantSplitRegexpArgument	1				
+Performance/RedundantStringChars	1				
+Performance/RegexpMatch	1	2.4			Performance/ConstantRegexp
+Performance/ReverseEach	1				
+Performance/ReverseFirst	1				
+Performance/SelectMap	0	2.7			
+Performance/Size	1				
+Performance/SortReverse	1				
+Performance/Squeeze	1				
+Performance/StartWith	1				
+Performance/StringBytesize	1				
+Performance/StringIdentifierArgument	1				
+Performance/StringInclude	1				
+Performance/StringReplacement	1				
+Performance/Sum	1	2.4			
+Performance/TimesMap	1				
+Performance/UnfreezeString	1	2.3			
+Performance/UriDefaultParser	1				
+Performance/ZipWithoutBlock	1				

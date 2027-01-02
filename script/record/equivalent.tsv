@@ -19,3 +19,4 @@ cop/mixin/target_rails_version.rb RuboCop::Cop::TargetRailsVersion::InstanceMeth
 cop/mixin/target_rails_version.rb RuboCop::Cop::TargetRailsVersion::InstanceMethods target_satisfies_all_gem_version_requirements?	-	9435a63fbe47	another answer only for cops with a minimum_target_rails_version, whose own change keeps them out
 cop/rails/deprecated_active_model_errors_methods.rb RuboCop::Cop::Rails::DeprecatedActiveModelErrorsMethods	ad40aea03fb0	02c0385cbc01	one of the cops that now extend TargetRailsVersion
 cop/rails/unknown_env.rb RuboCop::Cop::Rails::UnknownEnv	15ec7275c705	e25656371857	another one. Before 2.35.0 its methods differ too
+cop/performance/array_semi_infinite_range_slice.rb RuboCop::Cop::Performance::ArraySemiInfiniteRangeSlice endless_range_slice?	929ade6744a8	e73428c91753	`any_str` is `{str dstr xstr}`

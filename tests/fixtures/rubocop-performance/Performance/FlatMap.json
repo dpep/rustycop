@@ -1,0 +1,613 @@
+{
+"cop": "Performance/FlatMap",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnabledForFlattenWithoutParams": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "performance/flat_map_spec.rb:5", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": [
+"[1, 2, 3, 4].map { |e| [e, e] }.flatten(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4].flat_map { |e| [e, e] }",
+""],
+"offenses": [{"at":[1,14,1,42,29],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`.","correctable":true,"safe":true,"edits":[[13,16,"flat_map"],[31,42,""]]}]},
+{"spec": "performance/flat_map_spec.rb:16", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": [
+"[1, 2, 3, 4]&.map { |e| [e, e] }&.flatten(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4]&.flat_map { |e| [e, e] }",
+""],
+"offenses": [{"at":[1,15,1,44,30],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`.","correctable":true,"safe":true,"edits":[[14,17,"flat_map"],[32,44,""]]}]},
+{"spec": "performance/flat_map_spec.rb:27", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": [
+"[1, 2, 3, 4]",
+"  .map { |e| [e, e] }",
+"  .flatten(1)",
+"  .size",
+""],
+"corrected": [
+"[1, 2, 3, 4]",
+"  .flat_map { |e| [e, e] }",
+"  .size",
+""],
+"offenses": [{"at":[2,4,3,13,32],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`.","correctable":true,"safe":true,"edits":[[16,19,"flat_map"],[34,48,""]]}]},
+{"spec": "performance/flat_map_spec.rb:43", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": [
+"[1, 2, 3, 4].map(&:foo).flatten(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4].flat_map(&:foo)",
+""],
+"offenses": [{"at":[1,14,1,34,21],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`.","correctable":true,"safe":true,"edits":[[13,16,"flat_map"],[23,34,""]]}]},
+{"spec": "performance/flat_map_spec.rb:54", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": [
+"[1, 2, 3, 4]&.map(&:foo).flatten(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4]&.flat_map(&:foo)",
+""],
+"offenses": [{"at":[1,15,1,35,21],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`.","correctable":true,"safe":true,"edits":[[14,17,"flat_map"],[24,35,""]]}]},
+{"spec": "performance/flat_map_spec.rb:65", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": [
+"[1, 2, 3, 4]",
+"  .map(&:foo)",
+"  .flatten(1)",
+"  .size",
+""],
+"corrected": [
+"[1, 2, 3, 4]",
+"  .flat_map(&:foo)",
+"  .size",
+""],
+"offenses": [{"at":[2,4,3,13,24],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`.","correctable":true,"safe":true,"edits":[[16,19,"flat_map"],[26,40,""]]}]},
+{"spec": "performance/flat_map_spec.rb:81", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": [
+"[1, 2, 3, 4].map(&foo).flatten(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4].flat_map(&foo)",
+""],
+"offenses": [{"at":[1,14,1,33,20],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`.","correctable":true,"safe":true,"edits":[[13,16,"flat_map"],[22,33,""]]}]},
+{"spec": "performance/flat_map_spec.rb:92", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": ["[1, 2, 3, 4].map { |e| [e, e] }.flatten(3)"],
+"offenses": []},
+{"spec": "performance/flat_map_spec.rb:96", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": ["[1, 2, 3, 4].map! { |e| [e, e] }.flatten"],
+"offenses": []},
+{"spec": "performance/flat_map_spec.rb:5", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": [
+"[1, 2, 3, 4].map { |e| [e, e] }.flatten!(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4].flat_map { |e| [e, e] }",
+""],
+"offenses": [{"at":[1,14,1,43,30],"severity":"convention","message":"Use `flat_map` instead of `map...flatten!`.","correctable":true,"safe":true,"edits":[[13,16,"flat_map"],[31,43,""]]}]},
+{"spec": "performance/flat_map_spec.rb:16", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": [
+"[1, 2, 3, 4]&.map { |e| [e, e] }&.flatten!(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4]&.flat_map { |e| [e, e] }",
+""],
+"offenses": [{"at":[1,15,1,45,31],"severity":"convention","message":"Use `flat_map` instead of `map...flatten!`.","correctable":true,"safe":true,"edits":[[14,17,"flat_map"],[32,45,""]]}]},
+{"spec": "performance/flat_map_spec.rb:27", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": [
+"[1, 2, 3, 4]",
+"  .map { |e| [e, e] }",
+"  .flatten!(1)",
+"  .size",
+""],
+"corrected": [
+"[1, 2, 3, 4]",
+"  .flat_map { |e| [e, e] }",
+"  .size",
+""],
+"offenses": [{"at":[2,4,3,14,33],"severity":"convention","message":"Use `flat_map` instead of `map...flatten!`.","correctable":true,"safe":true,"edits":[[16,19,"flat_map"],[34,49,""]]}]},
+{"spec": "performance/flat_map_spec.rb:43", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": [
+"[1, 2, 3, 4].map(&:foo).flatten!(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4].flat_map(&:foo)",
+""],
+"offenses": [{"at":[1,14,1,35,22],"severity":"convention","message":"Use `flat_map` instead of `map...flatten!`.","correctable":true,"safe":true,"edits":[[13,16,"flat_map"],[23,35,""]]}]},
+{"spec": "performance/flat_map_spec.rb:54", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": [
+"[1, 2, 3, 4]&.map(&:foo).flatten!(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4]&.flat_map(&:foo)",
+""],
+"offenses": [{"at":[1,15,1,36,22],"severity":"convention","message":"Use `flat_map` instead of `map...flatten!`.","correctable":true,"safe":true,"edits":[[14,17,"flat_map"],[24,36,""]]}]},
+{"spec": "performance/flat_map_spec.rb:65", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": [
+"[1, 2, 3, 4]",
+"  .map(&:foo)",
+"  .flatten!(1)",
+"  .size",
+""],
+"corrected": [
+"[1, 2, 3, 4]",
+"  .flat_map(&:foo)",
+"  .size",
+""],
+"offenses": [{"at":[2,4,3,14,25],"severity":"convention","message":"Use `flat_map` instead of `map...flatten!`.","correctable":true,"safe":true,"edits":[[16,19,"flat_map"],[26,41,""]]}]},
+{"spec": "performance/flat_map_spec.rb:81", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": [
+"[1, 2, 3, 4].map(&foo).flatten!(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4].flat_map(&foo)",
+""],
+"offenses": [{"at":[1,14,1,34,21],"severity":"convention","message":"Use `flat_map` instead of `map...flatten!`.","correctable":true,"safe":true,"edits":[[13,16,"flat_map"],[22,34,""]]}]},
+{"spec": "performance/flat_map_spec.rb:92", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": ["[1, 2, 3, 4].map { |e| [e, e] }.flatten!(3)"],
+"offenses": []},
+{"spec": "performance/flat_map_spec.rb:96", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": ["[1, 2, 3, 4].map! { |e| [e, e] }.flatten!"],
+"offenses": []},
+{"spec": "performance/flat_map_spec.rb:5", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": [
+"[1, 2, 3, 4].collect { |e| [e, e] }.flatten(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4].flat_map { |e| [e, e] }",
+""],
+"offenses": [{"at":[1,14,1,46,33],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten`.","correctable":true,"safe":true,"edits":[[13,20,"flat_map"],[35,46,""]]}]},
+{"spec": "performance/flat_map_spec.rb:16", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": [
+"[1, 2, 3, 4]&.collect { |e| [e, e] }&.flatten(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4]&.flat_map { |e| [e, e] }",
+""],
+"offenses": [{"at":[1,15,1,48,34],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten`.","correctable":true,"safe":true,"edits":[[14,21,"flat_map"],[36,48,""]]}]},
+{"spec": "performance/flat_map_spec.rb:27", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": [
+"[1, 2, 3, 4]",
+"  .collect { |e| [e, e] }",
+"  .flatten(1)",
+"  .size",
+""],
+"corrected": [
+"[1, 2, 3, 4]",
+"  .flat_map { |e| [e, e] }",
+"  .size",
+""],
+"offenses": [{"at":[2,4,3,13,36],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten`.","correctable":true,"safe":true,"edits":[[16,23,"flat_map"],[38,52,""]]}]},
+{"spec": "performance/flat_map_spec.rb:43", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": [
+"[1, 2, 3, 4].collect(&:foo).flatten(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4].flat_map(&:foo)",
+""],
+"offenses": [{"at":[1,14,1,38,25],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten`.","correctable":true,"safe":true,"edits":[[13,20,"flat_map"],[27,38,""]]}]},
+{"spec": "performance/flat_map_spec.rb:54", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": [
+"[1, 2, 3, 4]&.collect(&:foo).flatten(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4]&.flat_map(&:foo)",
+""],
+"offenses": [{"at":[1,15,1,39,25],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten`.","correctable":true,"safe":true,"edits":[[14,21,"flat_map"],[28,39,""]]}]},
+{"spec": "performance/flat_map_spec.rb:65", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": [
+"[1, 2, 3, 4]",
+"  .collect(&:foo)",
+"  .flatten(1)",
+"  .size",
+""],
+"corrected": [
+"[1, 2, 3, 4]",
+"  .flat_map(&:foo)",
+"  .size",
+""],
+"offenses": [{"at":[2,4,3,13,28],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten`.","correctable":true,"safe":true,"edits":[[16,23,"flat_map"],[30,44,""]]}]},
+{"spec": "performance/flat_map_spec.rb:81", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": [
+"[1, 2, 3, 4].collect(&foo).flatten(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4].flat_map(&foo)",
+""],
+"offenses": [{"at":[1,14,1,37,24],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten`.","correctable":true,"safe":true,"edits":[[13,20,"flat_map"],[26,37,""]]}]},
+{"spec": "performance/flat_map_spec.rb:92", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": ["[1, 2, 3, 4].collect { |e| [e, e] }.flatten(3)"],
+"offenses": []},
+{"spec": "performance/flat_map_spec.rb:96", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": ["[1, 2, 3, 4].collect! { |e| [e, e] }.flatten"],
+"offenses": []},
+{"spec": "performance/flat_map_spec.rb:5", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": [
+"[1, 2, 3, 4].collect { |e| [e, e] }.flatten!(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4].flat_map { |e| [e, e] }",
+""],
+"offenses": [{"at":[1,14,1,47,34],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten!`.","correctable":true,"safe":true,"edits":[[13,20,"flat_map"],[35,47,""]]}]},
+{"spec": "performance/flat_map_spec.rb:16", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": [
+"[1, 2, 3, 4]&.collect { |e| [e, e] }&.flatten!(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4]&.flat_map { |e| [e, e] }",
+""],
+"offenses": [{"at":[1,15,1,49,35],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten!`.","correctable":true,"safe":true,"edits":[[14,21,"flat_map"],[36,49,""]]}]},
+{"spec": "performance/flat_map_spec.rb:27", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": [
+"[1, 2, 3, 4]",
+"  .collect { |e| [e, e] }",
+"  .flatten!(1)",
+"  .size",
+""],
+"corrected": [
+"[1, 2, 3, 4]",
+"  .flat_map { |e| [e, e] }",
+"  .size",
+""],
+"offenses": [{"at":[2,4,3,14,37],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten!`.","correctable":true,"safe":true,"edits":[[16,23,"flat_map"],[38,53,""]]}]},
+{"spec": "performance/flat_map_spec.rb:43", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": [
+"[1, 2, 3, 4].collect(&:foo).flatten!(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4].flat_map(&:foo)",
+""],
+"offenses": [{"at":[1,14,1,39,26],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten!`.","correctable":true,"safe":true,"edits":[[13,20,"flat_map"],[27,39,""]]}]},
+{"spec": "performance/flat_map_spec.rb:54", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": [
+"[1, 2, 3, 4]&.collect(&:foo).flatten!(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4]&.flat_map(&:foo)",
+""],
+"offenses": [{"at":[1,15,1,40,26],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten!`.","correctable":true,"safe":true,"edits":[[14,21,"flat_map"],[28,40,""]]}]},
+{"spec": "performance/flat_map_spec.rb:65", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": [
+"[1, 2, 3, 4]",
+"  .collect(&:foo)",
+"  .flatten!(1)",
+"  .size",
+""],
+"corrected": [
+"[1, 2, 3, 4]",
+"  .flat_map(&:foo)",
+"  .size",
+""],
+"offenses": [{"at":[2,4,3,14,29],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten!`.","correctable":true,"safe":true,"edits":[[16,23,"flat_map"],[30,45,""]]}]},
+{"spec": "performance/flat_map_spec.rb:81", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": [
+"[1, 2, 3, 4].collect(&foo).flatten!(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4].flat_map(&foo)",
+""],
+"offenses": [{"at":[1,14,1,38,25],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten!`.","correctable":true,"safe":true,"edits":[[13,20,"flat_map"],[26,38,""]]}]},
+{"spec": "performance/flat_map_spec.rb:92", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": ["[1, 2, 3, 4].collect { |e| [e, e] }.flatten!(3)"],
+"offenses": []},
+{"spec": "performance/flat_map_spec.rb:96", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": ["[1, 2, 3, 4].collect! { |e| [e, e] }.flatten!"],
+"offenses": []},
+{"spec": "performance/flat_map_spec.rb:107", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": ["[1, 2, 3, 4].map { |e| [e, e] }.flatten"],
+"offenses": []},
+{"spec": "performance/flat_map_spec.rb:107", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":false}},
+"source": ["[1, 2, 3, 4].map { |e| [e, e] }.flatten!"],
+"offenses": []},
+{"spec": "performance/flat_map_spec.rb:5", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4].map { |e| [e, e] }.flatten(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4].flat_map { |e| [e, e] }",
+""],
+"offenses": [{"at":[1,14,1,42,29],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`.","correctable":true,"safe":true,"edits":[[13,16,"flat_map"],[31,42,""]]}]},
+{"spec": "performance/flat_map_spec.rb:16", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4]&.map { |e| [e, e] }&.flatten(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4]&.flat_map { |e| [e, e] }",
+""],
+"offenses": [{"at":[1,15,1,44,30],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`.","correctable":true,"safe":true,"edits":[[14,17,"flat_map"],[32,44,""]]}]},
+{"spec": "performance/flat_map_spec.rb:27", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4]",
+"  .map { |e| [e, e] }",
+"  .flatten(1)",
+"  .size",
+""],
+"corrected": [
+"[1, 2, 3, 4]",
+"  .flat_map { |e| [e, e] }",
+"  .size",
+""],
+"offenses": [{"at":[2,4,3,13,32],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`.","correctable":true,"safe":true,"edits":[[16,19,"flat_map"],[34,48,""]]}]},
+{"spec": "performance/flat_map_spec.rb:43", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4].map(&:foo).flatten(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4].flat_map(&:foo)",
+""],
+"offenses": [{"at":[1,14,1,34,21],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`.","correctable":true,"safe":true,"edits":[[13,16,"flat_map"],[23,34,""]]}]},
+{"spec": "performance/flat_map_spec.rb:54", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4]&.map(&:foo).flatten(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4]&.flat_map(&:foo)",
+""],
+"offenses": [{"at":[1,15,1,35,21],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`.","correctable":true,"safe":true,"edits":[[14,17,"flat_map"],[24,35,""]]}]},
+{"spec": "performance/flat_map_spec.rb:65", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4]",
+"  .map(&:foo)",
+"  .flatten(1)",
+"  .size",
+""],
+"corrected": [
+"[1, 2, 3, 4]",
+"  .flat_map(&:foo)",
+"  .size",
+""],
+"offenses": [{"at":[2,4,3,13,24],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`.","correctable":true,"safe":true,"edits":[[16,19,"flat_map"],[26,40,""]]}]},
+{"spec": "performance/flat_map_spec.rb:81", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4].map(&foo).flatten(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4].flat_map(&foo)",
+""],
+"offenses": [{"at":[1,14,1,33,20],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`.","correctable":true,"safe":true,"edits":[[13,16,"flat_map"],[22,33,""]]}]},
+{"spec": "performance/flat_map_spec.rb:92", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": ["[1, 2, 3, 4].map { |e| [e, e] }.flatten(3)"],
+"offenses": []},
+{"spec": "performance/flat_map_spec.rb:96", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": ["[1, 2, 3, 4].map! { |e| [e, e] }.flatten"],
+"offenses": []},
+{"spec": "performance/flat_map_spec.rb:5", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4].map { |e| [e, e] }.flatten!(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4].flat_map { |e| [e, e] }",
+""],
+"offenses": [{"at":[1,14,1,43,30],"severity":"convention","message":"Use `flat_map` instead of `map...flatten!`.","correctable":true,"safe":true,"edits":[[13,16,"flat_map"],[31,43,""]]}]},
+{"spec": "performance/flat_map_spec.rb:16", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4]&.map { |e| [e, e] }&.flatten!(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4]&.flat_map { |e| [e, e] }",
+""],
+"offenses": [{"at":[1,15,1,45,31],"severity":"convention","message":"Use `flat_map` instead of `map...flatten!`.","correctable":true,"safe":true,"edits":[[14,17,"flat_map"],[32,45,""]]}]},
+{"spec": "performance/flat_map_spec.rb:27", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4]",
+"  .map { |e| [e, e] }",
+"  .flatten!(1)",
+"  .size",
+""],
+"corrected": [
+"[1, 2, 3, 4]",
+"  .flat_map { |e| [e, e] }",
+"  .size",
+""],
+"offenses": [{"at":[2,4,3,14,33],"severity":"convention","message":"Use `flat_map` instead of `map...flatten!`.","correctable":true,"safe":true,"edits":[[16,19,"flat_map"],[34,49,""]]}]},
+{"spec": "performance/flat_map_spec.rb:43", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4].map(&:foo).flatten!(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4].flat_map(&:foo)",
+""],
+"offenses": [{"at":[1,14,1,35,22],"severity":"convention","message":"Use `flat_map` instead of `map...flatten!`.","correctable":true,"safe":true,"edits":[[13,16,"flat_map"],[23,35,""]]}]},
+{"spec": "performance/flat_map_spec.rb:54", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4]&.map(&:foo).flatten!(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4]&.flat_map(&:foo)",
+""],
+"offenses": [{"at":[1,15,1,36,22],"severity":"convention","message":"Use `flat_map` instead of `map...flatten!`.","correctable":true,"safe":true,"edits":[[14,17,"flat_map"],[24,36,""]]}]},
+{"spec": "performance/flat_map_spec.rb:65", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4]",
+"  .map(&:foo)",
+"  .flatten!(1)",
+"  .size",
+""],
+"corrected": [
+"[1, 2, 3, 4]",
+"  .flat_map(&:foo)",
+"  .size",
+""],
+"offenses": [{"at":[2,4,3,14,25],"severity":"convention","message":"Use `flat_map` instead of `map...flatten!`.","correctable":true,"safe":true,"edits":[[16,19,"flat_map"],[26,41,""]]}]},
+{"spec": "performance/flat_map_spec.rb:81", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4].map(&foo).flatten!(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4].flat_map(&foo)",
+""],
+"offenses": [{"at":[1,14,1,34,21],"severity":"convention","message":"Use `flat_map` instead of `map...flatten!`.","correctable":true,"safe":true,"edits":[[13,16,"flat_map"],[22,34,""]]}]},
+{"spec": "performance/flat_map_spec.rb:92", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": ["[1, 2, 3, 4].map { |e| [e, e] }.flatten!(3)"],
+"offenses": []},
+{"spec": "performance/flat_map_spec.rb:96", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": ["[1, 2, 3, 4].map! { |e| [e, e] }.flatten!"],
+"offenses": []},
+{"spec": "performance/flat_map_spec.rb:5", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4].collect { |e| [e, e] }.flatten(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4].flat_map { |e| [e, e] }",
+""],
+"offenses": [{"at":[1,14,1,46,33],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten`.","correctable":true,"safe":true,"edits":[[13,20,"flat_map"],[35,46,""]]}]},
+{"spec": "performance/flat_map_spec.rb:16", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4]&.collect { |e| [e, e] }&.flatten(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4]&.flat_map { |e| [e, e] }",
+""],
+"offenses": [{"at":[1,15,1,48,34],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten`.","correctable":true,"safe":true,"edits":[[14,21,"flat_map"],[36,48,""]]}]},
+{"spec": "performance/flat_map_spec.rb:27", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4]",
+"  .collect { |e| [e, e] }",
+"  .flatten(1)",
+"  .size",
+""],
+"corrected": [
+"[1, 2, 3, 4]",
+"  .flat_map { |e| [e, e] }",
+"  .size",
+""],
+"offenses": [{"at":[2,4,3,13,36],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten`.","correctable":true,"safe":true,"edits":[[16,23,"flat_map"],[38,52,""]]}]},
+{"spec": "performance/flat_map_spec.rb:43", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4].collect(&:foo).flatten(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4].flat_map(&:foo)",
+""],
+"offenses": [{"at":[1,14,1,38,25],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten`.","correctable":true,"safe":true,"edits":[[13,20,"flat_map"],[27,38,""]]}]},
+{"spec": "performance/flat_map_spec.rb:54", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4]&.collect(&:foo).flatten(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4]&.flat_map(&:foo)",
+""],
+"offenses": [{"at":[1,15,1,39,25],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten`.","correctable":true,"safe":true,"edits":[[14,21,"flat_map"],[28,39,""]]}]},
+{"spec": "performance/flat_map_spec.rb:65", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4]",
+"  .collect(&:foo)",
+"  .flatten(1)",
+"  .size",
+""],
+"corrected": [
+"[1, 2, 3, 4]",
+"  .flat_map(&:foo)",
+"  .size",
+""],
+"offenses": [{"at":[2,4,3,13,28],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten`.","correctable":true,"safe":true,"edits":[[16,23,"flat_map"],[30,44,""]]}]},
+{"spec": "performance/flat_map_spec.rb:81", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4].collect(&foo).flatten(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4].flat_map(&foo)",
+""],
+"offenses": [{"at":[1,14,1,37,24],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten`.","correctable":true,"safe":true,"edits":[[13,20,"flat_map"],[26,37,""]]}]},
+{"spec": "performance/flat_map_spec.rb:92", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": ["[1, 2, 3, 4].collect { |e| [e, e] }.flatten(3)"],
+"offenses": []},
+{"spec": "performance/flat_map_spec.rb:96", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": ["[1, 2, 3, 4].collect! { |e| [e, e] }.flatten"],
+"offenses": []},
+{"spec": "performance/flat_map_spec.rb:5", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4].collect { |e| [e, e] }.flatten!(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4].flat_map { |e| [e, e] }",
+""],
+"offenses": [{"at":[1,14,1,47,34],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten!`.","correctable":true,"safe":true,"edits":[[13,20,"flat_map"],[35,47,""]]}]},
+{"spec": "performance/flat_map_spec.rb:16", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4]&.collect { |e| [e, e] }&.flatten!(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4]&.flat_map { |e| [e, e] }",
+""],
+"offenses": [{"at":[1,15,1,49,35],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten!`.","correctable":true,"safe":true,"edits":[[14,21,"flat_map"],[36,49,""]]}]},
+{"spec": "performance/flat_map_spec.rb:27", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4]",
+"  .collect { |e| [e, e] }",
+"  .flatten!(1)",
+"  .size",
+""],
+"corrected": [
+"[1, 2, 3, 4]",
+"  .flat_map { |e| [e, e] }",
+"  .size",
+""],
+"offenses": [{"at":[2,4,3,14,37],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten!`.","correctable":true,"safe":true,"edits":[[16,23,"flat_map"],[38,53,""]]}]},
+{"spec": "performance/flat_map_spec.rb:43", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4].collect(&:foo).flatten!(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4].flat_map(&:foo)",
+""],
+"offenses": [{"at":[1,14,1,39,26],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten!`.","correctable":true,"safe":true,"edits":[[13,20,"flat_map"],[27,39,""]]}]},
+{"spec": "performance/flat_map_spec.rb:54", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4]&.collect(&:foo).flatten!(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4]&.flat_map(&:foo)",
+""],
+"offenses": [{"at":[1,15,1,40,26],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten!`.","correctable":true,"safe":true,"edits":[[14,21,"flat_map"],[28,40,""]]}]},
+{"spec": "performance/flat_map_spec.rb:65", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4]",
+"  .collect(&:foo)",
+"  .flatten!(1)",
+"  .size",
+""],
+"corrected": [
+"[1, 2, 3, 4]",
+"  .flat_map(&:foo)",
+"  .size",
+""],
+"offenses": [{"at":[2,4,3,14,29],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten!`.","correctable":true,"safe":true,"edits":[[16,23,"flat_map"],[30,45,""]]}]},
+{"spec": "performance/flat_map_spec.rb:81", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4].collect(&foo).flatten!(1)",
+""],
+"corrected": [
+"[1, 2, 3, 4].flat_map(&foo)",
+""],
+"offenses": [{"at":[1,14,1,38,25],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten!`.","correctable":true,"safe":true,"edits":[[13,20,"flat_map"],[26,38,""]]}]},
+{"spec": "performance/flat_map_spec.rb:92", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": ["[1, 2, 3, 4].collect { |e| [e, e] }.flatten!(3)"],
+"offenses": []},
+{"spec": "performance/flat_map_spec.rb:96", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": ["[1, 2, 3, 4].collect! { |e| [e, e] }.flatten!"],
+"offenses": []},
+{"spec": "performance/flat_map_spec.rb:129", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4].map { |e| [e, e] }.flatten",
+""],
+"offenses": [{"at":[1,14,1,39,26],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`. Beware, `flat_map` only flattens 1 level and `flatten` can be used to flatten multiple levels.","correctable":false}]},
+{"spec": "performance/flat_map_spec.rb:129", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4].collect { |e| [e, e] }.flatten",
+""],
+"offenses": [{"at":[1,14,1,43,30],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten`. Beware, `flat_map` only flattens 1 level and `flatten` can be used to flatten multiple levels.","correctable":false}]},
+{"spec": "performance/flat_map_spec.rb:129", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4].map { |e| [e, e] }.flatten!",
+""],
+"offenses": [{"at":[1,14,1,40,27],"severity":"convention","message":"Use `flat_map` instead of `map...flatten!`. Beware, `flat_map` only flattens 1 level and `flatten` can be used to flatten multiple levels.","correctable":false}]},
+{"spec": "performance/flat_map_spec.rb:129", "ruby": "2.7", "bare": true, "config": {"Performance/FlatMap":{"Enabled":true,"EnabledForFlattenWithoutParams":true}},
+"source": [
+"[1, 2, 3, 4].collect { |e| [e, e] }.flatten!",
+""],
+"offenses": [{"at":[1,14,1,44,31],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten!`. Beware, `flat_map` only flattens 1 level and `flatten` can be used to flatten multiple levels.","correctable":false}]}
+]
+}

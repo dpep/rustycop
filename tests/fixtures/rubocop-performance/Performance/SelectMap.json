@@ -1,0 +1,105 @@
+{
+"cop": "Performance/SelectMap",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "performance/select_map_spec.rb:5", "ruby": "2.7",
+"source": [
+"ary.select(&:present?).map(&:to_i)",
+""],
+"offenses": [{"at":[1,5,1,34,30],"severity":"convention","message":"Use `filter_map` instead of `select.map`.","correctable":false}]},
+{"spec": "performance/select_map_spec.rb:12", "ruby": "2.7",
+"source": [
+"ary&.select(&:present?)&.map(&:to_i)",
+""],
+"offenses": [{"at":[1,6,1,36,31],"severity":"convention","message":"Use `filter_map` instead of `select.map`.","correctable":false}]},
+{"spec": "performance/select_map_spec.rb:19", "ruby": "2.7",
+"source": [
+"ary.filter(&:present?).map(&:to_i)",
+""],
+"offenses": [{"at":[1,5,1,34,30],"severity":"convention","message":"Use `filter_map` instead of `filter.map`.","correctable":false}]},
+{"spec": "performance/select_map_spec.rb:26", "ruby": "2.7",
+"source": [
+"ary&.select(&:present?).map(&:to_i)",
+""],
+"offenses": [{"at":[1,6,1,35,30],"severity":"convention","message":"Use `filter_map` instead of `select.map`.","correctable":false}]},
+{"spec": "performance/select_map_spec.rb:33", "ruby": "2.7",
+"source": [
+"ary&.filter(&:present?).map(&:to_i)",
+""],
+"offenses": [{"at":[1,6,1,35,30],"severity":"convention","message":"Use `filter_map` instead of `filter.map`.","correctable":false}]},
+{"spec": "performance/select_map_spec.rb:40", "ruby": "2.7",
+"source": [
+"ary.select { |o| o.present? }.map { |o| o.to_i }",
+""],
+"offenses": [{"at":[1,5,1,48,44],"severity":"convention","message":"Use `filter_map` instead of `select.map`.","correctable":false}]},
+{"spec": "performance/select_map_spec.rb:47", "ruby": "2.7",
+"source": [
+"ary&.select { |o| o.present? }&.map { |o| o.to_i }",
+""],
+"offenses": [{"at":[1,6,1,50,45],"severity":"convention","message":"Use `filter_map` instead of `select.map`.","correctable":false}]},
+{"spec": "performance/select_map_spec.rb:54", "ruby": "2.7",
+"source": [
+"ary.select { |o| o.present? }.map(&:to_i)",
+""],
+"offenses": [{"at":[1,5,1,41,37],"severity":"convention","message":"Use `filter_map` instead of `select.map`.","correctable":false}]},
+{"spec": "performance/select_map_spec.rb:61", "ruby": "2.7",
+"source": [
+"ary.select(&:present?).map { |o| o.to_i }",
+""],
+"offenses": [{"at":[1,5,1,41,37],"severity":"convention","message":"Use `filter_map` instead of `select.map`.","correctable":false}]},
+{"spec": "performance/select_map_spec.rb:68", "ruby": "2.7",
+"source": [
+"ary.do_something.select(&:present?).map(&:to_i).max",
+""],
+"offenses": [{"at":[1,18,1,47,30],"severity":"convention","message":"Use `filter_map` instead of `select.map`.","correctable":false}]},
+{"spec": "performance/select_map_spec.rb:75", "ruby": "2.7",
+"source": [
+"select(&:present?).map(&:to_i)",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Use `filter_map` instead of `select.map`.","correctable":false}]},
+{"spec": "performance/select_map_spec.rb:82", "ruby": "2.7",
+"source": [
+"ary.filter_map { |o| o.to_i if o.present? }",
+""],
+"offenses": []},
+{"spec": "performance/select_map_spec.rb:88", "ruby": "2.7",
+"source": [
+"ary.select(&:present?)",
+""],
+"offenses": []},
+{"spec": "performance/select_map_spec.rb:94", "ruby": "2.7",
+"source": [
+"ary.do_something.select(key: value).map(&:to_i)",
+""],
+"offenses": []},
+{"spec": "performance/select_map_spec.rb:100", "ruby": "2.7",
+"source": [
+"ret = select",
+""],
+"offenses": []},
+{"spec": "performance/select_map_spec.rb:106", "ruby": "2.7",
+"source": [
+"ary.do_something.select(&:present?).stranger.map(&:to_i).max",
+""],
+"offenses": []},
+{"spec": "performance/select_map_spec.rb:112", "ruby": "2.7",
+"source": [
+"ary.select { |o| o.present? }.stranger.map { |o| o.to_i }",
+""],
+"offenses": []},
+{"spec": "performance/select_map_spec.rb:126", "ruby": "2.7",
+"source": [
+"ary.map(&:to_i).compact",
+""],
+"offenses": []},
+{"spec": "performance/select_map_spec.rb:134", "ruby": "2.6",
+"source": [
+"ary.select(&:present?).map(&:to_i)",
+""],
+"offenses": []}
+]
+}

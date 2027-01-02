@@ -1,0 +1,55 @@
+{
+"cop": "Performance/DoubleStartEndWith",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"IncludeActiveSupportAliases": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Performance/DoubleStartEndWith.rb:1", "ruby": "3.4",
+"source": [
+"a.start_with?(b) || a.start_with?('c')",
+"a.start_with?(b) || a.start_with?(c)",
+"a.end_with?(b, c) || a.end_with?('d', \"e\")",
+"a.start_with?(b) || a.end_with?('c')",
+"a.start_with?(b) || d.start_with?('c')",
+"!a.start_with?(b) && !a.start_with?('c')",
+"not a.start_with?(b) and not a.start_with?('c')",
+"!a.start_with?(b) || !a.start_with?('c')",
+"a.start_with?(b) && a.start_with?('c')",
+"a&.start_with?(b) || a&.start_with?('c')",
+"a&.start_with?(b) || a.start_with?('c')",
+"start_with?(b) || start_with?('c')",
+"a.start_with?(b) || a.start_with?('c') || a.start_with?('d')",
+"a.starts_with?(b) || a.starts_with?('c')",
+"a.start_with?(b) || a.start_with?(\"c#{1}\", :d, [1], C, @e, /f/, nil ? 1 : 2)",
+"a.start_with?(b) || a.start_with?(\"c#{d}\")",
+"a.start_with?(*b) || a.start_with?(*C)",
+"a.start_with?(b) or a.start_with?(d = 1)",
+"a.b(1).start_with?('b') || a.b(1).start_with?('c')",
+"a.b(1).start_with?('b') || a.b(2).start_with?('c')",
+""],
+"offenses": [
+{"at":[1,1,1,38,38],"severity":"convention","message":"Use `a.start_with?(b, 'c')` instead of `a.start_with?(b) || a.start_with?('c')`.","correctable":true,"safe":true,"edits":[[14,37,"b, 'c'"]]},
+{"at":[3,1,3,42,42],"severity":"convention","message":"Use `a.end_with?(b, c, 'd', \"e\")` instead of `a.end_with?(b, c) || a.end_with?('d', \"e\")`.","correctable":true,"safe":true,"edits":[[88,117,"b, c, 'd', \"e\""]]},
+{"at":[6,1,6,40,40],"severity":"convention","message":"Use `!a.start_with?(b, 'c')` instead of `!a.start_with?(b) && !a.start_with?('c')`.","correctable":true,"safe":true,"edits":[[210,234,"b, 'c'"]]},
+{"at":[7,1,7,47,47],"severity":"convention","message":"Use `a.start_with?(b, 'c')` instead of `not a.start_with?(b) and not a.start_with?('c')`.","correctable":true,"safe":true,"edits":[[254,282,"b, 'c'"]]},
+{"at":[10,1,10,40,40],"severity":"convention","message":"Use `a&.start_with?(b, 'c')` instead of `a&.start_with?(b) || a&.start_with?('c')`.","correctable":true,"safe":true,"edits":[[379,403,"b, 'c'"]]},
+{"at":[11,1,11,39,39],"severity":"convention","message":"Use `a&.start_with?(b, 'c')` instead of `a&.start_with?(b) || a.start_with?('c')`.","correctable":true,"safe":true,"edits":[[420,443,"b, 'c'"]]},
+{"at":[13,1,13,38,38],"severity":"convention","message":"Use `a.start_with?(b, 'c')` instead of `a.start_with?(b) || a.start_with?('c')`.","correctable":true,"safe":true,"edits":[[494,517,"b, 'c'"]]},
+{"at":[15,1,15,76,76],"severity":"convention","message":"Use `a.start_with?(b, \"c#{1}\", :d, [1], C, @e, /f/, nil ? 1 : 2)` instead of `a.start_with?(b) || a.start_with?(\"c#{1}\", :d, [1], C, @e, /f/, nil ? 1 : 2)`.","correctable":true,"safe":true,"edits":[[596,657,"b, \"c#{1}\", :d, [1], C, @e, /f/, nil ? 1 : 2"]]},
+{"at":[19,1,19,50,50],"severity":"convention","message":"Use `a.b(1).start_with?('b', 'c')` instead of `a.b(1).start_with?('b') || a.b(1).start_with?('c')`.","correctable":true,"safe":true,"edits":[[801,831,"'b', 'c'"]]}]},
+{"spec": "ours/Performance/DoubleStartEndWith.rb:22", "ruby": "3.4", "config": {"Performance/DoubleStartEndWith":{"IncludeActiveSupportAliases":true}},
+"source": [
+"a.starts_with?(b) || a.starts_with?('c')",
+"a.ends_with?(b) || a.ends_with?('c')",
+"a.start_with?(b) || a.starts_with?('c')",
+"!a.ends_with?(b) && !a.ends_with?('c')",
+""],
+"offenses": [
+{"at":[1,1,1,40,40],"severity":"convention","message":"Use `a.starts_with?(b, 'c')` instead of `a.starts_with?(b) || a.starts_with?('c')`.","correctable":true,"safe":true,"edits":[[15,39,"b, 'c'"]]},
+{"at":[2,1,2,36,36],"severity":"convention","message":"Use `a.ends_with?(b, 'c')` instead of `a.ends_with?(b) || a.ends_with?('c')`.","correctable":true,"safe":true,"edits":[[54,76,"b, 'c'"]]},
+{"at":[4,1,4,38,38],"severity":"convention","message":"Use `!a.ends_with?(b, 'c')` instead of `!a.ends_with?(b) && !a.ends_with?('c')`.","correctable":true,"safe":true,"edits":[[132,155,"b, 'c'"]]}]}
+]
+}

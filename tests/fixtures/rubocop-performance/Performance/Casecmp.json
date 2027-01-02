@@ -1,0 +1,287 @@
+{
+"cop": "Performance/Casecmp",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "performance/casecmp_spec.rb:5", "ruby": "2.7",
+"source": [
+"str.upcase == 'string'",
+""],
+"corrected": [
+"str.casecmp('string').zero?",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `str.casecmp('string').zero?` instead of `str.upcase == 'string'`.","correctable":true,"safe":false,"edits":[[0,22,"str.casecmp('string').zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:16", "ruby": "2.7",
+"source": [
+"str.upcase == ('string')",
+""],
+"corrected": [
+"str.casecmp('string').zero?",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Use `str.casecmp('string').zero?` instead of `str.upcase == ('string')`.","correctable":true,"safe":false,"edits":[[0,24,"str.casecmp('string').zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:27", "ruby": "2.7",
+"source": [
+"str.upcase != 'string'",
+""],
+"corrected": [
+"!str.casecmp('string').zero?",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `!str.casecmp('string').zero?` instead of `str.upcase != 'string'`.","correctable":true,"safe":false,"edits":[[0,22,"!str.casecmp('string').zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:38", "ruby": "2.7",
+"source": [
+"str.upcase != ('string')",
+""],
+"corrected": [
+"!str.casecmp('string').zero?",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Use `!str.casecmp('string').zero?` instead of `str.upcase != ('string')`.","correctable":true,"safe":false,"edits":[[0,24,"!str.casecmp('string').zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:49", "ruby": "2.7",
+"source": [
+"str.upcase.eql? 'string'",
+""],
+"corrected": [
+"str.casecmp('string').zero?",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Use `str.casecmp('string').zero?` instead of `str.upcase.eql? 'string'`.","correctable":true,"safe":false,"edits":[[0,24,"str.casecmp('string').zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:60", "ruby": "2.7",
+"source": [
+"str.upcase.eql?('string')",
+""],
+"corrected": [
+"str.casecmp('string').zero?",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Use `str.casecmp('string').zero?` instead of `str.upcase.eql?('string')`.","correctable":true,"safe":false,"edits":[[0,25,"str.casecmp('string').zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:71", "ruby": "2.7",
+"source": [
+"str.upcase.eql? ( 'string' )",
+""],
+"corrected": [
+"str.casecmp( 'string' ).zero?",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Use `str.casecmp( 'string' ).zero?` instead of `str.upcase.eql? ( 'string' )`.","correctable":true,"safe":false,"edits":[[0,28,"str.casecmp( 'string' ).zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:82", "ruby": "2.7",
+"source": [
+"'string' == str.upcase",
+""],
+"corrected": [
+"str.casecmp('string').zero?",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `str.casecmp('string').zero?` instead of `'string' == str.upcase`.","correctable":true,"safe":false,"edits":[[0,22,"str.casecmp('string').zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:93", "ruby": "2.7",
+"source": [
+"('string') == str.upcase",
+""],
+"corrected": [
+"str.casecmp('string').zero?",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Use `str.casecmp('string').zero?` instead of `('string') == str.upcase`.","correctable":true,"safe":false,"edits":[[0,24,"str.casecmp('string').zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:104", "ruby": "2.7",
+"source": [
+"'string' != str.upcase",
+""],
+"corrected": [
+"!str.casecmp('string').zero?",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `!str.casecmp('string').zero?` instead of `'string' != str.upcase`.","correctable":true,"safe":false,"edits":[[0,22,"!str.casecmp('string').zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:115", "ruby": "2.7",
+"source": [
+"( 'string' ).eql? str.upcase",
+""],
+"corrected": [
+"str.casecmp( 'string' ).zero?",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Use `str.casecmp( 'string' ).zero?` instead of `( 'string' ).eql? str.upcase`.","correctable":true,"safe":false,"edits":[[0,28,"str.casecmp( 'string' ).zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:126", "ruby": "2.7",
+"source": [
+"'string'.eql? str.upcase",
+""],
+"corrected": [
+"str.casecmp('string').zero?",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Use `str.casecmp('string').zero?` instead of `'string'.eql? str.upcase`.","correctable":true,"safe":false,"edits":[[0,24,"str.casecmp('string').zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:137", "ruby": "2.7",
+"source": [
+"'string'.eql?(str.upcase)",
+""],
+"corrected": [
+"str.casecmp('string').zero?",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Use `str.casecmp('string').zero?` instead of `'string'.eql?(str.upcase)`.","correctable":true,"safe":false,"edits":[[0,25,"str.casecmp('string').zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:148", "ruby": "2.7",
+"source": [
+"obj.upcase == str.upcase",
+""],
+"corrected": [
+"obj.casecmp(str).zero?",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Use `obj.casecmp(str).zero?` instead of `obj.upcase == str.upcase`.","correctable":true,"safe":false,"edits":[[0,24,"obj.casecmp(str).zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:159", "ruby": "2.7",
+"source": [
+"obj.upcase.eql? str.upcase",
+""],
+"corrected": [
+"obj.casecmp(str).zero?",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Use `obj.casecmp(str).zero?` instead of `obj.upcase.eql? str.upcase`.","correctable":true,"safe":false,"edits":[[0,26,"obj.casecmp(str).zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:170", "ruby": "2.7",
+"source": [
+"var = \"a\"",
+"var == str.upcase",
+""],
+"offenses": []},
+{"spec": "performance/casecmp_spec.rb:177", "ruby": "2.7",
+"source": [
+"var = \"a\"",
+"str.upcase == var",
+""],
+"offenses": []},
+{"spec": "performance/casecmp_spec.rb:184", "ruby": "2.7",
+"source": ["obj.method == str.upcase"],
+"offenses": []},
+{"spec": "performance/casecmp_spec.rb:188", "ruby": "2.7",
+"source": ["str.upcase == obj.method"],
+"offenses": []},
+{"spec": "performance/casecmp_spec.rb:5", "ruby": "2.7",
+"source": [
+"str.downcase == 'string'",
+""],
+"corrected": [
+"str.casecmp('string').zero?",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Use `str.casecmp('string').zero?` instead of `str.downcase == 'string'`.","correctable":true,"safe":false,"edits":[[0,24,"str.casecmp('string').zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:16", "ruby": "2.7",
+"source": [
+"str.downcase == ('string')",
+""],
+"corrected": [
+"str.casecmp('string').zero?",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Use `str.casecmp('string').zero?` instead of `str.downcase == ('string')`.","correctable":true,"safe":false,"edits":[[0,26,"str.casecmp('string').zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:27", "ruby": "2.7",
+"source": [
+"str.downcase != 'string'",
+""],
+"corrected": [
+"!str.casecmp('string').zero?",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Use `!str.casecmp('string').zero?` instead of `str.downcase != 'string'`.","correctable":true,"safe":false,"edits":[[0,24,"!str.casecmp('string').zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:38", "ruby": "2.7",
+"source": [
+"str.downcase != ('string')",
+""],
+"corrected": [
+"!str.casecmp('string').zero?",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Use `!str.casecmp('string').zero?` instead of `str.downcase != ('string')`.","correctable":true,"safe":false,"edits":[[0,26,"!str.casecmp('string').zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:49", "ruby": "2.7",
+"source": [
+"str.downcase.eql? 'string'",
+""],
+"corrected": [
+"str.casecmp('string').zero?",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Use `str.casecmp('string').zero?` instead of `str.downcase.eql? 'string'`.","correctable":true,"safe":false,"edits":[[0,26,"str.casecmp('string').zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:60", "ruby": "2.7",
+"source": [
+"str.downcase.eql?('string')",
+""],
+"corrected": [
+"str.casecmp('string').zero?",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"convention","message":"Use `str.casecmp('string').zero?` instead of `str.downcase.eql?('string')`.","correctable":true,"safe":false,"edits":[[0,27,"str.casecmp('string').zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:71", "ruby": "2.7",
+"source": [
+"str.downcase.eql? ( 'string' )",
+""],
+"corrected": [
+"str.casecmp( 'string' ).zero?",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Use `str.casecmp( 'string' ).zero?` instead of `str.downcase.eql? ( 'string' )`.","correctable":true,"safe":false,"edits":[[0,30,"str.casecmp( 'string' ).zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:82", "ruby": "2.7",
+"source": [
+"'string' == str.downcase",
+""],
+"corrected": [
+"str.casecmp('string').zero?",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Use `str.casecmp('string').zero?` instead of `'string' == str.downcase`.","correctable":true,"safe":false,"edits":[[0,24,"str.casecmp('string').zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:93", "ruby": "2.7",
+"source": [
+"('string') == str.downcase",
+""],
+"corrected": [
+"str.casecmp('string').zero?",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Use `str.casecmp('string').zero?` instead of `('string') == str.downcase`.","correctable":true,"safe":false,"edits":[[0,26,"str.casecmp('string').zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:104", "ruby": "2.7",
+"source": [
+"'string' != str.downcase",
+""],
+"corrected": [
+"!str.casecmp('string').zero?",
+""],
+"offenses": [{"at":[1,1,1,24,24],"severity":"convention","message":"Use `!str.casecmp('string').zero?` instead of `'string' != str.downcase`.","correctable":true,"safe":false,"edits":[[0,24,"!str.casecmp('string').zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:115", "ruby": "2.7",
+"source": [
+"( 'string' ).eql? str.downcase",
+""],
+"corrected": [
+"str.casecmp( 'string' ).zero?",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Use `str.casecmp( 'string' ).zero?` instead of `( 'string' ).eql? str.downcase`.","correctable":true,"safe":false,"edits":[[0,30,"str.casecmp( 'string' ).zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:126", "ruby": "2.7",
+"source": [
+"'string'.eql? str.downcase",
+""],
+"corrected": [
+"str.casecmp('string').zero?",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Use `str.casecmp('string').zero?` instead of `'string'.eql? str.downcase`.","correctable":true,"safe":false,"edits":[[0,26,"str.casecmp('string').zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:137", "ruby": "2.7",
+"source": [
+"'string'.eql?(str.downcase)",
+""],
+"corrected": [
+"str.casecmp('string').zero?",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"convention","message":"Use `str.casecmp('string').zero?` instead of `'string'.eql?(str.downcase)`.","correctable":true,"safe":false,"edits":[[0,27,"str.casecmp('string').zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:148", "ruby": "2.7",
+"source": [
+"obj.downcase == str.downcase",
+""],
+"corrected": [
+"obj.casecmp(str).zero?",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Use `obj.casecmp(str).zero?` instead of `obj.downcase == str.downcase`.","correctable":true,"safe":false,"edits":[[0,28,"obj.casecmp(str).zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:159", "ruby": "2.7",
+"source": [
+"obj.downcase.eql? str.downcase",
+""],
+"corrected": [
+"obj.casecmp(str).zero?",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Use `obj.casecmp(str).zero?` instead of `obj.downcase.eql? str.downcase`.","correctable":true,"safe":false,"edits":[[0,30,"obj.casecmp(str).zero?"]]}]},
+{"spec": "performance/casecmp_spec.rb:170", "ruby": "2.7",
+"source": [
+"var = \"a\"",
+"var == str.downcase",
+""],
+"offenses": []},
+{"spec": "performance/casecmp_spec.rb:177", "ruby": "2.7",
+"source": [
+"var = \"a\"",
+"str.downcase == var",
+""],
+"offenses": []},
+{"spec": "performance/casecmp_spec.rb:184", "ruby": "2.7",
+"source": ["obj.method == str.downcase"],
+"offenses": []},
+{"spec": "performance/casecmp_spec.rb:188", "ruby": "2.7",
+"source": ["str.downcase == obj.method"],
+"offenses": []}
+]
+}

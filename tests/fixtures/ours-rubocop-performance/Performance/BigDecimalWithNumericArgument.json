@@ -1,0 +1,43 @@
+{
+"cop": "Performance/BigDecimalWithNumericArgument",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Performance/BigDecimalWithNumericArgument.rb:1", "ruby": "3.4",
+"source": [
+"BigDecimal(1.5)",
+"BigDecimal(-1.5, 2)",
+"BigDecimal('1')",
+"BigDecimal('1', 2, exception: false)",
+"BigDecimal('1.5')",
+"BigDecimal('')",
+"BigDecimal(1)",
+"BigDecimal(\"1#{a}\")",
+"a.BigDecimal(1.5)",
+"Kernel.BigDecimal('1')",
+"1.5.to_d",
+"1.5.to_d(2, *a)",
+"'1'.to_d",
+"'1'.to_d(3)",
+"'1.5'.to_d",
+"'1'&.to_d",
+"to_d(1.5)",
+"BigDecimal '12'",
+"BigDecimal 1.5",
+""],
+"offenses": [
+{"at":[1,12,1,14,3],"severity":"convention","message":"Convert float literal to string and pass it to `BigDecimal`.","correctable":true,"safe":true,"edits":[[11,11,"'"],[14,14,"'"]]},
+{"at":[2,12,2,15,4],"severity":"convention","message":"Convert float literal to string and pass it to `BigDecimal`.","correctable":true,"safe":true,"edits":[[27,27,"'"],[31,31,"'"]]},
+{"at":[3,12,3,14,3],"severity":"convention","message":"Convert string literal to integer and pass it to `BigDecimal`.","correctable":true,"safe":true,"edits":[[47,50,"1"]]},
+{"at":[4,12,4,14,3],"severity":"convention","message":"Convert string literal to integer and pass it to `BigDecimal`.","correctable":true,"safe":true,"edits":[[63,66,"1"]]},
+{"at":[11,1,11,3,3],"severity":"convention","message":"Convert float literal to string and pass it to `BigDecimal`.","correctable":true,"safe":true,"edits":[[197,205,"BigDecimal('1.5')"]]},
+{"at":[12,1,12,3,3],"severity":"convention","message":"Convert float literal to string and pass it to `BigDecimal`.","correctable":true,"safe":true,"edits":[[206,221,"BigDecimal('1.5', 2, *a)"]]},
+{"at":[13,1,13,3,3],"severity":"convention","message":"Convert string literal to integer and pass it to `BigDecimal`.","correctable":true,"safe":true,"edits":[[222,230,"1.to_d"]]},
+{"at":[14,1,14,3,3],"severity":"convention","message":"Convert string literal to integer and pass it to `BigDecimal`.","correctable":true,"safe":true,"edits":[[231,242,"1.to_d"]]},
+{"at":[18,12,18,15,4],"severity":"convention","message":"Convert string literal to integer and pass it to `BigDecimal`.","correctable":true,"safe":true,"edits":[[285,289,"12"]]},
+{"at":[19,12,19,14,3],"severity":"convention","message":"Convert float literal to string and pass it to `BigDecimal`.","correctable":true,"safe":true,"edits":[[301,301,"'"],[304,304,"'"]]}]}
+]
+}

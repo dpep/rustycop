@@ -1,0 +1,45 @@
+{
+"cop": "Performance/CompareWithBlock",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Performance/CompareWithBlock.rb:1", "ruby": "3.4",
+"source": [
+"a.sort { |b, c| b.d <=> c.d }",
+"a.sort! { |b, c| b.d <=> c.d }",
+"a.min { |b, c| b[:d] <=> c[:d] }",
+"a.max { |b, c| b['d'] <=> c['d'] }",
+"a.minmax { |b, c| b[1] <=> c[1] }",
+"a.sort { |b, c| b[d] <=> c[d] }",
+"a.sort { |b, c| b[1] <=> c[2] }",
+"a.sort { |b, c| b[1, 2] <=> c[1, 2] }",
+"a.sort { |b, c| b.d(1) <=> c.d(1) }",
+"a.sort { |b, c| b.d <=> c.e }",
+"a.sort { |b, c| c.d <=> b.d }",
+"a.sort { |b, c| b <=> c }",
+"a.sort { |b, c| b&.d <=> c&.d }",
+"a&.sort { |b, c| b.d <=> c.d }",
+"sort { |b, c| b.d <=> c.d }",
+"a.sort(1) { |b, c| b.d <=> c.d }",
+"a.sort { _1.d <=> _2.d }",
+"a.sort { |b, c, d| b.d <=> c.d }",
+"a.max(1) { |b, c| b.d <=> c.d }",
+"a.sort { |b, c| -b <=> -c }",
+"a.sort do |b, c|",
+"  b.d? <=> c.d?",
+"end",
+""],
+"offenses": [
+{"at":[1,3,1,29,27],"severity":"convention","message":"Use `sort_by(&:d)` instead of `sort { |b, c| b.d <=> c.d }`.","correctable":true,"safe":true,"edits":[[2,29,"sort_by(&:d)"]]},
+{"at":[2,3,2,30,28],"severity":"convention","message":"Use `sort_by!(&:d)` instead of `sort! { |b, c| b.d <=> c.d }`.","correctable":true,"safe":true,"edits":[[32,60,"sort_by!(&:d)"]]},
+{"at":[3,3,3,32,30],"severity":"convention","message":"Use `min_by { |a| a[:d] }` instead of `min { |b, c| b[:d] <=> c[:d] }`.","correctable":true,"safe":true,"edits":[[63,93,"min_by { |a| a[:d] }"]]},
+{"at":[4,3,4,34,32],"severity":"convention","message":"Use `max_by { |a| a['d'] }` instead of `max { |b, c| b['d'] <=> c['d'] }`.","correctable":true,"safe":true,"edits":[[96,128,"max_by { |a| a['d'] }"]]},
+{"at":[5,3,5,33,31],"severity":"convention","message":"Use `minmax_by { |a| a[1] }` instead of `minmax { |b, c| b[1] <=> c[1] }`.","correctable":true,"safe":true,"edits":[[131,162,"minmax_by { |a| a[1] }"]]},
+{"at":[15,1,15,27,27],"severity":"convention","message":"Use `sort_by(&:d)` instead of `sort { |b, c| b.d <=> c.d }`.","correctable":true,"safe":true,"edits":[[450,477,"sort_by(&:d)"]]},
+{"at":[20,3,20,27,25],"severity":"convention","message":"Use `sort_by(&:-@)` instead of `sort { |b, c| b.-@ <=> c.-@ }`.","correctable":true,"safe":true,"edits":[[603,628,"sort_by(&:-@)"]]},
+{"at":[21,3,23,3,34],"severity":"convention","message":"Use `sort_by(&:d?)` instead of `sort { |b, c| b.d? <=> c.d? }`.","correctable":true,"safe":true,"edits":[[631,665,"sort_by(&:d?)"]]}]}
+]
+}

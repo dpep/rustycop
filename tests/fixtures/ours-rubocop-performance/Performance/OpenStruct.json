@@ -1,0 +1,29 @@
+{
+"cop": "Performance/OpenStruct",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Performance/OpenStruct.rb:1", "ruby": "3.4",
+"source": [
+"OpenStruct.new",
+"OpenStruct.new(a: 1)",
+"::OpenStruct.new",
+"A::OpenStruct.new",
+"OpenStruct",
+"OpenStruct&.new",
+"OpenStruct.a",
+"OpenStruct.new { |a| a }",
+"Class.new(OpenStruct)",
+"a.new(OpenStruct)",
+""],
+"offenses": [
+{"at":[1,12,1,14,3],"severity":"convention","message":"Consider using `Struct` over `OpenStruct` to optimize the performance.","correctable":false},
+{"at":[2,12,2,14,3],"severity":"convention","message":"Consider using `Struct` over `OpenStruct` to optimize the performance.","correctable":false},
+{"at":[3,14,3,16,3],"severity":"convention","message":"Consider using `Struct` over `OpenStruct` to optimize the performance.","correctable":false},
+{"at":[8,12,8,14,3],"severity":"convention","message":"Consider using `Struct` over `OpenStruct` to optimize the performance.","correctable":false}]}
+]
+}

@@ -1,0 +1,25 @@
+{
+"cop": "Performance/UriDefaultParser",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Performance/UriDefaultParser.rb:1", "ruby": "3.4",
+"source": [
+"URI::Parser.new",
+"::URI::Parser.new",
+"A::URI::Parser.new",
+"URI::Parser.new(1)",
+"URI::Parser",
+"URI::Parser&.new",
+"URI::Parser.new.a",
+"a.new(URI::Parser)",
+""],
+"offenses": [
+{"at":[1,1,1,15,15],"severity":"convention","message":"Use `URI::DEFAULT_PARSER` instead of `URI::Parser.new`.","correctable":true,"safe":true,"edits":[[0,15,"URI::DEFAULT_PARSER"]]},
+{"at":[2,1,2,17,17],"severity":"convention","message":"Use `::URI::DEFAULT_PARSER` instead of `::URI::Parser.new`.","correctable":true,"safe":true,"edits":[[16,33,"::URI::DEFAULT_PARSER"]]},
+{"at":[7,1,7,15,15],"severity":"convention","message":"Use `URI::DEFAULT_PARSER` instead of `URI::Parser.new`.","correctable":true,"safe":true,"edits":[[101,116,"URI::DEFAULT_PARSER"]]}]}
+]
+}

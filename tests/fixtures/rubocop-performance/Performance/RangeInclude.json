@@ -1,0 +1,51 @@
+{
+"cop": "Performance/RangeInclude",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "performance/range_include_spec.rb:5", "ruby": "2.7",
+"source": ["(a..b).include? 1"],
+"offenses": [{"at":[1,8,1,15,8],"severity":"convention","message":"Use `Range#cover?` instead of `Range#include?`.","correctable":true,"safe":false,"edits":[[7,15,"cover?"]]}]},
+{"spec": "performance/range_include_spec.rb:10", "ruby": "2.7",
+"source": ["(a..b)&.include? 1"],
+"offenses": [{"at":[1,9,1,16,8],"severity":"convention","message":"Use `Range#cover?` instead of `Range#include?`.","correctable":true,"safe":false,"edits":[[8,16,"cover?"]]}]},
+{"spec": "performance/range_include_spec.rb:15", "ruby": "2.7",
+"source": ["(a...b).include? 1"],
+"offenses": [{"at":[1,9,1,16,8],"severity":"convention","message":"Use `Range#cover?` instead of `Range#include?`.","correctable":true,"safe":false,"edits":[[8,16,"cover?"]]}]},
+{"spec": "performance/range_include_spec.rb:20", "ruby": "2.7",
+"source": ["(a..b).include?(1)"],
+"offenses": [{"at":[1,8,1,15,8],"severity":"convention","message":"Use `Range#cover?` instead of `Range#include?`.","correctable":true,"safe":false,"edits":[[7,15,"cover?"]]}]},
+{"spec": "performance/range_include_spec.rb:25", "ruby": "2.7",
+"source": ["(a...b).include?(1)"],
+"offenses": [{"at":[1,9,1,16,8],"severity":"convention","message":"Use `Range#cover?` instead of `Range#include?`.","correctable":true,"safe":false,"edits":[[8,16,"cover?"]]}]},
+{"spec": "performance/range_include_spec.rb:5", "ruby": "2.7",
+"source": ["(a..b).member? 1"],
+"offenses": [{"at":[1,8,1,14,7],"severity":"convention","message":"Use `Range#cover?` instead of `Range#member?`.","correctable":true,"safe":false,"edits":[[7,14,"cover?"]]}]},
+{"spec": "performance/range_include_spec.rb:10", "ruby": "2.7",
+"source": ["(a..b)&.member? 1"],
+"offenses": [{"at":[1,9,1,15,7],"severity":"convention","message":"Use `Range#cover?` instead of `Range#member?`.","correctable":true,"safe":false,"edits":[[8,15,"cover?"]]}]},
+{"spec": "performance/range_include_spec.rb:15", "ruby": "2.7",
+"source": ["(a...b).member? 1"],
+"offenses": [{"at":[1,9,1,15,7],"severity":"convention","message":"Use `Range#cover?` instead of `Range#member?`.","correctable":true,"safe":false,"edits":[[8,15,"cover?"]]}]},
+{"spec": "performance/range_include_spec.rb:20", "ruby": "2.7",
+"source": ["(a..b).member?(1)"],
+"offenses": [{"at":[1,8,1,14,7],"severity":"convention","message":"Use `Range#cover?` instead of `Range#member?`.","correctable":true,"safe":false,"edits":[[7,14,"cover?"]]}]},
+{"spec": "performance/range_include_spec.rb:25", "ruby": "2.7",
+"source": ["(a...b).member?(1)"],
+"offenses": [{"at":[1,9,1,15,7],"severity":"convention","message":"Use `Range#cover?` instead of `Range#member?`.","correctable":true,"safe":false,"edits":[[8,15,"cover?"]]}]},
+{"spec": "performance/range_include_spec.rb:31", "ruby": "2.7",
+"source": [
+"(a..b).include? 1",
+""],
+"offenses": [{"at":[1,8,1,15,8],"severity":"convention","message":"Use `Range#cover?` instead of `Range#include?`.","correctable":true,"safe":false,"edits":[[7,15,"cover?"]]}]},
+{"spec": "performance/range_include_spec.rb:38", "ruby": "2.7",
+"source": [
+"(a..b).member? 1",
+""],
+"offenses": [{"at":[1,8,1,14,7],"severity":"convention","message":"Use `Range#cover?` instead of `Range#member?`.","correctable":true,"safe":false,"edits":[[7,14,"cover?"]]}]}
+]
+}

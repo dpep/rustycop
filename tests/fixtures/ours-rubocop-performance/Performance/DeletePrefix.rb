@@ -1,0 +1,37 @@
+#---
+a.gsub(/\Ab/, '')
+a.sub(/\Ab/, "")
+a.gsub!(/\Ab/, '')
+a.sub!(/\Ab/, '')
+a&.sub(/\Ab/, '')
+a.sub(/^b/, '')
+a.sub(/\Ab/, 'c')
+a.sub(/\Ab/i, '')
+a.sub(/\A/, '')
+a.sub(/\Ab+/, '')
+a.sub(/\A\n\t'"\/\$\.\e\x41\u0042/, '')
+a.sub(/\A\\/, '')
+a.sub(/\Aé/, '')
+a.sub(/\A\é/, '')
+a.sub(/\A b-c/, '')
+a.sub(/b/, '')
+sub(/\Ab/, '')
+a.sub(/\Ab/, '', 1)
+a.sub(%r{\Ab/c}, '')
+a.sub /\Ab/, ''
+a.sub(/\A
+b/, '')
+#--- {"config": {"SafeMultiline": false}}
+a.sub(/^b/, '')
+a.sub(/\Ab/, '')
+a.sub(/^/, '')
+a.sub(/^^b/, '')
+a.sub(/\^b/, '')
+#--- {"ruby": "2.7"}
+a.sub(/\A\é\\é/, "")
+a.gsub(/\é+/, "é")
+a.gsub(/\é+/, "\\é")
+a.gsub(/é+/, "é")
+a.gsub(/\é/, "b")
+a.sub(/\Aé
+\é/, "")

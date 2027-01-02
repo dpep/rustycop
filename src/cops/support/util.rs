@@ -312,6 +312,85 @@ pub fn two_parameters(block: Node<'_>) -> Option<(&str, &str)> {
     names.next().is_none().then_some(both)
 }
 
+/// rubocop-ast's `pure?`: whether the code does nothing but have a value, as far as that is certain.
+pub fn is_pure(node: Node<'_>) -> bool {
+    use Kind::*;
+    match node.kind() {
+        Const | Cvar | Defined | False | Float | Gvar | Int | Ivar | Lvar | Nil | Str | Sym
+        | True | Regopt => true,
+        And | Array | Begin | Case | Dstr | Dsym | Eflipflop | Ensure | Erange | For | Hash
+        | If | Iflipflop | Irange | Kwbegin | Or | Pair | Regexp | Until | UntilPost | When
+        | While | WhilePost => node.children().all(is_pure),
+        _ => false,
+    }
+}
+
+/// `Enumerable.instance_methods`, the same in Ruby 3.1 to 4.0, and `each`.
+pub const ENUMERABLE: [&str; 62] = [
+    "all?",
+    "any?",
+    "chain",
+    "chunk",
+    "chunk_while",
+    "collect",
+    "collect_concat",
+    "compact",
+    "count",
+    "cycle",
+    "detect",
+    "drop",
+    "drop_while",
+    "each",
+    "each_cons",
+    "each_entry",
+    "each_slice",
+    "each_with_index",
+    "each_with_object",
+    "entries",
+    "filter",
+    "filter_map",
+    "find",
+    "find_all",
+    "find_index",
+    "first",
+    "flat_map",
+    "grep",
+    "grep_v",
+    "group_by",
+    "include?",
+    "inject",
+    "lazy",
+    "map",
+    "max",
+    "max_by",
+    "member?",
+    "min",
+    "min_by",
+    "minmax",
+    "minmax_by",
+    "none?",
+    "one?",
+    "partition",
+    "reduce",
+    "reject",
+    "reverse_each",
+    "select",
+    "slice_after",
+    "slice_before",
+    "slice_when",
+    "sort",
+    "sort_by",
+    "sum",
+    "take",
+    "take_while",
+    "tally",
+    "to_a",
+    "to_h",
+    "to_set",
+    "uniq",
+    "zip",
+];
+
 /// The only one of these nodes
 pub fn only<'a>(mut nodes: Children<'a>) -> Option<Node<'a>> {
     nodes.next().filter(|_| nodes.is_empty())

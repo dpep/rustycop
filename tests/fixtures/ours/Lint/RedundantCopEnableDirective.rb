@@ -10,3 +10,11 @@ x = 1 # rubocop:enable Layout/LineLength, Metrics/MethodLength
 # rubocop:pop
 # rubocop:enable Layout/LineLength,Layout/LineLength
   ## rubocop : enable   Style/For , Style/Not
+#---
+# rubocop:disable Layout/LineLength
+a\
+=begin
+=end
+# rubocop:enable Layout/LineLength
+b
+# rubocop:enable Layout/LineLength

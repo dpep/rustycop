@@ -1,0 +1,39 @@
+{
+"cop": "Performance/ConcurrentMonotonicTime",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "performance/concurrent_monotonic_time_spec.rb:4", "ruby": "2.7",
+"source": [
+"Concurrent.monotonic_time",
+""],
+"corrected": [
+"Process.clock_gettime(Process::CLOCK_MONOTONIC)",
+""],
+"offenses": [{"at":[1,1,1,25,25],"severity":"convention","message":"Use `Process.clock_gettime(Process::CLOCK_MONOTONIC)` instead of `Concurrent.monotonic_time`.","correctable":true,"safe":true,"edits":[[0,25,"Process.clock_gettime(Process::CLOCK_MONOTONIC)"]]}]},
+{"spec": "performance/concurrent_monotonic_time_spec.rb:15", "ruby": "2.7",
+"source": [
+"::Concurrent.monotonic_time",
+""],
+"corrected": [
+"Process.clock_gettime(Process::CLOCK_MONOTONIC)",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"convention","message":"Use `Process.clock_gettime(Process::CLOCK_MONOTONIC)` instead of `::Concurrent.monotonic_time`.","correctable":true,"safe":true,"edits":[[0,27,"Process.clock_gettime(Process::CLOCK_MONOTONIC)"]]}]},
+{"spec": "performance/concurrent_monotonic_time_spec.rb:26", "ruby": "2.7",
+"source": [
+"Concurrent.monotonic_time(:float_second)",
+""],
+"corrected": [
+"Process.clock_gettime(Process::CLOCK_MONOTONIC, :float_second)",
+""],
+"offenses": [{"at":[1,1,1,40,40],"severity":"convention","message":"Use `Process.clock_gettime(Process::CLOCK_MONOTONIC, :float_second)` instead of `Concurrent.monotonic_time(:float_second)`.","correctable":true,"safe":true,"edits":[[0,40,"Process.clock_gettime(Process::CLOCK_MONOTONIC, :float_second)"]]}]},
+{"spec": "performance/concurrent_monotonic_time_spec.rb:37", "ruby": "2.7",
+"source": [
+"Process.clock_gettime(Process::CLOCK_MONOTONIC)",
+""],
+"offenses": []}
+]
+}

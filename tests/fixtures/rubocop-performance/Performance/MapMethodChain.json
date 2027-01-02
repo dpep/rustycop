@@ -1,0 +1,68 @@
+{
+"cop": "Performance/MapMethodChain",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "performance/map_method_chain_spec.rb:4", "ruby": "2.7",
+"source": [
+"array.map(&:foo).map(&:bar)",
+""],
+"offenses": [{"at":[1,7,1,27,21],"severity":"convention","message":"Use `map { |x| x.foo.bar }` instead of `map` method chain.","correctable":false}]},
+{"spec": "performance/map_method_chain_spec.rb:11", "ruby": "2.7",
+"source": [
+"array.collect(&:foo).collect(&:bar)",
+""],
+"offenses": [{"at":[1,7,1,35,29],"severity":"convention","message":"Use `collect { |x| x.foo.bar }` instead of `collect` method chain.","correctable":false}]},
+{"spec": "performance/map_method_chain_spec.rb:18", "ruby": "2.7",
+"source": [
+"array.map(&:foo).collect(&:bar)",
+""],
+"offenses": [{"at":[1,7,1,31,25],"severity":"convention","message":"Use `map { |x| x.foo.bar }` instead of `map` method chain.","correctable":false}]},
+{"spec": "performance/map_method_chain_spec.rb:25", "ruby": "2.7",
+"source": [
+"array = create_array",
+"array.map(&:foo).map(&:bar)",
+""],
+"offenses": [{"at":[2,7,2,27,21],"severity":"convention","message":"Use `map { |x| x.foo.bar }` instead of `map` method chain.","correctable":false}]},
+{"spec": "performance/map_method_chain_spec.rb:33", "ruby": "2.7",
+"source": [
+"array.map(&:foo).map(&:bar).map(&:baz)",
+""],
+"offenses": [{"at":[1,7,1,38,32],"severity":"convention","message":"Use `map { |x| x.foo.bar.baz }` instead of `map` method chain.","correctable":false}]},
+{"spec": "performance/map_method_chain_spec.rb:40", "ruby": "2.7",
+"source": [
+"array&.map(&:foo).map(&:bar).map(&:baz)",
+""],
+"offenses": [{"at":[1,8,1,39,32],"severity":"convention","message":"Use `map { |x| x.foo.bar.baz }` instead of `map` method chain.","correctable":false}]},
+{"spec": "performance/map_method_chain_spec.rb:47", "ruby": "2.7",
+"source": [
+"map(&:foo).map(&:bar)",
+""],
+"offenses": [{"at":[1,1,1,21,21],"severity":"convention","message":"Use `map { |x| x.foo.bar }` instead of `map` method chain.","correctable":false}]},
+{"spec": "performance/map_method_chain_spec.rb:54", "ruby": "2.7",
+"source": [
+"array.do_something(&:foo).do_something(&:bar)",
+""],
+"offenses": []},
+{"spec": "performance/map_method_chain_spec.rb:60", "ruby": "2.7",
+"source": [
+"array.map(&:foo).do_something.map(&:bar)",
+""],
+"offenses": []},
+{"spec": "performance/map_method_chain_spec.rb:66", "ruby": "2.7",
+"source": [
+"array.flat_map(&:foo).map(&:bar)",
+""],
+"offenses": []},
+{"spec": "performance/map_method_chain_spec.rb:72", "ruby": "2.7",
+"source": [
+"array = create_array",
+"array.map(&:foo).join(', ')",
+""],
+"offenses": []}
+]
+}

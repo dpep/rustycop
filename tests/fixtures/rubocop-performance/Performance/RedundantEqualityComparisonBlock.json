@@ -1,0 +1,263 @@
+{
+"cop": "Performance/RedundantEqualityComparisonBlock",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AllowRegexpMatch": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:161", "ruby": "2.7",
+"source": [
+"items.any? { |item| item == do_something(item) }",
+""],
+"offenses": []},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:167", "ruby": "2.7",
+"source": [
+"items.any? { |item| do_something(item) == item }",
+""],
+"offenses": []},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:173", "ruby": "2.7",
+"source": [
+"items.any? { |item| item == do_something[0..item] }",
+""],
+"offenses": []},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:179", "ruby": "2.7",
+"source": [
+"items.any? { |item| do_something[0..item] == item }",
+""],
+"offenses": []},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:185", "ruby": "2.7",
+"source": [
+"items.any? { |item| }",
+""],
+"offenses": []},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:191", "ruby": "2.7",
+"source": [
+"items.any? { }",
+""],
+"offenses": []},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:6", "ruby": "2.5",
+"source": [
+"items.all? { |item| pattern === item }",
+""],
+"corrected": [
+"items.all?(pattern)",
+""],
+"offenses": [{"at":[1,7,1,38,32],"severity":"convention","message":"Use `all?(pattern)` instead of block.","correctable":true,"safe":false,"edits":[[6,38,"all?(pattern)"]]}]},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:17", "ruby": "2.5",
+"source": [
+"items.all? { |item| item == other }",
+""],
+"corrected": [
+"items.all?(other)",
+""],
+"offenses": [{"at":[1,7,1,35,29],"severity":"convention","message":"Use `all?(other)` instead of block.","correctable":true,"safe":false,"edits":[[6,35,"all?(other)"]]}]},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:28", "ruby": "2.5",
+"source": [
+"items.all? { |item| item.is_a?(Klass) }",
+""],
+"corrected": [
+"items.all?(Klass)",
+""],
+"offenses": [{"at":[1,7,1,39,33],"severity":"convention","message":"Use `all?(Klass)` instead of block.","correctable":true,"safe":false,"edits":[[6,39,"all?(Klass)"]]}]},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:39", "ruby": "2.5",
+"source": [
+"items.all? { |item| item.kind_of?(Klass) }",
+""],
+"corrected": [
+"items.all?(Klass)",
+""],
+"offenses": [{"at":[1,7,1,42,36],"severity":"convention","message":"Use `all?(Klass)` instead of block.","correctable":true,"safe":false,"edits":[[6,42,"all?(Klass)"]]}]},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:51", "ruby": "2.5",
+"source": [
+"items.all? { |item| item === pattern }",
+""],
+"offenses": []},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:6", "ruby": "2.5",
+"source": [
+"items.any? { |item| pattern === item }",
+""],
+"corrected": [
+"items.any?(pattern)",
+""],
+"offenses": [{"at":[1,7,1,38,32],"severity":"convention","message":"Use `any?(pattern)` instead of block.","correctable":true,"safe":false,"edits":[[6,38,"any?(pattern)"]]}]},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:17", "ruby": "2.5",
+"source": [
+"items.any? { |item| item == other }",
+""],
+"corrected": [
+"items.any?(other)",
+""],
+"offenses": [{"at":[1,7,1,35,29],"severity":"convention","message":"Use `any?(other)` instead of block.","correctable":true,"safe":false,"edits":[[6,35,"any?(other)"]]}]},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:28", "ruby": "2.5",
+"source": [
+"items.any? { |item| item.is_a?(Klass) }",
+""],
+"corrected": [
+"items.any?(Klass)",
+""],
+"offenses": [{"at":[1,7,1,39,33],"severity":"convention","message":"Use `any?(Klass)` instead of block.","correctable":true,"safe":false,"edits":[[6,39,"any?(Klass)"]]}]},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:39", "ruby": "2.5",
+"source": [
+"items.any? { |item| item.kind_of?(Klass) }",
+""],
+"corrected": [
+"items.any?(Klass)",
+""],
+"offenses": [{"at":[1,7,1,42,36],"severity":"convention","message":"Use `any?(Klass)` instead of block.","correctable":true,"safe":false,"edits":[[6,42,"any?(Klass)"]]}]},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:51", "ruby": "2.5",
+"source": [
+"items.any? { |item| item === pattern }",
+""],
+"offenses": []},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:6", "ruby": "2.5",
+"source": [
+"items.one? { |item| pattern === item }",
+""],
+"corrected": [
+"items.one?(pattern)",
+""],
+"offenses": [{"at":[1,7,1,38,32],"severity":"convention","message":"Use `one?(pattern)` instead of block.","correctable":true,"safe":false,"edits":[[6,38,"one?(pattern)"]]}]},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:17", "ruby": "2.5",
+"source": [
+"items.one? { |item| item == other }",
+""],
+"corrected": [
+"items.one?(other)",
+""],
+"offenses": [{"at":[1,7,1,35,29],"severity":"convention","message":"Use `one?(other)` instead of block.","correctable":true,"safe":false,"edits":[[6,35,"one?(other)"]]}]},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:28", "ruby": "2.5",
+"source": [
+"items.one? { |item| item.is_a?(Klass) }",
+""],
+"corrected": [
+"items.one?(Klass)",
+""],
+"offenses": [{"at":[1,7,1,39,33],"severity":"convention","message":"Use `one?(Klass)` instead of block.","correctable":true,"safe":false,"edits":[[6,39,"one?(Klass)"]]}]},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:39", "ruby": "2.5",
+"source": [
+"items.one? { |item| item.kind_of?(Klass) }",
+""],
+"corrected": [
+"items.one?(Klass)",
+""],
+"offenses": [{"at":[1,7,1,42,36],"severity":"convention","message":"Use `one?(Klass)` instead of block.","correctable":true,"safe":false,"edits":[[6,42,"one?(Klass)"]]}]},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:51", "ruby": "2.5",
+"source": [
+"items.one? { |item| item === pattern }",
+""],
+"offenses": []},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:6", "ruby": "2.5",
+"source": [
+"items.none? { |item| pattern === item }",
+""],
+"corrected": [
+"items.none?(pattern)",
+""],
+"offenses": [{"at":[1,7,1,39,33],"severity":"convention","message":"Use `none?(pattern)` instead of block.","correctable":true,"safe":false,"edits":[[6,39,"none?(pattern)"]]}]},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:17", "ruby": "2.5",
+"source": [
+"items.none? { |item| item == other }",
+""],
+"corrected": [
+"items.none?(other)",
+""],
+"offenses": [{"at":[1,7,1,36,30],"severity":"convention","message":"Use `none?(other)` instead of block.","correctable":true,"safe":false,"edits":[[6,36,"none?(other)"]]}]},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:28", "ruby": "2.5",
+"source": [
+"items.none? { |item| item.is_a?(Klass) }",
+""],
+"corrected": [
+"items.none?(Klass)",
+""],
+"offenses": [{"at":[1,7,1,40,34],"severity":"convention","message":"Use `none?(Klass)` instead of block.","correctable":true,"safe":false,"edits":[[6,40,"none?(Klass)"]]}]},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:39", "ruby": "2.5",
+"source": [
+"items.none? { |item| item.kind_of?(Klass) }",
+""],
+"corrected": [
+"items.none?(Klass)",
+""],
+"offenses": [{"at":[1,7,1,43,37],"severity":"convention","message":"Use `none?(Klass)` instead of block.","correctable":true,"safe":false,"edits":[[6,43,"none?(Klass)"]]}]},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:51", "ruby": "2.5",
+"source": [
+"items.none? { |item| item === pattern }",
+""],
+"offenses": []},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:58", "ruby": "2.5",
+"source": [
+"items.do_something.all? { |item| item == other }",
+""],
+"corrected": [
+"items.do_something.all?(other)",
+""],
+"offenses": [{"at":[1,20,1,48,29],"severity":"convention","message":"Use `all?(other)` instead of block.","correctable":true,"safe":false,"edits":[[19,48,"all?(other)"]]}]},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:69", "ruby": "2.5",
+"source": [
+"items.all?(other)",
+""],
+"offenses": []},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:75", "ruby": "2.5",
+"source": [
+"items.all? { |key, _value| key == other }",
+""],
+"offenses": []},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:81", "ruby": "2.5",
+"source": [
+"klasses.all? { |klass| item.is_a?(klass) }",
+""],
+"offenses": []},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:87", "ruby": "2.5",
+"source": [
+"klasses.all? { |klass| item.kind_of?(klass) }",
+""],
+"offenses": []},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:93", "ruby": "2.5",
+"source": [
+"items.all? { |item| item.do_something == other }",
+""],
+"offenses": []},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:99", "ruby": "2.5",
+"source": [
+"items.all? { |item,| item == other }",
+""],
+"offenses": []},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:105", "ruby": "2.5",
+"source": [
+"items.all? { |item| item == item.do_something }",
+""],
+"offenses": []},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:111", "ruby": "2.5",
+"source": [
+"items.do_something { |item| item == other }",
+""],
+"offenses": []},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:120", "ruby": "2.5",
+"source": [
+"items.all? { |item| item =~ pattern }",
+""],
+"offenses": []},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:126", "ruby": "2.5",
+"source": [
+"items.all? { |item| item.match?(pattern) }",
+""],
+"offenses": []},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:136", "ruby": "2.5", "config": {"Performance/RedundantEqualityComparisonBlock":{"AllowRegexpMatch":false}},
+"source": [
+"items.all? { |item| item =~ pattern }",
+""],
+"offenses": [{"at":[1,7,1,37,31],"severity":"convention","message":"Use `all?(pattern)` instead of block.","correctable":true,"safe":false,"edits":[[6,37,"all?(pattern)"]]}]},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:143", "ruby": "2.5", "config": {"Performance/RedundantEqualityComparisonBlock":{"AllowRegexpMatch":false}},
+"source": [
+"items.all? { |item| item.match?(pattern) }",
+""],
+"offenses": [{"at":[1,7,1,42,36],"severity":"convention","message":"Use `all?(pattern)` instead of block.","correctable":true,"safe":false,"edits":[[6,42,"all?(pattern)"]]}]},
+{"spec": "performance/redundant_equality_comparison_block_spec.rb:154", "ruby": "2.4",
+"source": [
+"items.all? { |item| item.is_a?(Klass) }",
+""],
+"offenses": []}
+]
+}

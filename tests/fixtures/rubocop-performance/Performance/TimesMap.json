@@ -1,0 +1,177 @@
+{
+"cop": "Performance/TimesMap",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"SafeAutoCorrect": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "performance/times_map_spec.rb:7", "ruby": "2.7",
+"source": [
+"4.times.map { |i| i.to_s }",
+""],
+"corrected": [
+"Array.new(4) { |i| i.to_s }",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Use `Array.new(4)` with a block instead of `.times.map`.","correctable":true,"safe":false,"edits":[[0,11,"Array.new(4)"]]}]},
+{"spec": "performance/times_map_spec.rb:20", "ruby": "2.7",
+"source": [
+"4&.times&.map { |i| i.to_s }",
+""],
+"corrected": [
+"Array.new(4) { |i| i.to_s }",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Use `Array.new(4)` with a block instead of `.times.map`.","correctable":true,"safe":false,"edits":[[0,13,"Array.new(4)"]]}]},
+{"spec": "performance/times_map_spec.rb:33", "ruby": "2.7",
+"source": [
+"42&.times&.map { |i| i.to_s }",
+""],
+"offenses": [{"at":[1,1,1,29,29],"severity":"convention","message":"Use `Array.new(42)` with a block instead of `.times.map`.","correctable":true,"safe":false,"edits":[[0,14,"Array.new(42)"]]}]},
+{"spec": "performance/times_map_spec.rb:42", "ruby": "2.7",
+"source": [
+"4.2&.times&.map { |i| i.to_s }",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Use `Array.new(4.2)` with a block instead of `.times.map`.","correctable":true,"safe":false,"edits":[[0,15,"Array.new(4.2)"]]}]},
+{"spec": "performance/times_map_spec.rb:51", "ruby": "2.7",
+"source": [
+"nil&.times&.map { |i| i.to_s }",
+""],
+"offenses": []},
+{"spec": "performance/times_map_spec.rb:59", "ruby": "2.7",
+"source": [
+"nullable&.times&.map { |i| i.to_s }",
+""],
+"offenses": []},
+{"spec": "performance/times_map_spec.rb:67", "ruby": "2.7",
+"source": [
+"@nullable&.times&.map { |i| i.to_s }",
+""],
+"offenses": []},
+{"spec": "performance/times_map_spec.rb:75", "ruby": "2.7",
+"source": [
+"n.times.map { |i| i.to_s }",
+""],
+"corrected": [
+"Array.new(n) { |i| i.to_s }",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Use `Array.new(n)` with a block instead of `.times.map` only if `n` is always 0 or more.","correctable":true,"safe":false,"edits":[[0,11,"Array.new(n)"]]}]},
+{"spec": "performance/times_map_spec.rb:88", "ruby": "2.7",
+"source": [
+"4.times.map(&method(:foo))",
+""],
+"corrected": [
+"Array.new(4, &method(:foo))",
+""],
+"offenses": [{"at":[1,1,1,26,26],"severity":"convention","message":"Use `Array.new(4)` with a block instead of `.times.map`.","correctable":true,"safe":false,"edits":[[0,26,"Array.new(4, &method(:foo))"]]}]},
+{"spec": "performance/times_map_spec.rb:101", "ruby": "2.7",
+"source": [
+"4&.times&.map(&method(:foo))",
+""],
+"corrected": [
+"Array.new(4, &method(:foo))",
+""],
+"offenses": [{"at":[1,1,1,28,28],"severity":"convention","message":"Use `Array.new(4)` with a block instead of `.times.map`.","correctable":true,"safe":false,"edits":[[0,28,"Array.new(4, &method(:foo))"]]}]},
+{"spec": "performance/times_map_spec.rb:114", "ruby": "2.7",
+"source": [
+"4.times.map",
+""],
+"offenses": []},
+{"spec": "performance/times_map_spec.rb:122", "ruby": "2.7",
+"source": [
+"times.map { |i| i.to_s }",
+""],
+"offenses": []},
+{"spec": "performance/times_map_spec.rb:130", "ruby": "2.7",
+"source": [
+"4.times.map { _1.to_s }",
+""],
+"corrected": [
+"Array.new(4) { _1.to_s }",
+""],
+"offenses": [{"at":[1,1,1,23,23],"severity":"convention","message":"Use `Array.new(4)` with a block instead of `.times.map`.","correctable":true,"safe":false,"edits":[[0,11,"Array.new(4)"]]}]},
+{"spec": "performance/times_map_spec.rb:7", "ruby": "2.7",
+"source": [
+"4.times.collect { |i| i.to_s }",
+""],
+"corrected": [
+"Array.new(4) { |i| i.to_s }",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Use `Array.new(4)` with a block instead of `.times.collect`.","correctable":true,"safe":false,"edits":[[0,15,"Array.new(4)"]]}]},
+{"spec": "performance/times_map_spec.rb:20", "ruby": "2.7",
+"source": [
+"4&.times&.collect { |i| i.to_s }",
+""],
+"corrected": [
+"Array.new(4) { |i| i.to_s }",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"convention","message":"Use `Array.new(4)` with a block instead of `.times.collect`.","correctable":true,"safe":false,"edits":[[0,17,"Array.new(4)"]]}]},
+{"spec": "performance/times_map_spec.rb:33", "ruby": "2.7",
+"source": [
+"42&.times&.collect { |i| i.to_s }",
+""],
+"offenses": [{"at":[1,1,1,33,33],"severity":"convention","message":"Use `Array.new(42)` with a block instead of `.times.collect`.","correctable":true,"safe":false,"edits":[[0,18,"Array.new(42)"]]}]},
+{"spec": "performance/times_map_spec.rb:42", "ruby": "2.7",
+"source": [
+"4.2&.times&.collect { |i| i.to_s }",
+""],
+"offenses": [{"at":[1,1,1,34,34],"severity":"convention","message":"Use `Array.new(4.2)` with a block instead of `.times.collect`.","correctable":true,"safe":false,"edits":[[0,19,"Array.new(4.2)"]]}]},
+{"spec": "performance/times_map_spec.rb:51", "ruby": "2.7",
+"source": [
+"nil&.times&.collect { |i| i.to_s }",
+""],
+"offenses": []},
+{"spec": "performance/times_map_spec.rb:59", "ruby": "2.7",
+"source": [
+"nullable&.times&.collect { |i| i.to_s }",
+""],
+"offenses": []},
+{"spec": "performance/times_map_spec.rb:67", "ruby": "2.7",
+"source": [
+"@nullable&.times&.collect { |i| i.to_s }",
+""],
+"offenses": []},
+{"spec": "performance/times_map_spec.rb:75", "ruby": "2.7",
+"source": [
+"n.times.collect { |i| i.to_s }",
+""],
+"corrected": [
+"Array.new(n) { |i| i.to_s }",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Use `Array.new(n)` with a block instead of `.times.collect` only if `n` is always 0 or more.","correctable":true,"safe":false,"edits":[[0,15,"Array.new(n)"]]}]},
+{"spec": "performance/times_map_spec.rb:88", "ruby": "2.7",
+"source": [
+"4.times.collect(&method(:foo))",
+""],
+"corrected": [
+"Array.new(4, &method(:foo))",
+""],
+"offenses": [{"at":[1,1,1,30,30],"severity":"convention","message":"Use `Array.new(4)` with a block instead of `.times.collect`.","correctable":true,"safe":false,"edits":[[0,30,"Array.new(4, &method(:foo))"]]}]},
+{"spec": "performance/times_map_spec.rb:101", "ruby": "2.7",
+"source": [
+"4&.times&.collect(&method(:foo))",
+""],
+"corrected": [
+"Array.new(4, &method(:foo))",
+""],
+"offenses": [{"at":[1,1,1,32,32],"severity":"convention","message":"Use `Array.new(4)` with a block instead of `.times.collect`.","correctable":true,"safe":false,"edits":[[0,32,"Array.new(4, &method(:foo))"]]}]},
+{"spec": "performance/times_map_spec.rb:114", "ruby": "2.7",
+"source": [
+"4.times.collect",
+""],
+"offenses": []},
+{"spec": "performance/times_map_spec.rb:122", "ruby": "2.7",
+"source": [
+"times.collect { |i| i.to_s }",
+""],
+"offenses": []},
+{"spec": "performance/times_map_spec.rb:130", "ruby": "2.7",
+"source": [
+"4.times.collect { _1.to_s }",
+""],
+"corrected": [
+"Array.new(4) { _1.to_s }",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"convention","message":"Use `Array.new(4)` with a block instead of `.times.collect`.","correctable":true,"safe":false,"edits":[[0,15,"Array.new(4)"]]}]}
+]
+}

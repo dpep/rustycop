@@ -1,0 +1,52 @@
+{
+"cop": "Performance/EndWith",
+"rubocop": "1.93.0",
+"defaults": {
+"SafeAutoCorrect": false,
+"Enabled": true,
+"SafeMultiline": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Performance/EndWith.rb:1", "ruby": "3.4",
+"source": [
+"a =~ /b\\z/",
+"a.match(/b\\z/)",
+"a.match?(/b\\z/)",
+"a&.match?(/b\\z/)",
+"/b\\z/ =~ a",
+"/b\\z/.match(a)",
+"/b\\z/.match?(a)",
+"/b\\z/&.match?(a)",
+"/b\\z/ === a",
+"a !~ /b\\z/",
+"a =~ /b$/",
+"a =~ /b\\Z/",
+"a =~ /\\.b\\z/i",
+"a.match(/b\\z/, 1)",
+"a.match /b\\z/",
+"/b\\z/ =~ /c\\z/",
+"match(/b\\z/)",
+"a.b c =~ /\\n'\"\\z/",
+""],
+"offenses": [
+{"at":[1,1,1,10,10],"severity":"convention","message":"Use `String#end_with?` instead of a regex match anchored to the end of the string.","correctable":true,"safe":false,"edits":[[0,10,"a.end_with?('b')"]]},
+{"at":[2,1,2,14,14],"severity":"convention","message":"Use `String#end_with?` instead of a regex match anchored to the end of the string.","correctable":true,"safe":false,"edits":[[11,25,"a.end_with?('b')"]]},
+{"at":[3,1,3,15,15],"severity":"convention","message":"Use `String#end_with?` instead of a regex match anchored to the end of the string.","correctable":true,"safe":false,"edits":[[26,41,"a.end_with?('b')"]]},
+{"at":[4,1,4,16,16],"severity":"convention","message":"Use `String#end_with?` instead of a regex match anchored to the end of the string.","correctable":true,"safe":false,"edits":[[42,58,"a&.end_with?('b')"]]},
+{"at":[5,1,5,10,10],"severity":"convention","message":"Use `String#end_with?` instead of a regex match anchored to the end of the string.","correctable":true,"safe":false,"edits":[[59,69,"a.end_with?('b')"]]},
+{"at":[6,1,6,14,14],"severity":"convention","message":"Use `String#end_with?` instead of a regex match anchored to the end of the string.","correctable":true,"safe":false,"edits":[[70,84,"a.end_with?('b')"]]},
+{"at":[7,1,7,15,15],"severity":"convention","message":"Use `String#end_with?` instead of a regex match anchored to the end of the string.","correctable":true,"safe":false,"edits":[[85,100,"a.end_with?('b')"]]},
+{"at":[15,1,15,13,13],"severity":"convention","message":"Use `String#end_with?` instead of a regex match anchored to the end of the string.","correctable":true,"safe":false,"edits":[[194,207,"a.end_with?('b')"]]},
+{"at":[16,1,16,14,14],"severity":"convention","message":"Use `String#end_with?` instead of a regex match anchored to the end of the string.","correctable":true,"safe":false,"edits":[[208,222,"/c\\z/.end_with?('b')"]]},
+{"at":[18,5,18,17,13],"severity":"convention","message":"Use `String#end_with?` instead of a regex match anchored to the end of the string.","correctable":true,"safe":false,"edits":[[240,253,"c.end_with?(\"\\n'\\\"\")"]]}]},
+{"spec": "ours/Performance/EndWith.rb:20", "ruby": "3.4", "config": {"Performance/EndWith":{"SafeMultiline":false}},
+"source": [
+"a =~ /b$/",
+"/b$/.match? a",
+""],
+"offenses": [
+{"at":[1,1,1,9,9],"severity":"convention","message":"Use `String#end_with?` instead of a regex match anchored to the end of the string.","correctable":true,"safe":false,"edits":[[0,9,"a.end_with?('b')"]]},
+{"at":[2,1,2,13,13],"severity":"convention","message":"Use `String#end_with?` instead of a regex match anchored to the end of the string.","correctable":true,"safe":false,"edits":[[10,23,"a.end_with?('b')"]]}]}
+]
+}

@@ -1,0 +1,35 @@
+{
+"cop": "Performance/MethodObjectAsBlock",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "performance/method_object_as_block_spec.rb:4", "ruby": "2.7",
+"source": [
+"array.map(&method(:do_something))",
+""],
+"offenses": [{"at":[1,11,1,32,22],"severity":"convention","message":"Use block explicitly instead of block-passing a method object.","correctable":false}]},
+{"spec": "performance/method_object_as_block_spec.rb:11", "ruby": "2.7",
+"source": [
+"array.map(&foo.method(:do_something))",
+""],
+"offenses": [{"at":[1,11,1,36,26],"severity":"convention","message":"Use block explicitly instead of block-passing a method object.","correctable":false}]},
+{"spec": "performance/method_object_as_block_spec.rb:18", "ruby": "2.7",
+"source": [
+"array.detect(-> { 10 }, &method(:do_something))",
+""],
+"offenses": [{"at":[1,25,1,46,22],"severity":"convention","message":"Use block explicitly instead of block-passing a method object.","correctable":false}]},
+{"spec": "performance/method_object_as_block_spec.rb:25", "ruby": "2.7",
+"source": [
+"array.map(method(:do_something))",
+""],
+"offenses": []},
+{"spec": "performance/method_object_as_block_spec.rb:31", "ruby": "2.7",
+"source": [
+"array.map { |e| do_something(e) }",
+""],
+"offenses": []}
+]
+}

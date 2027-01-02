@@ -1,0 +1,36 @@
+{
+"cop": "Performance/ReverseFirst",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Performance/ReverseFirst.rb:1", "ruby": "3.4",
+"source": [
+"a.reverse.first",
+"a.reverse.first(2)",
+"a.reverse.first 2",
+"a&.reverse&.first(2)",
+"a&.reverse.first(2)",
+"a.reverse&.first(2)",
+"reverse.first",
+"a.reverse.first(b)",
+"a.reverse.first(1, 2)",
+"a.reverse(1).first",
+"a.reverse.first { |b| b }",
+"a.reverse",
+" .first(1)",
+""],
+"offenses": [
+{"at":[1,3,1,15,13],"severity":"convention","message":"Use `last` instead of `reverse.first`.","correctable":true,"safe":true,"edits":[[2,15,"last"]]},
+{"at":[2,3,2,18,16],"severity":"convention","message":"Use `last(2).reverse` instead of `reverse.first(2)`.","correctable":true,"safe":true,"edits":[[18,34,"last(2).reverse"]]},
+{"at":[3,3,3,17,15],"severity":"convention","message":"Use `last(2).reverse` instead of `reverse.first 2`.","correctable":true,"safe":true,"edits":[[37,52,"last(2).reverse"]]},
+{"at":[4,4,4,20,17],"severity":"convention","message":"Use `last(2)&.reverse` instead of `reverse&.first(2)`.","correctable":true,"safe":true,"edits":[[56,73,"last(2)&.reverse"]]},
+{"at":[5,4,5,19,16],"severity":"convention","message":"Use `last(2).reverse` instead of `reverse.first(2)`.","correctable":true,"safe":true,"edits":[[77,93,"last(2).reverse"]]},
+{"at":[6,3,6,19,17],"severity":"convention","message":"Use `last(2)&.reverse` instead of `reverse&.first(2)`.","correctable":true,"safe":true,"edits":[[96,113,"last(2)&.reverse"]]},
+{"at":[7,1,7,13,13],"severity":"convention","message":"Use `last` instead of `reverse.first`.","correctable":true,"safe":true,"edits":[[114,127,"last"]]},
+{"at":[11,3,11,15,13],"severity":"convention","message":"Use `last` instead of `reverse.first`.","correctable":true,"safe":true,"edits":[[190,203,"last"]]},
+{"at":[12,3,13,10,18],"severity":"convention","message":"Use `last(1).reverse` instead of `reverse\n .first(1)`.","correctable":true,"safe":true,"edits":[[216,234,"last(1).reverse"]]}]}
+]
+}

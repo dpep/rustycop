@@ -1547,3 +1547,53 @@ rails:
           inherit_from: base.yml
           AllCops: {ActiveSupportExtensionsEnabled: false, TargetRailsVersion: 7.0}
         base.yml: *rails_config
+
+performance_cops:
+  # Cops of rubocop-performance that are ours, in two of its releases, next to one of the project's own.
+  files: &performance_cops
+    Gemfile: |
+      source 'https://rubygems.org'
+      gem 'rubocop', '1.93.0'
+      gem 'rubocop-performance', '1.27.0'
+    .rubocop.yml: |
+      plugins: rubocop-performance
+      require: ./lib/no_exits.rb
+      AllCops: {DisabledByDefault: true, SuggestExtensions: false, TargetRubyVersion: 3.3}
+      Performance: {Enabled: true}
+      Local/NoExits: {Enabled: true}
+    lib/no_exits.rb: |
+      module RuboCop
+        module Cop
+          module Local
+            class NoExits < Base
+              RESTRICT_ON_SEND = %i[exit].freeze
+
+              def on_send(node) = add_offense(node, message: 'Stay.')
+            end
+          end
+        end
+      end
+    lib/a.rb: |
+      def a(b, &c)
+        c.call(b.select { |d| d }.first)
+        exit if b =~ /\Ae/
+        b.map { |f| [f, g] }.flatten(1) # rubocop:disable Performance/FlatMap
+        b.sort { |h, i| h.j <=> i.j }.reverse.each { |k| k.gsub('l', 'm') }
+      end
+  native: &performance_natives
+    - Performance/Detect
+    - Performance/FlatMap
+    - Performance/StringReplacement
+  runs: &performance_runs
+    - []
+    - [-A]
+
+performance_cops_older:
+  files:
+    <<: *performance_cops
+    Gemfile: |
+      source 'https://rubygems.org'
+      gem 'rubocop', '1.93.0'
+      gem 'rubocop-performance', '1.26.1'
+  native: *performance_natives
+  runs: *performance_runs

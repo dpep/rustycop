@@ -1,0 +1,1235 @@
+{
+"cop": "Performance/StringIdentifierArgument",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"class_variable_defined?('do_something')",
+""],
+"corrected": [
+"class_variable_defined?(:do_something)",
+""],
+"offenses": [{"at":[1,25,1,38,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[24,38,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"class_variable_defined?(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"class_variable_defined?(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"class_variable_defined?(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"const_set('do_something')",
+""],
+"corrected": [
+"const_set(:do_something)",
+""],
+"offenses": [{"at":[1,11,1,24,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[10,24,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"const_set(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"const_set(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"const_set(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"define_method('do_something')",
+""],
+"corrected": [
+"define_method(:do_something)",
+""],
+"offenses": [{"at":[1,15,1,28,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[14,28,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"define_method(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"define_method(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"define_method(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"instance_method('do_something')",
+""],
+"corrected": [
+"instance_method(:do_something)",
+""],
+"offenses": [{"at":[1,17,1,30,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[16,30,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"instance_method(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"instance_method(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"instance_method(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"method_defined?('do_something')",
+""],
+"corrected": [
+"method_defined?(:do_something)",
+""],
+"offenses": [{"at":[1,17,1,30,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[16,30,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"method_defined?(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"method_defined?(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"method_defined?(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"private_class_method?('do_something')",
+""],
+"corrected": [
+"private_class_method?(:do_something)",
+""],
+"offenses": [{"at":[1,23,1,36,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[22,36,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"private_class_method?(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"private_class_method?(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"private_class_method?(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"private_method_defined?('do_something')",
+""],
+"corrected": [
+"private_method_defined?(:do_something)",
+""],
+"offenses": [{"at":[1,25,1,38,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[24,38,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"private_method_defined?(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"private_method_defined?(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"private_method_defined?(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"protected_method_defined?('do_something')",
+""],
+"corrected": [
+"protected_method_defined?(:do_something)",
+""],
+"offenses": [{"at":[1,27,1,40,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[26,40,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"protected_method_defined?(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"protected_method_defined?(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"protected_method_defined?(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"public_class_method('do_something')",
+""],
+"corrected": [
+"public_class_method(:do_something)",
+""],
+"offenses": [{"at":[1,21,1,34,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[20,34,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"public_class_method(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"public_class_method(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"public_class_method(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"public_instance_method('do_something')",
+""],
+"corrected": [
+"public_instance_method(:do_something)",
+""],
+"offenses": [{"at":[1,24,1,37,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[23,37,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"public_instance_method(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"public_instance_method(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"public_instance_method(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"public_method_defined?('do_something')",
+""],
+"corrected": [
+"public_method_defined?(:do_something)",
+""],
+"offenses": [{"at":[1,24,1,37,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[23,37,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"public_method_defined?(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"public_method_defined?(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"public_method_defined?(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"remove_class_variable('do_something')",
+""],
+"corrected": [
+"remove_class_variable(:do_something)",
+""],
+"offenses": [{"at":[1,23,1,36,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[22,36,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"remove_class_variable(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"remove_class_variable(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"remove_class_variable(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"remove_method('do_something')",
+""],
+"corrected": [
+"remove_method(:do_something)",
+""],
+"offenses": [{"at":[1,15,1,28,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[14,28,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"remove_method(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"remove_method(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"remove_method(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"undef_method('do_something')",
+""],
+"corrected": [
+"undef_method(:do_something)",
+""],
+"offenses": [{"at":[1,14,1,27,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[13,27,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"undef_method(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"undef_method(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"undef_method(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"class_variable_get('do_something')",
+""],
+"corrected": [
+"class_variable_get(:do_something)",
+""],
+"offenses": [{"at":[1,20,1,33,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[19,33,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"class_variable_get(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"class_variable_get(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"class_variable_get(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"class_variable_set('do_something')",
+""],
+"corrected": [
+"class_variable_set(:do_something)",
+""],
+"offenses": [{"at":[1,20,1,33,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[19,33,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"class_variable_set(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"class_variable_set(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"class_variable_set(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"deprecate_constant('do_something')",
+""],
+"corrected": [
+"deprecate_constant(:do_something)",
+""],
+"offenses": [{"at":[1,20,1,33,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[19,33,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"deprecate_constant(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"deprecate_constant(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"deprecate_constant(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"remove_const('do_something')",
+""],
+"corrected": [
+"remove_const(:do_something)",
+""],
+"offenses": [{"at":[1,14,1,27,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[13,27,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"remove_const(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"remove_const(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"remove_const(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"ruby2_keywords('do_something')",
+""],
+"corrected": [
+"ruby2_keywords(:do_something)",
+""],
+"offenses": [{"at":[1,16,1,29,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[15,29,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"ruby2_keywords(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"ruby2_keywords(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"ruby2_keywords(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"define_singleton_method('do_something')",
+""],
+"corrected": [
+"define_singleton_method(:do_something)",
+""],
+"offenses": [{"at":[1,25,1,38,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[24,38,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"define_singleton_method(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"define_singleton_method(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"define_singleton_method(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"instance_variable_defined?('do_something')",
+""],
+"corrected": [
+"instance_variable_defined?(:do_something)",
+""],
+"offenses": [{"at":[1,28,1,41,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[27,41,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"instance_variable_defined?(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"instance_variable_defined?(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"instance_variable_defined?(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"instance_variable_get('do_something')",
+""],
+"corrected": [
+"instance_variable_get(:do_something)",
+""],
+"offenses": [{"at":[1,23,1,36,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[22,36,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"instance_variable_get(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"instance_variable_get(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"instance_variable_get(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"instance_variable_set('do_something')",
+""],
+"corrected": [
+"instance_variable_set(:do_something)",
+""],
+"offenses": [{"at":[1,23,1,36,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[22,36,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"instance_variable_set(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"instance_variable_set(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"instance_variable_set(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"method('do_something')",
+""],
+"corrected": [
+"method(:do_something)",
+""],
+"offenses": [{"at":[1,8,1,21,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[7,21,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"method(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"method(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"method(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"public_method('do_something')",
+""],
+"corrected": [
+"public_method(:do_something)",
+""],
+"offenses": [{"at":[1,15,1,28,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[14,28,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"public_method(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"public_method(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"public_method(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"public_send('do_something')",
+""],
+"corrected": [
+"public_send(:do_something)",
+""],
+"offenses": [{"at":[1,13,1,26,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[12,26,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"public_send(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"public_send(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"public_send(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"remove_instance_variable('do_something')",
+""],
+"corrected": [
+"remove_instance_variable(:do_something)",
+""],
+"offenses": [{"at":[1,26,1,39,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[25,39,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"remove_instance_variable(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"remove_instance_variable(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"remove_instance_variable(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"respond_to?('do_something')",
+""],
+"corrected": [
+"respond_to?(:do_something)",
+""],
+"offenses": [{"at":[1,13,1,26,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[12,26,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"respond_to?(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"respond_to?(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"respond_to?(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"send('do_something')",
+""],
+"corrected": [
+"send(:do_something)",
+""],
+"offenses": [{"at":[1,6,1,19,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[5,19,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"send(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"send(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"send(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"singleton_method('do_something')",
+""],
+"corrected": [
+"singleton_method(:do_something)",
+""],
+"offenses": [{"at":[1,18,1,31,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[17,31,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"singleton_method(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"singleton_method(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"singleton_method(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"__send__('do_something')",
+""],
+"corrected": [
+"__send__(:do_something)",
+""],
+"offenses": [{"at":[1,10,1,23,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[9,23,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"__send__(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"__send__(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"__send__(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:6", "ruby": "2.7",
+"source": [
+"alias_method 'new', 'original'",
+""],
+"corrected": [
+"alias_method :new, :original",
+""],
+"offenses": [
+{"at":[1,14,1,18,5],"severity":"convention","message":"Use `:new` instead of `'new'`.","correctable":true,"safe":true,"edits":[[13,18,":new"]]},
+{"at":[1,21,1,30,10],"severity":"convention","message":"Use `:original` instead of `'original'`.","correctable":true,"safe":true,"edits":[[20,30,":original"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:18", "ruby": "2.7",
+"source": [
+"alias_method :new, :original",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:24", "ruby": "2.7",
+"source": [
+"alias_method :new",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"attr_accessor('do_something')",
+""],
+"corrected": [
+"attr_accessor(:do_something)",
+""],
+"offenses": [{"at":[1,15,1,28,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[14,28,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"attr_accessor(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"attr_accessor(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"attr_accessor(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"attr_reader('do_something')",
+""],
+"corrected": [
+"attr_reader(:do_something)",
+""],
+"offenses": [{"at":[1,13,1,26,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[12,26,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"attr_reader(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"attr_reader(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"attr_reader(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"attr_writer('do_something')",
+""],
+"corrected": [
+"attr_writer(:do_something)",
+""],
+"offenses": [{"at":[1,13,1,26,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[12,26,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"attr_writer(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"attr_writer(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"attr_writer(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"autoload('do_something')",
+""],
+"corrected": [
+"autoload(:do_something)",
+""],
+"offenses": [{"at":[1,10,1,23,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[9,23,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"autoload(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"autoload(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"autoload(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"autoload?('do_something')",
+""],
+"corrected": [
+"autoload?(:do_something)",
+""],
+"offenses": [{"at":[1,11,1,24,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[10,24,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"autoload?(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"autoload?(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"autoload?(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"private('do_something')",
+""],
+"corrected": [
+"private(:do_something)",
+""],
+"offenses": [{"at":[1,9,1,22,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[8,22,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"private(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"private(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"private(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"private_constant('do_something')",
+""],
+"corrected": [
+"private_constant(:do_something)",
+""],
+"offenses": [{"at":[1,18,1,31,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[17,31,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"private_constant(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"private_constant(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"private_constant(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"protected('do_something')",
+""],
+"corrected": [
+"protected(:do_something)",
+""],
+"offenses": [{"at":[1,11,1,24,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[10,24,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"protected(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"protected(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"protected(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"public('do_something')",
+""],
+"corrected": [
+"public(:do_something)",
+""],
+"offenses": [{"at":[1,8,1,21,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[7,21,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"public(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"public(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"public(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"public_constant('do_something')",
+""],
+"corrected": [
+"public_constant(:do_something)",
+""],
+"offenses": [{"at":[1,17,1,30,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[16,30,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"public_constant(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"public_constant(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"public_constant(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:30", "ruby": "2.7",
+"source": [
+"module_function('do_something')",
+""],
+"corrected": [
+"module_function(:do_something)",
+""],
+"offenses": [{"at":[1,17,1,30,14],"severity":"convention","message":"Use `:do_something` instead of `'do_something'`.","correctable":true,"safe":true,"edits":[[16,30,":do_something"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:41", "ruby": "2.7",
+"source": [
+"module_function(:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:47", "ruby": "2.7",
+"source": [
+"module_function(\"#{module_name}class_name\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:56", "ruby": "2.7",
+"source": [
+"module_function(\"do_something_#{var}\")",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:65", "ruby": "2.7",
+"source": [
+"attr_accessor 'one', 'two', 'three'",
+""],
+"corrected": [
+"attr_accessor :one, :two, :three",
+""],
+"offenses": [
+{"at":[1,15,1,19,5],"severity":"convention","message":"Use `:one` instead of `'one'`.","correctable":true,"safe":true,"edits":[[14,19,":one"]]},
+{"at":[1,22,1,26,5],"severity":"convention","message":"Use `:two` instead of `'two'`.","correctable":true,"safe":true,"edits":[[21,26,":two"]]},
+{"at":[1,29,1,35,7],"severity":"convention","message":"Use `:three` instead of `'three'`.","correctable":true,"safe":true,"edits":[[28,35,":three"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:78", "ruby": "2.7",
+"source": [
+"attr_accessor :one, :two, :three",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:65", "ruby": "2.7",
+"source": [
+"attr_reader 'one', 'two', 'three'",
+""],
+"corrected": [
+"attr_reader :one, :two, :three",
+""],
+"offenses": [
+{"at":[1,13,1,17,5],"severity":"convention","message":"Use `:one` instead of `'one'`.","correctable":true,"safe":true,"edits":[[12,17,":one"]]},
+{"at":[1,20,1,24,5],"severity":"convention","message":"Use `:two` instead of `'two'`.","correctable":true,"safe":true,"edits":[[19,24,":two"]]},
+{"at":[1,27,1,33,7],"severity":"convention","message":"Use `:three` instead of `'three'`.","correctable":true,"safe":true,"edits":[[26,33,":three"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:78", "ruby": "2.7",
+"source": [
+"attr_reader :one, :two, :three",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:65", "ruby": "2.7",
+"source": [
+"attr_writer 'one', 'two', 'three'",
+""],
+"corrected": [
+"attr_writer :one, :two, :three",
+""],
+"offenses": [
+{"at":[1,13,1,17,5],"severity":"convention","message":"Use `:one` instead of `'one'`.","correctable":true,"safe":true,"edits":[[12,17,":one"]]},
+{"at":[1,20,1,24,5],"severity":"convention","message":"Use `:two` instead of `'two'`.","correctable":true,"safe":true,"edits":[[19,24,":two"]]},
+{"at":[1,27,1,33,7],"severity":"convention","message":"Use `:three` instead of `'three'`.","correctable":true,"safe":true,"edits":[[26,33,":three"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:78", "ruby": "2.7",
+"source": [
+"attr_writer :one, :two, :three",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:65", "ruby": "2.7",
+"source": [
+"private 'one', 'two', 'three'",
+""],
+"corrected": [
+"private :one, :two, :three",
+""],
+"offenses": [
+{"at":[1,9,1,13,5],"severity":"convention","message":"Use `:one` instead of `'one'`.","correctable":true,"safe":true,"edits":[[8,13,":one"]]},
+{"at":[1,16,1,20,5],"severity":"convention","message":"Use `:two` instead of `'two'`.","correctable":true,"safe":true,"edits":[[15,20,":two"]]},
+{"at":[1,23,1,29,7],"severity":"convention","message":"Use `:three` instead of `'three'`.","correctable":true,"safe":true,"edits":[[22,29,":three"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:78", "ruby": "2.7",
+"source": [
+"private :one, :two, :three",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:65", "ruby": "2.7",
+"source": [
+"private_constant 'one', 'two', 'three'",
+""],
+"corrected": [
+"private_constant :one, :two, :three",
+""],
+"offenses": [
+{"at":[1,18,1,22,5],"severity":"convention","message":"Use `:one` instead of `'one'`.","correctable":true,"safe":true,"edits":[[17,22,":one"]]},
+{"at":[1,25,1,29,5],"severity":"convention","message":"Use `:two` instead of `'two'`.","correctable":true,"safe":true,"edits":[[24,29,":two"]]},
+{"at":[1,32,1,38,7],"severity":"convention","message":"Use `:three` instead of `'three'`.","correctable":true,"safe":true,"edits":[[31,38,":three"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:78", "ruby": "2.7",
+"source": [
+"private_constant :one, :two, :three",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:65", "ruby": "2.7",
+"source": [
+"protected 'one', 'two', 'three'",
+""],
+"corrected": [
+"protected :one, :two, :three",
+""],
+"offenses": [
+{"at":[1,11,1,15,5],"severity":"convention","message":"Use `:one` instead of `'one'`.","correctable":true,"safe":true,"edits":[[10,15,":one"]]},
+{"at":[1,18,1,22,5],"severity":"convention","message":"Use `:two` instead of `'two'`.","correctable":true,"safe":true,"edits":[[17,22,":two"]]},
+{"at":[1,25,1,31,7],"severity":"convention","message":"Use `:three` instead of `'three'`.","correctable":true,"safe":true,"edits":[[24,31,":three"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:78", "ruby": "2.7",
+"source": [
+"protected :one, :two, :three",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:65", "ruby": "2.7",
+"source": [
+"public 'one', 'two', 'three'",
+""],
+"corrected": [
+"public :one, :two, :three",
+""],
+"offenses": [
+{"at":[1,8,1,12,5],"severity":"convention","message":"Use `:one` instead of `'one'`.","correctable":true,"safe":true,"edits":[[7,12,":one"]]},
+{"at":[1,15,1,19,5],"severity":"convention","message":"Use `:two` instead of `'two'`.","correctable":true,"safe":true,"edits":[[14,19,":two"]]},
+{"at":[1,22,1,28,7],"severity":"convention","message":"Use `:three` instead of `'three'`.","correctable":true,"safe":true,"edits":[[21,28,":three"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:78", "ruby": "2.7",
+"source": [
+"public :one, :two, :three",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:65", "ruby": "2.7",
+"source": [
+"public_constant 'one', 'two', 'three'",
+""],
+"corrected": [
+"public_constant :one, :two, :three",
+""],
+"offenses": [
+{"at":[1,17,1,21,5],"severity":"convention","message":"Use `:one` instead of `'one'`.","correctable":true,"safe":true,"edits":[[16,21,":one"]]},
+{"at":[1,24,1,28,5],"severity":"convention","message":"Use `:two` instead of `'two'`.","correctable":true,"safe":true,"edits":[[23,28,":two"]]},
+{"at":[1,31,1,37,7],"severity":"convention","message":"Use `:three` instead of `'three'`.","correctable":true,"safe":true,"edits":[[30,37,":three"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:78", "ruby": "2.7",
+"source": [
+"public_constant :one, :two, :three",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:65", "ruby": "2.7",
+"source": [
+"module_function 'one', 'two', 'three'",
+""],
+"corrected": [
+"module_function :one, :two, :three",
+""],
+"offenses": [
+{"at":[1,17,1,21,5],"severity":"convention","message":"Use `:one` instead of `'one'`.","correctable":true,"safe":true,"edits":[[16,21,":one"]]},
+{"at":[1,24,1,28,5],"severity":"convention","message":"Use `:two` instead of `'two'`.","correctable":true,"safe":true,"edits":[[23,28,":two"]]},
+{"at":[1,31,1,37,7],"severity":"convention","message":"Use `:three` instead of `'three'`.","correctable":true,"safe":true,"edits":[[30,37,":three"]]}]},
+{"spec": "performance/string_identifier_argument_spec.rb:78", "ruby": "2.7",
+"source": [
+"module_function :one, :two, :three",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:86", "ruby": "2.7",
+"source": [
+"obj.alias_method('do_something')",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:86", "ruby": "2.7",
+"source": [
+"obj.attr_accessor('do_something')",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:86", "ruby": "2.7",
+"source": [
+"obj.attr_reader('do_something')",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:86", "ruby": "2.7",
+"source": [
+"obj.attr_writer('do_something')",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:86", "ruby": "2.7",
+"source": [
+"obj.autoload('do_something')",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:86", "ruby": "2.7",
+"source": [
+"obj.autoload?('do_something')",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:86", "ruby": "2.7",
+"source": [
+"obj.private('do_something')",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:86", "ruby": "2.7",
+"source": [
+"obj.private_constant('do_something')",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:86", "ruby": "2.7",
+"source": [
+"obj.protected('do_something')",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:86", "ruby": "2.7",
+"source": [
+"obj.public('do_something')",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:86", "ruby": "2.7",
+"source": [
+"obj.public_constant('do_something')",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:86", "ruby": "2.7",
+"source": [
+"obj.module_function('do_something')",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:93", "ruby": "2.7",
+"source": [
+"send",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:99", "ruby": "2.7",
+"source": [
+"send(42)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:105", "ruby": "2.7",
+"source": [
+"Object.const_defined?('::Foo')",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:111", "ruby": "2.7",
+"source": [
+"Object.const_defined?('Foo::Bar')",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:117", "ruby": "2.7",
+"source": [
+"foo('do_something')",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:124", "ruby": "2.7",
+"source": [
+"send(':foo is :bar', foo, bar)",
+""],
+"offenses": []},
+{"spec": "performance/string_identifier_argument_spec.rb:133", "ruby": "2.7",
+"source": [
+"attr('foo')",
+""],
+"offenses": []}
+]
+}

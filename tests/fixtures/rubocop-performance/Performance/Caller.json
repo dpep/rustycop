@@ -1,0 +1,83 @@
+{
+"cop": "Performance/Caller",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "performance/caller_spec.rb:4", "ruby": "2.7",
+"source": ["caller"],
+"offenses": []},
+{"spec": "performance/caller_spec.rb:8", "ruby": "2.7",
+"source": ["caller(1, 1).first"],
+"offenses": []},
+{"spec": "performance/caller_spec.rb:12", "ruby": "2.7",
+"source": ["caller_locations"],
+"offenses": []},
+{"spec": "performance/caller_spec.rb:16", "ruby": "2.7",
+"source": [
+"caller.first",
+""],
+"corrected": [
+"caller(1..1).first",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Use `caller(1..1).first` instead of `caller.first`.","correctable":true,"safe":true,"edits":[[0,12,"caller(1..1).first"]]}]},
+{"spec": "performance/caller_spec.rb:28", "ruby": "2.7",
+"source": [
+"caller(1).first",
+""],
+"corrected": [
+"caller(1..1).first",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Use `caller(1..1).first` instead of `caller(1).first`.","correctable":true,"safe":true,"edits":[[0,15,"caller(1..1).first"]]}]},
+{"spec": "performance/caller_spec.rb:40", "ruby": "2.7",
+"source": [
+"caller(2).first",
+""],
+"corrected": [
+"caller(2..2).first",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Use `caller(2..2).first` instead of `caller(2).first`.","correctable":true,"safe":true,"edits":[[0,15,"caller(2..2).first"]]}]},
+{"spec": "performance/caller_spec.rb:52", "ruby": "2.7",
+"source": [
+"caller[1]",
+""],
+"corrected": [
+"caller(2..2).first",
+""],
+"offenses": [{"at":[1,1,1,9,9],"severity":"convention","message":"Use `caller(2..2).first` instead of `caller[1]`.","correctable":true,"safe":true,"edits":[[0,9,"caller(2..2).first"]]}]},
+{"spec": "performance/caller_spec.rb:64", "ruby": "2.7",
+"source": [
+"caller(1)[1]",
+""],
+"corrected": [
+"caller(2..2).first",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Use `caller(2..2).first` instead of `caller(1)[1]`.","correctable":true,"safe":true,"edits":[[0,12,"caller(2..2).first"]]}]},
+{"spec": "performance/caller_spec.rb:76", "ruby": "2.7",
+"source": [
+"caller(2)[1]",
+""],
+"corrected": [
+"caller(3..3).first",
+""],
+"offenses": [{"at":[1,1,1,12,12],"severity":"convention","message":"Use `caller(3..3).first` instead of `caller(2)[1]`.","correctable":true,"safe":true,"edits":[[0,12,"caller(3..3).first"]]}]},
+{"spec": "performance/caller_spec.rb:88", "ruby": "2.7",
+"source": [
+"caller_locations.first",
+""],
+"corrected": [
+"caller_locations(1..1).first",
+""],
+"offenses": [{"at":[1,1,1,22,22],"severity":"convention","message":"Use `caller_locations(1..1).first` instead of `caller_locations.first`.","correctable":true,"safe":true,"edits":[[0,22,"caller_locations(1..1).first"]]}]},
+{"spec": "performance/caller_spec.rb:100", "ruby": "2.7",
+"source": [
+"caller_locations[1]",
+""],
+"corrected": [
+"caller_locations(2..2).first",
+""],
+"offenses": [{"at":[1,1,1,19,19],"severity":"convention","message":"Use `caller_locations(2..2).first` instead of `caller_locations[1]`.","correctable":true,"safe":true,"edits":[[0,19,"caller_locations(2..2).first"]]}]}
+]
+}

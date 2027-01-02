@@ -1,0 +1,70 @@
+{
+"cop": "Performance/FlatMap",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnabledForFlattenWithoutParams": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Performance/FlatMap.rb:1", "ruby": "3.4",
+"source": [
+"a.map { |b| b }.flatten(1)",
+"a.collect { |b| b }.flatten!(1)",
+"a.map(&:b).flatten(1)",
+"a.map { |b| b }.flatten",
+"a.map { |b| b }.flatten(2)",
+"a.map { |b| b }.flatten(1.0)",
+"a.map { |b| b }.flatten(1, 2)",
+"a.map { _1 }.flatten(1)",
+"a.map.flatten(1)",
+"a.map(1, &b).flatten(1)",
+"a.map(1) { |b| b }.flatten(1)",
+"a&.map { |b| b }&.flatten(1)",
+"map { |b| b }.flatten(1)",
+"a.map do |b|",
+"  b",
+"end.flatten(1)",
+"a",
+"  .map { |b| b } # c",
+"  .flatten(1)",
+""],
+"offenses": [
+{"at":[1,3,1,26,24],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`.","correctable":true,"safe":true,"edits":[[2,5,"flat_map"],[15,26,""]]},
+{"at":[2,3,2,31,29],"severity":"convention","message":"Use `flat_map` instead of `collect...flatten!`.","correctable":true,"safe":true,"edits":[[29,36,"flat_map"],[46,58,""]]},
+{"at":[3,3,3,21,19],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`.","correctable":true,"safe":true,"edits":[[61,64,"flat_map"],[69,80,""]]},
+{"at":[6,3,6,28,26],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`.","correctable":true,"safe":true,"edits":[[134,137,"flat_map"],[147,160,""]]},
+{"at":[7,3,7,29,27],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`.","correctable":true,"safe":true,"edits":[[163,166,"flat_map"],[176,190,""]]},
+{"at":[12,4,12,28,25],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`.","correctable":true,"safe":true,"edits":[[289,292,"flat_map"],[302,314,""]]},
+{"at":[13,1,13,24,24],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`.","correctable":true,"safe":true,"edits":[[315,318,"flat_map"],[328,339,""]]},
+{"at":[14,3,16,14,29],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`.","correctable":true,"safe":true,"edits":[[342,345,"flat_map"],[360,371,""]]},
+{"at":[18,4,19,13,31],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`.","correctable":true,"safe":true,"edits":[[377,380,"flat_map"],[390,408,""]]}]},
+{"spec": "ours/Performance/FlatMap.rb:21", "ruby": "3.4", "config": {"Performance/FlatMap":{"EnabledForFlattenWithoutParams":true}},
+"source": [
+"a.map { |b| b }.flatten",
+"a.map { |b| b }.flatten(1)",
+"a.map { |b| b }.flatten(2)",
+"a.map { |b| b }.flatten(nil)",
+"a.map { |b| b }.flatten(c)",
+"a.map { |b| b }.flatten(c.d)",
+"a.map(&:b).flatten!",
+"a.map(&:b).flatten([])",
+""],
+"offenses": [
+{"at":[1,3,1,23,21],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`. Beware, `flat_map` only flattens 1 level and `flatten` can be used to flatten multiple levels.","correctable":false},
+{"at":[2,3,2,26,24],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`.","correctable":true,"safe":true,"edits":[[26,29,"flat_map"],[39,50,""]]},
+{"at":[4,3,4,28,26],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`. Beware, `flat_map` only flattens 1 level and `flatten` can be used to flatten multiple levels.","correctable":false},
+{"at":[5,3,5,26,24],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`. Beware, `flat_map` only flattens 1 level and `flatten` can be used to flatten multiple levels.","correctable":false},
+{"at":[7,3,7,19,17],"severity":"convention","message":"Use `flat_map` instead of `map...flatten!`. Beware, `flat_map` only flattens 1 level and `flatten` can be used to flatten multiple levels.","correctable":false},
+{"at":[8,3,8,22,20],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`. Beware, `flat_map` only flattens 1 level and `flatten` can be used to flatten multiple levels.","correctable":false}]},
+{"spec": "ours/Performance/FlatMap.rb:30", "ruby": "3.4",
+"source": [
+"a.map(&:b).flatten(1r)",
+"a.map(&:b).flatten(1.0r)",
+"a.map(&:b).flatten(2r)",
+""],
+"offenses": [
+{"at":[1,3,1,22,20],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`.","correctable":true,"safe":true,"edits":[[2,5,"flat_map"],[10,22,""]]},
+{"at":[2,3,2,24,22],"severity":"convention","message":"Use `flat_map` instead of `map...flatten`.","correctable":true,"safe":true,"edits":[[25,28,"flat_map"],[33,47,""]]}]}
+]
+}

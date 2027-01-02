@@ -168,6 +168,36 @@ pub(super) const INDENTED_RANGE: &str = "a beginless range at the start of a sta
 /// A difference only in where a token is.
 pub(super) const BARE_BACKSLASH: &str = "a line with only a backslash";
 
+/// `\é`, where the parser gem keeps the backslash.
+fn has_escape_beyond_ascii(regexp: &[u8]) -> bool {
+    let mut bytes = regexp.iter();
+    while bytes.any(|&byte| byte == b'\\') {
+        if bytes.next().is_some_and(|byte| !byte.is_ascii()) {
+            return true;
+        }
+    }
+    false
+}
+
+/// The regexp's text with the backslashes of its `\é`. All else beyond ASCII is in both.
+fn with_escapes(text: &[u8], code: &[u8]) -> Vec<u8> {
+    let starts_character = |byte: u8| byte >= 0xc0;
+    let mut is_escaped = false;
+    let mut escapes = code.iter().filter_map(|&byte| {
+        let was_escaped = is_escaped;
+        is_escaped = byte == b'\\' && !was_escaped;
+        starts_character(byte).then_some(was_escaped)
+    });
+    let mut kept = Vec::with_capacity(code.len());
+    for &byte in text {
+        if starts_character(byte) && escapes.next() == Some(true) {
+            kept.push(b'\\');
+        }
+        kept.push(byte);
+    }
+    kept
+}
+
 /// Whether the newline of the statement above is a token on a line with only a backslash.
 /// `last_token_start` knows it between code and a comment.
 fn has_bare_backslash(source: &[u8]) -> bool {
@@ -243,6 +273,24 @@ fn is_signed_number(call: prism::Call<'_>, source: &[u8]) -> bool {
     sign.end < number
         && matches!(&source[sign.start as usize..sign.end as usize], b"-" | b"+")
         && source[number as usize].is_ascii_digit()
+}
+
+/// `- # a` with a number or name on the next line: the parser gem has the comment twice.
+fn has_comment_after_sign(call: prism::Call<'_>, source: &[u8]) -> bool {
+    let (Some(sign), Some(on)) = (call.message_loc(), call.receiver()) else {
+        return false;
+    };
+    let (sign, number) = (sign.end as usize, on.span().start as usize);
+    sign < number
+        && matches!(source[sign - 1], b'-' | b'+')
+        && source[sign..number].trim_ascii_start().starts_with(b"#")
+}
+
+/// Whether what follows `a..` would take it as an operand, which the parser gem doesn't allow.
+fn is_operand(after: &[u8]) -> bool {
+    let after = after.trim_ascii_start();
+    let operators: [&[u8]; 9] = [b"&&", b"||", b"==", b"!=", b"=~", b"!~", b"<=", b">", b"^"];
+    operators.iter().any(|operator| after.starts_with(operator))
 }
 
 /// `nil!=a`, where the parser gem takes `nil` for a method.
@@ -1746,6 +1794,9 @@ impl<'t> Lower<'t> {
         if self.version.is_before_prism() && is_signed_number(node, self.source) {
             self.since(PRISM, "a number with a space after its sign");
         }
+        if self.version.is_before_prism() && has_comment_after_sign(node, self.source) {
+            self.since(PRISM, "a comment after a sign");
+        }
         if self.version.is_before_prism() && follows_keyword(node, self.source) {
             self.since(PRISM, "`!=` right after a keyword or constant");
         }
@@ -2337,6 +2388,9 @@ impl<'t> Lower<'t> {
         };
         if right.is_none() {
             self.since(RubyVersion(2, 6), "an endless range");
+            if self.version.is_before_prism() && is_operand(&self.source[operator.end as usize..]) {
+                self.since(PRISM, "an operator after an endless range");
+            }
         }
         if left.is_none() {
             self.since(RubyVersion(2, 7), "a beginless range");
@@ -3036,6 +3090,11 @@ impl<'t> Lower<'t> {
     fn regexp(&mut self, begin: Span, value: &[u8], at: Span, closing: Span) -> Id {
         let (id, end) = self.open_regexp(begin, closing);
         if !at.is_empty() {
+            let code = self.slice(at);
+            let value = match self.version.is_before_prism() && has_escape_beyond_ascii(code) {
+                true => &*with_escapes(value, code),
+                false => value,
+            };
             self.content(value, at, self.slice(begin), &mut Run::default());
         }
         self.close_regexp(id, begin, end, closing)
@@ -3046,6 +3105,10 @@ impl<'t> Lower<'t> {
             self.differs.get_or_insert("an invalid regexp");
         }
         let (id, end) = self.open_regexp(begin, closing);
+        let inside = self.slice(Span::new(begin.end, end.start));
+        if self.version.is_before_prism() && has_escape_beyond_ascii(inside) {
+            self.since(PRISM, "an escape beyond ASCII next to an interpolation");
+        }
         self.parts(parts, self.slice(begin));
         self.close_regexp(id, begin, end, closing)
     }

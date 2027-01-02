@@ -1,0 +1,296 @@
+{
+"cop": "Performance/MapCompact",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "performance/map_compact_spec.rb:5", "ruby": "2.7",
+"source": [
+"collection.map(&:do_something).compact",
+""],
+"corrected": [
+"collection.filter_map(&:do_something)",
+""],
+"offenses": [{"at":[1,12,1,38,27],"severity":"convention","message":"Use `filter_map` instead.","correctable":true,"safe":false,"edits":[[11,14,"filter_map"],[30,31,""],[31,38,""]]}]},
+{"spec": "performance/map_compact_spec.rb:16", "ruby": "2.7",
+"source": [
+"collection&.map(&:do_something).compact",
+""],
+"corrected": [
+"collection&.filter_map(&:do_something)",
+""],
+"offenses": [{"at":[1,13,1,39,27],"severity":"convention","message":"Use `filter_map` instead.","correctable":true,"safe":false,"edits":[[12,15,"filter_map"],[31,32,""],[32,39,""]]}]},
+{"spec": "performance/map_compact_spec.rb:27", "ruby": "2.7",
+"source": [
+"collection&.map(&:do_something)&.compact",
+""],
+"corrected": [
+"collection&.filter_map(&:do_something)",
+""],
+"offenses": [{"at":[1,13,1,40,28],"severity":"convention","message":"Use `filter_map` instead.","correctable":true,"safe":false,"edits":[[12,15,"filter_map"],[31,33,""],[33,40,""]]}]},
+{"spec": "performance/map_compact_spec.rb:38", "ruby": "2.7",
+"source": [
+"collection.map { |item| item.do_something }.compact",
+""],
+"corrected": [
+"collection.filter_map { |item| item.do_something }",
+""],
+"offenses": [{"at":[1,12,1,51,40],"severity":"convention","message":"Use `filter_map` instead.","correctable":true,"safe":false,"edits":[[11,14,"filter_map"],[43,44,""],[44,51,""]]}]},
+{"spec": "performance/map_compact_spec.rb:49", "ruby": "2.7",
+"source": [
+"collection&.map { |item| item.do_something }.compact",
+""],
+"corrected": [
+"collection&.filter_map { |item| item.do_something }",
+""],
+"offenses": [{"at":[1,13,1,52,40],"severity":"convention","message":"Use `filter_map` instead.","correctable":true,"safe":false,"edits":[[12,15,"filter_map"],[44,45,""],[45,52,""]]}]},
+{"spec": "performance/map_compact_spec.rb:60", "ruby": "2.7",
+"source": [
+"collection&.map { |item| item.do_something }&.compact",
+""],
+"corrected": [
+"collection&.filter_map { |item| item.do_something }",
+""],
+"offenses": [{"at":[1,13,1,53,41],"severity":"convention","message":"Use `filter_map` instead.","correctable":true,"safe":false,"edits":[[12,15,"filter_map"],[44,46,""],[46,53,""]]}]},
+{"spec": "performance/map_compact_spec.rb:71", "ruby": "2.7",
+"source": [
+"collection.collect(&:do_something).compact",
+""],
+"corrected": [
+"collection.filter_map(&:do_something)",
+""],
+"offenses": [{"at":[1,12,1,42,31],"severity":"convention","message":"Use `filter_map` instead.","correctable":true,"safe":false,"edits":[[11,18,"filter_map"],[34,35,""],[35,42,""]]}]},
+{"spec": "performance/map_compact_spec.rb:82", "ruby": "2.7",
+"source": [
+"collection.collect { |item| item.do_something }.compact",
+""],
+"corrected": [
+"collection.filter_map { |item| item.do_something }",
+""],
+"offenses": [{"at":[1,12,1,55,44],"severity":"convention","message":"Use `filter_map` instead.","correctable":true,"safe":false,"edits":[[11,18,"filter_map"],[47,48,""],[48,55,""]]}]},
+{"spec": "performance/map_compact_spec.rb:93", "ruby": "2.7",
+"source": [
+"collection.map(&:do_something).compact.first",
+""],
+"corrected": [
+"collection.filter_map(&:do_something).first",
+""],
+"offenses": [{"at":[1,12,1,38,27],"severity":"convention","message":"Use `filter_map` instead.","correctable":true,"safe":false,"edits":[[11,14,"filter_map"],[30,31,""],[31,38,""]]}]},
+{"spec": "performance/map_compact_spec.rb:104", "ruby": "2.7",
+"source": [
+"collection",
+"  .map(&:do_something)",
+"  .compact",
+"  .first",
+""],
+"corrected": [
+"collection",
+"  .filter_map(&:do_something)",
+"  .first",
+""],
+"offenses": [{"at":[2,4,3,10,30],"severity":"convention","message":"Use `filter_map` instead.","correctable":true,"safe":false,"edits":[[14,17,"filter_map"],[34,45,""]]}]},
+{"spec": "performance/map_compact_spec.rb:120", "ruby": "2.7",
+"source": [
+"collection.",
+"  map(&:do_something).",
+"  compact.",
+"  first",
+""],
+"corrected": [
+"collection.",
+"  filter_map(&:do_something).",
+"  first",
+""],
+"offenses": [{"at":[2,3,3,9,30],"severity":"convention","message":"Use `filter_map` instead.","correctable":true,"safe":false,"edits":[[14,17,"filter_map"],[35,46,""]]}]},
+{"spec": "performance/map_compact_spec.rb:137", "ruby": "2.7",
+"source": [
+"collection.map(&:do_something).compact",
+"  .first",
+""],
+"corrected": [
+"collection.filter_map(&:do_something)",
+"  .first",
+""],
+"offenses": [{"at":[1,12,1,38,27],"severity":"convention","message":"Use `filter_map` instead.","correctable":true,"safe":false,"edits":[[11,14,"filter_map"],[30,31,""],[31,38,""]]}]},
+{"spec": "performance/map_compact_spec.rb:151", "ruby": "2.7",
+"source": [
+"collection",
+"  .map(&:do_something).compact",
+"  .first",
+""],
+"corrected": [
+"collection",
+"  .filter_map(&:do_something)",
+"  .first",
+""],
+"offenses": [{"at":[2,4,2,30,27],"severity":"convention","message":"Use `filter_map` instead.","correctable":true,"safe":false,"edits":[[14,17,"filter_map"],[33,34,""],[34,41,""]]}]},
+{"spec": "performance/map_compact_spec.rb:167", "ruby": "2.7",
+"source": [
+"foo[1] ||= collection",
+"           .map(&:do_something).compact",
+""],
+"corrected": [
+"foo[1] ||= collection",
+"           .filter_map(&:do_something)",
+""],
+"offenses": [{"at":[2,13,2,39,27],"severity":"convention","message":"Use `filter_map` instead.","correctable":true,"safe":false,"edits":[[34,37,"filter_map"],[53,54,""],[54,61,""]]}]},
+{"spec": "performance/map_compact_spec.rb:180", "ruby": "2.7",
+"source": [
+"collection.map { |item| item.do_something }.compact.first",
+""],
+"corrected": [
+"collection.filter_map { |item| item.do_something }.first",
+""],
+"offenses": [{"at":[1,12,1,51,40],"severity":"convention","message":"Use `filter_map` instead.","correctable":true,"safe":false,"edits":[[11,14,"filter_map"],[43,44,""],[44,51,""]]}]},
+{"spec": "performance/map_compact_spec.rb:191", "ruby": "2.7",
+"source": [
+"collection",
+"  .map { |item| item.do_something }",
+"  .compact",
+"  .first",
+""],
+"corrected": [
+"collection",
+"  .filter_map { |item| item.do_something }",
+"  .first",
+""],
+"offenses": [{"at":[2,4,3,10,43],"severity":"convention","message":"Use `filter_map` instead.","correctable":true,"safe":false,"edits":[[14,17,"filter_map"],[47,58,""]]}]},
+{"spec": "performance/map_compact_spec.rb:207", "ruby": "2.7",
+"source": [
+"collection.",
+"  map { |item| item.do_something }.",
+"  compact.",
+"  first",
+""],
+"corrected": [
+"collection.",
+"  filter_map { |item| item.do_something }.",
+"  first",
+""],
+"offenses": [{"at":[2,3,3,9,43],"severity":"convention","message":"Use `filter_map` instead.","correctable":true,"safe":false,"edits":[[14,17,"filter_map"],[48,59,""]]}]},
+{"spec": "performance/map_compact_spec.rb:223", "ruby": "2.7",
+"source": [
+"collection.map { |item| item.do_something }.compact",
+"  .first",
+""],
+"corrected": [
+"collection.filter_map { |item| item.do_something }",
+"  .first",
+""],
+"offenses": [{"at":[1,12,1,51,40],"severity":"convention","message":"Use `filter_map` instead.","correctable":true,"safe":false,"edits":[[11,14,"filter_map"],[43,44,""],[44,51,""]]}]},
+{"spec": "performance/map_compact_spec.rb:237", "ruby": "2.7",
+"source": [
+"collection",
+"  .map { |item| item.do_something }.compact",
+"  .first",
+""],
+"corrected": [
+"collection",
+"  .filter_map { |item| item.do_something }",
+"  .first",
+""],
+"offenses": [{"at":[2,4,2,43,40],"severity":"convention","message":"Use `filter_map` instead.","correctable":true,"safe":false,"edits":[[14,17,"filter_map"],[46,47,""],[47,54,""]]}]},
+{"spec": "performance/map_compact_spec.rb:252", "ruby": "2.7",
+"source": [
+"collection.map { |item|",
+"}.compact",
+""],
+"corrected": [
+"collection.filter_map { |item|",
+"}",
+""],
+"offenses": [{"at":[1,12,2,9,22],"severity":"convention","message":"Use `filter_map` instead.","correctable":true,"safe":false,"edits":[[11,14,"filter_map"],[25,26,""],[26,33,""]]}]},
+{"spec": "performance/map_compact_spec.rb:265", "ruby": "2.7",
+"source": [
+"collection.map { |item|",
+"}.compact.do_something",
+""],
+"corrected": [
+"collection.filter_map { |item|",
+"}.do_something",
+""],
+"offenses": [{"at":[1,12,2,9,22],"severity":"convention","message":"Use `filter_map` instead.","correctable":true,"safe":false,"edits":[[11,14,"filter_map"],[25,26,""],[26,33,""]]}]},
+{"spec": "performance/map_compact_spec.rb:278", "ruby": "2.7",
+"source": [
+"do_something(",
+"  collection.map { |item|",
+"  }.compact",
+")",
+""],
+"corrected": [
+"do_something(",
+"  collection.filter_map { |item|",
+"  }",
+")",
+""],
+"offenses": [{"at":[2,14,3,11,24],"severity":"convention","message":"Use `filter_map` instead.","correctable":true,"safe":false,"edits":[[27,30,"filter_map"],[43,44,""],[44,51,""]]}]},
+{"spec": "performance/map_compact_spec.rb:295", "ruby": "2.7",
+"source": [
+"ret = collection.map do |item|",
+"end.compact",
+""],
+"corrected": [
+"ret = collection.filter_map do |item|",
+"end",
+""],
+"offenses": [{"at":[1,18,2,11,25],"severity":"convention","message":"Use `filter_map` instead.","correctable":true,"safe":false,"edits":[[17,20,"filter_map"],[34,35,""],[35,42,""]]}]},
+{"spec": "performance/map_compact_spec.rb:308", "ruby": "2.7",
+"source": [
+"object.new_collection = collection.map do |item|",
+"end.compact",
+""],
+"corrected": [
+"object.new_collection = collection.filter_map do |item|",
+"end",
+""],
+"offenses": [{"at":[1,36,2,11,25],"severity":"convention","message":"Use `filter_map` instead.","correctable":true,"safe":false,"edits":[[35,38,"filter_map"],[52,53,""],[53,60,""]]}]},
+{"spec": "performance/map_compact_spec.rb:321", "ruby": "2.7",
+"source": [
+"collection.map(&:do_something).compact!",
+""],
+"offenses": []},
+{"spec": "performance/map_compact_spec.rb:327", "ruby": "2.7",
+"source": [
+"collection.map { |item| item.do_something }.compact!",
+""],
+"offenses": []},
+{"spec": "performance/map_compact_spec.rb:333", "ruby": "2.7",
+"source": [
+"collection.collect(&:do_something).compact!",
+""],
+"offenses": []},
+{"spec": "performance/map_compact_spec.rb:339", "ruby": "2.7",
+"source": [
+"collection.collect { |item| item.do_something }.compact!",
+""],
+"offenses": []},
+{"spec": "performance/map_compact_spec.rb:345", "ruby": "2.7",
+"source": [
+"collection.compact.map(&:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/map_compact_spec.rb:351", "ruby": "2.7",
+"source": [
+"collection.not_map_method(&:do_something).compact",
+""],
+"offenses": []},
+{"spec": "performance/map_compact_spec.rb:357", "ruby": "2.7",
+"source": [
+"collection.filter_map(&:do_something)",
+""],
+"offenses": []},
+{"spec": "performance/map_compact_spec.rb:365", "ruby": "2.6",
+"source": [
+"collection.map(&:do_something).compact",
+""],
+"offenses": []},
+{"spec": "performance/map_compact_spec.rb:371", "ruby": "2.6",
+"source": [
+"collection.map { |item| item.do_something }.compact",
+""],
+"offenses": []}
+]
+}

@@ -1,0 +1,123 @@
+{
+"cop": "Performance/RedundantStringChars",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "performance/redundant_string_chars_spec.rb:4", "ruby": "2.7",
+"source": [
+"str.chars[0..2]",
+""],
+"corrected": [
+"str[0..2].chars",
+""],
+"offenses": [{"at":[1,5,1,15,11],"severity":"convention","message":"Use `[0..2].chars` instead of `chars[0..2]`.","correctable":true,"safe":true,"edits":[[3,15,"[0..2].chars"]]}]},
+{"spec": "performance/redundant_string_chars_spec.rb:15", "ruby": "2.7",
+"source": [
+"str.chars.slice(0..2)",
+""],
+"corrected": [
+"str[0..2].chars",
+""],
+"offenses": [{"at":[1,5,1,21,17],"severity":"convention","message":"Use `[0..2].chars` instead of `chars.slice(0..2)`.","correctable":true,"safe":true,"edits":[[3,21,"[0..2].chars"]]}]},
+{"spec": "performance/redundant_string_chars_spec.rb:26", "ruby": "2.7",
+"source": [
+"str.chars.first",
+""],
+"corrected": [
+"str[0]",
+""],
+"offenses": [{"at":[1,5,1,15,11],"severity":"convention","message":"Use `[0]` instead of `chars.first`.","correctable":true,"safe":true,"edits":[[3,15,"[0]"]]}]},
+{"spec": "performance/redundant_string_chars_spec.rb:37", "ruby": "2.7",
+"source": [
+"str.chars[0]",
+""],
+"corrected": [
+"str[0]",
+""],
+"offenses": [{"at":[1,5,1,12,8],"severity":"convention","message":"Use `[0]` instead of `chars[0]`.","correctable":true,"safe":true,"edits":[[3,12,"[0]"]]}]},
+{"spec": "performance/redundant_string_chars_spec.rb:48", "ruby": "2.7",
+"source": [
+"str.chars[42]",
+""],
+"corrected": [
+"str[42]",
+""],
+"offenses": [{"at":[1,5,1,13,9],"severity":"convention","message":"Use `[42]` instead of `chars[42]`.","correctable":true,"safe":true,"edits":[[3,13,"[42]"]]}]},
+{"spec": "performance/redundant_string_chars_spec.rb:59", "ruby": "2.7",
+"source": [
+"str.chars.first(2)",
+""],
+"corrected": [
+"str[0...2].chars",
+""],
+"offenses": [{"at":[1,5,1,18,14],"severity":"convention","message":"Use `[0...2].chars` instead of `chars.first(2)`.","correctable":true,"safe":true,"edits":[[3,18,"[0...2].chars"]]}]},
+{"spec": "performance/redundant_string_chars_spec.rb:70", "ruby": "2.7",
+"source": [
+"str.chars.last",
+""],
+"corrected": [
+"str[-1]",
+""],
+"offenses": [{"at":[1,5,1,14,10],"severity":"convention","message":"Use `[-1]` instead of `chars.last`.","correctable":true,"safe":true,"edits":[[3,14,"[-1]"]]}]},
+{"spec": "performance/redundant_string_chars_spec.rb:81", "ruby": "2.7",
+"source": [
+"str.chars.last(2)",
+""],
+"offenses": []},
+{"spec": "performance/redundant_string_chars_spec.rb:87", "ruby": "2.7",
+"source": [
+"str.chars.take(2)",
+""],
+"corrected": [
+"str[0...2].chars",
+""],
+"offenses": [{"at":[1,5,1,17,13],"severity":"convention","message":"Use `[0...2].chars` instead of `chars.take(2)`.","correctable":true,"safe":true,"edits":[[3,17,"[0...2].chars"]]}]},
+{"spec": "performance/redundant_string_chars_spec.rb:98", "ruby": "2.7",
+"source": [
+"str.chars.drop(2)",
+""],
+"offenses": []},
+{"spec": "performance/redundant_string_chars_spec.rb:104", "ruby": "2.7",
+"source": [
+"str.chars.length",
+""],
+"corrected": [
+"str.length",
+""],
+"offenses": [{"at":[1,5,1,16,12],"severity":"convention","message":"Use `.length` instead of `chars.length`.","correctable":true,"safe":true,"edits":[[3,16,".length"]]}]},
+{"spec": "performance/redundant_string_chars_spec.rb:115", "ruby": "2.7",
+"source": [
+"str.chars.size",
+""],
+"corrected": [
+"str.size",
+""],
+"offenses": [{"at":[1,5,1,14,10],"severity":"convention","message":"Use `.size` instead of `chars.size`.","correctable":true,"safe":true,"edits":[[3,14,".size"]]}]},
+{"spec": "performance/redundant_string_chars_spec.rb:126", "ruby": "2.7",
+"source": [
+"str.chars.empty?",
+""],
+"corrected": [
+"str.empty?",
+""],
+"offenses": [{"at":[1,5,1,16,12],"severity":"convention","message":"Use `.empty?` instead of `chars.empty?`.","correctable":true,"safe":true,"edits":[[3,16,".empty?"]]}]},
+{"spec": "performance/redundant_string_chars_spec.rb:137", "ruby": "2.7",
+"source": [
+"str.chars[0, 2]",
+""],
+"offenses": []},
+{"spec": "performance/redundant_string_chars_spec.rb:143", "ruby": "2.7",
+"source": [
+"str.chars.max",
+""],
+"offenses": []},
+{"spec": "performance/redundant_string_chars_spec.rb:149", "ruby": "2.7",
+"source": [
+"chars.size",
+""],
+"offenses": []}
+]
+}

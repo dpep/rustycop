@@ -25,6 +25,17 @@
 "# rubocop:enable Layout/LineLength,Layout/LineLength",
 "  ## rubocop : enable   Style/For , Style/Not",
 ""],
+"offenses": []},
+{"spec": "ours/Lint/RedundantCopEnableDirective.rb:13", "ruby": "3.4",
+"source": [
+"# rubocop:disable Layout/LineLength",
+"a\\",
+"=begin",
+"=end",
+"# rubocop:enable Layout/LineLength",
+"b",
+"# rubocop:enable Layout/LineLength",
+""],
 "offenses": []}
 ]
 }

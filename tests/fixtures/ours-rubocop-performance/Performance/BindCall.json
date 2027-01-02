@@ -1,0 +1,36 @@
+{
+"cop": "Performance/BindCall",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Performance/BindCall.rb:1", "ruby": "3.4",
+"source": [
+"a.method(:b).bind(c).call",
+"a.bind(c).call(d, *e, f: 1, &g)",
+"a.bind(c).call { |x| x }",
+"bind(c).call 1",
+"a.bind(c, d).call",
+"a.bind.call",
+"a.bind(c)&.call",
+"a&.bind(c).call",
+"a.bind(c).(1)",
+"a.bind(c)::call(1)",
+"a",
+"  .bind(c)",
+"  .call(",
+"    1",
+"  )",
+""],
+"offenses": [
+{"at":[1,14,1,25,12],"severity":"convention","message":"Use `bind_call(c)` instead of `bind(c).call()`.","correctable":true,"safe":true,"edits":[[13,25,"bind_call(c)"]]},
+{"at":[2,3,2,31,29],"severity":"convention","message":"Use `bind_call(c, d, *e, f: 1, &g)` instead of `bind(c).call(d, *e, f: 1, &g)`.","correctable":true,"safe":true,"edits":[[28,57,"bind_call(c, d, *e, f: 1, &g)"]]},
+{"at":[3,3,3,14,12],"severity":"convention","message":"Use `bind_call(c)` instead of `bind(c).call()`.","correctable":true,"safe":true,"edits":[[60,72,"bind_call(c)"]]},
+{"at":[4,1,4,14,14],"severity":"convention","message":"Use `bind_call(c, 1)` instead of `bind(c).call(1)`.","correctable":true,"safe":true,"edits":[[83,97,"bind_call(c, 1)"]]},
+{"at":[9,3,9,13,11],"severity":"convention","message":"Use `bind_call(c, 1)` instead of `bind(c).call(1)`.","correctable":true,"safe":true,"edits":[[162,173,"bind_call(c, 1)"]]},
+{"at":[10,3,10,18,16],"severity":"convention","message":"Use `bind_call(c, 1)` instead of `bind(c).call(1)`.","correctable":true,"safe":true,"edits":[[176,192,"bind_call(c, 1)"]]},
+{"at":[12,4,15,3,26],"severity":"convention","message":"Use `bind_call(c, 1)` instead of `bind(c).call(1)`.","correctable":true,"safe":true,"edits":[[198,224,"bind_call(c, 1)"]]}]}
+]
+}

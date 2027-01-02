@@ -1,0 +1,26 @@
+{
+"cop": "Performance/UriDefaultParser",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "performance/uri_default_parser_spec.rb:4", "ruby": "2.7",
+"source": [
+"URI::Parser.new.make_regexp",
+""],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Use `URI::DEFAULT_PARSER` instead of `URI::Parser.new`.","correctable":true,"safe":true,"edits":[[0,15,"URI::DEFAULT_PARSER"]]}]},
+{"spec": "performance/uri_default_parser_spec.rb:11", "ruby": "2.7",
+"source": [
+"::URI::Parser.new.make_regexp",
+""],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `::URI::DEFAULT_PARSER` instead of `::URI::Parser.new`.","correctable":true,"safe":true,"edits":[[0,17,"::URI::DEFAULT_PARSER"]]}]},
+{"spec": "performance/uri_default_parser_spec.rb:18", "ruby": "2.7",
+"source": ["URI::Parser.new.make_regexp"],
+"offenses": [{"at":[1,1,1,15,15],"severity":"convention","message":"Use `URI::DEFAULT_PARSER` instead of `URI::Parser.new`.","correctable":true,"safe":true,"edits":[[0,15,"URI::DEFAULT_PARSER"]]}]},
+{"spec": "performance/uri_default_parser_spec.rb:24", "ruby": "2.7",
+"source": ["::URI::Parser.new.make_regexp"],
+"offenses": [{"at":[1,1,1,17,17],"severity":"convention","message":"Use `::URI::DEFAULT_PARSER` instead of `::URI::Parser.new`.","correctable":true,"safe":true,"edits":[[0,17,"::URI::DEFAULT_PARSER"]]}]}
+]
+}

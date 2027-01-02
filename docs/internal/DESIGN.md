@@ -612,12 +612,13 @@ When Claude is done (`Stop`), the files that it edited get the full check:
 
 1. **The rest of RuboCop's cops**, in batches grouped by shared helper. [port-order.tsv](research/port-order.tsv) ranks
    cops by their share of RuboCop's time, those that are ported included.
-2. **Cops of plugin gems**: rubocop-rspec first, then rails and performance, each for the versions that were compared
-   (D13).
+2. **Cops of plugin gems**: the rest of rubocop-rspec and rubocop-rails, each for the versions that were compared (D13).
+   rubocop-performance is complete.
 3. **A first run without Ruby** where the project's Ruby can't matter: the lockfile has pairs of versions that were
    compared, from rubygems.org; `plugins` names those gems alone; nothing has `require`, `inherit_gem`, ERB or `-r`; all
    enabled cops are native; and each gem's default config can be read. A digest of the installed gem's code has to say
-   that nobody edited it, which Ruby says now.
+   that nobody edited it, which Ruby says now: it starts once in each project with a plugin, even if all cops are ours,
+   and no more after edits. Without plugins and with our cops alone, it doesn't start.
    Until then a file costs Ruby's reading, parsing and AST as soon as one of its cops is RuboCop's, and no port shortens
    that. Where that is most of a first run, as on discourse, the last cop ported for a file counts for more than all
    before it. Where hundreds of cops run in Ruby, as on mastodon, each port counts.

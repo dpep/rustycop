@@ -1,0 +1,27 @@
+{
+"cop": "Performance/OpenStruct",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "performance/open_struct_spec.rb:4", "ruby": "2.7",
+"source": [
+"OpenStruct.new(key: \"value\")",
+""],
+"offenses": [{"at":[1,12,1,14,3],"severity":"convention","message":"Consider using `Struct` over `OpenStruct` to optimize the performance.","correctable":false}]},
+{"spec": "performance/open_struct_spec.rb:11", "ruby": "2.7",
+"source": [
+"::OpenStruct.new(key: \"value\")",
+""],
+"offenses": [{"at":[1,14,1,16,3],"severity":"convention","message":"Consider using `Struct` over `OpenStruct` to optimize the performance.","correctable":false}]},
+{"spec": "performance/open_struct_spec.rb:18", "ruby": "2.7",
+"source": [
+"MyStruct = Struct.new(:key)",
+"MyStruct.new('value')",
+""],
+"offenses": []}
+]
+}
