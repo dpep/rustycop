@@ -240,7 +240,9 @@ pub fn to_string_literal(text: &str) -> String {
     let is_plain =
         |byte: u8| matches!(byte, b' '..=b'~') && !matches!(byte, b'"' | b'#' | b'\'' | b'\\');
     if text.bytes().all(is_plain) {
-        return ["'", text, "'"].concat();
+        let mut literal = String::with_capacity(text.len() + 2);
+        literal.extend(["'", text, "'"]);
+        return literal;
     }
     let inspected = inspect(text);
     let inside = inspected[1..inspected.len() - 1].replace("\\\"", "\"");

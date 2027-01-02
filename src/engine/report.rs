@@ -131,32 +131,36 @@ pub(crate) fn reported(
     found: impl Iterator<Item = Found>,
 ) -> Vec<Reported> {
     let mut chars = source.char_cursor();
-    let mut offenses: Vec<Reported> = found
-        .map(|found| {
-            let cop = &cops[found.cop];
-            let correctable = found.fix.is_some() && cop.corrects();
-            let fix = found.fix.filter(|_| !cop.hides_fixes());
-            let correction = fix.map(|edits| Correction {
-                safe: cop.is_safe(),
-                edits: edits
-                    .into_iter()
-                    .map(|(at, replacement)| Edit {
-                        at: Location::new(source, &mut chars, at),
-                        replacement,
-                    })
-                    .collect(),
-            });
-            Reported {
-                cop: cop.name().clone(),
-                message: found.message,
-                severity: found.severity,
-                at: location(source, &mut chars, found.at),
-                suppressed: found.suppressed,
-                correctable,
-                correction,
-            }
-        })
-        .collect();
+    let mut offenses: Vec<Reported> = Vec::with_capacity(found.size_hint().1.unwrap_or(0));
+    offenses.extend(found.map(|found| {
+        let cop = &cops[found.cop];
+        let whole = location(source, &mut chars, found.at);
+        let correctable = found.fix.is_some() && cop.corrects();
+        let fix = found.fix.filter(|_| !cop.hides_fixes());
+        let correction = fix.map(|edits| Correction {
+            safe: cop.is_safe(),
+            edits: edits
+                .into_iter()
+                .map(|(at, replacement)| Edit {
+                    // Most fixes replace just what the offense is at.
+                    at: match found.at == Some(at) {
+                        true => whole,
+                        false => Location::new(source, &mut chars, at),
+                    },
+                    replacement,
+                })
+                .collect(),
+        });
+        Reported {
+            cop: cop.name().clone(),
+            message: found.message,
+            severity: found.severity,
+            at: whole,
+            suppressed: found.suppressed,
+            correctable,
+            correction,
+        }
+    }));
     sort(&mut offenses);
     offenses
 }
