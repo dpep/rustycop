@@ -428,6 +428,7 @@ def try_out(number):
     (gems / "Gemfile").write_text(f"""source 'https://rubygems.org'
 gem 'rubocop', '{number}'
 gem 'rubocop-rails'
+gem 'rubocop-rspec'
 gem 'rubocop-md'
 gem 'rubocop-performance'
 """)
