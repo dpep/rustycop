@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### Native cops
+
+- 30 cops that `NewCops: enable` turns on, 66 of 163 so far: `Layout/EmptyLinesAfterModuleInclusion`,
+  `Lint/DuplicateSetElement`, `Lint/EmptyBlock`, `Lint/LiteralAssignmentInCondition`, `Lint/NoReturnInBeginEndBlocks`,
+  `Lint/OrAssignmentToConstant`, `Lint/UnexpectedBlockArity`, `Lint/UnmodifiedReduceAccumulator`,
+  `Naming/BlockForwarding`, `Security/CompoundHash`, `Style/ComparableClamp`, `Style/EmptyClassDefinition`,
+  `Style/EmptyHeredoc`, `Style/EndlessMethod`, `Style/FetchEnvVar`, `Style/IfWithBooleanLiteralBranches`,
+  `Style/ItBlockParameter`, `Style/NegatedIfElseCondition`, `Style/NegativeArrayIndex`, `Style/NilLambda`,
+  `Style/ObjectThen`, `Style/OpenStructUse`, `Style/PartitionInsteadOfDoubleSelect`, `Style/QuotedSymbols`,
+  `Style/RedundantArrayConstructor`, `Style/RedundantDoubleSplatHashBraces`, `Style/RedundantInterpolationUnfreeze`,
+  `Style/RedundantMinMaxBy`, `Style/ReturnNilInPredicateMethodDefinition` and `Style/SingleLineDoEndBlock`.
+
 ## 0.0.3 (2027-01-02)
 
 ### New

@@ -24,16 +24,8 @@ impl FrozenStringLiteral {
 
     /// `frozen_string_literal?`
     pub fn is_frozen(self, node: Node<'_>, cx: &mut Cx<'_>) -> bool {
-        use Kind::*;
-        let may_be_frozen = match node.kind() {
-            Str => true,
-            Dstr if self.with_interpolation => true,
-            Dstr if node.is_heredoc() => node.children().all(|part| part.kind() == Str),
-            Dstr => !node
-                .descendants()
-                .any(|n| n.is_any(&[Begin, Ivar, Cvar, Gvar])),
-            _ => false,
-        };
+        let may_be_frozen =
+            node.kind() == Kind::Dstr && self.with_interpolation || is_uninterpolated(node);
         may_be_frozen && self.is_enabled(cx)
     }
 
@@ -49,5 +41,17 @@ impl FrozenStringLiteral {
         comment
             .and_then(|comment| comment.0)
             .unwrap_or(self.by_default)
+    }
+}
+
+/// `uninterpolated_string?` or `uninterpolated_heredoc?`
+pub fn is_uninterpolated(node: Node<'_>) -> bool {
+    use Kind::*;
+    match node.kind() {
+        Str => true,
+        Dstr => !node
+            .descendants()
+            .any(|n| n.is_any(&[Begin, Ivar, Cvar, Gvar])),
+        _ => false,
     }
 }

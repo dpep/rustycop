@@ -1,0 +1,317 @@
+{
+"cop": "Naming/BlockForwarding",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"EnforcedStyle": "anonymous",
+"SupportedStyles": ["anonymous","explicit"],
+"BlockForwardingName": "block",
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Naming/BlockForwarding.rb:1", "ruby": "3.3",
+"source": [
+"def a(&b)",
+"  c(&b)",
+"end"],
+"offenses": [
+{"at":[2,5,2,6,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[14,16,"&"]]},
+{"at":[1,7,1,8,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[6,8,"&"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:2", "ruby": "3.3",
+"source": ["def a(&b); end"],
+"offenses": [{"at":[1,7,1,8,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[6,8,"&"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:3", "ruby": "3.3",
+"source": ["def a(&b) = b(&b)"],
+"offenses": [
+{"at":[1,15,1,16,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[14,16,"&"]]},
+{"at":[1,7,1,8,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[6,8,"&"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:4", "ruby": "3.3",
+"source": [
+"def a(&b)",
+"  c { d(&b) }",
+"end"],
+"offenses": []},
+{"spec": "ours/Naming/BlockForwarding.rb:5", "ruby": "3.3",
+"source": [
+"def a(&b)",
+"  b.call",
+"end"],
+"offenses": []},
+{"spec": "ours/Naming/BlockForwarding.rb:6", "ruby": "3.3",
+"source": [
+"def a(&b)",
+"  b = 1",
+"  c(&b)",
+"end"],
+"offenses": []},
+{"spec": "ours/Naming/BlockForwarding.rb:7", "ruby": "3.3",
+"source": [
+"def a(&b)",
+"  b ||= 1",
+"end"],
+"offenses": []},
+{"spec": "ours/Naming/BlockForwarding.rb:8", "ruby": "3.3",
+"source": [
+"def a(c:, &b)",
+"  d(&b)",
+"end"],
+"offenses": []},
+{"spec": "ours/Naming/BlockForwarding.rb:9", "ruby": "3.3",
+"source": ["def a(c: 1, &b); end"],
+"offenses": []},
+{"spec": "ours/Naming/BlockForwarding.rb:10", "ruby": "3.3",
+"source": [
+"def a(*c, **d, &b)",
+"  e(*c, **d, &b)",
+"end"],
+"offenses": [
+{"at":[2,14,2,15,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[32,34,"&"]]},
+{"at":[1,16,1,17,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[15,17,"&"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:11", "ruby": "3.3",
+"source": [
+"def a &b",
+"  c &b",
+"end"],
+"offenses": [
+{"at":[2,5,2,6,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[12,12,"("],[12,13,""],[13,15,"&"],[15,15,")"]]},
+{"at":[1,7,1,8,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[5,6,"("],[6,8,"&"],[8,8,")"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:12", "ruby": "3.3",
+"source": [
+"def a c, &b",
+"  d.e c, &b",
+"end"],
+"offenses": [
+{"at":[2,10,2,11,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[17,17,"("],[17,18,""],[21,23,"&"],[23,23,")"]]},
+{"at":[1,10,1,11,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[5,6,"("],[9,11,"&"],[11,11,")"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:13", "ruby": "3.3",
+"source": [
+"def a(&b)",
+"  c[&b]",
+"end"],
+"offenses": [
+{"at":[2,5,2,6,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[14,16,"&"]]},
+{"at":[1,7,1,8,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[6,8,"&"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:14", "ruby": "3.3",
+"source": [
+"def a(&b)",
+"  c.[](1, &b)",
+"end"],
+"offenses": [
+{"at":[2,11,2,12,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[20,22,"&"]]},
+{"at":[1,7,1,8,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[6,8,"&"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:15", "ruby": "3.3",
+"source": [
+"def a(&b)",
+"  super(&b)",
+"end"],
+"offenses": [
+{"at":[2,9,2,10,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[18,20,"&"]]},
+{"at":[1,7,1,8,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[6,8,"&"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:16", "ruby": "3.3",
+"source": [
+"def a(&b)",
+"  super &b",
+"end"],
+"offenses": [
+{"at":[2,9,2,10,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[17,17,"("],[17,18,""],[18,20,"&"],[20,20,")"]]},
+{"at":[1,7,1,8,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[6,8,"&"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:17", "ruby": "3.3",
+"source": [
+"def a(&b)",
+"  c&.d &b",
+"end"],
+"offenses": [
+{"at":[2,8,2,9,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[16,16,"("],[16,17,""],[17,19,"&"],[19,19,")"]]},
+{"at":[1,7,1,8,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[6,8,"&"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:18", "ruby": "3.3",
+"source": [
+"def a(& b)",
+"  c(& b)",
+"end"],
+"offenses": [
+{"at":[2,5,2,7,3],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[15,18,"&"]]},
+{"at":[1,7,1,9,3],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[6,9,"&"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:19", "ruby": "3.3",
+"source": [
+"def a(& b)",
+"  b.call",
+"end"],
+"offenses": [{"at":[1,7,1,9,3],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[6,9,"&"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:20", "ruby": "3.3",
+"source": [
+"def a(&b)",
+"  c(&:b)",
+"  c(&d)",
+"end"],
+"offenses": [{"at":[1,7,1,8,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[6,8,"&"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:21", "ruby": "3.3",
+"source": [
+"def self.a(&b)",
+"  c(&b)",
+"end"],
+"offenses": [
+{"at":[2,5,2,6,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[19,21,"&"]]},
+{"at":[1,12,1,13,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[11,13,"&"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:22", "ruby": "3.3",
+"source": [
+"def a(&)",
+"  b(&)",
+"end"],
+"offenses": []},
+{"spec": "ours/Naming/BlockForwarding.rb:23", "ruby": "3.3",
+"source": ["def a; end"],
+"offenses": []},
+{"spec": "ours/Naming/BlockForwarding.rb:24", "ruby": "3.3",
+"source": ["def a(b); end"],
+"offenses": []},
+{"spec": "ours/Naming/BlockForwarding.rb:25", "ruby": "3.3",
+"source": [
+"def a(&b)",
+"  def c(&b)",
+"    d(&b)",
+"  end",
+"end"],
+"offenses": [
+{"at":[3,7,3,8,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[28,30,"&"]]},
+{"at":[1,7,1,8,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[6,8,"&"]]},
+{"at":[2,9,2,10,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[18,20,"&"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:26", "ruby": "3.3",
+"source": [
+"def a(&b)",
+"  c(&b.d)",
+"end"],
+"offenses": []},
+{"spec": "ours/Naming/BlockForwarding.rb:27", "ruby": "3.3",
+"source": [
+"def a(&b)",
+"  c(&b); d(&b)",
+"end"],
+"offenses": [
+{"at":[2,5,2,6,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[14,16,"&"]]},
+{"at":[2,12,2,13,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[21,23,"&"]]},
+{"at":[1,7,1,8,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[6,8,"&"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:28", "ruby": "3.3",
+"source": ["def a(c = d(&b), &b); end"],
+"offenses": [
+{"at":[1,13,1,14,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[12,14,"&"]]},
+{"at":[1,18,1,19,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[17,19,"&"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:29", "ruby": "3.3",
+"source": ["def a((c, d), &b); end"],
+"offenses": [{"at":[1,15,1,16,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[14,16,"&"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:30", "ruby": "3.3",
+"source": [
+"def a(&b)",
+"  c.(&b)",
+"end"],
+"offenses": [
+{"at":[2,6,2,7,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[15,17,"&"]]},
+{"at":[1,7,1,8,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[6,8,"&"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:31", "ruby": "3.3",
+"source": [
+"def a(&b)",
+"  ->(c) { c }",
+"  d(&b)",
+"end"],
+"offenses": [
+{"at":[3,5,3,6,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[28,30,"&"]]},
+{"at":[1,7,1,8,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[6,8,"&"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:32", "ruby": "3.4",
+"source": [
+"def a(&b)",
+"  c { d(&b) }",
+"end"],
+"offenses": [
+{"at":[2,9,2,10,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[18,20,"&"]]},
+{"at":[1,7,1,8,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[6,8,"&"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:33", "ruby": "3.4",
+"source": [
+"def a(&b)",
+"  c(&b)",
+"end"],
+"offenses": [
+{"at":[2,5,2,6,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[14,16,"&"]]},
+{"at":[1,7,1,8,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[6,8,"&"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:34", "ruby": "3.4",
+"source": [
+"def a(&b)",
+"  c { b.d }",
+"end"],
+"offenses": []},
+{"spec": "ours/Naming/BlockForwarding.rb:35", "ruby": "3.4",
+"source": ["def a(&b) c(&b) end"],
+"offenses": [
+{"at":[1,13,1,14,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[12,14,"&"]]},
+{"at":[1,7,1,8,2],"severity":"convention","message":"Use anonymous block forwarding.","correctable":true,"safe":true,"edits":[[6,8,"&"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:36", "ruby": "3.3", "config": {"Naming/BlockForwarding":{"EnforcedStyle":"explicit","BlockForwardingName":"block"}},
+"source": [
+"def a(&)",
+"  b(&)",
+"end"],
+"offenses": [
+{"at":[2,5,2,5,1],"severity":"convention","message":"Use explicit block forwarding.","correctable":true,"safe":true,"edits":[[13,14,"&block"]]},
+{"at":[1,7,1,7,1],"severity":"convention","message":"Use explicit block forwarding.","correctable":true,"safe":true,"edits":[[6,7,"&block"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:37", "ruby": "3.3", "config": {"Naming/BlockForwarding":{"EnforcedStyle":"explicit","BlockForwardingName":"block"}},
+"source": [
+"def a(&)",
+"  block",
+"end"],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"Use explicit block forwarding.","correctable":true,"safe":true,"edits":[[6,7,"&block"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:38", "ruby": "3.3", "config": {"Naming/BlockForwarding":{"EnforcedStyle":"explicit","BlockForwardingName":"block"}},
+"source": [
+"def a(&)",
+"  block = 1",
+"  b(&)",
+"end"],
+"offenses": [
+{"at":[3,5,3,5,1],"severity":"convention","message":"Use explicit block forwarding.","correctable":false},
+{"at":[1,7,1,7,1],"severity":"convention","message":"Use explicit block forwarding.","correctable":false}]},
+{"spec": "ours/Naming/BlockForwarding.rb:39", "ruby": "3.3", "config": {"Naming/BlockForwarding":{"EnforcedStyle":"explicit","BlockForwardingName":"block"}},
+"source": [
+"def a(&)",
+"  b(&:c)",
+"end"],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"Use explicit block forwarding.","correctable":true,"safe":true,"edits":[[6,7,"&block"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:40", "ruby": "3.3", "config": {"Naming/BlockForwarding":{"EnforcedStyle":"explicit","BlockForwardingName":"block"}},
+"source": ["def a(&b); end"],
+"offenses": []},
+{"spec": "ours/Naming/BlockForwarding.rb:41", "ruby": "3.3", "config": {"Naming/BlockForwarding":{"EnforcedStyle":"explicit","BlockForwardingName":"block"}},
+"source": [
+"def a(c, &)",
+"  super(c, &)",
+"end"],
+"offenses": [
+{"at":[2,12,2,12,1],"severity":"convention","message":"Use explicit block forwarding.","correctable":true,"safe":true,"edits":[[23,24,"&block"]]},
+{"at":[1,10,1,10,1],"severity":"convention","message":"Use explicit block forwarding.","correctable":true,"safe":true,"edits":[[9,10,"&block"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:42", "ruby": "3.3", "config": {"Naming/BlockForwarding":{"EnforcedStyle":"explicit","BlockForwardingName":"block"}},
+"source": ["def a(&) = c[&]"],
+"offenses": [
+{"at":[1,14,1,14,1],"severity":"convention","message":"Use explicit block forwarding.","correctable":true,"safe":true,"edits":[[13,14,"&block"]]},
+{"at":[1,7,1,7,1],"severity":"convention","message":"Use explicit block forwarding.","correctable":true,"safe":true,"edits":[[6,7,"&block"]]}]},
+{"spec": "ours/Naming/BlockForwarding.rb:43", "ruby": "3.3", "config": {"Naming/BlockForwarding":{"EnforcedStyle":"explicit","BlockForwardingName":"block"}},
+"source": ["def a(*); end"],
+"offenses": []},
+{"spec": "ours/Naming/BlockForwarding.rb:44", "ruby": "3.1", "config": {"Naming/BlockForwarding":{"EnforcedStyle":"explicit","BlockForwardingName":"blk"}},
+"source": [
+"def a(&)",
+"  b { c(&) }",
+"end"],
+"offenses": []},
+{"spec": "ours/Naming/BlockForwarding.rb:45", "ruby": "3.1", "config": {"Naming/BlockForwarding":{"EnforcedStyle":"explicit","BlockForwardingName":"blk"}},
+"source": [
+"def a(&)",
+"  blk = 1",
+"  c(&)",
+"end"],
+"offenses": [
+{"at":[3,5,3,5,1],"severity":"convention","message":"Use explicit block forwarding.","correctable":false},
+{"at":[1,7,1,7,1],"severity":"convention","message":"Use explicit block forwarding.","correctable":false}]},
+{"spec": "ours/Naming/BlockForwarding.rb:46", "ruby": "3.1", "config": {"Naming/BlockForwarding":{"EnforcedStyle":"explicit","BlockForwardingName":"blk"}},
+"source": [
+"def a(&)",
+"  b(&)",
+"end"],
+"offenses": [
+{"at":[2,5,2,5,1],"severity":"convention","message":"Use explicit block forwarding.","correctable":true,"safe":true,"edits":[[13,14,"&blk"]]},
+{"at":[1,7,1,7,1],"severity":"convention","message":"Use explicit block forwarding.","correctable":true,"safe":true,"edits":[[6,7,"&blk"]]}]}
+]
+}

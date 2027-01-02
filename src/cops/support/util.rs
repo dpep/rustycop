@@ -275,6 +275,12 @@ pub fn to_string_literal(text: &str) -> String {
     format!("'{text}'")
 }
 
+/// The `send` that has this as its receiver.
+pub fn sent_to(receiver: Node<'_>) -> Option<Node<'_>> {
+    let call = receiver.parent().filter(|it| it.kind() == Kind::Send)?;
+    call.receiver()?.is(receiver).then_some(call)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

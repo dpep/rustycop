@@ -61,6 +61,16 @@ impl Regexp {
         self.tree.iter().flat_map(Expr::inside)
     }
 
+    /// Of its named groups.
+    pub(crate) fn names(&self) -> impl Iterator<Item = &str> {
+        self.exprs().filter_map(|expr| {
+            let text = self.text(expr);
+            let name = text.strip_prefix("(?<").or(text.strip_prefix("(?'"))?;
+            let name = &name[..name.find(['>', '\''])?];
+            (!name.starts_with(['=', '!'])).then_some(name)
+        })
+    }
+
     pub(crate) fn span(&self, start: usize, end: usize) -> Span {
         Span::new(self.origin + start as u32, self.origin + end as u32)
     }

@@ -127,14 +127,7 @@ fn writes<'a>(node: Node<'a>, name: &str, cx: &mut Cx<'a>) -> bool {
             else {
                 return true;
             };
-            let named = ["(?<", "(?'"].map(|open| format!("{open}{name}"));
-            regexp.exprs().any(|expr| {
-                let text = regexp.text(expr);
-                let after = named
-                    .iter()
-                    .find_map(|open| text.strip_prefix(open.as_str()));
-                after.is_some_and(|after| after.starts_with(['>', '\'']))
-            })
+            regexp.names().any(|it| it == name)
         }
         _ => false,
     }

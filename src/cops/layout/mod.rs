@@ -20,6 +20,7 @@ mod empty_line_after_guard_clause;
 mod empty_line_after_magic_comment;
 mod empty_line_between_defs;
 mod empty_lines;
+mod empty_lines_after_module_inclusion;
 mod empty_lines_around_access_modifier;
 mod empty_lines_around_arguments;
 mod empty_lines_around_attribute_accessor;
@@ -109,6 +110,7 @@ pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(empty_line_after_magic_comment::def());
     cops.push(empty_line_between_defs::def());
     cops.push(empty_lines::def());
+    cops.push(empty_lines_after_module_inclusion::def());
     cops.push(empty_lines_around_access_modifier::def());
     cops.push(empty_lines_around_arguments::def());
     cops.push(empty_lines_around_attribute_accessor::def());

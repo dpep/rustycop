@@ -1,0 +1,26 @@
+#--- {"source": "a = begin\n  return 1 if c\nend"}
+#--- {"source": "a ||= begin\n  return 1 if c\nend"}
+#--- {"source": "a += begin\n  return 1 if c\nend"}
+#--- {"source": "a &&= begin\n  return 1 if c\nend"}
+#--- {"source": "@a = begin\n  return if c\nend"}
+#--- {"source": "@@a = begin\n  return if c\nend"}
+#--- {"source": "$a = begin\n  return if c\nend"}
+#--- {"source": "A = begin\n  return if c\nend"}
+#--- {"source": "a, b = begin\n  return if c\nend"}
+#--- {"source": "a.b = begin\n  return if c\nend"}
+#--- {"source": "a = (return 1 if b)"}
+#--- {"source": "a = begin\n  -> { return 1 if c }\nend"}
+#--- {"source": "a = begin\n  lambda do return 1 if c end\nend"}
+#--- {"source": "a = begin\n  lambda { _1; return 1 if c }\nend"}
+#--- {"source": "a = begin\n  b { return 1 if c }\nend"}
+#--- {"source": "a = begin\n  proc { return 1 if c }\nend"}
+#--- {"source": "a = begin\n  def b\n    return 1 if c\n  end\nend"}
+#--- {"source": "a = begin\n  def b.c = (return if d)\nend"}
+#--- {"source": "a = begin\n  begin\n    return 1 if c\n  end\nend"}
+#--- {"source": "begin\n  a = (return if b)\nend"}
+#--- {"source": "a = -> { begin; return if c; end }"}
+#--- {"source": "a = def b; begin; return if c; end; end"}
+#--- {"source": "a = begin\n  return 1 if b\n  return 2 if b\nrescue\n  return 3 if b\nensure\n  return 4 if b\nend"}
+#--- {"source": "a = b(begin; return if c; end)"}
+#--- {"source": "a = begin; -> { begin; return if c; end }; end"}
+#--- {"source": "a = begin; return(b) if c; end"}

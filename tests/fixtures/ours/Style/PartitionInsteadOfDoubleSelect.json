@@ -1,0 +1,296 @@
+{
+"cop": "Style/PartitionInsteadOfDoubleSelect",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:1", "ruby": "3.4",
+"source": [
+"a = c.select { |d| d.e }",
+"b = c.reject { |d| d.e }"],
+"offenses": [{"at":[2,1,2,24,24],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `reject` calls.","correctable":true,"safe":false,"edits":[[0,24,"a, b = c.partition { |d| d.e }"],[24,49,""]]}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:2", "ruby": "3.4",
+"source": [
+"a = c.reject { |d| d.e }",
+"b = c.select { |d| d.e }"],
+"offenses": [{"at":[2,1,2,24,24],"severity":"convention","message":"Use `partition` instead of consecutive `reject` and `select` calls.","correctable":true,"safe":false,"edits":[[0,24,"b, a = c.partition { |d| d.e }"],[24,49,""]]}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:3", "ruby": "3.4",
+"source": [
+"a = c.filter(&:e)",
+"b = c.reject { |d| d.e }"],
+"offenses": [{"at":[2,1,2,24,24],"severity":"convention","message":"Use `partition` instead of consecutive `filter` and `reject` calls.","correctable":true,"safe":false,"edits":[[0,17,"a, b = c.partition(&:e)"],[17,42,""]]}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:4", "ruby": "3.4",
+"source": [
+"a = c.reject { |d| d.e }",
+"b = c.find_all(&:e)"],
+"offenses": [{"at":[2,1,2,19,19],"severity":"convention","message":"Use `partition` instead of consecutive `reject` and `find_all` calls.","correctable":true,"safe":false,"edits":[[0,24,"b, a = c.partition(&:e)"],[24,44,""]]}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:5", "ruby": "3.4",
+"source": [
+"a = c.select(&:e)",
+"b = c.reject(&:e)"],
+"offenses": [{"at":[2,1,2,17,17],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `reject` calls.","correctable":true,"safe":false,"edits":[[0,17,"a, b = c.partition(&:e)"],[17,35,""]]}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:6", "ruby": "3.4",
+"source": [
+"a = c.select(&e)",
+"b = c.reject(&e)"],
+"offenses": [{"at":[2,1,2,16,16],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `reject` calls.","correctable":true,"safe":false,"edits":[[0,16,"a, b = c.partition(&e)"],[16,33,""]]}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:7", "ruby": "3.4",
+"source": [
+"a = c.select(&e)",
+"b = c.reject(&f)"],
+"offenses": []},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:8", "ruby": "3.4",
+"source": [
+"a = c.select { |d| d.e }",
+"b = c.select { |d| !d.e }"],
+"offenses": [{"at":[2,1,2,25,25],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `select` calls.","correctable":true,"safe":false,"edits":[[0,24,"a, b = c.partition { |d| d.e }"],[24,50,""]]}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:9", "ruby": "3.4",
+"source": [
+"a = c.select { |d| !d.e }",
+"b = c.select { |d| d.e }"],
+"offenses": [{"at":[2,1,2,24,24],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `select` calls.","correctable":true,"safe":false,"edits":[[0,25,"b, a = c.partition { |d| d.e }"],[25,50,""]]}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:10", "ruby": "3.4",
+"source": [
+"a = c.reject { |d| d.e }",
+"b = c.reject { |d| !d.e }"],
+"offenses": [{"at":[2,1,2,25,25],"severity":"convention","message":"Use `partition` instead of consecutive `reject` and `reject` calls.","correctable":true,"safe":false,"edits":[[0,24,"b, a = c.partition { |d| d.e }"],[24,50,""]]}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:11", "ruby": "3.4",
+"source": [
+"a = c.reject { |d| !d.e }",
+"b = c.reject { |d| d.e }"],
+"offenses": [{"at":[2,1,2,24,24],"severity":"convention","message":"Use `partition` instead of consecutive `reject` and `reject` calls.","correctable":true,"safe":false,"edits":[[0,25,"a, b = c.partition { |d| d.e }"],[25,50,""]]}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:12", "ruby": "3.4",
+"source": [
+"a = c.select { |d| !d.e }",
+"b = c.reject { |d| d.e }"],
+"offenses": []},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:13", "ruby": "3.4",
+"source": [
+"a = c.select { _1.e }",
+"b = c.reject { _1.e }"],
+"offenses": [{"at":[2,1,2,21,21],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `reject` calls.","correctable":true,"safe":false,"edits":[[0,21,"a, b = c.partition { _1.e }"],[21,43,""]]}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:14", "ruby": "3.4",
+"source": [
+"a = c.select { it.e }",
+"b = c.reject { it.e }"],
+"offenses": [{"at":[2,1,2,21,21],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `reject` calls.","correctable":true,"safe":false,"edits":[[0,21,"a, b = c.partition { it.e }"],[21,43,""]]}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:15", "ruby": "3.4",
+"source": [
+"a = c.select { _1.e }",
+"b = c.select { !_1.e }"],
+"offenses": [{"at":[2,1,2,22,22],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `select` calls.","correctable":true,"safe":false,"edits":[[0,21,"a, b = c.partition { _1.e }"],[21,44,""]]}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:16", "ruby": "3.4",
+"source": [
+"a = c.select { it.e }",
+"b = c.reject { |d| d.e }"],
+"offenses": []},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:17", "ruby": "3.4",
+"source": [
+"@a = c.select(&:e)",
+"b = c.reject(&:e)"],
+"offenses": [{"at":[2,1,2,17,17],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `reject` calls.","correctable":false}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:18", "ruby": "3.4",
+"source": [
+"a = c.select(&:e)",
+"B = c.reject(&:e)"],
+"offenses": [{"at":[2,1,2,17,17],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `reject` calls.","correctable":false}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:19", "ruby": "3.4",
+"source": [
+"a.f = c.select(&:e)",
+"b = c.reject(&:e)"],
+"offenses": [{"at":[2,1,2,17,17],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `reject` calls.","correctable":false}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:20", "ruby": "3.4",
+"source": [
+"a[1] = c.select(&:e)",
+"b[2] = c.reject(&:e)"],
+"offenses": [{"at":[2,1,2,20,20],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `reject` calls.","correctable":false}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:21", "ruby": "3.4",
+"source": [
+"a ||= c.select(&:e)",
+"b += c.reject(&:e)"],
+"offenses": [{"at":[2,1,2,18,18],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `reject` calls.","correctable":false}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:22", "ruby": "3.4",
+"source": [
+"a, f = c.select(&:e)",
+"b = c.reject(&:e)"],
+"offenses": [{"at":[2,1,2,17,17],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `reject` calls.","correctable":false}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:23", "ruby": "3.4",
+"source": [
+"c.select(&:e)",
+"c.reject(&:e)"],
+"offenses": [{"at":[2,1,2,13,13],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `reject` calls.","correctable":false}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:24", "ruby": "3.4",
+"source": [
+"a = c.select(&:e)",
+"c.reject(&:e)"],
+"offenses": [{"at":[2,1,2,13,13],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `reject` calls.","correctable":false}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:25", "ruby": "3.4",
+"source": [
+"select(&:e)",
+"reject(&:e)"],
+"offenses": [{"at":[2,1,2,11,11],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `reject` calls.","correctable":false}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:26", "ruby": "3.4",
+"source": [
+"a = c&.select(&:e)",
+"b = c.reject(&:e)"],
+"offenses": [{"at":[2,1,2,17,17],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `reject` calls.","correctable":true,"safe":false,"edits":[[0,18,"a, b = c&.partition(&:e)"],[18,36,""]]}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:27", "ruby": "3.4",
+"source": [
+"a = c.select(1, &:e)",
+"b = c.reject(&:e)"],
+"offenses": [{"at":[2,1,2,17,17],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `reject` calls.","correctable":true,"safe":false,"edits":[[0,20,"a, b = c.partition(1, &:e)"],[20,38,""]]}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:28", "ruby": "3.4",
+"source": [
+"a = c.select { |d| d.e(1) }",
+"b = c.reject(&:e)"],
+"offenses": []},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:29", "ruby": "3.4",
+"source": [
+"a = c.select { |d, f| d.e }",
+"b = c.reject(&:e)"],
+"offenses": []},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:30", "ruby": "3.4",
+"source": [
+"a = c.select { |d| d.e; f }",
+"b = c.reject { |d| d.e; f }"],
+"offenses": [{"at":[2,1,2,27,27],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `reject` calls.","correctable":true,"safe":false,"edits":[[0,27,"a, b = c.partition { |d| d.e; f }"],[27,55,""]]}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:31", "ruby": "3.4",
+"source": [
+"a = c.select { }",
+"b = c.reject { }"],
+"offenses": [{"at":[2,1,2,16,16],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `reject` calls.","correctable":true,"safe":false,"edits":[[0,16,"a, b = c.partition { }"],[16,33,""]]}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:32", "ruby": "3.4",
+"source": [
+"a = c.select { |d| }",
+"b = c.reject { |d| }"],
+"offenses": [{"at":[2,1,2,20,20],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `reject` calls.","correctable":true,"safe":false,"edits":[[0,20,"a, b = c.partition { |d| }"],[20,41,""]]}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:33", "ruby": "3.4",
+"source": [
+"a = c.select { |d| d.e }",
+"b = c.reject { |f| f.e }"],
+"offenses": []},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:34", "ruby": "3.4",
+"source": [
+"a = c.select { |d| d.e }",
+"b = f.reject { |d| d.e }"],
+"offenses": []},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:35", "ruby": "3.4",
+"source": [
+"a = c.select do |d| d.e end",
+"b = c.reject do |d| d.e end"],
+"offenses": [{"at":[2,1,2,27,27],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `reject` calls.","correctable":true,"safe":false,"edits":[[0,27,"a, b = c.partition do |d| d.e end"],[27,55,""]]}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:36", "ruby": "3.4",
+"source": [
+"a = c.select { |d|",
+"  d.e",
+"}",
+"b = c.reject { |d|",
+"  d.e",
+"}"],
+"offenses": [{"at":[4,1,6,1,26],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `reject` calls.","correctable":true,"safe":false,"edits":[[0,26,"a, b = c.partition { |d|\n  d.e\n}"],[26,53,""]]}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:37", "ruby": "3.4",
+"source": [
+"a = c.select(&:e).f",
+"b = c.reject(&:e)"],
+"offenses": []},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:38", "ruby": "3.4",
+"source": [
+"a = c.map(&:e)",
+"b = c.reject(&:e)"],
+"offenses": []},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:39", "ruby": "3.4",
+"source": [
+"a = c.map { |d| d.e }",
+"b = c.reject { |d| d.e }"],
+"offenses": []},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:40", "ruby": "3.4",
+"source": [
+"a = c.select { |d| d.e }",
+"f",
+"b = c.reject { |d| d.e }"],
+"offenses": []},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:41", "ruby": "3.4",
+"source": [
+"a = c.select { |d| d.e } # f",
+"",
+"  b = c.reject { |d| d.e }"],
+"offenses": [{"at":[3,3,3,26,24],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `reject` calls.","correctable":true,"safe":false,"edits":[[0,24,"a, b = c.partition { |d| d.e }"],[28,56,""]]}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:42", "ruby": "3.4",
+"source": [
+"a = c::select { |d| d.e }",
+"b = c.reject { |d| d.e }"],
+"offenses": [{"at":[2,1,2,24,24],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `reject` calls.","correctable":true,"safe":false,"edits":[[0,25,"a, b = c::partition { |d| d.e }"],[25,50,""]]}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:43", "ruby": "3.4",
+"source": [
+"a = c.select(&:e)",
+"b = c.select(&:e)"],
+"offenses": []},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:44", "ruby": "3.4",
+"source": [
+"a = c.select { |d| d.e }",
+"b = c.select { |d| !!d.e }"],
+"offenses": []},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:45", "ruby": "3.4",
+"source": [
+"a = c.select { |d| not d.e }",
+"b = c.select { |d| d.e }"],
+"offenses": [{"at":[2,1,2,24,24],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `select` calls.","correctable":true,"safe":false,"edits":[[0,28,"b, a = c.partition { |d| d.e }"],[28,53,""]]}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:46", "ruby": "3.4",
+"source": [
+"a = é.select { |d| d.e }",
+"b = é.reject { |d| d.e }"],
+"offenses": [{"at":[2,1,2,24,24],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `reject` calls.","correctable":true,"safe":false,"edits":[[0,24,"a, b = é.partition { |d| d.e }"],[24,49,""]]}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:47", "ruby": "3.4",
+"source": [
+"a = c.select(&:e)",
+"b = c.reject(&'e')"],
+"offenses": []},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:48", "ruby": "3.4",
+"source": [
+"a = d = c.select(&:e)",
+"b = c.reject(&:e)"],
+"offenses": []},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:49", "ruby": "3.4",
+"source": [
+"a = ()",
+"b = c.reject(&:e)"],
+"offenses": []},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:50", "ruby": "3.4",
+"source": ["a = c.select(&:e); b = c.reject(&:e); d = c.select(&:e)"],
+"offenses": [
+{"at":[1,20,1,36,17],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `reject` calls.","correctable":true,"safe":false,"edits":[[0,17,"a, b = c.partition(&:e)"],[18,36,""]]},
+{"at":[1,39,1,55,17],"severity":"convention","message":"Use `partition` instead of consecutive `reject` and `select` calls.","correctable":true,"safe":false,"edits":[[19,36,"d, b = c.partition(&:e)"],[37,55,""]]}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:51", "ruby": "3.4",
+"source": ["(a = c.select(&:e); b = c.reject(&:e))"],
+"offenses": [{"at":[1,21,1,37,17],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `reject` calls.","correctable":true,"safe":false,"edits":[[1,18,"a, b = c.partition(&:e)"],[19,37,""]]}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:52", "ruby": "3.4",
+"source": [
+"begin",
+"  a = c.select(&:e)",
+"  b = c.reject(&:e)",
+"end"],
+"offenses": []},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:53", "ruby": "3.4",
+"source": [
+"def f(&)",
+"  a = c.select(&)",
+"  b = c.reject(&)",
+"end"],
+"offenses": [{"at":[3,3,3,17,15],"severity":"convention","message":"Use `partition` instead of consecutive `select` and `reject` calls.","correctable":true,"safe":false,"edits":[[11,26,"a, b = c.partition(&)"],[26,44,""]]}]},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:54", "ruby": "3.4",
+"source": [
+"def f(&)",
+"  a = c.select(&)",
+"  b = c.reject { |d| e }",
+"end"],
+"offenses": []},
+{"spec": "ours/Style/PartitionInsteadOfDoubleSelect.rb:55", "ruby": "3.4",
+"source": [
+"a = (b = c.select(&:e))",
+"d = c.reject(&:e)"],
+"offenses": []}
+]
+}
