@@ -262,7 +262,7 @@ fn follows_keyword(call: prism::Call<'_>, source: &[u8]) -> bool {
     !is_name && (is_keyword || word.first().is_some_and(u8::is_ascii_uppercase))
 }
 
-/// `a (b; c)`: the parser gem takes one statement there, without a `;`.
+/// `a (b; c)`: the parser gem takes one statement there, without a `;` or an empty line after it.
 fn has_statements_as_argument(parentheses: prism::Parentheses<'_>, source: &[u8]) -> bool {
     let (begin, end) = (parentheses.opening_loc(), parentheses.closing_loc());
     let has_semicolon = |from: u32, to: u32| source[from as usize..to as usize].contains(&b';');
@@ -272,10 +272,30 @@ fn has_statements_as_argument(parentheses: prism::Parentheses<'_>, source: &[u8]
             inside.body().len() > 1
                 || has_semicolon(begin.end, at.start)
                 || has_semicolon(at.end, end.start)
+                || memchr::memmem::find(&source[at.end as usize..end.start as usize], b"\n\n")
+                    .is_some()
         }
         _ => has_semicolon(begin.end, end.start),
     };
     has_several && follows_method_name(&source[..begin.start as usize])
+}
+
+/// `$&` or `$1`, which the parser gem doesn't take for the name of a variable.
+fn is_part_of_match(name: &[u8]) -> bool {
+    matches!(name, [b'$', b'&' | b'`' | b'\'' | b'+' | b'1'..=b'9', ..])
+}
+
+/// `a (b` with `)` below, which the parser gem takes for an argument that no `{` can follow.
+fn has_newline_before_parenthesis(call: prism::Call<'_>, source: &[u8]) -> bool {
+    let only = call.arguments().and_then(|it| it.arguments().first());
+    let Some(Any::Parentheses(parentheses)) = only.map(Syn::any) else {
+        return false;
+    };
+    let Some(body) = parentheses.body().filter(|_| call.opening_loc().is_none()) else {
+        return false;
+    };
+    let end = parentheses.closing_loc().start;
+    source[body.span().end as usize..end as usize].contains(&b'\n')
 }
 
 /// Whether code ends with a name that can have arguments, and a space.
@@ -290,6 +310,14 @@ fn follows_method_name(code: &[u8]) -> bool {
     }
     if before.len() == code.len() {
         return false;
+    }
+    let is_operator = |byte: &u8| b"=~<>!+-*/%&|^[]`".contains(byte);
+    if let Some(start) = before.iter().rposition(|byte| !is_operator(byte)) {
+        let (before, operator) = before.split_at(start + 1);
+        let is_after_dot = before.ends_with(b".") && !before.ends_with(b"..");
+        if !operator.is_empty() && (is_after_dot || before.ends_with(b"::")) {
+            return true;
+        }
     }
     let has_mark = matches!(before, [.., b'!' | b'?']);
     let before = &before[..before.len() - usize::from(has_mark)];
@@ -438,6 +466,42 @@ impl<'t> Lower<'t> {
     fn since(&mut self, version: RubyVersion, what: &'static str) {
         if self.version < version {
             self.differs.get_or_insert(what);
+        }
+    }
+
+    fn statements_as_argument(&mut self, parentheses: prism::Parentheses<'_>) {
+        if self.version.is_before_prism() && has_statements_as_argument(parentheses, self.source) {
+            let what = "several statements in the parentheses of an argument";
+            self.since(PRISM, what);
+        }
+    }
+
+    /// `a && return && b`, where the parser gem reads `&b` as an argument of `return`.
+    fn operand_after_jump(&mut self, mut left: Syn<'_>, operator: Span) {
+        if !matches!(self.slice(operator), b"&&" | b"||") {
+            return;
+        }
+        loop {
+            left = match left.any() {
+                Any::And(n) => n.right(),
+                Any::Or(n) => n.right(),
+                Any::Return(_) | Any::Break(_) | Any::Next(_) => break,
+                _ => return,
+            };
+        }
+        self.since(PRISM, "an operator after `return`, `break` or `next`");
+    }
+
+    /// `a in b, c`
+    fn pattern_without_brackets(&mut self, pattern: Syn<'_>) {
+        let has_brackets = match pattern.any() {
+            Any::ArrayPattern(n) => n.opening_loc().is_some(),
+            Any::FindPattern(n) => n.opening_loc().is_some(),
+            Any::HashPattern(n) => n.opening_loc().is_some(),
+            _ => true,
+        };
+        if !has_brackets {
+            self.since(RubyVersion(3, 1), "several patterns without brackets");
         }
     }
 
@@ -696,7 +760,12 @@ impl<'t> Lower<'t> {
         }
         let at = node.span();
         match node.any() {
-            Any::AliasGlobalVariable(n) => self.alias(n.keyword_loc(), n.new_name(), n.old_name()),
+            Any::AliasGlobalVariable(n) => {
+                if is_part_of_match(self.slice(n.new_name().span())) {
+                    self.since(PRISM, "an alias named like a part of the last match");
+                }
+                self.alias(n.keyword_loc(), n.new_name(), n.old_name())
+            }
             Any::AliasMethod(n) => self.alias(n.keyword_loc(), n.new_name(), n.old_name()),
             Any::AlternationPattern(n) => {
                 self.binary(Kind::MatchAlt, n.left(), n.operator_loc(), n.right())
@@ -803,8 +872,12 @@ impl<'t> Lower<'t> {
                 )
             }
             Any::Class(n) => {
-                let after = &self.source[n.class_keyword_loc().end as usize..];
-                if after.trim_ascii_start().starts_with(b"#") {
+                let mut after =
+                    self.source[n.class_keyword_loc().end as usize..].trim_ascii_start();
+                while let Some(rest) = after.strip_prefix(b"\\\n") {
+                    after = rest.trim_ascii_start();
+                }
+                if after.starts_with(b"#") {
                     self.since(PRISM, "a comment right after `class`, whose token is first");
                 }
                 let id = self.open(Kind::Class, 0);
@@ -945,12 +1018,7 @@ impl<'t> Lower<'t> {
                 self.node(n.variable())
             }
             Any::Parentheses(n) => {
-                if self.version.is_before_prism() && has_statements_as_argument(n, self.source) {
-                    self.since(
-                        PRISM,
-                        "several statements in the parentheses of an argument",
-                    );
-                }
+                self.statements_as_argument(n);
                 self.begin(n.opening_loc(), n.body(), n.closing_loc())
             }
             Any::False(_) => self.leaf(Kind::False, 0, at),
@@ -1257,6 +1325,7 @@ impl<'t> Lower<'t> {
     // --- shapes many nodes share ---
 
     fn binary(&mut self, kind: Kind, left: Syn<'_>, operator: Span, right: Syn<'_>) -> Id {
+        self.operand_after_jump(left, operator);
         let id = self.open(kind, 0);
         self.part(Part::Operator, operator);
         let left = self.node(left);
@@ -1536,6 +1605,10 @@ impl<'t> Lower<'t> {
             Some((pass, _)) => (None, Some(pass)),
             None => (None, None),
         };
+        let has_brace = block.is_some_and(|block| self.slice(block.opening_loc()) == b"{");
+        if has_brace && has_newline_before_parenthesis(node, self.source) {
+            self.since(PRISM, "`{` after a parenthesis on a line of its own");
+        }
         self.with_block(block, |lower| {
             lower.bare_call(node, block_pass, block.is_some())
         })
@@ -1835,6 +1908,9 @@ impl<'t> Lower<'t> {
             }
         }
         if let Some(receiver) = node.receiver() {
+            if is_part_of_match(self.slice(receiver.span())) {
+                self.since(PRISM, "a method of a part of the last match");
+            }
             match receiver.any() {
                 Any::Parentheses(parens) => self.opt(parens.body()),
                 _ => Some(self.node(receiver)),
@@ -2077,6 +2153,7 @@ impl<'t> Lower<'t> {
                 let Some(inner) = inner else {
                     return self.node(node);
                 };
+                self.statements_as_argument(n);
                 let (begin, end) = (n.opening_loc(), n.closing_loc());
                 let id = self.open(Kind::Begin, 0);
                 self.part(Part::Begin, begin);
@@ -2135,6 +2212,7 @@ impl<'t> Lower<'t> {
         operator: Span,
         right: Syn<'_>,
     ) -> Id {
+        self.operand_after_jump(left, operator);
         let id = self.open(kind, 0);
         self.part(Part::Operator, operator);
         let left = self.nested_condition(left);
@@ -2419,6 +2497,7 @@ impl<'t> Lower<'t> {
         let id = self.open(kind, 0);
         self.part(Part::Operator, at);
         let value = self.node(value);
+        self.pattern_without_brackets(pattern);
         let outer = std::mem::replace(&mut self.in_pattern, true);
         let pattern = self.node(pattern);
         self.in_pattern = outer;

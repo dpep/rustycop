@@ -53,3 +53,5 @@ Lint/UselessElseWithoutRescue	lint/useless_else_without_rescue_spec.rb:5	`else` 
 #   A comment right after a unary `-` or `+` counts twice in the parser gem, for targets below 3.3.
 #   The end of `a \` can be after a `=begin` comment or a heredoc, which makes a directive there one for its line only.
 #   Of names equally like one that doesn't exist, Ruby suggests any: its sort isn't stable.
+# Nor is this, which a fuzzer wrote too. For targets below 3.3 RuboCop reports a syntax error, as the parser gem does:
+#   `->a = ->((a)) { a } {}`, where the default of an argument has a lambda that destructures one of the same name.
