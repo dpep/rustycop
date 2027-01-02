@@ -169,3 +169,4 @@ foo(<<~A, b,
 A
   1
 ).bar(2)
+#--- {"source": "foo(bar(<<~A, a\n  b\nA\n) # rubocop:disable Layout/MultilineMethodCallBraceLayout\n)\n"}

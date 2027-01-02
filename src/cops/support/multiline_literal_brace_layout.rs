@@ -2,6 +2,7 @@
 //! `MultilineLiteralBraceLayout` and `MultilineLiteralBraceCorrector`.
 
 use super::configurable_enforced_style::EnforcedStyle;
+use super::directive_comment::is_disabled_in;
 use super::lines::next_line;
 use super::range_help::{Side, Space, by_whole_lines, with_surrounding_space};
 use super::util::{begins_its_line, same_line};
@@ -81,8 +82,13 @@ impl BraceLayout {
             true => Correction::Down,
             false => match Correction::up(node, last, end, cx) {
                 Some(correction) => correction,
-                // RuboCop raises an error.
-                None => return,
+                None => {
+                    // RuboCop raises an error, but not where it doesn't correct.
+                    if is_disabled_in(end, "Layout/MultilineMethodCallBraceLayout", cx) {
+                        cx.offense(end, message);
+                    }
+                    return;
+                }
             },
         };
         cx.offense_with_fix(end, message, |fixer, cx| correction.make(fixer, end, cx));

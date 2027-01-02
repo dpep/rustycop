@@ -3,7 +3,7 @@
 
 use super::{Directive, Directives, FROM_CONFIG, LineRange, Mode, REDUNDANT_DISABLE, TO_THE_END};
 use crate::config::{CopSet, department_of, similar};
-use crate::source::Span;
+use crate::source::{Span, is_blank};
 
 /// An offense of another cop, suppressed or not.
 #[derive(Clone, Copy, Debug)]
@@ -409,9 +409,7 @@ impl Finder<'_> {
             Some(line_start) => &before[..line_start],
             None => self.judge.text,
         };
-        above[above.rfind('\n').map_or(0, |i| i + 1)..]
-            .trim()
-            .is_empty()
+        is_blank(&above[above.rfind('\n').map_or(0, |i| i + 1)..])
     }
 
     /// The range that takes one name off the list. `rest` starts with it.
@@ -420,10 +418,7 @@ impl Finder<'_> {
         let edges = Edges(text.as_bytes());
         let (mut start, mut end) = (span.start as usize, span.end as usize);
         let last = rest.last().map_or(end, |last| last.end as usize);
-        let ends_its_line = text[last..]
-            .split('\n')
-            .next()
-            .is_none_or(|rest| rest.trim().is_empty());
+        let ends_its_line = text[last..].split('\n').next().is_none_or(is_blank);
         let only_commas = rest
             .windows(2)
             .all(|pair| text[pair[0].end as usize..pair[1].start as usize].trim() == ",");

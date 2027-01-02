@@ -4008,3 +4008,22 @@ end_marker:
     - 3
     - 36
     - ''
+below_a_line_with_a_hard_space:
+  comments:
+  - 16 43 3 true
+  ends: {}
+  ranges:
+  - Style/Not 3..end
+  opted_in: []
+  warnings: []
+  others:
+  - Style/FrozenStringLiteralComment 1 1
+  - Layout/TrailingWhitespace 2 2
+  - Naming/AsciiIdentifiers 2 2
+  - Lint/MissingCopEnableDirective 3 3
+  redundant:
+  - - 3:1+27
+    - Unnecessary disabling of `Style/Not`.
+    - 15
+    - 43
+    - ''

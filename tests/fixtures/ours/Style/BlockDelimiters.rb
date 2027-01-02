@@ -236,3 +236,4 @@ def a
   bar
   foo { 1 }
 end
+#--- {"source": "a {\n  b\n} # # rubocop:disable Lint/Void\na {\n  b\n} # c # rubocop:disable Lint/Void\na {\n  b\n} # c\n"}

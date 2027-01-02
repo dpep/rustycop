@@ -133,7 +133,7 @@
 "f",
 ""],
 "offenses": []},
-{"spec": "ours/Style/DirectiveScope.rb:98", "ruby": "3.4",
+{"spec": "ours/Style/DirectiveScope.rb:98", "ruby": "3.4", "suppressed": [{"at":[4,1,4,23,23],"severity":"convention","message":"Use `disable-next` instead of a `disable`/`enable` pair around a single statement.","correctable":false}],
 "source": [
 "# disable this # rubocop:disable Style/For",
 "a",

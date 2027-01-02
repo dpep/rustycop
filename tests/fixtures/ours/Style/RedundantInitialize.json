@@ -92,7 +92,7 @@
 {"at":[11,3,11,21,19],"severity":"convention","message":"Remove unnecessary empty `initialize` method.","correctable":true,"safe":false,"edits":[[143,165,""]]},
 {"at":[13,3,13,21,19],"severity":"convention","message":"Remove unnecessary empty `initialize` method.","correctable":true,"safe":false,"edits":[[172,194,""]]},
 {"at":[16,3,16,21,19],"severity":"convention","message":"Remove unnecessary empty `initialize` method.","correctable":true,"safe":false,"edits":[[206,228,""]]}]},
-{"spec": "ours/Style/RedundantInitialize.rb:5", "ruby": "3.4", "config": {"Style/RedundantInitialize":{"AllowComments":true}},
+{"spec": "ours/Style/RedundantInitialize.rb:5", "ruby": "3.4", "config": {"Style/RedundantInitialize":{"AllowComments":true}}, "suppressed": [{"at":[8,3,9,5,64],"severity":"convention","message":"Remove unnecessary empty `initialize` method.","correctable":false}],
 "source": [
 "class A",
 "  def initialize",

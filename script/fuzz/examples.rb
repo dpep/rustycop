@@ -9,6 +9,10 @@ class Examples
   FIXTURES = File.expand_path("../../tests/fixtures", __dir__)
   PATH = %r{\A\w[\w.-]*(?:/\w[\w.-]*)*\z}
   RUBY = "3.4"
+  NAMES = %w[a.rb aB.rb a-b.rb a_b2.rb a.b.rb A.rb é.rb a/b_c.rb spec/a_spec.rb bin/a a.rake Rakefile Gemfile a.gemspec].freeze
+
+  # Not by way of RuboCop's loader, which remembers the directory.
+  DEFAULTS = YAML.unsafe_load_file(RuboCop::ConfigFinder::DEFAULT_FILE)
 
   def self.native
     ours = Dir[File.expand_path("../../src/cops/*/*.rs", __dir__)].to_set { |path| key(path.split("/").last(2).join("/").delete_suffix(".rs")) }
@@ -24,9 +28,12 @@ class Examples
     recorded = files.flat_map { |path| JSON.parse(File.read(path))["examples"] }
     @examples = recorded.filter_map { |example| sample(example) }
     raise Broken, "#{cop} has no example that parses" if @examples.empty?
+
+    @names = names
   end
 
-  def samples(count, seed)
+  # With `directives`, comments disable the cop here and there.
+  def samples(count, seed, directives: false)
     random = Random.new(seed + @cop.sum)
     mutator = Mutator.new(random, @examples.map(&:source).uniq, @cop)
     configs = @examples.map(&:config).uniq
@@ -34,11 +41,23 @@ class Examples
     Array.new(count) do
       example = @examples.sample(random:)
       config = random.rand(2).zero? ? example.config : configs.sample(random:)
-      Sample.new(mutator.call(example.source), example.file, random.rand(4).zero? ? example.ruby : RUBY, config)
+      file = @names.empty? || random.rand(2).zero? ? example.file || @default : @names.sample(random:)
+      source = mutator.call(example.source)
+      source = mutator.disable(source) if directives
+      Sample.new(source, file, random.rand(4).zero? ? example.ruby : RUBY, config)
     end
   end
 
   private
+
+  # Those that the cop's `Include` has, and others if it has examples with a name.
+  def names
+    included = DEFAULTS.fetch(@cop).fetch("Include", []).grep(String)
+    included = included.map { |pattern| pattern.delete_prefix("**/").gsub("*", "a") }
+    @default = included.first
+    recorded = @examples.filter_map(&:file).uniq
+    recorded.any? || included.any? ? included | recorded | (included.empty? ? NAMES : []) : []
+  end
 
   def sample(example)
     source = Recording.decode_source(example["source"])

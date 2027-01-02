@@ -6,3 +6,4 @@
 #--- {"source": "case 1\nwhen a then b\nend\ncase [1, [a]]\nwhen a then b\nend\ncase \"#{a}\"\nwhen a then b\nend\ncase a || 1\nwhen a then b\nend\ncase\nwhen 1, 'é' then b\nwhen 1, a then b\nend\ncase []\nwhen a then b\nend\n"}
 #--- {"source": "if 1\n  if nil then a end\nend\nif a then nil && b end\nnil && a if 1\n(1 && a) && 2\nx = while nil do end\nfoo(a ? 1 && b : c)\n"}
 #--- {"source": "case 1\nin a then b\nend\ncase 1\nin 2 then b\nend\ncase a\nin 1 then b\nend\n", "ruby": "3.3"}
+#--- {"source": "if a\nelsif 1\n  () # b\nend\nif a\nelsif 1\n  # b\n  c # d\nend\nif a\nelsif 1\n  # b\n  c # d\n  e # f\n  # g\nend\n"}

@@ -1,5 +1,6 @@
 //! Adapted from RuboCop's `lint/literal_as_condition.rb` (MIT, Copyright (c) Bozhidar Batsov).
 
+use crate::cops::support::ast_with_comments::comments_of;
 use crate::cops::support::ignored_node::{ignore_node, is_ignored_node};
 use crate::cops::support::parentheses::inside_parentheses;
 use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Part, Span};
@@ -128,7 +129,7 @@ fn check_if<'a>(node: Node<'a>, cx: &mut Cx<'a>) {
     let better = match survivor {
         Some(branch) if node.is_elsif() => {
             let at = match is_met {
-                true => with_comments(branch, condition, cx),
+                true => with_comments(branch, cx),
                 false => branch.span(),
             };
             format!("else\n  {}", cx.text(at))
@@ -142,27 +143,15 @@ fn check_if<'a>(node: Node<'a>, cx: &mut Cx<'a>) {
     report_with_fix(condition, node, cx, |_| Some(better));
 }
 
-/// `range_with_comments`, for the branch after a literal condition.
-fn with_comments(branch: Node<'_>, condition: Node<'_>, cx: &Cx<'_>) -> Span {
-    let mut at = branch.span();
-    if branch.kind() == Kind::Begin {
-        return at;
+/// `range_with_comments`
+fn with_comments<'a>(node: Node<'a>, cx: &mut Cx<'a>) -> Span {
+    let comments = comments_of(cx, node);
+    let mut at = node.span();
+    for comment in comments {
+        at.start = at.start.min(comment.span.start);
+        at.end = at.end.max(comment.span.end);
     }
-    let before = cx.comments_in(Span::new(condition.span().end, at.start));
-    let first = before
-        .iter()
-        .find(|comment| comment.line > condition.last_line());
-    at.start = first.map_or(at.start, |comment| comment.span.start);
-    // The comment after the last part belongs to the innermost node that ends there.
-    let line = branch.last_line();
-    let is_innermost = !branch
-        .descendants()
-        .any(|it| it.has_span() && it.last_line() == line);
-    let after = cx.comment_on_line(line);
-    match after.filter(|after| is_innermost && after.span.start >= at.end) {
-        Some(after) => at.to(after.span),
-        None => at,
-    }
+    at
 }
 
 /// What stands for a node that does nothing.

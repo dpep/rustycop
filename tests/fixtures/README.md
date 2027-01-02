@@ -31,6 +31,7 @@ Examples that RuboCop skips without the `rubydex` gem (its project index) are no
 | `prior` | other cops' offenses as `[cop, first line, last line]`, for `Lint/RedundantCopDisableDirective` |
 | `source` | one string per line; the last is empty when the file ends in a newline. `{"hex": …}` if not UTF-8 |
 | `offenses` | `at` is start line, start column, last line, last column and length, as `rubocop -f json` prints them. `edits` are `[begin_pos, end_pos, replacement]` |
+| `suppressed` | the same for offenses that directives disable, in `ours/` only. Absent there: none |
 | `allows` | what the cop noted of settings that would have allowed the code, in the words of `src/fallback/allowed.rb`. Absent: nothing |
 | `corrected` | the source once the spec had applied corrections until none were left |
 | `left`, `left_allows` | offenses and notes in `corrected`. Absent: none |

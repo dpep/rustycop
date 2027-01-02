@@ -290,3 +290,6 @@ end_marker:
     # rubocop:disable-next Style/Not
     __END__
     # rubocop:disable Style/For
+
+below_a_line_with_a_hard_space:
+  source: "x = { a: 1 }\n\u00A0\n# rubocop:disable Style/Not\nfoo(x)\n"

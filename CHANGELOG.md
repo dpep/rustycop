@@ -40,6 +40,10 @@
 - A first run with many plugin cops takes less CPU.
 - Runs over a project that was linted before take about a quarter less CPU where RuboCop's cops count too. They need
   memory for all source files at once.
+- `Lint/RedundantCopDisableDirective` no longer calls a directive redundant that `Layout/LineContinuationLeadingSpace`
+  needs after a line that ends in `%q(…) \`, or `Layout/MultilineMethodCallBraceLayout` in `a(b(<<~C, d`.
+- `Style/BlockDelimiters` leaves a commented-out directive after a block's `}` where it is, and `Layout/LineLength`
+  measures a line of a `=begin` comment or with two directives as RuboCop does.
 
 ## 0.0.2 (2027-01-01)
 

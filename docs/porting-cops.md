@@ -41,7 +41,7 @@ Take `Style/NilLambda`, with RuboCop checked out at `v1.93.0`:
    there: that run proves nothing, so try another project. Real code rarely uses a style that isn't the default.
    `--config options.yml` compares one that isn't.
 5. Compare on code that nobody writes. This changes and combines the cop's recorded examples, under the options that they
-   were recorded with, and takes about 20 seconds:
+   were recorded with, compares offenses and the files that `-A` writes, and takes about a minute:
 
    ```sh
    bundle exec script/fuzz.rb Style/NilLambda
@@ -244,7 +244,8 @@ look. A YAML file after the options stands for `.rubocop.yml`, and can name the 
 - The conformance run says `passed` for the cop.
 - The corpus run has nothing missing and nothing extra, on at least one project where the cop fires. If it fires on
   none, say so when you report.
-- `script/fuzz.rb` exits with 0 for the cop. A difference that isn't the cop's, such as in directives or for a file that
+- `script/fuzz.rb` exits with 0 for the cop, and with `--directives` too: that disables the cop on some lines. A
+  cop of RuboCop's that gives up or raises while it corrects still reports the offense there. A difference that isn't the cop's, such as in directives or for a file that
   starts with a byte order mark, goes in your report.
 - Any accepted difference has a line in `tests/fixtures/known-differences.tsv`, with a reason that says why it can't
   or shouldn't match. "Hard to port" is not one. An entry that stops being true fails the run.

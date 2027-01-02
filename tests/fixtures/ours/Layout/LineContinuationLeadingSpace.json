@@ -46,6 +46,14 @@
 "  ' c' \\",
 "  ' d'",
 ""],
-"offenses": [{"at":[3,5,3,5,1],"severity":"convention","message":"Move leading spaces to the end of the previous line.","correctable":true,"safe":true,"edits":[[14,14," "],[21,22,""]]}]}
+"offenses": [{"at":[3,5,3,5,1],"severity":"convention","message":"Move leading spaces to the end of the previous line.","correctable":true,"safe":true,"edits":[[14,14," "],[21,22,""]]}]},
+{"spec": "ours/Layout/LineContinuationLeadingSpace.rb:4", "ruby": "3.4", "suppressed": [{"at":[2,2,2,2,1],"severity":"convention","message":"Move leading spaces to the end of the previous line.","correctable":false}],
+"source": [
+"%q(a b)\\",
+"\" \" # rubocop:disable Layout/LineContinuationLeadingSpace",
+"'a' \\",
+"  ' b'",
+""],
+"offenses": [{"at":[4,4,4,4,1],"severity":"convention","message":"Move leading spaces to the end of the previous line.","correctable":true,"safe":true,"edits":[[69,69," "],[76,77,""]]}]}
 ]
 }

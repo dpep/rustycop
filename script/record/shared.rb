@@ -68,9 +68,9 @@ module Recording
   end
 
   # Positions come from RuboCop's own JSON formatter, the output we must match.
-  def offenses(list)
+  def offenses(list, suppressed: false)
     formatter = RuboCop::Formatter::JSONFormatter.new(nil)
-    list.reject(&:disabled?).map do |offense|
+    list.select { |offense| offense.disabled? == suppressed }.map do |offense|
       hash = formatter.hash_for_offense(offense)
       at = hash[:location].values_at(:start_line, :start_column, :last_line, :last_column, :length)
       record = { "at" => at, "severity" => hash[:severity].to_s, "message" => hash[:message],

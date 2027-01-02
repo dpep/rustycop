@@ -20,7 +20,7 @@ class Command
     Each cop, by default every native one, is run alone on --count files: its examples from
     tests/fixtures/rubocop and ours, changed and combined at random, with the options that they
     were recorded with. Offenses must be the same in every field that `--format json` prints,
-    corrections included. Differences are made small before they are printed.
+    corrections included, and so must the files that `-A` writes. Differences are made small before they are printed.
 
     The same seed, cop and count give the same files. Build first: target/release/rustycop is
     run as it is.
@@ -67,6 +67,8 @@ class Command
       options.on("--count N", Integer, "files for each cop (#{@count})") { |n| @count = n }
       options.on("--seed N", Integer, "(#{@seed})") { |n| @seed = n }
       options.on("--examples N", Integer, "differences to show for each cop (#{@examples})") { |n| @examples = n }
+      options.on("--directives", "disable the cop on some lines, and compare what is suppressed",
+                 "and which directives are redundant, instead of corrected files") { @directives = true }
       options.on("--keep", "add those to tests/fixtures/ours, and record what RuboCop says of them") { @keep = true }
       options.on("--allow-silent", "a cop without offenses is no failure") { @allow_silent = true }
       options.on("--jobs N", Integer, "cops at a time (#{@jobs})") { |n| @jobs = n }
@@ -98,8 +100,8 @@ class Command
   end
 
   def fuzz(cop, dir)
-    comparison = Comparison.new(@binary, dir)
-    answers = comparison.call(cop, Examples.new(cop).samples(@count, @seed))
+    comparison = Comparison.new(@binary, dir, directives: @directives)
+    answers = comparison.call(cop, Examples.new(cop).samples(@count, @seed, directives: @directives))
     compared = answers.compact.reject(&:skipped)
     firing = compared.select { |answer| answer.theirs.any? { |offense| offense["cop_name"] == cop } }
     counts = {

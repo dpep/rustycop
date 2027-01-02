@@ -5,7 +5,7 @@ use crate::cops::support::ignored_node::{ignore_node, is_part_of_ignored_node};
 use crate::cops::support::range_help::{Side, Space, with_surrounding_space};
 use crate::cops::support::util::is_space;
 use crate::plugin::{Comment, Cop, CopConfig, CopDef, Cx, Fixer, Interests, Kind, Node, Part};
-use crate::plugin::{Slot, Span, Value};
+use crate::plugin::{Slot, Span, Value, WrittenDirective};
 use std::borrow::Cow;
 use std::collections::HashSet;
 
@@ -300,7 +300,8 @@ fn move_comment_before(
     end: Span,
     cx: &Cx<'_>,
 ) {
-    if cx.directive(&comment).is_some() {
+    // `directive_comment?` takes one that is commented out as well.
+    if WrittenDirective::each(cx.text(comment)).next().is_some() {
         return;
     }
     let chain = block.parent().filter(|_| block.is_chained());

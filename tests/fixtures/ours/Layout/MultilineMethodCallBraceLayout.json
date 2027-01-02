@@ -243,6 +243,15 @@
 {"at":[25,1,25,1,1],"severity":"convention","message":"Closing method call brace must be on the same line as the last argument when opening brace is on the same line as the first argument.","correctable":true,"safe":true,"edits":[[198,198,")"],[198,198,".bar(2)"],[204,206,""],[206,213,""]]},
 {"at":[29,1,29,1,1],"severity":"convention","message":"Closing method call brace must be on the same line as the last argument when opening brace is on the same line as the first argument.","correctable":true,"safe":true,"edits":[[225,225,")"],[234,236,""]]},
 {"at":[34,1,34,1,1],"severity":"convention","message":"Closing method call brace must be on the same line as the last argument when opening brace is on the same line as the first argument.","correctable":true,"safe":true,"edits":[[266,266,")"],[266,266,".bar(2)"],[266,268,""],[268,275,""]]},
-{"at":[39,1,39,1,1],"severity":"convention","message":"Closing method call brace must be on the same line as the last argument when opening brace is on the same line as the first argument.","correctable":true,"safe":true,"edits":[[301,301,")"],[301,303,""]]}]}
+{"at":[39,1,39,1,1],"severity":"convention","message":"Closing method call brace must be on the same line as the last argument when opening brace is on the same line as the first argument.","correctable":true,"safe":true,"edits":[[301,301,")"],[301,303,""]]}]},
+{"spec": "ours/Layout/MultilineMethodCallBraceLayout.rb:172", "ruby": "3.4", "suppressed": [{"at":[4,1,4,1,1],"severity":"convention","message":"Closing method call brace must be on the same line as the last argument when opening brace is on the same line as the first argument.","correctable":false}],
+"source": [
+"foo(bar(<<~A, a",
+"  b",
+"A",
+") # rubocop:disable Layout/MultilineMethodCallBraceLayout",
+")",
+""],
+"offenses": [{"at":[5,1,5,1,1],"severity":"convention","message":"Closing method call brace must be on the same line as the last argument when opening brace is on the same line as the first argument.","correctable":true,"safe":true,"edits":[[23,23,")"],[79,81,""]]}]}
 ]
 }

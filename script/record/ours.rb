@@ -34,8 +34,8 @@ def answer(cop, fixture)
   parsed = RuboCop::ProcessedSource.new(Recording.decode_source(input["source"]), input["ruby"])
   abort "#{fixture["spec"]}: invalid Ruby" unless parsed.valid_syntax?
 
-  offenses, notes = Replay.with_notes(input)
-  { "offenses" => offenses, "allows" => notes }.reject { |key, value| key == "allows" && value.empty? }
+  offenses, notes, suppressed = Replay.with_notes(input)
+  { "offenses" => offenses, **{ "suppressed" => suppressed, "allows" => notes }.reject { |_, value| value.empty? } }
 end
 
 Rustycop::Allowed.install

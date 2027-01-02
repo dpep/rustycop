@@ -4,11 +4,14 @@ use crate::fixture::{Correction, Edit, Offense};
 use crate::runner::Outcome;
 use rustycop::testing::{Report, Reported};
 
-pub(crate) fn outcome(report: Report) -> Outcome {
+pub(crate) fn outcome(report: Report, with_suppressed: bool) -> Outcome {
     if let Some(error) = report.errors.first() {
         return Outcome::Error(format!("{} ({})", error.message, error.thrown_at));
     }
-    let shown = report.offenses.into_iter().filter(|o| !o.suppressed);
+    let shown = report
+        .offenses
+        .into_iter()
+        .filter(|o| with_suppressed || !o.suppressed);
     let allowed = report.allowed.into_iter().next();
     Outcome::Found(
         shown.map(offense).collect(),
@@ -25,6 +28,7 @@ fn offense(found: Reported) -> Offense {
         length: found.at.length(),
         severity: found.severity.name().into(),
         message: found.message.into_owned(),
+        suppressed: found.suppressed,
         correctable: found.correctable,
         correction: found.correction.map(|correction| Correction {
             safe: correction.safe,

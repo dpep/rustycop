@@ -22,7 +22,7 @@
 "offenses": [
 {"at":[2,1,2,6,6],"severity":"warning","message":"Avoid `when` branches without a body.","correctable":false},
 {"at":[3,1,3,6,6],"severity":"warning","message":"Avoid `when` branches without a body.","correctable":false}]},
-{"spec": "ours/Lint/EmptyWhen.rb:2", "ruby": "3.4",
+{"spec": "ours/Lint/EmptyWhen.rb:2", "ruby": "3.4", "suppressed": [{"at":[2,1,2,6,6],"severity":"warning","message":"Avoid `when` branches without a body.","correctable":false},{"at":[3,1,3,6,6],"severity":"warning","message":"Avoid `when` branches without a body.","correctable":false}],
 "source": [
 "case",
 "when a then # rubocop:disable Lint/EmptyWhen",

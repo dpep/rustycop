@@ -20,7 +20,7 @@ class Shrinker
   end
 
   def self.kind(offense)
-    text = offense.is_a?(Hash) ? offense["message"] : offense.lines.first
+    text = offense.is_a?(Hash) ? offense["message"] : offense.lines(chomp: true).first
     text.gsub(/`[^`]*`|'[^']*'|"[^"]*"/, "_").gsub(/\d+/, "0")
   end
 

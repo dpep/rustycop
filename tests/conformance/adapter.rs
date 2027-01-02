@@ -22,7 +22,7 @@ pub(crate) fn lint(case: &Case) -> Outcome {
     let config = case.config.iter().map(|(k, v): (_, &Value)| (k, v.clone()));
     let config = CopConfig::from_sections(&case.cop, config.collect());
     match testing::lint(cop, &config, case.file.as_deref(), case.source.clone()) {
-        Ok(report) => offense::outcome(report),
+        Ok(report) => offense::outcome(report, case.records_suppressed()),
         // RuboCop runs no cop on such a file either.
         Err(LintError::Source(Some(_))) => Outcome::Found(Vec::new(), Allowed::default()),
         Err(error) => Outcome::Error(error.to_string()),

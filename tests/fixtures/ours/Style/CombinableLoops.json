@@ -102,7 +102,7 @@
 "offenses": [
 {"at":[4,1,6,3,43],"severity":"convention","message":"Combine this loop with the previous loop.","correctable":false},
 {"at":[7,1,9,3,44],"severity":"convention","message":"Combine this loop with the previous loop.","correctable":false}]},
-{"spec": "ours/Style/CombinableLoops.rb:9", "ruby": "3.4",
+{"spec": "ours/Style/CombinableLoops.rb:9", "ruby": "3.4", "suppressed": [{"at":[7,1,9,3,61],"severity":"convention","message":"Combine this loop with the previous loop.","correctable":false}],
 "source": [
 "a.each do |b|",
 "  c",
@@ -115,7 +115,7 @@
 "end",
 ""],
 "offenses": [{"at":[4,1,6,3,21],"severity":"convention","message":"Combine this loop with the previous loop.","correctable":true,"safe":false,"edits":[[17,21,""],[22,38,""],[40,43,""],[43,43," end"]]}]},
-{"spec": "ours/Style/CombinableLoops.rb:10", "ruby": "3.4",
+{"spec": "ours/Style/CombinableLoops.rb:10", "ruby": "3.4", "suppressed": [{"at":[4,1,6,3,61],"severity":"convention","message":"Combine this loop with the previous loop.","correctable":false}],
 "source": [
 "a.each do |b|",
 "  c",

@@ -4,7 +4,7 @@
 use super::alignment::Alignment;
 use super::allowed_pattern::AllowedPatterns;
 use super::util::is_space;
-use crate::plugin::{ConfigError, CopConfig, Cx, RubyRegex, Value};
+use crate::plugin::{ConfigError, CopConfig, Cx, RubyRegex, Value, WrittenDirective};
 use std::sync::{LazyLock, OnceLock};
 
 pub struct LineLength {
@@ -162,9 +162,11 @@ impl LineLength {
 
 /// `line_length_without_directive`, as text. `None` without a directive.
 pub fn code_before_directive<'a>(cx: &Cx<'a>, line: u32) -> Option<&'a str> {
-    let directive = cx.directive(cx.comment_on_line(line)?)?;
-    let start = cx.source().line_span(line).start;
-    let before = &cx.source().text()[start as usize..directive.start as usize];
+    cx.directive(cx.comment_on_line(line)?)?;
+    // A string in the line may have the first one, and another line of `=begin` the only one.
+    let text = cx.line_text(line);
+    let first = WrittenDirective::each(text).next();
+    let before = first.map_or(text, |first| &text[..first.at.0]);
     Some(before.trim_end_matches(is_space))
 }
 

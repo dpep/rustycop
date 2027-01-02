@@ -65,7 +65,7 @@
 {"at":[13,1,13,23,23],"severity":"warning","message":"Malformed directive comment detected. `push` and `next` arguments must be `+`- or `-`-prefixed cop names, and `pop` takes no arguments.","correctable":false},
 {"at":[14,1,14,24,24],"severity":"warning","message":"Malformed directive comment detected. `push` and `next` arguments must be `+`- or `-`-prefixed cop names, and `pop` takes no arguments.","correctable":false},
 {"at":[15,1,15,24,24],"severity":"warning","message":"Malformed directive comment detected. `push` and `next` arguments must be `+`- or `-`-prefixed cop names, and `pop` takes no arguments.","correctable":false}]},
-{"spec": "ours/Lint/CopDirectiveSyntax.rb:36", "ruby": "3.4",
+{"spec": "ours/Lint/CopDirectiveSyntax.rb:36", "ruby": "3.4", "suppressed": [{"at":[12,1,12,31,31],"severity":"warning","message":"Malformed directive comment detected. Cop names must be separated by commas. Comment in the directive must start with `--`.","correctable":false}],
 "source": [
 "# Names.",
 "# rubocop:disable Style/For Style/Not",

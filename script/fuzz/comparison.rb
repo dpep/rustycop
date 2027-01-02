@@ -27,12 +27,16 @@ end
 # RuboCop remembers the directory it runs in: a process can use only one.
 class Comparison
   SYNTAX = "Lint/Syntax"
+  REDUNDANT = "Lint/RedundantCopDisableDirective"
   OUTPUT = 100_000_000
   DIED = { "offenses" => [], "errors" => ["rustycop crashed or did not end"] }.freeze
 
-  def initialize(binary, dir)
+  # With `directives` the cop runs beside the one that finds redundant directives, and
+  # offenses that a directive disables count as well.
+  def initialize(binary, dir, directives: false)
     @binary = binary
     @dir = dir
+    @directives = directives
     @runs = 0
   end
 
@@ -51,22 +55,60 @@ class Comparison
     name = "#{cop.tr("/", "-")}.#{@runs += 1}"
     config = File.join(@dir, "#{name}.yml")
     File.write(config, yaml(samples.first, cop))
-    paths = samples.each_with_index.to_h do |sample, i|
-      path = File.join(name, i.to_s, sample.file || "a.rb")
-      FileUtils.mkdir_p(File.dirname(File.join(@dir, path)))
-      File.binwrite(File.join(@dir, path), sample.source)
-      [path, sample]
-    end
-    arguments = ["--only", cop, "--config", config, "--cache", "false", "--format", "json"]
+    paths = samples.each_with_index.to_h { |sample, i| [File.join(name, i.to_s, sample.file || "a.rb"), sample] }
+    write(paths)
+    arguments = ["--config", config, "--cache", "false", "--format", "json"]
+    arguments += @directives ? ["--display-suppressed"] : ["--only", cop]
     theirs = rubocop([*arguments, *paths.keys], "#{name}.json") or return []
     ours = rustycop([*arguments, "--no-fallback"], paths.keys, until_death:)
     unless [theirs, ours].all? { |said| said.keys.sort == paths.keys.sort }
       raise Broken, "#{cop}: of #{paths.size} files, RuboCop inspected #{theirs.size} and rustycop #{ours.size}"
     end
 
-    theirs.filter_map { |path, said| answer(paths.fetch(path), said, ours[path]) if ours[path] }
+    answers = theirs.filter_map { |path, said| [path, answer(paths.fetch(path), said, ours[path])] if ours[path] }.to_h
+    correct(arguments, answers, "#{name}.json", until_death) unless @directives
+    answers.values
   ensure
     FileUtils.rm_rf([File.join(@dir, name), config, File.join(@dir, "#{name}.json")])
+  end
+
+  def write(samples)
+    samples.each do |path, sample|
+      path = File.join(@dir, path)
+      FileUtils.mkdir_p(File.dirname(path))
+      File.binwrite(path, sample.source)
+    end
+  end
+
+  # Adds what both sides say and write under `-A` to the answers that are the same so far.
+  def correct(arguments, answers, report, until_death)
+    answers = answers.select { |_, answer| !answer.skipped && !answer.differs? && answer.theirs.any? { |offense| offense["correctable"] } }
+    return if answers.empty?
+
+    theirs = corrected(answers) { |paths| corrected_by_rubocop([*arguments, "-A"], paths, report) }
+    ours = corrected(answers) { |paths| rustycop([*arguments, "-A", "--no-fallback"], paths, until_death:) }
+    answers.each do |path, answer|
+      next if theirs[path].nil? || ours[path].nil? || ours[path]["left"]
+
+      answer.theirs, answer.ours = [theirs[path], ours[path]].map { |said| said["offenses"] + said.fetch("errors", []) + said["text"] }
+    end
+  end
+
+  def corrected(answers)
+    write(answers.transform_values(&:sample))
+    said = yield answers.keys
+    said.to_h { |path, file| [path, file&.merge("text" => ["The corrected file:\n#{File.binread(File.join(@dir, path)).force_encoding("UTF-8")}"])] }
+  end
+
+  # Without the files on which it fails.
+  def corrected_by_rubocop(arguments, paths, report)
+    said = rubocop([*arguments, *paths], report) || {}
+    said.reject { |_, file| file["errors"] }
+  rescue SystemStackError
+    # Some corrections make the code longer each time.
+    return {} if paths.one?
+
+    paths.each_slice((paths.size / 2.0).ceil).map { |half| corrected_by_rubocop(arguments, half, report) }.reduce(:merge)
   end
 
   def yaml(sample, cop)
@@ -76,16 +118,22 @@ class Comparison
     end
     config["AllCops"] = { "TargetRubyVersion" => sample.ruby.to_f, "SuggestExtensions" => false, "NewCops" => "disable",
                           **config.fetch("AllCops", {}) }
+    if @directives
+      config = config.to_h { |name, options| [name, name.include?("/") ? { **options, "Enabled" => name == cop } : options] }
+      config["AllCops"]["DisabledByDefault"] = true
+      config[REDUNDANT] = { "Enabled" => true }
+    end
     config[cop] = { "Enabled" => true, **config.fetch(cop, {}) }
     YAML.dump(config)
   end
 
   def answer(sample, theirs, ours)
-    rejected = [theirs, ours].count { |said| syntax?(said) }
     skipped = if theirs["errors"] then :raised
               elsif ours["left"] then :left
-              # Below 3.3 RuboCop has another parser, which takes and rejects other code.
-              elsif rejected == 2 || (rejected == 1 && sample.ruby.to_f < 3.3) then :unparsed
+              # Below 3.3 RuboCop has another parser, and what only rustycop rejects is left to it.
+              elsif syntax?(ours) && (syntax?(theirs) || sample.ruby.to_f < 3.3) then :unparsed
+              # What only that parser rejects is found without `directives`.
+              elsif @directives && syntax?(theirs) && sample.ruby.to_f < 3.3 then :unparsed
               end
     Answer.new(sample, *[theirs, ours].map { |said| said["offenses"] + said.fetch("errors", []) }, skipped)
   end
@@ -95,7 +143,7 @@ class Comparison
   # By path; `nil` if it refuses the config. Runs in this process, which spares its start.
   def rubocop(arguments, report)
     status, errors = in_dir { RuboCop::CLI.new.run([*arguments, "--out", report]) }
-    raised = errors.scan(/^An error occurred while \S+ cop was inspecting (.*?)(?::\d+:\d+)?\.$/).flatten
+    raised = errors.scan(/^(?:An error occurred while \S+ cop was inspecting|Infinite loop detected in) (.*?)(?::\d+:\d+)?(?:\.$| and caused by)/).flatten
     return if status == 2 && raised.empty?
 
     files = JSON.parse(File.read(File.join(@dir, report)))["files"].to_h { |file| [file["path"], file.slice("offenses")] }

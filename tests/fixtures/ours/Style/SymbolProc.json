@@ -83,7 +83,7 @@
 {"at":[12,14,12,24,11],"severity":"convention","message":"Pass `&:c` as an argument to `map` instead of a block.","correctable":true,"safe":false,"edits":[[202,214,"(&:c)"]]},
 {"at":[14,12,14,22,11],"severity":"convention","message":"Pass `&:b` as an argument to `select` instead of a block.","correctable":true,"safe":false,"edits":[[245,257,"(&:b)"]]},
 {"at":[24,5,24,17,13],"severity":"convention","message":"Use `lambda(&:d)` instead of `->(c) { c.d }`.","correctable":true,"safe":false,"edits":[[395,408,"lambda(&:d)"]]}]},
-{"spec": "ours/Style/SymbolProc.rb:48", "ruby": "3.4", "config": {"Style/SymbolProc":{"AllowComments":true}},
+{"spec": "ours/Style/SymbolProc.rb:48", "ruby": "3.4", "config": {"Style/SymbolProc":{"AllowComments":true}}, "suppressed": [{"at":[7,3,9,3,51],"severity":"convention","message":"Pass `&:c` as an argument to `a` instead of a block.","correctable":false}],
 "source": [
 "a { |b| # é",
 "  b.c",
@@ -144,7 +144,7 @@
 {"at":[6,9,6,21,13],"severity":"convention","message":"Use `lambda(&:c)` instead of `->(b) { b.c }`.","correctable":true,"safe":false,"edits":[[51,64,"lambda(&:c)"]]},
 {"at":[8,11,8,23,13],"severity":"convention","message":"Use `lambda(&:c)` instead of `->(b) { b.c }`.","correctable":true,"safe":false,"edits":[[79,92,"lambda(&:c)"]]},
 {"at":[10,1,10,13,13],"severity":"convention","message":"Use `lambda(&:b)` instead of `->(a) { a.b }`.","correctable":true,"safe":false,"edits":[[97,110,"lambda(&:b)"]]}]},
-{"spec": "ours/Style/SymbolProc.rb:88", "ruby": "3.4", "config": {"Style/SymbolProc":{"AllowComments":true}},
+{"spec": "ours/Style/SymbolProc.rb:88", "ruby": "3.4", "config": {"Style/SymbolProc":{"AllowComments":true}}, "suppressed": [{"at":[1,3,5,3,89],"severity":"convention","message":"Pass `&:c` as an argument to `a` instead of a block.","correctable":false},{"at":[7,3,10,3,22],"severity":"convention","message":"Pass `&:c` as an argument to `a` instead of a block.","correctable":false}],
 "source": [
 "a do |b|",
 "  # rubocop:disable Style/SymbolProc",

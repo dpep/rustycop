@@ -46,6 +46,22 @@
 ";# a comment that is long",
 ""],
 "offenses": [{"at":[3,21,3,25,5],"severity":"convention","message":"Line is too long. [25/20]","correctable":true,"safe":true,"edits":[[6,6,"\n"]]}],
-"allows": [["limit","Max","25"]]}
+"allows": [["limit","Max","25"]]},
+{"spec": "ours/Layout/LineLength.rb:5", "ruby": "3.4", "config": {"Layout/LineLength":{"Max":4,"AllowCopDirectives":true}}, "suppressed": [{"at":[1,5,1,6,2],"severity":"convention","message":"Line is too long. [6/4]","correctable":false}],
+"source": [
+"=begin",
+"a # rubocop:disable Layout/LineLength",
+"=end",
+"a = '# rubocop:disable Foo/Bar' # rubocop:disable Foo/Baz",
+"# # rubocop:disable Foo/Baz",
+""],
+"offenses": [
+{"at":[2,5,2,37,33],"severity":"convention","message":"Line is too long. [37/4]","correctable":false},
+{"at":[4,5,4,5,1],"severity":"convention","message":"Line is too long. [5/4]","correctable":false},
+{"at":[5,5,5,27,23],"severity":"convention","message":"Line is too long. [27/4]","correctable":false}],
+"allows": [
+["limit","Max","37"],
+["limit","Max","57"],
+["limit","Max","27"]]}
 ]
 }

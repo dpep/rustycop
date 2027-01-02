@@ -13,16 +13,26 @@ DIR = File.realpath(Dir.mktmpdir("fuzz"))
 at_exit { FileUtils.rm_rf(DIR) }
 SOURCE = "def a\n  b = 1\n  c == nil\nend\n"
 
-# Stands in for rustycop with what RuboCop said, changed by the block. `nil` is a crash.
+# Stands in for rustycop with what RuboCop said and wrote, changed by the block. `nil` is a crash.
 class Parrot < Comparison
-  def initialize(&change)
-    super(nil, DIR)
+  def initialize(corrected: :itself.to_proc, directives: false, &change)
+    super(nil, DIR, directives:)
+    @corrected = corrected
     @change = change || :itself.to_proc
   end
 
-  def rubocop(...) = @said = super
+  def rubocop(...)
+    super.tap do |said|
+      @said = said
+      @written = said&.to_h { |path, _| [path, File.binread(File.join(DIR, path))] }
+    end
+  end
 
-  def limited(arguments, _) = @change.call(Marshal.load(Marshal.dump(@said.slice(*arguments))))
+  def limited(arguments, _)
+    said = @change.call(Marshal.load(Marshal.dump(@said.slice(*arguments))))
+    said&.each_key { |path| File.binwrite(File.join(DIR, path), @corrected.call(@written[path])) } if arguments.include?("-A")
+    said
+  end
 end
 
 def test(name)
@@ -45,7 +55,7 @@ def offenses(said) = said.values.flat_map { |file| file["offenses"] }
 
 test("the same answer is no difference") do
   answer = compare(sample).first
-  equal [1, false, nil], [answer.theirs.size, answer.differs?, answer.skipped]
+  equal [1, false, nil], [answer.theirs.grep(Hash).size, answer.differs?, answer.skipped]
 end
 
 test("a file that is left to RuboCop is not compared") do
@@ -60,6 +70,22 @@ end
   test("another #{field} is a difference") do
     equal true, compare(sample) { |said| said.tap { offenses(said).each { |offense| offense[field] = value } } }.first.differs?
   end
+end
+
+test("another corrected file is a difference") do
+  answer = Parrot.new(corrected: ->(text) { "#{text}\n" }).call(COP, [sample]).first
+  equal [true, ["extra The corrected file:", "missing The corrected file:"]], [answer.differs?, Shrinker.kinds(answer)]
+end
+
+test("what only RuboCop can't parse is a difference, unless it is left to RuboCop") do
+  deaf = ->(left) { ->(said) { said.transform_values { { "offenses" => [], "left" => left }.select { _2 } } } }
+  answers = [false, true].map { |left| compare(sample("a (b; c)\n", ruby: "3.2"), &deaf[left]).first }
+  equal [[true, nil], [false, :left]], answers.map { |answer| [answer.differs?, answer.skipped] }
+end
+
+test("files have names that the cop looks at") do
+  files = ->(cop) { Examples.new(cop).samples(100, 1).map(&:file).uniq }
+  equal [true, false, [nil]], [files["Gemspec/RequiredRubyVersion"].include?("a.gemspec"), files["Bundler/OrderedGems"].include?(nil), files[COP]]
 end
 
 test("an offense more or less is a difference") do
@@ -93,7 +119,14 @@ end
 
 test("options reach RuboCop") do
   answer = compare(sample("a.nil?\n", config: { COP => { "EnforcedStyle" => "comparison" } })).first
-  equal 1, answer.theirs.size
+  equal 1, answer.theirs.grep(Hash).size
+end
+
+test("with directives the cop and redundant directives count, and no other cop") do
+  source = "a == nil # rubocop:disable Style/NilComparison\n1.0.to_i # rubocop:disable Style/NilComparison\na = 1\n"
+  config = { COP => { "EnforcedStyle" => "predicate" }, "Style/FrozenStringLiteralComment" => { "EnforcedStyle" => "always" } }
+  answer = Parrot.new(directives: true).call(COP, [sample(source, config:)]).first
+  equal [COP, Comparison::REDUNDANT], answer.theirs.map { |offense| offense["cop_name"] }.sort.reverse
 end
 
 test("a difference is made small, with the options it doesn't need gone") do

@@ -47,3 +47,7 @@ Lint/UselessElseWithoutRescue	lint/useless_else_without_rescue_spec.rb:5	`else` 
 # Not about a case, since RuboCop's cop raises there: these treat an option that is set to null as one that is not set.
 #   Naming/BlockParameterName, Naming/MethodParameterName: `AllowedNames`, `ForbiddenNames`
 #   Style/StringConcatenation: `Mode`
+# Not about a case either: directives, in code that only a fuzzer writes.
+#   A comment right after a unary `-` or `+` counts twice in the parser gem, for targets below 3.3.
+#   The end of `a \` can be after a `=begin` comment or a heredoc, which makes a directive there one for its line only.
+#   Of names equally like one that doesn't exist, Ruby suggests any: its sort isn't stable.

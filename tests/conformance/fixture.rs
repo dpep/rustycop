@@ -17,6 +17,8 @@ pub(crate) struct Offense {
     pub(crate) length: u32,
     pub(crate) severity: String,
     pub(crate) message: String,
+    /// By a directive.
+    pub(crate) suppressed: bool,
     pub(crate) correctable: bool,
     pub(crate) correction: Option<Correction>,
 }
@@ -65,6 +67,13 @@ pub(crate) struct Case {
     pub(crate) expected: Vec<Offense>,
     /// Which settings would have allowed it, for `--auto-gen-config`.
     pub(crate) allowed: Allowed,
+}
+
+impl Case {
+    /// Only our examples record what directives suppress.
+    pub(crate) fn records_suppressed(&self) -> bool {
+        self.id.starts_with("ours/")
+    }
 }
 
 /// The recorded cases of one cop.
@@ -164,6 +173,14 @@ fn case(id: String, cop: &str, defaults: &Map<String, Json>, example: &Json) -> 
         .entry("TargetRubyVersion")
         .or_insert_with(|| format!("{major}.{minor}").parse::<f64>().unwrap().into());
 
+    let mut expected = offenses(&example["offenses"]);
+    for offense in example.get("suppressed").into_iter().flat_map(offenses) {
+        expected.push(Offense {
+            suppressed: true,
+            ..offense
+        });
+    }
+
     Case {
         id,
         cop: cop.into(),
@@ -181,7 +198,7 @@ fn case(id: String, cop: &str, defaults: &Map<String, Json>, example: &Json) -> 
                 })
                 .collect()
         }),
-        expected: offenses(&example["offenses"]),
+        expected,
         allowed: allowed(example.get("allows")),
     }
 }
@@ -204,6 +221,7 @@ fn offenses(json: &Json) -> Vec<Offense> {
         length: number(&json["at"][4]),
         severity: string(&json["severity"]),
         message: string(&json["message"]),
+        suppressed: false,
         correctable: json["correctable"].as_bool().unwrap(),
         correction: json.get("edits").map(|edits| Correction {
             safe: json["safe"].as_bool().unwrap(),

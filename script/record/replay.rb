@@ -18,11 +18,12 @@ class Replay
 
   def self.call(...) = new(...).offenses
 
-  # Offenses, and what the cop notes for a todo file.
+  # Offenses, what the cop notes for a todo file, and the offenses that directives suppress.
   def self.with_notes(...)
     Rustycop::Allowed.start
-    offenses = new(...).offenses
-    [offenses, Rustycop::Allowed.take.values.flatten(1)]
+    replay = new(...)
+    offenses = replay.offenses
+    [offenses, Rustycop::Allowed.take.values.flatten(1), replay.suppressed]
   end
 
   # Its config.
@@ -42,10 +43,16 @@ class Replay
   end
 
   def offenses
-    Recording.offenses(team.investigate(source).offenses)
+    Recording.offenses(found)
+  end
+
+  def suppressed
+    Recording.offenses(found, suppressed: true)
   end
 
   private
+
+  def found = @found ||= team.investigate(source).offenses
 
   def team = RuboCop::Cop::Team.new([cop], config, raise_error: true)
 

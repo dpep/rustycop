@@ -57,7 +57,7 @@
 "a",
 ""],
 "offenses": [{"at":[2,1,2,28,28],"severity":"warning","message":"Re-enable Style/Send cop with `# rubocop:enable` after disabling it.","correctable":false}]},
-{"spec": "ours/Lint/MissingCopEnableDirective.rb:30", "ruby": "3.4",
+{"spec": "ours/Lint/MissingCopEnableDirective.rb:30", "ruby": "3.4", "suppressed": [{"at":[1,1,1,21,21],"severity":"warning","message":"Re-enable Bundler/DuplicatedGem cop with `# rubocop:enable` after disabling it.","correctable":false}],
 "source": [
 "# rubocop:disable all",
 "a",

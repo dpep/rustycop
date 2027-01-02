@@ -70,6 +70,17 @@ class Mutator
     source
   end
 
+  # Disables the cop on a line or a few, or from one on.
+  def disable(source)
+    12.times do
+      lines = source.lines
+      (1 + @random.rand(3)).times { disable_some(lines) }
+      changed = lines.join
+      return changed if valid?(changed)
+    end
+    source
+  end
+
   def self.valid?(source) = Prism.parse_success?(source, version: "3.4.0")
 
   def self.nodes(source)
@@ -158,6 +169,19 @@ class Mutator
 
       by.positive? ? (" " * by) + line : line.sub(/\A {0,#{-by}}/, "")
     end.join
+  end
+
+  def disable_some(lines)
+    at = @random.rand(lines.size + 1)
+    case @random.rand(6)
+    when 0 then lines.insert(at, "# rubocop:disable #{@cop}\n")
+    when 1
+      lines.insert(at, "# rubocop:disable #{@cop}\n")
+      lines.insert(at + 1 + @random.rand(lines.size - at), "# rubocop:enable #{@cop}\n")
+    else
+      at = [at - 1, 0].max
+      lines[at] = "#{lines[at]&.chomp} # rubocop:disable #{@cop}\n"
+    end
   end
 
   def comment(source)

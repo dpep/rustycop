@@ -232,6 +232,29 @@
 "in 1 then b",
 "end",
 ""],
-"offenses": [{"at":[4,6,4,6,1],"severity":"warning","message":"Literal `1` appeared as a condition.","correctable":false}]}
+"offenses": [{"at":[4,6,4,6,1],"severity":"warning","message":"Literal `1` appeared as a condition.","correctable":false}]},
+{"spec": "ours/Lint/LiteralAsCondition.rb:9", "ruby": "3.4",
+"source": [
+"if a",
+"elsif 1",
+"  () # b",
+"end",
+"if a",
+"elsif 1",
+"  # b",
+"  c # d",
+"end",
+"if a",
+"elsif 1",
+"  # b",
+"  c # d",
+"  e # f",
+"  # g",
+"end",
+""],
+"offenses": [
+{"at":[2,7,2,7,1],"severity":"warning","message":"Literal `1` appeared as a condition.","correctable":true,"safe":true,"edits":[[5,17,"else\n  () # b"]]},
+{"at":[6,7,6,7,1],"severity":"warning","message":"Literal `1` appeared as a condition.","correctable":true,"safe":true,"edits":[[31,48,"else\n  # b\n  c # d"]]},
+{"at":[11,7,11,7,1],"severity":"warning","message":"Literal `1` appeared as a condition.","correctable":true,"safe":true,"edits":[[62,87,"else\n  c # d\n  e"]]}]}
 ]
 }

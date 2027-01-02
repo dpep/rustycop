@@ -24,8 +24,8 @@ impl<F: Fn(&Case) -> Outcome + Sync> Linter for F {
 pub(crate) enum Outcome {
     /// We have no such cop. The same answer for all of a cop's cases.
     NotPorted,
-    /// The offenses in any order, without the ones a directive suppresses, and
-    /// the settings that would have allowed them.
+    /// The offenses in any order, suppressed ones only if the case records them,
+    /// and the settings that would have allowed them.
     Found(Vec<Offense>, Allowed),
     /// The cop, the parser or the config failed.
     Error(String),
@@ -286,6 +286,9 @@ fn show(o: &Offense) -> String {
         o.message,
         o.correctable
     );
+    if o.suppressed {
+        text.push_str(" suppressed");
+    }
     if let Some(correction) = &o.correction {
         write!(text, " safe={} edits:", correction.safe).unwrap();
         for edit in &correction.edits {

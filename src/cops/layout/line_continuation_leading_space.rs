@@ -1,6 +1,7 @@
 //! Adapted from RuboCop's `layout/line_continuation_leading_space.rb` (MIT, Copyright (c)
 //! Bozhidar Batsov).
 
+use crate::cops::support::directive_comment::is_disabled_in;
 use crate::cops::support::range_help::offset_beyond;
 use crate::cops::support::util::is_space;
 use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Span, Value};
@@ -55,26 +56,33 @@ impl Cop for LineContinuationLeadingSpace {
             if spaces.is_empty() {
                 continue;
             }
-            // The Ruby raises without the other quote.
-            let (Some(ending), Some(beginning)) = (&ending, &beginning) else {
-                return;
-            };
             let next = line_with_newline(cx, line + 1).start;
-            let before_quote = next - ending.size;
-            let after_quote = next + beginning.size;
+            let before_quote = ending.as_ref().map(|ending| next - ending.size);
+            let after_quote = beginning.as_ref().map(|beginning| next + beginning.size);
+            let length = spaces.len() as u32;
             let (at, to) = match self.leading {
-                true => (before_quote - spaces.len() as u32, after_quote),
+                true => (before_quote.map(|end| end - length), after_quote),
                 false => (after_quote, before_quote),
+            };
+            let Some(at) = at else {
+                continue;
             };
             let place = |offset: u32| match returns {
                 0 => offset,
                 returns => offset_beyond(cx, offset, returns),
             };
-            let at = Span::new(place(at), place(at + spaces.len() as u32));
-            let to = Span::new(place(to), place(to));
+            let at = Span::new(place(at), place(at + length));
             let message = match self.leading {
                 true => "Move trailing spaces to the start of the next line.",
                 false => "Move leading spaces to the end of the previous line.",
+            };
+            let Some(to) = to.map(|to| Span::new(place(to), place(to))) else {
+                // The Ruby raises without the other quote, but not where it doesn't correct.
+                if !is_disabled_in(at, "Layout/LineContinuationLeadingSpace", cx) {
+                    return;
+                }
+                cx.offense(at, message);
+                continue;
             };
             let spaces = spaces.to_owned();
             cx.offense_with_fix(at, message, |fixer, _| {

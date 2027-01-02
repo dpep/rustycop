@@ -62,7 +62,7 @@ fn main() {
                 handed.entry(case.cop.clone()).or_default().push(reason);
                 Outcome::Found(case.expected.clone(), case.allowed.clone())
             }
-            Ok(report) => offense::outcome(report),
+            Ok(report) => offense::outcome(report, case.records_suppressed()),
             Err(LintError::Source(None)) => {
                 let mut handed = handed.lock().unwrap();
                 let reasons = handed.entry(case.cop.clone()).or_default();
