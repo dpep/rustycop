@@ -1,0 +1,97 @@
+name: Gems
+
+# Builds the gems that need no Rust where they are installed, and tries each in a clean environment. Publishes nothing.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      matrix:
+        include:
+          - { platform: arm64-darwin, runner: macos-15 }
+          - { platform: x86_64-darwin, runner: macos-15-intel }
+          - { platform: x86_64-linux-gnu, runner: ubuntu-latest }
+          - { platform: x86_64-linux-musl, runner: ubuntu-latest }
+          - { platform: aarch64-linux-gnu, runner: ubuntu-24.04-arm }
+          - { platform: aarch64-linux-musl, runner: ubuntu-24.04-arm }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        if: contains(matrix.platform, 'darwin')
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+      - run: ./script/gem/build.sh ${{ matrix.platform }}
+      - run: gem build rustycop.gemspec
+        env:
+          RUSTYCOP_PLATFORM: ${{ matrix.platform }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: gem-${{ matrix.platform }}
+          path: "*.gem"
+          if-no-files-found: error
+
+  source:
+    name: Build and try the source gem
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+      - run: gem build rustycop.gemspec
+      - run: ./script/gem/test.sh ./*.gem
+        env:
+          # Until the crate of this version is published.
+          RUSTYCOP_CRATE: ${{ github.workspace }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: gem-source
+          path: "*.gem"
+          if-no-files-found: error
+
+  test:
+    name: Try ${{ matrix.platform }} on ${{ matrix.image || matrix.runner }}
+    needs: build
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: arm64-darwin, runner: macos-15 }
+          - { platform: x86_64-darwin, runner: macos-15-intel }
+          # The oldest and the newest Ruby, and an old glibc.
+          - { platform: x86_64-linux-gnu, runner: ubuntu-latest, image: "ruby:3.2-slim-bullseye" }
+          - { platform: x86_64-linux-gnu, runner: ubuntu-latest, image: "ruby:4.0-slim" }
+          - { platform: x86_64-linux-musl, runner: ubuntu-latest, image: "ruby:3.2-alpine" }
+          - { platform: x86_64-linux-musl, runner: ubuntu-latest, image: "ruby:4.0-alpine" }
+          - { platform: aarch64-linux-gnu, runner: ubuntu-24.04-arm, image: "ruby:3.2-slim-bullseye" }
+          - { platform: aarch64-linux-gnu, runner: ubuntu-24.04-arm, image: "ruby:4.0-slim" }
+          - { platform: aarch64-linux-musl, runner: ubuntu-24.04-arm, image: "ruby:3.2-alpine" }
+          - { platform: aarch64-linux-musl, runner: ubuntu-24.04-arm, image: "ruby:4.0-alpine" }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: gem-${{ matrix.platform }}
+      - uses: ruby/setup-ruby@v1
+        if: "!matrix.image"
+        with:
+          ruby-version: "4.0"
+      - run: ./script/gem/test.sh ./*.gem
+        if: "!matrix.image"
+      - run: docker run --rm -v "$PWD:/src:ro" -w /src "$IMAGE" sh -c './script/gem/test.sh ./*.gem'
+        if: matrix.image
+        env:
+          IMAGE: ${{ matrix.image }}

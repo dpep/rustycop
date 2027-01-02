@@ -457,6 +457,41 @@ assumed of another version, and a project on one keeps that version's behavior.
 The gain on these versions is mostly the cache: a repeated run starts no Ruby. A first run takes about as long as
 RuboCop alone, and the cops that changed since an older minor release keep it there, however many we port.
 
+### D14. Gems that bring the program
+
+`gem install rustycop` should take seconds and need no Rust. The program doesn't link Ruby, so one gem per platform is for
+every Ruby from 2.7 on, and there is nothing to build again when a Ruby comes out.
+
+| Platform | Needs |
+|---|---|
+| `arm64-darwin`, `x86_64-darwin` | macOS 11 |
+| `x86_64-linux-gnu`, `aarch64-linux-gnu` | glibc 2.28 (Debian 10, RHEL 8), RubyGems 3.3.22 (in Ruby 3.2) |
+| `x86_64-linux-musl`, `aarch64-linux-musl` | RubyGems 3.3.22 |
+
+- **Anywhere else RubyGems takes the source gem**, as it does with an older RubyGems on Linux. That compiles the crate,
+  and says so if there is no Rust.
+- **One gemspec.** `RUSTYCOP_PLATFORM` swaps the extension for `libexec/bin/rustycop`, which is where the extension puts it
+  too, so nothing else knows the difference.
+- **Static musl programs would do for gnu as well**, with two gems fewer. But musl's allocator is known to be slow with
+  many threads, which is how we run. To be measured before anyone merges them.
+- **Linux is built in containers**, on runners of its own architecture, because a program needs at least the glibc that it was
+  built with. Nothing is cross-compiled, so each gem can be tried where it was built.
+- **A Gemfile.lock lists platforms.** One written on a Mac may need `bundle lock --add-platform x86_64-linux-gnu` for CI.
+
+`.github/workflows/gems.yml` builds all seven gems when it is started by hand, installs each where there is no Rust, and
+lints a file. It publishes nothing. `script/gem/build.sh` and `test.sh` do the same on one machine.
+
+**To publish all or none**, `release.yml` has to change, and with it nothing at rubygems.org, as the trusted publisher goes
+by the name of that file and its environment:
+
+1. `gems.yml` also gets `workflow_call`, and `release.yml` calls it as a first job.
+2. The job that publishes `needs` it, so that no gem is pushed unless all seven were built and have worked. It downloads the
+   artifacts instead of building a gem.
+3. The crate goes first, because the source gem compiles it. Then the gems of the platforms, and the source gem last: until
+   it is there, nobody compiles for want of a gem that is still on its way.
+4. RubyGems has no transaction. So a push skips what is already there, and a run that failed halfway is run again. A version
+   that can't be completed is yanked.
+
 ## Build order
 
 1. **Skeleton**: core types, module boundaries, gate.
