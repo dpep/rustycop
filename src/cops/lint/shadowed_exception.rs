@@ -3,18 +3,19 @@
 use crate::cops::support::rescue_node::is_rescue_modifier;
 use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node};
 use std::cmp::Ordering;
+use std::collections::BTreeSet;
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Lint/ShadowedException", |config| {
         Ok(ShadowedException {
-            knows_all_loaded: config.loads_only(&EXTENSIONS),
+            loaded: config.loaded_constants(&EXTENSIONS),
         })
     })
 }
 
 struct ShadowedException {
-    /// RuboCop runs no code that could define a constant we don't know of.
-    knows_all_loaded: bool,
+    /// Names that RuboCop may have from the project's code, if that is all there is to know.
+    loaded: Option<BTreeSet<String>>,
 }
 
 /// Ruby's own exceptions since 2.5, and what each derives from.
@@ -404,10 +405,11 @@ impl ShadowedException {
         if has(&LIBRARY) {
             return Optional(name);
         }
-        let top = name.split("::").next();
-        match self.knows_all_loaded && !LOADABLE.split(' ').any(|known| Some(known) == top) {
-            true => Nil,
-            false => Unknown,
+        let top = name.split("::").next().unwrap_or(name);
+        let is_loadable = LOADABLE.split(' ').any(|known| known == top);
+        match &self.loaded {
+            Some(loaded) if !is_loadable && !loaded.contains(top) => Nil,
+            _ => Unknown,
         }
     }
 }

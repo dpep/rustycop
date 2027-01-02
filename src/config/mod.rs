@@ -46,7 +46,7 @@ pub use value::{Map, Value};
 use crate::cop::Severity;
 use glob::PathPattern;
 use loader::Defaults;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::sync::{Arc, LazyLock, OnceLock};
 use target::{Place as Around, TargetRuby};
 
@@ -559,10 +559,18 @@ impl CopConfig {
         self.config.all_cops(key)
     }
 
-    /// Whether RuboCop loads no extension but these, and no Ruby code of the project.
-    pub fn loads_only(&self, gems: &[&str]) -> bool {
-        let mut extensions = self.config.extensions().iter();
-        !self.config.may_have_unknown_cops() && extensions.all(|e| gems.contains(&&*e.name))
+    /// Every constant that RuboCop might have of the project's Ruby code. `None` if
+    /// that can't be told, or if it loads another gem than these.
+    pub fn loaded_constants(&self, gems: &[&str]) -> Option<BTreeSet<String>> {
+        let mut names = BTreeSet::new();
+        for extension in self.config.extensions() {
+            let is_gem = extension.version.is_some();
+            if !(is_gem && gems.contains(&&*extension.name)) {
+                names.extend(extension.constants.iter().flatten().cloned());
+                extension.constants.as_ref()?;
+            }
+        }
+        Some(names)
     }
 
     /// A file's path for a message: relative to the working directory.

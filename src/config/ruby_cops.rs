@@ -3,7 +3,7 @@
 
 use super::glob::dir_glob;
 use super::paths::{basename, dirname, expand_from};
-use std::collections::HashSet;
+use std::collections::{BTreeSet, HashSet};
 
 pub(crate) struct RubyCop {
     pub(crate) name: String,
@@ -18,6 +18,62 @@ pub(crate) fn scan(path: &str) -> Vec<RubyCop> {
     let mut cops = Vec::new();
     scan_file(path, &mut HashSet::new(), &mut cops);
     cops
+}
+
+/// Ways to define constants, or to load files that do, that the text may not show.
+const DYNAMIC: [&str; 8] = [
+    "require",
+    "load",
+    "autoload",
+    "const_set",
+    "eval",
+    "instance_eval",
+    "class_eval",
+    "module_eval",
+];
+
+/// Every constant that running `path` might define, and more: those that it or
+/// the files it loads with `require_relative` name. `None` if the text can't tell.
+pub(crate) fn constants(path: &str) -> Option<BTreeSet<String>> {
+    let (mut names, mut seen, mut files) =
+        (BTreeSet::new(), HashSet::new(), vec![path.to_string()]);
+    while let Some(path) = files.pop() {
+        if !seen.insert(path.clone()) {
+            continue;
+        }
+        let text = std::fs::read_to_string(&path).ok()?;
+        for line in text.lines().map(str::trim_start) {
+            if line.starts_with('#') {
+                continue;
+            }
+            if let Some(target) = line.strip_prefix("require_relative") {
+                let target = target.trim().trim_matches(['(', ')', ' ']);
+                let quoted = |quote| target.strip_prefix(quote)?.strip_suffix(quote);
+                let target: &str = quoted('\'').or_else(|| quoted('"'))?;
+                if target.contains(['#', '"', '\'', '\\']) {
+                    return None;
+                }
+                let file = expand_from(target, dirname(&path));
+                files.push(format!("{}.rb", file.strip_suffix(".rb").unwrap_or(&file)));
+                continue;
+            }
+            if [".send", ".__send__", ".public_send", "require_relative"]
+                .iter()
+                .any(|call| line.contains(call))
+            {
+                return None;
+            }
+            for word in line.split(|c: char| !c.is_alphanumeric() && c != '_') {
+                if DYNAMIC.contains(&word) {
+                    return None;
+                }
+                if word.starts_with(char::is_uppercase) {
+                    names.insert(word.into());
+                }
+            }
+        }
+    }
+    Some(names)
 }
 
 /// Cops of the gem in `dir` that its default config leaves out, given the names

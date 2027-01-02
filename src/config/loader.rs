@@ -110,6 +110,8 @@ pub(crate) struct Extension {
     pub(crate) name: String,
     /// `None` for Ruby code outside a gem.
     pub(crate) version: Option<String>,
+    /// What it may define, as far as its text shows. Gems are not read.
+    pub(crate) constants: Option<BTreeSet<String>>,
 }
 
 /// RuboCop's defaults, with those of every loaded extension.
@@ -221,6 +223,7 @@ impl Loader {
         let extension = Extension {
             name: name.clone(),
             version: Some(plugin.version.clone()),
+            constants: None,
         };
         self.add_plugin_defaults(config)?;
         let defaults = Arc::make_mut(&mut self.defaults);
@@ -509,6 +512,7 @@ impl Loader {
         defaults.extensions.push(Extension {
             name: name.into(),
             version: None,
+            constants: ruby_cops::constants(&source),
         });
         Ok(())
     }
@@ -591,6 +595,7 @@ impl Loader {
         let extension = Extension {
             name: gem.name.clone(),
             version: Some(gem.version.clone()),
+            constants: None,
         };
         if !exists(&file) {
             let defaults = Arc::make_mut(&mut self.defaults);
