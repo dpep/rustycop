@@ -204,6 +204,38 @@ fn is_signed_number(call: prism::Call<'_>, source: &[u8]) -> bool {
         && source[number as usize].is_ascii_digit()
 }
 
+/// `nil!=a`, where the parser gem takes `nil` for a method.
+fn follows_keyword(call: prism::Call<'_>, source: &[u8]) -> bool {
+    let Some(operator) = call.message_loc() else {
+        return false;
+    };
+    let (before, after) = source.split_at(operator.start as usize);
+    if !after.starts_with(b"!=") {
+        return false;
+    }
+    let start = before
+        .iter()
+        .rposition(|byte| !byte.is_ascii_alphanumeric() && *byte != b'_');
+    let (before, word) = before.split_at(start.map_or(0, |at| at + 1));
+    let is_keyword = matches!(
+        word,
+        b"nil"
+            | b"self"
+            | b"true"
+            | b"false"
+            | b"__FILE__"
+            | b"__LINE__"
+            | b"__ENCODING__"
+            | b"end"
+            | b"yield"
+            | b"super"
+    );
+    let is_name = [&b"."[..], b"@", b"$"]
+        .iter()
+        .any(|it| before.ends_with(it));
+    !is_name && (is_keyword || word.first().is_some_and(u8::is_ascii_uppercase))
+}
+
 /// Perhaps a literal's text starts after it.
 fn ends_in_delimiter(code: &[u8]) -> bool {
     let last = code.last();
@@ -1407,6 +1439,9 @@ impl<'t> Lower<'t> {
         }
         if self.version.is_before_prism() && is_signed_number(node, self.source) {
             self.since(PRISM, "a number with a space after its sign");
+        }
+        if self.version.is_before_prism() && follows_keyword(node, self.source) {
+            self.since(PRISM, "`!=` right after a keyword or constant");
         }
         if self.version < RubyVersion(2, 5) && self.is_call_like_a_variable(node, name) {
             self.since(RubyVersion(2, 5), "`a (b)` where `a` is a variable too");

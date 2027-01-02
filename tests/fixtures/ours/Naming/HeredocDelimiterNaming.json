@@ -1,0 +1,53 @@
+{
+"cop": "Naming/HeredocDelimiterNaming",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Preview": {"Enabled":false},
+"ForbiddenDelimiters": [{"$regexp":"/(^|\\s)(EO[A-Z]{1}|END)(\\s|$)/i"}],
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Naming/HeredocDelimiterNaming.rb:1", "ruby": "3.4",
+"source": [
+"<<~END",
+"END",
+"<<~EOS",
+"  a",
+"  EOS",
+"<<-'eof'",
+"eof",
+"<<~'+'",
+"  a",
+"+",
+"<<~é",
+"  a",
+"é",
+"<<~\"A END\"",
+" a",
+"A END",
+"<<~`ENDED`",
+"a",
+"ENDED",
+"<<~EOSS",
+"EOSS",
+""],
+"offenses": [
+{"at":[1,1,1,6,6],"severity":"convention","message":"Use meaningful heredoc delimiters.","correctable":false},
+{"at":[5,1,5,5,5],"severity":"convention","message":"Use meaningful heredoc delimiters.","correctable":false},
+{"at":[6,1,6,8,8],"severity":"convention","message":"Use meaningful heredoc delimiters.","correctable":false},
+{"at":[10,1,10,1,1],"severity":"convention","message":"Use meaningful heredoc delimiters.","correctable":false},
+{"at":[13,1,13,1,1],"severity":"convention","message":"Use meaningful heredoc delimiters.","correctable":false},
+{"at":[16,1,16,5,5],"severity":"convention","message":"Use meaningful heredoc delimiters.","correctable":false}]},
+{"spec": "ours/Naming/HeredocDelimiterNaming.rb:2", "ruby": "3.4", "config": {"Naming/HeredocDelimiterNaming":{"ForbiddenDelimiters":["^FO"]}},
+"source": [
+"<<~FOO",
+" a",
+"FOO",
+"<<~END",
+" a",
+"END",
+""],
+"offenses": [{"at":[3,1,3,3,3],"severity":"convention","message":"Use meaningful heredoc delimiters.","correctable":false}]}
+]
+}

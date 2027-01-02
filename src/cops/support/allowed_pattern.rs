@@ -31,6 +31,14 @@ impl AllowedPatterns {
     }
 }
 
+/// The patterns of an option with another name.
+///
+/// # Errors
+/// On a pattern that isn't a valid regexp.
+pub fn patterns_of(config: &CopConfig, option: &str) -> Result<Vec<RubyRegex>, ConfigError> {
+    regexps(option, &values(config, &[option]))
+}
+
 /// Each of an option's patterns.
 pub(super) fn regexps(option: &str, patterns: &[&Value]) -> Result<Vec<RubyRegex>, ConfigError> {
     let compile = |value: &&Value| {

@@ -21,6 +21,7 @@ mod empty_line_between_defs;
 mod empty_lines;
 mod empty_lines_around_access_modifier;
 mod empty_lines_around_arguments;
+mod empty_lines_around_attribute_accessor;
 mod empty_lines_around_begin_body;
 mod empty_lines_around_block_body;
 mod empty_lines_around_class_body;
@@ -104,6 +105,7 @@ pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(empty_lines::def());
     cops.push(empty_lines_around_access_modifier::def());
     cops.push(empty_lines_around_arguments::def());
+    cops.push(empty_lines_around_attribute_accessor::def());
     cops.push(empty_lines_around_begin_body::def());
     cops.push(empty_lines_around_block_body::def());
     cops.push(empty_lines_around_class_body::def());

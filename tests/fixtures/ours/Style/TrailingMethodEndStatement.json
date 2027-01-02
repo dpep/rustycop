@@ -1,0 +1,47 @@
+{
+"cop": "Style/TrailingMethodEndStatement",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/TrailingMethodEndStatement.rb:1", "ruby": "3.4",
+"source": [
+"def a",
+"end",
+"def b",
+"  c end",
+"  def self.é",
+"  c; end",
+"def a; end",
+"def a = (b",
+")",
+"private def a",
+"  b end",
+"def a",
+"  b rescue c end",
+"def a",
+"  <<~A end",
+"  A",
+"def a(b,",
+" c) d end",
+"def a",
+"() end",
+""],
+"offenses": [
+{"at":[4,5,4,7,3],"severity":"convention","message":"Place the end statement of a multi-line method on its own line.","correctable":true,"safe":true,"edits":[[20,20,"\n"]]},
+{"at":[6,6,6,8,3],"severity":"convention","message":"Place the end statement of a multi-line method on its own line.","correctable":true,"safe":true,"edits":[[42,42,"\n  "]]},
+{"at":[11,5,11,7,3],"severity":"convention","message":"Place the end statement of a multi-line method on its own line.","correctable":true,"safe":true,"edits":[[88,88,"\n        "]]},
+{"at":[13,14,13,16,3],"severity":"convention","message":"Place the end statement of a multi-line method on its own line.","correctable":true,"safe":true,"edits":[[111,111,"\n"]]},
+{"at":[15,8,15,10,3],"severity":"convention","message":"Place the end statement of a multi-line method on its own line.","correctable":true,"safe":true,"edits":[[128,128,"\n"]]},
+{"at":[18,7,18,9,3],"severity":"convention","message":"Place the end statement of a multi-line method on its own line.","correctable":true,"safe":true,"edits":[[151,151,"\n"]]},
+{"at":[20,4,20,6,3],"severity":"convention","message":"Place the end statement of a multi-line method on its own line.","correctable":true,"safe":true,"edits":[[164,164,"\n"]]}]},
+{"spec": "ours/Style/TrailingMethodEndStatement.rb:2", "ruby": "3.4",
+"source": [
+"def a\r",
+"  b end\r",
+""],
+"offenses": [{"at":[2,5,2,7,3],"severity":"convention","message":"Place the end statement of a multi-line method on its own line.","correctable":true,"safe":true,"edits":[[10,10,"\n"]]}]}
+]
+}

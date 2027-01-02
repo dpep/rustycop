@@ -1,0 +1,1 @@
+#--- {"source": "def get_a; end\ndef get_a(b); end\ndef set_a(b); end\ndef set_a(b = 1); end\ndef set_a(b, c); end\ndef set_a; end\ndef set_a(*b); end\ndef set_a(&b); end\ndef self.get_é; end\ndef get_a!; end\ndef get_a?; end\ndef get_a=; end\ndef get_ = 1\ndef set_a b; end\ndef set_a((b)); end\nclass A < B\n  def get_a; end\nend\n"}

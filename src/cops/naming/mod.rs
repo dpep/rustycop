@@ -1,8 +1,13 @@
 // Written by script/cops.py.
 
+mod accessor_method_name;
 mod ascii_identifiers;
+mod binary_operator_parameter_name;
 mod block_parameter_name;
 mod file_name;
+mod heredoc_delimiter_case;
+mod heredoc_delimiter_naming;
+mod memoized_instance_variable_name;
 mod method_name;
 mod method_parameter_name;
 mod predicate_method;
@@ -14,9 +19,14 @@ mod variable_number;
 use crate::plugin::CopDef;
 
 pub(super) fn add_to(cops: &mut Vec<CopDef>) {
+    cops.push(accessor_method_name::def());
     cops.push(ascii_identifiers::def());
+    cops.push(binary_operator_parameter_name::def());
     cops.push(block_parameter_name::def());
     cops.push(file_name::def());
+    cops.push(heredoc_delimiter_case::def());
+    cops.push(heredoc_delimiter_naming::def());
+    cops.push(memoized_instance_variable_name::def());
     cops.push(method_name::def());
     cops.push(method_parameter_name::def());
     cops.push(predicate_method::def());

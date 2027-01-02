@@ -1,0 +1,2 @@
+#--- {"source": "def +(é)\n  é + é\n  é = 1\n  é += 1\n  a { |é| é }\n  a { |b; é| é }\n  a { |*é| é }\n  a { |(é, b)| é }\n  a { é }\n  a(é:)\n  @é\nend\n"}
+#--- {"source": "def eql?(a); end\ndef equal?(a) = a\ndef -(a); def b; a = 1; end; end\ndef é?(a); end\ndef []=(a); end\ndef `(a); end\ndef !(a); end\ndef ==(a = 1); end\ndef ==(a, b); end\ndef self.==(a); end\ndef == a\n  -> { a }\nend\ndef ==(_other); end\ndef ==((a)); end\ndef <=>(a)\n  a, b = a\n  ->(a) { a }\n  a { _1 + a }\nend\n"}

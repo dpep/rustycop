@@ -1,3 +1,4 @@
+use crate::cops::support::recursive_literal::is_literal_throughout;
 use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Literal, Node};
 use rustc_hash::FxHasher;
 use std::hash::{Hash, Hasher};
@@ -21,7 +22,9 @@ impl Cop for DuplicateHashKey {
             return;
         }
         let keys = node.pairs().filter_map(Node::key);
-        let keys = keys.filter(|key| key.kind() == Kind::Const || is_recursive_basic_literal(*key));
+        let keys = keys.filter(|key| {
+            key.kind() == Kind::Const || is_literal_throughout(*key, Kind::is_basic_literal)
+        });
         let keys: Vec<Node<'a>> = keys.collect();
         if keys.len() <= FEW {
             report_repeated(&keys, cx);
@@ -63,20 +66,4 @@ fn digest(key: Node<'_>) -> u64 {
         }
     }
     hasher.finish()
-}
-
-fn is_recursive_basic_literal(node: Node<'_>) -> bool {
-    use Kind::{And, Array, Begin, Dstr, Dsym, Erange, Hash, Irange, Or, Pair, Regexp, Xstr};
-    match node.kind() {
-        Kind::Send => {
-            let operators = ["==", "===", "!=", "<=", ">=", ">", "<", "*", "!", "<=>"];
-            node.method_name()
-                .is_some_and(|name| operators.contains(&name))
-                && node.children().all(is_recursive_basic_literal)
-        }
-        And | Or | Dstr | Xstr | Dsym | Array | Hash | Irange | Erange | Regexp | Begin | Pair => {
-            node.children().all(is_recursive_basic_literal)
-        }
-        kind => kind.is_basic_literal(),
-    }
 }

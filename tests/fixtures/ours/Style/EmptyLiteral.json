@@ -102,6 +102,18 @@
 "source": [
 "String.new",
 ""],
-"offenses": []}
+"offenses": []},
+{"spec": "ours/Style/EmptyLiteral.rb:10", "ruby": "3.4",
+"source": [
+"a::==Hash.new",
+"a.== Hash.new",
+"a == Hash.new",
+"a::b Hash.new",
+""],
+"offenses": [
+{"at":[1,6,1,13,8],"severity":"convention","message":"Use hash literal `{}` instead of `Hash.new`.","correctable":true,"safe":true,"edits":[[4,13,"({})"]]},
+{"at":[2,6,2,13,8],"severity":"convention","message":"Use hash literal `{}` instead of `Hash.new`.","correctable":true,"safe":true,"edits":[[18,27,"({})"]]},
+{"at":[3,6,3,13,8],"severity":"convention","message":"Use hash literal `{}` instead of `Hash.new`.","correctable":true,"safe":true,"edits":[[33,41,"{}"]]},
+{"at":[4,6,4,13,8],"severity":"convention","message":"Use hash literal `{}` instead of `Hash.new`.","correctable":true,"safe":true,"edits":[[46,55,"({})"]]}]}
 ]
 }

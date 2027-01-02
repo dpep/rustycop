@@ -1,9 +1,9 @@
 //! Adapted from RuboCop's `layout/empty_line_after_guard_clause.rb` (MIT, Copyright (c) Bozhidar Batsov).
 
+use crate::cops::support::directive_comment::enables;
 use crate::cops::support::range_help::by_whole_lines;
 use crate::cops::support::source_lines::{code_line, is_blank};
-use crate::plugin::{Comment, Cop, CopDef, Cx, Interests, Kind, Mode, Node, Part};
-use crate::plugin::{RubyRegex, WrittenDirective};
+use crate::plugin::{Comment, Cop, CopDef, Cx, Interests, Kind, Node, Part, RubyRegex};
 use std::sync::LazyLock;
 
 const MESSAGE: &str = "Add empty line after guard clause.";
@@ -86,10 +86,7 @@ fn is_empty(line: u32, cx: &Cx<'_>) -> bool {
 /// A comment on this line that may stand between the clause and the empty line.
 fn allowed_directive<'a>(line: u32, cx: &Cx<'a>) -> Option<&'a Comment> {
     let comment = cx.comment_on_line(line)?;
-    let directive = cx.directive(comment);
-    let directive = directive.and_then(|at| WrittenDirective::each(cx.text(at)).next());
-    let enables = directive.is_some_and(|it| matches!(it.mode(), Mode::Enable | Mode::EnableNext));
-    (enables || SIMPLECOV.is_match(cx.text(*comment))).then_some(comment)
+    (enables(comment, cx) || SIMPLECOV.is_match(cx.text(*comment))).then_some(comment)
 }
 
 /// `last_heredoc_argument`

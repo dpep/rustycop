@@ -1,0 +1,2 @@
+#--- {"source": "def a(b: 1, c:); end\ndef a(b: 1, c:, d: 2, é:); end\ndef a b: 1, c:\n  d\nend\ndef a b: 1, c:, d: 2\n  d\nend\ndef a(b:, c: 1); end\ndef a(b: 1,\n      c:,\n      d:)\nend\ndef a(b: 1, # x\n      c:)\nend\ndef self.a(b: 1, c:, **d); end\na { |b: 1, c:| }\na do |b: 1, c:|\n  d\nend\n->(b: 1, c:) { }\n-> b: 1, c: { }\ndef a(b: 1 , c: , d: 1); end\n"}
+#--- {"source": "def a(b: 1, c:) # x\nend\ndef a(b: c { |d: 1, e:| }, f:); end\ndef a b, c: 1, d:, &e\n  f\nend\ndef a(c: 1, d:,\n      &e)\nend\na { |b: 1, c:; d| }\ndef a(b: 1, c: 2, d:); end\n"}

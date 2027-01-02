@@ -1,0 +1,56 @@
+{
+"cop": "Naming/BinaryOperatorParameterName",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Naming/BinaryOperatorParameterName.rb:1", "ruby": "3.4",
+"source": [
+"def +(é)",
+"  é + é",
+"  é = 1",
+"  é += 1",
+"  a { |é| é }",
+"  a { |b; é| é }",
+"  a { |*é| é }",
+"  a { |(é, b)| é }",
+"  a { é }",
+"  a(é:)",
+"  @é",
+"end",
+""],
+"offenses": [{"at":[1,7,1,7,1],"severity":"convention","message":"When defining the `+` operator, name its argument `other`.","correctable":true,"safe":true,"edits":[[6,7,"other"],[11,12,"other"],[15,16,"other"],[19,20,"other"],[27,28,"other"],[95,96,"other"],[105,106,"other"],[113,114,"other"]]}]},
+{"spec": "ours/Naming/BinaryOperatorParameterName.rb:2", "ruby": "3.4",
+"source": [
+"def eql?(a); end",
+"def equal?(a) = a",
+"def -(a); def b; a = 1; end; end",
+"def é?(a); end",
+"def []=(a); end",
+"def `(a); end",
+"def !(a); end",
+"def ==(a = 1); end",
+"def ==(a, b); end",
+"def self.==(a); end",
+"def == a",
+"  -> { a }",
+"end",
+"def ==(_other); end",
+"def ==((a)); end",
+"def <=>(a)",
+"  a, b = a",
+"  ->(a) { a }",
+"  a { _1 + a }",
+"end",
+""],
+"offenses": [
+{"at":[1,10,1,10,1],"severity":"convention","message":"When defining the `eql?` operator, name its argument `other`.","correctable":true,"safe":true,"edits":[[9,10,"other"]]},
+{"at":[2,12,2,12,1],"severity":"convention","message":"When defining the `equal?` operator, name its argument `other`.","correctable":true,"safe":true,"edits":[[28,29,"other"],[33,34,"other"]]},
+{"at":[3,7,3,7,1],"severity":"convention","message":"When defining the `-` operator, name its argument `other`.","correctable":true,"safe":true,"edits":[[41,42,"other"],[52,53,"other"]]},
+{"at":[7,7,7,7,1],"severity":"convention","message":"When defining the `!` operator, name its argument `other`.","correctable":true,"safe":true,"edits":[[119,120,"other"]]},
+{"at":[11,8,11,8,1],"severity":"convention","message":"When defining the `==` operator, name its argument `other`.","correctable":true,"safe":true,"edits":[[191,192,"other"],[200,201,"other"]]},
+{"at":[16,9,16,9,1],"severity":"convention","message":"When defining the `<=>` operator, name its argument `other`.","correctable":true,"safe":true,"edits":[[253,254,"other"],[258,259,"other"],[265,266,"other"],[292,293,"other"]]}]}
+]
+}

@@ -1,0 +1,38 @@
+{
+"cop": "Naming/AccessorMethodName",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Naming/AccessorMethodName.rb:1", "ruby": "3.4",
+"source": [
+"def get_a; end",
+"def get_a(b); end",
+"def set_a(b); end",
+"def set_a(b = 1); end",
+"def set_a(b, c); end",
+"def set_a; end",
+"def set_a(*b); end",
+"def set_a(&b); end",
+"def self.get_é; end",
+"def get_a!; end",
+"def get_a?; end",
+"def get_a=; end",
+"def get_ = 1",
+"def set_a b; end",
+"def set_a((b)); end",
+"class A < B",
+"  def get_a; end",
+"end",
+""],
+"offenses": [
+{"at":[1,5,1,9,5],"severity":"convention","message":"Do not prefix reader method names with `get_`.","correctable":false},
+{"at":[3,5,3,9,5],"severity":"convention","message":"Do not prefix writer method names with `set_`.","correctable":false},
+{"at":[9,10,9,14,5],"severity":"convention","message":"Do not prefix reader method names with `get_`.","correctable":false},
+{"at":[13,5,13,8,4],"severity":"convention","message":"Do not prefix reader method names with `get_`.","correctable":false},
+{"at":[14,5,14,9,5],"severity":"convention","message":"Do not prefix writer method names with `set_`.","correctable":false},
+{"at":[17,7,17,11,5],"severity":"convention","message":"Do not prefix reader method names with `get_`.","correctable":false}]}
+]
+}

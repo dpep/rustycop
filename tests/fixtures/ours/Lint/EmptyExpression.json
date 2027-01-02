@@ -1,0 +1,28 @@
+{
+"cop": "Lint/EmptyExpression",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Lint/EmptyExpression.rb:1", "ruby": "3.4",
+"source": [
+"a = ()",
+"\"#{}\"",
+"if ()",
+"end",
+"((); b)",
+"a(())",
+"def a(b = ())",
+"end",
+""],
+"offenses": [
+{"at":[1,5,1,6,2],"severity":"warning","message":"Avoid empty expressions.","correctable":false},
+{"at":[2,2,2,4,3],"severity":"warning","message":"Avoid empty expressions.","correctable":false},
+{"at":[3,4,3,5,2],"severity":"warning","message":"Avoid empty expressions.","correctable":false},
+{"at":[5,2,5,3,2],"severity":"warning","message":"Avoid empty expressions.","correctable":false},
+{"at":[6,3,6,4,2],"severity":"warning","message":"Avoid empty expressions.","correctable":false},
+{"at":[7,11,7,12,2],"severity":"warning","message":"Avoid empty expressions.","correctable":false}]}
+]
+}

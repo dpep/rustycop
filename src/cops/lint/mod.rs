@@ -18,6 +18,7 @@ mod duplicate_magic_comment;
 mod duplicate_methods;
 mod duplicate_regexp_character_class_element;
 mod duplicate_require;
+mod empty_expression;
 mod empty_interpolation;
 mod float_out_of_range;
 mod implicit_string_concatenation;
@@ -30,6 +31,7 @@ mod missing_super;
 mod mixed_case_range;
 mod mixed_regexp_capture_types;
 mod name_typo;
+mod nested_method_definition;
 mod nested_percent_literal;
 mod next_without_accumulator;
 mod numbered_parameter_assignment;
@@ -63,6 +65,7 @@ mod unused_block_argument;
 mod unused_method_argument;
 mod useless_access_modifier;
 mod useless_assignment;
+mod useless_method_definition;
 mod useless_setter_call;
 mod void;
 
@@ -87,6 +90,7 @@ pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(duplicate_methods::def());
     cops.push(duplicate_regexp_character_class_element::def());
     cops.push(duplicate_require::def());
+    cops.push(empty_expression::def());
     cops.push(empty_interpolation::def());
     cops.push(float_out_of_range::def());
     cops.push(implicit_string_concatenation::def());
@@ -99,6 +103,7 @@ pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(mixed_case_range::def());
     cops.push(mixed_regexp_capture_types::def());
     cops.push(name_typo::def());
+    cops.push(nested_method_definition::def());
     cops.push(nested_percent_literal::def());
     cops.push(next_without_accumulator::def());
     cops.push(numbered_parameter_assignment::def());
@@ -132,6 +137,7 @@ pub(super) fn add_to(cops: &mut Vec<CopDef>) {
     cops.push(unused_method_argument::def());
     cops.push(useless_access_modifier::def());
     cops.push(useless_assignment::def());
+    cops.push(useless_method_definition::def());
     cops.push(useless_setter_call::def());
     cops.push(void::def());
 }

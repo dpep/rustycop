@@ -1,0 +1,33 @@
+{
+"cop": "Style/OptionalArguments",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"Safe": false,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/Style/OptionalArguments.rb:1", "ruby": "3.4",
+"source": [
+"def a(b = 1, c)",
+"end",
+"def self.a(b = 1, c = 2, d)",
+"end",
+"def a(b = 1, (c, d))",
+"end",
+"def a(b = 1, *c, d)",
+"end",
+"a { |b = 1, c| }",
+"def a(b = 1, c: 2)",
+"end",
+"def a b = 1, é",
+"end",
+""],
+"offenses": [
+{"at":[1,7,1,11,5],"severity":"convention","message":"Optional arguments should appear at the end of the argument list.","correctable":false},
+{"at":[3,12,3,16,5],"severity":"convention","message":"Optional arguments should appear at the end of the argument list.","correctable":false},
+{"at":[3,19,3,23,5],"severity":"convention","message":"Optional arguments should appear at the end of the argument list.","correctable":false},
+{"at":[7,7,7,11,5],"severity":"convention","message":"Optional arguments should appear at the end of the argument list.","correctable":false},
+{"at":[12,7,12,11,5],"severity":"convention","message":"Optional arguments should appear at the end of the argument list.","correctable":false}]}
+]
+}
