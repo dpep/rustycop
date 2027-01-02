@@ -31,6 +31,7 @@ impl Project {
             .env_clear()
             .env("PATH", "/bin:/usr/bin")
             .env("CLAUDE_PROJECT_DIR", &self.0)
+            .env("RUBOCOP_CACHE_ROOT", self.0.join("cache"))
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
@@ -50,23 +51,41 @@ impl Project {
 
     /// What Claude hears of a file that it has edited, or created if there is no `before`.
     fn edit(&self, file: &str, before: Option<&str>, after: &str) -> String {
+        self.edit_in("one", file, before, after)
+    }
+
+    fn edit_in(&self, session: &str, file: &str, before: Option<&str>, after: &str) -> String {
         let path = self.0.join(file);
         std::fs::write(&path, after).unwrap();
         let event = json!({
             "hook_event_name": "PostToolUse",
+            "session_id": session,
             "tool_name": if before.is_some() { "Edit" } else { "Write" },
             "tool_input": {"file_path": path},
             "tool_response": {"originalFile": before},
         });
+        let text = self.feedback(&event);
+        assert_eq!(std::fs::read_to_string(&path).unwrap(), after);
+        text
+    }
+
+    /// What Claude hears when it is done in a session.
+    fn stop(&self, session: &str, more: Value) -> String {
+        let mut event = json!({"hook_event_name": "Stop", "session_id": session});
+        let more = more.as_object().unwrap().clone();
+        event.as_object_mut().unwrap().extend(more);
+        self.feedback(&event)
+    }
+
+    fn feedback(&self, event: &Value) -> String {
         let (status, out, err) = self.hook(&event.to_string());
         assert_eq!((status, err.as_str()), (Some(0), ""));
-        assert_eq!(std::fs::read_to_string(&path).unwrap(), after);
         if out.is_empty() {
             return out;
         }
         let out: Value = serde_json::from_str(&out).unwrap();
         let out = &out["hookSpecificOutput"];
-        assert_eq!(out["hookEventName"], "PostToolUse");
+        assert_eq!(out["hookEventName"], event["hook_event_name"]);
         out["additionalContext"].as_str().unwrap().into()
     }
 }
@@ -90,7 +109,7 @@ fn claude_hears_of_what_its_edit_brought_in() {
         project.edit("a.rb", Some(before), &after),
         "RuboCop offenses that this edit brought into a.rb:\n  \
          line 1: Naming/MethodName: Use snake_case for method names.\n  \
-         `rustycop -a a.rb` can correct these when the edits are done: Style/StringLiterals (1)"
+         `rustycop -a a.rb` can correct these when the edits are done: Style/StringLiterals (line 1)"
     );
     // All of a new file is new.
     let text = project.edit("b.rb", None, before);
@@ -137,13 +156,71 @@ fn there_is_silence_without_something_to_say() {
     assert_eq!(project.hook(r#"{"hook_event_name": "Stop"}"#), silent);
 }
 
+#[test]
+fn claude_hears_at_the_end_what_its_edits_have_left() {
+    let project = Project::new("stop");
+    let old = "def oldName = 1\n";
+    project.edit("a.rb", Some(old), &format!("{old}def newName = 1\n"));
+    // What counts is the text before the first edit.
+    let last = format!("{old}def newName = 1\n\ndef a\n  found = \"x\"\nend\n");
+    project.edit("a.rb", Some(&format!("{old}def newName = 1\n")), &last);
+    project.edit("b.rb", None, "foo('x')\n");
+    project.edit("gone.rb", None, "foo(\"x\")\n");
+    std::fs::remove_file(project.0.join("gone.rb")).unwrap();
+    assert_eq!(
+        project.stop("one", json!({})),
+        "RuboCop offenses that the edits have left:\n  \
+         a.rb:2: Naming/MethodName: Use snake_case for method names.\n  \
+         `rustycop -a a.rb` can correct these: Lint/UselessAssignment (line 5), \
+         Style/StringLiterals (line 5)"
+    );
+    // Nothing was edited since.
+    assert_eq!(project.stop("one", json!({})), "");
+}
+
+#[test]
+fn a_check_at_the_end_waits_until_claude_is_done() {
+    let project = Project::new("wait");
+    project.edit("a.rb", None, "def badName = 1\n");
+    let agents = json!({"background_tasks": [{"type": "subagent", "status": "running"}]});
+    assert_eq!(project.stop("one", agents), "");
+    // Claude goes on because of this or another hook.
+    assert_eq!(project.stop("one", json!({"stop_hook_active": true})), "");
+    let shell = json!({"background_tasks": [{"type": "shell", "status": "running"}]});
+    assert!(project.stop("one", shell).contains("a.rb:1:"));
+}
+
+#[test]
+fn sessions_in_one_project_hear_of_their_own_edits() {
+    let project = Project::new("sessions");
+    project.edit_in("one", "a.rb", None, "def badName = 1\n");
+    project.edit_in("two", "b.rb", None, "def badName = 1\n");
+    let text = project.stop("two", json!({}));
+    assert!(text.contains("b.rb:1:") && !text.contains("a.rb"), "{text}");
+    let text = project.stop("one", json!({}));
+    assert!(text.contains("a.rb:1:") && !text.contains("b.rb"), "{text}");
+}
+
+/// Claude would otherwise try to repair it, or hear of it with each answer.
+#[test]
+fn a_check_that_fails_lets_claude_stop() {
+    let project = Project::new("stop-fails");
+    project.edit("a.rb", None, "a\n");
+    std::fs::write(project.0.join(".rubocop.yml"), "AllCops: [").unwrap();
+    let stop = r#"{"hook_event_name": "Stop", "session_id": "one"}"#;
+    let (status, out, err) = project.hook(stop);
+    assert_eq!((status, out.as_str()), (Some(1), ""), "{err}");
+    assert!(err.starts_with("rustycop: "), "{err}");
+    assert_eq!(project.hook(stop), (Some(0), String::new(), String::new()));
+}
+
 /// The options there are for `rubocop`, above all those that change files.
 #[test]
 fn options_of_the_project_change_no_file() {
     let project = Project::new("options");
     std::fs::write(project.0.join(".rubocop"), "-A -f json --out report.json\n").unwrap();
     let text = project.edit("a.rb", None, "a = \"x\"\np a\n");
-    assert!(text.contains("Style/StringLiterals (1)"), "{text}");
+    assert!(text.contains("Style/StringLiterals (line 1)"), "{text}");
     assert!(!project.0.join("report.json").exists());
 }
 

@@ -524,10 +524,10 @@ every Ruby from 2.7 on, and there is nothing to build again when a Ruby comes ou
 that no gem is pushed unless all of them have worked. RubyGems has no transaction: a release that stops halfway is run
 again, and skips what is there. [releasing.md](releasing.md) has the steps.
 
-### D15. Claude hears of its offenses right after an edit
+### D15. Claude hears of its offenses right after an edit, and at the end
 
 `--claude-hook` takes an event of Claude Code on stdin and answers it (`cli/claude.rs`). [claude.md](claude.md) has what is
-next.
+next. After an edit (`PostToolUse`):
 
 - **The budget is "no Ruby", not a choice of cops.** After one full run, little is left out without it.
 - **It finds the last full run by directory and config**, not by environment: an editor has another `PATH` than a terminal.
@@ -539,6 +539,20 @@ next.
 - **It is context for Claude, not an error**: at most ten offenses, and one line for what `-a` corrects. It exits 0, or 1
   for trouble, which the user sees. 2 would go to Claude.
 - **`.rubocop` counts, but never its `-a`.** The hook writes to no file: Claude's next edit would not match.
+- **Before the first full run it says once per session what to do**, rather than with each edit how much it leaves out.
+
+When Claude is done (`Stop`), the files that it edited get the full check:
+
+- **The hook after an edit notes the file and its first text** under the session's id, outside the project
+  (`cli/claude/session.rs`). Going by git would lint what the user changed. Without a note, `Stop` ends before it reads any
+  config: it comes with each turn, a mere question included.
+- **The notes go before the check, not after.** One that is cut off or fails would otherwise come again with each turn.
+- **RuboCop doesn't run on the first text**, which is on no disk. What is known of it counts. For a cop that nobody ran on
+  it, an offense is new if its line of code is.
+- **One round.** With `stop_hook_active`, Claude goes on because of a hook already. Edits from then on are kept for the next
+  turn's check.
+- **`SubagentStop` and `Interrupt` get no answer.** A subagent's edits come with the id of its session, whose `Stop` has them;
+  while one runs, `Stop` waits for a later one. After an interrupt Claude Code calls no `Stop`, and listens to no hook.
 
 ## Build order
 

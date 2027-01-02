@@ -19,7 +19,7 @@ rustycop --only Style/For            # then one cop at a time
 rustycop --explain Style/For         # what a cop wants, and why it is on or off here
 ```
 
-- **While you edit**, leave linting to the hook if there is one. It tells you of your own edit only.
+- **While you edit**, leave linting to the hooks if there are any. They tell you of your own edits only.
 - **Name new files yourself**: git doesn't list those it doesn't track yet.
 - **When the edits are done**, run `-a` on the files you changed, read them again, and fix what is left by hand. Not in
   between: it rewrites files that you are about to edit.

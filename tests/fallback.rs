@@ -651,6 +651,28 @@ impl Project {
         text.replace(self.root.to_str().unwrap(), "@")
     }
 
+    /// What Claude Code gets from its hook.
+    fn claude(&self, event: &Value) -> String {
+        let mut hook = Command::new(env!("CARGO_BIN_EXE_rustycop"))
+            .arg("--claude-hook")
+            .current_dir("/")
+            .env_clear()
+            .env("PATH", format!("{}/bin:/bin:/usr/bin", self.root.display()))
+            .env("TMPDIR", self.root.join("bin"))
+            .env("HOME", self.root.join("home"))
+            .env("GEM_HOME", self.root.join("gems"))
+            .env("CLAUDE_PROJECT_DIR", &self.root)
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .spawn()
+            .unwrap();
+        let mut stdin = hook.stdin.take().unwrap();
+        stdin.write_all(event.to_string().as_bytes()).unwrap();
+        drop(stdin);
+        let output = hook.wait_with_output().unwrap();
+        String::from_utf8(output.stdout).unwrap()
+    }
+
     fn run_by(&self) -> String {
         let output = self.run("", &["--explain", "House/Rule"]);
         let text = String::from_utf8(output.stdout).unwrap();
@@ -756,34 +778,43 @@ fn an_edit_is_linted_with_what_a_full_run_has_shown() {
     project.log();
     for (file, config) in [("b.rb", "the root's"), ("lib/c.rb", "its own")] {
         project.write(file, "HOUSE = 1\nHOUSE = 2\n");
-        let path = project.root.join(file);
-        let event = serde_json::json!({
-            "hook_event_name": "PostToolUse",
-            "tool_input": {"file_path": path},
-            "tool_response": {"originalFile": "HOUSE = 1\n"},
-        });
-        let mut hook = Command::new(env!("CARGO_BIN_EXE_rustycop"))
-            .arg("--claude-hook")
-            .current_dir("/")
-            .env_clear()
-            .env("PATH", "/bin:/usr/bin")
-            .env("GEM_HOME", project.root.join("gems"))
-            .env("CLAUDE_PROJECT_DIR", &project.root)
-            .stdin(Stdio::piped())
-            .stdout(Stdio::piped())
-            .spawn()
-            .unwrap();
-        let mut stdin = hook.stdin.take().unwrap();
-        stdin.write_all(event.to_string().as_bytes()).unwrap();
-        drop(stdin);
-        let output = hook.wait_with_output().unwrap();
-        let output = String::from_utf8(output.stdout).unwrap();
+        let output = project.claude(&edit_of(&project, file));
         assert!(
             output.contains("line 2: House/Rule: No houses."),
             "{config}: {output}"
         );
         assert!(!output.contains("line 1:"), "{output}");
     }
+    assert_eq!(project.log(), "");
+}
+
+fn edit_of(project: &Project, file: &str) -> Value {
+    serde_json::json!({
+        "hook_event_name": "PostToolUse",
+        "session_id": "one",
+        "tool_input": {"file_path": project.root.join(file)},
+        "tool_response": {"originalFile": "HOUSE = 1\n"},
+    })
+}
+
+#[test]
+fn claude_hears_from_rubocop_when_it_is_done() {
+    let project = readable("stop", "");
+    project.write("b.rb", "HOUSE = 1\nHOUSE = 2\n");
+    project.log();
+    // Without a full run, the hook after an edit has only our cops, and says so once.
+    let output = project.claude(&edit_of(&project, "b.rb"));
+    assert!(output.contains("`rustycop` without arguments"), "{output}");
+    assert_eq!(project.claude(&edit_of(&project, "b.rb")), "");
+    assert_eq!(project.log(), "");
+
+    let stop = serde_json::json!({"hook_event_name": "Stop", "session_id": "one"});
+    let output = project.claude(&stop);
+    assert_eq!(project.log(), "start\nshare b.rb\n");
+    assert!(output.contains("b.rb:2: House/Rule"), "{output}");
+    // Nobody ran this one on the first text, which has the same line.
+    assert!(!output.contains("b.rb:1:"), "{output}");
+    assert_eq!(project.claude(&stop), "");
     assert_eq!(project.log(), "");
 }
 

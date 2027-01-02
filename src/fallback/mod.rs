@@ -19,6 +19,7 @@ mod tests;
 mod triggers;
 mod wire;
 
+pub(crate) use cache::default_cache_root;
 pub(crate) use command::{Command, TakenOver, how_to_install};
 pub(crate) use facts::Corrections;
 pub(crate) use interpret::{Verdict, Verdicts};

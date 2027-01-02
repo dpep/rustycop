@@ -1,17 +1,7 @@
 # Claude Code integration: what is next
 
-The hook after an edit is there (D15 in [DESIGN.md](DESIGN.md)), and so is a draft of the skill. The next pieces, in order of
-use:
-
-**A check when Claude finishes.** A `Stop` hook with the same command, `rustycop --claude-hook`, as the event says what it
-is. It runs the full check, RuboCop included, on the files that were edited, and tells Claude what is left.
-
-- The hook after an edit notes the file and its first text under the session's id, in the cache directory. Without that, we
-  would have to guess from git, and lint what the user changed. Only offenses that the first text didn't have count.
-- It corrects nothing at first: Claude would not know that the files have changed, and the user hasn't asked for it. It names
-  `rustycop -a` instead.
-- `stop_hook_active` ends it after one round. An offense that Claude doesn't fix is the user's to see, not a loop.
-- A failure never keeps Claude from stopping.
+The hooks after an edit and at the end are there (D15 in [DESIGN.md](DESIGN.md)), and so is a draft of the skill. The next
+pieces, in order of use:
 
 **A plugin** with both hooks and the skill, in a marketplace, so that one install brings all and updates keep it in step with
 the program. Until then the settings are in [docs/claude-code.md](../claude-code.md) to paste. A command that writes them

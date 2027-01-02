@@ -157,13 +157,20 @@ fn cache_dir(config: &Config, env: &Env, flag: Option<&str>) -> Option<PathBuf> 
     let configured = config.all_cops("CacheRootDirectory");
     let configured = configured.filter(|dir| dir.is_truthy());
     let root = match (env.var("RUBOCOP_CACHE_ROOT"), flag, configured) {
-        (Some(dir), ..) | (None, Some(dir), _) => dir.to_string(),
-        (None, None, Some(dir)) => dir.to_string(),
-        (None, None, None) => match env.var("XDG_CACHE_HOME") {
-            // SAFETY: a system call that takes nothing and can't fail.
-            Some(dir) => join(dir, &unsafe { libc::getuid() }.to_string()),
-            None => join(env.home()?, ".cache"),
-        },
+        (None, Some(dir), _) => env.expand(dir),
+        (None, None, Some(dir)) => env.expand(&dir.to_string()),
+        _ => default_cache_root(env)?,
     };
-    Some(Path::new(&env.expand(&root)).join("rustycop_cache"))
+    Some(Path::new(&root).join("rustycop_cache"))
+}
+
+/// The same without options and config.
+pub(crate) fn default_cache_root(env: &Env) -> Option<String> {
+    let root = match (env.var("RUBOCOP_CACHE_ROOT"), env.var("XDG_CACHE_HOME")) {
+        (Some(dir), _) => dir.to_string(),
+        // SAFETY: a system call that takes nothing and can't fail.
+        (None, Some(dir)) => join(dir, &unsafe { libc::getuid() }.to_string()),
+        (None, None) => join(env.home()?, ".cache"),
+    };
+    Some(env.expand(&root))
 }
