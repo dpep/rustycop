@@ -43,6 +43,9 @@ pub(super) fn lower(
     if version.is_before_prism() && has_bare_backslash(lower.source) {
         lower.since(PRISM, BARE_BACKSLASH);
     }
+    if version.is_before_prism() && has_comment_in_name(lower.source) {
+        lower.since(PRISM, "a `=begin` comment before a method's name");
+    }
     if lower.too_deep {
         return Err(ParseError::TooDeep);
     }
@@ -173,6 +176,29 @@ fn has_bare_backslash(source: &[u8]) -> bool {
     })
 }
 
+/// Whether there may be a `=begin` comment where the parser gem only expects a name, or
+/// after a continued line: it has a syntax error there.
+fn has_comment_in_name(source: &[u8]) -> bool {
+    memchr::memmem::find_iter(source, b"\n=begin").any(|at| {
+        let mut before = source[..at].trim_ascii_end();
+        let line = loop {
+            let start = memchr::memrchr(b'\n', before).map_or(0, |at| at + 1);
+            match memchr::memchr(b'#', &before[start..]) {
+                Some(comment) => before = before[..start + comment].trim_ascii_end(),
+                None => break &before[start..],
+            }
+        };
+        let word = line.rsplit(|byte| !byte.is_ascii_alphabetic()).next();
+        let has = |keyword| memchr::memmem::find(line, keyword).is_some();
+        matches!(word, Some(b"def" | b"alias" | b"undef"))
+            || line.ends_with(b"\\")
+            || line.ends_with(b"::")
+            || line.ends_with(b".") && !line.ends_with(b"..")
+            || line.ends_with(b",") && has(b"undef")
+            || has(b"alias ") && line.trim_ascii().split(|&byte| byte == b' ').count() == 2
+    })
+}
+
 /// Ends in what may be a call, for the parser gem to look for its arguments on the next
 /// line. The `i` of `/a/i` counts too.
 fn ends_in_name(code: &[u8]) -> bool {
@@ -234,6 +260,83 @@ fn follows_keyword(call: prism::Call<'_>, source: &[u8]) -> bool {
         .iter()
         .any(|it| before.ends_with(it));
     !is_name && (is_keyword || word.first().is_some_and(u8::is_ascii_uppercase))
+}
+
+/// `a (b; c)`: the parser gem takes one statement there, without a `;`.
+fn has_statements_as_argument(parentheses: prism::Parentheses<'_>, source: &[u8]) -> bool {
+    let (begin, end) = (parentheses.opening_loc(), parentheses.closing_loc());
+    let has_semicolon = |from: u32, to: u32| source[from as usize..to as usize].contains(&b';');
+    let has_several = match parentheses.body().map(Syn::any) {
+        Some(Any::Statements(inside)) => {
+            let at = inside.span();
+            inside.body().len() > 1
+                || has_semicolon(begin.end, at.start)
+                || has_semicolon(at.end, end.start)
+        }
+        _ => has_semicolon(begin.end, end.start),
+    };
+    has_several && follows_method_name(&source[..begin.start as usize])
+}
+
+/// Whether code ends with a name that can have arguments, and a space.
+fn follows_method_name(code: &[u8]) -> bool {
+    let mut before = code;
+    while let Some(rest) = before
+        .strip_suffix(b" ")
+        .or_else(|| before.strip_suffix(b"\t"))
+        .or_else(|| before.strip_suffix(b"\\\n"))
+    {
+        before = rest;
+    }
+    if before.len() == code.len() {
+        return false;
+    }
+    let has_mark = matches!(before, [.., b'!' | b'?']);
+    let before = &before[..before.len() - usize::from(has_mark)];
+    let is_in_name = |byte: &u8| byte.is_ascii_alphanumeric() || *byte == b'_' || !byte.is_ascii();
+    let start = before.iter().rposition(|byte| !is_in_name(byte));
+    let (before, name) = before.split_at(start.map_or(0, |at| at + 1));
+    let is_keyword = |word: &&[u8]| KEYWORDS_BEFORE_A_VALUE.contains(word);
+    name.first().is_some_and(|first| !first.is_ascii_digit())
+        && (has_mark || before.ends_with(b".") || !is_keyword(&name))
+}
+
+/// The keywords after which `(` starts a value, as it does after an operator.
+const KEYWORDS_BEFORE_A_VALUE: [&[u8]; 20] = [
+    b"and", b"begin", b"break", b"case", b"do", b"else", b"elsif", b"ensure", b"if", b"in",
+    b"next", b"or", b"rescue", b"return", b"then", b"unless", b"until", b"when", b"while",
+    b"class",
+];
+
+/// The first Ruby where this can follow `def a =`, if it isn't the one that began with those.
+fn first_as_endless_body(body: Syn<'_>, source: &[u8]) -> Option<RubyVersion> {
+    let is_command = match body.any() {
+        Any::Statements(inside) => {
+            return first_as_endless_body(inside.body().first()?, source);
+        }
+        Any::RescueModifier(rescue) => {
+            return first_as_endless_body(rescue.expression(), source);
+        }
+        Any::Call(call) => {
+            let (name, after) = source.split_at(call.message_loc()?.end as usize);
+            let name = &name[call.message_loc()?.start as usize..];
+            if name == b"not" && call.receiver().is_some() && call.call_operator_loc().is_none() {
+                return (!after.starts_with(b"(")).then_some(PRISM);
+            }
+            let first = *name.first()?;
+            (first.is_ascii_alphabetic() || first >= 0x80 || first == b'_')
+                && call.equal_loc().is_none()
+                && call.opening_loc().is_none()
+                && call.arguments().is_some()
+        }
+        Any::Super(call) => call.lparen_loc().is_none() && call.arguments().is_some(),
+        Any::Yield(call) => call.lparen_loc().is_none() && call.arguments().is_some(),
+        Any::Return(jump) => jump.arguments().is_some(),
+        Any::Break(jump) => jump.arguments().is_some(),
+        Any::Next(jump) => jump.arguments().is_some(),
+        _ => false,
+    };
+    is_command.then_some(RubyVersion(3, 1))
 }
 
 /// What the outer parentheses of `((a, b)) = c` have in them.
@@ -477,7 +580,11 @@ impl<'t> Lower<'t> {
             b'\n' => !newline_ends,
             _ => b.is_ascii_whitespace() || *b == 0x0b,
         };
-        let at = gap.iter().position(|b| !space(b))?;
+        let mut at = gap.iter().position(|b| !space(b))?;
+        while newline_ends && gap[at..].starts_with(b"\\\n") {
+            at += 2;
+            at += gap[at..].iter().position(|b| !space(b))?;
+        }
         (gap[at] == b';').then(|| Span::new(from + at as u32, from + at as u32 + 1))
     }
 
@@ -618,12 +725,17 @@ impl<'t> Lower<'t> {
                 self.prefixed(Kind::BlockPass, n.operator_loc(), n.expression())
             }
             Any::BlockLocalVariable(n) => self.variable(Kind::Shadowarg, self.name(n.name()), at),
-            Any::BlockParameter(n) => self.prefixed_name(
-                Kind::Blockarg,
-                n.operator_loc(),
-                n.name().map(|name| self.name(name)),
-                n.name_loc(),
-            ),
+            Any::BlockParameter(n) => {
+                if n.name_loc().is_none() {
+                    self.since(RubyVersion(3, 1), "an anonymous block parameter");
+                }
+                self.prefixed_name(
+                    Kind::Blockarg,
+                    n.operator_loc(),
+                    n.name().map(|name| self.name(name)),
+                    n.name_loc(),
+                )
+            }
             Any::Break(n) => self.jump(Kind::Break, n.keyword_loc(), n.arguments()),
             Any::Next(n) => self.jump(Kind::Next, n.keyword_loc(), n.arguments()),
             Any::Return(n) => self.jump(Kind::Return, n.keyword_loc(), n.arguments()),
@@ -832,7 +944,15 @@ impl<'t> Lower<'t> {
                 }
                 self.node(n.variable())
             }
-            Any::Parentheses(n) => self.begin(n.opening_loc(), n.body(), n.closing_loc()),
+            Any::Parentheses(n) => {
+                if self.version.is_before_prism() && has_statements_as_argument(n, self.source) {
+                    self.since(
+                        PRISM,
+                        "several statements in the parentheses of an argument",
+                    );
+                }
+                self.begin(n.opening_loc(), n.body(), n.closing_loc())
+            }
             Any::False(_) => self.leaf(Kind::False, 0, at),
             Any::True(_) => self.leaf(Kind::True, 0, at),
             Any::Nil(_) => self.leaf(Kind::Nil, 0, at),
@@ -858,8 +978,14 @@ impl<'t> Lower<'t> {
                 self.number(Kind::Int, number, at)
             }
             Any::Float(n) => self.number(Kind::Float, Number::Float(n.value()), at),
-            Any::Rational(_) => self.number(Kind::Rational, Number::Written, at),
-            Any::Imaginary(_) => self.number(Kind::Complex, Number::Written, at),
+            Any::Rational(_) => {
+                self.since(RubyVersion(2, 1), "a rational number");
+                self.number(Kind::Rational, Number::Written, at)
+            }
+            Any::Imaginary(_) => {
+                self.since(RubyVersion(2, 1), "an imaginary number");
+                self.number(Kind::Complex, Number::Written, at)
+            }
             Any::SourceLine(_) => {
                 let before = Span::new(0, at.start);
                 let line = memchr::memchr_iter(b'\n', self.slice(before)).count() + 1;
@@ -964,6 +1090,9 @@ impl<'t> Lower<'t> {
                 let call = self.open(Kind::Send, self.fixed(LAMBDA));
                 self.part(Part::Selector, n.operator_loc());
                 self.close(call, n.operator_loc());
+                if matches!(n.body().map(Syn::any), Some(Any::Begin(_))) {
+                    self.since(RubyVersion(2, 6), "`rescue` or `ensure` in a lambda");
+                }
                 self.block_rest(id, call, n.parameters(), n.body(), n.closing_loc())
             }
             Any::MatchPredicate(n) => {
@@ -1012,6 +1141,7 @@ impl<'t> Lower<'t> {
                 self.close(id, n.name_loc().join(self.span(value)))
             }
             Any::RequiredKeywordParameter(n) => {
+                self.since(RubyVersion(2, 1), "a required keyword");
                 let id = self.open(Kind::Kwarg, self.name(n.name()));
                 self.part(Part::Name, before_colon(n.name_loc()));
                 self.close(id, n.name_loc())
@@ -1276,7 +1406,7 @@ impl<'t> Lower<'t> {
                 self.part(Part::Name, path.name_loc());
             }
             Target::Call { dot, selector, .. } => {
-                self.part(Part::Dot, dot);
+                self.dot(dot);
                 self.part(Part::Selector, selector);
             }
             Target::Index { brackets, .. } => self.part(Part::Selector, brackets),
@@ -1456,7 +1586,7 @@ impl<'t> Lower<'t> {
             self.since(RubyVersion(2, 5), "`a (b)` where `a` is a variable too");
         }
         let id = self.open(call_kind(node.flags()), name);
-        self.part(Part::Dot, node.call_operator_loc());
+        self.dot(node.call_operator_loc());
         self.part(Part::Selector, selector);
         let assigns = !has_block
             && pass.is_none()
@@ -1585,7 +1715,28 @@ impl<'t> Lower<'t> {
         if self.version.is_before_prism() && self.is_block_of_operand(call, block.opening_loc()) {
             self.since(PRISM, "a block after an operand on a line of its own");
         }
+        if matches!(block.body().map(Syn::any), Some(Any::Begin(_))) {
+            self.since(RubyVersion(2, 5), "`rescue` or `ensure` in a block");
+        }
         self.block_rest(id, call, block.parameters(), block.body(), end)
+    }
+
+    fn dot(&mut self, at: Option<Span>) {
+        self.part(Part::Dot, at);
+        let Some(at) = at.filter(|_| self.version < RubyVersion(2, 7)) else {
+            return;
+        };
+        if self.slice(at) == b"&." {
+            self.since(RubyVersion(2, 3), "`&.`");
+        }
+        let mut lines = self.source[..at.start as usize].rsplit(|&byte| byte == b'\n');
+        let starts_line = lines
+            .next()
+            .is_some_and(|line| line.trim_ascii().is_empty());
+        let above = lines.next();
+        if starts_line && above.is_some_and(|line| line.trim_ascii().starts_with(b"#")) {
+            self.since(RubyVersion(2, 7), "a comment above a `.`");
+        }
     }
 
     /// In `foo a &&` with `b do` below, the parser gem takes the block for one of `b`.
@@ -1675,6 +1826,13 @@ impl<'t> Lower<'t> {
         self.part(Part::Assignment, node.equal_loc());
         if node.equal_loc().is_some() {
             self.since(RubyVersion(3, 0), "a method without `end`");
+            let body = node.body();
+            if let Some(first) = body.and_then(|body| first_as_endless_body(body, self.source)) {
+                self.since(
+                    first,
+                    "a method without `end` that is a call without parentheses",
+                );
+            }
         }
         if let Some(receiver) = node.receiver() {
             match receiver.any() {
@@ -1952,6 +2110,10 @@ impl<'t> Lower<'t> {
                 let regexp = self.node(node);
                 self.close(id, self.span(regexp))
             }
+            Any::MultiWrite(_) => {
+                self.since(RubyVersion(2, 4), "a condition with several assignments");
+                self.node(node)
+            }
             _ => self.node(node),
         }
     }
@@ -2045,7 +2207,9 @@ impl<'t> Lower<'t> {
             let start = body.unwrap_or(condition);
             return self.close(id, self.join(start, condition));
         }
-        let then = node.then_keyword_loc().or_else(|| {
+        // Prism gives an `elsif` with no `then` that of the branch above, unlike the parser gem.
+        let is_own = |then: &Span| !self.version.is_before_prism() || then.start > keyword.start;
+        let then = node.then_keyword_loc().filter(is_own).or_else(|| {
             let next = (statements.map(|n| n.span()))
                 .or(subsequent.map(Syn::span))
                 .or(node.end_keyword_loc())?;
@@ -2345,6 +2509,7 @@ impl<'t> Lower<'t> {
                     return self.labelled(symbol, |lower| lower.node(value));
                 };
                 let id = self.open(Kind::Pair, 0);
+                self.since(RubyVersion(2, 2), "a label in quotes");
                 let (quote, colon) = quote_and_colon(end);
                 self.part(Part::Operator, colon);
                 let content = (symbol.unescaped(), symbol.content_loc());
@@ -2357,6 +2522,7 @@ impl<'t> Lower<'t> {
                     unreachable!("a label without quotes");
                 };
                 let id = self.open(Kind::Pair, 0);
+                self.since(RubyVersion(2, 2), "a label in quotes");
                 let (quote, colon) = quote_and_colon(end);
                 self.part(Part::Operator, colon);
                 let dsym = self.open(Kind::Dsym, 0);
@@ -2768,6 +2934,9 @@ impl<'t> Lower<'t> {
     }
 
     fn open_heredoc(&mut self, kind: Kind, begin: Span, closing: Span) -> (Id, usize, Span) {
+        if self.slice(begin).starts_with(b"<<~") {
+            self.since(RubyVersion(2, 3), "`<<~`");
+        }
         let text = self.slice(closing).trim_ascii_end();
         let rest = &self.source[begin.end as usize..];
         let line = rest.split(|&byte| byte == b'\n').next();

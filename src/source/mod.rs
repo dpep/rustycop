@@ -264,14 +264,14 @@ impl Source {
         self.end_markers(1).next().is_some()
     }
 
-    /// Whether a line has nothing but `__END__` after some space.
+    /// Whether a line has nothing but `__END__` after some space or a continued line.
     pub(crate) fn has_indented_end_marker(&self) -> bool {
         let text = self.text.as_bytes();
         memchr::memmem::find_iter(text, b"__END__").any(|at| {
             let indent = text[..at].iter().rev();
             let indent = indent.take_while(|byte| matches!(byte, b' ' | b'\t' | 11..=13));
             let indent = indent.count();
-            indent > 0
+            (indent > 0 || text[..at].ends_with(b"\\\n"))
                 && (at == indent || text[at - indent - 1] == b'\n')
                 && matches!(text[at + 7..], [] | [b'\n' | b'\r', ..])
         })

@@ -197,6 +197,17 @@
 "\\",
 "# frozen_string_literal: true",
 ""],
-"offenses": []}
+"offenses": []},
+{"spec": "ours/Style/FrozenStringLiteralComment.rb:91", "ruby": "3.4", "config": {"Style/FrozenStringLiteralComment":{"EnforcedStyle":"never"}},
+"source": [
+"#frozen_string_literal:true\r\r",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"convention","message":"Unnecessary frozen string literal comment.","correctable":true,"safe":false,"edits":[[0,27,""]]}]},
+{"spec": "ours/Style/FrozenStringLiteralComment.rb:92", "ruby": "3.3", "config": {"Style/FrozenStringLiteralComment":{"EnforcedStyle":"never"}},
+"source": [
+"#frozen_string_literal:true\r\r",
+"a",
+""],
+"offenses": [{"at":[1,1,1,27,27],"severity":"convention","message":"Unnecessary frozen string literal comment.","correctable":true,"safe":false,"edits":[[0,27,""]]}]}
 ]
 }

@@ -307,6 +307,9 @@ impl Ast {
             self.tokens = OnceLock::from(collected);
         }
         self.comment_spans.extend(parsed.comments());
+        for index in 0..self.comment_spans.len() {
+            self.comment_spans[index] = self.whole_comment(self.comment_spans[index]);
+        }
         let keep = |problem: prism::Problem| Diagnostic {
             kind: problem.kind.to_owned(),
             message: problem.message.to_owned(),
@@ -315,7 +318,7 @@ impl Ast {
         self.warnings.extend(parsed.warnings().map(keep));
         let result = if self.version.is_before_prism() && self.source.has_indented_end_marker() {
             // The parser gem ends the code there, perhaps before what would be an error.
-            self.differs = Some("an indented `__END__`");
+            self.differs = Some("an `__END__` after a space or a continued line");
             Ok(())
         } else if parsed.has_errors() {
             Err(ParseError::Syntax(parsed.errors().map(keep).collect()))
@@ -375,6 +378,20 @@ impl Ast {
         let only_integers = !self.version.is_before_prism();
         prism::split_signs(bytes, only_integers, tokens);
         prism::tidy_tokens(bytes, tokens);
+        if self.version.is_before_prism() {
+            for token in tokens.iter_mut().filter(|it| it.kind == TokenKind::Comment) {
+                token.span = self.whole_comment(token.span);
+            }
+        }
+    }
+
+    /// The parser gem has the `\r` of `# a\r\r\n` that is left of the line's end in the comment.
+    fn whole_comment(&self, at: Span) -> Span {
+        let text = self.source.text();
+        let is_cut = self.version.is_before_prism()
+            && text[at.end as usize..].starts_with("\r\n")
+            && text[at.start as usize..].starts_with('#');
+        Span::new(at.start, at.end + u32::from(is_cut))
     }
 
     /// Whether RuboCop has a token that starts on this line and isn't a comment.

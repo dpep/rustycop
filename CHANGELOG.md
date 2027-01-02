@@ -39,6 +39,10 @@
   new name in `alias :a é!`.
 - Below Ruby 3.3, files with `nil!=a`, `A!=a` or `a, ((b, c)) = d` are left to RuboCop, and below Ruby 2.5 those with `a
   (b)` where `a` is a variable too: the parser gem reads them in its own way.
+- Files that the parser gem can't read are left to RuboCop, which reports the syntax error: below Ruby 3.3 those with
+  `a (b; c)` or a `=begin` comment right before a method's name, below 3.1 those with `def a = b c` or `def a(&)`, and
+  on older targets those with syntax that is newer, such as `&.` below 2.3 or `rescue` in a block below 2.5.
+- Below Ruby 3.3, a comment that ends with two `\r` keeps the first, as in the parser gem.
 - Runs on large projects take about a quarter less time, apart from what RuboCop does: directories are listed in
   parallel, Include and Exclude patterns match faster, and a run with nothing changed looks at fewer of them.
 - `Lint/ShadowedException` rarely needs RuboCop for a file that rescues exceptions of a gem, of the project or of Ruby's

@@ -88,3 +88,5 @@ a
 #---
 \
 # frozen_string_literal: true
+#--- {"source": "#frozen_string_literal:true\r\r\n", "config": {"EnforcedStyle": "never"}}
+#--- {"source": "#frozen_string_literal:true\r\r\na\n", "config": {"EnforcedStyle": "never"}, "ruby": "3.3"}
