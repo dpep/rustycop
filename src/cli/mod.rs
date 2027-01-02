@@ -1,6 +1,7 @@
 //! The command line: options, which files and cops, formatters and exit codes.
 
 mod args;
+mod claude;
 mod explain;
 mod format;
 pub(crate) mod lint;
@@ -149,8 +150,10 @@ fn run(args: &[String], env: Env, io: &mut Io<'_>, linter: &dyn Linter) -> u8 {
     let mut display_time = false;
     let terminals = io.out_is_terminal && io.err_is_terminal;
     let mut style = Style::for_messages(None, &env, terminals);
-    // Those of `.rubocop` are for the RuboCop that asks.
-    let is_asked = args.iter().any(|arg| arg == "--for-rubocop");
+    // Those of `.rubocop` are for the RuboCop that asks, or of another directory.
+    let is_asked = args
+        .iter()
+        .any(|arg| ["--for-rubocop", "--claude-hook"].contains(&arg.as_str()));
     let configured = match is_asked {
         true => Ok(Vec::new()),
         false => configured_args(&env),
@@ -313,6 +316,9 @@ impl Run<'_> {
         if options.help {
             io.out.write_all(args::help().as_bytes())?;
             return Ok(SUCCESS);
+        }
+        if options.claude_hook {
+            return claude::hook(env, io, linter);
         }
         if let Some(flag) = &options.needs_rubocop {
             return Err(Stop::HandOver(format!("`{flag}` needs RuboCop")));

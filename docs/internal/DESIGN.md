@@ -520,6 +520,22 @@ every Ruby from 2.7 on, and there is nothing to build again when a Ruby comes ou
 that no gem is pushed unless all of them have worked. RubyGems has no transaction: a release that stops halfway is run
 again, and skips what is there. [releasing.md](releasing.md) has the steps.
 
+### D15. Claude hears of its offenses right after an edit
+
+`--claude-hook` takes an event of Claude Code on stdin and answers it (`cli/claude.rs`). [claude.md](claude.md) has what is
+next.
+
+- **The budget is "no Ruby", not a choice of cops.** After one full run, little is left out without it.
+- **It finds the last full run by directory and config**, not by environment: an editor has another `PATH` than a terminal.
+- **Only what the edit brought in counts.** The file as it was, which the event has, is linted too. Offenses are the same if
+  cop, message and line of code are, numbers in the message aside. Going by the lines of the edit would miss a variable whose
+  last use went away. Without the old text, as for a new file, all offenses count.
+- **Cops with `AutoCorrect: contextual` wait**: that is RuboCop's list for code that is being written,
+  and its MCP server holds back the same.
+- **It is context for Claude, not an error**: at most ten offenses, and one line for what `-a` corrects. It exits 0, or 1
+  for trouble, which the user sees. 2 would go to Claude.
+- **`.rubocop` counts, but never its `-a`.** The hook writes to no file: Claude's next edit would not match.
+
 ## Build order
 
 1. **Skeleton**: core types, module boundaries, gate.

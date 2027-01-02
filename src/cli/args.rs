@@ -109,6 +109,7 @@ const FLAGS: &[Flag] = &[
     flag("plugin", None, Value, RunsRuboCop, ""),
     flag("require", Some('r'), Value, RunsRuboCop, ""),
     flag("for-rubocop", None, Nothing, Yes, "How a Ruby class asks for cops in Rust, see docs/custom-cops.md"),
+    flag("claude-hook", None, Nothing, Yes, "How Claude Code has its edits linted, see docs/claude-code.md"),
     flag("raise-cop-error", None, Nothing, RunsRuboCop, ""),
     flag("editor-mode", None, Nothing, RunsRuboCop, ""),
     flag("changed", None, Maybe, RunsRuboCop, ""),
@@ -223,6 +224,8 @@ pub(crate) struct Options {
     /// For `lib/rustycop/cop.rb`, a cop of RuboCop that asks us: as JSON, all that
     /// the cops find, with nothing that RuboCop adds or takes away itself.
     pub(crate) for_rubocop: bool,
+    /// The input is an event of Claude Code, and so is the output.
+    pub(crate) claude_hook: bool,
     pub(crate) profile: bool,
     pub(crate) version: bool,
     pub(crate) verbose_version: bool,
@@ -463,6 +466,7 @@ impl Options {
                 self.selection.disable_pending = true;
                 self.formatters.push(("json".into(), None));
             }
+            "claude-hook" => self.claude_hook = true,
             "profile" => self.profile = true,
             "version" => self.version = true,
             "verbose-version" => self.verbose_version = true,

@@ -3,8 +3,9 @@
 //! comparison with the real one.
 
 use serde_json::Value;
+use std::io::Write;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Output};
+use std::process::{Command, Output, Stdio};
 use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
 use std::time::{Duration, Instant};
 
@@ -738,6 +739,52 @@ fn without_ruby_the_report_has_what_is_known() {
     project.write("cops/house.rb", &format!("{INTERPRETED}# changed\n"));
     assert_eq!(lint().1, "");
     assert_eq!(project.log(), "", "no run starts RuboCop");
+}
+
+/// A full run from a terminal, with config for a part of the project, and then an
+/// edit in an editor with another environment.
+#[test]
+fn an_edit_is_linted_with_what_a_full_run_has_shown() {
+    // For the config in lib.
+    let second = "config\tLint/Syntax\tLint/RedundantCopDisableDirective\t\
+                  Style/TrailingCommaInArguments\tHouse/Rule\tHouse/Quiet\n";
+    let project = readable("edit", second);
+    std::fs::create_dir(project.root.join("lib")).unwrap();
+    project.write("lib/.rubocop.yml", "inherit_from: ../.rubocop.yml\n");
+    project.write("lib/c.rb", "HOUSE = 1\n");
+    assert_eq!(project.lint_all("").matches("No houses.").count(), 2);
+    project.log();
+    for (file, config) in [("b.rb", "the root's"), ("lib/c.rb", "its own")] {
+        project.write(file, "HOUSE = 1\nHOUSE = 2\n");
+        let path = project.root.join(file);
+        let event = serde_json::json!({
+            "hook_event_name": "PostToolUse",
+            "tool_input": {"file_path": path},
+            "tool_response": {"originalFile": "HOUSE = 1\n"},
+        });
+        let mut hook = Command::new(env!("CARGO_BIN_EXE_rustycop"))
+            .arg("--claude-hook")
+            .current_dir("/")
+            .env_clear()
+            .env("PATH", "/bin:/usr/bin")
+            .env("GEM_HOME", project.root.join("gems"))
+            .env("CLAUDE_PROJECT_DIR", &project.root)
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .spawn()
+            .unwrap();
+        let mut stdin = hook.stdin.take().unwrap();
+        stdin.write_all(event.to_string().as_bytes()).unwrap();
+        drop(stdin);
+        let output = hook.wait_with_output().unwrap();
+        let output = String::from_utf8(output.stdout).unwrap();
+        assert!(
+            output.contains("line 2: House/Rule: No houses."),
+            "{config}: {output}"
+        );
+        assert!(!output.contains("line 1:"), "{output}");
+    }
+    assert_eq!(project.log(), "");
 }
 
 /// What the two agree on is how the reference calls a cop.
