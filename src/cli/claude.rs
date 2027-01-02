@@ -20,6 +20,7 @@ use session::Session;
 use std::cell::{Cell, RefCell};
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::sync::Arc;
+use std::time::{Duration, Instant};
 
 /// For Claude Code, 2 would be a message to Claude. With any other error the user
 /// sees the first line of stderr.
@@ -28,6 +29,10 @@ const FAILED: u8 = 1;
 /// Claude reads each line again with every later request.
 const MOST_OFFENSES: usize = 10;
 
+/// How long the check at the end waits for RuboCop. Has to leave time before the
+/// hook's own timeout, as Claude Code says nothing of a hook that it stops.
+const WAIT: Duration = Duration::from_secs(8);
+
 /// A file that was edited.
 struct Edited {
     path: String,
@@ -35,6 +40,13 @@ struct Edited {
     root: String,
     /// What was in it, if it isn't new.
     before: Option<Arc<str>>,
+}
+
+/// What a check has to say, and to whom.
+#[derive(Default)]
+struct Answer {
+    claude: Option<String>,
+    user: Option<String>,
 }
 
 /// The new offenses of a file.
@@ -64,24 +76,30 @@ pub(super) fn hook(env: &Env, io: &mut Io<'_>, linter: &dyn Linter) -> Result<u8
     let answer = match event["hook_event_name"].as_str() {
         Some("PostToolUse") => match Edited::new(&event, env) {
             Some(edited) => after_edit(&edited, session.as_ref(), env, linter),
-            None => Ok(None),
+            None => Ok(Answer::default()),
         },
         Some("Stop") if !goes_on(&event) => match session {
             Some(session) => at_the_end(session.take_edits(), env, linter),
-            None => Ok(None),
+            None => Ok(Answer::default()),
         },
-        _ => Ok(None),
+        _ => Ok(Answer::default()),
     };
     match answer {
-        Ok(None) => {}
-        Ok(Some(text)) => {
-            let output = json!({
-                "hookSpecificOutput": {
+        Ok(Answer { claude, user }) => {
+            let mut output = serde_json::Map::new();
+            if let Some(text) = claude {
+                let context = json!({
                     "hookEventName": event["hook_event_name"],
                     "additionalContext": text,
-                },
-            });
-            writeln!(io.out, "{output}")?;
+                });
+                output.insert("hookSpecificOutput".into(), context);
+            }
+            if let Some(text) = user {
+                output.insert("systemMessage".into(), text.into());
+            }
+            if !output.is_empty() {
+                writeln!(io.out, "{}", Json::Object(output))?;
+            }
         }
         Err(Stop::Message(why) | Stop::Usage(why) | Stop::HandOver(why)) => {
             writeln!(io.err, "rustycop: no feedback on edits: {why}")?;
@@ -137,9 +155,9 @@ fn after_edit(
     session: Option<&Session>,
     env: &Env,
     linter: &dyn Linter,
-) -> Result<Option<String>, Stop> {
+) -> Result<Answer, Stop> {
     let paths = vec![edited.path.clone()];
-    in_project(&edited.root, paths, env, linter, |lint| {
+    let claude = in_project(&edited.root, paths, env, linter, |lint| {
         // First, as there may be no time left later.
         if let Some(session) = session {
             session.note(edited);
@@ -192,15 +210,14 @@ fn after_edit(
                 .collect::<Vec<_>>()
                 .join("\n"),
         ))
-    })
+    })?;
+    Ok(Answer { claude, user: None })
 }
 
 /// What to tell Claude when it is done with these files. RuboCop is asked too.
-fn at_the_end(
-    mut edits: Vec<Edited>,
-    env: &Env,
-    linter: &dyn Linter,
-) -> Result<Option<String>, Stop> {
+fn at_the_end(mut edits: Vec<Edited>, env: &Env, linter: &dyn Linter) -> Result<Answer, Stop> {
+    let limit = crate::fallback::patience(env).min(WAIT);
+    let until = Instant::now() + limit;
     edits.retain(|edited| exists(&edited.path));
     let mut projects: BTreeMap<String, Vec<Edited>> = BTreeMap::new();
     for edited in edits {
@@ -209,12 +226,18 @@ fn at_the_end(
             .or_default()
             .push(edited);
     }
-    let mut texts = Vec::new();
+    let (mut texts, mut late) = (Vec::new(), Vec::new());
     for (root, edits) in projects {
         let paths = edits.iter().map(|edited| edited.path.clone()).collect();
         let text = in_project(&root, paths, env, linter, |lint| {
             let targets = lint.targets()?;
-            let reports = lint.all(&targets)?;
+            let reports = match lint.all(&targets, until) {
+                Err(Stop::Message(_)) if Instant::now() >= until => {
+                    late.extend(lint.files.iter().map(|path| relative(path, &root)));
+                    lint.known(&targets)?.0
+                }
+                reports => reports?,
+            };
             let dirty = targets.iter().zip(reports);
             let dirty = dirty.filter(|(_, report)| counted(&report.offenses).next().is_some());
             let dirty: Vec<(&Target, FileReport)> = dirty.collect();
@@ -258,7 +281,18 @@ fn at_the_end(
         })?;
         texts.extend(text);
     }
-    Ok((!texts.is_empty()).then(|| texts.join("\n")))
+    let user = (!late.is_empty()).then(|| {
+        format!(
+            "rustycop: RuboCop wasn't done after {}, so this check lacks its part. \
+             To get it, run: rustycop {}",
+            format::count(limit.as_secs() as usize, "second"),
+            late.join(" ")
+        )
+    });
+    Ok(Answer {
+        claude: (!texts.is_empty()).then(|| texts.join("\n")),
+        user,
+    })
 }
 
 /// Lints in a project, as `rustycop` would there.
@@ -391,10 +425,17 @@ impl Lint<'_> {
     }
 
     /// Everything, with RuboCop's help where it takes that.
-    fn all(&self, targets: &[Target]) -> Result<Vec<FileReport>, Stop> {
+    fn all(&self, targets: &[Target], until: Instant) -> Result<Vec<FileReport>, Stop> {
         let project = &mut *self.project.borrow_mut();
         let run = self.run;
-        let reports = run.reports(&self.config, targets, &self.request, project, None)?;
+        let reports = run.reports(
+            &self.config,
+            targets,
+            &self.request,
+            project,
+            None,
+            Some(until),
+        )?;
         Ok(reports.into_iter().map(|(_, report)| report).collect())
     }
 }

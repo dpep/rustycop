@@ -35,6 +35,8 @@ pub(super) struct Child {
     rounds: usize,
     patience: Duration,
     last_sign: Instant,
+    /// When it has to be done.
+    until: Option<Instant>,
     env: Env,
 }
 
@@ -121,8 +123,14 @@ impl Child {
             rounds: 0,
             patience: patience(env),
             last_sign: Instant::now(),
+            until: None,
             env: env.clone(),
         })
+    }
+
+    /// Has it stopped if it is still at work then.
+    pub(super) fn stop_at(&mut self, until: Option<Instant>) {
+        self.until = until;
     }
 
     /// Waits for its first word.
@@ -219,6 +227,9 @@ impl Child {
                 self.quote()
             ));
         }
+        if self.until.is_some_and(|until| Instant::now() >= until) {
+            return Err(format!("`{}` took too long", self.shown));
+        }
         std::thread::sleep(POLL);
         Ok(())
     }
@@ -297,7 +308,7 @@ impl Drop for Child {
     }
 }
 
-fn patience(env: &Env) -> Duration {
+pub(crate) fn patience(env: &Env) -> Duration {
     let seconds = env.var(TIMEOUT).and_then(|text| text.parse().ok());
     seconds.map_or(PATIENCE, Duration::from_secs)
 }

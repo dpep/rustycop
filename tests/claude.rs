@@ -2,6 +2,7 @@
 
 use serde_json::{Value, json};
 use std::io::Write;
+use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
@@ -24,29 +25,19 @@ impl Project {
         project
     }
 
-    fn hook(&self, event: &str) -> (Option<i32>, String, String) {
-        let mut hook = Command::new(env!("CARGO_BIN_EXE_rustycop"))
-            .arg("--claude-hook")
+    fn command(&self) -> Command {
+        let mut hook = Command::new(env!("CARGO_BIN_EXE_rustycop"));
+        hook.arg("--claude-hook")
             .current_dir(&self.0)
             .env_clear()
             .env("PATH", "/bin:/usr/bin")
             .env("CLAUDE_PROJECT_DIR", &self.0)
-            .env("RUBOCOP_CACHE_ROOT", self.0.join("cache"))
-            .stdin(Stdio::piped())
-            .stdout(Stdio::piped())
-            .stderr(Stdio::piped())
-            .spawn()
-            .unwrap();
-        let mut stdin = hook.stdin.take().unwrap();
-        stdin.write_all(event.as_bytes()).unwrap();
-        drop(stdin);
-        let output = hook.wait_with_output().unwrap();
-        let text = |bytes: Vec<u8>| String::from_utf8(bytes).unwrap();
-        (
-            output.status.code(),
-            text(output.stdout),
-            text(output.stderr),
-        )
+            .env("RUBOCOP_CACHE_ROOT", self.0.join("cache"));
+        hook
+    }
+
+    fn hook(&self, event: &str) -> (Option<i32>, String, String) {
+        answer(&mut self.command(), event)
     }
 
     /// What Claude hears of a file that it has edited, or created if there is no `before`.
@@ -88,6 +79,23 @@ impl Project {
         assert_eq!(out["hookEventName"], event["hook_event_name"]);
         out["additionalContext"].as_str().unwrap().into()
     }
+}
+
+/// Exit status, stdout and stderr.
+fn answer(hook: &mut Command, event: &str) -> (Option<i32>, String, String) {
+    let hook = hook.stdin(Stdio::piped()).stdout(Stdio::piped());
+    let mut hook = hook.stderr(Stdio::piped()).spawn().unwrap();
+    let mut stdin = hook.stdin.take().unwrap();
+    // A hook may end without reading it.
+    let _ = stdin.write_all(event.as_bytes());
+    drop(stdin);
+    let output = hook.wait_with_output().unwrap();
+    let text = |bytes: Vec<u8>| String::from_utf8(bytes).unwrap();
+    (
+        output.status.code(),
+        text(output.stdout),
+        text(output.stderr),
+    )
 }
 
 impl Drop for Project {
@@ -243,6 +251,91 @@ fn trouble_is_for_the_user() {
     assert!(err.starts_with("rustycop: no feedback on edits: "), "{err}");
 }
 
+/// The user hears of it, as Claude shouldn't install anything unasked.
+#[test]
+fn the_plugin_says_how_to_get_rustycop() {
+    let project = Project::new("missing");
+    let bin = project.0.join("bin");
+    std::fs::create_dir_all(&bin).unwrap();
+    let run = |file: &str, session: &str| {
+        let event = json!({
+            "session_id": session,
+            "hook_event_name": "PostToolUse",
+            "tool_input": {"file_path": project.0.join(file), "content": "\"file_path\":\"b.rb\""},
+        });
+        let script = concat!(env!("CARGO_MANIFEST_DIR"), "/claude/hooks/rustycop.sh");
+        let mut hook = Command::new(script);
+        hook.env_clear()
+            .env("PATH", format!("{}:/bin:/usr/bin", bin.display()))
+            .env("TMPDIR", &project.0)
+            .env("CLAUDE_PROJECT_DIR", &project.0);
+        answer(&mut hook, &event.to_string())
+    };
+    let silent = (Some(0), String::new(), String::new());
+    let (status, out, err) = run("lib/a.rb", "one");
+    assert_eq!((status, err.as_str()), (Some(0), ""));
+    let out: Value = serde_json::from_str(&out).unwrap();
+    let text = out["systemMessage"].as_str().unwrap();
+    assert!(text.ends_with("run: gem install rustycop"), "{text}");
+    assert_eq!(run("lib/a.rb", "one"), silent);
+    assert_eq!(run("notes.md", "two"), silent);
+
+    let be = |text: &str| {
+        let program = bin.join("rustycop");
+        std::fs::write(&program, format!("#!/bin/sh\n{text}\n")).unwrap();
+        std::fs::set_permissions(program, std::fs::Permissions::from_mode(0o755)).unwrap();
+    };
+    be("echo 'invalid option: --claude-hook' >&2; exit 2");
+    assert!(run("a.rb", "two").1.contains("gem update rustycop"));
+    be("echo out; echo no config >&2; exit 1");
+    let trouble = (Some(1), "out\n".to_string(), "no config\n".to_string());
+    assert_eq!(run("a.rb", "three"), trouble);
+    be("cat");
+    assert!(run("a.rb", "three").1.contains("PostToolUse"));
+    std::fs::remove_file(bin.join("rustycop")).unwrap();
+    std::fs::remove_file(project.0.join(".rubocop.yml")).unwrap();
+    assert_eq!(run("lib/a.rb", "four"), silent);
+}
+
+/// Claude Code would cut off a hook that waits on, and nobody would hear of it.
+#[test]
+fn a_check_at_the_end_does_not_wait_for_a_slow_rubocop() {
+    let project = Project::new("slow");
+    let config = format!("require: ./own\n{CONFIG}");
+    std::fs::write(project.0.join(".rubocop.yml"), config).unwrap();
+    std::fs::write(
+        project.0.join("own.rb"),
+        "class Own < RuboCop::Cop::Base; end\n",
+    )
+    .unwrap();
+    let slow = project.0.join("slow");
+    std::fs::write(&slow, "#!/bin/sh\nsleep 60\n").unwrap();
+    std::fs::set_permissions(&slow, std::fs::Permissions::from_mode(0o755)).unwrap();
+    let hook = |event: Value| {
+        let mut hook = project.command();
+        hook.env("RUSTYCOP_RUBOCOP", &slow)
+            .env("RUSTYCOP_RUBOCOP_TIMEOUT", "1");
+        answer(&mut hook, &event.to_string())
+    };
+    let path = project.0.join("a.rb");
+    std::fs::write(&path, "def badName = 1\n").unwrap();
+    hook(json!({
+        "hook_event_name": "PostToolUse",
+        "session_id": "one",
+        "tool_input": {"file_path": path},
+    }));
+    let (status, out, err) = hook(json!({"hook_event_name": "Stop", "session_id": "one"}));
+    assert_eq!((status, err.as_str()), (Some(0), ""));
+    let out: Value = serde_json::from_str(&out).unwrap();
+    let text = out["hookSpecificOutput"]["additionalContext"].as_str();
+    assert!(text.unwrap().contains("a.rb:1: Naming/MethodName"), "{out}");
+    let text = out["systemMessage"].as_str().unwrap();
+    assert!(
+        text.contains("after 1 second,") && text.ends_with("run: rustycop a.rb"),
+        "{text}"
+    );
+}
+
 #[test]
 fn the_plugin_has_this_version_and_the_hooks_of_the_docs() {
     let read = |file: &str| {
@@ -256,7 +349,8 @@ fn the_plugin_has_this_version_and_the_hooks_of_the_docs() {
     let settings = docs.split("```json\n").nth(1).unwrap();
     let settings = json(settings.split("```").next().unwrap());
     let hooks = read("claude/hooks/hooks.json");
-    let hooks = json(&hooks.replace("command -v rustycop > /dev/null || exit 0; ", ""));
+    let script = "\\\"${CLAUDE_PLUGIN_ROOT}\\\"/hooks/rustycop.sh";
+    let hooks = json(&hooks.replace(script, "rustycop --claude-hook"));
     assert_eq!(hooks["hooks"], settings["hooks"]);
 
     // Without it, Claude doesn't learn what the skill is for.

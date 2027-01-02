@@ -766,12 +766,14 @@ impl Run<'_> {
             cache_root: self.options.cache_root.as_deref(),
             request,
             states: None,
+            until: None,
             version: self.version,
             colors: self.style.enabled,
         }
     }
 
-    /// Lints without printing anything, with RuboCop's help where it takes that.
+    /// Lints without printing anything, with RuboCop's help where it takes that. If RuboCop
+    /// isn't done at `until`, that is an error.
     fn reports(
         &self,
         config: &Config,
@@ -779,6 +781,7 @@ impl Run<'_> {
         request: &Request,
         project: &mut dyn Project,
         states: Option<ConfigStates>,
+        until: Option<Instant>,
     ) -> Result<Vec<(Target, FileReport)>, Stop> {
         if let Some(setting) = fallback::needs_all_of_rubocop(config) {
             return Err(Stop::HandOver(format!("{setting} needs RuboCop")));
@@ -804,6 +807,7 @@ impl Run<'_> {
         let settings = Settings {
             purpose,
             states,
+            until,
             ..self.settings(config, request)
         };
         let mut fallback = Fallback::new(settings, targets, self.linter);

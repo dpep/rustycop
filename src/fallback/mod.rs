@@ -36,6 +36,7 @@ use crate::engine::in_parallel;
 use crate::source::Source;
 use crate::versions::{Release, Version};
 use cache::{Cache, Digest};
+pub(crate) use child::patience;
 use child::{ALLOWED, Child, SHIM};
 use facts::Facts;
 use interpret::{Check, Findings, Interpreter};
@@ -46,6 +47,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::io;
 use std::ops::ControlFlow;
 use std::sync::{Arc, mpsc};
+use std::time::Instant;
 use triggers::{Candidate, Triggers};
 use wire::Block;
 
@@ -77,6 +79,8 @@ pub(crate) struct Settings<'a> {
     pub(crate) request: &'a Request,
     /// For config that isn't on disk as it counts.
     pub(crate) states: Option<ConfigStates>,
+    /// When RuboCop has to be done.
+    pub(crate) until: Option<Instant>,
     /// The project's RuboCop, if it isn't the reference.
     pub(crate) version: Option<&'static Version>,
     /// For what RuboCop prints while it loads.
@@ -692,6 +696,7 @@ impl<'a> Fallback<'a> {
             let purpose = &self.settings.purpose;
             Failed::RuboCop(format!("{purpose}, and {message}.\n{}", how_to_install()))
         })?;
+        child.stop_at(self.settings.until);
         let text = child.hello().map_err(Failed::RuboCop)?;
         let facts = Facts::read(text).ok_or_else(|| Failed::RuboCop(child.garbled()))?;
         if facts.version != version {

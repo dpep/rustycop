@@ -1,27 +1,14 @@
 {
-  "description": "Without rustycop, as on another machine, there is nothing to do and nothing to complain about.",
   "hooks": {
     "PostToolUse": [
       {
         "matcher": "Edit|Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "command -v rustycop > /dev/null || exit 0; rustycop --claude-hook",
-            "timeout": 10
-          }
-        ]
+        "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/rustycop.sh", "timeout": 5 }]
       }
     ],
     "Stop": [
       {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "command -v rustycop > /dev/null || exit 0; rustycop --claude-hook",
-            "timeout": 60
-          }
-        ]
+        "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/rustycop.sh", "timeout": 10 }]
       }
     ]
   }

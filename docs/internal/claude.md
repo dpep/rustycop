@@ -3,9 +3,11 @@
 The hooks after an edit and at the end are there (D15 in [DESIGN.md](DESIGN.md)). [`claude/`](../../claude) is the
 plugin that brings both, and the skill:
 
-- `hooks/hooks.json` has the same hooks as the settings in [docs/claude-code.md](../claude-code.md). It does nothing
-  where there is no `rustycop`. The hook itself is silent in a project without `.rubocop.yml`, so the plugin can be on
-  everywhere.
+- `hooks/hooks.json` has the same hooks as the settings in [docs/claude-code.md](../claude-code.md). The
+  hook is silent in a project without `.rubocop.yml`, so the plugin can be on everywhere.
+- `hooks/rustycop.sh` runs it. If `rustycop` is missing (status 127, as from rbenv's shim too) or doesn't know the
+  option (2, which would go to Claude), it tells the user how to get it. That is a `systemMessage`, which Claude doesn't
+  see.
 - `skills/rustycop/SKILL.md` is what Claude reads when a task is about linting. `configuration.md` beside it comes with
   the plugin too. Claude reads it only for exceptions, config and the todo file.
 - `version` is the crate's, which a test checks. Claude Code updates a plugin when its version changes, so users get the

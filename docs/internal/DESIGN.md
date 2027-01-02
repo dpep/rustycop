@@ -569,6 +569,9 @@ When Claude is done (`Stop`), the files that it edited get the full check:
 - **The hook after an edit notes the file and its first text** under the session's id, outside the project
   (`cli/claude/session.rs`). Going by git would lint what the user changed. Without a note, `Stop` ends before it reads any
   config: it comes with each turn, a mere question included.
+- **It waits 8 s for RuboCop**, and the hook's own timeout is 10 s. Claude Code stops a hook at its timeout without a
+  word to anyone. So the limit that counts is ours: Claude hears what is known without RuboCop, the user what is
+  missing. After an edit, 5 s are plenty without Ruby, and `Stop` has the file again.
 - **The notes go before the check, not after.** One that is cut off or fails would otherwise come again with each turn.
 - **RuboCop doesn't run on the first text**, which is on no disk. What is known of it counts. For a cop that nobody ran on
   it, an offense is new if its line of code is.

@@ -169,7 +169,14 @@ impl Audit {
         };
         let mut enabled: HashMap<*const Config, CopSet> = HashMap::new();
         let mut offending: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
-        let reports = run.reports(&config, &targets, &request, &mut project, Some(states))?;
+        let reports = run.reports(
+            &config,
+            &targets,
+            &request,
+            &mut project,
+            Some(states),
+            None,
+        )?;
         for (target, report) in reports {
             let config = &target.cops.config;
             // `only` has cops run that config switches off. RuboCop doesn't audit those, even if
