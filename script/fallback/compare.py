@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare rustycop, fallback included, with RuboCop on whole projects.
 
-usage: script/fallback/compare.py [DIR ...] [--name NAME] [--rubocop VERSION] [--record]
+usage: script/fallback/compare.py [DIR ...] [--name NAME] [--rubocop VERSION] [--install] [--record]
 
 With directories, runs each project as it is, under its own config. Without, the small projects in
 tests/fallback/projects.yml, with each of their command lines and in all formats.
@@ -11,6 +11,8 @@ each offense must be the same, and the warm run must inspect no file in Ruby.
 
 --rubocop is for the small projects with another RuboCop than the reference, see script/versions.py. It leaves out runs
 that write a todo file, which are not ours there.
+
+--install is for where a small project may lack a gem, as on a fresh machine: some have older releases of plugins.
 
 --record writes tests/fallback/recorded.json instead, for tests/fallback.rs: what RuboCop reports for the projects
 marked `recorded`, and what it told rustycop as its child.
@@ -46,6 +48,7 @@ def main():
     parser.add_argument("dirs", nargs="*", type=pathlib.Path)
     parser.add_argument("--name", help="only this small project")
     parser.add_argument("--rubocop", metavar="VERSION", help="the RuboCop of $BUNDLE_GEMFILE")
+    parser.add_argument("--install", action="store_true", help="install the gems that small projects lack")
     parser.add_argument("--record", action="store_true", help="write tests/fallback/recorded.json")
     args = parser.parse_args()
     if "BUNDLE_GEMFILE" not in os.environ:
@@ -58,11 +61,11 @@ def main():
         if args.dirs:
             good = [compare(dir.resolve(), ["-f", "json"], work / str(i)) for i, dir in enumerate(args.dirs)]
         else:
-            good = small_projects(work, args.name, args.rubocop)
+            good = small_projects(work, args.name, args.rubocop, args.install)
     sys.exit(0 if good and all(good) else 1)
 
 
-def small_projects(work, only, other):
+def small_projects(work, only, other, install):
     results = []
     SHARED.clear()
     for name, project in load_projects().items():
@@ -74,7 +77,7 @@ def small_projects(work, only, other):
             if other:
                 gemfile = re.sub(r"(gem '[\w-]+'), '[\d.]+'", r"\1", project["files"]["Gemfile"])
                 write(dir, {"Gemfile": gemfile.replace("gem 'rubocop'\n", f"gem 'rubocop', '{other}'\n")})
-            lock(dir)
+            bundle(dir, install)
         for run, edit in runs(project):
             args = arguments(run)
             if not other or "-f" in args:
@@ -129,7 +132,7 @@ def record(work):
         dir = work / name
         write(dir, project["files"])
         if "Gemfile" in project["files"]:
-            lock(dir)
+            bundle(dir, install=False)
         entry = {"name": name, "files": read(dir), "registry": None, "runs": []}
         for i, (args, edit) in enumerate(runs(project)):
             said = work / f"{name}.{i}"
@@ -198,9 +201,13 @@ def restore(dir, files):
             write(dir, {path: files[path]})
 
 
-def lock(dir):
+def bundle(dir, install):
     env = {**os.environ, "BUNDLE_GEMFILE": str(dir / "Gemfile")}
-    subprocess.run(["bundle", "lock", "--local"], cwd=dir, env=env, check=True, capture_output=True)
+    command = ["bundle", "install", "--prefer-local"] if install else ["bundle", "lock", "--local"]
+    result = subprocess.run(command, cwd=dir, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    if result.returncode:
+        print(f"compare: `{' '.join(command)}` for {dir.name}: exit {result.returncode}\n{result.stdout}", flush=True)
+        sys.exit(2)
 
 
 def compare(dir, args, cache, source=None, edit=None):

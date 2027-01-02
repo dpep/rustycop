@@ -51,7 +51,7 @@ jobs:
             run: bundle exec ruby script/rubycop/controls.rb --check
           - name: Small projects
             bundle: fallback
-            run: python3 script/fallback/compare.py
+            run: python3 script/fallback/compare.py --install
           - name: Small projects, oldest RuboCop
             bundle: fallback
             run: |
