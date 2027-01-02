@@ -16,6 +16,7 @@ pub mod configurable_enforced_style;
 pub mod configurable_formatting;
 pub mod directive_comment;
 pub mod duplication;
+pub mod empty_line_separation;
 pub mod empty_lines_around_body;
 pub mod end_keyword_alignment;
 pub mod endless_method_body_help;

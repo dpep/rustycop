@@ -238,7 +238,14 @@ Naming/PredicatePrefix	114
 Naming/RescuedExceptionsVariableName	12
 Naming/VariableName	940
 Naming/VariableNumber	649
+RSpec/EmptyExampleGroup	13
+RSpec/EmptyLineAfterExampleGroup	13
+RSpec/EmptyLineAfterFinalLet	13
 RSpec/Focus	32
+RSpec/MultipleSubjects	13
+RSpec/NamedSubject	1
+RSpec/RepeatedDescription	13
+RSpec/SubjectStub	12
 Security/Eval	0
 Security/JSONLoad	1
 Security/MarshalLoad	1

@@ -956,7 +956,14 @@ rspec:
       require: ./lib/patch.rb
       AllCops: {DisabledByDefault: true, SuggestExtensions: false}
       RSpec: {Language: {Examples: {Regular: [check]}}}
+      RSpec/EmptyExampleGroup: {Enabled: true}
+      RSpec/EmptyLineAfterExampleGroup: {Enabled: true}
+      RSpec/EmptyLineAfterFinalLet: {Enabled: true}
       RSpec/Focus: {Enabled: true}
+      RSpec/MultipleSubjects: {Enabled: true}
+      RSpec/NamedSubject: {Enabled: true}
+      RSpec/RepeatedDescription: {Enabled: true}
+      RSpec/SubjectStub: {Enabled: true}
       RSpec/Dialect: {Enabled: true, PreferredMethods: {context: describe}}
       Style/TrailingCommaInArguments: {Enabled: true}
     lib/patch.rb: ""
@@ -967,9 +974,30 @@ rspec:
         context('d') { tell 'e', :focus }
         fit 'f' # rubocop:disable RSpec/Focus
       end
+    spec/b_spec.rb: |
+      module B
+        describe A do
+          let(:a) { 1 }
+          subject { 2 }
+          subject(:b) { 3 }
+          check('c') { expect(subject).to eq(2) }
+          check('c') { allow(b).to receive(:d) }
+          context('e') { let(:f) { 4 } }
+          context('g') { tell 'h' }
+          foo
+        end
+      end
     app/a.rb: |
       fit 1
-  native: [RSpec/Focus]
+  native: &rspec_cops
+    - RSpec/EmptyExampleGroup
+    - RSpec/EmptyLineAfterExampleGroup
+    - RSpec/EmptyLineAfterFinalLet
+    - RSpec/Focus
+    - RSpec/MultipleSubjects
+    - RSpec/NamedSubject
+    - RSpec/RepeatedDescription
+    - RSpec/SubjectStub
   runs: &rspec_runs
     - []
     - [--only, RSpec]
@@ -980,6 +1008,9 @@ rspec:
     - edit:
         lib/patch.rb: |
           RuboCop::RSpec::Language.const_get(:Examples).define_singleton_method(:regular) { |name| name == :tell }
+    - edit:
+        lib/patch.rb: |
+          RuboCop::Cop::RSpec::TopLevelGroup.define_method(:top_level_groups) { [] }
     - edit:
         lib/patch.rb: |
           class RuboCop::Cop::RSpec::Base
@@ -993,7 +1024,7 @@ rspec_older:
       source 'https://rubygems.org'
       gem 'rubocop', '1.93.0'
       gem 'rubocop-rspec', '3.11.0'
-  native: [RSpec/Focus]
+  native: *rspec_cops
   runs: *rspec_runs
 
 rspec_unknown:

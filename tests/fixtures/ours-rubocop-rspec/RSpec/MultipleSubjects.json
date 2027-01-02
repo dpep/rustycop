@@ -1,0 +1,38 @@
+{
+"cop": "RSpec/MultipleSubjects",
+"rubocop": "1.93.0",
+"defaults": {
+"Enabled": true,
+"AutoCorrect": "always"
+},
+"examples": [
+{"spec": "ours/RSpec/MultipleSubjects.rb:1", "ruby": "3.4",
+"source": [
+"describe A do",
+"  subject(:a) { 1 }",
+"  subject! { 2 }",
+"  subject!(:b) { 3 }",
+"  foo { subject { 4 } }; bar",
+"  context 'c' do",
+"    subject { 5 }",
+"  end",
+"  it { subject { 6 } }",
+"  include_context('d') { subject { 7 } }",
+"  it_behaves_like 'd'",
+"  subject",
+"  foo.subject { 8 }",
+"  subject { 9 }",
+"end",
+"describe(B) { subject { _1 }; subject { 1 } }",
+"shared_examples 'e' do",
+"  subject { 1 }",
+"  subject { 2 }",
+"end",
+""],
+"offenses": [
+{"at":[2,3,2,19,17],"severity":"convention","message":"Do not set more than one subject per example group","correctable":true,"safe":true,"edits":[[16,23,"let"]]},
+{"at":[3,3,3,16,14],"severity":"convention","message":"Do not set more than one subject per example group","correctable":false},
+{"at":[4,3,4,20,18],"severity":"convention","message":"Do not set more than one subject per example group","correctable":false},
+{"at":[5,9,5,21,13],"severity":"convention","message":"Do not set more than one subject per example group","correctable":true,"safe":true,"edits":[[72,101,""]]}]}
+]
+}

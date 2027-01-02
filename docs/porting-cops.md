@@ -84,6 +84,8 @@ rubocop-rspec is the one so far. All of the above holds, with these in place of 
 | Other versions | `script/versions.py --gem rubocop-rspec --examples` |
 
 - Methods have the names that the project's config gives them, so ask `Language` for the names in `interests`.
+- Paste a NodePattern where the cop is called rarely or for few nodes, and write Rust where it is asked about every line
+  of a spec, as in `RSpec/Focus`.
 - Most of its cops have an `on_block` and no `on_numblock`, which is `plain_blocks_of`. `example_group?` would take a
   block with `_1`, but is never asked about one.
 

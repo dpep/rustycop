@@ -43,7 +43,7 @@ fn cops_are_called_as_often_as_recorded() {
     let trees = sample(&directory);
     let mut counts = BTreeMap::new();
     // RSpec's cops ask for the methods that config names.
-    let gems = include_str!("fixtures/rubocop-rspec/shared.json");
+    let gems = include_str!("config/gems/gems/rubocop-rspec-3.11.0/config/default.yml");
     for (cop, mut scan) in built_in_scans("", gems).unwrap() {
         for tree in &trees {
             scan.run(tree);

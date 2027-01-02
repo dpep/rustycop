@@ -39,7 +39,8 @@ use std::sync::atomic::{AtomicU64, Ordering};
 
 const RUBY: RubyVersion = RubyVersion(3, 4);
 /// What the cops of gems ask for by name.
-const GEMS: &str = include_str!("../tests/fixtures/rubocop-rspec/shared.json");
+const GEMS: &str =
+    include_str!("../tests/config/gems/gems/rubocop-rspec-3.11.0/config/default.yml");
 
 struct Idle(Interests);
 
