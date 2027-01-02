@@ -1222,6 +1222,38 @@ fn a_file_is_corrected_once_it_is_known_to_be_ours_alone() {
 }
 
 #[test]
+fn a_cop_that_only_a_directive_switches_on_is_not_forgotten() {
+    let config = "AllCops: {DisabledByDefault: true, SuggestExtensions: false}\n\
+                  Lint/Debugger: {Enabled: true}\nStyle/Dir: {Enabled: false, Exclude: [a.rb]}\n";
+    // Ours, theirs, and one that is off for the file.
+    let linter = Native::new(
+        crate::cops::all()
+            .into_iter()
+            .filter(|cop| !["Style/Not", "Style/Dir"].contains(&&*cop.name)),
+    );
+    let code =
+        "# rubocop:enable Style/Not, Style/Dir, Lint/Debugger, Style/Nonsense\nx = (not b)\n";
+    let files = [
+        (".rubocop.yml", config),
+        ("a.rb", code),
+        ("b.rb", "x = 1\n"),
+    ];
+    let project = Project::new("switched-on", files.map(|(path, text)| (path, text.into())));
+    let (status, _, err) = project.run("--no-fallback", "", &linter);
+    assert_eq!(status, 0);
+    let note = "1 file was not checked by Style/Not, which needs RuboCop there:\n  \
+                a.rb: a directive switches it on\n";
+    assert!(err.contains(note), "{err}");
+
+    let no_rubocop = [("RUSTYCOP_RUBOCOP".into(), "./gone".into())];
+    let (status, _, err) = project.run_with(no_rubocop, "", "", &linter);
+    assert_eq!(status, 2, "{err}");
+    assert!(err.contains("Style/Not needs RuboCop for a.rb"), "{err}");
+    let (status, _, err) = project.run("b.rb", "", &linter);
+    assert_eq!((status, &*err), (0, ""));
+}
+
+#[test]
 fn directives_don_t_count_in_a_file_that_doesn_t_parse() {
     let config = "AllCops: {SuggestExtensions: false, TargetRubyVersion: 3.4}\n";
     let code = "# rubocop:disable Metrics/AbcSize, Lint/Syntax\nx = (1\n";

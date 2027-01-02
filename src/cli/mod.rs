@@ -22,7 +22,7 @@ use crate::config::{
     Selection, Value, find_files, listing, relative, similar,
 };
 use crate::cop::Plugin;
-use crate::engine::Correcting;
+use crate::engine::{Correcting, HandedOver};
 use crate::fallback::{
     self, Command, ConfigStates, Corrections, Failed, Fallback, Known, Listener, Project, Settings,
 };
@@ -852,6 +852,12 @@ impl Run<'_> {
             self.judge_directives(target, &mut report);
             if self.options.for_rubocop {
                 fallback::fail_for_leaving(&mut report, &target.path);
+            } else {
+                let on = std::mem::take(&mut report.switched_on).into_iter();
+                report.handed_over.extend(on.map(|cop| HandedOver {
+                    cop: cop.into(),
+                    reason: "a directive switches it on".into(),
+                }));
             }
             (listener.each)(target, report)
         };

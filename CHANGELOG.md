@@ -32,6 +32,8 @@
 - Files that the parser gem can't read are left to RuboCop, which reports the syntax error: below Ruby 3.3 those with
   `a (b; c)` or a `=begin` comment right before a method's name, below 3.1 those with `def a = b c` or `def a(&)`, and
   on older targets those with syntax that is newer, such as `&.` below 2.3 or `rescue` in a block below 2.5.
+- A cop that config turns off and a `# rubocop:enable` comment turns on is no longer skipped silently if it isn't native
+  and the run needs RuboCop for nothing else: RuboCop runs it, and `--no-fallback` names it.
 - Below Ruby 3.3, a comment that ends with two `\r` keeps the first, as in the parser gem.
 - Claude Code can hear of the offenses in an edit right away, and of what is left when it is done, and knows how to
   work with cops and config: [install the plugin](docs/claude-code.md).

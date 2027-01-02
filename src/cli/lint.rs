@@ -81,6 +81,9 @@ pub(crate) struct FileReport {
     pub(crate) allowed: Vec<(Arc<str>, Allowed)>,
     /// Cops that left the file to RuboCop. They have an unknown note in `allowed`.
     pub(crate) handed_over: Vec<HandedOver>,
+    /// Cops that we lack and only a directive in the file switches on. If RuboCop runs, it
+    /// has them as part of its share.
+    pub(crate) switched_on: Vec<String>,
     /// The source that positions refer to, except those of corrected offenses. Empty
     /// without offenses.
     pub(crate) text: String,
@@ -533,6 +536,16 @@ impl Native {
         }
         let registry = cops.config.registry();
         let runs = |cop: &str| registry.index(cop).is_some_and(|id| mask.contains(id));
+        let is_new = |cop: &&String| {
+            let id = registry.index(cop);
+            !self.has(cop) && id.is_some_and(|id| mask.contains(id) && !cops.runs_on(id, path))
+        };
+        out.switched_on = directives
+            .opted_in()
+            .iter()
+            .filter(is_new)
+            .cloned()
+            .collect();
         if request.check_directives
             && !directives.is_empty()
             && runs(REDUNDANT_DISABLE)

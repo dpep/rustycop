@@ -270,8 +270,9 @@ pub(super) fn left_to_rubocop(
     if let Some(reason) = not_corrected(report, correcting) {
         return Some(format!("only RuboCop can correct {path}: {reason}"));
     }
-    let left = report.handed_over.first()?;
-    Some(format!("{} needs RuboCop for {path}", left.cop))
+    let left = report.handed_over.first().map(|left| &*left.cop);
+    let cop = left.or(report.switched_on.first().map(String::as_str))?;
+    Some(format!("{cop} needs RuboCop for {path}"))
 }
 
 /// Files that only RuboCop can correct, or finish correcting, with the reasons.
