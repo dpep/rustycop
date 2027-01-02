@@ -106,7 +106,7 @@ const FLAGS: &[Flag] = &[
     flag("explain", None, Value, Yes, "COP,...  Say what these cops do, and why they are on or off here, or in the files named"),
     flag("docs", None, Maybe, Yes, "COP,...  Print the address of their documentation"),
     flag("show-docs-url", None, Maybe, Yes, "COP,...  RuboCop's spelling of --docs, which takes full names only"),
-    either("parallel", Some('P'), Yes, "Accepted; files are always inspected in parallel"),
+    either("parallel", Some('P'), Yes, "Inspect files in parallel, also with options such as --cache-root that RuboCop takes for a reason not to"),
     flag("cache", Some('C'), Value, Yes, "FLAG  Whether to keep RuboCop's results for the next run: true or false"),
     flag("cache-root", None, Value, Yes, "DIR  Keep them in rustycop_cache in this directory"),
     flag("plugin", None, Value, RunsRuboCop, ""),

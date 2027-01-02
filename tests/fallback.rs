@@ -180,7 +180,7 @@ fn files_go_one_by_one_where_rubocop_would_take_them_so() {
     }
     project.write(
         ".rubocop.yml",
-        &format!("{CONFIG}AllCops: {{UseCache: false}}\n"),
+        &CONFIG.replace("AllCops: {", "AllCops: {UseCache: false, "),
     );
     assert!(goes_serially(&[]));
 }
