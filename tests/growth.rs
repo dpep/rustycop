@@ -241,13 +241,12 @@ fn spent(root: &Path, args: &[&str]) -> f64 {
 /// The CPU time of a whole run.
 #[cfg(not(target_os = "macos"))]
 fn spent(root: &Path, args: &[&str]) -> f64 {
-    let child = command(root, args).spawn().unwrap();
+    let pid = command(root, args).spawn().unwrap().id() as libc::pid_t;
     let mut usage = std::mem::MaybeUninit::<libc::rusage>::zeroed();
     let mut status = 0;
     // SAFETY: the buffers are of the types that the call fills in, and nothing else waits
     // for the child.
     let usage = unsafe {
-        let pid = child.id() as libc::pid_t;
         assert_eq!(libc::wait4(pid, &mut status, 0, usage.as_mut_ptr()), pid);
         usage.assume_init()
     };
