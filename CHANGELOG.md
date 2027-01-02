@@ -68,6 +68,9 @@
 - **Large projects with many offenses need far less memory**, as results no longer pile up behind the output: with 3
   million offenses in 50,000 files, under 100 MB in place of 1 to 2 GB. The formats `progress` and `github`, which print
   offenses at the end, still keep their text until then.
+- **In a container with little memory, RuboCop runs in fewer processes**, so the run isn't killed: about 10 with 2 GB,
+  where it was one for each core of the node. This is for Linux. `PARALLEL_PROCESSOR_COUNT` still sets the number, and
+  `--profile` says how many ran and why.
 - A config with aliases for more than a million values, or with more than 200 levels of nesting, is an error, where it
   used up the memory or ended in a crash.
 

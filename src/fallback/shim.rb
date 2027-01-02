@@ -3,7 +3,7 @@
 # rustycop runs the project's RuboCop with `--require` naming this file, for the cops and files it
 # can't handle itself. They talk through files in this one's directory, in the format of wire.rs:
 #
-#   job      rustycop, before the start: options, its own cops, one file per config
+#   job      rustycop, before the start: options, its own cops, one file per config, how many workers
 #   known    rustycop, before the start: the hello of an earlier run, if it has one that should still hold
 #   hello    RuboCop, once the config is loaded: what it is, and what would change rustycop's part
 #   work1    rustycop: the files to inspect; work2 and so on may follow, and an empty one is the last. `serial`
@@ -885,8 +885,8 @@ module Rustycop
         results.write(block)
         results.flush
       end
-      serial = @serial || files.one? ? { in_processes: 0 } : {}
-      Parallel.each(files, finish: write, **serial) { |inspector, *file| inspector.block(*file) }
+      count = @serial || files.one? ? 0 : JOB['workers']&.dig(0, 0)&.to_i
+      Parallel.each(files, finish: write, **{ in_processes: count }.compact) { |inspector, *file| inspector.block(*file) }
       results.write(Wire.line('done'))
       results.flush
     end

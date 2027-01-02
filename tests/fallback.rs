@@ -204,6 +204,9 @@ fn files_go_one_by_one_where_rubocop_would_take_them_so() {
         &CONFIG.replace("AllCops: {", "AllCops: {UseCache: false, "),
     );
     assert!(goes_serially(&[]));
+    project.write("a.rb", "foo(1)\n");
+    let (_, _, err) = project.lint("", &["--profile"]);
+    assert!(err.contains(" files\n  in one process\n"), "{err}");
 }
 
 #[test]

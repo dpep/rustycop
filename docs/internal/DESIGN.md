@@ -257,6 +257,10 @@ depends on which files one process inspects, and in which order.
 - **The child inspects files in parallel unless RuboCop wouldn't.** That depends on the options and `UseCache`. The list
   of options is the installed RuboCop's own, `DEFAULT_PARALLEL_OPTIONS`, as it changes between versions. `--cache`,
   `--cache-root` and `--fail-fast` are not on it.
+- **The child forks one worker for each core, or fewer if memory is short** (`fallback/workers.rs`). Each holds a
+  RuboCop, and a container can have 64 cores and 2 GB. Linux says what is left, for the system and for each cgroup
+  around us. There are never fewer than two for lack of memory: with one, cops that remember files would see them all,
+  as they don't in RuboCop. It wouldn't save memory either, as that one grows larger. `PARALLEL_PROCESSOR_COUNT` wins.
 - **A serial run asks about each file once, in RuboCop's order, and in one process.** So we wait for our own linter
   before the first question, as it finds the files that are RuboCop's alone. With `-a`, RuboCop corrects each file that
   it has cops for, as its cops see every text on the way.

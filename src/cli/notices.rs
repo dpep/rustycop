@@ -201,6 +201,9 @@ pub(super) fn fallback(
             "RuboCop inspected {linted} of {} files",
             summary.targets
         )?;
+        if let Some(workers) = &summary.workers {
+            writeln!(err, "  {workers}")?;
+        }
         let mut reasons: BTreeMap<&str, usize> = BTreeMap::new();
         for reason in summary.cops.values() {
             *reasons.entry(reason).or_default() += 1;

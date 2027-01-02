@@ -65,6 +65,17 @@ jobs:
           - name: Own cops
             bundle: fuzz
             run: bundle exec ruby examples/own_cops/test.rb target/release/examples/own_cops
+          # Room for 3 workers, on a machine with 4 cores. See src/fallback/workers.rs.
+          - name: Little memory
+            bundle: fallback
+            run: |
+              sudo systemd-run --scope --quiet --uid="$(id -u)" --gid="$(id -g)" \
+                -p MemoryMax=1G -p MemorySwapMax=0 \
+                env PATH="$PATH" HOME="$HOME" BUNDLE_GEMFILE="$BUNDLE_GEMFILE" BUNDLE_PATH="$BUNDLE_PATH" \
+                bundle exec target/release/rustycop --profile --cache-root "$RUNNER_TEMP/limited" --parallel lib script \
+                2> said.txt || test $? = 1
+              cat said.txt
+              grep -E "^  in 3 processes, not $(nproc), as 1\.[01] GB of memory is available$" said.txt
     env:
       BUNDLE_GEMFILE: ${{ github.workspace }}/script/${{ matrix.bundle }}/Gemfile
       # Where setup-ruby installs, for the projects that have a Gemfile of their own.

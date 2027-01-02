@@ -18,6 +18,7 @@ mod route;
 mod tests;
 mod triggers;
 mod wire;
+mod workers;
 
 pub(crate) use cache::default_cache_root;
 pub(crate) use command::{Command, TakenOver, how_to_install};
@@ -51,6 +52,7 @@ use std::sync::{Arc, mpsc};
 use std::time::Instant;
 use triggers::{Candidate, Triggers};
 use wire::Block;
+use workers::Workers;
 
 /// Up to this many files it isn't worth keeping their results together.
 const ALONE: usize = 100;
@@ -176,6 +178,8 @@ pub(crate) struct Summary {
     pub(crate) correcting: usize,
     /// Whether it was started.
     pub(crate) has_started: bool,
+    /// The processes that inspected files, in the round with the most of them.
+    pub(crate) workers: Option<Workers>,
     /// Cops that are RuboCop's to run, with the reason.
     pub(crate) cops: BTreeMap<String, String>,
     /// Those that RuboCop had to be asked about. `None` if some files were RuboCop's alone.
@@ -1311,6 +1315,12 @@ impl<'a> Fallback<'a> {
         child
             .ask(&format!("{order}{text}"))
             .map_err(Failed::RuboCop)?;
+        let files = if is_serial { 1 } else { text.lines().count() };
+        let workers = child.workers(files);
+        let most = |workers: &Option<Workers>| workers.as_ref().map(|it| it.count);
+        if most(&workers) > most(&self.summary.workers) {
+            self.summary.workers = workers;
+        }
         Ok(Some(HashMap::new()))
     }
 

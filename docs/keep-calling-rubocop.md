@@ -126,6 +126,10 @@ jobs:
           key: ${{ steps.cache.outputs.cache-primary-key }}
 ```
 
+In a container on Linux, RustyCop starts fewer RuboCop workers if memory is short: about 10 with 2 GB. To set the number
+yourself, use `PARALLEL_PROCESSOR_COUNT`. `--profile` says how many ran. Where RuboCop does the run itself, it ignores
+memory, so set the variable there.
+
 Without `.ruby-version`, name the Ruby version in `ruby-version` of `setup-ruby`. Keep `tmp` out of git.
 
 ### Keep the cache between jobs

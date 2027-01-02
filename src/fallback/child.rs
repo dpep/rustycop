@@ -2,6 +2,7 @@
 
 use super::command::{Command, how_to_install};
 use super::wire::Block;
+use super::workers::Workers;
 use crate::config::{Env, POINTER, wrong_ruby_for_rubocop};
 use std::io::{Read, Write};
 use std::os::unix::fs::DirBuilderExt;
@@ -30,6 +31,7 @@ pub(super) struct Child {
     shown: String,
     dir: PathBuf,
     results: Option<std::fs::File>,
+    workers: Option<Workers>,
     /// Read from `results` and not handed out yet.
     unread: Vec<u8>,
     rounds: usize,
@@ -68,10 +70,13 @@ impl Child {
         known: Option<&str>,
         stdin: Option<&[u8]>,
     ) -> Result<Self, String> {
+        let workers = Workers::now(env);
         let prepare = || {
             std::fs::write(dir.join("shim.rb"), SHIM)?;
             std::fs::write(dir.join("allowed.rb"), ALLOWED)?;
             std::fs::write(dir.join("version"), version)?;
+            let count = workers.iter().map(|it| format!("workers\t{}\n", it.count));
+            let job: String = count.chain([job.to_owned()]).collect();
             std::fs::write(dir.join("job"), job)?;
             if let Some(known) = known {
                 std::fs::write(dir.join("known"), known)?;
@@ -115,6 +120,7 @@ impl Child {
         }
         Ok(Self {
             process,
+            workers,
             _lease: lease,
             shown,
             dir: dir.into(),
@@ -147,6 +153,11 @@ impl Child {
             }
             self.wait()?;
         }
+    }
+
+    /// In how many processes it inspects so many files. `None` if only it knows.
+    pub(super) fn workers(&self, files: usize) -> Option<Workers> {
+        Some(self.workers.as_ref()?.for_files(files))
     }
 
     /// Starts a round of work. An empty one lets it go.
