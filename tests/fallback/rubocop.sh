@@ -10,7 +10,9 @@ hang) sleep 60 ;;
 silent) echo "no offenses here"; exit 0 ;;
 esac
 
-if [ "$1 $2" = "--cache false" ] && [ -e "${0%/*}/report" ]; then
+is_alone=
+case "$*" in *"--cache false"*--out*) is_alone=yes ;; esac
+if [ -n "$is_alone" ] && [ -e "${0%/*}/report" ]; then
   # As `--verify` runs it, without us.
   while [ "$1" != --out ]; do shift; done
   cp "${0%/*}/report" "$2"

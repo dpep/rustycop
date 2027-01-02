@@ -5,4 +5,5 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 ./script/cops.py --check
 cargo fmt --check
 cargo clippy --all-targets --quiet -- -D warnings
-cargo test --quiet
+# One run tells of all that fails.
+cargo test --quiet --no-fail-fast
