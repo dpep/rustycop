@@ -261,7 +261,8 @@ Its offenses merge into ours before directives are judged and formatters run.
   RuboCop loaded. A cop with an `external_dependency_checksum` has its own part, so that it goes stale alone. rbcop
   keys on loaded cops, and so re-lints everything on each discourse run.
 - **On a full hit, Ruby never starts.** What RuboCop said of the project is cached too, with a stamp of every file and
-  listing it came from.
+  listing it came from. When it has to start after all, it gets that answer back: it loads the same code, and if Ruby,
+  the gems and the files are the same, it repeats the answer instead of looking at every class again.
 - **Ruby cops that we can read run here once they have proved themselves** (`fallback/interpret.rs`). On the first run
   over the whole project RuboCop does its part as always, and we run the same cops on the same files beside it. A cop
   with the same offenses, corrections and notes on every file that it got through may run here from then on. The verdict

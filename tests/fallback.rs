@@ -94,6 +94,11 @@ impl Project {
         (status, text(&output.stdout), text(&output.stderr))
     }
 
+    /// What RuboCop was told that it said before, at its last start.
+    fn known(&self) -> String {
+        std::fs::read_to_string(self.root.join("bin/known")).unwrap()
+    }
+
     /// What the fake did since the last call.
     fn log(&self) -> String {
         let log = self.root.join("bin/log");
@@ -119,6 +124,7 @@ fn a_second_run_starts_no_ruby_and_a_changed_file_goes_alone() {
     assert!(err.contains("RuboCop ran 1 cop on 2 files."), "{err}");
     assert!(err.contains("chatter on stdout"), "{err}");
     assert_eq!(project.log(), "start\nshare a.rb\nshare b.rb\n");
+    assert_eq!(project.known(), "");
 
     let warm = project.lint("", &[]);
     assert_eq!(warm, (1, FOUND.into(), String::new()));
@@ -127,11 +133,13 @@ fn a_second_run_starts_no_ruby_and_a_changed_file_goes_alone() {
     project.write("a.rb", "foo(2)\n");
     assert_eq!(project.lint("", &[]).1, FOUND);
     assert_eq!(project.log(), "start\nshare a.rb\n");
+    assert!(project.known().starts_with("version\t1.93.0\nconfig\t"));
 
     // The project's cop itself, and then a file it might load.
     project.write("cops/house.rb", &format!("{HOUSE_COP}# changed\n"));
     project.lint("", &[]);
     assert_eq!(project.log(), "start\nshare a.rb\nshare b.rb\n");
+    assert_eq!(project.known(), "", "it may no longer hold");
     project.write("cops/more.rb", "");
     project.lint("", &[]);
     assert_eq!(project.log(), "start\n");

@@ -19,6 +19,7 @@ version=1.93.0
 [ -e "${0%/*}/version" ] && version=$(cat "${0%/*}/version")
 [ "$FAKE" = old ] && version=1.50.0
 cat "$dir/job" > "${0%/*}/job"
+cat "$dir/known" > "${0%/*}/known" 2>/dev/null
 {
   printf 'version\t%s\n' "$version"
   printf 'config\t%s\n' "$(cat "${0%/*}/enabled")"

@@ -274,6 +274,9 @@ changed_cop:
       # frozen_string_literal: true
 
       foo(1,)
+  runs:
+    - []
+    - edit: {a.rb: "# frozen_string_literal: true\n\nfoo(2,)\n"}
 
 changed_base:
   # As GitLab does: Include and Exclude work in another way for every cop.

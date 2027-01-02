@@ -54,12 +54,12 @@ impl Fallback<'_> {
         let facts_key = self.facts_key();
         let mut facts = match self.known_facts(&facts_key, project) {
             Some(facts) => facts,
-            None => self.greet(&facts_key, project)?,
+            None => self.greet(&facts_key, None, project)?,
         };
         let mut files = self.first_steps(targets, &facts, project, mode)?;
         let waits = |step: &Step| !matches!(step, Step::Done(_));
         if self.child.is_none() && files.steps.iter().any(waits) {
-            let now = self.greet(&facts_key, project)?;
+            let now = self.greet(&facts_key, Some(&facts), project)?;
             if now.text != facts.text {
                 facts = now;
                 files = self.first_steps(targets, &facts, project, mode)?;

@@ -379,7 +379,7 @@ impl<'a> Fallback<'a> {
         let key = self.facts_key();
         let facts = match self.known_facts(&key, project) {
             Some(facts) => facts,
-            None => self.greet(&key, project)?,
+            None => self.greet(&key, None, project)?,
         };
         if let Some(name) = facts.misread.first() {
             return Err(Failed::Misread(name.clone()));
@@ -457,7 +457,7 @@ impl<'a> Fallback<'a> {
         let known = self.facts.take();
         let mut facts = match known.or_else(|| self.known_facts(&facts_key, project)) {
             Some(facts) => facts,
-            None => self.greet(&facts_key, project)?,
+            None => self.greet(&facts_key, None, project)?,
         };
         self.point_at(&facts_key);
         let mut shared = self.share(&facts);
@@ -465,7 +465,7 @@ impl<'a> Fallback<'a> {
         self.interpret(&mut items, &shared, &facts, true);
         let asks = |items: &[Item]| items.iter().any(|item| matches!(item.work, Work::Ask(_)));
         if self.child.is_none() && asks(&items) {
-            let now = self.greet(&facts_key, project)?;
+            let now = self.greet(&facts_key, Some(&facts), project)?;
             if now.text != facts.text {
                 facts = now;
                 shared = self.share(&facts);
@@ -531,7 +531,7 @@ impl<'a> Fallback<'a> {
         }
         let left = again.iter().map(|i| &items[*i]);
         if left.clone().any(|item| matches!(item.work, Work::Ask(_))) && self.child.is_none() {
-            self.greet(&facts_key, project)?;
+            self.greet(&facts_key, Some(&facts), project)?;
         }
         let mut answers = self.ask(left)?;
         let first = items.len() - waiting.len();
@@ -599,8 +599,14 @@ impl<'a> Fallback<'a> {
         })
     }
 
-    /// Starts RuboCop and hears what it makes of the project.
-    fn greet(&mut self, key: &str, project: &mut dyn Project) -> Result<Facts, Failed> {
+    /// Starts RuboCop and hears what it makes of the project. That is quicker if it
+    /// gets `known` facts that still hold.
+    fn greet(
+        &mut self,
+        key: &str,
+        known: Option<&Facts>,
+        project: &mut dyn Project,
+    ) -> Result<Facts, Failed> {
         let Settings {
             env,
             command,
@@ -608,14 +614,15 @@ impl<'a> Fallback<'a> {
             ..
         } = &self.settings;
         let (version, stdin) = (version(&self.settings), request.stdin.as_deref());
+        let known = known.map(|facts| &*facts.text);
         let child = match self.settings.version {
-            None => Child::start(command, env, version, &self.job, stdin),
+            None => Child::start(command, env, version, &self.job, known, stdin),
             Some(_) => {
                 let mut job = self.job.clone();
                 for group in &self.groups {
                     wire::line(&mut job, ["reading", &reading(&group.cops.config)]);
                 }
-                Child::start(command, env, version, &job, stdin)
+                Child::start(command, env, version, &job, known, stdin)
             }
         };
         let mut child = child.map_err(|message| {

@@ -4,6 +4,7 @@
 # can't handle itself. They talk through files in this one's directory, in the format of wire.rs:
 #
 #   job      rustycop, before the start: options, its own cops, one file per config
+#   known    rustycop, before the start: the hello of an earlier run, if it has one that should still hold
 #   hello    RuboCop, once the config is loaded: what it is, and what would change rustycop's part
 #   work1    rustycop: the files to inspect; work2 and so on may follow, and an empty one is the last
 #   results  RuboCop: one block per file, and a line after each round
@@ -786,6 +787,8 @@ module Rustycop
       origins.load_rest
       patches = Patches.new(origins)
       code = origins.code
+      return if still?(code)
+
       lines.concat(code)
       patches.cops.each do |cop, file|
         lines << ['changed', cop, file]
@@ -813,6 +816,23 @@ module Rustycop
       end
       lines << ['registry', *RuboCop::Cop::Registry.global.names]
       Wire.write('hello', lines.map { |fields| Wire.line(*fields) }.join)
+    end
+
+    # Says the same again if the code is the same: working it out takes longer than loading RuboCop.
+    # rustycop has seen that the files are.
+    def still?(code)
+      return false unless File.exist?(File.join(DIR, 'known'))
+
+      # Few of its many lines are about this.
+      known = File.foreach(File.join(DIR, 'known'), encoding: Encoding::UTF_8).grep(/\A(?:ruby|gem|code|fixed|changed)\t/)
+      changed, known = known.partition { |line| line.start_with?('changed') }
+      return false unless known == code.map { |fields| Wire.line(*fields) }
+
+      changed.each { |line| NATIVE.delete(line.split("\t")[1]) }
+      @inspectors.clear
+      Allowed.install if READINGS.empty?
+      FileUtils.mv(File.join(DIR, 'known'), File.join(DIR, 'hello'))
+      true
     end
 
     def describe(config, origins, lines)

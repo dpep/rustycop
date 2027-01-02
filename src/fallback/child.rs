@@ -46,10 +46,11 @@ impl Child {
         env: &Env,
         version: &str,
         job: &str,
+        known: Option<&str>,
         stdin: Option<&[u8]>,
     ) -> Result<Self, String> {
         let dir = work_dir(env).map_err(|e| format!("cannot make a temporary directory: {e}"))?;
-        let started = Self::start_in(&dir, command, env, version, job, stdin);
+        let started = Self::start_in(&dir, command, env, version, job, known, stdin);
         if started.is_err() {
             let _ = std::fs::remove_dir_all(&dir);
         }
@@ -62,6 +63,7 @@ impl Child {
         env: &Env,
         version: &str,
         job: &str,
+        known: Option<&str>,
         stdin: Option<&[u8]>,
     ) -> Result<Self, String> {
         let prepare = || {
@@ -69,6 +71,9 @@ impl Child {
             std::fs::write(dir.join("allowed.rb"), ALLOWED)?;
             std::fs::write(dir.join("version"), version)?;
             std::fs::write(dir.join("job"), job)?;
+            if let Some(known) = known {
+                std::fs::write(dir.join("known"), known)?;
+            }
             if let Some(source) = stdin {
                 std::fs::write(dir.join("stdin"), source)?;
             }
