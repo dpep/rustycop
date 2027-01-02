@@ -49,6 +49,9 @@ use std::sync::{Arc, mpsc};
 use triggers::{Candidate, Triggers};
 use wire::Block;
 
+/// Up to this many files it isn't worth keeping their results together.
+const ALONE: usize = 100;
+
 /// What the command line knows of the project.
 pub(crate) trait Project {
     fn cops_for(&mut self, file: &str) -> Result<Arc<CopSet>, LoadError>;
@@ -274,6 +277,9 @@ pub(crate) struct Fallback<'a> {
     linter: &'a dyn Linter,
     cache: Cache,
     groups: Vec<Group>,
+    /// By target: what our linter gets, so that nobody reads it again to look it up.
+    /// `None` for one that isn't plain text. Empty where files are corrected.
+    sources: Vec<Option<Arc<str>>>,
     job: String,
     /// What all records depend on.
     context: String,
@@ -363,6 +369,7 @@ impl<'a> Fallback<'a> {
             linter,
             cache,
             groups,
+            sources: Vec::new(),
             job,
             context: context.text(),
             only_ours,
@@ -400,10 +407,37 @@ impl<'a> Fallback<'a> {
             self.correct(targets, project, listener, mode)?;
             return Ok(self.finish());
         }
-        self.beside_ours(targets, |this, reports| {
+        if targets.len() > ALONE && self.cache.is_on() {
+            self.cache.start_run(self.run_key());
+        }
+        let read = self.read(targets);
+        self.sources = read.iter().map(|target| target.text.clone()).collect();
+        self.beside_ours(&read, |this, reports| {
             this.merge(targets, project, listener, reports)
         })?;
         Ok(self.finish())
+    }
+
+    /// The targets with their text. Opening a file costs more than reading it.
+    fn read(&self, targets: &[Target]) -> Vec<Target> {
+        let mut read = Vec::with_capacity(targets.len());
+        in_parallel(
+            targets,
+            threads(),
+            |_, target| {
+                let is_on_disk = target.text.is_none() && self.settings.request.stdin.is_none();
+                let text = is_on_disk.then(|| std::fs::read_to_string(&target.path).ok());
+                Target {
+                    text: text.flatten().map(Arc::from).or(target.text.clone()),
+                    ..target.clone()
+                }
+            },
+            |_, target| {
+                read.push(target);
+                ControlFlow::Continue(())
+            },
+        );
+        read
     }
 
     /// Runs our linter on a thread of its own, and `merge` on its reports.
@@ -443,6 +477,7 @@ impl<'a> Fallback<'a> {
         if let Some(child) = self.child.take() {
             self.summary.output = child.finish();
         }
+        self.cache.finish_run();
         self.cache.prune();
         self.summary
     }
@@ -551,6 +586,18 @@ impl<'a> Fallback<'a> {
             }
         }
         self.round_is_over(&answers)
+    }
+
+    /// What tells this run from those over other files. What a record depends on is
+    /// in its own name.
+    fn run_key(&self) -> String {
+        let mut digest = Digest::default();
+        digest.add("run").add(&self.context);
+        digest.add(&self.settings.env.cwd);
+        for path in self.settings.paths {
+            digest.add(path);
+        }
+        digest.text()
     }
 
     /// What the answer to `job` depends on, except what `Facts::stamp` covers.
@@ -917,9 +964,10 @@ impl<'a> Fallback<'a> {
         let mut works = Vec::with_capacity(items.len());
         in_parallel(
             &items,
-            std::thread::available_parallelism().map_or(1, usize::from),
+            threads(),
             |_, item| {
-                let bytes = this.bytes(item);
+                let source = item.native.and_then(|i| this.sources.get(i)?.as_ref());
+                let bytes = source.map_or_else(|| this.bytes(item), |text| text.as_bytes().into());
                 let whole = match item.group {
                     None => Some("RuboCop plugins added them".to_string()),
                     Some(group) => this.why_whole(item, group, &shared[group], facts, &bytes),
@@ -1042,7 +1090,10 @@ impl<'a> Fallback<'a> {
             }
         }
         let key = key.text();
-        let record = self.cache.get(&key).and_then(|text| Record::read(&text));
+        let record = self
+            .cache
+            .get_result(&key)
+            .and_then(|text| Record::read(&text));
         // What ran here counts for as long as the verdict on it does.
         let record = record.filter(|record| {
             let verdicts = self.verdicts_on(item);
@@ -1176,7 +1227,7 @@ impl<'a> Fallback<'a> {
             && let Some(text) = record.write()
             && is_same()
         {
-            self.cache.put(&ask.key, &text);
+            self.cache.put_result(&ask.key, &text);
         }
         record.into_block().expect("just updated")
     }
@@ -1421,6 +1472,10 @@ pub(crate) fn fail_for_leaving(report: &mut FileReport, path: &str) {
     for left in std::mem::take(&mut report.handed_over) {
         report.errors.push(failed(&left.cop, path, &left.reason));
     }
+}
+
+fn threads() -> usize {
+    std::thread::available_parallelism().map_or(1, usize::from)
 }
 
 /// How an error about a cop starts, as in RuboCop.

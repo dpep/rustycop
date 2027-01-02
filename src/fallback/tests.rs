@@ -162,6 +162,29 @@ fn a_damaged_or_foreign_record_is_a_miss_and_gets_replaced() {
 }
 
 #[test]
+fn a_run_keeps_the_results_that_it_used_together() {
+    let dir = Dir::new("together");
+    let run = |used: &[(&str, Option<&str>)]| {
+        let mut cache = dir.cache("");
+        cache.start_run("run".into());
+        for (name, body) in used {
+            assert_eq!(cache.get_result(name).as_deref(), *body, "{name}");
+        }
+        cache
+    };
+    let cache = run(&[("aaaa", None), ("bbbb", None)]);
+    cache.put_result("aaaa", "one\ntwo 3\n");
+    cache.put_result("bbbb", "é");
+    cache.finish_run();
+    run(&[]).put("aaaa", "on its own");
+    // Only found together, and then no longer used.
+    std::fs::remove_dir_all(dir.0.join("rustycop_cache/bb")).unwrap();
+    run(&[("aaaa", Some("one\ntwo 3\n")), ("bbbb", Some("é"))]).finish_run();
+    run(&[("bbbb", Some("é"))]).finish_run();
+    run(&[("aaaa", Some("on its own")), ("bbbb", Some("é"))]);
+}
+
+#[test]
 fn readers_and_writers_at_once_see_whole_records() {
     let dir = Dir::new("race");
     std::thread::scope(|scope| {

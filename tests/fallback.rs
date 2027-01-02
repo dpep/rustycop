@@ -149,6 +149,43 @@ fn a_second_run_starts_no_ruby_and_a_changed_file_goes_alone() {
 }
 
 #[test]
+fn results_for_a_file_that_changed_meanwhile_are_not_kept() {
+    let project = Project::new("late");
+    project.lint("late", &[]);
+    project.write("a.rb", "foo(1)\n");
+    project.write("b.rb", "HOUSE = 1\n");
+    project.log();
+    assert_eq!(project.lint("", &[]).1, FOUND);
+    assert_eq!(project.log(), "start\nshare a.rb\nshare b.rb\n");
+}
+
+#[test]
+fn in_a_large_project_a_changed_file_goes_alone_too() {
+    let project = Project::new("large");
+    let config = CONFIG.replace(
+        "{DisabledByDefault",
+        "{Exclude: [cops/*], DisabledByDefault",
+    );
+    project.write(".rubocop.yml", &config);
+    for i in 0..120 {
+        project.write(&format!("c{i}.rb"), &format!("foo({i})\n"));
+    }
+    assert_eq!(project.lint_all(""), FOUND);
+    project.log();
+    assert_eq!(project.lint_all(""), FOUND);
+    assert_eq!(project.log(), "");
+
+    project.write("c7.rb", "HOUSE = 7\n");
+    let both = format!("{FOUND}{}", FOUND.replace("b.rb", "c7.rb"));
+    assert_eq!(project.lint_all(""), both);
+    assert_eq!(project.log(), "start\nshare c7.rb\n");
+    assert_eq!(project.lint_all(""), both);
+    project.write("c7.rb", "foo(7)\n");
+    assert_eq!(project.lint_all(""), FOUND);
+    assert_eq!(project.log(), "", "both versions are known");
+}
+
+#[test]
 fn ruby_inspects_nothing_when_only_our_cops_were_asked_for() {
     let project = Project::new("only");
     project.write(

@@ -2,8 +2,9 @@
 //! costs time and nothing else, so no failure here is reported.
 
 use crate::config::{Config, Env, Value, join};
-use std::collections::HashSet;
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::hash::{BuildHasher, DefaultHasher, Hash, Hasher, RandomState};
+use std::ops::Range;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -34,6 +35,77 @@ impl Digest {
     }
 }
 
+/// The records that the last run over the same files used, in one file: opening
+/// thousands costs more than anything else in a run without changes. Each is
+/// still on its own as well, for runs over other files.
+struct Together {
+    name: String,
+    text: String,
+    /// Where in `text` each record is.
+    records: HashMap<String, Range<usize>>,
+    used: Mutex<Used>,
+}
+
+#[derive(Default)]
+struct Used {
+    /// Of `records`.
+    known: HashSet<String>,
+    new: BTreeMap<String, String>,
+}
+
+impl Together {
+    fn read(name: String, text: String) -> Self {
+        let mut records = HashMap::new();
+        let mut at = 0;
+        while let Some((head, _)) = text[at..].split_once('\n')
+            && let Some((name, length)) = head.split_once(' ')
+            && let Ok(length) = length.parse::<usize>()
+        {
+            let start = at + head.len() + 1;
+            at = start + length;
+            records.insert(name.to_string(), start..at);
+        }
+        Self {
+            name,
+            text,
+            records,
+            used: Mutex::default(),
+        }
+    }
+
+    fn get(&self, name: &str) -> Option<&str> {
+        let record = &self.text[self.records.get(name)?.clone()];
+        self.used.lock().ok()?.known.insert(name.into());
+        Some(record)
+    }
+
+    fn add(&self, name: &str, body: &str) {
+        if let Ok(mut used) = self.used.lock() {
+            used.known.remove(name);
+            used.new.insert(name.into(), body.into());
+        }
+    }
+
+    /// For the next run, unless it is as it was.
+    fn write(&self) -> Option<String> {
+        let used = self.used.lock().ok()?;
+        if used.new.is_empty() && used.known.len() == self.records.len() {
+            return None;
+        }
+        let known = used
+            .known
+            .iter()
+            .map(|name| (name, &self.text[self.records[name].clone()]));
+        let new = used.new.iter().map(|(name, body)| (name, &**body));
+        let records = known.chain(new);
+        Some(
+            records
+                .map(|(name, body)| format!("{name} {}\n{body}", body.len()))
+                .collect(),
+        )
+    }
+}
+
 pub(super) struct Cache {
     /// `None` when there is no cache.
     dir: Option<PathBuf>,
@@ -41,6 +113,7 @@ pub(super) struct Cache {
     /// Records of this run, which pruning leaves alone.
     used: Mutex<HashSet<PathBuf>>,
     written: AtomicUsize,
+    together: Option<Together>,
 }
 
 impl Cache {
@@ -59,6 +132,7 @@ impl Cache {
             max_files,
             used: Mutex::default(),
             written: AtomicUsize::new(0),
+            together: None,
         }
     }
 
@@ -68,6 +142,42 @@ impl Cache {
 
     fn path(&self, name: &str) -> Option<PathBuf> {
         Some(self.dir.as_ref()?.join(&name[..2]).join(&name[2..]))
+    }
+
+    /// From here on `get_result` finds what the last run of this name used.
+    pub(super) fn start_run(&mut self, name: String) {
+        let text = self.get(&name).unwrap_or_default();
+        self.together = Some(Together::read(name, text));
+    }
+
+    pub(super) fn finish_run(&self) {
+        if let Some(together) = &self.together
+            && let Some(text) = together.write()
+        {
+            self.put(&together.name, &text);
+        }
+    }
+
+    /// As `get`, for one of the many records that a run needs.
+    pub(super) fn get_result(&self, name: &str) -> Option<String> {
+        let Some(together) = &self.together else {
+            return self.get(name);
+        };
+        if let Some(body) = together.get(name) {
+            // Not to be pruned, as a run over this file alone looks for it there.
+            self.use_path(self.path(name)?);
+            return Some(body.into());
+        }
+        let body = self.get(name)?;
+        together.add(name, &body);
+        Some(body)
+    }
+
+    pub(super) fn put_result(&self, name: &str, body: &str) {
+        self.put(name, body);
+        if let Some(together) = &self.together {
+            together.add(name, body);
+        }
     }
 
     /// The record of that name, if it is whole.
