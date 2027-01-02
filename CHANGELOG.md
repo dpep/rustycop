@@ -48,31 +48,6 @@
   `Style/RedundantInterpolation`, `Style/Strip`, `Style/TrailingBodyOnClass`, `Style/TrailingBodyOnModule`,
   `Style/UnlessElse`, `Style/UnpackFirst`, `Style/VariableInterpolation`, `Style/WhenThen` and
   `Style/WhileUntilDo`.
-- Files that the parser gem can't read are left to RuboCop, which reports the syntax error: below Ruby 3.3 those with
-  `a (b; c)` or a `=begin` comment right before a method's name, below 3.1 those with `def a = b c` or `def a(&)`, and
-  on older targets those with syntax that is newer, such as `&.` below 2.3 or `rescue` in a block below 2.5.
-- A cop that config turns off and a `# rubocop:enable` comment turns on is no longer skipped silently if it isn't native
-  and the run needs RuboCop for nothing else: RuboCop runs it, and `--no-fallback` names it.
-- A `# rubocop:disable` comment is redundant, as in RuboCop, if the only offense it covers is one that the report drops,
-  because another with the same message starts at the same place.
-- Below Ruby 3.3, a comment that ends with two `\r` keeps the first, as in the parser gem.
-- Claude Code can hear of the offenses in an edit right away, and of what is left when it is done, and knows how to
-  work with cops and config: [install the plugin](docs/claude-code.md).
-- `rubocop` hands its run to RustyCop with `require: rustycop/takeover` in `.rubocop.yml`, now with `--stdin` too. See
-  [docs/keep-calling-rubocop.md](docs/keep-calling-rubocop.md).
-- `--changed`, `--max-offenses-per-cop`, `--display-only-safe-correctable` and `--report-unused-todo-entries` no longer
-  have RuboCop run the whole command.
-- `--no-fallback` also reports what is known of RuboCop's part from earlier runs, without starting it. With `--cache false`
-  it runs native cops only, as before.
-- A run after the first takes about 0.1 s less where RuboCop's cops run natively from their Ruby code.
-- RuboCop starts sooner after the first run, as when it confirms an offense in a file that you edited.
-- A first run with many plugin cops takes less CPU.
-- Runs over a project that was linted before take about a quarter less CPU where RuboCop's cops count too. They need
-  memory for all source files at once.
-- `Lint/RedundantCopDisableDirective` no longer calls a directive redundant that `Layout/LineContinuationLeadingSpace`
-  needs after a line that ends in `%q(…) \`, or `Layout/MultilineMethodCallBraceLayout` in `a(b(<<~C, d`.
-- `Style/BlockDelimiters` leaves a commented-out directive after a block's `}` where it is, and `Layout/LineLength`
-  measures a line of a `=begin` comment or with two directives as RuboCop does.
 
 ### Closer to RuboCop
 
@@ -80,6 +55,10 @@
   in `%q(…) \`, and one for `Layout/MultilineMethodCallBraceLayout` in `a(b(<<~C, d`.
 - `Style/BlockDelimiters` leaves a commented-out directive after a block's `}` where it is.
 - `Layout/LineLength` measures a line of a `=begin` comment or with two directives as RuboCop does.
+- A cop that config turns off and a `# rubocop:enable` comment turns on always runs, or `--no-fallback` names it, also if
+  nothing else in the run needs RuboCop.
+- `Lint/RedundantCopDisableDirective` reports a directive that covers only an offense that the report drops, because
+  another with the same message starts at the same place.
 - `-f offenses` and todo files say that a plugin's cop can correct even if Ruby didn't start.
 - RuboCop reports the syntax error in files that only the parser gem rejects:
   - below Ruby 3.3, `a (b; c)` or a `=begin` comment right before a method's name
