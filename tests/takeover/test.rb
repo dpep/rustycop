@@ -4,7 +4,9 @@
 # Runs `rubocop` with and without lib/rustycop/takeover.rb, which has to make no difference. Needs a bundle with
 # RuboCop 1.93.0. What needs other RuboCops, installed without a bundle, is skipped if they are missing.
 #
-# usage: cargo build && bundle exec tests/takeover/test.rb target/debug/rustycop
+# usage: cargo build && bundle exec tests/takeover/test.rb target/debug/rustycop [GEMFILE ...]
+#
+# Each GEMFILE is of a bundle with another RuboCop from 1.88.0 on, in the same BUNDLE_PATH unless it has its own.
 
 require "json"
 require "open3"
@@ -156,6 +158,26 @@ end
     equal([1, why ? 0 : 1], [status, starts(dir)])
     equal("rustycop: RuboCop runs, because rustycop #{why}.\n", err) if why
     equal(true, out.include?("1 file inspected"))
+  end
+end
+
+ARGV.drop(1).each do |gemfile|
+  lock = File.read("#{gemfile}.lock")
+  test("#{lock[/^    rubocop \((.*)\)/, 1]} in its bundle") do |dir|
+    %w[Gemfile Gemfile.lock].zip([File.read(gemfile), lock]) { |name, text| File.write("#{dir}/#{name}", text) }
+    bundle = { BUNDLE_GEMFILE: "#{dir}/Gemfile", BUNDLE_PATH: ENV.fetch("BUNDLE_PATH"), bundle: false }
+    same(dir, **bundle)
+    same(dir, **bundle)
+    same(dir, "-f", "emacs", "--only", "Lint/UselessAssignment", "a.rb", **bundle)
+    same(dir, "-f", "tap", "a.rb", **bundle)
+    same(dir, "-f", "emacs", "--stdin", "b.rb", stdin: "x = 1\n", **bundle)
+    same(dir, "--only", "Style/StringLiterals", "-a", times: 0, **bundle)
+    theirs, ours = %w[off on].map do |takeover|
+      JSON.parse(rubocop(dir, "-f", "json", "a.rb", RUSTYCOP_TAKEOVER: takeover, **bundle,
+                         RUBOCOP_CACHE_ROOT: "#{dir}/json-#{takeover}").first)
+    end
+    ours["metadata"].delete("rustycop_version")
+    equal(theirs, ours)
   end
 end
 
