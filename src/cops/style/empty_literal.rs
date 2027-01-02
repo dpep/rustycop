@@ -3,7 +3,7 @@
 use crate::cops::support::frozen_string_literal::FrozenStringLiteral;
 use crate::cops::support::magic_comment::{MagicComment, leading_comment_lines};
 use crate::cops::support::parentheses::has_parentheses;
-use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Span, Value};
+use crate::plugin::{Cop, CopDef, Cx, Interests, Kind, Node, Part, Span, Value};
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Style/EmptyLiteral", |config| {
@@ -123,7 +123,7 @@ fn is_in_new(node: Node<'_>, class: &str) -> bool {
 /// `first_argument_unparenthesized?`
 fn is_first_argument(node: Node<'_>, call: Node<'_>) -> bool {
     call.is_any(&[Kind::Send, Kind::Super, Kind::Zsuper])
-        && (call.is_dot() || !call.is_operator_method())
+        && (call.loc(Part::Dot).is_some() || !call.is_operator_method())
         && call.first_argument().is_some_and(|it| it.is(node))
         && !has_parentheses(call)
 }

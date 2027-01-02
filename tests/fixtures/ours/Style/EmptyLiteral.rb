@@ -7,3 +7,4 @@
 #--- {"source": "# frozen_string_literal: true\n# frozen_string_literal: false\nString.new\n", "others": {"Style/FrozenStringLiteralComment": {"Enabled": true}, "Style/StringLiterals": {"Enabled": true, "EnforcedStyle": "double_quotes"}}}
 #--- {"source": "# frozen_string_literal: a\nString.new\n", "others": {"Style/FrozenStringLiteralComment": {"Enabled": true}, "Style/StringLiterals": {"Enabled": true, "EnforcedStyle": "double_quotes"}}}
 #--- {"source": "String.new\n", "others": {"Style/StringLiterals": {"Enabled": false, "EnforcedStyle": "double_quotes"}}}
+#--- {"source": "a::==Hash.new\na.== Hash.new\na == Hash.new\na::b Hash.new\n"}
