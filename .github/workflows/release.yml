@@ -1,18 +1,49 @@
 name: Release
 
+# A version tag publishes the gems, once all of them were built and have worked. Started by hand, it does the same
+# without the job that publishes, and says what that would do. The steps are in docs/internal/releasing.md.
+
 on:
   push:
     tags: [ "[0-9]+.[0-9]+.[0-9]+*" ]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  release:
+  version:
     if: github.repository_owner == 'dpep'
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: check that tag, gem and crate have one version
+        run: ./script/gem/version.sh ${{ github.event_name == 'push' && '"$GITHUB_REF_NAME"' || '' }}
 
-    # must match the environment in the rubygems.org trusted publisher
+  gems:
+    needs: version
+    uses: ./.github/workflows/gems.yml
+
+  dry-run:
+    if: github.event_name == 'workflow_dispatch'
+    needs: gems
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: gem-*
+          path: gems
+          merge-multiple: true
+      - run: ./script/gem/push.sh gems
+
+  release:
+    # Only a tag gets here, and only this job can have credentials.
+    if: github.event_name == 'push'
+    needs: gems
+    runs-on: ubuntu-latest
+
+    # must match the environment in the rubygems.org trusted publisher, as must the name of this file
     environment: rubygems
 
     permissions:
@@ -26,18 +57,21 @@ jobs:
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.4"
-          bundler-cache: true
-      - name: check the tag matches the gem version
-        run: test "$(ruby -e 'print Gem::Specification.load(Dir["*.gemspec"].first).version')" = "${GITHUB_REF_NAME}"
+      - name: download the gems
+        uses: actions/download-artifact@v8
+        with:
+          pattern: gem-*
+          path: gems
+          merge-multiple: true
       - name: configure rubygems.org credentials
         uses: rubygems/configure-rubygems-credentials@v2.2.0
         with:
           owner: 108297 # dpepper
-      - name: build and push the gem
-        run: |
-          gem build *.gemspec
-          gem push *-"${GITHUB_REF_NAME}".gem
+      - name: push the gems
+        run: ./script/gem/push.sh gems --push
       - name: create GitHub release
-        run: gh release create "${GITHUB_REF_NAME}" --verify-tag --title "${GITHUB_REF_NAME}" --notes "See [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md)."
+        run: |
+          gh release view "${GITHUB_REF_NAME}" > /dev/null 2>&1 ||
+            gh release create "${GITHUB_REF_NAME}" --verify-tag --title "${GITHUB_REF_NAME}" --notes "See [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md)."
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -4,6 +4,7 @@ name: Gems
 
 on:
   workflow_dispatch:
+  workflow_call: # from release.yml
 
 permissions:
   contents: read

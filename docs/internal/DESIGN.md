@@ -478,19 +478,10 @@ every Ruby from 2.7 on, and there is nothing to build again when a Ruby comes ou
   built with. Nothing is cross-compiled, so each gem can be tried where it was built.
 - **A Gemfile.lock lists platforms.** One written on a Mac may need `bundle lock --add-platform x86_64-linux-gnu` for CI.
 
-`.github/workflows/gems.yml` builds all seven gems when it is started by hand, installs each where there is no Rust, and
-lints a file. It publishes nothing. `script/gem/build.sh` and `test.sh` do the same on one machine.
-
-**To publish all or none**, `release.yml` has to change, and with it nothing at rubygems.org, as the trusted publisher goes
-by the name of that file and its environment:
-
-1. `gems.yml` also gets `workflow_call`, and `release.yml` calls it as a first job.
-2. The job that publishes `needs` it, so that no gem is pushed unless all seven were built and have worked. It downloads the
-   artifacts instead of building a gem.
-3. The crate goes first, because the source gem compiles it. Then the gems of the platforms, and the source gem last: until
-   it is there, nobody compiles for want of a gem that is still on its way.
-4. RubyGems has no transaction. So a push skips what is already there, and a run that failed halfway is run again. A version
-   that can't be completed is yanked.
+`.github/workflows/gems.yml` builds all seven gems, installs each where there is no Rust, and lints a file.
+`script/gem/build.sh` and `test.sh` do the same on one machine. Publishing is left to `release.yml`, which calls it, so
+that no gem is pushed unless all of them have worked. RubyGems has no transaction: a release that stops halfway is run
+again, and skips what is there. [releasing.md](releasing.md) has the steps.
 
 ## Build order
 

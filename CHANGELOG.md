@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The gem installs without Rust on macOS and Linux, on ARM and x86-64. Elsewhere it compiles the program, as before. If
+  your `Gemfile.lock` lists only one platform, add the others: `bundle lock --add-platform x86_64-linux-gnu`.
 - Every run starts faster, as config loads faster. With `--no-fallback`, one file takes about half the time. A duplicate
   key in a plugin's own config is reported once, as in RuboCop.
 - `rubocop` can hand its run to rustycop: put `-r rustycop/takeover` in `.rubocop`. See
