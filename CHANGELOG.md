@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### New
+
+- **`--verify`** compares RustyCop with your project's RuboCop on your own code, and says what differs and what it
+  couldn't prove. `--verify-report FILE` writes a report for an issue, without anything of your project. See
+  [docs/keep-calling-rubocop.md](docs/keep-calling-rubocop.md#check-it-on-your-own-code).
+
 ### Native cops
 
 - 90 cops that `NewCops: enable` turns on, 126 of 163 so far: `Layout/EmptyLinesAfterModuleInclusion`,
@@ -30,12 +36,6 @@
   `Style/RedundantSelfAssignmentBranch`, `Style/ReturnNilInPredicateMethodDefinition`, `Style/ReverseFind`,
   `Style/SelectByKind`, `Style/SelectByRange`, `Style/SelectByRegexp`, `Style/SingleLineDoEndBlock`,
   `Style/StringChars`, `Style/TimeNow` and `Style/YAMLFileRead`.
-
-### Closer to RuboCop
-
-- RuboCop reports the syntax error in more files that only the parser gem rejects, for targets below Ruby 3.3: a name
-  that starts outside ASCII right after the `?` of a ternary, `(;)` after an operator on the line below its dot, and a
-  `=begin` comment right after a heredoc in a call.
 - These 9 cops of rubocop-rspec, with its versions 3.11.0 and 3.12.0 and RuboCop 1.92.0 to 1.93.0:
   `RSpec/DescribedClass`, `RSpec/ExcessiveDocstringSpacing`, `RSpec/MessageSpies`, `RSpec/MultipleExpectations`,
   `RSpec/MultipleMemoizedHelpers`, `RSpec/OverwritingSetup`, `RSpec/RepeatedSubjectCall`, `RSpec/ScatteredSetup` and
@@ -47,16 +47,14 @@
 
 ### Closer to RuboCop
 
+- RuboCop reports the syntax error in more files that only the parser gem rejects, for targets below Ruby 3.3: a name
+  that starts outside ASCII right after the `?` of a ternary, `(;)` after an operator on the line below its dot, and a
+  `=begin` comment right after a heredoc in a call.
 - `-a` and `-A` keep two cops from correcting in one round if a project's own code says so, by changing
   `autocorrect_incompatible_with`.
 - `Style/HashExcept` runs below Ruby 3.0 in projects with rubocop-rails, also in files where nothing else needs RuboCop.
 - If RuboCop comes from another bundle than the project's, a change of the project's lockfile counts for cops that ask for
   a gem's version, such as `Rails/HttpStatusNameConsistency`.
-### New
-
-- **`--verify`** compares RustyCop with your project's RuboCop on your own code, and says what differs and what it
-  couldn't prove. `--verify-report FILE` writes a report for an issue, without anything of your project. See
-  [docs/keep-calling-rubocop.md](docs/keep-calling-rubocop.md#check-it-on-your-own-code).
 
 ## 0.0.3 (2027-01-02)
 
