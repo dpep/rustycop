@@ -6,6 +6,7 @@ use crate::cops::support::magic_comment::{Magic, MagicComment};
 use crate::plugin::{
     Comment, ConfigError, Cop, CopConfig, CopDef, Cx, Interests, RubyRegex, Span, TokenKind, Value,
 };
+use std::borrow::Cow;
 
 pub(crate) fn def() -> CopDef {
     CopDef::new("Style/MagicCommentFormat", |config| {
@@ -101,21 +102,27 @@ impl Cop for MagicCommentFormat {
 
 impl MagicCommentFormat {
     fn check(&self, comment: Comment, cx: &mut Cx<'_>) {
-        for name in places(&self.name, 0, comment, cx) {
+        // What is right as a whole has nothing wrong in it, which needs no search.
+        let whole = cx.text(comment);
+        let names = match self.fixed_name(whole) == whole {
+            true => Vec::new(),
+            false => places(&self.name, 0, comment, cx),
+        };
+        for name in names {
             let text = cx.text(name);
-            let fixed =
-                apply(self.names, text).replace(self.wrong, self.right.encode_utf8(&mut [0; 4]));
+            let fixed = self.fixed_name(text);
             if fixed != text {
                 cx.offense_with_fix(name, self.message.clone(), |fixer, _| {
                     fixer.replace(name, fixed);
                 });
             }
         }
+        let Some(case) = self.values.filter(|case| case.apply(whole) != whole) else {
+            return;
+        };
         for value in places(&self.value, 1, comment, cx) {
             let text = cx.text(value);
-            let (Some(case), fixed) = (self.values, apply(self.values, text)) else {
-                return;
-            };
+            let fixed = case.apply(text);
             if fixed != text {
                 let case = match case {
                     Case::Lower => "lowercase",
@@ -126,10 +133,19 @@ impl MagicCommentFormat {
             }
         }
     }
-}
 
-fn apply(case: Option<Case>, text: &str) -> String {
-    case.map_or_else(|| text.to_owned(), |case| case.apply(text))
+    fn fixed_name<'t>(&self, text: &'t str) -> Cow<'t, str> {
+        let mut text: Cow<'t, str> = match self.names {
+            Some(case) => case.apply(text).into(),
+            None => text.into(),
+        };
+        if text.contains(self.wrong) {
+            text = text
+                .replace(self.wrong, self.right.encode_utf8(&mut [0; 4]))
+                .into();
+        }
+        text
+    }
 }
 
 /// What a group of each match covers.

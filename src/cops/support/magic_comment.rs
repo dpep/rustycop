@@ -1,6 +1,6 @@
 //! Comments that set something for the file: RuboCop's `MagicComment`.
 
-use super::util::is_space;
+use super::util::{has_word, is_space};
 use crate::plugin::{Cx, RubyRegex};
 use std::sync::LazyLock;
 
@@ -199,18 +199,22 @@ impl<'a> MagicComment<'a> {
         {
             return Some(value);
         }
-        // Most comments are none of these, which their first letter shows.
+        // Most comments are none of these, which one word shows. `ſ` is an `s` too.
         let code = self.text.trim_start_matches(is_space).strip_prefix('#')?;
-        let first = code.trim_start_matches(is_space).chars().next()?;
-        let starts: &[char] = match magic {
-            Magic::Encoding => &['e', 'c', 'f'],
-            Magic::FrozenStringLiteral => &['f'],
-            Magic::RbsInline => &['r'],
-            Magic::WarnIndent => &['w'],
-            Magic::ShareableConstantValue => &['s'],
-            Magic::Typed => &['t'],
+        let code = code.trim_start_matches(is_space);
+        let word = match magic {
+            Magic::Encoding => "coding",
+            Magic::FrozenStringLiteral => "frozen",
+            Magic::RbsInline => "rbs_inline",
+            Magic::WarnIndent => "warn",
+            Magic::ShareableConstantValue => "shareable",
+            Magic::Typed => "typed",
         };
-        if first.is_ascii() && !starts.contains(&first.to_ascii_lowercase()) {
+        let has_it = match magic {
+            Magic::Encoding => has_word(code, word),
+            _ => has_word(code.get(..word.len()).unwrap_or(""), word),
+        };
+        if !has_it && !code.contains('ſ') {
             return None;
         }
         let (start, end) = PATTERNS[magic as usize].find_from(self.text, 0)?;
